@@ -1,6 +1,6 @@
 import json,os,re
 os.umask(0o077)
-RUN='/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'
+RUN='repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'
 C=json.load(open(RUN+'step4/COMBINE.json')); S=json.load(open(RUN+'sims/SIMS.json'))
 def sv(k): s=S[k]; return f"{s['worst']} / {s['mid']} / {s['best']} {s['unit']} ({s['label']})"
 def W(p,t):

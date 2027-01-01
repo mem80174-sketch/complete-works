@@ -258,7 +258,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - the words the row cites:, 
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
-### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-s
+### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-s
 - 
 - ready note: CANDIDATE AT THE CEILING ON PAPER (no reason found to keep it open; the loop improvement step applied 0 changes on both passes, so this rests on no further P change being found; parent to verify on disk); physics verdicts of its executed sims: {'PASS/OTHER': 3}
 - inputs by class: {"PUBLIC": 1}
@@ -313,22 +313,22 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - the words the row cites:, 
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
-### INV325 IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", 
+### INV325 IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", 
 - 
 - ready note: NOT YET AT THE CEILING: 1 QUESTION input(s) on its lines
 - inputs by class: {"QUESTION": 1, "PUBLIC": 1}
 - the words the row cites: 
 - of those, not referenced in any of its sims: -
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
-  - question: For INV325 (IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D), what value or range of yours should the sim use for: all shares?
-### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solvency: Interactive 3D
+  - question: For INV325 (IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D), what value or range of yours should the sim use for: all shares?
+### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solvency: Interactive 3D
 - 
 - ready note: NOT YET AT THE CEILING: 1 QUESTION input(s) on its lines
 - inputs by class: {"QUESTION": 1}
 - the words the row cites: 
 - of those, not referenced in any of its sims: -
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
-  - question: For INV326 (SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solv), what value or range of yours should the sim use for: r and g?
+  - question: For INV326 (SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solv), what value or range of yours should the sim use for: r and g?
 ### INV327 Inflated, high-salience Syldrun baits that force interactions regardless, plus entry-and-e
 - 
 - ready note: CANDIDATE AT THE CEILING ON PAPER (no reason found to keep it open; the loop improvement step applied 0 changes on both passes, so this rests on no further P change being found; parent to verify on disk); physics verdicts of its executed sims: {'PASS/OTHER': 1}

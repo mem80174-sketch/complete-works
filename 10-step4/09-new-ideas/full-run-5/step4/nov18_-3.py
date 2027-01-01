@@ -3,7 +3,7 @@
 (filing fee, inventorship / coverage statement, a value of another row or an optional packet value) -> kept as a record, not spread. Item W/M/B is then taken from the
 executed item sim (ITEM-SIMS-.json): per table worst group, middle (median of the walked values) and best group. No number invented."""
 import json,math,statistics
-R='/workspace/legal/09-new-ideas/full-run-/'
+R='repo-path/legal/09-new-ideas/full-run-/'
 N=json.load(open(R+'NOV18-WMB-PASS-.json'))['items']; IS=json.load(open(R+'ITEM-SIMS-.json')); S=IS['sims']; RULE=IS['record_rows']
 _SIDS={r['serves'][0]:i for i,r in S.items}
 def _sid(k): return _SIDS.get(k)

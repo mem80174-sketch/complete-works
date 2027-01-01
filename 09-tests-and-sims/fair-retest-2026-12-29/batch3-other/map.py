@@ -1,9 +1,9 @@
 import csv, json, re
-F=list(csv.DictReader(open('/workspace/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
+F=list(csv.DictReader(open('repo-path/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
 app={f['Application']:int(f['#']) for f in F}
 other={7,8,9,10,11,12,13,14,16,17,18,24,33,34,37,42,43,46,47,48,60}
-E=list(csv.DictReader(open('/workspace/legal/every-invention-audit-2026-12-29/EVIDENCE.csv')))
-Q={q['invention']:q for q in csv.DictReader(open('/workspace/legal/every-invention-audit-2026-12-29/TEST-QUEUE.csv'))}
+E=list(csv.DictReader(open('repo-path/legal/every-invention-audit-2026-12-29/EVIDENCE.csv')))
+Q={q['invention']:q for q in csv.DictReader(open('repo-path/legal/every-invention-audit-2026-12-29/TEST-QUEUE.csv'))}
 rows=[]
 for e in E:
     nums=[app.get(a.strip()) for a in e['application_numbers'].split(';') if a.strip()]

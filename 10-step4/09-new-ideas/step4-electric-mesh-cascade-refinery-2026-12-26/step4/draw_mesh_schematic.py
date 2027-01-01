@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 plt.rcParams["text.parse_math"] = False
 from matplotlib.patches import Rectangle, Polygon, FancyArrowPatch, Circle
 
-RUN = "/workspace/legal/09-new-ideas/step4-electric-mesh-cascade-refinery-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-electric-mesh-cascade-refinery-2026-12-26"
 SIM = json.load(open(os.path.join(RUN, "step4", "SIM-RESULTS.json")))["sims"]
 m = SIM["sim_E1"]["cases"]["middle"]
 a = SIM["sim_E3"]["cases"]["middle"]

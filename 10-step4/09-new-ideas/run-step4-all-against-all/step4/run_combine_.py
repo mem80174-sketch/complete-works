@@ -6,9 +6,9 @@ revived old pairs check, and skipped/low-ranked cycle-back."""
 import os, sys, re, json, math, collections, glob
 import numpy as np
 
-OPEN_DIR = "/workspace/legal/09-new-ideas/run-step4-all-against-all-"
+OPEN_DIR = "repo-path/legal/09-new-ideas/run-step4-all-against-all-"
 R = OPEN_DIR + "/step4/"
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 # Load lines up to exec(blk) from run_combine__fin35.py without writing to the old folder
 fin35_src = open(G + "09-new-ideas/full-run-/step4/run_combine__fin35.py").read

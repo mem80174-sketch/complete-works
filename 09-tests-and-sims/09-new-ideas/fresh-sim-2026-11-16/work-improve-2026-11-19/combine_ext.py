@@ -2,8 +2,8 @@
 # Lane A (Syldrun coordinate descent, from the saved exhaustive best and from the baseline) on the extended space + exhaustive local scan (fz x tim x base x pyk x m) around the saved best. Writes ck/combine_ext.json.
 import os, sys, json, itertools, time
 os.environ["FM_MODE"]="the"; os.environ["OMP_NUM_THREADS"]="1"
-FIN="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19"; CMB="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-combine-2026-11-19"
-sys.path.insert(0,FIN); sys.path.insert(0,CMB); sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
+FIN="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19"; CMB="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-combine-2026-11-19"
+sys.path.insert(0,FIN); sys.path.insert(0,CMB); sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
 import fm as M
 from lane_util import lane_A
 from multiprocessing import Pool

@@ -1,6 +1,6 @@
 # Musical equation addendum: explicit gain term (counter-decay)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This is a **new file**. It does not overwrite `MUSICAL-EQUATION.md` or `MUSICAL-EQUATION-ADD-DRIP-COUNTER-.md`.
 

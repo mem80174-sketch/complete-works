@@ -18,7 +18,7 @@ idx=json.load(open(os.path.join(H,"work-redo-2026-11-18/results/ideas_index.json
 words=0
 for f in ("project-WORDS-FROM-CHAT.txt","project-WORDS-FULLTEXT-CHECK.txt","project-WORDS-ORIGINAL6-ERA.txt"):
     p=os.path.join(H,f); words+=sum(len(l.split) for l in open(p,encoding="utf-8",errors="ignore")) if os.path.exists(p) else 0
-logw=sum(len(l.split) for l in open("/workspace/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md",encoding="utf-8"))
+logw=sum(len(l.split) for l in open("repo-path/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md",encoding="utf-8"))
 cats=collections.Counter(c for m in MAT.values for c in m["cats"])
 STR=[("tower top path","TOP-TIM"),("tower side wrap","SIDE-WRAP"),("hybrid bond layer","BOND-FILL"),("cavity or hollow core","CAVITY"),("cooling loop","LOOP"),("moving coolant, pump, rotor set","MOVE"),
      ("heat store","STORE"),("heater pack","HEATER"),("cover, blanket or insulation","COVER"),("outer surface or radiator","SURFACE"),("shell or hull or pontoon","SHELL"),("fibre-ice module","SHELL"),

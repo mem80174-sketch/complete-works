@@ -1,8 +1,8 @@
 """Build IMPROVE-SIZING-.md / rows CSV / sealed OPTIONAL-IMPLEMENTATIONS / PRIVATE-HELD from outputs/fixes.json."""
 import json, csv, os, collections
-D = '/workspace/legal/09-new-ideas/improve-sizing-/'
+D = 'repo-path/legal/09-new-ideas/improve-sizing-/'
 R = json.load(open(D + 'outputs/fixes.json')); P = json.load(open(D + 'outputs/private_held.json'))
-rows = {int(x['row']): x for x in csv.DictReader(open('/workspace/legal/09-new-ideas/maxed-audit-/MAXED-AUDIT-ROWS-.csv')) if x['tech_tag'] == 'ROOM TO IMPROVE'}
+rows = {int(x['row']): x for x in csv.DictReader(open('repo-path/legal/09-new-ideas/maxed-audit-/MAXED-AUDIT-ROWS-.csv')) if x['tech_tag'] == 'ROOM TO IMPROVE'}
 assert len(rows) == 42
 HELD = {318, 322}
 NP, ST, NW = 'NEW PROVISIONAL SOON', 'STACK AT CONVERSION', 'NOT WORTH IT'
@@ -122,7 +122,7 @@ L.append('- Sims: scripts/s1_baseline.py (re-runs the flagged library sims), scr
 L.append('- Sealed: OPTIONAL-IMPLEMENTATIONS--SEALED.md (my options, not yours unless you accept); PRIVATE-HELD-ROWS-.md (#318, #322)')
 open(D + 'IMPROVE-SIZING-.md', 'w').write('\n'.join(L) + '\n')
 # ---------- sealed options (mine) ----------
-S = ['# OPTIONAL IMPLEMENTATIONS -  - SEALED', 'SEALED. These are Grok Bot implementation options, NOT the project\'s inventions. Each is an option that can be accept or reject. None is adopted. None goes into any filing, claim or outgoing message unless the owner accepts it in the words. Built Tue Dec 1, 2026 (PT).', '',
+S = ['# OPTIONAL IMPLEMENTATIONS -  - SEALED', 'SEALED. These are Project-tooling Bot implementation options, NOT the project\'s inventions. Each is an option that can be accept or reject. None is adopted. None goes into any filing, claim or outgoing message unless the owner accepts it in the words. Built Tue Dec 1, 2026 (PT).', '',
      '| ID | For item | Option (mine) | Sim figure (sim only) | Status |', '|---|---|---|---|---|',
      '| OI--1 | #225 diode lining | Wire the lining diodes as shunt guards from the line to ground (clamps), so no diode sits in series with the signal | 2.0% of a 1 V signal at 10 GHz with one 0.13 pF guard; 0% at DC | option - not adopted |',
      f"| OI--2 | #274 new structures | CFRP frame with ~30% of the skin as clear polycarbonate panels (instead of a whole clear airframe) | {R['G19']['sealed_option']['mass_vs_Al']}x aluminium panel mass (stiffness-matched) | option - not adopted |",

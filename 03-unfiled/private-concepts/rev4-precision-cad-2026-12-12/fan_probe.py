@@ -1,6 +1,6 @@
 
 import sys, math, json
-sys.path.insert(0, "/workspace/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12")
+sys.path.insert(0, "repo-path/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12")
 import flipped_hex_sim as fs
 import numpy as np
 from scipy.optimize import brentq

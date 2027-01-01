@@ -86,7 +86,7 @@ Still `needs_sim` (no defensible peak TB/s, or architecture/process only): HS1, 
 Syldrun is the AI safety / containment software idea. New architecture/process items registered this pass, all `needs_sim`, no invented numbers, nothing filed:
 
 - HALSR1 : ARCHIVE, LIBRARY, and STORAGE ROOMS inside the AI's self-contained areas — isolated I/O staging/quarantine.
-- HIPRES1 (extended): standing inventorship-preservation command (route + log every AI-generated/improved output to project; no silent auto-adopt) plus secure, provenance-stamped hand-off and integrity-checked, access-controlled backups/saves/logs in those rooms. Also relevant to ACIS-2; ties to the counsel-list AI-inventorship question.
+- HIPRES1 (extended): standing inventorship-preservation command (route + log every AI-generated/improved output to project; no silent auto-adopt) plus secure, provenance-stamped hand-off and integrity-checked, access-controlled backups/saves/logs in those rooms. Also relevant to ref-item; ties to the counsel-list AI-inventorship question.
 - HCARDS1 : cards-and-solve pattern — hint-free numbered cards/options, not finished inventions; project solves/decides.
 - HOBS1 (/ pt1862u, in the words): view-only observers that cannot be touched or tampered with; temporary secure connections to the contained "brains" while those brains sit secure in temporary isolated spaces, to update them; one observer or as many as  already-handled "bad things," but can cover that path too if needed.
 

@@ -2,7 +2,7 @@
 Computed this pass: smallest container radius R (unit engine radius) found by a penalty optimiser with restarts, for n = 1..60.
 A computed packing is FEASIBLE (an upper bound on the best ratio); validated against the PUBLIC table for n <= 20. Not the number."""
 import numpy as np, json, sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u
 from scipy.optimize import minimize
 def solve(n,restarts=40,seed=0):
     if n==1: return 1.0
@@ -37,4 +37,4 @@ for n in range(1,NMAX+1):
     R=solve(n,restarts=30 if n<=30 else 12); out[n]={'R_over_r_computed':round(R,4),'hole_fill_computed':round(n/R**2,4)}
     if n in PUB: out[n]['R_over_r_PUBLIC_best_known']=PUB[n]; out[n]['computed_minus_public']=round(R-PUB[n],4)
     print(n,out[n],flush=True)
-json.dump({'note':__doc__,'table':out},open('/workspace/legal/09-new-ideas/full-run-/PACKING-EXT-.json','w'),indent=1)
+json.dump({'note':__doc__,'table':out},open('repo-path/legal/09-new-ideas/full-run-/PACKING-EXT-.json','w'),indent=1)

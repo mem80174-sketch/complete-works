@@ -4,7 +4,7 @@ import math, json, os
 H = os.path.dirname(os.path.abspath(__file__))
 def g(x): return float(f"{x:.6g}")
 # ---- NIST water (same read-only table and same linear interpolation as run_20_and_benchmarks.py) ----
-NIST = '/workspace/legal/09-new-ideas/released-four-dec10/data/nist-water-sat.txt'
+NIST = 'repo-path/legal/09-new-ideas/released-four-dec10/data/nist-water-sat.txt'
 L = open(NIST).read().splitlines(); hdr = L[0].split('\t')
 ip = hdr.index('Pressure (kPa)'); ihl = hdr.index('Enthalpy (l, kJ/kg)'); ihv = hdr.index('Enthalpy (v, kJ/kg)'); icp = hdr.index('Cp (l, J/g*K)')
 SAT = {float(l.split('\t')[0]): (float(l.split('\t')[ip]), float(l.split('\t')[ihv]) - float(l.split('\t')[ihl]), float(l.split('\t')[icp])) for l in L[1:]}

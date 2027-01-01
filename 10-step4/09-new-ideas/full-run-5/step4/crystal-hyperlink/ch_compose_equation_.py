@@ -12,14 +12,14 @@ import numpy as np
 from scipy.stats import norm
 from scipy.signal import detrend
 
-ROOT = Path("/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
+ROOT = Path("repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
 PUB = ROOT / "PUBLIC-SONG"
 CAT = PUB / "catalogs"
 IERS = CAT / "core-driver" / "eopc04_IAU2000.62-now.txt"
 sys.path.insert(0, str(ROOT))
 import ch_note_pool_equation_t4460u as NP
 
-CREDIT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT = "the project, with the AI assistant review (Project-tooling Bot)"
 HIS_NUMBERS = (41, 18, 7, 9, 13)  # the numbers only. No date and no origin is recorded.
 PRIVACY = "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded. The wording 7 (the month) remains allowed where that month marker is already used; it is not attached to these other numbers."
 

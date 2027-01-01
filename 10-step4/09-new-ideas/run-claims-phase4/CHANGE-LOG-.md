@@ -4,7 +4,7 @@
 
 ## Words
 - Backed up to `.bak-pre-` (and a copy under this run's `backups/`).
-- Appended verbatim: `[| 2026-11-29 ] Next phase please 😌`
+- Appended verbatim: `[| 2026-11-29 ] Next phase 😌`
 
 ## New Phase 4 pack (this folder)
 - Claim drafts and plain-language review sheets for 37 families (10 unfiled-update, 9 extras, 18 filed-NP outlines).

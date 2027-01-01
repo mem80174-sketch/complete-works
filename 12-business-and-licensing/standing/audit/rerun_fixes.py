@@ -1,6 +1,6 @@
 """ re-run of O5, O6, O7, HX7, HX8, ROW264 after picked #17-#20. Stdlib only."""
 import sys, json, random
-sys.path.insert(0,'/workspace/legal/10-software-code')
+sys.path.insert(0,'repo-path/legal/10-software-code')
 from swstack import askfirst as af, interlocks as il
 R={}
 g=af.AskFirstGate

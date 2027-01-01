@@ -3,8 +3,8 @@
 largest worst-case gain in a full pass is below 0.1%. Each result is checkpointed (ck/); a rerun resumes. Baselines = the words or the saved/tested values; every cost weight,
 fault rate and workload number is (A) a modeled stand-in. Open TODO(project) items are NOT decided: they are run as sensitivity cases and reported separately."""
 import sys, os, json, math, random, bisect, heapq, time, hashlib
-H = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"
-sys.path.insert(0, "/workspace/legal/10-software-code")
+H = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack import layers as L
 from swstack.memory import ObserverBrain, BrainPool
 HERE = os.path.dirname(os.path.abspath(__file__)); CK = os.path.join(HERE, "ck"); os.makedirs(CK, exist_ok=True)

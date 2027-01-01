@@ -5,9 +5,9 @@ import json, os, re, textwrap
 from pathlib import Path
 from datetime import datetime
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-full-phase1-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-full-phase1-")
 STEP = ROOT / "step4"
-LEGAL = Path("/workspace/legal")
+LEGAL = Path("repo-path/legal")
 NOW = " (America/Los_Angeles / Pacific Time)"
 # clock may be slightly later when this runs; header uses the value we stamp at write time from the box clock if passed in
 STAMP = datetime.now.strftime("%A, %B %-d, %Y, %-I:%M %p PT (America/Los_Angeles / Pacific Time)")
@@ -724,8 +724,8 @@ Remains open, and not started here:
 
 ## Paths
 
-- Q20 table: `/workspace/legal/09-new-ideas/run-full-phase1-/Q20-TABLE-.md`
-- Results PDF: `/workspace/legal/09-new-ideas/run-full-phase1-/RESULTS-.pdf`
+- Q20 table: `repo-path/legal/09-new-ideas/run-full-phase1-/Q20-TABLE-.md`
+- Results PDF: `repo-path/legal/09-new-ideas/run-full-phase1-/RESULTS-.pdf`
 - Five audits: INCLUSION-MATRIX.md, SIM-COVERAGE.md, NO-MISSES.md, SKIPPED-AND-LOW-RANKED.md, SAFE-SUMMARY.md in the same folder.
 """
 w(ROOT / "RESULTS-.md", results)

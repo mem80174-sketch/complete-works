@@ -1,5 +1,5 @@
 import os,re,glob,json
-L='/workspace/legal/'
+L='repo-path/legal/'
 S=L+'09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/'
 files=[]
 for f in sorted(os.listdir(S)):

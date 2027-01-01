@@ -12,7 +12,7 @@
 ### 28.1 Hot-tolerant (95–105 °C) memory towers and latches: **optional-suggested implementation option (projection, needs lab proof)**
 
 **INVENTORSHIP FLAG FOR COUNSEL:**
-- This concept came from Grok Bot's radiator analysis (parallel-env-angles §2.3), **not from project**.
+- This concept came from project-tooling's radiator analysis (parallel-env-angles §2.3), **not from project**.
 - It must **not** be claimed as the conception unless the owner contributes the specific approach (counsel to confirm).
 - the 12:47 AM direction (§28.2), to combine the methods for this goal, is recorded separately as the.
 
@@ -70,10 +70,10 @@
 
 **Lab-proof items 80–82** (to add): DRAM / latch retention at 95–105 °C; laser and detector life at 105 °C; solder and bond fatigue at 105 °C cycling.
 
-### 28.2 Hot loop using ONLY the existing methods (project, 12:47 AM: "combine all my things")
+### 28.2 Hot loop using ONLY the existing methods (project, 12:47 AM: "full combination my things")
 
 **Inventorship note for counsel:**
-- The **problem / goal** (run hot to shrink radiators and avoid chillers) came from Grok Bot's analysis.
+- The **problem / goal** (run hot to shrink radiators and avoid chillers) came from project-tooling's analysis.
 - The **combination and direction** came from project.
 - The **mechanisms** are the existing methods.
 - Generic textbook materials are implementation options.

@@ -18,8 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve.parent))
 # reuse quote helpers from make_review_v2 by importing after preventing auto-run?
 # Safer: load pages json + rebuild drawing pages with copied lookup from the json index.
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-claims-phase4-")
-DRAW = Path("/workspace/legal/09-new-ideas/run-drawings-phase3-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-claims-phase4-")
+DRAW = Path("repo-path/legal/09-new-ideas/run-drawings-phase3-")
 data = json.loads((ROOT / "scratch/review-v2-pages.json").read_text)
 pages = data["pages"]
 missing = data["missing"]

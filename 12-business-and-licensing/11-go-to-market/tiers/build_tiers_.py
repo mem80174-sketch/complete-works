@@ -1,5 +1,5 @@
 import re, json, os
-L='/workspace/legal'; G=L+'/11-go-to-market'
+L='repo-path/legal'; G=L+'/11-go-to-market'
 W=L+'/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20'
 APP={'PPA-1':'64/204,907','PPA-2':'64/204,951','PPA-3':'64/204,976','PPA-4':'64/204,991','PPA-5':'64/205,008','PPA-6':'64/205,021',
 'PPA-FS-A':'64/205,038','PPA-FS-B':'64/205,050','PPA-FS-C':'64/205,061','PPA-FS-D':'64/205,065','PPA-FS-E':'64/205,075','PPA-FS-F':'64/205,084','PPA-FS-G':'64/205,090'}

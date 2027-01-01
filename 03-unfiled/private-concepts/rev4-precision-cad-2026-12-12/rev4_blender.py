@@ -1,10 +1,10 @@
 
 import sys
-sys.path.insert(0, "/workspace/legal/private-concepts/rev4-precision-cad-2026-12-12")
-exec(open("/workspace/legal/private-concepts/rev4-precision-cad-2026-12-12/blender_helpers.py").read())
+sys.path.insert(0, "repo-path/legal/private-concepts/rev4-precision-cad-2026-12-12")
+exec(open("repo-path/legal/private-concepts/rev4-precision-cad-2026-12-12/blender_helpers.py").read())
 import ctrl_geom as CG
-CO = json.load(open("/workspace/legal/private-concepts/rev4-precision-cad-2026-12-12/rev4_coords.json"))["console"]
-OUT4 = "/workspace/legal/private-concepts/rev4-precision-cad-2026-12-12/"
+CO = json.load(open("repo-path/legal/private-concepts/rev4-precision-cad-2026-12-12/rev4_coords.json"))["console"]
+OUT4 = "repo-path/legal/private-concepts/rev4-precision-cad-2026-12-12/"
 SAMPLES = int(os.environ.get("R4_SAMPLES", "96")); SCALE = float(os.environ.get("R4_SCALE", "1.0"))
 S3 = math.sqrt(3.0)
 

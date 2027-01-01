@@ -5,11 +5,11 @@ the design / words / drawings / packet (ASSUMED, EXAMPLE input, guessed, stand-i
 If no number with a fitting unit is found in those sources, it goes on the HINT-FREE CARD list. Nothing invented. Nothing skipped. No option locked.
 Maxed (/) = paper/PC only; bench / measured is NOT the test. No legal / filing conclusion is written."""
 import json,re,collections,sys,time
-S='/workspace/legal/09-new-ideas/full-run-/'
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import loader_t4159u as LW
+S='repo-path/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import loader_t4159u as LW
 L=json.load(open(S+'step4/LOOP-RESULTS-.json')); SIMS=L['sims']
 T=json.load(open(S+'TIERS-CMP-.json')); PM=T['paper_maxed_']
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read
 rows={}
 for l in MT.split('\n'):
     m=re.match(r'^\| *(\d+) *\|',l)

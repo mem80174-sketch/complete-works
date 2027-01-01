@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # Build combine_28picks.py from the R3 combine (R3 file read only, not changed).
 import re, json, os
-R3='/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'
-N='/workspace/legal/09-new-ideas/ALL-AGAINST-ALL-28PICKS-DEC11/'
+R3='repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'
+N='repo-path/legal/09-new-ideas/ALL-AGAINST-ALL-28PICKS-DEC11/'
 s=open(R3+'step4/combine.py').read()
-s=s.replace("RUN='/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'","RUN='%s'; R3='%s'"%(N,R3))
+s=s.replace("RUN='repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'","RUN='%s'; R3='%s'"%(N,R3))
 s=s.replace("sys.path[:0]=[ROOT+'STEP4-SIM-LIBRARY',RUN+'step4']","sys.path[:0]=[ROOT+'STEP4-SIM-LIBRARY']")
 assert 'import audit_words as A\n' in s; s=s.replace('import audit_words as A\n','# audit_words import removed (not used here; it opens the words master)\n')
 assert not re.search(r'\bA\.',s)

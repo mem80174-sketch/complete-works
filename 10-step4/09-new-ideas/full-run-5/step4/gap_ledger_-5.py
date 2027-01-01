@@ -8,14 +8,14 @@ Input classes (per input found in an item's executed sims):
   QUESTION   an optional-chosen value with no source in the words: listed as a hint-free question (no suggested value); nothing put in its place
 Ready note (): an item is AT THE CEILING ON PAPER only when the full combine loop's P line did not move on pass 2, every serving sim executed in this run,
 no QUESTION input sits on its lines, and the Nov 18 W/M/B pass executed for it. Real-world measured is NOT the test. No legal or filing conclusion is written."""
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4284u  #  full write guard
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4284u  #  full write guard
 import json,re,collections,time,sys
-S='/workspace/legal/09-new-ideas/full-run-/'
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import loader_t4159u as LW
+S='repo-path/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import loader_t4159u as LW
 L=json.load(open(S+'step4/LOOP-RESULTS-.json')); SIMS=L['sims']
 T=json.load(open(S+'TIERS-CMP-.json')); N18=json.load(open(S+'NOV18-WMB-PASS-.json'))['items']
 SR=json.load(open(S+'SEPARATE-PHYSICS-RANKINGS-.json'))
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read
 IMP=json.load(open(S+'IMPROVE-LOOP-.json')); IC=IMP['counts']
 IMPROVED={'INV395':'rocket','INV397':'rocket','INV398':'rocket','INV386':'lanes'}   # items with an improvement-over-the-options loop in this pass
 rows={}

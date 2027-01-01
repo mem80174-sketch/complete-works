@@ -4,7 +4,7 @@
  - CoWoS-L ~$1,000-1,100 per chip (B200 class), CoWoS-S ~$750 (Silicon Analysts 2026 estimate)
  - KGD test $5-15 per chiplet; wafer sort $5-15/die, final test $20-50+, burn-in $15-30+, system-level test $10-50+ for ~800 mm2 AI parts (same source)
  - rework is impossible once bonded in CoWoS-class flows (same source); a failed AI package is worth $30k-50k at rack stage (Teradyne via SemiEngineering)
-Every Grok Bot assumption is marked A. Writes ../results/mfg_screen.json"""
+Every Project-tooling Bot assumption is marked A. Writes ../results/mfg_screen.json"""
 import json,os
 H=os.path.dirname(os.path.abspath(__file__)); out={}
 A=dict(attach_now=0.995, attach_kgd=(0.997,0.998), attach_rework=0.9995, bist_test_cut=(0.30,0.50))   # A: latch-BIST KGD sorting removes part of the per-attach loss caused by bad tiles; BIST cuts external tester time 30-50 %

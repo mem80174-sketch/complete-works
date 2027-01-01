@@ -7,16 +7,16 @@ for Bundle 10 -:
   - Bidirectional Power-of-2 / Squared-Count Exponent-Jump Scaling + HoldGate Residual Alignment ()
 
 STRICTLY PRIVATE OUTPUTS (mode 600):
-  /workspace/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-4MODALITY-TELEMETRY-MAXLOOPS-PRIVATE.md
-  /workspace/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-4MODALITY-TELEMETRY-MAXLOOPS-PRIVATE.json
+  repo-path/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-4MODALITY-TELEMETRY-MAXLOOPS-PRIVATE.md
+  repo-path/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-4MODALITY-TELEMETRY-MAXLOOPS-PRIVATE.json
 """
 import os, sys, re, json, collections, datetime
 os.umask(0o077)
 import numpy as np
 
-RUN = "/workspace/legal/bundle-11-3d-conical-stack-2026-12-27"
+RUN = "repo-path/legal/bundle-11-3d-conical-stack-2026-12-27"
 R = os.path.join(RUN, "step4")
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 # Load the  corpus builder up to the item-classification stage by reading and adapting cleanly
 base_src = open(os.path.join(R, "run_step4_crystal_wrap_.py"), encoding="utf-8").read

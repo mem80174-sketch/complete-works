@@ -127,9 +127,9 @@ Fresh soft check of official step-4 cards, plus the on-record leftover cards nam
 
 None of these cards is solved in this wrap. Official CARD1 and CARD2 leftovers remain open.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 237/237, the 275, word tags 592, ev sims this run 0, no-misses C=855.
 - Unique rows added in this authorized pass through include #173-#184, #185-#189, #190-#191, #192-#193, #194-#196, #197, #198-#204, #205-#210, #211-#215, #216-#222, #223-#224, #225, #226-#231, #232-#236, and #237. adds through-material radio or other signals, HoldGates checked against green card steps, HoldGates with value-assigning and simple conversions, a correctly sized prism inside the HoldGate, and a tiny conversion coating, tried all-over. - add low-power through-signals, even if weaker, to shrink or enlarge, close distance, and help complete the one-unit all-in-one housing of everything, not only CPU and GPU, including installing one piece or combos so less space means more stuff in the room, and possibly more no-moving-parts, tested against #104 / HCOOKIE1. and are folded into #237, not new unique rows. The HoldGate + prism + value-assign combo does not supply the conversion-rate core. was not invented. was not invented. was not invented.

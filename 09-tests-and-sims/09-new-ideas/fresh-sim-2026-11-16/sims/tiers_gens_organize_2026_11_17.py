@@ -9,7 +9,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16")
+ROOT = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16")
 SRC = ROOT / "results" / "scale_extremes_2026_11_17.json"
 OUT = ROOT / "results" / "tiers_gens_organize_2026_11_17.json"
 

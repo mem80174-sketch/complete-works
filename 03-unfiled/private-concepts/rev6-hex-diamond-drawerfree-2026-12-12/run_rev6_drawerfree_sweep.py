@@ -8,14 +8,14 @@ the companion screen + charging pad ship in a separate matching case in the reta
 """
 import sys, os, json, math
 sys.dont_write_bytecode = True
-sys.path.insert(0, "/workspace/legal/private-concepts/rev5-hex-diamond-sim-2026-12-12")
+sys.path.insert(0, "repo-path/legal/private-concepts/rev5-hex-diamond-sim-2026-12-12")
 import run_rev5_hex_diamond_sweep as r5
 fs = r5.fs
 from scipy.optimize import brentq
 from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REV5_JSON = "/workspace/legal/private-concepts/rev5-hex-diamond-sim-2026-12-12/rev5_hex_diamond_results.json"
+REV5_JSON = "repo-path/legal/private-concepts/rev5-hex-diamond-sim-2026-12-12/rev5_hex_diamond_results.json"
 MODES = [("whisper", 30.0, 1.0), ("performance", 33.5, 1.0), ("overclock_boost", 37.0, 1.2)]
 DRAWER_T_REV5 = r5.drawer(r5.SCREENS["alt_8in_190x125x9"])["T"]          # 13.0 mm [DERIVED from Rev 5 script]
 DRAWER_AREA_REV5 = r5.drawer(r5.SCREENS["alt_8in_190x125x9"])["area_m2"]

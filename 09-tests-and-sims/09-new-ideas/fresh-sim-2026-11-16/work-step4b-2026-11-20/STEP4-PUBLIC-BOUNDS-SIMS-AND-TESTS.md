@@ -1,7 +1,7 @@
 # public-physics sims and tests
 
 **Run:**, America/Los_Angeles
-**Request (verbatim):** "So do all Sims and tests please"
+**Request (verbatim):** "So do all Sims and tests"
 **Credit:** Novel combos 100% the project; review is not a co-inventor. Public textbook numbers are public.
 **Honesty:** no invented ev; no over-unity; headlines unchanged; public bounds/ceilings only. the-specific hardware numbers are named as real-world tests, not invented.
 **Self-tests:** PASS (13/13).

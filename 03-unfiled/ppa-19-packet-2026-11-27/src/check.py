@@ -1,5 +1,5 @@
 import subprocess,re,glob,hashlib
-bad=re.compile(r'switchoff|syldrun|nuclear|reactor|\bsmr\b|cuda|project said|\bt\d{3,4}u\b|\.md\b|/workspace|choice [a-z0-9]|hbm|export|itar|counsel|optional|grok|gleiryn|needs_sim|official|sealed-catalog|boron|aunt|time travel|over-unity|perpetual|antigravity|anti-gravity',re.I)
+bad=re.compile(r'switchoff|syldrun|nuclear|reactor|\bsmr\b|cuda|project said|\bt\d{3,4}u\b|\.md\b|repo-path|choice [a-z0-9]|hbm|export|itar|counsel|optional|project-tooling|gleiryn|needs_sim|official|sealed-catalog|boron|aunt|time travel|over-unity|perpetual|antigravity|anti-gravity',re.I)
 ok=True
 for f in sorted(glob.glob('PPA-19-*.pdf')):
     if 'cover-sheet' in f: continue
@@ -26,6 +26,6 @@ def chk_prior(label, path):
         except FileNotFoundError:
             pass
     ok&=good; print(label,'unchanged',good)
-chk_prior('PPA-17','/workspace/legal/ppa-17-packet-2026-11-24')
-chk_prior('PPA-18','/workspace/legal/ppa-18-packet-2026-11-24')
+chk_prior('PPA-17','repo-path/legal/ppa-17-packet-2026-11-24')
+chk_prior('PPA-18','repo-path/legal/ppa-18-packet-2026-11-24')
 print('ALL OK' if ok and not (nums-dn) else 'PROBLEMS')

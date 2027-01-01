@@ -44,7 +44,7 @@ def run_v2():
     return results
 
 res = run_v2()
-out = "/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/step4/SIM-V2-NAPHTHA-PIPING.json"
+out = "repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/step4/SIM-V2-NAPHTHA-PIPING.json"
 with open(out, "w") as fp:
     json.dump(res, fp, indent=2)
 print(json.dumps(res["Middle"], indent=2))

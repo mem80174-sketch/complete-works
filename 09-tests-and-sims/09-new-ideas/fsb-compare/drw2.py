@@ -1,6 +1,6 @@
 import os,glob,subprocess,re,tempfile,json,sys
 from concurrent.futures import ThreadPoolExecutor
-base=[l.split(None,1)[1].strip() for l in open('/workspace/legal/09-new-ideas/filed-check-/SHA256-FILED-PDFS-READ.txt')]
+base=[l.split(None,1)[1].strip() for l in open('repo-path/legal/09-new-ideas/filed-check-/SHA256-FILED-PDFS-READ.txt')]
 res={}
 ocrjobs=[]
 for p in base:

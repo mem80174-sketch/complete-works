@@ -1,7 +1,7 @@
 """Compare locked predictions against published measurements AFTER LOCK.txt is sealed."""
 import json, csv, hashlib
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
 raw_bytes = open(f"{work}/PREDICTIONS-LOCKED.json", "rb").read()
 sha_now = hashlib.sha256(raw_bytes).hexdigest()
 lock_txt = open(f"{work}/LOCK.txt").read()

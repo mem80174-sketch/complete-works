@@ -13,7 +13,7 @@ Four of your ideas have no simulation at all. Which should be built next? (pick 
 - A. Nature-shape layouts (shell spirals, molecule and periodic-table layouts)
 - B. Pulsing (turning power on and off in bursts) as a knob in the main combine
 - C. Chip split / divide-by-zero / flip-the-bits ideas as a simulated test
-- D. The "eye glass test thing" (you asked on 18 Nov at 11:30 AM if it was included; I could not find it. Can you describe it in one line?)
+- D. The "eye glass test thing" (you asked on 18 Nov at 11:30 AM if it was included; I could not find it. this procedure can describe it in one line?)
 - E. None for now
 
 ## Card V3: enclosure size (still open)

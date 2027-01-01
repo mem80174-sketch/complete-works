@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Dec 11, 2026: apply the proposed reference-numeral and docket map of SUPER-COMBINE-DEC10-R2/DOCKET-MAP.md (V, T, C add 11000; F7, F8 add 1400; 386 declared range to 9500-9613; B2 dockets to JX-PPA-051 to 055).
 import re, json, glob, os, sys
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 UNIT=r'(?:\s?(?:mm|cm|km|m|kg|g|t|s|ms|h|K|C|deg|degrees|%|Pa|kPa|MPa|GPa|W|kW|MW|J|kJ|MJ|Hz|kHz|nit|nits|L|V|A|mAh|kn|rpm|times|percent|ton|tonnes|years|Wh|kWh|N|configs|configurations|tracers|rays|periods|layers|cells|notes|draws|micro|um|nm|uW|mW|ppm|bar|psi|lb|ft|in)\b|\s?x\s?\d|/)'
 PK={
  'V':dict(d='packet-B2-vessel-gyro', spec='src/B2-vessel-gyro-spec.md', lo=100, hi=299, add=11000, old='JX-PPA-B2V', new='JX-PPA-051', w=3),

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import os, re, json, glob, subprocess
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 D={'PN9C':'packet-JX-PPA-039-PN-9C','p386':'ppa-386-lanes-draft','p383':'packet-383-hybrid-store','p384':'packet-384-desiccant-cooling','p382':'packet-382-interlocking-layers','p044':'packet-B2-gel-ring-lightgate','p045':'packet-B2-waste-energy-hubs','p046':'packet-B2-pipe-protection-sensing','p047':'packet-B2-gravity-uses','HY':'packet-B2-hyperid-gel-medium','CX':'packet-B2-unit-arrays-light-source','DC':'packet-B2-earth-sheltered-data-center','V':'packet-B2-vessel-gyro','T':'packet-B2-two-note-trumpet','C':'packet-B2-chaos-uses','F7':'packet-B2-anatomy-sensing','F8':'packet-B2-see-through-relay'}
 import importlib.util
 _s=open(B+'packet-B2-runs/dec11-sync/rebuild.py').read(); _pk=_s[_s.index('PK={'):_s.index('WRAP=')]; exec(_pk)

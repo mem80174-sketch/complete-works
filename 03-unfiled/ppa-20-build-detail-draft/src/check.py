@@ -1,8 +1,8 @@
 # PPA-20 checks: forbidden terms (internal, sealed, nuclear, trade-secret aliases + real names read at runtime from the private redaction map), page/sheet count.
 import subprocess,re,glob,os
-bad=re.compile(r'switchoff|syldrun|nuclear|reactor|\bsmr\b|cuda|project said|\bt\d{3,4}u\b|\.md\b|/workspace|choice [a-z0-9]|hbm|export control|\bitar\b|counsel|optional suggestion|grok|gleiryn|needs_sim|official|sealed (?:line|lane|item|file|catalog|choice|card)|boron|aunt|time travel|over-unity|perpetual|antigravity|anti-gravity|recipe|keying|thinning|\bTS-M\d|\bN(?:10|[1-9])\b|redacted|trade.?secret|weapon|warhead|munition|targeting',re.I)
+bad=re.compile(r'switchoff|syldrun|nuclear|reactor|\bsmr\b|cuda|project said|\bt\d{3,4}u\b|\.md\b|repo-path|choice [a-z0-9]|hbm|export control|\bitar\b|counsel|optional suggestion|project-tooling|gleiryn|needs_sim|official|sealed (?:line|lane|item|file|catalog|choice|card)|boron|aunt|time travel|over-unity|perpetual|antigravity|anti-gravity|recipe|keying|thinning|\bTS-M\d|\bN(?:10|[1-9])\b|redacted|trade.?secret|weapon|warhead|munition|targeting',re.I)
 secret=[]
-m='/workspace/legal/trade-secrets-private/OPEN-FILE-REDACTION-MAP-2026-11-20.md'
+m='repo-path/legal/trade-secrets-private/OPEN-FILE-REDACTION-MAP-2026-11-20.md'
 if os.path.exists(m):
     for a,b in re.findall(r'^\| ?`?([^|`]+?)`? ?\| ?([^|]+?) ?\|$',open(m).read,re.M):
         for w in re.split(r'\s*/\s*',b):

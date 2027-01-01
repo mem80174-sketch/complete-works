@@ -1,5 +1,5 @@
 import re,sys,subprocess
-P='/workspace/legal/provisional-packets-new'
+P='repo-path/legal/provisional-packets-new'
 def pdftext(f):
     return subprocess.run(['pdftotext','-layout',f,'-'],capture_output=True,text=True).stdout
 def tables(md):

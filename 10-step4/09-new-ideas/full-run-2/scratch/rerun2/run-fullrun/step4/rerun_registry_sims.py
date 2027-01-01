@@ -1,10 +1,10 @@
 """Re-run every registered sim in STEP4-SIM-LIBRARY/REGISTRY.json (pull-in rule). Records worst/mid/best/verdict; timeouts and
 errors are reported, never dropped. Writes REGISTRY-RERUN-.json (partial-saved every 50)."""
 import json, signal, sys, time, io, contextlib
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib as S
-REG = json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
-OUT = '/workspace/legal/09-new-ideas/full-run-/scratch/rerun2/run-fullrun-/step4/REGISTRY-RERUN-.json'
+REG = json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+OUT = 'repo-path/legal/09-new-ideas/full-run-/scratch/rerun2/run-fullrun-/step4/REGISTRY-RERUN-.json'
 class TO(Exception): pass
 def h(*a): raise TO()
 signal.signal(signal.SIGALRM, h)

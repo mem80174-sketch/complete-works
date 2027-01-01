@@ -10,7 +10,7 @@ import json
 import math
 import os
 
-OUT_DIR = "/workspace/legal/09-new-ideas/run-step4-domes-"
+OUT_DIR = "repo-path/legal/09-new-ideas/run-step4-domes-"
 os.makedirs(OUT_DIR + "/step4", exist_ok=True)
 
 

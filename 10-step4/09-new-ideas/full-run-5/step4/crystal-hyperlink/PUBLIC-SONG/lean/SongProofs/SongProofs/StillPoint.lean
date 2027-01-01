@@ -1,7 +1,7 @@
 import Mathlib
 
 /-! STILL-POINT and DARK-PORT math checks ().
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (Project-tooling Bot).
 Lean proves the math only, not the physics. -/
 
 open Real

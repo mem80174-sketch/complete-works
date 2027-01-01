@@ -75,7 +75,7 @@ M = {"free": measure(Lf+Rf), "tempo_locked": measure(Lt+Rt), "surrogate_half": m
 cm = np.array(M["main_song_v3"]["chroma"])
 for k in ("free", "tempo_locked", "surrogate_half"): M[k]["chroma_consonance_with_main_cosine"] = float(np.dot(cm, M[k]["chroma"])/np.linalg.norm(cm)/np.linalg.norm(M[k]["chroma"]))
 M["note"] = "The residuals are near-white quantization noise (DEEP-DIG found no unexplained structure); the noise song is art made from that noise. Free vs surrogate differences are expected to be small, which is itself the honest result."
-M["credit"] = "the project, with the AI assistant review (Grok Bot)"
+M["credit"] = "the project, with the AI assistant review (Project-tooling Bot)"
 fd = os.open(str(NS/"NOISE-SONG-MEASURES-.json"), os.O_WRONLY|os.O_CREAT|os.O_TRUNC, 0o600); os.write(fd, json.dumps(M, indent=1).encode); os.close(fd)
 # ---------- stems: pulse percussion, bullet hit, volley ----------
 L = np.zeros(n); R = np.zeros(n)

@@ -2,7 +2,7 @@
 
 TRADE SECRET LEGEND: Confidential and proprietary to the project (sole inventor). Keep inside 04-trade-secrets/trade-secrets-private only. Never into any packet, public folder, safe summary, post or message. No claim text. Not legal advice. Nothing filed, signed, paid, sent or posted.
 
-# ACIS-147 Private and Sealed All-Against-All Overhaul Combine - Dec 11, 2026
+# ref-item Private and Sealed All-Against-All Overhaul Combine - Dec 11, 2026
 
 Written Fri Dec 11, 2026, afternoon PT (America/Los_Angeles). Simulation and math only: no vault spec, backup or public file was edited. The master words file was not opened.
 

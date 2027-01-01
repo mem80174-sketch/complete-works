@@ -1,5 +1,5 @@
 import re,json,sys
-FT='/workspace/legal/09-new-ideas/run-pick14-/scratch/filetxt/'
+FT='repo-path/legal/09-new-ideas/run-pick14-/scratch/filetxt/'
 STOP=set('carry carries carrying holding holds hold runs run feed feeds feeding gives give pulses corrects correct seats schedules splits split measures reads sends send joins fills maps map comes goes makes uses tests shows sets keeps keep puts put takes take lets let gets get sees see sits sit lies lie tracks track routes route records record places place named called called named refers raise raises lower lowers apply applies applied connected connects connect feeds fed carried held made placed set shown given taken done roughly example standard the a an of and by with to from in at as is are or that which each every one two three any all for on into its their this these those such than then also may can be been being has have had it they but not no only per via both either other another further first second third next same more most less when while where whose whom if so use used uses using like including include includes such'.split())
 UNITS=set('mm cm m um nm km kg g w kw mw gw wh kwh mwh v kv a ma hz khz mhz ghz thz pa kpa mpa bar psi deg degrees percent percent% t k c s ms us ns gbps tbps mbps bps gb tb mb kb bits bit ppm nm years year days hours minutes seconds'.split())
 def parse(name):

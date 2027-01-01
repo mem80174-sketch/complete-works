@@ -1,6 +1,6 @@
 # NOTE-POOL addendum: new voices and stems (late pass)
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 | stem / voice | file | what it plays |
 |---|---|---|

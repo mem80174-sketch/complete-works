@@ -3,9 +3,9 @@ sys.path.insert(0,'.')
 import audit_words as A
 M,nsupp=A.all_messages
 mp=A.cited_map; cites={k:sum(v.values) for k,v in mp.items}
-ROOT='/workspace/legal/09-new-ideas/'
+ROOT='repo-path/legal/09-new-ideas/'
 # corpus: master rows + packet specs + inventory/older rows
-ML=open('/workspace/legal/INVENTIONS-MASTER.md',encoding='utf-8').read.split('\n')
+ML=open('repo-path/legal/INVENTIONS-MASTER.md',encoding='utf-8').read.split('\n')
 ROWS=[]
 for i,l in enumerate(ML):
     m=re.match(r'^\| *#?(\d+[a-z]?) *\|(.*)',l)

@@ -6,7 +6,7 @@ evaporation / sublimation in vacuum), (3) film / boundary injection near a nozzl
 (6) mass storage per container mass, (7) heat storage. Pocket geometry knob: one big pocket vs many small (connected or not): tank-mass and failure trades.
 Substances: public gases / liquids and the media. The media (N-family pastes / fluids, erythritol heat store) results are written ONLY to the private trade-secrets folder."""
 import json, math, os
-W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TS = "/workspace/legal/trade-secrets-private"; CS = ["worst", "mid", "best"]; R = 8.314; g0 = 9.80665
+W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TS = "repo-path/legal/trade-secrets-private"; CS = ["worst", "mid", "best"]; R = 8.314; g0 = 9.80665
 # public substances: M kg/mol, gamma, cp kJ/kgK, latent kJ/kg (boil/evap or sublimation in vacuum), stored density kg/m3 (as stored), k W/mK (as filler), storage: gas (compressed) or liquid (self-pressurised / bag)
 PUB = {
  "air": dict(M=0.029, g=1.40, cp=1.0, L=0, rho_liq=None, k=0.026, phase="gas"),

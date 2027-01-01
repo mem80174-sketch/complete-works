@@ -2,7 +2,7 @@
 import os, sys, json, shutil, hashlib, subprocess, datetime
 
 os.umask(0o077)
-OUT = "/workspace/legal/step4-dayone-2026-12-31"
+OUT = "repo-path/legal/step4-dayone-2026-12-31"
 for sub in ["", "backups", "words", "private", "work", "sim_results"]:
     p = os.path.join(OUT, sub) if sub else OUT
     os.makedirs(p, mode=0o700, exist_ok=True)
@@ -12,10 +12,10 @@ ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
 
 # 1. Verify protected claim checksums (check SHA256SUMS files that exist in legal/)
 checksum_files = [
-    "/workspace/legal/09-new-ideas/ppa-386-lanes-draft/SHA256SUMS.txt",
-    "/workspace/legal/09-new-ideas/packet-057-earth-detector-network/SHA256SUMS.txt",
-    "/workspace/legal/09-new-ideas/HELD-B2-rocket-engine/SHA256SUMS.txt",
-    "/workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SHA256SUMS.txt",
+    "repo-path/legal/09-new-ideas/ppa-386-lanes-draft/SHA256SUMS.txt",
+    "repo-path/legal/09-new-ideas/packet-057-earth-detector-network/SHA256SUMS.txt",
+    "repo-path/legal/09-new-ideas/HELD-B2-rocket-engine/SHA256SUMS.txt",
+    "repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SHA256SUMS.txt",
 ]
 cs_report = []
 for cf in checksum_files:
@@ -31,7 +31,7 @@ with open(os.path.join(OUT, "work", "checksums_start.json"), "w") as f:
 os.chmod(os.path.join(OUT, "work", "checksums_start.json"), 0o600)
 
 # 2. Backup WORDS-COMPLETE.jsonl before appending ..
-W_SRC = "/workspace/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl"
+W_SRC = "repo-path/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl"
 W_BAK = os.path.join(OUT, "backups", f"WORDS-COMPLETE.jsonl.bak-{ts}")
 shutil.copy2(W_SRC, W_BAK)
 os.chmod(W_BAK, 0o600)
@@ -78,7 +78,7 @@ if added:
             f.write(json.dumps(m, ensure_ascii=False) + "\n")
 
 # 3. Pull in card answers from step4_loader.py
-sys.path.insert(0, "/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY")
+sys.path.insert(0, "repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY")
 import step4_loader
 M = step4_loader.load()
 cards = [m for m in M if m["id"].startswith("CARD")]

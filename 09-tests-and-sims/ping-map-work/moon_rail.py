@@ -1,5 +1,5 @@
 import numpy as np, obspy, json
-D='/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/digital-twins/data-apollo/'
+D='repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/digital-twins/data-apollo/'
 st=obspy.read(D+'xa.s12.00.mhz.1969.324.0.mseed')[0]; fs=st.stats.sampling_rate; t0=st.stats.starttime; x=st.data.astype(float); tt=np.arange(len(x))/fs
 imp=obspy.UTCDateTime(1969,11,20,22,17,17.7)-t0; K=270.0; a=imp-900; b=imp+4500; m=(tt>=a)&(tt<b)
 idx=np.where(m&(x<=0))[0]; ts=(tt[idx]-a)/K

@@ -2,8 +2,8 @@ import re,csv,json,os,subprocess,hashlib,glob
 from lib import Q,H,logmsgs
 from pg import pages
 import reg
-OUT='/workspace/legal/09-new-ideas/fsb-compare-/'
-LEG='/workspace/legal/'
+OUT='repo-path/legal/09-new-ideas/fsb-compare-/'
+LEG='repo-path/legal/'
 # ---------- spec metadata
 base=[l.split(None,1) for l in open(LEG+'09-new-ideas/filed-check-/SHA256-FILED-PDFS-READ.txt')]
 paths={}
@@ -264,7 +264,7 @@ A(f"- FS-B p2 exclusion sentence: “{fq(2,'Public bicycle drivetrains','standin
 A("- Words searched in the full FS-B text with zero hits: holdgate, hold-gate, semi, spoke(s), mat(s), thin pins, foam, gel, analog, piano, spark, igniter, vehicle, filament, wall, photodiode, light, funnel, store. (The word “light” has zero hits in FS-B; “wave” has one hit, in the [S02] sentence above.)")
 A("")
 # ---- 3 the words
-A("## 3. The words (exact text from /workspace/legal/WORDS-MASTER.txt, read only)")
+A("## 3. The words (exact text from repo-path/legal/WORDS-MASTER.txt, read only)")
 A("")
 ALLT=['','','','','','','','','','','','','','']
 for tid,hdrx,txt in words(ALLT):

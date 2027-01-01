@@ -1,9 +1,9 @@
 """ LOOP STAGE 1 (this pass): call every registered sim whose record names a callable (simlib function, or path.py:function). Every record says whether it was CALLED in this pass.
 Entries that are not callables here are classified by what they are (test/check -> loop test phase; sim_item_ -> family kernels in loop stage 2; description text -> loop stage 2 decides), not counted as errors."""
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4311u as GU
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4311u as GU
 import json, signal, importlib.util, os, time, math, re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib
-G='/workspace/legal/'; R=G+'09-new-ideas/full-run-/'; PASS=' (2026-12-03 PT)'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib
+G='repo-path/legal/'; R=G+'09-new-ideas/full-run-/'; PASS=' (2026-12-03 PT)'
 reg=json.load(open(R+'step4/combine-/REGISTRY--RUN.json'))
 class TO(Exception): pass
 def h(s,f): raise TO()

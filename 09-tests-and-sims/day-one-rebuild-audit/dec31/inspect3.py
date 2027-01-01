@@ -1,6 +1,6 @@
 import json
-rows=[json.loads(l) for l in open('/workspace/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl')]
-tail=json.load(open('/workspace/legal/day-one-rebuild-2026-12-29/audit/dec31/tail-transcript.json'))
+rows=[json.loads(l) for l in open('repo-path/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl')]
+tail=json.load(open('repo-path/legal/day-one-rebuild-2026-12-29/audit/dec31/tail-transcript.json'))
 bypos={m['position']:m for m in tail}
 ok=0;bad=[]
 for r in rows:

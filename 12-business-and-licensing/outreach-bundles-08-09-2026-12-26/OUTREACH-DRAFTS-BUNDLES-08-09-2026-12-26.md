@@ -418,7 +418,7 @@ Independent U.S. Hardware Inventor, California
 - To: suppliers@terrapower.com
 - Attn: Suppliers and collaborators
 - Verified at: https://www.terrapower.com/contact/
-- Source note: Official TerraPower contact page: "Suppliers - TerraPower's suppliers and collaborators provide valuable services, materials, and manufactured products... please contact us by email at suppliers@terrapower.com. Initial inquiries via email should not include any proprietary, confidential, or otherwise sensitive information." The same page lists press@ separately, which was not used.
+- Source note: Official TerraPower contact page: "Suppliers - TerraPower's suppliers and collaborators provide valuable services, materials, and manufactured products... contact us by email at suppliers@terrapower.com. Initial inquiries via email should not include any proprietary, confidential, or otherwise sensitive information." The same page lists press@ separately, which was not used.
 - Caution: Supplier/collaborator inbox, not press. Draft contains no technical details, matching TerraPower's request. Civilian category only.
 - Word count: 178
 - Subject: U.S. patent-pending structural, high-heat, and radiation-shielding ceramics - licensing inquiry

@@ -26,7 +26,7 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-file-packets-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-file-packets-")
 SCR = ROOT / "scratch"
 FEE_URL = "https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule"
 FEE_NOTE = "USPTO fee schedule, Effective January 19, 2025 (Last revised November 1, 2026)"

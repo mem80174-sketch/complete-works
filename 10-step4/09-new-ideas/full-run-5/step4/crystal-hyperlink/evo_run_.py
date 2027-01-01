@@ -22,7 +22,7 @@ def layout:
     return np.array(P), np.array(N), np.array(side_l), np.array(az_l)
 P, N, SIDE, AZ = layout; NS = len(P)
 m_drop = E.RHO_P*4/3*math.pi*(0.25e-3)**3; W = m_drop*9.81
-out = dict(credit="the project, with the AI assistant review (Grok Bot)", elements=NS, element_amp_Pa_m=E.A_ELEM, droplet_diameter_mm=0.5,
+out = dict(credit="the project, with the AI assistant review (Project-tooling Bot)", elements=NS, element_amp_Pa_m=E.A_ELEM, droplet_diameter_mm=0.5,
            bom="72 x 10 mm 40 kHz transducers (TinyLev class, Marzo, Barnes & Drinkwater, Rev. Sci. Instrum. 88, 085105, 2017) driven by an Arduino + dual H-bridge; phase control per element needs a multi-channel driver (Ultraino class: Marzo, Corkett & Drinkwater, IEEE TUFFC 65, 102, 2018). Fixed-phase two-group drive costs ~$60-90; per-element phase boards add ~$60-120 (still inside the $300 BOM only if the oil/smoke parts are shared).")
 def evalK(phase, f):
     amp = np.full(NS, E.A_ELEM*E.tresp(f))

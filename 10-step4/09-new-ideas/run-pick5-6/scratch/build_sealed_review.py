@@ -1,5 +1,5 @@
 import json,csv,collections
-S='/workspace/legal/09-new-ideas/run-pick5-/sealed/'
+S='repo-path/legal/09-new-ideas/run-pick5-/sealed/'
 # (id, title (name level, from the sealed index), category, flags, reason, path)
 a='A';b='B';c='C'
 I=[

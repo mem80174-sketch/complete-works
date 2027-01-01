@@ -3,7 +3,7 @@
 Lanthanide-Doped (La/Ce) Noble-Gas Ion-Peened Ceramic Panel Family."""
 import os, sys, json, re, unittest
 
-RUN = "/workspace/legal/09-new-ideas/step4-basalt-silica-ceramic-panel-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-basalt-silica-ceramic-panel-2026-12-26"
 sys.path.insert(0, os.path.join(RUN, "step4"))
 import sim_basalt_silica_panel as sim
 

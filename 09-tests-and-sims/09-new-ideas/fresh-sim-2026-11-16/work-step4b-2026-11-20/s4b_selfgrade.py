@@ -64,9 +64,9 @@ if __name__ == "__main__":
     import csv
     def pool(path, col="grade"):
         g = [float(r[col]) for r in csv.DictReader(open(path)) if r.get(col, "") != ""]; return (np.array(g) - 5) / 2.0
-    pm = pool(W + "/TIER-CATALOG-FULL-STEP4B-2026-11-20-GRADED.csv"); pn = pool("/workspace/legal/nuclear-private/step4-nuclear-2026-11-20/TIER-CATALOG-NUCLEAR-PRIVATE-2026-11-20-GRADED.csv")
+    pm = pool(W + "/TIER-CATALOG-FULL-STEP4B-2026-11-20-GRADED.csv"); pn = pool("repo-path/legal/nuclear-private/step4-nuclear-2026-11-20/TIER-CATALOG-NUCLEAR-PRIVATE-2026-11-20-GRADED.csv")
     om = run_all(pm); on = run_all(pn); T = tests(om)
-    json.dump(dict(main=om, nuclear=on, tests=[(a, bool(b)) for a, b in T]), open("/workspace/legal/nuclear-private/step4-nuclear-2026-11-20/ck/selfgrade_all.json", "w"), default=float)
+    json.dump(dict(main=om, nuclear=on, tests=[(a, bool(b)) for a, b in T]), open("repo-path/legal/nuclear-private/step4-nuclear-2026-11-20/ck/selfgrade_all.json", "w"), default=float)
     json.dump(dict(main=om, tests=[(a, bool(b)) for a, b in T]), open(W + "/ck/selfgrade_main.json", "w"), default=float)
     print(sum(b for a, b in T), "/", len(T)); [print("FAIL", a) for a, b in T if not b]
     for c in CS:

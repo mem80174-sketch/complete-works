@@ -8,7 +8,7 @@ Zero over-unity claims. Strict mass, thermal, oxidation, and financial conservat
 import os, json, math
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-basalt-silica-ceramic-panel-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-basalt-silica-ceramic-panel-2026-12-26"
 OUT_JSON = os.path.join(RUN, "step4", "SIM-RESULTS.json")
 
 # Standard 12" x 12" x 1/4" panel geometry

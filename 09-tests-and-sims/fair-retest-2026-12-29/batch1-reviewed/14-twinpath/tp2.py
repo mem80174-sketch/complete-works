@@ -1,6 +1,6 @@
 import numpy as np, json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-D=np.load('/workspace/legal/fair-retest-2026-12-29/batch1-devices/02-holdgate/qwen_data.npz')
+D=np.load('repo-path/legal/fair-retest-2026-12-29/batch1-devices/02-holdgate/qwen_data.npz')
 def enc(x):
     q=np.round(x/np.abs(x).max()*127).astype(np.int8).view(np.uint8)
     return np.unpackbits(q[...,None],axis=-1).astype(np.int8)

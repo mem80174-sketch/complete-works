@@ -2,11 +2,11 @@ import fitz, sys, os
 sys.path.insert(0,'.')
 from content import BC
 P = {
-"MYSTERIUM-BUNDLE-001": ("/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001", "01-MYSTERIUM-BUNDLE-001-SPECIFICATION", "Attorney Docket No.: MYSTERIUM-BUNDLE-001", None),
-"MYSTERIUM-Q4K-001": ("/workspace/legal/provisional-packets-new/MYSTERIUM-Q4K-001", "01-MYSTERIUM-Q4K-001-SPECIFICATION", "Attorney Docket No.: MYSTERIUM-Q4K-001", "PROVISIONAL PATENT APPLICATION SPECIFICATION"),
-"MYSTERIUM-DOME-001": ("/workspace/legal/provisional-packets-new/MYSTERIUM-DOME-001", "01-MYSTERIUM-DOME-001-SPECIFICATION", "Attorney Docket No.: MYSTERIUM-DOME-001", "PROVISIONAL PATENT APPLICATION SPECIFICATION"),
-"MYSTERIUM-SEACITY-001": ("/workspace/legal/provisional-packets-new/MYSTERIUM-SEACITY-001", "01-MYSTERIUM-SEACITY-001-SPECIFICATION", "Attorney Docket No.: MYSTERIUM-SEACITY-001", None),
-"MYSTERIUM-VIS-001": ("/workspace/legal/09-new-ideas/packet-385-ai-vision", "MYSTERIUM-VIS-001-specification", "Attorney Docket No.: MYSTERIUM-VIS-001", "PROVISIONAL PATENT APPLICATION SPECIFICATION"),
+"MYSTERIUM-BUNDLE-001": ("repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001", "01-MYSTERIUM-BUNDLE-001-SPECIFICATION", "Attorney Docket No.: MYSTERIUM-BUNDLE-001", None),
+"MYSTERIUM-Q4K-001": ("repo-path/legal/provisional-packets-new/MYSTERIUM-Q4K-001", "01-MYSTERIUM-Q4K-001-SPECIFICATION", "Attorney Docket No.: MYSTERIUM-Q4K-001", "PROVISIONAL PATENT APPLICATION SPECIFICATION"),
+"MYSTERIUM-DOME-001": ("repo-path/legal/provisional-packets-new/MYSTERIUM-DOME-001", "01-MYSTERIUM-DOME-001-SPECIFICATION", "Attorney Docket No.: MYSTERIUM-DOME-001", "PROVISIONAL PATENT APPLICATION SPECIFICATION"),
+"MYSTERIUM-SEACITY-001": ("repo-path/legal/provisional-packets-new/MYSTERIUM-SEACITY-001", "01-MYSTERIUM-SEACITY-001-SPECIFICATION", "Attorney Docket No.: MYSTERIUM-SEACITY-001", None),
+"MYSTERIUM-VIS-001": ("repo-path/legal/09-new-ideas/packet-385-ai-vision", "MYSTERIUM-VIS-001-specification", "Attorney Docket No.: MYSTERIUM-VIS-001", "PROVISIONAL PATENT APPLICATION SPECIFICATION"),
 }
 MDSRC = {"MYSTERIUM-VIS-001": "src/PPA-385-spec.md"}
 HEAD = "Tier-by-Tier Build Chains and Upgrade Paths for the Licensing Tiers"

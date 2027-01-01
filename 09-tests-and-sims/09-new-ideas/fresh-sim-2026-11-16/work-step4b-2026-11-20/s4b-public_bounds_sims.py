@@ -12,7 +12,7 @@ import math
 import sys
 from pathlib import Path
 
-W = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+W = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 K_BOLTZMANN = 1.380649e-23  # J/K, CODATA
 LN2 = math.log(2)
 L_ICE_J_PER_KG = 333.55e3  # textbook ice latent heat of fusion, J/kg

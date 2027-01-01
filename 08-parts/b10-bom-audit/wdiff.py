@@ -1,5 +1,5 @@
 import re, subprocess, difflib
-B="/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/"
+B="repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/"
 def norm(p):
     t=subprocess.check_output(["pdftotext",p,"-"],text=True)
     t=re.sub(r"Docket No\.: MYSTERIUM-BUNDLE-10\s*\n\s*PROVISIONAL PATENT APPLICATION","",t)

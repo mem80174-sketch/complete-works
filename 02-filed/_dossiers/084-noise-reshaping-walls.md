@@ -43,7 +43,7 @@ Works with: Dataplex, the crater-sea city, the tube track, the holo display and 
 
 ## Parts, assembly and drawings
 
-Filed parts: T/42.txt:2477-2520. Assembly: T/42.txt:731-736. Drawings: Figures 11 and 12. Notes: 03-unfiled/workspace-unfiled-ideas/noise-reshaping/NOTES.md.
+Filed parts: T/42.txt:2477-2520. Assembly: T/42.txt:731-736. Drawings: Figures 11 and 12. Notes: 03-unfiledrepo-path-unfiled-ideas/noise-reshaping/NOTES.md.
 
 ## Scope note
 

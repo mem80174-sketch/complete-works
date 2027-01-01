@@ -1,6 +1,6 @@
 import numpy as np, pandas as pd, json
 from scipy import stats
-W='/workspace/ratio-rig-work'
+W='repo-path/ratio-rig-work'
 rng=np.random.default_rng(718)
 d=pd.read_csv(f'{W}/objects.csv')
 obj=d[np.isfinite(d.M_total_Msun)&(d.ratio>0)].copy()

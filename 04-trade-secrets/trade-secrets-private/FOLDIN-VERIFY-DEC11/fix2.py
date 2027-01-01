@@ -1,5 +1,5 @@
 import sys, os, re, json, hashlib, subprocess
-B = '/workspace/legal/09-new-ideas/'
+B = 'repo-path/legal/09-new-ideas/'
 sys.path.insert(0, B + 'released-four-dec10'); import build_common as bc
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def edit(p, reps):

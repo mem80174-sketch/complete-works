@@ -4,7 +4,7 @@ import math, json, numpy as np
 R={}
 def W(name,label,unit,w,m,b,verdict,src='',note=''):
     R[name]=dict(label=label,unit=unit,worst=w,mid=m,best=b,verdict=verdict,src=src,note=note); return R[name]
-CH=json.load(open('/workspace/legal/09-new-ideas/packet-B2-chaos-uses/runs/RUNS-CHAOS.json'))
+CH=json.load(open('repo-path/legal/09-new-ideas/packet-B2-chaos-uses/runs/RUNS-CHAOS.json'))
 lam={r['beta']:r['alternating_exponent_per_period'] for r in CH['C3_stretching']['rows']}
 seg={r['alternation_strength_beta']:dict(r['intensity_of_segregation_by_period'])[16] for r in CH['C1_alternating_flow_mixing']['rows']}
 # ---- CH1 chaos channels: periods to thin striations 1000x (DERIVED from MODELED exponents)
@@ -122,7 +122,7 @@ for k,rows in TIERS.items:
         fit=next((f for p,f in CHAOS_FITS.items if k.startswith(p)),'')
         RS.append(dict(table=k,design=nm,value=v,leader=rows[0][0],leader_value=lead,breakeven_gain=round(be,6),chaos_fit=fit,verdict=('could surpass the leader if a measured chaos gain reaches %.6f x'%be) if not fit.startswith('none') else 'chaos path does not act on this measure'))
 R['_rescore']=RS
-json.dump(R,open('/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10/sims/SIMS.json','w'),indent=1,default=str)
+json.dump(R,open('repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10/sims/SIMS.json','w'),indent=1,default=str)
 print(len(R),'sims'); 
 for k,v in R.items:
     if not k.startswith('_'): print(k,v['worst'],v['mid'],v['best'])

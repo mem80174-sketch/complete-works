@@ -2,7 +2,7 @@
 
 **Status: Released 2026-12-05, version 0.1.0.**
 
-**Credit: the project, with the AI assistant review (Grok Bot).** the project is the sole author; the AI assistant is credited (README, `CITATION.cff`, paper acknowledgements) but not listed as an author, following journal/COPE policy.
+**Credit: the project, with the AI assistant review (project-tooling).** the project is the sole author; the AI assistant is credited (README, `CITATION.cff`, paper acknowledgements) but not listed as an author, following journal/COPE policy.
 
 `vbench` is a small, dependency-light (NumPy, SciPy) Python package for digital twins of instruments and data pipelines. It enforces three habits:
 

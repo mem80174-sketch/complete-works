@@ -264,7 +264,7 @@ Final checks:
 
 ## Fixes and full audit rerun after the morning messages (Dec 18, 2026, morning PT)
 
-the messages: (FIG. 17 does not show the data center underneath the mound city), ("If you can please fix the colums"),.
+the messages: (FIG. 17 does not show the data center underneath the mound city), ("If you can fix the colums"),.
 
 Backups of the packet as it stood before these fixes: backups-pre-fix-/ (folder 700, files 600). The backup copies of the specification MD and PDF, drawings PDF, checklist, audit report, audit MD, and SB/15A match the SHA-256 values recorded before editing.
 
@@ -320,7 +320,7 @@ Notes from the rerun:
 
 Waiting for project: review the packet, e-sign the PTO/SB/15A, and file in Patent Center the owner. Nothing submitted, signed, paid, emailed, or uploaded.
 
-## Farm version and regular version without a city added (Dec 18, 2026, morning PT,  "Yes add please")
+## Farm version and regular version without a city added (Dec 18, 2026, morning PT,  "Yes add")
 
 Backup before this change: backups-pre-add-/.
 

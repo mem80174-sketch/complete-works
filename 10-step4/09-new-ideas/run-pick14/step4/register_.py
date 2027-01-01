@@ -1,5 +1,5 @@
 import json
-P='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
+P='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
 R=json.load(open(P))
 have={s['function'] for s in R['sims']}
 S={

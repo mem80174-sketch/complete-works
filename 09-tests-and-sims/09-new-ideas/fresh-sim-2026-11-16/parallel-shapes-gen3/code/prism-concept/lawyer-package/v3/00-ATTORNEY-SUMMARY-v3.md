@@ -1,5 +1,5 @@
 # Attorney one-page summary (v3) — Stacked optical memory with value-dependent unequal paths and holding latch
-**Inventor:** the project · **Conception:** 12–13 Nov 2026 (CONCEPT PDF §§3, 17, 23.15) · **Status:** not filed, confidential, inventor still finalizing · *Technical draft by Grok Bot ("review"); not legal advice.*
+**Inventor:** the project · **Conception:** 12–13 Nov 2026 (CONCEPT PDF §§3, 17, 23.15) · **Status:** not filed, confidential, inventor still finalizing · *Technical draft by project-tooling ("review"); not legal advice.*
 
 **Core invention.** In a die stack, light carries the data. A selector sends each bit onto a short or a longer path according to its value, with the more-frequent value on the short path. A top latch holds each value until it changes and absorbs the path skew (≤0.35 UI). Light is emitted only on changes.
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import os, re, json
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/"
-R = RUN + "step4/"; G = "/workspace/legal/"
+RUN = "repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/"
+R = RUN + "step4/"; G = "repo-path/legal/"
 sim = json.load(open(R + "SIM-RESULTS-453.json"))
 comb = json.load(open(R + "STEP4-COMBINE-453.json"))
 fun = json.load(open(R + "STEP4-FUNCTIONAL-453.json"))

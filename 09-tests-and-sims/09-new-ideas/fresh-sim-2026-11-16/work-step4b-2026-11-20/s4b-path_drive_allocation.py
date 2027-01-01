@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-W = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+W = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 OUT_JSON = W / "STEP4--PATH-DRIVE-ALLOCATION.json"
 OUT_MD = W / "STEP4--PATH-DRIVE-ALLOCATION.md"
 

@@ -1,6 +1,6 @@
 # Science layer, pre-registration addendum 3: the combined oil and smoke detector becomes the primary rig (frozen before any rig-simulation result)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This adds to `SCIENCE-LAYER-PREREG.md` (sha256 91983ab4…f289), ADD1 (0587d992…6d27) and ADD2 (ee213b2a…5212). Those files are frozen and are not edited, so "written into the prereg" means this hashed addendum. Where this addendum and the earlier files differ, **this addendum governs**. No rig-simulation result existed when it was written. Hash: `SCIENCE-LAYER-PREREG-ADD3-OIL-SMOKE-DETECTOR.sha256`. The build is described in `../DETECTOR-BUILD.md`.
 

@@ -3,7 +3,7 @@
 worst-case gain in a pass is under 0.1%, with ONE model change: the mesh-key rows use the shipped key-count model (swstack.translator.dmz.mesh_score: t-of-n compromise
 and denial, Military/Private floor 3, ). --verify clears the cache and every checkpoint and reruns from scratch. All figures modeled stand-ins (A)."""
 import sys, os, json, time
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-optimal-2026-11-18")
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-optimal-2026-11-18")
 import opt_sw as S
 from swstack.translator import dmz as D
 verify = "--verify" in sys.argv

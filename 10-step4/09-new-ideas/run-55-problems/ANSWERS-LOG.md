@@ -220,7 +220,7 @@ The decision: header width lower edge anywhere 2.1 to 3.0 mm (counsel picks the 
 - Counted answered: 15 done, 63 left. Optimal placement = tests at the run.
 
 ## P66 (PN-2 split-body vehicle: grouping and assembly order) - ANSWERED 2026-11-29
-- Earlier partial: (yes to #196; split-body, drive sections), (SPLITBAY recall: engine/battery on sides, garage-style lift, arms, Optimus helpers, independent drive shaft per tire). Note: 3D model of the Grok Build share was not viewable (preview unavailable); text and mp4 reference only (private-log/grok-share-).
+- Earlier partial: (yes to #196; split-body, drive sections), (SPLITBAY recall: engine/battery on sides, garage-style lift, arms, Optimus helpers, independent drive shaft per tire). Note: 3D model of the project-tooling Build share was not viewable (preview unavailable); text and mp4 reference only (private-log/project-tooling-share-).
 - the ANSWER (verbatim): "."
 - Build chunks: (1) arms/parts/stock sourced by the user company; (2) sides + roof with arms installed; (3) main body chassis with lift, vertical drives and suspension (parallel with 2); (4) finished sections installed to the main part. Floor = the lift; normal floor at front.
 - Counted answered: 16 done, 62 left.
@@ -412,7 +412,7 @@ Flag: airship not found in the earlier words (= crane carrier); build-faster = m
 (Meaning: the nose #277 and eye-like #285 sensor items are to be attached as tie-in options to every card/item where sensing fits (leaks, intruders, heat, arcing, inspection). Recorded as the items, not as written application text; the full run applies them across all items and sims them. Already filed in PPA-17.)
 
 ### P33 (2026-11-29) verbatim: 
-(HEDGED 'I think', not a confirmed fact. Tidied reading: the P33 beam card is the Texas station link (the first beam into Texas from the HelioMesh pitch). Note: the Texas laser-spacecraft text was Grok-written, not the; the words: HelioMesh Prime beams power down 'much like fast starlink' to power things like cities. Still missing in the words: what makes it different, safety if something crosses the beam, a pointable part. Awaiting 'P33 finished' or more.)
+(HEDGED 'I think', not a confirmed fact. Tidied reading: the P33 beam card is the Texas station link (the first beam into Texas from the HelioMesh pitch). Note: the Texas laser-spacecraft text was project-tooling-written, not the; the words: HelioMesh Prime beams power down 'much like fast starlink' to power things like cities. Still missing in the words: what makes it different, safety if something crosses the beam, a pointable part. Awaiting 'P33 finished' or more.)
 
 ### P33 (2026-11-29) verbatim: 
 (Tidied reading: the P33 item is the extra or main ground hub that catches the power beamed from HelioMesh; location can be anywhere, Texas was chosen because Elon's facilities are there. Corrects earlier reading: it is the receiving hub on Earth, not the sending side. Still missing in the words: what makes it different, safety if something crosses the beam, pointable part. Awaiting 'P33 finished'.)
@@ -471,7 +471,7 @@ Flag: airship not found in the earlier words (= crane carrier); build-faster = m
 (Tagged: answers my flag that vacuum does not clean water inside: the = non-microbial lining; clean water in, safe to store. Material not named; the antimicrobial/new materials may be sim-tested as options, tests choose. Add to Q22: sim/test lining options (all kept as modes); screen non-microbial-lined potable tanks (public art likely exists: flag). Needs bench.)
 
 ### P15 (2026-11-29) the words verbatim: 
-(Tagged: the = P15 is a combo of the older ideas + 'hex floats'; combined should do it. 'Hex floats' NOT found by that name in the words or the master; nearest: hexagon tiles/stacks (#72), hexagon spider , floating items on magnets (line ~7284). asked what the owner means; not guessed. Card stays open until named which older ideas / what hex floats are, or says tests pick.)
+(Tagged: the = P15 is a combo of the older ideas + 'hex floats'; combined should execute the step. 'Hex floats' NOT found by that name in the words or the master; nearest: hexagon tiles/stacks (#72), hexagon spider , floating items on magnets (line ~7284). asked what the owner means; not guessed. Card stays open until named which older ideas / what hex floats are, or says tests pick.)
 
 ### P15 (2026-11-29) the words verbatim: I think it's in spider family
 (Tagged: hedged ('I think'). Nearest the items: #305 hexagon spider (hexagon chassis, many arms, comes apart into worker sections that move/work and rejoin, swappable arms; widen to building underwater etc.), #324/#365 space/ocean spiders, 'the hex one... the ocean spider?'. No words of the say 'hex float' literally; mapping to #305 is UNCONFIRMED, stated. Card judged FINISHED as: the = combo of older ideas + spider family (hex), tests choose; honest flags: amphibious cargo modules are crowded art, difference rests on combo; needs bench; deep screen Q23.)
@@ -506,7 +506,7 @@ Flag: airship not found in the earlier words (= crane carrier); build-faster = m
 ### Standing (2026-11-29) the words verbatim: 
 (Action: HOLD-LIST-.md written; keep 20 PN-2 cards.)
 
-### P57 (2026-11-29) the words verbatim: Next please 😀
+### P57 (2026-11-29) the words verbatim: Next 😀
 (Treated as SKIP of P57, the vehicle level check; stays open, optional numbered choices only if the owner asks; filing text keeps the level sensor as a named part without a rule.)
 
 ### P58, the campus cooling loop (2026-11-29) the words verbatim:
@@ -607,7 +607,7 @@ Tidy reading: software is a tiered set of hybrid packages (starter hybrid, mid h
 ### P75, marking unnumbered intake and path-system parts (deep search, 2026-11-29)
 Deep search (number, numbering, mark, label, bookkeeping, 7 names, 48, 60, suffix, unnumbered, drawing numbers). Related words found, but they do not cover this card's parts:
 - L9787 / (2026-11-28): "." Already applied only to P74, the seven memory-package marks (FOUND-ANSWERS- and the P74 log).
-- L9788 /: "... if not let's fix if possible."
+- L9788 /: "... if not this step fix if possible."
 - L9990 / (P78): "."
 Tidy reading: there is a bookkeeping approach for the seven memory-package names and for the 48/60 number clash. It is not stated how to mark the unnumbered intake and path-system parts, and it is not stated that the same "you may choose / I could always change" approach covers them. / (tests find what and where) does not itself choose drawing numbers. STATUS: NEEDS-the-WORDS. Exact gap: whether required the marks for the unnumbered intake and path-system parts, or is OK with a numbering set chosen for the draft (filed sheets stay as they are; drawings on hold). Nothing filed.
 

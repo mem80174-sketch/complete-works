@@ -23,7 +23,7 @@ Prior-art links: https://patents.google.com/ + the number (e.g. https://patents.
 
 - **Default:** project is sole inventor **and** applicant (owner). Nothing to sign beyond the cover sheet and SB/15A.
 - **Option:** form an LLC first, then sign the IP assignment in `../05-business-entity/03-ip-assignment-project-to-llc.md` and file with the LLC as applicant. The LLC must also qualify as a micro entity (its gross income and the both under the limit) or it pays small-entity rates.
-- **Only a human can be an inventor.** USPTO's Nov 2025 guidance (90 FR 54636) treats AI as a tool. project is named as the sole inventor for ideas the owner conceived; Grok Bot's research, numbers and wording are tool assistance. If anyone else contributed to conception, ask an attorney about inventorship. https://www.federalregister.gov/documents/2025/11/28/2025-21457/revised-inventorship-guidance-for-ai-assisted-inventions
+- **Only a human can be an inventor.** USPTO's Nov 2025 guidance (90 FR 54636) treats AI as a tool. project is named as the sole inventor for ideas the owner conceived; project-tooling's research, numbers and wording are tool assistance. If anyone else contributed to conception, ask an attorney about inventorship. https://www.federalregister.gov/documents/2025/11/28/2025-21457/revised-inventorship-guidance-for-ai-assisted-inventions
 
 ## Do not share anything further publicly before filing
 
@@ -71,5 +71,5 @@ If true, sign **PTO/SB/15A** per application. Status is re-checked at every fee 
 Source: https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule
 
 ## Not available yet / why
-- **Professional prior-art searches and patentability opinions:** need a registered practitioner; Grok Bot's searches are quick web checks.
+- **Professional prior-art searches and patentability opinions:** need a registered practitioner; project-tooling's searches are quick web checks.
 - **Formal patent drawings:** the attached schematics are adequate for a provisional; a non-provisional needs drawings that meet 37 CFR 1.84 (a draftsperson can redo them).

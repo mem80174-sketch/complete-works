@@ -3,7 +3,7 @@
 paired in the harness order) against an order tailored to the task type's fault mix. Chosen per task type by the numbers: tailored only when it cuts the expected
 filter overhead by more than 0.1% in the worst case, else the fixed order. Fault mixes, fault rates and overhead units are (A) stand-ins. All figures modeled."""
 import sys, json, random, itertools
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack import layers as L
 CASES = ("worst", "middle", "best")
 RATE = {"worst": 0.15, "middle": 0.05, "best": 0.01}                          # (A) share of items carrying a fault (same as the card 6 test)

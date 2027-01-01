@@ -2,9 +2,9 @@
 # JX-PPA-050 standalone elevator bin, shielding figures and prior-art update, Dec 11, 2026 (run after build_dc_figs_standalone_dec11.py).
 # Starts from backups/pre-dec11-standalone-bin/src/PPA-B2-DC-spec.md so re-runs give the same result. Edits this packet only.
 import sys, re, json, math
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
+P = 'repo-path/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
 s = open(P + '/backups/pre-dec11-standalone-bin/src/PPA-B2-DC-spec.md').read
 def rep(old, new, count=1):
     global s

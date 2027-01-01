@@ -1,6 +1,6 @@
 # Science layer, pre-registration addendum 2: still-point null and ghost transparency control (frozen before the rig simulation runs)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This adds to `SCIENCE-LAYER-PREREG.md` (sha256 91983ab4…f289) and to addendum 1 (sha256 0587d992…6d27). It changes neither file. No rig-simulation result had been computed when it was written. Its hash is in `SCIENCE-LAYER-PREREG-ADD2-STILLPOINT-GHOST.sha256`.
 

@@ -2,7 +2,7 @@
 import sys, os, re, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from data import PIECES, FLAGS, C, VERDICT, TITLES
-BASE = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/"
+BASE = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/"
 NOW = sys.argv[1] if len(sys.argv) > 1 else "12:55 AM"
 STAMP = f"18 Nov 2026, about {NOW} PT"
 REQ = ". 💛"
@@ -173,13 +173,13 @@ w("")
 w("## 9. What was and was not done")
 w("")
 w("- Written: this file, the updated `CPU-OPEN-PROBLEMS-2026-11-18.md`, `STRINGENT-CHECK-combo-pass-2026-11-18.md`, a CONCEPT §32 draft tagged “content pass, pending the pick”, and log lines in the idea log, `DECISIONS-ROUND-2026-11-17.md` and `CORRECTIONS-LOG.md`.")
-w("- Backed up before editing: the five edited files, in `/workspace/legal/backups/` with the suffix `.pre-combo-pass-*`. Snapshot tarball: see Section 10.")
+w("- Backed up before editing: the five edited files, in `repo-path/legal/backups/` with the suffix `.pre-combo-pass-*`. Snapshot tarball: see Section 10.")
 w("- Not touched: claims (v9, v10, v11 md5 unchanged), drawings, sims, charts, market and money files. No sims, no drawings, no claims. The owner gets asked before any full refresh.")
 w("- Not done and not allowed without the owner: sending anything to the lawyer, filing, spending, sharing outside.")
 w("")
 w("## 10. Snapshot")
 w("")
-w("Snapshot tarball: `/workspace/legal/backups/FRESH-SIM-combo-pass-20261118-005122.tgz` with a `.sha256` file beside it. Pre-edit copies: `/workspace/legal/backups/*.pre-combo-pass-20261118-004641`.")
+w("Snapshot tarball: `repo-path/legal/backups/FRESH-SIM-combo-pass-20261118-005122.tgz` with a `.sha256` file beside it. Pre-edit copies: `repo-path/legal/backups/*.pre-combo-pass-20261118-004641`.")
 open(BASE + "CPU-QUANTUM-COMBO-PASS-2026-11-18.md", "w").write("\n".join(L) + "\n")
 
 # ---------------- open problems

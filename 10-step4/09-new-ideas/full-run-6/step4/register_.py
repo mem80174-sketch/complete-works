@@ -4,7 +4,7 @@ sys.path.insert(0,'.')
 from coverage_lib_t4026u import *
 from defs_t4026u import DEFS
 from newk_t4026u import NEWK_T4015U, PUB_T4015U
-RP='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
+RP='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
 reg=json.load(open(RP)); n0=len(reg['sims'])
 existing={x['id'] for x in reg['sims']}
 # dedicated defs should already be registered under their original ids

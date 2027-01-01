@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """PHASE A content: places and the gap screens requested to close ( 18 Nov: "Gaps? Moon etc?"), under the 12:58 AM words 'all the climates n space'
 and 16 Nov 10:43 PM '', 10:55 PM 'optimize for each place and climate'. Inputs only; every number is A (public-typical, spot-checked later)."""
-import sys; sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-space-2026-11-18")
+import sys; sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-space-2026-11-18")
 import content as SP
 OLD=[(a,b,c,d) for a,b,c,d in SP.CLIM]          # E01..E14 from the space pass (id, name, source, the words)
 # ambient inputs for the old places used by the media pack ranking (C): Tmin, Tmax, pressure kPa, humidity (0 dry..2 saturated/condensing), salt (0..2), dust (0..2), vacuum (bool), radiation (0..3)

@@ -3,7 +3,7 @@
 tiers_gens_organize key points. Finds ladder gaps (ratio between neighbouring slots) and per-tier best by TB/s, by TB/s per kW and cheapest by cost index."""
 import json, math
 from pathlib import Path
-H=Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT=Path(__file__).resolve().parent
+H=Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT=Path(__file__).resolve().parent
 P1=json.load(open(OUT/"results/space_sims_part1.json"))
 cf=json.load(open(H/"results/cmp_fill.json"))["rows"]
 resize={(r["key"],r["line"]):r for r in P1["B_resize"]}

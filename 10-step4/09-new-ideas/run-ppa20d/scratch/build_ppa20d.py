@@ -10,7 +10,7 @@ from pypdf import PdfReader
 import markdown
 
 SCR = Path(__file__).parent
-OUT = Path('/workspace/legal/09-new-ideas/run-file-packets-/packets/JX-PPA-020D-PPA-20D')
+OUT = Path('repo-path/legal/09-new-ideas/run-file-packets-/packets/JX-PPA-020D-PPA-20D')
 OUT.mkdir(mode=0o700, exist_ok=True); OUT.chmod(0o700)
 DOCKET = 'JX-PPA-020D'
 TITLE = ('BUILD DETAIL, PARTS LISTS, SUB-ASSEMBLIES AND PROPOSED ASSEMBLY ORDER FOR A MODULAR SELF-BUILDING FACTORY '

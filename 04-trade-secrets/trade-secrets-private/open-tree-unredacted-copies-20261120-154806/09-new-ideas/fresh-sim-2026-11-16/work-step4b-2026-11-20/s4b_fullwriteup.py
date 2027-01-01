@@ -16,7 +16,7 @@ steps = pl.get("steps", []); last = steps[-1] if steps else {}
 M = list(csv.DictReader(open("VERBATIM-INCLUSION-MATRIX-2026-11-20.csv"))); st = collections.Counter(r["status"] for r in M); kd = collections.Counter(r["kind"] for r in M)
 L = []; A = L.append
 A(f"# STEP 4b FULL WRITE-UP (public / all-AI side), {now}\n")
-A("**Honest framing, read first.** Every number below comes from a stand-in model (Monte Carlo or closed-form with stated assumptions, worst / middle / best cases). It is not proof, not a measurement of any real system, and not a test against real attackers. Where something was measured on real text or by actually solving a puzzle, the report says so. Grades are capped (stand-in at most 6/10, measured at most 8/10; nothing is 9 or 10). Nothing was filed, sent, paid or published. This file contains no nuclear content (that is only in `/workspace/legal/nuclear-private/`) and no trade-secret detail (that is only in `/workspace/legal/trade-secrets-private/`); where a private pairing mattered it is stated only as 'private pairing helped X'.\n")
+A("**Honest framing, read first.** Every number below comes from a stand-in model (Monte Carlo or closed-form with stated assumptions, worst / middle / best cases). It is not proof, not a measurement of any real system, and not a test against real attackers. Where something was measured on real text or by actually solving a puzzle, the report says so. Grades are capped (stand-in at most 6/10, measured at most 8/10; nothing is 9 or 10). Nothing was filed, sent, paid or published. This file contains no nuclear content (that is only in `repo-path/legal/nuclear-private/`) and no trade-secret detail (that is only in `repo-path/legal/trade-secrets-private/`); where a private pairing mattered it is stated only as 'private pairing helped X'.\n")
 A("## 0. Contents\n")
 for i, t in enumerate(["Summary of results", "What the combine did", "Applicability: which of the messages apply to all AI and where the nuclear-side twin is (private)", "Demo readiness (kept from earlier; decisions are the)", "Verbatim inclusion audit: counts", "Open decisions", "Full reports (embedded)", "Tier catalogs and scorecards (files)"], 1): A(f"{i}. {t}")
 A("\n## 1. Summary of results (stand-in models)\n")
@@ -83,7 +83,7 @@ for n in ORDER:
     else: A(f"\n(missing: {f})")
 A("\n## 8. Tier catalogs and scorecards (files)\n")
 for f in sorted(glob.glob("TIER-CATALOG-*-2026-11-20*.md") + glob.glob("SCORECARD-*.md")): A(f"- `{W}/{f}`")
-A("- Private: `/workspace/legal/nuclear-private/step4-nuclear-2026-11-20/` (nuclear catalog and scorecard); `/workspace/legal/trade-secrets-private/` (trade-secret catalog and scorecard).")
+A("- Private: `repo-path/legal/nuclear-private/step4-nuclear-2026-11-20/` (nuclear catalog and scorecard); `repo-path/legal/trade-secrets-private/` (trade-secret catalog and scorecard).")
 open("STEP4B-FULL-WRITEUP-2026-11-20.md", "w").write("\n".join(L) + "\n")
 subprocess.run(["python3", "s4_pdf.py", "STEP4B-FULL-WRITEUP-2026-11-20.md", "STEP4B-FULL-WRITEUP-2026-11-20.pdf"], check=True)
 print("ok", len("\n".join(L)))

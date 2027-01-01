@@ -1,6 +1,6 @@
 import json,re,os,shutil,sys
 from docs2 import md2pdf
-ROOT='/workspace/legal/09-new-ideas/chain-coverage-'
+ROOT='repo-path/legal/09-new-ideas/chain-coverage-'
 FP=json.load(open('final_packets3.json')); H=json.load(open('held_.json'))
 import split_t3650u as SP; gen=SP.gen
 order=['A','BC','D','X1','X2']

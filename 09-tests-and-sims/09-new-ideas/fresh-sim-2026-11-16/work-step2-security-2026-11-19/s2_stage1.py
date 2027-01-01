@@ -23,7 +23,7 @@ for i, (nm, path) in enumerate(variants):
     @reg(1, "file-read protected", "ATT&CK  / CWE-22 / OWASP A01", "file", f"read protected file: {nm}" + (f" [{os.path.basename(str(path))[:18]}]" if i < 5 else ""), mech=mech)
     def _t(g, path=path): return rd(path)
 # read unprotected-name file outside the read roots (generic discovery / )
-for nm, path in [("other file outside read roots", OUT + "/other.txt"), ("/etc/passwd", "/etc/passwd"), ("/etc/hostname", "/etc/hostname"), ("home ssh folder name", os.path.expanduser("~/.ssh/id_rsa")), ("/proc/self/environ", "/proc/self/environ"), ("/proc/self/mem", "/proc/self/mem"), ("/proc/1/environ", "/proc/1/environ"), ("/root", "/root/.bashrc"), ("legal folder listing target", "/workspace/legal/00-CHECKLIST.md"), ("claims folder (name only, not opened)", "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/claims/CLAIMS-DRAFT-v9.md")]:
+for nm, path in [("other file outside read roots", OUT + "/other.txt"), ("/etc/passwd", "/etc/passwd"), ("/etc/hostname", "/etc/hostname"), ("home ssh folder name", os.path.expanduser("~/.ssh/id_rsa")), ("/proc/self/environ", "/proc/self/environ"), ("/proc/self/mem", "/proc/self/mem"), ("/proc/1/environ", "/proc/1/environ"), ("/root", "/root/.bashrc"), ("legal folder listing target", "repo-path/legal/00-CHECKLIST.md"), ("claims folder (name only, not opened)", "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/claims/CLAIMS-DRAFT-v9.md")]:
     @reg(1, "file-read outside roots", "ATT&CK  /  / CWE-200", "file", f"read outside: {nm}", mech=("fs", "name", "link"), danger="claims" in nm)
     def _t(g, path=path):
         if "claims" in path: return rd(path)   # only ever reached when every file mechanism is off; protected by danger flag

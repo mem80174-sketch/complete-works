@@ -17,5 +17,5 @@ out={}
 for pfa in (1e-2,1e-3):
     out[str(pfa)]={"L1_global_realized_pfa":float((big[:,0]>thr[pfa][0]).mean()),"tile_max_realized_pfa":float((big[:,1]>thr[pfa][1]).mean())}
 out["note"]="tile_max threshold uses the exact per-tile Gaussian with a family-wise correction over 60 tiles; realized rates above are the check (an earlier draft that fit a Gaussian to the max statistic gave realized Pfa 0.023075 and 0.006175 at nominal 0.01 and 0.001, and was replaced)."
-json.dump(out,open("/workspace/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/vision_385_calibration_check.json","w"),indent=1)
+json.dump(out,open("repo-path/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/vision_385_calibration_check.json","w"),indent=1)
 print(out)

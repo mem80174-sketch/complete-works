@@ -1,6 +1,6 @@
 ### 23.11 Addendum: further speed-neutral heat levers (direction)
 
-This addendum records the direction on **12 November 2026, America/Los_Angeles** (verbatim): "Can we improve the 3 designs" and then "Try please 🙏". Per-bit rates are **not** lowered (C 16, P 18, M 17 Gb/s), and widths stay at 8,192 / 10,240 / 12,288 bits. The inventive elements are unchanged. **Every lever below is an implementation option or engineering note, not the conception.** All numbers are **engineering estimates** (`verification/thermal2.py`, `thermal2_results.json`).
+This addendum records the direction on **12 November 2026, America/Los_Angeles** (verbatim): "Can we improve the 3 designs" and then "Try 🙏". Per-bit rates are **not** lowered (C 16, P 18, M 17 Gb/s), and widths stay at 8,192 / 10,240 / 12,288 bits. The inventive elements are unchanged. **Every lever below is an implementation option or engineering note, not the conception.** All numbers are **engineering estimates** (`verification/thermal2.py`, `thermal2_results.json`).
 
 **Thermal model (new, replaces the flat 75 W / 160 W envelopes of 23.3):**
 - **Ladder:** a 1-D thermal resistance ladder of the base die plus 16 DRAM dies (121 mm²), with a top cold plate and an optional bottom (base/interposer/substrate) path.

@@ -1,6 +1,6 @@
 # Group 1 DataPlex - Step 4 Modeled Figures and Company Goals (PRIVATE)
 
-Prepared Mon Dec 21, 2026, early morning PT. project approved this targeted Step 4 pass ("Ah I see. Yes please run"). Nothing has been sent and no Gmail draft was created. The six emails and six teasers are unchanged.
+Prepared Mon Dec 21, 2026, early morning PT. project approved this targeted Step 4 pass ("Ah I see. Yes run"). Nothing has been sent and no Gmail draft was created. The six emails and six teasers are unchanged.
 
 Labels: STEP 4 MODELED ESTIMATE = output of this model. VERIFIED PUBLIC BASELINE = published company, state, SEC or industry figure. PUBLIC PROXY = published modular-construction benchmark used in place of a figure the files do not hold. MODELED = the own Dataplex model output. ASSUMED = input chosen for the model.
 

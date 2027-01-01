@@ -7,7 +7,7 @@ Status words: **SOLVED-BY-the-WORDS** (the words and saved sims answer it), **PA
 ## 0. What you told me to do, in your words
 
 - 16 Nov 2026,:  (IDEA-PRISM-OPTICAL-STACK.md, 16 Nov 2026 entry).
-- 17 Nov 2026, (card answer): "I want to design my own new CPU", and "Add quantum computer control racks as a use".
+- 17 Nov 2026, (card answer): "the design aims to design my own new CPU", and "Add quantum computer control racks as a use".
 - 17 Nov 2026,: .
 - 17 Nov 2026,: "." Also "."
 - 18 Nov 2026,: "."

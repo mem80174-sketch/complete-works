@@ -1,7 +1,7 @@
 import csv, json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 W=json.load(open('raw/water.json')); S=json.load(open('raw/wellspring.json')); T=json.load(open('raw/retest.json')); Y=json.load(open('raw/system.json'))
-L='/workspace/legal/'; N=L+'09-new-ideas/'; LIB=N+'STEP4-SIM-LIBRARY/simlib.py'
+L='repo-path/legal/'; N=L+'09-new-ideas/'; LIB=N+'STEP4-SIM-LIBRARY/simlib.py'
 ph=S['phoenix']; f=lambda x:f'{x:.1f}'
 rows=[
 ('Water reserve queued hold-time sim',N+'run-full-phase1-/SIM-COVERAGE.md','sealed vs vented hold time queued, never run','water.py sterile_fill, regrowth','sterile fill stays clean when sealed; vented tank reaches the action level in %.0f days'%W['sterile_fill']['vented']['exceed_day']),
@@ -13,7 +13,7 @@ rows=[
 ('Water v2.1',LIB+' imp_water_v21_309','flexible desalination load','partners.py 071 085','flexible load helps only when solar is oversized'),
 ('Space watering',LIB+' space_watering_92','orbital water too costly','partners.py 109','about $100 per liter at $100/kg launch'),
 ('Original Wellspring page',L+'src/wellspring.txt','$6.1B power island per GW','retest.py orig_page','$%s per MWh of IT at the page costs'%f(T['orig_page']['usd_per_MWh_IT'])),
-('Wellspring finance model','/workspace/final-review/ws.py','GPU-hour break-even','retest.py finance','$%.2f per GPU hour; energy %.0f%% of cost'%(T['finance']['breakeven_usd_gpu_h'],100*T['finance']['energy_share'])),
+('Wellspring finance model','repo-path/final-review/ws.py','GPU-hour break-even','retest.py finance','$%.2f per GPU hour; energy %.0f%% of cost'%(T['finance']['breakeven_usd_gpu_h'],100*T['finance']['energy_share'])),
 ('Nov 16 number check',L+'03-nonprovisionals/NP-4/check_numbers_2026-11-16.py','tie current too high at medium voltage; ride-through 3.5 h','wellspring.py validation, ride','%.1f kA at 34.5 kV; %.1f h usable ride-through'%(S['validation']['tie_kA_34_5'],S['ride']['base']['alone_h'])),
 ('Dec 29 fair retest',L+'fair-retest-2026-12-29/batch3-other/tests/71.py','mix cost near grid; typed 5% DC saving','wellspring.py base','$%s vs grid $%s and on-site gas $%s per MWh of IT'%(f(ph['base']['usd_per_MWh_IT']),f(ph['grid']['usd_per_MWh_IT']),f(ph['btm']['usd_per_MWh_IT']))),
 ('Two-store pack',LIB+' two_store_pack_341','1.19x LFP plus diesel','retest.py two_store_kw','$%.0f vs $%.0f per kW-year'%(T['two_store_kw']['two_store'],T['two_store_kw']['lfp_diesel'])),

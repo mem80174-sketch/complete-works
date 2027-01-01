@@ -1,9 +1,9 @@
 import json, math, os, importlib.util, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-spec=importlib.util.spec_from_file_location('old','/workspace/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12/flipped_hex_sim.py')
+spec=importlib.util.spec_from_file_location('old','repo-path/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12/flipped_hex_sim.py')
 sys.dont_write_bytecode=True
 m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-old=json.load(open('/workspace/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12/flipped_hex_results.json'))
+old=json.load(open('repo-path/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12/flipped_hex_results.json'))
 def find(o):
     if isinstance(o,dict):
         if o.get('kind')=='bipyramid' and 'waist_h_mm' in o: yield o

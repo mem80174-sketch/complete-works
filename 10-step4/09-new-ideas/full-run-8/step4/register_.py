@@ -2,7 +2,7 @@
 Backup made first: STEP4-SIM-LIBRARY/REGISTRY.json.bak-20261202-194959-pre-."""
 import json,re,sys,collections,os
 sys.path.insert(0,'.'); from coverage_lib_t4015u import *; from defs_t4015u import DEFS
-RP='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
+RP='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
 reg=json.load(open(RP)); n0=len(reg['sims'])
 assert not any(x['id'].endswith('_') for x in reg['sims']), 'already registered (do not duplicate)'
 D_=json.load(open('IDDESC-.json')); T=json.load(open('TIERS-ALL-ITEMS-.json'))

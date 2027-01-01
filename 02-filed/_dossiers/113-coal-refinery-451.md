@@ -2,7 +2,7 @@
 
 ## Versions retained
 
-- Dec 22: combine all four coal uses.
+- Dec 22: full combination four coal uses.
 - Dec 22: the closed-loop sub-furnace, heated bin and stack retrofit (to).
 - Dec 22: first Step 4 result, then the five upgrades, then the three final tweaks that were filed.
 

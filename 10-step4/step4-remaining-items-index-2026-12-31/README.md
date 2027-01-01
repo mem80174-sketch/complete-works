@@ -4,7 +4,7 @@ Created 2026-12-31T14:20:19-08:00. Private, because some entries refer to privat
 
 This index connects entries in 10-step4/step4-dayone-2026-12-31/SIM-COVERAGE.csv to current test records and earlier models. No new simulation was run. The delivered report and its frozen snapshot were not changed.
 
-An entry here is not proof that the latest complete design was tested. Every next test must include all of the words, every kept version, earlier tests, and the best combinations. Earlier December 29 verdicts are deliberately not copied, because the owner objected to judging whole inventions from partial or older tests.
+An entry here is not proof that the latest complete design was tested. Every next test must include all of the words, every kept version, earlier tests, and the best combinations. Earlier December 29 verdicts are deliberately not copied, because the project objected to judging whole inventions from partial or older tests.
 
 Current test references use the data-record number in TESTED.csv, counting the first record after the header as 1.
 

@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-WDIR = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
-CARDS = Path("/workspace/cards")
+WDIR = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+CARDS = Path("repo-path/cards")
 PRIOR = json.loads((WDIR/"STEP4-STACK-CUP-THROUGHPUT---2026-11-23.json").read_text)
 FONT_REG="/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 FONT_BOLD="/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"

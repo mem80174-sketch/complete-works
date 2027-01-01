@@ -3,7 +3,7 @@ from pathlib import Path
 D = Path("PUBLIC-SONG/deep-dig")
 plan = {
  "what": "DEEP-DIG pre-registration, frozen before any new test is run on the residuals.",
- "credit": "the project, with the AI assistant review (Grok Bot)",
+ "credit": "the project, with the AI assistant review (Project-tooling Bot)",
  "frozen_at_local": time.strftime("%Y-%m-%d %H:%M %Z"),
  "data": "PUBLIC-SONG/residuals: 44 float64 arrays (1 full-mix + 43 per-voice) + 1 index JSON = 45 files. Plus the 5 ODD-FINDER flags.",
  "hypotheses_for_flags": {

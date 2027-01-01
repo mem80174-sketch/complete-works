@@ -5,12 +5,12 @@ constants (OUT_DIR / R), which are pointed at this folder so the original output
 Then saves per-item arrays and the reproduced aggregate JSON."""
 import builtins, json, os, sys
 import numpy as np
-RUN = "/workspace/legal/09-new-ideas/run-step4-all3-quantum-"
+RUN = "repo-path/legal/09-new-ideas/run-step4-all3-quantum-"
 HERE = RUN + "/item-level-"
 REP = HERE + "/reproduced-outputs"
 os.makedirs(REP + "/step4", mode=0o700, exist_ok=True)
 src = open(RUN + "/step4/run_step4_all3_quantum.py").read()
-a = 'OUT_DIR = "/workspace/legal/09-new-ideas/run-step4-all3-quantum-"'
+a = 'OUT_DIR = "repo-path/legal/09-new-ideas/run-step4-all3-quantum-"'
 b = 'R = OUT_DIR + "/step4/"'
 assert src.count(a) == 1 and src.count(b) == 1
 src2 = src.replace(a, 'OUT_DIR = ' + repr(REP)).replace(b, 'R = OUT_DIR + "/step4/"')
@@ -39,7 +39,7 @@ meta = {
 with open(HERE + "/reproduced-meta-ITEM-LEVEL-.json", "w") as f:
     json.dump(meta, f)
 # loader message texts (may contain private words): stored only in the private folder
-PRIV = "/workspace/legal/trade-secrets-private/step4-item-level-"
+PRIV = "repo-path/legal/trade-secrets-private/step4-item-level-"
 os.makedirs(PRIV, mode=0o700, exist_ok=True); os.chmod(PRIV, 0o700)
 with open(PRIV + "/loader-messages-PRIVATE-.json", "w") as f:
     json.dump([{"id": m["id"], "date": m.get("date", ""), "txt": m["txt"]} for m in g["M"]], f)

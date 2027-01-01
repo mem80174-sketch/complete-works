@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Syldrun scorecard (- as described by the parent). Mechanical, data-driven only: gain vs baseline in worst/middle/best, rank, robustness, weakest point, maturity, novelty-risk flags. No opinions, no praise. Reads checkpoints; writes SYLDRUN-SCORECARD-FINAL-2026-11-19.md/.csv."""
 import json, os, re, glob, collections, csv, sys
-FS = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; HERE = FS + "/work-race-g1-2026-11-19"; CK = HERE + "/ck"; FIN = FS + "/work-final-2026-11-19"; LG = "/workspace/legal"; L = lambda p: json.load(open(p))
+FS = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; HERE = FS + "/work-race-g1-2026-11-19"; CK = HERE + "/ck"; FIN = FS + "/work-final-2026-11-19"; LG = "repo-path/legal"; L = lambda p: json.load(open(p))
 sys.path.insert(0, FIN + "/tiers"); import tier_data as T
 CN = {"worst": "worst", "mid": "middle", "middle": "middle", "best": "best"}
 G = collections.defaultdict(lambda: dict(cells=[]))   # invention -> list of (case, gainA, gainB, item, A_at_truth)

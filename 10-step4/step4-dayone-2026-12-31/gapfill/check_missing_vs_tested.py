@@ -1,6 +1,6 @@
 import csv, json, os, re
 
-BASE = "/workspace/legal/step4-dayone-2026-12-31"
+BASE = "repo-path/legal/step4-dayone-2026-12-31"
 GAP = os.path.join(BASE, "gapfill")
 
 with open(os.path.join(BASE, "TESTED.csv")) as f:
@@ -9,7 +9,7 @@ tested_text = "\n".join(f"{r.get('name','')} | {r.get('version','')} | {r.get('k
 
 # Load all words to get full text of key candidate missing messages
 by_id = {}
-for p in ["/workspace/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl", os.path.join(BASE, "words/WORDS-DAY1-TO-.jsonl")]:
+for p in ["repo-path/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl", os.path.join(BASE, "words/WORDS-DAY1-TO-.jsonl")]:
     if not os.path.exists(p): continue
     with open(p, encoding="utf-8", errors="replace") as f:
         for idx, line in enumerate(f, 1):

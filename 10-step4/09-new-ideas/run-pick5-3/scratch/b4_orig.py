@@ -1,8 +1,8 @@
 import sys,json,re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from drafts_lib import *
 from ppa21_data import FAM
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 FIELD={'PPA-1':'a service or care vehicle with a deployable work space','PPA-2':'a floating module with buoyancy cells and thermosyphon cooling','PPA-4':'a power island with a modular compute campus','PPA-5':'an orbital solar compute block','PPA-6':'a multi-fab industrial park','FS-A':'an optical memory package','FS-B':'a concentrating intake with sequenced release','FS-C':'a path family with a tightest node','FS-D':'a storage-to-rack-edge arrangement','FS-E':'a rack frame carrying power and heat','FS-F':'a control layer for paths, intake, recycle and cooling','FS-G':'a container or rack in a shared cooling medium','PPA-15':'a system for stopping malicious software agents','PPA-16':'a chambered energy and signal cable path','PPA-17':'a light-decoded hybrid processor core','PPA-18':'an equal-length branching superlink'}
 d=Draft('PN-4 (PPA-21)','JX-PPA-021 (proposed)','Sixteen improvement families applied to eighteen filed provisionals: diodes, dampers, black walls, fin ways, latch ladders, frequency-split pointing, isolators, polarization stacking, relay cans, ledgers, hybrid paths, clear carriers, strips, pinholes',
  'The invention relates to improvements that apply across the eighteen earlier filed provisional applications (PPA-1 to PPA-6, FS-A to FS-G and PPA-14 to PPA-18): power OR-ing, vibration damping, heat rejection, latching, optical pointing and isolation, metering and path arrangements.',

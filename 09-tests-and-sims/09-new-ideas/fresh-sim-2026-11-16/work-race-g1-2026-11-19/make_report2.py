@@ -216,7 +216,7 @@ w("\n## 12. Rules kept, snapshots, hashes\n")
 w("- Claims v9, v10, v11 md5 unchanged (checked before the run, after each learning batch and at the end). No drawings touched. Nothing filed, sent or paid. No downloads. Permissive/stdlib code only.")
 w(f"- Open-question card files were not edited. , , , , , , , , , , , , , , ,  and  are logged verbatim in `project-WORDS-FROM-CHAT.txt` and `work-race-g1-2026-11-19/PROGRESS.txt`.")
 import subprocess
-bk = sorted(glob.glob("/workspace/legal/backups/*race-g1*") + glob.glob("/workspace/legal/backups/RACE-G1*")); w("- Snapshots/hashes: " + (", ".join(os.path.basename(b) for b in bk) if bk else "see /workspace/legal/backups") + ". Claims v9/v10/v11 md5: 66a68b41822707b683d1d50b45e4b952, 1db53e092f737cdc07fc9c4b201daad5, bf97ece11552815f8a1fc79c07d5f85e (unchanged).")
+bk = sorted(glob.glob("repo-path/legal/backups/*race-g1*") + glob.glob("repo-path/legal/backups/RACE-G1*")); w("- Snapshots/hashes: " + (", ".join(os.path.basename(b) for b in bk) if bk else "see repo-path/legal/backups") + ". Claims v9/v10/v11 md5: 66a68b41822707b683d1d50b45e4b952, 1db53e092f737cdc07fc9c4b201daad5, bf97ece11552815f8a1fc79c07d5f85e (unchanged).")
 w("\n## 13. Sealed choices\n")
 import sealed_g1 as SG
 w("My own picks are in `SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md`, section 'Group-1 race addendum', as numbered choices. Titles only: " + "; ".join(f"{i} {t}" for i, t, x in SG.ch) + ". Access (, card 8, as relayed): only project, and the lawyer if needed.")

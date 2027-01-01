@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # QA for packet JX-PPA-048 after the Dec 11, 2026 additions. Words are built from parts so this script never contains a hit itself.
 import re, glob, os, subprocess
-P='/workspace/legal/09-new-ideas/packet-B2-hyperid-gel-medium/'
+P='repo-path/legal/09-new-ideas/packet-B2-hyperid-gel-medium/'
 def txt(p):
     if p.endswith('.pdf'): return subprocess.run(['pdftotext','-layout',p,'-'],capture_output=True,text=True).stdout
     return open(p,errors='ignore').read()

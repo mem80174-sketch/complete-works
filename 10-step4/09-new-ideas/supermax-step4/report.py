@@ -1,8 +1,8 @@
 import json,markdown,subprocess,os
-R='/workspace/legal/09-new-ideas/supermax-step4-/'
-D=json.load(open(R+'sims/SUPERMAX--RESULTS.json')); L=json.load(open('/workspace/legal/09-new-ideas/allsims-/LIBRARY-ALL-RESULTS.json'))
-A=json.load(open('/workspace/legal/09-new-ideas/allsims-/ALLSIMS--RESULTS.json'))
-N=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+R='repo-path/legal/09-new-ideas/supermax-step4-/'
+D=json.load(open(R+'sims/SUPERMAX--RESULTS.json')); L=json.load(open('repo-path/legal/09-new-ideas/allsims-/LIBRARY-ALL-RESULTS.json'))
+A=json.load(open('repo-path/legal/09-new-ideas/allsims-/ALLSIMS--RESULTS.json'))
+N=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
 def v(k): x=L['LIB-'+k]; return f"{x['worst']} / {x['mid']} / {x['best']}"
 T=json.loads(L['LIB-units_73_table']['note'])
 import collections; C=collections.Counter(x['status'] for x in A.values)

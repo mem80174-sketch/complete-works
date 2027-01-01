@@ -15,7 +15,7 @@
 | E3 | Running add, subtract, multiply, divide; too big, too small, by 0 or 1 | SOLVED (function level) | 3:00 PM : "." 1:15 PM : "". The circuit that does it is card 2. |
 | E4 | Compare, jump | SOLVED | 4:06 PM : "". |
 | E5 | Runs today's software too | SOLVED | 18 Nov 9:40 AM: "." 12:32 PM : "". |
-| E6 | Own core versus keeping an existing one | SOLVED (combo) | 17 Nov 2:20 PM: "I want to design my own new CPU". 18 Nov 9:18 AM: "". Both paths are the. |
+| E6 | Own core versus keeping an existing one | SOLVED (combo) | 17 Nov 2:20 PM: "the design aims to design my own new CPU". 18 Nov 9:18 AM: "". Both paths are the. |
 | E7 | Which order runs first | SOLVED | 2:43 PM : "." 4:05 PM  above. |
 | E8 | Guessing ahead without leaks | SOLVED (combo, flagged) | 6:01 PM: . 17 Nov 12:32 PM: "." (jump chosen by a brain). 2:39 PM: . Observer brains learn what comes next, the gate opens early, and the safety rules are the leak test. The owner can overrule this reading. |
 | E9 | Errors, failsafes, self-repair | SOLVED | 2:47 PM : "". 2:44 PM : "." 2:46 PM : "Self diagnostic and fixes". Spare lanes and reroute: 17 Nov 9:23 PM, A6 "adopt as a tier route". |

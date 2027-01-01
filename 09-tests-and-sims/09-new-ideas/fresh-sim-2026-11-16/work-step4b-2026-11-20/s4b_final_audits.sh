@@ -1,7 +1,7 @@
 #!/bin/bash
 # final audits: md5 of claims, perms fix+verify, sha256 snapshot. umask 077
 umask 077
-W=/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20; NP=/workspace/legal/nuclear-private; TS=/workspace/legal/trade-secrets-private
+W=repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20; NP=repo-path/legal/nuclear-private; TS=repo-path/legal/trade-secrets-private
 F=$(dirname $W)
 echo "== claims md5"; md5sum -c $F/work-step2-security-2026-11-19/ck/claims_md5_before.txt 2>&1 | sed 's/^/  /'
 for d in $W $NP $TS; do find $d -type d -not -path '*/__pycache__*' -exec chmod 700 {} +; find $d -type f -exec chmod 600 {} +; done

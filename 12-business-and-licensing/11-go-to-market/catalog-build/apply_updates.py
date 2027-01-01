@@ -13,8 +13,8 @@ from pricing import (
 
 NOW = " (America/Los_Angeles)"
 TAG = ""
-GTM = Path("/workspace/legal/11-go-to-market")
-LEGAL = Path("/workspace/legal")
+GTM = Path("repo-path/legal/11-go-to-market")
+LEGAL = Path("repo-path/legal")
 BUILD = Path(__file__).resolve.parent
 
 FILED_FAMILIES = [
@@ -541,8 +541,8 @@ def patch_index(text: str) -> str:
         "`CATALOG-BUYERS-SELLERS-PRIVATE.md` | **PRIVATE / CONFIDENTIAL / NOT FOR DISTRIBUTION.** project and counsel (counsel) only. Buyers-sellers catalog for all 17 filed PPA families plus 5 later add-on groups (generic pointers; exact PPA-16/17 coverage OPEN until counsel checks): potential public customers and licensees, end products, US / allied / overseas suppliers, C/M/P, per-family planning prices, and market reach. Do not contact anyone. Mode 600. Also `CATALOG-BUYERS-SELLERS-PRIVATE.pdf` and `catalog-buyers-sellers-private-mobile/`. Added ; updated .",
     )
     text = text.replace(
-        "- Filing packet (all 15 U.S. provisionals filed and paid, receipts in hand as of Monday, Nov 23, 2026): `/workspace/legal/10-filing-packet/` (PPA-1 through PPA-6, PPA-FS-A through G, PPA-14, and PPA-15). Do not put application numbers on teasers or outreach drafts.",
-        "- Filing packet (all **17** U.S. provisionals filed and paid; receipts in hand, including PPA-16 and PPA-17 on Nov 24, 2026): `/workspace/legal/10-filing-packet/` and `/workspace/legal/ppa-16-packet-2026-11-24/`, `/workspace/legal/ppa-17-packet-2026-11-24/`. Do not put application numbers on teasers, outreach drafts, or the buyer-safe catalog.",
+        "- Filing packet (all 15 U.S. provisionals filed and paid, receipts in hand as of Monday, Nov 23, 2026): `repo-path/legal/10-filing-packet/` (PPA-1 through PPA-6, PPA-FS-A through G, PPA-14, and PPA-15). Do not put application numbers on teasers or outreach drafts.",
+        "- Filing packet (all **17** U.S. provisionals filed and paid; receipts in hand, including PPA-16 and PPA-17 on Nov 24, 2026): `repo-path/legal/10-filing-packet/` and `repo-path/legal/ppa-16-packet-2026-11-24/`, `repo-path/legal/ppa-17-packet-2026-11-24/`. Do not put application numbers on teasers, outreach drafts, or the buyer-safe catalog.",
     )
     # next-steps stale "when required to file" is historical; leave mostly, but fix the PPA-17 OPEN line if present
     text = re.sub(

@@ -946,5 +946,5 @@ Search terms. tripod nozzle; coolant chamber; hex shafts; moving engines; rifled
 - Drawing image sheets were not opened.
 - Most medium and low items in the earlier gap audit were not searched again today.
 - No new simulation was run.
-- Older Grok share conversations were not merged into the saved words.
+- Older project-tooling share conversations were not merged into the saved words.
 

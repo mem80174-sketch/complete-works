@@ -4,8 +4,8 @@ import re,json,math,collections,glob,sys
 import numpy as np
 from loader import load
 from registry import knobs,NEW,PUB
-R='/workspace/legal/09-new-ideas/heliomesh-prime-/step4/'
-G='/workspace/legal/'
+R='repo-path/legal/09-new-ideas/heliomesh-prime-/step4/'
+G='repo-path/legal/'
 MT=open(G+'INVENTIONS-MASTER.md').read
 pre,rest=MT.split('## 2. The 11 sweep items',1); sec2,post=rest.split('## 3.',1)
 rows={}
@@ -167,7 +167,7 @@ NEWK+=[('HGPCLEAN1','clean the great pacific garbage patch with spidey rafts and
 ('HGPCLEANEARTH1','get the earth clean again: planet-wide cleanup goal dashboard () clean earth goal',''),
 ('SEAL-SJ','sealed line S-J military/strategic waste uses, nuclear named only (private pointer, named only) security','SEALED ')]
 NEWK+=[('HGPWATER1','space cable/tube to drop or spray water down to dry regions from space; space spider station () water space cable tube spray drop region drought',''),
-('HWATERPLAN1','the water plan built on Grok Build, FILLED  from the Sep 29 2026 Grok share (row #321) water plan desal tunnel','/')]
+('HWATERPLAN1','the water plan built on Project-tooling Build, FILLED  from the Sep 29 2026 Project-tooling share (row #321) water plan desal tunnel','/')]
 NEWK+=[('HWTV1','the v1 water tunnel network: Boring Company 12-ft tunnels between bodies of water and drought lands + separate storage desal transport facility (the Sep 29 2026 turn 1) water tunnel desal store pipe path','the v1 2026-09-29 turn1'),
 ('HWTOCEAN1','add an ocean connection; make the ocean the main and the others secondary (the Sep 29 2026 turns 3-5) ocean intake desal water path','the v1 2026-09-29 turns3-5'),
 ('HWTCOST1','all costs to complete, time-lines and expected profits (the Sep 29 2026 turn 5) cost revenue timeline','the v1 2026-09-29 turn5'),
@@ -190,7 +190,7 @@ NEWK+=[('HWTV1','the v1 water tunnel network: Boring Company 12-ft tunnels betwe
 ('HWTBETTER1','v2 vs v1 comparison () compare',''),
 ('HWTHELIO1','HelioMesh Prime chain-link satellites store sun energy and relay to a large Earth-orbit collector to beam power down to cities (/) as a future power option for desal and inland pumps space solar beam power','/'),
 ('SEAL-SK','sealed line S-K strategic water security (private pointer, named only) security','SEALED ')]
-NEWK+=[('HHELIO1','HelioMesh (the, from the Grok chats; E does it for compute, the beams power down like fast Starlink to cities) () space solar beam power',''),
+NEWK+=[('HHELIO1','HelioMesh (the, from the Project-tooling chats; E does it for compute, the beams power down like fast Starlink to cities) () space solar beam power',''),
 ('HHMPRIME1','HelioMesh Prime chain link: sats relay power hop by hop back to father hubs, beam down to cities (/, row #322) space solar beam relay chain power','/'),
 ('HHMDEPLOY1','basic satellites deployed that go to their locations by themselves () deploy self-drive space satellite orbit autonom solar power module',''),
 ('HHMSUN1','close to the Sun as makes sense () solar heat thermal distance',''),

@@ -6,9 +6,9 @@ import os, sys, re, json, math, collections, glob, hashlib
 os.umask(0o077)
 import numpy as np
 
-RUN = "/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453"
+RUN = "repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453"
 R = os.path.join(RUN, "step4")
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 protected = [G + "INVENTIONS-MASTER.md", G + "WORDS-MASTER.txt"]
 def sha(p):
     h = hashlib.sha256; h.update(open(p, "rb").read); return h.hexdigest

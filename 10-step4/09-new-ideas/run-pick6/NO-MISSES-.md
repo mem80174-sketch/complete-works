@@ -3,7 +3,7 @@ Counts: messages checked 2,674; mean coverage 0.982; flagged 36 (older chat / no
 
 | The item (verbatim) | Where handled |
 |---|---|
-| "6 choices please" | chat instruction (SC--1..6 shown by the parent); no knob; HPICKS3267CONFIRM1 context |
+| "6 choices" | chat instruction (SC--1..6 shown by the parent); no knob; HPICKS3267CONFIRM1 context |
 | "1 yes" | PICK--1 -> gyro_stabilizer_options_, pilot_feedback_sensors_, picks_combined_ |
 | "2 yes" | PICK--2 -> capsule_dots_energy_, picks_combined_ |
 | "3 yes" | PICK--3 -> light_strip_layouts_, picks_combined_ |

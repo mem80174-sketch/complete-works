@@ -4,7 +4,7 @@ Ink effect (A): the key store can be read only the share of time it is armed (in
 is not faster than the ink can arm/erase. Writes ck/lock_final.json."""
 import sys, json, itertools
 import numpy as np
-W = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0, W + "/work-c6-2026-11-19"); sys.path.insert(0, W + "/work-race-g1-2026-11-19")
+W = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0, W + "/work-c6-2026-11-19"); sys.path.insert(0, W + "/work-race-g1-2026-11-19")
 import lock_battery as L
 rows = json.load(open(W + "/work-c6-2026-11-19/lock_race.json"))["rows"]; ink = json.load(open(W + "/work-match-2026-11-18/ink_check.json"))
 CAD = {"none": None, "slow": 1e7, "fast": 1e3}      # volleys between re-keys that the lock asks for (A)

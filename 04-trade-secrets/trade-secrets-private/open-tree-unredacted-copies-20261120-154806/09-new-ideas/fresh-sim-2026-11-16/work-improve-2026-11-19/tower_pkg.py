@@ -1,7 +1,7 @@
 # Improvements check 1: tower and package combos of the/derived heat parts not yet tried together (wrap thickness x bond film x top paste).
 # Reads saved models read-only; writes ck/tower_pkg.json only.
 import sys, json, math, time
-sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-redo-2026-11-18")
+sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-redo-2026-11-18")
 import mlib
 G=mlib.load; M=G["M"]; SHAPE=G["SHAPE"]; orig_cool=G["cool"]
 GR=json.load(open("ck/graphite.json")); NM=json.load(open("../work-final-2026-11-19/ck/newmedia_his.json"))

@@ -1,7 +1,7 @@
 """Main combine: ALL items, two ways, hub-fair scorer. Private items only as counted pointers here; their combine is in seal_run.py."""
 import sys,re,json,csv,gzip,glob,os,collections,math
 import numpy as np
-RUN='/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/'; ROOT='/workspace/legal/09-new-ideas/'; LEG='/workspace/legal/'
+RUN='repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/'; ROOT='repo-path/legal/09-new-ideas/'; LEG='repo-path/legal/'
 sys.path[:0]=[ROOT+'STEP4-SIM-LIBRARY',RUN+'step4']
 from step4_scorer import hub_fair_scores, old_scores, top10_concentration
 import audit_words as A
@@ -205,7 +205,7 @@ for i,a in enumerate(ks):
     for b in ks[i+1:]:
         A_,B_=NUM[a],NUM[b]
         if A_[0]<=B_[1] and B_[0]<=A_[1]: coll.append((a,b,A_[:2],B_[:2]))
-# ACIS-75 fold-in scan of filed texts (counts only)
+# ref-item fold-in scan of filed texts (counts only)
 FL={}
 for nme,t in FT.items:
     tl=t.lower

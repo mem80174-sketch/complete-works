@@ -34,5 +34,5 @@ Permission-denied (not forced): 09-new-ideas/run-p13-check-/step4/__pycache__/si
 - No checksum exists from Nov 7–17 for most files. Earliest records: claims md5 (pre-Nov 18), PERMS manifest Nov 18, card manifests Nov 20, filing packet Nov 22, protected set Nov 27.
 - No recorded checksums at all for: 10-software-code (80 files), 12-card-explainers (156), private-log (47), reference/ (6), 01-trademarks, 06-copyright, 12-nuclear-energy-only-review, most of trade-secrets-private (1,526 files, 9 recorded) top-level folders (cards/, notes/, pa/, scripture-film-production/, sketch-*.jpg, vehicle-videos/, etc.).
 - secure-backup/ Nov 16 zips are passphrase-encrypted; not opened.
-- Bot attachments (941 files at the /cursor/stores/.../attachments path does not exist): no recorded checksum list; 704 of 909 hash-named files match their name (names are not always content hashes), so not a loss signal.
+- Bot attachments (941 files at the repo-path path does not exist): no recorded checksum list; 704 of 909 hash-named files match their name (names are not always content hashes), so not a loss signal.
 - File mtimes before Nov 26 13:26 PT were reset by an earlier box move, so mtime cannot date older edits.

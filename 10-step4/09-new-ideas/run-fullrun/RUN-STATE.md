@@ -8,4 +8,4 @@
 - 15:20 PT: gsm2 DONE (GAP+KV3 0.420). Pipeline DONE.
 - ~15:20 PT: rebuild with GSM DONE (PDF 7 pp).
 - ~15:21 PT: perms, STATUS, snapshot DONE. RUN COMPLETE.
--: words backfill COMPLETE (737 added, 1 omitted not-the, 0 unfindable). Q58-Q61 queued for next run. See backfill-words-/.
+-: words backfill COMPLETE (737 added, 1 omitted not-the, 0 unfindable). Q58-Q61 queued for next run. See catalog-backfill/.

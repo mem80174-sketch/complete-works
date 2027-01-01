@@ -1,6 +1,6 @@
 import os
 os.umask(0o077)
-os.chdir("/workspace/legal/09-new-ideas/step4-full-power-christmas-2026-12-25/step4")
+os.chdir("repo-path/legal/09-new-ideas/step4-full-power-christmas-2026-12-25/step4")
 p = "sim_full_power_xmas.py"
 s = open(p).read
 block = r'''

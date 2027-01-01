@@ -41,7 +41,7 @@ Verbatim:
 
 (d) When go, and not before:
 - Run a full step4
-- Make sure all words are covered
+- ensure all words are covered
 - Do all  CARD1 or CARD2
 -  have to 
 

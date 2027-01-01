@@ -31,6 +31,6 @@ L += ["", "Reading: drawing maze / puzzle / goal-chase content from many languag
  "| Animal signals | alarm signalling design (few symbols, repeats); grammar sources for puzzles | data density (tiny repertoires) |",
  "", "Nuclear side: the alarm-signalling result applies equally to the private nuclear control layer (noted in the private folder only)."]
 open(W + "/LANGUAGES-SCRIPTS-ANIMAL-SIGNALS-KNOBS-2026-11-20.md", "w").write("\n".join(L) + "\n")
-NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20/LANGUAGES-ALARM-SIGNALLING-NUCLEAR-CONTROL-2026-11-20.md"
+NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20/LANGUAGES-ALARM-SIGNALLING-NUCLEAR-CONTROL-2026-11-20.md"
 open(NP, "w").write(f"# LANGUAGES / SIGNALS ON THE NUCLEAR CONTROL LAYER (PRIVATE), {now}\n\nHis  applied to the private control layer (conceptual, generic; no reactor, fuel or weapons detail). Only the alarm-signalling result transfers: a few well-separated alarm symbols with repeats survive noise far better than large alphabets (" + "; ".join(f"{c}: best {o['res'][c]['alarm']['after']} error {o['res'][c]['alarm']['table'][o['res'][c]['alarm']['after']]['error']:.4f} vs 64-symbol {o['res'][c]['alarm']['table']['M64x1']['error']:.3f}" for c in CS) + "). Scripts add nothing to security against an attacker who knows the scheme. Stand-in model; see the public report for the method.\n")
 print("ok")

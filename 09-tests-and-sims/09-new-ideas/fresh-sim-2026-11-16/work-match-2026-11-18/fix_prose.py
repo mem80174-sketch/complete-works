@@ -1,4 +1,4 @@
-p="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/CORE-QUBITS-SOFTWARE-FROM-the-IDEAS-2026-11-18.md"
+p="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/CORE-QUBITS-SOFTWARE-FROM-the-IDEAS-2026-11-18.md"
 s=open(p,encoding='utf-8').read
 import re
 R=[("without latch and without padding 0.8255 / 0.8255 / 0.8255 (share of hop positions outside the window, worst / middle / best 0.83)","without the latch and without padding, 83% of the hop positions (82.6% in all three cases) fall outside the timing window; with padding the share is 0"),

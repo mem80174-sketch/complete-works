@@ -54,7 +54,7 @@ def learn_md:
     s = ["| Case | Run | Lookups | Hops (speed, lower is faster) | Hops per lookup | Failed lookups (accuracy) | Attempts per lookup | Keys prewarmed from learning | Modeled power (hops x 1 link-hop unit) |", "|---|---|---|---|---|---|---|---|---|"]; sums = []
     for c in CASES:
         name = {"middle": "middle", "worst": "worst", "best": "best"}[c]
-        L = [json.loads(l) for l in open("/workspace/legal/10-software-code/learned/group2-%s.log" % name) if l.startswith("{")]
+        L = [json.loads(l) for l in open("repo-path/legal/10-software-code/learned/group2-%s.log" % name) if l.startswith("{")]
         for r in L: s.append("| %s | %d | %d | %d | %.3f | %d | %.4f | %d | %d |" % (c, r["seed"], r["lookups"], r["hops"], r["hops"] / r["lookups"], r["failed_lookups"], r["attempts"] / r["lookups"], r["prewarmed"], r["hops"]))
         a, b = L[0], L[-1]; sums.append("%s: speed (hops per lookup) %.3f to %.3f (%+.1f%%), accuracy (failed lookups) %d to %d, attempts per lookup %.4f to %.4f, modeled power %d to %d hop-units (%+.1f%%)." % (c, a["hops"] / a["lookups"], b["hops"] / b["lookups"], 100 * (b["hops"] / a["hops"] - 1), a["failed_lookups"], b["failed_lookups"], a["attempts"] / a["lookups"], b["attempts"] / b["lookups"], a["hops"], b["hops"], 100 * (b["hops"] / a["hops"] - 1)))
     return "\n".join(s), sums

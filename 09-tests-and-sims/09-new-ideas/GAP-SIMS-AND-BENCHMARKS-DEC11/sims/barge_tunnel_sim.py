@@ -275,5 +275,5 @@ chain_row("C2","C1 + hex flood-cell ring, bore always dry, cells blown/flooded f
 chain_row("C3","C2 + self-propulsion/thrusters, crawler or tether-walking on slope, subsea docking bays",9.0,100.0,300,"as C2 + thrusters",{})
 chain_row("C4","small flight-portable sections joined into long runs; units build and dock them",2.4,12.0,200,"fixed ballast or tether; airlift mass cap",{})
 R["chain"]=chain
-json.dump(R, open("/workspace/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/barge_tunnel_results.json","w"), indent=1)
+json.dump(R, open("repo-path/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/barge_tunnel_results.json","w"), indent=1)
 print("done")

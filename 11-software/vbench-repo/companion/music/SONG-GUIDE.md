@@ -1,6 +1,6 @@
 # Song guide: what each track is, why it was made, how, and what was tested
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 Status: Published Dec 5, 2026. Written Dec 5, 2026. Companion to `../README.md`. Not part of the `vbench` package or its paper.
 
@@ -490,4 +490,4 @@ This section collects every noise floor, leftover, near-miss, withdrawn result, 
 5. Which of the BAO twin's failures to recover a planted sphere belongs to the twin and which to the method?
 6. Should the Perseus row follow the press arithmetic or the paper's period?
 
-the project, with the AI assistant review (Grok Bot).
+the project, with the AI assistant review (project-tooling).

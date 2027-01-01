@@ -94,7 +94,7 @@ Pairs skipped for volume or budget: **0** of 7,030,452 (all scored both ways). C
 - #83 AC and DC current concepts (include in the combine)
 - #84 Pendulum concepts, plus the goal of making things that can run non-stop or on their own like pendulums (with t
 - #267 OWN POWER UNIT + PLUG-IN SOURCE applied to everything: like extension cords and power boxes that have their ow
-- #326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solvency: Interactive 3D US National Debt So
+- #326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solvency: Interactive 3D US National Debt So
 - #329 Creature-form combos (armor + pill bug + mole / best diggers) with missile- or cannonball-style fast deploymen
 - #335 , for electrical-signal handling and other uses
 - #336 Noise-dampening things run in reverse, to force or use those effects

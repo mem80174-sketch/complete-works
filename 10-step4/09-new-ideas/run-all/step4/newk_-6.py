@@ -1,5 +1,5 @@
 # : selected SC--1..5 ( words logged verbatim, answers 1..5 yes). Also : PPA-21 off hold, parts names, 8 missing drawings added, 28 category-A items released, strength pass, send 5. Nothing filed.
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/run-all-/step4')
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/run-all-/step4')
 from newk_t3278u import NEWK_T3278U
 _A='the PICK '
 _X=[('PICK--1','PPA-20 combined upload set as one PDF with 20A 20B 20C template fix numeral sentences filing parts list assembly drawing build detail ppa-20 template numeral (picked  "1 yes")',_A),

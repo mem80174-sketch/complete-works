@@ -3,8 +3,8 @@
 the heights ( 120-128 m;  176/178/180 m recorded set is what sims_ carries), the diameters 6-21 m and the proportional one,
 the filed material CFRP (PPA-3 claim 7; property values PUBLIC). The walk stops at the first step past the run-derived upper end
 (PUBLIC thin-shell rule t <= R/10 for that case, sims_._caps). Nothing is locked as the only best; markers are outputs of the walk."""
-import sys,json; sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4442u
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import sims_t4128u as S
+import sys,json; sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4442u
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import sims_t4128u as S
 INCH=S.INCH; cf=[m for m in S.WALL_MATS if m.startswith('CFRP')][0]
 keys=[S.PHOTO_KEY]+list(S.SKETCH_KEYS); out=[]
 for key in keys:
@@ -30,5 +30,5 @@ reach=sum(1 for o in out if o['reached_upper_end']);
 res={'pass':' ( wall rule)','his_words':{'':'.','':'.'},
      'class':'SWEEP (walked from the start; upper end derived by the run from a PUBLIC rule; not the written number; not a question; not a card)','not_locked':'no single thickness is written as the only best; each case keeps its markers',
      'cases':len(out),'cases_walk_reached_upper_end':reach,'rows':out}
-json.dump(res,open('/workspace/legal/09-new-ideas/full-run-/WALL-WALK--IN-.json','w'),indent=1)
+json.dump(res,open('repo-path/legal/09-new-ideas/full-run-/WALL-WALK--IN-.json','w'),indent=1)
 print(len(out),reach,[o for o in out if not o['reached_upper_end']][:2]); print(out[0])

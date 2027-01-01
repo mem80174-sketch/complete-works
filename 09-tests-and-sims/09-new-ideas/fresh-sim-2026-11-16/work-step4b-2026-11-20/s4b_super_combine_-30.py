@@ -14,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve.parent
-LEGAL = Path("/workspace/legal")
+LEGAL = Path("repo-path/legal")
 WORDS = LEGAL / "WORDS-MASTER.txt"
 INV = LEGAL / "INVENTIONS-MASTER.md"
 CLAIMS = LEGAL / "09-new-ideas/fresh-sim-2026-11-16/claims"

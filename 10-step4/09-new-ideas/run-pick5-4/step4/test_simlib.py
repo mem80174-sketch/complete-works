@@ -784,7 +784,7 @@ class T3273U(unittest.TestCase):
     def test_sealed_and_map(self):
         self.assertEqual(len(S.sealed_choices_t3273u['choices']),4); self.assertEqual(len(S.adopt_everywhere_t3273u['map']),3)
     def test_registry_serves_t3273u(self):
-        import json; R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
+        import json; R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ('PICK--1','PICK--2','PICK--3','PICK--4','HCOMPLETE','HDEEPTHIN73','HPPA21HOLD','CHOICE--1'): self.assertIn(k,sv)
 
@@ -828,7 +828,7 @@ class T3276U(unittest.TestCase):
     def test_sealed_and_map(self):
         self.assertEqual(len(S.sealed_choices_t3276u['choices']),5); self.assertEqual(len(S.adopt_everywhere_t3276u['map']),10)
     def test_registry_serves_t3276u(self):
-        import json; R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
+        import json; R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ('PICK--1','PICK--2','PICK--3','PICK--4','HPPA20C','HTEMPLATEFIX','HFINSTD','HFINHYBRID','COND--3','CHOICE--1'): self.assertIn(k,sv)
 
@@ -875,7 +875,7 @@ class T3278U(unittest.TestCase):
     def test_sealed_and_map(self):
         self.assertEqual(len(S.sealed_choices_t3278u['choices']),5); self.assertEqual(len(S.adopt_everywhere_t3278u['map']),18); self.assertTrue(S.claim_bolstering_t3278u['worst']==792)
     def test_registry_serves_t3278u(self):
-        import json; R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
+        import json; R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ['PICK--%d'%i for i in range(1,6)]+['HNUMSENT','HASSYHOLD','HBENCH','HMANIFOLD','HMATRIX','HFLOWLEN','HLOWTIERWIN','HEYECHECK','HPROVNOW','HBOLSTER','HFIRST18']: self.assertIn(k,sv)
 
@@ -896,7 +896,7 @@ class T3282U(unittest.TestCase):
             if isinstance(v,dict): self.assertLess(v['est_sheets'],100)
     def test_split_no_military_words(self):
         import glob
-        for p in glob.glob('/workspace/legal/09-new-ideas/run-pick5-/split/PN-5?-*.md'):
+        for p in glob.glob('repo-path/legal/09-new-ideas/run-pick5-/split/PN-5?-*.md'):
             t=open(p).read.lower
             for w in ('military','weapon','warfare','itar'): self.assertNotIn(w,t)
     def test_decisions_19(self):
@@ -1413,7 +1413,7 @@ class T3280U(unittest.TestCase):
     def test_twin_28_and_no_military_words(self):
         r=S.twin_provisional_t3280u; self.assertEqual(r['worst'],28)
         import glob
-        for p in glob.glob('/workspace/legal/09-new-ideas/run-pick5-/twin/*.md'):
+        for p in glob.glob('repo-path/legal/09-new-ideas/run-pick5-/twin/*.md'):
             t=open(p).read.lower
             for w in ('military','weapon','warfare','itar'): self.assertNotIn(w,t)
     def test_ppa21_16_families(self):
@@ -1453,11 +1453,11 @@ class T3285U(unittest.TestCase):
     def test_pn6_clean(self):
         r=S.pn6_steam_retrofit_t3285u; self.assertEqual(r['worst'],0); self.assertGreaterEqual(r['mid'],20); self.assertEqual(r['check']['claimed_parts'],r['check']['n_parts'])
     def test_pn6_us_only_drawings_held(self):
-        t=open('/workspace/legal/09-new-ideas/run-pick5-/b1/PN-6-STEAM-RISER-RETROFIT-PROVISIONAL-DRAFT-.md').read
+        t=open('repo-path/legal/09-new-ideas/run-pick5-/b1/PN-6-STEAM-RISER-RETROFIT-PROVISIONAL-DRAFT-.md').read
         self.assertIn('HELD',t); self.assertIn('US only',t); self.assertIn('OPTIONAL',t)
     def test_all_drafts_zero_problems(self):
         import glob,json
-        fs=glob.glob('/workspace/legal/09-new-ideas/run-pick5-/**/*check**.json',recursive=True)+glob.glob('/workspace/legal/09-new-ideas/run-pick5-/split/*-check.json')
+        fs=glob.glob('repo-path/legal/09-new-ideas/run-pick5-/**/*check**.json',recursive=True)+glob.glob('repo-path/legal/09-new-ideas/run-pick5-/split/*-check.json')
         self.assertGreaterEqual(len(fs),7)
         for f in fs: self.assertEqual(json.load(open(f))['problems'],[],f)
     def test_deep_screens_named(self):
@@ -1468,7 +1468,7 @@ class T3285U(unittest.TestCase):
         r=S.decisions_applied_t3285u; self.assertEqual((r['worst'],r['mid']),(19,0))
     def test_cheat_sheet_updated_one_page(self):
         r=S.cheat_sheet_t3285u; self.assertEqual((r['worst'],r['mid']),(0,1))
-        t=open('/workspace/legal/09-new-ideas/COUNSEL-INTAKE-CHEAT-SHEET.md').read; self.assertIn('nine',t.lower); self.assertNotIn('I plan two',t)
+        t=open('repo-path/legal/09-new-ideas/COUNSEL-INTAKE-CHEAT-SHEET.md').read; self.assertIn('nine',t.lower); self.assertNotIn('I plan two',t)
     def test_b_table(self):
         r=S.b_table_t3285u; self.assertEqual(r['worst']+r['mid'],15)
     def test_reminders_no_alarm(self):
@@ -1483,5 +1483,5 @@ class T3285U(unittest.TestCase):
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ['PICK--%d'%i for i in range(1,6)]+['SC--%d'%i for i in range(1,6)]+['HBONE','H19YES','HPARTSOK','HREMIND','HBTABLE','HLADDER','HFEES9']: self.assertIn(k,sv)
     def test_verbatim_words_logged(self):
-        t=open('/workspace/legal/WORDS-MASTER.txt').read
+        t=open('repo-path/legal/WORDS-MASTER.txt').read
         self.assertIn('19 to all 19 they looked good',t); self.assertIn('',t)

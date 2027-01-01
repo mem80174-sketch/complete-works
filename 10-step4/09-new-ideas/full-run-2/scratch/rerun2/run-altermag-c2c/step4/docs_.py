@@ -1,7 +1,7 @@
 import json,sys,re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/scratch/rerun2/run-altermag-c2c-/step4'); import sims_t3726u as SM
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as L
-O='/workspace/legal/09-new-ideas/full-run-/scratch/rerun2/run-altermag-c2c-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/scratch/rerun2/run-altermag-c2c-/step4'); import sims_t3726u as SM
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as L
+O='repo-path/legal/09-new-ideas/full-run-/scratch/rerun2/run-altermag-c2c-/'
 R=json.load(open(O+'step4/COMBINE--RESULTS.json')); A=json.load(open(O+'step4/AUDIT-.json'))
 sims={n:getattr(SM,n) for n in dir(SM) if n.endswith('_') and callable(getattr(SM,n))}
 su=L.gpu_superunit_t3226u; sims_used_reg={'gpu_superunit_ (registered, reused)':su}

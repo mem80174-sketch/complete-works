@@ -1,5 +1,5 @@
 import json, math
-src=open('/workspace/legal/fair-retest-2026-12-29/batch2-reviewed/tests/05_tunnel.py').read().split('print(json.dumps')[0]
+src=open('repo-path/legal/fair-retest-2026-12-29/batch2-reviewed/tests/05_tunnel.py').read().split('print(json.dumps')[0]
 ns={}; exec(src,ns); b=ns['o']
 o={}
 sp=ns['steel_price']

@@ -1,7 +1,7 @@
 # HIDDEN-FORCE ATLAS
 
 One open exclusion map of hidden-force couplings vs range, built from the modules of this project.
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 Reproduce: `python build_data.py && python atlas.py` (needs numpy, matplotlib). `build_data.py` reads twin-result files that are not included in this companion (so only `atlas.py`, which reads the included `data/*.csv`, can be re-run here); `atlas.py` reads only `data/*.csv` and writes `HIDDEN-FORCE-ATLAS.png/.pdf`.
 

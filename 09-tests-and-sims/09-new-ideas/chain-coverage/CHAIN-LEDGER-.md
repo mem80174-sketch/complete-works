@@ -47,7 +47,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | PICK95 | Telescoping leg-extension kit with auto-deploying wide outriggers that lock before any extend, kept only on m… | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 | P — above today's market (best) | PICK97 | Micro/mini climber swarm with vacuum + gecko + micro-spine pads and Syldrun adhesion-health check (#292), aut… | GAP (auto — verify) |
 | P — above today's market (best) | HCARDS1 | the Syldrun 'cards and solve' pattern : whenever Syldrun/the contained AI would generate or improve s… | GAP (auto — verify) |
-| P — above today's market (best) | HFOOD1 | food security + self-sufficient farms "Concepts to make sure ppl don't go hungry." / "Get Nigerians + others … | GAP (auto — verify) |
+| P — above today's market (best) | HFOOD1 | food security + self-sufficient farms "Concepts to ensure ppl don't go hungry." / "Get Nigerians + others … | GAP (auto — verify) |
 
 ### #3 — Co-located power island and modular compute campus (working name: Wellspring), including grid battery-block options
 - **C/M/P:** P · **Bundle:** —
@@ -61,7 +61,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | INV148 | Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits into … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 | M — equal to / a bit over today's market | PTHROTL1 | #148 Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 | P — above today's market (best) | PSTACKROT1 | #148 Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | INV317 | (sealed, named only) | SEALED |
 
 ### #4 — Orbital solar compute blocks and rechargeable energy-return packs (working name: Sunreach)
@@ -239,7 +239,7 @@ The ask : "... ." Added : "".
 |---|---|---|---|
 | C — just under / equal to today's market (floor) | HSPILL1 | #295 food/heat farm plus garbage-loop digester CO2 into greenhouses  farm greenhouse co2 heat food ga… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
 | M — equal to / a bit over today's market | PICK116 | Mining pack with flame/vent (ATEX) safety profile and Syldrun slope/stability limits for steep benches and na… | GAP (auto — verify) |
-| M — equal to / a bit over today's market | HFOOD1 | food security + self-sufficient farms "Concepts to make sure ppl don't go hungry." / "Get Nigerians + others … | GAP (auto — verify) |
+| M — equal to / a bit over today's market | HFOOD1 | food security + self-sufficient farms "Concepts to ensure ppl don't go hungry." / "Get Nigerians + others … | GAP (auto — verify) |
 | P — above today's market (best) | PICK118 | Attachment-as-a-service catalog: buyers rent heads per job; Commercial may use the best (P) heads at the choi… | PROCESS/RULE (not a claimable feature) |
 | P — above today's market (best) | INV006 | Site-cooling placement options: space, underwater, or deep water-filled holes | general wording only — PPA-17 64/206,028: "Existing cold sinks, such as deep water, underground, or space, may be used." |
 | P — above today's market (best) | INV-006 | INV-006 | ? |
@@ -387,7 +387,7 @@ The ask : "... ." Added : "".
 
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
-| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
+| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
 | M — equal to / a bit over today's market | INV123 | Linked addition to #122: stretching materials, and , applied as … | general wording only — PPA-20C 64/209,170: "a vapor-permeable, liquid-proof layer that lets a sealed unit or pack breat… |
 | M — equal to / a bit over today's market | INV-331 | INV-331 | ? |
 | P — above today's market (best) | HVENTHEAT1 | vent heat through the half-pipe / almost-closed tunnel wall so the filled stack does not overheat  the owner… | GAP (auto — verify) |
@@ -553,9 +553,9 @@ The ask : "... ." Added : "".
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
 | C — just under / equal to today's market (floor) | INV117 | When every bit is needed: unneeded bits get bounced back (returned to the store), diverted (routed to another… | FILED — PPA-FS-D 64/205,065: "a jam detector triggering immediate recycle, dump, or divert" |
-| M — equal to / a bit over today's market | INV325 | IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
+| M — equal to / a bit over today's market | INV325 | IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
 | M — equal to / a bit over today's market | INV305 | HEXAGON SPIDER SELF-DRIVING FACTORY (extends #301): "" — h… | FILED — PPA-19 64/209,179: "hexapod walking work units" |
-| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
+| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
 | P — above today's market (best) | PICK97 | Micro/mini climber swarm with vacuum + gecko + micro-spine pads and Syldrun adhesion-health check (#292), aut… | GAP (auto — verify) |
 | P — above today's market (best) | PICK95 | Telescoping leg-extension kit with auto-deploying wide outriggers that lock before any extend, kept only on m… | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 
@@ -870,7 +870,7 @@ The ask : "... ." Added : "".
 
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
-| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
+| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
 | M — equal to / a bit over today's market | INV123 | Linked addition to #122: stretching materials, and , applied as … | general wording only — PPA-20C 64/209,170: "a vapor-permeable, liquid-proof layer that lets a sealed unit or pack breat… |
 | M — equal to / a bit over today's market | INV-331 | INV-331 | ? |
 | P — above today's market (best) | HVENTHEAT1 | vent heat through the half-pipe / almost-closed tunnel wall so the filled stack does not overheat  the owner… | GAP (auto — verify) |
@@ -1170,7 +1170,7 @@ The ask : "... ." Added : "".
 
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
-| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
+| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
 | M — equal to / a bit over today's market | PICK171 | Interleaved cooling channels as the first "shape" change for HBM/memory stacks: mid thermal rise ~0.45 of a s… | general wording only — PPA-19 64/209,179: "[0082] Interleaved cooling channels 508 are provided in or beside the stack.… |
 | M — equal to / a bit over today's market | PICK--6 | three-stage latch ladder (picked "6 yes"): strip array, diverse-shape latch pair, big and small pilot-… | general wording only — PN-4 64/209,213: "16 Pinholes: parts and arrangement; applications to FS-C, PPA-16 3301, 3302, 3… |
 | P — above today's market (best) | HADOPT-NECK1 | , kind of like the chambers  gpu link chamber cooling c… | general wording only — PN-4 64/209,213: "16 Pinholes: parts and arrangement; applications to FS-C, PPA-16 3301, 3302, 3… |
@@ -1290,7 +1290,7 @@ The ask : "... ." Added : "".
 
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
-| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
+| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
 | M — equal to / a bit over today's market | INV123 | Linked addition to #122: stretching materials, and , applied as … | general wording only — PPA-20C 64/209,170: "a vapor-permeable, liquid-proof layer that lets a sealed unit or pack breat… |
 | M — equal to / a bit over today's market | INV-331 | INV-331 | ? |
 | P — above today's market (best) | HVENTHEAT1 | vent heat through the half-pipe / almost-closed tunnel wall so the filled stack does not overheat  the owner… | GAP (auto — verify) |
@@ -1338,7 +1338,7 @@ The ask : "... ." Added : "".
 | C — just under / equal to today's market (floor) | INV317 | (sealed, named only) | SEALED |
 | M — equal to / a bit over today's market | HSPILL2 | compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm  compute cooling battery store… | general wording only — PPA-20A 64/209,196: "1–5 Ref. Part Where it goes What it does Made of / kind 10 Power island Sam… |
 | M — equal to / a bit over today's market | PICK197 | PPA-4 campus (row #3) site build and commissioning order: pour pads; set factory-built compute block 32 with … | FILED — PPA-20A 64/209,196: "(1) Pour pads. (2) Set a factory-built compute block 32 with its power skid 36 and cooling… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | PTHROTL1 | #148 Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 | P — above today's market (best) | INV148 | Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits into … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 
@@ -1760,7 +1760,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | PICK--2 | standalone fin-block provisional with no model-only claim fin heat cool liquid water oil dielectric copper ra… | general wording only — PN-4 64/209,213: "55 new-matter rows over 16 of the 18 filings (none for PPA-3 or PPA-14) and 17… |
 | P — above today's market (best) | HFINSWEEP1 | best fins shapes and sizes (""): sweep plate, pin round/hex, stretch… | general wording only — PN-3 64/209,221: "8 (new) Assembly sequence flow sheet, ten steps 1200, 1202, 1204, 1206, 1208, … |
 | P — above today's market (best) | INV317 | (sealed, named only) | SEALED |
-| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
+| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
 
 ### #117 — When every bit is needed: unneeded bits get bounced back (returned to the store), diverted (routed to another...
 - **C/M/P:** C · **Bundle:** —
@@ -2028,7 +2028,7 @@ The ask : "... ." Added : "".
 | C — just under / equal to today's market (floor) | INV317 | (sealed, named only) | SEALED |
 | M — equal to / a bit over today's market | HSPILL2 | compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm  compute cooling battery store… | general wording only — PPA-20A 64/209,196: "1–5 Ref. Part Where it goes What it does Made of / kind 10 Power island Sam… |
 | M — equal to / a bit over today's market | PICK197 | PPA-4 campus (row #3) site build and commissioning order: pour pads; set factory-built compute block 32 with … | FILED — PPA-20A 64/209,196: "(1) Pour pads. (2) Set a factory-built compute block 32 with its power skid 36 and cooling… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | PTHROTL1 | #148 Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 | P — above today's market (best) | PSTACKROT1 | #148 Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 
@@ -2090,7 +2090,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | INV153 | Container-as-rack and volumetric fill; room, wall, or floor used as the rack | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 
 ### #139 — The virtual / software-defined logical cores, so the endless-cores design can run as software cores too: digital and...
 - **C/M/P:** C · **Bundle:** —
@@ -2148,7 +2148,7 @@ The ask : "... ." Added : "".
 | C — just under / equal to today's market (floor) | INV317 | (sealed, named only) | SEALED |
 | M — equal to / a bit over today's market | HSPILL2 | compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm  compute cooling battery store… | general wording only — PPA-20A 64/209,196: "1–5 Ref. Part Where it goes What it does Made of / kind 10 Power island Sam… |
 | M — equal to / a bit over today's market | PICK197 | PPA-4 campus (row #3) site build and commissioning order: pour pads; set factory-built compute block 32 with … | FILED — PPA-20A 64/209,196: "(1) Pour pads. (2) Set a factory-built compute block 32 with its power skid 36 and cooling… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | PTHROTL1 | #148 Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 | P — above today's market (best) | INV148 | Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits into … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 
@@ -2162,7 +2162,7 @@ The ask : "... ." Added : "".
 |---|---|---|---|
 | C — just under / equal to today's market (floor) | INV317 | (sealed, named only) | SEALED |
 | M — equal to / a bit over today's market | PICK112 | Self-describing smart attachments: each head carries an ID + spec chip so Syldrun auto-loads its gait, limits… | GAP (auto — verify) |
-| M — equal to / a bit over today's market | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| M — equal to / a bit over today's market | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | INV154 | Per-component housings in a shared cooling medium | FILED — PPA-FS-G 64/205,090: "No co-inventor. Docket: JX-PPA-FS-G Technical field This disclosure relates to containers… |
 | P — above today's market (best) | HSPHERE1 | #154 Per-component sphere (or best-fit) housings in a shared conductive cooling medium : each sphere,… | FILED — PPA-FS-G 64/205,090: "No co-inventor. Docket: JX-PPA-FS-G Technical field This disclosure relates to containers… |
 | P — above today's market (best) | PSPHERE1 | #154 Per-component sphere (or best-fit) housings in a shared conductive cooling medium : each sphere,… | FILED — PPA-FS-G 64/205,090: "No co-inventor. Docket: JX-PPA-FS-G Technical field This disclosure relates to containers… |
@@ -2177,7 +2177,7 @@ The ask : "... ." Added : "".
 |---|---|---|---|
 | C — just under / equal to today's market (floor) | INV317 | (sealed, named only) | SEALED |
 | M — equal to / a bit over today's market | PICK112 | Self-describing smart attachments: each head carries an ID + spec chip so Syldrun auto-loads its gait, limits… | GAP (auto — verify) |
-| M — equal to / a bit over today's market | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| M — equal to / a bit over today's market | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | INV154 | Per-component housings in a shared cooling medium | FILED — PPA-FS-G 64/205,090: "No co-inventor. Docket: JX-PPA-FS-G Technical field This disclosure relates to containers… |
 | P — above today's market (best) | HSPHERE1 | #154 Per-component sphere (or best-fit) housings in a shared conductive cooling medium : each sphere,… | FILED — PPA-FS-G 64/205,090: "No co-inventor. Docket: JX-PPA-FS-G Technical field This disclosure relates to containers… |
 | P — above today's market (best) | PSPHERE1 | #154 Per-component sphere (or best-fit) housings in a shared conductive cooling medium : each sphere,… | FILED — PPA-FS-G 64/205,090: "No co-inventor. Docket: JX-PPA-FS-G Technical field This disclosure relates to containers… |
@@ -2207,7 +2207,7 @@ The ask : "... ." Added : "".
 |---|---|---|---|
 | C — just under / equal to today's market (floor) | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
 | M — equal to / a bit over today's market | INV317 | (sealed, named only) | SEALED |
-| M — equal to / a bit over today's market | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
+| M — equal to / a bit over today's market | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
 | P — above today's market (best) | INV319 | NEW FUEL + BEST FUEL/POWER COMBOS FOR ALL the PLATFORMS : " use… | FILED — PPA-19 64/209,179: "The carrier itself may drive on its gear to maneuver on the ground before flying and after … |
 | P — above today's market (best) | HBIKEDT1 | #157 Bicycle-drivetrain-inspired selectable-ratio mechanism: spokes, multiple lined-up gears of different siz… | general wording only — PPA-20B 64/209,206: "57) door or a fully open side fed by many straight feeder paths 842 Cone Be… |
 | P — above today's market (best) | INV157 | Bicycle-drivetrain-inspired selectable-ratio mechanism: spokes, multiple lined-up gears of different sizes,... | general wording only — PPA-20B 64/209,206: "57) door or a fully open side fed by many straight feeder paths 842 Cone Be… |
@@ -2296,7 +2296,7 @@ The ask : "... ." Added : "".
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
 | C — just under / equal to today's market (floor) | INV317 | (sealed, named only) | SEALED |
-| M — equal to / a bit over today's market | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| M — equal to / a bit over today's market | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | M — equal to / a bit over today's market | PICK112 | Self-describing smart attachments: each head carries an ID + spec chip so Syldrun auto-loads its gait, limits… | GAP (auto — verify) |
 | P — above today's market (best) | INV148 | Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits into … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
 | P — above today's market (best) | PSTACKROT1 | #148 Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
@@ -2315,7 +2315,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | HSPILL2 | compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm  compute cooling battery store… | general wording only — PPA-20A 64/209,196: "1–5 Ref. Part Where it goes What it does Made of / kind 10 Power island Sam… |
 | P — above today's market (best) | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 
 ### #154 — Per-component housings in a shared cooling medium
 - **C/M/P:** C · **Bundle:** —
@@ -2456,7 +2456,7 @@ The ask : "... ." Added : "".
 - **C/M/P:** C · **Bundle:** —
 - **The words:** " th — *, America/Los_Angeles status: simmed earlier (/, STEP4-SIM-LIBRARY; see SIM-REGISTRY)…*
 - **Filed status:** FILED — PPA-FS-C 64/205,061: "FURTHER DETAILED DESCRIPTION [S01] Squeezable and fluid-driven channels. A path may be a compressible spring- or V-shaped channel, a hose, wire, or cable analog, that is…"  (auto term-match (counsel to confirm))
-- **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): C-tier of INV092 (Converter-pair / gate-circumvent lever: a converte); P-tier of INV325 (IN-SITU HUNGER MODEL (the Grok share "In-S); C-tier of HGATE1 (the gate-geometry / multi-gate lever: try); P-tier of HLANE2 (the stacked / ne…
+- **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): C-tier of INV092 (Converter-pair / gate-circumvent lever: a converte); P-tier of INV325 (IN-SITU HUNGER MODEL (the project-tooling share "In-S); C-tier of HGATE1 (the gate-geometry / multi-gate lever: try); P-tier of HLANE2 (the stacked / ne…
 
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
@@ -2876,7 +2876,7 @@ The ask : "... ." Added : "".
 - **C/M/P:** C · **Bundle:** —
 - **The words:** (see source) — **
 - **Filed status:** FILED — PPA-FS-A 64/205,038: "A light path may run together with a slightly slower energy path so that the two sync at an endpoint that cannot keep up with light alone. The charge given to bits or cl…"  (auto term-match + catalog family agree (counsel to confirm))
-- **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): P-tier of INV092 (Converter-pair / gate-circumvent lever: a converte); P-tier of INV109 (CORRECTION / purpose record — Syldrun’s main purpo); P-tier of INV325 (IN-SITU HUNGER MODEL (the Grok share "In-S); M-tier of HGATE1 (the gate-geometr…
+- **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): P-tier of INV092 (Converter-pair / gate-circumvent lever: a converte); P-tier of INV109 (CORRECTION / purpose record — Syldrun’s main purpo); P-tier of INV325 (IN-SITU HUNGER MODEL (the project-tooling share "In-S); M-tier of HGATE1 (the gate-geometr…
 
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
@@ -3019,7 +3019,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | INV153 | Container-as-rack and volumetric fill; room, wall, or floor used as the rack | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | M — equal to / a bit over today's market | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | INV275 | SYLDRUN BAIT / DECEPTION LAYER (in PPA-17 as "control layer") | FILED — PPA-17 64/206,028: "A converter pair (a splitting converter before a gate and a reinstater after it) lets more,… |
 
 ### #201 — Fiber optics uses the already-logged prism, diffraction, and angle-bounce ideas; perhaps the correct prism and/or...
@@ -3064,7 +3064,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | INV153 | Container-as-rack and volumetric fill; room, wall, or floor used as the rack | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | M — equal to / a bit over today's market | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | INV275 | SYLDRUN BAIT / DECEPTION LAYER (in PPA-17 as "control layer") | FILED — PPA-17 64/206,028: "A converter pair (a splitting converter before a gate and a reinstater after it) lets more,… |
 
 ### #204 — Alternative optical medium direction, including silicon or pliable glass-type optics (not a required fiber-plus-optics pair)
@@ -3095,7 +3095,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 
 ### #206 — Lens-like, glasses-like refocusing for ADC or other converter inputs, together with the rest that may help, tied to...
 - **C/M/P:** C · **Bundle:** —
@@ -3140,7 +3140,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 
 ### #209 —  - a totally new converter concept - while...
 - **C/M/P:** C · **Bundle:** —
@@ -3155,7 +3155,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 
 ### #210 — , with diverted energy sent, with Syldrun's...
 - **C/M/P:** C · **Bundle:** —
@@ -3184,7 +3184,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | INV153 | Container-as-rack and volumetric fill; room, wall, or floor used as the rack | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | M — equal to / a bit over today's market | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | INV275 | SYLDRUN BAIT / DECEPTION LAYER (in PPA-17 as "control layer") | FILED — PPA-17 64/206,028: "A converter pair (a splitting converter before a gate and a reinstater after it) lets more,… |
 
 ### #212 — Replacing or removing the analog front end of an ADC or DAC, because the analog has to be replaced somehow and the owner...
@@ -3230,7 +3230,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 
 ### #215 — A 'new new analog' front that takes in, say, waves, then converts them to bits or whatever, asking whether one of...
 - **C/M/P:** C · **Bundle:** PN-8D
@@ -3277,7 +3277,7 @@ The ask : "... ." Added : "".
 | P — above today's market (best) | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 
-### #218 — Inputs ; and a standing apply-all rule: make sure diodes are...
+### #218 — Inputs ; and a standing apply-all rule: ensure diodes are...
 - **C/M/P:** C · **Bundle:** PN-8D
 - **The words:** " " — * | America/Los_Angeles*
 - **Filed status:** general wording only — PPA-FS-A 64/205,038: "[S06] Endpoint stages. Inputs may receive bits traveling as light or waves on photodiodes, and diodes may be included in every combination."  (auto term-match (counsel to confirm))
@@ -3350,7 +3350,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 
 ### #223 — Syldrun's , used to offset, compensate, boost, or...
 - **C/M/P:** C · **Bundle:** —
@@ -3386,7 +3386,7 @@ The ask : "... ." Added : "".
 - **C/M/P:** C · **Bundle:** PN-8D
 - **The words:** " 📱" — * | America/Los_Angeles*
 - **Filed status:** general wording only — PN-4 64/209,213: "diodes; C-shape path"  (manual (grep check))
-- **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): M-tier of INV141 (Reverse-time retrieval bubbles: attached bubbles c); M-tier of INV325 (IN-SITU HUNGER MODEL (the Grok share "In-S); P-tier of INV327 (Inflated, high-salience Syldrun baits that force i); M-tier of HTASKC1 (the rebuild-to-…
+- **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): M-tier of INV141 (Reverse-time retrieval bubbles: attached bubbles c); M-tier of INV325 (IN-SITU HUNGER MODEL (the project-tooling share "In-S); P-tier of INV327 (Inflated, high-salience Syldrun baits that force i); M-tier of HTASKC1 (the rebuild-to-…
 
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
@@ -3904,7 +3904,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | M — equal to / a bit over today's market | INV153 | Container-as-rack and volumetric fill; room, wall, or floor used as the rack | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | HSPILL2 | compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm  compute cooling battery store… | general wording only — PPA-20A 64/209,196: "1–5 Ref. Part Where it goes What it does Made of / kind 10 Power island Sam… |
 
 ### #260 — Store-feed and everywhere application of the already-logged stacked-c…
@@ -3919,7 +3919,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | M — equal to / a bit over today's market | INV153 | Container-as-rack and volumetric fill; room, wall, or floor used as the rack | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
-| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| P — above today's market (best) | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | P — above today's market (best) | HSPILL2 | compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm  compute cooling battery store… | general wording only — PPA-20A 64/209,196: "1–5 Ref. Part Where it goes What it does Made of / kind 10 Power island Sam… |
 
 ### #261 — A stripped path architecture with no store and no store-feed, just pa…
@@ -4114,7 +4114,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
 | M — equal to / a bit over today's market | INV319 | NEW FUEL + BEST FUEL/POWER COMBOS FOR ALL the PLATFORMS : " use… | FILED — PPA-19 64/209,179: "The carrier itself may drive on its gear to maneuver on the ground before flying and after … |
 | P — above today's market (best) | INV-343 | INV-343 | ? |
-| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
+| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
 | P — above today's market (best) | INV153 | Container-as-rack and volumetric fill; room, wall, or floor used as the rack | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 
 ### #274 — NEW STRUCTURES + PARTICLE-ACCELERATOR PRINCIPLES (in PPA-17)
@@ -4160,7 +4160,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | HC6FLOODPWR1 | C6 module using flood water to power vault interior + cooling (-) water power cooling | general wording only — PN-7 64/209,246: "The fibre-reinforced ice material is described in the filed application 64/204… |
 | P — above today's market (best) | INV-343 | INV-343 | ? |
 | P — above today's market (best) | HBONE | B1 steam-riser-preserving retrofit picked now: whole-building B1a and staged apartment-by-apartment B1b, ener… | general wording only — PN-6 64/209,228: "All configs kept: B1a whole-building, B1b staged, E-auto, E-HP, E-gas, E- hybr… |
-| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
+| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
 
 ### #277 — NOSE-PRINCIPLE INLETS + control-layer roll-up (in PPA-17)
 - **C/M/P:** C · **Bundle:** —
@@ -4215,7 +4215,7 @@ The ask : "... ." Added : "".
 
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
-| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
+| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
 | M — equal to / a bit over today's market | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | M — equal to / a bit over today's market | INV153 | Container-as-rack and volumetric fill; room, wall, or floor used as the rack | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | PCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
@@ -4234,7 +4234,7 @@ The ask : "... ." Added : "".
 | M — equal to / a bit over today's market | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
 | M — equal to / a bit over today's market | INV319 | NEW FUEL + BEST FUEL/POWER COMBOS FOR ALL the PLATFORMS : " use… | FILED — PPA-19 64/209,179: "The carrier itself may drive on its gear to maneuver on the ground before flying and after … |
 | P — above today's market (best) | INV-343 | INV-343 | ? |
-| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
+| P — above today's market (best) | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
 | P — above today's market (best) | PBIKEDT1 | #157 Bicycle-drivetrain-inspired selectable-ratio mechanism: spokes, multiple lined-up gears of different siz… | general wording only — PPA-20B 64/209,206: "57) door or a fully open side fed by many straight feeder paths 842 Cone Be… |
 
 ### #282 — MAKING METHODS COMBINED (–; PPA-17 disclosure, no claims)
@@ -4306,7 +4306,7 @@ The ask : "... ." Added : "".
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
 | C — just under / equal to today's market (floor) | INV317 | (sealed, named only) | SEALED |
-| M — equal to / a bit over today's market | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
+| M — equal to / a bit over today's market | INV321 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIE… | GAP |
 | M — equal to / a bit over today's market | INV275 | SYLDRUN BAIT / DECEPTION LAYER (in PPA-17 as "control layer") | FILED — PPA-17 64/206,028: "A converter pair (a splitting converter before a gate and a reinstater after it) lets more,… |
 | P — above today's market (best) | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
 | P — above today's market (best) | PTHROTL1 | #148 Card 2 path / flow throttle-check: when the tough road is at a standstill or super slow, the job splits … | general wording only — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed… |
@@ -4432,9 +4432,9 @@ The ask : "... ." Added : "".
 | P — above today's market (best) | INV262 | Pocket-hose style inflate/deflate, and snake-like muscle constriction… | FILED — PPA-16 64/205,358: "inflatable and constricting sections" |
 | P — above today's market (best) | HSYSCOOL1 | the system-wide distributed cooling network : build the cooling so it runs through the entire system,… | GAP (auto — verify) |
 
-### #295 — FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/im…
+### #295 — FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/im…
 - **C/M/P:** OPEN · **Bundle:** —
-- **The words:** "Concepts to make sure ppl don't go hungry" — * *
+- **The words:** "Concepts to ensure ppl don't go hungry" — * *
 - **Filed status:** general wording only — PPA-19 64/209,179: "as a food-security rider on the factory"  (manual (grep check))
 - **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): P-tier of INV036 (CPU plus core, and qubits invented from the words); P-tier of INV116 (Treat the stores / warehouses like parking garages); M-tier of INV146 (Plumbing: self-contained flood / empty / seal arch); P-tier of INV273 (VORTEX / TORNADO…
 
@@ -4524,7 +4524,7 @@ The ask : "... ." Added : "".
 
 ### #301 — SELF-BUILDING AUTONOMOUS FACTORY: whole factories built super fast by a self-building machine (inside-out, reverse, or best way), stacked with mats and fuel/so…
 - **C/M/P:** OPEN · **Bundle:** —
-- **The words:** "(relayed verbatim, the handwritten notebook pages, best reading of the handwriting; sealed lines replaced by pointers): Page A: "Use of metal lathes" (crossed out) - Concepts to make sure ppl don't go hungry. - Get Nigerians + others here possibly running the self sufficient farm" — * *
+- **The words:** "(relayed verbatim, the handwritten notebook pages, best reading of the handwriting; sealed lines replaced by pointers): Page A: "Use of metal lathes" (crossed out) - Concepts to ensure ppl don't go hungry. - Get Nigerians + others here possibly running the self sufficient farm" — * *
 - **Filed status:** FILED — PPA-20D 64/209,236: "Ref. Part Where it goes What it does Made of / kind Sub- assembly (proposed) 1 100 Factory system Whole factory at the site Self-building factory of work top level units…"  (auto term-match + catalog family agree (counsel to confirm))
 - **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): P-tier of INV001 (Original 6 began with the tow/service vehicle (Sta); C-tier of INV116 (Treat the stores / warehouses like parking garages); P-tier of INV329 (Creature-form combos (armor + pill bug + mole / be); P-tier of INV364 (Storage for arms…
 
@@ -4539,7 +4539,7 @@ The ask : "... ." Added : "".
 
 ### #302 — LEARNING SECURITY OBSERVER, ASK-FIRST + ALL-UNDOABLE: a learning security observer brain in a super-secure area that learns, makes new and better counters and …
 - **C/M/P:** OPEN · **Bundle:** —
-- **The words:** "(relayed verbatim, the handwritten notebook pages, best reading of the handwriting; sealed lines replaced by pointers): Page A: "Use of metal lathes" (crossed out) - Concepts to make sure ppl don't go hungry. - Get Nigerians + others here possibly running the self sufficient farm" — * *
+- **The words:** "(relayed verbatim, the handwritten notebook pages, best reading of the handwriting; sealed lines replaced by pointers): Page A: "Use of metal lathes" (crossed out) - Concepts to ensure ppl don't go hungry. - Get Nigerians + others here possibly running the self sufficient farm" — * *
 - **Filed status:** FILED — PPA-15 64/205,101: "Brains and observers"  (manual (grep check))
 - **Chosen by:** sims: LIB-rise_vs_warning (sim library, added); LIB-askfirst_73 (sim library, added); LIB-dock_78 (sim library, added); LIB-universal_interface_92 (sim library, added); LIB-observer_selfdiag_337 (sim library, added 2026-11-27)
 
@@ -4738,7 +4738,7 @@ The ask : "... ." Added : "".
 | P — above today's market (best) | PICK--3 | ideal-diode hive bus: MOSFET smart diode on the pooled-spare bus plus one-way power and coolant at each mini-… | GAP (auto — verify) |
 | P — above today's market (best) | CHOICE--1 | optional design choice SC--1 gpu compute tower stack link | optional design choice — GAP (needs the adopt words) |
 
-### #315 — SECURE CONTRACT-FAB STRATEGY (TS-STRAT, sealed strategy, named only; acis14-run/sealed/MANUFACTURING-STRATEGY-SEALED.md; X1 split-secret bound)
+### #315 — SECURE CONTRACT-FAB STRATEGY (TS-STRAT, sealed strategy, named only; ref-item14-run/sealed/MANUFACTURING-STRATEGY-SEALED.md; X1 split-secret bound)
 - **C/M/P:** n/a · **Bundle:** —
 - **The words:** the — *TRADE SECRET / SEALED strategy; added audit; lawyer flag*
 - **Filed status:** SEALED  (manual (grep check))
@@ -4828,9 +4828,9 @@ The ask : "... ." Added : "".
 | P — above today's market (best) | HCONRACK1 | #153 Container-as-rack / volumetric fill (and  folded in): today a container is pretty m… | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 | P — above today's market (best) | INV153 | Container-as-rack and volumetric fill; room, wall, or floor used as the rack | FILED — PPA-FS-G 64/205,090: "In the container-as-rack form, power, cooling, and support are built into the enclosure f… |
 
-### #321 — WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v1 = the Sep 29 2026 plan, public on X (post …
+### #321 — WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v1 = the Sep 29 2026 plan, public on X (post …
 - **C/M/P:** n/a · **Bundle:** PN-8BC — claims APPROVED via chat 
-- **The words:** the (v1 the Grok-share plan, public;   ;   link) — *the (v1 the Grok-share plan, public;   ;  5:…*
+- **The words:** the (v1 the project-tooling-share plan, public;   ;   link) — *the (v1 the project-tooling-share plan, public;   ;  5:…*
 - **Filed status:** GAP  (manual (grep check))
 - **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): P-tier of INV003 (Wellspring power and compute campus (PPA-4), incl.); P-tier of INV088 (Syldrun standing inventorship-preservation command); P-tier of INV134 (Separate permanent kill-switch stamp on everything); P-tier of INV138 (The hypervisor l…
 
@@ -4845,7 +4845,7 @@ The ask : "... ." Added : "".
 
 ### #322 — HELIOMESH + HELIOMESH PRIME (the space solar power relay chain) + STATION POWER + SPACE RESCUE SPIDERS: verbatim "HelioMesh and HelioMesh Prime came fro…
 - **C/M/P:** n/a · **Bundle:** PN-8BC — claims APPROVED via chat 
-- **The words:** simmed (heliomesh-prime-, hm_*_301 sims, STEP4-SIM-LIBRARY); sealed military line S-L (names only); optional ideas only as sealed choices #137+; prior-art heavy (SBSP well known) - counsel (counsel) to weigh the store-and-forward chain, father-hub network and rescue-spider modes; ask whether the Grok cha — *simmed (heliomesh-prime-, hm_*_301 sims, STEP4-SIM-LIBRARY); sealed military line S-L (names only); optional ideas only as se…*
+- **The words:** simmed (heliomesh-prime-, hm_*_301 sims, STEP4-SIM-LIBRARY); sealed military line S-L (names only); optional ideas only as sealed choices #137+; prior-art heavy (SBSP well known) - counsel (counsel) to weigh the store-and-forward chain, father-hub network and rescue-spider modes; ask whether the project-tooling cha — *simmed (heliomesh-prime-, hm_*_301 sims, STEP4-SIM-LIBRARY); sealed military line S-L (names only); optional ideas only as se…*
 - **Filed status:** GAP  (manual (grep check))
 - **Chosen by:** combine (Q20 tiers, TIERS-ALL-ITEMS-): M-tier of HSTL317 (see-thru jets planes drones anything new way of ma); M-tier of HSHIELDSPC1 (adding the space creature/bug units as retrieve-or); P-tier of HVORTEX2 (whirlpool vortex spinning with the making methods); P-tier of HTRAPFAB1 (fabri…
 
@@ -4888,7 +4888,7 @@ The ask : "... ." Added : "".
 | P — above today's market (best) | INV181 | Direction, 100% project: use all of the already-logged stuff, words, ideas, and methods to improve or reinvent… | NOT-A-PRODUCT |
 | P — above today's market (best) | HSPHERE1 | #154 Per-component sphere (or best-fit) housings in a shared conductive cooling medium : each sphere,… | FILED — PPA-FS-G 64/205,090: "No co-inventor. Docket: JX-PPA-FS-G Technical field This disclosure relates to containers… |
 
-### #325 — IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created): verbatim msg 1 "Build an interacti…
+### #325 — IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created): verbatim msg 1 "Build an interacti…
 - **C/M/P:** n/a · **Bundle:** —
 - **The words:** "In-Situ Hunger Model: 3D Climate Solution" — **
 - **Filed status:** NOT-A-PRODUCT  (manual (grep check))
@@ -4903,7 +4903,7 @@ The ask : "... ." Added : "".
 | P — above today's market (best) | INV163 | Compressible spring- or VVV-shaped channel (hose / wire / cable analog) that can be squeezed to slow, stop, o… | FILED — PPA-FS-C 64/205,061: "FURTHER DETAILED DESCRIPTION [S01] Squeezable and fluid-driven channels. A path may be a … |
 | P — above today's market (best) | INV191 | Energy-per-bit right-sizing: , never extra… | FILED — PPA-FS-A 64/205,038: "A light path may run together with a slightly slower energy path so that the two sync at … |
 
-### #326 — SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solvency: Interactive 3D US National Debt Solver", created): verbati…
+### #326 — SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solvency: Interactive 3D US National Debt Solver", created): verbati…
 - **C/M/P:** n/a · **Bundle:** —
 - **The words:** "Solvency: Interactive 3D US National Debt Solver" — **
 - **Filed status:** NOT-A-PRODUCT  (manual (grep check))
@@ -4972,7 +4972,7 @@ The ask : "... ." Added : "".
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
 | C — just under / equal to today's market (floor) | HLOWTIERWIN | lower tiers already equal or beat today named commercial products more build options fin heat cool liquid wat… | GAP (auto — verify) |
-| M — equal to / a bit over today's market | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
+| M — equal to / a bit over today's market | INV295 | FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run… | general wording only — PPA-19 64/209,179: "as a food-security rider on the factory" |
 | M — equal to / a bit over today's market | HSPILL2 | compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm  compute cooling battery store… | general wording only — PPA-20A 64/209,196: "1–5 Ref. Part Where it goes What it does Made of / kind 10 Power island Sam… |
 | P — above today's market (best) | HBONE | B1 steam-riser-preserving retrofit picked now: whole-building B1a and staged apartment-by-apartment B1b, ener… | general wording only — PN-6 64/209,228: "All configs kept: B1a whole-building, B1b staged, E-auto, E-HP, E-gas, E- hybr… |
 | P — above today's market (best) | INV-343 | INV-343 | ? |
@@ -5347,7 +5347,7 @@ The ask : "... ." Added : "".
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
 | C — just under / equal to today's market (floor) | INV075 | Anatomy / biomimicry inspiration: human anatomy inside and out (hearts, bladder, intestines, eyes) plus anima… | GAP |
-| M — equal to / a bit over today's market | PICK211 | Grok's review fixes for that pitch (show a link budget, space-laser thermal margin, ground laser-to-PV test f… | GAP (auto — verify) |
+| M — equal to / a bit over today's market | PICK211 | project-tooling's review fixes for that pitch (show a link budget, space-laser thermal margin, ground laser-to-PV test f… | GAP (auto — verify) |
 | M — equal to / a bit over today's market | HFILED269 | #269 battery pack filed in PPA-17 claims 68-74: honeycomb cells in chamber walls, pocket buffer, thermal hold… | FILED — PPA-17 64/206,028: "FIG. 41 shows a battery pack with cells in a honeycomb in the chamber walls, a pocket buffe… |
 | P — above today's market (best) | PICK130 | Water exchanges instead of long bores (PUBLIC practice, e.g. SDCWA-Arizona exchange talks 2026): desal water … | general wording only — PPA-20D 64/209,236: "SA-14 the stack connect to a rack manifold or site loop 67 510 Stepped stac… |
 | P — above today's market (best) | EN-R05 | light to chemical (plants) | FILED — PPA-20A 64/209,196: "1–5 Ref. Part Where it goes What it does Made of / kind 10 Park One common site Holds seve… |
@@ -5556,7 +5556,7 @@ The ask : "... ." Added : "".
 
 | Tier (market position) | Version id | Plain name | Filed status |
 |---|---|---|---|
-| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
+| C — just under / equal to today's market (floor) | INV325 | IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created Aug 26 2026… | NOT-A-PRODUCT |
 | M — equal to / a bit over today's market | INV123 | Linked addition to #122: stretching materials, and , applied as … | general wording only — PPA-20C 64/209,170: "a vapor-permeable, liquid-proof layer that lets a sealed unit or pack breat… |
 | M — equal to / a bit over today's market | INV-331 | INV-331 | ? |
 | P — above today's market (best) | HVENTHEAT1 | vent heat through the half-pipe / almost-closed tunnel wall so the filled stack does not overheat  the owner… | GAP (auto — verify) |
@@ -5653,7 +5653,7 @@ The ask : "... ." Added : "".
 | P — above today's market (best) | HSPACEREGEN | regenerative cooling: coolant runs through hot walls first, then is used (preheat or reuse) | general wording only — PPA-17 64/206,028: "48) include: swirl elements and vortex generators in coolant or air chambers… |
 | P — above today's market (best) | INV100 | Ocean-wave + water-viscosity / oscillatory-flow lever: apply the principles behind ocean waves and water visc… | GAP |
 
-### #376 — P27 first-time decontamination-method options (hedged):  a vortex bath might do it; or ions; st…
+### #376 — P27 first-time decontamination-method options (hedged):  a vortex bath might execute the step; or ions; st…
 - **C/M/P:** OPEN · **Bundle:** PN-8BC
 - **The words:** "?" / "Or ions" /  — *,; "not sure", "might", "if possible without affecting cost" stay hedged; P27; tests/sims choose (Q53)*
 - **Filed status:** GAP  (manual (grep check))

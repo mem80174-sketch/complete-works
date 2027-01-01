@@ -1,7 +1,7 @@
 import re
-P='/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/01-MYSTERIUM-BUNDLE-002-SPECIFICATION.md'
+P='repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/01-MYSTERIUM-BUNDLE-002-SPECIFICATION.md'
 s=open(P).read()
-px=open('/workspace/cargo-extratier-/partx.md').read().strip('\n')
+px=open('repo-path/cargo-extratier-/partx.md').read().strip('\n')
 def rep(old,new,count=1):
     global s
     assert s.count(old)>=1, old[:80]

@@ -1,5 +1,5 @@
 import subprocess,re,hashlib,os
-R='/workspace/legal/provisional-packets-new'
+R='repo-path/legal/provisional-packets-new'
 phrases=['via stacked cavity and bounce recapture','up from 69.44% baseline','6.36x lower logical error','99.13%','93.63%','101,993.31','6.85x','89.5','FoM','igure of merit','trapped-ion','all-photonic','potting','zeroiz']
 def text(p):
     if p.endswith('.pdf'): return subprocess.run(['pdftotext',p,'-'],capture_output=True,text=True).stdout

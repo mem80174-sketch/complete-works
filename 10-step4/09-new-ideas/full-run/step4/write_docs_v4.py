@@ -1,5 +1,5 @@
 import sys, json, csv, re, collections, datetime
-RUN='/workspace/legal/09-new-ideas/full-run-/'
+RUN='repo-path/legal/09-new-ideas/full-run-/'
 sys.path[:0]=[RUN+'sims',RUN+'step4']
 import audit_words_q69 as A
 from q69_sources import SRC
@@ -23,13 +23,13 @@ def applic(txt):
         if re.search(p,tl): return 'N/A','no probe, trigger, detection or reconstruction channel (topic: %s)'%nm
     return 'N/A','no probe, trigger, detection or reconstruction channel found in its text'
 ALL=[]
-ML=open('/workspace/legal/INVENTIONS-MASTER.md',encoding='utf-8').read.split('\n')
+ML=open('repo-path/legal/INVENTIONS-MASTER.md',encoding='utf-8').read.split('\n')
 for i,l in enumerate(ML):
     m=re.match(r'^\| *#?(\d+[a-z]?) *\|(.*)',l)
     if m:
         a,r=applic(m.group(2)); filed='filed' if re.search(r'FILED|64/2\d\d,\d{3}',m.group(2)) else 'unfiled / not stated'
         ALL.append({'source':'INVENTIONS-MASTER.md line %d'%(i+1),'item':'ROW #'+m.group(1),'title':A.safe(m.group(2).strip[:140]),'filed':filed,'applies':a,'reason':r})
-REG=json.load(open('/workspace/legal/STEP4-MASTER-INGEST-REGISTRY.json'))
+REG=json.load(open('repo-path/legal/STEP4-MASTER-INGEST-REGISTRY.json'))
 for k,v in REG['row_map'].items:
     a,r=applic(v.get('title','')+' '+v.get('category','')+' '+' '.join(v.get('knobs',[])))
     ALL.append({'source':'STEP4-MASTER-INGEST-REGISTRY.json row_map','item':'REGROW '+k,'title':A.safe(v.get('title','')[:140]),'filed':'see master','applies':a,'reason':r})
@@ -37,7 +37,7 @@ for k in REG['his_knobs']:
     a,r=applic(str(k)); 
     if a=='N/A': r='knob id only in the ingest registry (no text); mapped through its master row'
     ALL.append({'source':'STEP4-MASTER-INGEST-REGISTRY.json his_knobs','item':'KNOB '+str(k),'title':str(k),'filed':'see master','applies':a,'reason':r})
-IS=json.load(open('/workspace/legal/09-new-ideas/full-run-/ITEM-SIMS-.json'))
+IS=json.load(open('repo-path/legal/09-new-ideas/full-run-/ITEM-SIMS-.json'))
 for k,v in IS['sims'].items:
     txt=json.dumps(v)[:2000]; a,r=applic(txt)
     ALL.append({'source':'full-run- ITEM-SIMS-.json','item':k,'title':', '.join(v.get('serves',[])),'filed':'not stated','applies':a,'reason':r})
@@ -52,7 +52,7 @@ with open(RUN+'ALL-ITEMS-APPLICABILITY--V4.csv','w',newline='',encoding='utf-8')
 M,_=A.all_messages; cites=A.cited_ids
 prev={}
 try:
-    for r in csv.DictReader(open('/workspace/legal/09-new-ideas/full-run-/INCLUSION-MATRIX-.csv',encoding='utf-8')): prev[r['idea']]=r
+    for r in csv.DictReader(open('repo-path/legal/09-new-ideas/full-run-/INCLUSION-MATRIX-.csv',encoding='utf-8')): prev[r['idea']]=r
 except Exception: pass
 q69={r['id']:r for r in D['q69_rows']}
 rows=[]; sc=collections.Counter

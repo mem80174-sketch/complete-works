@@ -1,6 +1,6 @@
 import sys,json,re,os,datetime
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-G='/workspace/legal/09-new-ideas/'; RUN=G+'run-adopt8-full-/'; R=G+'run-all-/step4/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+G='repo-path/legal/09-new-ideas/'; RUN=G+'run-adopt8-full-/'; R=G+'run-all-/step4/'
 J=lambda f: json.load(open(R+f))
 nsA=J('NEEDS-SIM-CHECK-T3255A.json'); nsU=J('NEEDS-SIM-CHECK-.json'); rA=J('COMBINE-T3255A-RUNALL.json'); rU=J('COMBINE--RUNALL.json')
 sides=J('ADOPT10-ALL-SIDES-.json'); inc=J('INCLUSION-PER-MESSAGE-.json')
@@ -14,7 +14,7 @@ cross=rU['cross']
 def top(k,n=4): return ', '.join('%s %.2f'%(a,b) for a,b in cross[k]['top'][:n])
 tests=open(RUN+'scratch/tests-final.txt').read.strip if os.path.exists(RUN+'scratch/tests-final.txt') else 'TESTS-PENDING'
 ver_end=open(RUN+'scratch/verify-end-summary.txt').read.strip if os.path.exists(RUN+'scratch/verify-end-summary.txt') else 'END-CHECK-PENDING'
-words=sum(1 for _ in open('/workspace/legal/WORDS-MASTER.txt',encoding='utf-8'))
+words=sum(1 for _ in open('repo-path/legal/WORDS-MASTER.txt',encoding='utf-8'))
 nsims=nsU['registry_sims']
 # ---------------- RESULTS ----------------
 res=f"""# RESULTS — : adopt 8 picks (SC--1..8) + full combine loop incl. materials-making (Nov 28, 2026, 12:23-)
@@ -196,7 +196,7 @@ Words log: - verbatim logged (9,618 -> %s lines). Header typos fixed twice with 
 ## - words (verbatim copy from WORDS-MASTER.txt)
 ```
 """%(format(rU['msgs'],','),rU['mean_cov'],rU['flagged'],format(words,','))
-txt=open('/workspace/legal/WORDS-MASTER.txt',encoding='utf-8').read
+txt=open('repo-path/legal/WORDS-MASTER.txt',encoding='utf-8').read
 i=txt.index(''); nm+=txt[i:].strip+'\n```\n'
 open(RUN+'NO-MISSES-.md','w').write(nm)
 

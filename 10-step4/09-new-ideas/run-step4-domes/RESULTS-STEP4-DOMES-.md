@@ -108,7 +108,7 @@ Primary substrate: **Multi-Layer Breathable/Stretchable ETFE/ePTFE** (PV efficie
 | 12 | 3.4764 | `DOME-COMMS-HUB-1` | `PSILAPP1` | row#247 Silicon applied to a storecell-feed or store-feed concept, or to a silicon core, o |
 | 13 | 3.2383 | `DOME-JOINTS-RIBS-1` | `HFUELBATT-INDEX-T4128U1` | INDEX (pointers to the existing text, no new spec) of the fuels, batteries and energy conv |
 | 14 | 3.2190 | `DOME-JOINTS-RIBS-1` | `INV317` | SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open): "use my thin |
-| 15 | 3.2123 | `DOME-CLUSTER-1` | `INV325` | IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", |
+| 15 | 3.2123 | `DOME-CLUSTER-1` | `INV325` | IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", |
 
 ### Top Partners by Individual Dome Knob
 - **`DOME-CLUSTER-1`** (`2716` nonzero open partners): `INV325` (3.2123), `HENG-SPLIT-TRIPOD-T4124U1` (3.1743), `HMATSTR1` (3.1564)

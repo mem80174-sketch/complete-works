@@ -1,6 +1,6 @@
 import numpy as np, subprocess, json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-B='/workspace/legal/fair-retest-2026-12-29/batch1-devices/'
+B='repo-path/legal/fair-retest-2026-12-29/batch1-devices/'
 rng=np.random.default_rng(0); N=4000; R={}
 for frac in (0.01,0.05,0.2,0.5,0.94):
     q=np.zeros(N,int)

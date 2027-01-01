@@ -1,8 +1,8 @@
 """Mandatory full verbatim inclusion audit (): EVERY words-log entry (day one -> ) and EVERY master row checked.
 Writes INCLUSION-MATRIX-.csv (all messages, verbatim quote), ROW-MATRIX, and NO-MISSES counts json."""
 import json, re, csv, sys, collections
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
-G = '/workspace/legal/'; R = G + '09-new-ideas/run-fullrun-/'
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
+G = 'repo-path/legal/'; R = G + '09-new-ideas/run-fullrun-/'
 M = load; inc = {a['id']: a for a in json.load(open(R + 'step4/INCLUSION-PER-MESSAGE-.json'))}
 MT = open(G + 'INVENTIONS-MASTER.md').read; Q = open(G + '09-new-ideas/FULL-RUN-QUEUE-.md').read
 D = json.load(open(R + 'step4/IDDESC-.json'))

@@ -10,9 +10,9 @@ import re
 import sys
 import numpy as np
 
-OUT_DIR = "/workspace/legal/09-new-ideas/run-step4-domes-"
+OUT_DIR = "repo-path/legal/09-new-ideas/run-step4-domes-"
 R = OUT_DIR + "/step4/"
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 NEWK_DOMES_T7328U = [
     (

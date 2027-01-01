@@ -1,9 +1,17 @@
-# `11-software/`
+# 11-software/
 
-Software code, vbench repository, private tensor-lane code, legal scripts, and application utilities.
+## What Is In Here and Where to Look First
 
-- **Files:** 193
-- **Size:** 6.35 MB
+Software source code, benchmark tools (vbench), tensor-lane prototypes, and utility scripts.
+
+- **Files:** 194
+- **Size:** 6.37 MB
+
+### Most Useful Starting Files
+
+- [10-software-code/](10-software-code/): Core software stack and interlocks
+- [vbench-repo/](vbench-repo/): Benchmark suite repository
+- [private-tensor-lane-code-2026-12-26/](private-tensor-lane-code-2026-12-26/): Tensor-lane prototype code
 
 ## Subfolders
 

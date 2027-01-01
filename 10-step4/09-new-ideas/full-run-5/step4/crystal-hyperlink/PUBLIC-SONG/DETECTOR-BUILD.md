@@ -1,6 +1,6 @@
 # DETECTOR-BUILD : dark-port oil + smoke rig with a MULTI-SENSE ring
 
-Credit: the project, with the AI assistant review (Grok Bot). Build in the order given in `../BUILD-ORDER.md`. Prices are typical retail ranges as of late 2026. They were **not** checked live this session, so confirm before buying.
+Credit: the project, with the AI assistant review (project-tooling). Build in the order given in `../BUILD-ORDER.md`. Prices are typical retail ranges as of late 2026. They were **not** checked live this session, so confirm before buying.
 
 ## TIER-1 BOM (target under $300)
 | item | purpose | approx. |

@@ -9,8 +9,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-SIM_DIR = "/workspace/legal/bundle-11-high-fidelity-sims-2026-12-27"
-B11_DIR = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
+SIM_DIR = "repo-path/legal/bundle-11-high-fidelity-sims-2026-12-27"
+B11_DIR = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
 
 with open(os.path.join(SIM_DIR, "fea_results.json")) as f: fea = json.load(f)
 with open(os.path.join(SIM_DIR, "fea_1a_contours.json")) as f: fea_c = json.load(f)

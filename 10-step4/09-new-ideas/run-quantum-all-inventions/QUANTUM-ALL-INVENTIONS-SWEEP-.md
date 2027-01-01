@@ -38,7 +38,7 @@ Every quantum-relevant invention from INVENTIONS-MASTER.md and WORDS-MASTER.txt 
 | #224, #253, #257, #259  | Fading and solid capsules with dots (outer sacrificial fade layer + non-fading inner dots, Syldrun-timed) | Timed-envelope pulse shaping for coherent shuttling de-excitation and slow correlated 1/f noise suppression (cannot cancel white thermal/Johnson noise) | Core capsule/dot concepts in PN-8A/PN-8BC (64/209,401, 64/209,404); quantum noise-cancellation timing  is unfiled |
 | #345, #425, #15, #171  | Shock/vibration dampers (rubber, springs/coils, snap catchers in damper stack, noise-to-energy) | Cryocooler microphonic isolation (spring/coil + eddy-current dampers) and sympathetic-cooling ions as motional dampers | #345/#425 in MYSTERIUM-LEG-006 / unfiled notes; quantum cryostat damper integration is unfiled |
 | #24, #122-#124 | Magnetic/superconducting shielding; redesigning/stretching materials | Cryogenic magnetic shielding (mu-metal / superconducting shields) against ambient B-field fluctuations | Filed in PPA-16 (64/205,358) / PN-8D (64/209,407) |
-| ACIS-203 (notes) | Noise-reshaping concepts | Notes-stage noise-shaping ideas (unfiled notes only) | Unfiled notes |
+| ref-item (notes) | Noise-reshaping concepts | Notes-stage noise-shaping ideas (unfiled notes only) | Unfiled notes |
 | Tamper / Potting | Potting + tamper detector with key-erase | Security enclosure for classical control electronics and IP-bearing modules (kept outside UHV ion region) | Filed in PPA-15, 64/219,979, and MYSTERIUM-TAMP-001 (15-packet queue) |
 
 ### Layer D: Classical Control, Real-Time Decoding, Interconnects, and Software

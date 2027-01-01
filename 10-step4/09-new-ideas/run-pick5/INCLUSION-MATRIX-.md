@@ -9,7 +9,7 @@ All 2,685 messages in (day one through) checked (INCLUSION-PER-MESSAGE-.json; me
 | Release the 28 | "." | | twin/PN-5 (civil wording) | the |
 | Rest stays sealed | "." | | sealed/SEALED- (counts only) | the |
 | Strengthen | "see if there's anyways... " | | strength/ (PATENT-STRENGTH-PASS, PN-1 addendum, PN-2 appendix) | the |
-| Send 5 | "Send 5 please" | | 5 choices sent by parent; answered | the |
+| Send 5 | "Send 5" | | 5 choices sent by parent; answered | the |
 | Picks 1-5 yes | " / 5 yes" | | PICK--1..5 | the |
 | Keep C/M/P; government tier? | "?" | | offering matrix government class (offering_matrix_gov_) | the |
 | More options, max improvements |  | | alternatives in every draft; manifold v2; strength pass | the |

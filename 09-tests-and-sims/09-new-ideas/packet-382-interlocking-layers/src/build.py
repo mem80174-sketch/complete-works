@@ -1,7 +1,7 @@
 import sys, json, os, math, re
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-382-interlocking-layers'
+P = 'repo-path/legal/09-new-ideas/packet-382-interlocking-layers'
 D = 'JX-PPA-043'
 s = open(P+'/src/PPA-382-spec.md').read
 for i in range(1,6): s = s.replace(f'990{i}-B', f'996{i}')

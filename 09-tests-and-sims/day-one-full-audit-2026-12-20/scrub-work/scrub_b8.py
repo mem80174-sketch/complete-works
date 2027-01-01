@@ -57,7 +57,7 @@ for m in re.finditer(r"\(([^]*)\)", S, flags=re.S):
         if a > 0 and S[a-1] == " ":
             a -= 1
         mark(a, b, "citation-paren")
-for pat in [r"\s*Note:\s+request\s+for\s+HelioMesh\s+Prime\s+v2\s+max-improvement\s+pass\s+\(ACIS-30\)\.",
+for pat in [r"\s*Note:\s+request\s+for\s+HelioMesh\s+Prime\s+v2\s+max-improvement\s+pass\s+\(ref-item-30\)\.",
             r"\s*Note:\s+HelioMesh\s+Prime\s+add-ons",
             r"\s*Note:\s+the\s+X\s+post\s+\(created\s+2026-09-29\s+5:49\s+PM\s+PST\)\s+text:\s+\"Check\s+thru\s+to\s+bottom\.\"",
             r"(?<=Abstract\s)Held\s+draft:\s+"]:

@@ -1,5 +1,5 @@
 import subprocess,os
-M='/workspace/vbench-repo/companion/music/'
+M='repo-path/vbench-repo/companion/music/'
 rows=[
 ('PUBLIC-CHORD.mp3','The in-tune chord: seven published frequencies (Schumann resonances, the 5.82 Hz tonic, 528 Hz) in exact ratio.','3.1','spectrogram-CHORD.png'),
 ('PUBLIC-FORWARD-INVERSE.mp3','Crab canon: the chord material forward plus time-reversed, with a quieter interval inversion.','3.2','spectrogram-FORWARD-INVERSE.png'),
@@ -36,7 +36,7 @@ for f,what,sec,figs in rows:
     L.append(f"| `{f}` | {float(d['duration']):.1f} s | {ch}, {int(d['sample_rate'])/1000:g} kHz | {sz/1e6:.2f} MB | {what} | {sec} | {figl} |")
 hdr=f'''# Track index: every audio file in this release
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (Project-tooling Bot)
 
 {len(rows)} mp3 files, {tot/1e6:.2f} MB in total (the largest is under 1.3 MB). Lengths, channels and sample rates were read from each file with `ffprobe`. "Section" is the section of `SONG-GUIDE.md` that explains the track; the figures are in `../figures/`. The audio and figures are licensed CC BY 4.0 (see `../../LICENSE-MEDIA.md`). These are sonifications of published numbers and mock data, not measurements.
 

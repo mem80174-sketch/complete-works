@@ -1,5 +1,5 @@
 import json,statistics as st,collections
-R='/workspace/legal/09-new-ideas/'
+R='repo-path/legal/09-new-ideas/'
 m3=json.load(open(R+'run-pick5-/manifold3/manifold3-modes.json'))
 m2=json.load(open(R+'run-pick5-/manifold2/manifold2-modes.json'))
 out={'n':len(m3)}

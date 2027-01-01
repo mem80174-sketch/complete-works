@@ -1,6 +1,6 @@
 import csv, os, collections, re
 os.umask(0o077)
-R='/workspace/legal/day-one-rebuild-2026-12-29/'
+R='repo-path/legal/day-one-rebuild-2026-12-29/'
 H=os.path.dirname(os.path.abspath(__file__))
 items={r['id']:r for r in csv.DictReader(open(R+'tests/all-things/ITEMS.csv'))}
 links=[l for l in csv.DictReader(open(R+'tests/all-things/LINKS.csv')) if l['item']=='116']

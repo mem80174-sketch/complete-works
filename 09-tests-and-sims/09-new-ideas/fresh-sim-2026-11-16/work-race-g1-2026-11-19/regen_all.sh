@@ -1,6 +1,6 @@
 #!/bin/sh
 # usage: regen_all.sh <audit-label>
-cd /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19
+cd repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19
 export OMP_NUM_THREADS=1
 python3 make_report2.py | tail -1
 python3 append_sections.py

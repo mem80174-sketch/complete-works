@@ -120,9 +120,9 @@ Fresh soft check of official step-4 cards, plus the on-record leftover cards nam
 
 None of these cards is solved in this wrap. Official CARD1 and CARD2 leftovers remain open.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 222/222, the 260, word tags 583, ev sims this run 0, no-misses C=846.
 - Unique rows added in this authorized pass through include #173-#184, #185-#189, #190-#191, #192-#193, #194-#196, #197, #198-#204, #205-#210, #211-#215, and #216-#222. adds the prism or optics or lenses converter combo, thin metering pins, photodiodes and diodes in all combos, output re-form, foam or gel, type-entry filtering, and less or improved analog. is a process-card request, not a new unique mechanism row. No combo supplies the per-converter conversion-rate core. was not invented.

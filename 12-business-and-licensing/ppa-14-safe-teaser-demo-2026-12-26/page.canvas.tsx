@@ -7,9 +7,9 @@ import {
   Callout,
   Divider,
   useState,
-  useGrokTheme,
-} from "grok/canvas";
-import type { ChangeEvent, CSSProperties } from "grok/canvas";
+  useProject-toolingTheme,
+} from "project-tooling/canvas";
+import type { ChangeEvent, CSSProperties } from "project-tooling/canvas";
 
 type Tab = "teaser" | "guide";
 
@@ -83,7 +83,7 @@ const PATH = [
 ];
 
 function PhaseSwitcher() {
-  const theme = useGrokTheme();
+  const theme = useProject-toolingTheme();
   const [step, setStep] = useState(0);
   const stage = STAGES[step];
   const chip = (i: number): CSSProperties => ({
@@ -150,7 +150,7 @@ function PhaseSwitcher() {
 }
 
 function NdaPreview() {
-  const theme = useGrokTheme();
+  const theme = useProject-toolingTheme();
   return (
     <div style={{ border: "1px solid " + theme.border.default, borderRadius: 12, padding: 14 }}>
       <div style={{ fontSize: 16, fontWeight: 600, color: theme.text.primary }}>What is behind the NDA</div>
@@ -170,7 +170,7 @@ function NdaPreview() {
 }
 
 function EvalPath() {
-  const theme = useGrokTheme();
+  const theme = useProject-toolingTheme();
   const [open, setOpen] = useState(0);
   return (
     <div style={{ display: "grid", gap: 8 }}>

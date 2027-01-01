@@ -7,7 +7,7 @@ assumption; unmeasured integrated-prototype quantities stay needs_measurement.""
 import os, json
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-waste-to-mobility-2026-12-24"
+RUN = "repo-path/legal/09-new-ideas/step4-waste-to-mobility-2026-12-24"
 OUT = os.path.join(RUN, "step4", "SIM-RESULTS.json")
 
 # Molar masses (g/mol, IUPAC conventional)

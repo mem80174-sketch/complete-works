@@ -6,7 +6,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve.parent
-LEGAL = Path("/workspace/legal")
+LEGAL = Path("repo-path/legal")
 WORDS = LEGAL / "WORDS-MASTER.txt"
 INV = LEGAL / "INVENTIONS-MASTER.md"
 PT = timezone(timedelta(hours=-8))
@@ -176,7 +176,7 @@ These remain in the run. Where a first-order numeric close is not already on the
 
 ## SYL-S1 / SYL-S2
 
-Not fully solved. The known general limit stands: an authorized requester who asks for a cataloged allowed action to a valid registered destination, where the act itself is the harm (the teaching card at `/workspace/cards/v4-05a-SYL-ACTION-IS-THE-HARM-teaching.png`), can still commit the first irreversible outside effect. #137, #141, and #142 are after-the-fact lawful-response / retrieval / re-entry layers; they do not prevent that first act. #138–#140 are the CPU / hypervisor / virtual / hybrid-core architecture with Syldrun as control; they are not an S1/S2 first-act close. The 18 Nov 2026 about 99.9983% figure is a different leftover (translator / DMZ match) and is not copied here.
+Not fully solved. The known general limit stands: an authorized requester who asks for a cataloged allowed action to a valid registered destination, where the act itself is the harm (the teaching card at `repo-path/cards/v4-05a-SYL-ACTION-IS-THE-HARM-teaching.png`), can still commit the first irreversible outside effect. #137, #141, and #142 are after-the-fact lawful-response / retrieval / re-entry layers; they do not prevent that first act. #138–#140 are the CPU / hypervisor / virtual / hybrid-core architecture with Syldrun as control; they are not an S1/S2 first-act close. The 18 Nov 2026 about 99.9983% figure is a different leftover (translator / DMZ match) and is not copied here.
 
 ## C-M-P and counsel
 

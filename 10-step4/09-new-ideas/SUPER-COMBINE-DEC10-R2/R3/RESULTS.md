@@ -103,8 +103,8 @@ Gain a measured chaos path would need to give the lower design to pass the leade
 ## 6. Docket and numerals (proposed, not applied)
 039-050 keep. 051 vessel, 052 trumpet, 053 chaos, 054 F7, 055 F8, 056 BA seed, 057 earth detectors if picked, 058-061 reserved for rocket ground versions, space version numbered by counsel. Numeral collisions found: F7 overlaps 044-046, F8 overlaps 047/HY/CX, vessel uses 201 outside 100-199, 386 uses 9613 outside 9500-9612. Fix map in DOCKET-MAP.md; 28 cross-references to update.
 
-## 7. ACIS-75 fold-in
-ACIS-75 file not on the box; filed texts scanned instead. HoldGate in 7 filed apps (trademark or rename, counsel). Trapping wording in 5 filed apps and trap-and-hold in PN-8E1 (counsel to confirm plain trapping only). See ACIS-75-FOLD-IN.md.
+## 7. ref-item fold-in
+ref-item file not on the box; filed texts scanned instead. HoldGate in 7 filed apps (trademark or rename, counsel). Trapping wording in 5 filed apps and trap-and-hold in PN-8E1 (counsel to confirm plain trapping only). See ref-item-FOLD-IN.md.
 
 ## 8. Cards
 None (see CARDS.md).
@@ -122,7 +122,7 @@ None (see CARDS.md).
 Sealed results live only in the private roots (see sealed/SEALED-POINTER.md).
 
 ## 11. Files
-RESULTS.md/.pdf, SAFE-SUMMARY.md, INCLUSION-MATRIX.md/.csv, INCLUSION-MATRIX-MASTER-ROWS.csv, SIM-COVERAGE.md, NO-MISSES.md, SKIPPED-AND-LOW-RANKED.md, CHAOS-PLACEMENTS.md, DOCKET-MAP.md, ACIS-75-FOLD-IN.md, CARDS.md, per-packet/, claims/, sims/, step4/, scratch/, sealed/, backups/, snapshot/.
+RESULTS.md/.pdf, SAFE-SUMMARY.md, INCLUSION-MATRIX.md/.csv, INCLUSION-MATRIX-MASTER-ROWS.csv, SIM-COVERAGE.md, NO-MISSES.md, SKIPPED-AND-LOW-RANKED.md, CHAOS-PLACEMENTS.md, DOCKET-MAP.md, ref-item-FOLD-IN.md, CARDS.md, per-packet/, claims/, sims/, step4/, scratch/, sealed/, backups/, snapshot/.
 
 ## 12. Gravity movers (047) both ways 
 
@@ -139,10 +139,10 @@ Totals: way A 758 top-band ties, way B 672. Energy: standalone mover 0.0227912 /
 - CH4-P24 (master #433): the pure-energy path is the light or laser path that removes the store and feed (#261; ,). It is ALREADY FILED: PPA-16 64/205,358 (docket JX-PPA-016, filed): all-in-one super cable with the separate store and feed removed, stripped thick cable path with no store or feed (FIG. 10), light-only cross-sections (FIG. 11), prism optical cable with radio, short light and radio links from the rack board to the parts. Also PN-8A 64/209,401 section 8.4 super path (no stores, no feeds). The placement uses that filed text as described there and adds only chaos-curve laying and a public photonic power converter at the part. End-to-end share 0.096 / 0.22275 / 0.400998 (DERIVED; converter best 0.689 PUBLISHED, Fraunhofer ISE 2021). Space beaming stays held.
 - CH4-P25 (master #434): deformed loop light gate merged with the parabola light post (public link,  reply; cited only), air gaps (new master #450 air-gap computer,), one-way in and out parts and diodes. Linked items: master #8, #213, #218, #225, #261, #347, #358, #359, #450; packets 044 LightGate, 386, 046, CX, HY; filed air-gap text in PPA-15, PN-8E1, PN-8E2, PN-7, PN-8BC; filed one-way text in PPA-15, PPA-20C, PPA-17, PPA-14, PN-8E1; check valve in PN-7; diodes in PN-9A, PN-8D, PPA-17, PN-4, PN-8A, PPA-FS-A.
 
-## 14. Inclusion check before the run ("make sure the run includes all things")
+## 14. Inclusion check before the run ("ensure the run includes all things")
 - Master rows now 450 (was 405 before tonight). Added: #406-#408 new ideas, #409 earth detectors, #410-#437 the 28 placements, #438-#448 pointer rows for 11 filed apps that had none (PPA-FS-B, FS-D, FS-E, FS-F, PPA-20C, PPA-20B, PN-8A, PN-8BC, PN-8D, PN-8E2, PN-9B), #449 two-note split trumpet (packet existed, row was missing), #450 air-gap computer (safe side; sealed Syldrun parts private).
 - Checked present: all 34 filed apps, all unfiled packets and candidates (039-050, vessel, trumpet, chaos, anatomy, see-through, BA #49, rocket #398, earth detectors #409), all 14 inventory row refs, all 21 trade-secret ids, all 8 hold-list refs.
 - Messages 5909 checked (through). Self-citation by this run's own folders removed from the audit (it had inflated the included count).
 
-## 15. ACIS-75 search
-The ACIS-75 file is not on the box. The closest file, filed-check-/FILED-CHECK-.md/.csv (Dec 3 check of all 34 filed apps), was used: 104 near-sealed or trapping pieces kept out of filed apps (5 trapping: the trapped-ion items moved out by the export and secrecy screen; 99 near-sealed), plus 4 "not found" items (PPA-5 HelioMesh; PPA-17 #327 Syldrun baits; PN-4 #349 draw heat by ions, polarization or trapping; PN-4 #362 Syldrun count). Exact list is private: 04-trade-secrets/trade-secrets-private/FILED-APPS-DROPPED-TRAPPING-AND-NEAR-SEALED-R2-DEC10.md.
+## 15. ref-item search
+The ref-item file is not on the box. The closest file, filed-check-/FILED-CHECK-.md/.csv (Dec 3 check of all 34 filed apps), was used: 104 near-sealed or trapping pieces kept out of filed apps (5 trapping: the trapped-ion items moved out by the export and secrecy screen; 99 near-sealed), plus 4 "not found" items (PPA-5 HelioMesh; PPA-17 #327 Syldrun baits; PN-4 #349 draw heat by ions, polarization or trapping; PN-4 #362 Syldrun count). Exact list is private: 04-trade-secrets/trade-secrets-private/FILED-APPS-DROPPED-TRAPPING-AND-NEAR-SEALED-R2-DEC10.md.

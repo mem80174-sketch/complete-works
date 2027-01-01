@@ -3,7 +3,7 @@ import re, json
 from pathlib import Path
 from datetime import datetime
 
-text = Path("/workspace/legal/WORDS-MASTER.txt").read_text(encoding="utf-8", errors="replace")
+text = Path("repo-path/legal/WORDS-MASTER.txt").read_text(encoding="utf-8", errors="replace")
 
 a = list(re.finditer(r"^\[(t\d+u[a-z0-9]*)\s*(?:\|\s*)?([^\]]*)\]\s*", text, re.M))
 b = list(re.finditer(r"^\[(\d{4}-\d{2}-\d{2}[^\]]*)\]\s*(t\d+u[a-z0-9]*)\b\s*", text, re.M))
@@ -49,7 +49,7 @@ for tid, e in entries.items():
         key = "P" + str(int(num))
         card_index.setdefault(key, []).append(tid)
 
-dest = Path("/workspace/legal/09-new-ideas/run-claims-phase4-/scratch/words-index-.json")
+dest = Path("repo-path/legal/09-new-ideas/run-claims-phase4-/scratch/words-index-.json")
 dest.write_text(json.dumps({"count": len(entries), "entries": entries, "cards": card_index}), encoding="utf-8")
 dest.chmod(0o600)
 print("parsed", len(entries), "cards", len(card_index))

@@ -25,7 +25,7 @@ def wav(path, L, R, seed):
     if not Path(mp3).exists:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-q:a", "2", "-f", "mp3", mp3+".tmp.mp3"], check=True)
         wnew(mp3, Path(mp3+".tmp.mp3").read_bytes); os.remove(mp3+".tmp.mp3")
-R = {"credit": "the project, with the AI assistant review (Grok Bot)", "privacy": "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded."}
+R = {"credit": "the project, with the AI assistant review (Project-tooling Bot)", "privacy": "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded."}
 P_LEV = 2500.0  # ASSUMED node-region pressure amplitude for a TinyLev-class levitator (order of kPa; Marzo, Barnes & Drinkwater, Rev. Sci. Instrum. 88, 085105, 2017)
 # (1) ion / electron vs droplet
 ion = gorkov_K(2e-10, P_LEV, 40e3, rho_p=2000, c_p=3000)

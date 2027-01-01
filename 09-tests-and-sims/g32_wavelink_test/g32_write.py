@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 import json, os
 o1=json.load(open('g32_results.json')); o2=json.load(open('g32_results2.json'))
-P='/workspace/rev6-prov/staged_gem/G32_WAVELINK_TEST.txt'
+P='repo-path/rev6-prov/staged_gem/G32_WAVELINK_TEST.txt'
 L=[]; H=L.append
 f=repr
 CN=['worst','normal','best']
 H('G32 WAVE-LINK TEST - GEM computing body, docket MYSTERIUM-GEM-001')
 H('Dec 14, 2026, America/Los_Angeles. Staged, internal, NOT for filing. No other staged file was changed; edits below are proposals only.')
 H('The all-words master file and the trade-secrets folders were not opened. Tags: [PUBLISHED] [MODELED] [DERIVED] [ASSUMED] [NOMINAL]. No value is rounded.')
-H('Scripts and raw results: /workspace/g32_wavelink_test/ (g32_calc.py, g32_calc2.py, g32_write.py, g32_results.json, g32_results2.json).')
+H('Scripts and raw results: repo-path/g32_wavelink_test/ (g32_calc.py, g32_calc2.py, g32_write.py, g32_results.json, g32_results2.json).')
 H('')
 H('======================================================================')
 H('1. THE TWO ASSUMED INPUTS AND THE OLD GAIN')

@@ -1,12 +1,12 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from narrow_data import NAR4,DEMOTE4,NAR5,G,GNAME
 from ppa21_data import FAM
 from twin_data import ITEMS
 from art_pn4 import ART4
 from art_pn5 import ART5
 from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 BOX='☑ **Yes** (: "yes to all") &nbsp; ☐ No &nbsp; ☐ My own idea'
 def arts(a,n=3): return '<br>'.join('%s: %s'%(x[0],x[1]) for x in a[:n])
 def opt(t,lim=None):

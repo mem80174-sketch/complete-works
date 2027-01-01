@@ -1,13 +1,13 @@
 # Portfolio Gap Audit - Filed, Unfiled and Private (public summary)
 
-Task ACIS-145. Prepared (America/Los_Angeles).
+Task ref-item. Prepared (America/Los_Angeles).
 
 Strictly read-only. No filed record, packet, drawing, filing card or private file was edited, moved or re-permissioned. Nothing was filed, signed, paid, sent or posted. The master words file was not opened. Only this report and one private companion report were written.
 
-Snapshot note: worker ACIS-144 is updating the 20 public packets and private folder permissions at the same time. Every packet number below was read from the spec and drawings PDFs on disk at (packet spec PDFs dated 3:50 to today). Each item is tagged:
+Snapshot note: worker ref-item is updating the 20 public packets and private folder permissions at the same time. Every packet number below was read from the spec and drawings PDFs on disk at (packet spec PDFs dated 3:50 to today). Each item is tagged:
 - [NEW] found by this audit
 - [DAY-1 OPEN] already listed in DAY1-FULL-AUDIT-DEC11 and still open on disk
-- [ACIS-144] inside the scope of the fold-in now running; recheck after it lands
+- [ref-item] inside the scope of the fold-in now running; recheck after it lands
 
 Method: pdftotext of all 34 filed spec PDFs (SHA-256 checked against filed-check-/SHA256-FILED-PDFS-READ.txt: 34 of 34 match) and the 20 active packet spec and drawings PDFs, plus direct reads of the Day-1 inventory, the NP drafts and the receipt folders. Technical gaps are a keyword screen (word absent from the whole spec), not a line-by-line engineering read, so each one is a "look here first" flag.
 
@@ -29,7 +29,7 @@ The 20 active packets are JX-PPA-039 to 051, 053, 054, 055, 057, 062, 063 and 06
 3. Official USPTO paper trail is thin on disk: no official Filing Receipt for any of the 34, no signed SB/15A copy for any filed application, and 34 of 34 IFW previews are listed as not opened. JX-PPA-FS-B (64/205,050) still has no payment receipt and no AIA/122 submission, and the customer number REDACTED_CUSTOMER_NUMBER association is not yet seen in Patent Center. [NEW for receipts and SB/15A; DAY-1 OPEN for FS-B and the customer number]
 4. A follow-on provisional (micro fee $65) for the filed families would lock an earlier date for the electronics and safety blocks the filed specs lack: firmware wording is absent in 31 of 34, calibration or tolerance in 28, EMI or grounding in 26, fault or safe-state in 14, diagnostics or telemetry in 12. Matter added only at the nonprovisional stage gets the nonprovisional date, not the provisional date. [NEW]
 5. 14 of 34 filed specs quote working-chat turn ids (1,924 occurrences) and verbatim chat lines. A provisional's text becomes viewable once a nonprovisional that claims its benefit publishes, so counsel should pick the benefit chain and clean the nonprovisional text with that in mind. [NEW]
-6. Unfiled packets: beyond firmware (absent in 19 of 19 packets with electronics, ACIS-144), the most common missing blocks are EMI or grounding (18), calibration or tolerance (15), fault or safe-state (15), maintenance (15), diagnostics (14) and mounting or interfaces (14). JX-PPA-057, 062 and 063 have the thinnest numeric build detail (7, 4 and 6 sized values in the whole spec). [NEW]
+6. Unfiled packets: beyond firmware (absent in 19 of 19 packets with electronics, ref-item), the most common missing blocks are EMI or grounding (18), calibration or tolerance (15), fault or safe-state (15), maintenance (15), diagnostics (14) and mounting or interfaces (14). JX-PPA-057, 062 and 063 have the thinnest numeric build detail (7, 4 and 6 sized values in the whole spec). [NEW]
 7. JX-PPA-040 upload risk is still on disk: filing card names the v5 spec, unversioned PDFs differ from v8 and v5, and there is no blank SB/15A in the folder. [DAY-1 OPEN]
 
 ## Bucket 1 - Filed provisionals (34)
@@ -110,8 +110,8 @@ Micro fee if all filed as provisionals: 20 x $65 = $1,300 (19 x $65 = $1,235 if 
 
 ### Tier 1 - Crucial (6)
 - U1-1 [DAY-1 OPEN] JX-PPA-040: FILING-CARD.md "Upload 1" names the v5 spec (25 pages, 80 claims); current is v8 (27 pages, 85 claims) with v5 drawings. Unversioned spec and drawings PDFs in the folder differ from v8 and v5. No blank SB/15A. Risk: wrong file uploaded.
-- U1-2 [ACIS-144] Firmware, embedded controller, non-volatile memory and signed-update wording: absent in 19 of the 19 packets that describe controllers, processors or power electronics (064 has none). Being added now.
-- U1-3 [ACIS-144] JX-PPA-062 spec PDF  predates today's Vision full combine: 0 mentions of zoom lenses, outbound projection, the diamond ring layout, golden-ratio sizing or monochrome eyes (its only "recording" lines are about a user-supplied input recording). Fold-in now running; recheck the claims count, pages and checksums afterward.
+- U1-2 [ref-item] Firmware, embedded controller, non-volatile memory and signed-update wording: absent in 19 of the 19 packets that describe controllers, processors or power electronics (064 has none). Being added now.
+- U1-3 [ref-item] JX-PPA-062 spec PDF  predates today's Vision full combine: 0 mentions of zoom lenses, outbound projection, the diamond ring layout, golden-ratio sizing or monochrome eyes (its only "recording" lines are about a user-supplied input recording). Fold-in now running; recheck the claims count, pages and checksums afterward.
 - U1-4 [DAY-1 OPEN] JX-PPA-050 public civil-defense citation text (9 spec-source lines, 1 drawing label): keep or reword, the call.
 - U1-5 [DAY-1 OPEN] Merge JX-PPA-047 into JX-PPA-045 or keep both (20 vs 19 filings, $65).
 - U1-6 [NEW] Thin numeric build detail: JX-PPA-062 has 4 sized values (dimensions, powers, frequencies) in the whole spec, JX-PPA-063 has 6, JX-PPA-057 has 7, against 11 to 163 in the other packets. Add part sizes, operating ranges and example values for each claimed element before filing so the claims stay enabled; the Vision sweep numbers are a ready source for 062.
@@ -131,7 +131,7 @@ Packets where the block is absent from the whole spec (screen). [NEW unless mark
 Build chain: all 20 packets carry staged build-chain wording (7 to 93 mentions each), so the today-to-advanced chain rule is present; 040 is the lightest (7).
 
 ### Tier 3 - Minor / housekeeping (8)
-- U3-1 [DAY-1 OPEN, ACIS-144] 16 of 20 filing cards show pre-Phase-3 pages and claims; READMEs still call claims "rough placeholders". Refresh after the fold-in.
+- U3-1 [DAY-1 OPEN, ref-item] 16 of 20 filing cards show pre-Phase-3 pages and claims; READMEs still call claims "rough placeholders". Refresh after the fold-in.
 - U3-2 [DAY-1 OPEN] Placeholder lines: 048 section 6.15.7 (2 lines saying the claims are placeholders); 043 one margin line about assumed load inputs.
 - U3-3 [NEW] JX-PPA-039 spec cites "FIG. 15" inside a quote from 64/209,179, while 039's own drawings stop at FIG. 12. Write it as "FIG. 15 of Application 64/209,179" so it is not read as a missing drawing.
 - U3-4 [NEW] JX-PPA-055 drawing label carries the value 6880.7339 nits, which is not stated in the spec text. Add the value and its formula to the spec so the drawing and text match.
@@ -170,7 +170,7 @@ Codes as above plus MAINT maintenance and THERM thermal. "Sized values" counts n
 
 Counts: Tier 1 4, Tier 2 6, Tier 3 4. Details stay in the private report in the trade-secret folder. Public-side facts only: 0 private files copied into the 20 packets apart from 51 blank SB/15A forms and the 7 helper scripts in U3-5; the 056 public marker is one neutral sentence.
 
-## What is already being folded in (ACIS-144) vs new here
+## What is already being folded in (ref-item) vs new here
 - Being folded in: firmware wording (U1-2), today's Vision results (U1-3), 6 claim-wording guardrails, Day-1 cleanups including filing-card refresh (U3-1), private permission lockdown.
 - New here: conversion map and micro-cap plan (F1-2), official filing receipts and SB/15A records (F1-3, F1-4), chat-id exposure planning (F1-6), follow-on provisional for filed-family electronics and safety blocks (F2-1 to F2-7), foreign filing license and PCT decision (F2-8), thin numeric detail in 057, 062, 063 (U1-6), the Tier 2 engineering blocks in the packets (U2-1 to U2-7), and the 039 and 055 cross-reference fixes (U3-3, U3-4).
 

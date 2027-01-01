@@ -13,9 +13,9 @@ from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-HERE = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+HERE = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 REG = HERE / "STEP4-MASTER-INGEST-REGISTRY.json"
-INV = Path("/workspace/legal/INVENTIONS-MASTER.md")
+INV = Path("repo-path/legal/INVENTIONS-MASTER.md")
 OUT_JSON = HERE / "STEP4-NEEDS-SIM-RUN-.json"
 OUT_MD = HERE / "STEP4-NEEDS-SIM-RUN-.md"
 

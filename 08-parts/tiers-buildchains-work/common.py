@@ -15,7 +15,7 @@ pdfmetrics.registerFont(TTFont("LSerif", F + "LiberationSerif-Regular.ttf"))
 pdfmetrics.registerFont(TTFont("LSerif-Bold", F + "LiberationSerif-Bold.ttf"))
 pdfmetrics.registerFontFamily("LSerif", normal="LSerif", bold="LSerif-Bold", italic="LSerif", boldItalic="LSerif-Bold")
 
-OUT = "/workspace/tiers-buildchains-work/addenda"
+OUT = "repo-path/tiers-buildchains-work/addenda"
 os.makedirs(OUT, exist_ok=True)
 
 def styles(size, leading):

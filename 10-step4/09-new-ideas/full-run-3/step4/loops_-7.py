@@ -2,11 +2,11 @@
 Executes: stage-1 LIB/script results (loop1 + sandbox reruns), family kernels for item sims, dedicated first-order models, every item test, dedicated tests, checks.
 executed=True only for things that actually ran here. Private/sealed items: named only, not run in open files. Bench items: not re-executed."""
 import json, re, sys, collections, time, math, copy
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; G='/workspace/legal/'
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; G='repo-path/legal/'
 sys.path.insert(0,S); sys.path.insert(0,G+'09-new-ideas/STEP4-SIM-LIBRARY')
 import kernels_t4030u as K, ships_t4030u as SH
 from coverage_lib_t4026u import load_cov
-REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')) # : LIVE library so the tests/sims loop cannot drop the - engine sims. Do NOT execute this file until start (). At actual start, backup this live registry first, then point this line at that start backup. Previously loaded backups/REGISTRY.json.bak-20261202-212248-pre-, which was missing those engine sims.
+REG=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')) # : LIVE library so the tests/sims loop cannot drop the - engine sims. Do NOT execute this file until start (). At actual start, backup this live registry first, then point this line at that start backup. Previously loaded backups/REGISTRY.json.bak-20261202-212248-pre-, which was missing those engine sims.
 L1=json.load(open(S+'LOOP1-LIB-RESULTS-.json'))['results']
 RR={}
 for l in open(S+'../logs/rerun-scripts.log'):

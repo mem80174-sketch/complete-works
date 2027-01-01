@@ -1,9 +1,9 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from drafts_lib import *
 import simlib as S
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 sim=S.b1_steam_hp_t3168u
 d=Draft('PN-6','JX-PPA-028 (proposed)','Steam-riser-preserving heating retrofit: per-riser sub-atmospheric vapor zones fed by a heat-pump vapor generator, staged beside live legacy steam, with leak-up gate and no new return risers or radiators',
  'The invention relates to converting an existing steam-heated multi-unit building to a lower-temperature, heat-pump-supplied heating system while keeping the existing steam risers, mains and radiators in place, and to the staged conversion of the building one riser at a time.',

@@ -22,7 +22,7 @@ A("## 0. What was and was not checked (read this first)\n")
 A(f"- **Units read: {len(rows)}** = {SRC['A']} Part A messages (#0001-#1279, main chat, 8 Nov to 19 Nov UTC) + {SRC['L']} live t-id messages (-{LASTL}, includes every message through the latest) + {SRC['B']} Part B fragments (card answers and snippets that are NOT found inside Part A). Part B items found inside Part A were not double counted.")
 # Dynamic hole: re-read the master and list every still-missing t-id in the historically gapped ranges. Do not invent their text.
 import pathlib as _pl
-_master = open("/workspace/legal/WORDS-MASTER.txt", errors="replace").read
+_master = open("repo-path/legal/WORDS-MASTER.txt", errors="replace").read
 _have = set(int(m.group(1)) for m in re.finditer(r"\bt(\d+)u\b", _master))
 def _missing(lo, hi):
     return [f"t{i}u" for i in range(lo, hi+1) if i not in _have]

@@ -40,7 +40,7 @@ Tiers: none.
 
 ## Parts, assembly and drawings
 
-Private records: 09-tests-and-sims/09-new-ideas/acis14-run/sealed/MANUFACTURING-STRATEGY-SEALED.md, 10-step4/09-new-ideas/supermax-step4-3/sealed/X1-SPLIT-SECRET-BOUND-SEALED.md and 04-trade-secrets/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SEALED-HYBRID-RESULTS.md.
+Private records: 09-tests-and-sims/09-new-ideas/ref-item14-run/sealed/MANUFACTURING-STRATEGY-SEALED.md, 10-step4/09-new-ideas/supermax-step4-3/sealed/X1-SPLIT-SECRET-BOUND-SEALED.md and 04-trade-secrets/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SEALED-HYBRID-RESULTS.md.
 
 ## Scope note
 

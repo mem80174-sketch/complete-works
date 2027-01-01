@@ -1,6 +1,6 @@
 import csv, os, json, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-B='/workspace/legal/day-one-rebuild-2026-12-29'
+B='repo-path/legal/day-one-rebuild-2026-12-29'
 W=[json.loads(l) for l in open(B+'/WORDS-COMPLETE.jsonl')]
 rows=list(csv.DictReader(open(B+'/MESSAGE-MAP.csv')))
 sib=re.compile(r'(^|; )(102|103|104|106|107) ')
@@ -40,7 +40,7 @@ for i,r in enumerate(rows):
     out.append([r['id'],idea,where,'sibling' if s else ('keyword' if k else 'session'),r['time_pt']])
 W_('WORDS-USED.csv',['id','idea','where_modeled_or_why_not','source','time_pt'],out)
 
-L='/workspace/legal/'
+L='repo-path/legal/'
 prior=[
  ('Dec 11 hybrid rocket study',L+'trade-secrets-private/HYBRID-ROCKET-SOLAR-DIAMOND-RECHARGER-DEC11/sims/sim_hybrid_rocket_solar_diamond.py','dual feed cuts failures; diamond better as spreader','run.py versions, rel_sweep; solar.py','diverse feeds help; silica lens on diamond spreader is lightest'),
  ('Dec 17 sealed hybrids',L+'trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/run_sealed_hybrids.py','typed recapture efficiency 0.68 to 0.88','combos.py 111, LEVER-REUSE','waste heat recovery adds under 1 m/s'),
@@ -54,7 +54,7 @@ prior=[
 ]
 for f in ['dossiers/103-my-engine-58-395-398.md','dossiers/104-ground-versions-of-the-rocket-engine.md','dossiers/106-rocket-nozzle-and-reentry-skirt.md','dossiers/107-spacecraft-pods.md']:
     line=[l for l in open(B+'/'+f) if 'Earlier models' in l][0]
-    for p in re.findall(r'/workspace/\S+?\.(?:py|cpp|md)', line):
+    for p in re.findall(r'repo-path/\S+?\.(?:py|cpp|md)', line):
         if any(p==x[1] for x in prior): continue
         n=f.split('/')[1][:3]
         prior.append(('Sibling test '+os.path.basename(p), p, 'engine, nozzle or pod behavior', 'combos.py '+n, 'retested only where it meets the feed'))

@@ -8,9 +8,9 @@ import os, sys, re, json, math, csv, hashlib, collections, glob, itertools
 os.umask(0o077)
 import numpy as np
 
-RUN = "/workspace/legal/09-new-ideas/step4-cybercab-200mpge-2026-12-24"
+RUN = "repo-path/legal/09-new-ideas/step4-cybercab-200mpge-2026-12-24"
 R = os.path.join(RUN, "step4")
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 LIB = G + "09-new-ideas/STEP4-SIM-LIBRARY/"
 
 def sha(p):

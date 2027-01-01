@@ -3,12 +3,12 @@ import os, sys, re, json, math, collections, glob, hashlib
 import numpy as np
 
 os.umask(0o077)
-RUN_DIR = "/workspace/legal/09-new-ideas/coal-stack-refinery-step4-/v3-step4"
+RUN_DIR = "repo-path/legal/09-new-ideas/coal-stack-refinery-step4-/v3-step4"
 R = os.path.join(RUN_DIR, "step4")
 os.makedirs(R, mode=0o700, exist_ok=True)
 os.makedirs(os.path.join(RUN_DIR, "sealed"), mode=0o700, exist_ok=True)
 os.chmod(RUN_DIR, 0o700)
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 # 0. Record start checksums of protected master/claim files
 protected_files = [

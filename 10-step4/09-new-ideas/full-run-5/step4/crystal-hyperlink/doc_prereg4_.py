@@ -6,7 +6,7 @@ prev = {f: (SL/f.replace(".md", ".sha256")).read_text.split[0] if (SL/f.replace(
 g = lambda x: ("%.3g" % x) if x else "> grid"
 s = f"""# SCIENCE-LAYER PREREG ADDENDUM 4: DARK-PORT primary ()
 
-Credit: the project, with the AI assistant review (Grok Bot). Frozen and hashed BEFORE any bench data exist. No bench data has been taken. Earlier hashes: {json.dumps(prev)}.
+Credit: the project, with the AI assistant review (Project-tooling Bot). Frozen and hashed BEFORE any bench data exist. No bench data has been taken. Earlier hashes: {json.dumps(prev)}.
 
 ## A. Primary hypothesis (one)
 **P-DARK:** at the still-point dark port, the residual in the oil (laser lever and Faraday), smoke (PIV) and droplet (position and PSD) channels equals the digital-twin prediction (known leaks + noise) within the stated error, for the song stimulus compared with the controls. TOST equivalence margins are the twin MDEs below. A **candidate** is a song-minus-control residual that exceeds global 5 sigma (look-elsewhere corrected over channels x bins) AND appears in >= 2 independent senses.

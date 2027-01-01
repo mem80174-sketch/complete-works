@@ -2,7 +2,7 @@
 # ===== : PICK--5 manifold v2 (tree manifold, header widths below the 5 mm floor, hybrid fin re-tested) =====
 import json as _j80, math as _m80
 _W80 = W
-_D80 = '/workspace/legal/09-new-ideas/run-pick5-/'
+_D80 = 'repo-path/legal/09-new-ideas/run-pick5-/'
 _WFLAT80 = (0.001, 0.002, 0.003, 0.004, 0.005, 0.01, 0.02, 0.04, 0.08)   # flat header widths, m (1 to 4 mm are options BELOW the old 5 mm floor; ASSUMED to be makeable)
 _WBR80 = (0.001, 0.002, 0.003, 0.004, 0.005, 0.01, 0.02)                  # tree branch widths, m
 _WT80 = (0.002, 0.003, 0.005, 0.01, 0.02)                              # trunk widths, m (2 and 3 mm are options below the 5 mm floor)

@@ -1,7 +1,7 @@
 # Per-option effects for the range-edge cards (single-knob changes from the saved best, all other knobs at the saved best). Writes ck/card_opts.json
 import os, sys, json
 os.environ.update(HISONLY="1", HIS_EXCLUDE="diamond", HIS_INCLUDE="naion,cfrp,radfilm,aerographite,erythritol,sc7,fesc,sall,cudia,bas")
-G1="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"; sys.path.insert(0,G1); sys.path.insert(0,os.path.abspath(G1+"/../work-race2-2026-11-19"))
+G1="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"; sys.path.insert(0,G1); sys.path.insert(0,os.path.abspath(G1+"/../work-race2-2026-11-19"))
 _c=os.getcwd(); os.chdir(G1); import models2; os.chdir(_c)
 S=json.load(open("../work-final-2026-11-19/ck/g2_hisonly_main.json"))["rows"]
 OPT={"M1-coolant":[("dT",[20,25,30]),("v",[3.0,4.0])],"M2-heatstore":[("dT",[40,50,60]),("hrs",[8,12])],"M3-cover":[("t",[200,300,400])],

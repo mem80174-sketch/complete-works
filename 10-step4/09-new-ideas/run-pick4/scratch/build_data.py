@@ -1,8 +1,8 @@
 import re,json,collections,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick4-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick4-/scratch')
 from extract import parse, FT
 from drlabels import labels
-PDF={'PPA-14':'/workspace/legal/10-filing-packet/PPA-14/PPA-14-drawings.pdf','PPA-15':'/workspace/legal/10-filing-packet/PPA-15/PPA-15-drawings.pdf','PPA-16':'/workspace/legal/ppa-16-packet-2026-11-24/PPA-16-drawings.pdf','PPA-17':'/workspace/legal/ppa-17-packet-2026-11-24/PPA-17-drawings.pdf','PPA-18':'/workspace/legal/ppa-18-packet-2026-11-24/PPA-18-drawings.pdf'}
+PDF={'PPA-14':'repo-path/legal/10-filing-packet/PPA-14/PPA-14-drawings.pdf','PPA-15':'repo-path/legal/10-filing-packet/PPA-15/PPA-15-drawings.pdf','PPA-16':'repo-path/legal/ppa-16-packet-2026-11-24/PPA-16-drawings.pdf','PPA-17':'repo-path/legal/ppa-17-packet-2026-11-24/PPA-17-drawings.pdf','PPA-18':'repo-path/legal/ppa-18-packet-2026-11-24/PPA-18-drawings.pdf'}
 APP={'PPA-14':'64/205,094','PPA-15':'64/205,101','PPA-16':'64/205,358','PPA-17':'64/206,028','PPA-18':'64/206,175'}
 MATS=r'silicon|silica|glass|copper|alumin(?:i)?um|steel|polymer|rubber|silicone|ceramic|diamond|quartz|graphene|gallium|indium|germanium|fibre|fiber|water|glycol|oil|gel|foam|titanium|tungsten|gold|silver|niobium|YBCO|superconduct\w*|lithium|hydrogen|ice|wax|paraffin|PTFE|nickel|magnet\w*'
 BAD=set('roughly section example standard length near high-cube foot'.split())
@@ -58,5 +58,5 @@ def build(name):
     return {'rows':rows,'figdesc':fd,'n_dr':len(dn),'n_sp':len(sp)}
 if __name__=='__main__':
     out={k:build(k) for k in PDF}
-    json.dump(out,open('/workspace/legal/09-new-ideas/run-pick4-/scratch/ppa20c-rows.json','w'))
+    json.dump(out,open('repo-path/legal/09-new-ideas/run-pick4-/scratch/ppa20c-rows.json','w'))
     for k,v in out.items(): print(k,len(v['rows']),'figs',len(v['figdesc']),'in_drawing_only',sum(1 for r in v['rows'] if r['in_drawing'] and not r['in_spec']),'in_spec_only',sum(1 for r in v['rows'] if r['in_spec'] and not r['in_drawing']))

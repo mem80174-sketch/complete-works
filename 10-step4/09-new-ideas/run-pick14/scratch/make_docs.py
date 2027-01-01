@@ -1,8 +1,8 @@
 import json, sys, os, datetime
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib as S
-D='/workspace/legal/09-new-ideas/run-pick14-/'
-RA='/workspace/legal/09-new-ideas/run-all-/step4/'
+D='repo-path/legal/09-new-ideas/run-pick14-/'
+RA='repo-path/legal/09-new-ideas/run-all-/step4/'
 run=json.load(open(RA+'COMBINE--RUNALL.json')); base=json.load(open(RA+'COMBINE--BASE.json')); ns=json.load(open(RA+'NEEDS-SIM-CHECK-.json'))
 sc=base['_scorer']
 TESTS=os.environ.get('TESTS','212/212')
@@ -121,7 +121,7 @@ for r in rows: im+='| '+' | '.join(r)+' |\n'
 im+="\nOlder inclusion (- and everything since day one): see INCLUSION-MATRIX-.md and step4/INCLUSION-PER-MESSAGE-.json; nothing from earlier changed except the wording fixes above.\n"
 open(D+'INCLUSION-MATRIX-.md','w').write(im)
 # ---------------- SIM COVERAGE ----------------
-reg=[s for s in json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
+reg=[s for s in json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
 tmap={'relay_can_fillers_':'test_relay_can_coating_beats_filler_beats_cleaner','clear_carrier_fill_coat_clean_':'test_clear_carriers_bounded_and_ordered','fill_coat_clean_survey_':'test_survey_covers_earlier_items','faraday_places_':'test_faraday_return_falls_with_isolators','gyro_stabilizer_options_':'test_gyro_hybrid_beats_rigid_and_passive_gyro_alone','prism_focus_spread_':'test_prism_focus_is_a_trade_not_a_free_gain','capsule_dots_energy_':'test_dots_do_not_pack_more_energy_by_packing_alone','damper_types_cleaner_reuse_':'test_damper_hybrid_and_cleaner','light_strip_layouts_':'test_light_strip_shapes_are_not_a_capacity_win','pinhole_vent_cool_speed_':'test_pinhole_no_compromise_window','hop_shapes_configs_':'test_hop_light_aimed_beats_open_loop','pilot_feedback_sensors_':'test_pilot_loop_delay_decides','clear_body_encase_':'test_clear_body_water_wavelength','latch_shapes_sizes_materials_':'test_latch_shapes','apply_prism_black_dimple_':'test_black_prism_dimple_apply','his_fin_ways_':'test_fin_ways_and_record','filing_updates_':'test_filing_updates_content_only','sealed_choices_':'test_sealed_and_picks_map','adopt_everywhere_':'test_sealed_and_picks_map'}
 sc_="# SIM COVERAGE — \n- Registry: %d sims (+%d this turn, all `LIB-<fn>_`, added -20261128). Ran OK: %d. Errors: %s. needs_sim = %d; unserved new keys %d; picks unserved %d (PICK--1..6 and PICK--1..8 included); skipped %d; missing %d.\n- Tests: %s pass (193 earlier + 19 new in class ).\n- Backups before touching the library: simlib.py, REGISTRY.json, test_simlib.py `.bak-<ts>-pre-`.\n- New sims, key -> sim -> test (each with worst / mid / best):\n"%(ns['registry_sims'],len(reg),ns['ran_ok'],ns['errors'],ns['needs_sim'],ns['unserved_new_keys'].__len__ if isinstance(ns['unserved_new_keys'],list) else ns['unserved_new_keys'],len(ns['picks_unserved']) if isinstance(ns['picks_unserved'],list) else ns['picks_unserved'],ns['combine_skipped'],ns['missing_in_combine'] if not isinstance(ns['missing_in_combine'],list) else len(ns['missing_in_combine']),TESTS)
 for s in reg: sc_+="  - %s -> %s (%s) [W/M/B %s]\n"%(', '.join(s['serves']),s['function'],tmap.get(s['function'],''),wmb(s['function']) if s['function'] not in ('sealed_choices_','adopt_everywhere_','filing_updates_') else '%s'%R[s['function']]['mid'])

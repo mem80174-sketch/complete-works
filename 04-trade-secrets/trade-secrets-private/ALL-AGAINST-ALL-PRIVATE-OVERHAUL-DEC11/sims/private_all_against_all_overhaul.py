@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # PRIVATE - TRADE SECRET - sole inventor the project. Keep inside trade-secrets-private only.
-# ACIS-147 private and sealed all-against-all overhaul combine, Dec 11, 2026. Simulation only.
+# ref-item private and sealed all-against-all overhaul combine, Dec 11, 2026. Simulation only.
 # Deterministic: fixed seeds, no clock reads, sorted JSON. Tags: PUBLISHED / MODELED / DERIVED / ASSUMED.
 import json, math, sys, hashlib
 import numpy as np
 from scipy.stats import norm
 
-V4DIR = "/workspace/legal/trade-secrets-private/SYLDRUN-V4-CEILING-DEC11/sims/SYLDRUN_V4_CEILING.json"
+V4DIR = "repo-path/legal/trade-secrets-private/SYLDRUN-V4-CEILING-DEC11/sims/SYLDRUN_V4_CEILING.json"
 R = {}
 def sig(x):
     return float(x)
@@ -37,7 +37,7 @@ try:
 except Exception as e:
     found = {"error": str(e)}
 import csv
-V4CSV = "/workspace/legal/trade-secrets-private/SYLDRUN-V4-CEILING-DEC11/sims/V1_V2_V3_V4_RESIDUAL_MISS.csv"
+V4CSV = "repo-path/legal/trade-secrets-private/SYLDRUN-V4-CEILING-DEC11/sims/V1_V2_V3_V4_RESIDUAL_MISS.csv"
 V4LVL = {}
 with open(V4CSV) as fh:
     for row in csv.DictReader(fh):

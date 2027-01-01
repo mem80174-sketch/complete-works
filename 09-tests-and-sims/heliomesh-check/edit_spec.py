@@ -1,5 +1,5 @@
 from pathlib import Path
-p = Path('/workspace/legal/heliomesh-us-provisional-2026-12-20/01-MYSTERIUM-HELIOMESH-001-SPECIFICATION.md')
+p = Path('repo-path/legal/heliomesh-us-provisional-2026-12-20/01-MYSTERIUM-HELIOMESH-001-SPECIFICATION.md')
 md = p.read_text(encoding='utf-8')
 orig = md
 

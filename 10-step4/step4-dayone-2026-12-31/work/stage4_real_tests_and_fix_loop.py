@@ -3,8 +3,8 @@ import os, sys, csv, json, math, time, glob, hashlib, datetime, collections
 import numpy as np
 
 os.umask(0o077)
-OUT = "/workspace/legal/step4-dayone-2026-12-31"
-REBUILD = "/workspace/legal/day-one-rebuild-2026-12-29"
+OUT = "repo-path/legal/step4-dayone-2026-12-31"
+REBUILD = "repo-path/legal/day-one-rebuild-2026-12-29"
 AT = os.path.join(REBUILD, "tests", "all-things")
 
 ts_now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S PT")

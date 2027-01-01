@@ -1,5 +1,5 @@
 import csv,collections,json
-rows=list(csv.DictReader(open('/workspace/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv')))
+rows=list(csv.DictReader(open('repo-path/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv')))
 blank=[r for r in rows if not r['invention'].strip()]
 print('blank invention', len(blank), collections.Counter(r['category'] for r in blank))
 notes=collections.Counter(r['note'][:60] for r in rows if r['note'])

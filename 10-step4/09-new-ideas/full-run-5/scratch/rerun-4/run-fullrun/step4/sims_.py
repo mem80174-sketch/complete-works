@@ -5,7 +5,7 @@ ion-steering mats screen. Labels: quote (public source, cited), derived (arithme
 No over-unity: every recovered figure is <= Carnot x heat in. Never put these figures in claims."""
 import json, math, re
 from pathlib import Path
-OUT = Path('/workspace/legal/09-new-ideas/run-fullrun-/step4')
+OUT = Path('repo-path/legal/09-new-ideas/run-fullrun-/step4')
 R = []
 def rec(name, serves, label, inputs, worst, mid, best, unit, notes, needs_bench=True):
     R.append(dict(sim=name, serves=serves, label=label, inputs=inputs, worst=worst, mid=mid, best=best, unit=unit, notes=notes,

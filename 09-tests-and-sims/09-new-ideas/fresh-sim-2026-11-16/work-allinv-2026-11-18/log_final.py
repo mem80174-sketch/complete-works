@@ -1,5 +1,5 @@
 import re
-FS='/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/'
+FS='repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/'
 MSG=[("","3:00 PM","","answer to the overflow and exceptions stub (open item 4); tested in STUBS-VS-the-IDEAS Section 11 (stub 4 stays PARTLY, three gaps left)."),
 ("","3:04 PM","?","options A ( kept, sealed shadows) and B ('only keep yours' dropped, all encrypted) for item 23; tested in Section 12 (A is best; winner unchanged)."),
 ("","3:05 PM","Apply all this to everything software please","apply every settled answer and rule to every software layer and stub (Section 14; code updated)."),

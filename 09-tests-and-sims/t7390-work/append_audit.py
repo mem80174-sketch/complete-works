@@ -5,6 +5,6 @@ assert s.count(old)==1
 new='- Unified 200-numeral list: at that time it remained a three-column index (Reference Numeral | Part | Element), and a six-column expansion had been tested and not kept because it added 12 specification pages (52 to 64). Correction (December 18, 2026, morning PT): project asked for five columns (, ). The unified list now has the five Bill of Parts columns; see the section "Fixes and full audit rerun after project\'s morning messages" at the end of this report.'
 s=s.replace(old,new)
 s=s.rstrip('\n')+'\n'
-s+=open('/workspace/-work/audit-append.md').read()
+s+=open('repo-path/-work/audit-append.md').read()
 open(p,'w').write(s)
 print('appended')

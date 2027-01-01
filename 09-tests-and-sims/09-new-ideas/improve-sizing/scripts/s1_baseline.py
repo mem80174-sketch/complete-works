@@ -1,7 +1,7 @@
 """Re-run each trigger sim (STEP4-SIM-LIBRARY/simlib.py) for the 42 ROOM rows; save full return dicts (baseline)."""
 import json,sys,io,contextlib
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-REG={e['id']:e for e in json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims']}
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+REG={e['id']:e for e in json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims']}
 R=json.load(open('outputs/room42.json'))
 out={}
 for sid in sorted({v['trigger_sim'] for v in R.values() if v['trigger_sim']}):

@@ -27,7 +27,7 @@ def tagvec(t):
 # check tag rule reproduces existing sunday items
 bad=[k for i,k in enumerate(ids) if i>=M['n_base'] and not np.array_equal(tagvec(M['desc'][i]), z['X'][i])]
 print('non-base items whose stored tags differ from plain tagvec:',len(bad), bad[:10])
-W='/workspace/legal/WORDS-MASTER.txt'
+W='repo-path/legal/WORDS-MASTER.txt'
 txt=open(W,encoding='utf-8').read
 def msg(mid):
     m=re.search(r'\['+mid+r'\][^\n]*\n(.*?)(?=\n\n\[|\Z)', txt, re.S)

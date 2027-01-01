@@ -182,7 +182,7 @@ def MODELS_FOR(rows):
             'needs_386_dimples_media_':dimples_media,'needs_386_planform_media_':planform_media,'needs_386_all_media_shapes_grid_':all_media_shapes_grid}
 def master_rows:
     rows={}
-    for l in open('/workspace/legal/INVENTIONS-MASTER.md',encoding='utf-8',errors='replace'):
+    for l in open('repo-path/legal/INVENTIONS-MASTER.md',encoding='utf-8',errors='replace'):
         m=re.match(r'^\| *(\d+) *\|([^|]*)\|',l)
         if m and int(m.group(1)) not in rows: rows[int(m.group(1))]=m.group(2)
     return rows
@@ -192,4 +192,4 @@ if __name__=='__main__':
     os.umask(0o077); R={}
     for k,f in MODELS.items:
         t0=time.time; v=f; R[k]=v; print(k,'|',v['worst'],v['mid'],v['best'],'|',round(time.time-t0,2),'s')
-    json.dump({'when':time.strftime('%Y-%m-%d %H:%M %Z'),'results':R},open('/workspace/legal/09-new-ideas/full-run-/RESULTS-386-LEFTOVERS-.json','w'),indent=1)
+    json.dump({'when':time.strftime('%Y-%m-%d %H:%M %Z'),'results':R},open('repo-path/legal/09-new-ideas/full-run-/RESULTS-386-LEFTOVERS-.json','w'),indent=1)

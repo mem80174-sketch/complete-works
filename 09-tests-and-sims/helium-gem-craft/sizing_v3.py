@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """v3 add-ons: prototype closure options, BL net-energy check, fast full-size closure, lake-pad charged-mist feed."""
 import math, json, importlib.util, sys
-spec = importlib.util.spec_from_file_location("s2", "/workspace/helium-gem-craft/sizing_v2.py")
-src = open("/workspace/helium-gem-craft/sizing_v2.py").read().split('out = {"inputs"')[0]
+spec = importlib.util.spec_from_file_location("s2", "repo-path/helium-gem-craft/sizing_v2.py")
+src = open("repo-path/helium-gem-craft/sizing_v2.py").read().split('out = {"inputs"')[0]
 ns = {}; exec(src, ns)
 g = ns
 MPH = g["MPH"]
@@ -107,5 +107,5 @@ out["endurance"] = end
 # 7) droplet mobility vs ions
 out["droplet_mobility_ratio_to_ions"] = {d: round(g["droplet_mobility"](d)/2.0e-4, 3) for d in (1, 2, 5)}
 
-json.dump(out, open("/workspace/helium-gem-craft/results_v3.json", "w"), indent=1)
+json.dump(out, open("repo-path/helium-gem-craft/results_v3.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

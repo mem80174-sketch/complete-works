@@ -5,11 +5,11 @@ E_out <= E_in. No over-unity. Space and water separate. No file of an earlier re
 Full run / max loops NOT started. Nothing into #386 / #385. Private named only."""
 import math, json, os, re, sys, collections
 from pathlib import Path
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4')
 from kernels_t4030u import W, r, g, RHO_W, KERNELS
 import ships_t4030u as sh
-R_='/workspace/legal/09-new-ideas/full-run-/'
-REG_PATH=Path('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
+R_='repo-path/legal/09-new-ideas/full-run-/'
+REG_PATH=Path('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
 STAMP='2026-12-02 - ALL SIMS NEEDED added before any run (executed first-order; not a maxloop)'
 NOTHIS='EXAMPLE input, NOT the'
 HTOP=200.0
@@ -215,7 +215,7 @@ DEFS=[
 ]
 def parse_master:
     inv={}; ini=False
-    for l in open('/workspace/legal/INVENTIONS-MASTER.md',encoding='utf-8'):
+    for l in open('repo-path/legal/INVENTIONS-MASTER.md',encoding='utf-8'):
         if re.match(r'^\| # \| Invention',l): ini=True; continue
         if ini and (l.startswith('## ') or (l.startswith('# ') and not l.startswith('# |')) or (l.startswith('| # |') and 'Invention' not in l)):
             ini=False

@@ -1,7 +1,7 @@
 """: load the model modules the  loop used. Every file write by a re-run model goes to an in-memory store (MEM), never to disk;
 a later read of the same path is served from MEM (so chained scripts see the walked upstream numbers)."""
 import sys,os,io,builtins,pathlib,json
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; OLD='/workspace/legal/09-new-ideas/full-run-/step4/'; LIBD='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; OLD='repo-path/legal/09-new-ideas/full-run-/step4/'; LIBD='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'
 MEM={}
 _open0=builtins.open
 class _W(io.StringIO):

@@ -1,5 +1,5 @@
 import json, os
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
 d = json.load(open(W + "/ck/computeknob_main.json")); R = d["res"]; D = list(dict.fromkeys(k.split("|")[0] for k in R))
 def doc(title, extra):
     L = [f"# {title}\n", "The words (): \"\"\n", extra,

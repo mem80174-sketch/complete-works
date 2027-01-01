@@ -121,5 +121,5 @@ R["dna_density_bits_per_g"]=215e15*8
 # heat: fluid computing power density limit via cooling: water convective, 1 kW/L needs 1.4349 L/min per L (from packet) -> recompute
 for dT in (10.0,30.0):
     R[("coolant_flow_L_min_per_kW_dT%g"%dT)]=1e3/(998.2*4182*dT)*1e3*60
-json.dump(R,open("/workspace/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/hyperid_results.json","w"),indent=1,default=str)
+json.dump(R,open("repo-path/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/hyperid_results.json","w"),indent=1,default=str)
 print("done")

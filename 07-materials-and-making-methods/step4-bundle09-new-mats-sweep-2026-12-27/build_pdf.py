@@ -6,7 +6,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 from xml.sax.saxutils import escape
 import re
-OUT = "/workspace/legal/step4-bundle09-new-mats-sweep-2026-12-27"
+OUT = "repo-path/legal/step4-bundle09-new-mats-sweep-2026-12-27"
 src = open(os.path.join(OUT, "STEP4-B09-MATS-CIVILIAN-SWEEP.md")).read().splitlines()
 ss = getSampleStyleSheet()
 body = ParagraphStyle("b", parent=ss["BodyText"], fontSize=8.5, leading=11)

@@ -1,7 +1,7 @@
 """Group-2 race library (19 Nov 2026): the registry (341 materials) + race-2 additions (superconductors, supermetals, unconventional) marked added=True.
 All property values are handbook-range stand-ins (A), not lab data. Additions that win go to the sealed file as numbered choices (named by number only in reports)."""
 import os, sys, math, json, random
-H = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; RHERE = os.path.dirname(os.path.abspath(__file__))
+H = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; RHERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H + "/work-pool-2026-11-18"); sys.path.insert(0, H + "/work-race-2026-11-18")
 _cwd = os.getcwd
 from common import *            # work-pool common (chdirs around itself)

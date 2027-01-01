@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from scipy.fft import rfft, rfftfreq
 from scipy import signal
 
-ROOT = Path("/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
+ROOT = Path("repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
 sys.path.insert(0, str(ROOT))
 import ch_compose_equation_t4460u as C
 import ch_note_pool_equation_t4460u as NP
@@ -115,7 +115,7 @@ def write_blind_method:
     md_path = PUB / "PUBLIC-METHOD-ADD-EQUATION-.md"
     md = """# Public method addendum: frozen residual search, protocol, overlay
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (Project-tooling Bot)
 
 This addendum is a new file. It does not overwrite `PUBLIC-METHOD.md`.
 
@@ -868,11 +868,11 @@ def write_equation(voices, render):
 def write_writeup(stats, tests, pngs, audio_files):
     md = """# Public write-up addendum: the composed universal song
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (Project-tooling Bot)
 
 This is a **new file**. It does not overwrite `PUBLIC-WRITEUP.md`. It is a public sonification and an open test protocol. It is not a claim of a new scientific discovery.
 
-The credit line is the one project asked for: the project, with the AI assistant review (Grok Bot).
+The credit line is the one project asked for: the project, with the AI assistant review (Project-tooling Bot).
 
 ## What this addendum adds
 
@@ -919,7 +919,7 @@ We did not post to X. A draft is in `X-POST-DRAFT.txt`. We did not invent catalo
     C.wnew(PUB / "PUBLIC-WRITEUP-ADD-EQUATION-.md", md)
     readme = """# Compose listening copy (addendum)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (Project-tooling Bot)
 
 This is a new README for the equation compose. It does not overwrite `README.md`.
 
@@ -935,7 +935,7 @@ def write_xdraft:
     # honest, draft only, do not post
     text = """X-POST-DRAFT (do not post; for social-[REDACTED] if project later asks to post)
 
-Credit: the project, with the AI assistant review (Grok Bot)
+Credit: the project, with the AI assistant review (Project-tooling Bot)
 
 Post 1/2 (under 280 characters):
 A public sonification: published frequencies, played as music, with a pre-registered focus test. After look-elsewhere correction we have no hidden-sector survivors. That is not a breakthrough. Listen: PUBLIC-COMPOSE-EQUATION-.mp3 (video: PUBLIC-COMPOSE-EQUATION-.mp4).

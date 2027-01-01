@@ -4,9 +4,9 @@ Every option is the (from the line). Open inputs are WALKED from a start in the 
 Public constants are labelled PUBLIC (not the). Where metrics pull opposite ways all are reported; no weights are invented; nothing is locked.
 Interface (same as ): f(options) -> (per-option dict, metric text, 'higher'/'lower', key)."""
 import math, json, itertools, sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4452u as M0
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4452u as M0
 g=9.81; IN=0.0254
-R='/workspace/legal/09-new-ideas/full-run-/'
+R='repo-path/legal/09-new-ideas/full-run-/'
 D_HIS=[6,7,8,9,10,11,12,15,18,21]          # the diameters (m), none locked
 H_HIS=list(range(120,129))                 # the current heights 120-128 m, none locked (176/178/179/180 recorded, not the current set)
 def _mean(v): return sum(v)/len(v)

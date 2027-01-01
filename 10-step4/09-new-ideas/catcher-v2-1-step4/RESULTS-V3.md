@@ -17,7 +17,7 @@ The 6 improvements (angled augers + tie cables, catch-lip bumpers, snap-on hexpa
 -: 
 -: 
 -: 
--: "Hit this with a step4 rq please"
+-: "Hit this with a step4 rq"
 
 ## 1. Trip-1 spare-bay regolith 3D-printing builders (P-Now vs P-Full)
 

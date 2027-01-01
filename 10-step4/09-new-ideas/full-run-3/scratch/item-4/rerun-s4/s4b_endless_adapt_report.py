@@ -1,5 +1,5 @@
 import json, os
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"
 d = json.load(open(W + "/ck/endless_adapt_main.json")); o1, o2, o3, sw = d["f"], d["a"], d["g"], d["sw"]; CS = ("worst", "mid", "best")
 KIND = ("all static", "mixed (half temp)", "all temp (clouds/phantoms)"); SC = ["central only (slow)", "per entry point", "per item locally (instant)"]
 ATK = ["scripted bot (cheap)", "persistent human", "adaptive AI agent", "patient well-funded attacker", "swarm of cheap bots (per bot)"]; DEC = sorted({k.split("|")[2] for k in o3})

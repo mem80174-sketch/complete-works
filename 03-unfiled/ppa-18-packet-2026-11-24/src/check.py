@@ -1,5 +1,5 @@
 import subprocess,re,glob,hashlib
-bad=re.compile(r'syldrun|nuclear|reactor|\bsmr\b|cuda|project said|\bt\d{3,4}u\b|\.md\b|/workspace|choice [a-z0-9]|hbm|export|itar|counsel|optional|grok|gleiryn|needs_sim|official|sealed-catalog|boron|aunt|time travel|over-unity|perpetual|antigravity|anti-gravity',re.I)
+bad=re.compile(r'syldrun|nuclear|reactor|\bsmr\b|cuda|project said|\bt\d{3,4}u\b|\.md\b|repo-path|choice [a-z0-9]|hbm|export|itar|counsel|optional|project-tooling|gleiryn|needs_sim|official|sealed-catalog|boron|aunt|time travel|over-unity|perpetual|antigravity|anti-gravity',re.I)
 ok=True
 for f in sorted(glob.glob('PPA-18-*.pdf')):
     if 'cover-sheet' in f: continue
@@ -12,10 +12,10 @@ t=subprocess.run(['pdftotext','PPA-18-specification-and-claims.pdf','-'],capture
 print('figs referenced',sorted(set(int(x) for x in re.findall(r'FIG\. (\d+)',t))))
 print('claims',len(re.findall(r'^\d+\. ',open('src/claims.md').read,re.M)))
 print('abstract words',len(open('src/abstract.md').read.split('\n',1)[1].split))
-s=open('/workspace/legal/ppa-17-packet-2026-11-24/SHA256SUMS.txt').read
+s=open('repo-path/legal/ppa-17-packet-2026-11-24/SHA256SUMS.txt').read
 for line in s.splitlines:
     h,fn=line.split(None,1); fn=fn.strip('* ')
-    p='/workspace/legal/ppa-17-packet-2026-11-24/'+fn
+    p='repo-path/legal/ppa-17-packet-2026-11-24/'+fn
     try: ok&= hashlib.sha256(open(p,'rb').read).hexdigest==h
     except FileNotFoundError: pass
 print('PPA-17 unchanged',ok); print('ALL OK' if ok and not (nums-dn) else 'PROBLEMS')

@@ -1,6 +1,6 @@
 # Recheck of the 8 independent physics checks that do not pass (PRIVATE)
 
-17 Nov 2026, about 2:53– (America/Los_Angeles). project approved ("Please do"): recheck the 8 of 35 checks that do not pass; for each, say why, whether a model/logic fix resolves it, a design change or fallback that passes, or confirm a lab test. Also confirm fallbacks for the T4-vs-EMIB-T size issue and the 47° LN prism face. Anything that would touch claim scope or inventorship is flagged, not changed. Nothing filed, sent or published. Standing permission (11:51 PM): improve logic without legal issues.
+17 Nov 2026, about 2:53– (America/Los_Angeles). project approved ("do"): recheck the 8 of 35 checks that do not pass; for each, say why, whether a model/logic fix resolves it, a design change or fallback that passes, or confirm a lab test. Also confirm fallbacks for the T4-vs-EMIB-T size issue and the 47° LN prism face. Anything that would touch claim scope or inventorship is flagged, not changed. Nothing filed, sent or published. Standing permission (11:51 PM): improve logic without legal issues.
 
 The 35 checks are in `BULLETPROOF-AUDIT.md` §2 (`sims/bulletproof_checks.py`). **27 pass.** The other **8** are the **5 "no"** (real design limits, not math errors) plus the **3 "info"** (no pass/fail limit; order of magnitude only). All eight were recomputed independently below. **None is a bug in the arithmetic.** No model number was changed.
 

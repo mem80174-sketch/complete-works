@@ -1,8 +1,8 @@
 import json,subprocess,os,markdown,re
-R='/workspace/legal/09-new-ideas/new-fuel-/'
+R='repo-path/legal/09-new-ideas/new-fuel-/'
 X=json.load(open(R+'sims/SIMS--RESULTS.json')); N=X['new']
 D=json.load(open(R+'step4/sims/SUPERMAX--RESULTS.json'))
-NU=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+NU=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
 FR=N['fuel_rank_85']; T=FR['table']; SE=N['section_energy_85']['by_option']; CR=N['craft_59_61_85']; DR=N['drone_85']; VE=N['vehicle_85']; SH=N['ship_carrier_85']; IB=N['island_base_85']['detail']; SF=N['solar_to_fuel_85']['detail']; GS=N['gate_store_85']['kept_pct']; SP=N['space_power_85']['detail']; RC=N['recapture_85']['detail']; MW={str(k):v for k,v in N['mwir_fraction_85']['by_T'].items}
 L=[];A=L.append
 A('# New fuel and best fuel/power combos for all the platforms (, row #319)\n')
@@ -76,7 +76,7 @@ A('- counsel, Dec 7: export and secrecy questions added for S-E and the civilian
 A('## 7. Physical tests needed (no invented numbers)\n')
 A('Dense e-cycloalkane synthesis yield and cost from CO2 + H2; SOFC and SOFC-GT running on that fuel and on HVO/e-diesel (reformer sulfur and coking, start-up time, load steps with a battery buffer, stack life); LOHC and MgH2 release driven by real SOFC exhaust heat; aluminium activation and Al(OH)3 recycling energy; Al-air plate swap cycle; small LH2 tank wt% for the #59 craft; Li-S and solid-state cycle life in drones and craft; hydride counterweight mass change; gate accumulator and hydride standby over 12 months; regenerative fuel cell using the shield water; island e-fuel plant output per m².\n')
 A('## 8. New sealed choices #73–#84 (optional ideas, NOT picked; the to accept or decline)\n')
-sealed=open('/workspace/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md').read.split('##  new fuel',1)[1]
+sealed=open('repo-path/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md').read.split('##  new fuel',1)[1]
 for l in sealed.split('\n'):
     m=re.match(r'^(7[3-9]|8[0-4])\. (.*)$',l)
     if m: A(f"- **#{m.group(1)}** {m.group(2)}")
@@ -99,7 +99,7 @@ M=['# INCLUSION MATRIX \n','| Idea | The words (verbatim) | Earliest id/date | W
 '| military sealed | (standing //) |  | SEAL-SE, S-E1–S-E6 | mil_sealed_85 | SEALED | — | none |',
 '|  /  | "Ideally I stay a person like Elon..." / "This is the way..." | ~4:28– | words log | — | chat only (no invention) | — | none |']
 open(R+'INCLUSION-MATRIX-.md','w').write('\n'.join(M)+'\n')
-REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+REG=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 C=['# SIM COVERAGE \n','| Idea id | Sim | Test |','|---|---|---|']
 for s in [x for x in REG['sims'] if x.get('added')=='']: C.append(f"| {', '.join(s['serves'])} | {s['function']} | test_simlib T7 |")
 C.append('\nGaps found and added: 14 (none of these sims existed before this run).')
@@ -108,6 +108,6 @@ low=[f"- {k}: score {s}" for k,s in FR['rank'][-8:]]
 open(R+'SKIPPED-AND-LOW-RANKED-.md','w').write(f"# SKIPPED AND LOW-RANKED \n\nSkipped pairs: {D['skipped']}. Low-ranked (bottom 2%, two-way score <= {D['low_threshold']}): {D['lowq_cycled_back']:,} pairs cycled back into the queue. Physics-flagged pairs never lifted: {D['neg_pairs_unordered']:,}. Still low after bridging: {D['still_low']:,}.\n\nLowest-ranked fuel candidates (kept, not dropped; still options for niches):\n"+'\n'.join(low)+"\n\nExcluded: self-oxidizing energetic compounds (less energy than diesel; no recipes). Concept only: boron powder, strained cage hydrocarbons.\n")
 open(R+'NO-MISSES-AUDIT-.md','w').write(f"# NO-MISSES AUDIT \n\nMessages checked: {D['msgs']:,} (day one {D['first_msg']} through ). New since last run: ,  (chat only), card answer #62–#72, . Ideas found 6 (new fuel, more power, less heat, short range, long range, combos for all) + 1 instruction (options like spidey); all included (matrix). Already correct: all earlier. Fixed mismatches: 0 (H2-only 1,185 km and hybrid 1,197 km carried unchanged). Newly added: row #319, 8 knobs, 8 PUBLIC enablers, 14 sims, sealed S-E. Flagged (chat/link only): {D['flagged']} (42 earlier +  chat). Rows in combine {D['rows_in_combine']}/{D['n_rows']}.\n")
 open(R+'SAFE-SUMMARY-.md','w').write('# Safe summary \n\nNew fuel candidates were ranked and the best fuel/power combos built for every platform, combined both ways with all the items and simmed. Honest result: a better flameless converter on a dense liquid fuel beats a new molecule. Military items sealed and named only. Nothing filed or sent.\n')
-if '/workspace/legal/09-new-ideas/new-fuel-/run_.py' not in REG['existing_sim_scripts_registered']:
-    REG['existing_sim_scripts_registered'].append('/workspace/legal/09-new-ideas/new-fuel-/run_.py'); json.dump(REG,open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json','w'),indent=1,ensure_ascii=False)
+if 'repo-path/legal/09-new-ideas/new-fuel-/run_.py' not in REG['existing_sim_scripts_registered']:
+    REG['existing_sim_scripts_registered'].append('repo-path/legal/09-new-ideas/new-fuel-/run_.py'); json.dump(REG,open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json','w'),indent=1,ensure_ascii=False)
 print('done')

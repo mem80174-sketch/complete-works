@@ -1,7 +1,7 @@
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
 
-OUT = '/workspace/holo-v2-work/fig22.pdf'
+OUT = 'repo-path/holo-v2-work/fig22.pdf'
 c = canvas.Canvas(OUT, pagesize=letter)
 
 def T(x, y, s, size=7, bold=False, anchor='start'):

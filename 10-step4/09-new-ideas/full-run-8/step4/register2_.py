@@ -1,7 +1,7 @@
 """ PRE-LOOP step 2: (a) private rows -> private-pointer wording only; (b) every item whose sims have no test gets its own registered test. NOT executed."""
 import json,re,sys,os,collections
 sys.path.insert(0,'.'); from coverage_lib_t4015u import *
-RP='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'; reg=json.load(open(RP))
+RP='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'; reg=json.load(open(RP))
 D_=json.load(open('IDDESC-.json')); ADD='2026-12-02  PRE-LOOP (registered, NOT executed)'
 PRIV={30,43,296,297,298,299,303,304}|set(range(306,316))
 np_=0

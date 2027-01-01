@@ -4,7 +4,7 @@
 # saved best + exhaustive over new layers x (maze, filters, quarantine, clouds) around the Lane A best. Writes ck/lock_pass.json. Check only.
 import sys, json, math, itertools, random
 import numpy as np
-W="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0,W+"/work-c6-2026-11-19"); sys.path.insert(0,W+"/work-race-g1-2026-11-19")
+W="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0,W+"/work-c6-2026-11-19"); sys.path.insert(0,W+"/work-race-g1-2026-11-19")
 import lock_battery as L
 from lane_util import lane_A
 ATK=L.ATK; NA=len(ATK)

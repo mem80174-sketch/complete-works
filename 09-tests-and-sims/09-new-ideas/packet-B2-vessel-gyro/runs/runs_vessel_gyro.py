@@ -172,5 +172,5 @@ for dl in (0.05,0.1,0.159,0.2,0.3,0.5):
     passing=math.exp(-4*math.pi*dl)
     rows.append(dict(draft_over_wavelength=dl, blocked_one_row=round(1-passing,6), blocked_two_rows_independent=round(1-passing**2,6), blocked_three_rows_independent=round(1-passing**3,6)))
 OUT['R7_wave_counter']=dict(label='PUBLIC deep-water energy flux below depth d is exp(-2kd) of the total (Wiegel 1960 power-transmission idea); rows treated as independent (ASSUMED; reflections between rows not modeled)', rows=rows)
-json.dump(OUT, open('/workspace/legal/09-new-ideas/batch2-B2-work/RUNS-VESSEL-GYRO.json','w'), indent=1)
+json.dump(OUT, open('repo-path/legal/09-new-ideas/batch2-B2-work/RUNS-VESSEL-GYRO.json','w'), indent=1)
 print('ok')

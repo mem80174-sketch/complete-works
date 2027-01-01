@@ -4,8 +4,8 @@ Reads dossiers, private dossiers, NEW-CANDIDATES.md, REGISTER.csv and the Step 4
 Never copies message text from WORDS-COMPLETE.jsonl, so no credential can leak."""
 import csv, json, os, re, glob
 os.umask(0o077)
-B = '/workspace/legal/day-one-rebuild-2026-12-29'
-LIB = '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'
+B = 'repo-path/legal/day-one-rebuild-2026-12-29'
+LIB = 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'
 OUT = B + '/tests/all-things'
 
 reg = {int(r['n']): r for r in csv.DictReader(open(B + '/REGISTER.csv'))}

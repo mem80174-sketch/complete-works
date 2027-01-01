@@ -14,7 +14,7 @@ Timing reminder: project plans to file Bundles 1-4 before any outreach goes out.
 
 1. **Google / Alphabet**
    - IP route: Google Patent Opportunity Submission portal: https://www.google.com/patents/opportunitysubmission/ (info page https://www.google.com/patents/licensing/). No email published.
-   - Caveat (important): the page says "Google will consider licensing offers for granted patents... If your patent application has not been granted and is still in the application stage, please do not submit." It also rejects non-patented ideas. Provisionals and pending applications do NOT qualify yet; only granted patents do. Patent SALE offers go to Allied Security Trust (https://www.ast.com/sell-to-ast/).
+   - Caveat (important): the page says "Google will consider licensing offers for granted patents... If your patent application has not been granted and is still in the application stage, do not submit." It also rejects non-patented ideas. Provisionals and pending applications do NOT qualify yet; only granted patents do. Patent SALE offers go to Allied Security Trust (https://www.ast.com/sell-to-ast/).
 
 2. **Meta**
    - No patent/IP licensing intake or email found.
@@ -29,7 +29,7 @@ Timing reminder: project plans to file Bundles 1-4 before any outreach goes out.
 
 4. **Hut 8**
    - General: info@hut8.com (site footer and contact page https://www.hut8.com/investors/contact)
-   - IR: ir@hut8.com ("For additional shareholder inquiries, please contact us at ir@hut8.com", https://www.hut8.com/investors/faq)
+   - IR: ir@hut8.com ("For additional shareholder inquiries, contact us at ir@hut8.com", https://www.hut8.com/investors/faq)
    - Media: media@hut8.com (contact page)
 
 5. **Cerebras Systems**
@@ -69,7 +69,7 @@ Timing reminder: project plans to file Bundles 1-4 before any outreach goes out.
    - Privacy opt-out: optout@dcblox.com (privacy only)
 
 12. **Patmos**
-   - General: info@patmos.tech ("If you have any questions about this Privacy Policy, please contact us at info@patmos.tech", https://www.patmos.tech/privacy-policy). Same page lists info@patmoshosting.com for consumer opt-out requests.
+   - General: info@patmos.tech ("If you have any questions about this Privacy Policy, contact us at info@patmos.tech", https://www.patmos.tech/privacy-policy). Same page lists info@patmoshosting.com for consumer opt-out requests.
    - Media: media@patmos.tech (https://www.patmos.tech/news/fairfield-technology-campus)
    - Contact page https://www.patmos.tech/contact is a sales form.
 
@@ -88,7 +88,7 @@ Timing reminder: project plans to file Bundles 1-4 before any outreach goes out.
    - Privacy: privacy@nebius.com (privacy only)
 
 16. **Nscale** (London, UK)
-   - General contact is a web form: https://www.nscale.com/contact ("For other queries, please get in touch with us via our general form")
+   - General contact is a web form: https://www.nscale.com/contact ("For other queries, get in touch with us via our general form")
    - Press: press@nscale.com ; IR: ir@nscale.com (Nscale press releases, e.g. https://www.nscale.com/press-releases/ai-hyperscaler-nscale-secures-usd-155-million-in-series-a)
    - (tradeunionaccess@nscale.com is only for trade-union site access requests; not relevant)
 

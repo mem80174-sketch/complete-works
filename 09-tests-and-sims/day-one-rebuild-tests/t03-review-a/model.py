@@ -1,6 +1,6 @@
 """Hybrid rocket feed retest. Uses only the public thermochemistry from the engine library."""
 import sys, math, json, os
-sys.path.insert(0, '/workspace/legal/day-one-rebuild-2026-12-29/tests/t03/common')
+sys.path.insert(0, 'repo-path/legal/day-one-rebuild-2026-12-29/tests/t03/common')
 import engine_model as E
 G0 = 9.80665
 _p = E.propellant('methane', 33e6, 34.34)

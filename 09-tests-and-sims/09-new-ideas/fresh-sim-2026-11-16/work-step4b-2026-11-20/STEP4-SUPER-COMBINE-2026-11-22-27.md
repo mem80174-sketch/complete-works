@@ -68,9 +68,9 @@ Per / /: every already-run public sim set is in this step4, and new sims needed 
 - #184 HNOISDP1: a noise dampener halves noise and leaves the signal unchanged in the illustration (SNR 15 -> 30; Shannon 4.0000 -> 4.9542 bits/symbol). PAM8 useful 2.5500 -> 2.8800, still under the new Shannon. It adds no signal and does not invent a SerDes, DAC, or ADC. It can bear on noise-margin and longevity topics of the endpoint-electronics leftover. The solving card was not filled in.
 - Run included CARD1, CARD2, ALL, and the endpoint-electronics card as a leftover to test against. was never on the words master and was not invented.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 184/184, the 222, word tags 570, ev sims this run 0, no-misses C=833.
 - Unique rows added in this authorized pass through include #173-#181 and #182 HEMERLN1, #183 HSIDECRC1, #184 HNOISDP1. was not invented.

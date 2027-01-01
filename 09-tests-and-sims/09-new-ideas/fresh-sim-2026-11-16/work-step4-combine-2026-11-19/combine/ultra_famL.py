@@ -2,7 +2,7 @@
 # Lane A (Syldrun, multi-start: the start + 10 seeded random) + exhaustive truth on the full (refined) grid. Refinement: midpoints next to the best on continuous knobs. usage: ultra_fam.py <round>
 import os, sys, json, itertools, math, random, time
 R=int(sys.argv[1]); os.environ.update(HISONLY="1",HIS_EXCLUDE="diamond",HIS_INCLUDE="naion,cfrp,bas,aerographite,radfilm,cudia,fesc,basalt",OMP_NUM_THREADS="1")
-FS="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; G1=FS+"/work-race-g1-2026-11-19"; HERE=os.getcwd
+FS="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; G1=FS+"/work-race-g1-2026-11-19"; HERE=os.getcwd
 sys.path.insert(0,G1); sys.path.insert(0,FS+"/work-race2-2026-11-19"); os.chdir(G1); sys.argv=["supermax.py","super"]
 import supermax as S
 from lane_util import lane_A

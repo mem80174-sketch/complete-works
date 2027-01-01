@@ -8,7 +8,7 @@ matplotlib.rcParams["text.parse_math"] = False
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-RUN = "/workspace/legal/09-new-ideas/step4-refinery-byproducts-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-refinery-byproducts-2026-12-26"
 SIM = json.load(open(os.path.join(RUN, "step4", "SIM-RESULTS.json")))["sims"]
 B1 = SIM["sim_B1"]["cases"]["middle"]
 B2 = SIM["sim_B2"]["cases"]["middle"]

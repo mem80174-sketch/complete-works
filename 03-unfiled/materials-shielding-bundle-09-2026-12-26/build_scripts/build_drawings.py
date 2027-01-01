@@ -5,7 +5,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 
-OUT_PDF = "/workspace/legal/materials-shielding-bundle-09-2026-12-26/03-DRAWINGS-BUNDLE-09.pdf"
+OUT_PDF = "repo-path/legal/materials-shielding-bundle-09-2026-12-26/03-DRAWINGS-BUNDLE-09.pdf"
 W, H = letter  # 612 x 792 pt
 
 # USPTO margins: top >= 2.5cm (72pt), left >= 2.5cm (72pt), right >= 1.5cm (45pt), bottom >= 1.0cm (36pt)

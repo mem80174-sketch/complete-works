@@ -7,7 +7,7 @@ Every hypothetical term is labeled HYPOTHETICAL and has a coupling dial eps (0 =
 Usage:  python twins.py --twin all            (or one of: oil_lever smoke_piv dark_port orientation_flip thermal_floor echo_box node_trap holo_hitmap)
         python twins.py --twin dark_port --eps 0.01 --seed 7
 Outputs go to ./twin-results/: <twin>.json and <twin>.png (null example, injected example, power curve, MDE).
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (Project-tooling Bot).
 """
 import argparse, json, math, os
 from pathlib import Path

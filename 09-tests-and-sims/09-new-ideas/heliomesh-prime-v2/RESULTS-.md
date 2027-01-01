@@ -1,11 +1,11 @@
-# HelioMesh Prime v2: max-improvement pass (ACIS-30)
+# HelioMesh Prime v2: max-improvement pass (ref-item)
 
  (America/Los_Angeles). Sole inventor the project, 100% the. Nothing filed, sent, paid or shared. First-order physics: sims are pointers, not proof. Tiers: C least, M middle, P best (the owner may let Commercial use Private items, especially for saving lives).
 
 ## 0. The words (verbatim; logged first)
 - ****: 
 - Already on record: "I think it was, def in dms"; (mark it with the water time); (X post 2104094731647287522, Sep 26 2026, names/concept only; original on the old deleted account). Picks #129–#147 are the (cards 6:13 and).
-- "Helios" is treated as the shorthand for the HelioMesh versions (knob H2HELIOS1). Please confirm it isn't a separate invention. "orob" is read as "prob" (typo kept verbatim).
+- "Helios" is treated as the shorthand for the HelioMesh versions (knob H2HELIOS1). confirm it isn't a separate invention. "orob" is read as "prob" (typo kept verbatim).
 - Same master row **#322** (v2 note added; no duplicate).
 
 ## 1. Lean verdict
@@ -56,7 +56,7 @@ The public Sep 26 post already said "start now smaller version then the grand on
 - **P:** the full v2 (reflector swarm, GW hubs, in-orbit spidey hive assembly, near-Sun deep-space collectors, cities plus the water tunnel), the materials and Syldrun control. Control raises utilization only and never beats the physical limits.
 
 ## 6. All the pieces in the combine
-Rows #1–#322 (incl. #318 space spider station, #305/#301 spidey and hive, #320 hurricane drag arrays and gates, #321 water v2, #319 fuel, #285 eye sensing, #302 observer, #103 PCM, #86 stores, #269 batteries), picks #1–#147 as on record (140 picks), HSYLCTL1, ACIS-29 HelioMesh knobs, and 20 new v2 knobs. **1,559 items, 2,428,922 two-way pairs scored, 0 skipped**, 109,060 new-knob pairs; 24,332 low-ranked pairs cycled back. Reused the sims: v1 hm_*_301, wt_flex_load_98, wt_energy_recovery_98, beam_86, space_dv_78, space_power_85, space_rank_78, space_tether_86, island_base_85, drag_array_86, wt_energy_supply_98, motherload_hive_88.
+Rows #1–#322 (incl. #318 space spider station, #305/#301 spidey and hive, #320 hurricane drag arrays and gates, #321 water v2, #319 fuel, #285 eye sensing, #302 observer, #103 PCM, #86 stores, #269 batteries), picks #1–#147 as on record (140 picks), HSYLCTL1, ref-item HelioMesh knobs, and 20 new v2 knobs. **1,559 items, 2,428,922 two-way pairs scored, 0 skipped**, 109,060 new-knob pairs; 24,332 low-ranked pairs cycled back. Reused the sims: v1 hm_*_301, wt_flex_load_98, wt_energy_recovery_98, beam_86, space_dv_78, space_power_85, space_rank_78, space_tether_86, island_base_85, drag_array_86, wt_energy_supply_98, motherload_hive_88.
 
 ## 7. Fileability for counsel (counsel): v2 specifics vs the public Sep 26 2026 concept (outline order only)
 **Public / likely prior art against the owner:**

@@ -5,9 +5,9 @@ Optional-tagged (A) loss factors from Nov 18 section 3 are NOT used (not from th
 Over-unity: any efficiency / share above 100 % is flagged FAIL. Where the text gives one value only for a quantity, worst / best for that quantity come from the OTHER options for it
 if any; otherwise the spread for that quantity is an open question (hint-free), the paper value still stands. Bench / measured is not the test."""
 import json,re,statistics as stt,time,sys,collections
-S='/workspace/legal/09-new-ideas/full-run-/'
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import loader_t4159u as LW
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+S='repo-path/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import loader_t4159u as LW
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read
 rows={}
 for l in MT.split('\n'):
     m=re.match(r'^\| *(\d+) *\|([^|]*)\|',l)
@@ -48,7 +48,7 @@ def nums(txt):
         v=float(m.group(1).replace(',',''))*{'B':1e9,'M':1e6,'K':1e3,'k':1e3,None:1}[m.group(2)]; out.append(('$',v,txt[max(0,m.start-60):m.end+30].replace('\n',' ')))
     return out
 # the counters from Nov 18 section 8 (tagged the) for the chip / package family
-D=open('/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/DERATING-2026-11-18.md').read
+D=open('repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/DERATING-2026-11-18.md').read
 sec8=D.split('## 8. Counters',1)[1].split('## 9.',1)[0]
 C8={}
 for l in sec8.split('\n'):

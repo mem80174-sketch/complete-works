@@ -42,7 +42,7 @@
 
 ## 5. Privacy, Cleanliness, & USPTO Form Compliance Audit
 - **Result:** **PASS (0 hits across all 4 upload PDFs)**.
-- Automated regex scan (pdftotext) confirmed **0 hits** for Syldrun, DOB (1985, July 18), secrets, internal # markers, t81* IDs, Step 4, hub-fair, ACIS-, or "all 9 improvements" (removed leftover "all 9 improvements" from Tier P-Now prose and FIG. 6).
+- Automated regex scan (pdftotext) confirmed **0 hits** for Syldrun, DOB (1985, July 18), secrets, internal # markers, t81* IDs, Step 4, hub-fair, ref-item-, or "all 9 improvements" (removed leftover "all 9 improvements" from Tier P-Now prose and FIG. 6).
 - **Exact Character-for-Character Title Match:** Verified identical across SPECIFICATION-452-CATCHER-V2.pdf, PTO-SB-16-452-UNSIGNED.pdf, and PTO-SB-15A-452-UNSIGNED.pdf:
   MODULAR SPLIT-ARCH PLANETARY VEHICLE CATCHER, ORBITAL SELF-DEPLOYMENT SYSTEM, ZERO-BOIL-OFF SOLAR PROPELLANT DEPOT, AND AUTONOMOUS REGOLITH CONSTRUCTION ARCHITECTURE
 - **USPTO Forms Verified:**
@@ -104,8 +104,8 @@ The two FIG. 7 abbreviations ("MIL M" and "C / M / P-NOW") were found during thi
 | former tier letter M / MIL (whole word) | 0 | 0 | 0 | 0 |
 | Syldrun | 0 | 0 | 0 | 0 |
 | DOB (1985, July 18, 07/18) | 0 | 0 | 0 | 0 |
-| ACIS- / t81x / Step 4 / hub-fair | 0 | 0 | 0 | 0 |
-| grok / cursor (whole word) | 0 | 0 | 0 | 0 |
+| ref-item- / t81x / Step 4 / hub-fair | 0 | 0 | 0 | 0 |
+| project-tooling / cursor (whole word) | 0 | 0 | 0 | 0 |
 | 452 | 1 | 0 | 1 (text) + 1 (field value) | 0 |
 
 Notes: a plain substring search for "cursor" also hits the ordinary word "precursor" (3 times in the spec, unchanged from before the split); as a whole word, "cursor" has 0 hits. The only "452" hits are the applicant docket number **ROW-452-CATCHER-V2-MOON-MARS**, printed on spec page 1 ("Docket No.") and entered in the PTO/SB/16 "DOCKET NUMBER" field. It was already there before the split and is left unchanged; see the note at the end of this report.

@@ -13,7 +13,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve.parent
-LEGAL = Path("/workspace/legal")
+LEGAL = Path("repo-path/legal")
 WORDS = LEGAL / "WORDS-MASTER.txt"
 INV = LEGAL / "INVENTIONS-MASTER.md"
 RESULTS = HERE / "STEP4-NEW-ITEMS-RESULTS--.json"

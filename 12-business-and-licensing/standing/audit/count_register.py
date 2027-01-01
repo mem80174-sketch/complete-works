@@ -1,6 +1,6 @@
 """Canonical counter (). Counts master §1 rows, §2 materials and the MS register; names only."""
 import re, json
-M = open('/workspace/legal/INVENTIONS-MASTER.md').read()
+M = open('repo-path/legal/INVENTIONS-MASTER.md').read()
 _a, _b = M.split('## 2. The 11 sweep items', 1)
 s1 = _a + _b.split('## 3.', 1)[1]  # every section except §2 (its 1-13 numbering is materials, not rows)
 rows = {}

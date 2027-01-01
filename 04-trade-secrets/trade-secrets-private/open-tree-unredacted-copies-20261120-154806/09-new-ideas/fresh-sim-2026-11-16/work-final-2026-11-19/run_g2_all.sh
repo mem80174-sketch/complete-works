@@ -1,4 +1,4 @@
-cd /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19
+cd repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19
 python3 final_g2.py base naion,cfrp > g2_base.log 2>&1
 python3 final_g2.py base_r2 naion,cfrp >> g2_base.log 2>&1
 python3 final_g2.py plus_erythritol naion,cfrp,erythritol >> g2_base.log 2>&1

@@ -1,7 +1,7 @@
 import json,re,os,subprocess,markdown,collections
-R='/workspace/legal/09-new-ideas/supermax-step4-/'
+R='repo-path/legal/09-new-ideas/supermax-step4-/'
 D=json.load(open(R+'sims/SUPERMAX--RESULTS.json')); S=json.load(open(R+'sims/SIMS--RESULTS.json'))
-NUC=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+NUC=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
 FL=json.load(open(R+'FLAGGED-MESSAGES-.json')); ROWS=json.load(open(R+'ROW-INCLUSION-.json'))
 lib={k:v for k,v in S.items if k.startswith('LIB-')}
 def cls(v):

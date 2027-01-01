@@ -129,7 +129,7 @@ All reruns were done in scratch copies (`/tmp/recheck/`). The working folders we
 ## 6. Needs the decision
 1. Whether to re-run the ceiling-v4 chain with the current code (F1). The numbers would move: Gen-2 ceiling about +10 % (C +10.3 %, M +10.2 %, P +10.2 %), Gen-2 near-term P +25.6 % (5,107.2 → 6,412.8), and rack cells up to 4.6 %. The alternative is to keep the saved, conservative chain and note it.
 2. Confirm the pricing model per buyer type (kW parity / value share / licence only), and the assumed 20 % subsystem share and capacity allocations.
-3. Return packs are left out of the short NP-5 (orbital, use 50) version; they stay in the NP-5 draft text. Please confirm.
+3. Return packs are left out of the short NP-5 (orbital, use 50) version; they stay in the NP-5 draft text. confirm.
 4. Top-50 ordering. Within the same money band, rank order does not strictly follow the composite score (for example rank 8 = use 36 comes after ranks 5–7 = use 24). Keep the current order, or re-sort?
 5. Confirm the 14 REINVENT picks (most solo-feasible: 24, 4, 3) and the CPU as a chip-provisional embodiment.
 6. Approve or skip a CPU sim before the drawings.

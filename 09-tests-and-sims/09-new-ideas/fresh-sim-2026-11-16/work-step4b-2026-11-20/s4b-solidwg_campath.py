@@ -11,7 +11,7 @@ import json
 from math import log10
 from pathlib import Path
 
-W = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+W = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 OUT_JSON = W / "STEP4--SOLIDWG-CAMPATH.json"
 OUT_MD = W / "STEP4--SOLIDWG-CAMPATH.md"
 
@@ -201,7 +201,7 @@ def run -> dict:
             "solid_waveguide": [7, 8, 10, 108, 148, 155, 156],
             "camera_along_path": [111, 112, 113, 126, 7, 10, 108, 155],
         },
-        "principles_pointer": "/workspace/legal/09-new-ideas/SYLDRUN-CAM-PIXEL-PRINCIPLES--2026-11-21.md",
+        "principles_pointer": "repo-path/legal/09-new-ideas/SYLDRUN-CAM-PIXEL-PRINCIPLES--2026-11-21.md",
         "bands": bands,
         "cases": cases,
         "monitor_rows": monitor_rows,

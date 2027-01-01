@@ -1,6 +1,6 @@
 # Science notes, Dec 4–5, 2026: ideas, tests, limits and open questions
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 Companion to `WHEEL-PORTAL-SKETCH-NOTE.md`. It collects what came out of the Dec 4 afternoon and evening dialog and the overnight runs into Dec 5 (run outputs up to). Written Dec 5, 2026. Status: published Dec 5, 2026 with the public repository.
 
@@ -269,6 +269,6 @@ This note is part of the `companion/` folder of the vbench repository.
 - Per-track and per-item guides (what, why, how, tests, side stories): `../music/SONG-GUIDE.md` and `STORY-GUIDE.md`.
 - Some other working files named in the text (twin result tables, ranking and bench-plan lists, the citation check log) are not part of this companion.
 
-the project, with the AI assistant review (Grok Bot).
+the project, with the AI assistant review (project-tooling).
 
 > Update (Dec 5, 2026): Addendum 3 in WHEEL-PORTAL-SKETCH-NOTE.md now cites the correct paper for dark matter on parallel folds, "Manyfold universe", Arkani-Hamed, Dimopoulos, Dvali & Kaloper, JHEP 12 (2000) 010, arXiv:hep-ph/9911386 (abstract verified).

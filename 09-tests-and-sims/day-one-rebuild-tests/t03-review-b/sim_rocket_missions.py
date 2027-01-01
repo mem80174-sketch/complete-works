@@ -2,7 +2,7 @@
 + Catcher V2 screw-jack lowering + Mars and Moon missions against SpaceX Starship published numbers."""
 import json, math
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
 G0 = 9.80665
 
 def leo_payload(m_b_prop, m_b_dry, m_b_res, isp_b, m_s_prop, m_s_dry, m_s_res, isp_s, dv_tot):

@@ -10,7 +10,7 @@ The parent identified it as PPA-FS-A (64/205,038). The record shows two things, 
 - **PPA-FS-A as filed** = optical memory hold-until-change + value-dependent unequal-delay paths in a computing package (prism optical stack, free-space column up the stack). Its filed text does not describe shooting light through a carrier path.
 - **the words fit #261 better:**    then  (11:44 PM) "... make a light cable" = #261 HSTRIPATH1, filed as **PPA-16 (64/205,358) section 8.3 and claim 6** (light cable of prisms/lasers/diodes, coupling chambers) and **claim 7 (cable carries both light and discrete energy carriers, in the same cable or in parallel cables)**. That came right AFTER cup stacking (-), as the owner remembers, and it is the  (no store, no feed). FS-A's prism optic is its ancestor (the "optic cable" the owner forgot the name of).
 - **PPA-FS-C (64/205,061)** also holds: S07 no-cable links "free-space light or lasers" and S09 / claims 45-48 stacked-cup packing with half-pipe walls or ceiling and ricochet; claim 45-48 are literally the cup + guide + ricochet.
-So: the light side is the same free-space physics in all three (FS-A column, FS-C S07, PPA-16 cable); only the hop length differs (FS-A package scale ~5 mm, #261 cable hops ~1-10 m). Please confirm with the owner which the owner means; every mode is kept either way.
+So: the light side is the same free-space physics in all three (FS-A column, FS-C S07, PPA-16 cable); only the hop length differs (FS-A package scale ~5 mm, #261 cable hops ~1-10 m). confirm with the owner which the owner means; every mode is kept either way.
 
 ## Run facts
 | | This run (full loop) |

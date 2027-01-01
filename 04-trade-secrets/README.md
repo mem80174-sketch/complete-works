@@ -1,14 +1,17 @@
-# `04-trade-secrets/`
+# 04-trade-secrets/
 
-Trade secret dossiers, Trade Secrets Vault, private trade-secret records, Step 4 private summaries, and improved design write-ups.
+## What Is In Here and Where to Look First
 
-- **Files:** 908
-- **Size:** 70.51 MB
+Publicly released manufacturing recipes, process secrets, trade-secret dossiers, and permanent/reverse-engineerable vaults.
 
-## Key Entry Points
+- **Files:** 909
+- **Size:** 70.30 MB
 
-- `00-TRADE-SECRET-VS-PATENT-INDEX.md`: Boundary between patentable disclosures and trade-secret tracks.
-- `dossiers/`: 13 trade-secret dossiers plus `dossiers/IMPROVED-DESIGN.md`.
+### Most Useful Starting Files
+
+- [00-TRADE-SECRET-VS-PATENT-INDEX.md](00-TRADE-SECRET-VS-PATENT-INDEX.md): Index separating patent filings from process recipes
+- [dossiers/IMPROVED-DESIGN.md](dossiers/IMPROVED-DESIGN.md): Synthesis of trade-secret dossiers
+- [TRADE-SECRETS-STEP4-PRIVATE.md](TRADE-SECRETS-STEP4-PRIVATE.md): Step 4 combination summary for trade-secret items
 
 ## Subfolders
 

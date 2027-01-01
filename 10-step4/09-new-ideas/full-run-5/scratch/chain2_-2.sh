@@ -1,5 +1,5 @@
 umask 077
-R=/workspace/legal/09-new-ideas/full-run-
+R=repo-path/legal/09-new-ideas/full-run-
 bash $R/scratch/combine_chain_.sh > $R/scratch/combine_chain_.log 2>&1; echo "== combine_chain"; cat $R/scratch/combine_chain_.log
 cd $R/step4
 echo "== words_audit"; python3 -W ignore $R/scratch/words_audit_.py 2>&1 | tail -3

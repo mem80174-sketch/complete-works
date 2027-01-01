@@ -1,6 +1,6 @@
 #!/bin/bash
 # parallel-env-angles runs (16-17 Nov 2026 PT). Writes only inside parallel-env-angles/. Seeds listed in SEEDS.md.
-P=/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/parallel-env-angles; C=$P/code; L=$P/logs
+P=repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/parallel-env-angles; C=$P/code; L=$P/logs
 run(){ name=$1; shift; mkdir -p $P/results/$name; echo "start $name $(date +%H:%M:%S)" >> $L/run_all.log; ( cd $C && env OUTDIR=$P/results/$name "$@" ) > $L/$name.log 2>&1; echo "end $name rc=$? $(date +%H:%M:%S)" >> $L/run_all.log; }
 # chain 1: model-based (env, angle)
 ( run env_rngfix_s23     PRISM_WORK=$P/models/rngfix PRISM_SEED=23      python3 env_screen.py

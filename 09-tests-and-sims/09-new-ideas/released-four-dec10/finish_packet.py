@@ -1,5 +1,5 @@
 import sys, os, shutil
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
 F = chr(96)*3
 def blk(label, val): return f"**{label}**\n{F}\n{val}\n{F}\n"
@@ -14,7 +14,7 @@ def finish(P, docket, item, title, spec_pdf, draw_pdf, nclaims):
         + blk('Uploads', f'1. Specification: {spec_pdf}\n2. Drawings-only black and white line drawings: {draw_pdf}\n3. Certification of Micro Entity Status (Gross Income Basis): PTO-SB-15A-blank-unsigned.pdf, after project fills and signs it')
         + blk('Fee', '3005 provisional filing fee, micro entity: $65.00') + "\n## Do not upload\nREADME, PRIOR-ART-CHECK, RUNS, src/.\n")
     open(P+'/FILING-CARD.md','w').write(card)
-    shutil.copy('/workspace/legal/09-new-ideas/released-four-dec10/forms/sb0015a.pdf', P+'/PTO-SB-15A-blank-unsigned.pdf')
+    shutil.copy('repo-path/legal/09-new-ideas/released-four-dec10/forms/sb0015a.pdf', P+'/PTO-SB-15A-blank-unsigned.pdf')
     for m in ['FILING-CARD','PRIOR-ART-CHECK']:
         md_pdf(P+f'/{m}.md', P+f'/{m}.pdf', f'{docket} {m}')
         if os.path.exists(P+f'/{m}.html'): os.replace(P+f'/{m}.html', P+f'/src/{m}.html')

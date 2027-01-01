@@ -2,7 +2,7 @@
 INV326, the try-all "think of everything" walked over every term of the debt model the row already runs (LIB-debt_path_216: d' = d(1+r)/(1+g) - primary balance).
 The terms are the model's own terms, not alternatives named; nothing is added beyond them. Pass 2 re-runs the new table from the reached P."""
 import json,math,os
-R='/workspace/legal/09-new-ideas/full-run-/'
+R='repo-path/legal/09-new-ideas/full-run-/'
 IS=json.load(open(R+'ITEM-SIMS-.json'))
 def effects(d,r,g):
     # change in next-year debt/GDP for +1 percentage point of each term (exact, from the model's own update rule)

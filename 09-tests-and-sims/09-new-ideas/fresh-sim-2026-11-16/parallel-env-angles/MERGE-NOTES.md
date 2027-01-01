@@ -11,7 +11,7 @@ PRIVATE. For the main job (`fresh-sim-2026-11-16/`). Back up each target file be
 ```
 ## 2026-11-17 — the new idea (verbatim)
 ""
-Recorded as the idea: nature / biomimetic shapes (egg/ovoid, nautilus and other shells, conch/turbinate, scallop ribs, honeycomb, leaf-vein and tree branching, Voronoi/bone, phyllotaxis, diatom/radiolarian, fish-scale) and golden-ratio proportions and angles, screened at every component level with a fit/integration check. Screened in `fresh-sim-2026-11-16/parallel-env-angles/ENV-VACUUM-SOUND-ANGLES-REPORT.md` §5. Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: nature / biomimetic shapes (egg/ovoid, nautilus and other shells, conch/turbinate, scallop ribs, honeycomb, leaf-vein and tree branching, Voronoi/bone, phyllotaxis, diatom/radiolarian, fish-scale) and golden-ratio proportions and angles, screened at every component level with a fit/integration check. Screened in `fresh-sim-2026-11-16/parallel-env-angles/ENV-VACUUM-SOUND-ANGLES-REPORT.md` §5. Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 ```
 
 - Do **not** re-log the 10:40–11:50 PM ideas; they are already logged.

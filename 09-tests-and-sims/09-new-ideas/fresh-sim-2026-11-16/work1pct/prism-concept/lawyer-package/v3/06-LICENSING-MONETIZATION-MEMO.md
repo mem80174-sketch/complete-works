@@ -1,5 +1,5 @@
 # v3 — Licensing and monetization memo for the LLC (PRIVATE)
-*Prepared by review/Grok Bot as business and technical input. Not legal or tax advice. No action taken: nothing filed, sent, paid, or shared. Counsel must confirm every legal point.*
+*Prepared by review/project-tooling as business and technical input. Not legal or tax advice. No action taken: nothing filed, sent, paid, or shared. Counsel must confirm every legal point.*
 
 project asked (pt473u, verbatim): "."
 

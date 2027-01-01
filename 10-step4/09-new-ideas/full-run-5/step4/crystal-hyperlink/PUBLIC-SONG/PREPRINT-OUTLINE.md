@@ -1,6 +1,6 @@
 # PREPRINT-OUTLINE 
 
-Target: arXiv physics.ed-ph (methods/education), cross-list physics.flu-dyn. Credit line: the project, with the AI assistant review (Grok Bot).
+Target: arXiv physics.ed-ph (methods/education), cross-list physics.flu-dyn. Credit line: the project, with the AI assistant review (project-tooling).
 
 **Working title:** A sub-$300 acoustic dark-port bench with digital twins: calibrated null measurements in oil, smoke and levitated droplets.
 

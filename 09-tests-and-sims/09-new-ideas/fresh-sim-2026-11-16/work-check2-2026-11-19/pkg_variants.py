@@ -1,7 +1,7 @@
 # Check 2: tower + package results for every tower-side card option (W1, W2, W3), the parts, and the iffy tower items. Writes ck/pkg_variants.json. Check only.
 import sys, json, time
 from multiprocessing import Pool
-W="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"
+W="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"
 sys.path.insert(0,W+"/work-redo-2026-11-18"); sys.path.insert(0,W+"/work-improve-2026-11-19")
 import mlib
 G=mlib.load; M=G["M"]; SHAPE=G["SHAPE"]; orig=G["cool"]

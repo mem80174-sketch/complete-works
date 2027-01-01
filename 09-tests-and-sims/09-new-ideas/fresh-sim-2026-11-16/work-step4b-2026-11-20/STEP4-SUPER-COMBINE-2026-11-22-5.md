@@ -79,9 +79,9 @@ Per / /: every already-run public sim set is in this step4, and new sims needed 
 - Honest sims: right-size launch after fade T=0.40 to meet SER 0.01 is 19.5601, useful 0.9900, recapture 2.9340 of path leftover 11.7361 at eta 0.25 (recapture at most leftover; each pass under 100%). Launching only the received target with no fade compensation is useful 0.8954. Extra 1.4x launch recaptures more (4.1076) with mild nonlinearity, useful 0.9580. Too much (3x) can hurt useful (0.7800). Long-path Shannon 2.2479 with no dampener, 2.4021 endpoint-only, 3.0875 with endpoint and along-path dampening; signal unchanged, no added signal. Semis at connecting points: Shannon 4.0000 -> 4.1131, no invented lifetime number. Reverse prism plus angles: uncorrected useful 0.6000, steer only 0.7176, forward and reverse after two insertions 0.7787. Timing-guard alone 0.7000. Dispersion-compensation analog; no free capacity.
 - Direct answer to 'Can any of my combos make this?': the combos cover margin, heat, timing, dispersion, and energy per bit around a converter. Together they do not amount to a faster SerDes, DAC, or ADC. In the illustration the useful rate stays at the unchanged electronics ceiling of 32 when the pulse side is 80. The core speed gap remains. No new mechanism was added. A follow-up card is not issued in this wrap; the residual stays on the existing endpoint-electronics card.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 191/191, the 229, word tags 572, ev sims this run 0, no-misses C=835.
 - Unique rows added in this authorized pass through include #173-#184, #185-#189, and #190-#191. was not invented.

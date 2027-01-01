@@ -1,6 +1,6 @@
 import re,os,hashlib
 from pg import pages
-LOG='/workspace/legal/WORDS-MASTER.txt'
+LOG='repo-path/legal/WORDS-MASTER.txt'
 _log=None
 def logmsgs():
     global _log

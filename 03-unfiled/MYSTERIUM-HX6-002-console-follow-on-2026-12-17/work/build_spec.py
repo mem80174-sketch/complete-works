@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content as C
 W=os.path.dirname(os.path.abspath(__file__))
 H=os.path.dirname(W)
-SRC='/workspace/rev6-prov/merge_hx6/final/Rev6_Provisional_Specification_MYSTERIUM-HX6-001_merged.docx'
+SRC='repo-path/rev6-prov/merge_hx6/final/Rev6_Provisional_Specification_MYSTERIUM-HX6-001_merged.docx'
 d=docx.Document(SRC)
 P=d.paragraphs
 assert P[12].text=='PRIOR ART CONSIDERED' and P[30].text=='SUMMARY' and P[428].text.startswith('ADDITIONAL PRIOR ART') and P[444].text.startswith('ASSEMBLY STEPS') and P[479].text=='CLAIMS' and P[42].text=='DETAILED DESCRIPTION'

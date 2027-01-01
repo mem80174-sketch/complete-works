@@ -1,5 +1,5 @@
 import json
-G='/workspace/legal/11-go-to-market'
+G='repo-path/legal/11-go-to-market'
 rows=json.load(open(G+'/tiers-/TIERS--ROWS.json'))
 LV={'system':3,'subsystem':2,'component':1,'know-how':0,'—':-1}
 def fs(r):

@@ -1,7 +1,7 @@
 """Race tasks: T1 package/chip tiers (the saved package model), T2 fabric (routes + spares), T3 TIM compound, T5 software. All figures modeled (A)."""
 import os, sys, json, math, random, time
 from multiprocessing import Pool
-H = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; HERE = os.path.dirname(os.path.abspath(__file__))
+H = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, H + "/work-derate-2026-11-18")
 from race_common import *
 # ---------------------------------------------------------------- T1 package tiers

@@ -1,7 +1,7 @@
 """Item 2: Ground versions of the rocket engine (dossier 104) vs strongest real ground alternatives."""
 import json
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
 
 results = []
 def add(ver, msg_ids, outcome, key_res, baseline, be, limits, data=None):

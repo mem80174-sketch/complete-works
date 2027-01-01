@@ -1,10 +1,10 @@
 import json,sys,csv,collections,statistics as st,os
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 import simlib as S
-exec(open('/workspace/legal/09-new-ideas/run-pick5-/step4/sims__a.py').read,S.__dict__)
+exec(open('repo-path/legal/09-new-ideas/run-pick5-/step4/sims__a.py').read,S.__dict__)
 from docgen import topdf
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 m=json.load(open(R+'manifold/manifold-modes.json')); fc=json.load(open(R+'flowlen/flowlen-cells.json')); cc=json.load(open(R+'flowlen/commercial-compare.json'))['rows']
 hy=S.hybrid_manifold_t3278u
 json.dump({'hyb':hy['res'],'cross':hy['cross']},open(R+'manifold/hybrid-manifold.json','w'),indent=1)

@@ -9,7 +9,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 
 os.umask(0o077)
-OUT_PDF = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/03-DRAWINGS-BUNDLE-10.pdf"
+OUT_PDF = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/03-DRAWINGS-BUNDLE-10.pdf"
 W, H = letter  # 612 x 792 pt
 ML, MR, MT, MB = 72, 45, 72, 36
 DL, DR, DB, DT = ML, W - MR, MB + 30, H - MT - 18

@@ -4,8 +4,8 @@ import re,json,math,collections,glob,sys
 import numpy as np
 from loader import load
 from registry import knobs,NEW,PUB
-R='/workspace/legal/09-new-ideas/spidey-builders-/step4/'
-G='/workspace/legal/'
+R='repo-path/legal/09-new-ideas/spidey-builders-/step4/'
+G='repo-path/legal/'
 MT=open(G+'INVENTIONS-MASTER.md').read
 pre,rest=MT.split('## 2. The 11 sweep items',1); sec2,post=rest.split('## 3.',1)
 rows={}

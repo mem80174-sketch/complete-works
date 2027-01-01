@@ -10,7 +10,7 @@ RULES: every number is DERIVED on paper (the drawing ratios x public height x pu
  Variation parameters (thin x0.8/x0.6, bulge x1.2/x1.4, waist +-25%, feature moved down/up, facet side counts) are a SWEEP GRID, NOT the numbers; the original and every variation are kept.
  E_out <= E_in everywhere (no over-unity). Importing computes nothing; MODELS are called only by a loops file or by an isolated run."""
 import math, json, re, os
-STEP4='/workspace/legal/09-new-ideas/full-run-/step4/'
+STEP4='repo-path/legal/09-new-ideas/full-run-/step4/'
 NOTLOCK='Nothing locked; no best chosen; the separate physics rankings are the real ones; the run compares; the choice stays open.'
 def W(worst,mid,best,unit,verdict,better='label',**kw):
     d={'worst':worst,'mid':mid,'best':best,'unit':unit,'verdict':verdict,'better':better,'no_overunity':True}; d.update(kw); return d
@@ -163,7 +163,7 @@ def inout_sketch3_t4128u:
       table=allr,rankings_on_paper_not_locked=_rank(CASES),his_other_items_that_plug_in=HIS_OTHER_ITEMS,closure='item_specific_first_order',needs_sim=True,
       still_needs_sim=['which one(s) work for the engine: needs the engine size vs vehicle (not given) - kept as options','wall thickness / material (not drawn, not filed)'])
 # ---------------- Part 1 table reader: the #319 candidate table (new-fuel-) ----------------
-T2985='/workspace/legal/09-new-ideas/new-fuel-/RESULTS-.md'
+T2985='repo-path/legal/09-new-ideas/new-fuel-/RESULTS-.md'
 def _fuel_rows:
     rows={}
     if not os.path.exists(T2985): return rows

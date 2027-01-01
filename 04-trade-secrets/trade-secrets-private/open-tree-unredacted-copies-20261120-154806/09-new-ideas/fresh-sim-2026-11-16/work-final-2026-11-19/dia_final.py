@@ -3,8 +3,8 @@
 the-ONLY: library src H (+cu, al, steel, water by id). Out: galinstan, paraffin(S), graphite sheet pgs, BAs, cBN, GaN, diamond-like film (optional film values), graphene stack, Cu-diamond, Cu-graphite (public composite), hopg, bp, sapphire, Cu-Mo, Al-SiC, Si.
 Kept as OPTIONAL COMPARISON column: the same race with the full list (ck/diamond_all.json from group 1). Diamond is the BASELINE only. Cu pillars and vapor-chamber base stay as embodiments (the 12 Nov 11:36 PM 'Ok keep them'); the film k values stay [A]."""
 import sys, os, json, math, itertools, random
-G1 = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"; FIN = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19"
-sys.path.insert(0, G1); sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19"); os.chdir(G1)
+G1 = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"; FIN = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19"
+sys.path.insert(0, G1); sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19"); os.chdir(G1)
 import diamond_race as D
 import lib2; M = lib2.MAT
 FULL_P = dict(D.P)

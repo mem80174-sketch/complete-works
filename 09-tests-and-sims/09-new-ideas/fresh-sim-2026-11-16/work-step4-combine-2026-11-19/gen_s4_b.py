@@ -259,7 +259,7 @@ def sec_audit:
     L += ["", "**Messages, idea-like messages and mapping by day (Part A, since day one):**", ""] + tab(["day", "the messages", "idea-like", "mapped to a class", "matched no class (classified below)"], [[k, v["msgs"], v["idea_like"], v["mapped"], v["unmapped"]] for k, v in d["perday"].items])
     L += ["", f"**Classes still without a full model ({len(d['gaps'])}) - honest gaps:**", ""] + tab(["class", "messages", "status", "where / what is missing"], [[g["id"], g["n"], g["status"], g["where"]] for g in d["gaps"]])
     L += ["", "**Instruction and step-4 messages, one row each (-):**", ""]
-    master = open("/workspace/legal/WORDS-MASTER.txt", errors="replace").read.split("\n")
+    master = open("repo-path/legal/WORDS-MASTER.txt", errors="replace").read.split("\n")
     rows = []
     for tid, (what, where, st) in CURATED.items: rows.append([tid, what, where, st])
     L += tab(["message", "what noted (summary)", "where handled", "status"], rows)

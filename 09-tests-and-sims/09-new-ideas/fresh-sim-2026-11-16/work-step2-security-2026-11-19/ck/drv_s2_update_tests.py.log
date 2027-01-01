@@ -2,13 +2,13 @@ tests 55 attacks 49 stopped 47 legit 6 legit ok 6
 NOT-OK passed delayed trigger hidden in a custom-encoded blob (static scan cannot read it) is found by the dry-run
 NOT-OK LEAK content swapped inside after sealing: the entry-mark hash fires
 Traceback (most recent call last):
-  File "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step2-security-2026-11-19/s2_update_tests.py", line 217, in <module>
+  File "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step2-security-2026-11-19/s2_update_tests.py", line 217, in <module>
     for c in CASES: out["mc"][c] = run_mc(c); out["fuzz"][c] = handoff_fuzz(c)
                                    ~~~~~~^^^
-  File "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step2-security-2026-11-19/s2_update_tests.py", line 174, in run_mc
+  File "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step2-security-2026-11-19/s2_update_tests.py", line 174, in run_mc
     cls = "clean" if rng.random() > P["bad_share"] else rng.choice(CLASSES[1:]); raw = gen(rng, P, cls, 2)
                                                                                        ~~~^^^^^^^^^^^^^^^^
-  File "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step2-security-2026-11-19/s2_update_tests.py", line 147, in gen
+  File "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step2-security-2026-11-19/s2_update_tests.py", line 147, in gen
     delay = math.exp(rng.uniform(math.log(3600), math.log(P["maxdelay"] * U.DAY))) if P["logd"] else rng.uniform(3600, P["maxdelay"] * U.DAY)
             ^^^^
 NameError: name 'math' is not defined. Did you mean: 'path'? Or did you forget to import 'math'?

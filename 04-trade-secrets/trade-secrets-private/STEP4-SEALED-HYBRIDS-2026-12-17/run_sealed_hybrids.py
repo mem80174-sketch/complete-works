@@ -2,7 +2,7 @@
 """
 Step 4 Private Sealed & Sensitive Hybrid Upgrade Run
 Date: Thursday, Dec 17, 2026 (America/Los_Angeles)
-Output directory: /workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/ (mode 700/600)
+Output directory: repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/ (mode 700/600)
 Strict rule: Reads private trade-secrets & nuclear pointers internally; prints ONLY safe non-revealing counts to stdout.
 """
 import os, sys, re, json, math, hashlib, collections
@@ -14,9 +14,9 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 from reportlab.lib.units import inch
 
-PRIV_ROOT = '/workspace/legal/trade-secrets-private'
-OUT = '/workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17'
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+PRIV_ROOT = 'repo-path/legal/trade-secrets-private'
+OUT = 'repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17'
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from step4_scorer import hub_fair_scores, old_scores, top10_concentration
 
 def ascii_clean(s):

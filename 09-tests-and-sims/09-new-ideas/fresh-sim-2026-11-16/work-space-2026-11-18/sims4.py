@@ -4,7 +4,7 @@ Adds custom SHAPE rows to the in-memory model dict only (edge_um = outer perimet
 (checked: model c20 side 89.0 = outer 61.5 + core 27.5). Seed 3203. No model file edited."""
 import sys, json, math
 from pathlib import Path
-H=Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT=Path(__file__).resolve().parent
+H=Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT=Path(__file__).resolve().parent
 sys.argv=[sys.argv[0]]
 import importlib.util
 spec=importlib.util.spec_from_file_location("a13",H/"sims/a13_gen1_levers_run_2026_11_17.py"); a13=importlib.util.module_from_spec(spec); spec.loader.exec_module(a13)

@@ -124,7 +124,7 @@ Open product choices still unpicked (named GPU, fabric keep/shrink/drop as a sin
 
 | # | Item | Status | Notes |
 |---|---|---|---|
-| E1 | Text/number consistency vs spec (`CONSISTENCY-CHECK.md`) | **PASS** | Re-confirmed by the final-checks drawings group. |
+| E1 | Text/number consistency vs spec (`CONSISTENCY-repository-notes`) | **PASS** | Re-confirmed by the final-checks drawings group. |
 | E2 | No headlines, recipes, or nuclear on sheet SVGs | **PASS** | Same re-run. |
 | E3 | Formal 1.84 on a printed or 100% PDF page | **INFO** | Already residual: a registered draftsperson should still measure numeral cap height (≥ 3.2 mm), margins, and line weight. Not silently redesigned. Pro bono typically waives legal fees, not this drawing bill. |
 | E4 | Residual leader / label notes (FIGS. 4, 12, 24, 27) | **INFO** | Documented in `drawings/VISUAL-QA.md`. Not new design choices. FIG. 27 remains the small-stack / width figure pointer for the low-width ladder. |

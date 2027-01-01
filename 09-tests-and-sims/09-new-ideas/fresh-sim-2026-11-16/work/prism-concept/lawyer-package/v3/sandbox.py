@@ -1,7 +1,7 @@
 """Import the prism models from a private /tmp copy so that module-level side effects (prism_materials, gating, combos, maxw, prism_lineup
 write JSON/PNG on import) never touch the original files again. Fix for the 16 Nov 2026 14:09-14:13 PT timestamp slip."""
 import os, shutil, sys, contextlib, io, importlib
-PC="/workspace/legal/09-new-ideas/prism-concept"; SB="/tmp/prism_sandbox"
+PC="repo-path/legal/09-new-ideas/prism-concept"; SB="/tmp/prism_sandbox"
 def sandbox(refresh=False):
     if refresh or not os.path.isdir(SB):
         shutil.rmtree(SB,ignore_errors=True); os.makedirs(SB)

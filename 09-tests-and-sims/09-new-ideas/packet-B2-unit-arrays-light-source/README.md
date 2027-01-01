@@ -1,12 +1,12 @@
-# packet-B2-unit-arrays-light-source (docket JX-PPA-049, proposed)
+# packet-B2-unit-arrays-light-source (docket JX-Spec 049, proposed)
 
 NOT FILED, NOT SIGNED, NOT SENT. Built Dec 10, 2026 for one combined review.
 
-**Claims status:** Legacy draft claims moved out of the provisional specification into `private-claims-and-counsel/JX-PPA-049-private-claims.md` on Dec 17, 2026 (0 claims in provisional per Dec 16, 2026 rule).
+**Claims status:** Legacy draft claims moved out of the provisional specification into `private-claims-and-counsel/JX-Spec 049-private-claims.md` on Dec 17, 2026 (0 claims in provisional per Dec 16, 2026 rule).
 
 - PPA-B2-CX-specification.pdf: 11 pages; abstract 140 words; 22 placeholder claims
 - PPA-B2-CX-drawings.pdf: 9 sheets (total 20, under 100: micro fee $65)
-- FILING-CARD.md/.pdf, PRIOR-ART-CHECK.md/.pdf, RUNS-DEC10-B2.md, PTO-SB-15A-blank-unsigned.pdf (project signs the owner)
+- FILING-CARD.md/.pdf, PRIOR-ART-repository-notes/.pdf, RUNS-DEC10-B2.md, PTO-SB-15A-blank-unsigned.pdf (project signs the project)
 - src/: spec markdown, HTML and figure SVGs; build script in ../b2-work/build_b2.py
 - Reference numerals: 10600-10699 (moved off 101xx-103xx, which another batch-2 executor is using)
 
@@ -38,7 +38,7 @@ SCAN: 7-word overlap vs sealed, private and trade-secret roots (120 roots, 1761 
 
 ## Dec 17, 2026 legacy claims and tamper-protection cleanup (Thu Dec 17, 2026, America/Los_Angeles)
 - Backup before this change: `backups/pre-legacy-cleanup-20261217-133853/`.
-- Legacy `7. CLAIMS` extracted verbatim to `private-claims-and-counsel/JX-PPA-049-private-claims.md` (mode 600) and stripped from the provisional specification; Abstract renumbered to `7. ABSTRACT`.
+- Legacy `7. CLAIMS` extracted verbatim to `private-claims-and-counsel/JX-Spec 049-private-claims.md` (mode 600) and stripped from the provisional specification; Abstract renumbered to `7. ABSTRACT`.
 - Added required tamper protection (section 6.18, assembly step 7 in section 6.8, parts-list numerals 10686-10689 in section 6.13, and formal drawing sheet FIG. 10 in `src/figs/FIG-10.svg`).
 - Bi-directional reference-numeral check: 43/43 matched both ways (0 gaps). Verified zero claims text in `PPA-B2-CX-specification.pdf`.
 - Updated totals: specification 13 pages + drawings 10 sheets = 23 sheets (under 100, micro fee $65.00 with signed PTO/SB/15A). Filing card MD/HTML/PDF and `SHA256SUMS.txt` refreshed.

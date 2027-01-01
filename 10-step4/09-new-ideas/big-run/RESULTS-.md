@@ -44,7 +44,7 @@ Everything in this run is the. Pulled in as knobs: all 327 inventions-master row
 |---|---|
 | what happened with biodiesels and the like (question) fuel bio  ⇄ #295 food/heat farm plus garbage-loop digester CO2 into greenhouses (t | 4.675 |
 | aquifer storage and recovery + tanks/reservoirs + hubs (v1 turn 7) sto ⇄ #295 food/heat farm plus garbage-loop digester CO2 into greenhouses (t | 4.675 |
-| FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don' ⇄ compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm | 4.603 |
+| FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don' ⇄ compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm | 4.603 |
 | One universal attach interface (keyed power + data + hydraulic + mecha ⇄ compute campus #3/#6 firmed by two-store pack, waste heat to #295 farm | 4.594 |
 | weaken the storm or any other good or better outcome: cool sea, drag a ⇄ water v2.1: #321 + picks #130 exchanges, #131 flex, #132 turbines, #13 | 4.430 |
 | Ocean-wave + water-viscosity / oscillatory-flow lever: apply the princ ⇄ hybrid engines "61km since it has both" = #59 flameless multi-motor cr | 4.430 |

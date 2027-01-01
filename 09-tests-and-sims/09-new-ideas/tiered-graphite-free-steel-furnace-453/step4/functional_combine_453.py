@@ -4,8 +4,8 @@
 Every WIN pair is carried into the architecture brief. Sims are first-order pointers, not proof."""
 import os, re, json, io, contextlib, collections
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453"
-R = os.path.join(RUN, "step4"); G = "/workspace/legal/"
+RUN = "repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453"
+R = os.path.join(RUN, "step4"); G = "repo-path/legal/"
 src = open(os.path.join(R, "run_combine_453.py")).read
 ns = {"__file__": os.path.join(R, "run_combine_453.py")}
 with contextlib.redirect_stdout(io.StringIO):

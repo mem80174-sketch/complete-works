@@ -123,9 +123,9 @@ Fresh soft check of official step-4 cards, plus the on-record leftover cards nam
 
 None of these cards is solved in this wrap. Official CARD1 and CARD2 leftovers remain open.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 225/225, the 263, word tags 586, ev sims this run 0, no-misses C=849.
 - Unique rows added in this authorized pass through include #173-#184, #185-#189, #190-#191, #192-#193, #194-#196, #197, #198-#204, #205-#210, #211-#215, #216-#222, #223-#224, and #225. adds virtual or digital cores or energy for offset, compensate, boost, or emergency-boost, and a fade-capsule SerDes plus DAC combo with distance-dependent fade timing. typo-accurately asked to include ADC, which probably is already; that is a clarification, not a new unique mechanism row. adds a C-shape lined with diodes, and diode lining in other places; the mobile-card fix is a presentation request, not a new mechanism row. No combo supplies the per-converter conversion-rate core, including on ADC. was not invented.

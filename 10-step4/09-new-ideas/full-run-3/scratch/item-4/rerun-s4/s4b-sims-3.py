@@ -9,7 +9,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 os.umask(0o077)
-W = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+W = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 import sys
 sys.path.insert(0, str(W))
 
@@ -289,7 +289,7 @@ def interaction_for(flags, lever):
 
 def run_sweep:
     # Build titles from inventions master via ingest parser
-    inv_text = Path("/workspace/legal/INVENTIONS-MASTER.md").read_text
+    inv_text = Path("repo-path/legal/INVENTIONS-MASTER.md").read_text
     titles = ing.parse_invention_rows(inv_text)
     levers = ["HBIKEDT1", "HPATHFD1", "HSCCKT1", "HREGUL1", "HDF1", "BOUNCE", "HSYLCTL1"]
     counts = {lv: {} for lv in levers}

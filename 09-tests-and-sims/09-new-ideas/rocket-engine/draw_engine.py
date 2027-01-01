@@ -147,6 +147,6 @@ fig.text(0.5, 0.015,
          "Engine hangs at the bottom of the rocket, nozzle pointing down. The top inside the engine is the injector. No sizes. Not added to any run.",
          ha="center", fontsize=8.4, color="#3d4c58")
 plt.tight_layout(rect=(0, 0.03, 1, 0.95))
-out = "/workspace/legal/09-new-ideas/rocket-engine-/rocket-engine-inside-out.png"
+out = "repo-path/legal/09-new-ideas/rocket-engine-/rocket-engine-inside-out.png"
 fig.savefig(out, dpi=150, facecolor=fig.get_facecolor())
 print(out)

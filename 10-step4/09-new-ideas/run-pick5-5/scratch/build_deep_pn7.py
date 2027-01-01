@@ -1,7 +1,7 @@
 import re,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 t=open(R+'pn7/PN-7-WATER-SIDE-RETROFITS-PROVISIONAL-DRAFT-.md').read()
 a=t.index('## Claim-by-claim free web screen'); b=t.index('## Offering and customer classes')
 scr=t[a:b]

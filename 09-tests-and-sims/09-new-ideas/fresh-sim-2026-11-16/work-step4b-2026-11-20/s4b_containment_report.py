@@ -1,5 +1,5 @@
 import json, os
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
 def J(p): return json.load(open(p))
 ks, kl = J(W + "/ck/killswitch_results.json"), J(W + "/ck/killswitch_layers.json"); ex = J(W + "/ck/expel_main.json"); mc = J(W + "/ck/multicore_main.json")
 kt = J(W + "/ck/killswitch_tests.json") + J(W + "/ck/killswitch_layers_tests.json")

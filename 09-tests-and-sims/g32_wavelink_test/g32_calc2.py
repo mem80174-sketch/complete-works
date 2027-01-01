@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json, math
 o = json.load(open('g32_results.json'))
-rb = json.load(open('/workspace/rev6-prov/staged_gem/res_boost.json'))
+rb = json.load(open('repo-path/rev6-prov/staged_gem/res_boost.json'))
 CN=['worst','normal','best']
 IOSH=dict(worst=0.10, normal=0.15, best=0.25)
 B={}

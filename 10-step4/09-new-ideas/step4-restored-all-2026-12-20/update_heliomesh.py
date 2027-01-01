@@ -7,7 +7,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph
 from pypdf import PdfReader, PdfWriter
 
-OUT = Path("/workspace/legal/heliomesh-us-provisional-2026-12-20")
+OUT = Path("repo-path/legal/heliomesh-us-provisional-2026-12-20")
 SPEC_MD = OUT / "01-MYSTERIUM-HELIOMESH-001-SPECIFICATION.md"
 orig_md = SPEC_MD.read_text(encoding="utf-8")
 

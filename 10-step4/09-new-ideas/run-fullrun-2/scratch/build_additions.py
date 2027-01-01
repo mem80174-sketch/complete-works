@@ -4,7 +4,7 @@ import json, re, textwrap
 from pathlib import Path
 from datetime import datetime
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-fullrun-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-fullrun-")
 Q = json.loads((ROOT/"scratch/quotes-.json").read_text)
 
 def q(tid, fallback=""):
@@ -240,7 +240,7 @@ lines.append("# ADDITIONS- — new inventions-master rows #328–#373 and standi
 lines.append("")
 lines.append("PRIVATE. the project, sole inventor, 100% the. Sunday, November 29, 2026, America/Los_Angeles.")
 lines.append("Source:  full step-4 run, after the / full check. Nothing filed, sent, paid, or unsealed.")
-lines.append("Backup of the inventions master taken first: `/workspace/legal/INVENTIONS-MASTER.md.bak-pre-`.")
+lines.append("Backup of the inventions master taken first: `repo-path/legal/INVENTIONS-MASTER.md.bak-pre-`.")
 lines.append("These rows are also appended to the inventions master after #327. optional ideas are not in this file. Hedges (iirc, I think, maybe, I'd imagine, I'd say) are kept as hedges, not confirmed facts.")
 lines.append("The 62 gap messages from FULLCHECK-.md are all cited (60 listed plus  and ). Related earlier words (, , , ) are cited as extends, not re-invented.")
 lines.append("")
@@ -306,7 +306,7 @@ for r in rows:
 for s in standing:
     nk.append((s["key"], s["title"]+" | the "+" ".join(s["tids"])+" "+s["tags"]+" "+s["quote"][:200], s["tids"][0]))
 
-nk_py = Path("/workspace/legal/09-new-ideas/run-fullrun-/step4/newk_.py")
+nk_py = Path("repo-path/legal/09-new-ideas/run-fullrun-/step4/newk_.py")
 nk_py.write_text("NEWK_ = " + json.dumps(nk, indent=2, ensure_ascii=False) + "\n")
 nk_py.chmod(0o600)
 

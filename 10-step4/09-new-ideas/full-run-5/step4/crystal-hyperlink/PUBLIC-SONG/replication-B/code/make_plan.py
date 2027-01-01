@@ -6,7 +6,7 @@ S = len(names); P = S*(S-1)//2
 nind = (22050-20)/(2*4.0/(2**21/44100))
 plan = {
  "title": "REPLICATION-B pre-registered analysis plan (frozen BEFORE any residual sample value was read)",
- "credit": "the project, with the AI assistant review (Grok Bot)",
+ "credit": "the project, with the AI assistant review (Project-tooling Bot)",
  "frozen_local_time": time.strftime('%Y-%m-%d %H:%M:%S %Z'),
  "blindness": "Only metadata was read before freezing: file names, array shapes/dtypes, the residual index 'what/credit/privacy' text, and one per-series 'rms' field (F10: 8.8e-6, equal to the 16-bit LSB/sqrt(12)). No DEEP-DIG, REFEREE, PREPRINT, NOISE-SONG or other replication file was opened. Residual sample values and all spectra were NOT looked at before this freeze.",
  "data": {"n_series": S, "series": names, "note": "44 residual .npy arrays (FULLMIX + 43 NOTE) plus the index JSON = 45 files; each array has 2,646,000 samples at 44,100 Hz (60 s)."},

@@ -14,7 +14,7 @@ import numpy as np, json, os, camb
 from scipy.optimize import minimize_scalar
 from scipy.stats import chi2 as chi2d, norm
 HERE = os.path.dirname(os.path.abspath(__file__)); rng = np.random.default_rng(446111); R = {}
-PL = os.environ.get("PLANCK_DIR", "/workspace/baorewind-/planck")
+PL = os.environ.get("PLANCK_DIR", "repo-path/baorewind-/planck")
 d = np.loadtxt(os.path.join(PL, "COM_PowerSpect_CMB-TT-full_R3.01.txt")); L = d[:, 0].astype(int); m = (L >= 2) & (L <= 29)
 ell = L[m]; Dd = d[m, 1]; sig = 0.5 * (d[m, 2] + d[m, 3])
 def camb_cl(kc=None, lam=None, lmax=40):

@@ -83,7 +83,7 @@ Method: every message in was parsed. A t-id was treated as already covered if it
 
 Limits of this scan:
 - The inventions master last cites (row #327; later notes at – and fold-ins). Earlier messages are largely already in the 327 rows **by verbatim quote**, even when a later t-id is not repeated in the row. A raw t-id mismatch over that earlier period is not a reliable gap count and is not listed here.
-- Card answers that only restate an already-filed item (for example "don't forget my nose and eye sensors") are not listed as new gaps.
+- Card answers that only restate an already-filed item (for example "note my nose and eye sensors") are not listed as new gaps.
 - Items that **are** in an unfiled PN-5/6/7 draft (C1 sewage ride-through, C6 vault flood sink, C2/C3 in-unit loop and fibre-ice store as drafted, gel-pad packing, Roman/hypocaust wall loop as drafted, portable TW-21 receiver, steam-riser isolation as drafted) are **not** in this gap list, even when they still lack a master row. Those "in draft, no master row" items include and (gel-pad part only).
 - This is a catalog audit, not a new inventorship decision.
 

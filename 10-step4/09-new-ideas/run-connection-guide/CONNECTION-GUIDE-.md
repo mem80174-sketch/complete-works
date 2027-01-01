@@ -256,7 +256,7 @@ Start and end checksums for this run: protected 54/54, packets 132/132.
 
 **(b) Unfiled draft family.** Unfiled PN-5A, TW-16. Optional-written draft.
 
-**(c) Filed provisionals and the earlier words.** Related filed texts by keyword check (optional): PPA-17, PPA-3, PPA-6. Cross-reference only. grok-share- msg 1: a separate facility for “water storage desalination and transport.” That is a storage-and-desal plan, not yet a hardened reserve design.
+**(c) Filed provisionals and the earlier words.** Related filed texts by keyword check (optional): PPA-17, PPA-3, PPA-6. Cross-reference only. project-tooling-share- msg 1: a separate facility for “water storage desalination and transport.” That is a storage-and-desal plan, not yet a hardened reserve design.
 
 **(d) Tests.** No dedicated hardened drinking-water-reserve sim was found. Water-plan sims (see P31, P32) are about desal and tunnels, not this reserve’s hardening.
 
@@ -268,7 +268,7 @@ Start and end checksums for this run: protected 54/54, packets 132/132.
 
 **(b) Unfiled draft family.** Unfiled PN-5A, TW-17. Optional-written draft.
 
-**(c) Filed provisionals and the earlier words.** Related filed texts by keyword check (optional): PPA-17, PPA-3, PPA-6. Cross-reference only. grok-share- msg 1 and msg 5 (Thu Aug 20, 2026, 12:16 and): desalination facility, ocean connection as the main.: “I invented a way to solve all water problems on the planet. Using the boring company's tech.” Detailed Grok-written pitch text in those shares is not treated as the words.
+**(c) Filed provisionals and the earlier words.** Related filed texts by keyword check (optional): PPA-17, PPA-3, PPA-6. Cross-reference only. project-tooling-share- msg 1 and msg 5 (Thu Aug 20, 2026, 12:16 and): desalination facility, ocean connection as the main.: “I invented a way to solve all water problems on the planet. Using the boring company's tech.” Detailed project-tooling-written pitch text in those shares is not treated as the words.
 
 **(d) Tests.** hm_desal_city_301: worst / mid / best 3.8 / 1.3 / 0.7 (unit: 1–2 GW hubs needed for desal + pumping at 6 / 3 / 1.25 million acre-feet per year). Energy cost was recorded as failing on price at baseline rates. ASSUMED energy use 4.5–8.4 kWh per cubic meter. This is a city-scale water-plan model, not a pack-level test of this card.
 
@@ -292,9 +292,9 @@ Start and end checksums for this run: protected 54/54, packets 132/132.
 
 **(b) Unfiled draft family.** Unfiled PN-5B, TW-19. Optional-written draft.
 
-**(c) Filed provisionals and the earlier words.** Related filed texts by keyword check (optional): PPA-17, PPA-1, FS-G. Cross-reference only.: “….” describes HelioMesh as a space energy idea with a smaller start-now version and a larger follow-on. mentions extra power for spacecraft or the ISS. Grok-written pitch/spec text is not counted as the.
+**(c) Filed provisionals and the earlier words.** Related filed texts by keyword check (optional): PPA-17, PPA-1, FS-G. Cross-reference only.: “….” describes HelioMesh as a space energy idea with a smaller start-now version and a larger follow-on. mentions extra power for spacecraft or the ISS. project-tooling-written pitch/spec text is not counted as the.
 
-**(d) Tests.** hm_beam_spread_301: worst / mid / best about 10,478 / 3.58 / 0.00024 km receiver size for 90% capture (microwave from 0.7 AU / microwave from GEO / short laser hop). The write-up says microwaves fail for near-Sun-to-Earth distances; a short last hop is where the chain works. Model geometry is ASSUMED. This sim is of the HelioMesh plan, whose long write-up noted came from Grok.
+**(d) Tests.** hm_beam_spread_301: worst / mid / best about 10,478 / 3.58 / 0.00024 km receiver size for 90% capture (microwave from 0.7 AU / microwave from GEO / short laser hop). The write-up says microwaves fail for near-Sun-to-Earth distances; a short last hop is where the chain works. Model geometry is ASSUMED. This sim is of the HelioMesh plan, whose long write-up noted came from project-tooling.
 
 **(e) Overlap.** Open P35 is the receiver at the far end of a power beam (same draft). Open P31’s desal sim treated beamed power as a possible flexible load. Answered P05 is a short-range wireless-plus-cable share between a vehicle battery and a backup bus (PN-4 F1), not this long-range beam.
 

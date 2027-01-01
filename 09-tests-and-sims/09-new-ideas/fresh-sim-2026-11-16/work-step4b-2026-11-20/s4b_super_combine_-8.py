@@ -23,8 +23,8 @@ from s4b_super_combine_t2032u import claim_md5s, write_pdf
 from s4b_super_combine_t2235u import coverage, inclusion_and_nomisses
 
 PT = ZoneInfo("America/Los_Angeles")
-WORDS = Path("/workspace/legal/WORDS-MASTER.txt")
-INV = Path("/workspace/legal/INVENTIONS-MASTER.md")
+WORDS = Path("repo-path/legal/WORDS-MASTER.txt")
+INV = Path("repo-path/legal/INVENTIONS-MASTER.md")
 NOM = HERE / "ck" / "nomiss4.json"
 
 NEW_KNOBS = [
@@ -273,9 +273,9 @@ def main:
     a("")
     a("**No combo on paper closes CARD1 (mid 4.888 vs 5.000, best 18.476 vs 21.238) or store-feed (1.198 / generous 1.258).** Path cap 1.167 and energy door 1.875 vs 2.8 are also unmoved. All still need bench measurement.")
     a("")
-    a("## ACIS-6 step4 results")
+    a("## ref-item-6 step4 results")
     a("")
-    a("There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through .")
+    a("There is no separate ref-item-6 file on disk. This section is the ref-item-6 step4 results for the running full combine through .")
     a("")
     a(f"- Ingest PASS, latest=, rows 176/176, the 214, word tags 563, ev sims this run 0, no-misses C={nom_c}.")
     a("- Unique rows added in this authorized pass: #173 HCHGLANE1 / HRDMARK1, #174 HSHLDWID1, #175 HGIANTDR1 / HOPENSIDE1 / HFUSEBX1, #176 HCONVMTR1 / HMETER1.")

@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 the project.
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 The code in this repository is under the MIT licence (`LICENSE`). The **audio, figures and written notes** in `companion/` are licensed under the **Creative Commons Attribution 4.0 International licence (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
 
@@ -14,7 +14,7 @@ This covers:
 
 Scripts in `companion/` (`.py`, `.sh`) are code and are under the MIT licence like the rest of the code.
 
-You may share and adapt this material for any purpose, including commercially, as long as you give credit: "the project, with the AI assistant review (Grok Bot)", link to the licence, and say whether you changed anything.
+You may share and adapt this material for any purpose, including commercially, as long as you give credit: "the project, with the AI assistant review (project-tooling)", link to the licence, and say whether you changed anything.
 
 ## Underlying data
 

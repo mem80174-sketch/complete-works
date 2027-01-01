@@ -129,7 +129,7 @@ ad6bac7d35e10f2177499559ac28bcaf31c4c34475d6cfbdf931566d1c165ad8  packet-B2-unit
 db4fdd01d785fb67293ce3058b0ded77de9bfb9e07b6bf0f4a1bdb51c46c52ca  packet-B2-earth-sheltered-data-center/FILING-CARD.pdf
 1ab603b628eddd68acc5e94672b8a63d4d31e7653bffcce3bc99f3e42c9d32a8  packet-B2-earth-sheltered-data-center/PPA-B2-DC-drawings.pdf
 a60b17c4a0e976338142996437c5f815f6d981bd6f94d9cad31bcd6798978b66  packet-B2-earth-sheltered-data-center/PPA-B2-DC-specification.pdf
-df853b8b0c4467cee481ba7fecb23b97a1c4c8f78265c0c6ce78069bef08fcdf  packet-B2-earth-sheltered-data-center/PRIOR-ART-CHECK.md
+df853b8b0c4467cee481ba7fecb23b97a1c4c8f78265c0c6ce78069bef08fcdf  packet-B2-earth-sheltered-data-center/PRIOR-ART-repository-notes
 f51eaf1c45a23536315464264ba46f1e997a876d2d42189131813b8b213ce637  packet-B2-earth-sheltered-data-center/PRIOR-ART-CHECK.pdf
 d1f1f73fb2852e7f4cb4e366d64bf1330627b80179b6b42255d49ac25db799b9  packet-B2-earth-sheltered-data-center/README.md
 e7c1fa2d80396a8de1209e3b3391b90b70c031bf482886c0fde88aad913f09ec  packet-B2-earth-sheltered-data-center/RUNS-DEC10-B2.md
@@ -200,7 +200,7 @@ ae4c0ab9ae39d1b2b03041934e281daccdad114a1cc04a2bd4f97cf435934914  packet-450-air
 24b994b886e6f445e11b60a9b09ad593bdb09d3932e549efc921588d90398953  packet-064-mobile-underwater-tunnels/FILING-CARD.pdf
 bf1b5e3de964b49263860ba3d431d8c9190bb53e7747d4dcc4483c49e3bda2e7  packet-064-mobile-underwater-tunnels/PPA-064-drawings.pdf
 6c61550c69f20810dc356dd3b7f30b8d43e9514a0600da56b65ded8d458a2713  packet-064-mobile-underwater-tunnels/PPA-064-specification.pdf
-7a21ae2e488801f109ea2279c93cc01657eb629864757618822dc3b2e650b67a  packet-064-mobile-underwater-tunnels/PRIOR-ART-CHECK.md
+7a21ae2e488801f109ea2279c93cc01657eb629864757618822dc3b2e650b67a  packet-064-mobile-underwater-tunnels/PRIOR-ART-repository-notes
 768e9138bd30d43d7a401921f5e024d026baf5a895e532a7027a38e9baf54d59  packet-064-mobile-underwater-tunnels/PRIOR-ART-CHECK.pdf
 c59c38641857e8cdf316c69b26dc205c69168abecb81cafaa3766b9559aa2ccd  packet-064-mobile-underwater-tunnels/README.md
 b5586d97d02ad26beec910460a48d7e4f8e2d81ad377521d92b49dedf86ac2b4  packet-064-mobile-underwater-tunnels/src/FILING-CARD.html

@@ -12,7 +12,7 @@ K={'HVORTSWIRL':('swirl / vortex flow in coolant and air chambers (boundary-laye
 'HPOCKFILL':('pocket states: empty, filled, filled and sealed, sealed solid (phase-change, spreader, vacuum, gas, the sealed media named only)',' ""'),
 'HPOCKRACK':('pockets near racks and units used for heat buffers, stores and battery cells',' "close to things like racks ... even batteries"; #61–63 pocket ideas')}
 rows=[]
-for l in open('/workspace/legal/INVENTIONS-MASTER.md').read.split('\n')[27:304]:
+for l in open('repo-path/legal/INVENTIONS-MASTER.md').read.split('\n')[27:304]:
     m=re.match(r'\| (\d+) \|(.*?)\|',l)
     if m: rows.append((int(m.group(1)),m.group(2).lower))
 pairs=len(K)*(len(rows)+56+3)

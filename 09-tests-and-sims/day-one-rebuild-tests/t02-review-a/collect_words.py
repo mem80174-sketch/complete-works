@@ -1,5 +1,5 @@
 import csv, json, re, glob, collections
-R='/workspace/legal/day-one-rebuild-2026-12-29/'
+R='repo-path/legal/day-one-rebuild-2026-12-29/'
 D=R+'tests/t02-review-a/'
 rows=list(csv.DictReader(open(R+'MESSAGE-MAP.csv')))
 W=[json.loads(l) for l in open(R+'WORDS-COMPLETE.jsonl')]

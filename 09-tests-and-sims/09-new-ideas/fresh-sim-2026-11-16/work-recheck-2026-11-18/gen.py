@@ -155,7 +155,7 @@ out=[]
 w=out.append
 w('# All open and partly solved items, rechecked against the words (18 Nov 2026, 6:3x PM PT)\n')
 w('> **Simple version.** You asked (, 6:26 PM, verbatim): " 🙏", and (): "?" Yes: the 7 CPU cards are answered by your software answers (applied below, flagged as a reading so you can overrule). Read-only recheck; nothing was edited, filed, sent or paid. Race files and claims untouched.\n')
-w('**Rule used.** SOLVED = the words decide it (quote and date). SOLVED-BY-TEST = the words say to settle it by testing, best combos or optimal amounts (quote). OPEN = a physical or business choice with no words of the, written as a hint-free one-line question. Quotes are the ones logged verbatim in /workspace/legal/ docs (the transcript tools returned no record to this helper).\n')
+w('**Rule used.** SOLVED = the words decide it (quote and date). SOLVED-BY-TEST = the words say to settle it by testing, best combos or optimal amounts (quote). OPEN = a physical or business choice with no words of the, written as a hint-free one-line question. Quotes are the ones logged verbatim in repo-path/legal/ docs (the transcript tools returned no record to this helper).\n')
 w('## 1. Counts per invention (distinct items)\n')
 w('| Invention | SOLVED | SOLVED-BY-TEST | OPEN | Excluded |\n|---|---|---|---|---|')
 for inv,c in cnt.items: w(f'| {inv} | {c[S]} | {c[T]} | {c[O]} | {c["EXCLUDED"]} |')

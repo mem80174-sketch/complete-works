@@ -1,6 +1,6 @@
 # VIRTUAL-BENCH / DIGITAL TWINS 
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 **This is a sensitivity and signature study, not proof.** The simulation cannot show that any of these terms exist. It shows where the real bench should look and how small an effect it could catch. Every extra term below is labeled HYPOTHETICAL and has a coupling dial eps; eps = 0 is standard physics.
 

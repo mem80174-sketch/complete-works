@@ -1,7 +1,7 @@
 """Shared two-lane helpers for the late group-1 races (ppa_race, coldstage_race). Lane A = Syldrun method: coordinate descent in coupled groups, worst-case first, knob visiting order set by an observer that
 counts which knobs gained (persisted in a Syldrun learned store). Lane B = Gaussian-process Bayesian optimisation over a wider option list."""
 import sys, os, random
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.abspath(HERE + "/../work-race-2026-11-18")); sys.path.insert(0, "/workspace/legal/10-software-code")
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.abspath(HERE + "/../work-race-2026-11-18")); sys.path.insert(0, "repo-path/legal/10-software-code")
 from race_common import Evaluator, coord_descent, bayes_opt
 def lane_A(sp, f, start, pairs, order_counts):
     names = [n for n, _ in sp]; ordn = sorted(names, key=lambda n: -order_counts.get(n, 0)); sp2 = [(n, dict(sp)[n]) for n in ordn]; perm = [names.index(n) for n in ordn]

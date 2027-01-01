@@ -4,7 +4,7 @@ from __future__ import annotations
 import html, json, re, shutil, sys
 from pathlib import Path
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-file-packets-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-file-packets-")
 SCR = ROOT / "scratch"
 OUT = ROOT / "packets" / "JX-PPA-020C-PPA-20C"
 sys.path.insert(0, str(SCR))

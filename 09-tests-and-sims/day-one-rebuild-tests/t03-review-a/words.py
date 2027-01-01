@@ -1,5 +1,5 @@
 import csv, json, re, os
-B="/workspace/legal/day-one-rebuild-2026-12-29"
+B="repo-path/legal/day-one-rebuild-2026-12-29"
 rows=list(csv.DictReader(open(B+"/MESSAGE-MAP.csv")))
 W=[json.loads(l) for l in open(B+"/WORDS-COMPLETE.jsonl")]
 sib=re.compile(r'(^|; )(102|103|104|106|107) ')

@@ -1,8 +1,8 @@
 import os,re,glob
 F='filed Nov 24, 2026, 64/205,358'
 REC='receipt 11/24/2026 6:59:51 AM ET (), confirmation #3012, Patent Center #85143791, docket JX-PPA-016, micro entity, $65 fee paid (payment receipt shown)'
-G='/workspace/legal/11-go-to-market'; P='/workspace/legal/ppa-16-packet-2026-11-24'
-W='/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/TIERS--2026-11-24.md'
+G='repo-path/legal/11-go-to-market'; P='repo-path/legal/ppa-16-packet-2026-11-24'
+W='repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/TIERS--2026-11-24.md'
 priv=[G+'/'+f for f in ('CATALOG-FULL-PRIVATE.md','CATALOG-BUYERS-SELLERS-PRIVATE.md','CATALOG.md','MARKET-TIER-TREES.md','TIERS--2026-11-24.md','INDEX.md')]+[W,P+'/README.md',P+'/private-notes/PPA-16-COVER-SHEET-DATA.md']+[G+'/tiers-/'+f for f in ('build_tiers_.py','write_docs.py','update_.py','cards_pdf.py','TIERS--ROWS.json')]
 R=[ # (old,new) applied in order
  ('filing Nov 24, app number pending (not filed until project sends the number)',F+' ('+REC+')'),

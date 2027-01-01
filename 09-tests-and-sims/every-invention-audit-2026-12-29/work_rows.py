@@ -1,6 +1,6 @@
 
 import json,sys
-best=json.load(open('/workspace/legal/every-invention-audit-2026-12-29/work_master1.json'))
+best=json.load(open('repo-path/legal/every-invention-audit-2026-12-29/work_master1.json'))
 w=int(sys.argv[1])
 for n in sys.argv[2:]:
     i,c=best[n]

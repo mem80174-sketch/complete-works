@@ -24,7 +24,7 @@
 - **NOT DONE** — requested and not carried out.
 - **QUEUED** — already in the running job (ceramics, options checklist, randomness fix and rerun, tier rebuild, best-option spread, Gen-3/Gen-4, higher and lower versions, full shape screen).
 - **WAITING** — correctly deferred (needs the go, or sits later in the agreed work order).
-- **OPEN QUESTION** — no choice has been made yet; not a missed "please do" item.
+- **OPEN QUESTION** — no choice has been made yet; not a missed "do" item.
 
 ---
 
@@ -73,20 +73,20 @@ File paths are abbreviated from `09-tests-and-sims/09-new-ideas` unless noted.
 | D17 | 9:16 PM | "" | DONE, later raised again | Concept §20, 4,096–8,192-bit family, then D18 |
 | D18 | 9:28 PM | "**" | DONE | 16,384-bit top logical width in §§21–22; on-GPU and beside-GPU placements added |
 | D19 | 9:31 PM | "**" | DONE | Headline cut to three widths × C/P/M (later grew again as Gen-1/Gen-2 and Value/Middle/Best, which the owner also asked for) |
-| D20 | 9:43–9:44 PM | "" — standalone, on-GPU, and beside-GPU as co-equal main placements; "Please" to update the write-up | DONE | Concept §22, fig11; still in later packages |
+| D20 | 9:43–9:44 PM | "" — standalone, on-GPU, and beside-GPU as co-equal main placements; "" to update the write-up | DONE | Concept §22, fig11; still in later packages |
 | D21 | 9:52–9:56 PM | Separate the military ones (""); then approved trimming military to 4 versions ("Perfect") | DONE as a filing plan, later widened | Military stays a separate application / outline (`lawyer-package/v3/07-MILITARY-OUTLINE-v3.md`; base-v6 general uses). Version counts changed again as the family was rebuilt; older counts stay as history. **Need (later, counsel):** timing of same-day vs follow-on filing — already in counsel questions, not a sim gap |
 | D22 | 10:43–10:45 PM | "Can we get 8 and bring the heat down somehow?" "Try **1 and 3** methods … …" | DONE | Method 2 (slower lanes) rejected and not used. §23 thermally corrected family; electronics moved out of the memory layers; beside-GPU cooling kept; rates stay C16 / P18 / M17 |
-| D23 | 11:02 PM | "Can we improve the 3 designs" / "Try please" | DONE | §23.11 (two-sided cooling, hybrid bonding, fine-grained banks, switch die off the stack) |
-| D24 | 11:14 PM | "Please do, are mine better?" — recheck older families at **today's** DRAM energy vs HBM4E | DONE | §23.12; honest comparison written (HBM4E better on energy/maturity; the stack ~30% cooler in-stack at a matched core, plus optical reach) |
+| D23 | 11:02 PM | "Can we improve the 3 designs" / "Try" | DONE | §23.11 (two-sided cooling, hybrid bonding, fine-grained banks, switch die off the stack) |
+| D24 | 11:14 PM | "do, are mine better?" — recheck older families at **today's** DRAM energy vs HBM4E | DONE | §23.12; honest comparison written (HBM4E better on energy/maturity; the stack ~30% cooler in-stack at a matched core, plus optical reach) |
 | D25 | 11:23–11:25 PM | "**" | PARTIAL | §23.13 evaluated combos S0–S5, Cu pillars, Cu/vapor base, Cu-diamond spreader, lidless liquid, sidewalls. Heat **storage / relay to other towers** was found not useful at steady state (all heat must reach the coolant). Sellable combos recommended. Later requested again about heat reuse (D40) and ceramics (Q1). Cost/sellable work exists in base-v6 and the fresh sim, but the full buyer/financial package is later in the work order (W5). Ceramic and other material classes were not in this first materials pass. |
 | D26 | 11:36 PM | "**" | DONE (standing) | All older versions and cooling combos kept as licensable embodiments; §23.14 max width at ≥15% margin; military in 23.14-M. The later "increase and decrease versions" rule (Q6) extends this |
-| D27 | 11:48–11:51 PM | "?" "Yes please make.it correct" then "**" | DONE | Standing tier order **Commercial < Military < Private**, held in later lineups and the fresh sim |
+| D27 | 11:48–11:51 PM | "?" "Yes make.it correct" then "**" | DONE | Standing tier order **Commercial < Military < Private**, held in later lineups and the fresh sim |
 
 ### 2.2 13 Nov 2026, 12:16–12:29 AM
 
 | ID | Time (PT) | The request | Status | Evidence / what is still needed |
 |---|---|---|---|---|
-| D28 | 12:16–12:20 AM | Pulse/gate the laser with the top storage so light fires only on 0/1 changes; also asked about "normal light"; "Let's run it now" | DONE | §23.15, fig17, gating model; savings large on bursty traffic, tiny on random; in-stack heat almost unchanged. "Normal light"/LED judged unsuitable for per-layer colors — see D03 for the leftover alternate-embodiment gap |
+| D28 | 12:16–12:20 AM | Pulse/gate the laser with the top storage so light fires only on 0/1 changes; also asked about "normal light"; "this step run it now" | DONE | §23.15, fig17, gating model; savings large on bursty traffic, tiny on random; in-stack heat almost unchanged. "Normal light"/LED judged unsuitable for per-layer colors — see D03 for the leftover alternate-embodiment gap |
 | D29 | 12:29 AM | "" | DONE | Math recheck + optional gated step-up variants in §23.15; backups `prism-concept/backups/20261113-0030/` |
 
 No further dated design decisions appear in the log until 16 Nov, 2:07 PM. Work in between (verification, lawyer-package v1, etc.) followed these decisions.
@@ -95,7 +95,7 @@ No further dated design decisions appear in the log until 16 Nov, 2:07 PM. Work 
 
 | ID | Time (PT) | The request | Status | Evidence / what is still needed |
 |---|---|---|---|---|
-| D30 | 2:07 PM | "Can you think of any improvements …  … .?" | PARTIAL + QUEUED | v2/v3 peak-ceiling, 64 colors, power study, lawyer-package v2/v3, `SECTION23_20.md`. A **better shape** was only partly done: v2 compared tower outlines (4:1 rectangle won; hex −7%, round −11%). That is the beginning-design miss requested about at 9:47 PM. Full shape screen is Q7. Ceiling numbers were later refreshed in ceiling-v4 and the fresh sim. |
+| D30 | 2:07 PM | "this procedure can think of any improvements …  … .?" | PARTIAL + QUEUED | v2/v3 peak-ceiling, 64 colors, power study, lawyer-package v2/v3, `SECTION23_20.md`. A **better shape** was only partly done: v2 compared tower outlines (4:1 rectangle won; hex −7%, round −11%). That is the beginning-design miss requested about at 9:47 PM. Full shape screen is Q7. Ceiling numbers were later refreshed in ceiling-v4 and the fresh sim. |
 | D31 | 2:24 PM | "Implement all upgrades changes fixes everything." | PARTIAL | PDF patched and §§23.16–23.20 appended (`CHANGELOG.md`; backup `prism-concept/backups/20261116-pre-v3/`). **The main PDF is still stale** vs ceiling-v4, gpu-v5 and base-v6 (`FINAL-RECHECK` F3). Leftover PDF issues were partly fixed (margin typo, superseded "none is feasible today" text) but a later rebuild is still needed after the queued rerun, and only with the OK. |
 | D32 | (same afternoon, §23.16) | Placement: towers **on top of the GPU vs around it** (follows "on the gpu or closer") | DONE | `prism_placement.py`, fig18, `SECTION23_16.md`; later packages use around + on-top mixes |
 | D33 | (afternoon, §23.17) | "…" | PARTIAL + QUEUED | `SECTION23_17.md`, `prism_materials.py`, fig19. The named categories were screened. Diamond/Cu-diamond already in S3. **Bulk ceramics** (AlN, alumina, Si3N4, BeO, SiC packages, ceramic bases/spreaders/enclosures) were not treated as a class — only AlN/BN/diamond as filler powder. Shape work here was about material forms (foil, channels), not a component-shape screen. Q1, Q2, Q7. |
@@ -104,7 +104,7 @@ No further dated design decisions appear in the log until 16 Nov, 2:07 PM. Work 
 | D36 | (afternoon) | " … ." | DONE, pending the queued rerun | `prism-concept/gpu-v5/GPU-v5.md` + sims; rechecked in the fresh sim §3. Will be refreshed by Q3. |
 | D37 | (afternoon) | "." | DONE, pending the queued rerun | `prism-concept/ceiling-v4/CEILING-v4.md` + rack study; that rerun (D54) is in `FRESH-SIM-REPORT.md` §2. Will be refreshed again by Q3. |
 | D38 | 4:17–4:21 PM | "[logB-4142]"; ""; "Yes **all 4 including rack**" (base, board, tray, rack) | DONE, pending the queued rerun | `prism-concept/base-v6/BASE-v6.md` and sims; fresh sim §3. Q3 will refresh. |
-| D39 | 4:26–4:36 PM and later | Naming brainstorm (better names, memory+light, speed/ingenuity, cancel tachyon, company name not solely product-related; Wardlyte good for the chips) | WAITING / not a sim gap | `naming/NAMING-CHECK.md`. Chip-name pick still pending. Out of this audit's "do the missed design work" list except: brand names stay out of patent text (already followed in claim files). |
+| D39 | 4:26–4:36 PM and later | Naming brainstorm (better names, memory+light, speed/ingenuity, cancel tachyon, company name not solely product-related; Wardlyte good for the chips) | WAITING / not a sim gap | `naming/NAMING-repository-notes`. Chip-name pick still pending. Out of this audit's "do the missed design work" list except: brand names stay out of patent text (already followed in claim files). |
 | D40 | 5:11 PM | [card@1609]"; keep a short satellite/orbital version; [logB-4157, logB-4148] | DONE | `improve-list/project-DECISIONS.md`; folded into `MASTER-IMPROVE-LIST.md` and `EMBODIMENT-USES.md` at the final recheck; base-v6 military outline updated in general wording |
 | D41 | 5:28 PM (card; supersedes 5:23–5:26) | [card@1660]. Latch: all three placements as versions. [logB-4064]. Links: both as versions, everywhere preferred. [logB-4067] | DONE | Logged and applied in base-v6; 6:18 PM confirmed the preferred picks (D46) |
 | D42 | 5:30 PM | Once all is said and done, recheck everything — maths, designs, cost and profit, the chart, sims, tests, manufacturing, all angles | PARTIAL + WAITING | `FINAL-RECHECK-2026-11-16.md` done for the pre-fresh-sim state. Fresh sim is a further recheck. A **final** all-angles recheck is still later in the work order, after drawings, claims, final prior art and the full breakdown package. |
@@ -173,7 +173,7 @@ This is the action list, not counting items already finished or correctly waitin
 
 15. **Full breakdown package, final prior art, final claims, final recheck, book counsel, milestone backup — WAITING.** Some cost, profit, all-US and buyer-pricing work is already in the fresh sim and base-v6; the formal package comes after drawings and claims.
 
-16. **Chip / company name pick — WAITING** on the owner (`naming/NAMING-CHECK.md`).
+16. **Chip / company name pick — WAITING** on the owner (`naming/NAMING-repository-notes`).
 
 17. **Reminders for the 27 Nov 2026 gallium/germanium supply deadline** (11 days from the fresh-sim write-up). Not a design miss, but it was flagged and should be scheduled if not already.
 
@@ -206,7 +206,7 @@ Each entry is a process miss found in the transcript record, the decisions log, 
 
 ## 5. Short answer to the 9:48 PM question
 
-"Is there anything else from then [the beginning design phase] not being done? If so please do."
+"Is there anything else from then [the beginning design phase] not being done? If so do."
 
 **Yes — and most of it is already in the running job.** The beginning-design gaps are: ceramics and a full material-class list; a shape check for every part, not just tower outlines, including the "shape appropriate prism"; Gen-3/Gen-4 and other higher/lower versions; then a rebuild of best / mid / fastest-cheapest with a spread table; plus the randomness fix and rerun so the new work has clean numbers.
 

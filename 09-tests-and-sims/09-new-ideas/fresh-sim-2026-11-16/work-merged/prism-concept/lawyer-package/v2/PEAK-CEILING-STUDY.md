@@ -1,5 +1,5 @@
 # v2 — Peak-ceiling improvement study (PRIVATE)
-*Draft for project and the attorney, not legal advice. Engineering estimates from simple models; ASSUMPTION = placeholder until measured. the conception (prism 0/1 split, more-common bit on the short path, bounces, flip, top latch, colour per layer, shaft-to-edge, latch-coordinated gating) is the. Everything below is an **implementation option** added by review/Grok Bot.*
+*Draft for project and the attorney, not legal advice. Engineering estimates from simple models; ASSUMPTION = placeholder until measured. the conception (prism 0/1 split, more-common bit on the short path, bounces, flip, top latch, colour per layer, shaft-to-edge, latch-coordinated gating) is the. Everything below is an **implementation option** added by review/project-tooling.*
 
 project asked (pt472u, verbatim): "%."
 

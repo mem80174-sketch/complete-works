@@ -7,7 +7,7 @@
  ql    quantum tech beyond qubits (the 18 Nov 12:39 AM): 1 secure link (key distribution, throughput x0.998, 0.8 kW), 2 timing (0.1 kW); no throughput gain claimed, security value is outside J
 All new numbers are assumptions (A), declared in the report; worst/mid/best as before."""
 import os, sys, json
-H = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; CMB = H + "/work-combine-2026-11-19"; FIN = H + "/work-final-2026-11-19"
+H = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; CMB = H + "/work-combine-2026-11-19"; FIN = H + "/work-final-2026-11-19"
 sys.path.insert(0, CMB); sys.path.insert(0, H + "/work-race-g1-2026-11-19")
 src = open(CMB + "/cmb_model.py").read
 def rep(a, b, n=1):
@@ -24,7 +24,7 @@ rep('the = load_his', '''the = load_his
 _nm = json.load(open(FIN + "/ck/newmedia_his.json")); BASES = dict(BASEDEF_HIS)
 for _c in CASES: the["tim"][("N1", _c)] = _nm["N1_best_all"][_c]["R_case"]; the["tim"][("hispaste", _c)] = _nm["hispaste_R"][_c]; the["tim"][("U1", _c)] = 1.0 / json.load(open(FIN + "/ck/diamond_his.json"))["results"]["U1|" + _c]["truth"]; the["tim"][("N8", _c)] = 15.74 * {"worst": 1.656, "mid": 1.0, "best": 0.676}[_c]
 LINKG = json.load(open(FIN + "/ck/linkg.json"))''')
-src = src.replace('H = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; G1', 'G1', 1) if False else src
+src = src.replace('H = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; G1', 'G1', 1) if False else src
 rep('R_route = rt_succ', "R_route = (1 - (1 - rt_succ) / LINKG[case]) if (cfg['qp'] & 1) else rt_succ")
 rep('extra = QUBIT_KW if cfg["qubit"] else 0.0', 'extra = (QUBIT_KW if cfg["qubit"] else 0.0) + 1e3 * (0.2 * bool(cfg["qp"] & 1) + 0.5 * bool(cfg["qp"] & 2) + 0.4 * bool(cfg["qp"] & 4) + 0.3 * bool(cfg["qp"] & 8) + 0.8 * bool(cfg["ql"] & 1) + 0.1 * bool(cfg["ql"] & 2))')
 rep('Tj = Tin + Pdie * Rconv + Pdie / AREA * Rtim', 'Tj = Tin + Pdie * (Rconv + BASES[cfg["base"]][0]) + Pdie / AREA * Rtim')
@@ -45,7 +45,7 @@ BASEDEF_HIS["cudia"] = _b(500, 6.0)   # Cu-diamond spreader: part of the cooling
 '''
 src = pre + src
 if MODE == "asst": src = src.replace("BASES = dict(BASEDEF_HIS)", "BASES = dict(BASEDEF_HIS, **BASEDEF_ASST)")
-src = src.replace('H = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; G1', 'G1', 1) if False else src
-src = src.replace("H = \"/workspace", "H = \"/workspace", 1)
+src = src.replace('H = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; G1', 'G1', 1) if False else src
+src = src.replace("H = \"repo-path", "H = \"repo-path", 1)
 g = globals.copy; g["__name__"] = "fm_inner"; g["__file__"] = CMB + "/cmb_model.py"; exec(compile(src, "fm_inner.py", "exec"), g)
 globals.update({k: v for k, v in g.items if not k.startswith("__")})

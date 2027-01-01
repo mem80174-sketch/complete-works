@@ -284,7 +284,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
 - not at P, exact reasons (counts): {"the line not in a ranked loop (no sim serves it in this run; row says SEALED, named only)": 1}
-### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-s
+### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-s
 - 
 - ready note: NOT YET AT THE CEILING: no improvement loop over the options for it: its sim records carry worst/middle/best only (no grid of the options); the option phrases from the words its row cites are listed as facts (14) and are not yet varied by any sim; line walk this pass over all 14 of the option phrases its row cites: 14 the line not in a ranked loop
 - inputs by class: {"PUBLIC": 1}
@@ -345,7 +345,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
 - not at P, exact reasons (counts): {"the line not in a ranked loop": 3}
-### INV325 IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", 
+### INV325 IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", 
 - 
 - ready note: NOT YET AT THE CEILING: 1 QUESTION input(s) on its lines (no source found in the words); no improvement loop over the options for it: its sim records carry worst/middle/best only (no grid of the options); the option phrases from the words its row cites are listed as facts (0) and are not yet varied by any sim
 - inputs by class: {"QUESTION": 1, "PUBLIC": 1}
@@ -353,8 +353,8 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - of those, not referenced in any of its sims: -
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
 - not at P, exact reasons (counts): {"ASSUMED input (optional-chosen value, not from the design / words / drawings / packet)": 1, "the line not in a ranked loop (the option-phrase search found 0 phrases in the words its row cites: a search limit, not a finding about the words; its 2 serving sim(s) carry worst/middle/best or whole-script rc=0 only, no grid of the options)": 1}
-  - question: For INV325 (IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D), what value or range of yours should the sim use for: all shares?
-### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solvency: Interactive 3D
+  - question: For INV325 (IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D), what value or range of yours should the sim use for: all shares?
+### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solvency: Interactive 3D
 - 
 - ready note: NOT YET AT THE CEILING: 1 optional-chosen input(s) where the words were found or the input needs a code read; sims not yet re-run with the values; no improvement loop over the options for it: its sim records carry worst/middle/best only (no grid of the options); the option phrases from the words its row cites are listed as facts (0) and are not yet varied by any sim
 - inputs by class: {"QUESTION": 1}

@@ -9,7 +9,7 @@ KB, T, ETA, RHO = 1.380649e-23, 293.15, 1.81e-5, 950.0
 def wnew(p, b):
     fd = os.open(str(p), os.O_WRONLY|os.O_CREAT|os.O_TRUNC, 0o600); os.write(fd, b.encode); os.close(fd)
 def png(fig, name): fig.savefig(VB/name, dpi=125, bbox_inches="tight"); plt.close(fig); os.chmod(VB/name, 0o600)
-R = dict(credit="the project, with the AI assistant review (Grok Bot)", seed=SEED,
+R = dict(credit="the project, with the AI assistant review (Project-tooling Bot)", seed=SEED,
   thermometry_refs=["2019 SI: k_B fixed at 1.380649e-23 J/K from CODATA 2017 (Newell et al., Metrologia 55, L13 (2018)); inputs reviewed in Fischer et al., 'The Boltzmann project', Metrologia 55, R1 (2018)",
                     "Acoustic gas thermometry (speed of sound in a resonator) gave the most precise k_B inputs (review: Moldover, Gavioso, Mehl, Pitre, de Podesta & Zhang, Metrologia 51, R1 (2014))",
                     "Johnson-noise thermometry gave an independent electronic k_B value (Qu et al., Metrologia 54, 549 (2017))"])

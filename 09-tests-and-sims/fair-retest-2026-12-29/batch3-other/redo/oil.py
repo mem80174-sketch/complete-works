@@ -1,6 +1,6 @@
 import json, math
 import numpy as np
-src=open('/workspace/legal/fair-retest-2026-12-29/batch2-reviewed/tests/07_oil.py').read().split('L={')[0]
+src=open('repo-path/legal/fair-retest-2026-12-29/batch2-reviewed/tests/07_oil.py').read().split('L={')[0]
 ns={}; exec(src,ns)
 run=ns['run']; split=ns['split']; solveT=ns['solveT']; mass=ns['mass']; MW=ns['MW']
 o={'validation_hexadecane_err_pct':ns['o']['validation_hexadecane_err_pct']}

@@ -3,7 +3,7 @@ import subprocess
 ck, chk = load("ck2", "checks2_final.json"); ckn, chkn = load("ck2_nuc", "checks2_nuc_final.json")
 six = ["PPA-1", "PPA-2", "PPA-3", "PPA-4", "PPA-5", "PPA-6"]; mats = ["M1-coolant", "M2-heatstore", "M3-cover", "M4-surface", "M5-structural", "M6-baseplate", "M7-superconductor-link"]
 # resumed carry-in: TIM compound ( race, T3), not rerun
-RW = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-2026-11-18"
+RW = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-2026-11-18"
 tA = json.load(open(RW + "/ck_A/t3.json")); tB = json.load(open(RW + "/ck_B/t3.json"))
 tim_extra = [("M0-TIM (resumed from )", {"worst": "worst", "middle": "mid", "best": "best"}[c], tA["final"][{"worst": "worst", "middle": "mid", "best": "best"}[c]], tB["final"][{"worst": "worst", "middle": "mid", "best": "best"}[c]], tA["steps"], tB["steps"]) for c in CASES]
 tim_extra = [(a, c, x, y, sa, sb) for (a, _, x, y, sa, sb), c in zip(tim_extra, CASES)]

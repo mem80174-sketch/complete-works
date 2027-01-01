@@ -1,5 +1,5 @@
 
-# VAULT PHYSICAL BRIDGE: ROTATING TURRET vs NON-ROTATING QUICK-CONNECT (ACIS-159)
+# VAULT PHYSICAL BRIDGE: ROTATING TURRET vs NON-ROTATING QUICK-CONNECT (ref-item)
 
 PRIVATE - TRADE SECRET - DO NOT SHARE.. Prompt, Dec 11, 2026.
 Every number is tagged [PUBLISHED], [MODELED], [DERIVED] or [ASSUMED]. Full-precision values are printed; nothing is rounded. Every [MODELED] figure is a paper result that needs bench testing. No claim text is written here.

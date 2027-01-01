@@ -35,7 +35,7 @@ add_entry("dark-port residual after adaptive double null", "dark port twin", "le
 rows = "\n".join("| %s | %s | %s | %s | %s |" % (e["name"], e["channel"], ("%.3g" % e["unexplained_residual"]) if isinstance(e["unexplained_residual"], (int, float)) else "-", ("%.2g" % e["z"]) if e["z"] is not None else "-", e["status"]) for e in LEDGER)
 (here.parent/"LEAK-LEDGER.md").write_text(f"""# LEAK-LEDGER ()
 
-Credit: the project, with the AI assistant review (Grok Bot). Code: `digital-twins/leak_ledger.py`.
+Credit: the project, with the AI assistant review (Project-tooling Bot). Code: `digital-twins/leak_ledger.py`.
 
 Could a leak be a diamond in the rough? Sometimes, yes. The cosmic microwave background began as an unexplained antenna excess (Penzias & Wilson 1965), and the first pulsar began as 'scruff' on a chart (Bell 1967; Hewish et al. 1968). Both survived because they were logged, re-measured, and failed every mundane explanation. This ledger does that for every channel.
 

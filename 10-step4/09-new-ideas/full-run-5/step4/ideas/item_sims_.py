@@ -7,9 +7,9 @@ import sys,json,math,collections,ast,inspect,textwrap,copy,time,signal
 class _TO(Exception): pass
 def _alarm(*a): raise _TO
 signal.signal(signal.SIGALRM,_alarm)
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4458u as M
-R='/workspace/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4458u as M
+R='repo-path/legal/09-new-ideas/full-run-/'
 IR=json.load(open(R+'IDEA-RANKS-.json'))
 PACK=json.load(open(R+'PACKING-EXT-.json'))['table']; RR={int(n):v['R_over_r_computed'] for n,v in PACK.items}
 WALL=json.load(open(R+'WALL-WALK-.json'))

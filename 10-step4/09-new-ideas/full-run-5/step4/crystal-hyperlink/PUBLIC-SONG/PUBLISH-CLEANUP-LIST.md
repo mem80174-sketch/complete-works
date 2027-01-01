@@ -478,7 +478,7 @@ Remove the codes from the text and update references to renamed files:
 - `WHAT-CHANGED.md`
 - `WHAT-IFS.md`
 - `X-POST-DRAFT.txt`
-- `citation-check/CITATION-CHECK.md`
+- `citation-check/CITATION-repository-notes`
 - `deep-dig/DD-PART-A-FLAGS-.json`
 - `deep-dig/DEEP-DIG-RESULTS.json`
 - `deep-dig/DEEP-DIG-.md`

@@ -8,7 +8,7 @@ from datetime import datetime
 sys.path.insert(0, str(Path(__file__).resolve.parent))
 from phase4_catalog import FAMILIES
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-claims-phase4-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-claims-phase4-")
 FAMDIR = ROOT / "families"
 WHEN = " (America/Los_Angeles / Pacific Time)"
 BANNER = (

@@ -191,6 +191,6 @@ ax.text(52.0, 1.95, "V2 TIERS (Middle): C2 (10k bpd) $29M / $13.8M EBITDA / 2.1 
         color="#86efac", fontsize=7.8, ha="center", va="center", zorder=5)
 
 plt.tight_layout(pad=0.3)
-plt.savefig("/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V2-SCHEMATIC-2026-12-26.png", dpi=180, facecolor=fig.get_facecolor())
-os.chmod("/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V2-SCHEMATIC-2026-12-26.png", 0o600)
-print("V2_SCHEMATIC_SAVED", "/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V2-SCHEMATIC-2026-12-26.png")
+plt.savefig("repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V2-SCHEMATIC-2026-12-26.png", dpi=180, facecolor=fig.get_facecolor())
+os.chmod("repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V2-SCHEMATIC-2026-12-26.png", 0o600)
+print("V2_SCHEMATIC_SAVED", "repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V2-SCHEMATIC-2026-12-26.png")

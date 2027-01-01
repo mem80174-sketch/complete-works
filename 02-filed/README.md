@@ -1,15 +1,18 @@
-# `02-filed/`
+# 02-filed/
 
-These are edited public copies of the filed specifications; personal details and informal wording have been removed. Technical content is unchanged.
+## What Is In Here and Where to Look First
 
-Filed patent applications (61 provisionals: text-only specifications, filing info, checklists, filed dossiers). Filing, payment, and acknowledgement receipts were removed from this public copy.
+Edited public copies of all 61 filed provisional specifications (with USPTO receipts and personal details removed), plus filing metadata and dossiers.
 
-- **Files:** 452
-- **Size:** 85.51 MB
+- **Files:** 416
+- **Size:** 55.91 MB
 
-## Legal Record Notice
+### Most Useful Starting Files
 
-Specification texts in this folder are edited public copies. `filed-pages.json` is stored outside this folder. Design upgrades and engineering improvements live outside `02-filed/` in the per-family `IMPROVED-DESIGN.md` write-ups (see `03-unfiled/improved-designs/`).
+- [FILINGS.csv](FILINGS.csv): Table of all 61 filed specifications
+- [FILINGS-RIGOR-REPORT.md](FILINGS-RIGOR-REPORT.md): Technical review notes across the 61 filings
+- [01-self-propelled-mobile-service-and-care-vehicle-with-safety-inter/spec-01.txt](01-self-propelled-mobile-service-and-care-vehicle-with-safety-inter/spec-01.txt): First filed specification
+- [61-rocket-with-a-hull-integrated-nozzle-and-reentry-skirt-modular-s/spec-61.txt](61-rocket-with-a-hull-integrated-nozzle-and-reentry-skirt-modular-s/spec-61.txt): Latest launch-vehicle specification
 
 ## Subfolders
 
@@ -48,32 +51,7 @@ Specification texts in this folder are edited public copies. `filed-pages.json` 
 - `33-single-unit-stacked-processor-with-built-in-memory-cooling-and-o/`
 - `34-plug-in-memory-stick-carrying-stacked-memory-towers/`
 - `35-six-improvements-one-way-optical-gate-cargo-hull-staged-ballast/`
-- `36-common-control-firmware-and-safety-module-plus-parts-lists-and-a/`
-- `37-hexagonal-game-console-ecosystem-with-controllers-storage-cartri/`
-- `38-follow-on-parts-tables-and-assembly-order-for-eleven-earlier-fil/`
-- `39-follow-on-drawings-parts-lists-and-tamper-protection-for-cooling/`
-- `40-section-by-section-bills-of-materials-and-assembly-order-for-six/`
-- `41-combined-quantum-computing-systems-clustered-domes-and-a-crater/`
-- `42-eleven-invention-hardware-bundle-from-gel-computing-and-vehicles/`
-- `43-six-part-computing-bundle-gel-held-light-powered-modules-unit-ar/`
-- `44-six-part-infrastructure-bundle-buried-data-center-desiccant-cool/`
-- `45-five-part-bundle-stabilized-vessels-mobile-underwater-tunnels-in/`
-- `46-follow-on-game-console-filing-with-extra-inlets-actuators-screen/`
-- `47-follow-on-all-in-one-display-filing-with-layered-display-stack-s/`
-- `48-compute-bundle-four-selectable-storage-and-compute-modes-tamper/`
-- `49-space-power-relay-chain-versions-orbital-platforms-propulsion-an/`
-- `50-heliomesh-space-based-power-network-generic-civil-power-and-logi/`
-- `51-follow-on-drawing-repairs-and-parts-tables-for-seventeen-earlier/`
-- `52-coal-plant-retrofit-that-turns-ash-sulfur-and-waste-heat-into-ac/`
-- `53-split-arch-landing-catcher-for-spacecraft-on-the-moon-or-mars-wi/`
-- `54-steel-scrap-furnace-without-graphite-electrodes-that-first-melts/`
-- `55-defense-adjacent-protective-signature-management-and-robotic-pla/`
-- `56-peaceful-energy-containment-and-passive-safety-concept-sensitive/`
-- `57-mineral-refinery-hybrid-battery-quick-release-wheel-basalt-rebar/`
-- `58-horizontal-vacuum-and-electrically-heated-mesh-oil-refinery-with/`
-- `59-fiber-reinforced-ceramic-panels-and-layered-radiation-shielding/`
-- `60-compute-engines-with-residual-carry-arithmetic-3d-interconnects/`
-- ... (3 more subfolders)
+- *(plus 28 more subfolders)*
 
 ## Top-Level Files
 

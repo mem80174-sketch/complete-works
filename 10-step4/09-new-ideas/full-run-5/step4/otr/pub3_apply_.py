@@ -4,7 +4,7 @@ same model and hardware, latency targets met (37 open models). EMIB-T: bridges i
 240x240 mm (40x reticle) with 200+ bridges in development, warpage solved at 14x reticle, HBM passed with three makers. Markers only: no stop, no stand-in, P of the options unchanged
 unless a table's own metric is changed by a stated fact. Filed items and packets are not changed; for items outside this run the application is listed only."""
 import json,os,re
-R='/workspace/legal/09-new-ideas/full-run-/'
+R='repo-path/legal/09-new-ideas/full-run-/'
 I=json.load(open(R+'ITEM-SIMS-.json'))['sims']
 TI=json.load(open(R+'step4/combine--pub3/TIERS-ALL-ITEMS-.json'))
 ID=json.load(open(R+'step4/combine--pub3/IDDESC-.json'))

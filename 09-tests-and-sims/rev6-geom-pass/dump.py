@@ -1,7 +1,7 @@
 import bpy, sys, os, runpy
-src='/workspace/legal/private-concepts/rev7-controller-real3d-2026-12-12/rev7_controller_blender.py'
+src='repo-path/legal/private-concepts/rev7-controller-real3d-2026-12-12/rev7_controller_blender.py'
 sys.dont_write_bytecode=True
-os.chdir('/workspace/rev6-geom-pass')
+os.chdir('repo-path/rev6-geom-pass')
 g={'__name__':'notmain','__file__':src}
 exec(compile(open(src).read(),src,'exec'),g)
 sc=g['setup'](); cf,ch,xe,xr,mn,mx=g['build_all']()

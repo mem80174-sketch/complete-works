@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Phase 3 (Dec 11, 2026): replace section 7 claims in 21 packets, back up first, rebuild spec PDFs with each packet's own pipeline.
 import sys, os, json, re, shutil, hashlib, subprocess
-B = '/workspace/legal/09-new-ideas/'
+B = 'repo-path/legal/09-new-ideas/'
 cfg = json.load(open(B + 'COMBINED-CLAIMS-REVIEW-DEC11/scripts/phase3-claims.json'))
 only = sys.argv[1:] or list(cfg)
 BK = 'backups/pre-phase3-claims-20261211'

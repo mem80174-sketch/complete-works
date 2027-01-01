@@ -2,9 +2,9 @@
 """Rebuild the  Q20 table so EACH of the 394 rows uses ONLY sims/tests that belong to that row.
 Reads existing loop results. Executes no new physics, does not touch the sent RESULTS PDF or the registry."""
 import json, re, os, csv, datetime, collections, html, subprocess, markdown
-R='/workspace/legal/09-new-ideas/full-run-/'
+R='repo-path/legal/09-new-ideas/full-run-/'
 S=R+'step4/'
-G='/workspace/legal/'
+G='repo-path/legal/'
 def W(p,t):
     open(p,'w').write(t if t.endswith('\n') else t+'\n'); os.chmod(p,0o600)
 

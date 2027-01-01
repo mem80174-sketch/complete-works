@@ -2,7 +2,7 @@
 # Dec 11, 2026 sync: Dec 10-11 deltas (PDA 35 lines + S1-S10, FU1-FU7, C20 checks, primary-source checks) and the 28 chaos picks into the built Batch 2 / 2b packet specs.
 # Labels: [PUBLISHED] cited value, [DERIVED] arithmetic on published relations, [MODELED] model output, [ASSUMED] swept input. No claim text is written or changed here.
 import re, json, os
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 LOG={}
 SPEC={
  'C':'packet-B2-chaos-uses/src/B2-chaos-spec.md',

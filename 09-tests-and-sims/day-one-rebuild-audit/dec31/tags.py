@@ -1,5 +1,5 @@
 import csv,collections,re
-M=list(csv.DictReader(open('/workspace/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv')))
+M=list(csv.DictReader(open('repo-path/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv')))
 c=collections.Counter()
 for m in M:
     for x in m['invention'].split(';'):

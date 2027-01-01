@@ -1,5 +1,5 @@
 import re
-L = '/workspace/legal/09-new-ideas/DEC11-FOLDIN-LOG.md'
+L = 'repo-path/legal/09-new-ideas/DEC11-FOLDIN-LOG.md'
 t = open(L).read()
 t = re.sub(r'- Private trees: every directory 700 and every file 600 \(.*\)\.', lambda m: '- Private trees (all three, checked by the private script): every directory 700 and every file 600, 0 loose 755 or 644 modes left.', t)
 t = t.replace('- Verdict words added by this run: 0. Five spec words of that kind (descriptive uses in 050 and 063) were reworded so the files hold 0.', '- Verdict words in these files: 0. Descriptive uses of one such word in 050 and 063 (spec, drawings and support files) were reworded so these files hold 0.')

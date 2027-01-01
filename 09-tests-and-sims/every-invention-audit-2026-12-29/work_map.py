@@ -1,6 +1,6 @@
 
 import json,re,collections,os
-D='/workspace/legal/filings-rigor-review-2026-12-28/work/txt/'
+D='repo-path/legal/filings-rigor-review-2026-12-28/work/txt/'
 hits=collections.defaultdict(set)
 for i in range(1,62):
     t=open(D+f'{i:02d}.txt',errors='replace').read()
@@ -9,7 +9,7 @@ for i in range(1,62):
         if 1<=n<=453: hits[n].add(i)
     c=len(re.findall(r'#\d{1,3}\b',t))
     if c>5: print(i,c)
-best=json.load(open('/workspace/legal/every-invention-audit-2026-12-29/work_master1.json'))
+best=json.load(open('repo-path/legal/every-invention-audit-2026-12-29/work_master1.json'))
 bylab=collections.Counter()
 refs=collections.Counter()
 have=0

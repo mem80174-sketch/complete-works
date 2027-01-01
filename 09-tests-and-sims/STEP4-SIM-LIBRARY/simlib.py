@@ -39,7 +39,7 @@ def reflect_spread(wall_km=(1,5,10), lam_km=(17,17,17), r_km=20, R=0.8):
         out.append(min(amp,R))
     return W(round(out[0],3),round(out[1],3),round(out[2],3),f'reflected amplitude at {r_km} km as a share of incident','FAIL to aim (wall shorter than the wavelength spreads it everywhere seaward); impact on neighbors is reduced by spreading, not by angle','angle only steers when wall >> wavelength')
 def twoline(h=20.0,a=(1.9,1.9,1.9),gap_km=np.linspace(0.5,10,40),belt_km=(0.5,1.0,2.0)):
-    import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/tsunami-/sims'); import physics as P
+    import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/tsunami-/sims'); import physics as P
     T=1200.0; w=2*np.pi/T
     def kY(hh,r): k=(w/P.c(hh))*np.sqrt(1+1j*r/w); Y=hh*g*1j*k/(1j*w-r); return k,Y
     res=[]
@@ -1448,7 +1448,7 @@ def space_watering_92(region_need_km3_yr=(1.0,0.5,0.1), payload_t=(100,120,150),
         'atmospheric_note':'the hurricane sensing + moisture work (row #320, sensing net) can TARGET and time rain/cloud-seeding where moisture already exists — far cheaper than importing water; cloud seeding adds ~0-15% locally where clouds exist (contested, physical test)',
         'verdict_best':'Earth desalination + solar e-fuel (the #79 island plant) + targeted atmospheric/irrigation is ~1,000-2,600x better than any space-water scheme; space-to-ground watering is NOT worth it'}
 # ----------  WATER TUNNEL NETWORK v2 (the Sep 29 2026 plan + all the pieces) ----------
-# v1 = the public Grok-share plan (X post 2105097551074758799, Sep 29 2026), Grok turn 7 = final model.
+# v1 = the public Project-tooling-share plan (X post 2105097551074758799, Sep 29 2026), Project-tooling turn 7 = final model.
 AF_M3=1233.48; MGD_AFY=1120.14
 WT_CORR={  # corridor: (km, end elevation m, high point m, v1 share, source) -- distances/elevations rough public map values
  'A SoCal coast -> Inland Empire':(110,250,300,0.25,'v1 turn 7 "Southwest California"'),
@@ -1555,7 +1555,7 @@ def wt_v1_recheck_98:
     phys=[_wt_design_98('v1',i) for i in range(3)]
     return {**W(sp[0],sp[1],sp[2],'years simple payback using v1 stated capex / O&M / revenue',
         'v1 RECHECK: v1 said payback 15-30 yr; its own stated numbers give ~18-333 yr (mid 50). Recomputed with inland pumping energy (v1 omitted ~3-7 kWh/m3) and 2025 unit costs, O&M is ~$1.5-3.0B/yr (not $0.3-0.7B), cost per AF ~$3,600-16,000 vs v1 prices $800-2,000, and at mid/worst v1 revenue does not even cover O&M. 2025 desal capex is higher than v1 assumed: Corpus Christi 30 MGD reached ~$1.2B (~$40M/MGD) and was cancelled Sep 2025; Carlsbad water ~$3,500/AF (FY2025)',
-        'v1 numbers from the Sep 29 2026 Grok share turn 7'),'v1_recomputed_wmb':phys}
+        'v1 numbers from the Sep 29 2026 Project-tooling share turn 7'),'v1_recomputed_wmb':phys}
 def wt_v2_system_98:
     C=[_wt_design_98('v2C',i) for i in range(3)]; P=[_wt_design_98('v2P',i) for i in range(3)]
     return {**W(C[0]['LCOW_usd_AF'],C[1]['LCOW_usd_AF'],P[2]['LCOW_usd_AF'],'$ per AF delivered (C worst / C mid / P best), 1.25 MAF',
@@ -1680,7 +1680,7 @@ def hm_desal_city_301(sat_GW=(1.0,2.0,2.0)):
     cost={'water add-on $/AF at OTPS baseline $0.61/kWh, 6 kWh/m3':round(0.61*6*AF),'at optimistic $0.05/kWh':round(0.05*6*AF),'today desal all-in $/AF (CA)':'~2,000-3,500'}
     return {**W(round(need[0]/sat_GW[0],1),round(need[1]/sat_GW[1],1),round(need[2]/sat_GW[2],1),'1-2 GW hubs needed for desal+pumping (6 / 3 / 1.25 MAF/yr)',
         'PASS on size, FAIL on price until P-tier: 1.25 MAF needs ~%.1f GW average (~1 hub), 6 MAF ~%.1f GW; at NASA-baseline prices the energy alone adds ~$%d/AF (more than all of today\'s desal), at optimistic prices ~$%d/AF. Desal is a GOOD flexible load for beamed power (the pick #131 applied: oversize plants and ramp with beam availability, ASR/tunnel water as the battery)'%(need[2],need[0],cost['water add-on $/AF at OTPS baseline $0.61/kWh, 6 kWh/m3'],cost['at optimistic $0.05/kWh']),
-        'energy 4.5-8.4 kWh/m3 desal+inland pumping (ACIS-28 wt_energy_supply_98 range)'),'avg_GW_need':need,'cities_avg_GW':city,'cost':cost}
+        'energy 4.5-8.4 kWh/m3 desal+inland pumping (ref-item-28 wt_energy_supply_98 range)'),'avg_GW_need':need,'cities_avg_GW':city,'cost':cost}
 def hm_station_power_301(range_km=(100,20,2), Dt_m=(0.3,0.5,1.0), Dr_m=(10,20,35), lam=1.064e-6, rx_eff=(0.20,0.35,0.55), P_beam_kW=(10,30,100)):
     """: beam power to stations/spacecraft (ISS, commercial stations, others) - capture, delivered kW, eclipse fill, value."""
     out=[]
@@ -3475,7 +3475,7 @@ def creature_swap_worktime_376(red_maint=(0.3,0.5,0.7), red_energy=(0.5,0.75,0.9
         'lost-time shares per area and reduction factors are assumptions, not measured; needs field time studies'),'by_area':tab}
 
 # ---------------- Gap-2 cleanup (): sims for PICK196-PICK200 (the picks, //)
-# and open sealed choices CHOICE201-203, 205-209 (Grok's SPLITBAY replies,  share) and CHOICE215-217 (Grok's hunger/debt/presets, //).
+# and open sealed choices CHOICE201-203, 205-209 (Project-tooling's SPLITBAY replies,  share) and CHOICE215-217 (Project-tooling's hunger/debt/presets, //).
 # First-order, PUBLIC baselines; pointers, not proof. Choices stay NOT the until picked.
 def splitbay_body_196(closed_in=102, deployed_in=224, legal_in=102, steps_min=((3,4,5,3,2,3),(2,3,3,2,1,2),(1,2,2,1,1,1))):
     """#196 rev.2 split body: closed width vs the 102 in federal width limit; deploy sequence en route -> pad -> level -> open -> board -> lift (SPLITBAY record)."""
@@ -3515,44 +3515,44 @@ def split_open_options_200:
     return {**W(min(cov),_r(sum(cov)/len(cov),2),max(cov),'share of vehicle access zones reachable',
         'PASS: A gives full access (slowest, most exposed); D partial-per-job opens in ~5 min with ~0.7 access; best access per minute: %s. Keeping all options lets each build pick.'%best,'zone shares and times assumed'),'options':O}
 def lift_options_201(caps_t=(4.0,5.0,6.0), fleet=((1.5,0.55),(2.5,0.30),(3.5,0.10),(4.5,0.05))):
-    """CHOICE201 (Grok, not the): A scissor lift / B the hydraulic ramp / C both. Share of US light-vehicle fleet a lift rating covers (mass mix assumed)."""
+    """CHOICE201 (Project-tooling, not the): A scissor lift / B the hydraulic ramp / C both. Share of US light-vehicle fleet a lift rating covers (mass mix assumed)."""
     cov=[round(sum(s for m,s in fleet if m<=c),2) for c in caps_t]
     return {**W(cov[0],cov[1],cov[2],'share of vehicle mix within the lift rating','PICK 201 (the, adopted , all options kept): a 4-6 t lift covers ~%s of the mix; heavy EV trucks (~4-4.5 t, e.g. Hummer EV ~4.1 t) need the top rating.'%cov,'fleet mass mix assumed')}
 def split_drive_202(stroke_m=1.38, v_mps=(0.05,0.10,0.15), closed_in=102):
-    """CHOICE202 (Grok): hydraulic cylinders + linear [card@12157]. Deployed width and stroke time."""
+    """CHOICE202 (Project-tooling): hydraulic cylinders + linear [card@12157]. Deployed width and stroke time."""
     w_in=closed_in+2*stroke_m/0.0254; t=[stroke_m/v for v in v_mps]
     return {**W(_r(t[0],0),_r(t[1],0),_r(t[2],0),'seconds to split open','PICK 202 (the, adopted , all options kept): deployed width ~%s in (filed PPA-1 says ~224 in, so 1.38 m is a little short); stroke ~%s s.'%(round(w_in),[round(x) for x in t]),'cylinder speed assumed')}
 def closed_box_203(L_ft=45, W_in=102, H_ft=11.5, ca_single_ft=40, bus_ft=45, h_lim_ft=13.5):
-    """CHOICE203 (Grok): 45 ft x 102 in x 11 ft 6 in. Checks vs PUBLIC limits."""
+    """CHOICE203 (Project-tooling): 45 ft x 102 in x 11 ft 6 in. Checks vs PUBLIC limits."""
     return {**W('needs permit','bus-class exemption?','OK if bus-class','legal status of a 45 ft single body',
         'PICK 203 (the, adopted , all options kept; FLAG): width %s in OK (102 in limit); height %s ft OK (13.5-14 ft); length %s ft exceeds the CA %s ft single-vehicle limit unless a %s ft bus-type allowance or a permit applies — FLAG for counsel.'%(W_in,H_ft,L_ft,ca_single_ft,bus_ft),'CA CVC 35400; filed PPA-1 already says ~45 ft'),'length_flag':L_ft>ca_single_ft}
 def strut_retract_205(body_t=(30,25,20), outrig=(4,4,6), wheels=6):
-    """CHOICE205 (Grok): outriggers hold the body while each strut retracts up into the frame. Load per outrigger pad vs per wheel."""
+    """CHOICE205 (Project-tooling): outriggers hold the body while each strut retracts up into the frame. Load per outrigger pad vs per wheel."""
     pad=[b/o for b,o in zip(body_t,outrig)]; wh=[b/wheels for b in body_t]
     return {**W(_r(pad[0],1),_r(pad[1],1),_r(pad[2],1),'t per outrigger pad while struts retract','PICK 205 (the, adopted , all options kept): ~%s t per pad (vs ~%s t per wheel); needs pads sized for soft ground (kit 1002 style).'%([_r(x,1) for x in pad],[_r(x,1) for x in wh]),'body mass assumed; filed PPA-1 already has stabilisers 44')}
 def robot_dock_206(batt_kWh=2.3, kW=(1,3,7), work_h=(4,6,8), draw_kW=(0.5,0.4,0.3)):
-    """CHOICE206 (Grok): humanoid robots charge in side docks. Charge time vs work time (PUBLIC ~2.3 kWh humanoid pack)."""
+    """CHOICE206 (Project-tooling): humanoid robots charge in side docks. Charge time vs work time (PUBLIC ~2.3 kWh humanoid pack)."""
     ch=[batt_kWh/k for k in kW]; run=[batt_kWh/d for d in draw_kW]
     return {**W(_r(ch[0],1),_r(ch[1],1),_r(ch[2],2),'hours to recharge a humanoid','PICK 206 (the, adopted , all options kept): recharge ~%s h for ~%s h of work per charge; a swap pack would cut this (ties  quick swaps).'%([_r(x,1) for x in ch],[_r(x,1) for x in run]),'pack size from public humanoid specs; draw assumed')}
 def stock_list_207(tires=(8,12,16), oil_l=(100,200,300), calls=((0.4,0.3,0.3),)*3):
-    """CHOICE207 (Grok): tire stack, oil drums, gas cans, DC charge cabinet, compressor, extinguisher, fluids. Calls served before restock (tire calls use 1-2 tires, oil 5 l)."""
+    """CHOICE207 (Project-tooling): tire stack, oil drums, gas cans, DC charge cabinet, compressor, extinguisher, fluids. Calls served before restock (tire calls use 1-2 tires, oil 5 l)."""
     mix=[0.4,0.3,0.3]  # tire, oil, charge/other
     n=[min(t/(mix[0]*1.5), o/(mix[1]*5.0)) for t,o in zip(tires,oil_l)]
     return {**W(_r(n[0],0),_r(n[1],0),_r(n[2],0),'service calls before restock (tire-limited)','PICK 207 (the, adopted , all options kept): ~%s calls before restock; tires run out first.'%[round(x) for x in n],'call mix assumed')}
 def power_nose_208(batt_kWh=(100,200,300), lifts=(20,15,10), lift_kWh=0.5, comp_kWh=(10,8,6), charge_out_kWh=(150,100,60)):
-    """CHOICE208 (Grok): seatless power nose with inverter stack, battery slice, electric hydraulic unit. Day energy budget vs slice."""
+    """CHOICE208 (Project-tooling): seatless power nose with inverter stack, battery slice, electric hydraulic unit. Day energy budget vs slice."""
     d=[l*lift_kWh+c+o for l,c,o in zip(lifts,comp_kWh,charge_out_kWh)]; m=[b/x for b,x in zip(batt_kWh,d)]
     return {**W(_r(m[0],2),_r(m[1],2),_r(m[2],2),'battery slice / day demand','PICK 208 (the, adopted , all options kept): day demand ~%s kWh; slice covers %s of a day (worst <1 = FAIL without the traction pack or a top-up).'%([round(x) for x in d],[_r(x,2) for x in m]),'demand assumed')}
 def open_pattern_209(steps_s=((60,60,45,45,60),(40,40,30,30,40),(25,25,20,20,25))):
-    """CHOICE209 (Grok): sides slide out, nose forward, tail splits, floor leaves with shells, roof opens overhead. Sequence time (serial)."""
+    """CHOICE209 (Project-tooling): sides slide out, nose forward, tail splits, floor leaves with shells, roof opens overhead. Sequence time (serial)."""
     t=[sum(s)/60 for s in steps_s]
     return {**W(_r(t[0],1),_r(t[1],1),_r(t[2],1),'minutes for the full opening pattern','PICK 209 (the, adopted , all options kept): ~%s min serial; overlapping moves would cut it.'%[_r(x,1) for x in t],'step times assumed')}
 def hunger_steps_215(grain_Mt=(10,50,100), loss_now=(0.10,0.14,0.18), loss_cut=(0.3,0.5,0.7), kg_person_yr=180):
-    """CHOICE215 (Grok's hunger model): e.g. dry grain storage + grain as grain. People fed per year by cutting post-harvest loss (PUBLIC FAO ~13-14% loss)."""
+    """CHOICE215 (Project-tooling's hunger model): e.g. dry grain storage + grain as grain. People fed per year by cutting post-harvest loss (PUBLIC FAO ~13-14% loss)."""
     p=[g*1e9*l*c/kg_person_yr/1e6 for g,l,c in zip(grain_Mt,loss_now,loss_cut)]
     return {**W(_r(p[0],1),_r(p[1],1),_r(p[2],1),'million people fed per year from saved grain','PICK 215 (the, adopted , all options kept): cutting post-harvest loss saves grain for ~%s million people/yr in these supply sizes.'%[_r(x,1) for x in p],'loss shares PUBLIC (FAO); distribution, money and conflict limits not modelled')}
 def debt_path_216(d0=1.0, r=(0.045,0.035,0.03), g=(0.035,0.04,0.045), pb_now=-0.03, fix=(0.01,0.025,0.04), yrs=10):
-    """CHOICE216 (Grok's six-station debt compact): debt/GDP after 10 yr, d' = d(1+r)/(1+g) - primary balance. PUBLIC US ~100% debt/GDP start."""
+    """CHOICE216 (Project-tooling's six-station debt compact): debt/GDP after 10 yr, d' = d(1+r)/(1+g) - primary balance. PUBLIC US ~100% debt/GDP start."""
     out=[]
     for i in range(3):
         d=d0
@@ -3560,11 +3560,11 @@ def debt_path_216(d0=1.0, r=(0.045,0.035,0.03), g=(0.035,0.04,0.045), pb_now=-0.
         out.append(d)
     return {**W(_r(out[0],2),_r(out[1],2),_r(out[2],2),'debt / GDP after 10 years','PICK 216 (the, adopted , all options kept; FAIL at worst, flat at mid, falls at best): with a %s-of-GDP primary fix the ratio goes to ~%s (from 1.00); only the best case falls.'%(list(fix),[_r(x,2) for x in out]),'first-order; not a policy forecast; r and g assumed')}
 def job_presets_217(calls_day=(4,6,8), bins=(20,30,40), per_call=(3,2.5,2)):
-    """CHOICE217 (Grok): SPLITBAY job presets (brakes, tires, 12 V, coolant, bushings) with bin counts and restock. Days between restocks."""
+    """CHOICE217 (Project-tooling): SPLITBAY job presets (brakes, tires, 12 V, coolant, bushings) with bin counts and restock. Days between restocks."""
     d=[b/(c*p) for b,c,p in zip(bins,calls_day,per_call)]
     return {**W(_r(d[0],1),_r(d[1],1),_r(d[2],1),'days between restocks','PICK 217 (the, adopted , all options kept): presets with %s bins last ~%s days at %s calls/day.'%(list(bins),[_r(x,1) for x in d],list(calls_day)),'bin and call counts assumed; quick-swap bins per /')}
 
-# ---------------- loader fix (): the row #325 (, grok-share- msgs 1, 3-4, Aug 26 2026): solve hunger in place
+# ---------------- loader fix (): the row #325 (, project-tooling-share- msgs 1, 3-4, Aug 26 2026): solve hunger in place
 # ("without relocating many people"), accounting for climate shifts, with a switch for "human politics and wants removed". First-order; not a forecast.
 def hunger_insitu_325(gap_share=1.0, climate_yield=(-0.15,-0.08,-0.03), fit_crop_gain=(0.10,0.15,0.20), storage_gain=(0.05,0.08,0.12),
                       politics_loss=(0.35,0.25,0.15), logistics=(0.70,0.80,0.90)):
@@ -3960,7 +3960,7 @@ def option_tiers_t3105u:
     return {**W(len(T),len(T),len(T),'major families with best + C/M/P','PASS: every major family has a best config and C/M/P lower tiers (C least, P best); all options kept (); per-row auto ladders in the run folder.','assembled from registered sims'),'tiers':T}
 
 # =================  the (verbatim): "?"
-# The earlier words:  () "...make them super thin. Lasers. ... super tiny holes punctured ..."; ACIS-14 handwritten page A (logged Nov 24 2026):
+# The earlier words:  () "...make them super thin. Lasers. ... super tiny holes punctured ..."; ref-item-14 handwritten page A (logged Nov 24 2026):
 # "...transition those, when they get too small to continue, to light ... to create smaller or thinner pieces. Perhaps the mat its made of clear and has properties that allow you to poke holes on the smallest things possible for the light".
 # Builds on the optical/laser pieces #7, #10 (pulsed / change-only laser, pulse control), #12, #155 (pinhole lasers). PUBLIC overlap: stealth dicing (Hamamatsu/DISCO), SDBG, laser slicing (KABRA), plasma dicing.
 def lightcut_dot_through_t3111u(K_IC=0.9, sigma_MPa=150, heal=(0.0,0.5,0.8),
@@ -4302,7 +4302,7 @@ def prism_eye_heat_t3122u(T_C=(80,90,95), T_env_C=(35,30,25), eps=(0.8,0.9,0.95)
         'Stefan-Boltzmann; areas, emissivities, spread factors assumed; near-field excluded'),'cases':res,'space_gain':space,'space_sun_cut':sun,'tiers':tiers}
 
 # ----------  big run: Lean in runs (HLEAN1), try-all full combine (HTRYALL1) ----------
-_BIG3125='/workspace/legal/09-new-ideas/big-run-/'
+_BIG3125='repo-path/legal/09-new-ideas/big-run-/'
 def lean_proofs_t3125u:
     """HLEAN1 ( "Include lean into runs"): reads the Lean results of the big run (core Lean 4, private).
     worst/mid/best = theorems proved / attempted (no sorry, kernel-checked). Lean proves logic and arithmetic only, not physics."""
@@ -8085,7 +8085,7 @@ def thin_liquid_sensitivity_t3273u(dT=20.0, L=0.10):
     return {**_W73(round(min(sat.values), 3), round(sum(sat.values) / 3, 3), round(max(sat.values), 3), 'ratio of q at 300 mm fin height to q at 100 mm (worst / mean / best over fluids)',
         'Height / gap sensitivity (Al, wavy, 10 kPa): ' + ' | '.join('%s: by height mm %s; by gap mm %s' % (fl, out[fl]['W_per_m2_by_height_mm'], out[fl]['W_per_m2_by_gap_mm']) for fl in out), 'same model; ASSUMED multipliers; bench test'), 'sens': out}
 
-_FT73 = '/workspace/legal/09-new-ideas/run-pick14-/scratch/filetxt/'
+_FT73 = 'repo-path/legal/09-new-ideas/run-pick14-/scratch/filetxt/'
 _F18_73 = [('PPA-1', '64/204,907'), ('PPA-2', '64/204,951'), ('PPA-3', '64/204,976'), ('PPA-4', '64/204,991'), ('PPA-5', '64/205,008'), ('PPA-6', '64/205,021'), ('PPA-FS-A', '64/205,038'), ('PPA-FS-B', '64/205,050'), ('PPA-FS-C', '64/205,061'), ('PPA-FS-D', '64/205,065'), ('PPA-FS-E', '64/205,075'), ('PPA-FS-F', '64/205,084'), ('PPA-FS-G', '64/205,090'), ('PPA-14', '64/205,094'), ('PPA-15', '64/205,101'), ('PPA-16', '64/205,358'), ('PPA-17', '64/206,028'), ('PPA-18', '64/206,175')]
 
 def filing_completeness_gap_t3273u:
@@ -8111,7 +8111,7 @@ def filing_completeness_gap_t3273u:
 # ===== : PICK--1..4 (PPA-20C draft, template fix, standard fin block, hybrid fin option) =====
 import json as _j76
 _W76 = W
-_D76 = '/workspace/legal/09-new-ideas/run-pick4-/ppa-20c/data/'
+_D76 = 'repo-path/legal/09-new-ideas/run-pick4-/ppa-20c/data/'
 _TIER76 = (('C', 'least', 2e3), ('M', 'mid', 1e4), ('P', 'best', 5e4))     # tier -> pump class (ASSUMED pump classes, same as )
 _HGT76 = (0.06, 0.10, 0.15, 0.30)
 _COMMON76 = ('plate (stretched vertical rect duct)', 'louvered plate', 'wavy plate', 'offset-strip plate', 'pin round')     # commons tree
@@ -8293,7 +8293,7 @@ def adopt_everywhere_t3276u:
 # ===== : PICK--1..5 (numeral sentences, bench plan, manifold models, real flow lengths, offering matrix) =====
 import json as _j78, math as _m78
 _W78 = W
-_D78 = '/workspace/legal/09-new-ideas/run-pick5-/'
+_D78 = 'repo-path/legal/09-new-ideas/run-pick5-/'
 _WM78 = (0.005, 0.01, 0.02, 0.04, 0.08)   # 5 mm is the narrowest practical full-height slot (ASSUMED manufacturing limit);          # header width options, m (design variable)
 _CFG78 = ('U', 'Z')                              # header arrangement: U = inlet and outlet on the same side, Z = opposite sides
 _K78 = {'K_port_in': 1.0, 'K_port_out': 1.0, 'regain': 1.0, 'mom_return': 1.0, 'kappa_lam': 0.5, 'kappa_turb': 0.36}   # ASSUMED loss coefficients (bench test B11)
@@ -8505,7 +8505,7 @@ def adopt_everywhere_t3278u:
 # ===== : PICK--5 manifold v2 (tree manifold, header widths below the 5 mm floor, hybrid fin re-tested) =====
 import json as _j80, math as _m80
 _W80 = W
-_D80 = '/workspace/legal/09-new-ideas/run-pick5-/'
+_D80 = 'repo-path/legal/09-new-ideas/run-pick5-/'
 _WFLAT80 = (0.001, 0.002, 0.003, 0.004, 0.005, 0.01, 0.02, 0.04, 0.08)   # flat header widths, m (1 to 4 mm are options BELOW the old 5 mm floor; ASSUMED to be makeable)
 _WBR80 = (0.001, 0.002, 0.003, 0.004, 0.005, 0.01, 0.02)                  # tree branch widths, m
 _WT80 = (0.002, 0.003, 0.005, 0.01, 0.02)                              # trunk widths, m (2 and 3 mm are options below the 5 mm floor)
@@ -8665,7 +8665,7 @@ def adopt_everywhere_t3280u:
 
 # ===== : bench checklist, prior-art screen, narrowing, PN-5 split, claim-scope decisions, government outline, manifold v3, US-only matrix, numeral fix =====
 import json as _j82, re as _re82
-_D82 = '/workspace/legal/09-new-ideas/run-pick5-/'
+_D82 = 'repo-path/legal/09-new-ideas/run-pick5-/'
 def _jl82(p): return _j82.load(open(_D82 + p))
 def _tx82(p): return open(_D82 + p).read
 
@@ -8745,14 +8745,14 @@ def adopt_everywhere_t3282u:
 
 # ===== : bench recorder, B1 PN-6 draft, deep screens, claim map, decisions applied, cheat sheet, B table, reminders, paired ladder =====
 import json as _j85, re as _re85, glob as _g85
-_D85 = '/workspace/legal/09-new-ideas/run-pick5-/'
+_D85 = 'repo-path/legal/09-new-ideas/run-pick5-/'
 def _jl85(p): return _j85.load(open(_D85 + p))
 def _tx85(p): return open(_D85 + p).read
 
 def bench_recorder_t3285u:
     """SC--1 (the yes, ): bench-result recorder. worst / mid / best = |q_scale error| / |K_scale error| (self-test recovery of the true 0.92 and 1.4) / triples tested."""
     import sys
-    sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+    sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
     import bench_recorder as B
     r = B.selftest(limit=16)
     return {**W(round(abs(r['recovered_q_scale'] - 0.92), 4), round(abs(r['recovered_K_scale'] - 1.4), 4), r['base']['triples'], 'q_scale error / K_scale error / triples (self-test, made-up data)', 'Recorder self-test recovers q_scale %.4f (true 0.92) and K_scale %.4f (true 1.4); %s' % (r['recovered_q_scale'], r['recovered_K_scale'], r['ladder_note']), 'made-up data; real values come from the bench'), 'selftest': r}
@@ -8828,7 +8828,7 @@ def adopt_everywhere_t3285u:
 
 # ===== : header-width decision, ladder accepted, PN-7 draft, problem sheet, filed-18 recheck, claim map PN-1..PN-7, fees ten =====
 import json as _j86, re as _re86, csv as _csv86
-_D86 = '/workspace/legal/09-new-ideas/run-pick5-/'
+_D86 = 'repo-path/legal/09-new-ideas/run-pick5-/'
 def _jl86(p): return _j86.load(open(_D86 + p))
 def _tx86(p): return open(_D86 + p).read
 
@@ -8844,7 +8844,7 @@ def header_width_t3286u:
 def ladder_accepted_t3286u:
     """ "1 ok": ladder correction accepted. worst / mid / best = M<P failures / C<M passes / lowest P/M ratio (same numbers as ) with the acceptance logged."""
     r = ladder_paired_t3285u
-    t = open('/workspace/legal/WORDS-MASTER.txt').read; assert "" in t
+    t = open('repo-path/legal/WORDS-MASTER.txt').read; assert "" in t
     return {**r, 'accepted': True}
 
 def pn7_draft_t3286u:
@@ -8898,7 +8898,7 @@ def adopt_everywhere_t3286u:
 # These wrappers load the ranked CSV (model, ASSUMED pump classes) so later step-4 runs reuse the results.
 def _t3369u_mod:
     import importlib.util as _ilu
-    _p = '/workspace/legal/09-new-ideas/run-fin-hybrids-/step4/sims_.py'
+    _p = 'repo-path/legal/09-new-ideas/run-fin-hybrids-/step4/sims_.py'
     _s = _ilu.spec_from_file_location('sims_', _p)
     _m = _ilu.module_from_spec(_s); _s.loader.exec_module(_m)
     return _m
@@ -8932,7 +8932,7 @@ def adopt_everywhere_t3369u:
 # Fully pump-free (zero external pump power) is its own mode. Pump classes ASSUMED.
 def _t3375u_mod:
     import importlib.util as _ilu
-    _p = '/workspace/legal/09-new-ideas/run-pump-scan-/step4/sims_.py'
+    _p = 'repo-path/legal/09-new-ideas/run-pump-scan-/step4/sims_.py'
     _s = _ilu.spec_from_file_location('sims_', _p)
     _m = _ilu.module_from_spec(_s); _s.loader.exec_module(_m)
     return _m
@@ -8968,7 +8968,7 @@ def adopt_everywhere_t3375u:
 # ===== : fail-safe reserve / emergency click-into-place (P09) =====
 def _t3421u_mod:
     import importlib.util as _ilu, os as _os
-    _p = '/workspace/legal/09-new-ideas/run-p09-check-/step4/sims_.py'
+    _p = 'repo-path/legal/09-new-ideas/run-p09-check-/step4/sims_.py'
     _s = _ilu.spec_from_file_location('sims_', _p)
     _m = _ilu.module_from_spec(_s); _s.loader.exec_module(_m)
     return _m
@@ -8991,7 +8991,7 @@ def adopt_everywhere_t3421u:
 # ===== : P13 dot-ledger count accuracy / predict-next-ready =====
 def _t3444u_mod:
     import importlib.util as _ilu
-    _p = '/workspace/legal/09-new-ideas/run-p13-check-/step4/sims_.py'
+    _p = 'repo-path/legal/09-new-ideas/run-p13-check-/step4/sims_.py'
     _s = _ilu.spec_from_file_location('sims_', _p)
     _m = _ilu.module_from_spec(_s)
     _s.loader.exec_module(_m)
@@ -9013,7 +9013,7 @@ def measuring_modes_kept_t3444u:
 # ===== : altermagnetism (PUBLIC enabler) x ALL the items + one-whole unified-package chip-to-chip =====
 def _t3726u_mod:
     import importlib.util as _ilu
-    _p = '/workspace/legal/09-new-ideas/run-altermag-c2c-/step4/sims_.py'
+    _p = 'repo-path/legal/09-new-ideas/run-altermag-c2c-/step4/sims_.py'
     _s = _ilu.spec_from_file_location('sims_', _p)
     _m = _ilu.module_from_spec(_s)
     _s.loader.exec_module(_m)

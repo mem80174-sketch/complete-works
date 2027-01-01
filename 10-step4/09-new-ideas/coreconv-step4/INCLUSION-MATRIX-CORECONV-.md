@@ -20,7 +20,7 @@
 | Syldrun as the brain / control layer (HSYLCTL1) (SYL) |  | Nov 21 2026; | core A, converter Z | all loops | included, tested; the | | |
 | Always reroute idles and extra energy (IDLEREROUTE) | "Always reroute idles and extra energy appropriately" | #1045 | core A, | pair combine + slot sims | included, tested; the | | |
 | Memory towers around the package (TOWERS) | towers 1..48 (FIG 30/34/43) | Nov 17 2026 (CORE doc key TW) | core A,  | pair combine + slot sims | included, tested; the |  |  |
-| The CPU (package around a core) and wish to design the CPU (CPU36) | "I want to design my own new CPU" / "I did a cpu already I thought" | #0577; #0852 | alternatives | pair combine + slot sims | included, tested; the | | old "no core of the" → the execute/decode rules (#1051–#1075) located and used |
+| The CPU (package around a core) and wish to design the CPU (CPU36) | "the design aims to design my own new CPU" / "I did a cpu already I thought" | #0577; #0852 | alternatives | pair combine + slot sims | included, tested; the | | old "no core of the" → the execute/decode rules (#1051–#1075) located and used |
 | The core used in SerDes, DAC, ADC (#214) (CORE3IN1) | " thes[e]" | | converter Z | pair combine + slot sims | included, tested; the | | |
 | Endless cores (as software/virtual cores) #139 (ENDLESS) |  | | core A, | hyp toy | included, tested; the | | |
 | Hypervisor on the core #138; hybrid #140 (HYP) | "." | | core A, | S11, hyp toy | included, tested; the | PUBLIC hypervisors | |

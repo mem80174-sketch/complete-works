@@ -2,7 +2,7 @@
 import json, os, sys, statistics, re
 W = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, W)
 from gen_s4_a import J, f, pc, tab, CS
-MASTER = open("/workspace/legal/WORDS-MASTER.txt", errors="replace").read.split("\n")
+MASTER = open("repo-path/legal/WORDS-MASTER.txt", errors="replace").read.split("\n")
 def msg(mid):
     for i, l in enumerate(MASTER):
         if l.startswith(f"#{mid} ["):

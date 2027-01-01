@@ -319,19 +319,19 @@ It also covers eye-like sensing for inspection and self-cleaning optics. Details
 Note (Nov 24, 2026, PT): four newer items are in preparation for a later filing and are not offered in this view until filed.
 
 
-**ACIS-14 add :** row #290 surroundings-mesh opt-in help (civilian lane only) — consent-gated, licensed add-on help to neighboring systems that opt in; in the PPA-18 draft (6.6, FIG. 7, claims 25–28). Certain restricted, government-only sensing items related to this area are sealed, named-only, and are not offered or described in this buyer-facing view.
+**ref-item add :** row #290 surroundings-mesh opt-in help (civilian lane only) — consent-gated, licensed add-on help to neighboring systems that opt in; in the PPA-18 draft (6.6, FIG. 7, claims 25–28). Certain restricted, government-only sensing items related to this area are sealed, named-only, and are not offered or described in this buyer-facing view.
 
 
-**ACIS-14 add :** row #291 deep-space sensing + relay mesh (safe sensing/relay only; marked-path forward/back relay for mapping and early warning). Range/latency/link budget OPEN until sims. In PPA-18 draft (6.7, FIG. 8, claims 29–31). Likely US + allied, export-controlled. Private catalogs complete through #291.
+**ref-item add :** row #291 deep-space sensing + relay mesh (safe sensing/relay only; marked-path forward/back relay for mapping and early warning). Range/latency/link budget OPEN until sims. In PPA-18 draft (6.7, FIG. 8, claims 29–31). Likely US + allied, export-controlled. Private catalogs complete through #291.
 
 
-**ACIS-14 add :** row #292 through-pass + radar-like mapping and health check (measure/map objects, planets, space equipment; verify health; warn and plan evacuation/supplies). Safe sensing only; resolution/range/accuracy OPEN. In PPA-18 draft (6.8, FIG. 9, claims 32–34). Private catalogs complete through #292.
+**ref-item add :** row #292 through-pass + radar-like mapping and health check (measure/map objects, planets, space equipment; verify health; warn and plan evacuation/supplies). Safe sensing only; resolution/range/accuracy OPEN. In PPA-18 draft (6.8, FIG. 9, claims 32–34). Private catalogs complete through #292.
 
 
-**ACIS-14 add :** row #293 two-way hum/vibration transducers (guitar principle) — harvest stray hum/vibration for power, run in reverse for controlled sound/vibration (sensing, signaling, cooling, defense), optional active noise damping; combined with the #288 energy cleaner and piezo/acoustic levers. Efficiency/SPL/frequencies OPEN. In PPA-18 draft (6.9, FIG. 10, claims 35–38). Private catalogs complete through #293.
+**ref-item add :** row #293 two-way hum/vibration transducers (guitar principle) — harvest stray hum/vibration for power, run in reverse for controlled sound/vibration (sensing, signaling, cooling, defense), optional active noise damping; combined with the #288 energy cleaner and piezo/acoustic levers. Efficiency/SPL/frequencies OPEN. In PPA-18 draft (6.9, FIG. 10, claims 35–38). Private catalogs complete through #293.
 
 
-**ACIS-14 add :** row #293 extended — the hum/vibration lever can also be reworked in reverse as an AMPLIFIER to boost signal, power, sound or vibration where more output is wanted (gain drawn from input energy; no over-unity). PPA-18 draft (6.9, FIG. 10, claim 39).
+**ref-item add :** row #293 extended — the hum/vibration lever can also be reworked in reverse as an AMPLIFIER to boost signal, power, sound or vibration where more output is wanted (gain drawn from input energy; no over-unity). PPA-18 draft (6.9, FIG. 10, claim 39).
 
 
 Note (Nov 24, 2026): one further concept (a sealed, named-only item) is held in private files for project and counsel only and is not offered or described here.

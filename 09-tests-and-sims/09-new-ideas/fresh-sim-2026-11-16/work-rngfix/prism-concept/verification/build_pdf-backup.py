@@ -6,7 +6,7 @@ import re
 import subprocess
 import markdown
 
-ROOT = Path("/workspace/legal/09-new-ideas/prism-concept")
+ROOT = Path("repo-path/legal/09-new-ideas/prism-concept")
 MD = ROOT / "CONCEPT-PRISM-OPTICAL-STACK.md"
 HTML = ROOT / "CONCEPT-PRISM-OPTICAL-STACK.html"
 PDF = ROOT / "CONCEPT-PRISM-OPTICAL-STACK.pdf"

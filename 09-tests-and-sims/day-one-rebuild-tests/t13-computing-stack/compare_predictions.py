@@ -2,7 +2,7 @@
 import csv, json, time
 import numpy as np
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
 locked = json.load(open(f"{work}/PREDICTIONS-LOCKED.json"))["predictions"]
 
 # Measure actual host CPU FP32 GEMM (2048x2048) right now for the CPU prediction comparison

@@ -1,5 +1,5 @@
 import re
-L=open('/workspace/legal/09-new-ideas/SYLDRUN-PROVISIONAL-DRAFT-2026-11-20.md').read.split('\n')
+L=open('repo-path/legal/09-new-ideas/SYLDRUN-PROVISIONAL-DRAFT-2026-11-20.md').read.split('\n')
 s='\n'.join(L[21:418])  # sections 1-5 (lines 22-418)
 def cut(s,start,end_marker):
     i=s.index(start); j=s.index(end_marker,i); return s[:i]+s[j:]

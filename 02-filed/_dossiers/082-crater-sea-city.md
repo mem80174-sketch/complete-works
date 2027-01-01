@@ -53,7 +53,7 @@ Works with: Dataplex, the water tunnel network, the underwater barge tunnel, the
 
 ## Parts, assembly and drawings
 
-Filed parts: T/41.txt:2145-2548 and 3083-3494. Assembly: T/41.txt:2082-2144. Notes: 03-unfiled/workspace-unfiled-ideas/elder-freedom/NOTES.md.
+Filed parts: T/41.txt:2145-2548 and 3083-3494. Assembly: T/41.txt:2082-2144. Notes: 03-unfiledrepo-path-unfiled-ideas/elder-freedom/NOTES.md.
 
 ## Scope note
 

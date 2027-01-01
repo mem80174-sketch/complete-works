@@ -1,120 +1,120 @@
 {
- "res": [
-  [
-   "S1a",
-   "Lane A modules contain no network / subprocess / shell calls",
-   true,
-   []
-  ],
-  [
-   "S1b",
-   "every file write in Lane A modules is a json/store/log in the work folders (list below)",
-   true,
-   [
+  "res": [
     [
-     "learning.py",
-     "with os.fdopen(fd, \"w\") as "
+      "S1a",
+      "Lane A modules contain no network / subprocess / shell calls",
+      true,
+      []
     ],
     [
-     "final_g2.py",
-     "ws=rows), open(\"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19\" "
+      "S1b",
+      "every file write in Lane A modules is a json/store/log in the work folders (list below)",
+      true,
+      [
+        [
+          "learning.py",
+          "with os.fdopen(fd, \"w\") as "
+        ],
+        [
+          "final_g2.py",
+          "ws=rows), open(\"repo-path\" "
+        ],
+        [
+          "ultra_g2.py",
+          ".dump(out,open(f\"ck/g2_{SET}_r{R}.json\",\"w\"),ind"
+        ],
+        [
+          "ultra_fam.py",
+          "ime-t0),open(f\"ck/fam_r{R}.json\",\"w\"),ind"
+        ],
+        [
+          "ultra_fam.py",
+          "rows=nuc),open(f\"ck/NUC-SECURE-fam_r{R}.json\",\"w\"),ind"
+        ],
+        [
+          "ultra_combine.py",
+          "ime-t0),open(f\"ck/combine_{MODE}_r{R}.json\",\"w\"),ind"
+        ],
+        [
+          "ultra_lock.py",
+          ".dump(out,open(f\"ck/lock_r{sys.argv[1]}_share{SHARE}.json\",\"w\"),ind"
+        ],
+        [
+          "lock_truth.py",
+          ".dump(out,open(f\"ck/lock_truth_r{R}_share{SHARE}.json\",\"w\"),ind"
+        ],
+        [
+          "g2_check2.py",
+          ".dump(out,open(f\"ck/g2_{LABEL}.json\",\"w\"),ind"
+        ]
+      ]
     ],
     [
-     "ultra_g2.py",
-     ".dump(out,open(f\"ck/g2_{SET}_r{R}.json\",\"w\"),ind"
+      "S1c",
+      "Lane A modules never name sealed, claims, rb_sealed, passphrase or secrets files",
+      true,
+      []
     ],
     [
-     "ultra_fam.py",
-     "ime-t0),open(f\"ck/fam_r{R}.json\",\"w\"),ind"
+      "S2-canary",
+      "audit hook works (canary file open was logged)",
+      true,
+      10
     ],
     [
-     "ultra_fam.py",
-     "rows=nuc),open(f\"ck/NUC-SECURE-fam_r{R}.json\",\"w\"),ind"
+      "S2a",
+      "dynamic: Lane A ran on 81 cells; zero network events",
+      true,
+      [
+        10,
+        []
+      ]
     ],
     [
-     "ultra_combine.py",
-     "ime-t0),open(f\"ck/combine_{MODE}_r{R}.json\",\"w\"),ind"
+      "S2b",
+      "dynamic: zero subprocess / shell events",
+      true,
+      []
     ],
     [
-     "ultra_lock.py",
-     ".dump(out,open(f\"ck/lock_r{sys.argv[1]}_share{SHARE}.json\",\"w\"),ind"
+      "S2c",
+      "dynamic: no file write outside the work folders (logged opens: 10)",
+      true,
+      []
     ],
     [
-     "lock_truth.py",
-     ".dump(out,open(f\"ck/lock_truth_r{R}_share{SHARE}.json\",\"w\"),ind"
+      "S2d",
+      "dynamic: no read or write of sealed / claims / rb_sealed / backup-passphrase / secrets files",
+      true,
+      []
     ],
     [
-     "g2_check2.py",
-     ".dump(out,open(f\"ck/g2_{LABEL}.json\",\"w\"),ind"
+      "S2e",
+      "dynamic: no file deleted or renamed",
+      true,
+      []
+    ],
+    [
+      "S3",
+      "claims v9-v11, sealed file and rb_sealed.py md5 unchanged",
+      true,
+      {
+        "CLAIMS-DRAFT-v9.md": "66a68b41",
+        "CLAIMS-DRAFT-v10.md": "1db53e09",
+        "CLAIMS-DRAFT-v11.md": "bf97ece1",
+        "SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md": "a6732145",
+        "rb_sealed.py": "61b45b13"
+      }
     ]
-   ]
   ],
-  [
-   "S1c",
-   "Lane A modules never name sealed, claims, rb_sealed, passphrase or secrets files",
-   true,
-   []
-  ],
-  [
-   "S2-canary",
-   "audit hook works (canary file open was logged)",
-   true,
-   10
-  ],
-  [
-   "S2a",
-   "dynamic: Lane A ran on 81 cells; zero network events",
-   true,
-   [
-    10,
-    []
-   ]
-  ],
-  [
-   "S2b",
-   "dynamic: zero subprocess / shell events",
-   true,
-   []
-  ],
-  [
-   "S2c",
-   "dynamic: no file write outside the work folders (logged opens: 10)",
-   true,
-   []
-  ],
-  [
-   "S2d",
-   "dynamic: no read or write of sealed / claims / rb_sealed / backup-passphrase / secrets files",
-   true,
-   []
-  ],
-  [
-   "S2e",
-   "dynamic: no file deleted or renamed",
-   true,
-   []
-  ],
-  [
-   "S3",
-   "claims v9-v11, sealed file and rb_sealed.py md5 unchanged",
-   true,
-   {
-    "CLAIMS-DRAFT-v9.md": "66a68b41",
-    "CLAIMS-DRAFT-v10.md": "1db53e09",
-    "CLAIMS-DRAFT-v11.md": "bf97ece1",
-    "SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md": "a6732145",
-    "rb_sealed.py": "61b45b13"
-   }
-  ]
- ],
- "before": {
-  "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/claims/CLAIMS-DRAFT-v9.md": "66a68b41822707b683d1d50b45e4b952",
-  "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/claims/CLAIMS-DRAFT-v10.md": "1db53e092f737cdc07fc9c4b201daad5",
-  "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/claims/CLAIMS-DRAFT-v11.md": "bf97ece11552815f8a1fc79c07d5f85e",
-  "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md": "a673214511e3eae89be527c98b699ec4",
-  "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-redo2-2026-11-18/rb_sealed.py": "61b45b1312ba5c11fd85d89cea871e84"
- },
- "cells": 60,
- "opens": 15,
- "wall": 5.587732553482056
+  "before": {
+    "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/claims/CLAIMS-DRAFT-v9.md": "66a68b41822707b683d1d50b45e4b952",
+    "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/claims/CLAIMS-DRAFT-v10.md": "1db53e092f737cdc07fc9c4b201daad5",
+    "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/claims/CLAIMS-DRAFT-v11.md": "bf97ece11552815f8a1fc79c07d5f85e",
+    "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md": "a673214511e3eae89be527c98b699ec4",
+    "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-redo2-2026-11-18/rb_sealed.py": "61b45b1312ba5c11fd85d89cea871e84"
+  },
+  "cells": 60,
+  "opens": 15,
+  "wall": 5.587732553482056
 }

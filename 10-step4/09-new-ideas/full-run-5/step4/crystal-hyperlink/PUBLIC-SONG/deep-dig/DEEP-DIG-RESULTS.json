@@ -1,191 +1,191 @@
 {
- "credit": "the project, with the AI assistant review (Grok Bot)",
- "prereg": "DEEP-DIG-PREREG-.json (sha256 file alongside), frozen before tests",
- "flags": {
-  "OF-1": {
-   "classification": "artifact (by design)",
-   "root_cause": "Li = -L exactly (render_song line 'Li, Ri = -L, -R'); IEEE x+(-x)=0 exactly, so peak_sum is the 1e-30 epsilon (test_overlay_and_protocol: 'peak_sum = max|s| + 1e-30'), giving 20*log10(1e-30/0.6306) = -596.0 dB. True value is -inf (exact zero); -596 is the epsilon, not a floor."
+  "credit": "the project, with the AI assistant review (project-tooling)",
+  "prereg": "DEEP-DIG-PREREG-.json (sha256 file alongside), frozen before tests",
+  "flags": {
+    "OF-1": {
+      "classification": "artifact (by design)",
+      "root_cause": "Li = -L exactly (render_song line 'Li, Ri = -L, -R'); IEEE x+(-x)=0 exactly, so peak_sum is the 1e-30 epsilon (test_overlay_and_protocol: 'peak_sum = max|s| + 1e-30'), giving 20*log10(1e-30/0.6306) = -596.0 dB. True value is -inf (exact zero); -596 is the epsilon, not a floor."
+    },
+    "OF-2": {
+      "classification": "artifact (miscalibrated statistic)",
+      "root_cause": "unblind_residual_search: 'z = (ps - med)/med' on raw Hann periodogram bins, which are ~exponential (chi^2_2), not Gaussian. A bin exceeds z=7.15 with probability 2^-(8.15)=0.0035, so ~4600 exceedances (fewer as local maxima) are expected from pure white noise. The threshold 7.15 is a Gaussian 5-sigma number applied to a non-Gaussian statistic. Injection SNR is per-sample amplitude; a coherent sine over 2.6e6 samples gains ~N/4 in power, so recovery at SNR 0.25 is trivial. Both are calibration bugs; the 4123 'candidates' are pure white-noise exceedances."
+    },
+    "OF-3": {
+      "classification": "model-explained; old proxy VOID (circular)",
+      "root_cause": "Difference of the mix and a 20 ms delayed 0.2x copy; with low correlation at 20 ms lag it is ~quadrature sum sqrt(a^2+b^2-2*rho*a*b). Built into the proxy (main.py line 'outside[dly:] = 0.2 * mid[:n-dly]')."
+    },
+    "OF-4": {
+      "classification": "artifact (sign error in a reported field)",
+      "root_cause": "ch_song_finish_.py lead_water_shifts: 'Minnaert_pitch_shift_cents=1200*log2(1.0 + 0.5*mass_frac)' has the wrong sign; f ~ rho^-1/2 so pitch drops. Magnitude 8.66e-5 cents is right; f_pb in make_drip_tracks uses the correct minus sign. Inaudible either way."
+    },
+    "OF-5": {
+      "classification": "by design (truncated stand-in ring-down)",
+      "root_cause": "exp(-t/40) over 60 s ends at exp(-1.5)=0.22 amplitude, then the 0.5 s fade cuts it; the audible 'ring-down' is truncated by duration and fade (make_srf_and_decay). Q=pi*f*tau=6.6e4 is a stand-in, not lab SRF Q."
+    }
   },
-  "OF-2": {
-   "classification": "artifact (miscalibrated statistic)",
-   "root_cause": "unblind_residual_search: 'z = (ps - med)/med' on raw Hann periodogram bins, which are ~exponential (chi^2_2), not Gaussian. A bin exceeds z=7.15 with probability 2^-(8.15)=0.0035, so ~4600 exceedances (fewer as local maxima) are expected from pure white noise. The threshold 7.15 is a Gaussian 5-sigma number applied to a non-Gaussian statistic. Injection SNR is per-sample amplitude; a coherent sine over 2.6e6 samples gains ~N/4 in power, so recovery at SNR 0.25 is trivial. Both are calibration bugs; the 4123 'candidates' are pure white-noise exceedances."
+  "n_residual_arrays": 44,
+  "n_bins_total": 58212044,
+  "global_threshold_p": 2.87e-07,
+  "local_threshold_per_bin": 2.4651259555883966e-15,
+  "smallest_local_p": {
+    "mt_min_p": 4.717600254583588e-24,
+    "bh_min_p": 0.0,
+    "joint_min_p": 4.717600254583588e-24,
+    "target_min_joint_p": 2.7856341487601787e-12,
+    "env_global_min_p": 0.0
   },
-  "OF-3": {
-   "classification": "model-explained; old proxy VOID (circular)",
-   "root_cause": "Difference of the mix and a 20 ms delayed 0.2x copy; with low correlation at 20 ms lag it is ~quadrature sum sqrt(a^2+b^2-2*rho*a*b). Built into the proxy (main.py line 'outside[dly:] = 0.2 * mid[:n-dly]')."
+  "any_line_below_threshold": true,
+  "fullmix_line_below_threshold": false,
+  "dither_retest": "DD-PART-D-QUANT-LINES-.json",
+  "surrogate_complexity": {
+    "higuchi_min_rank_p": 0.02564102564102564,
+    "sampen_min_rank_p": 0.05,
+    "n": 44
   },
-  "OF-4": {
-   "classification": "artifact (sign error in a reported field)",
-   "root_cause": "ch_song_finish_.py lead_water_shifts: 'Minnaert_pitch_shift_cents=1200*log2(1.0 + 0.5*mass_frac)' has the wrong sign; f ~ rho^-1/2 so pitch drops. Magnitude 8.66e-5 cents is right; f_pb in make_drip_tracks uses the correct minus sign. Inaudible either way."
+  "amplitude_uniformity_min_ks_p": 0.0,
+  "cross": {
+    "corr_pairs_above_6sd": [
+      [
+        "NOTE-HIS18",
+        "NOTE-HIS9",
+        -1.0
+      ]
+    ],
+    "bicoherence_fullmix_rank_p": 0.95,
+    "emd": {
+      "n_imfs": 2,
+      "energy_share": [
+        0.5993981789250008,
+        0.4006018210749991
+      ],
+      "mean_period_samples": [
+        2.858776443682104,
+        7.6923076923076925
+      ],
+      "log_energy_vs_log_period_slope": -0.2436368164990021,
+      "white_noise_slope": -0.24783992722729392,
+      "note": "Wu & Huang (2004): for white noise EMD acts as a dyadic filter bank; IMF periods roughly double and log-energy vs log-period slope is near -1."
+    },
+    "persistent_homology": {
+      "H1_max_persistence": 0.4089065492153168,
+      "surr_mean": 0.34664220872678253,
+      "surr_sd": 0.039851259881193396,
+      "rank_p": 0.1
+    }
   },
-  "OF-5": {
-   "classification": "by design (truncated stand-in ring-down)",
-   "root_cause": "exp(-t/40) over 60 s ends at exp(-1.5)=0.22 amplitude, then the 0.5 s fade cuts it; the audible 'ring-down' is truncated by duration and fade (make_srf_and_decay). Q=pi*f*tau=6.6e4 is a stand-in, not lab SRF Q."
-  }
- },
- "n_residual_arrays": 44,
- "n_bins_total": 58212044,
- "global_threshold_p": 2.87e-07,
- "local_threshold_per_bin": 2.4651259555883966e-15,
- "smallest_local_p": {
-  "mt_min_p": 4.717600254583588e-24,
-  "bh_min_p": 0.0,
-  "joint_min_p": 4.717600254583588e-24,
-  "target_min_joint_p": 2.7856341487601787e-12,
-  "env_global_min_p": 0.0
- },
- "any_line_below_threshold": true,
- "fullmix_line_below_threshold": false,
- "dither_retest": "DD-PART-D-QUANT-LINES-.json",
- "surrogate_complexity": {
-  "higuchi_min_rank_p": 0.02564102564102564,
-  "sampen_min_rank_p": 0.05,
-  "n": 44
- },
- "amplitude_uniformity_min_ks_p": 0.0,
- "cross": {
-  "corr_pairs_above_6sd": [
-   [
-    "NOTE-HIS18",
-    "NOTE-HIS9",
-    -1.0
-   ]
+  "natural_blind_injection": {
+    "what": "The old truncating WAV quantizer added a signal-correlated component -0.5 LSB x sign(signal) that nobody had planted on purpose; ODD-FINDER and DEEP-DIG caught it.",
+    "corr_with_sign_signal": -0.866103212898911,
+    "level_re_full_scale_dB": -96.32933353611361,
+    "relative_amplitude": 1.5259254737998596e-05,
+    "fitted_amplitude_vs_native": 1.000279640887271,
+    "full_60s_digital_recovery": 0.9989047399867966,
+    "significance": "Matched-template z for the native component on the 60 s render is ~(0.5 LSB x sqrt(2.6e6))/0.5 LSB ~ 1600 sigma: an overwhelming, unambiguous detection of a real but mundane effect.",
+    "ladder_dB": {
+      "digital": -36.0,
+      "acoustic_bright": 0.0,
+      "acoustic_dark": -12.0,
+      "dark_over_bright_gain_dB": 12.0
+    }
+  },
+  "line_hits": [
+    {
+      "array": "NOTE-528",
+      "mt_min_p": 1.1934970739708979e-12,
+      "bh_min_p": 1.3773555185114818e-16,
+      "frac_exact_zero": 7.558578987150416e-07,
+      "ks_uniform_p": 0.9862883203425501,
+      "env_min_p": 5.303179579099534e-07
+    },
+    {
+      "array": "NOTE-F12",
+      "mt_min_p": 1.254635333376114e-16,
+      "bh_min_p": 6.03309783382964e-12,
+      "frac_exact_zero": 7.558578987150416e-07,
+      "ks_uniform_p": 0.44346965309591724,
+      "env_min_p": 7.827218372492633e-07
+    },
+    {
+      "array": "NOTE-F15",
+      "mt_min_p": 4.963710955334072e-13,
+      "bh_min_p": 1.297718622129232e-16,
+      "frac_exact_zero": 7.558578987150416e-07,
+      "ks_uniform_p": 0.6102196671803235,
+      "env_min_p": 1.0501395757780215e-07
+    },
+    {
+      "array": "NOTE-HIS13",
+      "mt_min_p": 1.3128022256440875e-15,
+      "bh_min_p": 3.633717203061181e-11,
+      "frac_exact_zero": 7.558578987150416e-07,
+      "ks_uniform_p": 0.6451165178311248,
+      "env_min_p": 2.0247623138688373e-06
+    },
+    {
+      "array": "NOTE-bubbles",
+      "mt_min_p": 1.5432916875763904e-06,
+      "bh_min_p": 7.865876049218637e-08,
+      "frac_exact_zero": 7.558578987150416e-07,
+      "ks_uniform_p": 0.5832298977124191,
+      "env_min_p": 1.2738748312299444e-23
+    },
+    {
+      "array": "NOTE-canon_phi",
+      "mt_min_p": 0.026683211063071713,
+      "bh_min_p": 1.321028596753564e-08,
+      "frac_exact_zero": 0.6180343915343915,
+      "ks_uniform_p": 0.06009382897800053,
+      "env_min_p": 0.0
+    },
+    {
+      "array": "NOTE-decay_K40",
+      "mt_min_p": 0.017932420076527646,
+      "bh_min_p": 0.0027640618076270806,
+      "frac_exact_zero": 0.281275888133031,
+      "ks_uniform_p": 0.0,
+      "env_min_p": 0.0
+    },
+    {
+      "array": "NOTE-decay_U235",
+      "mt_min_p": 0.0007506663738926315,
+      "bh_min_p": 0.01272586548020827,
+      "frac_exact_zero": 0.278051776266062,
+      "ks_uniform_p": 0.0,
+      "env_min_p": 0.0
+    },
+    {
+      "array": "NOTE-decay_U238",
+      "mt_min_p": 0.3423459199669018,
+      "bh_min_p": 0.20162122762223128,
+      "frac_exact_zero": 0.6207169312169312,
+      "ks_uniform_p": 0.0,
+      "env_min_p": 0.0
+    },
+    {
+      "array": "NOTE-harmonica",
+      "mt_min_p": 1.5618859790806196e-13,
+      "bh_min_p": 5.476873950910905e-89,
+      "frac_exact_zero": 7.558578987150416e-07,
+      "ks_uniform_p": 0.27366555416684957,
+      "env_min_p": 2.8325053252314056e-19
+    },
+    {
+      "array": "NOTE-percussion_eye",
+      "mt_min_p": 1.4468462065045437e-11,
+      "bh_min_p": 9.90868803055622e-42,
+      "frac_exact_zero": 7.558578987150416e-07,
+      "ks_uniform_p": 0.7463535712112523,
+      "env_min_p": 3.772877704870351e-27
+    },
+    {
+      "array": "NOTE-singing_coil",
+      "mt_min_p": 4.717600254583588e-24,
+      "bh_min_p": 0.0,
+      "frac_exact_zero": 7.558578987150416e-07,
+      "ks_uniform_p": 0.02242315542499724,
+      "env_min_p": 0.0
+    }
   ],
-  "bicoherence_fullmix_rank_p": 0.95,
-  "emd": {
-   "n_imfs": 2,
-   "energy_share": [
-    0.5993981789250008,
-    0.4006018210749991
-   ],
-   "mean_period_samples": [
-    2.858776443682104,
-    7.6923076923076925
-   ],
-   "log_energy_vs_log_period_slope": -0.2436368164990021,
-   "white_noise_slope": -0.24783992722729392,
-   "note": "Wu & Huang (2004): for white noise EMD acts as a dyadic filter bank; IMF periods roughly double and log-energy vs log-period slope is near -1."
-  },
-  "persistent_homology": {
-   "H1_max_persistence": 0.4089065492153168,
-   "surr_mean": 0.34664220872678253,
-   "surr_sd": 0.039851259881193396,
-   "rank_p": 0.1
-  }
- },
- "natural_blind_injection": {
-  "what": "The old truncating WAV quantizer added a signal-correlated component -0.5 LSB x sign(signal) that nobody had planted on purpose; ODD-FINDER and DEEP-DIG caught it.",
-  "corr_with_sign_signal": -0.866103212898911,
-  "level_re_full_scale_dB": -96.32933353611361,
-  "relative_amplitude": 1.5259254737998596e-05,
-  "fitted_amplitude_vs_native": 1.000279640887271,
-  "full_60s_digital_recovery": 0.9989047399867966,
-  "significance": "Matched-template z for the native component on the 60 s render is ~(0.5 LSB x sqrt(2.6e6))/0.5 LSB ~ 1600 sigma: an overwhelming, unambiguous detection of a real but mundane effect.",
-  "ladder_dB": {
-   "digital": -36.0,
-   "acoustic_bright": 0.0,
-   "acoustic_dark": -12.0,
-   "dark_over_bright_gain_dB": 12.0
-  }
- },
- "line_hits": [
-  {
-   "array": "NOTE-528",
-   "mt_min_p": 1.1934970739708979e-12,
-   "bh_min_p": 1.3773555185114818e-16,
-   "frac_exact_zero": 7.558578987150416e-07,
-   "ks_uniform_p": 0.9862883203425501,
-   "env_min_p": 5.303179579099534e-07
-  },
-  {
-   "array": "NOTE-F12",
-   "mt_min_p": 1.254635333376114e-16,
-   "bh_min_p": 6.03309783382964e-12,
-   "frac_exact_zero": 7.558578987150416e-07,
-   "ks_uniform_p": 0.44346965309591724,
-   "env_min_p": 7.827218372492633e-07
-  },
-  {
-   "array": "NOTE-F15",
-   "mt_min_p": 4.963710955334072e-13,
-   "bh_min_p": 1.297718622129232e-16,
-   "frac_exact_zero": 7.558578987150416e-07,
-   "ks_uniform_p": 0.6102196671803235,
-   "env_min_p": 1.0501395757780215e-07
-  },
-  {
-   "array": "NOTE-HIS13",
-   "mt_min_p": 1.3128022256440875e-15,
-   "bh_min_p": 3.633717203061181e-11,
-   "frac_exact_zero": 7.558578987150416e-07,
-   "ks_uniform_p": 0.6451165178311248,
-   "env_min_p": 2.0247623138688373e-06
-  },
-  {
-   "array": "NOTE-bubbles",
-   "mt_min_p": 1.5432916875763904e-06,
-   "bh_min_p": 7.865876049218637e-08,
-   "frac_exact_zero": 7.558578987150416e-07,
-   "ks_uniform_p": 0.5832298977124191,
-   "env_min_p": 1.2738748312299444e-23
-  },
-  {
-   "array": "NOTE-canon_phi",
-   "mt_min_p": 0.026683211063071713,
-   "bh_min_p": 1.321028596753564e-08,
-   "frac_exact_zero": 0.6180343915343915,
-   "ks_uniform_p": 0.06009382897800053,
-   "env_min_p": 0.0
-  },
-  {
-   "array": "NOTE-decay_K40",
-   "mt_min_p": 0.017932420076527646,
-   "bh_min_p": 0.0027640618076270806,
-   "frac_exact_zero": 0.281275888133031,
-   "ks_uniform_p": 0.0,
-   "env_min_p": 0.0
-  },
-  {
-   "array": "NOTE-decay_U235",
-   "mt_min_p": 0.0007506663738926315,
-   "bh_min_p": 0.01272586548020827,
-   "frac_exact_zero": 0.278051776266062,
-   "ks_uniform_p": 0.0,
-   "env_min_p": 0.0
-  },
-  {
-   "array": "NOTE-decay_U238",
-   "mt_min_p": 0.3423459199669018,
-   "bh_min_p": 0.20162122762223128,
-   "frac_exact_zero": 0.6207169312169312,
-   "ks_uniform_p": 0.0,
-   "env_min_p": 0.0
-  },
-  {
-   "array": "NOTE-harmonica",
-   "mt_min_p": 1.5618859790806196e-13,
-   "bh_min_p": 5.476873950910905e-89,
-   "frac_exact_zero": 7.558578987150416e-07,
-   "ks_uniform_p": 0.27366555416684957,
-   "env_min_p": 2.8325053252314056e-19
-  },
-  {
-   "array": "NOTE-percussion_eye",
-   "mt_min_p": 1.4468462065045437e-11,
-   "bh_min_p": 9.90868803055622e-42,
-   "frac_exact_zero": 7.558578987150416e-07,
-   "ks_uniform_p": 0.7463535712112523,
-   "env_min_p": 3.772877704870351e-27
-  },
-  {
-   "array": "NOTE-singing_coil",
-   "mt_min_p": 4.717600254583588e-24,
-   "bh_min_p": 0.0,
-   "frac_exact_zero": 7.558578987150416e-07,
-   "ks_uniform_p": 0.02242315542499724,
-   "env_min_p": 0.0
-  }
- ],
- "line_hits_explanation": "All hits are per-voice residuals: undithered rounding of one isolated periodic voice. Quantization error of a deterministic periodic signal is itself deterministic and has strong distortion lines (Gray 1990). DD-PART-D re-test: a synthetic 144/233/528 Hz voice quantized without dither gives bin p ~ 0; with TPDF dither the smallest p is ~1e-7, below the 1e-13 per-bin threshold. Gated voices (canon_phi 62% exact zeros, decay_K40 28%) fail the uniform-amplitude KS test and show envelope lines at the gate rate by construction. FULLMIX (the residual that matters) shows no line above threshold. Classification: model-explained.",
- "verdict": "No unexplained structure. All 5 flags are artifacts or by design; per-voice line hits are deterministic undithered-quantization distortion (verified by the dither re-test, DD-PART-D); the only strong cross-array correlation is the HIS18/HIS9 exact cancellation (fixed in v3); no line passes the pre-registered global 5-sigma; complexity, bicoherence, EMD and persistent-homology measures sit inside surrogate spread. Bench plan additions are therefore calibration tools (KNOWN-FAINT-REFERENCE), not anomaly follow-ups."
+  "line_hits_explanation": "All hits are per-voice residuals: undithered rounding of one isolated periodic voice. Quantization error of a deterministic periodic signal is itself deterministic and has strong distortion lines (Gray 1990). DD-PART-D re-test: a synthetic 144/233/528 Hz voice quantized without dither gives bin p ~ 0; with TPDF dither the smallest p is ~1e-7, below the 1e-13 per-bin threshold. Gated voices (canon_phi 62% exact zeros, decay_K40 28%) fail the uniform-amplitude KS test and show envelope lines at the gate rate by construction. FULLMIX (the residual that matters) shows no line above threshold. Classification: model-explained.",
+  "verdict": "No unexplained structure. All 5 flags are artifacts or by design; per-voice line hits are deterministic undithered-quantization distortion (verified by the dither re-test, DD-PART-D); the only strong cross-array correlation is the HIS18/HIS9 exact cancellation (fixed in v3); no line passes the pre-registered global 5-sigma; complexity, bicoherence, EMD and persistent-homology measures sit inside surrogate spread. Bench plan additions are therefore calibration tools (KNOWN-FAINT-REFERENCE), not anomaly follow-ups."
 }

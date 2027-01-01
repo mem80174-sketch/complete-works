@@ -2,7 +2,7 @@
 # Lane A (Syldrun) with 40 seeded extra starts + exhaustive truth. usage: g2_check2.py <label> <HIS_INCLUDE list>  -> ck/g2_<label>.json. Check only.
 import os, sys, json, itertools, math, random
 LABEL=sys.argv[1]; os.environ.update(HISONLY="1", HIS_EXCLUDE=os.environ.get("HIS_EXCLUDE","diamond"), HIS_INCLUDE=sys.argv[2] if len(sys.argv)>2 else "", OMP_NUM_THREADS="1")
-G1="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"; sys.path.insert(0,G1); sys.path.insert(0,os.path.abspath(G1+"/../work-race2-2026-11-19"))
+G1="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"; sys.path.insert(0,G1); sys.path.insert(0,os.path.abspath(G1+"/../work-race2-2026-11-19"))
 _c=os.getcwd; os.chdir(G1); import models2; from lane_util import lane_A; os.chdir(_c)
 MAT=models2.MAT; CASE=models2.CASE
 CS=("worst","middle","best")

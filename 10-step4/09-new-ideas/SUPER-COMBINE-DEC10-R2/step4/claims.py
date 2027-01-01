@@ -1,5 +1,5 @@
 import re,json
-RUN='/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/'; ROOT='/workspace/legal/09-new-ideas/'
+RUN='repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/'; ROOT='repo-path/legal/09-new-ideas/'
 P=json.load(open(RUN+'step4/packets.json')); out={}
 for k,v in P.items():
     if not v.get('spec'): continue

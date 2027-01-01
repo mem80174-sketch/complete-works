@@ -1,6 +1,6 @@
 """Build only NP-7. Does not regenerate NP-1..NP-6."""
 import os, sys, glob, re, shutil
-SRC = "/workspace/legal/03-nonprovisionals/src"
+SRC = "repo-path/legal/03-nonprovisionals/src"
 sys.path.insert(0, SRC)
 from build import load, build_md, build_docx, soffice_pdf, drawings_pdf, ROOT
 

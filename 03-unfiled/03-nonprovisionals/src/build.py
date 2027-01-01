@@ -3,7 +3,7 @@ from docx import Document
 from docx.shared import Pt, Inches
 from docx.enum.text import WD_BREAK, WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
-ROOT='/workspace/legal/03-nonprovisionals'
+ROOT='repo-path/legal/03-nonprovisionals'
 # project chose to skip provisionals and file original nonprovisionals.
 # Do not insert a 35 U.S.C. 119(e) benefit claim unless a provisional has actually been filed.
 def load(i):

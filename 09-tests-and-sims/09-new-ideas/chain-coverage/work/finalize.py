@@ -31,7 +31,7 @@ for kid,name,w,src in K:
 # market position for every chain member
 for e in L:
     e.setdefault('market',[])
-tiers=json.load(open('/workspace/legal/09-new-ideas/run-full-phase1-/step4/TIERS-ALL-ITEMS-.json'))
+tiers=json.load(open('repo-path/legal/09-new-ideas/run-full-phase1-/step4/TIERS-ALL-ITEMS-.json'))
 pos={'C':'just under / equal to today\'s market (floor)','M':'equal to / a bit over today\'s market','P':'above today\'s market (best)'}
 json.dump(L,open('ledger-final.json','w'),indent=0)
 c=collections.Counter(e['status'].split(' (')[0].split(' —')[0] for e in L)

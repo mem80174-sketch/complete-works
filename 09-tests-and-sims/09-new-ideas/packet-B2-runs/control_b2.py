@@ -1,5 +1,5 @@
 import os,re,glob
-os.chdir('/workspace/legal')
+os.chdir('repo-path/legal')
 def toks(s): return re.findall(r"[a-z0-9']+",s.lower())
 f=sorted(glob.glob('trade-secrets-private/**/*.md',recursive=True))[0]
 w=toks(open(f,errors='ignore').read()); k=tuple(w[10:17])

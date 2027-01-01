@@ -1,5 +1,5 @@
 import json, sys
-RUN='/workspace/legal/09-new-ideas/full-run-/'
+RUN='repo-path/legal/09-new-ideas/full-run-/'
 sys.path[:0]=[RUN+'sims']
 import q69_tests as T
 W5=json.load(open(RUN+'step4/MAX-V5.json'))

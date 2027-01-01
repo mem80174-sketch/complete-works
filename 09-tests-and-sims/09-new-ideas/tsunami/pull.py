@@ -1,5 +1,5 @@
 import re,json
-L='/workspace/legal/'
+L='repo-path/legal/'
 rows=[]
 for ln in open(L+'INVENTIONS-MASTER.md',encoding='utf-8'):
     m=re.match(r'^\|\s*#?(\d+)\s*\|(.*)$',ln)

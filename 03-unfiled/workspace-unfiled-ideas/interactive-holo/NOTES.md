@@ -108,7 +108,7 @@ The acoustic arrays and the retro plates themselves are low-secret, so only hous
 - Read the original Nature methods for MATD and Smalley (only abstract/proceedings and secondary text were available) before quoting image sizes.
 - Anything filed needs the full build chain, tamper claims, MYSTERIUM docket label, and the own approval of claim text. No claim text drafted here.
 
-Files: model.py, results.txt, results.json, SOURCES.md, NOTES.md (all in 03-unfiled/workspace-unfiled-ideas/interactive-holo)
+Files: model.py, results.txt, results.json, SOURCES.md, NOTES.md (all in 03-unfiledrepo-path-unfiled-ideas/interactive-holo)
 
 ## the additions 
 - Mini projectors, x amount placed around the dome, to help lift/light the image along with trapping lasers and sound waves. optional note: use them to light each trapped capsule as a pixel from several sides (projection mapping on capsules) - fixes brightness/color.

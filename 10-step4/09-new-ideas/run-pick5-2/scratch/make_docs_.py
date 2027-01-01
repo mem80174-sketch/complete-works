@@ -1,7 +1,7 @@
 import json, sys, os, subprocess, markdown, shutil
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib as S
-D='/workspace/legal/09-new-ideas/run-pick5-/'; RA='/workspace/legal/09-new-ideas/run-all-/step4/'
+D='repo-path/legal/09-new-ideas/run-pick5-/'; RA='repo-path/legal/09-new-ideas/run-all-/step4/'
 run=json.load(open(RA+'COMBINE--RUNALL.json')); base=json.load(open(RA+'COMBINE--BASE.json')); ns=json.load(open(RA+'NEEDS-SIM-CHECK-.json'))
 TESTS=os.environ.get('TESTS','234/234'); CK=os.environ.get('CK','see section 8')
 SW=S.deep_thin_liquid_fin_sweep_t3273u; R=SW['res']; NAT=SW['nat']; HO=S.fin_holes_pressure_t3273u; SEN=S.thin_liquid_sensitivity_t3273u['sens']; RK=S.thin_liquid_shape_rank_t3273u['rank']; GAP=S.filing_completeness_gap_t3273u; SC=S.sealed_choices_t3273u
@@ -65,7 +65,7 @@ PRIVATE. NOT A FILING. 100% the project. Run: Sat Nov 28, 2026, America/Los_Ange
 - Checksums START and END: {CK}.
 
 ## 1. FILING-COMPLETENESS-RULE (the standing rule)
-File: counsel/FILING-COMPLETENESS-RULE.md (copies in /workspace/legal/09-new-ideas/counsel/ and /workspace/legal/counsel/). Every filing must carry: a full parts list with reference numerals, sub-assemblies, assembly steps in order, drawings of the assembly (assembled / exploded / sequence), plus embodiments, dimensions and materials as examples. It uses the **PPA-20 structure as the template** because PPA-20A and PPA-20B DO have it (section 2): per invention a "(application 64/xxx,xxx)" section, a five-column parts table (Ref. / Part / Where it goes / What it does / Made of or kind), an assembly-order paragraph or numbered steps, materials, tier labels, combinations. Template gaps to fix first: no new drawings; thin 20B lists (13 to 30 rows, FS-F about 9); 20B numerals are not in the filed FS-A..G drawings (those filed specs carry 1 to 37 numeral hits); 14-18 not covered.
+File: counsel/FILING-COMPLETENESS-RULE.md (copies in repo-path/legal/09-new-ideas/counsel/ and repo-path/legal/counsel/). Every filing must carry: a full parts list with reference numerals, sub-assemblies, assembly steps in order, drawings of the assembly (assembled / exploded / sequence), plus embodiments, dimensions and materials as examples. It uses the **PPA-20 structure as the template** because PPA-20A and PPA-20B DO have it (section 2): per invention a "(application 64/xxx,xxx)" section, a five-column parts table (Ref. / Part / Where it goes / What it does / Made of or kind), an assembly-order paragraph or numbered steps, materials, tier labels, combinations. Template gaps to fix first: no new drawings; thin 20B lists (13 to 30 rows, FS-F about 9); 20B numerals are not in the filed FS-A..G drawings (those filed specs carry 1 to 37 numeral hits); 14-18 not covered.
 
 ## 2. Gap list: which have parts and assembly, which are missing it
 **Answer: the owner is right. None of the 18 filed provisionals has a parts-list table, an ordered assembly procedure, or an assembly/exploded drawing. PPA-20A + PPA-20B (unfiled drafts) have parts tables and assembly orders for 13 of the 18 and do not cover PPA-14, 15, 16, 17, 18.**
@@ -160,7 +160,7 @@ rows=[('Picks 1-4 yes','""','','PICK--1..4 -> improve_loop_ (1-3), deep_thin_liq
 ('All 18 missing; PPA-20 has it','"."','','HCOMPLETE gap list; PPA-20A/20B checked and used as template','.test_filing_completeness','the')]
 im="# INCLUSION MATRIX — \nEvery one of the %d messages in the words log (day one through ) checked (INCLUSION-PER-MESSAGE-.json; mean coverage %s; flagged %d older chat rows).  is a placeholder (words not supplied).\n\n| Item | The words (verbatim) | Msg | Where | Test | Owner |\n|---|---|---|---|---|---|\n"%(N_MSG,run['mean_cov'],run['flagged'])+''.join('| %s | %s | %s | %s | %s | %s |\n'%r for r in rows)
 open(D+'INCLUSION-MATRIX-.md','w').write(im)
-reg=[s for s in json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
+reg=[s for s in json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
 sc="# SIM COVERAGE — \n- Registry %d sims (+%d). Ran OK %d; errors %s; needs_sim %d; unserved new keys %d; picks unserved %d; skipped %d; missing %d.\n- Tests %s (226 + 8 in ).\n"%(ns['registry_sims'],len(reg),ns['ran_ok'],ns['errors'] or 'none',ns['needs_sim'],len(ns['unserved_new_keys']),len(ns['picks_unserved']),ns['combine_skipped'],len(ns['missing_in_combine']),TESTS)
 sc+=''.join('  - %s -> %s\n'%(', '.join(s['serves']),s['function']) for s in reg)
 open(D+'SIM-COVERAGE-.md','w').write(sc)

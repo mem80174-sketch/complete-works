@@ -258,7 +258,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
 - not at P, exact reasons (counts): {"the line not in a ranked loop (no sim serves it in this run; row says SEALED, named only)": 1}
-### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-s
+### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-s
 - 
 - ready note: ALL LEDGER CHECKS TRUE (P unmoved on pass 2; serving sims executed; no PARTIAL / FAIL; no QUESTION / optional-chosen; no ITEM-MODEL-NOT-BUILT; Nov 18 executed; combine current; the lines ranked on the right item); physics verdicts: {'PASS/OTHER': 3}
 - inputs by class: {"PUBLIC": 1}
@@ -306,7 +306,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
 - not at P, exact reasons (counts): {"the line not in a ranked loop": 3}
-### INV325 IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", 
+### INV325 IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", 
 - 
 - ready note: ALL LEDGER CHECKS TRUE (P unmoved on pass 2; serving sims executed; no PARTIAL / FAIL; no QUESTION / optional-chosen; no ITEM-MODEL-NOT-BUILT; Nov 18 executed; combine current; the lines ranked on the right item); physics verdicts: {'PASS/OTHER': 2}
 - inputs by class: {"SWEEP (walked: WALKS-.json / WALKS-.json)": 1, "PUBLIC": 1}
@@ -314,7 +314,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - of those, not referenced in any of its sims: -
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
 - not at P, exact reasons (counts): {}
-### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solvency: Interactive 3D
+### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solvency: Interactive 3D
 - 
 - ready note: ALL LEDGER CHECKS TRUE (P unmoved on pass 2; serving sims executed; no PARTIAL / FAIL; no QUESTION / optional-chosen; no ITEM-MODEL-NOT-BUILT; Nov 18 executed; combine current; the lines ranked on the right item); physics verdicts: {'PASS/OTHER': 1}
 - inputs by class: {"SWEEP (walked: WALKS-.json / WALKS-.json)": 1}

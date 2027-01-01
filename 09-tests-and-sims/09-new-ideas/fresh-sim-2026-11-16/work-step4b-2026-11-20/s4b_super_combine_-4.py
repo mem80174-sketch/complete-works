@@ -52,8 +52,8 @@ def write_pdf(md_text, out):
 from s4b_super_combine_t2235u import coverage, inclusion_and_nomisses
 
 PT = ZoneInfo("America/Los_Angeles")
-WORDS = Path("/workspace/legal/WORDS-MASTER.txt")
-INV = Path("/workspace/legal/INVENTIONS-MASTER.md")
+WORDS = Path("repo-path/legal/WORDS-MASTER.txt")
+INV = Path("repo-path/legal/INVENTIONS-MASTER.md")
 NOM = HERE / "ck" / "nomiss4.json"
 
 NEW_KNOBS = [
@@ -320,7 +320,7 @@ def main:
     a("-  (#178 HNEUTCV1): electrical already steerable; photons cannot be charged; one-way O-E break-even tax about 0.0928; O-E-O about 0.0475 each pass; converting with no jam hurts.")
     a("-  (#179 HTETRIS1 / HPATTRN1): gappy tetris 0.8000 -> 0.8740 after header and reorder; already-packed can hurt. Better pattern at or under Shannon 4.0000 bits/symbol at SNR=15. Compression only helps compressible data.")
     a("-  (#180 HPULCTRL1): R=80 stays at 32 when electronics are 32; fast region capped by dispersion 50 in the illustration; use-for-specific beats use-for-all on a slow region.")
-    a("-  /  (#181 direction, no new mechanism knob): derived combos D1-D7 cite source rows and stay the. They do not raise the SerDes/DAC/ADC ceiling. Remaining gap issued as a hint-free solving card at `/workspace/cards/ENDPOINT-ELECTRONICS-LONGEVITY-THROUGHPUT--.md`.")
+    a("-  /  (#181 direction, no new mechanism knob): derived combos D1-D7 cite source rows and stay the. They do not raise the SerDes/DAC/ADC ceiling. Remaining gap issued as a hint-free solving card at `repo-path/cards/ENDPOINT-ELECTRONICS-LONGEVITY-THROUGHPUT--.md`.")
     a("")
     a("-  #182 HEMERLN1: emergency bridge or off-ramp loop lanes, used only in emergency, are real added parallel capacity only when used, minus detour latency (illustration: Cadd 0.40 with 15% detour serves λ=1.20, useful 1.2000). Painted or virtual lanes do not help. Forcing the detour when there is no jam can hurt. Sources: , #182; related #174, #164.")
     a("-  #183 HSIDECRC1: side circles swing jammed bits further up the road instead of dump-and-loss, with detour time and merge cost. Burst illustration: dump useful 0.7800 vs circle delay-8 tax 0.10 useful 0.8209, so the circle wins when jam cost exceeds detour. Steady overload stays at cap 1.0000; no ceiling raise. Sources: , #183; related #168, #108, #177, #119.")
@@ -336,11 +336,11 @@ def main:
     a("- Honest sims: right-size launch after fade T=0.40 to meet SER 0.01 is 19.5601, useful 0.9900, recapture 2.9340 of path leftover 11.7361 at eta 0.25 (recapture at most leftover; each pass under 100%). Launching only the received target with no fade compensation is useful 0.8954. Extra 1.4x launch recaptures more (4.1076) with mild nonlinearity, useful 0.9580. Too much (3x) can hurt useful (0.7800). Long-path Shannon 2.2479 with no dampener, 2.4021 endpoint-only, 3.0875 with endpoint and along-path dampening; signal unchanged, no added signal. Semis at connecting points: Shannon 4.0000 -> 4.1131, no invented lifetime number. Reverse prism plus angles: uncorrected useful 0.6000, steer only 0.7176, forward and reverse after two insertions 0.7787. Timing-guard alone 0.7000. Dispersion-compensation analog; no free capacity.")
     a("- Direct answer to 'Can any of my combos make this?': the combos cover margin, heat, timing, dispersion, and energy per bit around a converter. Together they do not amount to a faster SerDes, DAC, or ADC. In the illustration the useful rate stays at the unchanged electronics ceiling of 32 when the pulse side is 80. The core speed gap remains. No new mechanism was added. A follow-up card is not issued in this  wrap; the residual stays on the existing endpoint-electronics card.")
     a("- : logged typo-accurately, including kinda, , aerdes cad n adc, and thr latter. No new unique invention row and no new knob. Confirms already-logged #186. requested for cards specifically for the last gap and thinks it is the latter (SerDes, CAD, and ADC).")
-    a("- After the  combine confirmed the core speed gap remains, a fresh soft check was run (CARD1, CARD2, SYL-S1, SYL-S2 all adjust_keep / stay open). Hint-free solving cards were then issued for SerDes, DAC, and ADC, with the on-record answers shown and not re-asked. Paths: /workspace/cards/SERDES-SOLVING-CARD-.md, /workspace/cards/DAC-SOLVING-CARD-.md, /workspace/cards/ADC-SOLVING-CARD-.md, index /workspace/cards/INDEX--SERDES-DAC-ADC.md.")
+    a("- After the  combine confirmed the core speed gap remains, a fresh soft check was run (CARD1, CARD2, SYL-S1, SYL-S2 all adjust_keep / stay open). Hint-free solving cards were then issued for SerDes, DAC, and ADC, with the on-record answers shown and not re-asked. Paths: repo-path/cards/SERDES-SOLVING-CARD-.md, repo-path/cards/DAC-SOLVING-CARD-.md, repo-path/cards/ADC-SOLVING-CARD-.md, index repo-path/cards/INDEX--SERDES-DAC-ADC.md.")
     a("")
-    a("## ACIS-6 step4 results")
+    a("## ref-item-6 step4 results")
     a("")
-    a("There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through .")
+    a("There is no separate ref-item-6 file on disk. This section is the ref-item-6 step4 results for the running full combine through .")
     a("")
     a(f"- Ingest PASS, latest=, rows 191/191, the 229, word tags 573, ev sims this run 0, no-misses C={nom_c}.")
     a("- Unique rows added in this authorized pass through  include #173-#184, #185-#189, and #190-#191.  added no new unique row (it confirms #186).  was not invented.")

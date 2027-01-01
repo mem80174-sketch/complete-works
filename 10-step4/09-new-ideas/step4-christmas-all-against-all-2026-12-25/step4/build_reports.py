@@ -5,7 +5,7 @@ Strictly zero em/en dashes (U+2014 / U+2013). Syldrun kept out of commercial hea
 import os, json, html, re
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-christmas-all-against-all-2026-12-25"
+RUN = "repo-path/legal/09-new-ideas/step4-christmas-all-against-all-2026-12-25"
 with open(os.path.join(RUN, "step4", "SIM-RESULTS.json"), encoding="utf-8") as f:
     SIM = json.load(f)
 with open(os.path.join(RUN, "step4", "COMBINE-RESULTS.json"), encoding="utf-8") as f:

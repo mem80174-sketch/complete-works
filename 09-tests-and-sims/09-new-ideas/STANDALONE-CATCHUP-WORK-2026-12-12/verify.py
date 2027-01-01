@@ -1,7 +1,7 @@
 
 import re, subprocess, json, os, glob
-O='/workspace/legal/09-new-ideas/STANDALONE-CATCHUP-PARTS-ASSEMBLY-FIRMWARE-2026-12-12'
-W='/workspace/legal/09-new-ideas/STANDALONE-CATCHUP-WORK-2026-12-12'
+O='repo-path/legal/09-new-ideas/STANDALONE-CATCHUP-PARTS-ASSEMBLY-FIRMWARE-2026-12-12'
+W='repo-path/legal/09-new-ideas/STANDALONE-CATCHUP-WORK-2026-12-12'
 res={}
 def txt(p): return subprocess.run(['pdftotext','-layout',p,'-'],capture_output=True).stdout.decode('utf-8','replace')
 docs={'SPEC.md':open(O+'/STANDALONE-CATCHUP-SPEC.md',encoding='utf-8',errors='replace').read(),
@@ -37,7 +37,7 @@ for p in P['packets']:
 res['packet_fidelity_missing']=miss
 # numbers in packet BOM originals vs MD
 nums_src=set()
-for f in glob.glob('/workspace/legal/09-new-ideas/PHASE2-PUBLIC-REBUILD-DEC11/packets/*.md'):
+for f in glob.glob('repo-path/legal/09-new-ideas/PHASE2-PUBLIC-REBUILD-DEC11/packets/*.md'):
     t=open(f).read(); sec=re.search(r'## 5\. Parts List.*?## 7\.',t,re.S).group(0)
     nums_src|=set(re.findall(r'\d+\.\d+',sec))
 res['packet_bom_numbers_missing']=sorted(n for n in nums_src if n not in md)

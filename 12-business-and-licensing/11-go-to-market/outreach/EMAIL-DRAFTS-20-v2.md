@@ -62,7 +62,7 @@ You launched in July so that buildings keep their radiators, and your pipeline i
 
 It might widen what you can offer owners who cannot do one big change at once. It comes as lesser-to-best options, so a project can start at the version that fits.
 
-Would you be open to a short call under a mutual NDA? If a licensing or product lead is the right person, please point me to them. This is not an offer for sale.
+Would you be open to a short call under a mutual NDA? If a licensing or product lead is the right person, point me to them. This is not an offer for sale.
 
 Thank you,
 the project

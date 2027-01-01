@@ -3,15 +3,15 @@
 Private concept screening. Tags: [PUBLISHED] [MODELED] [DERIVED] [ASSUMED]. Saturday Dec 12, 2026.
 """
 import sys, math, json, os, copy
-sys.path.insert(0, "/workspace/legal/private-concepts/rev4-precision-cad-2026-12-12")
-sys.path.insert(0, "/workspace/legal/private-concepts/grip-hybrid-sim-2026-12-12")
+sys.path.insert(0, "repo-path/legal/private-concepts/rev4-precision-cad-2026-12-12")
+sys.path.insert(0, "repo-path/legal/private-concepts/grip-hybrid-sim-2026-12-12")
 import numpy as np
 from scipy.optimize import brentq
 import fan_probe as fp
 fs = fp.fs
 import hybrid_grip_sim as hg
 
-BASE = "/workspace/legal/private-concepts/"
+BASE = "repo-path/legal/private-concepts/"
 OUT = BASE + "rev4-precision-cad-2026-12-12/"
 LOCK = json.load(open(BASE + "console-150mm-spec-locked-2026-12-12.json"))
 FLIP = json.load(open(BASE + "flipped-hex-airflow-sim-2026-12-12/flipped_hex_results.json"))

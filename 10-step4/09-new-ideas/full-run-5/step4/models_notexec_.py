@@ -1,7 +1,7 @@
 """: the sims the  loop marked 'not executed' because their registry record is not callable; their real models live in
 earlier step4 modules (DEFS lists). Import them (no main, so no writes) and expose MODELS so the loop executes them fresh in this run."""
 import sys, importlib, io, contextlib
-OLD='/workspace/legal/09-new-ideas/full-run-/step4'
+OLD='repo-path/legal/09-new-ideas/full-run-/step4'
 if OLD not in sys.path: sys.path.insert(1,OLD)
 MODELS={}; SOURCES={}
 for mod in ('sims__','model__','sims_','sims_'):

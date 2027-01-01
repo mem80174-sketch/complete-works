@@ -1,6 +1,6 @@
 # Squarespace phone steps for [site-redacted]
 
-This folder is a **preview only**. The page has not been published, and no Squarespace account was signed into from here. Nothing is paid or connected until you do it yourself.
+This folder is a **preview only**. The page has not been published, and no Squarespace account was signed into from here. Nothing is paid or connected until you execute the step yourself.
 
 The LLC website can wait, as you asked.
 

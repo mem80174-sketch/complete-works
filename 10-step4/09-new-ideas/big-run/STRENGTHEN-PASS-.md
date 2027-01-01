@@ -3,7 +3,7 @@
 **Inventor:** the project (sole).  
 **Date:** Friday, Nov 27, 2026, late afternoon PT (America/Los_Angeles).  
 **Status:** Private working memo. Do not upload with any filing.  
-**Rules:** Read-only on filings. No claims drafted or changed. Nothing filed, sent, or paid. Everything remains the and source-tagged. Grok/optional ideas, if any, are **sealed numbered CHOICES only** — not folded into the drafts. Sealed / nuclear / military items are named only. Simulated numbers are not test data.
+**Rules:** Read-only on filings. No claims drafted or changed. Nothing filed, sent, or paid. Everything remains the and source-tagged. project-tooling/optional ideas, if any, are **sealed numbered CHOICES only** — not folded into the drafts. Sealed / nuclear / military items are named only. Simulated numbers are not test data.
 
 the words (, verbatim): *"."*
 

@@ -1,8 +1,8 @@
 """ LOOP stage 1: actually EXECUTE every registered LIB sim (simlib.py) and every registered script sim (path:function), worst/mid/best as each function defines. Executed=true only if the call returned."""
 import json, sys, signal, importlib.util, os, time, traceback, math
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib
-G='/workspace/legal/'; R=G+'09-new-ideas/full-run-/'
+G='repo-path/legal/'; R=G+'09-new-ideas/full-run-/'
 reg=json.load(open(G+'09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 class TO(Exception): pass
 def h(s,f): raise TO()

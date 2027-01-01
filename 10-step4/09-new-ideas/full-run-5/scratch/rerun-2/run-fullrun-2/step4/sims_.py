@@ -2,7 +2,7 @@
 """First-order sims/tests for  new rows. Honest worst/mid/best. No over-unity. Model-only / assumed inputs flagged. needs_bench never blocks."""
 import json, math
 from pathlib import Path
-OUT = Path("/workspace/legal/09-new-ideas/run-fullrun-/step4")
+OUT = Path("repo-path/legal/09-new-ideas/run-fullrun-/step4")
 results = []
 
 def rec(name, serves, inputs, worst, mid, best, unit, notes, needs_bench=True, model_only=True):

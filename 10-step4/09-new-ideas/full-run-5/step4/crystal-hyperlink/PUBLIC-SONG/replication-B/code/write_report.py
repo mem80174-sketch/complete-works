@@ -37,7 +37,7 @@ l528 = [l for l in F5['lines'] if abs(l['f_Hz']-528) < 1][0]; l792 = [l for l in
 sus = F5['sustained_lines'][0]
 md = f"""# REPLICATION-B — blind, independent replication of the public song's residual search
 
-the project, with the AI assistant review (Grok Bot). Open science, public-safe. Written Sat Dec 5 2026 (America/Los_Angeles).
+the project, with the AI assistant review (Project-tooling Bot). Open science, public-safe. Written Sat Dec 5 2026 (America/Los_Angeles).
 
 ## 1. Plain-English summary
 
@@ -158,7 +158,7 @@ See `FILE-LIST.txt` for the full list with modes. Main outputs: `REPLICATION-B-R
 """
 open(RB+'/REPLICATION-B-REPORT.md', 'w').write(md)
 open(RB+'/REPLICATION-B.md', 'w').write(md)
-rj = dict(credit="the project, with the AI assistant review (Grok Bot)", plan_sha256=plan_h, n_series=43, tests_tierB=2107, tests_tierA=43*2**20,
+rj = dict(credit="the project, with the AI assistant review (Project-tooling Bot)", plan_sha256=plan_h, n_series=43, tests_tierB=2107, tests_tierA=43*2**20,
           candidates_new_physics=0, candidates_tierB=cand, pair_detections=[p for p in Tb['pairs'] if p['global_p_bonf'] <= 0.05],
           tierA=dict(threshold_F=180.495, total_lines=TA['total_lines'], series_with_lines=len(nz), quiet_series=quiet, per_series=[{k: r[k] for k in ('name', 'n_lines_global5pct', 'max_F', 'max_A_over_sigma')} for r in TA['series']]),
           flags=dict(OF1=of1, OF3=of3, OF4=of4, OF5=F5, comb_post_hoc=comb), controls=dict(quantisation_check=Q, injection=fs['upper_limits'], tierA_injection=fs['tierA_injection'], false_positive_A0=fs['false_positive_A0']),

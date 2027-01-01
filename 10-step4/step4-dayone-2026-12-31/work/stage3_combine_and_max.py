@@ -3,10 +3,10 @@ import os, sys, csv, json, re, time, collections
 import numpy as np
 
 os.umask(0o077)
-OUT = "/workspace/legal/step4-dayone-2026-12-31"
-REBUILD = "/workspace/legal/day-one-rebuild-2026-12-29"
+OUT = "repo-path/legal/step4-dayone-2026-12-31"
+REBUILD = "repo-path/legal/day-one-rebuild-2026-12-29"
 AT = os.path.join(REBUILD, "tests", "all-things")
-SIMLIB = "/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY"
+SIMLIB = "repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY"
 
 sys.path.insert(0, SIMLIB)
 import step4_scorer

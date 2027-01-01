@@ -1,7 +1,7 @@
 import json, sys, os, subprocess, markdown
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib as S
-D='/workspace/legal/09-new-ideas/run-full18-/'; RA='/workspace/legal/09-new-ideas/run-all-/step4/'
+D='repo-path/legal/09-new-ideas/run-full18-/'; RA='repo-path/legal/09-new-ideas/run-all-/step4/'
 run=json.load(open(RA+'COMBINE--RUNALL.json')); base=json.load(open(RA+'COMBINE--BASE.json')); ns=json.load(open(RA+'NEEDS-SIM-CHECK-.json'))
 TESTS=os.environ.get('TESTS','226/226')
 F=S.filed18_improvements_t3270u; IL=S.improve_loop_t3270u; SC=S.sealed_choices_t3270u
@@ -117,7 +117,7 @@ rows=[('Full run for the 18 filed','" 😀"','','HFULLRUN3270, HFULL18 -> filed1
 ('Everything per usual','"Yea everything per usual."','','standing rules kept (backups, checksums, modes, needs_sim 0, audits)','-','rule')]
 im="# INCLUSION MATRIX — \nEvery one of the %d messages in the words log (day one through ) checked (INCLUSION-PER-MESSAGE-.json; mean coverage %s; flagged %d older chat rows;  and  coverage 1.0).\n\n| Item | The words (verbatim) | Msg | Where handled | Test | Status |\n|---|---|---|---|---|---|\n"%(N_MSG,run['mean_cov'],run['flagged'])+''.join('| '+' | '.join(r)+' |\n' for r in rows)+"\nOlder inclusion unchanged (see INCLUSION-MATRIX-.md / .md).\n"
 open(D+'INCLUSION-MATRIX-.md','w').write(im)
-reg=[s for s in json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
+reg=[s for s in json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
 sc="# SIM COVERAGE — \n- Registry %d sims (+%d). Ran OK %d; errors %s; needs_sim %d; unserved new keys %d; picks unserved %d; skipped %d; missing %d.\n- Tests %s (220 + 6 in ).\n"%(ns['registry_sims'],len(reg),ns['ran_ok'],ns['errors'] or 'none',ns['needs_sim'],len(ns['unserved_new_keys']),len(ns['picks_unserved']),ns['combine_skipped'],len(ns['missing_in_combine']),TESTS)+''.join("  - %s -> %s [%s / %s / %s]\n"%(', '.join(s['serves'][:6])+(' ...' if len(s['serves'])>6 else ''),s['function'],*(lambda r:(r['worst'],r['mid'],r['best']))(getattr(S,s['function']))) for s in reg)
 open(D+'SIM-COVERAGE-.md','w').write(sc)
 open(D+'NO-MISSES-.md','w').write("# NO-MISSES — \nMessages checked %d; mean coverage %s; flagged %d (older chat rows; none new). New: , . Ideas / instructions found 3; all handled:\n\n| The words | Where |\n|---|---|\n"%(N_MSG,run['mean_cov'],run['flagged'])+''.join('| %s | %s |\n'%(r[1],r[3]) for r in rows))

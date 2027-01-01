@@ -1,7 +1,7 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S, inspect
-O=json.load(open('/workspace/legal/09-new-ideas/fuel-energy-/FUEL-SWEEP--RESULTS.json'))
-reg=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S, inspect
+O=json.load(open('repo-path/legal/09-new-ideas/fuel-energy-/FUEL-SWEEP--RESULTS.json'))
+reg=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 RES={}
 for r in reg['sims']:
     RES[r['id']]=dict(getattr(S,r['function']),serves=r['serves'])

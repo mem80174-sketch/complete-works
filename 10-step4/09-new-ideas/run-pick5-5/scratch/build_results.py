@@ -1,9 +1,9 @@
 import sys,os
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from docgen import topdf
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 # chart 1 drafts
 names=['PN-3','PN-4','PN-5A','PN-5B','PN-5C','PN-5D','PN-6','PN-7']
 cl=[23,96,43,43,23,43,21,35]; ind=[5,30,25,25,13,25,5,10]; pt=[20,58,37,37,21,37,27,39]

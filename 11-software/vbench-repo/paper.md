@@ -43,10 +43,10 @@ Only three twins are calibrated. The light-shining-through-wall twin is single-p
 
 # AI usage disclosure
 
-Generative AI was used in this work. The software, tests and this paper were drafted by an AI assistant (review, Grok Bot) working at the direction of the author, who proposed the calibrate-first and four-number scoring rules and the scope of the package. AI systems cannot be authors under journal and COPE policy, so the analysis is credited here and in `CITATION.cff` and the README but is not listed as an author. The human author is solely responsible for reviewing, validating and submitting the work, for its accuracy, and for the licence and conflict-of-interest declarations; each numerical claim above can be reproduced with `pytest` or the cited public data.
+Generative AI was used in this work. The software, tests and this paper were drafted by an AI assistant (review, project-tooling) working at the direction of the author, who proposed the calibrate-first and four-number scoring rules and the scope of the package. AI systems cannot be authors under journal and COPE policy, so the analysis is credited here and in `CITATION.cff` and the README but is not listed as an author. The human author is solely responsible for reviewing, validating and submitting the work, for its accuracy, and for the licence and conflict-of-interest declarations; each numerical claim above can be reproduced with `pytest` or the cited public data.
 
 # Acknowledgements
 
-Credit: the project, with the AI assistant review (Grok Bot), who wrote the code, tests and first draft of this paper under the direction. We thank the NANOGrav collaboration for making the 15-yr data products public under a CC-BY 4.0 licence.
+Credit: the project, with the AI assistant review (project-tooling), who wrote the code, tests and first draft of this paper under the direction. We thank the NANOGrav collaboration for making the 15-yr data products public under a CC-BY 4.0 licence.
 
 # References

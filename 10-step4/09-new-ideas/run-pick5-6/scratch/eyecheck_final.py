@@ -1,7 +1,7 @@
 import json,re,sys,collections,glob,hashlib,os
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick4-/scratch'); os.chdir('/workspace/legal/09-new-ideas/run-pick4-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick4-/scratch'); os.chdir('repo-path/legal/09-new-ideas/run-pick4-/scratch')
 from crosscheck import *
-E=lambda p:'/workspace/legal/09-new-ideas/run-pick5-/eyecheck/'+p
+E=lambda p:'repo-path/legal/09-new-ideas/run-pick5-/eyecheck/'+p
 u=json.load(open(E('uniq.json'))); pm=u['pagemap']; uq=u['uniq']; o2=json.load(open(E('ocr2.json')))
 old=json.load(open('ocr-fs-summary.json')); cc=json.load(open('crosscheck-data.json'))
 BAD={'000','0000','00','0０００'}

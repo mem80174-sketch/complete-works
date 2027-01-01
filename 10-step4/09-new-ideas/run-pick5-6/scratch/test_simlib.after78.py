@@ -784,7 +784,7 @@ class T3273U(unittest.TestCase):
     def test_sealed_and_map(self):
         self.assertEqual(len(S.sealed_choices_t3273u['choices']),4); self.assertEqual(len(S.adopt_everywhere_t3273u['map']),3)
     def test_registry_serves_t3273u(self):
-        import json; R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
+        import json; R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ('PICK--1','PICK--2','PICK--3','PICK--4','HCOMPLETE','HDEEPTHIN73','HPPA21HOLD','CHOICE--1'): self.assertIn(k,sv)
 
@@ -828,7 +828,7 @@ class T3276U(unittest.TestCase):
     def test_sealed_and_map(self):
         self.assertEqual(len(S.sealed_choices_t3276u['choices']),5); self.assertEqual(len(S.adopt_everywhere_t3276u['map']),10)
     def test_registry_serves_t3276u(self):
-        import json; R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
+        import json; R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ('PICK--1','PICK--2','PICK--3','PICK--4','HPPA20C','HTEMPLATEFIX','HFINSTD','HFINHYBRID','COND--3','CHOICE--1'): self.assertIn(k,sv)
 
@@ -875,7 +875,7 @@ class T3278U(unittest.TestCase):
     def test_sealed_and_map(self):
         self.assertEqual(len(S.sealed_choices_t3278u['choices']),5); self.assertEqual(len(S.adopt_everywhere_t3278u['map']),18); self.assertTrue(S.claim_bolstering_t3278u['worst']==792)
     def test_registry_serves_t3278u(self):
-        import json; R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
+        import json; R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ['PICK--%d'%i for i in range(1,6)]+['HNUMSENT','HASSYHOLD','HBENCH','HMANIFOLD','HMATRIX','HFLOWLEN','HLOWTIERWIN','HEYECHECK','HPROVNOW','HBOLSTER','HFIRST18']: self.assertIn(k,sv)
 

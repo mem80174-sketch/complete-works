@@ -64,7 +64,7 @@ Already-the general words that **do** apply, and were applied, not invented:
 - Combine scores are keyword pointers, not physics results. Nothing was dropped as "tested badly." The test loop has not run.
 - Registry 3,797 (end of the pre-loop) → **3,805** now. Eight definitions were appended. executed_true = 0.
 
-## Inclusion audit of the rerun (the "make sure" ask)
+## Inclusion audit of the rerun (the "ensure" ask)
 
 The pre-loop rerun was checked again against from day one and master rows #1–#394.
 
@@ -78,7 +78,7 @@ What those 94 actually are (not invented; taken from itself):
 3. **3 screenshot resends**, archived with the screenshot batch:,.
 4. **6 noted as not relayed** to a worker at the time, with no verbatim added and none invented:,. The log says some of these had no inventive content on the wire.
 5. **Relay notes that are not the invention words:** / (a relay note that "Leon" means the Lean theorem prover). is **not missing**: it is the card answer, logged as `[-card]` — "#" — already in the combine as PICK200.
-6. **Short chat or a question, already in the file under a neighbor entry:** "Please do"; "What is pn4" (a question). is tied to a public third-party news reference, not the invention.
+6. **Short chat or a question, already in the file under a neighbor entry:** "do"; "What is pn4" (a question). is tied to a public third-party news reference, not the invention.
 7. **,:** the words master already says they "were not in the usable parent relay for this backfill; no verbatim text was added and none was invented."
 8. **the words that are already in the words master, but not as standalone `[tNNNNu]` headers** (so they show up in the 94-count). These were **not missing ideas** in the rerun:
    -, (Nov 19, 2026): the AI / Syldrun-security adds. The words are quoted in the words master (embedded in a later catch-up block). also has its own verified verbatim file. The inventions master already cites, and, and related endless-core / Syldrun-security rows (#127, #128, #256 and others). is "."

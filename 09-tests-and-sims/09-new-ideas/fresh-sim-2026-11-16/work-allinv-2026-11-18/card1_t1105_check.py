@@ -2,7 +2,7 @@
 """: ''. (a) next slot, pad spread over the parts; (b) next slot, all pad on one part. Plus the hybrid (auto) and the literal LCM as a reference.
 Worst / middle / best by case. Vendor rounding model (A): chance q the vendor changes a part's low bit (0.5 / 0.1 / 0.0); a change in a pad bit is free, in a data bit the side keeps one difference bit."""
 import sys, json, random, time
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack.translator import overflow as O
 random.seed(1105)
 Q = O.ROUND_Q

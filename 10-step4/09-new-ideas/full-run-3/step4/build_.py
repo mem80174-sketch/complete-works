@@ -1,6 +1,6 @@
 """Build  LOOP results (reads saved JSON; runs no new sims). New files only; sent pre-loop PDFs untouched."""
 import json,os,re,csv,subprocess,datetime,collections,markdown,sys
-R='/workspace/legal/09-new-ideas/full-run-/'; S=R+'step4/'; G='/workspace/legal/'
+R='repo-path/legal/09-new-ideas/full-run-/'; S=R+'step4/'; G='repo-path/legal/'
 sys.path.insert(0,S); sys.path.insert(0,G+'09-new-ideas/STEP4-SIM-LIBRARY')
 from coverage_lib_t4026u import load_cov
 def W(p,t): open(p,'w').write(t if t.endswith('\n') else t+'\n'); os.chmod(p,0o600)

@@ -1,6 +1,6 @@
 # Paused: everything except the public universal song
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 Paused (America/Los_Angeles), Friday 4 December 2026, at the request: pause anything not related and give all effort to the public universal song. Nothing was deleted. State is left on disk so this work can resume later.
 

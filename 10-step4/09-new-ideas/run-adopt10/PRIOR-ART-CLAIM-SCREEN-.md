@@ -21,7 +21,7 @@ Verdicts: holds = no close single reference found; combination-only = elements k
 | 9 | n+1 inside one/all/some/spread/HIVE pooled into superunit/superlink | US 12,754,252 (reconfiguring multi-pack storage, replacement packs; id per search index, verify); WO 2023/064777 A1; WO 2024/097148 A1 | pooled replacement known | combination-only |
 | 10 | flat vs strips/dots/hex/comb/hollow; holes; flexible | CN107658393A; Hanon US 11,024,901 (vent apertures); US 10,476,115; US 5,916,704 (flexible vent); US 2022/0311087 A1 (breathable film) | shapes, holes and venting known | combination-only |
 
-Paid FTO and claim drafting are for counsel (counsel). Links were taken from public search results this turn; please verify the ids before relying on them.
+Paid FTO and claim drafting are for counsel (counsel). Links were taken from public search results this turn; verify the ids before relying on them.
 
 ## ERRATA (Nov 28, 2026)
 - Row 9: US 12,754,252 B2 is VERIFIED (Volvo Truck Corp., granted Oct 6, 2026, filed Jun 21, 2023): state-of-health-based reconfiguration of a vehicle's multi-pack storage with replacement packs and load-sharing. It is NOT a pooled-spare hive. Nearest art for pooled spares is WO 2023/064777 A1 and US 2013/0020998 A1 (spare cells swapped in by MOSFET virtual connections). Verdict unchanged: combination-only.

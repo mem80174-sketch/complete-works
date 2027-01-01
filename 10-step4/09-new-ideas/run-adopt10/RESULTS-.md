@@ -30,10 +30,10 @@ project adopted all 10 sealed choices (SC--1..5, SC--1..5). They are now the: ta
 | PICK--4 n+1 module in the one pack | inside one / all / some / spread / HIVE, into one superunit/superlink | 4 packs x 16 modules, p = 5 / 2 / 1 % (ASSUMED). Chance of an uncovered loss: hive with 4 pooled spares 25.29 / 1.18 / 0.06 % vs inside-all with 4 spares 60.61 / 16.68 / 4.83 %. Hive with only 2 pooled spares: 64.73 / 14.59 / 2.87 % | **HIVE wins** (needs the superlink/superunit connections). All placements kept | combination-only |
 | PICK--5 hybrid fold | is FLAT best? shapes, sizes, whole/strips/dots/hex/comb/hollow; holes; flexible | packing: square dots 0.785, hex 0.907 (+15.5 %), strips about 0.95 (ASSUMED). Breathing holes keep 95 / 90 / 80 % of active area | **Flat whole sheet** is best per area when footprint is free. **Hex** beats dots. **Strips** are the best flexible form. **Holes** only where air-cooled. **Folded/flexible** when footprint is tight | combination-only |
 
-## Air-gapped: what it is, and can we use it or do it, or both
+## Air-gapped: what it is, and can we use it or execute the step, or both
 - **What it is:** a computer with no wired or wireless link to any network. Data moves only by hand, or IN-only through a hardware one-way "data diode" (NIST CSRC; NIST SP 800-82; Waterfall US 7,649,452 B2).
 - **Can we use it?** Yes. It is a selectable mode for the sealed/secret build: A = full air gap; B = air gap + one-way diode in; C = air gap + light-tight shielded case.
-- **Can we do it?** Yes. It is a design mode, not a new invention: air gapping itself is anticipated.
+- **Can we execute the step?** Yes. It is a design mode, not a new invention: air gapping itself is anticipated.
 - **Honest caveat:** the designs use light lanes and LEDs. Researchers have leaked data from air-gapped machines through LEDs at 10 b/s to >1 kb/s (Guri, arXiv 1706.01140). At those rates a 256-bit key leaks in 25.6 / 2.56 / 0.26 s. So mode C (light-tight case) is required if any of the light lanes are visible. The sealed specifics are named-only in the sealed file.
 
 ## Two-way, every side

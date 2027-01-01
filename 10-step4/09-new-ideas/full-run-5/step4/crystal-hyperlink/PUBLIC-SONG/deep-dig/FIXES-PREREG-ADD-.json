@@ -1,19 +1,19 @@
 {
- "credit": "the project, with the AI assistant review (Grok Bot)",
- "fixes": {
-  "F1_voice_collisions": "HIS9 and HIS18 both folded to 72 Hz with opposite signs and identical pan, so they cancelled exactly. Fix: when a folded the frequency collides with an earlier voice, move it up by octaves until distinct (HIS9 -> 144 Hz). Then check every voice pair for exact equality, exact negation, and same frequency plus same pan.",
-  "F2_outside_proxy": "The old outside = 0.2 * delayed mid was circular. Replace it with a physical model: point source at the dent focus; stations at an inside point (0.5 m) and an outside ring (8 stations at 10 m); direct path plus a dent-floor image source (reflection coefficient 0.9); spherical spreading; ISO 9613-1 air absorption (20 C, 50% RH, 101.325 kPa); independent ambient noise at each outside station (pink plus brown, plus 60 Hz mains harmonics at 120/180/240 Hz). Schumann lines are electromagnetic, not acoustic: they go only into a separate EM-channel noise model, never into the microphone stations.",
-  "F3_quantizer": "WAV writer: round plus TPDF dither (seeded, +/-1 LSB triangular), replacing truncation toward zero. save_residuals uses the same quantizer: residual = q - x, including the dither.",
-  "F4_by_design": "OF-1 (exact zero null, -596 dB is the 1e-30 epsilon) and OF-5 (designed SRF tau = 40 s) are by design, not findings."
- },
- "frozen_analysis_v2": {
-  "expected_residual": "With TPDF dither the total error is white with rms 0.5 LSB and independent of the signal. Tests: rms, spectral flatness, mean coherence with the signal 50-5000 Hz against 1/n_segments.",
-  "inside_outside": "Primary: measured outside spectrum minus the Green's-function prediction, per station. Flag if any band exceeds the noise model by global 5 sigma. Also coherence inside vs outside, forward vs inverse, with phase-scrambled song and silence controls.",
-  "line_search": "Thomson multitaper F-test (NW=4, K=7) AND a Blackman-Harris periodogram with running-median exponential calibration; a bin is a candidate only if both methods agree within +/-2 bins and the joint p passes global 5 sigma (2.87e-7) after Sidak over n_bins x n_arrays x 2 methods.",
-  "odd_finder_v2": "Labels: artifact (cause shown), model-explained, unexplained. Look-elsewhere over all v2 tests."
- },
- "frozen_at_local": "2026-12-05 00:40 PST",
- "principle": "A simulation of known physics cannot show new physics.",
- "privacy": "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded.",
- "what": "FIXES pre-registration addendum, frozen BEFORE the fixed re-render is unblinded. Adds to DEEP-DIG-PREREG-.json (sha256 891fe134...6ead); does not change it."
+  "credit": "the project, with the AI assistant review (project-tooling)",
+  "fixes": {
+    "F1_voice_collisions": "HIS9 and HIS18 both folded to 72 Hz with opposite signs and identical pan, so they cancelled exactly. Fix: when a folded the frequency collides with an earlier voice, move it up by octaves until distinct (HIS9 -> 144 Hz). Then check every voice pair for exact equality, exact negation, and same frequency plus same pan.",
+    "F2_outside_proxy": "The old outside = 0.2 * delayed mid was circular. Replace it with a physical model: point source at the dent focus; stations at an inside point (0.5 m) and an outside ring (8 stations at 10 m); direct path plus a dent-floor image source (reflection coefficient 0.9); spherical spreading; ISO 9613-1 air absorption (20 C, 50% RH, 101.325 kPa); independent ambient noise at each outside station (pink plus brown, plus 60 Hz mains harmonics at 120/180/240 Hz). Schumann lines are electromagnetic, not acoustic: they go only into a separate EM-channel noise model, never into the microphone stations.",
+    "F3_quantizer": "WAV writer: round plus TPDF dither (seeded, +/-1 LSB triangular), replacing truncation toward zero. save_residuals uses the same quantizer: residual = q - x, including the dither.",
+    "F4_by_design": "OF-1 (exact zero null, -596 dB is the 1e-30 epsilon) and OF-5 (designed SRF tau = 40 s) are by design, not findings."
+  },
+  "frozen_analysis_v2": {
+    "expected_residual": "With TPDF dither the total error is white with rms 0.5 LSB and independent of the signal. Tests: rms, spectral flatness, mean coherence with the signal 50-5000 Hz against 1/n_segments.",
+    "inside_outside": "Primary: measured outside spectrum minus the Green's-function prediction, per station. Flag if any band exceeds the noise model by global 5 sigma. Also coherence inside vs outside, forward vs inverse, with phase-scrambled song and silence controls.",
+    "line_search": "Thomson multitaper F-test (NW=4, K=7) AND a Blackman-Harris periodogram with running-median exponential calibration; a bin is a candidate only if both methods agree within +/-2 bins and the joint p passes global 5 sigma (2.87e-7) after Sidak over n_bins x n_arrays x 2 methods.",
+    "odd_finder_v2": "Labels: artifact (cause shown), model-explained, unexplained. Look-elsewhere over all v2 tests."
+  },
+  "frozen_at_local": "2026-12-05 00:40 PST",
+  "principle": "A simulation of known physics cannot show new physics.",
+  "privacy": "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded.",
+  "what": "FIXES pre-registration addendum, frozen BEFORE the fixed re-render is unblinded. Adds to DEEP-DIG-PREREG-.json (sha256 891fe134...6ead); does not change it."
 }

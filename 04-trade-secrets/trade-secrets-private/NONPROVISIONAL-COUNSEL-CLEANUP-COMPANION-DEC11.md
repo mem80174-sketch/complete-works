@@ -2,7 +2,7 @@ CONFIDENTIAL - TRADE SECRET OF the project
 
 # Nonprovisional Counsel Cleanup Companion (private)
 
-Task ACIS-148. Prepared Friday, Dec 11, 2026 (America/Los_Angeles). Companion to the public map 10-step4/09-new-ideas-root/NONPROVISIONAL-CONSOLIDATION-MAP-DEC11.md. Source counts: 04-trade-secrets/trade-secrets-private/PORTFOLIO-PRIVATE-GAP-AUDIT-DEC11/PRIVATE-GAP-AUDIT-REPORT.md (P1-1). Share with counsel only under engagement and NDA.
+Task ref-item. Prepared Friday, Dec 11, 2026 (America/Los_Angeles). Companion to the public map 10-step4/09-new-ideas-root/NONPROVISIONAL-CONSOLIDATION-MAP-DEC11.md. Source counts: 04-trade-secrets/trade-secrets-private/PORTFOLIO-PRIVATE-GAP-AUDIT-DEC11/PRIVATE-GAP-AUDIT-REPORT.md (P1-1). Share with counsel only under engagement and NDA.
 
 ## Why this matters
 

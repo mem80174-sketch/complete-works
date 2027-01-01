@@ -4,7 +4,7 @@
 **Asked:**
 -, verbatim: "Also give anatomy scores with these scores"
 -, verbatim: 
--, verbatim: "Include newest in the scoring please"
+-, verbatim: "Include newest in the scoring"
 
 Step 4 was **not** run (still in force). said “” (read as: whatever is best, step 4 will do that). That is a preference for a later max to try the best lane-mapping and ammo-type variants. It is **not** a go to run step 4 now. This note is an honest judgment only. No new sim numbers. Model only — not proof. Scores are conservative, on the same 0–5 scale as against the **core mid-2.8 raw-peak** goal (5 = fully solves / clears mid 2.8 as raw peak; 0 = does not help that core goal). Family usefulness is mentioned but does not raise a score that does not move raw mid peak. Public and sealed options on still-open cards were **not** auto-applied. Unquantified knobs (`needs_sim=True`) have no invented numeric effects.
 

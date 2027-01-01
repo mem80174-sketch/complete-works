@@ -1,5 +1,5 @@
 import re
-T='/workspace/legal/filings-rigor-review-2026-12-28/work/txt/'
+T='repo-path/legal/filings-rigor-review-2026-12-28/work/txt/'
 for n in range(1,62):
     raw=open(T+f'{n:02d}.txt',errors='ignore').read()
     txt=re.sub(r'\s+',' ',raw)

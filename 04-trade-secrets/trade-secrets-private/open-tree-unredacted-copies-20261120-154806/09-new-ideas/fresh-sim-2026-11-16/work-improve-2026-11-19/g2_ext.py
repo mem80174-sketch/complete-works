@@ -2,7 +2,7 @@
 # BAs now allowed (19 Nov), plus the M6 buildable-plate workaround. Lane A (Syldrun) from the saved best + exhaustive scan of the extended space. Writes ck/g2_ext.json (nuclear to ck/nuc_ext.json, separate).
 import os, sys, json, itertools, math
 os.environ.update(HISONLY="1", HIS_EXCLUDE="diamond", HIS_INCLUDE="naion,cfrp,radfilm,aerographite,erythritol,sc7,fesc,sall,cudia,bas", OMP_NUM_THREADS="1")
-G1="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"; sys.path.insert(0,G1); sys.path.insert(0,os.path.abspath(G1+"/../work-race2-2026-11-19"))
+G1="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"; sys.path.insert(0,G1); sys.path.insert(0,os.path.abspath(G1+"/../work-race2-2026-11-19"))
 _cwd=os.getcwd; os.chdir(G1); import models2, nuc2; from lane_util import lane_A; os.chdir(_cwd)
 SAVED=json.load(open("../work-final-2026-11-19/ck/g2_hisonly_main.json"))["rows"]
 EXT={"M1-coolant":{"dT":[25,30],"v":[4.0]},"M2-heatstore":{"dT":[50,60],"hrs":[12]},"M3-cover":{"t":[300,400]},"M4-surface":{"TC":[75,80]},

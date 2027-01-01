@@ -3,7 +3,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from collections import Counter
 
-BASE = "/workspace/legal/step4-dayone-2026-12-31"
+BASE = "repo-path/legal/step4-dayone-2026-12-31"
 GAP  = os.path.join(BASE, "gapfill")
 PRIV = os.path.join(GAP, "private")
 

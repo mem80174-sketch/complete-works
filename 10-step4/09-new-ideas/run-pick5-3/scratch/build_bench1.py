@@ -1,5 +1,5 @@
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/bench/'
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
+R='repo-path/legal/09-new-ideas/run-pick5-/bench/'
 T=[
 ('B1','Pressure drop vs flow, every shape and gap','Pump water through each coupon at 6 flows (0.25 to 2 x design). Log flow and pressure across the block ports.','Model within ±10 % (±20 % gyroid/foam)'),
 ('B2','Heat removed at 20 K base-to-inlet','Heat the base, hold 20 K above inlet, run C 2 / M 10 / P 50 kPa heads, 3 repeats, each fluid. Log heater power.','q within ±10 % of model'),

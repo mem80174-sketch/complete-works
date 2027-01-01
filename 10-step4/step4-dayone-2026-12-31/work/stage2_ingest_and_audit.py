@@ -2,10 +2,10 @@
 import os, sys, csv, json, re, glob, collections
 
 os.umask(0o077)
-OUT = "/workspace/legal/step4-dayone-2026-12-31"
-REBUILD = "/workspace/legal/day-one-rebuild-2026-12-29"
+OUT = "repo-path/legal/step4-dayone-2026-12-31"
+REBUILD = "repo-path/legal/day-one-rebuild-2026-12-29"
 AT = os.path.join(REBUILD, "tests", "all-things")
-SIMLIB = "/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY"
+SIMLIB = "repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY"
 
 # Helper: safe text sanitizer for row 2633 (never print or copy password)
 PASSWORD_REDACT_PAT = re.compile(r'(?i)(password|passphrase|pin\s*[:=]|pw\s*[:=])')
@@ -62,7 +62,7 @@ sim_reg = json.load(open(os.path.join(SIMLIB, "REGISTRY.json")))
 reg_sims = sim_reg.get("sims", [])
 
 # Load FILINGS.csv (61 filings)
-with open("/workspace/legal/filings-rigor-review-2026-12-28/FILINGS.csv") as f:
+with open("repo-path/legal/filings-rigor-review-2026-12-28/FILINGS.csv") as f:
     filings = list(csv.DictReader(f))
 
 # Load all tests/*/SUMMARY.csv (check t03-review-d-gaps too)

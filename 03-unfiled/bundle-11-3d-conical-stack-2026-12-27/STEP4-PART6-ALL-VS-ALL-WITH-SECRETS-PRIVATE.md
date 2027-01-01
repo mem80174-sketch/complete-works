@@ -73,7 +73,7 @@
 ## 4. Part VI x All Civilian Families (Top 5 Partners per Part VI Item) -- CIVILIAN-SAFE (carry into Bundle 10 Part VI)
 ### `P6_DECOY_BAIT_DOORS` (Civilian-Safe Winners)
 - **`PICK--1`** (`1.9300`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part VI)*: pick 1 YES: use a public sea-state table for worst/middle/best on #391, #392 and #393, AND try combos and hybrids like usual; do not lock one table as th
-- **`INV295`** (`1.8695`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part VI)*: FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/imm
+- **`INV295`** (`1.8695`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part VI)*: FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/imm
 - **`HENG-INOUT-FRAME-AND-ENGINE-T4128U1`** (`1.8695`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part VI)*: BOTH USES kept and tried: the outside/inside shapes (photo shape both in and out + the three sketch drawings) as the FRAMES, and one or more as possibly 
 - **`HFUELBATT-INDEX-T4128U1`** (`1.8587`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part VI)*: INDEX (pointers to the existing text, no new spec) of the fuels, batteries and energy conversion, so later runs stop re-searching: #319 new fuel + best fuel/pow
 - **`HSKETCH4010-4`** (`1.8548`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part VI)*: the t4010ua0 sketch 4: six-sided body, points left/top/right, W along the bottom (shown in water); not locked as the tapered-hex inside ship hull hexag | the t4

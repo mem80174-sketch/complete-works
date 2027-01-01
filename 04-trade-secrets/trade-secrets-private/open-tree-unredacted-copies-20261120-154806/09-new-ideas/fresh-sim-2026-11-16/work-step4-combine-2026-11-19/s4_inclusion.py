@@ -4,7 +4,7 @@ and records for each: idea -> earliest message id / date -> where included -> st
 import os, sys, re, json, csv, glob, collections
 W = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, W)
 import gen_s4_b as B
-MASTER = "/workspace/legal/WORDS-MASTER.txt"; INV = "/workspace/legal/INVENTIONS-MASTER.md"; FS = os.path.dirname(W)
+MASTER = "repo-path/legal/WORDS-MASTER.txt"; INV = "repo-path/legal/INVENTIONS-MASTER.md"; FS = os.path.dirname(W)
 L = open(MASTER, errors="replace").read.split("\n"); iB = next(i for i, l in enumerate(L) if l.startswith("PART B — EARLIER")); iA0 = next(i for i, l in enumerate(L) if l.startswith("#0001"))
 msgs = []; cur = None
 for l in L[iA0:iB]:

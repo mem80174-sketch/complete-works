@@ -1,11 +1,11 @@
 # PRIVATE - TRADE SECRET - DO NOT SHARE
 
-# ACIS-150 Wave-2 Private and Syldrun All-Against-All Overhaul Combine - Dec 11, 2026
+# ref-item Wave-2 Private and Syldrun All-Against-All Overhaul Combine - Dec 11, 2026
 
 
 Every result below is a paper model and needs hardware prototyping. Tags: [PUBLISHED] literature value, [MODELED] simulation output, [DERIVED] closed-form from stated inputs, [ASSUMED] input chosen for this run. Numbers are printed to 6 significant digits; full precision is in the JSON.
 
-Code: sims/private_wave2_overhaul.py (seeds 150 / 1500 / 4150, fixed logistic seed 0.4150, no clock reads). Results: results/private_wave2_overhaul.json, SHA-256 868d40f1049072a55c1142f868641af8c754aa1bdf035480c778cbc59474640f. Anchored on Wave-1 private overhaul (ACIS-147) results, the V4-plus addendum notes, the lifecycle and root-of-trust spec, and the Nov 20-22 vault files SYL-S1/S2, Switchoff, ISO3FAB, best-CUDA gaps and camera/pixel principles.
+Code: sims/private_wave2_overhaul.py (seeds 150 / 1500 / 4150, fixed logistic seed 0.4150, no clock reads). Results: results/private_wave2_overhaul.json, SHA-256 868d40f1049072a55c1142f868641af8c754aa1bdf035480c778cbc59474640f. Anchored on Wave-1 private overhaul (ref-item) results, the V4-plus addendum notes, the lifecycle and root-of-trust spec, and the Nov 20-22 vault files SYL-S1/S2, Switchoff, ISO3FAB, best-CUDA gaps and camera/pixel principles.
 
 ## 1. Multi-signal diverse runtime filter suites [MODELED]
 

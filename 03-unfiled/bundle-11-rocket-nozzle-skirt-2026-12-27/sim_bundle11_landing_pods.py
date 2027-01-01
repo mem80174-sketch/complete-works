@@ -11,7 +11,7 @@ momentum, and energy strictly enforced. Zero over-unity.
 import os, json, math
 
 os.umask(0o077)
-BASE = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
+BASE = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
 G0 = 9.80665
 G_MARS = 3.72076
 G_MOON = 1.625

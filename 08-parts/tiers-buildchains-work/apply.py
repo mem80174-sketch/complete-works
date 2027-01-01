@@ -1,13 +1,13 @@
 import sys, os, copy, re, shutil
-sys.path.insert(0, "/workspace/tiers-buildchains-work")
+sys.path.insert(0, "repo-path/tiers-buildchains-work")
 from content import *
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject
 import docx
 
-L = "/workspace/legal/"
-A = "/workspace/tiers-buildchains-work/addenda/"
-BK = "/workspace/legal/backups/pre-tiers-buildchains-20261217-154008/"
+L = "repo-path/legal/"
+A = "repo-path/tiers-buildchains-work/addenda/"
+BK = "repo-path/legal/backups/pre-tiers-buildchains-20261217-154008/"
 
 P = {
  "PN3467": dict(dir=L+"filed-follow-on-fixes-2026-12-17/MYSTERIUM-FIL-PN3467/", spec="MYSTERIUM-FIL-PN3467-specification.pdf", docx="MYSTERIUM-FIL-PN3467-specification.docx", add=A+"PN3467.pdf", items=PN3467),

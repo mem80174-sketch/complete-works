@@ -14,7 +14,7 @@ import json
 import math
 from pathlib import Path
 
-W = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+W = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 OUT_JSON = W / "STEP4---SEMI-SUPER-TIERS.json"
 OUT_MD = W / "STEP4---SEMI-SUPER-TIERS.md"
 

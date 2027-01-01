@@ -5,7 +5,7 @@ nanotube / graphene / BN / Cu filler (nanofluid, Maxwell k, Einstein viscosity),
 Values are handbook-range stand-ins (A). Writes ck/exotic.json."""
 import os, sys, json, itertools
 os.environ["HISONLY"] = "1"; os.environ["HIS_INCLUDE"] = "naion,cfrp"
-W = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0, W + "/work-race2-2026-11-19"); os.chdir(W + "/work-race2-2026-11-19")
+W = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0, W + "/work-race2-2026-11-19"); os.chdir(W + "/work-race2-2026-11-19")
 import models2 as M, lib2
 MAT = lib2.MAT
 ASK = {"sco2": dict(name="Supercritical CO2 (near critical, 100 bar, 45 C)", form="liquid", k=0.09, cp=6.0, rho=0.60, Tlo=-56, Thi=150, cost=0.5, safety=1, mu=4.5e-2),
@@ -43,4 +43,4 @@ for case in CASES:
     hb = best(his_f); hn = best(his_f, True); ab = best(his_f + list(ASK)); an = best(his_f + list(ASK), True)
     res[case] = dict(base_water=base, his_registry=hb, his_registry_nano=hn, with_ask=ab, with_ask_nano=an)
     print(case, "base", round(base, 3), {k: (round(v[0], 2), v[1]) for k, v in res[case].items if k != "base_water"})
-json.dump(res, open("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19/ck/exotic.json", "w"), indent=1, default=str)
+json.dump(res, open("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19/ck/exotic.json", "w"), indent=1, default=str)

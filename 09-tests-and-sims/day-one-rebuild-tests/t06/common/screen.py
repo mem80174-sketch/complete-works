@@ -1,6 +1,6 @@
 """Combination screen over the full day-one set (dossiers/ and private/). Groups by keyword; marks items screened in."""
 import os, csv, glob, re
-base = "/workspace/legal/day-one-rebuild-2026-12-29/"
+base = "repo-path/legal/day-one-rebuild-2026-12-29/"
 items = []
 for folder in ["dossiers", "private"]:
     for p in sorted(glob.glob(base + folder + "/*.md")):

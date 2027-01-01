@@ -89,7 +89,7 @@ Q318='#0318 (12 Nov 7:10 PM) ""'; Q316='#0316 "...."'
 @reg("CHIP-1",[Q1051,Q1059,Q1073,Q1106],"Chip split / grow / divide-by-zero rules, exercised against the existing Syldrun code (read only): exactness and what plain float32 would lose")
 def chip1(c):
     from fractions import Fraction
-    sys.path.insert(0,"/workspace/legal/10-software-code")
+    sys.path.insert(0,"repo-path/legal/10-software-code")
     from swstack.translator import overflow as O
     import numpy as np
     frac=tri(0.5,0.1,0.01)[c]; N=600; rg=random.Random(11); lim=O.F32_MAX; ok=0; parts=[]; ieee_lost=0; grown=0; extreme=0

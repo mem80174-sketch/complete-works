@@ -2,7 +2,7 @@
 import json, math, time
 import numpy as np
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
 rng = np.random.default_rng(2026)
 
 N = 1024

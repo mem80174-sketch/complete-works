@@ -1,7 +1,7 @@
 import sys, json, os
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-JX-PPA-039-PN-9C'
+P = 'repo-path/legal/09-new-ideas/packet-JX-PPA-039-PN-9C'
 D = 'JX-PPA-039'
 def duct:
     s = '<rect x="80" y="300" width="660" height="140"/>' + arrow(30, 370, 80, 370) + T(40, 355, 'exhaust in', 11, 'start')

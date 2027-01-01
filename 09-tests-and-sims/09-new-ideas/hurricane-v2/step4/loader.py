@@ -1,6 +1,6 @@
 import re
 from msgs_all import load as _load
-P='/workspace/legal/WORDS-MASTER.txt'
+P='repo-path/legal/WORDS-MASTER.txt'
 def load():
     M=_load(); have={m['id'] for m in M}
     L=open(P,encoding='utf-8',errors='ignore').read().split('\n')

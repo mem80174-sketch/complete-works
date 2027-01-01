@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # JX-PPA-050 spec/card/README update, Dec 11, 2026 (run after build_dc_figs_dec11.py). Edits the packet's own files only.
 import sys, re, json
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
+P = 'repo-path/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
 BK = P + '/backups/pre-dec11-update/src/PPA-B2-DC-spec.md'
 s = open(BK).read   # always start from the backed-up Dec 10 text, so re-runs give the same result
 # sanity: the hydrostatic figures quoted from the R2 run

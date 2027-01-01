@@ -1,5 +1,5 @@
 import re,sys,csv
-B='/workspace/legal/09-new-ideas/filed-check-'
+B='repo-path/legal/09-new-ideas/filed-check-'
 pdfs=[l.rstrip('\n').split('\t') for l in open(f'{B}/work/pdfs.tsv')]
 ORDER=[p[0] for p in pdfs]
 DATE={'PPA-1':'Nov 23','PPA-2':'Nov 23','PPA-3':'Nov 23','PPA-4':'Nov 23','PPA-5':'Nov 23','PPA-6':'Nov 23','PPA-FS-A':'Nov 23','PPA-FS-B':'Nov 23','PPA-FS-C':'Nov 23','PPA-FS-D':'Nov 23','PPA-FS-E':'Nov 23','PPA-FS-F':'Nov 23','PPA-FS-G':'Nov 23','PPA-14':'Nov 23','PPA-15':'Nov 23','PPA-16':'Nov 24','PPA-17':'Nov 24','PPA-18':'Nov 24','PPA-20C':'Nov 30','PPA-19':'Nov 30','PPA-20A':'Nov 30','PPA-20B':'Nov 30','PN-4':'Nov 30','PN-3':'Nov 30','PN-6':'Nov 30','PPA-20D':'Nov 30','PN-7':'Nov 30','PN-8A':'Nov 30 PT (USPTO Dec 1)','PN-8BC':'Nov 30 PT (USPTO Dec 1)','PN-8D':'Nov 30 PT (USPTO Dec 1)','PN-8E1':'Nov 30 PT (USPTO Dec 1)','PN-8E2':'Nov 30 PT (USPTO Dec 1)','PN-9A':'Dec 1','PN-9B':'Dec 1'}
@@ -8,7 +8,7 @@ pages={}
 for n in ORDER:
     t=open(f'{B}/parent-pass/txt/{n}.txt',errors='ignore').read()
     pages[n]=[re.sub(r'\s+',' ',x) for x in t.split('\f')]
-W=open('/workspace/legal/WORDS-MASTER.txt',errors='ignore').read().split('\n')
+W=open('repo-path/legal/WORDS-MASTER.txt',errors='ignore').read().split('\n')
 hdr=re.compile(r'^(#\d{4} \[[^\]]+\]|\[t\d+u[^\]]*\]|\[\d{4}-\d\d-\d\d t\d+u\]|\[t\d+u\])')
 def wid(i):
     j=i
@@ -36,7 +36,7 @@ def ww(rx, ctx=160, maxn=12):
             h,ln=wid(i); print(f'  WORDS L{i+1} [{h}] ...{l[max(0,m.start()-ctx):m.end()+ctx]}...'); n+=1
             if n>=maxn: break
     print(f'WORDS /{rx}/: shown {n}')
-led={x['row']:x for x in csv.DictReader(open('/workspace/legal/09-new-ideas/chain-coverage-/CHAIN-LEDGER-.csv')) if x['kind']=='ROW'}
+led={x['row']:x for x in csv.DictReader(open('repo-path/legal/09-new-ideas/chain-coverage-/CHAIN-LEDGER-.csv')) if x['kind']=='ROW'}
 def row(r):
     x=led[str(r)]
     print(f"ROW #{r}: {x['plain_name']}\n  his_words: {x['his_words'][:700]}\n  src: {x['words_source_date'][:300]}\n  filed: {x['filed_app']} quote: {x['filed_quote'][:300]}\n  review: {x['review']}")

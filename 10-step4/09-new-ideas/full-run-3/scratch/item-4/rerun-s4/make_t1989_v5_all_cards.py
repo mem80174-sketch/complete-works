@@ -8,7 +8,7 @@ No invented ev / TB/s / catch / thrust / deterrence numbers. Nothing filed.
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path("/workspace/cards")
+OUT = Path("repo-path/cards")
 OUT.mkdir(parents=True, exist_ok=True)
 TOTAL = 17
 W = 1080
@@ -581,7 +581,7 @@ def special_tracks:
     return p.save
 
 def write_index(results):
-    idx = Path("/workspace/cards/INDEX---V5.md")
+    idx = Path("repo-path/cards/INDEX---V5.md")
     lines = [
         "# – v5 max-theory, deterrence, and device-family cards — index",
         "",
@@ -593,29 +593,29 @@ def write_index(results):
         "",
         "## A. Open leftover max-theory cards",
         "",
-        "1. `/workspace/cards/v5-01-CARD2-visual-process.png` — Store-handoff leftover as a visual process: result 1.167 path-capped; doors 1.198 / 1.258 and energy 1.875 vs homework bar 2.8.",
-        "2. `/workspace/cards/v5-02-CARD1-visual-process.png` — Path leftover as a visual process: 1.167 vs 1.198, 4.888 vs 5.000, 18.476 vs 21.238.",
-        "3. `/workspace/cards/v5-03-SYL-S1-visual-process.png` — Coordinated swarm leftover; small-size catch far below 99–100%; known limit remains; 99.9983% is a different leftover.",
-        "4. `/workspace/cards/v5-04-SYL-S2-visual-process.png` — Split-job leftover; added first-act catch still 0 when the join looks ordinary.",
+        "1. `repo-path/cards/v5-01-CARD2-visual-process.png` — Store-handoff leftover as a visual process: result 1.167 path-capped; doors 1.198 / 1.258 and energy 1.875 vs homework bar 2.8.",
+        "2. `repo-path/cards/v5-02-CARD1-visual-process.png` — Path leftover as a visual process: 1.167 vs 1.198, 4.888 vs 5.000, 18.476 vs 21.238.",
+        "3. `repo-path/cards/v5-03-SYL-S1-visual-process.png` — Coordinated swarm leftover; small-size catch far below 99–100%; known limit remains; 99.9983% is a different leftover.",
+        "4. `repo-path/cards/v5-04-SYL-S2-visual-process.png` — Split-job leftover; added first-act catch still 0 when the join looks ordinary.",
         "",
         "## B. Teaching / theory cards",
         "",
-        "5. `/workspace/cards/v5-05-KNOWN-LIMIT-visual-process.png` — The action itself is the harm (bank-button), plus the / deterrence layer: reduces attempts, does not mechanically stop the press.",
-        "6. `/workspace/cards/v5-06-AFTER-THE-FACT-STACK-visual-process.png` — After the first press: #137–#143, with  path coverage and per-bubble full reverse; lawful authority required.",
-        "7. `/workspace/cards/v5-07-DETERRENCE-visual-process.png` — #144 known-presence deterrence as a visual process: Syldrun is there; path covered; each bubble can reverse; not worth it. Aims, not guarantees.",
+        "5. `repo-path/cards/v5-05-KNOWN-LIMIT-visual-process.png` — The action itself is the harm (bank-button), plus the / deterrence layer: reduces attempts, does not mechanically stop the press.",
+        "6. `repo-path/cards/v5-06-AFTER-THE-FACT-STACK-visual-process.png` — After the first press: #137–#143, with  path coverage and per-bubble full reverse; lawful authority required.",
+        "7. `repo-path/cards/v5-07-DETERRENCE-visual-process.png` — #144 known-presence deterrence as a visual process: Syldrun is there; path covered; each bubble can reverse; not worth it. Aims, not guarantees.",
         "",
         "## C. Device-family max cards ()",
         "",
-        "8. `/workspace/cards/v5-08-PPA-FAMILY-visual-process.png` — Original six: Starhitch / Lifehaven, Pykrete-X, Wellspring, Sunreach, Swiftforge (#1–#5). needs_sim.",
-        "9. `/workspace/cards/v5-09-COOLING-RACKS-visual-process.png` — Racks, radiators, pumps, place/climate, coolant tunnels, waste-heat reuse. needs_sim; leftovers unchanged.",
-        "10. `/workspace/cards/v5-10-PRISM-MEMORY-visual-process.png` — Prism optical memory / HBM, TwinPath, HoldGate, pulsed read, smart route. needs_sim; CARD 1 / CARD 2 doors still apply.",
-        "11. `/workspace/cards/v5-11-COMPUTE-CORES-visual-process.png` — The CPU core, qubits, hypervisor, virtual cores, and Syldrun-style hybrid (#36, #138–#140). Public hypervisors/vCPUs are not the. needs_sim.",
-        "12. `/workspace/cards/v5-12-MATERIALS-DEVICES-visual-process.png` — Materials and new-media devices, BA seed, redesign apply-all. Reserved recipes private. needs_sim.",
-        "13. `/workspace/cards/v5-13-PATH-STORE-FLOW-visual-process.png` — Path, store, and flow devices already tested, including rocket-nozzle concept (#58). Headlines unchanged. Hint-free.",
-        "14. `/workspace/cards/v5-14-KEYS-DMZ-TRANSLATOR-visual-process.png` — Keys, tooth-by-tooth DMZ, translator/matcher. 99.9983% is not SYL-S1. needs_sim.",
-        "15. `/workspace/cards/v5-15-SYLDRUN-PRODUCT-visual-process.png` — Syldrun as a product: CUDA replacement plus containment, after-the-fact, and deterrence. Leftovers still open.",
-        "16. `/workspace/cards/v5-16-SCALE-PIXEL-CAMERA-visual-process.png` — Scale from component to campus; cameras and pixels inside the stacks. needs_sim.",
-        "17. `/workspace/cards/v5-17-SPECIAL-TRACKS-visual-process.png` — Remaining special tracks; nuclear #43 private pointer; rocket / heat-shield track needs_sim, generic, counsel-flagged.",
+        "8. `repo-path/cards/v5-08-PPA-FAMILY-visual-process.png` — Original six: Starhitch / Lifehaven, Pykrete-X, Wellspring, Sunreach, Swiftforge (#1–#5). needs_sim.",
+        "9. `repo-path/cards/v5-09-COOLING-RACKS-visual-process.png` — Racks, radiators, pumps, place/climate, coolant tunnels, waste-heat reuse. needs_sim; leftovers unchanged.",
+        "10. `repo-path/cards/v5-10-PRISM-MEMORY-visual-process.png` — Prism optical memory / HBM, TwinPath, HoldGate, pulsed read, smart route. needs_sim; CARD 1 / CARD 2 doors still apply.",
+        "11. `repo-path/cards/v5-11-COMPUTE-CORES-visual-process.png` — The CPU core, qubits, hypervisor, virtual cores, and Syldrun-style hybrid (#36, #138–#140). Public hypervisors/vCPUs are not the. needs_sim.",
+        "12. `repo-path/cards/v5-12-MATERIALS-DEVICES-visual-process.png` — Materials and new-media devices, BA seed, redesign apply-all. Reserved recipes private. needs_sim.",
+        "13. `repo-path/cards/v5-13-PATH-STORE-FLOW-visual-process.png` — Path, store, and flow devices already tested, including rocket-nozzle concept (#58). Headlines unchanged. Hint-free.",
+        "14. `repo-path/cards/v5-14-KEYS-DMZ-TRANSLATOR-visual-process.png` — Keys, tooth-by-tooth DMZ, translator/matcher. 99.9983% is not SYL-S1. needs_sim.",
+        "15. `repo-path/cards/v5-15-SYLDRUN-PRODUCT-visual-process.png` — Syldrun as a product: CUDA replacement plus containment, after-the-fact, and deterrence. Leftovers still open.",
+        "16. `repo-path/cards/v5-16-SCALE-PIXEL-CAMERA-visual-process.png` — Scale from component to campus; cameras and pixels inside the stacks. needs_sim.",
+        "17. `repo-path/cards/v5-17-SPECIAL-TRACKS-visual-process.png` — Remaining special tracks; nuclear #43 private pointer; rocket / heat-shield track needs_sim, generic, counsel-flagged.",
         "",
         "## D. Coverage of every unique inventions-master row (1–144)",
         "",

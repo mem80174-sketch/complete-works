@@ -119,7 +119,7 @@ Side 2 = supervisor/containment/kill/record; Side 1 = compute + run-time old/new
 | C-series: C8 apartment solar/storage (wireless/waves with Syldrun), C6 vault flood-power/cooling, C7 leak flag, C1 ride-through |, C-SERIES-RUN- | authenticated control of building/vault systems | control compute | leak/flow map | C7/C8-wireless were weak in the run |
 | Sensing set: eye-like sensing, cameras/pixels, tongue/"taste" sensor, night-vision/solar-cell idea | #285, #111-#113, | tamper-evident sensor feeds | sensor-fusion compute | **main mapping inputs** | tongue + night-vision logged for next run, not yet run |
 | Synthetic brain / brain matter idea; Syldrun brains (main, sub, observer, shadow) |, #40 | observer/shadow brains already part of Side 2 | possible hardware option | n/a | seed only; deep prior-art screen pending |
-| Grok Bot / agent safety | | owner-kill and containment for AI agents | n/a | n/a | design only |
+| project-tooling / agent safety | | owner-kill and containment for AI agents | n/a | n/a | design only |
 | Stealth/see-through craft; nuclear | S-B/S-C (sealed), #43 | **SEALED / kept separate; named only** | | | no design here |
 
 ## 7. Flagged sims / tests / searches for the NEXT combine run (nothing run now; none exists today)
@@ -148,7 +148,7 @@ Side 2 = supervisor/containment/kill/record; Side 1 = compute + run-time old/new
 - Far-future Side 2 role : selectable, named only, sealed where sensitive, no design here; ties to the nation/world/space shield family.
 
 ## 9. Items for the parent / project
-1. **gap, now closed for –:** those twelve are backfilled verbatim in sending order between and (backup `WORDS-MASTER.txt.bak-20261127-194609-pre---backfill`). Exact clock times were not in the relay. Source is the typo-accurate parent-conversation relay into the task; the main-chat originals were not readable from this subagent via SearchTranscripts/ReadTranscript.
+1. **gap, now closed for –:** those twelve are backfilled verbatim in sending order between and (backup `WORDS-MASTER.txt.bak-20261127-194609-pre---backfill`). Exact clock times were not in the relay. Source is the typo-accurate parent-conversation relay into the task; the main-chat originals were not readable from this worker process via SearchTranscripts/ReadTranscript.
 2. ** verbatim is incomplete:** the parent relay gave a summary plus three exact quoted fragments, not the typo-accurate full message. The entry is marked that way (backup `...pre-`). If the full typo-accurate text becomes available, it should replace that entry.
 3. Nothing sent, filed or paid. No full combine was run. The Cloud One recheck routine is untouched. Filing/sim rules are unchanged; items stay concept-stage options.
 4. Outward-text rule: if any of this is ever said outside, public facts only (with their sources); no Syldrun name, mechanisms (key-tooth boxes, relay, tier mapping, timing), code, numbers, owner-code details, or sealed items. Do not discuss the "nukes in space" far-future option in outward text.

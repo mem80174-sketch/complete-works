@@ -4,9 +4,9 @@ pass 2 restarts from the reached P and must apply 0. Every option is combined (e
 P is NOT written as the ceiling where (a) P sits on the edge of a model range that is not the number (it could go further), (b) the ranking metric is a PUBLIC proxy and not the goal,
 or (c) a line the words name is not in the grid. Options labelled PUBLIC / EXAMPLE / NOT the are never used as the options. No 10 % structure cap and no PUBLIC reference
 material (Al 7075) is used as the ceiling. Engine = the whole unit incl. the bell; engine thrust / mass / Isp / internals stay needs_sim and are not invented. Nothing locked."""
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4311u as GU
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4311u as GU
 import json,time,re,collections
-S='/workspace/legal/09-new-ideas/full-run-/'
+S='repo-path/legal/09-new-ideas/full-run-/'
 PASS=' (2026-12-03 PT)'
 HISRE=re.compile(r"\bHIS\b|\bhis\b|\bt\d{3,4}u\b|the drawing|the sketch|the photo|the option|the written|\(the",re.I)
 NOTHIS=re.compile(r"PUBLIC|EXAMPLE|NOT the|not the|comparison",re.I)

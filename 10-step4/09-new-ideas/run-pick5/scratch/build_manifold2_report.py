@@ -1,8 +1,8 @@
 import json,collections,statistics as st,sys
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/manifold2/'
-s=json.load(open(R+'manifold2-stats.json')); m2=json.load(open(R+'manifold2-modes.json')); m1=json.load(open('/workspace/legal/09-new-ideas/run-pick5-/manifold/manifold-modes.json')); sw=json.load(open(R+'tree-sweep.json'))
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
+R='repo-path/legal/09-new-ideas/run-pick5-/manifold2/'
+s=json.load(open(R+'manifold2-stats.json')); m2=json.load(open(R+'manifold2-modes.json')); m1=json.load(open('repo-path/legal/09-new-ideas/run-pick5-/manifold/manifold-modes.json')); sw=json.load(open(R+'tree-sweep.json'))
 # chart 1: v2(floor1)/v1 by tier
 fig,ax=plt.subplots(figsize=(7,3.6)); 
 for t,c in zip('CMP',('#4c78a8','#f58518','#54a24b')):

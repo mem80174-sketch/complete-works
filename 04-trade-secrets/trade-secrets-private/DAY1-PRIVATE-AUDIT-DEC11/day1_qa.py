@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Day-1 QA: scans both audit folders, writes public LEAK-CHECK.txt and both CHECKSUMS.txt, verifies them.
 import os, re, subprocess, hashlib, base64
-PUB='/workspace/legal/09-new-ideas/DAY1-FULL-AUDIT-DEC11/'; PRIV='/workspace/legal/trade-secrets-private/DAY1-PRIVATE-AUDIT-DEC11/'
+PUB='repo-path/legal/09-new-ideas/DAY1-FULL-AUDIT-DEC11/'; PRIV='repo-path/legal/trade-secrets-private/DAY1-PRIVATE-AUDIT-DEC11/'
 p=PRIV+'PRIVATE-DAY1-AUDIT.md'; t=open(p).read()
 t=t.replace('review-tier flood point 100/hr without decoy, 1000/hr with it','the human review tier backs up under a flood of 100 suspect hand-offs per hour without the decoy, or 1000 per hour even with it'); open(p,'w').write(t)
 SEALED=re.compile(r'syldrun|switch-?off\b|holdgate|hold-gate|capsule|light[- ]?beings?|\bbible\b|lesser[- ]reality|projectile|\bstun\b|\bstunn?(ing|er)\b|warhead|nuclear|fallout|\bblast\b|transmut|neutron|trumpet',re.I)
@@ -36,7 +36,7 @@ What each count means:
 - claim-style lines = numbered "A/An/The ... comprising/wherein" lines
 
 Untouched checks:
-- The master words file in /workspace/legal was not opened, read, stat-ed or grepped.
+- The master words file in repo-path/legal was not opened, read, stat-ed or grepped.
 - No packet, spec, drawing, filing card, filed record or private file was edited, moved or re-permissioned. Only this folder and the private audit folder were written.
 - The private audit lives in the private trade-secret folder (folder 700, files 600); none of its detail is copied here.
 '''%fmt(pub)

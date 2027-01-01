@@ -1,7 +1,7 @@
 #!/bin/bash
-cd /workspace/legal/competitive/extropic-src/full
+cd repo-path/legal/competitive/extropic-src/full
 mkdir -p ocrc
-worker(){ for f in "$@"; do p=${f%.pdf}; [ -s ocrc/$p.txt ] && continue; /workspace/ocrvenv/bin/python ocrtail.py $f >> ocrc/tail.log 2>&1; done; }
+worker(){ for f in "$@"; do p=${f%.pdf}; [ -s ocrc/$p.txt ] && continue; repo-path/ocrvenv/bin/python ocrtail.py $f >> ocrc/tail.log 2>&1; done; }
 files=(US*A1.pdf)
 w0=(); w1=(); w2=(); w3=()
 i=0

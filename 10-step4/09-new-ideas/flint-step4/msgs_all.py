@@ -1,5 +1,5 @@
 import re
-P='/workspace/legal/WORDS-MASTER.txt'
+P='repo-path/legal/WORDS-MASTER.txt'
 def load():
     L=open(P,encoding='utf-8',errors='ignore').read().split('\n')
     pb=next(i for i,l in enumerate(L) if l.startswith('PART B — EARLIER'))

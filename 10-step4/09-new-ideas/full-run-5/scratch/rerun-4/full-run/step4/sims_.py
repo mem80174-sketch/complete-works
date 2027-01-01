@@ -5,8 +5,8 @@ No over-unity. Sims are pointers, not proof. Never put these figures in claims."
 import json, math, sys
 import numpy as np
 from pathlib import Path
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as L
-OUT = Path('/workspace/legal/09-new-ideas/full-run-/step4'); R = []
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as L
+OUT = Path('repo-path/legal/09-new-ideas/full-run-/step4'); R = []
 def rec(name, serves, label, inputs, worst, mid, best, unit, verdict, notes, needs_sim=True):
     R.append(dict(sim=name, serves=serves, label=label, inputs=inputs, worst=worst, mid=mid, best=best, unit=unit, verdict=verdict,
                   notes=notes, needs_sim=needs_sim, over_unity=False, claim_use='never put these figures in claims'))

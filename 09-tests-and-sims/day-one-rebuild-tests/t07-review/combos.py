@@ -1,5 +1,5 @@
 import csv, os, re, json
-BASE = "/workspace/legal/day-one-rebuild-2026-12-29"
+BASE = "repo-path/legal/day-one-rebuild-2026-12-29"
 items = list(csv.DictReader(open(BASE+"/tests/all-things/ITEMS.csv")))
 links = list(csv.DictReader(open(BASE+"/tests/all-things/LINKS.csv")))
 rec = {}

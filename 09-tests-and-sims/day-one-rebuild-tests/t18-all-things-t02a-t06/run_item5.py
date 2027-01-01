@@ -2,7 +2,7 @@
 import csv, datetime, hashlib, json, math, os, re, time
 import numpy as np
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t18-all-things-t02a-t06"
 os.makedirs(f"{work}/raw", exist_ok=True)
 os.makedirs(f"{work}/private", exist_ok=True)
@@ -141,7 +141,7 @@ md = [
     "# all-things-2 Portfolio Index, t02-review-a Redo, and t06 Rework",
     "",
     "Run date: December 31, 2026 (America/Los_Angeles). Folder: tests/t18-all-things-t02a-t06/.",
-    "Provides ALL-THINGS-2-INDEX.csv (10 Checkable-results folders readable by /workspace/legal/step4-dayone-2026-12-31/), redoes t02-review-a (001 to 003) with locked predictions and a real Xeon burst-gating benchmark, and reworks t06 (023, 112, 126) strictly under the unmeasured-property rule.",
+    "Provides ALL-THINGS-2-INDEX.csv (10 Checkable-results folders readable by repo-path/legal/step4-dayone-2026-12-31/), redoes t02-review-a (001 to 003) with locked predictions and a real Xeon burst-gating benchmark, and reworks t06 (023, 112, 126) strictly under the unmeasured-property rule.",
     "",
     "## Blind Predictions (PREDICTIONS-COMPARE.csv)",
     "",

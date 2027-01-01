@@ -40,12 +40,12 @@ Monday, November 30, 2026, America/Los_Angeles. These 53 items are options you p
 | PICK152 | 1550 nm InGaAs receiver strips co-located at existing solar farms (shared land, grid tie, inverters; ~2.8 km2/GW), since silicon barely absorbs 1550 nm and ~1 u |
 | PICK163 | Sun-ring crossing timetable: sections part on a published schedule at each Earth-Sun-line crossing (~1 day, twice a year), so Earth is never shaded and observer |
 | PICK190 | Ice-store cooling for processing sections: make ice on cheap/surplus hours with the Pykrete/cold-core pieces and use it for condensers and electronics (ice_cold |
-| PICK202 | Split drive: hydraulic cylinders + linear guides + shear pins, about 1.38 m stroke a side (Grok) / other. |
-| PICK203 | Closed box: 45 ft x 102 in x 11 ft 6 in (Grok; 45 ft and 102 in are already in filed PPA-1). |
-| PICK205 | Outriggers hold the body while (Grok; filed PPA-1 already has stabilisers 44). |
-| PICK206 | Robot docks: both humanoid robots charge in side docks and walk out on catwalks after pins unlock (Grok). |
-| PICK207 | Stock list: tire stack, oil drums, gas cans, DC charge cabinet, compressor, extinguisher, fluids, side bins with counts (Grok's items for the msg 8). |
-| PICK208 | Power nose with no seats holding (Grok's form of the msg 2). |
+| PICK202 | Split drive: hydraulic cylinders + linear guides + shear pins, about 1.38 m stroke a side (project-tooling) / other. |
+| PICK203 | Closed box: 45 ft x 102 in x 11 ft 6 in (project-tooling; 45 ft and 102 in are already in filed PPA-1). |
+| PICK205 | Outriggers hold the body while (project-tooling; filed PPA-1 already has stabilisers 44). |
+| PICK206 | Robot docks: both humanoid robots charge in side docks and walk out on catwalks after pins unlock (project-tooling). |
+| PICK207 | Stock list: tire stack, oil drums, gas cans, DC charge cabinet, compressor, extinguisher, fluids, side bins with counts (project-tooling's items for the msg 8). |
+| PICK208 | Power nose with no seats holding (project-tooling's form of the msg 2). |
 | PICK240 | A hard inventory check: a trace bubble drops baits only on assets in the register; a flush command that names a non-inventory target is rejected. This is an imp |
 | PICK242 | Inflated baits fade faster than ordinary baits (using the already-logged rotate-and-fade, #54 / PPA-17 claim 130), so a curiosity false-positive window is short |
 | PICK256 | Turritopsis-style reset: planned whole-module renewal returns a unit toward as-new (bounded: each renewal recovers less than 100%). |

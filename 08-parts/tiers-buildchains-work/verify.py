@@ -1,5 +1,5 @@
 import subprocess, os, re, json
-L="/workspace/legal/"
+L="repo-path/legal/"
 BK=L+"backups/pre-tiers-buildchains-20261217-154008/"
 P=[
  ("MYSTERIUM-FIL-PN3467", "filed-follow-on-fixes-2026-12-17/MYSTERIUM-FIL-PN3467", "MYSTERIUM-FIL-PN3467", ["MYSTERIUM-FIL-PN3467-specification.pdf","MYSTERIUM-FIL-PN3467-drawings.pdf"], "MYSTERIUM-FIL-PN3467-specification.pdf", "MYSTERIUM-FIL-PN3467-drawings.pdf", ["MYSTERIUM-FIL-PN3467-filing-card.md","MYSTERIUM-FIL-PN3467-filing-card.pdf","MYSTERIUM-FIL-PN3467-patent-center-checklist.md","MYSTERIUM-FIL-PN3467-patent-center-checklist.pdf"]),
@@ -12,9 +12,9 @@ def pages(f): return int(subprocess.run(["pdfinfo",f],capture_output=True,text=T
 def text(f):
     if f.endswith(".pdf"): return subprocess.run(["pdftotext","-layout",f,"-"],capture_output=True,text=True).stdout
     return open(f,errors="replace").read
-brands = r"\b(Google|Microsoft|USB|Apple|Amazon|Intel|NVIDIA|Samsung|Qualcomm|Arduino|Raspberry|Android|Windows|iPhone|Bluetooth|Wi-Fi|Wifi|Tesla|OpenAI|ChatGPT|Grok|Linux|Python)\b"
+brands = r"\b(Google|Microsoft|USB|Apple|Amazon|Intel|NVIDIA|Samsung|Qualcomm|Arduino|Raspberry|Android|Windows|iPhone|Bluetooth|Wi-Fi|Wifi|Tesla|OpenAI|ChatGPT|Project-tooling|Linux|Python)\b"
 sealed = r"HelioMesh|strike-arm|TS-MC1|nuclear|uranium|Pykrete"
-internal = r"\bt\d{3,4}u\b|/workspace/|Grok Bot|\bReviewer\b|counsel note|COUNSEL|Claude|optional|LAWYER-HELD"
+internal = r"\bt\d{3,4}u\b|repo-path/|Project-tooling Bot|\bReviewer\b|counsel note|COUNSEL|Claude|optional|LAWYER-HELD"
 forbidden = r"\b(ok|okay|cleared|file-ready|covered|nothing is missing|at the ceiling)\b"
 claims = r"(?im)^\s*(\d+\.\s*)?CLAIMS?\b|what is claimed|I claim|we claim"
 report={}

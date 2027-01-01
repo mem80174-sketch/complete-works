@@ -2,8 +2,8 @@
 import os, re, subprocess, hashlib
 from pypdf import PdfReader
 
-b_chk = "/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/00-MYSTERIUM-BUNDLE-001-FILING-CHECKLIST-AND-WEB-ADS.md"
-q_chk = "/workspace/legal/provisional-packets-new/MYSTERIUM-Q4K-001/FILING-CHECKLIST-AND-WEB-ADS-MYSTERIUM-Q4K-001.md"
+b_chk = "repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/00-MYSTERIUM-BUNDLE-001-FILING-CHECKLIST-AND-WEB-ADS.md"
+q_chk = "repo-path/legal/provisional-packets-new/MYSTERIUM-Q4K-001/FILING-CHECKLIST-AND-WEB-ADS-MYSTERIUM-Q4K-001.md"
 
 b_add = """
 ---
@@ -85,17 +85,17 @@ def verify_packet(name, spec_pdf, draw_pdf, sb15a_cur, sb15a_bak, ion_base, phot
 
 verify_packet(
     "MYSTERIUM-BUNDLE-001",
-    "/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/01-MYSTERIUM-BUNDLE-001-SPECIFICATION.pdf",
-    "/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/02-MYSTERIUM-BUNDLE-001-DRAWINGS.pdf",
-    "/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/03-MYSTERIUM-BUNDLE-001-PTO-SB-15A-UNSIGNED.pdf",
-    "/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/backups-pre-all3-quantum-/03-MYSTERIUM-BUNDLE-001-PTO-SB-15A-UNSIGNED.pdf",
+    "repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/01-MYSTERIUM-BUNDLE-001-SPECIFICATION.pdf",
+    "repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/02-MYSTERIUM-BUNDLE-001-DRAWINGS.pdf",
+    "repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/03-MYSTERIUM-BUNDLE-001-PTO-SB-15A-UNSIGNED.pdf",
+    "repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/backups-pre-all3-quantum-/03-MYSTERIUM-BUNDLE-001-PTO-SB-15A-UNSIGNED.pdf",
     5100, 6100
 )
 verify_packet(
     "MYSTERIUM-Q4K-001",
-    "/workspace/legal/provisional-packets-new/MYSTERIUM-Q4K-001/01-MYSTERIUM-Q4K-001-SPECIFICATION.pdf",
-    "/workspace/legal/provisional-packets-new/MYSTERIUM-Q4K-001/02-MYSTERIUM-Q4K-001-DRAWINGS.pdf",
-    "/workspace/legal/provisional-packets-new/MYSTERIUM-Q4K-001/03-MYSTERIUM-Q4K-001-PTO-SB-15A-UNSIGNED.pdf",
-    "/workspace/legal/provisional-packets-new/MYSTERIUM-Q4K-001/backups-pre-all3-quantum-/03-MYSTERIUM-Q4K-001-PTO-SB-15A-UNSIGNED.pdf",
+    "repo-path/legal/provisional-packets-new/MYSTERIUM-Q4K-001/01-MYSTERIUM-Q4K-001-SPECIFICATION.pdf",
+    "repo-path/legal/provisional-packets-new/MYSTERIUM-Q4K-001/02-MYSTERIUM-Q4K-001-DRAWINGS.pdf",
+    "repo-path/legal/provisional-packets-new/MYSTERIUM-Q4K-001/03-MYSTERIUM-Q4K-001-PTO-SB-15A-UNSIGNED.pdf",
+    "repo-path/legal/provisional-packets-new/MYSTERIUM-Q4K-001/backups-pre-all3-quantum-/03-MYSTERIUM-Q4K-001-PTO-SB-15A-UNSIGNED.pdf",
     700, 1000
 )

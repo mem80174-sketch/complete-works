@@ -1,5 +1,5 @@
 import os, numpy as np, torch
-os.environ['HF_HOME']='/workspace/kvbench-hf'; os.environ['HF_HUB_OFFLINE']='1'; os.environ['HF_DATASETS_OFFLINE']='1'
+os.environ['HF_HOME']='repo-path/kvbench-hf'; os.environ['HF_HUB_OFFLINE']='1'; os.environ['HF_DATASETS_OFFLINE']='1'
 torch.set_num_threads(4)
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from datasets import load_dataset

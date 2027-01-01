@@ -10,8 +10,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas as rlcanvas
 from xml.sax.saxutils import escape
-W='/workspace/legal/09-new-ideas/STANDALONE-CATCHUP-WORK-2026-12-12'
-O='/workspace/legal/09-new-ideas/STANDALONE-CATCHUP-PARTS-ASSEMBLY-FIRMWARE-2026-12-12'
+W='repo-path/legal/09-new-ideas/STANDALONE-CATCHUP-WORK-2026-12-12'
+O='repo-path/legal/09-new-ideas/STANDALONE-CATCHUP-PARTS-ASSEMBLY-FIRMWARE-2026-12-12'
 B=json.load(open(W+'/blocks.json'))
 blocks=B['blocks']; TITLE=B['title']
 # ---------- Markdown

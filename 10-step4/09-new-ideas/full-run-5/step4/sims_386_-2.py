@@ -7,7 +7,7 @@ half segments, + and +x and more, fold-in segments, 1-4 or more prisms, diodes o
   DERIVED= computed from the two above by first-order physics.
 No value is put in as the. JX-PPA-040 is not edited. No shape, prism, tilt or medium is locked. Nothing measured; bench is not the test."""
 import math, statistics as st, sys, re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4')
 import sims_386_t4255u as O
 W=O.W; r=O.r; comp=O.comp
 the={'':'test all mats and states ... different tilts ... fold in line segments','':'',
@@ -138,4 +138,4 @@ if __name__=='__main__':
     for k,f in MODELS.items:
         v=f; v['run']=' run,  fix pass'; R[k]=v
         n=len(re.findall(r'ASSUMED',json.dumps(v))); print(k,'|',v['worst'],v['mid'],v['best'],'| ASSUMED tokens',n,'|',v['verdict'][:50])
-    json.dump({'when':time.strftime('%Y-%m-%d %H:%M PT'),'run':' run,  fix pass (#386 leftovers re-executed with SWEEP / PUBLIC / DERIVED inputs)','results':R},open('/workspace/legal/09-new-ideas/full-run-/RESULTS-386-LEFTOVERS-.json','w'),indent=1)
+    json.dump({'when':time.strftime('%Y-%m-%d %H:%M PT'),'run':' run,  fix pass (#386 leftovers re-executed with SWEEP / PUBLIC / DERIVED inputs)','results':R},open('repo-path/legal/09-new-ideas/full-run-/RESULTS-386-LEFTOVERS-.json','w'),indent=1)

@@ -1,5 +1,5 @@
 # 06 — Manufacturing guide, spec sheet, risks, opinions (PRIVATE)
-*Draft. Companies are named because public sources show they offer the capability. None has been contacted and nothing has been sent. Timelines are ESTIMATES unless a source is cited. Opinions are review/Grok Bot's.*
+*Draft. Companies are named because public sources show they offer the capability. None has been contacted and nothing has been sent. Timelines are ESTIMATES unless a source is cited. Opinions are review/project-tooling's.*
 
 ## 1. Process flow (per tower; FIG. 1 numerals)
 1. **Memory dies (104).** Standard DRAM wafers with *no data TSVs*, only power/ground TSVs (114), thinned to about 35 µm. Each die gets a photodetector/colour-drop area (120). → DRAM fab.
@@ -76,7 +76,7 @@ Laser modules (ELSFP-class at about 2 W optical each, ESTIMATE): Gen-1 needs abo
 - 4–8 high thermal/optical test vehicle with a partner: 12–24 months.
 - Gen-1 product with a licensee: 3–5 years. Gen-2: 5–8 years, gated by 16-high hybrid bonding (HBM5-era per bits-chips) and laser supply (8-λ ELSFP 1H 2027 per Lumentum).
 
-## 7. Opinions and recommendations (review/Grok Bot)
+## 7. Opinions and recommendations (review/project-tooling)
 1. **File the provisional first, fast.** It is cheap ($65 micro-entity, if eligible) and locks the 12–13 Nov 2026 conception into a priority date. Then show partners only under NDA, and only after filing.
 2. **Lead with Gen-1 Middle (C2, 0+12).** It is the best balance of "buildable soon" and "6× HBM4E-class bandwidth". Gen-1 Best/Gen-2 are the vision for licensees' roadmaps.
 3. **Most total money: non-exclusive, field-of-use licences, not a sale.** Separate fields (HBM/DRAM makers; GPU/accelerator makers; photonics/CPO vendors; packaging/OSAT; defense via the separate application). Each field pays an upfront fee plus a running royalty per stack. Many licensees beat one buyer, and one exclusive buyer can shelve the invention. Consider **one exclusive proof-of-concept partner limited in time and field** (e.g. 18–24 months, one field) that funds prototypes in exchange for a royalty discount. A sale only makes sense if an offer exceeds the discounted value of several licences (counsel / licensing broker to value).

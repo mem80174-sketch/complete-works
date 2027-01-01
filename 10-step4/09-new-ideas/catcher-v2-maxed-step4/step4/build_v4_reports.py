@@ -5,7 +5,7 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, PageBreak
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 
-RUN_DIR = "/workspace/legal/09-new-ideas/catcher-v2-maxed-step4-"
+RUN_DIR = "repo-path/legal/09-new-ideas/catcher-v2-maxed-step4-"
 V4 = os.path.join(RUN_DIR, "step4")
 S = json.load(open(os.path.join(V4, "CATCHER-V4-STEP4-SUMMARY.json")))
 

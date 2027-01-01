@@ -2,7 +2,7 @@
 
  (America/Los_Angeles / Pacific Time). **DRAFT FOR the REVIEW.** optional proposals. Not filed. Not a clearance or a legal opinion.
 
-Go: (“Next phase please”), carrying out the claims/draft-update step of. Filed packets were not edited. Nothing was filed, sent, paid, or unsealed. Phase 5 was not started. **Not file-ready.**
+Go: (“Next phase”), carrying out the claims/draft-update step of. Filed packets were not edited. Nothing was filed, sent, paid, or unsealed. Phase 5 was not started. **Not file-ready.**
 
 ## Counts
 - 37 families: 10 unfiled-update (PN-4 / PPA-21, PN-5A–D, PN-6, PN-7, PPA-19, PPA-20A, PPA-20B), 9 extras (P20 omitted from claims), 18 filed-NP outlines.

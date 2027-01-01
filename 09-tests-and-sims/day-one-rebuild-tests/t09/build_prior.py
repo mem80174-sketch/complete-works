@@ -4,9 +4,9 @@ H=os.path.dirname(os.path.abspath(__file__))
 D=load('display'); O=load('holo'); P=load('partners')
 V=O['versions']; C=D['chimney']; S=D['stack']
 f0=lambda x:f'{x:,.0f}'; f1=lambda x:f'{x:.1f}'
-R='/workspace/rev6-prov/'; M=R+'staged_monitor/'; LS=M+'layerstack/'; LP=M+'lightpower/'; ST=R+'staged_stand/'; SP=R+'staged_spread/scripts/'
-N='/workspace/legal/09-new-ideas/'; FR='/workspace/legal/fair-retest-2026-12-29/batch3-devices/tests/'
-IH='/workspace/unfiled-ideas/interactive-holo/'
+R='repo-path/rev6-prov/'; M=R+'staged_monitor/'; LS=M+'layerstack/'; LP=M+'lightpower/'; ST=R+'staged_stand/'; SP=R+'staged_spread/scripts/'
+N='repo-path/legal/09-new-ideas/'; FR='repo-path/legal/fair-retest-2026-12-29/batch3-devices/tests/'
+IH='repo-path/unfiled-ideas/interactive-holo/'
 T=[
 ('holo gap model',IH+'model.py','filed voxels 7,497 / 14,990 / 21,430 with change-only','holo.py versions',f"{f0(V['v5_filed_40']['voxels'])} / {f0(V['v5_filed_80']['voxels'])} / {f0(V['v5_filed_120']['voxels'])} voxels at 30 Hz with 125 capsules"),
 ('holo eye safety and max voxel',IH+'HOLO-EYE-SAFETY-AND-MAX-VOXEL-DEC18.py','laser filler needs a Class 1 chamber','holo.py laser',f"10% duty gives {f0(O['laser']['0.1']['per_frame'])} points per frame at {f0(O['laser']['0.1']['x_class1'])}x the Class 1 average"),
@@ -55,13 +55,13 @@ T=[
 ('Step 4 Dec 17 SIM-HYB-19',N+'STEP4-SUPER-COMBINE-2026-12-17/SYLDRUN-CUDA-ADDON-2026-12-17','1.64 to 2.63x work per watt','partners.py 046, 047',f"control layer saves {P['040']['046']['save_vs_slow']*100:.0f}% vs slow; Cuda replacement needs {P['040']['047']['needed_for_60rt_at_424']:.2f}x for 60 fps ray tracing at 424 W"),
 ('Step 4 Dec 20 gearless holo',N+'step4-sunday-complete-2026-12-20/SIM-COVERAGE-SUNDAY-2026-12-20.md','gearless holo knob 0.16 to 0.40','holo.py versions; partners.py 026','holo works without glasses; hand tracking latency about 15 ms'),
 ('Step 4 crystal monitor item',N+'run-step4-all-against-all-/step4/OPEN-CATALOG-.json','crystal monitor item','partners.py 011',f"crystal core {P['040']['011']['rel']:.2f}x baseline"),
-('Step 4 all Sunday catalog','/workspace/legal/step4-all-sunday-0928/build_catalog.py','catalog entries for holo and display','catalog-and-knob-review.csv','catalog items grouped and listed as owed'),
+('Step 4 all Sunday catalog','repo-path/legal/step4-all-sunday-0928/build_catalog.py','catalog entries for holo and display','catalog-and-knob-review.csv','catalog items grouped and listed as owed'),
 ('Step 4 all against all Dec 18',N+'run-step4-all-against-all-','holographic software item','holo.py versions','physical holo modeled; software-only holographic item not modeled'),
 ('Step 4 Dec 10',N+'SUPER-COMBINE-DEC10-R2/INCLUSION-MATRIX.csv','holographic software may help','holo.py versions','physical holo modeled'),
 ('Step 4 Christmas all against all',N+'step4-christmas-all-against-all-2026-12-25/SIM-COVERAGE.md','no holo or display simulation found','partners.py later','later knobs screened'),
 ('Step 4 restored all Dec 20',N+'step4-restored-all-2026-12-20/STEP4-RESTORED-ALL-REPORT.json','no holo or display simulation found','partners.py later','later knobs screened'),
-('Step 4 bundle 10 Dec 27','/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/step4/COMBINE-RESULTS.json','3D cube and laser prism interconnect','partners.py later','interconnect gain carried from t08a-review'),
-('Step 4 bundle 11 Dec 27','/workspace/legal/bundle-11-3d-conical-stack-2026-12-27/step4','3D conical stack knobs','private/later-knobs-screen.csv','screened; most owed'),
+('Step 4 bundle 10 Dec 27','repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/step4/COMBINE-RESULTS.json','3D cube and laser prism interconnect','partners.py later','interconnect gain carried from t08a-review'),
+('Step 4 bundle 11 Dec 27','repo-path/legal/bundle-11-3d-conical-stack-2026-12-27/step4','3D conical stack knobs','private/later-knobs-screen.csv','screened; most owed'),
 ('Step 4 old-TV ideas',N+'supermax-step4-','old-TV mechanisms','partners.py 145','folding screen modeled'),
 ('console test t08','tests/t08/RESULT.md','console with separate screen cooling','partners.py 039',f"screen {f1(P['040']['039']['screen_T_separate'])} C when cooled separately"),
 ('HyperID review t08a-review','tests/t08a-review/RESULT.md','wired HyperID about even with a chip package','partners.py 014',f"wired {P['040']['014']['wired']:.2f}x"),

@@ -1,8 +1,8 @@
 import json,subprocess,os,markdown
-R='/workspace/legal/09-new-ideas/spidey-builders-/'
+R='repo-path/legal/09-new-ideas/spidey-builders-/'
 X=json.load(open(R+'sims/SIMS--RESULTS.json')); N=X['new']
 D=json.load(open(R+'step4/sims/SUPERMAX--RESULTS.json'))
-NU=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+NU=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
 le=N['leg_extension_88']; lb=N['large_builder_88']; sc=N['small_climber_88']; sf=N['size_family_88']; mh=N['motherload_hive_88']
 L=[];A=L.append
 A('# Spidey builders: size family, leg extensions, climbers and the motherload hive (–)\n')
@@ -55,7 +55,7 @@ A('- **SEALED LINE S-G** (new): S-G1 rapid field fortification by the mega build
 A('## 8. Physical tests needed (no invented numbers)\n')
 A('Leg-extension tip-over and structural tests with outriggers; large-builder wind-tunnel; climber adhesion on real dusty/wet/crumbling surfaces and climb+print bench; fleet schedule/ops sim for the size-family speed-up; hive uptime and cost-per-m from a real project; resupply cadence trials.\n')
 A('## 9. New sealed choices #95–#101 (optional ideas, NOT picked; the to accept or decline)\n')
-for l in open('/workspace/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md',encoding='utf-8'):
+for l in open('repo-path/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md',encoding='utf-8'):
     if l[:3] in ('95.','96.','97.','98.','99.') or l[:4] in ('100.','101.'): A('- **#'+l.split('.')[0]+'** '+l.split('.',1)[1].strip)
 A('\n## 10. Checks\n')
 A('- Backups and checksums at the start and end (PPA-17, PPA-18 and filing packet SHA256 all OK; protected tree 124/124; claims v9–v11 unchanged). Filed packets untouched. Files 600, folders 700, umask 077.')
@@ -67,7 +67,7 @@ css='<style>body{font-family:DejaVu Sans,Arial;font-size:10px;margin:18px}table{
 open(R+'t.html','w').write('<html><head><meta charset="utf-8">'+css+'</head><body>'+markdown.markdown('\n'.join(L),extensions=['tables'])+'</body></html>')
 subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--no-pdf-header-footer',f'--print-to-pdf={R}RESULTS-.pdf','file://'+R+'t.html'],stderr=subprocess.DEVNULL,stdout=subprocess.DEVNULL,timeout=120); os.remove(R+'t.html')
 # audit files
-REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+REG=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 M=['# INCLUSION MATRIX –\n','| Idea | The words (verbatim) | Earliest id/date | Where included | Sims/tests | Status |','|---|---|---|---|---|---|',
 '| larger builder, extends from legs | "" |   | #305, HSPYBIG1, HSPYLEGEXT1 | large_builder_88, leg_extension_88; T7 | PARTIAL/PASS |',
 '| smaller ones that climb and build | "" |  | HSPYSMALL1 | small_climber_88 | PASS (swarm) |',

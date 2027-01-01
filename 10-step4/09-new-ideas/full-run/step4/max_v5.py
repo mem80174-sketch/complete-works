@@ -2,7 +2,7 @@
 All numbers are cited anchors + documented scalings, or stay needs_measurement with the named bench test.
 First-order pointers, not proof. Quantum limit stays the floor; nothing beats it."""
 import sys, json, math, datetime
-RUN='/workspace/legal/09-new-ideas/full-run-/'
+RUN='repo-path/legal/09-new-ideas/full-run-/'
 sys.path[:0]=[RUN+'sims',RUN+'step4']
 import q69_tests as T
 V4=json.load(open(RUN+'step4/MAX-V4.json'))

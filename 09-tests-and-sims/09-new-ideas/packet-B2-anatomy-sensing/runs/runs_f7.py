@@ -1,7 +1,7 @@
 # F7 runs, Dec 10 2026. Labels: PUBLIC (published relation or value), DERIVED (math on PUBLIC), MODELED (ASSUMED inputs swept worst/mid/best).
 import json, math, itertools
 R = {}
-NIR = json.load(open('/workspace/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))['NIR_pct_2025e']
+NIR = json.load(open('repo-path/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))['NIR_pct_2025e']
 # A. cochlea-type strip in a lane wall
 g = lambda x: 165.4*(10**(2.1*x)-0.88)   # Greenwood 1990, human, x from apex (PUBLIC)
 R['A_greenwood_endpoints_Hz (DERIVED)'] = dict(apex=g(0.0), base=g(1.0), mid=g(0.5))

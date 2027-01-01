@@ -1,6 +1,6 @@
 
 import re, glob, json
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 PK={'V':('packet-B2-vessel-gyro','src/B2-vessel-gyro-spec.md',100,299,11000,3),'T':('packet-B2-two-note-trumpet','src/B2-trumpet-spec.md',300,399,11000,3),'C':('packet-B2-chaos-uses','src/B2-chaos-spec.md',400,499,11000,3),'F7':('packet-B2-anatomy-sensing','src/PPA-B2F7-spec-built.md',10100,10399,1400,5),'F8':('packet-B2-see-through-relay','src/PPA-B2F8-spec-built.md',10400,10699,1400,5)}
 for k,(d,sp,lo,hi,add,w) in PK.items():
     files=[B+d+'/'+sp]+sorted(glob.glob(B+d+'/src/figs/FIG-*.svg'))

@@ -3,7 +3,7 @@
 Nothing here edits a model file. Every assumption is tagged A. Outputs: results/space_sims.json and charts/*.png"""
 import sys, json, math, re, itertools, os, time
 from pathlib import Path
-H = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT = Path(__file__).resolve.parent
+H = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT = Path(__file__).resolve.parent
 (OUT/"results").mkdir(exist_ok=True); (OUT/"charts").mkdir(exist_ok=True)
 sys.argv = [sys.argv[0]]
 import importlib.util

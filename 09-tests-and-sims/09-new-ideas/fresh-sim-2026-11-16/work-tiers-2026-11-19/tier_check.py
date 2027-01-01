@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os, sys, re, json, csv, hashlib, glob, collections
 os.environ["OMP_NUM_THREADS"] = "1"
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); FS = os.path.dirname(HERE); LG = "/workspace/legal"
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); FS = os.path.dirname(HERE); LG = "repo-path/legal"
 import tier_catalog as TC
 T = TC.T; res = []
 def chk(i, t, ok, d=""): res.append((i, t, bool(ok), d)); print(("PASS " if ok else "FAIL "), i, t, "|", str(d)[:200])

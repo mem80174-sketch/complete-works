@@ -3,8 +3,8 @@
  energy conservation (shed heat <= heat made; recapture <= Carnot), shares 0..1, device limits stated in the sim (95 C HBM limit, PUBLIC), PUBLIC silicon junction limit 150 C, PUBLIC historical ranges for economic rates.
 No optional-picked value remains in these sims' results."""
 import sys,json,math,itertools
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
-R='/workspace/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
+R='repo-path/legal/09-new-ideas/full-run-/'
 out={}
 def rng(a,b,n): return [a+(b-a)*i/(n-1) for i in range(n)]
 # 1 gyro power: rotor rim-speed limit from ALL mats (thin ring hoop stress rho v^2 = sigma -> v_max = sqrt(sigma/rho))
@@ -107,7 +107,7 @@ json.dump(out,open(R+'WALKS-.json','w'),indent=1,default=str)
 print({k:v.get('stopped_by') for k,v in out.items},G.report)
 # 10 ship powering: speed. The ship words give no speed number or start ("favor speed, or strength ..."; "objectives like speed or stability"), so speed is walked from rest upward (try-all);
 #    the friction model has no top of its own, so the walk is carried through and past the PUBLIC displacement-hull hump marker (Froude ~0.4-0.5, PUBLIC, not the, not a stop) to Fr 1.0 (planing regime begins, PUBLIC marker)
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import sims_t4047u as S47
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import sims_t4047u as S47
 grid={}
 for Lm in [1,2,5,10,20,50,100,150,200]:
     for Fr in [round(0.05*i,2) for i in range(1,21)]:

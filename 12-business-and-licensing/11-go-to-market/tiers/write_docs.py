@@ -1,5 +1,5 @@
 import json, os, hashlib
-G='/workspace/legal/11-go-to-market'; W='/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20'
+G='repo-path/legal/11-go-to-market'; W='repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20'
 rows=json.load(open(G+'/tiers-/TIERS--ROWS.json'))
 by=lambda tag:[r for r in rows if tag in r['tiers'].split]
 def nums(rs): return ', '.join('#%d'%r['n'] for r in rs)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # PRIVATE - TRADE SECRET - DO NOT SHARE
-# ACIS-151 Wave-3 Private and Syldrun Leftover-Closer. .
+# ref-item Wave-3 Private and Syldrun Leftover-Closer. .
 # Paper models only. Deterministic: fixed seeds 151 / 1510 / 4151, no clock reads.
 # Tags: [PUBLISHED] literature value (recalled, re-verify before citing), [MODELED] simulation output,
 # [DERIVED] closed form from stated inputs, [ASSUMED] input chosen for this run.
@@ -40,7 +40,7 @@ W2 = {
 }
 
 R = {"meta": {
-    "task": "ACIS-151 Wave-3 private and Syldrun leftover-closer",
+    "task": "ref-item-151 Wave-3 private and Syldrun leftover-closer",
     "inventor": "the project",
     "seeds": [151, 1510, 4151],
     "note": "paper models; every result needs hardware prototyping, bench tests and red-teaming",

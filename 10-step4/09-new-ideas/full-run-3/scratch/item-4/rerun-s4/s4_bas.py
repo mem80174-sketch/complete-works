@@ -201,7 +201,7 @@ def a2:
 def partB:
     out = {}
     # B1: Syldrun Lane A (the method, coordinate descent) tunes the film process parameters; compare to exhaustive + random
-    FS = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; [sys.path.insert(0, p) for p in (FS + "/work-final-2026-11-19", FS + "/work-combine-2026-11-19", FS + "/work-race-g1-2026-11-19")]; os.environ.setdefault("OMP_NUM_THREADS", "1")
+    FS = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; [sys.path.insert(0, p) for p in (FS + "/work-final-2026-11-19", FS + "/work-combine-2026-11-19", FS + "/work-race-g1-2026-11-19")]; os.environ.setdefault("OMP_NUM_THREADS", "1")
     try:
         from lane_util import lane_A
         res = {}

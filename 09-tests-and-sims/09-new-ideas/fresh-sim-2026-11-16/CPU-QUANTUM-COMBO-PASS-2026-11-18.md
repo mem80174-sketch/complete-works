@@ -101,7 +101,7 @@ Quantum honesty: classical optical gating is not a qubit, not error correction, 
 | 1.7 | FN, PU, FG, DP, CC | FN: 17 Nov 2026,; claims 196-197, 199; PU: 17 Nov 2026,; claims 159-161, 166-168, 173-174; FG: 17 Nov 2026,; claims 150-151, 162-164; DP: 17 Nov 2026,; claims 169-172; CC: 16 Nov 2026 (afternoon); CONCEPT §23.20, §31.8 (classes C1-C5) | No-fan package cooling, a pump on heat plus power, flood-gate valves, and dropping the biggest power cost serve whatever core sits inside. | T | ASSIST | N | Cooling and power only. The core is untouched. |
 | 1.8 | RR, SZ | RR: CONCEPT §11.7, §31 items 27 and 45; claims 94, 96; SZ: 17 Nov 2026,; claims 184-195; CONCEPT §28 | A tower that lost a column keeps working by rerouting, and can be sold as a lower tier. The package keeps running around a fault. | T | WEAK | I, N | Memory reliability, not core logic. |
 
-Missing: how a core reads, decodes and runs an instruction; the pipeline; the instruction set. Wish only: 16 Nov “” and 17 Nov “I want to design my own new CPU”.
+Missing: how a core reads, decodes and runs an instruction; the pipeline; the instruction set. Wish only: 16 Nov “” and 17 Nov “the design aims to design my own new CPU”.
 
 ### P2 Math unit (ALU)
 

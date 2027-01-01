@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Day-1 audit (Dec 11, 2026) read-only scanner. Reads packets; writes only into this private audit folder.
 import os, re, json, subprocess, hashlib, glob
-B='/workspace/legal/09-new-ideas/'
-OUT='/workspace/legal/trade-secrets-private/DAY1-PRIVATE-AUDIT-DEC11/'
+B='repo-path/legal/09-new-ideas/'
+OUT='repo-path/legal/trade-secrets-private/DAY1-PRIVATE-AUDIT-DEC11/'
 cfg=json.load(open(B+'COMBINED-CLAIMS-REVIEW-DEC11/scripts/phase3-claims.json'))
 import csv
 summ={r['docket']:r for r in csv.DictReader(open(B+'COMBINED-CLAIMS-REVIEW-DEC11/PACKET-BUILD-SUMMARY.csv'))}

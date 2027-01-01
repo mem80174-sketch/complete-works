@@ -2,7 +2,7 @@
 """Build one-page teaser (full + no-PN-9A) and per-company variants. 1080x1920 phone page."""
 import subprocess, os, re, html, glob
 from pathlib import Path
-OUT = Path("/workspace/legal/11-go-to-market/outreach-/teaser")
+OUT = Path("repo-path/legal/11-go-to-market/outreach-/teaser")
 VAR = OUT / "variants"
 
 LINES = {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hot-loop screen using ONLY the existing methods (the direction, 12:47 AM 17 Nov 2026). Problem/goal from Grok Bot analysis (hot-tolerant
+"""Hot-loop screen using ONLY the existing methods (the direction, 12:47 AM 17 Nov 2026). Problem/goal from Project-tooling Bot analysis (hot-tolerant
 towers to shrink space radiators and avoid chillers); combination/direction = project; mechanisms = the existing methods. Generic materials = options.
 Model: work-merged fixed-seed ceiling-v4 (RNG keyed by crc32, deterministic). Chip limits UNCHANGED (DRAM/tower 85 C, GPU 105 C): the methods are
 tested for how hot the coolant LOOP can run, not for raising silicon limits (that part is §28's optional-suggested option).

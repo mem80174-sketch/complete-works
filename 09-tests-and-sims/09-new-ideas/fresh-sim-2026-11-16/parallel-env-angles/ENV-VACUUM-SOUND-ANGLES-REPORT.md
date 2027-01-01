@@ -34,7 +34,7 @@ This pass **builds on** the main job's first pass (`../_handoff-env-angles.md`, 
 | 11:50 PM | "…made is US only … ." | sourcing in every section |
 | **12:10 AM (17 Nov)** | **""** | **§5 (new)** |
 
-The 10:40 PM–11:50 PM ideas are already in the decisions log (main job, with backups). **The 12:10 AM idea is not yet in the decisions log**, because this job may only write inside its own folder. MERGE-NOTES item M0 gives the exact entry for the main job to append. All specific values (angles, ratios, devices) are Grok Bot implementation options. Inventorship is a question for counsel.
+The 10:40 PM–11:50 PM ideas are already in the decisions log (main job, with backups). **The 12:10 AM idea is not yet in the decisions log**, because this job may only write inside its own folder. MERGE-NOTES item M0 gives the exact entry for the main job to append. All specific values (angles, ratios, devices) are project-tooling implementation options. Inventorship is a question for counsel.
 
 ## How it was checked (seeds and runs)
 

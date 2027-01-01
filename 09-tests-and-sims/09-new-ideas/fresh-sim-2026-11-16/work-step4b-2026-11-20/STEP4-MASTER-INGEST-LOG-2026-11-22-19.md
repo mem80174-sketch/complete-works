@@ -9,6 +9,6 @@
 - The recollection was checked against the on-record leftovers and was not used to invent a close.
 - Nothing filed or paid.
 - Inventorship 100% the project. review is not a co-inventor. No recipes. No nuclear details. No claim text.
-- Report: STEP4--UNLOCKED-LOG-AND-CARD-CHECK.md (– honesty remains in STEP4---DRIVERS-AMPS-DIRECTION-COUNT-SHAPES.md)
+- Report: STEP4--UNLOCKED-LOG-AND-CARD-repository-notes (– honesty remains in STEP4---DRIVERS-AMPS-DIRECTION-COUNT-SHAPES.md)
 - Ingest: rows 156/156; the knobs 178; materials 11; word tags 538; cards 176; new quantified ev sims 0.
 - Softcheck: CARD1, CARD2, SYL-S1, SYL-S2 remain adjust_keep / open; must_drop empty; issueable unchanged. Softcheck as_of, America/Los_Angeles.

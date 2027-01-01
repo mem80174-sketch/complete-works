@@ -1,7 +1,7 @@
 
 import csv,collections
 csv.field_size_limit(10**8)
-for p in ['/workspace/legal/09-new-ideas/chain-coverage-/CHAIN-LEDGER-.csv','/workspace/legal/09-new-ideas/DAY1-FULL-AUDIT-DEC11/UNFILED-21-AUDIT.csv']:
+for p in ['repo-path/legal/09-new-ideas/chain-coverage-/CHAIN-LEDGER-.csv','repo-path/legal/09-new-ideas/DAY1-FULL-AUDIT-DEC11/UNFILED-21-AUDIT.csv']:
     R=list(csv.DictReader(open(p,errors='replace')))
     ks=list(R[0]); print(p,len(R),ks)
     for k in ks:

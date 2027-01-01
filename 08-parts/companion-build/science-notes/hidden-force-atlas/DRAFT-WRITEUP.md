@@ -1,6 +1,6 @@
 # Hidden-force atlas: a sourced scaffold for exclusion maps
 
-the project, with the AI assistant review (Grok Bot).
+the project, with the AI assistant review (project-tooling).
 
 ## Aim
 Hidden-sector searches are reported on different axes (Yukawa alpha-lambda, dark-photon epsilon-mass, Delta Neff, sigma/m, direct detection). We collect the bounds used by our modules on one page and keep **quoted** numbers strictly apart from **our own derived** ones, with a verification flag on every row.

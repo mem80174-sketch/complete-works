@@ -1,5 +1,5 @@
 # PRIVATE-RANKING (sealed; do not publish)
-Credit: the project, with the AI assistant review (Grok Bot). Same formula as the public DISCOVERY-RANKING (DC = p x S x D x (1-R)); rows here are partner-lab, Tier-4 and the-invention rows kept out of the public file. Inputs are judgement; twin numbers come from the files named. No new numbers invented: costs/hours are "partner-lab, quote needed".
+Credit: the project, with the AI assistant review (project-tooling). Same formula as the public DISCOVERY-RANKING (DC = p x S x D x (1-R)); rows here are partner-lab, Tier-4 and the-invention rows kept out of the public file. Inputs are judgement; twin numbers come from the files named. No new numbers invented: costs/hours are "partner-lab, quote needed".
 
 | row | axis | tier | S | D | R | p_prior | note |
 |---|---|---|---|---|---|---|---|

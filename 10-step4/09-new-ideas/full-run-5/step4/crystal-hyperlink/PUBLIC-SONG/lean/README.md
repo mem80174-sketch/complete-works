@@ -1,6 +1,6 @@
 # Lean 4 checks 
 
-Credit: the project, with the AI assistant review (Grok Bot). Project: `SongProofs/` (Lean 4 v4.36.0 + Mathlib, created with `lake new SongProofs math`; no earlier Mathlib project was found on this box).
+Credit: the project, with the AI assistant review (project-tooling). Project: `SongProofs/` (Lean 4 v4.36.0 + Mathlib, created with `lake new SongProofs math`; no earlier Mathlib project was found on this box).
 
 **Lean proves the math, not the physics.** Each theorem checks a formula the pipeline uses. Whether air, oil and speakers obey that formula is a separate question for the bench.
 

@@ -1,6 +1,6 @@
 import csv,collections,json,re
-W=[json.loads(l) for l in open('/workspace/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl')]
-M={r['row']:r for r in csv.DictReader(open('/workspace/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv'))}
+W=[json.loads(l) for l in open('repo-path/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl')]
+M={r['row']:r for r in csv.DictReader(open('repo-path/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv'))}
 print('map rows', len(M), 'words rows', len(W))
 mism=0
 for i,w in enumerate(W):

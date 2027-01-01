@@ -86,7 +86,7 @@ Parsed: Part A 1279, Part B 521, appended t-messages 41 (ids, W2 card answer,). 
 | A | 0377 | ? |
 | A | 0383 |  |
 | A | 0384 |  |
-| A | 0403 | Yes please make.it correct |
+| A | 0403 | Yes make.it correct |
 | A | 0471 |  possibl |
 | A | 0497 |  🙏 😀 |
 | A | 0537 |  |

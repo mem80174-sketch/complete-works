@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # PRIVATE - TRADE SECRET - DO NOT SHARE
-# ACIS-157 Load-bearing core: zero-contact fluid / field levitation, plus Switchoff 7-path upgrade
+# ref-item Load-bearing core: zero-contact fluid / field levitation, plus Switchoff 7-path upgrade
 # and "Pasta-Maker" piggyback extrusion. .
 # Paper models only. Deterministic: fixed seeds 157 / 1570 / 5157, no clock reads.
 # Tags: [PUBLISHED] literature value (recalled, re-verify before citing), [MODELED] simulation output,
@@ -21,7 +21,7 @@ W3 = {"aerogel_band_mean_dB": -106.926, "aerogel_worst_dB": -44.3275, "aerogel_S
       "aerogel_QZS_columns_1pct_worst_dB": -44.3634, "gap_worst_dB": 16.7888,
       "switchoff_2of5_owner": 0.997175, "switchoff_phone_lost": 0.945, "piggyback_attack_mode_catch": 0.507239,
       "piggyback_energy_audit_H1024": 0.494503}
-R = {"meta": {"task": "ACIS-157 load-bearing fluid / field levitation core + Switchoff 7-path + Pasta-Maker extrusion",
+R = {"meta": {"task": "ref-item-157 load-bearing fluid / field levitation core + Switchoff 7-path + Pasta-Maker extrusion",
               "inventor": "the project", "seeds": [157, 1570, 5157],
               "note": "paper models; every result needs hardware prototyping, bench tests and red-teaming",
               "wave3_anchors": W3}}

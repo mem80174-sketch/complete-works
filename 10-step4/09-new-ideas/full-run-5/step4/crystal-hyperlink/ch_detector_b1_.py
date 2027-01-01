@@ -13,7 +13,7 @@ def png(fig, name):
     p = DD/name; tmp = str(p)+".tmp.png"; fig.savefig(tmp, dpi=130, bbox_inches="tight"); plt.close(fig)
     if not p.exists: wnew(p, Path(tmp).read_bytes)
     os.remove(tmp)
-R = {"credit": "the project, with the AI assistant review (Grok Bot)", "principle": "Known-physics predictions; a simulation cannot show new physics."}
+R = {"credit": "the project, with the AI assistant review (Project-tooling Bot)", "principle": "Known-physics predictions; a simulation cannot show new physics."}
 # ---- oil: Faraday wavelength (subharmonic f/2 = 40 Hz for an 80 Hz drive) ----
 kF = k_capgrav(40.0); lamF = 2*math.pi/kF
 k80 = k_capgrav(80.0)

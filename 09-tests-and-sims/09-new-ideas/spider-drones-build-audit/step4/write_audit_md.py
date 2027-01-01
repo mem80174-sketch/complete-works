@@ -1,5 +1,5 @@
 import json,collections,datetime
-R='/workspace/legal/09-new-ideas/spider-drones-build-audit-/'
+R='repo-path/legal/09-new-ideas/spider-drones-build-audit-/'
 r=json.load(open(R+'step4/BUILD-AUDIT-.json')); K=json.load(open(R+'step4/PACKET-BUILD-GRADES-.json'))
 NOTPROD={41,88,90,120,124,44,45,193}
 for x in r:

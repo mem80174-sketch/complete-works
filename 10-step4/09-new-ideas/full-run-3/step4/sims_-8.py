@@ -5,8 +5,8 @@ No invented inches, shaft count, shaft size, flame spec, joints, internals, hole
 Sweeps and EXAMPLE inputs are labelled NOT the. Public textbook constants are labelled PUBLIC.
 Importing this module computes nothing; MODELS are called by loops_.py only."""
 import math, json, os, re
-RERUN='/workspace/legal/09-new-ideas/full-run-/scratch//rerun-s4/ck/'
-STEP4='/workspace/legal/09-new-ideas/full-run-/step4/'
+RERUN='repo-path/legal/09-new-ideas/full-run-/scratch//rerun-s4/ck/'
+STEP4='repo-path/legal/09-new-ideas/full-run-/step4/'
 NOTLOCK='Nothing locked; the run compares; the choice stays open.'
 def W(worst,mid,best,unit,verdict,better='label',**kw):
     d={'worst':worst,'mid':mid,'best':best,'unit':unit,'verdict':verdict,'better':better,'no_overunity':True}

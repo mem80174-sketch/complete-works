@@ -24,7 +24,7 @@ from datetime import datetime
 from typing import Dict, List, Optional, Tuple
 
 os.umask(0o077)
-OUT_DIR = "/workspace/legal/bundle-11-3d-conical-stack-2026-12-27"
+OUT_DIR = "repo-path/legal/bundle-11-3d-conical-stack-2026-12-27"
 OUT_JSON = f"{OUT_DIR}/BENCHMARK-SEALED-COLOR-HOP--PRIVATE.json"
 OUT_MD = f"{OUT_DIR}/BENCHMARK-SEALED-COLOR-HOP--PRIVATE.md"
 

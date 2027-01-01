@@ -4,7 +4,7 @@ Lane B = standard core practice. All hardware constants are modeled stand-ins (A
 import sys, os, json, math, random, time
 from fractions import Fraction
 import numpy as np
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack import layers as LY, commands as CM, common as CO
 from swstack.translator import overflow as OV, rounding as RD, timing as TM
 from swstack.timers import TimerDecider

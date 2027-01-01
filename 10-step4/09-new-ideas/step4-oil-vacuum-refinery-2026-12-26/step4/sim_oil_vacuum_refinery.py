@@ -13,7 +13,7 @@ Rules strictly enforced:
 import os, json, math
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26"
 OUT_JSON = os.path.join(RUN, "step4", "SIM-RESULTS.json")
 
 # Physical constants for 150,000 bbl/day medium-heavy crude (API ~28, rho ~887 kg/m3)

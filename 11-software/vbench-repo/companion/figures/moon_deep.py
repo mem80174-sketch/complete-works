@@ -1,7 +1,7 @@
 import numpy as np, obspy, json
 from scipy.signal import butter, sosfiltfilt
 from scipy.io import wavfile
-D='/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/digital-twins/data-apollo/'
+D='repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/digital-twins/data-apollo/'
 st=obspy.read(D+'xa.s12.00.mhz.1969.324.0.mseed')[0]; fs=st.stats.sampling_rate; t0=st.stats.starttime; x=st.data.astype(float); tt=np.arange(len(x))/fs
 imp=obspy.UTCDateTime(1969,11,20,22,17,17.7)-t0
 xs=x-np.median(x); sos=butter(4,0.2/(fs/2),'high',output='sos'); xh=sosfiltfilt(sos,xs)
@@ -20,7 +20,7 @@ Yd=10*np.log10(Y/Y.max()+1e-30); pk,_=find_peaks(Yd[(f>894)&(f<6000)],prominence
 out['peaks_above_894Hz']=[(float(fh[i]),float(Yd[(f>894)&(f<6000)][i])) for i in sorted(pk,key=lambda i:-Yd[(f>894)&(f<6000)][i])[:8]]
 # compare with mp3 decode
 import subprocess
-dec=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','/workspace/vbench-repo/companion/music/PUBLIC-TRACK-MOON-SONG.mp3','-f','f32le','-ac','1','-'],capture_output=True).stdout,dtype='<f4').astype(float)
+dec=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','repo-path/vbench-repo/companion/music/PUBLIC-TRACK-MOON-SONG.mp3','-f','f32le','-ac','1','-'],capture_output=True).stdout,dtype='<f4').astype(float)
 n=min(len(dec),len(y)); 
 from scipy.signal import correlate
 c=correlate(dec[:n],y[:n],'full',method='fft'); lag=int(np.argmax(c)-(n-1)); 

@@ -23,7 +23,7 @@
 
 ### B10_CER_HEX
 1. **INV396** (score `2.0288`): the FUELS, BATTERIES AND ENERGY CONVERSION: INDEX + DERIVED INPUT (they are NOT gone; this row only points to the existing text, no new spec): #319 new fuel + b
-2. **INV295** (score `2.0057`): FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/imm
+2. **INV295** (score `2.0057`): FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/imm
 3. **HENG-INOUT-FRAME-AND-ENGINE-T4128U1** (score `2.0057`): BOTH USES kept and tried: the outside/inside shapes (photo shape both in and out + the three sketch drawings) as the FRAMES, and one or more as possibly 
 4. **HFUELBATT-INDEX-T4128U1** (score `1.9408`): INDEX (pointers to the existing text, no new spec) of the fuels, batteries and energy conversion, so later runs stop re-searching: #319 new fuel + best fuel/pow
 5. **INV403** (score `1.9339`): STEAM-RISER-PRESERVING HEATING RETROFIT = PN-6 (packet JX-PPA-028; this row only POINTS to the packet title and the pick, no new spec): packet title "Steam-rise

@@ -4,9 +4,9 @@ This wrapper keeps every entry load returns and appends the '=== tNNNNu ===' ent
 The words = the quoted text after 'project, verbatim:'.  = the pasted 24 URLs + 3 screenshots (the action, no words).
 The  FOLLOW-UP public post text is NOT the words and is not added as the. Read-only on the words log."""
 import re, sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from step4_loader import load as _load
-WL='/workspace/legal/WORDS-MASTER.txt'
+WL='repo-path/legal/WORDS-MASTER.txt'
 HDR=re.compile(r'^=== (t\d{4}u) \(([^)]*)\)[^=]*===\s*$')
 def extra_entries(have):
     lines=open(WL,encoding='utf-8',errors='replace').read.split('\n'); out=[]

@@ -1,5 +1,5 @@
 import re, json, os, glob
-LEG='/workspace/legal'
+LEG='repo-path/legal'
 # ---- words index
 W=open(f'{LEG}/WORDS-MASTER.txt').read().split('\n')
 words={}  # key -> (date, text)

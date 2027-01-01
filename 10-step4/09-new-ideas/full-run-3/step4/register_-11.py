@@ -1,8 +1,8 @@
 """: record in the live registry ONLY what actually ran in loops_ (13 queued items). Backup taken first. needs_sim kept True for absolute numbers."""
 import json
-P='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'; R=json.load(open(P))
-L=json.load(open('/workspace/legal/09-new-ideas/full-run-/step4/LOOP-RESULTS-.json'))['sims']
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import sims_t4091u as S
+P='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'; R=json.load(open(P))
+L=json.load(open('repo-path/legal/09-new-ideas/full-run-/step4/LOOP-RESULTS-.json'))['sims']
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import sims_t4091u as S
 n=0
 for e in R['sims']:
     i=e['id']

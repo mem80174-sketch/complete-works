@@ -784,7 +784,7 @@ class T3273U(unittest.TestCase):
     def test_sealed_and_map(self):
         self.assertEqual(len(S.sealed_choices_t3273u['choices']),4); self.assertEqual(len(S.adopt_everywhere_t3273u['map']),3)
     def test_registry_serves_t3273u(self):
-        import json; R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
+        import json; R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ('PICK--1','PICK--2','PICK--3','PICK--4','HCOMPLETE','HDEEPTHIN73','HPPA21HOLD','CHOICE--1'): self.assertIn(k,sv)
 
@@ -828,7 +828,7 @@ class T3276U(unittest.TestCase):
     def test_sealed_and_map(self):
         self.assertEqual(len(S.sealed_choices_t3276u['choices']),5); self.assertEqual(len(S.adopt_everywhere_t3276u['map']),10)
     def test_registry_serves_t3276u(self):
-        import json; R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
+        import json; R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ('PICK--1','PICK--2','PICK--3','PICK--4','HPPA20C','HTEMPLATEFIX','HFINSTD','HFINHYBRID','COND--3','CHOICE--1'): self.assertIn(k,sv)
 
@@ -875,7 +875,7 @@ class T3278U(unittest.TestCase):
     def test_sealed_and_map(self):
         self.assertEqual(len(S.sealed_choices_t3278u['choices']),5); self.assertEqual(len(S.adopt_everywhere_t3278u['map']),18); self.assertTrue(S.claim_bolstering_t3278u['worst']==792)
     def test_registry_serves_t3278u(self):
-        import json; R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
+        import json; R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv=set
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ['PICK--%d'%i for i in range(1,6)]+['HNUMSENT','HASSYHOLD','HBENCH','HMANIFOLD','HMATRIX','HFLOWLEN','HLOWTIERWIN','HEYECHECK','HPROVNOW','HBOLSTER','HFIRST18']: self.assertIn(k,sv)
 
@@ -896,7 +896,7 @@ class T3282U(unittest.TestCase):
             if isinstance(v,dict): self.assertLess(v['est_sheets'],100)
     def test_split_no_military_words(self):
         import glob
-        for p in glob.glob('/workspace/legal/09-new-ideas/run-pick5-/split/PN-5?-*.md'):
+        for p in glob.glob('repo-path/legal/09-new-ideas/run-pick5-/split/PN-5?-*.md'):
             t=open(p).read.lower
             for w in ('military','weapon','warfare','itar'): self.assertNotIn(w,t)
     def test_decisions_19(self):
@@ -1432,7 +1432,7 @@ class T3280U(unittest.TestCase):
     def test_twin_28_and_no_military_words(self):
         r=S.twin_provisional_t3280u; self.assertEqual(r['worst'],28)
         import glob
-        for p in glob.glob('/workspace/legal/09-new-ideas/run-pick5-/twin/*.md'):
+        for p in glob.glob('repo-path/legal/09-new-ideas/run-pick5-/twin/*.md'):
             t=open(p).read.lower
             for w in ('military','weapon','warfare','itar'): self.assertNotIn(w,t)
     def test_ppa21_16_families(self):
@@ -1472,11 +1472,11 @@ class T3285U(unittest.TestCase):
     def test_pn6_clean(self):
         r=S.pn6_steam_retrofit_t3285u; self.assertEqual(r['worst'],0); self.assertGreaterEqual(r['mid'],20); self.assertEqual(r['check']['claimed_parts'],r['check']['n_parts'])
     def test_pn6_us_only_drawings_held(self):
-        t=open('/workspace/legal/09-new-ideas/run-pick5-/b1/PN-6-STEAM-RISER-RETROFIT-PROVISIONAL-DRAFT-.md').read
+        t=open('repo-path/legal/09-new-ideas/run-pick5-/b1/PN-6-STEAM-RISER-RETROFIT-PROVISIONAL-DRAFT-.md').read
         self.assertIn('HELD',t); self.assertIn('US only',t); self.assertIn('OPTIONAL',t)
     def test_all_drafts_zero_problems(self):
         import glob,json
-        fs=glob.glob('/workspace/legal/09-new-ideas/run-pick5-/**/*check**.json',recursive=True)+glob.glob('/workspace/legal/09-new-ideas/run-pick5-/split/*-check.json')
+        fs=glob.glob('repo-path/legal/09-new-ideas/run-pick5-/**/*check**.json',recursive=True)+glob.glob('repo-path/legal/09-new-ideas/run-pick5-/split/*-check.json')
         self.assertGreaterEqual(len(fs),7)
         for f in fs: self.assertEqual(json.load(open(f))['problems'],[],f)
     def test_deep_screens_named(self):
@@ -1487,7 +1487,7 @@ class T3285U(unittest.TestCase):
         r=S.decisions_applied_t3285u; self.assertEqual((r['worst'],r['mid']),(19,0))
     def test_cheat_sheet_updated_one_page(self):
         r=S.cheat_sheet_t3285u; self.assertEqual((r['worst'],r['mid']),(0,1))
-        t=open('/workspace/legal/09-new-ideas/COUNSEL-INTAKE-CHEAT-SHEET.md').read; self.assertTrue('nine' in t.lower or 'ten' in t.lower); self.assertNotIn('I plan two',t)
+        t=open('repo-path/legal/09-new-ideas/COUNSEL-INTAKE-CHEAT-SHEET.md').read; self.assertTrue('nine' in t.lower or 'ten' in t.lower); self.assertNotIn('I plan two',t)
     def test_b_table(self):
         r=S.b_table_t3285u; self.assertEqual(r['worst']+r['mid'],15)
     def test_reminders_no_alarm(self):
@@ -1502,7 +1502,7 @@ class T3285U(unittest.TestCase):
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ['PICK--%d'%i for i in range(1,6)]+['CHOICE--%d'%i for i in range(1,6)]+['HBONE','H19YES','HPARTSOK','HREMIND','HBTABLE','HLADDER','HFEES9']: self.assertIn(k,sv)
     def test_verbatim_words_logged(self):
-        t=open('/workspace/legal/WORDS-MASTER.txt').read
+        t=open('repo-path/legal/WORDS-MASTER.txt').read
         self.assertIn('19 to all 19 they looked good',t); self.assertIn('',t)
 
 
@@ -1513,19 +1513,19 @@ class T3286U(unittest.TestCase):
     def test_ladder_accepted(self):
         r=S.ladder_accepted_t3286u; self.assertTrue(r['accepted']); self.assertEqual((r['triples'],r['cm']),(264,264)); self.assertLess(r['mp'],264)
     def test_pn3_header_claims(self):
-        t=open('/workspace/legal/09-new-ideas/run-pick5-/pn3/PN-3-FIN-BLOCK-PROVISIONAL-DRAFT-.md').read
+        t=open('repo-path/legal/09-new-ideas/run-pick5-/pn3/PN-3-FIN-BLOCK-PROVISIONAL-DRAFT-.md').read
         self.assertIn('wider than 2 mm and not wider than 6 mm',t); self.assertIn('about 2.5 mm to about 4.5 mm',t); self.assertIn('decided ',t)
     def test_pn7_clean(self):
         r=S.pn7_draft_t3286u; self.assertEqual(r['worst'],0); self.assertEqual(r['check']['claimed_parts'],r['check']['n_parts']); self.assertGreaterEqual(r['check']['indep'],10)
     def test_pn7_us_only_drawings_held(self):
-        t=open('/workspace/legal/09-new-ideas/run-pick5-/pn7/PN-7-WATER-SIDE-RETROFITS-PROVISIONAL-DRAFT-.md').read
+        t=open('repo-path/legal/09-new-ideas/run-pick5-/pn7/PN-7-WATER-SIDE-RETROFITS-PROVISIONAL-DRAFT-.md').read
         for k in ('HELD','US only','OPTIONAL','Civilian','NOT a freedom-to-operate','https://patents.google.com'): self.assertIn(k,t)
     def test_pn7_families_present(self):
-        t=open('/workspace/legal/09-new-ideas/run-pick5-/pn7/PN-7-WATER-SIDE-RETROFITS-PROVISIONAL-DRAFT-.md').read
+        t=open('repo-path/legal/09-new-ideas/run-pick5-/pn7/PN-7-WATER-SIDE-RETROFITS-PROVISIONAL-DRAFT-.md').read
         for k in ('sewage-rated pump','flood-water heat exchanger','fibre-ice store','remainder cap','wall channel set'): self.assertIn(k,t)
     def test_all_drafts_zero_problems(self):
         import glob,json
-        fs=glob.glob('/workspace/legal/09-new-ideas/run-pick5-/**/*check**.json',recursive=True)+glob.glob('/workspace/legal/09-new-ideas/run-pick5-/split/*-check.json')
+        fs=glob.glob('repo-path/legal/09-new-ideas/run-pick5-/**/*check**.json',recursive=True)+glob.glob('repo-path/legal/09-new-ideas/run-pick5-/split/*-check.json')
         self.assertGreaterEqual(len(fs),8)
         for f in fs: self.assertEqual(json.load(open(f))['problems'],[],f)
     def test_problem_sheet(self):
@@ -1544,15 +1544,15 @@ class T3286U(unittest.TestCase):
         for s in R['sims']: sv.update(s.get('serves',[]))
         for k in ['HHEADER','HLADDEROK','HPN7YES','HRESTATED','HFILED18','HFEES10','HMAP7','HDEC86']+['CHOICE--%d'%i for i in range(1,6)]: self.assertIn(k,sv)
     def test_verbatim_words_logged(self):
-        t=open('/workspace/legal/WORDS-MASTER.txt').read
+        t=open('repo-path/legal/WORDS-MASTER.txt').read
         for k in ("","?","yes and double check filed ones"): self.assertIn(k,t)
     def test_cheat_sheet_ten(self):
-        t=open('/workspace/legal/09-new-ideas/COUNSEL-INTAKE-CHEAT-SHEET.md').read; self.assertIn('Ten',t); self.assertIn('$650',t); self.assertNotIn('$585',t)
+        t=open('repo-path/legal/09-new-ideas/COUNSEL-INTAKE-CHEAT-SHEET.md').read; self.assertIn('Ten',t); self.assertIn('$650',t); self.assertNotIn('$585',t)
 
 
 class T3369UHybridFin(unittest.TestCase):
     def test_sweep_csv_present_and_ranked(self):
-        p = '/workspace/legal/09-new-ideas/run-fin-hybrids-/scratch/FIN-HYBRID-SWEEP-.csv'
+        p = 'repo-path/legal/09-new-ideas/run-fin-hybrids-/scratch/FIN-HYBRID-SWEEP-.csv'
         import os
         self.assertTrue(os.path.isfile(p))
         import csv
@@ -1568,7 +1568,7 @@ class T3369UHybridFin(unittest.TestCase):
         import simlib as S
         # two-plain series is within a few percent of a single plain (developing-flow + ASSUMED junctions)
         import importlib.util
-        spec = importlib.util.spec_from_file_location('sims_', '/workspace/legal/09-new-ideas/run-fin-hybrids-/step4/sims_.py')
+        spec = importlib.util.spec_from_file_location('sims_', 'repo-path/legal/09-new-ideas/run-fin-hybrids-/step4/sims_.py')
         M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
         M.install_fluids
         sh = 'plate (stretched vertical rect duct)'
@@ -1579,7 +1579,7 @@ class T3369UHybridFin(unittest.TestCase):
 
     def test_open_double_same_pitch_near_single(self):
         import importlib.util, simlib as S
-        spec = importlib.util.spec_from_file_location('sims_', '/workspace/legal/09-new-ideas/run-fin-hybrids-/step4/sims_.py')
+        spec = importlib.util.spec_from_file_location('sims_', 'repo-path/legal/09-new-ideas/run-fin-hybrids-/step4/sims_.py')
         M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
         M.install_fluids
         sh = 'louvered plate'
@@ -1595,7 +1595,7 @@ class T3369UHybridFin(unittest.TestCase):
 
     def test_registry_serves_t3369u(self):
         import json
-        r = json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+        r = json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
         ids = {s['id'] for s in r['sims']}
         for i in ('LIB-fin_hybrid_combo_sweep_', 'LIB-fin_double_layer_', 'LIB-fin_surface_enhancement_', 'LIB-fin_fuel_coolant_modes_'):
             self.assertIn(i, ids)
@@ -1611,7 +1611,7 @@ class T3369UHybridFin(unittest.TestCase):
 class T3375UPumpScan(unittest.TestCase):
     def test_sweep_csv_present(self):
         import os, csv
-        p = '/workspace/legal/09-new-ideas/run-pump-scan-/PUMP-SCAN-.csv'
+        p = 'repo-path/legal/09-new-ideas/run-pump-scan-/PUMP-SCAN-.csv'
         self.assertTrue(os.path.isfile(p))
         with open(p) as f:
             rows = list(csv.DictReader(f))
@@ -1646,7 +1646,7 @@ class T3375UPumpScan(unittest.TestCase):
         import simlib as S, csv
         from collections import defaultdict
         g = defaultdict(dict)
-        with open('/workspace/legal/09-new-ideas/run-pump-scan-/PUMP-SCAN-.csv') as f:
+        with open('repo-path/legal/09-new-ideas/run-pump-scan-/PUMP-SCAN-.csv') as f:
             for r in csv.DictReader(f):
                 if r['mode']!='pumped-electric' or r['level']!='mid':
                     continue
@@ -1661,7 +1661,7 @@ class T3375UPumpScan(unittest.TestCase):
 
     def test_registry_serves_t3375u(self):
         import json
-        r = json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+        r = json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
         ids = {s['id'] for s in r['sims']}
         for i in ('LIB-pump_power_needed_', 'LIB-pumpfree_block_height_',
                   'LIB-pumpfree_tp_can_replace_', 'LIB-ehd_vs_pumped_'):

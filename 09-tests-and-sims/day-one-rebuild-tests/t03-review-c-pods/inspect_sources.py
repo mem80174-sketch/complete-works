@@ -1,7 +1,7 @@
 """Read QUEUE.md tail, locate 61.txt/53.txt, extract ALL project pod/ship messages, and write SNAPSHOT.txt."""
 import glob, hashlib, json, os, re
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t03-review-c-pods"
 os.makedirs(f"{work}/raw", exist_ok=True)
 os.makedirs(f"{work}/private", exist_ok=True)
@@ -57,9 +57,9 @@ snap_files = [
     f"{base}/tests/t03-review-b/RESULT.md",
     f"{base}/tests/t03-review-b/raw/rocket_missions.json",
 ]
-# Find 61.txt and 53.txt anywhere under /workspace/legal
+# Find 61.txt and 53.txt anywhere under repo-path
 for name in ["61.txt", "53.txt"]:
-    hits = glob.glob(f"/workspace/legal/**/{name}", recursive=True)
+    hits = glob.glob(f"repo-path/legal/**/{name}", recursive=True)
     if hits:
         snap_files.append(sorted(hits)[0])
         print("Found patent file:", sorted(hits)[0])

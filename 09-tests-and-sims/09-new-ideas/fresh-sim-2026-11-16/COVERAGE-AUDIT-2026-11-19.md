@@ -68,7 +68,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | eyeglass-test | 1 | no-model | the 'eye glass test thing' (#0955 asks if it was included): not found in any model | #0955 |
 | derating-handicap | 1 | earlier-screen | DERATING-2026-11-18.md; tier-cap rechecks (final_audit) | #0913 |
 
-## Idea-like messages that matched no class (49): please review
+## Idea-like messages that matched no class (49): review
 
 | Message | Text (first 160 chars) |
 |---|---|
@@ -87,7 +87,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | #0377 | ? |
 | #0383 |  |
 | #0384 |  |
-| #0403 | Yes please make.it correct |
+| #0403 | Yes make.it correct |
 | #0471 |  possibl |
 | #0497 |  🙏 😀 |
 | #0537 |  |

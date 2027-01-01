@@ -537,7 +537,7 @@ def f33():
 # FIG 34 example equipment-volume ratio superunit / standard racks per space
 def f34():
     import json
-    d=json.load(open('/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/COUNTS--2026-11-24.json'))['results']
+    d=json.load(open('repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/COUNTS--2026-11-24.json'))['results']
     keys=[('20ft','20 ft'),('40ft','40 ft HC'),('hexagonal case','hex case'),('round','round case'),('open room','open room'),('wall unit','wall unit'),('flood','flood/gel'),('42U','one 42U')]
     x0,y0,H,ymax=130,780,560,6.0
     e=[f'<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="black" stroke-width="2"/></pattern></defs>']

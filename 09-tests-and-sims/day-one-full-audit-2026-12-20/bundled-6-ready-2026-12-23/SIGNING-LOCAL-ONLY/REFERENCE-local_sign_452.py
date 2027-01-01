@@ -2,7 +2,7 @@ import os, html, urllib.parse
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import pymupdf
 
-BASE = "/workspace/legal/09-new-ideas/catcher-v2-planetary-ppa-452"
+BASE = "repo-path/legal/09-new-ideas/catcher-v2-planetary-ppa-452"
 IN_15A = os.path.join(BASE, "PTO-SB-15A-452-UNSIGNED.pdf")
 IN_16  = os.path.join(BASE, "PTO-SB-16-452-UNSIGNED.pdf")
 OUT_15A = os.path.join(BASE, "PTO-SB-15A-452-SIGNED.pdf")

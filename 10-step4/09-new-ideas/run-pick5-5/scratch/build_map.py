@@ -1,6 +1,6 @@
 import re,csv,glob,json,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 rows=[]; summ=[]
 def parse_draft(path,label):
     t=open(path).read
@@ -50,10 +50,10 @@ def tok(s):
 def claims_of(path):
     return [(int(m.group(1)),m.group(2)) for m in re.finditer(r'^(\d+)\. (.*)$',open(path).read,re.M)]
 # PN-1
-sp=open('/workspace/legal/ppa-19-packet-2026-11-27/src/spec-body.md').read
+sp=open('repo-path/legal/ppa-19-packet-2026-11-27/src/spec-body.md').read
 figs={int(m.group(1)):m.group(2) for m in re.finditer(r'^FIG\. (\d+) is (.*)$',sp,re.M)}
 fl={n:tok(x) for n,x in figs.items}
-for no,tx in claims_of('/workspace/legal/ppa-19-packet-2026-11-27/src/claims.md'):
+for no,tx in claims_of('repo-path/legal/ppa-19-packet-2026-11-27/src/claims.md'):
     dep=(re.search(r'of claim (\d+)',tx) if tx.startswith('The ') else None); ct=tok(tx)
     sc=sorted(((len(ct&v),n) for n,v in fl.items if len(ct&v)>=2),reverse=True)[:3]
     rows.append(dict(application='PN-1',claim=no,type='dependent' if dep else 'independent',depends_on=dep.group(1) if dep else '',basis='KEYWORD match of claim words to figure descriptions (not exact)',parts='(no numerals in PN-1 claims; parts are named in the spec text)',drawings='; '.join('FIG. %d (%d words)'%(n,s) for s,n in sc) or 'none matched - check',first_words=tx[:90]))
@@ -65,8 +65,8 @@ def parts_tab(path):
         m=re.match(r'\|\s*(\d{2,4})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|',l)
         if m and not m.group(2).startswith('Part'): out.append((m.group(1),m.group(2),m.group(3)))
     return out
-tabs={'20A/20C':parts_tab('/workspace/legal/ppa-20-build-detail-draft/src/spec-body.md'),'20B':parts_tab('/workspace/legal/ppa-20b-build-detail-draft/src/spec-body.md')}
-for key,cp in (('20A/20C','/workspace/legal/ppa-20-build-detail-draft/src/claims.md'),('20B','/workspace/legal/ppa-20b-build-detail-draft/src/claims.md')):
+tabs={'20A/20C':parts_tab('repo-path/legal/ppa-20-build-detail-draft/src/spec-body.md'),'20B':parts_tab('repo-path/legal/ppa-20b-build-detail-draft/src/spec-body.md')}
+for key,cp in (('20A/20C','repo-path/legal/ppa-20-build-detail-draft/src/claims.md'),('20B','repo-path/legal/ppa-20b-build-detail-draft/src/claims.md')):
     pt=[(n,nm,wh,tok(nm)) for n,nm,wh in tabs[key]]
     for no,tx in claims_of(cp):
         dep=(re.search(r'of claim (\d+)',tx) if tx.startswith('The ') else None); ct=tok(tx)

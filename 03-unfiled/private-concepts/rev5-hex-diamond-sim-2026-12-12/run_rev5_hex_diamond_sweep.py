@@ -13,7 +13,7 @@ from scipy.optimize import brentq
 from scipy.spatial import ConvexHull
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, "/workspace/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12")
+sys.path.insert(0, "repo-path/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12")
 import flipped_hex_sim as fs   # Rev 4 shared model (fan curves, shell losses, fin law, thermal)
 
 S3 = math.sqrt(3.0)

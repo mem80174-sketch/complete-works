@@ -2,7 +2,7 @@
 import json, os
 from pk import *
 DK, SH = 'JX-PPA-038', 'PN-9B'
-PK = '/workspace/legal/09-new-ideas/packet-JX-PPA-038-PN-9B/'
+PK = 'repo-path/legal/09-new-ideas/packet-JX-PPA-038-PN-9B/'
 os.makedirs(PK + 'src', mode=0o700, exist_ok=True); os.chmod(PK, 0o700)
 S = json.load(open('../outputs/maximprove_.json'))['378']
 A, B = S['A'], S['B']

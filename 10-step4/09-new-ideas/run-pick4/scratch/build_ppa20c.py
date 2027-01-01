@@ -1,8 +1,8 @@
 import json,re,sys,os,subprocess,markdown,html
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick4-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick4-/scratch')
 import ppa20c_spec as SP
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-D='/workspace/legal/09-new-ideas/run-pick4-/'
+D='repo-path/legal/09-new-ideas/run-pick4-/'
 rows=json.load(open(D+'scratch/ppa20c-rows.json')); cc=json.load(open(D+'scratch/crosscheck-data.json'))
 APP={'PPA-14':'64/205,094','PPA-15':'64/205,101','PPA-16':'64/205,358','PPA-17':'64/206,028','PPA-18':'64/206,175'}
 TIER={

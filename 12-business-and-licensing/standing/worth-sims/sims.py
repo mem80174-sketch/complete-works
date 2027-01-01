@@ -1,7 +1,7 @@
 """ worth-and-sims run. First-order pointer sims; public constants tagged; unknowns needs_sim/OPEN.
 Stdlib only. the project inventions; this is test code for them. Nothing filed."""
 import math, random, json, sys, heapq
-sys.path.insert(0, '/workspace/legal/10-software-code')
+sys.path.insert(0, 'repo-path/legal/10-software-code')
 R = {}
 def rec(k, result, verdict, note, src):
     R[k] = dict(result=result, verdict=verdict, note=note, source=src)
@@ -279,5 +279,5 @@ th=math.degrees(math.asin(1.55e-6*600e3))
 rec('ROW78_grating_1st_order_deg_600lpmm_1550nm (1000 lp/mm gives no 1st order at 1550 nm)', round(th,1), 'PASS', 'Strong angular split per wavelength; useful for the wavelength lanes (#156).', 'grating equation')
 # #156 add-drop vs back-to-origin: latency saving = round trip
 rec('ROW156_no_return_saving_ns_per_100m', round(2*100*4.9,0), 'PASS', 'Joining at an add-drop node avoids a ~1 us round trip per 100 m.', 'propagation')
-json.dump(R, open('/workspace/legal/standing/worth-sims-/RESULTS.json','w'), indent=1, default=str)
+json.dump(R, open('repo-path/legal/standing/worth-sims-/RESULTS.json','w'), indent=1, default=str)
 for k,v in R.items: print(k,'|',v['verdict'],'|',json.dumps(v['result'],default=str)[:180])

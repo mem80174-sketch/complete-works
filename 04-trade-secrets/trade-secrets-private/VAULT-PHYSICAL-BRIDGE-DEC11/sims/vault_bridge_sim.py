@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PRIVATE - TRADE SECRET. ACIS-159 vault physical bridge: rotating turret (Mode A) vs
+"""PRIVATE - TRADE SECRET. ref-item-159 vault physical bridge: rotating turret (Mode A) vs
 non-rotating quick-connect (Mode B). Deterministic: no randomness, no clock, no network.
 Usage: vault_bridge_sim.py OUTDIR   (writes OUTDIR/results.json and OUTDIR/REPORT.md)"""
 import json, math, os, sys, re, hashlib
@@ -42,7 +42,7 @@ WAVE3_PHYS_PER_YEAR = 2.03998e-05   # [DERIVED] Wave-3 same, per year
 WAVE3_DATA_PER_YEAR = 6e-09         # [DERIVED] Wave-3 Syldrun data canal lock, 1e6 moves, 1e-6 interlock fail, 60 s sweep
 CYCLES_PER_YEAR = round(WAVE3_PHYS_PER_YEAR / WAVE3_PHYS_PER_CYCLE)   # 20000 [DERIVED]
 
-h("# VAULT PHYSICAL BRIDGE: ROTATING TURRET vs NON-ROTATING QUICK-CONNECT (ACIS-159)")
+h("# VAULT PHYSICAL BRIDGE: ROTATING TURRET vs NON-ROTATING QUICK-CONNECT (ref-item-159)")
 p("PRIVATE - TRADE SECRET - DO NOT SHARE. . Prompt , Dec 11, 2026.")
 p("Every number is tagged " + P + ", " + M + ", " + D + " or " + A + ". Full-precision values are printed; nothing is rounded. Every " + M + " figure is a paper result that needs bench testing. No claim text is written here.")
 p("Baseline posture: platform risen, facing perpendicular (90 deg) to both the ingress port and the vault port, both shutters closed, both links unpowered. Never more than one port open or powered at a time.")

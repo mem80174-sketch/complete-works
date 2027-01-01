@@ -1,8 +1,8 @@
 import json, sys, os, subprocess, markdown
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib as S
-D='/workspace/legal/09-new-ideas/run-pick6-/'
-RA='/workspace/legal/09-new-ideas/run-all-/step4/'
+D='repo-path/legal/09-new-ideas/run-pick6-/'
+RA='repo-path/legal/09-new-ideas/run-all-/step4/'
 run=json.load(open(RA+'COMBINE--RUNALL.json')); base=json.load(open(RA+'COMBINE--BASE.json')); ns=json.load(open(RA+'NEEDS-SIM-CHECK-.json'))
 TESTS=os.environ.get('TESTS','220/220')
 sw=S.fin_shape_size_sweep_t3269u; M=sw['modes']; bp=S.black_perforated_fin_t3269u; cp=S.fin_his_ways_composite_t3269u; pc=S.picks_combined_t3269u; pm=S.picks_modes_t3269u
@@ -145,7 +145,7 @@ for r in rows: im+='| '+' | '.join(r)+' |\n'
 im+="\nOlder inclusion (everything since day one through ): see run-pick14-/INCLUSION-MATRIX-.md and the per-message JSON; nothing from earlier changed.\n"
 open(D+'INCLUSION-MATRIX-.md','w').write(im)
 # ---------------- SIM COVERAGE ----------------
-reg=[s for s in json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
+reg=[s for s in json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
 sc_="# SIM COVERAGE — \n- Registry: %d sims (+%d this turn, all `LIB-<fn>_`, added -20261128). Ran OK: %d. Errors: %s. needs_sim = %d; unserved new keys %d; picks unserved %d (PICK--1..6, PICK--1..8 and PICK--1..6 included); skipped %d; missing %d.\n- Tests: %s pass (212 earlier + 8 new in class ).\n- Backups before touching the library: simlib.py, REGISTRY.json, test_simlib.py `.bak-<ts>-pre-`.\n- New sims (worst / mid / best):\n"%(ns['registry_sims'],len(reg),ns['ran_ok'],ns['errors'] or 'none',ns['needs_sim'],len(ns['unserved_new_keys']),len(ns['picks_unserved']),ns['combine_skipped'],len(ns['missing_in_combine']),TESTS)
 for s in reg:
     r=getattr(S,s['function']); sc_+="  - %s -> %s [%s / %s / %s]\n"%(', '.join(s['serves']),s['function'],r['worst'],r['mid'],r['best'])

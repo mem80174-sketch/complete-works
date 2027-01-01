@@ -9,7 +9,7 @@ from reportlab.platypus import (
 )
 from reportlab.lib import colors
 
-OUT_PDF = "/workspace/legal/oil-family-bundle-08-2026-12-26/04-SPECIFICATION-BUNDLE-08.pdf"
+OUT_PDF = "repo-path/legal/oil-family-bundle-08-2026-12-26/04-SPECIFICATION-BUNDLE-08.pdf"
 
 TITLE = (
     "MODULAR HORIZONTAL STAGED-VACUUM SAWTOOTH AND CHARGED-MESH CASCADE "

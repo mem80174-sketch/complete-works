@@ -6,7 +6,7 @@ from scipy import signal, special, stats
 from scipy.fft import rfft, irfft
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 SL = Path("PUBLIC-SONG/science-layer")
-CREDIT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT = "the project, with the AI assistant review (Project-tooling Bot)"
 SR = 44100
 LAM_F = 4.75e-3; KF = 2*math.pi/LAM_F          # Harris et al. 2013 (20 cSt, 80 Hz)
 R_DENT, R_OUT = 0.020, 0.060

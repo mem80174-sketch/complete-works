@@ -2,7 +2,7 @@
 """: ''. Literal LCD (LCM) split; pad goes to the vendor as rounding, the side keeps the whole difference.
 Both pad extents (to the common multiple / to the next whole slot) are run as sensitivity cases. All figures modeled."""
 import sys, json, random, time
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack.translator import overflow as O
 random.seed(1083)
 CASES = {"best": [(64, 16), (1_000_000, 16)],

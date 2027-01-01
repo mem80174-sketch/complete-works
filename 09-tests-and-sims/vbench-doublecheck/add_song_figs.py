@@ -1,5 +1,5 @@
 import re,subprocess,os
-R='/workspace/vbench-repo/companion/'
+R='repo-path/vbench-repo/companion/'
 P=R+'music/SONG-GUIDE.md'
 s=open(P).read()
 assert 'Listen and look' not in s

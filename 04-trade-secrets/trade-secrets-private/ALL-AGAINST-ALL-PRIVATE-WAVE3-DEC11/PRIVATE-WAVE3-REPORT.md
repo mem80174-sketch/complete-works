@@ -1,11 +1,11 @@
 # PRIVATE - TRADE SECRET - DO NOT SHARE
 
-# ACIS-151 Wave-3 Private and Syldrun Leftover-Closer + Machine-Checked Lean 4 Timing Proofs - Dec 11, 2026
+# ref-item Wave-3 Private and Syldrun Leftover-Closer + Machine-Checked Lean 4 Timing Proofs - Dec 11, 2026
 
 
 Every new result below is a paper model and needs hardware prototyping, bench tests and red-teaming. Tags: [PUBLISHED] literature value (recalled values flagged for re-verification), [MODELED] simulation output, [DERIVED] closed form from stated inputs, [ASSUMED] input chosen for this run. Numbers are printed to 6 significant digits; full precision is in the JSON.
 
-Code: sims/private_wave3_overhaul.py (seeds 151 / 1510 / 4151, no clock reads). Results: results/private_wave3_overhaul.json, SHA-256 1bfcb2a3a2666fffee5eb795f19d27e8f24aeb5c0a8d6fcb770517c1f8091114 (identical on 2 separate runs). Lean: lean/CheckTiming.lean, output in lean/LEAN-VERIFY.txt. Anchored on PRIVATE-WAVE2-REPORT.md (ACIS-150).
+Code: sims/private_wave3_overhaul.py (seeds 151 / 1510 / 4151, no clock reads). Results: results/private_wave3_overhaul.json, SHA-256 1bfcb2a3a2666fffee5eb795f19d27e8f24aeb5c0a8d6fcb770517c1f8091114 (identical on 2 separate runs). Lean: lean/CheckTiming.lean, output in lean/LEAN-VERIFY.txt. Anchored on PRIVATE-WAVE2-REPORT.md (ref-item).
 
 ## 1. Load-bearing structural gels and hybrid cores (Wave-2 Tier-4 aerogel limit)
 

@@ -7,7 +7,7 @@ Four generic learners (stand-in plants, all coefficients assumed (A)):
  CALIBRATION interval (qubits / sensors / any drifting part): learned drift rate sets the recalibration interval. Metrics: error, availability.
  PROCESS yield (growth chambers, batch processes): run-to-run optimisation with N parallel chambers. Metric: yield.
 Compared: STATIC (tuned at the factory, then conditions drift), LEARNED after 1..8 passes with N = 1, 2, 3, 5, 10, 20 observers, ORACLE (knows the true current optimum). Worst / middle / best = faster drift, noisier sensors, and weaker response.
-Nuclear: results only in /workspace/legal/nuclear-private/; materials N1-N10 / BAs process results only in /workspace/legal/trade-secrets-private/; core, control and safety systems are flagged and not modelled."""
+Nuclear: results only in repo-path/legal/nuclear-private/; materials N1-N10 / BAs process results only in repo-path/legal/trade-secrets-private/; core, control and safety systems are flagged and not modelled."""
 import numpy as np, math, json, os, sys
 W = os.path.dirname(os.path.abspath(__file__)); CS = ("worst", "mid", "best"); NS = [1, 2, 3, 5, 10, 20]; PASSES = 8
 DR = dict(worst=dict(drift=.35, noise=.30, resp=.6), mid=dict(drift=.20, noise=.15, resp=1.0), best=dict(drift=.08, noise=.05, resp=1.4))

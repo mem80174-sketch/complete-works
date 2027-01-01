@@ -1,5 +1,5 @@
 # Attorney one-page summary — Stacked optical memory with value-dependent unequal paths and holding latch
-**Inventor:** the project · **Conception:** 12–13 Nov 2026 (dated notes in CONCEPT-PRISM-OPTICAL-STACK.md §3, §17, §23.15) · **Status:** not filed, not disclosed, confidential · *Prepared by Grok Bot ("review") as a technical draft for attorney review; not legal advice.*
+**Inventor:** the project · **Conception:** 12–13 Nov 2026 (dated notes in CONCEPT-PRISM-OPTICAL-STACK.md §3, §17, §23.15) · **Status:** not filed, not disclosed, confidential · *Prepared by project-tooling ("review") as a technical draft for attorney review; not legal advice.*
 
 **Invention in one sentence.** In a stack of memory dies, light replaces data wires. A source at the base fires upward; a prism sends each bit onto a short path or a longer folded path depending on its value, with the more-frequent value given the short path; a top latching store holds each value until it changes and absorbs the timing difference between the paths. Laser light is emitted only when a value changes.
 

@@ -118,9 +118,9 @@ Fresh soft check of official step-4 cards, plus the on-record leftover cards nam
 
 None of these cards is solved in this wrap. Official CARD1 and CARD2 leftovers remain open.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 215/215, the 253, word tags 581, ev sims this run 0, no-misses C=844.
 - Unique rows added in this authorized pass through include #173-#184, #185-#189, #190-#191, #192-#193, #194-#196, #197, #198-#204, #205-#210, and #211-#215. adds connector retention combos, replacing or improving the analog front with the bound that some A/D boundary remains, a C-shape in/out geometry, the CPU core used in SerDes, DAC, and ADC on the digital and control side only, and a new-new-analog wave-to-bit front from already-logged rows. No combo supplies the per-converter conversion-rate core. was not invented.

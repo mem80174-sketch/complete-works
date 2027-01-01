@@ -1,7 +1,7 @@
 import sys, math, json
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-B='/workspace/legal/09-new-ideas'
+B='repo-path/legal/09-new-ideas'
 def poly(pts, sw=1.6, dash=None):
     d=f' stroke-dasharray="{dash}"' if dash else ''
     return '<polygon points="'+' '.join(f'{x:.1f},{y:.1f}' for x,y in pts)+f'" stroke-width="{sw}"{d}/>'

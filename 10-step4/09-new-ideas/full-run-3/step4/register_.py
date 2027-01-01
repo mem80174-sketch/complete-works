@@ -1,9 +1,9 @@
 import json,hashlib,sys
 sys.path.insert(0,'.')
 from sims_t4065u import OUT
-REG='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
+REG='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
 R=json.load(open(REG)); have={e['id'] for e in R['sims']}
-F='/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/'
+F='repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/'
 def sha(p): return hashlib.sha256(open(p,'rb').read).hexdigest
 ADD='2026-12-02 - held-back the items added (no run; not a loop)'
 def e(i,fn,serves,closure,cases,executed,verdict,needs=True):

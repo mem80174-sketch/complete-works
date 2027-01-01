@@ -7,7 +7,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import cm
 from reportlab.lib.utils import ImageReader
 TOTAL=12; DOCK='MYSTERIUM-HX6-002'
-W='/workspace/legal/MYSTERIUM-HX6-002-console-follow-on-2026-12-17/work/'
+W='repo-path/legal/MYSTERIUM-HX6-002-console-follow-on-2026-12-17/work/'
 pw,ph=letter; L,Rm,Tm,B=2.5*cm,1.5*cm,2.5*cm,1.0*cm; aw,ah=pw-L-Rm,ph-Tm-B
 def png_sheet(path,no):
     im=Image.open(path).convert('RGB').rotate(90,expand=True)

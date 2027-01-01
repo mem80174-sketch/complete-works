@@ -1,7 +1,7 @@
 # : run ALL outstanding needs_sim rows through kept library sims. Status per row:
 # RESOLVED-PASS / RESOLVED-PARTIAL / RESOLVED-FAIL (desk sim settles it) or PHYSICAL-TEST-NEEDED (sim run, key number only from a build/test).
 import sys,json,functools,collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
 @functools.lru_cache(None)
 def run(fn,args=''): return getattr(S,fn)(**(json.loads(args) if args else {}))
 Q='queue_lever'
@@ -36,7 +36,7 @@ m([84],'pendulum_power','RESOLVED-PARTIAL'); m([88,90,119,120,124],'rule_check',
 m([291],'deep_space_link','RESOLVED-PASS'); m([292],'through_material','RESOLVED-PASS'); m([293],'piezo_harvest','RESOLVED-PARTIAL')
 PRIV={43:'nuclear (private run; regulated, physical-only)',294:'sealed fusion lane (private run; regulated research, physical-only)',
       296:'trade secret (private run; lab making test)',297:'trade secret (private run; lab making test)',298:'trade secret (private run; lab making test)',299:'trade secret (private run; lab making test)'}
-rem=[x[0] for x in json.load(open('/workspace/legal/standing/worth-sims-/needsim-ranked.json'))]
+rem=[x[0] for x in json.load(open('repo-path/legal/standing/worth-sims-/needsim-ranked.json'))]
 done53={3,2,264,147,168,169,152,153,107,286,92,81,97,155,165,187,148,174,80,78,156,295,300,301,302,305,262,22,82,83,85,93,125,126,146,151,154,163,166,171,184,190,191,197,200,202,204,211,216,218,226,232,237}
 todo=[r for r in rem if r not in done53]
 missing=[r for r in todo if r not in M and r not in PRIV]; assert not missing, missing

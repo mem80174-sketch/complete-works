@@ -2,9 +2,9 @@
 public math; example inputs labelled NOT the; rule checks are NOT physics. E_out <= E_in. Nothing into #386/#385. BT-2/rockets out."""
 import math,json,os,re,sys,collections
 from pathlib import Path
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4')
 from kernels_t4030u import W,r,g,RHO_W
-R_='/workspace/legal/09-new-ideas/full-run-/'; G='/workspace/legal/'
+R_='repo-path/legal/09-new-ideas/full-run-/'; G='repo-path/legal/'
 REG_PATH=Path(G+'09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
 NOTHIS='EXAMPLE input, NOT the'
 STAMP='2026-12-02 / remaining sims + fixes (no run; executed first-order; not a loop)'

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OCR first page + trailing claims pages of USPTO image PDFs."""
 import fitz, subprocess, pathlib, os, tempfile, concurrent.futures, sys
-SRC = pathlib.Path("/workspace/legal/09-new-ideas/run-prior-art-phase2-/fetched")
+SRC = pathlib.Path("repo-path/legal/09-new-ideas/run-prior-art-phase2-/fetched")
 DST = SRC / "ocr"
 DST.mkdir(exist_ok=True)
 os.chmod(DST, 0o700)

@@ -21,7 +21,7 @@ Strictly private. Never mixed into open commercial deliverables or buyer outreac
 - HRADSTACK26 x PVEHMEC1 (score 1.132): row#231 Vehicle mechanics, concepts, and principles applied across everything (typo-accurately said 'add vehicle mechanics, concepts 
 - HRADSTACK26 x INV231 (score 1.132): Vehicle mechanics, concepts, and principles applied across everything (typo-accurately said 'add vehicle mechanics, concepts and prin
 - HRADSTACK26 x HVEHMEC1 (score 1.132): row#231 Vehicle mechanics, concepts, and principles applied across everything (typo-accurately said 'add vehicle mechanics, concepts 
-- HRADSTACK26 x INV321 (score 1.1284): WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v1 = the Sep 29 2026 plan,
+- HRADSTACK26 x INV321 (score 1.1284): WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v1 = the Sep 29 2026 plan,
 - HRADSTACK26 x INV152 (score 1.1238): Optimal-shape rack and box / container redesign, enabled by the gravity / aqueduct plumbing of #151 and by #146 plumbing: is being developed: bo
 - HRADSTACK26 x PHEXBOX1 (score 1.1238): row#152 Optimal-shape rack and box / container redesign, enabled by the gravity / aqueduct plumbing of #151 and by #146 plumbing: the owner is inve
 

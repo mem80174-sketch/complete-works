@@ -1,5 +1,5 @@
 import sys,json,time,multiprocessing as mp
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from build_manifold2 import *
 if __name__=='__main__':
     jobs=[]

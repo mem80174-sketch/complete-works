@@ -8,7 +8,7 @@ Private, mode 600. Modeled pointers, not silicon measurements. Deep exponents ha
 import os, json, math, random
 os.umask(0o077)
 random.seed(20261227)
-OUT = "/workspace/legal/bundle-11-3d-conical-stack-2026-12-27"
+OUT = "repo-path/legal/bundle-11-3d-conical-stack-2026-12-27"
 
 # ---------------- geometry ----------------
 SIDE = 10.0          # mm die/interposer side

@@ -1,5 +1,5 @@
 import csv,collections,re
-OUT='/workspace/legal/09-new-ideas/maxed-audit-/'
+OUT='repo-path/legal/09-new-ideas/maxed-audit-/'
 R=list(csv.DictReader(open(OUT+'MAXED-AUDIT-ROWS-.csv')))
 tc=collections.Counter(r['tech_tag'] for r in R)
 cross=collections.Counter((r['tech_tag'],r['filing_tag']) for r in R)
@@ -88,7 +88,7 @@ A('### 4b. Everything else that is UNFILED, and the verdict')
 A('')
 A('| Rows | Why unfiled | Verdict |')
 A('|---|---|---|')
-A('| #378 plug-in memory stick | New buyer form; sims use ASSUMED Syldrun duty; counsel coverage open (ACIS-42) | WAIT. No measured gain; add via counsel if she says it is not covered |')
+A('| #378 plug-in memory stick | New buyer form; sims use ASSUMED Syldrun duty; counsel coverage open (ref-item-42) | WAIT. No measured gain; add via counsel if she says it is not covered |')
 A('| #379 heat split cell | New sim-only row; mid-size/small chip heat does not pay at mid; ceramic cells below 100 °C not possible | WAIT. Check whether filed #106 and #210 already cover the exhaust skin |')
 A('| #36, #58, #318, #322, #323, #341, #354, #365, #369, #370, #375 | Held in PN-8H (export / secrecy-order screen). , Nov 30, 2026: "" | WAIT for counsel |')
 A('| #320 Cat 5 hurricane stoppers | Hold, counsel first; sims fail as stoppers | WAIT; likely drop |')

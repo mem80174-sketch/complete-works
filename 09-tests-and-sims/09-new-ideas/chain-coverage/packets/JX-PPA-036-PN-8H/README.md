@@ -1,4 +1,4 @@
-# PN-8H packet (JX-PPA-036)
+# PN-8H packet (JX-Spec 036)
 
 Monday, November 30, 2026, America/Los_Angeles. **HELD DRAFT — NOT TO BE FILED** until counsel finishes the export / secrecy-order review. Nothing filed, sent, or paid. No filing card is provided on purpose.
 
@@ -46,7 +46,7 @@ Monday, November 30, 2026, America/Los_Angeles. **HELD DRAFT — NOT TO BE FILED
 | 8808 | H2PHASE1 | PN-8E1 (4843) | v2 phased path that earns first (the public start-small-then-grand idea) | words tie it to HelioMesh / space power beaming |
 | 8809 | HADOPT-PLACE1 | PN-8E1 (4845) | trap placement and locations: edges may allow more than one vs the middle, or stacks/layers of them  | qubit / ion-trap (quantum) |
 | 8810 | HCAPSULEQ1 | PN-8E1 (4856) | capsule form for the qubit trap body, try both  | qubit / ion-trap (quantum) |
-| 8811 | HCORRECT1 | PN-8E1 (4858) | include the parts the owner   | chosen by the qubit modalities sim (quantum) |
+| 8811 | HCORRECT1 | PN-8E1 (4858) | include the parts the project   | chosen by the qubit modalities sim (quantum) |
 | 8812 | HHMSTARLINK1 | PN-8E1 (4873) | much like fast Starlink  constellation LEO relay network | LEO relay constellation (space platform / orbit) |
 | 8813 | HPILLQ1 | PN-8E1 (4881) | pill form for the qubit trap body, try both  | qubit / ion-trap (quantum) |
 | 8814 | HQUBITALL1 | PN-8E1 (4890) |  (item 8) | qubit / ion-trap (quantum) |

@@ -1,6 +1,6 @@
 # SEALED: optional optional implementations for PN-9A rooms (/). NOT the. Numbered choices to pick or reject.
 
-Private. Not filed. Not in the PN-9A specification, drawings or claims as the invention. Grok Bot is not an inventor. These are settings and ideas used to make the room sims run, or that the sims suggested. They become the only if selection open them in the words (Approve / Change / Drop in chat), and then they would need a separate claim review.
+Private. Not filed. Not in the PN-9A specification, drawings or claims as the invention. project-tooling is not an inventor. These are settings and ideas used to make the room sims run, or that the sims suggested. They become the only if selection open them in the words (Approve / Change / Drop in chat), and then they would need a separate claim review.
 Written Tue Dec 1, 2026, PM PT. Sources: run-cuda-w11- (SIM-CUBE-.json) and run-cube-all-cuda-crush- (RESULTS-.md). All numbers are model results, not bench.
 
 Where the PN-9A spec uses these only inside simulation tables, it uses generic wording ("mirror-coated shell", "reflector at the catch point"). The tables for the best room plans (capsule 52 / 74 / 83 % caught) used OPT-R1 and OPT-R2.

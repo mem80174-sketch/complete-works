@@ -1,6 +1,6 @@
 import sys,json,os,subprocess,markdown,collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-R='/workspace/legal/09-new-ideas/creature-forms-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+R='repo-path/legal/09-new-ideas/creature-forms-/'
 C=json.load(open(R+'step4/COMBINE--RESULTS.json')); T=C['']
 AS=json.load(open(R+'scratch/ALL-SIMS-.json'))
 def w(x): return '%s / **%s** / %s'%tuple(x)
@@ -38,7 +38,7 @@ for a,b in [('Size family micro 171 / mini 172 / standard 173 / large 174 / mega
 ('Small flying spider units 740 and picks #191–#195 (perch, climber-back dock, line-carry, tether, POD grid)','PPA-19 v3 §16, FIG. 19–20; ; '),
 ('All living creatures + free public things as design sources; SP7 survey (crabs/lobsters, ants, octopus, snakes, geckos…)','; supermax-step4-/spider/ADDENDUM-SPIDER-.md'),
 ('Main heavy legs + smaller limbs; detachable/swappable arms and hands; split into worker sections and rejoin','; ; #148'),
-('SPLITBAY split body, drive sections, lateral wheels ("Let the wheels rotate so it can move laterally")','row #1; ; grok-share- msg 4'),
+('SPLITBAY split body, drive sections, lateral wheels ("Let the wheels rotate so it can move laterally")','row #1; ; project-tooling-share- msg 4'),
 ('Swap only after park + level + stabilise; independent mechanical stop; ask-first undoable observer','SP6/HX5; PPA-19 §9; #302'),
 ('Carrier #324, mobile kits , garbage loop #305/, ocean #305/, tsunami #316, hurricane #320, water tunnels #321, HelioMesh #322','inventions master'),
 ('Tiers listed C, M, P; graded C least, P best; options always','; ; '),
@@ -84,14 +84,14 @@ A('## 9. Combine, sims and tests\n')
 A('- Full two-way combine (same scorer as , hub-fair fix): **%s items, %s ordered pairs scored, skipped 0**; all %d master rows in; %d messages checked through ; %d picks; %d open choices (#201–#235). Old pairs raised by the new items: %s; low-ranked pairs cycled back: %s.'%(C['n_items'],'{:,}'.format(C['scored']),C['rows_in_combine'],C['msgs'],T['picks_total'],T['n_choices_open'],'{:,}'.format(C['changed_old_pairs']),'{:,}'.format(C['lowq_cycled_back'])))
 A('- top10_concentration %.3f: row #301 (the self-building factory, the parent of the spider family) appears in %d of %d new-item top-10 lists. That is above the ~40%% flag; it is a real parent link, not tag noise, but tag-based partner lists are a broad screen only. The engineering matrix in section 8 is the one to read.'%(T['top10_concentration'],dict(T['top_hubs']).get('INV301',0),len(T['new_items'])))
 A('- New sims: **%d** registered in STEP4-SIM-LIBRARY (17 for the items, 18 for sealed choices). Results: %s. Whole registry re-run: %d sims, 0 crashes. Test suite: 39 tests OK (new T34, T35).'%(len(NEWSIMS),', '.join('%s %d'%(k,v) for k,v in stat.items),AS['n']))
-A('- **needs_sim = 0** for every new item (–, 21 knobs, SEAL-SCR, CHOICE218–235). Pre-existing gap found: CHOICE201–203, 205–209, 215–217 and PICK196–200 (from the PPA-20 and Grok-share runs) have no registry sim; CHOICE204/210–214 were mapped to existing sims this run. Listed in NO-MISSES.\n')
+A('- **needs_sim = 0** for every new item (–, 21 knobs, SEAL-SCR, CHOICE218–235). Pre-existing gap found: CHOICE201–203, 205–209, 215–217 and PICK196–200 (from the PPA-20 and Project-tooling-share runs) have no registry sim; CHOICE204/210–214 were mapped to existing sims this run. Listed in NO-MISSES.\n')
 A('| Sim | Serves | worst / **mid** / best | unit | Status |\n|---|---|---|---|---|')
-REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv={x['function']:x['serves'] for x in REG['sims']}
+REG=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')); sv={x['function']:x['serves'] for x in REG['sims']}
 for f in NEWSIMS:
     r=res[f]; A('| %s | %s | %s / **%s** / %s | %s | %s |'%(f,', '.join(sv[f][:6]),r['worst'],r['mid'],r['best'],r['unit'],status(f,r)))
 A('\n## 10. Sealed choices #218–#235 (optional ideas, NOT the until picked)\n')
 for n in range(218,236):
-    t=[l for l in open('/workspace/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md') if l.startswith('%d. '%n)][0].strip
+    t=[l for l in open('repo-path/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md') if l.startswith('%d. '%n)][0].strip
     A('- '+t)
 A('\nAlready the, so not choices: snake form (#262, ;  "add all snake designs"); shedding wear skins (); attachments on antennae, mandibles, legs, underside ( "any and all").\n')
 A('## 11. Prior-art and safety flags\nFull list: PRIOR-ART-AND-SAFETY-FLAGS-.md. In short: creature-shaped robots by themselves are public (Crabster CR200, RoboLobster, DFKI SCORPION, Festo BionicANTs, Harvard Kilobots/RoboBee, Boston Dynamics Spot with arm, Hitachi ASTACO two-arm machine, Brokk demolition robots with swappable tools, OilQuick/Steelwrist couplers, ATI tool changers, hull-cleaning crawlers). Novelty most likely sits in **the combination**: one size family from micro to mega with one coupler standard on every body part, self-swap with stocking of the old part at both unit and combined-unit level, split road-legal sections, hive/carrier delivery, terrain kits, ask-first control and the garbage/ocean/tunnel uses. Single-feature claims (a crab robot, a claw, a quick coupler) would likely be anticipated. Safety/regulatory: OSHA and ASME B30 for lifting, ISO 10218 for robots, ISO 13031 for quick couplers, USCG/Army Corps/NOAA for marine work, DOT size limits for giant versions on roads, FAA only for any form that flies or is flown by carrier #324, battery-swap safety (UL 2271/2580, NFPA 70E), export control (EAR/ITAR) for underwater vehicles is a counsel question. Military uses: sealed S-CR, names only.\n')

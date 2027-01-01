@@ -479,7 +479,7 @@ World MSW ~2.0–2.1 Bt/yr. Starship ~100–150 t to LEO, far less to escape.
 - Lunar/asteroid ice delivered DOWN: delta-v to land mass on Earth is extreme per tonne and re-entry would boil/scatter it; ice is useful IN space, not rained on Earth.
 - Atmospheric option: the hurricane/moisture sensing net (#320) can TARGET and time rain/cloud-seeding where moisture already exists (contested ~0–15% locally, physical test) — far cheaper than importing water.
 **Verdict:** Earth desalination + solar e-fuel (the #79 island plant) + targeted atmospheric/irrigation is ~1,000–2,600x better than any space-water scheme. Space-to-ground watering is NOT worth it. Sealed choices #127–#128.
-**the "WATER PLAN (Grok Build)" — PLACEHOLDER, pending the file (no content, not invented):** built by project on Grok Build, NOT on this box. Blank stub in INVENTIONS-MASTER.md until the owner provides it. The FAIL above is about the space-to-ground route only, not about the pending plan.
+**the "WATER PLAN (project-tooling Build)" — PLACEHOLDER, pending the file (no content, not invented):** built by project on project-tooling Build, NOT on this box. Blank stub in INVENTIONS-MASTER.md until the owner provides it. The FAIL above is about the space-to-ground route only, not about the pending plan.
 
 ## Best combos (C < M < P, least to best)
 - **Commercial:** GPGP raft fleet + river interceptors + on-site pyrolysis (#119–#121); ME tire pyrolysis train (#125); ground-side desalination for dry regions (#127). Earth-only; no space launch.
@@ -495,7 +495,7 @@ World MSW ~2.0–2.1 Bt/yr. Starship ~100–150 t to LEO, far less to escape.
   H49: ## Legal flags added to counsel's Dec 7 list
   H53: ## ERRATA (improvement sweep, Thu Nov 26 2026 ~7 PM PT)
 --- HITS ---
-32: **the "WATER PLAN (Grok Build)" — PLACEHOLDER, pending the file (no content, not invented):** built by project on Grok Build, NOT on this box. Blank stub in INVENTIONS-MASTER.md until the owner provides it. The FAIL above is about the space-to-ground route only, not about the pending plan.
+32: **the "WATER PLAN (project-tooling Build)" — PLACEHOLDER, pending the file (no content, not invented):** built by project on project-tooling Build, NOT on this box. Blank stub in INVENTIONS-MASTER.md until the owner provides it. The FAIL above is about the space-to-ground route only, not about the pending plan.
 
 
 ################################################################################
@@ -509,11 +509,11 @@ PRIVATE. (America/Los_Angeles). Sole inventor the project (micro entity), 100% t
 
 
 ## 1. Added first
-- **Master row #321** (the "WATER PLAN (Grok Build)", now filled from the file; the blank stub is marked FILLED and points to #321 — no duplicate row).
+- **Master row #321** (the "WATER PLAN (project-tooling Build)", now filled from the file; the blank stub is marked FILLED and points to #321 — no duplicate row).
 - **23 new the knobs** (each tagged): HWTV1 (v1 turn 1), HWTOCEAN1 (turns 3–5), HWTCOST1 (turn 5), HWT12FT1 / HWTV1CAP1 / HWTASR1 / HWTSECOND1 (turn 7), HWTMULTI1 (turns 1/6/7), HWTBRINE1 (turns 3/6/7), HWTBRACK1 (turn 1), HWTV2 , HWTPOWER1 (#320/picks #86 #103,  step-3-first), HWTINTAKE1 (#316, #114, #121), HWTSTORM1 (#316/#85/#320), HWTSPIDEY1 (//#111), HWTROUTE1, HWTINLAND1, HWTNATION1 , HWTPHASE1, HWTBETTER1, HWTHELIO1 (HelioMesh Prime, /, power option only), HWATERPLAN1 (filled), SEAL-SK. 8 PUBLIC enablers (SWRO/Carlsbad, TBC, ASR, exchanges, Corpus Christi, brine minerals, CA Ocean Plan, aqueduct pump/recovery).
-- **The existing pieces pulled in as knobs:** offshore drag arrays + storm-shield zones (#320, picks #86/#103), surge gates + pile belt C/M/P (#316, #85, surge_gate_86), spidey size family + motherload hive (97.4–99.9% uptime), terrain kits + #111 universal coupler, #113/#114/#117 heads, #64 hex raft, #79 island solar base + #127 ground-side desal (picked), #128 moisture targeting (picked), #121 bycatch guard (picked), #126 dashboard (picked), Syldrun control layer HSYLCTL1 + #302 ask-first, #319 fuels, ACIS-25 fuel-cell hybrid (backup power), hurricane sensing net, scaling smallest-to-largest, garbage-run space_watering_92 (FAIL for space water; by reference).
+- **The existing pieces pulled in as knobs:** offshore drag arrays + storm-shield zones (#320, picks #86/#103), surge gates + pile belt C/M/P (#316, #85, surge_gate_86), spidey size family + motherload hive (97.4–99.9% uptime), terrain kits + #111 universal coupler, #113/#114/#117 heads, #64 hex raft, #79 island solar base + #127 ground-side desal (picked), #128 moisture targeting (picked), #121 bycatch guard (picked), #126 dashboard (picked), Syldrun control layer HSYLCTL1 + #302 ask-first, #319 fuels, ref-item fuel-cell hybrid (backup power), hurricane sensing net, scaling smallest-to-largest, garbage-run space_watering_92 (FAIL for space water; by reference).
 
-## 2. v1 checked honestly (the Sep 29 plan, Grok turn 7)
+## 2. v1 checked honestly (the Sep 29 plan, project-tooling turn 7)
 - **Tunnel capacity — PASS.** A 12-ft bore moves ~0.40 / 0.61 / 0.81 MAF/yr at 1.5 / 2.25 / 3 m/s, as v1 said (wt_tunnel_hydraulics_98). But friction at 3 m/s is ~1.5 m of head per km.
 - **Inland lift — missed in v1.** Pumping desal water inland costs ~1.3 (Inland Empire) to ~10 (Albuquerque) kWh/m³; v1's corridor mix averages ~4.8 kWh/m³ — **more than the desalting itself (~3.5)** (wt_corridors_98, FIG. 2).
 - **v1 money — optimistic.** v1 said payback 15–30 yr; its own stated numbers give **~18 / 50 / 333 yr** (best/mid/worst). With pumping energy, O&M is ~$1.5–3.0B/yr (not $0.3–0.7B). 2025 costs are higher than v1 assumed: Corpus Christi's 30 MGD plant hit ~$1.2B (~$40M/MGD) and was cancelled Sep 2025; Carlsbad water costs ~$3,500/AF (FY2025). Farm buyers ($50–300/AF) cannot pay for desal in any version.
@@ -537,7 +537,7 @@ Worst / best bands: v1 $/AF 16,300 / 3,600; v2 C 9,400 / 2,600; v2 P 9,500 / 2,5
   H1: # RESULTS — Water Tunnel Network v2 (the Sep 29 2026 plan + all the pieces) — /, row #321
   H4: ## The words (verbatim, logged first)
   H10: ## 1. Added first
-  H15: ## 2. v1 checked honestly (the Sep 29 plan, Grok turn 7)
+  H15: ## 2. v1 checked honestly (the Sep 29 plan, project-tooling turn 7)
   H20: ## 3. v1 vs v2 (1.25 MAF/yr, SAME 2025 unit costs; only the design differs) — wt_v2_vs_v1_98
   H35: ## 4. The must-cover items (C / M / P)
   H46: ## 5. Best combos (C < M < P, least to best)
@@ -554,7 +554,7 @@ Worst / best bands: v1 $/AF 16,300 / 3,600; v2 C 9,400 / 2,600; v2 P 9,500 / 2,5
 FILE: (70 lines)
 
 --- FIRST 35 ---
-# HelioMesh Prime: space solar power relay chain + station power + space rescue spiders (ACIS-29, –)
+# HelioMesh Prime: space solar power relay chain + station power + space rescue spiders (ref-item, –)
 
  (America/Los_Angeles). Sole inventor the project (micro entity, California CA), 100% the. Nothing filed, sent, paid or shared. First-order physics: sims are pointers, not proof. Tiers: C least, M middle, P best (the owner may let Commercial use Private items, especially for saving lives).
 
@@ -563,7 +563,7 @@ FILE: (70 lines)
 - ****: " 😀"
 - ****: 
 - ****: 
-- Origin: the earlier Grok chats (date unknown; original chat is not on this computer). Master row **#322** added (no earlier HelioMesh row; no duplicate).
+- Origin: the earlier project-tooling chats (date unknown; original chat is not on this computer). Master row **#322** added (no earlier HelioMesh row; no duplicate).
 
 ## 1. Lean verdict
 **Worth keeping, with three honest changes.** Space solar power itself is old public art, and it still costs more than ground solar plus storage today. The chain wins where hops are short and power is scarce: (1) selling power to spacecraft and stations, (2) a short "fast Starlink" last hop to many small ground sites, and (3) Earth and Moon "father" hubs. Taken literally, two parts fail: storing then converting and re-sending at every hop (only ~0.4–4% survives 4 hops), and microwaves from near the Sun (they need a receiver thousands of km wide). The fixes: relays pass the beam on optically and convert once (~73–94% kept over 4 hops vs one hop); batteries serve as a short buffer only; near-Sun collectors become a later P stage. Of the rescue spiders, the **safe haven** mode is the best fit.
@@ -589,7 +589,7 @@ FILE: (70 lines)
 |---|---|---|---|
 | A. Crew-return capable | ~2.4–3.5 t per seat; deorbit ~100–150 m/s; heat shield, parachutes, 6–24 h life support | Soyuz ~2.4 t/seat, Crew Dragon ~3.1 t/seat already serve as ISS lifeboats | PASS technically, but it becomes a capsule; human-rating is the big barrier |
 | B. Safe haven until an Earth rescue launch | full ISS crew (7) for 21–90 days: 0.26–3.15 t consumables (1.8–5 kg/person/day) + 10–25 t habitat; 7–10.5 kW; batteries alone for 45 days ≈ 27 t, so it needs arrays or the HelioMesh beam | Soyuz MS-22 leak → MS-23 replacement took ~2 months (2023) | **PASS, best fit for the spiders** |
-  H1: # HelioMesh Prime: space solar power relay chain + station power + space rescue spiders (ACIS-29, –)
+  H1: # HelioMesh Prime: space solar power relay chain + station power + space rescue spiders (ref-item, –)
   H5: ## 0. The words (verbatim, logged first; row #322)
   H12: ## 1. Lean verdict
   H15: ## 2. Key numbers (worst / mid / best)
@@ -608,14 +608,14 @@ FILE: (70 lines)
 FILE: (104 lines)
 
 --- FIRST 35 ---
-# HelioMesh Prime v2: max-improvement pass (ACIS-30)
+# HelioMesh Prime v2: max-improvement pass (ref-item)
 
  (America/Los_Angeles). Sole inventor the project, 100% the. Nothing filed, sent, paid or shared. First-order physics: sims are pointers, not proof. Tiers: C least, M middle, P best (the owner may let Commercial use Private items, especially for saving lives).
 
 ## 0. The words (verbatim; logged first)
 - ****: 
 - Already on record: "I think it was, def in dms"; (mark it with the water time); (X post 2104094731647287522, Sep 26 2026, names/concept only; original on the old deleted account). Picks #129–#147 are the (cards 6:13 and).
-- "Helios" is treated as the shorthand for the HelioMesh versions (knob H2HELIOS1). Please confirm it isn't a separate invention. "orob" is read as "prob" (typo kept verbatim).
+- "Helios" is treated as the shorthand for the HelioMesh versions (knob H2HELIOS1). confirm it isn't a separate invention. "orob" is read as "prob" (typo kept verbatim).
 - Same master row **#322** (v2 note added; no duplicate).
 
 ## 1. Lean verdict
@@ -643,7 +643,7 @@ FILE: (104 lines)
 
 ## 3. Where v2 beats ground solar plus storage (hm2_beats_ground_308)
 | Niche (ground price) | v2 result |
-  H1: # HelioMesh Prime v2: max-improvement pass (ACIS-30)
+  H1: # HelioMesh Prime v2: max-improvement pass (ref-item)
   H5: ## 0. The words (verbatim; logged first)
   H11: ## 1. Lean verdict
   H19: ## 2. v1 → v2 table (worst / mid / best)

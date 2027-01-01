@@ -6,9 +6,8 @@ in data centers with the new medium voltage power plane design. The remainder
 belong to the eight cells featured in the
 [2019 Cluster Data trace](ClusterData2019.md).
 
-Please see [the documentation](power_trace_documentation.pdf) for details on
-what's in this dataset and how to access it. For additional background, please
-refer to the paper [Data Center Power Oversubscription with a Medium Voltage
+see [the documentation](power_trace_documentation.pdf) for details on
+what's in this dataset and how to access it. For additional background, refer to the paper [Data Center Power Oversubscription with a Medium Voltage
 Power Plane and Priority-Aware
 Capping](https://research.google/pubs/data-center-power-oversubscription-with-a-medium-voltage-power-plane-and-priority-aware-capping/).
 
@@ -22,7 +21,7 @@ your work! The best way to do so is through the mailing list.
 
 *   If you haven't already joined our
     [mailing list](https://groups.google.com/forum/#!forum/googleclusterdata-discuss),
-    please do so now. *Important: to avoid spammers, you MUST fill out the
+    do so now. *Important: to avoid spammers, you MUST fill out the
     "reason" field, or your application will be rejected.*
 
 ![Creative Commons CC-BY license](https://i.creativecommons.org/l/by/4.0/88x31.png)

@@ -93,4 +93,4 @@ Allow about +40 % for coating wear over 5 years (IEEE Spectrum).
 3. A thermal break between GPU and towers of gas, aerogel or vacuum.
 4. Hot-tolerant towers as the enabler for a smaller radiator. This is an invention target, not yet an invention.
 
-The ideas are the (logged 10:43 and 10:44 PM). The numbers, placements and coating choices are Grok Bot implementation options. Inventorship is a question for counsel.
+The ideas are the (logged 10:43 and 10:44 PM). The numbers, placements and coating choices are project-tooling implementation options. Inventorship is a question for counsel.

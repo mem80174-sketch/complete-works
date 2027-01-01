@@ -4,7 +4,7 @@ from docx.shared import Pt, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from fractions import Fraction as F
 from decimal import Decimal
-H='/workspace/legal/MYSTERIUM-TAMP-001-tamper-catch-up-2026-12-17'
+H='repo-path/legal/MYSTERIUM-TAMP-001-tamper-catch-up-2026-12-17'
 def r(x):
     if isinstance(x,F):
         dd=x.denominator

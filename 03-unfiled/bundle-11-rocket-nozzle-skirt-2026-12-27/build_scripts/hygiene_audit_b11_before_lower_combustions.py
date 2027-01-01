@@ -4,13 +4,13 @@ import os, re, stat, subprocess, hashlib
 from pypdf import PdfReader
 
 os.umask(0o077)
-BASE = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
+BASE = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
 BK = f"{BASE}/backups/pre-bom-audit-54sheets"
 SPEC = f"{BASE}/04-SPECIFICATION-BUNDLE-11.pdf"
 DRAW = f"{BASE}/03-DRAWINGS-BUNDLE-11.pdf"
 SB16 = f"{BASE}/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
 SB15 = f"{BASE}/06-PTO-SB-15A-MICRO-ENTITY-UNSIGNED.pdf"
-B10 = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27"
+B10 = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27"
 
 def text(path):
     return subprocess.check_output(["pdftotext", path, "-"], text=True)
@@ -83,7 +83,7 @@ leak_patterns = [
     ("defense_weapon", r"\bweapon(?:ized|s)?\b|\bmilitary\b|\bmissile\b|\bstealth\b|\bwarhead\b|\bdefen[cs]e\b"),
     ("classified", r"\bclassified\b"),
     ("dob_terms", r"date of birth|\bDOB\b"),
-    ("private_path", r"/workspace/|/home/box|/home/workdir"),
+    ("private_path", r"repo-path/|/home/box|/home/workdir"),
 ]
 ALLOWED_SEALED = re.compile(
     r"(?:pressure-sealed|hermetically sealed|sections are sealed|section is sealed|drop-room section is sealed)",

@@ -6,7 +6,7 @@ import json, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve.parent
-LIB = Path('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+LIB = Path('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 sys.path.insert(0, str(LIB))
 import simlib as S
 

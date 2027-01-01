@@ -10,7 +10,7 @@ F = "/usr/share/fonts/truetype/dejavu/"
 pdfmetrics.registerFont(TTFont("DV", F + "DejaVuSans.ttf"))
 pdfmetrics.registerFont(TTFont("DVB", F + "DejaVuSans-Bold.ttf"))
 
-OUT = "/workspace/legal/09-new-ideas/catcher-v2-planetary-ppa-452/BLIND-NDA-TEASER-452.pdf"
+OUT = "repo-path/legal/09-new-ideas/catcher-v2-planetary-ppa-452/BLIND-NDA-TEASER-452.pdf"
 W, H = letter
 NAVY = HexColor("#0B2545"); BLUE = HexColor("#1F4E79"); GREY = HexColor("#4A4A4A")
 LIGHT = HexColor("#EEF3F8"); LINE = HexColor("#C9D4E0"); GOLD = HexColor("#B8860B")

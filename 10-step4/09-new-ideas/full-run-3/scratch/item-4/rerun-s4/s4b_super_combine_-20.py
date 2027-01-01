@@ -23,8 +23,8 @@ from s4b_super_combine_t2032u import claim_md5s, write_pdf
 from s4b_super_combine_t2235u import coverage, inclusion_and_nomisses
 
 PT = ZoneInfo("America/Los_Angeles")
-WORDS = Path("/workspace/legal/WORDS-MASTER.txt")
-INV = Path("/workspace/legal/INVENTIONS-MASTER.md")
+WORDS = Path("repo-path/legal/WORDS-MASTER.txt")
+INV = Path("repo-path/legal/INVENTIONS-MASTER.md")
 NOM = HERE / "ck" / "nomiss4.json"
 
 NEW_KNOBS = [
@@ -288,7 +288,7 @@ def main:
     a("-  (#178 HNEUTCV1): electrical already steerable; photons cannot be charged; one-way O-E break-even tax about 0.0928; O-E-O about 0.0475 each pass; converting with no jam hurts.")
     a("-  (#179 HTETRIS1 / HPATTRN1): gappy tetris 0.8000 -> 0.8740 after header and reorder; already-packed can hurt. Better pattern at or under Shannon 4.0000 bits/symbol at SNR=15. Compression only helps compressible data.")
     a("-  (#180 HPULCTRL1): R=80 stays at 32 when electronics are 32; fast region capped by dispersion 50 in the illustration; use-for-specific beats use-for-all on a slow region.")
-    a("-  /  (#181 direction, no new mechanism knob): derived combos D1-D7 cite source rows and stay the. They do not raise the SerDes/DAC/ADC ceiling. Remaining gap issued as a hint-free solving card at `/workspace/cards/ENDPOINT-ELECTRONICS-LONGEVITY-THROUGHPUT--.md`.")
+    a("-  /  (#181 direction, no new mechanism knob): derived combos D1-D7 cite source rows and stay the. They do not raise the SerDes/DAC/ADC ceiling. Remaining gap issued as a hint-free solving card at `repo-path/cards/ENDPOINT-ELECTRONICS-LONGEVITY-THROUGHPUT--.md`.")
     a("")
     a("-  #182 HEMERLN1: emergency bridge or off-ramp loop lanes, used only in emergency, are real added parallel capacity only when used, minus detour latency (illustration: Cadd 0.40 with 15% detour serves λ=1.20, useful 1.2000). Painted or virtual lanes do not help. Forcing the detour when there is no jam can hurt. Sources: , #182; related #174, #164.")
     a("-  #183 HSIDECRC1: side circles swing jammed bits further up the road instead of dump-and-loss, with detour time and merge cost. Burst illustration: dump useful 0.7800 vs circle delay-8 tax 0.10 useful 0.8209, so the circle wins when jam cost exceeds detour. Steady overload stays at cap 1.0000; no ceiling raise. Sources: , #183; related #168, #108, #177, #119.")
@@ -300,9 +300,9 @@ def main:
     a("- Best combine from the rows only: timing guard, HoldGates at clogs, light-plus-slower sync, noise dampener, recapture of unused leftover (0.0500 from 0.20 at eta 0.25), and no-moving-parts plus the mats, non-stick fluids, encasing, gel or paste. Syldrun is control only. No combo invents a new SerDes, DAC, or ADC.")
     a("- On '': already-logged HoldGates, timing, pulse/pattern, converters, noise dampener, cooling/vacuum/media/immersion, and #181 address parts of the leftover. They do not invent a better SerDes, CAD/DAC, or ADC. That residual stays on the existing endpoint-electronics card. A follow-up card was checked and is not issued.")
     a("")
-    a("## ACIS-6 step4 results")
+    a("## ref-item-6 step4 results")
     a("")
-    a("There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through .")
+    a("There is no separate ref-item-6 file on disk. This section is the ref-item-6 step4 results for the running full combine through .")
     a("")
     a(f"- Ingest PASS, latest=, rows 189/189, the 227, word tags 571, ev sims this run 0, no-misses C={nom_c}.")
     a("- Unique rows added in this authorized pass through  include #173-#184 and #185-#189.  was not invented.")

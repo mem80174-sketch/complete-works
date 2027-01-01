@@ -62,7 +62,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | chip-arithmetic-splits | 11 | no-model | software ideas (chip splits, divide by 0, flip bits): no sim | #0098, #0318, #0474, #0715, #0858, #0917, #0933, #1051, #1059, #1073, #1106 |
 | eyeglass-test | 1 | no-model | the 'eye glass test thing' (#0955 asks if it was included): not found in any model | #0955 |
 
-## Idea-like messages that matched no class (56): please review
+## Idea-like messages that matched no class (56): review
 
 | Message | Text (first 160 chars) |
 |---|---|
@@ -81,7 +81,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | #0377 | ? |
 | #0383 |  |
 | #0384 |  |
-| #0403 | Yes please make.it correct |
+| #0403 | Yes make.it correct |
 | #0465 | ? |
 | #0471 |  possibl |
 | #0497 |  🙏 😀 |

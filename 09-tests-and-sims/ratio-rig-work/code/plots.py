@@ -1,6 +1,6 @@
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
-W='/workspace/ratio-rig-work'
+W='repo-path/ratio-rig-work'
 d=pd.read_csv(f'{W}/objects.csv'); o=d[np.isfinite(d.M_total_Msun)&(d.ratio>0)]
 G=6.67430e-11; c=299792458.0; hbar=1.054571817e-34  # CODATA 2022 (NIST)
 Msun=1.3271244e20/G   # IAU 2015 nominal GM_sun / CODATA G (standard conversion)

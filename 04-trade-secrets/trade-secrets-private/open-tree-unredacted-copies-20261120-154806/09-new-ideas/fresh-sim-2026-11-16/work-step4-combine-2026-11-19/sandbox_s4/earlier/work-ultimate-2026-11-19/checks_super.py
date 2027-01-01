@@ -1,7 +1,7 @@
 # SUPER phase checks for round R: limits (room / chip-temperature / wear / safety), provenance of every flagship pick, 3-tree feasibility and candidates. usage: checks_super.py <round>
 import os, sys, json, math
 R=int(sys.argv[1]); os.environ.update(HISONLY="1",HIS_EXCLUDE="diamond",HIS_INCLUDE="naion,cfrp,bas")
-FS="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; G1=FS+"/work-race-g1-2026-11-19"; sys.path.insert(0,G1); sys.path.insert(0,FS+"/work-race2-2026-11-19")
+FS="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; G1=FS+"/work-race-g1-2026-11-19"; sys.path.insert(0,G1); sys.path.insert(0,FS+"/work-race2-2026-11-19")
 _c=os.getcwd; os.chdir(G1); import models2; os.chdir(_c)
 MAT=models2.MAT; res=[]; out={}
 def chk(i,name,ok,detail=""): res.append((i,name,bool(ok),detail)); print(("PASS " if ok else "FAIL ")+i,name,str(detail)[:160])

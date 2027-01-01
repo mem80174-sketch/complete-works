@@ -3,8 +3,8 @@
 Private. Prepared for the project. Monday Dec 28, 2026, evening PT.
 Read-only audit. No code changed, nothing deployed, no PRs opened.
 
-Target: https://zero-drift-compute.apps.grok.bot (API: POST /api/evaluate)
-Source: Cursor Origin repo [REDACTED]/zero-drift-compute (visibility: private)
+Target: https://zero-drift-compute.apps.project-tooling.bot (API: POST /api/evaluate)
+Source: project-tooling repo [REDACTED]/zero-drift-compute (visibility: private)
 
 ## Verdict
 

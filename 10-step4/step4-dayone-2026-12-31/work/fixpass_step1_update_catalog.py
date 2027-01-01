@@ -2,8 +2,8 @@
 import os, json, csv, re, collections
 
 os.umask(0o077)
-OUT = "/workspace/legal/step4-dayone-2026-12-31"
-REBUILD = "/workspace/legal/day-one-rebuild-2026-12-29"
+OUT = "repo-path/legal/step4-dayone-2026-12-31"
+REBUILD = "repo-path/legal/day-one-rebuild-2026-12-29"
 
 cat_path = os.path.join(OUT, "work", "step4_catalog.json")
 s2_path = os.path.join(OUT, "work", "stage2_summary.json")
@@ -71,7 +71,7 @@ s2["sim_status_counts"] = dict(status_counts)
 s2["test_batches_ingested"] = 33
 s2["test_rows_ingested"] = 596  # 589 rebuild + 7 live additions (plus 7 live Step 4 real tests = 603 in TESTED.csv)
 s2["words_coverage_recheck"] = {
-    "source": "/workspace/legal/day-one-rebuild-2026-12-29/audit/WORDS-COVERAGE-RECHECK-2026-12-31.md",
+    "source": "repo-path/legal/day-one-rebuild-2026-12-29/audit/WORDS-COVERAGE-RECHECK-2026-12-31.md",
     "t14_quantum_words": {"before": 91, "after": 95, "added": 4, "added_ids": ["", "", "", ""]},
     "t16_holo_vision_gem_making_words": {
         "before": 53, "after": 82, "added": 29,

@@ -1,6 +1,6 @@
 
 ## Added 2026-11-16 
-- When is it safe to show buyers my work (after filing the provisional, under an NDA)? Can you help draft the NDA?
+- When is it safe to show buyers my work (after filing the provisional, under an NDA)? this procedure can help draft the NDA?
 - Is a demo or lab proof worth doing before licensing, or should buyers fund it?
 - What does the CIAP volunteer attorney cover? (filing only, or also licensing and sale contracts, the LLC, taxes, export rules)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Bi-directional reference-numeral check for MYSTERIUM-FIL-PN3467 (reads only; changes nothing)
 import re, subprocess, json, sys
-D='/workspace/legal/filed-follow-on-fixes-2026-12-17/MYSTERIUM-FIL-PN3467/'
+D='repo-path/legal/filed-follow-on-fixes-2026-12-17/MYSTERIUM-FIL-PN3467/'
 def txt(p,f=None,l=None):
     a=['pdftotext','-layout']+(['-f',str(f),'-l',str(l)] if f else [])+[p,'-']
     return subprocess.run(a,capture_output=True,text=True).stdout

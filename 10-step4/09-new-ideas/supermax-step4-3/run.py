@@ -2,9 +2,9 @@ import re,json,math,random,hashlib,collections,glob
 import numpy as np
 from loader import load
 from registry import inventions,knobs,NEW,PUB,NOUSE
-R='/workspace/legal/09-new-ideas/supermax-step4-/'
+R='repo-path/legal/09-new-ideas/supermax-step4-/'
 I=inventions; K=knobs; M=load
-TSP=json.load(open('/workspace/legal/trade-secrets-private/STEP4-MASTER-INGEST-PRIVATE-POINTERS-2026-11-21.json'))
+TSP=json.load(open('repo-path/legal/trade-secrets-private/STEP4-MASTER-INGEST-PRIVATE-POINTERS-2026-11-21.json'))
 mat_ids=TSP.get('material_ids',[]) or ['N1','N2','N3','N4','N5','N6','N7','N8','N9','N10','BAs']
 ts_heads=TSP.get('trade_secret_catalog_section_headings_only',[])
 # ---------------- items ----------------
@@ -245,7 +245,7 @@ TEST['HX5 split / rejoin / swap only after park + level interlocks']=split_test
 TEST['X1 no single partner holds the whole method']={'result':'see sealed file only','status':'SEALED'}
 # ---------------- inclusion audit: every message ----------------
 corpus=[]
-for f in ['/workspace/legal/INVENTIONS-MASTER.md']+glob.glob('/workspace/legal/09-new-ideas/*/RESULTS*.md')+glob.glob('/workspace/legal/09-new-ideas/*/INCLUSION*.md')+glob.glob('/workspace/legal/09-new-ideas/*/sealed/*.md')+glob.glob('/workspace/legal/09-new-ideas/*/SEALED*.md')+glob.glob('/workspace/legal/ppa-1[78]-packet-2026-11-24/src/*.md')+glob.glob('/workspace/legal/trade-secrets-private/*.md')+glob.glob('/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/*.md'):
+for f in ['repo-path/legal/INVENTIONS-MASTER.md']+glob.glob('repo-path/legal/09-new-ideas/*/RESULTS*.md')+glob.glob('repo-path/legal/09-new-ideas/*/INCLUSION*.md')+glob.glob('repo-path/legal/09-new-ideas/*/sealed/*.md')+glob.glob('repo-path/legal/09-new-ideas/*/SEALED*.md')+glob.glob('repo-path/legal/ppa-1[78]-packet-2026-11-24/src/*.md')+glob.glob('repo-path/legal/trade-secrets-private/*.md')+glob.glob('repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/*.md'):
     try: corpus.append(open(f,errors='ignore').read.lower)
     except: pass
 corpus.append(json.dumps(NEW).lower); corpus.append(json.dumps(PUB).lower)

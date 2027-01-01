@@ -1,5 +1,5 @@
 # 05 — Embodiments / variations list + continuation strategy
-*Draft for attorney review, not legal advice.* Each line should get at least a paragraph in the specification, so later claims have written-description support. **(J)** = the conception; **(IO)** = implementation option added by review/Grok Bot.
+*Draft for attorney review, not legal advice.* Each line should get at least a paragraph in the specification, so later claims have written-description support. **(J)** = the conception; **(IO)** = implementation option added by review/project-tooling.
 
 ## Embodiments
 1. **(J)** Source at the base firing upward; light replaces data TSVs; power/ground stay electrical.

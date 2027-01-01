@@ -1,11 +1,11 @@
 import math, json, sys
-sys.path.insert(0, "/workspace/legal/private-concepts/rev4-precision-cad-2026-12-12")
+sys.path.insert(0, "repo-path/legal/private-concepts/rev4-precision-cad-2026-12-12")
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, Circle, Ellipse, FancyArrowPatch, Arc, Wedge
-OUT = "/workspace/legal/private-concepts/rev4-precision-cad-2026-12-12/"
+OUT = "repo-path/legal/private-concepts/rev4-precision-cad-2026-12-12/"
 V = json.load(open(OUT + "rev4_precision_verified.json"))
 CO = V["coords"]["console"]
 S3 = math.sqrt(3.0)

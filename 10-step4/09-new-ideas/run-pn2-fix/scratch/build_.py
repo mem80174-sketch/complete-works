@@ -5,7 +5,7 @@ import csv, json, re, shutil
 from pathlib import Path
 from collections import defaultdict, Counter
 
-ROOT = Path("/workspace/legal")
+ROOT = Path("repo-path/legal")
 OUT = ROOT / "09-new-ideas/run-pn2-fix-"
 DRAFTS = OUT / "drafts"
 DATA = OUT / "data"
@@ -30,7 +30,7 @@ TAG_NUM = "*[optional design choice — numeral assigned in the  template-fix ad
 
 BANNER_20A = """# PPA-20A SPECIFICATION BODY — dated revision  (UNFILED DRAFT)
 
-**PRIVATE. DRAFT. Sunday, November 29, 2026, America/Los_Angeles.** This is a new dated copy. The protected original at `/workspace/legal/ppa-20-build-detail-draft/` was **not edited**. Nothing is filed, sent, paid, or contacted. **Claims are held and are not in this file and were not changed.** Drawings stay HELD. Sealed, nuclear and military items stay named only. Options stay options (modes), not requirements.
+**PRIVATE. DRAFT. Sunday, November 29, 2026, America/Los_Angeles.** This is a new dated copy. The protected original at `repo-path/legal/ppa-20-build-detail-draft/` was **not edited**. Nothing is filed, sent, paid, or contacted. **Claims are held and are not in this file and were not changed.** Drawings stay HELD. Sealed, nuclear and military items stay named only. Options stay options (modes), not requirements.
 
 Built because noted (, ): "?"
 
@@ -40,7 +40,7 @@ Items marked **optional design choice** are not the words. The owner may accept 
 
 BANNER_20B = """# PPA-20B SPECIFICATION BODY — dated revision  (UNFILED DRAFT)
 
-**PRIVATE. DRAFT. Sunday, November 29, 2026, America/Los_Angeles.** This is a new dated copy. The protected original at `/workspace/legal/ppa-20b-build-detail-draft/` was **not edited**. Nothing is filed, sent, paid, or contacted. **Claims are held and are not in this file and were not changed.** Drawings stay HELD. Sealed, nuclear and military items stay named only. Options stay options (modes), not requirements.
+**PRIVATE. DRAFT. Sunday, November 29, 2026, America/Los_Angeles.** This is a new dated copy. The protected original at `repo-path/legal/ppa-20b-build-detail-draft/` was **not edited**. Nothing is filed, sent, paid, or contacted. **Claims are held and are not in this file and were not changed.** Drawings stay HELD. Sealed, nuclear and military items stay named only. Options stay options (modes), not requirements.
 
 Built under the same  OK as the 20A revision. Items marked **optional design choice** are not the words. The owner may accept or reject each one.
 
@@ -849,8 +849,8 @@ def main:
     sticker.write_text(
         "# PN-2 strength and narrowing appendices — still OPTIONS ()\n\n"
         "Sunday, November 29, 2026, America/Los_Angeles. **Claims were not edited.** These addenda stay where they are:\n\n"
-        "- `/workspace/legal/09-new-ideas/run-pick5-/strength/PN-2-STRENGTH-APPENDIX-.md`\n"
-        "- `/workspace/legal/09-new-ideas/run-pick5-/strength/PN-2-NARROWING-APPENDIX-.md`\n\n"
+        "- `repo-path/legal/09-new-ideas/run-pick5-/strength/PN-2-STRENGTH-APPENDIX-.md`\n"
+        "- `repo-path/legal/09-new-ideas/run-pick5-/strength/PN-2-NARROWING-APPENDIX-.md`\n\n"
         "Every item in them remains an optional design choice (accept or reject) and is not the words. "
         "This run did not reword them as the and did not fold them into the protected claims.\n"
     )

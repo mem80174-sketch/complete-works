@@ -4,7 +4,7 @@ from __future__ import annotations
 import json, math, random, sys, time
 from fractions import Fraction as Fr
 from pathlib import Path
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack.translator import overflow as O
 from swstack import layers as L
 from swstack.memory import (
@@ -290,6 +290,6 @@ out["card4_wait_cmp"] = card4
 out["card5_clouds"] = card5
 out["card6_filters"] = card6
 out["observer"] = observer
-dest = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-allinv-2026-11-18/cards_1069_1079_check.json")
+dest = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-allinv-2026-11-18/cards_1069_1079_check.json")
 dest.write_text(json.dumps(out, indent=1, default=str))
 print("wrote", dest)

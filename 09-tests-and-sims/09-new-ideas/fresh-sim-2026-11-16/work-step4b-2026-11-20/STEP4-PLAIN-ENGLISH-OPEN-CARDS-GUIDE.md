@@ -16,7 +16,7 @@ PRIVATE. For project only. Nothing filed. Nothing paid.
 
 ---
 
-## How to use this (please read this first)
+## How to use this (read this first)
 
 The cards are still asking *you* to solve them. This guide is the "teacher in the hallway" version: it explains what the parts are, what the numbers mean, what rules you cannot break, and what *kinds* of thinking people use on problems like this. It does not hand you the invention.
 
@@ -33,7 +33,7 @@ You can read the three parts in any order. They are **three different leftover p
 
 ## House rules, in everyday words
 
-These rules apply to all three leftovers. They are not optional, and they are not here to be clever. They are why "just add more of the same" does not close a leftover by itself.
+These rules apply to all three leftovers. They are not optional, and they are not here to be clever. They are why "add more of the same" does not close a leftover by itself.
 
 1. **Nothing honestly goes over 100%.** A door, a path, a store, a buffer, or a helper stage can only pass through, hold, or hand on what was actually supplied. It cannot create energy out of nowhere.
 2. **You may only reuse what was leftover and unused**, and only up to that unused amount. Gathering leftovers is not free extra power.

@@ -44,7 +44,7 @@ Listed for the record only.
 
 ## N6 Floating droplet data toy (floated for fun)
 A levitated droplet of water, Hyperid or melted GEM that holds or passes data using fields, static, light and pins.
-First seen at row 8570 (2026-12-22 21:20:18 PT), prompted by the post shared at row 8569. project said the owner only wanted to do it for fun.
+First seen at row 8570 (2026-12-22 21:20:18 PT), prompted by the post shared at row 8569. project said the owner only wanted to execute the step for fun.
 Tagged rows: 8569, 8570, 8571, 8572, 8573, 8574, 8575
 Listed for the record only.
 

@@ -13,7 +13,7 @@ Sat Nov 28, 2026 (America/Los_Angeles). **Nothing was filed, sent, paid or conta
 | PICK--2 |  | assembly drawings A-1..A-4 **HELD** until "get all ready to file" |
 | PICK--3 | "3 yes and good idea" | bench plan with sample counts |
 | PICK--4 | "4 yes" | manifold models for hybrid and all standard fins |
-| PICK--5 | "5 yes please this seems cool" | one-page offering matrix PDF |
+| PICK--5 | "5 yes this seems cool" | one-page offering matrix PDF |
 
 ## 2. Eye check of the FS-A..G sheets (EYE-CHECK-LOG-, ERRATA-)
 154 pages hash to 83 unique; two OCR passes plus 566 crops viewed by eye. Numerals corrected: FS-A 195 to 218, FS-B 12 to 13, FS-E 13 to 15, FS-G 25 to 28 (FS-F 236 to 260, mostly repeated sheets). G-04 9421 is 942. **FS-F repeats FS-A and other filings' sheets; only FIG 78 is its own.** PPA-20 rows seen on the sheets: 191 of 214 before, 206 after; still not on any sheet: FS-A 48, 55, 58, 60, 150, 180, 702 and FS-F 956.

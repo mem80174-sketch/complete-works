@@ -166,7 +166,7 @@ Every row has worst / middle / best cases inside the sim (the results files carr
 | standing rule | 9 | Every sim gets worst, middle and best cases ("") |  | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 10 | Syldrun: best outcomes, fastest and most accurate  |  | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 11 | "" |  | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
-| standing rule | 12 | "Yes any nuclear keep separate please" |  | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
+| standing rule | 12 | "Yes any nuclear keep separate" |  | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 13 | "." / "" |  | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 14 | "" |  | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 15 | "" |  | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |

@@ -4,7 +4,7 @@
 Built to the criteria in companion/science-notes/FEEDING-TEST-PREREG.md (committed before this file).
 The twin shows what a laboratory could detect. It does not show whether nature does it.
 Instrument numbers: ONLY the three published calorimeter figures in section 5 of the pre-registration.
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (Project-tooling Bot).
 Run:  PYTHONPATH=src python3 companion/figures/feeding_twin.py
 """
 import json, os, sys, math
@@ -21,7 +21,7 @@ H = 6.62607015e-34                     # J s, exact
 E_6GHZ = H * 6.0e9                     # one 6 GHz microwave photon [computed]
 E_GOVENIUS = 1.1e-21                   # J, Govenius 2016 threshold pulse (reference line only)
 Z_POWER = float(stats.norm.isf(0.10))  # 90% power -> 1.2816
-CREDIT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT = "the project, with the AI assistant review (Project-tooling Bot)"
 
 # (name, label, delta_E [J], tau [s], source). Only sourced figures; see the pre-registration section 5.
 PLATFORMS = [

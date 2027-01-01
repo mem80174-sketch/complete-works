@@ -4,7 +4,7 @@
 
 This is the list of problems that still need your words, after a read-through of your logged words from day one. Matches found in those words are listed first, as **proposed** matches for you to confirm (you may disagree). They are not final until you say so.
 
-The problems below keep the same wording as on your cards. SKIP is allowed. Please answer in your own words.
+The problems below keep the same wording as on your cards. SKIP is allowed. answer in your own words.
 
 ## Counts
 
@@ -28,7 +28,7 @@ Until you confirm, treat the proposed matches as still open on your list if you 
 
 ---
 
-# Proposed matches from your existing words (please confirm)
+# Proposed matches from your existing words (confirm)
 
 These are **not final**. They are proposed readings of words you already logged. You can confirm, correct, or reject any of them.
 
@@ -602,7 +602,7 @@ _ _
 ===== P57 | Card 11 of 14 — How the vehicle and the memory package are built | PN-2, knowing the vehicle is level enough =====
 **Core.**
 
-The vehicle has a level check so work does not go ahead if the body is sitting at an unsafe tilt. The filed text calls for a level sensor, but it does not say what “level enough” means, or how a crew or the machine should use that reading.
+The vehicle has a level check so work does not proceed if the body is sitting at an unsafe tilt. The filed text calls for a level sensor, but it does not say what “level enough” means, or how a crew or the machine should use that reading.
 
 What should count as level enough, and how would that check be used before work starts? It should be something you could point to on a drawing, or state as a clear rule.
 

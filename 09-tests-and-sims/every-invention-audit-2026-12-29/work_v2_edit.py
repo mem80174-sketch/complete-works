@@ -1,5 +1,5 @@
 import json
-O='/workspace/legal/every-invention-audit-2026-12-29/'
+O='repo-path/legal/every-invention-audit-2026-12-29/'
 E=[json.loads(l) for l in open(O+'v1/work_entries.jsonl') if l.strip()]
 def g(i): return E[i-1]
 def add(i,ev): g(i)['ev']+='; '+ev
@@ -61,7 +61,7 @@ add(152,'T/55.txt:529')
 
 # other fixes
 g(27)['text']="The test kept leftovers at full precision and compared that with a deliberately coarse baseline, so the win was built in. The same weak figures went into the public tester, which was unpublished on December 28."
-add(27,'L/private-tensor-lane-code-2026-12-26/DESIGN-NOTES.md:1-8; L/competitive/ZERO-DRIFT-TESTER-SECURITY-AUDIT-2026-12-28.md:11-13; /workspace/tester-cleanup-2026-12-28/TRACES.md:3-7')
+add(27,'L/private-tensor-lane-code-2026-12-26/DESIGN-NOTES.md:1-8; L/competitive/ZERO-DRIFT-TESTER-SECURITY-AUDIT-2026-12-28.md:11-13; repo-path/tester-cleanup-2026-12-28/TRACES.md:3-7')
 g(30)['ev']=g(30)['ev'].replace('; '+B+'ncc_ssc_reference_sim_.py:484-491','')
 g(30)['text']=g(30)['text'].replace(' Some throughput figures were typed in.','')
 g(37)['text']+=' The same section also applies the ceramic materials to other uses.'

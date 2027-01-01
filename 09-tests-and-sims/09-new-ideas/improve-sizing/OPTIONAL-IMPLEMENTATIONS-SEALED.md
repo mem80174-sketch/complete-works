@@ -1,5 +1,5 @@
 # OPTIONAL IMPLEMENTATIONS - - SEALED
-SEALED. These are Grok Bot implementation options, NOT the project inventions. Each is an option that can be accept or reject. None is adopted. None goes into any filing, claim or outgoing message unless the owner accepts it in the words. Built Tue Dec 1, 2026 (PT).
+SEALED. These are project-tooling implementation options, NOT the project inventions. Each is an option that can be accept or reject. None is adopted. None goes into any filing, claim or outgoing message unless the owner accepts it in the words. Built Tue Dec 1, 2026 (PT).
 
 | ID | For item | Option (mine) | Sim figure (sim only) | Status |
 |---|---|---|---|---|

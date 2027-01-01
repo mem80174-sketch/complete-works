@@ -1,5 +1,5 @@
 import re,json,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from docgen import topdf
 
 STD_NOTES=['DECISIONS (): the owner reviewed the claim-scope list (CLAIM-SCOPE-DECISIONS) and said all 19 items looked good; applied as written. Item 19 (micro-entity status) stays the certification on the PTO form. Parts lists: noted "the parts seem ok" () = a general OK.',

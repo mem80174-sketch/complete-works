@@ -1,9 +1,9 @@
 import sys, math, re
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-B2-anatomy-sensing'; D = 'JX-PPA-B2F7'
+P = 'repo-path/legal/09-new-ideas/packet-B2-anatomy-sensing'; D = 'JX-PPA-B2F7'
 s = open(P+'/src/PPA-B2F7-spec.md').read
-x = open('/workspace/legal/09-new-ideas/packet-382-interlocking-layers/src/PPA-382-spec.md').read
+x = open('repo-path/legal/09-new-ideas/packet-382-interlocking-layers/src/PPA-382-spec.md').read
 xref = x.split('## 1. CROSS-REFERENCE TO RELATED APPLICATIONS\n')[1].split('\n\nIn particular')[0].strip
 s = s.replace('{{XREF}}', xref)
 s = s.replace("Each element has a version from today's parts and one using the units.", "Each has a today version and an advanced version.")

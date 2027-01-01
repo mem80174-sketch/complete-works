@@ -2,7 +2,7 @@
 """Fuzz: public decoders and edge-case entry points must raise only their own documented errors (DecodeError / ValueError / OverflowError / ZeroDivisionError / DmzDenied...), never crash with anything else,
 and must never accept a damaged input as a different valid value. usage: fuzz.py [iterations]"""
 import sys, random, json, math, warnings
-sys.set_int_max_str_digits(0); sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.set_int_max_str_digits(0); sys.path.insert(0, "repo-path/legal/10-software-code")
 import numpy as np
 from fractions import Fraction as Fr
 from swstack.translator import codes as C, overflow as O, rounding as R, nonnum as N, dmz as D, checks as K

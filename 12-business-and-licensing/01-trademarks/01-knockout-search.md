@@ -1,6 +1,6 @@
 # Trademark knockout searches — all seven names
 
-Prepared 9 November 2026 (Pacific Time) by Grok Bot for project. **Not legal advice.** A knockout search only catches obvious conflicts. It is not a clearance opinion; an attorney's full search is recommended before you spend money on a brand.
+Prepared 9 November 2026 (Pacific Time) by project-tooling for project. **Not legal advice.** A knockout search only catches obvious conflicts. It is not a clearance opinion; an attorney's full search is recommended before you spend money on a brand.
 
 ## How the search was done
 

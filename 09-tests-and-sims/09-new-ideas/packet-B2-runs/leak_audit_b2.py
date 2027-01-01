@@ -1,5 +1,5 @@
 import os,re,subprocess,sys,glob,json
-os.chdir('/workspace/legal')
+os.chdir('repo-path/legal')
 PK={'LG':'09-new-ideas/packet-B2-gel-ring-lightgate','WS':'09-new-ideas/packet-B2-waste-energy-hubs','PP':'09-new-ideas/packet-B2-pipe-protection-sensing','GR':'09-new-ideas/packet-B2-gravity-uses'}
 def toks(s): return re.findall(r"[a-z0-9']+",s.lower)
 G={}; TXT={}
@@ -30,7 +30,7 @@ seen={}
 for p,k,pk in hits: seen.setdefault(k,(p,pk))
 # positive control
 ctrl=None
-# words-log overlap (verbatim quotes of the informal notes); file is read in code only
+# source-catalog overlap (verbatim quotes of the informal notes); file is read in code only
 wl=open('WORDS-MASTER.txt',errors='ignore').read.split('\n')
 wlhits={}
 for li,line in enumerate(wl,1):

@@ -169,6 +169,6 @@ ax.text(50.0, 2.05, "TIERS (Middle Case):  Tier C (10k bpd Pod) $27M CapEx / 2.2
         color="#86efac", fontsize=7.9, ha="center", va="center", zorder=5)
 
 plt.tight_layout(pad=0.3)
-plt.savefig("/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-SCHEMATIC-2026-12-26.png", dpi=180, facecolor=fig.get_facecolor())
-os.chmod("/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-SCHEMATIC-2026-12-26.png", 0o600)
-print("SCHEMATIC_SAVED", "/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-SCHEMATIC-2026-12-26.png")
+plt.savefig("repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-SCHEMATIC-2026-12-26.png", dpi=180, facecolor=fig.get_facecolor())
+os.chmod("repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-SCHEMATIC-2026-12-26.png", 0o600)
+print("SCHEMATIC_SAVED", "repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-SCHEMATIC-2026-12-26.png")

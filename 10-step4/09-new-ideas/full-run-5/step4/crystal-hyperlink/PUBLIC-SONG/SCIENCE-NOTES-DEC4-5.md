@@ -1,6 +1,6 @@
 # Science notes, Dec 4–5, 2026: ideas, tests, limits and open questions
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 Companion to `WHEEL-PORTAL-SKETCH-NOTE.md`. It collects what came out of the Dec 4 afternoon and evening dialog and the overnight runs into Dec 5 (run outputs up to). Written Dec 5, 2026. Status: published Dec 5, 2026 with the public repository.
 
@@ -267,6 +267,6 @@ For privacy and scope, part of the Dec 4–5 dialog was not used. By category, w
 - Ranking and bench plan: `DISCOVERY-RANKING.md`, `TOP-5-HOME-TESTS.md`, `DETECTOR-BUILD.md`, `BUILD-ORDER.md` (parent folder).
 - Citation check log: `CITATION-CHECK-vbench.md`.
 
-the project, with the AI assistant review (Grok Bot).
+the project, with the AI assistant review (project-tooling).
 
 [Chat quote omitted]

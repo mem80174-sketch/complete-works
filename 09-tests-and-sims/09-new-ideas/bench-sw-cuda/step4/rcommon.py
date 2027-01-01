@@ -1,6 +1,6 @@
 """Shared pieces for the  rerun: model, token classes, eviction simulation, features, targets, training."""
 import os, sys, math, random, json, time
-os.environ.setdefault('HF_HOME', '/workspace/kvbench-hf'); os.environ.setdefault('HF_HUB_OFFLINE', '1')
+os.environ.setdefault('HF_HOME', 'repo-path/kvbench-hf'); os.environ.setdefault('HF_HUB_OFFLINE', '1')
 import numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ctl2

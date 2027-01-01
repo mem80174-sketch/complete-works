@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import json
-R = json.load(open("/workspace/legal/09-new-ideas/cybertruck_construction_economics_dec18.json"))
+R = json.load(open("repo-path/legal/09-new-ideas/cybertruck_construction_economics_dec18.json"))
 S = R["sources"]; C = R["configs"]; V = R["factory_volume"]; PR = R["parts_reuse"]
 def m(x):
     if x is None: return "n/a"
@@ -269,10 +269,10 @@ w("- Autonomy performance, safety validation, and insurance terms for cab-free c
 w("")
 w("## 9. Files")
 w("")
-w("- Script: `/workspace/legal/09-new-ideas/CYBERTRUCK-CONSTRUCTION-FLEET-ECONOMICS-DEC18.py`")
-w("- Results: `/workspace/legal/09-new-ideas/cybertruck_construction_economics_dec18.json`")
-w("- Report: `/workspace/legal/09-new-ideas/CYBERTRUCK-CONSTRUCTION-FLEET-ECONOMICS-DEC18.md`")
-w("- Downloaded source copies: `/workspace/legal/09-new-ideas/cyber-econ-src/`")
+w("- Script: `repo-path/legal/09-new-ideas/CYBERTRUCK-CONSTRUCTION-FLEET-ECONOMICS-DEC18.py`")
+w("- Results: `repo-path/legal/09-new-ideas/cybertruck_construction_economics_dec18.json`")
+w("- Report: `repo-path/legal/09-new-ideas/CYBERTRUCK-CONSTRUCTION-FLEET-ECONOMICS-DEC18.md`")
+w("- Downloaded source copies: `repo-path/legal/09-new-ideas/cyber-econ-src/`")
 txt = "\n".join(L) + "\n"
-open("/workspace/legal/09-new-ideas/CYBERTRUCK-CONSTRUCTION-FLEET-ECONOMICS-DEC18.md", "w").write(txt)
+open("repo-path/legal/09-new-ideas/CYBERTRUCK-CONSTRUCTION-FLEET-ECONOMICS-DEC18.md", "w").write(txt)
 print(len(txt))

@@ -608,7 +608,7 @@ The items against nuclear targets and nuclear assets against the targets are in 
 
 ### NUCLEAR CROSS-APPLICATION (PRIVATE, CONCEPTUAL ONLY), 2026-11-20 08:49 (America/Los_Angeles)
 
-project ('Don't forget quantum and nuclear') and. Everything here stays in 06-nuclear/nuclear-private. Conceptual level only: heat, power, cooling, materials, shapes, structure. Not a reactor design, not for sharing, export-sensitive: lawyer first.
+project ('note quantum and nuclear') and. Everything here stays in 06-nuclear/nuclear-private. Conceptual level only: heat, power, cooling, materials, shapes, structure. Not a reactor design, not for sharing, export-sensitive: lawyer first.
 HONEST LIMITS: the shape sweep and the all-vs-all pass are SCREENS on tabulated first-order attributes (A, public engineering rules of thumb), not physics loops. Rows in a screen only mean 'worth a bespoke sim'. No new physics loop was run for the all-vs-all pairs; the full loops are the ones already in the combine, rocket, BAs and counter-agent sims. Case rule: worst/mid/best = cross-domain transfer factor 0.6/0.8/1.0 and build penalty on curved shapes 0.75/0.9/1.0 (A).
 
 #### Government-flagged, named for the lawyer and NOT modelled

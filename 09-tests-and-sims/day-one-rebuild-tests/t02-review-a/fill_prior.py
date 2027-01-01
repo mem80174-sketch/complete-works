@@ -1,10 +1,10 @@
 import csv,json,re,os,glob
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 P=json.load(open('private/prior_raw.json'))
-V='/workspace/legal/09-new-ideas/prism-concept/verification/'
+V='repo-path/legal/09-new-ideas/prism-concept/verification/'
 for f in ['REPORT.md','gating.py','combos.py','maxw.py','thermal2.py','today.py','redesign.py','rebalance.py','stepup.py','headline14.py','simulate.py']:
     P.append(dict(path=V+f,head=f,claim='Nov 2026 feasibility model of the optical stack',text=''))
-P.append(dict(path='/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PRIVATE-LAYER/holdgate_chain_twin.py',head='HoldGate chain twin',claim='HoldGate buffer keeps more events under load',text=''))
+P.append(dict(path='repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PRIVATE-LAYER/holdgate_chain_twin.py',head='HoldGate chain twin',claim='HoldGate buffer keeps more events under load',text=''))
 M=[
 (r'|||','.py addons','conversions and hand-offs cost more than they recover'),
 (r'|','.py store_at_node, circles','more storage at the tight point cuts drops'),

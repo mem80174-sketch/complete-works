@@ -6,7 +6,7 @@ import s2_syl as Y
 SYL = Y.SYL; res = []
 def chk(i, name, ok, detail=""): res.append(dict(id=i, name=name, ok=bool(ok), detail=str(detail)[:200])); print(("PASS " if ok else "FAIL ") + i, name, str(detail)[:120])
 def md5(p): return hashlib.md5(open(p, "rb").read).hexdigest
-CL = [FS + f"/claims/CLAIMS-DRAFT-v{v}.md" for v in (9, 10, 11)]; SEAL = FS + "/SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md"; RB = glob.glob("/workspace/legal/**/rb_sealed.py", recursive=True)
+CL = [FS + f"/claims/CLAIMS-DRAFT-v{v}.md" for v in (9, 10, 11)]; SEAL = FS + "/SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md"; RB = glob.glob("repo-path/legal/**/rb_sealed.py", recursive=True)
 before = {p: md5(p) for p in CL + [SEAL] + RB}       # md5 only (read for hashing, as the original check does)
 mods = [SYL + "/lane_util.py", SYL + "/race_common.py", SYL + "/swstack/learning.py"] + sorted(glob.glob(SYL + "/swstack/**/*.py", recursive=True))
 NET = re.compile(r"\b(import|from)\s+(socket|requests|urllib|http\.client|httpx|aiohttp|ftplib|smtplib|paramiko|subprocess|telnetlib)\b|os\.system|os\.popen|subprocess\.|urlopen|\.connect\(", re.I)

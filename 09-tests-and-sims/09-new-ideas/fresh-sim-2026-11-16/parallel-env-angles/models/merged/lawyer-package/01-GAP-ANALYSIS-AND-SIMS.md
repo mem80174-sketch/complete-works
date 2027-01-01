@@ -1,5 +1,5 @@
 # 01 — Gap analysis + simulations (lawyer package, PRIVATE)
-*Draft for attorney review — not legal advice. Engineering estimates from simple models; every input marked ASSUMPTION is a placeholder until measured. . Items labelled "implementation option" are review/Grok Bot additions, not the conception.*
+*Draft for attorney review — not legal advice. Engineering estimates from simple models; every input marked ASSUMPTION is a placeholder until measured. . Items labelled "implementation option" are review/project-tooling additions, not the conception.*
 
 the request (verbatim): " 😌 💛"
 

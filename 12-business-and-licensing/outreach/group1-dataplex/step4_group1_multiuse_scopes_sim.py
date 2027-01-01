@@ -174,7 +174,7 @@ def tests(res):
     ck("scope_ids", [s["id"] for s in res["scopes"]] == ["farms", "shelters", "underground_existing", "new_land_city", "marine_city"])
     filed_nums = set()
     import glob
-    audit = json.load(open("/workspace/legal/day-one-full-audit-2026-12-20/filed_47_audit.json"))
+    audit = json.load(open("repo-path/legal/day-one-full-audit-2026-12-20/filed_47_audit.json"))
     filed_nums |= {a["app_no"] for a in audit}
     filed_nums |= {"64/225,561", "64/225,563", "64/225,565", "64/225,569"}
     for s in res["scopes"]:

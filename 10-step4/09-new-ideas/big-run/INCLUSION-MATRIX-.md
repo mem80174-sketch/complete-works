@@ -7,7 +7,7 @@ Every message checked (day one →) and every master row mapped. Full per-messag
 | Idea (new/clarified this run) | Verbatim words | id | Included as | Sims | Status | PUBLIC |
 |---|---|---|---|---|---|---|
 | Include Lean into runs | "Include lean into runs." | | HLEAN1 + lean/*.lean | lean_proofs_, 91 theorems | the | no |
-| Start the big run | "start the big inventions runs please" | | HFULLRUN1/HTRYALL1 full combine | full_combine_coverage_ | the | no |
+| Start the big run | "start the big inventions runs" | | HFULLRUN1/HTRYALL1 full combine | full_combine_coverage_ | the | no |
 | Try all then full combine |  | | HTRYALL1 | full_combine_coverage_ | the | no |
 | Hybrids of animals/insects for applications | "it will " | | HHYBRID1 + HHYB01–16 | creature_hybrids_, _modules_, _tiers_, _conflicts_, _mil_sealed_ | the | no (forms public; the combos the) |
 | Shield + space units retrieve/reroute/shutdown | "... or rerouted or shutdown" | | HSHIELDSPC1 | space_retrieve/reroute/shutdown_, tiers, mil_sealed, non_explosive_rule | the | no |

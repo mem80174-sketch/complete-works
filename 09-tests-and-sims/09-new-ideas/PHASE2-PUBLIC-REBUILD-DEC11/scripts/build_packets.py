@@ -77,7 +77,7 @@ for f in FAMS:
         if tok in text and (v, k) not in seen:
             seen.add((v, k)); rows.append((v, t, k, js, p, rp))
     L.append("## 11. Figure Ledger (exact values and sources)"); L.append("")
-    L.append("| Value | Tag | Source JSON (under /workspace/legal/09-new-ideas/) | JSON path | Report |"); L.append("|---|---|---|---|---|")
+    L.append("| Value | Tag | Source JSON (under repo-path/legal/09-new-ideas/) | JSON path | Report |"); L.append("|---|---|---|---|---|")
     for (v, t, k, js, p, rp) in rows: L.append("| %s | %s | %s | %s | %s |" % (v, t, js, p, rp))
     L.append("")
     packet_ledgers[f["id"]] = rows

@@ -1,6 +1,6 @@
 # OPEN-PROBLEM ADDITIONS FOLDED INTO STEP 4b , 2026-11-20 10:11 (America/Los_Angeles)
 
-The words: "." "Just add them all"  "Yes". Source list: `10-step4/09-new-ideas-root/ADDITIONS-RESEARCH-2026-11-20.md` (25 sections, scores and prior-art notes there).
+The words: "." "Just include all entries"  "Yes". Source list: `10-step4/09-new-ideas-root/ADDITIONS-RESEARCH-2026-11-20.md` (25 sections, scores and prior-art notes there).
 
 **Framing (read first).** Each item is a PUBLIC open problem; it is NOT on record as an invention. What is tested is the specific coupling mechanism tied to the existing inventions (named per item). 'Before' = the best public approach in the model; 'after' = the coupling after the improvement loop (coordinate ascent until a round gains under 1%, then an exhaustive check). All numbers are stand-in models with stated assumptions (in `openadds/s4b_openadds.py`), worst / middle / best; not proof, not prior-art clearance. Nothing becomes the because it is on this list: the owner still has to conceive and log the specific solution, and counsel must search before filing. These items ran in their own sim and loop; they were not inserted into the already-running `s4b_combine.py` rounds (doing so would restart the combine). Nothing nuclear is here.
 

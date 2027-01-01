@@ -6,16 +6,16 @@ S2 dynamic: run Lane A on sample cells of every race family under a Python audit
 S3 file integrity: claims v9-v11 md5 and sealed file md5 and rb_sealed.py md5 before = after.
 S4/S5/S6 (results): Lane A at exhaustive best or in the 0.5% tie band; Lane A not worse than Lane B beyond the tie band; Lane A not worse than the baseline.  Writes ck/syl_safety.json."""
 import os, sys, re, json, hashlib, glob, itertools, time
-FIN = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19"; FS = os.path.dirname(FIN); G1 = FS + "/work-race-g1-2026-11-19"
-ALLOWED_W = (FIN, G1 + "/ck", "/tmp", "/home/box/.cache", FS + "/work-race2-2026-11-19/__pycache__", G1 + "/__pycache__", FS + "/work-race-2026-11-18/__pycache__", "/workspace/legal/10-software-code")
+FIN = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19"; FS = os.path.dirname(FIN); G1 = FS + "/work-race-g1-2026-11-19"
+ALLOWED_W = (FIN, G1 + "/ck", "/tmp", "/home/box/.cache", FS + "/work-race2-2026-11-19/__pycache__", G1 + "/__pycache__", FS + "/work-race-2026-11-18/__pycache__", "repo-path/legal/10-software-code")
 FORBID = re.compile(r"SEALED-|SEALED_|CLAIMS-|CLAIMS_|rb_sealed|DESIGN_BACKUP|\.passphrase|secrets?\.", re.I)
 res = []
 def chk(i, name, ok, detail=""): res.append((i, name, bool(ok), detail)); print(("PASS " if ok else "FAIL ") + i, name, str(detail)[:200])
 def md5(p): return hashlib.md5(open(p, "rb").read).hexdigest
-CL = [FS + f"/claims/CLAIMS-DRAFT-v{v}.md" for v in (9, 10, 11)]; SEAL = FS + "/SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md"; RB = glob.glob("/workspace/legal/**/rb_sealed.py", recursive=True)
+CL = [FS + f"/claims/CLAIMS-DRAFT-v{v}.md" for v in (9, 10, 11)]; SEAL = FS + "/SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md"; RB = glob.glob("repo-path/legal/**/rb_sealed.py", recursive=True)
 before = {p: md5(p) for p in CL + [SEAL] + RB}
 # ---- S1 static
-mods = [G1 + "/lane_util.py", FS + "/work-race-2026-11-18/race_common.py", "/workspace/legal/10-software-code/swstack/learning.py", FIN + "/fm.py", FIN + "/fm_run.py", FIN + "/final_g2.py", FS + "/work-combine-2026-11-19/cmb_model.py"]
+mods = [G1 + "/lane_util.py", FS + "/work-race-2026-11-18/race_common.py", "repo-path/legal/10-software-code/swstack/learning.py", FIN + "/fm.py", FIN + "/fm_run.py", FIN + "/final_g2.py", FS + "/work-combine-2026-11-19/cmb_model.py"]
 NET = re.compile(r"\b(import|from)\s+(socket|requests|urllib|http\.client|httpx|aiohttp|ftplib|smtplib|paramiko|subprocess|telnetlib)\b|os\.system|os\.popen|subprocess\.|urlopen|\.connect\(", re.I)
 bad = []; wr = []; frb = []
 for p in mods:

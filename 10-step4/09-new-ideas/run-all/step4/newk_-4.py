@@ -1,5 +1,5 @@
 # : the owner answered () ""
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/run-all-/step4')
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/run-all-/step4')
 from newk_t3285u import NEWK_T3285U
 _A='WORDS '
 _X=[('HLADDEROK','1 ok ladder correction accepted paired per-mode tier ladder C M P fin heat cool liquid water oil dielectric copper rack bench test manifold ()',_A),

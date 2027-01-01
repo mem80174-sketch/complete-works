@@ -1,7 +1,7 @@
 #  PART 2: build-breakdown / enablement audit of every master row against the 18 FILED provisionals (read-only) and the PPA-19 v2 draft.
 # Heuristic, reproducible, then spot-checked by hand. Scores are pointers for a human (counsel) review, not legal conclusions.
 import re,json,math,glob,collections,os
-G='/workspace/legal/'; R=G+'09-new-ideas/spider-drones-build-audit-/'; T=R+'scratch/texts/'
+G='repo-path/legal/'; R=G+'09-new-ideas/spider-drones-build-audit-/'; T=R+'scratch/texts/'
 MT=open(G+'INVENTIONS-MASTER.md').read
 pre,rest=MT.split('## 2. The 11 sweep items',1); sec2,post=rest.split('## 3.',1)
 rows={}

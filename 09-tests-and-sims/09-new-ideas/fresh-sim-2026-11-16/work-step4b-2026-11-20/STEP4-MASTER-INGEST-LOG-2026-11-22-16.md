@@ -3,7 +3,7 @@
 **As of:**, America/Los_Angeles.
 
 - not found, not marked never-issued.
-- logged typo-accurately (Nov 22), including the line break; better yet cheap still; ?; give me the card please.
+- logged typo-accurately (Nov 22), including the line break; better yet cheap still; ?; give me the card.
 - Folded into existing HMATSEL1 / HPLCOPT1 / HSTORPLC1, not a new unique row.
 - Public-physics sim band (segment I2R vs cryo) written to STEP4--PATH-MATERIAL-SIM-BAND.json. needs_measurement. Not a new ev. Cannot close CARD1 or leftover 1.167.
 - Reserved cheaper-better inventions and reserved SC invent: private pointer only; no recipes; improvement cannot be assumed.

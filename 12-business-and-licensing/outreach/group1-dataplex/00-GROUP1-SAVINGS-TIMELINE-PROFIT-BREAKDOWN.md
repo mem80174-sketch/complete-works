@@ -13,7 +13,7 @@ Prepared Mon Dec 21, 2026, early morning PT, for the project. Private working fi
 
 - 12-business-and-licensing/outreach: the 17-company contacts and teasers file, the 3-state contacts file, the licensing teaser template, and the one-page mutual NDA draft.
 - DataPlex records: the earth-sheltered data-center packet (JX-PPA-050, named Dataplex by project on Dec 11, 2026) and its Dec 10-11 run notes, and MYSTERIUM-BUNDLE-001 Part III (earth-sheltered computing halls, farm, mound city and regular versions).
-- The Dec 20, 2026 day-one full audit folder and its Bundles 1-4 filing record. The DataPlex material is in MYSTERIUM-BUNDLE-001; the Bundles 1-4 specs filed Dec 20-21 do not contain it. No file named ACIS-251 or ACIS-5 with DataPlex numbers was found; the ACIS-5 note on file is a Dec 1 outreach record.
+- The Dec 20, 2026 day-one full audit folder and its Bundles 1-4 filing record. The DataPlex material is in MYSTERIUM-BUNDLE-001; the Bundles 1-4 specs filed Dec 20-21 do not contain it. No file named ref-item or ref-item with DataPlex numbers was found; the ref-item note on file is a Dec 1 outreach record.
 - Public campus figures were checked on company, state, SEC and news pages on Dec 21, 2026.
 
 ## the portfolio figures used (modeled, private)
@@ -196,7 +196,7 @@ Every email and teaser stays open across scopes, from rapid build speed alone, t
 
 ---
 
-## Step 4 update (Dec 21, 2026, approved by project: "Ah I see. Yes please run")
+## Step 4 update (Dec 21, 2026, approved by project: "Ah I see. Yes run")
 
 The gaps above marked "Not established" are now filled with Step 4 modeled estimates. Full detail is in 03-GROUP1-STEP4-MODELED-FIGURES-AND-GOALS.md, the model is step4_group1_dataplex_sim.py, and the audit is 03-GROUP1-STEP4-AUDIT.json. The files still hold no build-time or construction-cost figure, so the schedule cut (20% / 36% / 50%) and construction-cost cut (0% / 8% / 20%) are published modular-construction benchmarks used as a PUBLIC PROXY, not measured DataPlex results.
 

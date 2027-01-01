@@ -16,7 +16,7 @@ Opened only by the project, and the lawyer if needed. Conceptual only. No design
 - Worst: no broadband cloak. Mid: heat moved into stores and released later. Best: narrow-band concealment only. All numbers OPEN.
 - Weapons/ITAR flag. Named only outside this file. No design work until counsel says so.
 ## Related sealed pointers (named only)
-- Syldrun CUDA translator (trade secret) · secure contract-fab strategy (acis14-run/sealed/MANUFACTURING-STRATEGY-SEALED.md) · #294 fusion/propulsion · #290-D/#290-X/#290-D2 mesh defense lanes · nuclear-private/ track.
+- Syldrun CUDA translator (trade secret) · secure contract-fab strategy (ref-item14-run/sealed/MANUFACTURING-STRATEGY-SEALED.md) · #294 fusion/propulsion · #290-D/#290-X/#290-D2 mesh defense lanes · nuclear-private/ track.
 Nothing filed.
 
 ## SEALED LINE S-C — military signature pieces, extends S-B (PRIVATE, named only)

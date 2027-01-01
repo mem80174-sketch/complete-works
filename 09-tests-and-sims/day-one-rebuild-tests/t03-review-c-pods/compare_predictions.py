@@ -1,7 +1,7 @@
 """STEP 2: Compare locked predictions with published engineering data."""
 import csv, json
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-c-pods"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-c-pods"
 locked = json.load(open(f"{work}/PREDICTIONS-LOCKED.json"))["predictions"]
 
 published = {

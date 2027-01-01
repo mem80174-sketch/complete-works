@@ -1,6 +1,6 @@
 """Test 1 (REAL): KV-cache quantization 16/8/4/3/2 bits, KIVI-style vs + catch-net. Qwen2.5-0.5B-Instruct, CPU, fp32 compute."""
 import os, sys, json, time, re, math, random, argparse
-os.environ.setdefault('HF_HOME', '/workspace/kvbench-hf')
+os.environ.setdefault('HF_HOME', 'repo-path/kvbench-hf')
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, DynamicCache
 from datasets import load_dataset

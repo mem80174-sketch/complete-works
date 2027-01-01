@@ -5,9 +5,9 @@ and inline 'project tNNNNu: "..."' quotes with no entry of their own. This wrapp
 earlier wording is never dropped because a later message updated it). Ids that appear ONLY inside notes classifying them as third-party / pasted /
 account-chat are listed, not added as the words."""
 import re, sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4')
 from loader_t4121u import load as _load
-WL='/workspace/legal/WORDS-MASTER.txt'
+WL='repo-path/legal/WORDS-MASTER.txt'
 PBH=re.compile(r'^#(\d{4}) \[([^\]]*)\] \[(t\d+u)\] \[pos [^\]]*\]\s*(\{[^}]*\})?\s*(.*)$')
 INL=re.compile(r'project (t\d+u): "([^"]+)"')
 def _partB(have):

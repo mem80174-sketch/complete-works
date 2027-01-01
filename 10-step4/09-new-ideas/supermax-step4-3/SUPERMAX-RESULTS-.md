@@ -4,7 +4,7 @@ PRIVATE. (America/Los_Angeles). Sole inventor the project, 100% the. Nothing fil
 
 The go (verbatim): " 💛"
 
-Live addition (verbatim): "... Combine all." (full text in)
+Live addition (verbatim): "... full combination." (full text in)
 
 ## Counts
 
@@ -163,7 +163,7 @@ Examples (old A, old B, old score → new score, bridge):
 | PUB-AGENTHIER | multi-agent hierarchy: chief-of-staff agent, managers, workers | X post Nov 26 2026 (usernamentality) | HBAITFP, HBAITMARK, HALSR1 |
 | PUB-EVROUTER | event-driven router: wake specialist agents only on real work; risky actions stop at a draft | X post Nov 24 2026 (irongiantXBT) | #261 A stripped path architecture with no store and no store-feed, #284 WAVES FOR MESSAGES + POWER: same wave links carry data and p, PHUBCIR1 |
 | PUB-2NDBRAIN | second brain in local markdown: calls/voice/people streams, linked notes | X post Nov 26 2026 (tsukiema_) + screenshot | CC-SYNC, EN-R08, HD1I |
-| PUB-AGENTPAT | agentic design patterns; Grok Bot harness article | screenshots – | HBAITFP, HBAITMARK, HALSR1 |
+| PUB-AGENTPAT | agentic design patterns; project-tooling harness article | screenshots – | HBAITFP, HBAITMARK, HALSR1 |
 | PUB-LETHAIN | ~150 production PRs/week with an agent harness | @Lethain Nov 22 2026 | HBAITFP, HBAITMARK, HALSR1 |
 | PUB-SIM2REAL | robot hardware characterization is the sim-to-real bottleneck | X post Nov 26 2026 (darrell_dai) | PUB-BIOFAB, HHEXOMNI1, HHEXLIFT1 |
 | PUB-DOVETAIL | ancient poured-metal dovetail clamps joining stone blocks | X post Nov 26 2026 (Rainmaker1973) | #153 Container-as-rack / volumetric fill (and, PCONRACK1, HCONRACK1 |

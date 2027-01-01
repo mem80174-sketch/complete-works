@@ -1,6 +1,6 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-all-'); 
-exec(open('/workspace/legal/09-new-ideas/run-all-/build_.py').read.split('# ---------- INCLUSION-MATRIX')[0])
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-all-'); 
+exec(open('repo-path/legal/09-new-ideas/run-all-/build_.py').read.split('# ---------- INCLUSION-MATRIX')[0])
 L=['# RESULTS —  RUN-ALL (super combine step 4)','',
 '**Date:** Fri Nov 27, 2026, ~7:58- (America/Los_Angeles). **Status:** content/sim run only. Nothing filed, sent, paid or published. Claims stay last. Mode 600.',
 '**Order run:** log  (+  steering) with backups -> start checksums + backup tarball -> add new knobs -> one main combine (all x all, both ways) -> dedicated sims + tests -> improvement sweep + errata -> audits -> results.',

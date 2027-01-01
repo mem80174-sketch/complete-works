@@ -100,7 +100,7 @@ Key: A = answered by the words; B = record only; C = still optional-only. "Inven
 | S6b | Sec 6 (second part) | Suggested order of sales paths (who gets it first) | C | No (business) | Overlaps the "US only ... " (16 Nov 11:50 PM) and 18 Nov 10:46 AM NDA words, but "which product first and sold/licensed/rented" is still open in ALL-OPEN-RECHECK. |
 | S7a | Sec 7 | Record of the 8:46 AM guardrail rule | B | No | Bookkeeping. |
 | S7b | Sec 7 | Flag: the 8:20 AM heat-loss study has some optional-derived sections; the call whether to reseal them | B | Partly | Bookkeeping; needs a yes/no on record, not an invention choice. |
-| R1a | Addendum 1, readings 1 | Reading: "make sure all fits / all work" closes the spare-area charge questions (Q21, P-011) | A | Yes | 5:42 PM Nov 16 "."; 18 Nov 12:58 AM "". Flagged as a reading the owner can overrule. |
+| R1a | Addendum 1, readings 1 | Reading: "ensure all fits / all work" closes the spare-area charge questions (Q21, P-011) | A | Yes | 5:42 PM Nov 16 "."; 18 Nov 12:58 AM "". Flagged as a reading the owner can overrule. |
 | R1b | Addendum 1, readings 1 | Reading: natural fills only where safe (Q60) | A | Yes | 18 Nov 6:52 AM "". Reading. |
 | R1c | Addendum 1, readings 1 | Reading: show results per unit and per TB/s (Q85) | A | Yes | 17 Nov 10:18 AM "". Reading. |
 | R1d | Addendum 1, readings 1 | Reading: use all four and any best combos (P-026, P-027, P-037) | A | Yes | 17 Nov 9:29 AM " 9:30 AM "". Reading. |
@@ -147,7 +147,7 @@ Key: A = answered by the words; B = record only; C = still optional-only. "Inven
 | MK5 | Multi-key 1:28; final pass 2:25; thin wall 2:35 | Return-fire / repeat attempts to lift the worst case | C | Yes | Closest the words: "Improve all possible"; . None names repeats. |
 | MK6 | Multi-key addendum 1:28 | Which inventions helped the translator numbers (ask); no qubit of the to model | B | Yes | Result of ask; bookkeeping. |
 | FP1 | Final pass 2:25 | Translator solution exists at all three sizes (made of the pieces) | B | Yes | Test result; every stage is one of the pieces. Modeled numbers only. |
-| FP2 | Final pass 2:25 | Games, mazes, table, shell, ratio ideas gave no gain; use them as alternative descriptions in patent text | A | Yes | 17 Nov 1:54 AM: "."; "Make sure all combos are tried". |
+| FP2 | Final pass 2:25 | Games, mazes, table, shell, ratio ideas gave no gain; use them as alternative descriptions in patent text | A | Yes | 17 Nov 1:54 AM: "."; "ensure all combos are tried". |
 | FP3 | Final pass 2:25 | Keep the sealed middle zone; bypassing it saves only about one nanosecond | A | Yes | (the sealed middle zone idea) and "... ". Moderate match (the "keep it" read). |
 | FP4a | Final pass 2:25 | One-way relay: the order works; only unsafe step is taking over before the wipe ends | B | Yes | Test result on. |
 | FP4b | Final pass 2:25 | Two-pass wipe control added | C | Yes | No words of the. |

@@ -1,8 +1,8 @@
 import sys, os, json, shutil, glob, re, subprocess, hashlib
-sys.path.insert(0,'/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/released-four-dec10')
 from finish_packet import finish
 from build_common import dash_count, leak_scan, pages
-B='/workspace/legal/09-new-ideas'; W=B+'/batch2-B2-work'
+B='repo-path/legal/09-new-ideas'; W=B+'/batch2-B2-work'
 TX=json.load(open(W+'/runs_texts.json')); TI=json.load(open(W+'/TIERS-B2.json'))
 PK={'vessel':('packet-B2-vessel-gyro','JX-PPA-B2V','#21 + #23','B2-vessel-gyro','vessel-gyro',['runs_vessel_gyro.py','RUNS-VESSEL-GYRO.json']),
     'trumpet':('packet-B2-two-note-trumpet','JX-PPA-B2T','#25','B2-trumpet','two-note-trumpet',['runs_trumpet.py','RUNS-TRUMPET.json','RUNS-TRUMPET-GRID.json']),

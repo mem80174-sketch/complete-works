@@ -5,12 +5,12 @@ import hashlib, json, os, re, shutil, stat, subprocess, time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-HERE = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
-LEGAL = Path("/workspace/legal")
+HERE = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+LEGAL = Path("repo-path/legal")
 WORDS = LEGAL / "WORDS-MASTER.txt"
 INV = LEGAL / "INVENTIONS-MASTER.md"
-CLAIMS = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/claims")
-CARDS = Path("/workspace/cards")
+CLAIMS = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/claims")
+CARDS = Path("repo-path/cards")
 BACKUPS = LEGAL / "backups"
 PT = timezone(timedelta(hours=-8))
 CLAIM_MD5 = {

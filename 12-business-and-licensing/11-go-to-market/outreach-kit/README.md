@@ -4,11 +4,11 @@
 
 Counsel (counsel) to confirm before any external sharing; nothing is shared until the go.
 
-**Nothing in this folder has been sent, posted, filed, paid, or used to contact anyone.** These are drafts so the kit is ready after the owner files and after counsel reviews.
+**Nothing in this folder has been sent, posted, filed, paid, or used to contact anyone.** These are drafts so the kit is ready after the project files and after counsel reviews.
 
 Prepared: | America/Los_Angeles  
 Updated: | America/Los_Angeles — all 15 U.S. provisionals filed and paid; receipts in hand; teasers and US drafts now say “U.S. provisional patent application pending,” with no application numbers. Earlier (keep non-US targets, but only do US for now).  
-Updated:: teasers now cover 17 families (PPA-16 filed; PPA-17 filed Nov 24, 2026, hold lifted). Added nda/NDA-ONE-PAGER.md, the targets note for PPA-16/17, and../website/WEBSITE-COPY-SAFE-.md. Nothing sent or posted.
+Updated:: teasers now cover 17 families (Spec 16 filed; Spec 17 filed Nov 24, 2026, hold lifted). Added nda/NDA-ONE-PAGER.md, the targets note for Spec 16/17, and../website/WEBSITE-COPY-SAFE-.md. Nothing sent or posted.
 Inventor and owner: 100% the project. review is not a co-inventor.
 
 the plan, as relayed for this kit: **private first, then public.** File first. Then NDA demos to serious buyers only. A later public launch that shows **results only**. **All 15 U.S. provisionals have been filed and paid. Receipts are in hand as of Monday, Nov 23, 2026.** Teasers, drafts, and (only later, if project says go and counsel reviews) public notes may say **U.S. provisional patent application pending**. Do not list application numbers. Teasers only until a signed NDA. Nothing has been sent.

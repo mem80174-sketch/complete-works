@@ -4,7 +4,7 @@ recall buffer (R slots, chosen d steps ahead) already holds. Policies: public st
 (InfiniGen/Quest-like exact q.k from d steps earlier), the Syldrun learned recall (marking bits + wake-ahead, ):
 (a) marks-only (no compute on evicted keys), (b) marks + attention history. Token-level eviction shared across layers/heads."""
 import os, sys, json, time, math, random
-os.environ.setdefault('HF_HOME', '/workspace/kvbench-hf')
+os.environ.setdefault('HF_HOME', 'repo-path/kvbench-hf')
 import numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import attn_ctl

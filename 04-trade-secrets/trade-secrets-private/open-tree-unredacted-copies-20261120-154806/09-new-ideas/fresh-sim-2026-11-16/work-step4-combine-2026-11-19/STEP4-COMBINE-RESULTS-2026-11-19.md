@@ -2313,7 +2313,7 @@ The record starts at #0001 (2026-11-07 11:53 PT, Nov 7 2026); every idea class b
 | | BAs: dilutions; arsenic burns off at growth temperature (it is vapour, not radiation): recapture and reintroduce; worst case convert to energy; dilute / solution so it cools and lasts longer; inject arsenic and bond chemicals as often or little as optimal | s4_growth.py (recapture, furnace heat, dilution / flux, dosing, toxicity, combined recipe search 2^14) + knobs; section 8b | DONE (section 8b) |
 | | '?' | s4_fill larger: grain and tile size vs boundary resistance (answer: yes, up to growth limits); section 8c | DONE (section 8c) |
 | | fill remaining rough spots with the next-best conductors so smoothness is almost as good | s4_fill.py (voids, grain boundaries, rough interface, 10 fillers, interface sweep, the methods) | DONE (section 8c) |
-| | make sure all proper sims and tests exist for all this; add to step 4 | s4_module_tests.py + s4_simcov.py (SIM-COVERAGE) + registry section 7 | DONE (SIM-COVERAGE) |
+| | ensure all proper sims and tests exist for all this; add to step 4 | s4_module_tests.py + s4_simcov.py (SIM-COVERAGE) + registry section 7 | DONE (SIM-COVERAGE) |
 | | do this (sim coverage) for all things, not just tonight's | s4_simcov.py covers every inventions-master row, sweep item, idea class and tonight's list; merged into the INCLUSION-MATRIX | DONE (SIM-COVERAGE merged into the matrix) |
 | | add any new sims and tests needed to step 4 | s4_extra_sims.py (spin ring, supply-chain variants, names equation) + s4_module_tests.py; gaps listed in SIM-COVERAGE | DONE |
 | | if the solution is a liquid, the gas cannot escape as easily; | s4_growth feeding / liquid_trap; s4_vessel liquid cover | DONE (section 8b) |
@@ -2410,7 +2410,7 @@ The record starts at #0001 (2026-11-07 11:53 PT, Nov 7 2026); every idea class b
 | A0377 | ? | IDEA mapped: more units and lower heat = cooling towers + tier options in the combine |
 | A0383 |   | chat |
 | A0384 |   | process rule (method choice for a past run) |
-| A0403 | Yes please make.it correct | chat |
+| A0403 | Yes make.it correct | chat |
 | A0471 |  versi | IDEA mapped: best / fastest-cheapest / middle versions = worst/mid/best convention |
 | A0537 |  | process (cards) |
 | A0601 |  🙏 | process (plain language) - honoured: plain numbers up top |

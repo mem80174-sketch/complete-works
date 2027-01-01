@@ -6,7 +6,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, BooleanObject
 
 os.umask(0o077)
-BASE = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
+BASE = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
 SRC_16 = f"{BASE}/backups/pre-bom-audit-54sheets/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
 OUT_16 = f"{BASE}/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
 

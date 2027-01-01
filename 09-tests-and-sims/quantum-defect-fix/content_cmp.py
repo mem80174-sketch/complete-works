@@ -1,5 +1,5 @@
 import subprocess, re, difflib, sys
-R='/workspace/legal/provisional-packets-new'
+R='repo-path/legal/provisional-packets-new'
 def txt(f): return subprocess.run(['pdftotext',f,'-'],capture_output=True,text=True).stdout
 def words(t, drop_labels=False):
     t=t.replace('\u2010','-')

@@ -1,6 +1,6 @@
 # Where the owner stands: addendum for the Intel 9x-reticle post (Carrio, Dec 4, 2026)
 
-This is a new file beside WHERE-HE-STANDS-.md. That file is not changed.
+This is a new file beside COMPETITIVE-POSITION.md. That file is not changed.
 
 ## 5. Post 4: Carrio on Intel Foundry 9x-reticle packages (posted)
 
@@ -41,6 +41,6 @@ This is a new file beside WHERE-HE-STANDS-.md. That file is not changed.
   - the glass-panel T4 tier;
   - the 14-reticle crystal tier.
 
-**Date facts.** The post and the roundtable are from Dec 4, 2026. That is after all 34 of the filings (11/23–12/01/2026). Rules 1–6 in section 5 of WHERE-HE-STANDS-.md apply unchanged.
+**Date facts.** The post and the roundtable are from Dec 4, 2026. That is after all 34 of the filings (11/23–12/01/2026). Rules 1–6 in section 5 of COMPETITIVE-POSITION.md apply unchanged.
 
 **In the run.** This post is used as a PUBLIC baseline and competitor comparison point only. It is used for the package tiers (PPA-20A T3/T4, panel 28), for PN-9A/9B HBM, and for the unfiled Crystal hyperlink item. No value is used beyond what the post and the press state.

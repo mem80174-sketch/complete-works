@@ -1,6 +1,6 @@
 import re
-P='/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/01-MYSTERIUM-BUNDLE-002-SPECIFICATION.md'
-B='/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/backups-pre-holo-v2-/01-MYSTERIUM-BUNDLE-002-SPECIFICATION.md'
+P='repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/01-MYSTERIUM-BUNDLE-002-SPECIFICATION.md'
+B='repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/backups-pre-holo-v2-/01-MYSTERIUM-BUNDLE-002-SPECIFICATION.md'
 s=open(B).read()
 def rep(old,new,count=1):
     global s
@@ -23,7 +23,7 @@ fig22 = """
 anchor = "integrated inside the tamper-protected controller (1011).\n"
 rep(anchor, anchor + fig22)
 
-vb = open('/workspace/holo-v2-work/vb.md').read()
+vb = open('repo-path/holo-v2-work/vb.md').read()
 anchor2 = "verify laser hand-blanking and aerial image luminance (80 / 156.2 / 200.7 cd/m2 [PUBLISHED/DERIVED]), and commission owner re-key port.\n\n### PART VI"
 rep(anchor2, anchor2.replace("port.\n\n### PART VI", "port.\n") + vb + "\n### PART VI")
 
@@ -32,7 +32,7 @@ rep("| Part V: Interactive Midair Holo (500-514) |","| Part V: Interactive Midai
 
 rep("Every reference numeral below (92 unique numerals across non-overlapping blocks 100-1024) appears in the specification text above and is illustrated with the identical numeral on its designated drawing sheet (FIG. 1 through FIG. 21).",
     "Every reference numeral below (98 unique numerals across non-overlapping blocks 100-1024) appears in the specification text above and is illustrated with the identical numeral on its designated drawing sheet (FIG. 1 through FIG. 22).")
-rows = open('/workspace/holo-v2-work/bop.md').read()
+rows = open('repo-path/holo-v2-work/bop.md').read()
 anchor3 = "| 600 | Golden-Ratio / Fibonacci / Chaos Shaped Acoustic Wall Panel"
 rep(anchor3, rows + anchor3)
 open(P,'w').write(s)

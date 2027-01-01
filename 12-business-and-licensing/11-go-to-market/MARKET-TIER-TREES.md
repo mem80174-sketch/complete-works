@@ -514,4 +514,4 @@ Superseded older “17 filed / PPA-18 not filed” headings in this file are his
 
 The words, verbatim: "". Logged in WORDS-MASTER.txt. Inventions-master row **#378**, label **ADOPTED**.
 
-This is now the lowest C-tier buyer option in the memory family (#7 and related). Existing optical-package C,  are kept and are not pruned. No figures were invented. The only public comparison bar used  (RESULTS-). . Filing coverage is OPEN for counsel (ACIS-42). Implementation details stay sealed as options that can be accept or reject. Not added to the buyer-safe catalog (unfiled). Filed packets were not edited.
+This is now the lowest C-tier buyer option in the memory family (#7 and related). Existing optical-package C,  are kept and are not pruned. No figures were invented. The only public comparison bar used  (RESULTS-). . Filing coverage is OPEN for counsel (ref-item). Implementation details stay sealed as options that can be accept or reject. Not added to the buyer-safe catalog (unfiled). Filed packets were not edited.

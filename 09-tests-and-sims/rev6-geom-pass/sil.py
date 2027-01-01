@@ -1,6 +1,6 @@
 import bpy, sys, os, json
 import numpy as np
-src='/workspace/legal/private-concepts/rev7-controller-real3d-2026-12-12/rev7_controller_blender.py'
+src='repo-path/legal/private-concepts/rev7-controller-real3d-2026-12-12/rev7_controller_blender.py'
 sys.dont_write_bytecode=True
 code=open(src).read().split('\nfor k in (["rear"')[0]
 g={'__name__':'notmain','__file__':src}

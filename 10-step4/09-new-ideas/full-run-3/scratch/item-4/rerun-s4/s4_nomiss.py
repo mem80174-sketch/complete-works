@@ -2,7 +2,7 @@
 """NO-MISSES AUDIT (project ). Reads the WHOLE WORDS-MASTER.txt (Part A 1279 chat messages, Part B earlier record, and the appended t13xx messages), re-runs the coverage classes, then extracts EVERY AI-related or security-related message and maps it to a theme -> where step 2 implements and tests it. Read-only on the master. Writes ck/nomiss.json and AI-SECURITY-MESSAGES-STEP4.md."""
 import re, json, os, sys, collections
 W = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, W)
-MASTER = "/workspace/legal/WORDS-MASTER.txt"; L = open(MASTER, errors="replace").read.split("\n")
+MASTER = "repo-path/legal/WORDS-MASTER.txt"; L = open(MASTER, errors="replace").read.split("\n")
 iB = next(i for i, l in enumerate(L) if l.startswith("PART B — EARLIER")); iA0 = next(i for i, l in enumerate(L) if l.startswith("#0001"))
 def blocks(lines, hdr):
     out = []; cur = None

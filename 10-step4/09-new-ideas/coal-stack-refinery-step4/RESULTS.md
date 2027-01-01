@@ -40,7 +40,7 @@
 | #191 | 1.682 | Energy-per-bit right-sizing: , never extra for h |
 | #394 | 1.671 | SUBMARINE-SHIP HYBRID, SURFACE OR SUBSURFACE, TO SHELTER THE STORM:  driv |
 | #195 | 1.650 | Direction / need, 100% project: ; inventing a bet |
-| #321 | 1.646 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v |
+| #321 | 1.646 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v |
 | #259 | 1.643 | No-fade capsules and dots carried especially on top-layer path carriers as a stored-energy fuel reserve; thicker sh |
 | #260 | 1.643 | Store-feed and everywhere application of the already-logged stacked-cup, artillery or jump-hop, and three-capsule-p |
 | #238 | 1.640 | A nested conversion core: an outer glass  the best materials, plus an inner co |
@@ -52,7 +52,7 @@
 | #317 | 1.756 | SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open): "use my things to create a new w |
 | #153 | 1.709 | Container-as-rack / volumetric fill (and  folded in): today a container is pretty much th |
 | #396 | 1.695 | the FUELS, BATTERIES AND ENERGY CONVERSION: INDEX + DERIVED INPUT (they are NOT gone; this row only points to  |
-| #321 | 1.646 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIEC |
+| #321 | 1.646 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIEC |
 | #404 | 1.540 | WATER-SIDE BUILDING RETROFITS = PN-7 (packet JX-PPA-029; this row only POINTS to the packet title and the yes, |
 | #379 | 1.435 | HEAT-ACTIVATED SPLIT CELLS: use the heat the things already waste to switch a material on so it makes or relea |
 | #384 | 1.363 | LIQUID-SALT (DESICCANT) DRYING + EVAPORATIVE COOLING WITH OVERNIGHT RECHARGE: a salt liquid draws moisture out |

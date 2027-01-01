@@ -1,6 +1,6 @@
 
 import re, os, glob, subprocess
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 def txt(p): return subprocess.run(['pdftotext',p,'-'],capture_output=True,text=True).stdout
 packs={
  '382':[B+'packet-382-interlocking-layers/src/PPA-382-spec.md',B+'packet-382-interlocking-layers/PPA-382-specification.pdf',B+'packet-382-interlocking-layers/PPA-382-drawings.pdf'],
@@ -20,11 +20,11 @@ for k,fs in packs.items():
     t='\n'.join(txt(f) if f.endswith('.pdf') else open(f).read() for f in fs)
     PS[k]=sh(t)
 roots=[]
-for r in ['trade-secrets-private','nuclear-private','12-nuclear-energy-only-review','private','private-log','syldrun-weekly','11-go-to-market/CATALOG-FULL-PRIVATE.md','11-go-to-market/CATALOG-BUYERS-SELLERS-PRIVATE.md','11-go-to-market/CATALOG-PER-ITEM-BREAKDOWN-PRIVATE.md','11-go-to-market/catalog-full-private-mobile','11-go-to-market/catalog-buyers-sellers-private-mobile']: roots.append('/workspace/legal/'+r)
-for dp,dn,fn in os.walk('/workspace/legal'):
+for r in ['trade-secrets-private','nuclear-private','12-nuclear-energy-only-review','private','private-log','syldrun-weekly','11-go-to-market/CATALOG-FULL-PRIVATE.md','11-go-to-market/CATALOG-BUYERS-SELLERS-PRIVATE.md','11-go-to-market/CATALOG-PER-ITEM-BREAKDOWN-PRIVATE.md','11-go-to-market/catalog-full-private-mobile','11-go-to-market/catalog-buyers-sellers-private-mobile']: roots.append('repo-path/legal/'+r)
+for dp,dn,fn in os.walk('repo-path/legal'):
     for d in list(dn):
         if re.search(r'sealed|private|secret|nuclear',d,re.I) and '09-new-ideas/packet-38' not in dp and 'ppa-386' not in dp: roots.append(os.path.join(dp,d))
-roots.append('/workspace/private-scratch'); roots=sorted(set(roots))
+roots.append('repo-path/private-scratch'); roots=sorted(set(roots))
 files=[];seen=set()
 for r in roots:
     if not os.path.exists(r): continue

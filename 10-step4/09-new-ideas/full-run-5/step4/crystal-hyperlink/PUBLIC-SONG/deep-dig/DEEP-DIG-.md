@@ -1,6 +1,6 @@
 # DEEP-DIG: second pass on the 5 ODD-FINDER flags and 45 residual files
 
-Credit: the project, with the AI assistant review (Grok Bot). Plan frozen first in `DEEP-DIG-PREREG-.json` (sha256 next to it) and `FIXES-PREREG-ADD-.json`.
+Credit: the project, with the AI assistant review (project-tooling). Plan frozen first in `DEEP-DIG-PREREG-.json` (sha256 next to it) and `FIXES-PREREG-ADD-.json`.
 
 ## Bottom line
 No unexplained structure. All 5 flags are artifacts or by design; per-voice line hits are deterministic undithered-quantization distortion (verified by the dither re-test, DD-PART-D); the only strong cross-array correlation is the HIS18/HIS9 exact cancellation (fixed in v3); no line passes the pre-registered global 5-sigma; complexity, bicoherence, EMD and persistent-homology measures sit inside surrogate spread. Bench plan additions are therefore calibration tools (KNOWN-FAINT-REFERENCE), not anomaly follow-ups.

@@ -2,7 +2,7 @@
 """Re-screen of the 771 new-media candidates (the 18 Nov 6:48 AM question) with provenance: a candidate is the-ONLY when every material id in its recipe is tagged H in the library (lib2.MAT.src); candidates whose recipe names no library material
 (PTFE-AF spacer, MR fluid, fusible alloys...) are listed separately as 'no library tag: the structure + public part' and kept OUT of the headline. Writes ck/newmedia_his.json."""
 import json, re, sys, collections
-H = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0, H + "/work-race2-2026-11-19")
+H = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0, H + "/work-race2-2026-11-19")
 import lib2; M = lib2.MAT
 d = json.load(open(H + "/work-pool-2026-11-18/results/newmedia.json"))["cands"]
 def ids(c): return [x for x in re.findall(r"[A-Za-z0-9\-]+", (c["recipe"] + " ").lower) if x in M]

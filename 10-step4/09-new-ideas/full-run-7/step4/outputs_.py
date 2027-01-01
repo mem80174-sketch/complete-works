@@ -1,4 +1,4 @@
-exec(open('/workspace/legal/09-new-ideas/full-run-/step4/run_.py').read)
+exec(open('repo-path/legal/09-new-ideas/full-run-/step4/run_.py').read)
 import os, csv, json, re, collections
 OUT=RUN
 # ---------- final verbatim pass for Q68 messages ----------
@@ -44,14 +44,14 @@ for i in sorted(HANDS,key=lambda x:int(x[1:-1])):
     txt=A.safe(ms[0]['txt']) if ms else '(not in words log)'
     st,ks,ts=HANDS[i]
     ktxt=' '.join(KT[k][1] for k in ks)+' '+' '.join(RES[t]['name']+' '+RES[t]['verdict'] for t in ts if t in RES)
-    cov=A.coverage(txt,set(A.words(ktxt+' '+open('/workspace/legal/09-new-ideas/FULL-RUN-QUEUE-.md').read[-40000:])))
+    cov=A.coverage(txt,set(A.words(ktxt+' '+open('repo-path/legal/09-new-ideas/FULL-RUN-QUEUE-.md').read[-40000:])))
     q68rows.append({'id':i,'date':ms[0]['date'] if ms else '','verbatim':txt,'status':st,'knobs':ks,'tests':ts,'coverage':cov})
 # ---------- full matrix ----------
 carry={}
-fin='/workspace/legal/09-new-ideas/full-run-/INCLUSION-MATRIX--fin29.csv'
+fin='repo-path/legal/09-new-ideas/full-run-/INCLUSION-MATRIX--fin29.csv'
 for r in csv.DictReader(open(fin,encoding='utf-8')): carry.setdefault(r['id'],r)
 cites=A.cited_ids
-corpus=set(A.words(open('/workspace/legal/INVENTIONS-MASTER.md',encoding='utf-8').read+open('/workspace/legal/09-new-ideas/FULL-RUN-QUEUE-.md',encoding='utf-8').read))
+corpus=set(A.words(open('repo-path/legal/INVENTIONS-MASTER.md',encoding='utf-8').read+open('repo-path/legal/09-new-ideas/FULL-RUN-QUEUE-.md',encoding='utf-8').read))
 MAT=[]; seen=collections.Counter
 for m in M:
     seen[m['id']]+=1

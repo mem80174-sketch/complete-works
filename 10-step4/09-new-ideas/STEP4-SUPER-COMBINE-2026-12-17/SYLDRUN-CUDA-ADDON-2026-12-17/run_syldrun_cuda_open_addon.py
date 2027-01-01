@@ -13,9 +13,9 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 from reportlab.lib.units import inch
 
-ROOT = '/workspace/legal/09-new-ideas'
-BASE_DIR = '/workspace/legal/09-new-ideas/STEP4-SUPER-COMBINE-2026-12-17'
-OUT = '/workspace/legal/09-new-ideas/STEP4-SUPER-COMBINE-2026-12-17/SYLDRUN-CUDA-ADDON-2026-12-17'
+ROOT = 'repo-path/legal/09-new-ideas'
+BASE_DIR = 'repo-path/legal/09-new-ideas/STEP4-SUPER-COMBINE-2026-12-17'
+OUT = 'repo-path/legal/09-new-ideas/STEP4-SUPER-COMBINE-2026-12-17/SYLDRUN-CUDA-ADDON-2026-12-17'
 sys.path.insert(0, os.path.join(ROOT, 'STEP4-SIM-LIBRARY'))
 
 from step4_scorer import hub_fair_scores, old_scores, top10_concentration
@@ -343,7 +343,7 @@ res_lines = [
     '',
     'Date: Thursday, Dec 17, 2026 (America/Los_Angeles). .',
     'Status: Internal engineering and IP strategy analysis. Nothing filed, signed, paid, published, or uploaded.',
-    'Strict Vault Boundary: Open outward-facing architecture ONLY. Deep sealed Syldrun CUDA and security internals remain strictly inside /workspace/legal/trade-secrets-private/.',
+    'Strict Vault Boundary: Open outward-facing architecture ONLY. Deep sealed Syldrun CUDA and security internals remain strictly inside repo-path/legal/trade-secrets-private/.',
     '',
     '## 1. Full Two-Way Re-Combine Summary',
     f'- Total open items combined: {N} ({base_N} base open items + {len(SYL_CUDA_OPEN_ITEMS)} open Syldrun CUDA architecture items)',

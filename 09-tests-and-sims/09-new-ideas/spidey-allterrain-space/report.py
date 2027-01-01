@@ -1,8 +1,8 @@
 import json,subprocess,os,markdown,sys
-R='/workspace/legal/09-new-ideas/spidey-allterrain-space-/'
+R='repo-path/legal/09-new-ideas/spidey-allterrain-space-/'
 X=json.load(open(R+'sims/SIMS--RESULTS.json')); N=X['new']
 D=json.load(open(R+'step4/sims/SUPERMAX--RESULTS.json'))
-NU=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+NU=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
 L=[];A=L.append
 gp=N['ground_pressure_78']['kits']; fl=N['float_kit_78']; sl=N['slope_78']; ob=N['obstacle_78']['by_mode']; cl=N['climate_78']
 sh=N['space_shapes_78']; sp=N['spin_ring_78']; ar=N['arm_reach_78']; dv=N['space_dv_78']; hy=N['hybrid_59_61_78']; hs=N['hybrid_skin_load_78']; sx=N['section_hybrid_78']; rd=N['sec_redundancy_78']
@@ -82,7 +82,7 @@ A('- **counsel, Dec 7:** export and secrecy questions added for space, amphibiou
 A('## 8. Physical tests needed (no invented numbers)\n')
 A('Soil-bin sinkage and traction per kit; tilt table and slope course; step/gap course and bridging-joint loads; tank test of a pontoon section and the hex raft (sea-state limits); climate chamber −50/+55 °C with dust and salt fog; coupler cycle life; real fuel-cell system kW/kg; common-cause faults on the shared bus; arm air-bearing table, docking rig, thermal-vacuum for the space modules.\n')
 A('## 9. New sealed choices #62–#72 (optional ideas, NOT picked; the to accept or decline)\n')
-for l in open('/workspace/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md',encoding='utf-8'):
+for l in open('repo-path/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md',encoding='utf-8'):
     if l[:3] in ('62.','63.','64.','65.','66.','67.','68.','69.','70.','71.','72.'): A('- **#'+l[:2]+'** '+l[4:].strip)
 A('\n## 10. Checks\n')
 A('- Backups and checksums at the start and end (PPA-17, PPA-18 and filing packet SHA256 all OK; protected tree 124/124; claims v9–v11 unchanged). Filed packets untouched. Files 600, folders 700, umask 077.')
@@ -109,7 +109,7 @@ M=['# INCLUSION MATRIX –\n','| Idea | The words (verbatim) | Earliest id/date 
 '| heat seeker ok | "And heat seeker is ok 👍" |  | HSC3ACK1, S-C3 | not modelled by policy | SEALED name only | — | none |',
 '| release policy | "" |   | HMILPOL2, counsel list | rule | IN FORCE | — | none |']
 open(R+'INCLUSION-MATRIX-.md','w').write('\n'.join(M)+'\n')
-REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+REG=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 C=['# SIM COVERAGE \n','| Idea id | Sim | Test |','|---|---|---|']
 for s in [x for x in REG['sims'] if x.get('added')=='']: C.append(f"| {', '.join(s['serves'])} | {s['function']} | test_simlib T6 |")
 C.append('\nGaps found and added: 17 (none of these sims existed before this run).')

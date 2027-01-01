@@ -1,6 +1,6 @@
 """Extra report sections for the phase 1-2 additions: link2 (), photon2 (), supermax (), sealed25 combos ()."""
 import json, collections, os
-CK = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19/ck"
+CK = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19/ck"
 L = lambda n: json.load(open(f"{CK}/{n}.json"))
 def sci(x): return f"{x:.2e}"
 def sec_photon(w):
@@ -46,7 +46,7 @@ def sec_sealed25(w):
     w("\n**Winning combinations for the final OK** are the Top 1 rows above per case (Top 2 and Top 3 are the 'more or less' alternatives). **Five items stay open** (nothing in the tests settles them by the words): S3-2a placement, S4-4 how it is made, S6b which product first and sold / licensed / rented, SWe unlock length, SWi proof lock that can't be broken.\n")
 def sec_sw_learning(w):
     import glob, json as J
-    base = "/workspace/legal/10-software-code/learned"
+    base = "repo-path/legal/10-software-code/learned"
     w("\n## 10c. Software learning to the max (phase 2,  'learn and make best improvements to max')\n")
     w("Four more learning runs per case (seeds 7-10) on a copy of the group-1 store (`learned/group1-p2.store`), so the store has seen 12 earlier + 12 new runs; hops are the power proxy, cpu seconds the speed proxy; failed lookups and attempts are the accuracy proxy.\n")
     w("| Case | Run 4 of first pass: hops | New run 4 (run 16 overall): hops | Change | cpu s first pass run 4 / new | Failed lookups new | Short-path share new |\n|---|---|---|---|---|---|---|")

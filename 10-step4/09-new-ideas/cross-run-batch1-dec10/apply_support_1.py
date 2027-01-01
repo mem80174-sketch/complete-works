@@ -1,6 +1,6 @@
 
 import os,shutil,time,re
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 ts=time.strftime('%Y%m%d-%H%M%S')
 def backup(d,name,ign):
     dst=B+d+'/backups/'+name+'-'+ts

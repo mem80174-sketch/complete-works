@@ -4,8 +4,8 @@ import re,json,math,collections,glob,sys
 import numpy as np
 from loader import load
 from registry import knobs,NEW,PUB
-R='/workspace/legal/09-new-ideas/garbage-patch-space-/step4/'
-G='/workspace/legal/'
+R='repo-path/legal/09-new-ideas/garbage-patch-space-/step4/'
+G='repo-path/legal/'
 MT=open(G+'INVENTIONS-MASTER.md').read
 pre,rest=MT.split('## 2. The 11 sweep items',1); sec2,post=rest.split('## 3.',1)
 rows={}
@@ -157,7 +157,7 @@ NEWK+=[('HGPCLEAN1','clean the great pacific garbage patch with spidey rafts and
 ('HGPCLEANEARTH1','get the earth clean again: planet-wide cleanup goal dashboard () clean earth goal',''),
 ('SEAL-SJ','sealed line S-J military/strategic waste uses, nuclear named only (private pointer, named only) security','SEALED ')]
 NEWK+=[('HGPWATER1','space cable/tube to drop or spray water down to dry regions from space; space spider station () water space cable tube spray drop region drought',''),
-('HWATERPLAN1','the water plan built on Grok Build (placeholder, pending the file, no content, do not invent) water plan',' PENDING')]
+('HWATERPLAN1','the water plan built on Project-tooling Build (placeholder, pending the file, no content, do not invent) water plan',' PENDING')]
 for k,t,o in NEWK: items.append((k,t,o,True))
 pubitems=[(p[0],p[1],'PUBLIC '+p[2],True) for p in PUB]
 pubitems+=[('PUB-CRT','CRT tube parts: flyback coil, getter, shadow mask, degauss coil, vacuum electron beam','PUBLIC ',True)]

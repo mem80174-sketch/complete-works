@@ -35,7 +35,7 @@ def edit(path, idkey):
 if __name__ == "__main__":
     print("tests", sum(ok for _, ok in tests), "/", len(tests))
     c1 = edit("TIER-CATALOG-NUCLEAR-PRIVATE-2026-11-20-GRADED.csv", "item_id"); print("graded notes", c1)
-    L = ["# PRIVATE:  improvement pass, NUCLEAR (conceptual only), 20 Nov 2026 PT", "", "**PRIVATE. Stays only in /workspace/legal/nuclear-private/.** Conceptual: heat, power, cooling, materials, shapes, structure. No core, fuel, enrichment, weapons, shield design, safety/protection systems, or plant control. Public PCM only (the private media stay in the trade-secret folder). Model, not proof.", "",
+    L = ["# PRIVATE:  improvement pass, NUCLEAR (conceptual only), 20 Nov 2026 PT", "", "**PRIVATE. Stays only in repo-path/legal/nuclear-private/.** Conceptual: heat, power, cooling, materials, shapes, structure. No core, fuel, enrichment, weapons, shield design, safety/protection systems, or plant control. Public PCM only (the private media stay in the trade-secret folder). Model, not proof.", "",
          "## A. Non-safety site compute / balance-of-plant cabinet ride-through (the heat-store idea, PUBLIC paraffin)", ""]
     for c in CS: x = A[c]; L.append(f"- {c}: {x['cabinet_W']} W cabinet, {x['pcm_kg']:.0f} kg PCM, {x['usable']:.0%} usable -> ~{x['ride_min']} min before the PCM is spent (PCM melt point must sit below the cabinet limit).")
     L += ["", "Plain read: tens of minutes to ~2.5 h of thermal ride-through for non-safety cabinets. Safety-related cabinets / blackout coping: FLAGGED, not modelled.", "", "## B. N2 ice / thermal store cover (1000 m3)", ""]

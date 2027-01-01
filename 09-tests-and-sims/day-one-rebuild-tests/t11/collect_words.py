@@ -1,6 +1,6 @@
 import csv, json, re, os, collections
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-R='/workspace/legal/day-one-rebuild-2026-12-29/'
+R='repo-path/legal/day-one-rebuild-2026-12-29/'
 rows=list(csv.DictReader(open(R+'MESSAGE-MAP.csv')))
 W=[json.loads(l) for l in open(R+'WORDS-COMPLETE.jsonl')]
 assert len(W)==len(rows)

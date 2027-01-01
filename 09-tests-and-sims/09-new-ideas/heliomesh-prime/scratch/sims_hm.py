@@ -71,7 +71,7 @@ def hm_desal_city_301(sat_GW=(1.0,2.0,2.0)):
     cost={'water add-on $/AF at OTPS baseline $0.61/kWh, 6 kWh/m3':round(0.61*6*AF),'at optimistic $0.05/kWh':round(0.05*6*AF),'today desal all-in $/AF (CA)':'~2,000-3,500'}
     return {**W(round(need[0]/sat_GW[0],1),round(need[1]/sat_GW[1],1),round(need[2]/sat_GW[2],1),'1-2 GW hubs needed for desal+pumping (6 / 3 / 1.25 MAF/yr)',
         'PASS on size, FAIL on price until P-tier: 1.25 MAF needs ~%.1f GW average (~1 hub), 6 MAF ~%.1f GW; at NASA-baseline prices the energy alone adds ~$%d/AF (more than all of today\'s desal), at optimistic prices ~$%d/AF. Desal is a GOOD flexible load for beamed power (the pick #131 applied: oversize plants and ramp with beam availability, ASR/tunnel water as the battery)'%(need[2],need[0],cost['water add-on $/AF at OTPS baseline $0.61/kWh, 6 kWh/m3'],cost['at optimistic $0.05/kWh']),
-        'energy 4.5-8.4 kWh/m3 desal+inland pumping (ACIS-28 wt_energy_supply_98 range)'),'avg_GW_need':need,'cities_avg_GW':city,'cost':cost}
+        'energy 4.5-8.4 kWh/m3 desal+inland pumping (ref-item-28 wt_energy_supply_98 range)'),'avg_GW_need':need,'cities_avg_GW':city,'cost':cost}
 def hm_station_power_301(range_km=(100,20,2), Dt_m=(0.3,0.5,1.0), Dr_m=(10,20,35), lam=1.064e-6, rx_eff=(0.20,0.35,0.55), P_beam_kW=(10,30,100)):
     """: beam power to stations/spacecraft (ISS, commercial stations, others) - capture, delivered kW, eclipse fill, value."""
     out=[]

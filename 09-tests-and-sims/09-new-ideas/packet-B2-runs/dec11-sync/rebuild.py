@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # Dec 11, 2026 rebuild of the 17 built Batch 2 / 2b packets after the delta, chaos, numeral and prior-art sync.
 import sys, os, re, json, glob, shutil, subprocess
-sys.path.insert(0,'/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import md_html, pdf, pages
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 PK={
  'PN9C':dict(d='packet-JX-PPA-039-PN-9C',spec='src/PN-9C-spec-v5-dec11.md',out='PN-9C-specification-v5-dec11.pdf',draw='PN-9C-drawings-v4-dec10.pdf',pa='PN-9C-prior-art-check.md',card='PN-9C-filing-card.md',dk='JX-PPA-039'),
  'p386':dict(d='ppa-386-lanes-draft',spec='src/PPA-386-spec-v8-dec11.md',out='JX-PPA-040-specification-v8-dec11.pdf',draw='JX-PPA-040-drawings-v5-dec10.pdf',pa='PRIOR-ART-CHECK-JX-PPA-040.md',card='FILING-CARD.md',dk='JX-PPA-040'),

@@ -7,7 +7,7 @@ Each step that improves the line is one applied improvement. The loop repeats fr
 #386 lanes: for every medium x planform x fill time in the grid, start at the base (thin, plain), move one width step or one pattern at a time while
 rebuilds x width-switch / drag improves; repeat until a pass applies 0 changes. No option is dropped or locked as the only best; engine mass / Isp stay needs_sim."""
 import json,time,collections,re
-S='/workspace/legal/09-new-ideas/full-run-/'
+S='repo-path/legal/09-new-ideas/full-run-/'
 L=json.load(open(S+'step4/LOOP-RESULTS-.json')); SIMS=L['sims']
 HISW=[1,2,3,4,6,8,12,16,24,32,48,64]
 def mat_rows(sim):

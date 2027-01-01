@@ -5,7 +5,7 @@ STAND-IN model, generic. Each contained threat sits in its own encasing. A threa
 Designs: E0 no per-item encasing (move needs the item's cooperation / whole-process migration), E1 encasing set once at entry (static), E2 refreshed every T steps (fixed interval), E3 refreshed at RANDOM intervals + re-keyed (RNG) + move the shadow copy, E4 E3 + mover and keys held OUTSIDE (the threat cannot reach them).
 Metrics: force-move success (any state, any time), latency, P(encasing corrupted/pinned before the move), maintenance cost at scale (items x refresh rate), adaptive attacker timing its tamper to the refresh."""
 import numpy as np, json, os
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
 CASE = dict(worst=dict(c=.020, theta=3, adapt=2.0, state_block=.35, mover=.93, dest=.90, H=1000), mid=dict(c=.006, theta=3, adapt=1.5, state_block=.25, mover=.97, dest=.96, H=1000), best=dict(c=.0015, theta=4, adapt=1.2, state_block=.15, mover=.99, dest=.98, H=1000))
 DES = {"E0 no per-item encasing": dict(enc=0), "E1 encasing set once at entry (static)": dict(enc=1, T=None), "E2 refreshed every 20 steps (fixed)": dict(enc=1, T=20, rnd=0), "E2b refreshed every 5 steps (fixed)": dict(enc=1, T=5, rnd=0), "E2c refreshed every 100 steps (fixed)": dict(enc=1, T=100, rnd=0),
        "E3 refreshed at random intervals (mean 20) + re-keyed + shadow moved": dict(enc=1, T=20, rnd=1, rekey=1), "E4 E3 + mover and keys held OUTSIDE the threat's reach": dict(enc=1, T=20, rnd=1, rekey=1, outside=1)}

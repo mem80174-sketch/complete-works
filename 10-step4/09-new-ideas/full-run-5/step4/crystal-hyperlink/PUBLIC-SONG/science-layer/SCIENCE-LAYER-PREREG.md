@@ -1,6 +1,6 @@
 # Science layer — pre-registration (frozen before the rig simulation is run)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This is the **science layer** of the universal-song project. The **song layer** (all music, all modules as voices) stays as is and is not touched by this document. This file is frozen. Its SHA-256 hash is in `SCIENCE-LAYER-PREREG.sha256`. Any later change must be a new, dated addendum and cannot change the analysis below.
 

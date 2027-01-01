@@ -1,5 +1,5 @@
 import re,glob,json,os
-L='/workspace/legal'
+L='repo-path/legal'
 def norm(s): return re.findall(r'[a-z0-9]+',s.lower)
 def grams(w): return set(zip(w,w[1:],w[2:],w[3:]))
 F=grams(norm(open(L+'/ppa-19-packet-2026-11-27/src/spec-body.md').read))

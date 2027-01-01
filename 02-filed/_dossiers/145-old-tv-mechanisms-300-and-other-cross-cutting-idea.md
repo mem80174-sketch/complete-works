@@ -56,7 +56,7 @@ The idea for the underground vault: equipment sits in a waterproof casing, and h
 
 ### Battery-to-grid and campus build order (#353)
 
-The idea: the battery-to-grid unit connects, and cooling and heat reuse go where things are hottest. Build order: while the power supply is built, install, check and test the grid battery feeder; then install the DC unit and fill the battery to full; cooling runs throughout; then build the compute center as close as possible to the power. Do it all at once if possible. Filed: T/29.txt:359-391, 2230, claim 6 at 2264-2265.
+The idea: the battery-to-grid unit connects, and cooling and heat reuse go where things are hottest. Build order: while the power supply is built, install, check and test the grid battery feeder; then install the DC unit and fill the battery to full; cooling runs throughout; then build the compute center as close as possible to the power. execute the step all at once if possible. Filed: T/29.txt:359-391, 2230, claim 6 at 2264-2265.
 
 ### Oil for tall structures and pump removal (#355)
 

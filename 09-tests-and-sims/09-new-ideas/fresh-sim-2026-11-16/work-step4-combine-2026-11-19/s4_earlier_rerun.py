@@ -6,7 +6,7 @@ if os.path.exists(E): shutil.rmtree(E)
 os.makedirs(E)
 for d in ("work-vsms-2026-11-19", "work-v2-2026-11-19", "work-ultimate-2026-11-19"): shutil.copytree(F + "/" + d, E + "/" + d)
 if os.path.exists(SW): shutil.rmtree(SW)
-os.makedirs(SW); L = "/workspace/legal/10-software-code"
+os.makedirs(SW); L = "repo-path/legal/10-software-code"
 shutil.copytree(L + "/swstack", SW + "/swstack"); shutil.copytree(L + "/tests", SW + "/tests"); shutil.copy(L + "/STUBS-AWAITING-project.md", SW)
 def run(cwd, args, t=900):
     p = subprocess.run([sys.executable] + args, cwd=cwd, capture_output=True, text=True, timeout=t); return p.returncode, (p.stdout + p.stderr)

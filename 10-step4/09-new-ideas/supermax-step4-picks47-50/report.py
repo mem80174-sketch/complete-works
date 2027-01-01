@@ -1,7 +1,7 @@
 import json,markdown,subprocess,os
-R='/workspace/legal/09-new-ideas/supermax-step4-picks47-50/'
+R='repo-path/legal/09-new-ideas/supermax-step4-picks47-50/'
 D=json.load(open(R+'sims/SUPERMAX-P4750-RESULTS.json')); S=json.load(open(R+'sims/SIMS-P4750-RESULTS.json'))
-N=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-picks47-50/NUCLEAR-STEP4-P4750-PRIVATE-RESULTS.json'))
+N=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-picks47-50/NUCLEAR-STEP4-P4750-PRIVATE-RESULTS.json'))
 def v(k): x=S['LIB-'+k]; return f"{x['worst']} / {x['mid']} / {x['best']}"
 L=['# Picks #47–#50: step-4 incremental + sims\n',
 'PRIVATE.  (America/Los_Angeles). Sole inventor the project, 100% the. Nothing filed, sent or paid. No claims or drawings. First-order sims, not proof. Secrets and nuclear are named only.\n',

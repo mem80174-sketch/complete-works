@@ -1,5 +1,5 @@
 import ast,glob,json,re,subprocess,collections
-D='/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/drawings/'
+D='repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/drawings/'
 key={}; srcof={}
 for f in ['make_drawings.py']+sorted(glob.glob(D+'make_drawings_v*_add.py'),key=lambda s:int(re.search(r'_v(\d+)_',s).group(1))):
     p=f if f.startswith('/') else D+f
@@ -18,7 +18,7 @@ dups={k:v for k,v in key.items() if isinstance(k,str)}
 print('dups',len(dups),list(dups.items())[:8])
 fs={}
 for L in 'ABCDEFG':
-    t=subprocess.run(['pdftotext','-layout',f'/workspace/legal/10-filing-packet/PPA-FS-{L}/PPA-FS-{L}-drawings.pdf','-'],capture_output=True,text=True).stdout
+    t=subprocess.run(['pdftotext','-layout',f'repo-path/legal/10-filing-packet/PPA-FS-{L}/PPA-FS-{L}-drawings.pdf','-'],capture_output=True,text=True).stdout
     found=set(int(x) for x in re.findall(r'(?<![\d.×x/-])\b(\d{2,4})\b(?![\d.%×/-])',t))
     fs[L]=sorted(found & set(nums))
     print(L,len(fs[L]))

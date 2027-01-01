@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FINAL TESTS for the final combine run (19 Nov 2026). Writes ck/final_checks.json. PASS/FAIL per check; nothing is hidden."""
 import os, sys, json, glob, hashlib, subprocess, re, stat
-FS = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; FIN = FS + "/work-final-2026-11-19"; os.chdir(FIN); sys.path.insert(0, FS + "/work-race2-2026-11-19")
+FS = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; FIN = FS + "/work-final-2026-11-19"; os.chdir(FIN); sys.path.insert(0, FS + "/work-race2-2026-11-19")
 res = []
 def chk(i, t, ok, d=""): res.append((i, t, bool(ok), str(d)[:400])); print(("PASS " if ok else "FAIL ") + i, t, "|", str(d)[:240])
 L = lambda p: json.load(open(p))
@@ -55,7 +55,7 @@ chk("C5", "claims v9-v11 md5 unchanged (66a68b41.. 1db53e09.. bf97ece1..)", [has
 sc = subprocess.run([sys.executable, "syl_safety.py"], capture_output=True, text=True).stdout
 ss = L("ck/syl_safety.json"); chk("C6", "Syldrun safety suite S1-S3 (no network, no subprocess, no write outside work folders, no sealed/claims touch, md5 unchanged), re-run now", all(r[2] for r in ss["res"]), f"{sum(1 for r in ss['res'] if r[2])}/{len(ss['res'])}")
 # ---- C7 permissions
-os.system("chmod -R go-rwx /workspace/legal")
-cnt = sum(1 for dp, dn, fn in os.walk("/workspace/legal") for f in fn + dn if not os.path.islink(os.path.join(dp, f)) and os.stat(os.path.join(dp, f)).st_mode & 0o077)
-chk("C7", "no file or folder under /workspace/legal is group- or world-accessible (after tightening)", cnt == 0 and os.stat("/workspace/legal").st_mode & 0o077 == 0, f"{cnt} offending")
+os.system("chmod -R go-rwx repo-path/legal")
+cnt = sum(1 for dp, dn, fn in os.walk("repo-path/legal") for f in fn + dn if not os.path.islink(os.path.join(dp, f)) and os.stat(os.path.join(dp, f)).st_mode & 0o077)
+chk("C7", "no file or folder under repo-path/legal is group- or world-accessible (after tightening)", cnt == 0 and os.stat("repo-path/legal").st_mode & 0o077 == 0, f"{cnt} offending")
 json.dump(res, open("ck/final_checks.json", "w"), indent=1); print(sum(1 for r in res if r[2]), "of", len(res), "pass")

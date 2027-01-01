@@ -113,7 +113,7 @@ Leftovers to watch (Dec 11): prior-art search not yet run for lifting sections b
 ## Dec 11, 2026 addendum 2: standalone elevator bin, shielding figures, prior-art extension (no new runs)
 
 - Section 6.21 and FIG. 18: the unit of 6.5 (factory 10780, bin 10781, shaft 10782, car 10783, inlet 10784, floor 10785, drive 10786) as coupled, standalone (10789, berm and fill 10794 from its own spoil) or paired with a hub of JX-PPA-045 (link 10799). DERIVED, from the 6.5 inputs (30 m wide, 40 m deep shaft, shrink 0.85 to 0.95, all ASSUMED): shaft volume 28274.33 m3, kept fill 24033.18 to 26860.62 m3, a 27 m2 berm section 890.1 to 994.8 m long; neighborhood of 2,000 people: 4.4452 t per day, 0.6057 kWh per day, 103.72 to 51.86 m3 of bin.
-- Leftovers to watch (prior art): rows 22, 25, 32 and 46 of PRIOR-ART-CHECK.md are listing-only; FEMA P-361 B3.2.6.4 figures not opened; US 3,462,521 abstract not read; interlocking multi-level deck art and non-repeating spot-sequence curing art not yet found.
+- Leftovers to watch (prior art): rows 22, 25, 32 and 46 of PRIOR-ART-repository-notes are listing-only; FEMA P-361 B3.2.6.4 figures not opened; US 3,462,521 abstract not read; interlocking multi-level deck art and non-repeating spot-sequence curing art not yet found.
 - Open for filing: JX-PPA-045 and this packet name each other by docket; once either has an application number, put it in the cross-reference so the incorporation by reference works.
 
 - Dec 11, 2026 fold-in: the section 6.15 civil-defense shielding figures and their two run notes were removed from the public packet; section 6.15 keeps the storm-shelter figures (S10, S11).

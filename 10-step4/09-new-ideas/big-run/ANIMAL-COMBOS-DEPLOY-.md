@@ -1,6 +1,6 @@
 # ANIMAL COMBOS + FAST DEPLOY / INSERTION — addendum
 
-As of | America/Los_Angeles. 100% the project (sole inventor). Content + sims + prior-art fold only — **no drawings, no claims drafted or changed; nothing filed, sent, or paid.** Sealed / nuclear / military items are named only (this deployment family likely touches **S-SH-SPACE**; sensitive detail stays sealed by name). Optional/Grok ideas are not folded into the drafts.
+As of | America/Los_Angeles. 100% the project (sole inventor). Content + sims + prior-art fold only — **no drawings, no claims drafted or changed; nothing filed, sent, or paid.** Sealed / nuclear / military items are named only (this deployment family likely touches **S-SH-SPACE**; sensitive detail stays sealed by name). Optional/project-tooling ideas are not folded into the drafts.
 
 **The words (verbatim, source-tagged the,   | America/Los_Angeles), logged into `WORDS-MASTER.txt` after backup `bak-20261127-125332-pre-`:**
 
@@ -29,7 +29,7 @@ New knobs, all:
 | HFASTDEP1 | Fast-deployment family: launched or carried by a missile, opens and fires like a cannonball (non-explosive), disposable glider near apogee, flies in | (glider itself is a new family; not a prior master-list row) |
 | HINSERT1 | Open-landscape fast insertion: calculate the descent curve, land rolling with momentum to the target or close enough to roll/run the rest, finish and leave | |
 
-**Existing pieces pulled in, not reinvented:** creature-form units (ACIS-37 / the 21 HYB_FORMS and 16 jobs from , including mole and pill-bug); coupler / hive / size family (swap coupler #248, carrier #324 + hive); armor as **existing plates/shell** (HCRPLATE1 / HCRSHELL1, lobster/beetle armored segments) — armor is never a sole body; locomotion already in the forms; launch / non-explosive delivery (HV2NOEXP1 /); superlink / #290 relay; two-store pack / Na-ion swap (#73–#84); regen line #253–#261; #250 hold aids; #285 eye techs; Syldrun control (HSYLCTL1), which sits in every combine. The disposable glider + calculated roll-insertion path is the new deployment family laid on top of those units.
+**Existing pieces pulled in, not reinvented:** creature-form units (ref-item / the 21 HYB_FORMS and 16 jobs from , including mole and pill-bug); coupler / hive / size family (swap coupler #248, carrier #324 + hive); armor as **existing plates/shell** (HCRPLATE1 / HCRSHELL1, lobster/beetle armored segments) — armor is never a sole body; locomotion already in the forms; launch / non-explosive delivery (HV2NOEXP1 /); superlink / #290 relay; two-store pack / Na-ion swap (#73–#84); regen line #253–#261; #250 hold aids; #285 eye techs; Syldrun control (HSYLCTL1), which sits in every combine. The disposable glider + calculated roll-insertion path is the new deployment family laid on top of those units.
 
 Military / hostile uses of the deployment family stay **SEALED, names only** (`deploy_mil_sealed_` → S-SH-SPACE / SEAL-SH). The open family is civilian / work-unit insertion (construction, inspection, farms, disaster, survey) plus the already-logged non-explosive carrier rule.
 

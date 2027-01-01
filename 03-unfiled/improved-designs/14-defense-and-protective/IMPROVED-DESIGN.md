@@ -56,7 +56,7 @@ All test losses, thermal/mass penalties, and unmeasured dependencies remain full
 
 | Weak Spot / Loss | Recorded Evidence (`TESTED.csv`) | Engineering Fix or Scope Boundary |
 | --- | --- | --- |
-| **Export-control & public-release sensitivity** | UPLOAD-NOTES.md & LEFT-OUT.csv: defense records may raise ITAR/EAR export-control issues if published openly. | Keep isolated in 05-weapons-and-defense/ so they can be excluded or reviewed separately before any upload. |
+| **Export-control & public-release sensitivity** | repository-notes & LEFT-OUT.csv: defense records may raise ITAR/EAR export-control issues if published openly. | Keep isolated in 05-weapons-and-defense/ so they can be excluded or reviewed separately before any upload. |
 | **No executed capability simulations** | TESTED.csv: 0 rows executed for weapon-scoped items per standing scope. | Maintain standing scope boundary; no weapon simulations or capability additions. |
 
 ## 6. Comparison Against Strongest Real Industry Alternatives

@@ -14,7 +14,7 @@ def build(md,pdf,mob):
     for f in glob.glob(mob+'/*'): os.chmod(f,0o600)
     os.chmod(pdf,0o600)
     print(pdf, re.search(r'Pages:\s+(\d+)',subprocess.run(['pdfinfo',pdf],capture_output=True,text=True).stdout).group(1))
-G='/workspace/legal/11-go-to-market/'; K=G+'outreach-kit-/'
+G='repo-path/legal/11-go-to-market/'; K=G+'outreach-kit-/'
 for md,pdf,mob in [
  (G+'ranking-/WHAT-CHANGED-.md',G+'ranking-/WHAT-CHANGED-.pdf',G+'ranking-/what-changed-mobile'),
  (G+'ranking-/RANKING-NOV23-24-VS-ALL-.md',G+'ranking-/RANKING-NOV23-24-VS-ALL-.pdf',G+'ranking-/ranking-mobile'),

@@ -1,6 +1,6 @@
 import csv,os
-rows=list(csv.DictReader(open('/workspace/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
-T='/workspace/legal/filings-rigor-review-2026-12-28/work/txt/'
+rows=list(csv.DictReader(open('repo-path/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
+T='repo-path/legal/filings-rigor-review-2026-12-28/work/txt/'
 for r in rows:
     n=int(r['#'])
     p=T+f'{n:02d}.txt'

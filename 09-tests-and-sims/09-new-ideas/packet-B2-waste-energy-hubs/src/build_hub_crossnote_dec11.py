@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # JX-PPA-045 cross-note to the standalone elevator bin of JX-PPA-050, Dec 11, 2026. Starts from backups/pre-dec11-standalone-bin so re-runs give the same result.
 import sys, re, json
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-B2-waste-energy-hubs'
+P = 'repo-path/legal/09-new-ideas/packet-B2-waste-energy-hubs'
 B = P + '/backups/pre-dec11-standalone-bin'
 s = open(B + '/src/PPA-045-spec.md').read()
 def rep(old, new):

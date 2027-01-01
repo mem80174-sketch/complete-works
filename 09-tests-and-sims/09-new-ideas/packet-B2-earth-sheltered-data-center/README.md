@@ -1,4 +1,4 @@
-# packet-B2-earth-sheltered-data-center (docket JX-PPA-050, proposed)
+# packet-B2-earth-sheltered-data-center (docket JX-Spec 050, proposed)
 
 NOT FILED, NOT SIGNED, NOT SENT. Built Dec 10, 2026; updated Dec 11, 2026 twice (backups: backups/pre-dec11-update/ is the Dec 10 version; backups/pre-dec11-standalone-bin/ is the version before the standalone elevator bin, civil-defense shielding figures and prior-art extension).
 
@@ -6,12 +6,12 @@ NOT FILED, NOT SIGNED, NOT SENT. Built Dec 10, 2026; updated Dec 11, 2026 twice 
 
 - PPA-B2-DC-specification.pdf: 25 pages; abstract 133 words; 35 placeholder claims
 - PPA-B2-DC-drawings.pdf: 18 sheets (total 43, under 100: micro fee $65)
-- FILING-CARD.md/.pdf, PRIOR-ART-CHECK.md/.pdf (rows 1 to 12 from Dec 10; rows 13 to 50 added Dec 11 for the new scope, each marked OPENED or LISTING), RUNS-DEC10-B2.md (with a Dec 11 addendum), PTO-SB-15A-blank-unsigned.pdf (project signs the owner)
+- FILING-CARD.md/.pdf, PRIOR-ART-repository-notes/.pdf (rows 1 to 12 from Dec 10; rows 13 to 50 added Dec 11 for the new scope, each marked OPENED or LISTING), RUNS-DEC10-B2.md (with a Dec 11 addendum), PTO-SB-15A-blank-unsigned.pdf (project signs the project)
 - src/: spec markdown, HTML and figure SVGs; build scripts src/build_dc_figs_dec11.py and src/build_dc_spec_dec11.py (first Dec 11 update), then src/build_dc_figs_standalone_dec11.py, src/build_dc_standalone_dec11.py and src/build_dc_card_standalone_dec11.py (standalone-bin update) (the Dec 10 build script is ../b2-work/build_b2.py; its copy before this update is ../b2-work/prev-dec11/)
 - Reference numerals: 10700-10799
 - Dec 11 additions (project, prior-session, prior-session, prior-session, plus R2 items 406 and 407): placement at any site (mountain, desert, under-water, plain buried), sealed all-underground public shelter use, lifting existing places in stages, hanging tarps and foam, origami or paper-mache forms with drone-sprayed concrete and pulsed drying, upward city building, mounds, roads and walkways; sections 6.14 to 6.20; FIG. 11 to FIG. 17; new title. The Dec 10 drawings used old 103xx numerals; they now use the 107xx numerals of the spec.
 
-- Dec 11 standalone-bin update (project, prior-session "Please"): section 6.21 and FIG. 18 teach the waste-factory elevator bin as a coupled unit, a standalone unit placed anywhere it fits (own spoil as berm and fill, optional tunnel link), and paired with a hub of JX-PPA-045 (cross-noted there); section 6.15 now carries the public civil-defense shielding figures (PUBLISHED, sources S8 to S11) kept apart from the thermal depths of 6.14; new numerals 10789, 10794, 10799.
+- Dec 11 standalone-bin update (project, prior-session ""): section 6.21 and FIG. 18 teach the waste-factory elevator bin as a coupled unit, a standalone unit placed anywhere it fits (own spoil as berm and fill, optional tunnel link), and paired with a hub of JX-Spec 045 (cross-noted there); section 6.15 now carries the public civil-defense shielding figures (PUBLISHED, sources S8 to S11) kept apart from the thermal depths of 6.14; new numerals 10789, 10794, 10799.
 - Research files for the prior-art extension (downloaded USPTO image PDFs): ../b2-standalone-research/.
 
 ## Dec 11, 2026 sync ((America/Los_Angeles))
@@ -38,7 +38,7 @@ NOT FILED, NOT SIGNED, NOT SENT. Built Dec 10, 2026; updated Dec 11, 2026 twice 
 
 ## Dec 17, 2026 Wave 2 cleanup (Thu Dec 17, 2026 (America/Los_Angeles))
 - Backup before this change: `backups/pre-wave2-cleanup-20261217-140732/`.
-- Legacy `CLAIMS` section extracted verbatim to `private-claims-and-counsel/JX-PPA-050-private-claims.md` (mode 600) and stripped from `src/PPA-B2-DC-spec.md` and `PPA-B2-DC-specification.pdf` (verified zero claims text in PDF via `pdftotext`). Abstract renumbered to `7. ABSTRACT`.
+- Legacy `CLAIMS` section extracted verbatim to `private-claims-and-counsel/JX-Spec 050-private-claims.md` (mode 600) and stripped from `src/PPA-B2-DC-spec.md` and `PPA-B2-DC-specification.pdf` (verified zero claims text in PDF via `pdftotext`). Abstract renumbered to `7. ABSTRACT`.
 - Required tamper protection added as section `6.28`, final physical assembly step `11`, reference numerals `10795a-10795d`, and new drawing sheet `FIG. 19` (with supplemental callouts for 100% two-way reference-numeral match).
 - Updated sheet totals: specification 25 pages + drawings 19 sheets = 44 sheets (under 100, $65.00 Micro Entity fee with signed PTO/SB/15A). Filing card MD/HTML/PDF and checksums regenerated and verified.
-- Note: prior pre-Dec-16 entries above referring to claims inside the provisional PDF are superseded by this cleanup. Legacy docket `JX-PPA-050` should be assigned a `MYSTERIUM-` docket before Patent Center upload.
+- Note: prior pre-Dec-16 entries above referring to claims inside the provisional PDF are superseded by this cleanup. Legacy docket `JX-Spec 050` should be assigned a `MYSTERIUM-` docket before Patent Center upload.

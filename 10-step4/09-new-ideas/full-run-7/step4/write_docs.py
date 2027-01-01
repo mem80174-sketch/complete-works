@@ -1,5 +1,5 @@
 import json, csv, re, collections, datetime, sys
-RUN='/workspace/legal/09-new-ideas/full-run-/'
+RUN='repo-path/legal/09-new-ideas/full-run-/'
 sys.path[:0]=[RUN+'sims',RUN+'step4']
 from q68_sources import SRC
 D=json.load(open(RUN+'step4/RESULTS-.json'))

@@ -2,7 +2,7 @@
 PRIVATE. NOT A FILING. 100% the project. Run: Sat Nov 28, 2026, America/Los_Angeles. Nothing filed, sent, paid, contacted or unsealed. No over-unity. Every number is a model with ASSUMED inputs (labelled); bench tests flagged.
 
 ## 0. What happened
-- "6 choices please" and  were appended verbatim to (backed up first; 9,713 -> 9,724 lines). **All six picks registered as the:** PICK--1..6 (+ HPICKS3267CONFIRM1, HFINSWEEP1). CHOICE--1..6 nodes stay as history. Errata in ERRATA-.md (old snapshots NOT edited).
+- "6 choices" and  were appended verbatim to (backed up first; 9,713 -> 9,724 lines). **All six picks registered as the:** PICK--1..6 (+ HPICKS3267CONFIRM1, HFINSWEEP1). CHOICE--1..6 nodes stay as history. Errata in ERRATA-.md (old snapshots NOT edited).
 - Full combine re-run: **2,305 items, 5,310,720 ordered pairs, both ways, 0 skipped, 0 missing** (416 new-knob rows); 2,674 messages checked, mean coverage 0.982, - all 1.0.
 - 6 new sims (all worst / mid / best), registry 613 -> 619, **220/220 tests pass** (212 + 8 new in class), needs_sim **0**, picks unserved 0, unserved keys 0.
 - Checksums: START 54/54 protected + 132/132 packets, END identical (section 7).

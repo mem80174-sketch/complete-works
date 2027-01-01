@@ -51,7 +51,7 @@ S['B5 light-read monitor: cells per detector row (one lane per cell)']=['OPEN','
 S['B6 ledger']=['out ≤ stored × efficiency','same','same (Lean battery_out_le)']
 C={'B1':'buffer losses OPEN; the pocket boosts tune duty','B2':'counter to worst: add the cold-liquid stage','B3':'drop as main heat; keep sodium-ion/LFP','B5':'use spark/LED test light lanes'}
 # combine loop 2: levers x master rows + spark knobs
-M=open('/workspace/legal/INVENTIONS-MASTER.md').read.split('\n')
+M=open('repo-path/legal/INVENTIONS-MASTER.md').read.split('\n')
 rows=[]
 for l in M[27:297]:
     m=re.match(r'\| (\d+) \|(.*?)\|',l)

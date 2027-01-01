@@ -103,7 +103,7 @@ The verbatim:
 
 [Chat quote omitted]
 
-That message is about the super cables / units, chambers or paths, vacuums, ionized air, and reuse of excess — the same family as energy paths and chambers. Related earlier words (not the same sentence): (“”); (“managing and adjusting all that and more”); (Syldrun “handles all of it” for hacks/bots); (hedged: Syldrun handles safety plus power-off); (“Syldrun is Cuda and safety”); (“Syldrun would do it”).
+That message is about the super cables / units, chambers or paths, vacuums, ionized air, and reuse of excess — the same family as energy paths and chambers. Related earlier words (not the same sentence): (“”); (“managing and adjusting all that and more”); (Syldrun “handles all of it” for hacks/bots); (hedged: Syldrun handles safety plus power-off); (“Syldrun is Cuda and safety”); (“Syldrun would execute the step”).
 
 **What adds to the fail-safe rule (the, not an optional design choice):**
 

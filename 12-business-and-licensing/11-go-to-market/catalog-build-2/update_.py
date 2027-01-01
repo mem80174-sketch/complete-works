@@ -6,8 +6,8 @@ from pathlib import Path
 
 NOW = " (America/Los_Angeles)"
 TAG = ""
-GTM = Path("/workspace/legal/11-go-to-market")
-LEGAL = Path("/workspace/legal")
+GTM = Path("repo-path/legal/11-go-to-market")
+LEGAL = Path("repo-path/legal")
 
 # 27 filed families. App numbers are for PRIVATE catalogs only.
 FILED_27 = [
@@ -161,7 +161,7 @@ def load_new_rows:
 
 def private_banner:
     return f"""
-> **STATUS ({TAG}, {NOW}): 27 U.S. provisionals are FILED.** PPA-1 through PPA-18 were already on file (PPA-18 = 64/206,175, Nov 25, 2026). Nine more were filed Nov 30, 2026: PPA-20C 64/209,170; PPA-19 64/209,179; PPA-20A 64/209,196; PPA-20B 64/209,206; PN-4 64/209,213; PN-3 64/209,221; PN-6 64/209,228; PPA-20D 64/209,236; PN-7 64/209,246. Source: `/workspace/legal/09-new-ideas/run-file-packets-/FILED-LOG.md`. PN-5A to PN-5D stay **unfiled**, waiting on counsel’s export-control check. Buyer-safe pages and teasers must say only “U.S. provisional patent application pending” and must not list application numbers. Private catalogs are complete through invention-master row **#377**, plus PPA-19 §17 and PPA-20D / 20A / 20B v2 parts, sub-assembly and assembly-order options. Inventorship 100% the project.
+> **STATUS ({TAG}, {NOW}): 27 U.S. provisionals are FILED.** PPA-1 through PPA-18 were already on file (PPA-18 = 64/206,175, Nov 25, 2026). Nine more were filed Nov 30, 2026: PPA-20C 64/209,170; PPA-19 64/209,179; PPA-20A 64/209,196; PPA-20B 64/209,206; PN-4 64/209,213; PN-3 64/209,221; PN-6 64/209,228; PPA-20D 64/209,236; PN-7 64/209,246. Source: `repo-path/legal/09-new-ideas/run-file-packets-/FILED-LOG.md`. PN-5A to PN-5D stay **unfiled**, waiting on counsel’s export-control check. Buyer-safe pages and teasers must say only “U.S. provisional patent application pending” and must not list application numbers. Private catalogs are complete through invention-master row **#377**, plus PPA-19 §17 and PPA-20D / 20A / 20B v2 parts, sub-assembly and assembly-order options. Inventorship 100% the project.
 """.strip
 
 
@@ -272,7 +272,7 @@ def unfiled_pn5_private:
     lines = [
         "## PN-5A to PN-5D — UNFILED, waiting on counsel’s export-control check",
         "",
-        "These four draft packets exist under `/workspace/legal/09-new-ideas/run-file-packets-/packets/` (JX-PPA-024A through 024D) and were **not filed** on Nov 30. They wait on counsel’s export-control check (and civilian-only license terms). Each group already uses capacity tiers C, M and P; lesser versions are kept. **No mechanism details in the buyer-safe catalog.** Do not approach buyers about these items until they are filed or counsel agrees. Planning prices: OPEN. Market reach: OPEN / counsel-gated (possible EAR/ITAR).",
+        "These four draft packets exist under `repo-path/legal/09-new-ideas/run-file-packets-/packets/` (JX-PPA-024A through 024D) and were **not filed** on Nov 30. They wait on counsel’s export-control check (and civilian-only license terms). Each group already uses capacity tiers C, M and P; lesser versions are kept. **No mechanism details in the buyer-safe catalog.** Do not approach buyers about these items until they are filed or counsel agrees. Planning prices: OPEN. Market reach: OPEN / counsel-gated (possible EAR/ITAR).",
         "",
     ]
     for name, docket, title in UNFILED_PN5:
@@ -430,12 +430,12 @@ def patch_ppa18_filed(text, private=True):
         text = re.sub(r"NOT FILED\.(?!\s*Gravity|\s*Defense|\s*Safe|\s*Combined|\s*Its own)", "FILED as PPA-18, 64/206,175 (Nov 25, 2026), except where a row is expressly sealed or excluded. ", text)
         # Don't flip #294
         text = text.replace(
-            "## ACIS-14 row #294 (fusion + propulsion; SEALED, named only; ; NOT FILED)",
-            "## ACIS-14 row #294 (fusion + propulsion; SEALED, named only; still not in any filing)",
+            "## ref-item-14 row #294 (fusion + propulsion; SEALED, named only; ; NOT FILED)",
+            "## ref-item-14 row #294 (fusion + propulsion; SEALED, named only; still not in any filing)",
         )
         text = text.replace(
-            "PPA-18 draft packet: /workspace/legal/ppa-18-packet-2026-11-24/ (11 pp + 6 sheets = 17, 24 optional claims, $65 micro, no size fee). NOT FILED.",
-            "PPA-18 was FILED Nov 25, 2026, as 64/206,175. Packet remains at /workspace/legal/ppa-18-packet-2026-11-24/. Older 'NOT FILED' wording is historical.",
+            "PPA-18 draft packet: repo-path/legal/ppa-18-packet-2026-11-24/ (11 pp + 6 sheets = 17, 24 optional claims, $65 micro, no size fee). NOT FILED.",
+            "PPA-18 was FILED Nov 25, 2026, as 64/206,175. Packet remains at repo-path/legal/ppa-18-packet-2026-11-24/. Older 'NOT FILED' wording is historical.",
         )
     else:
         text = text.replace("PPA-18 draft, NOT FILED", "U.S. provisional patent application pending (PPA-18 family). Application numbers are not listed on this page.")
@@ -471,7 +471,7 @@ def strip_apps(text):
 
 def main:
     rows = load_new_rows
-    Path("/workspace/legal/11-go-to-market/catalog-build-/rows-295-377-classified.json").write_text(
+    Path("repo-path/legal/11-go-to-market/catalog-build-/rows-295-377-classified.json").write_text(
         json.dumps(rows, indent=2)
     )
     added_open = [r for r in rows if not r["sealed"]]

@@ -15,7 +15,7 @@ import json
 import math
 from pathlib import Path
 
-W = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+W = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 OUT_JSON = W / "STEP4---BIDICOOL-FINS-COMBINE.json"
 OUT_MD = W / "STEP4---BIDICOOL-FINS-COMBINE.md"
 
@@ -335,7 +335,7 @@ def run:
         "immersion_rows": immersion_rows,
         "combine_on_paper": combine,
         "render_pointer": {
-            "path": "/cursor/stores/user/grok-bot/agents/b567aaf5-ed93-4f3e-8af5-c11023c07b09/assets/1439f8eb821258d9e025583b90454a66df8fdc6c3b3804b4e27639b98e4c7a7c.jpg",
+            "path": "/cursor/stores/user/project-tooling-bot/agents/b567aaf5-ed93-4f3e-8af5-c11023c07b09/assets/1439f8eb821258d9e025583b90454a66df8fdc6c3b3804b4e27639b98e4c7a7c.jpg",
             "label": "CONCEPT ART, not a photo, not a filing drawing",
             "placeholder": "The '64 TFLOPS' text on the image is placeholder art, NOT a real spec and not a measurement.",
             "shows": "double-sided cooling fins, prism/optical-laser ports replacing wires, liquid-cooling veins, central core + Syldrun control",

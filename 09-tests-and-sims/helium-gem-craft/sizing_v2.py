@@ -234,5 +234,5 @@ for n, sc in S.items():
                                    hours_at_rated=round(sc["fuel"]*12.0*0.25/sc["gen_kw"], 2))
     out[n] = R
 
-json.dump(out, open("/workspace/helium-gem-craft/results_v2.json", "w"), indent=1)
+json.dump(out, open("repo-path/helium-gem-craft/results_v2.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

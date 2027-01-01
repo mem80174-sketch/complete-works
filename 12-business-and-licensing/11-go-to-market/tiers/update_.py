@@ -1,12 +1,12 @@
 import json,os,re
-G='/workspace/legal/11-go-to-market'; W='/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20'
+G='repo-path/legal/11-go-to-market'; W='repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20'
 ST='filed Nov 24, 2026, 64/205,358'
 d=json.load(open(W+'/COUNTS--2026-11-24.json'))['results']
 FINAL=("\n> **PPA-16 FINAL PACKET — STATUS UPDATE  /  (): "+ST+" (not filed until project sends the number).** "
 "Upload set frozen at the  build: PPA-16-specification-and-claims.pdf 28 pp (spec pp. 1–20, claims pp. 21–27, abstract p. 28) + PPA-16-drawings.pdf 34 sheets (FIG. 1–34) = 62 sheets; $65 micro entity, no size fee. "
 "59 optional claims (independents 1, 17, 25, 30, 37, 43, 49). Covers rows #258–#266: stack-cup full-volume fill and both-side per-size ports; stripped thick cable path with chambers; hose/snake sections with choice 2 both ways, by section (8.4, FIG. 33, claims 57–58); fins, linings, mag strips, heat and fills; super cable (#264); "
 "superunit with wrap-around rack boards and best-fit chamber shapes (#265; 8.15, FIG. 28–31); all-space example counts, the units vs standard racks, worst/mid/best (8.15 table, FIG. 34, claim 59 — shape chosen per enclosure, no numbers; data COUNTS-, geometry from example sizes, not measurements); "
-"light/radio rack-to-part links (#266; 8.16, FIG. 32, claims 51–56). SHA-256: spec+claims b77ff87f…4e18, drawings 42335b01…892b. Folder: /workspace/legal/ppa-16-packet-2026-11-24/. Trade secrets named only, never described.\n")
+"light/radio rack-to-part links (#266; 8.16, FIG. 32, claims 51–56). SHA-256: spec+claims b77ff87f…4e18, drawings 42335b01…892b. Folder: repo-path/legal/ppa-16-packet-2026-11-24/. Trade secrets named only, never described.\n")
 SAFE=("\n> **STATUS ():** 15 US provisional applications filed Nov 23 2026. A 16th provisional — an integrated cable, chamber and rack-board computing unit with shaped chambers, wrap-around boards, short light and radio links, and packing into containers, cases, rooms, walls and flood/gel enclosures — is being filed Nov 24 2026; application number pending. "
 "Example space counts (below, \"Integrated unit vs standard racks\") are geometry from example sizes, not measurements.\n")
 def ratio(r):
@@ -44,7 +44,7 @@ if '## Integrated unit vs standard racks' not in s: s=s.rstrip('\n')+'\n'+SAFE_T
 open(p,'w').write(s); os.chmod(p,0o600)
 p=G+'/INDEX.md'; s=open(p).read
 if 'PPA-16 FINAL PACKET' not in s:
-    s=s.replace("| `TIERS--2026-11-24.md` |","| PPA-16 FINAL PACKET () | /workspace/legal/ppa-16-packet-2026-11-24/ — "+ST+" (not filed until project sends the number). 28 pp spec+claims (claims pp. 21–27, abstract p. 28) + 34 drawing sheets (FIG. 1–34) = 62 sheets, $65 micro, no size fee; 59 claims; #258–#266 incl. superunit, rack links, choice 2 both ways, all-space counts (8.15 / FIG. 34 / claim 59). All catalogs above updated to this packet. |\n| `TIERS--2026-11-24.md` |",1)
+    s=s.replace("| `TIERS--2026-11-24.md` |","| PPA-16 FINAL PACKET () | repo-path/legal/ppa-16-packet-2026-11-24/ — "+ST+" (not filed until project sends the number). 28 pp spec+claims (claims pp. 21–27, abstract p. 28) + 34 drawing sheets (FIG. 1–34) = 62 sheets, $65 micro, no size fee; 59 claims; #258–#266 incl. superunit, rack links, choice 2 both ways, all-space counts (8.15 / FIG. 34 / claim 59). All catalogs above updated to this packet. |\n| `TIERS--2026-11-24.md` |",1)
     s=s.replace('PPA-16 (pending receipt)','PPA-16 ('+ST+')')
 open(p,'w').write(s); os.chmod(p,0o600)
 print('ok')

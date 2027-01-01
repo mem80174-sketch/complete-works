@@ -12,7 +12,7 @@ top5 = json.load(open(TR/"top5.json")); le = json.load(open(TR/"look_elsewhere.j
 (P/"SEALED-SCHEDULE-HASHES-.json").write_text(json.dumps(dict(note="SHA-256 of the TWIN-REHEARSAL sealed keys (contents sealed in PRIVATE-LAYER). Bench keys are generated on the day of the freeze by dice/RNG seeds held by project, hashed here, and not opened until unblinding.", hashes=H), indent=1))
 md = f"""# PREREG-FREEZE (OSF-style) for the TOP-5 home tests, 
 
-**STATUS: DRAFT, NOT posted.** Nothing has been registered anywhere. Twins cannot prove physics; every sensitivity number below is a twin or an assumption. Credit: the project, with the AI assistant review (Grok Bot).
+**STATUS: DRAFT, NOT posted.** Nothing has been registered anywhere. Twins cannot prove physics; every sensitivity number below is a twin or an assumption. Credit: the project, with the AI assistant review (Project-tooling Bot).
 
 ## 0. What is frozen before the first bench data are analysed
 Hypotheses, estimators, thresholds, blind-salting procedure, stop rules, vetoes, the look-elsewhere count, and the hashes of the sealed keys (section 6). Changes after the freeze are logged as deviations, never overwritten.

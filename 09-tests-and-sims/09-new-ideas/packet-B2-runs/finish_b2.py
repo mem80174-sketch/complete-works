@@ -1,7 +1,7 @@
 import sys, os, json, re, subprocess, hashlib, glob
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from finish_packet import finish
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 PK=[('packet-B2-gel-ring-lightgate','JX-PPA-044','#11','PPA-044'),('packet-B2-waste-energy-hubs','JX-PPA-045','#14','PPA-045'),('packet-B2-pipe-protection-sensing','JX-PPA-046','#17 + #18','PPA-046'),('packet-B2-gravity-uses','JX-PPA-047','#20','PPA-047')]
 out={}
 for slug,d,item,sp in PK:

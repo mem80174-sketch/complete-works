@@ -2,8 +2,8 @@
 Tested against ALL the items (words day one -> , every inventions-master row, registered knobs).
 Order: ingest -> combine -> sims/tests -> improvement loop -> test loop -> final verbatim pass -> results."""
 import sys, re, json, csv, math, collections, datetime, shutil, os
-RUN='/workspace/legal/09-new-ideas/full-run-/'
-sys.path[:0]=[RUN+'sims',RUN+'step4','/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY']
+RUN='repo-path/legal/09-new-ideas/full-run-/'
+sys.path[:0]=[RUN+'sims',RUN+'step4','repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY']
 import numpy as np
 import audit_words_q69 as A, q69_tests as T
 from q69_sources import SRC
@@ -91,7 +91,7 @@ REGK=[('Syldrun control layer HSYLCTL1','#107 / #1163',[9]),
 # ---------------- 3. tests ----------------
 RES={r['test']:r for r in T.run_all}
 # ---------------- 4. inventions master rows (ALL rule) ----------------
-ML=open('/workspace/legal/INVENTIONS-MASTER.md',encoding='utf-8').read.split('\n')
+ML=open('repo-path/legal/INVENTIONS-MASTER.md',encoding='utf-8').read.split('\n')
 ROWS=[]
 for i,l in enumerate(ML):
     m=re.match(r'^\| *#?(\d+[a-z]?) *\|(.*)',l)

@@ -2,7 +2,7 @@
 """ (one main brain vs 2 vs 3+ at equal total capacity; sub-observers) and  (temporary shadow brains). Worst / middle / best. All figures modeled; every load,
 failure rate, capacity and cost number is an (A) stand-in."""
 import sys, json, random, time, math
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack.memory import (ObserverBrain, SubObserver, BrainPool, ObserverDenied, ShadowBrain, ShadowBrainDenied, Memory, CloudBank)
 CASES = ("worst", "middle", "best"); NU = 24; TOTAL_BRAIN_SPEED = 12.0        # (A) the item-23 layout: 3 brains x speed 4 = 12 speed units, kept equal for every brain count
 LOAD = {"worst": 0.95, "middle": 0.80, "best": 0.50}; PFAIL = {"worst": 0.10, "middle": 0.02, "best": 0.002}

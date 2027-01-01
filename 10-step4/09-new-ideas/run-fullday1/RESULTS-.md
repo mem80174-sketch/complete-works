@@ -78,7 +78,7 @@ Weight 1.000 UNMADE / 1.125 PILOT / 1.25 MADE (gain ASSUMED). Weight stays on re
 ## 9. Open items and flags for the parent
 1. BENCH tests: wall strength and friction of the half-pipe, alignment loop bandwidth vs carrier vibration, slot venting, heat per carrier, fill absorption at 1.55 / 0.85 um, latch common-cause, fine-hole water entry, dimple Reynolds window.
 2. Not known and NOT invented: carrier speed v and payload per carrier (absolute throughput), any $ / FLOPS / Wh.
-3. SC- picks: the parent brief says selected all 6, but has no explicit pick message for them; registered as "picked per parent brief". Please confirm with the owner.
+3. SC- picks: the parent brief says selected all 6, but has no explicit pick message for them; registered as "picked per parent brief". confirm with the owner.
 4. (4) remark "which I may just unseal": recorded as a note only (HUNSEALNOTE1). NOTHING unsealed; needs the explicit instruction.
 5. Hop / jump of capsules caught by a half-pipe: no named art found, for counsel to search free.
 6. Paid prior-art search NOT lined up; the whole bundle goes to the free CLA LRIS lawyer (counsel, Dec 7).

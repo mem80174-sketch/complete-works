@@ -1,6 +1,6 @@
 # NEAR-MISS-CATALOG: odd numbers and near-misses in public physics and math
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 **What this is.** A curated compilation of public, published values: puzzles, near-misses and dead ends in physics, cosmology and math, each with its exact published value, the number it is compared with, the gap, a status, and how it was found. It is **not new research**. Nothing here is a claim by the authors of this repository; every published value belongs to the source named beside it, and every number marked [DERIVED] was computed from published values for this file. It is a reading aid next to the `vbench` toolkit and is not part of the package or the JOSS paper. Compiled 15 December 2026; 45 entries. The same data is in `near-miss-catalog.csv` (one row per entry, every column, tags and source URLs).
 

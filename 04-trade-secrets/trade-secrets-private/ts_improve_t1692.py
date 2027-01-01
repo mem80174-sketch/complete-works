@@ -2,7 +2,7 @@
 """PRIVATE trade-secret  improvement pass. No making / growth method is read, written or extended here.
 Uses the open chip-stack model only to place the secret items (BAs method output, N-family pastes, heat-store medium)."""
 import importlib.util, csv, io, json, os
-H = os.path.dirname(os.path.abspath(__file__)); WK = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"
+H = os.path.dirname(os.path.abspath(__file__)); WK = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"
 cwd = os.getcwd; os.chdir(WK); sp = importlib.util.spec_from_file_location("at", "s4b_allthings.py"); at = importlib.util.module_from_spec(sp); sp.loader.exec_module(at); os.chdir(H)
 CS = ["worst", "mid", "best"]; HN = "the direct holes + aimable full-sphere nozzles"; EGG = "the egg / tight shell"
 A = {}; B = {}
@@ -31,7 +31,7 @@ def edit(p):
     b = io.StringIO; csv.writer(b, lineterminator="\r\n" if "\r\n" in s else "\n").writerows(rows); open(p, "w", newline="").write(b.getvalue); return ch
 if __name__ == "__main__":
     print("tests", sum(ok for _, ok in tests), "/", len(tests)); ch = edit("TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20-GRADED.csv"); print("notes", len(ch))
-    L = ["# PRIVATE:  improvement pass, TRADE SECRETS, 20 Nov 2026 PT", "", "**PRIVATE. Stays only in /workspace/legal/trade-secrets-private/.** No making or growth method was read, written or extended. The BAs method secret is untouched. Model, not proof.", "",
+    L = ["# PRIVATE:  improvement pass, TRADE SECRETS, 20 Nov 2026 PT", "", "**PRIVATE. Stays only in repo-path/legal/trade-secrets-private/.** No making or growth method was read, written or extended. The BAs method secret is untouched. Model, not proof.", "",
          "## A. Spreader placed in the maxed stack (indium TIM, the holes + aimable nozzles, the egg shell), junction C", "", "| Invention | Case | natural BAs | enriched c-BN | diamond | copper |", "|---|---|---|---|---|---|"]
     for k, v in A.items:
         for c in CS: x = v[c]; L.append(f"| {k} | {c} | {x['BAs']} | {x['cBN']} | {x['diamond']} | {x['copper']} |")

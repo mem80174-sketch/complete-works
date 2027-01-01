@@ -21,7 +21,7 @@ No tests have been run. Batches 1 to 9 use the 32 invention files written so far
 10. Rocket nozzle and reentry skirt, Spacecraft pods, Drop pods, Moon and Mars mission plans
 11. Interactive 3D periodic table (software scope only)
 
-After the remaining files are written, the rest of the device and computing family should go ahead of batch 6.
+After the remaining files are written, the rest of the device and computing family should proceed of batch 6.
 
 ## Likely needs new filing material
 This is a drafting view, not legal advice. Counsel should confirm.

@@ -1,8 +1,8 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from drafts_lib import *
-R='/workspace/legal/09-new-ideas/run-pick5-/'
-ms=json.load(open('/workspace/legal/09-new-ideas/run-pick5-/manifold3/manifold3-stats.json')); ms2=json.load(open('/workspace/legal/09-new-ideas/run-pick5-/manifold2/manifold2-stats.json'))
+R='repo-path/legal/09-new-ideas/run-pick5-/'
+ms=json.load(open('repo-path/legal/09-new-ideas/run-pick5-/manifold3/manifold3-stats.json')); ms2=json.load(open('repo-path/legal/09-new-ideas/run-pick5-/manifold2/manifold2-stats.json'))
 d=Draft('PN-3','JX-PPA-022 (proposed)','Pumped thin-fin liquid cooling block with a selectable pump-head tier, a selectable header (flat, thin or branched) and an optional perforated-wall hybrid mode',
  'The invention relates to heat removal from electronic, power and industrial devices by a pumped liquid flowing through a field of thin fins on a base plate, and to the selection of fin shape, header form and pump class for a given liquid and a given pump-head tier.',
  'Liquid cold plates with fin fields are known. This draft does not claim the plain idea of a fin cold plate. It describes a standard block whose fin shape is chosen from a family according to the working liquid, whose pump is chosen from three head classes (C, M, P), whose inlet and outlet headers may be flat, thinner than 6 mm, or branched as a tree, and which may take a perforated wall as an option for very low pump head. Numerical results quoted anywhere in this draft come from a calculation model with ASSUMED inputs and are illustrative only; they are not claimed performance.',

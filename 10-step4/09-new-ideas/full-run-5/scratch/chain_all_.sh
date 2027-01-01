@@ -1,5 +1,5 @@
 umask 077
-R=/workspace/legal/09-new-ideas/full-run-
+R=repo-path/legal/09-new-ideas/full-run-
 bash $R/scratch/rr_.sh > $R/scratch/rr_.out 2>&1; echo "== rr rc=$? $(tail -1 $R/scratch/rerun-scripts-.log)"
 bash $R/scratch/combine_chain_.sh > $R/scratch/combine_chain_.log 2>&1; echo "== combine_chain"; cat $R/scratch/combine_chain_.log
 cd $R/step4

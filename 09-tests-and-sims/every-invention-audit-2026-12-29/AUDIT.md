@@ -84,7 +84,7 @@ Outside risk: Hardware management controllers are common. Next: An attorney can 
 
 ### Flood, empty and seal enclosures (#146): rack and container housings that can flood, drain and seal
 
-**Filed. Significant.** The sequence of flooding, emptying and sealing is described, but not the valves and plumbing that would do it. Early notes were qualitative only.
+**Filed. Significant.** The sequence of flooding, emptying and sealing is described, but not the valves and plumbing that would execute the step. Early notes were qualitative only.
 
 Outside risk: Immersion cooling and isolation valves exist. Next: An attorney can restate the structure in a full application; new detail would get a later date.
 

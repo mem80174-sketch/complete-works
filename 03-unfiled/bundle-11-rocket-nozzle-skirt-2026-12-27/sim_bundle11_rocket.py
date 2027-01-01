@@ -304,7 +304,7 @@ for name, gap_mm, dp in (("worst", 1.0, 4000.0), ("middle", 0.4, 2500.0), ("best
 out["purge_sealed_overlap_sensitivity"] = sealed
 out["purge_sealed_overlap_sensitivity"]["note"] = "Same choked-slot model, smaller residual gap after an overlapping lip. Still first-order modeled."
 
-path = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/BENCHMARK-BUNDLE11-ROCKET.json"
+path = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/BENCHMARK-BUNDLE11-ROCKET.json"
 json.dump(out, open(path, "w"), indent=2)
 os.chmod(path, 0o600)
 print(json.dumps(out["hoop_stress"], indent=2))

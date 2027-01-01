@@ -14,5 +14,5 @@
 | Trip-1 spare-bay builders + spiders (HCV21BUILD22) |  | (2026-12-22 12:19 PT) | INV452, HCV21BUILD22, RESULTS-V3 Sec 1 | sim_trip1_regolith_builders_; test_20..test_23, test_25, test_26 | INCLUDED & PASS (honest sinter-energy flag) | Regolith sintering 3D printing = PUBLIC; the spiders building from Martian ground on Trip 1 = the | None |
 | Existing-bot fallback (HCV21EXIST22) |  | (2026-12-22 12:21 PT) | INV452, HCV21EXIST22, Tier P-Now / Tier C | sim_trip1_regolith_builders_ (P-Now); sim_tier_manifests_v3; test_24 | INCLUDED & PASS | Existing Optimus/rovers/gantries = PUBLIC | None |
 | Customer tier split (HCV21TIERS22) |  | (2026-12-22 12:23 PT) | INV452, HCV21TIERS22, RESULTS-V3 Sec 2 | sim_tier_manifests_v3; test_24 | INCLUDED & PASS | N/A | None |
-| Step 4 request | "Hit this with a step4 rq please" | (2026-12-22 12:24 PT) | This run | Full combine | INCLUDED & PASS | N/A | None |
+| Step 4 request | "Hit this with a step4 rq" | (2026-12-22 12:24 PT) | This run | Full combine | INCLUDED & PASS | N/A | None |
 | 6 v2 engineering improvements | No verbatim project message - names or picks them | sealed v2 suggestions | Carried as tier OPTIONS only | sim_tier_manifests_v3 | NOT attributed to project; pending explicit pick | N/A | Attribution kept optional side |

@@ -1,7 +1,7 @@
 # Match ALL the items (rows, words, picks #1-#94) to each storm energy form, with source tags. Keyword triage + listing; matrix checked by hand in RESULTS.
 import re,json,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/hurricane-/step4'); from loader import load
-G='/workspace/legal/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/hurricane-/step4'); from loader import load
+G='repo-path/legal/'
 rows={}
 for l in open(G+'INVENTIONS-MASTER.md'):
     m=re.match(r'^\| *(\d+) *\|([^|]*)\|',l)

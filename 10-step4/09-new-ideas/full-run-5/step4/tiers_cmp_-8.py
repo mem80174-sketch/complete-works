@@ -8,15 +8,15 @@ Sub-tiers: standing level (0.05 steps), then filed vs not, then tested depth (1 
 The options (outlines x heights x diameters x walls; 12 holes AND 6 large / 2 mid / 6 small; first and second engine design) are ALL kept and ranked
 into the same locked C/M/P method on their own structural physics; none dropped, none made the only best. No engine number invented.
 Sealed / military rows and private INV296-INV315 / trade-secret rows are named only as excluded, not tiered here. No legal or patent-outcome line."""
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4284u  #  full write guard
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4284u  #  full write guard
 import json,re,collections,time,glob as _g
 PUBSET_T=set
-for _f in _g.glob('/workspace/legal/09-new-ideas/full-run-/step4/newk_t40*.py'):
+for _f in _g.glob('repo-path/legal/09-new-ideas/full-run-/step4/newk_t40*.py'):
     PUBSET_T|=set(re.findall(r"\('(P[A-Z0-9-]+1)'",open(_f).read))
-S='/workspace/legal/09-new-ideas/full-run-/'
+S='repo-path/legal/09-new-ideas/full-run-/'
 L=json.load(open(S+'step4/LOOP-RESULTS-.json')); SIMS=L['sims']
 SR=json.load(open(S+'SEPARATE-PHYSICS-RANKINGS-.json'))
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read
 rows={}
 for l in MT.split('\n'):
     m=re.match(r'^\| *(\d+) *\|([^|]*)\|',l)
@@ -44,7 +44,7 @@ for n,l in rows.items:
 # pointer rows #399-#404 point at filed packets (PN-9A 64/210,233; PN-3 64/209,221; PPA-20D 64/209,236; PN-4 64/209,213; PN-6 64/209,228; PN-7 64/209,246 per FILED-LOG.md);
 # #405 PN-5 set UNFILED; #382-#398 not found in the filing logs checked (incl. #395 shape and #398 engine) -> not filed.
 FILEDMAP={}
-_A=open('/workspace/legal/09-new-ideas/maxed-audit-/MAXED-AUDIT-.md').read.split('\n'); _i=[k for k,l in enumerate(_A) if l.startswith('## 8. Full table')][0]
+_A=open('repo-path/legal/09-new-ideas/maxed-audit-/MAXED-AUDIT-.md').read.split('\n'); _i=[k for k,l in enumerate(_A) if l.startswith('## 8. Full table')][0]
 for l in _A[_i:]:
     m=re.match(r'^\| *(\d+) *\|',l)
     if m:
@@ -58,7 +58,7 @@ DORD={'1 sim':0,'2-4 sims':1,'5-9 sims':2,'10+ sims':3}
 items=set(st)|{'INV%03d'%n for n in rows}
 excluded=sorted(k for k in items if re.match(r'INV(\d+)$',k) and int(k[3:]) in EXCL)
 import ast as _ast
-_src=open('/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/s4b_bwlevers.py').read
+_src=open('repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/s4b_bwlevers.py').read
 PUBLIC_COMBO_EXTRA=set(_ast.literal_eval(_src.split('PUBLIC_COMBO_EXTRA = ',1)[1].split('\n',1)[0]))   # : PSTARLINK1 etc. are PUBLIC (s4b_bwlevers.py line 408)
 PUBREF=sorted(k for k in items if k in PUBLIC_COMBO_EXTRA or k=='Starship' or k.startswith('PUB') or 'STARSHIP' in k.upper or (k in PUBSET_T))   # : public / comparison (incl. s4b_bwlevers PUBLIC_COMBO_EXTRA such as PSTARLINK1), NOT the tier items
 excluded=excluded+PUBREF

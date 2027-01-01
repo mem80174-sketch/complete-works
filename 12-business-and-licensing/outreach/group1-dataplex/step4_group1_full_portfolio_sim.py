@@ -387,14 +387,14 @@ def run_tests(res):
             check(cid + "_zero_power_saving_when_pue_higher", w["mwh_saved_yr"] == 0.0 and m["mwh_saved_yr"] == 0.0 and b["mwh_saved_yr"] > 0.0)
         if cid == "amazon":
             check("amazon_zero_power_saving_worst_only", w["mwh_saved_yr"] == 0.0 and m["mwh_saved_yr"] > 0.0 and b["mwh_saved_yr"] > 0.0)
-    p03 = "/workspace/legal/outreach/group1-dataplex/03-GROUP1-STEP4-RESULTS.json"
+    p03 = "repo-path/legal/outreach/group1-dataplex/03-GROUP1-STEP4-RESULTS.json"
     if os.path.exists(p03):
         r03 = json.load(open(p03))
         old_mid_100 = r03["per_100mw"]["mid"]["scaled_total_10y"]
         new_base_mid_100 = res["per_100mw_ref"]["mid"]["base_dataplex_10yr_usd"]
         check("parity_with_step4_base_100mw", abs(old_mid_100 - new_base_mid_100) < 1e-2, "old=%.2f new=%.2f" % (old_mid_100, new_base_mid_100))
     for fn in ["01-GROUP1-NDA-SAFE-EMAILS.md", "02-GROUP1-NDA-SAFE-TEASERS.md"]:
-        fp = os.path.join("/workspace/legal/outreach/group1-dataplex", fn)
+        fp = os.path.join("repo-path/legal/outreach/group1-dataplex", fn)
         txt = open(fp).read()
         check("nda_no_syldrun_" + fn, not re.search(r"syldrun", txt, re.I))
         check("nda_no_royalty_" + fn, not re.search(r"royalt", txt, re.I))
@@ -409,7 +409,7 @@ if __name__ == "__main__":
     res["tests"] = tests
     res["tests_passed"] = passed
     res["tests_total"] = total
-    out_json = "/workspace/legal/outreach/group1-dataplex/04-GROUP1-FULL-PORTFOLIO-RESULTS.json"
+    out_json = "repo-path/legal/outreach/group1-dataplex/04-GROUP1-FULL-PORTFOLIO-RESULTS.json"
     with open(out_json, "w") as f:
         json.dump(res, f, indent=2)
     os.chmod(out_json, 0o600)

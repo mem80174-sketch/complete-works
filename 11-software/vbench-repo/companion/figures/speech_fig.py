@@ -32,4 +32,4 @@ for ax,n in zip(axs,order):
     for sp in ax.spines.values(): sp.set_color('#555b66')
 axs[-1].set_xlabel('time (s)',color=FG)
 fig.suptitle('Speech-like segments (formants 300-3000 Hz, dotted band; syllable-rate 3-8 Hz modulation). Green = 2 s windows with score >= 0.02.\nControl: synthetic vowels. No real track reaches the control. Measurement only; pareidolia is the likely reason it sounds like talking.',fontsize=8.5,color=FG)
-plt.tight_layout(rect=[0,0,1,0.96]); plt.savefig('/workspace/vbench-repo/companion/figures/speech-segments-markers.png',dpi=130,facecolor=BG)
+plt.tight_layout(rect=[0,0,1,0.96]); plt.savefig('repo-path/vbench-repo/companion/figures/speech-segments-markers.png',dpi=130,facecolor=BG)

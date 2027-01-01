@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CASES = ["worst", "normal", "best"]
 
 # ---------------------------------------------------------------- Dec 14 baseline inputs
-# Source: /workspace/rev6-prov/staged_specs/compute_screen_match.py (Dec 14, 2026, ADDENDUM 2)
+# Source: repo-path (Dec 14, 2026, ADDENDUM 2)
 HEAT = [424.2684242963898, 428.5325974997253, 432.19090202099335]   # [MODELED] W heat removed
 CPU = [88.0, 65.0, 65.0]        # [PUBLISHED] Ryzen 7 9700X PPT worst / TDP
 BOARD = [25.0, 20.0, 15.0]      # [ASSUMED]

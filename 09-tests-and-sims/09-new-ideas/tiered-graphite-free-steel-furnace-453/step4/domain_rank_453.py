@@ -4,9 +4,9 @@
 # #453 anchor (nothing skipped). Score = sum of IDF-weighted shared domain concepts + 0.05 x hub-fair two-way.
 import os, re, json, math, collections, sys
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453"
+RUN = "repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453"
 R = os.path.join(RUN, "step4")
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 src = open(os.path.join(R, "run_combine_453.py")).read()
 # reuse catalog + scores by executing the combine script but suppressing its prints
 import io, contextlib

@@ -3,7 +3,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path("/workspace/cards")
+OUT = Path("repo-path/cards")
 OUT.mkdir(parents=True, exist_ok=True)
 
 W = 1080

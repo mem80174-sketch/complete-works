@@ -1,6 +1,6 @@
 """ FULL RUN: NEW audit files + results. Reads loop/combine outputs and (read-only) the words master. No sims run here."""
 import json, re, os, sys, csv, collections, datetime, subprocess, markdown
-R='/workspace/legal/09-new-ideas/full-run-/'; S=R+'step4/'; G='/workspace/legal/'; C1=S+'combine-/'
+R='repo-path/legal/09-new-ideas/full-run-/'; S=R+'step4/'; G='repo-path/legal/'; C1=S+'combine-/'
 sys.path.insert(0,S); sys.path.insert(0,G+'09-new-ideas/STEP4-SIM-LIBRARY')
 from loader_t4121u import load
 import sims_t4121u as S121, newk_t4121u as N121

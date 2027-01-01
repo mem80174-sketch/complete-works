@@ -1,6 +1,6 @@
 # Preliminary prior-art and trademark searches — 16 November 2026
 
-**Prepared:** 16 November 2026, evening, America/Los_Angeles (Pacific Time), by Grok Bot for project.  
+**Prepared:** 16 November 2026, evening, America/Los_Angeles (Pacific Time), by project-tooling for project.  
 **Status:** Complete for this preliminary pass. Nothing was filed, signed up for, paid for, or downloaded. The invention was not disclosed in any public search query.
 
 **This is not a legal opinion.** It is a free, preliminary knockout / landscape pass only. It is not a patentability, freedom-to-operate, clearance, or infringement opinion, and it is not a substitute for a professional search by a registered patent attorney or a trademark attorney. A full search can still find closer art than what is listed here. project must approve any later filing or spend.

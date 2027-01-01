@@ -14,7 +14,7 @@ Private. Nothing was filed, sent, posted or paid. All the ideas are 100% yours.
 - **The safety rules you asked for passed the tests.** The watcher never acted without a yes, and every change could be undone back to the start. The spider builder never split apart or swapped arms before it was parked and level.
 - **No decision cards this time.** There are two small questions for chat:
   1. Which message first described your "trailer splitting" idea?
-  2. Can you resend a few messages from Nov 24–25 so they can be saved word for word?
+  2. this procedure can resend a few messages from Nov 24–25 so they can be saved word for word?
 
 ## Your new ideas in easy words
 - **Food for everyone:** farms that run themselves, warmed by your leftover heat. The rough math is that one person needs about 8 to 116 square meters of growing space, depending on how sunny it is and how good the plants are at using light (first guess only).

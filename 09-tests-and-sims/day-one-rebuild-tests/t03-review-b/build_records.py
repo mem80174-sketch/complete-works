@@ -1,7 +1,7 @@
 """Build WORDS-USED.csv, PRIOR-TESTS.csv, TESTED.csv, LEFT-OUT.csv, SUMMARY.csv, RESULT.md, run_all.sh."""
 import csv, json, os, re
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t03-review-b"
 
 e103 = json.load(open(f"{work}/raw/engine_103.json"))

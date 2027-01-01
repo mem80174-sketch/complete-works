@@ -19,8 +19,8 @@ Water cp parameters (Figure 21 inset, "Modified Sato (1989) Equation") [PUBLISHE
 - theta > 0 C: A 88.7891, B -120.1958, C -16.9264, D 52.4654, E 0.10826, F 0.46988
 - Figure 21 caption: "Specific thermal capacity of liquid water for temperatures down to -35 °C."
 Valid range: the text states the LiCl branch change at xi = 0.31 and cites LiCl measurements up to 90 C (Ruterjans et al.). No single numeric concentration or temperature validity window for the cp fit is printed in the text read.
-Comparison with run_20_and_benchmarks.py lines 41-46: all 8 coefficients identical, delta 0 for each (DELTA-CHECK.md). The code's branch rule (w <= 0.31 cubic, else linear) matches the printed rule. The code's f1/f2 names are swapped relative to Conde's labels, which does not change the product.
-Side note: the run multiplies by the NIST liquid-water cp (cpw), not by Conde's modified Sato water cp. That is a water-reference choice, not a coefficient error; its size is in DELTA-CHECK.md.
+Comparison with run_20_and_benchmarks.py lines 41-46: all 8 coefficients identical, delta 0 for each (DELTA-repository-notes). The code's branch rule (w <= 0.31 cubic, else linear) matches the printed rule. The code's f1/f2 names are swapped relative to Conde's labels, which does not change the product.
+Side note: the run multiplies by the NIST liquid-water cp (cpw), not by Conde's modified Sato water cp. That is a water-reference choice, not a coefficient error; its size is in DELTA-repository-notes.
 
 ## 2. INNIO Jenbacher biogas engine electrical efficiency - Verified Primary
 Official datasheets read (local copies in sources/):
@@ -40,13 +40,13 @@ Biogas electrical efficiency eta_el (%), full load, ISO 3046 [PUBLISHED]:
 | 2023 US (60 Hz only) | 1.0 g/bhp.hr | - | 44.1 | - | 44.3 | - | 44.5 |
 | 2023 US (60 Hz only) | 0.5 g/bhp.hr | - | 43.2 | - | 43.3 | - | 43.6 |
 2025 J620 biogas outputs: 3,349 kW (50 Hz) and 3,326 kW (60 Hz) [PUBLISHED].
-Finding: the Dec 11 note "about 43.2-43.4 % for the Jenbacher J620 (search summary of the 2020 Type 6 datasheet)" mixes rows. On the 2020 sheet, 43.2 % is J620 biogas at 250 mg/m3N, 50 Hz; 43.4 % is J612 biogas at 500 mg/m3N, 60 Hz. The run's best case used eta 0.434, which matches no J620 biogas cell on any of the four sheets (nearest J620 cells: 0.432 on 2020/2021, 0.435 and 0.436 on 2025/2023). Effect on 045 output: DELTA-CHECK.md.
+Finding: the Dec 11 note "about 43.2-43.4 % for the Jenbacher J620 (search summary of the 2020 Type 6 datasheet)" mixes rows. On the 2020 sheet, 43.2 % is J620 biogas at 250 mg/m3N, 50 Hz; 43.4 % is J612 biogas at 500 mg/m3N, 60 Hz. The run's best case used eta 0.434, which matches no J620 biogas cell on any of the four sheets (nearest J620 cells: 0.432 on 2020/2021, 0.435 and 0.436 on 2025/2023). Effect on 045 output: DELTA-repository-notes.
 
 ## 3. SCHOTT N-BK7 optical glass - Verified Primary
 Official datasheet: "Optical Glass Datasheet SCHOTT N-BK7", glass code 517642.251, "As of 01-Dec-2023, subject to change": https://media.schott.com/api/public/content/41e799d0bf874807a0bb8e702fbb75b5?v=54856406 (local sources/schott_nbk7.pdf). Cross-checked with the older SCHOTT sheet "As of 09/19/2007" (https://advancedoptics.com/N-BK7TechnicalDataSheet.pdf, sources/nbk7_2007.pdf) and the SCHOTT shop page https://us.shop.schott.com/advanced-optics/en/Optical-Glass/SCHOTT-N-BK7/c/glass-SCHOTT%20N-BK7%C2%AE.
 [PUBLISHED]: nd 1.51680 (587.6 nm); vd 64.17; nF - nC 0.008054; ne 1.51872 (546.1 nm); ve 63.96; nD 1.51673 (589.3 nm).
 Internal transmittance at 546 nm: 0.998 per 10 mm, 0.996 per 25 mm [PUBLISHED]. Density rho 2.51 g/cm3 [PUBLISHED, 2007 sheet and refractiveindex.info SCHOTT catalog entry].
-Comparison: run used n_bk7 = 1.5168, identical to 1.51680, so uncoated face R 0.0421646 is unchanged. The run's tau10 = 0.998 per 10 mm was labeled [ASSUMED] catalog-typical; it equals the published 546 nm value 0.998. Note: if the relay works near 546 nm, ne 1.51872 applies; face R would be 0.0424137 [DERIVED], a change of +0.000249142 (DELTA-CHECK.md).
+Comparison: run used n_bk7 = 1.5168, identical to 1.51680, so uncoated face R 0.0421646 is unchanged. The run's tau10 = 0.998 per 10 mm was labeled [ASSUMED] catalog-typical; it equals the published 546 nm value 0.998. Note: if the relay works near 546 nm, ne 1.51872 applies; face R would be 0.0424137 [DERIVED], a change of +0.000249142 (DELTA-repository-notes).
 
 ## 4. Beris et al. (1985) - Partial
 Citation: A. N. Beris, J. A. Tsamopoulos, R. C. Armstrong, R. A. Brown, "Creeping motion of a sphere through a Bingham plastic", Journal of Fluid Mechanics 158, 219-244 (September 1985), doi 10.1017/S0022112085002622 [PUBLISHED citation, Crossref sources/cr_beris.json].

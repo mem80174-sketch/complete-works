@@ -1,14 +1,14 @@
-# #382 interlocking layers and plate microstructure (JX-PPA-043), draft provisional packet v4, NOT FILED
+# #382 interlocking layers and plate microstructure (JX-Spec 043), draft provisional packet v4, NOT FILED
 
-Thursday, Dec 10, 2026 (America/Los_Angeles).. v1 released Dec 10, 2026, 4:22-; v2 (material version and combined version added); v3 (claim 20 narrowed, claim 19 excludes massive structure, Fe-Ni and steel spacing text, claim 17 model) built after. v2 followed the approval. v4 (claims 23-32, modeled estimates in 6.8.6) built after. Docket JX-PPA-043 is proposed. Backups: backups/pre-v2-* (v1) and backups/pre-v3-* (v2) and backups/pre-v4-* (v3).
+Thursday, Dec 10, 2026 (America/Los_Angeles).. v1 released Dec 10, 2026, 4:22-; v2 (material version and combined version added); v3 (claim 20 narrowed, claim 19 excludes massive structure, Fe-Ni and steel spacing text, claim 17 model) built after. v2 followed the approval. v4 (claims 23-32, modeled estimates in 6.8.6) built after. Docket JX-Spec 043 is proposed. Backups: backups/pre-v2-* (v1) and backups/pre-v3-* (v2) and backups/pre-v4-* (v3).
 
 | File | Upload? |
 |---|---|
-| PPA-382-specification.pdf | YES, as "Specification" |
-| PPA-382-drawings.pdf | YES, as "Drawings-only black and white line drawings" |
-| PTO-SB-15A-blank-unsigned.pdf | YES, after project fills and signs it the owner |
+| Spec 382-specification.pdf | YES, as "Specification" |
+| Spec 382-drawings.pdf | YES, as "Drawings-only black and white line drawings" |
+| PTO-SB-15A-blank-unsigned.pdf | YES, after project fills and signs it the project |
 | FILING-CARD.md / .pdf | no (copy the boxes) |
-| PRIOR-ART-CHECK.md / .pdf | no |
+| PRIOR-ART-repository-notes / .pdf | no |
 | RUNS-DEC10.md | no |
 | src/, backups/ | no |
 
@@ -34,7 +34,7 @@ Spec-only edit for the cross-run proposals in CROSS-RUN-BATCH1-DEC10.md. No clai
 
 ## Dec 17, 2026 Wave 2 cleanup (Thu Dec 17, 2026 (America/Los_Angeles))
 - Backup before this change: `backups/pre-wave2-cleanup-20261217-140443/`.
-- Legacy `CLAIMS` section extracted verbatim to `private-claims-and-counsel/JX-PPA-043-private-claims.md` (mode 600) and stripped from `src/PPA-382-spec.md` and `PPA-382-specification.pdf` (verified zero claims text in PDF via `pdftotext`). Abstract renumbered to `7. ABSTRACT`.
+- Legacy `CLAIMS` section extracted verbatim to `private-claims-and-counsel/JX-Spec 043-private-claims.md` (mode 600) and stripped from `src/Spec 382-spec.md` and `Spec 382-specification.pdf` (verified zero claims text in PDF via `pdftotext`). Abstract renumbered to `7. ABSTRACT`.
 - Required tamper protection added as section `6.15`, final physical assembly step `6`, reference numerals `9995-9998`, and new drawing sheet `FIG. 12` (with supplemental callouts for 100% two-way reference-numeral match).
 - Updated sheet totals: specification 19 pages + drawings 12 sheets = 31 sheets (under 100, $65.00 Micro Entity fee with signed PTO/SB/15A). Filing card MD/HTML/PDF and `SHA256SUMS.txt` regenerated and verified.
-- Note: prior pre-Dec-16 entries above referring to claims inside the provisional PDF are superseded by this cleanup. Legacy docket `JX-PPA-043` should be assigned a `MYSTERIUM-` docket before Patent Center upload.
+- Note: prior pre-Dec-16 entries above referring to claims inside the provisional PDF are superseded by this cleanup. Legacy docket `JX-Spec 043` should be assigned a `MYSTERIUM-` docket before Patent Center upload.

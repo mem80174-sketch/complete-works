@@ -5,7 +5,7 @@ zero secret recipes or DOB in open files."""
 import os, json, re, html
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
+RUN = "repo-path/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
 sim = json.load(open(os.path.join(RUN, "step4", "SIM-RESULTS.json"), encoding="utf-8"))
 comb = json.load(open(os.path.join(RUN, "step4", "COMBINE-RESULTS.json"), encoding="utf-8"))
 

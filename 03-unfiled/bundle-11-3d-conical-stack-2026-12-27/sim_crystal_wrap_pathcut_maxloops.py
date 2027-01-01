@@ -10,7 +10,7 @@ Lawful owner-perimeter hardware defense only; no external hack-back."""
 import os, json, time
 os.umask(0o077)
 t0 = time.time()
-OUT = "/workspace/legal/bundle-11-3d-conical-stack-2026-12-27"
+OUT = "repo-path/legal/bundle-11-3d-conical-stack-2026-12-27"
 
 PRIOR = {"probe": 0.9948, "tamper": 0.9894, "containment": 0.9885}
 

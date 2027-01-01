@@ -1,6 +1,6 @@
 import json,os,re,glob,subprocess
 os.umask(0o077)
-RUN='/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/'; L='/workspace/legal/'
+RUN='repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/'; L='repo-path/legal/'
 C=json.load(open(RUN+'step4/COMBINE.json')); S=json.load(open(RUN+'sims/SIMS.json')); A=json.load(open(RUN+'scratch/audit_summary.json')); import collections as _co; A['counts']=_co.defaultdict(int,A['counts']); PASS=os.environ.get('PASS','R2')
 def W(p,t):
     t=t.replace('\u2014','-').replace('\u2013','-'); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(t); os.chmod(p,0o600)
@@ -30,7 +30,7 @@ f'Trade-secret decision ids combined (pointer only, no mechanisms here): {len(id
 '6. Run CH1 tree-vein heat under the 044 tip before writing the 044 chaos dependent.']
 W(L+'trade-secrets-private/SUPER-COMBINE-DEC10-R2-SEALED-PRIVATE.md','\n'.join(SE)+'\n')
 W(L+'nuclear-private/SUPER-COMBINE-DEC10-R2-NUCLEAR-POINTER-PRIVATE.md','# Nuclear pointer, super combine Dec 10, 2026\n\nPRIVATE. Small units only. No nuclear or blast numbers were made or changed in this run. Nuclear items were combined conceptually against all packets: none enters any packet; recapture rule holds (no over-unity). Prior private nuclear runs remain the reference.\n')
-W(RUN+'sealed/SEALED-POINTER.md','# Sealed pointer\n\nSealed results were written only under the private roots:\n- /workspace/legal/trade-secrets-private/SUPER-COMBINE-DEC10-R2-SEALED-PRIVATE.md\n- /workspace/legal/nuclear-private/SUPER-COMBINE-DEC10-R2-NUCLEAR-POINTER-PRIVATE.md\nThe optional\'s own suggestions are in the first file as numbered choices.\n')
+W(RUN+'sealed/SEALED-POINTER.md','# Sealed pointer\n\nSealed results were written only under the private roots:\n- repo-path/legal/trade-secrets-private/SUPER-COMBINE-DEC10-R2-SEALED-PRIVATE.md\n- repo-path/legal/nuclear-private/SUPER-COMBINE-DEC10-R2-NUCLEAR-POINTER-PRIVATE.md\nThe optional\'s own suggestions are in the first file as numbered choices.\n')
 # ---------- RESULTS ----------
 cnt=A['counts']
 pk=['PN-9C','386','383','384','382','044','045','046','047','HY','CX','DC','V','T','C','F7','F8','BA','EDN','RKT']
@@ -47,11 +47,11 @@ R+=['','## 3. Key sim results (worst / middle / best)','']+[f"- {k}: {S[k]['wors
 R+=['','## 4. Breakeven re-score of lower-tier designs with chaos paths','Gain a measured chaos path would need to give the lower design to pass the leader (DERIVED; no gain is assumed).','','| Table | Design | Leader | Needed gain |','|---|---|---|---|']+[f"| {x['table']} | {x['design']} | {x['leader']} | {x['breakeven_gain']} x |" for x in S['_rescore']]
 R+=['','## 5. Chaos placements','28 placements, CH1-P01 to CH5-P28, all PICKED by project (); 053 rebuilt as a draft with all 28 (CH4-P24 placed on the filed PPA-16 / PN-8A mechanism). See CHAOS-PLACEMENTS.md. 24 are sort (a) public methods; 3 are split, public-method part (a) and the-method part (b): CH1-P11, CH4-P23, CH5-P27; 1 is sort (b) held for the lawyer: CH4-P24 pure-energy paths.','',
 '## 6. Docket and numerals (proposed, not applied)','039-050 keep. 051 vessel, 052 trumpet, 053 chaos, 054 F7, 055 F8, 056 BA seed, 057 earth detectors if picked, 058-061 reserved for rocket ground versions, space version numbered by counsel. Numeral collisions found: F7 overlaps 044-046, F8 overlaps 047/HY/CX, vessel uses 201 outside 100-199, 386 uses 9613 outside 9500-9612. Fix map in DOCKET-MAP.md; '+str(len(C['xrefs']))+' cross-references to update.','',
-'## 7. ACIS-75 fold-in','ACIS-75 file not on the box; filed texts scanned instead. HoldGate in 7 filed apps (trademark or rename, counsel). Trapping wording in 5 filed apps and trap-and-hold in PN-8E1 (counsel to confirm plain trapping only). See ACIS-75-FOLD-IN.md.','',
+'## 7. ref-item-75 fold-in','ref-item-75 file not on the box; filed texts scanned instead. HoldGate in 7 filed apps (trademark or rename, counsel). Trapping wording in 5 filed apps and trap-and-hold in PN-8E1 (counsel to confirm plain trapping only). See ref-item-75-FOLD-IN.md.','',
 '## 8. Cards','None (see CARDS.md).','',
 '## 9. Held for counsel','- Rocket space version, core trick, ground filing order','- Space and military hosts; F8 export review (35 USC 181)','- HoldGate trademark in filed apps','- Space beaming side of the light path (HelioMesh, Sunreach)','- PPA-17 novelty note on PN-9C','- Chaos mats and methods of sort (b)','- GEM protective-dress use','',
 '## 10. Sealed sort','Sealed results live only in the private roots (see sealed/SEALED-POINTER.md).','',
-'## 11. Files','RESULTS.md/.pdf, SAFE-SUMMARY.md, INCLUSION-MATRIX.md/.csv, INCLUSION-MATRIX-MASTER-ROWS.csv, SIM-COVERAGE.md, NO-MISSES.md, SKIPPED-AND-LOW-RANKED.md, CHAOS-PLACEMENTS.md, DOCKET-MAP.md, ACIS-75-FOLD-IN.md, CARDS.md, per-packet/, claims/, sims/, step4/, scratch/, sealed/, backups/, snapshot/.']
+'## 11. Files','RESULTS.md/.pdf, SAFE-SUMMARY.md, INCLUSION-MATRIX.md/.csv, INCLUSION-MATRIX-MASTER-ROWS.csv, SIM-COVERAGE.md, NO-MISSES.md, SKIPPED-AND-LOW-RANKED.md, CHAOS-PLACEMENTS.md, DOCKET-MAP.md, ref-item-75-FOLD-IN.md, CARDS.md, per-packet/, claims/, sims/, step4/, scratch/, sealed/, backups/, snapshot/.']
 W(RUN+'RESULTS.md','\n'.join(R)+'\n')
 SF=['# Safe summary - super combine Dec 10, 2026','','Plain summary, no secrets.','','- Every message through  and every master row was checked; 9 fixes and 3 new additions were folded in.',f"- {C['n_items']} items were combined in every pair, both ways; nothing skipped.",'- All batch 1 and batch 2 packets were rechecked. Most are ready to file once project reviews them; F8 and the rocket ground versions wait on counsel; 047 may merge into 045.','- A new candidate packet: a tiny heat-spreading seed feeding off-the-shelf heat-to-power converters.','- 28 chaos placements (coolant channels, waste mixing, snap catchers, curved coils and antennas, pipe mixing) are listed for project to pick.','- Proposed docket numbers 051 to 061 and a clean reference-numeral map fix four numbering overlaps.','- No cards needed.']
 W(RUN+'SAFE-SUMMARY.md','\n'.join(SF)+'\n')

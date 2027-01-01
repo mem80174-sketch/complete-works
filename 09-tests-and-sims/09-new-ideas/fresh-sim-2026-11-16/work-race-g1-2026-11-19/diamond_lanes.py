@@ -2,7 +2,7 @@
 """: the diamond-replacement sub-race run in both lanes over the same combo spaces. Lane A = Syldrun method: coordinate descent in coupled groups (the finished method) whose knob visiting order is set by an
 observer that counts which knobs gained (persisted in a Syldrun learned store, so a second pass visits the productive knobs first). Lane B = Gaussian-process Bayesian optimisation. Ground truth = the exhaustive scan in diamond_all.json."""
 import sys, os, json, math, random, itertools, time
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, "/workspace/legal/10-software-code")
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, "repo-path/legal/10-software-code")
 import diamond_race as D
 from race_common import Evaluator, coord_descent, bayes_opt
 from swstack.learning import LearnedStore

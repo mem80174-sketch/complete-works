@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve.parent))
 from phase4_catalog import FAMILIES
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-claims-phase4-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-claims-phase4-")
 IDX = json.loads((ROOT / "scratch/words-index-.json").read_text)
 ENTRIES = IDX["entries"]
 CARDS = IDX["cards"]

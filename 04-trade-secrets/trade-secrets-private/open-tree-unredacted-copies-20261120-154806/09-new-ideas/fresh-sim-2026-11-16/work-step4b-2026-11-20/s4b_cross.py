@@ -4,10 +4,10 @@
  PART 2  mass-trade knob for the stacked ship: keep as weight savings OR spend on payload (fuel, food, equipment) OR local reinforcement only where needed; best mix per mission.
  PART 3  all-vs-all screen: every invention, material, concept and trade secret against every application/part (both directions), cross-domain transfer, sensitivity, list of skipped pairs with reasons.
 HONEST LIMITS: parts 1 and 3 are SCREENS on tabulated first-order attributes (A, public engineering rules of thumb), not physics loops; they show where a pairing is worth a bespoke sim. Full physics loops exist only where the main combine / rocket / BAs / counter / nuclear sims already hook in; no new physics loop was run for the all-vs-all pairs.
-PRIVACY: results that use a trade-secret item go only to /workspace/legal/trade-secrets-private; anything on a nuclear part goes only to /workspace/legal/nuclear-private (conceptual: heat, power, cooling, materials, shapes, structure); government-flagged topics are NAMED for the lawyer and NOT modelled."""
+PRIVACY: results that use a trade-secret item go only to repo-path/legal/trade-secrets-private; anything on a nuclear part goes only to repo-path/legal/nuclear-private (conceptual: heat, power, cooling, materials, shapes, structure); government-flagged topics are NAMED for the lawyer and NOT modelled."""
 import os, sys, json, math, random, itertools, collections
 import numpy as np
-W = os.path.dirname(os.path.abspath(__file__)); NUC = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; TSD = "/workspace/legal/trade-secrets-private"
+W = os.path.dirname(os.path.abspath(__file__)); NUC = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; TSD = "repo-path/legal/trade-secrets-private"
 CS = ("worst", "mid", "best")
 # ======================================================================= PART 1: shapes
 ATTR = ["stress", "stiff", "drag", "heat", "flow", "fatigue", "packing", "build", "light"]

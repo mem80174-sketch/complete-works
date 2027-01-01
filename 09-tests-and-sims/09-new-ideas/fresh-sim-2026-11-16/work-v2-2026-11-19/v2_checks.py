@@ -21,5 +21,5 @@ chk("EYE-1: pairs variant reaches >=99.5% of the saved best in all 216 cells",mi
 chk("EYE-1: pairs variant uses <0.1% of the space",max(v["P1+pairs_from_baseline"]["evals"] for v in E["cells"].values)<1e-3*E["space_size"])
 chk("EYE-2: noise-free clicks find the best 100%",N("EYE-2","best")["found_within_0_1_of_best_pct"]==100.0)
 chk("v2 plug tests all pass",all(ok for _,ok in P["checks"]))
-chk("swstack (Syldrun) files not modified by this run (mtime before 18:00 today)",all(os.path.getmtime(os.path.join(d,f))<time.mktime(time.strptime("2026-11-19 18:00","%Y-%m-%d %H:%M")) for d,_,fs in os.walk("/workspace/legal/10-software-code/swstack") for f in fs if f.endswith(".py")))
+chk("swstack (Syldrun) files not modified by this run (mtime before 18:00 today)",all(os.path.getmtime(os.path.join(d,f))<time.mktime(time.strptime("2026-11-19 18:00","%Y-%m-%d %H:%M")) for d,_,fs in os.walk("repo-path/legal/10-software-code/swstack") for f in fs if f.endswith(".py")))
 bad=[n for n,ok in ch if not ok]; print(len(ch)-len(bad),"/",len(ch),"pass",bad); json.dump(ch,open("ck/v2_checks.json","w"),indent=1)

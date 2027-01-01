@@ -8,7 +8,7 @@
 | swamp, mud, snow | "swamp, mud, snow" | | HSPYSWAMP1, HSPYSNOW1 | ground_pressure_78 | PASS mud/packed snow; swamp/deep snow limited | — | none |
 | inclines, bad rocks, mountains | "inclines, bad rocks and mountains" | | HSPYSLOPE1, K6/K7 | slope_78 | PASS to ~24–40°; steeper physical test | — | none |
 | obstructions |  | | HSPYOBST1 | obstacle_78 | PASS | — | none |
-| all climates | "And all climates please 🙏" | | HSPYCLIM1 | climate_78 | PASS | — | none |
+| all climates | "And all climates 🙏" | | HSPYCLIM1 | climate_78 | PASS | — | none |
 | space version, best shapes |  | | #318, HSPYSPACE1 | space_shapes_78, space_rank_78, spin_ring_78, space_dv_78 | PASS (spin PARTIAL) | modules PUBLIC | none |
 | Outlaw Star grappler arms | "include the outlaw star concept... spaceship thst has grappler arms" / "The outlaw was one example" |, | HSPYOUTLAW1 | arm_reach_78, space_rank_78 | PASS as arm kit | arms PUBLIC; anime = reference only | none |
 | all designs from everything |  | | HSPYSHAPES1 | space_rank_78, landsea_rank_78 | DONE (15 + 10 shapes) | public/expired shapes flagged | none |

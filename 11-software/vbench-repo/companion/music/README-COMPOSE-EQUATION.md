@@ -1,6 +1,6 @@
 # Compose listening copy (addendum)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 Listening notes for the "compose equation" tracks.
 

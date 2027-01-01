@@ -1,7 +1,7 @@
 import fitz, re, os
 os.umask(0o077)
 from reportlab.pdfbase.pdfmetrics import stringWidth
-src='/workspace/legal/heliomesh-us-provisional-2026-12-20/02-MYSTERIUM-HELIOMESH-001-DRAWINGS.pdf'
+src='repo-path/legal/heliomesh-us-provisional-2026-12-20/02-MYSTERIUM-HELIOMESH-001-DRAWINGS.pdf'
 d=fitz.open(src)
 changed=[]
 for i,pg in enumerate(d):

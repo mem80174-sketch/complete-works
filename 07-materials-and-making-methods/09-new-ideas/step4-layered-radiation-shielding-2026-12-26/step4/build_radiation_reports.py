@@ -5,7 +5,7 @@ Piano-Key Doped (Gd/La/Ce) + Noble-Gas Ion-Peened & Seeded Ceramic
 Radiation & Heat Shielding System (Dec 26, 2026)."""
 import base64, html, json, os, re
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/step4-layered-radiation-shielding-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-layered-radiation-shielding-2026-12-26"
 STEP4 = os.path.join(RUN, "step4")
 sim = json.load(open(os.path.join(STEP4, "SIM-RESULTS.json"), encoding="utf-8"))
 comb = json.load(open(os.path.join(STEP4, "COMBINE-RESULTS.json"), encoding="utf-8"))

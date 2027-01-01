@@ -7,7 +7,7 @@ from reportlab.lib.units import cm
 from reportlab.lib.utils import ImageReader
 TOTAL=int(sys.argv[2]) if len(sys.argv)>2 else 22
 DOCK='MYSTERIUM-HX6-002'
-W='/workspace/legal/MYSTERIUM-HX6-002-console-follow-on-2026-12-17/work/'
+W='repo-path/legal/MYSTERIUM-HX6-002-console-follow-on-2026-12-17/work/'
 pw,ph=letter; L,Rm,Tm,B=2.5*cm,1.5*cm,2.5*cm,1.0*cm; aw,ah=pw-L-Rm,ph-Tm-B
 def clean(im):
     im=im.convert('RGB'); d=ImageDraw.Draw(im)

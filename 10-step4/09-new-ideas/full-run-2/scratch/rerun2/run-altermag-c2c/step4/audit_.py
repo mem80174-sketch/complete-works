@@ -1,7 +1,7 @@
 import json,re,sys,collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
 import sims_t3726u as SM
-OUT='/workspace/legal/09-new-ideas/full-run-/scratch/rerun2/run-altermag-c2c-/'
+OUT='repo-path/legal/09-new-ideas/full-run-/scratch/rerun2/run-altermag-c2c-/'
 M=load; IT=json.load(open(OUT+'step4/COMBINE--ITEMS.json')); RES=json.load(open(OUT+'step4/COMBINE--RESULTS.json'))
 rows=json.load(open(OUT+'scratch/master-rows.json'))['rows']; S2=json.load(open(OUT+'scratch/master-rows.json'))['S2']
 SEALROWS={43,303,304}; TSROWS={30,296,297,298,299}|set(range(306,316))
@@ -33,7 +33,7 @@ cnt=collections.Counter(x[3].split(';')[0] for x in rowtab)
 # ---- inclusion audit: every message ----
 STOP=set('that this with have from what they them then there their would could should about just like also into your will been were when which while some more most make made thing things want need know dont does doing done only even much very same other others still okay yeah yes into onto over under where again here because maybe perhaps really think lets please thanks thank good great nice cool well sure right something anything everything everyone someone really cant wont im ive youre its'.split)
 corpus=' '.join(t.lower for k,t in zip(IT['ids'],IT['texts']) if not k.startswith('WORDS-'))
-fullcorp=open('/workspace/legal/INVENTIONS-MASTER.md').read.lower+' '+corpus
+fullcorp=open('repo-path/legal/INVENTIONS-MASTER.md').read.lower+' '+corpus
 words_ids={k[6:] for k in IT['ids'] if k.startswith('WORDS-')}
 msg=[];zero=[];flag=[]
 for m in M:

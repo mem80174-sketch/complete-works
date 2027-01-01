@@ -7,7 +7,7 @@ mkt = "\n".join("| %.0f | %.0e | %.2f | %.2f |" % (r["d_um"], r["E_V_per_m"], r[
 pt = "; ".join("%g Hz/%.0e e: q=%.2f %s" % (r["drive_Hz"], r["charge_e"], r["q_mathieu"], "stable" if r["stable"] else "unstable") for r in B["paul_trap"]["rows"])
 w("PUBLIC-SONG/NODE-TRAP.md", f"""# NODE-TRAP (): what can sit in the cancelled space
 
-Credit: the project, with the AI assistant review (Grok Bot). Numbers come from `detector/DETECTOR-B2-NODE-TRAP-RESULTS-.json`. PNGs: `detector/NODE-TRAP-KHZ-SWEEP.png`, `NODE-TRAP-FORCE-VS-SIZE-.png`, `DOUBLE-HELIX-VORTEX-.png`.
+Credit: the project, with the AI assistant review (Project-tooling Bot). Numbers come from `detector/DETECTOR-B2-NODE-TRAP-RESULTS-.json`. PNGs: `detector/NODE-TRAP-KHZ-SWEEP.png`, `NODE-TRAP-FORCE-VS-SIZE-.png`, `DOUBLE-HELIX-VORTEX-.png`.
 
 **Ions and electrons: no.** {B["ion_electron"]["reading"]}
 
@@ -36,7 +36,7 @@ Credit: the project, with the AI assistant review (Grok Bot). Numbers come from 
 A = EV["A_evolved"]; Bs = EV["B_schedule"]
 w("PUBLIC-SONG/evolve/EVOLVE-SEARCH.md", f"""# EVOLVE-SEARCH (): LLM-free evolutionary optimization
 
-Credit: the project, with the AI assistant review (Grok Bot). Code: `evo_lib_.py`, `evo_run_.py`. Results: `EVOLVE-SEARCH-RESULTS-.json`. PNGs: `EVOLVE-ARRAY-STIFFNESS-.png`, `VOLLEY-HOLOGRAMS-.png`.
+Credit: the project, with the AI assistant review (Project-tooling Bot). Code: `evo_lib_.py`, `evo_run_.py`. Results: `EVOLVE-SEARCH-RESULTS-.json`. PNGs: `EVOLVE-ARRAY-STIFFNESS-.png`, `VOLLEY-HOLOGRAMS-.png`.
 
 ## A. 72-element 40/41 kHz array: phases and vortex charge for core stiffness
 {A["method"]} BOM: {EV["bom"]}

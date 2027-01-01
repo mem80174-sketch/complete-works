@@ -11,7 +11,7 @@ def comp(n, tau): return n*(1-math.exp(-(1.0/n)/tau)) if n > 0 else 0.0
 
 # ---------------- T0: gaps named in the ledger ----------------
 # G1: the cross-check that ended at a time limit, now computed: term counts in the two filed specs named as the starting point
-ft = Path('/workspace/legal/09-new-ideas/chain-coverage-/work/filed-text')
+ft = Path('repo-path/legal/09-new-ideas/chain-coverage-/work/filed-text')
 terms = {'shaper':r'\bshaper', 'notched':r'notch', 'comb':r'\bcomb\b', 'smooth zone':r'smooth zone', 'scraper or screed':r'scraper|screed',
          'rebuilt / reshaped lanes':r'rebuil|reshap|re-form', 'self-filling lane':r'self-fill|fills? ahead', 'wider lane':r'wider', 'shoulder lane':r'shoulder', 'refill':r'refill', 'squeez':r'squeez'}
 g1 = {}

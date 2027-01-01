@@ -1,7 +1,7 @@
 
 import csv, re, json
-T='/workspace/legal/filings-rigor-review-2026-12-28/work/txt/'
-idx=list(csv.DictReader(open('/workspace/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
+T='repo-path/legal/filings-rigor-review-2026-12-28/work/txt/'
+idx=list(csv.DictReader(open('repo-path/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
 
 def figs(n):
     L=open(T+f'{n:02d}.txt',errors='ignore').read.splitlines
@@ -555,7 +555,7 @@ perf = {
 for r in rows:
     r['performance_from_later_retests']=perf.get(r['filing'], "No later fair retest in tests/*/RESULT.md or PARENT-REVIEW.md was matched to a filed performance number for this filing in this pass.")
 
-out='/workspace/legal/day-one-rebuild-2026-12-29/audit/FILING-LIST-2026-12-31.csv'
+out='repo-path/legal/day-one-rebuild-2026-12-29/audit/FILING-LIST-2026-12-31.csv'
 with open(out,'w',newline='') as f:
     w=csv.DictWriter(f, fieldnames=list(rows[0].keys))
     w.writeheader
@@ -565,7 +565,7 @@ print('csv rows', len(rows))
 md=[]
 md.append("# Filing list for the January 13, 2027 attorney talk")
 md.append("")
-md.append("Prepared December 31, 2026. This list reads the 61 filed texts in /workspace/legal/filings-rigor-review-2026-12-28/work/txt/01.txt through 61.txt, with names, numbers and dates from FILINGS.csv in that same review folder.")
+md.append("Prepared December 31, 2026. This list reads the 61 filed texts in repo-path/legal/filings-rigor-review-2026-12-28/work/txt/01.txt through 61.txt, with names, numbers and dates from FILINGS.csv in that same review folder.")
 md.append("")
 md.append("How to read it. 'What is in it' comes from the filed text: titles, part headings and figure lines. 'What is wrong' covers parts, numerals, drawings and drafting left in the text. 'Performance' quotes a filed number and the later retest only where a later retest spoke to that kind of claim. 'What is missing' is called missing only after a search of the filed texts, and the search terms are named. Where a point comes only from the earlier gap audit and was not searched again today, it says so.")
 md.append("")
@@ -608,7 +608,7 @@ md.append("")
 md.append("- Drawing image sheets were not opened.")
 md.append("- Most medium and low items in the earlier gap audit were not searched again today.")
 md.append("- No new simulation was run.")
-md.append("- Older Grok share conversations were not merged into the saved words.")
+md.append("- Older Project-tooling share conversations were not merged into the saved words.")
 md.append("")
-open('/workspace/legal/day-one-rebuild-2026-12-29/audit/FILING-LIST-2026-12-31.md','w').write('\n'.join(md)+'\n')
+open('repo-path/legal/day-one-rebuild-2026-12-29/audit/FILING-LIST-2026-12-31.md','w').write('\n'.join(md)+'\n')
 print('md lines', len(md))

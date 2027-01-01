@@ -26,4 +26,4 @@
 | HHEXBIO1 (#305) | SP7 bio survey (PUBLIC) | HX5 | none |
 | HSYLCTL1 (#None) | in every pair; O2–O4 | O2+O3/O4 | none |
 
-Earlier rows #1–#294 keep their registered sims (step4b registry, coreconv, energyconv, flint, latch, vacuum, vortex, materials, bait, ACIS-14); all were in this combine; none unmapped.
+Earlier rows #1–#294 keep their registered sims (step4b registry, coreconv, energyconv, flint, latch, vacuum, vortex, materials, bait, ref-item); all were in this combine; none unmapped.

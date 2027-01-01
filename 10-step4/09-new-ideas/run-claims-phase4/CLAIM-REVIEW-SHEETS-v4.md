@@ -383,7 +383,7 @@ Your words (Unfiled PN-5C draft ) (excerpt of a longer message; words not change
 
 [Chat quote omitted]
 
-Your words (Grok-share ideas log) (excerpt of a longer message; words not changed):
+Your words (project-tooling-share ideas log) (excerpt of a longer message; words not changed):
 
 [Chat quote omitted; message IDs:]
 
@@ -803,7 +803,7 @@ Your decision:
 
 Split-body vehicle: side and roof shells with the lift and related equipment, plus a latch stack whose mode is test-chosen.
 
-Your words (Grok-share ideas log) (excerpt of a longer message; words not changed):
+Your words (project-tooling-share ideas log) (excerpt of a longer message; words not changed):
 
 [Chat quote omitted; message IDs:]
 

@@ -1,6 +1,6 @@
 import fitz, re, os
 from reportlab.pdfbase.pdfmetrics import stringWidth
-R='/workspace/legal/provisional-packets-new'
+R='repo-path/legal/provisional-packets-new'
 # Bundle: sheets 1-25 carry overlay streams with hex label text; replace trailing '25' (hex 3235) by '31' (hex 3331)
 f=R+'/MYSTERIUM-BUNDLE-001/02-MYSTERIUM-BUNDLE-001-DRAWINGS.pdf'
 d=fitz.open(f); changed=0

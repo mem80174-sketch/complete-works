@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # JX-PPA-057 drawings, Dec 11, 2026
-import sys; sys.path.insert(0, '/workspace/legal/09-new-ideas/packet-057-earth-detector-network/src')
+import sys; sys.path.insert(0, 'repo-path/legal/09-new-ideas/packet-057-earth-detector-network/src')
 from gap_common import *
-P = '/workspace/legal/09-new-ideas/packet-057-earth-detector-network'
+P = 'repo-path/legal/09-new-ideas/packet-057-earth-detector-network'
 def fig1():
     s = R(90, 130, 640, 760, dash=True) + lead(730, 160, 12200, 30, -20)
     s += B(150, 180, 230, 70, 'catcher', 12210) + B(450, 180, 210, 70, 'latch switch', 12211)

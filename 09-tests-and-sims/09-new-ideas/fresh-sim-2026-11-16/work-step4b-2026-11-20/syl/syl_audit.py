@@ -4,7 +4,7 @@ lists Syldrun/AI/security messages that match no feature. Read-only on the words
 import re, json, os, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from syl_features import F
-L = open("/workspace/legal/WORDS-MASTER.txt", errors="replace").read().split("\n")
+L = open("repo-path/legal/WORDS-MASTER.txt", errors="replace").read().split("\n")
 iB = next(i for i, l in enumerate(L) if l.startswith("PART B — EARLIER")); iA0 = next(i for i, l in enumerate(L) if l.startswith("#0001"))
 def blocks(lines, hdr):
     out = []; cur = None

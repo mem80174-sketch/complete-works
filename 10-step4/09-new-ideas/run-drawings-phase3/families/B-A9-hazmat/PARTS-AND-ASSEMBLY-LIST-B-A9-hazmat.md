@@ -28,7 +28,7 @@ No invented dimensions are restated here. If a filed description already has a s
 |---|---|---|---|
 | 1110 | Baseline practice gear (generic) | site | Standard government practice; no specific regulation is the  |
 | 1112 | Vortex bath (hedged mode) | decon | Used only as a hedged method option  |
-| 1114 | Cleaners / cellular breakdown (hedged mode) | decon | might do it? — stays hedged  |
+| 1114 | Cleaners / cellular breakdown (hedged mode) | decon | might execute the step? — stays hedged  |
 | 1116 | Ions (hedged mode) | decon | |
 | 1118 | Handling unit (generic) | site | Handling and decontamination as a practice, not a novel unnamed tent/container |
 

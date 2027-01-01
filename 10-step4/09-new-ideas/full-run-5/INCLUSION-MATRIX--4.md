@@ -20,7 +20,7 @@ Source: (read only) through its latest entry, via loader_, plus INVENTIONS-MASTE
 - (0.0): "Ripe now? What?"
 - (0.0): "Won't let me. Okta fastpass?"
 - (0.0): "ncLL:.DRyRJf2Mf"
-- (0.0): "Ok then I want the annul"
+- (0.0): "Ok then the target is the annul"
 - (0.0): "Wherw"
 - (0.0): "My Url isn't vaild"
 - (0.0): You have me believing falsehoods AGAIN

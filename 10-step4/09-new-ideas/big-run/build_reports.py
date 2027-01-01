@@ -1,6 +1,6 @@
 import sys,json,datetime
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-D='/workspace/legal/09-new-ideas/big-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+D='repo-path/legal/09-new-ideas/big-run-/'
 res=json.load(open(D+'step4/COMBINE--RESULTS.json'))['']
 inc=json.load(open(D+'step4/FLAGGED-MESSAGES-.json'))
 ns=json.load(open(D+'step4/NEEDS-SIM-CHECK-.json'))

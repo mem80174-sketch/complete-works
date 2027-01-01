@@ -1,5 +1,5 @@
 import json,re,csv,subprocess,os,markdown
-os.chdir('/workspace/legal/09-new-ideas/full-run-')
+os.chdir('repo-path/legal/09-new-ideas/full-run-')
 REG=json.load(open('../STEP4-SIM-LIBRARY/REGISTRY.json')); RB={e['id']:e for e in REG['sims']}
 NEED={'heat balance':'U·A and ΔT for this item','heat-to-work <= Carnot':'hot/cold temperatures','mass / flow balance':'flow efficiencies','capture vs clog':'capture and clog rates','space only':'emissivity/absorptivity, area','property screen':'material properties','energy budget':'stage efficiencies','store round-trip':'round-trip efficiency','detection probability':'signal-to-noise','averaging gain':'number of repeats','load / stress':'load, area, material','optical loss chain':'element count, reflectance','bounce geometry':'bounce count, loss per bounce','layered escape':'number of layers, catch per layer','red-team':'attacker adaptation','throughput / latency':'utilization','memory-bandwidth roofline':'arithmetic intensity, peak, bandwidth','flow / queue':'load','thickness scaling':'thickness, conductivity','field forces':'field strength','charge/ion transport':'conductivity, field','power = drag x speed':'Cd, area, speed','process rate and yield':'yield'}
 rows=[]

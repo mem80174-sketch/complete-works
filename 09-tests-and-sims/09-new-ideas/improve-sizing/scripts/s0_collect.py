@@ -1,8 +1,8 @@
 import sys,json,re,csv
-sys.path.insert(0,'/workspace/legal/09-new-ideas/maxed-audit-/scripts')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/maxed-audit-/scripts')
 from classify import *
-OUT='/workspace/legal/09-new-ideas/improve-sizing-/outputs/'
-rows=[x for x in csv.DictReader(open('/workspace/legal/09-new-ideas/maxed-audit-/MAXED-AUDIT-ROWS-.csv')) if x['tech_tag']=='ROOM TO IMPROVE']
+OUT='repo-path/legal/09-new-ideas/improve-sizing-/outputs/'
+rows=[x for x in csv.DictReader(open('repo-path/legal/09-new-ideas/maxed-audit-/MAXED-AUDIT-ROWS-.csv')) if x['tech_tag']=='ROOM TO IMPROVE']
 res={}
 for x in rows:
     n=int(x['row'])

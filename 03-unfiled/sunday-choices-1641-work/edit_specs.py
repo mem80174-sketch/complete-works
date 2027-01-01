@@ -1,6 +1,6 @@
 import re
 from pathlib import Path
-B=Path('/workspace/legal/unfiled-sealed-nonsecret-2026-12-20')
+B=Path('repo-path/legal/unfiled-sealed-nonsecret-2026-12-20')
 def edit(d, fn):
     p=B/d/f'01-{d}-SPECIFICATION.md'
     t=p.read_text(encoding='utf-8')

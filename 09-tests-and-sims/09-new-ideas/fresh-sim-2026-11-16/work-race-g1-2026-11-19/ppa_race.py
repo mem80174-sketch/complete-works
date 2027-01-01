@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Card 7 (): "?" The duty of each original six (PPA-1..6) = every use listed in its own draft (FIELDS OF USE, /workspace/legal/02-patents).
+"""Card 7 (): "?" The duty of each original six (PPA-1..6) = every use listed in its own draft (FIELDS OF USE, repo-path/legal/02-patents).
 Run life = optimal by testing (the standing rule), worst/middle/best per place and climate, both lanes. Nuclear stays separate (not in any of these). ALL numbers are modeling stand-ins (A): no field data exists.
 Model: capex 1.0 (+spares s), annual O&M 2%, wear W grows each year by wear*stress, each year adds restorable wear (65% of the wear rate) and permanent fatigue (35%, never restored); an overhaul every I years restores 85% of the restorable wear at a cost oc*C; output q=1-(wear+fatigue), failure hazard rises with W (cost F*C, spares cut it),
 obsolescence cuts the value of compute-type items each year, 7% discount. J = 1 / levelised cost per unit of discounted useful output. Knobs: life L, overhaul interval I, spares s."""
@@ -26,7 +26,7 @@ ITEMS = {
 }
 import glob, re
 def _draft_uses(it):
-    t = open(glob.glob(f"/workspace/legal/02-patents/{it}-*.md")[0]).read.split("## FIELDS OF USE")[1].split("## BACKGROUND")[0]
+    t = open(glob.glob(f"repo-path/legal/02-patents/{it}-*.md")[0]).read.split("## FIELDS OF USE")[1].split("## BACKGROUND")[0]
     return [re.sub(r",? already described\.?$", "", l[2:].strip) for l in t.split("\n") if l.startswith("- ")]
 NOOH = set
 for _it, _v in ITEMS.items:                                   # use names = the exact lines of each draft's FIELDS OF USE (: '')

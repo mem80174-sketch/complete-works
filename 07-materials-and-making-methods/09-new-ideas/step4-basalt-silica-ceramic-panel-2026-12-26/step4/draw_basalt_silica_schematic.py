@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
-RUN = "/workspace/legal/09-new-ideas/step4-basalt-silica-ceramic-panel-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-basalt-silica-ceramic-panel-2026-12-26"
 with open(os.path.join(RUN, "step4", "SIM-RESULTS.json"), encoding="utf-8") as f:
     sim = json.load(f)
 

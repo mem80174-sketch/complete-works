@@ -1,5 +1,5 @@
 import json, os, datetime
-W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TS = "/workspace/legal/trade-secrets-private"
+W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TS = "repo-path/legal/trade-secrets-private"
 d = json.load(open(W + "/ck/pockets_main.json")); P = d["public"]; T = d["tests"]; H = json.load(open(TS + "/pockets_his_media_private.json"))["with_his"]; CS = ["worst", "mid", "best"]
 now = datetime.datetime.now.strftime("%Y-%m-%d %H:%M (America/Los_Angeles)")
 UNIT = {"thrust (released in vacuum)": "N.s per kg of substance + tank", "heat sink": "kJ per kg of substance + container", "film / boundary injection": "effective kJ per kg", "insulation filler": "W/m.K (lower = better)", "buoyancy in air": "kg lift per m3", "mass storage": "kg carried per kg of container", "heat storage (per volume)": "MJ per m3", "heat storage (per kg)": "kJ per kg incl. container", "cooling channel (pumped coolant)": "forced-convection merit (rho^0.8 k^0.6 cp^0.4)", "beyond the nozzle (released into vacuum)": "% change in engine thrust"}

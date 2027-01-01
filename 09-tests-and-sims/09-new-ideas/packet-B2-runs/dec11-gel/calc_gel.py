@@ -125,5 +125,5 @@ out['tap'] = tap
 for_n = 1.468; c0 = 299792458.0
 dL = 0.1618033988749895-0.1
 out['split_delay_ns_for_10cm_vs_golden_16.18cm_glass_n1.468'] = dL*for_n/c0*1e9
-json.dump(out, open('/workspace/legal/09-new-ideas/packet-B2-hyperid-gel-medium/src/PHYSICS-CHECK-DEC11.json','w'), indent=1)
+json.dump(out, open('repo-path/legal/09-new-ideas/packet-B2-hyperid-gel-medium/src/PHYSICS-CHECK-DEC11.json','w'), indent=1)
 print(json.dumps(out, indent=1)[:9000])

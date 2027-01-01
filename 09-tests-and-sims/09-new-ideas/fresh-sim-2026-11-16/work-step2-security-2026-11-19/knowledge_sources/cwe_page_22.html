@@ -451,7 +451,7 @@ window.onclick = function(event) {
 </script>
 
     <div class="More_Message_Custom" style="display:none;">
-<div style="padding:15px 0px 0px 0px;font-size:95%;font-weight:bold;text-align:center;" >More information is available &mdash; Please edit the custom filter or select a different filter.</div></div>
+<div style="padding:15px 0px 0px 0px;font-size:95%;font-weight:bold;text-align:center;" >More information is available &mdash; edit the custom filter or select a different filter.</div></div>
 
     </div>
 
@@ -780,7 +780,7 @@ window.onclick = function(event) {
                                             </div>
                                                           
                                         <div style="text-indent:3em; padding-top:10px; padding-bottom:10px;">
-                  <p>Inputs should be decoded and canonicalized to the application&#39;s current internal representation before being validated (<a href="/data/definitions/180.html">CWE-180</a>). Make sure that the application does not decode the same input twice (<a href="/data/definitions/174.html">CWE-174</a>). Such errors could be used to bypass allowlist validation schemes by introducing dangerous inputs after they have been checked.</p>
+                  <p>Inputs should be decoded and canonicalized to the application&#39;s current internal representation before being validated (<a href="/data/definitions/180.html">CWE-180</a>). ensure that the application does not decode the same input twice (<a href="/data/definitions/174.html">CWE-174</a>). Such errors could be used to bypass allowlist validation schemes by introducing dangerous inputs after they have been checked.</p>
                   <p>Use a built-in path canonicalization function (such as realpath() in C) that produces the canonical version of the pathname, which effectively removes &#34;..&#34; sequences and symbolic links (<a href="/data/definitions/23.html">CWE-23</a>, <a href="/data/definitions/59.html">CWE-59</a>). This includes:</p>
                      <ul>
                         <li>realpath() in C</li>
@@ -1938,7 +1938,7 @@ window.onclick = function(event) {
                 <p class="subheading">Example 3</p>
                 <br/>
                 
-                <p>The following code takes untrusted input and uses a regular expression to filter &#34;../&#34; from the input. It then appends this result to the /home/user/ directory and attempts to read the file in the final resulting path.</p>
+                <p>The following code takes untrusted input and uses a regular expression to filter &#34;../&#34; from the input. It then appends this result to the repo-path directory and attempts to read the file in the final resulting path.</p>
                 
                 
                 
@@ -1958,7 +1958,7 @@ window.onclick = function(event) {
                             </div>
                             <div class="top break-long-text" style="font-family: 'Courier New', Courier, monospace;">
                                 
-                  <div>my $Username = GetUntrustedInput();<br/>$Username =~ s/\.\.\///;<br/>my $filename = &#34;/home/user/&#34; . $Username;<br/>ReadAndSendFile($filename);</div>
+                  <div>my $Username = GetUntrustedInput();<br/>$Username =~ s/\.\.\///;<br/>my $filename = &#34;repo-path; . $Username;<br/>ReadAndSendFile($filename);</div>
                
                             </div>
                         </div>
@@ -2030,7 +2030,7 @@ window.onclick = function(event) {
                 
                 
                 
-                <p>This value is then concatenated with the /home/user/ directory:</p> 
+                <p>This value is then concatenated with the repo-path directory:</p> 
                 
                 
                 
@@ -2048,7 +2048,7 @@ window.onclick = function(event) {
                             </div>
                             <div class="top break-long-text" style="font-family: 'Courier New', Courier, monospace;">
                                 
-                  <div>/home/user/../../etc/passwd</div>
+                  <div>repo-path</div>
                
                             </div>
                         </div>
@@ -2292,7 +2292,7 @@ window.onclick = function(event) {
                 
                 
                 
-                <p>However, if the user supplies an absolute path, the os.path.join() function will discard the path to the current working directory and use only the absolute path provided. For example, if the current working directory is /home/user/documents, but the user inputs /etc/passwd, os.path.join() will use only /etc/passwd, as it is considered an absolute path. In the above scenario, this would cause the script to access and read the /etc/passwd file.</p> 
+                <p>However, if the user supplies an absolute path, the os.path.join() function will discard the path to the current working directory and use only the absolute path provided. For example, if the current working directory is repo-path, but the user inputs /etc/passwd, os.path.join() will use only /etc/passwd, as it is considered an absolute path. In the above scenario, this would cause the script to access and read the /etc/passwd file.</p> 
                 
                 
                 
@@ -2317,7 +2317,7 @@ window.onclick = function(event) {
                      <div style="margin-left:1em;">
                        filename = sys.argv[1]<br/>
                        path = os.path.normpath(f&#34;{os.getcwd()}{os.sep}{filename}&#34;)<br/>
-		       if path.startswith(&#34;/home/cwe/documents/&#34;):<br/>
+		       if path.startswith(&#34;repo-path;):<br/>
 		       <div style="margin-left:1em;">
 			 try:<br/>
 			 <div style="margin-left:1em;">
@@ -2345,7 +2345,7 @@ window.onclick = function(event) {
                 
                 
                 
-                <p>The constructed path string uses os.sep to add the appropriate separation character for the given operating system (e.g. &#39;\&#39; or &#39;/&#39;) and the call to os.path.normpath() removes any additional slashes that may have been entered - this may occur particularly when using a Windows path. The path is checked against an expected directory (/home/cwe/documents); otherwise, an attacker could provide relative path sequences like &#34;..&#34; to cause normpath() to generate paths that are outside the intended directory (<a href="/data/definitions/23.html">CWE-23</a>). By putting the pieces of the path string together in this fashion, the script avoids a call to os.path.join() and any potential issues that might arise if an absolute path is entered. With this version of the script, if the current working directory is /home/cwe/documents, and the user inputs /etc/passwd, the resulting path will be /home/cwe/documents/etc/passwd. The user is therefore contained within the current working directory as intended.</p> 
+                <p>The constructed path string uses os.sep to add the appropriate separation character for the given operating system (e.g. &#39;\&#39; or &#39;/&#39;) and the call to os.path.normpath() removes any additional slashes that may have been entered - this may occur particularly when using a Windows path. The path is checked against an expected directory (repo-path); otherwise, an attacker could provide relative path sequences like &#34;..&#34; to cause normpath() to generate paths that are outside the intended directory (<a href="/data/definitions/23.html">CWE-23</a>). By putting the pieces of the path string together in this fashion, the script avoids a call to os.path.join() and any potential issues that might arise if an absolute path is entered. With this version of the script, if the current working directory is repo-path, and the user inputs /etc/passwd, the resulting path will be repo-path The user is therefore contained within the current working directory as intended.</p> 
                 
                 
                 <br/>
@@ -5946,7 +5946,7 @@ window.onclick = function(event) {
 
 <!-- End main content -->
 <div class="More_Message_Custom" style="display:none;">
-<div style="padding:15px 0px 0px 0px;font-size:95%;font-weight:bold;text-align:center;" >More information is available &mdash; Please edit the custom filter or select a different filter.</div></div>
+<div style="padding:15px 0px 0px 0px;font-size:95%;font-weight:bold;text-align:center;" >More information is available &mdash; edit the custom filter or select a different filter.</div></div>
 
 	</td>
 	<!-- end content pane -->

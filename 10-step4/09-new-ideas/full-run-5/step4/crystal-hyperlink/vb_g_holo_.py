@@ -34,7 +34,7 @@ rows = []
 for eps in (0.005, 0.01, 0.02, 0.04, 0.08, 0.16):
     hits = sum(abs(hitmap(inject(measure, eps))[ic]) > thr_px for _ in range(20)); rows.append(dict(eps_fractional=eps, detect_frac=hits/20))
 fake = inject(measure, 0.08); hm = hitmap(fake); hm0 = hitmap(measure)
-R = dict(credit="the project, with the AI assistant review (Grok Bot)", seed=SEED,
+R = dict(credit="the project, with the AI assistant review (Project-tooling Bot)", seed=SEED,
   pattern="4-focus hologram at the dark-port plane, 72-element 40 kHz array (backpropagation phases; EVOLVE phase solver can refine)",
   refs=["Melde, Mark, Qiu & Fischer, Nature 537, 518 (2016)", "Maynard, Williams & Lee, J. Acoust. Soc. Am. 78, 1395 (1985) (nearfield acoustic holography)", "Powell & Stetson, J. Opt. Soc. Am. 55, 1593 (1965) (time-average holographic interferometry)"],
   readout="MEMS mic XY scan (ultrasonic-capable part) 0.5% amplitude noise per point ASSUMED; element phase drift 1 deg rms between runs ASSUMED; error map = sd over 12 control runs; oil-lever and PIV maps are the independent second channels",

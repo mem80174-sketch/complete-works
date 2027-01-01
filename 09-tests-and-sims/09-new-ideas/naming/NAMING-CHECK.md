@@ -149,7 +149,7 @@ Log the choice verbatim, with date, when the owner answers.
 
 **Date:** Monday, November 16, 2026, America/Los_Angeles (Pacific Time)
 **Request:** / project, verbatim: 
-**Backup of prior memo:** `NAMING-CHECK.md.bak-20261116-162655`
+**Backup of prior memo:** `NAMING-repository-notes.bak-20261116-162655`
 **Scope:** Same quick-check method as §1–4 (web, indexed trademark hits, Google Public DNS for .com/.ai, web-indexed California entity hits). Not a lawyer opinion, not a full TESS / WIPO Brand DB / CA BizFile session. Nothing was reserved, bought, filed, or sent.
 
 ### 5.1 Honest assessment: should Aarkion be changed?
@@ -264,7 +264,7 @@ Log the choice verbatim, with date, when the owner answers.
 
 **Date:** Monday, November 16, 2026, America/Los_Angeles (Pacific Time)
 **Request:** / project, verbatim: 
-**Backup of prior memo:** `NAMING-CHECK.md.bak-20261116-163135`
+**Backup of prior memo:** `NAMING-repository-notes.bak-20261116-163135`
 **Scope:** Same quick-check method as before (web, indexed trademark hits including classes 9/42, Google Public DNS for .com/.ai, web-indexed California entity hits). Not a lawyer clearance, not a full TESS / WIPO Brand DB / CA BizFile session. Nothing was reserved, bought, filed, or sent.
 
 project asked for coined blends, not the raw myth names. That is the right instinct: standalone names are already crowded in tech. Confirmed example in this pass: **MNEMOSYNE** has pending USPTO filings by Saluca LLC in **class 9** (downloadable cloud software for AI-agent memory, Serial 99/713,357, filed March 19, 2026) and a companion class 42 cybersecurity filing (Serial 99/713,329). Sources: [Furm 99/713,357](https://furm.com/trademarks/mnemosyne-99713357); [Furm 99/713,329](https://furm.com/trademarks/mnemosyne-99713329). Other MNEMOSYNE filings exist in perfume, textiles, and supplements ([Furm keyword index](https://furm.com/trademarks/keywords/mnemos)). Lumen, Lux, Muninn, and Or were not re-cleared as standalone marks here; they were used only as roots inside coined blends.
@@ -362,7 +362,7 @@ Still free/cheap first: CA BizFile, USPTO TESS, WIPO Brand DB, then lawyer clear
 
 **Date:** Monday, November 16, 2026, America/Los_Angeles (Pacific Time)
 **Request:** / project, verbatim: 
-**Backup of prior memo:** `NAMING-CHECK.md.bak-20261116-163745`
+**Backup of prior memo:** `NAMING-repository-notes.bak-20261116-163745`
 **Scope:** Same quick-check method as before (web, indexed trademark hits including classes 9/42, Google Public DNS for .com/.ai, web-indexed California entity hits). Not a lawyer clearance, not a full TESS / WIPO Brand DB / CA BizFile session. Nothing was reserved, bought, filed, or sent.
 
 A short house name cannot carry every root at full strength. The better coined forms braid two or three of the four ideas (memory, light, speed, ingenuity or uniqueness) so they stay pronounceable. Roots used as building blocks, not as standalone marks: *mnesi-* / *mne-* / *memor* / *muna* (memory); *or* / *lux* / *phos* / *lumen* (light); *tachy* / *ocys* / *velox* / *celer* / *talaria* / Sanskrit *ashu* (speed); *metis* / *daedal* / *ingenium* (ingenuity); *unus* / *yachid* (unique). Raw names already crowded in tech — Hermes, Mercury, Prometheus, Metis, Daedalus, Velox, Celer, Tachyon, Java (Oracle), Sleipnir — were not used alone.
@@ -460,7 +460,7 @@ Still free/cheap first: CA BizFile, USPTO TESS, WIPO Brand DB, then lawyer clear
 
 **Date:** Monday, November 16, 2026, America/Los_Angeles (Pacific Time)
 **Request:** project, verbatim: "Cancel tachyon stuff"
-**Backup of prior memo:** `NAMING-CHECK.md.bak-20261116-164601`
+**Backup of prior memo:** `NAMING-repository-notes.bak-20261116-164601`
 
 The Tachyon / -eon / -ion naming check was stopped at the request. Those candidates and any findings from that pass are not recorded here and are not recommended.
 
@@ -487,7 +487,7 @@ Still free/cheap first: CA BizFile, USPTO TESS, WIPO Brand DB, then lawyer clear
 
 **Date:** Monday, November 16, 2026, America/Los_Angeles (Pacific Time)
 **Requests:** project (pt506u), verbatim: "." And (verbatim): "."
-**Backup of prior memo:** `NAMING-CHECK.md.bak-20261116-164819`
+**Backup of prior memo:** `NAMING-repository-notes.bak-20261116-164819`
 
 **Chip product name stays Wardlyte.** This round is only the LLC / holding name: broad, timeless, not tied to chips, light, or memory, and able to sit over everything the owner can build and make better. No Tachyon names. Same quick-check method as before (web, indexed trademark hits, Google Public DNS for.com/.ai, web-indexed California entity hits). Official TESS, WIPO Brand DB, and CA BizFile searches were not run. Nothing was reserved, bought, filed, or sent.
 

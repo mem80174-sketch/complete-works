@@ -11,7 +11,7 @@ C, RHO = 343.2, 1.204
 def wnew(p, b):
     fd = os.open(str(p), os.O_WRONLY|os.O_CREAT|os.O_TRUNC, 0o600); os.write(fd, b.encode); os.close(fd)
 def png(fig, name): fig.savefig(VB/name, dpi=125, bbox_inches="tight"); plt.close(fig); os.chmod(VB/name, 0o600)
-R = dict(credit="the project, with the AI assistant review (Grok Bot)", seed=SEED)
+R = dict(credit="the project, with the AI assistant review (Project-tooling Bot)", seed=SEED)
 # ---------------- SOUND BULLET ----------------
 Ey, nu, Rb, rho_s = 200e9, 0.3, 4.76e-3, 7800.0
 mb = rho_s*4/3*math.pi*Rb**3; Ah = Ey*math.sqrt(2*Rb)/(3*(1-nu**2)) / 2**0.5  # identical spheres: A = E sqrt(2R)/(3(1-nu^2)) with effective radius R/2

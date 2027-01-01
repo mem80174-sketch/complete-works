@@ -1,6 +1,6 @@
 # Companion material: music and hypothesis notes
 
-**Credit: the project, with the AI assistant review (Grok Bot).**
+**Credit: the project, with the AI assistant review (project-tooling).**
 
 This folder is a **companion** to the `vbench` toolkit. It is **not part of the `vbench` package and not part of the JOSS paper** (`paper.md`); it is excluded from the installed package and from source distributions. It is here so a reviewer can read and hear the wider project the toolkit grew out of, and judge the software separately.
 

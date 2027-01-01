@@ -4,7 +4,7 @@ import math, json, numpy as np
 R={}
 def W(name,label,unit,w,m,b,verdict,src='',note=''):
     R[name]=dict(label=label,unit=unit,worst=w,mid=m,best=b,verdict=verdict,src=src,note=note); return R[name]
-CH=json.load(open('/workspace/legal/09-new-ideas/packet-B2-chaos-uses/runs/RUNS-CHAOS.json'))
+CH=json.load(open('repo-path/legal/09-new-ideas/packet-B2-chaos-uses/runs/RUNS-CHAOS.json'))
 lam={r['beta']:r['alternating_exponent_per_period'] for r in CH['C3_stretching']['rows']}
 seg={r['alternation_strength_beta']:dict(r['intensity_of_segregation_by_period'])[16] for r in CH['C1_alternating_flow_mixing']['rows']}
 # ---- CH1 chaos channels: periods to thin striations 1000x (DERIVED from MODELED exponents)
@@ -135,7 +135,7 @@ W('EDN-DAMP','DERIVED (reuses CH3-DAMP)','noise amplitude left after damping',0.
 # ---- R2: P24 light or laser energy path to the part (power by light)
 # PUBLISHED: GaAs thin-film photonic power converter 68.9 % under 858 nm laser light (Fraunhofer ISE, 2021). Laser source efficiency and path transmission ASSUMED.
 W('P24-PBL','DERIVED (laser 0.30 / 0.45 / 0.60 ASSUMED x path 0.80 / 0.90 / 0.97 ASSUMED x converter 0.40 / 0.55 ASSUMED / 0.689 PUBLISHED)','end-to-end share of source power delivered to the part with no store and no feed',round(0.30*0.80*0.40,6),round(0.45*0.90*0.55,6),round(0.60*0.97*0.689,6),'Works with public parts; lower than a wire but removes the store, the feed and the wire; value is isolation, no conductors, and fewer steps ()')
-json.dump(R,open('/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/sims/SIMS.json','w'),indent=1,default=str)
+json.dump(R,open('repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/sims/SIMS.json','w'),indent=1,default=str)
 print(len(R),'sims'); 
 for k,v in R.items:
     if not k.startswith('_'): print(k,v['worst'],v['mid'],v['best'])

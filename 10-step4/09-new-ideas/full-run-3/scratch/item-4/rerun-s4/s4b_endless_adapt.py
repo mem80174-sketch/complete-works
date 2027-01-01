@@ -7,7 +7,7 @@ STAND-IN model, generic, no exploit code.
 (3) GOAL-CHASE DECOY: a trapped attacker is given a moving unreachable goal tailored to what it wants (crypto -> rainbow to a pot of gold it never reaches, 'running to nowhere / light in a dream'). Attacker types give up when reality checks or lack of progress make them suspicious; tailoring, partial rewards (variable ratio) and consistent parallel worlds / mirrors lower that hazard. Metrics: time kept busy per attacker type, defender cost."""
 import numpy as np, json, os, math
 from math import erf, sqrt
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
 def Phi(x): return 0.5 * (1 + erf(x / sqrt(2)))
 def ppf(p):
     from statistics import NormalDist; return NormalDist.inv_cdf(p)

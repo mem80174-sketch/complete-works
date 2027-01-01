@@ -1,7 +1,7 @@
 import sys, math, os, json
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 def hexpts(cx,cy,r,rot=30):
     return ' '.join(f'{cx+r*math.cos(math.radians(rot+60*i)):.1f},{cy+r*math.sin(math.radians(rot+60*i)):.1f}' for i in range(6))
 def hexagon(cx,cy,r,rot=30,sw=1.6): return f'<polygon points="{hexpts(cx,cy,r,rot)}" stroke-width="{sw}"/>'

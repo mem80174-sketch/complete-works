@@ -159,7 +159,7 @@ The exact words, including the spelling:
 What this fixes (the words, restated plainly; the quote above controls):
 - **Guide:** free for the bottom three tiers.
 - **Test kits:** match the middle-tier progression. **.
-- **Middle:** about 4 tiers ("let's say 4"). noted the count can be adjusted.
+- **Middle:** about 4 tiers ("this step say 4"). noted the count can be adjusted.
 - **Top tiers:** "most is paid accordingly."
 - The owner also asked whether the name can be anything or should be like CUDA and stand for something (Section 7).
 
@@ -265,7 +265,7 @@ Where these differ, the 10:46 AM answer (Section 8E) is the latest and controls.
 
 [Chat quote omitted]
 
-**The quote controls.** The restatements below it are plain-words summaries only; if a restatement and the quote ever differ, the quote wins. Items 1 to 10 and 12 are **answered**; item 11 is **kept as a reminder** at the request. Items 4, 9 and 12 are answered by delegation ("you would have to sort", "you decide please"); those choices are recorded as sortings or recommendations, not as the inventions.
+**The quote controls.** The restatements below it are plain-words summaries only; if a restatement and the quote ever differ, the quote wins. Items 1 to 10 and 12 are **answered**; item 11 is **kept as a reminder** at the request. Items 4, 9 and 12 are answered by delegation ("you would have to sort", "you decide"); those choices are recorded as sortings or recommendations, not as the inventions.
 
 ### 8B. The 12 problems, each with the answer restated
 
@@ -520,7 +520,7 @@ Plain restatement: the test is  (S4) go free outside the US does not jeopardize 
 
 [Chat quote omitted]
 
-**Status line :** read as: combine all the translator results so far into the best end-to-end setup. Done worst, middle and best; ranking in Section 4.3k of the core report.
+**Status line :** read as: full combination the translator results so far into the best end-to-end setup. Done worst, middle and best; ranking in Section 4.3k of the core report.
 
 ** (chat id), the message:**
 

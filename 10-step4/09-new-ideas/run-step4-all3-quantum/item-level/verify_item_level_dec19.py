@@ -2,9 +2,9 @@
 """Thorough verification script for the Dec 19 item-level private records check."""
 import csv, json, os, re, stat, subprocess
 
-OPEN = "/workspace/legal/09-new-ideas/run-step4-all3-quantum-/item-level-"
-PRIV = "/workspace/legal/trade-secrets-private/step4-item-level-"
-PK = "/workspace/legal/provisional-packets-new"
+OPEN = "repo-path/legal/09-new-ideas/run-step4-all3-quantum-/item-level-"
+PRIV = "repo-path/legal/trade-secrets-private/step4-item-level-"
+PK = "repo-path/legal/provisional-packets-new"
 
 errors = []
 def chk(cond, msg):
@@ -100,8 +100,8 @@ if bad_perms:
 r_pre = subprocess.run(["sha256sum", "-c", OPEN + "/backup-pre-dec19/packet-hashes-pre-dec19-run.txt"], cwd=PK, capture_output=True, text=True)
 chk(r_pre.returncode == 0, "Pre-Dec19-run packet hash snapshot (20/20 files unchanged by this run)")
 
-r_b1 = subprocess.run(["sha256sum", "-c", "/workspace/-check/packet-hashes-before-item-record.txt"], capture_output=True, text=True)
-r_b2 = subprocess.run(["sha256sum", "-c", "/workspace/-check/packet-all-hashes-before-item-record-.txt"], cwd=PK, capture_output=True, text=True)
+r_b1 = subprocess.run(["sha256sum", "-c", "repo-path/-check/packet-hashes-before-item-record.txt"], capture_output=True, text=True)
+r_b2 = subprocess.run(["sha256sum", "-c", "repo-path/-check/packet-all-hashes-before-item-record-.txt"], cwd=PK, capture_output=True, text=True)
 b1_ok = sum(1 for l in r_b1.stdout.splitlines() if l.endswith(": OK"))
 b1_tot = len(r_b1.stdout.splitlines())
 b2_ok = sum(1 for l in r_b2.stdout.splitlines() if l.endswith(": OK"))

@@ -1,6 +1,6 @@
 # SEALED: optional optional implementations . NOT the. Numbered choices to pick or reject.
 
-Private. Not filed. Grok Bot is not an inventor. These are settings used to run the sims. They become the only if selection open them in the words.
+Private. Not filed. project-tooling is not an inventor. These are settings used to run the sims. They become the only if selection open them in the words.
 
 - OPT-CA-1: Learned-recall hit rates 0.6 / 0.8 / 0.95 used for "learned" recall (public digest 0.25 / 0.5 / 0.9).
 - OPT-CA-2: "Ideal link" = no link cost, used only as a ceiling for the K4 / RACKLINK.

@@ -12,7 +12,7 @@ import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 import meshio
 
-OUT_DIR = "/workspace/legal/bundle-11-high-fidelity-sims-2026-12-27"
+OUT_DIR = "repo-path/legal/bundle-11-high-fidelity-sims-2026-12-27"
 MESH_DIR = os.path.join(OUT_DIR, "meshes")
 os.makedirs(MESH_DIR, exist_ok=True)
 
@@ -232,7 +232,7 @@ def surface_traction_load(nodes, tri6, face_mask, traction_vec):
     # For flat triangle, integral of N_i dA = 0 for corners, A/3 for midnodes!
     # Wait: check exact TRI6 nodal weights on flat triangle:
     # Corner N0 = L0(2L0-1): int = 0; Midnode N3 = 4 L0 L1: int = A/3.
-    # Let's compute area via corners (0,1,2) and distribute A/3 to midnodes (3,4,5)
+    # this step compute area via corners (0,1,2) and distribute A/3 to midnodes (3,4,5)
     p0 = nodes[tris[:, 0]]
     p1 = nodes[tris[:, 1]]
     p2 = nodes[tris[:, 2]]

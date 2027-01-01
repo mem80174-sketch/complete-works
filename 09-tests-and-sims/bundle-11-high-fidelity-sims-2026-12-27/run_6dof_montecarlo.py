@@ -15,7 +15,7 @@ import os, json, time
 import numpy as np
 from scipy.integrate import solve_ivp
 
-OUT_DIR = "/workspace/legal/bundle-11-high-fidelity-sims-2026-12-27"
+OUT_DIR = "repo-path/legal/bundle-11-high-fidelity-sims-2026-12-27"
 
 R_MARS   = 3389500.0
 G0_MARS  = 3.711

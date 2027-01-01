@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # JX-PPA-050 update, Dec 11, 2026. Rebuilds only this packet. Reads build_common from released-four-dec10 (read only).
 import sys, math, re, os, json
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
+P = 'repo-path/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
 BACK = P + '/backups/pre-dec11-update'
 # ---------- old figures 1-10 from the Dec 10 build script, numerals moved from 103xx to the 107xx set used in the spec ----------
-src = open('/workspace/legal/09-new-ideas/b2-work/prev-dec11/build_b2.py.bak').read()
+src = open('repo-path/legal/09-new-ideas/b2-work/prev-dec11/build_b2.py.bak').read()
 a = src.index('def hexpts'); b = src.index('# ======================= CRYSTAL ARRAY')
 code = re.sub(r'\b103(\d\d)\b', r'107\1', src[a:b])
 ns = dict(globals()); exec(code, ns)

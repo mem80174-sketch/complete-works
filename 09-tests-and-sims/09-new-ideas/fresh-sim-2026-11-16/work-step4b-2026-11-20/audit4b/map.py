@@ -14,7 +14,7 @@ def registry():
     R = []
     for i, r in enumerate(csv.DictReader(open("SIM-COVERAGE-2026-11-20-STEP4B.csv"))):
         R.append(dict(rid=f"SC{i+1:03d}", kind=r["kind"], label=r["idea"], status=r["coverage_status"], sims=r["sims"], tests=r["tests"], where=r["where_included"], first=r["earliest_id"], text=" ".join([r["idea"], r["where_included"], r["note"]])))
-    for l in open("/workspace/legal/INVENTIONS-MASTER.md"):
+    for l in open("repo-path/legal/INVENTIONS-MASTER.md"):
         m = re.match(r"\| (\d+) \| (.*?) \| (.*?) \| (.*?) \| (.*?) \|\s*$", l)
         if m: R.append(dict(rid=f"IM{int(m.group(1)):03d}", kind="inventions-master row", label=m.group(2), status="", sims="", tests="", where="", first="", text=m.group(2) + " " + m.group(4)))
     return R

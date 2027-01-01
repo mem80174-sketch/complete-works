@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /workspace/legal/competitive/extropic-src/full
+cd repo-path/legal/competitive/extropic-src/full
 get() { p=$1; f=US${p}A1.pdf
   pdfinfo $f >/dev/null 2>&1 && return
   for try in 1 2 3 4 5 6; do

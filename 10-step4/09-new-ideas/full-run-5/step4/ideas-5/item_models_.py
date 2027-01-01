@@ -3,8 +3,8 @@ idea models compute (listed per row, with the lines of the words that drive it);
 Rows that are a name, a rule or a record carry no physical function: they are listed as such (fact), and nothing is modelled for them.
 Rows whose function needs a number of the that the words do not give (the BA crystal, the nozzle / engine thrust, mass, Isp, the CPU / qubit device) stay needs_sim (not invented)."""
 import sys,json,collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
-R='/workspace/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
+R='repo-path/legal/09-new-ideas/full-run-/'
 I=json.load(open(R+'IDEA-RANKS-.json'))['lines']
 BUILT={'INV119':('recapture of unused returns (Carnot bound) + the path / optics / conversion pieces the cited words name',{'recapture','optics','throughput','ber','cooling','conduct','link','adc','orient','fin_shape','loop_shape','energy'}),
  'INV122':('the materials: conductivity / anti-conductivity, heat duty, cell layout, path',{'conduct','duty','cells','path','optics'}),

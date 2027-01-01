@@ -1,7 +1,7 @@
 import json,collections,statistics as st,sys
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/manifold3/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
+R='repo-path/legal/09-new-ideas/run-pick5-/manifold3/'
 s=json.load(open(R+'manifold3-stats.json')); rows=json.load(open(R+'manifold3-rows.json'))
 # chart 1: best width histogram, both objectives
 wid=[2,2.5,3,3.5,4,4.5,5,5.5,6,7,8,9,10,20]

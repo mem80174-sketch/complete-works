@@ -50,5 +50,5 @@ Each note ties the acoustic part to **the** methods. On its own, the acoustic pa
 
 **Ownership note.**
 - The idea of bringing sound, vibration and frequency into the system is logged as **the (10:40 PM)**.
-- The device values, valve speeds and placements above are Grok Bot **implementation options**.
+- The device values, valve speeds and placements above are project-tooling **implementation options**.
 - Whether those details make anyone else a co-inventor, or count as obvious engineering, is a question for counsel. It cannot be settled by labelling here.

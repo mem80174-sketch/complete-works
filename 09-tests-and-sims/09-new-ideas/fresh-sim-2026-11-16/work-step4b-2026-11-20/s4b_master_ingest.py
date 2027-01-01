@@ -16,7 +16,7 @@ import re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-LEGAL = Path("/workspace/legal")
+LEGAL = Path("repo-path/legal")
 INV_PATH = LEGAL / "INVENTIONS-MASTER.md"
 WORDS_PATH = LEGAL / "WORDS-MASTER.txt"
 W = LEGAL / "09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"
@@ -423,7 +423,7 @@ def list_card_files -> list[str]:
         PRIV_DIR,
         LEGAL / "work-step4b-2026-11-20",
         LEGAL / "09-new-ideas/fresh-sim-2026-11-16",
-        Path("/workspace/cards"),
+        Path("repo-path/cards"),
     ]
     out = []
     seen = set
@@ -439,7 +439,7 @@ def list_card_files -> list[str]:
                 continue
             name = p.name
             ok = name.startswith(prefixes) or (
-                str(root) == "/workspace/cards"
+                str(root) == "repo-path/cards"
                 and name.lower.endswith((".md", ".png", ".jpg", ".pdf", ".json", ".txt"))
             )
             if ok and name.lower.endswith((".md", ".png", ".jpg", ".pdf", ".json", ".txt")):
@@ -905,7 +905,7 @@ def check_master_ingest -> dict:
                 "verbatim_": "",
                 "verbatim_": "",
                 "logged_at": " and , America/Los_Angeles",
-                "deliverable": ["/workspace/cards/PUBLIC-WATTS-BRIEFING--.png", "/workspace/cards/INDEX---PUBLIC-WATTS.md"],
+                "deliverable": ["repo-path/cards/PUBLIC-WATTS-BRIEFING--.png", "repo-path/cards/INDEX---PUBLIC-WATTS.md"],
                 "honesty": "Public-reference briefing with cited sources and dates, not a new invention row and not a leftover max card. No invented numbers. No free energy. Headlines unchanged. Sealed energy-door card stays hint-free. Not a filing.",
             },
             "_pinhole_converter_prism_and_second_station": {
@@ -956,7 +956,7 @@ def check_master_ingest -> dict:
                 "verbatim_": "",
                 "logged_at": "Saturday, Nov 21, 2026, 7:28-, America/Los_Angeles (- individual send minutes were not in the dispatch and were logged in order under the  dispatch time)",
                 "render_pointer": {
-                    "path": "/cursor/stores/user/grok-bot/agents/b567aaf5-ed93-4f3e-8af5-c11023c07b09/assets/1439f8eb821258d9e025583b90454a66df8fdc6c3b3804b4e27639b98e4c7a7c.jpg",
+                    "path": "/cursor/stores/user/project-tooling-bot/agents/b567aaf5-ed93-4f3e-8af5-c11023c07b09/assets/1439f8eb821258d9e025583b90454a66df8fdc6c3b3804b4e27639b98e4c7a7c.jpg",
                     "label": "CONCEPT ART, not a photo, not a filing drawing",
                     "placeholder": "The 64 TFLOPS text on the image is placeholder art, NOT a real spec.",
                     "shows": "double-sided cooling fins, prism/optical-laser ports replacing wires, liquid-cooling veins, central core + Syldrun control",
@@ -1014,7 +1014,7 @@ def check_master_ingest -> dict:
                 },
                 "verbatim_": "?",
                 "logged_at": ", America/Los_Angeles",
-                "principles_pointer": "/workspace/legal/09-new-ideas/SYLDRUN-CAM-PIXEL-PRINCIPLES--2026-11-21.md",
+                "principles_pointer": "repo-path/legal/09-new-ideas/SYLDRUN-CAM-PIXEL-PRINCIPLES--2026-11-21.md",
                 "sim": "STEP4--SOLIDWG-CAMPATH.md. (a) Solid can beat fiber on short dense docks when it avoids chip-to-fiber hops or when a lower-loss solid beats the connector stack; mid Si-strip cm can lose to a two-connector jumper; fiber wins meters and up. (b) Camera along the path is monitor and/or parallel read-out, not new bits or watts; tap taxes the main path; cameras typically slower than dedicated telecom PDs for a max-rate single link.",
                 "honesty": "POINTS A DIRECTION only. Does NOT move or close adopted leftover path cap 1.167. Store-feed 1.198 / 1.258 and energy door 1.875 vs 2.8 stay open. needs_measurement. No invented ev. No over-unity. Headlines unchanged. CARD1 and CARD2 stay open. Not a filing.",
             },
@@ -2397,11 +2397,11 @@ def check_master_ingest -> dict:
                 "word_tag": "",
                 "timestamp_PT": " | America/Los_Angeles",
                 "logged_typo_accurately_in_WORDS-MASTER": True,
-                "typo_accurate_words_include": ["frist one", "maybe grok", "MOSAIC Microsoft is early stolen from me", "it's just say there", "see thru or opaque", "best mats", "bouncing and or diffraction", "How's this?"],
+                "typo_accurate_words_include": ["frist one", "maybe project-tooling", "MOSAIC Microsoft is early stolen from me", "it's just say there", "see thru or opaque", "best mats", "bouncing and or diffraction", "How's this?"],
                 "inventorship": "100% the project. review is not a co-inventor.",
                 "new_unique_rows": [238],
                 "knobs": ["HNESTCR1"],
-                "mosaic_and_earlier_x_account": "the claim/belief only, not a verified fact, not a unique mechanism row. Kept only as a private vault note at /workspace/legal/private/MOSAIC-EARLIER-PRISM-CLAIM-BELIEF---PRIVATE.md. A brief counsel-list note drafted at  was removed after  and is not on the counsel list. project said the old X account was deleted and that the owner does not know if the owner should bother counsel and the lawyer because the owner does not have the old account. No accusation is made. An earlier unpublished idea does not by itself establish prior rights or that anyone took the idea. Public dates matter.",
+                "mosaic_and_earlier_x_account": "the claim/belief only, not a verified fact, not a unique mechanism row. Kept only as a private vault note at repo-path/legal/private/MOSAIC-EARLIER-PRISM-CLAIM-BELIEF---PRIVATE.md. A brief counsel-list note drafted at  was removed after  and is not on the counsel list. project said the old X account was deleted and that the owner does not know if the owner should bother counsel and the lawyer because the owner does not have the old account. No accusation is made. An earlier unpublished idea does not by itself establish prior rights or that anyone took the idea. Public dates matter.",
                 "supplies_per_converter_conversion_rate_core": False,
                 "strongest_core_direction_candidate_if_optical_resonator_sampling_works": True,
                 "_invented": False,
@@ -2650,7 +2650,7 @@ def check_master_ingest -> dict:
                 "new_unique_rows": [],
                 "folded_into_existing_rows": [38, 107, 109],
                 "knobs": ["SYLCUD1", "HSYLCTL1"],
-                "deliverable": "/workspace/legal/10-filing-packet/PPA-14/ (PPA-14-specification-and-claims.pdf 14 pp, 22 optional claims; PPA-14-drawings.pdf 13 pp); source /workspace/legal/09-new-ideas/translator-provisional-/",
+                "deliverable": "repo-path/legal/10-filing-packet/PPA-14/ (PPA-14-specification-and-claims.pdf 14 pp, 22 optional claims; PPA-14-drawings.pdf 13 pp); source repo-path/legal/09-new-ideas/translator-provisional-/",
                 "honesty": "No new mechanism. Spec uses only the traced words (source trace file) plus labeled public background. No performance number; the ~99.9983% translator match rate is not used. Trade-secret tuning, tier-to-chip mapping, the secret timing, prices and code are excluded. SYL-S1/S2 and SerDes/DAC/ADC stay open and are not in PPA-14.",
                 "syldrun_safety_draft_in_packet": False,
                 "closes_leftovers": False,
@@ -2714,7 +2714,7 @@ def check_master_ingest -> dict:
                 "new_unique_rows": [],
                 "folded_into_existing_rows": [255],
                 "knobs": ["HSWOFF1"],
-                "step4_quick_test": "see /workspace/legal/09-new-ideas/syldrun-safety-provisional-/STEP4-QUICKTEST-.json",
+                "step4_quick_test": "see repo-path/legal/09-new-ideas/syldrun-safety-provisional-/STEP4-QUICKTEST-.json",
                 "honesty": "Works only if a host can be activated or show a screen; fax path needs an existing fax line; a compromised host is a code-entry security risk; check-downs still unspecified. No owner code values in any file.",
                 "check_downs_still_open": True,
                 "nothing_filed": True
@@ -2887,26 +2887,26 @@ def check_master_ingest -> dict:
                 "live_filing_packet_edited": False
             },
             "v5_max_theory_best_visual_process_cards": [
-                "/workspace/cards/v5-01-CARD2-visual-process.png",
-                "/workspace/cards/v5-02-CARD1-visual-process.png",
-                "/workspace/cards/v5-03-SYL-S1-visual-process.png",
-                "/workspace/cards/v5-04-SYL-S2-visual-process.png",
-                "/workspace/cards/v5-05-KNOWN-LIMIT-visual-process.png",
-                "/workspace/cards/v5-06-AFTER-THE-FACT-STACK-visual-process.png",
-                "/workspace/cards/v5-07-DETERRENCE-visual-process.png",
-                "/workspace/cards/v5-08-PPA-FAMILY-visual-process.png",
-                "/workspace/cards/v5-09-COOLING-RACKS-visual-process.png",
-                "/workspace/cards/v5-10-PRISM-MEMORY-visual-process.png",
-                "/workspace/cards/v5-11-COMPUTE-CORES-visual-process.png",
-                "/workspace/cards/v5-12-MATERIALS-DEVICES-visual-process.png",
-                "/workspace/cards/v5-13-PATH-STORE-FLOW-visual-process.png",
-                "/workspace/cards/v5-14-KEYS-DMZ-TRANSLATOR-visual-process.png",
-                "/workspace/cards/v5-15-SYLDRUN-PRODUCT-visual-process.png",
-                "/workspace/cards/v5-16-SCALE-PIXEL-CAMERA-visual-process.png",
-                "/workspace/cards/v5-17-SPECIAL-TRACKS-visual-process.png",
-                "/workspace/cards/v5-18-EARTH-LAYER-COMBOS-visual-process.png",
-                "/workspace/cards/INDEX---V5.md",
-                "/workspace/cards/INDEX---V5.md",
+                "repo-path/cards/v5-01-CARD2-visual-process.png",
+                "repo-path/cards/v5-02-CARD1-visual-process.png",
+                "repo-path/cards/v5-03-SYL-S1-visual-process.png",
+                "repo-path/cards/v5-04-SYL-S2-visual-process.png",
+                "repo-path/cards/v5-05-KNOWN-LIMIT-visual-process.png",
+                "repo-path/cards/v5-06-AFTER-THE-FACT-STACK-visual-process.png",
+                "repo-path/cards/v5-07-DETERRENCE-visual-process.png",
+                "repo-path/cards/v5-08-PPA-FAMILY-visual-process.png",
+                "repo-path/cards/v5-09-COOLING-RACKS-visual-process.png",
+                "repo-path/cards/v5-10-PRISM-MEMORY-visual-process.png",
+                "repo-path/cards/v5-11-COMPUTE-CORES-visual-process.png",
+                "repo-path/cards/v5-12-MATERIALS-DEVICES-visual-process.png",
+                "repo-path/cards/v5-13-PATH-STORE-FLOW-visual-process.png",
+                "repo-path/cards/v5-14-KEYS-DMZ-TRANSLATOR-visual-process.png",
+                "repo-path/cards/v5-15-SYLDRUN-PRODUCT-visual-process.png",
+                "repo-path/cards/v5-16-SCALE-PIXEL-CAMERA-visual-process.png",
+                "repo-path/cards/v5-17-SPECIAL-TRACKS-visual-process.png",
+                "repo-path/cards/v5-18-EARTH-LAYER-COMBOS-visual-process.png",
+                "repo-path/cards/INDEX---V5.md",
+                "repo-path/cards/INDEX---V5.md",
             ],
             "locked_syldrun_layered_containment_stack": {
                 "rows": list(range(127, 137)),

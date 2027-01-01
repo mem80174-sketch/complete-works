@@ -1,6 +1,6 @@
 # REFEREE-REPORT (self-review)
 
-Credit: the project, with the AI assistant review (Grok Bot). This is written as a hostile referee would write it, so the weak points are known before anyone else finds them.
+Credit: the project, with the AI assistant review (project-tooling). This is written as a hostile referee would write it, so the weak points are known before anyone else finds them.
 
 ## Major
 1. **Novelty.** Every standard-physics effect here (Faraday waves, streaming, Gor'kov trapping, nulling, FDT) is textbook. The contribution is a cheap, calibrated, pre-registered method with open twins, not new physics. The paper must say so up front.

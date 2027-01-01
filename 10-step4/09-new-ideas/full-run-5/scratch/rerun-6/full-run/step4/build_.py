@@ -3,16 +3,16 @@
 import json, os, re, subprocess, collections, csv
 from datetime import datetime
 import markdown
-R = '/workspace/legal/09-new-ideas/full-run-/'; S = R + 'step4/'
+R = 'repo-path/legal/09-new-ideas/full-run-/'; S = R + 'step4/'
 STAMP = datetime.now.strftime('%A, %B %-d, %Y, %-I:%M %p') + ' PT'
 def W(p, t): open(p, 'w').write(t if t.endswith('\n') else t + '\n'); os.chmod(p, 0o600)
 def J(p): return json.load(open(p))
-C = J(S + 'COMBINE-.json'); OLD = J('/workspace/legal/09-new-ideas/run-fullrun-/step4/COMBINE-.json')
+C = J(S + 'COMBINE-.json'); OLD = J('repo-path/legal/09-new-ideas/run-fullrun-/step4/COMBINE-.json')
 SIM = J(S + 'SIM-RESULTS-.json'); AUD = J(S + 'AUDIT-.json'); RR = J(S + 'REGISTRY-RERUN-.json')
-RR0 = J('/workspace/legal/09-new-ideas/run-fullrun-/step4/REGISTRY-RERUN-.json')
+RR0 = J('repo-path/legal/09-new-ideas/run-fullrun-/step4/REGISTRY-RERUN-.json')
 HEAT = J(S + 'HEAT-ALL-ROWS-.json'); MATS = J(S + 'MATS-ION-SCREEN-.json'); TI = J(S + 'TIERS-ALL-ITEMS-.json')
 ID = J(S + 'IDDESC-.json'); F = J(S + 'ROWS-VS-NEW-.json'); PL = J(S + 'PLACEMENT-.json')
-TI0 = J('/workspace/legal/09-new-ideas/run-fullrun-/step4/TIERS-ALL-ITEMS-.json')
+TI0 = J('repo-path/legal/09-new-ideas/run-fullrun-/step4/TIERS-ALL-ITEMS-.json')
 SM = {s['sim']: s for s in SIM['sims']}
 def nm(k, n=70):
     v = ID.get(k); s = v[0] if v else k; s = re.sub(r'\s+', ' ', s); return (s[:n] + '…') if len(s) > n else s

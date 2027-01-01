@@ -1,6 +1,6 @@
 
 import re, glob
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 f=B+'packet-B2-vessel-gyro/src/B2-vessel-gyro-spec.md'; t=open(f).read()
 print(re.findall(r'[^\n]{0,60}Reference numerals in this application are[^\n]{0,60}', t))
 t=t.replace('Reference numerals in this application are 11100-11299 and 200-299.','Reference numerals in this application are 11100-11299.'); open(f,'w').write(t)

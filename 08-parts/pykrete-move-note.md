@@ -16,13 +16,13 @@ Suggested placement: a short “Market potential” section (id="market"), consi
     missing: "Not available yet: test data. Why: no samples made." },
 ```
 
-Score = need × feasibility × market = 3 × 3 × 2 = 18 (Grok Bot estimates, each rated 1 to 5).
+Score = need × feasibility × market = 3 × 3 × 2 = 18 (project-tooling estimates, each rated 1 to 5).
 
 ## Suggested section to paste (not yet added to the Page)
 
 ```tsx
       <Section heading="Market potential" id="market">
-        <Text>Moved here from Wellspring’s product ranking so this Page stays the home for Pykrete-X. Score is need times feasibility times market size, each rated 1 to 5 by Grok Bot (estimates). This is a market snapshot, not a forecast. Other design options on this Page remain available; more than one could be chosen.</Text>
+        <Text>Moved here from Wellspring’s product ranking so this Page stays the home for Pykrete-X. Score is need times feasibility times market size, each rated 1 to 5 by project-tooling (estimates). This is a market snapshot, not a forecast. Other design options on this Page remain available; more than one could be chosen.</Text>
         <Properties items={[
           { label: "Product", value: "Warmcrete (Pykrete-X PX-3) floating platforms and breakwaters" },
           { label: "Project", value: "Pykrete-X" },

@@ -1,7 +1,7 @@
 """: move every pairing that names a sealed / held / trade-secret / military / nuclear item out of the open combine files of combine--fin33/
 into sealed--fin33/SEALED-REDACTED-FROM-OPEN-.json (mode 600). A sealed item's own TIERS entry stays as 'named only'. Only this pass's fin33 files are edited."""
 import json,os,glob
-R='/workspace/legal/09-new-ideas/full-run-/step4/combine--fin33/'; SD='/workspace/legal/09-new-ideas/full-run-/sealed--fin33/'
+R='repo-path/legal/09-new-ideas/full-run-/step4/combine--fin33/'; SD='repo-path/legal/09-new-ideas/full-run-/sealed--fin33/'
 SEAL=('TS-','MS-','NUC','SEAL','INV043','INV303','INV304','INV294','INV379','INV322','INV323','INV365','INV369','INV375','INV385','INV405','INV030','INV296','INV297','INV298','INV299')+tuple('INV%03d'%n for n in range(306,316))
 def s(x): return isinstance(x,str) and x.startswith(SEAL)
 moved={}

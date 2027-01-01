@@ -557,7 +557,7 @@ for sn, (K, n, ty) in SLUDGE.items:
 OUT['S101_C_digester_non_newtonian'] = dict(label='DERIVED: Metzner-Otto effective shear rate ks N (relation PUBLISHED 1957; ks 10 / 11 / 13 ASSUMED); sludge rheology PUBLISHED (Fuereder et al., Water Sci. Technol. 2017 Bonus Issue 1, 276-286, doi 10.2166/wst.2018.111); impeller size and speed ASSUMED', rows=S101,
     note='shear-thinning plus a yield stress leaves still zones far from the mixer; the alternating protocol (CH2) is the tool for that regime; cavern size needs the mixer power number (bench or maker data)')
 # ===================== F7 salt wick =====================
-REL = '/workspace/legal/09-new-ideas/released-four-dec10'
+REL = 'repo-path/legal/09-new-ideas/released-four-dec10'
 Lw = open(REL + '/data/nist-water-sat.txt').read.splitlines; hdr = Lw[0].split('\t'); ip_ = hdr.index('Pressure (kPa)')
 SATp = {float(l.split('\t')[0]): float(l.split('\t')[ip_]) for l in Lw[1:]}; KSp = sorted(SATp)
 def psat(T):

@@ -4,7 +4,7 @@ NOT quantum entanglement (nothing here is a superposition, a Bell correlation or
 Lane A = the linked holder (the link sees both arrivals, waits for both inside a meeting window, passes the shared value only if both agree, else holds and retries). Lane B = standard dual-rail pair with a
 synchronizer and a checker (no shared midpoint: each side samples on its own clock edge). All fault rates and costs are assumptions (A)."""
 import sys, os, json, math, random
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, "/workspace/legal/10-software-code"); sys.path.insert(0, os.path.abspath(HERE + "/../work-race-2026-11-18"))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, "repo-path/legal/10-software-code"); sys.path.insert(0, os.path.abspath(HERE + "/../work-race-2026-11-18"))
 from swstack import common as CO
 from swstack.translator import timing as TM
 from race_common import Evaluator, coord_descent

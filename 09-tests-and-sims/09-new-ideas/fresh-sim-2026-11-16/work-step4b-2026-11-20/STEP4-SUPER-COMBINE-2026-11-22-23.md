@@ -54,9 +54,9 @@ Per / /: every already-run public sim set is in this step4, and new sims needed 
 
 **No combo on paper closes CARD1 (mid 4.888 vs 5.000, best 18.476 vs 21.238) or store-feed (1.198 / generous 1.258).** Path cap 1.167 and energy door 1.875 vs 2.8 are also unmoved. All still need bench measurement.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 176/176, the 214, word tags 563, ev sims this run 0, no-misses C=826.
 - Unique rows added in this authorized pass: #173 HCHGLANE1 / HRDMARK1, #174 HSHLDWID1, #175 HGIANTDR1 / HOPENSIDE1 / HFUSEBX1, #176 HCONVMTR1 / HMETER1.

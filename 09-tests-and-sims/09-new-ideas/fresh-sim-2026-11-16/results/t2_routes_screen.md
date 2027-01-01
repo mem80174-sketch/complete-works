@@ -180,7 +180,7 @@ A region is **feasible** here when the model floors at least one package (T1/T2 
 
 ---
 
-## 5. Questions for project (please choose or replace)
+## 5. Questions for project (choose or replace)
 
 These are asked because you said "ask anything needed." None of the answers is pre-selected. Whatever you pick, the hook-up remains an **implementation option (review) until you choose it**.
 

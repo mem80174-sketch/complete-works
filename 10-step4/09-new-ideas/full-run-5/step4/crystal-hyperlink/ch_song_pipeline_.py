@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path("/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
+ROOT = Path("repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
 sys.path.insert(0, str(ROOT))
 import ch_compose_equation_t4460u as C
 import ch_note_pool_equation_t4460u as NP

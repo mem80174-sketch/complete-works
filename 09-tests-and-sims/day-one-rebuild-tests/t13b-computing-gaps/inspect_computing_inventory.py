@@ -1,7 +1,7 @@
 """Stage 1: Exhaustive Computing-Family Gap Audit across REGISTER.csv, dossiers, filings, prior tests, and WORDS-COMPLETE.jsonl."""
 import csv, glob, hashlib, json, os, re
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t13b-computing-gaps"
 os.makedirs(f"{work}/raw", exist_ok=True)
 os.makedirs(f"{work}/private", exist_ok=True)
@@ -22,7 +22,7 @@ comp_kw = [
 ]
 
 # 2. Check all filed texts in filings-rigor-review-2026-12-28/work/txt/
-txt_dir = "/workspace/legal/filings-rigor-review-2026-12-28/work/txt"
+txt_dir = "repo-path/legal/filings-rigor-review-2026-12-28/work/txt"
 filing_txts = sorted(glob.glob(f"{txt_dir}/*.txt"))
 print(f"Filed texts found in {txt_dir}: {len(filing_txts)} (60.txt exists: {os.path.exists(f'{txt_dir}/60.txt')})")
 if os.path.exists(f"{txt_dir}/60.txt"):

@@ -1,6 +1,6 @@
 # Closed-Loop Coal-Stack & Sub-Furnace Refinery Retrofit - Step 4 v2 Results (Master Row #451)
 
-- v2 trigger: project asked "Ok can it be improved?"  and approved all 5 physics-backed upgrades with "All please".
+- v2 trigger: project asked "Ok can it be improved?"  and approved all 5 physics-backed upgrades with "All".
 - v1 files are kept unchanged in this folder (and copied to v1-baseline/) for side-by-side comparison.
 - First-order physics, chemistry and economics pointers, not proof. Conservation of mass, energy and chemistry enforced; no over-unity. Syldrun stays out of all commercial savings models .
 - Provenance: upgrades v2-3 (REO polishing), v2-4 (fail-open damper) and v2-5 (5% starter pod) began as optional engineering choices A1-A3 in the v1 sealed file; project adopted them with. Upgrades v2-1 and v2-2 are optional heat/acid accounting upgrades adopted by the same approval. Nothing filed, sent, paid or published.

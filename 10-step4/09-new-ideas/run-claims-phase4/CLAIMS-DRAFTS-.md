@@ -295,7 +295,7 @@ Nothing in this file is filed, sent, paid, or unsealed. Filed packets were not e
 **Source tags:** PN-6 draft,P42,P43,Phase 2 A8,
 
 ## Phase 2 finding (free screen, not a clearance)
-Leftover or pressure-dropped steam to electricity standing alone is PUBLIC / NEAR (US 7,870,734 B2, US 7,458,219 B2, US 7,975,483 B2). Open ground, if any: isolated-riser retrofit with tenant credit, owner credit, or tools/hydraulics (all kept), plus optional worker warmth and a tenant vote if the saving is small. A lesser 'just make power from leftover steam' option stays  and is not distinct. Sim kW stays out of claims.
+Leftover or pressure-dropped steam to electricity standing alone is PUBLIC / NEAR (US 7,870,734 B2, US 7,458,219 B2, US 7,975,483 B2). Open ground, if any: isolated-riser retrofit with tenant credit, owner credit, or tools/hydraulics (all kept), plus optional worker warmth and a tenant vote if the saving is small. A lesser 'make power from leftover steam' option stays  and is not distinct. Sim kW stays out of claims.
 
 Lesser / lower-tier versions that are better than, equal to, or just under today's market stay as buyer options  and are never pruned as dominated. If they overlap named prior art they are **not** used as core independents.
 

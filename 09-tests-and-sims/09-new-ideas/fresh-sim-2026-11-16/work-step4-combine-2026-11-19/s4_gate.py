@@ -18,7 +18,7 @@ for src, mid, t in d["unmapped"]:
     if key not in B.UNM: un.append(key)
 chk("G1", f"every idea-like message since day one is mapped to a class or classified ({len(d['unmapped'])} classified, {sum(r['A'] > 0 or r['B'] > 0 or r['C'] > 0 for r in d['classes'])} classes in use)", not un, un[:10])
 cs = d["c_ids"]; cls = {c["id"] for c in lex["classes"]}
-M = open("/workspace/legal/WORDS-MASTER.txt", errors="replace").read()
+M = open("repo-path/legal/WORDS-MASTER.txt", errors="replace").read()
 miss = []
 for tid in cs:
     if not re.match(r"t\d{4}u$", tid): continue

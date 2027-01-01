@@ -3,7 +3,7 @@ from rapidocr_onnxruntime import RapidOCR
 ocr=RapidOCR()
 out={}
 for n in ['PPA-FS-A','PPA-FS-B','PPA-FS-C','PPA-FS-D','PPA-FS-E','PPA-FS-F','PPA-FS-G']:
-    pdf=f'/workspace/legal/10-filing-packet/{n}/{n}-drawings.pdf'
+    pdf=f'repo-path/legal/10-filing-packet/{n}/{n}-drawings.pdf'
     d=f'/tmp/ocr_{n}'; os.makedirs(d,exist_ok=True)
     subprocess.run(['pdftoppm','-r','110','-png',pdf,d+'/p'],check=True)
     pages=[]

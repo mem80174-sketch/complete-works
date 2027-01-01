@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import sys, re, json, os
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
+P = 'repo-path/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
 B = P + '/backups/pre-dec11-update'
 res = json.load(open('/tmp/dc_res.json'))
 spec = open(P + '/src/PPA-B2-DC-spec.md').read()

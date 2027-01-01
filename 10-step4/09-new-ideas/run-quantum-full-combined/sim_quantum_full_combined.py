@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Full Combined Quantum Physics & Engineering Simulation ( - )
-Consistent with ACIS-239 baseline (run-3-quantum-options-/sim_3_quantum_options.py).
+Consistent with ref-item-239 baseline (run-3-quantum-options-/sim_3_quantum_options.py).
 
 Modules:
   1. Optical-Shapes Combination (Ball/Biconcave fan-out + Cone-Funnel + Aspheric/Axicon/Spherical exit)
@@ -511,7 +511,7 @@ def run_module_5_couplers_and_fab():
     # Gaussian lateral offset coupling loss: eta = exp(-(dx/w0)^2)
     # Angular tilt coupling loss: eta_ang = exp(-(pi * w0 * theta / lambda)^2)
     w0_bare_um = 2.5
-    w0_exp_um = 31.3  # Expanded-beam flat microlens (matches ACIS-239 0.443 dB at 10 um!)
+    w0_exp_um = 31.3  # Expanded-beam flat microlens (matches ref-item 0.443 dB at 10 um!)
     lam_um = 0.737
 
     def coupling_loss_db(dx_um: float, theta_mrad: float, w0_um: float) -> float:
@@ -520,7 +520,7 @@ def run_module_5_couplers_and_fab():
         eta_ang = math.exp(-((math.pi * w0_um * theta_rad / lam_um) ** 2))
         return db_from_eta(eta_lat * eta_ang)
 
-    # Verify ACIS-239 baseline exact match at 10 um lateral, 0 mrad:
+    # Verify ref-item baseline exact match at 10 um lateral, 0 mrad:
     loss_bare_10um = coupling_loss_db(10.0, 0.0, w0_bare_um)
     loss_exp_10um = coupling_loss_db(10.0, 0.0, w0_exp_um)
     assert abs(loss_bare_10um - 69.4871) < 0.01
@@ -758,10 +758,10 @@ def run_module_6_thermal_and_apertures():
 # =============================================================================
 def run_integrated_option_reranking(m1, m2, m3, m4, m5, m6):
     # Re-evaluate Option 1, Option 2, Option 3 with ALL upgrades integrated
-    # Option 2 (Solid-State Crystal): gains 225x collector (ACIS-239) + Serrodyne HOM boost (0.18% -> 98.9%)
+    # Option 2 (Solid-State Crystal): gains 225x collector (ref-item) + Serrodyne HOM boost (0.18% -> 98.9%)
     # + 24.49% fewer qubits (Color Code d=5) + 0.05 ns Crystal-LightGate (< 0.15 mW for 1024 switches)
     # + 0.008 dB expanded-beam + OIS cryo handoff + 1.7x thermal conductance from 8-12 micro-windows.
-    opt2_base_ent_hz = 24310.1  # ACIS-239 with 3D collector
+    opt2_base_ent_hz = 24310.1  # ref-item with 3D collector
     eta_serr_1pass = m4["multipass_loop_sweep"][0]["two_photon_ent_eff_pct_0.3dB"] / 100.0
     opt2_matched_ent_hz = opt2_base_ent_hz * eta_serr_1pass  # matched-color effective rate
 
@@ -780,7 +780,7 @@ def run_integrated_option_reranking(m1, m2, m3, m4, m5, m6):
             "rank": 2,
             "option": "Option 3: Hybrid 3D Open-Middle Trapped-Ion / Neutral-Atom (UHV + Hex Inner Frame + OIS/Microlens)",
             "vacuum_needed": True,
-            "effective_matched_ent_rate_Hz": 608.0,  # ACIS-239 baseline (ions are naturally identical, no serrodyne needed)
+            "effective_matched_ent_rate_Hz": 608.0,  # ref-item baseline (ions are naturally identical, no serrodyne needed)
             "qec_qubits_d5": 37,
             "tier1_decode_ns": 15000.0,  # fluorescence readout ~15 us
             "ranking_shifted": False,

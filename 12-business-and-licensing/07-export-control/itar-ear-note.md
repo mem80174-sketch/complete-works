@@ -15,6 +15,6 @@ Prepared 12 Nov 2026 (Pacific Time). **Not legal advice. Attorney review strongl
 ## Rules for project
 1. Don't send the carrier text or drawings to anyone outside the US, or to foreign nationals, until counsel says it's fine.
 2. Don't post the carrier Page publicly before filing and before counsel review.
-3. Never add classified or government-provided information to any file (the Pages are stored on Cursor servers).
+3. Never add classified or government-provided information to any file (the Pages are stored on project-tooling servers).
 4. If USPTO issues a secrecy order, follow it exactly and call a patent attorney.
 5. For any future deal with the US Navy or a shipyard, an export-control attorney should classify the data first. Optional free resource: the State Department DDTC (https://www.pmddtc.state.gov) handles commodity-jurisdiction requests.

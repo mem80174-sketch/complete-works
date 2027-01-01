@@ -1,6 +1,6 @@
 import csv, json, os
 H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H)
-L='/workspace/legal/'; N=L+'09-new-ideas/'
+L='repo-path/legal/'; N=L+'09-new-ideas/'
 J=lambda n: json.load(open('raw/'+n+'.json'))
 S=J('system'); T=J('timing'); R=J('retest'); P=J('partners')
 v1,v2,v3,v4,v5,v6=[J(n) for n in ('v1_tracer','v2_echo','v3_hyperid','v4_pullup','v5_cone','v6_tags')]

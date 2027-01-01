@@ -4,9 +4,9 @@ from variants import pick
 H=html.escape
 rows=json.load(open('../master_rows.json'))
 L=json.load(open('../ledger-final2.json')); byid={e['id']:e for e in L}
-tiers=json.load(open('/workspace/legal/09-new-ideas/run-full-phase1-/step4/TIERS-ALL-ITEMS-.json'))
+tiers=json.load(open('repo-path/legal/09-new-ideas/run-full-phase1-/step4/TIERS-ALL-ITEMS-.json'))
 VAR,SEALEDV,HOLDV=pick
-OUT='/workspace/legal/09-new-ideas/chain-coverage-/packets'
+OUT='repo-path/legal/09-new-ideas/chain-coverage-/packets'
 FILED=[('PPA-1','64/204,907','Self-propelled long-body service and care vehicle with interlocked deployable work bay'),('PPA-2','64/204,951','Floating fibre-reinforced ice module and foam-cored cementitious pontoon'),('PPA-3','64/204,976','Lightweight hull structure for large floating structures'),('PPA-4','64/204,991','Co-located power island and modular compute campus'),('PPA-5','64/205,008','Orbital solar compute blocks and rechargeable energy-return packs'),('PPA-6','64/205,021','Multi-fab industrial park with standard modular fab-shell kit'),('PPA-FS-A','64/205,038','Optical memory hold-until-change and value-dependent path'),('PPA-FS-B','64/205,050','Intake cone, inner door, and indexing release'),('PPA-FS-C','64/205,061','Multi-lane path family, loss-map placement, and branching'),('PPA-FS-D','64/205,065','Edge-length store, front buffer, and local recycle'),('PPA-FS-E','64/205,075','Function-placed material regions, sectioned unit, and functional rack frame'),('PPA-FS-F','64/205,084','Control layer coordinating the foregoing apparatus'),('PPA-FS-G','64/205,090','Container and rack enclosures, wall-and-floor racks, housings, and flood / empty / seal'),('PPA-14','64/205,094','Compatibility-bridging GPU software platform'),('PPA-15','64/205,101','Systems and methods for marking, one-way gates and containment'),('PPA-16','64/205,358','Chambered energy and signal cable paths with full-volume carrier packing'),('PPA-17','64/206,028','Light-decoded hybrid processor core, multi-lane three-way signal converter body, and energy-conversion arrangements'),('PPA-18','64/206,175','Equal-length branching superlink with shared spare'),('PPA-19','64/209,179','Modular self-building factory system'),('PPA-20A','64/209,196','Build detail A'),('PPA-20B','64/209,206','Build detail B'),('PPA-20C','64/209,170','Build detail C'),('PPA-20D','64/209,236','Build detail D (factory)'),('PN-3','64/209,221','Standard cooling block'),('PN-4','64/209,213','Improvement families applied to earlier filings'),('PN-6','64/209,228','Steam-riser-preserving heating retrofit'),('PN-7','64/209,246','Water-side building retrofits')]
 BUN={
  'A':dict(code='PN-8A',docket='JX-PPA-030',base=4000,title='Rack, path, signal and compute chain completions: rack feet, pads and whole-rack wrap; almost-closed vented stacked pipe; store-and-feed-free super path to the processing unit; no-light and small versions; and further light, timing, store and control versions',
@@ -51,7 +51,7 @@ def chain_names(n):
             lst.append(f"{nm}{tag}")
         out[tier]=lst
     return out
-CSS=open('/workspace/legal/09-new-ideas/run-file-packets-/scratch/PN-6-spec.html').read
+CSS=open('repo-path/legal/09-new-ideas/run-file-packets-/scratch/PN-6-spec.html').read
 CSS=re.search(r'<style>(.*?)</style>',CSS,re.S).group(1)
 def spec(b):
     B=BUN[b]; D=B['docket']; num=B['base']

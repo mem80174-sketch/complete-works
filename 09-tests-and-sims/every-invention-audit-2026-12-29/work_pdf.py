@@ -6,7 +6,7 @@ from reportlab.lib import colors
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from xml.sax.saxutils import escape
-D='/workspace/legal/every-invention-audit-2026-12-29'
+D='repo-path/legal/every-invention-audit-2026-12-29'
 fr=glob.glob('/usr/share/fonts/**/DejaVuSans.ttf',recursive=True)
 pdfmetrics.registerFont(TTFont('F',fr[0])); pdfmetrics.registerFont(TTFont('FB',fr[0].replace('DejaVuSans.ttf','DejaVuSans-Bold.ttf')))
 pdfmetrics.registerFontFamily('F',normal='F',bold='FB',italic='F',boldItalic='FB')

@@ -4,7 +4,7 @@ append §§23.16-23.20 + figures (rendered with build_pdf.py's own CSS via headl
 Also applies the same text fixes + appended sections to the .md so a future rebuild matches. project pt473u authorised."""
 import os, re, sys, base64, subprocess, shutil
 import pymupdf as fitz
-PC="/workspace/legal/09-new-ideas/prism-concept"; V3=os.path.dirname(os.path.abspath(__file__))
+PC="repo-path/legal/09-new-ideas/prism-concept"; V3=os.path.dirname(os.path.abspath(__file__))
 PDF=f"{PC}/CONCEPT-PRISM-OPTICAL-STACK.pdf"; MD=f"{PC}/CONCEPT-PRISM-OPTICAL-STACK.md"; BK=f"{PC}/backups/20261116-pre-v3"
 assert os.path.isfile(f"{BK}/CONCEPT-PRISM-OPTICAL-STACK.pdf") and os.path.isfile(f"{BK}/CONCEPT-PRISM-OPTICAL-STACK.md")
 FONT="/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"; COL=(0x11/255,)*3

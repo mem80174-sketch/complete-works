@@ -2,9 +2,9 @@
 Two-way ordered pairs, hub-fair scorer, 0 skipped. LOOP: each round, every new knob absorbs its top-5 partners' words
 (combo-of-combos); repeat until no knob's top-10 changes (fixed point) or 8 rounds. Low/zero pairs cycled back and listed."""
 import json,re,sys,numpy as np
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from step4_scorer import hub_fair_scores, top10_concentration
-d=json.load(open('/workspace/legal/09-new-ideas/run-altermag-c2c-/step4/COMBINE--ITEMS.json'))
+d=json.load(open('repo-path/legal/09-new-ideas/run-altermag-c2c-/step4/COMBINE--ITEMS.json'))
 ids,texts,orig=list(d['ids']),list(d['texts']),list(d['orig'])
 src=open('combine_.py').read
 ns={'json':json}; exec('r='+src.split("for k,t,o in PREV+NEW")[0].split("\nr=",1)[1],ns)

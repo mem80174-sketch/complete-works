@@ -7,8 +7,8 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 os.umask(0o077)
-OUT = "/workspace/legal/step4-dayone-2026-12-31"
-REBUILD = "/workspace/legal/day-one-rebuild-2026-12-29"
+OUT = "repo-path/legal/step4-dayone-2026-12-31"
+REBUILD = "repo-path/legal/day-one-rebuild-2026-12-29"
 
 ts_now = datetime.datetime.now.strftime("%Y-%m-%d %H:%M:%S PT")
 
@@ -590,10 +590,10 @@ os.chmod(dst_tgz + ".sha256", 0o600)
 
 # Final protected claim-file checksum check
 checksum_files = [
-    "/workspace/legal/09-new-ideas/ppa-386-lanes-draft/SHA256SUMS.txt",
-    "/workspace/legal/09-new-ideas/packet-057-earth-detector-network/SHA256SUMS.txt",
-    "/workspace/legal/09-new-ideas/HELD-B2-rocket-engine/SHA256SUMS.txt",
-    "/workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SHA256SUMS.txt",
+    "repo-path/legal/09-new-ideas/ppa-386-lanes-draft/SHA256SUMS.txt",
+    "repo-path/legal/09-new-ideas/packet-057-earth-detector-network/SHA256SUMS.txt",
+    "repo-path/legal/09-new-ideas/HELD-B2-rocket-engine/SHA256SUMS.txt",
+    "repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SHA256SUMS.txt",
 ]
 cs_ok = True
 for cf in checksum_files:

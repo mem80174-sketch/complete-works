@@ -5,7 +5,7 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 
-PPA = "/workspace/legal/09-new-ideas/catcher-v2-planetary-ppa-452"
+PPA = "repo-path/legal/09-new-ideas/catcher-v2-planetary-ppa-452"
 SPEC_MD = os.path.join(PPA, "SPECIFICATION-452-CATCHER-V2.md")
 SPEC_PDF = os.path.join(PPA, "SPECIFICATION-452-CATCHER-V2.pdf")
 

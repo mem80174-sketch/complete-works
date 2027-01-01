@@ -13,7 +13,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph
 from reportlab.lib.units import inch
 
 os.umask(0o077)
-BASE = Path("/workspace/legal/unfiled-sealed-nonsecret-2026-12-20")
+BASE = Path("repo-path/legal/unfiled-sealed-nonsecret-2026-12-20")
 RENDER_DIR = BASE / "tier-figures-render-check"
 RENDER_DIR.mkdir(exist_ok=True, mode=0o700)
 

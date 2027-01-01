@@ -1,6 +1,6 @@
 # Musical equation for the public compose
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 The WAV is generated exactly from this equation (plus the documented filters, fades and 16-bit quantization), so it is reproducible. Seed 4460, sr=44100, duration=60 s, fade=0.5 s, peak -3 dBFS.
 

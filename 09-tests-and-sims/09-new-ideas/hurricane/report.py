@@ -1,8 +1,8 @@
 import json,subprocess,os,markdown,re
-R='/workspace/legal/09-new-ideas/hurricane-/'
+R='repo-path/legal/09-new-ideas/hurricane-/'
 X=json.load(open(R+'sims/SIMS--RESULTS.json')); N=X['new']
 D=json.load(open(R+'step4/sims/SUPERMAX--RESULTS.json'))
-NU=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+NU=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
 E=N['storm_energy_86']; IM=N['impactor_86']['cases']; DL=N['delivery_86']['paths']; SC=N['sst_cool_86']; EF=N['evap_film_86']; SD=N['seedling_86']
 ST=N['steer_86']; DA=N['drag_array_86']; HV=N['harvest_86']; TE=N['space_tether_86']; BM=N['beam_86']; SG=N['surge_gate_86']['by_tier']; SP=N['ship_platform_86']
 L=[];A=L.append
@@ -60,7 +60,7 @@ A('Wave-pump durability and real cooling rate (OPPEX broke in ~17 h); pump field
 A('## 9. Legal flags (added to the Dec 7 counsel list)\n')
 A('ENMOD (1977, US party; hostile environmental modification banned); Outer Space Treaty (1967; orbital weapons, authorization and liability); NOAA weather-modification reporting (15 CFR Part 908; report at least 10 days before any seeding/film/pump trial); export controls (ITAR USML Cat. XV / EAR 9A515, 6A, 0A606) for space, beaming and sensor pieces; ocean permits (MPRSA, BOEM/USACE); FCC/FAA for beaming and kites; 35 USC 181 secrecy-order risk.\n')
 A('## 10. New sealed choices #85–#94 (optional ideas, NOT picked; the to accept or decline)\n')
-sealed=open('/workspace/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md').read
+sealed=open('repo-path/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md').read
 for l in sealed.split('\n'):
     m=re.match(r'^(8[5-9]|9[0-4])\. (.*)$',l)
     if m: A(f"- **#{m.group(1)}** {m.group(2)}")

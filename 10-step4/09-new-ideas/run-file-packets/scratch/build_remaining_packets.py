@@ -11,14 +11,14 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.colors import HexColor, black
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-file-packets-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-file-packets-")
 OUTR = ROOT / "packets"
 SCR = ROOT / "scratch"
 FEE_URL = "https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule"
 FEE_NOTE = "USPTO fee schedule, Effective January 19, 2025 (Last revised November 1, 2026)"
 FEE_PROV = "65.00"
 FEE_SIZE = "90.00"
-DRAW_ROOT = Path("/workspace/legal/09-new-ideas/run-drawings-phase3-/families")
+DRAW_ROOT = Path("repo-path/legal/09-new-ideas/run-drawings-phase3-/families")
 
 # Existing 20C row will be merged later
 RESULTS = []
@@ -456,7 +456,7 @@ def main:
     ]
 
     # PPA-19: copy existing PDFs, new card only
-    src19 = Path("/workspace/legal/ppa-19-packet-2026-11-27")
+    src19 = Path("repo-path/legal/ppa-19-packet-2026-11-27")
     docket, family = "JX-PPA-019", "PPA-19"
     out = OUTR / f"{docket}-{family}"
     out.mkdir(parents=True, exist_ok=True); out.chmod(0o700)
@@ -489,8 +489,8 @@ def main:
     print(f"BUILT {docket} {family} spec={sp} draw={ds} total={total}")
 
     # 20A
-    md20a = load("/workspace/legal/09-new-ideas/run-pn2-fix-/drafts/PPA-20A-SPEC-BODY-.md")
-    claims20a = load("/workspace/legal/ppa-20-build-detail-draft/src/claims.md")
+    md20a = load("repo-path/legal/09-new-ideas/run-pn2-fix-/drafts/PPA-20A-SPEC-BODY-.md")
+    claims20a = load("repo-path/legal/ppa-20-build-detail-draft/src/claims.md")
     md20a = md20a + "\n\n" + claims20a
     title20a = ("BUILD DETAIL, PARTS LISTS AND ASSEMBLY ORDER FOR SERVICE AND CARE VEHICLES, "
                 "FLOATING MODULES AND HULLS, POWER AND COMPUTE CAMPUSES, ORBITAL COMPUTE BLOCKS "
@@ -508,8 +508,8 @@ def main:
     )
 
     # 20B
-    md20b = load("/workspace/legal/09-new-ideas/run-pn2-fix-/drafts/PPA-20B-SPEC-BODY-.md")
-    claims20b = load("/workspace/legal/ppa-20b-build-detail-draft/src/claims.md")
+    md20b = load("repo-path/legal/09-new-ideas/run-pn2-fix-/drafts/PPA-20B-SPEC-BODY-.md")
+    claims20b = load("repo-path/legal/ppa-20b-build-detail-draft/src/claims.md")
     md20b = md20b + "\n\n" + claims20b
     title20b = ("BUILD DETAIL, PARTS LISTS AND ASSEMBLY ORDER FOR INTAKE AND RELEASE, PATH FAMILIES, "
                 "EDGE STORES AND RECYCLE, FUNCTION-PLACED REGIONS AND FUNCTIONAL RACK FRAMES, "
@@ -527,8 +527,8 @@ def main:
     )
 
     # PN-4 / PPA-21
-    md4 = load("/workspace/legal/09-new-ideas/run-pick5-/ppa21/PPA-21-IMPROVEMENTS-PROVISIONAL-DRAFT-.md")
-    add4 = load("/workspace/legal/09-new-ideas/run-claims-phase4-/updated-drafts/PN-4-LICENSE-CHAIN-MODES-ADDENDUM-.md")
+    md4 = load("repo-path/legal/09-new-ideas/run-pick5-/ppa21/PPA-21-IMPROVEMENTS-PROVISIONAL-DRAFT-.md")
+    add4 = load("repo-path/legal/09-new-ideas/run-claims-phase4-/updated-drafts/PN-4-LICENSE-CHAIN-MODES-ADDENDUM-.md")
     md4 = md4 + "\n\n## License-chain modes addendum ( / )\n\n" + clean_working_banners(add4)
     title4 = first_h1_or("PN-4 (PPA-21) improvements applied to eighteen filed provisionals", md4)
     build_from_md(
@@ -544,7 +544,7 @@ def main:
     )
 
     # PN-3
-    md3 = load("/workspace/legal/09-new-ideas/run-pick5-/pn3/PN-3-FIN-BLOCK-PROVISIONAL-DRAFT-.md")
+    md3 = load("repo-path/legal/09-new-ideas/run-pick5-/pn3/PN-3-FIN-BLOCK-PROVISIONAL-DRAFT-.md")
     title3 = first_h1_or("Pumped thin-fin liquid cooling block", md3)
     build_from_md(
         "PN-3", "JX-PPA-022", title3, md3,
@@ -557,7 +557,7 @@ def main:
     )
 
     # PN-5A
-    md5a = load("/workspace/legal/09-new-ideas/run-pick5-/split/PN-5A-WATER-WASTE-AND-PROTECTIVE-WORKS-DRAFT-.md")
+    md5a = load("repo-path/legal/09-new-ideas/run-pick5-/split/PN-5A-WATER-WASTE-AND-PROTECTIVE-WORKS-DRAFT-.md")
     title5a = first_h1_or("Civilian twins, group A (Water, waste and protective works)", md5a)
     build_from_md(
         "PN-5A", "JX-PPA-024A", title5a, md5a,
@@ -572,7 +572,7 @@ def main:
     )
 
     # PN-5B
-    md5b = load("/workspace/legal/09-new-ideas/run-pick5-/split/PN-5B-REMOTE-POWER-AND-FUEL-DRAFT-.md")
+    md5b = load("repo-path/legal/09-new-ideas/run-pick5-/split/PN-5B-REMOTE-POWER-AND-FUEL-DRAFT-.md")
     title5b = first_h1_or("Civilian twins, group B (Remote power and fuel)", md5b)
     build_from_md(
         "PN-5B", "JX-PPA-024B", title5b, md5b,
@@ -586,7 +586,7 @@ def main:
     )
 
     # PN-5C
-    md5c = load("/workspace/legal/09-new-ideas/run-pick5-/split/PN-5C-SPACE-SERVICES-DRAFT-.md")
+    md5c = load("repo-path/legal/09-new-ideas/run-pick5-/split/PN-5C-SPACE-SERVICES-DRAFT-.md")
     title5c = first_h1_or("Civilian twins, group C (Space services)", md5c)
     build_from_md(
         "PN-5C", "JX-PPA-024C", title5c, md5c,
@@ -601,7 +601,7 @@ def main:
     )
 
     # PN-5D
-    md5d = load("/workspace/legal/09-new-ideas/run-pick5-/split/PN-5D-LOGISTICS-VEHICLES-AND-METHODS-DRAFT-.md")
+    md5d = load("repo-path/legal/09-new-ideas/run-pick5-/split/PN-5D-LOGISTICS-VEHICLES-AND-METHODS-DRAFT-.md")
     title5d = first_h1_or("Civilian twins, group D (Logistics, vehicles and methods)", md5d)
     build_from_md(
         "PN-5D", "JX-PPA-024D", title5d, md5d,
@@ -614,7 +614,7 @@ def main:
     )
 
     # PN-6
-    md6 = load("/workspace/legal/09-new-ideas/run-pick5-/b1/PN-6-STEAM-RISER-RETROFIT-PROVISIONAL-DRAFT-.md")
+    md6 = load("repo-path/legal/09-new-ideas/run-pick5-/b1/PN-6-STEAM-RISER-RETROFIT-PROVISIONAL-DRAFT-.md")
     title6 = first_h1_or("Steam-riser-preserving heating retrofit", md6)
     build_from_md(
         "PN-6", "JX-PPA-028", title6, md6,
@@ -627,7 +627,7 @@ def main:
     )
 
     # PN-7 without sewage
-    md7 = strip_pn7_sewage(load("/workspace/legal/09-new-ideas/run-claims-phase4-/updated-drafts/PN-7-WATER-SIDE-RETROFITS-PROVISIONAL-DRAFT-.md"))
+    md7 = strip_pn7_sewage(load("repo-path/legal/09-new-ideas/run-claims-phase4-/updated-drafts/PN-7-WATER-SIDE-RETROFITS-PROVISIONAL-DRAFT-.md"))
     title7 = first_h1_or(
         "Water-side building retrofits: a flood-water heat sink with protective mats; an isolated in-unit heat-pump loop rejecting into a fibre-ice store (ice always above, fire / heat below); and a managed passive wall loop",
         md7,

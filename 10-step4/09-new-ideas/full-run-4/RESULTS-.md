@@ -63,7 +63,7 @@ the (, verbatim): ""
 - PICK202 (Split drive: hydraulic cylinders + linear guides + shea): HWTBRACK1 2.49/1.245; HC5 2.372/1.186; HMAXPACK1 2.372/1.186; CC-TOWERS 2.372/1.186
 - PICK203 (Closed box: 45 ft x 102 in x 11 ft 6 in with its own st): HWTBRACK1 2.49/1.245; HC5 2.372/1.186; HMAXPACK1 2.372/1.186; CC-TOWERS 2.372/1.186
 - PICK208 (Power nose with no seats holding the inverter stack, a): HWTBRACK1 2.927/0.976; HSPILL2 2.778/0.926; HPOCKRACK 2.303/1.151; IMP--RACKBAY 2.606/0.745
-- PICK214 (Water model (Grok's): ocean-primary seawater desal on P): INV317 1.408/1.877; INV262 1.349/1.854; PICK197 1.266/1.9; HCONRACK1 1.398/1.748
+- PICK214 (Water model (project-tooling's): ocean-primary seawater desal on P): INV317 1.408/1.877; INV262 1.349/1.854; PICK197 1.266/1.9; HCONRACK1 1.398/1.748
 - PICK253 (Blastema-style regrow: each unit carries spare "stem" m): HSPILL2 2.403/0.437; IMP--RACKBAY 2.108/0.703; HSPYPRINT1 1.675/1.047; PICK09 1.675/1.047
 - PICK257 (Telomere-style counters: every part carries a use-cycle): HSPILL2 2.403/0.437; IMP--RACKBAY 2.108/0.703; PICK09 1.675/1.047; HSPYPRINT1 1.675/1.047
 - PICK260 (Naked-mole-rat-style fault containment: tissue-like loc): PICK64 2.468/1.41; HSPILL2 2.388/1.393; PICK232 2.379/1.322; HCRMANTIS1 2.212/1.327
@@ -226,7 +226,7 @@ All went through the combine as pointers; no detail is in this file or in chat.
 ## ADDENDUM / — folded into this run
 - **Log gaps closed:** "Keep all", "All", – are now in the words master (verbatim, marked as logged late). **EXP-1 to EXP-5 stay the** adopted exploration paths (confirmed). New exploration paths stay only EXP-8, EXP-10 and EXP-11 (–).
 - **Combine after fold-in:** 1,857 items, 3,446,592 pairs both ways, 0 skipped; hub check 0.386 (just under 0.40); P-tier #317 share 0.35.
-- **New making methods:** HLIGHTCUT1 light-cut / dot-through (+ ACIS-14 page A; builds on #7/#10/#12/#155) and HMAKEALL1 regular light / waves / injection / chemicals / molecular removal . New family "Making methods" added to the best + C/M/P tiers.
+- **New making methods:** HLIGHTCUT1 light-cut / dot-through (+ ref-item page A; builds on #7/#10/#12/#155) and HMAKEALL1 regular light / waves / injection / chemicals / molecular removal . New family "Making methods" added to the best + C/M/P tiers.
 - **Sims:** registry 426, 0 errors, tests 61/61, needs_sim 0.
 - Full comparison: 09-new-ideas/lightcut-/RESULTS--.md.
 

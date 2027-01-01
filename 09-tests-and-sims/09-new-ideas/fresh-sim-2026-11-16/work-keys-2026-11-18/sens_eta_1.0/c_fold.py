@@ -2,7 +2,7 @@
 """PHASE A2 content: fold-in index. (1) the dated idea-log entries tagged to registry items by keyword; (2) the 9-question post mapped to the redo; (3) the 28 joins (inventor pick  18 Nov);
 (4) pointers to the combo pass and space pass results. Parsing only, no sims. Output: results/ideas_index.json"""
 import re, json
-LOG="/workspace/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md"
+LOG="repo-path/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md"
 KEY=[("chip line: latch, HoldGate, TwinPath, gating",r"latch|holdgate|hold gate|twinpath|twin path|gate|bounce|prism|window|shutter|laser|waveguide|hollow"),
 ("towers, stacking, scale, shapes",r"tower|stack|layer|die|scale|shape|slot|sizes?|tile"),
 ("heating and cooling media",r"cool|heat|cold|radiator|gel|liquid|gas|paste|powder|water|ice|steam|thermal|temperature|pcm|fluid|organic|dust|solar|volcanic|insulat|blanket|foil"),

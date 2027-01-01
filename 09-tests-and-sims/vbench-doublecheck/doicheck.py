@@ -1,7 +1,7 @@
 import json,re,subprocess,urllib.request,concurrent.futures as cf
 dois=[l.strip().rstrip('.') for l in open('/tmp/dois.txt') if l.strip()]
-files=subprocess.run(['git','-C','/workspace/vbench-repo','ls-files'],capture_output=True,text=True).stdout.split()
-txt={f:open('/workspace/vbench-repo/'+f,errors='ignore').read() for f in files if f.endswith(('.md','.bib','.cff'))}
+files=subprocess.run(['git','-C','repo-path/vbench-repo','ls-files'],capture_output=True,text=True).stdout.split()
+txt={f:open('repo-path/vbench-repo/'+f,errors='ignore').read() for f in files if f.endswith(('.md','.bib','.cff'))}
 def meta(d):
     import time; time.sleep(0.4)
     try:

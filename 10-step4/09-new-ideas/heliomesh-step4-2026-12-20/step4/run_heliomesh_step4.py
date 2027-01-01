@@ -1,9 +1,9 @@
 import os, sys, re, json, math, collections, glob, hashlib
 import numpy as np
 
-RUN_DIR = "/workspace/legal/09-new-ideas/heliomesh-step4-2026-12-20"
+RUN_DIR = "repo-path/legal/09-new-ideas/heliomesh-step4-2026-12-20"
 R = RUN_DIR + "/step4/"
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 # Load exact item builder from fin35 + 
 fin35_src = open(G + "09-new-ideas/full-run-/step4/run_combine__fin35.py").read

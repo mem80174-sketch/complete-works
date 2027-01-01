@@ -6,7 +6,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 
 os.umask(0o077)
-OUT = "/workspace/legal/unfiled-sealed-nonsecret-2026-12-20"
+OUT = "repo-path/legal/unfiled-sealed-nonsecret-2026-12-20"
 S4 = json.load(open(f"{OUT}/step4/STEP4-UNFILED-NONSECRET-RESULTS.json"))
 
 # 1. PRIVATE INVENTORY (MD + CSV)
@@ -27,7 +27,7 @@ INV_ROWS = [
     ("INV-M03", "Adaptive Multi-Spectral Signature-Management & Thermal-Masking Hardware Panels (S-B, S-C1, S-C2, S-C4, S-D4, S-E3)", "STEALTH- & SEALED-REVIEW-", "No", "Yes (physical tiles, skins, relay panels)", "INCLUDED -> MYSTERIUM-MIL-001 Part III", "Per  instruction; hardware only; flag 35 USC 181 / ITAR / EAR review"),
     ("INV-M04", "Hardened Modular Field, Fortification, Power-Router & Rescue Platforms (S-D1, S-E1/E2/E5/E6, S-G1/G2/G4, S-I2, S-J2, S-L4)", "SEALED-REVIEW- & MILITARY-NUCLEAR-PINNED-CHECK", "No", "Yes (structural/mechanical/power hardware)", "INCLUDED -> MYSTERIUM-MIL-001 Part IV", "Per  instruction; non-weaponized defensive/rescue/logistics; flag ITAR / EAR review"),
     ("INV-N01", "Small Modular Civilian Energy-Only Micro-Thermal Power Unit & Passive Decay-Heat Containment (#43 / MS-39)", "12-nuclear-energy-only-review & run-step4-sealed-all-against-all-", "No", "Yes (containment vessel & passive heat sink)", "SEPARATE PRIVATE PACKET -> MYSTERIUM-NUC-PRIVATE-001", "Kept strictly separate from all other packets; flagged for the decision & counsel/AEA/35 USC 181 review"),
-    ("SEP-01", "HelioMesh, HelioMesh Prime, Sun Ring, Ground Hub, On-Board Comms & HelioMesh Space Spiders (#322, #323, #365, #369, #375)", "PN-8H & heliomesh-step4-2026-12-20", "No", "Yes", "HANDLED SEPARATELY", "Being prepared in /workspace/legal/heliomesh-us-provisional-2026-12-20 (not overwritten)"),
+    ("SEP-01", "HelioMesh, HelioMesh Prime, Sun Ring, Ground Hub, On-Board Comms & HelioMesh Space Spiders (#322, #323, #365, #369, #375)", "PN-8H & heliomesh-step4-2026-12-20", "No", "Yes", "HANDLED SEPARATELY", "Being prepared in repo-path/legal/heliomesh-us-provisional-2026-12-20 (not overwritten)"),
     ("FIL-01", "18 of 21 UNFILED-21-AUDIT packets (JX-PPA-041 through 055, 057, 062, 063, 064) + Q4K/Dome/SeaCity + Dec 16 ideas + Console/Display", "MYSTERIUM-BUNDLE-001..005 (64/224,718..727) & MYSTERIUM-HX6-002A/B (64/224,730..732)", "YES (Dec 18, 2026)", "Yes", "EXCLUDED (ALREADY FILED)", "Verified in filed_log_2026-12-18.json and filing_queue_2026-12-18.json"),
     ("TS-EX01", "#296-#299 Making Cascade, Stretch-Bond Process Methods & Picks #1-#4 (TS-MC1, TS-MC2, TS-LY1, TS-TR1/ST1)", "SECRET-VS-FILE-DECISIONS-", "No", "No (in-house process)", "EXCLUDED (GENUINE TRADE SECRET)", "Hidden manufacturing process steps; cannot be learned by product teardown"),
     ("TS-EX02", "MS-22 Crystal-Growth Process & #306/#308 In-House BAs Growth/Multi-Chamber Process", "SECRET-VS-FILE-DECISIONS-", "No", "No (in-house process)", "EXCLUDED (GENUINE TRADE SECRET)", "In-house fabrication chamber/process; file-before-sale trigger only if equipment sold"),
@@ -49,11 +49,11 @@ inv_md = [
     "CONFIDENTIAL - PRIVATE RECORD OF the project. Nothing filed, submitted, uploaded, paid, or sent.",
     "",
     "## 1. Why the Rocket Was Stored as a Trade Secret",
-    "On December 11, 2026, project stated regarding the hybrid rocket concept: 'Regardless it is .' Because of that secrecy-order caution, the Dec 11 study (HYBRID-ROCKET-SOLAR-DIAMOND-RECHARGER-DEC11) was placed in /workspace/legal/trade-secrets-private/ as a private/held study rather than a public packet, and the earlier rocket-engine/nozzle item (#58) was held in PN-8H. Under the reverse-engineering test (SECRET-VS-FILE-DECISIONS--PRIVATE-2026-11-26.md), physical rocket pumps, check valves, feed paths, nozzles, deployable solar arms, and diamond compound-eye optics CAN be reverse engineered by inspection or teardown once built or deployed, so they are NOT genuine trade secrets and are now prepared in MYSTERIUM-UNF-001 for the review.",
+    "On December 11, 2026, project stated regarding the hybrid rocket concept: 'Regardless it is .' Because of that secrecy-order caution, the Dec 11 study (HYBRID-ROCKET-SOLAR-DIAMOND-RECHARGER-DEC11) was placed in repo-path/legal/trade-secrets-private/ as a private/held study rather than a public packet, and the earlier rocket-engine/nozzle item (#58) was held in PN-8H. Under the reverse-engineering test (SECRET-VS-FILE-DECISIONS--PRIVATE-2026-11-26.md), physical rocket pumps, check valves, feed paths, nozzles, deployable solar arms, and diamond compound-eye optics CAN be reverse engineered by inspection or teardown once built or deployed, so they are NOT genuine trade secrets and are now prepared in MYSTERIUM-UNF-001 for the review.",
     "",
     "## 2. Summary Counts",
     "- Total unfiled/sealed/military/nuclear hardware items prepared for the review: **16 modular invention groups** across **4 under-100-sheet provisional packets** (MYSTERIUM-UNF-001: 5 parts; MYSTERIUM-UNF-002: 6 parts; MYSTERIUM-MIL-001: 4 parts; MYSTERIUM-NUC-PRIVATE-001: 1 separate private nuclear part).",
-    "- Handled separately (not overwritten): **1 family** (HelioMesh / HelioMesh Prime / Sun Ring / Ground Hub / HelioMesh Comms / HelioMesh Space Spiders in /workspace/legal/heliomesh-us-provisional-2026-12-20).",
+    "- Handled separately (not overwritten): **1 family** (HelioMesh / HelioMesh Prime / Sun Ring / Ground Hub / HelioMesh Comms / HelioMesh Space Spiders in repo-path/legal/heliomesh-us-provisional-2026-12-20).",
     "- Already filed through Dec 18, 2026 (excluded to avoid duplication): **18 of 21** UNFILED-21-AUDIT packets plus Q4K/Dome/SeaCity, Dec 16 ideas, and Console/Display (MYSTERIUM-BUNDLE-001 through 005, MYSTERIUM-HX6-002A/B, MYSTERIUM-FIL-*).",
     "- Excluded genuine trade secrets (named only, cannot be reverse engineered or research reservations): **6 trade-secret groups** (TS-EX01 through TS-EX06).",
     "- Excluded weapons-adjacent / treaty-prohibited concepts: **1 policy/treaty hold group** (TS-EX07: S-A, S-C3, S-F5, S-F6, S-F7, S-H).",
@@ -151,7 +151,7 @@ ss_lines = [
     "  2. MYSTERIUM-UNF-002 (Exhaust-Heat Zones, Lane Shaper, Heat-Spreading Seed, Vault Physical Bridge, Sealed Security Hardware, Crystal-Stack/Probe/Acoustic/Timing)",
     "  3. MYSTERIUM-MIL-001 (Military-Tier Protective Body Armor, Military Hybrid Vessel, Adaptive Signature-Management Panels, Hardened Field/Rescue Platforms - flagged for 35 USC 181 / export review)",
     "  4. MYSTERIUM-NUC-PRIVATE-001 (Separate Private Track: Small Civilian Energy-Only Micro-Thermal Unit - strictly separate, flagged for the decision & counsel/AEA/35 USC 181 review)",
-    "- HelioMesh is being prepared separately in /workspace/legal/heliomesh-us-provisional-2026-12-20 and was not overwritten.",
+    "- HelioMesh is being prepared separately in repo-path/legal/heliomesh-us-provisional-2026-12-20 and was not overwritten.",
 ]
 open(f"{OUT}/SAFE-SUMMARY-2026-12-20.md", "w").write("\n".join(ss_lines) + "\n")
 

@@ -256,7 +256,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - the words the row cites:, 
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
-### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-s
+### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-s
 - 
 - ready note: NOT YET AT THE CEILING: no improvement loop over the options for it: its sim records carry worst/middle/best only, no grid of the options to combine (ready note needs P reached from the full combine, not 0 improvements)
 - inputs by class: {"PUBLIC": 1}
@@ -311,15 +311,15 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - the words the row cites:, 
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
-### INV325 IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", 
+### INV325 IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", 
 - 
 - ready note: NOT YET AT THE CEILING: 1 QUESTION input(s) on its lines (no source found in the words); no improvement loop over the options for it: its sim records carry worst/middle/best only, no grid of the options to combine (ready note needs P reached from the full combine, not 0 improvements)
 - inputs by class: {"QUESTION": 1, "PUBLIC": 1}
 - the words the row cites: 
 - of those, not referenced in any of its sims: -
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
-  - question: For INV325 (IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D), what value or range of yours should the sim use for: all shares?
-### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solvency: Interactive 3D
+  - question: For INV325 (IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D), what value or range of yours should the sim use for: all shares?
+### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solvency: Interactive 3D
 - 
 - ready note: NOT YET AT THE CEILING: 1 optional-chosen input(s) where the words were found or the input needs a code read; sims not yet re-run with the values; no improvement loop over the options for it: its sim records carry worst/middle/best only, no grid of the options to combine (ready note needs P reached from the full combine, not 0 improvements)
 - inputs by class: {"QUESTION": 1}

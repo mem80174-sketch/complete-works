@@ -1,7 +1,7 @@
 """Job B Stage 1: Exhaustive Rocket, Engine, Ship, Pod, Catcher, Lander, Mission, Fuel, Battery, Hull, Heat-Shield, Comms/Guidance & Robot-on-Ship Gap Audit."""
 import csv, glob, hashlib, json, os, re
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t03-review-d-gaps"
 os.makedirs(f"{work}/raw", exist_ok=True)
 os.makedirs(f"{work}/private", exist_ok=True)

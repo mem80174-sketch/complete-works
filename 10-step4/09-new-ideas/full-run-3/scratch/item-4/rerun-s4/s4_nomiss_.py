@@ -12,8 +12,8 @@ import json, os, re, datetime
 from pathlib import Path
 from collections import defaultdict
 
-LEGAL = Path("/workspace/legal")
-W = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+LEGAL = Path("repo-path/legal")
+W = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 WORDS = LEGAL / "WORDS-MASTER.txt"
 INV = LEGAL / "INVENTIONS-MASTER.md"
 OUT_MD = W / "NO-MISSES-AUDIT--2026-11-21.md"

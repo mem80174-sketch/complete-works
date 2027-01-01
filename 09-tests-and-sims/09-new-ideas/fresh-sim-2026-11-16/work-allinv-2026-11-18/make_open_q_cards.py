@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
 from PIL import Image
 
-OUT = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/visuals-open-2026-11-18")
+OUT = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/visuals-open-2026-11-18")
 W, H, DPI = 1080, 1920, 100
 
 GREY = "#d9dde3"

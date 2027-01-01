@@ -29,8 +29,8 @@ from s4b_stack_cup_formation_t2696u import (
     cup_geometry,
 )
 
-OUT = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
-CARDS = Path("/workspace/cards")
+OUT = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+CARDS = Path("repo-path/cards")
 FONT_REG = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 

@@ -8,7 +8,7 @@ Tier 3 selective hop-past: wireless EM / mmWave / THz; micron acoustic scoped to
 Private (mode 600). Modeled pointers, not silicon measurements. No over-unity, no invented TB/s."""
 import os, json, math
 os.umask(0o077)
-OUT = "/workspace/legal/bundle-11-3d-conical-stack-2026-12-27"
+OUT = "repo-path/legal/bundle-11-3d-conical-stack-2026-12-27"
 C_KM_S = 299792.458
 CU_PS_PER_MM = {"worst": 150.0, "middle": 110.0, "best": 80.0}  # repeatered on-chip copper, first-order
 RF_TRX_PS = {"worst": 40.0, "middle": 20.0, "best": 10.0}  # transceiver latency overhead

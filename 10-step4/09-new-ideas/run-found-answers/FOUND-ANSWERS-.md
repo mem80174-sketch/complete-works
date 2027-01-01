@@ -16,7 +16,7 @@ Every match below is a **confirm-or-replace** candidate only. The owner must con
 
 - `WORDS-MASTER.txt` from day one (Part A, #0001) through, including later t-id appends. Part B (earlier partial / snippets) was used only as a cross-check.
 - Filed-18 specification text copies at `09-new-ideas/run-pick14-/scratch/filetxt/`.
-- Inventions master, `project-DECISIONS.md`, `DECISIONS-ROUND-2026-11-17.md`, C6 card answers, C-series / invent-seeds notes (the quotes only), notebook transcript (`NOTEBOOK-TRANSCRIPT-.md`), screenshot indexes (`screenshots-`, `screenshots-`), private-log Grok shares the owner pointed at, and unfiled PN-4 draft tables (optional, labeled as such).
+- Inventions master, `project-DECISIONS.md`, `DECISIONS-ROUND-2026-11-17.md`, C6 card answers, C-series / invent-seeds notes (the quotes only), notebook transcript (`NOTEBOOK-TRANSCRIPT-.md`), screenshot indexes (`screenshots-`, `screenshots-`), private-log project-tooling shares the owner pointed at, and unfiled PN-4 draft tables (optional, labeled as such).
 - No separate clipboard-item log was found. Screenshot batches checked here are account or Patent Center images, not answers to these cards.
 - Start checksums for this run: protected **54/54**, packets **132/132**.
 
@@ -352,7 +352,7 @@ No words found on hazardous and chemical waste handling as a difference for this
 
 **The words (verbatim):**
 
-- grok-share- msg 1; logged under, (America/Los_Angeles) — the words
+- project-tooling-share- msg 1; logged under, (America/Los_Angeles) — the words
 
 [Chat quote omitted]
 
@@ -370,11 +370,11 @@ Weak partial only.
 
 **The words (verbatim):**
 
-- grok-share- msg 1; logged under, (America/Los_Angeles); the message in a shared Grok chat, later pointed to on Friday, November 27, 2026, about 9:40– — the words
+- project-tooling-share- msg 1; logged under, (America/Los_Angeles); the message in a shared project-tooling chat, later pointed to on Friday, November 27, 2026, about 9:40– — the words
 
 [Chat quote omitted]
 
-- grok-share- msg 5, (America/Los_Angeles) — the words
+- project-tooling-share- msg 5, (America/Los_Angeles) — the words
 
 [Chat quote omitted]
 
@@ -384,9 +384,9 @@ Weak partial only.
 
 **What is covered:** A water plan with desalination (ocean connection as the main), storage, transport, and tunnels, in the share messages and in a later X-post summary in the words.
 
-**What is still missing:** What would make deployable desalination packs different from older desalination gear; a pack-level, pointable difference for this PN-5 family. This is a system-level water plan, not a pack design. Later Grok-written pitch text is not counted as the (see P33 note).
+**What is still missing:** What would make deployable desalination packs different from older desalination gear; a pack-level, pointable difference for this PN-5 family. This is a system-level water plan, not a pack design. Later project-tooling-written pitch text is not counted as the (see P33 note).
 
-The share messages are counted as the. Detailed model/pitch text produced by Grok in those shares is not treated as the answer.
+The share messages are counted as the. Detailed model/pitch text produced by project-tooling in those shares is not treated as the answer.
 
 ## P32 — PN-5, dual-use utility tunnels
 
@@ -396,7 +396,7 @@ The share messages are counted as the. Detailed model/pitch text produced by Gro
 
 **The words (verbatim):**
 
-- grok-share- msg 1; logged under, (America/Los_Angeles) — the words
+- project-tooling-share- msg 1; logged under, (America/Los_Angeles) — the words
 
 [Chat quote omitted]
 
@@ -420,7 +420,7 @@ The share messages are counted as the. Detailed model/pitch text produced by Gro
 
 [Chat quote omitted]
 
--, (America/Los_Angeles) — the words. The “came from grok too” clause is a source caveat for pitch text; the rest is the description of the idea
+-, (America/Los_Angeles) — the words. The “came from project-tooling too” clause is a source caveat for pitch text; the rest is the description of the idea
 
 [Chat quote omitted]
 
@@ -428,11 +428,11 @@ The share messages are counted as the. Detailed model/pitch text produced by Gro
 
 [Chat quote omitted]
 
-**What is covered:** In the words the owner describes HelioMesh as a space energy idea (smaller start-now version, then a larger follow-on) whose purpose ,” plus a use of extra power for spacecraft or the ISS. The owner also said the HelioMesh / HelioMesh Prime write-ups came from Grok.
+**What is covered:** In the words the owner describes HelioMesh as a space energy idea (smaller start-now version, then a larger follow-on) whose purpose ,” plus a use of extra power for spacecraft or the ISS. The owner also said the HelioMesh / HelioMesh Prime write-ups came from project-tooling.
 
-**What is still missing:** A description, in the words, of how power is sent as a beam to a remote site and what would make that different from older beamed-power work; a pointable part. Grok-written pitch/spec text is not treated as the answer (caveat).
+**What is still missing:** A description, in the words, of how power is sent as a beam to a remote site and what would make that different from older beamed-power work; a pointable part. project-tooling-written pitch/spec text is not treated as the answer (caveat).
 
-Weak partial. Do not import Grok share body text as the.
+Weak partial. Do not import project-tooling share body text as the.
 
 ## P34 — PN-5, on-orbit rescue (civil)
 

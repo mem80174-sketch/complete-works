@@ -135,7 +135,7 @@ out["T5_yukawa"] = dict(label="HYPOTHETICAL Yukawa-style extra force V = -G m1 m
     verdict="Excluded: the rig's best reach is |alpha| ~ %.1e, many orders of magnitude above existing torsion-balance limits (|alpha| < 1e-2 to 1e-3 at mm-cm). The droplet trap is too soft-noisy and the test mass too small. Keep the term only as a teaching example of how a fifth-force search is parameterized." % float(np.nanmin(amin)))
 out["noise_model"] = NOISE; out["runs_per_arm"] = NRUN; out["alpha_two_sided_per_channel"] = 0.0125; out["power"] = 0.8; out["seed"] = SEED
 out["principle"] = "The simulation cannot prove any of these terms exist. It shows where the real bench should look and how small an effect it could catch."
-out["credit"] = "the project, with the AI assistant review (Grok Bot)"
+out["credit"] = "the project, with the AI assistant review (Project-tooling Bot)"
 wnew(VB/"VB-A-TERMS-RESULTS-.json", json.dumps(out, indent=1, default=float))
 for k, v in out.items:
     if isinstance(v, dict) and "channels" in v: print(k, {c: (None if x.get("mde_eps_80pct_power") is None else "%.3g" % x["mde_eps_80pct_power"]) for c, x in v["channels"].items})

@@ -3,7 +3,7 @@
 # Labels: PUBLIC (cited value, not rounded), DERIVED (computed from PUBLIC), MODELED (model output), ASSUMED (input swept worst / mid / best).
 import json, math, itertools, os
 H = os.path.dirname(os.path.abspath(__file__))
-R4 = json.load(open('/workspace/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))
+R4 = json.load(open('repo-path/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))
 NIR = dict(R4['NIR_pct_2025e']); NIR.update({'zinc (refined)': 73, 'niobium': 100, 'magnesium metal (>75, lower bound used)': 75})
 OUT = {}
 def tiers(configs):

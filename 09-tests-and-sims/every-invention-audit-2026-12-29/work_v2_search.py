@@ -1,5 +1,5 @@
 import re,sys,glob
-T='/workspace/legal/filings-rigor-review-2026-12-28/work/txt/'
+T='repo-path/legal/filings-rigor-review-2026-12-28/work/txt/'
 F={}
 for i in range(1,62):
     L=open(T+f'{i:02d}.txt',errors='replace').read().split('\n')

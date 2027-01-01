@@ -4,8 +4,8 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 
-RUN_DIR = '/workspace/legal/09-new-ideas/heliomesh-step4-2026-12-20'
-REDIR_JSON = '/workspace/legal/09-new-ideas/full-run-/scratch/redirected--combine-fin35/workspace__legal__09-new-ideas__heliomesh-step4-2026-12-20__step4__HELIOMESH-STEP4-SUMMARY.json'
+RUN_DIR = 'repo-path/legal/09-new-ideas/heliomesh-step4-2026-12-20'
+REDIR_JSON = 'repo-path/legal/09-new-ideas/full-run-/scratch/redirected--combine-fin35repo-path__legal__09-new-ideas__heliomesh-step4-2026-12-20__step4__HELIOMESH-STEP4-SUMMARY.json'
 DST_JSON = os.path.join(RUN_DIR, 'step4', 'HELIOMESH-STEP4-SUMMARY.json')
 shutil.copy2(REDIR_JSON, DST_JSON)
 S = json.load(open(DST_JSON))
@@ -129,8 +129,8 @@ open(os.path.join(RUN_DIR, 'SKIPPED-AND-LOW-RANKED-HELIOMESH-STEP4-2026-12-20.md
 
 nomiss = f'''# No-Misses Audit - HelioMesh Step 4 (Dec 20, 2026)
 
-- Words master source: /workspace/legal/WORDS-MASTER.txt (day one through )
-- Inventions master source: /workspace/legal/INVENTIONS-MASTER.md
+- Words master source: repo-path/legal/WORDS-MASTER.txt (day one through )
+- Inventions master source: repo-path/legal/INVENTIONS-MASTER.md
 - Messages checked: **{S['words_master_entries_checked']:,}**
 - Ideas and instructions found: **{S['ideas_found']:,}**
 - Already exact / mapped: **{S['already_exact']:,}**
@@ -225,7 +225,7 @@ for root, dirs, files in os.walk(RUN_DIR):
     for fn in files:
         os.chmod(os.path.join(root, fn), 0o600)
 
-subprocess.run('sha256sum /workspace/legal/09-new-ideas/chain-coverage-/packets/JX-PPA-036-PN-8H/PN-8H-specification.pdf /workspace/legal/09-new-ideas/chain-coverage-/packets/JX-PPA-036-PN-8H/PN-8H-drawings.pdf /workspace/legal/INVENTIONS-MASTER.md > ' + os.path.join(RUN_DIR, 'CHECKSUMS-END.txt'), shell=True, check=True)
+subprocess.run('sha256sum repo-path/legal/09-new-ideas/chain-coverage-/packets/JX-PPA-036-PN-8H/PN-8H-specification.pdf repo-path/legal/09-new-ideas/chain-coverage-/packets/JX-PPA-036-PN-8H/PN-8H-drawings.pdf repo-path/legal/INVENTIONS-MASTER.md > ' + os.path.join(RUN_DIR, 'CHECKSUMS-END.txt'), shell=True, check=True)
 assert open(os.path.join(RUN_DIR, 'CHECKSUMS-START.txt')).read == open(os.path.join(RUN_DIR, 'CHECKSUMS-END.txt')).read, 'CHECKSUM MISMATCH!'
 snap = os.path.join(RUN_DIR, 'SNAPSHOT-HELIOMESH-STEP4-2026-12-20.tgz')
 with tarfile.open(snap, 'w:gz') as tf:

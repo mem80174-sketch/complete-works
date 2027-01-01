@@ -1,6 +1,6 @@
 import json,gen,merge,bundle_d
 from docs import md2pdf,TODAY,FEEURL,S
-ROOT='/workspace/legal/09-new-ideas/chain-coverage-'
+ROOT='repo-path/legal/09-new-ideas/chain-coverage-'
 def items(b): B=gen.BUN[b]; return ', '.join(B['keys']+['#'+str(n) for n in B['rows']])
 p=f'''# BUNDLING PLAN ()
 

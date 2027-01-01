@@ -9,10 +9,10 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 
 os.umask(0o077)
-OUT = "/workspace/legal/unfiled-sealed-nonsecret-2026-12-20"
+OUT = "repo-path/legal/unfiled-sealed-nonsecret-2026-12-20"
 S4 = json.load(open(f"{OUT}/step4/STEP4-UNFILED-NONSECRET-RESULTS.json"))
-SB15A_TPL = "/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/03-MYSTERIUM-BUNDLE-001-PTO-SB-15A-UNSIGNED.pdf"
-SB16_TPL = "/workspace/legal/sb16-signer/template/sb0016.pdf"
+SB15A_TPL = "repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/03-MYSTERIUM-BUNDLE-001-PTO-SB-15A-UNSIGNED.pdf"
+SB16_TPL = "repo-path/legal/sb16-signer/template/sb0016.pdf"
 
 # Define all 4 packets with clean non-overlapping reference-numeral blocks and structured figures
 PACKETS = [
@@ -105,7 +105,7 @@ PACKETS = [
                 "name": "Zero-Contact Load-Bearing Fluid and Field Levitation Core, Switchoff Third-Phone Hardware, and Micro-Strand Extrusion Die",
                 "sim_id": "SIM-UNF-05",
                 "base_num": 500,
-                "earlier": "Earlier Dec 11 load-bearing fluid levitation study (ACIS-157), reclassified from private hold to reverse-engineerable hardware.",
+                "earlier": "Earlier Dec 11 load-bearing fluid levitation study (ref-item-157), reclassified from private hold to reverse-engineerable hardware.",
                 "figs": [
                     ("FIG. 6", "Zero-Contact Fluid-Field Levitation Core, Switchoff Handset & Extrusion Die", [
                         (500, "Load-Bearing Suspended Inner Core", 210, 570, 200, 55),
@@ -183,7 +183,7 @@ PACKETS = [
                 "name": "Vault Physical Air-Gap Bridge with Mutually Exclusive Rotating Turret and Non-Rotating Quick-Connect Transfer",
                 "sim_id": "SIM-UNF-09",
                 "base_num": 1400,
-                "earlier": "Earlier Dec 11 Vault Physical Bridge study (ACIS-159), reclassified as reverse-engineerable mechanical/electromechanical hardware.",
+                "earlier": "Earlier Dec 11 Vault Physical Bridge study (ref-item-159), reclassified as reverse-engineerable mechanical/electromechanical hardware.",
                 "figs": [
                     ("FIG. 4", "Vault Physical Air-Gap Bridge (Perpendicular Standby, Dual Shutters & Crank Lift)", [
                         (1400, "Ingress Port with Interlocked Shutter A", 90, 560, 195, 55),

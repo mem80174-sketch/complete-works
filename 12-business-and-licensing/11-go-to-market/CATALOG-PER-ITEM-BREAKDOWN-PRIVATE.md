@@ -2261,7 +2261,7 @@ Mid is the planning mid royalty in dollars per year **if** the mid sales assumpt
 - **Market reach:** global. Buyers outside the US: Global materials, thermal, and components buyers (EU, Japan, Korea, Taiwan, UK). Defense or space grades: US + allied. Suppliers outside the US: EU, Japan, Korea, and world commodity vendors for commercial classes; reserved recipes are not sourced from catalogs and stay sealed. Export-control: Some specialty, space, or defense grades can be EAR-controlled; reserved recipes never leave sealed files.
 
 
-### #218 — Inputs ; and a standing apply-all rule: make sure diodes are...
+### #218 — Inputs ; and a standing apply-all rule: ensure diodes are...
 - **C/M/P:** C    **Category:** optical memory, hold-until-change, and light-path core    **Role:** addon
 - **Ownership:** combo WITH PUBLIC PIECES
 - **Filing status:** FILED Nov 23: PPA-FS-F 64/205,084
@@ -2837,7 +2837,7 @@ Mid is the planning mid royalty in dollars per year **if** the mid sales assumpt
 Inventorship 100% the project. review is not a co-inventor. Nothing in this file is a quote, an offer, or a forecast.
 
 
-## ACIS-14 rows #286–#289 (PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
+## ref-item rows #286–#289 (PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
 
 | # | Item | C/M/P | Mid | Worst / Best | Reach | Buyers outside US |
 |---|---|---|---|---|---|---|
@@ -2880,7 +2880,7 @@ Inventorship 100% the project. review is not a co-inventor. Nothing in this file
 - **Market reach:** global. Buyers outside the US: Global materials, thermal, and components buyers (EU, Japan, Korea, Taiwan, UK). Defense or space grades: US + allied. Suppliers outside the US: EU, Japan, Korea, and world commodity vendors for commercial classes; reserved recipes are not sourced from catalogs and stay sealed. Export-control: Some specialty, space, or defense grades can be EAR-controlled; reserved recipes never leave sealed files.
 
 
-## ACIS-14 row #290 (civilian opt-in lane;; PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
+## ref-item row #290 (civilian opt-in lane;; PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
 
 ### #290 — SURROUNDINGS MESH + OPT-IN OUTSIDE-SYSTEM HELP: consent-gated licensed add-on services to nearby outside systems (PPA-18 draft, civilian lane)
 - **Ownership:** combo WITH PUBLIC PIECES
@@ -2891,7 +2891,7 @@ Inventorship 100% the project. review is not a co-inventor. Nothing in this file
 - **Market reach:** global. Buyers outside the US: Global server, switch, and cable OEMs (Taiwan, EU, Japan, Korea). Defense or radiation-hard variants: US + allied. Suppliers outside the US: Taiwan, China (commercial commodity only, counsel on supply-chain policy), EU, Japan, Korea connector and cable houses. Export-control: Some high-speed / encryption-capable links can be EAR-controlled.
 
 
-## ACIS-14 row #291 (deep-space safe sensing/relay;; PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
+## ref-item row #291 (deep-space safe sensing/relay;; PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
 
 ### #291 — DEEP-SPACE SENSING + RELAY MESH: marked-path forward/back relay for mapping and early warning beyond current reach (PPA-18 draft, safe sensing lane)
 - **Ownership:** combo WITH PUBLIC PIECES
@@ -2902,7 +2902,7 @@ Inventorship 100% the project. review is not a co-inventor. Nothing in this file
 - **Market reach:** global. Buyers outside the US: Global server, switch, and cable OEMs (Taiwan, EU, Japan, Korea). Defense or radiation-hard variants: US + allied. Suppliers outside the US: Taiwan, China (commercial commodity only, counsel on supply-chain policy), EU, Japan, Korea connector and cable houses. Export-control: Some high-speed / encryption-capable links can be EAR-controlled.
 
 
-## ACIS-14 row #292 (through-pass + radar-like mapping/health check;; PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
+## ref-item row #292 (through-pass + radar-like mapping/health check;; PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
 
 ### #292 — THROUGH-PASS + RADAR-LIKE MAPPING & HEALTH CHECK: measure/map objects, planets and space equipment, verify health, warn and plan evacuation/supplies (PPA-18 draft, safe sensing lane)
 - **Ownership:** combo WITH PUBLIC PIECES
@@ -2913,7 +2913,7 @@ Inventorship 100% the project. review is not a co-inventor. Nothing in this file
 - **Market reach:** global. Buyers outside the US: Global industrial-automation and inspection buyers (EU, Japan, Korea, Taiwan, UK). Defense radar / sonar / EO/IR: US + allied, EAR/ITAR. Suppliers outside the US: EU, Japan, Korea, and Taiwan sensor and optics vendors; world commodity imagers for commercial variants. Export-control: Defense radar, sonar, and EO/IR are commonly EAR/ITAR; commercial inspection sensors are typically global.
 
 
-## ACIS-14 row #293 (two-way hum/vibration transducers;; PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
+## ref-item row #293 (two-way hum/vibration transducers;; PPA-18 FILED Nov 25, 2026, 64/206,175 (receipt 12:18 AM ET /). Older 'NOT FILED' / 'draft' wording about PPA-18 is historical.)
 
 ### #293 — HUM/VIBRATION TWO-WAY TRANSDUCERS (guitar principle): harvest stray hum/vibration for power and run in reverse for controlled sound/vibration (sensing, signaling, cooling, defense), amplify to boost signal/power/sound/vibration where more is wanted (gain from input energy only, no over-unity); active noise damping (PPA-18 draft)
 - **Ownership:** combo WITH PUBLIC PIECES
@@ -2924,14 +2924,14 @@ Inventorship 100% the project. review is not a co-inventor. Nothing in this file
 - **Market reach:** global. Buyers outside the US: Global data-center operators and cooling OEMs in the EU, UK, Japan, Korea, Singapore, Australia, and the Middle East. Military / space thermal: US + allied. Suppliers outside the US: EU, Japan, Korea, and Taiwan cooling-equipment vendors; world commodity metals and fluids for commercial variants. Reserved media stay sealed and are not quoted here. Export-control: Ordinary commercial cooling is typically global; space or military thermal may be EAR/ITAR.
 
 
-## ACIS-14 row #294 (fusion + propulsion; SEALED, named only; still not in any filing)
+## ref-item row #294 (fusion + propulsion; SEALED, named only; still not in any filing)
 
 ### #294 — FUSION "MINI SUN" ENERGY + FAST PLASMA/ION PROPULSION — SEALED, NAMED ONLY
 - **Ownership:** the .
 - **Status:** SEALED research/design lane. NOT in PPA-18, NOT in any public or buyer-safe catalog. Named only. Its own private step-4 run.
 - **Why sealed:** nuclear/fusion (Atomic Energy Act / DOE) and export-controlled propulsion (ITAR/EAR); possible 35 USC 181 secrecy order. LAWYER FLAG (counsel).
 - **Price:** OPEN (sealed / nuclear named-only row; not priced here). Real physics only; no over-unity; all performance OPEN.
-- **Detail:** 09-tests-and-sims/09-new-ideas/acis14-run/sealed/FUSION-AND-PROPULSION-LANE-SEALED.md (project and counsel only).
+- **Detail:** 09-tests-and-sims/09-new-ideas/ref-item14-run/sealed/FUSION-AND-PROPULSION-LANE-SEALED.md (project and counsel only).
 
 ## catalog update ((America/Los_Angeles))
 
@@ -3110,7 +3110,7 @@ These four draft packets exist under (JX-PPA-024A through 024D) and were **not f
 
 These rows were on the inventions master and were missing from the go-to-market catalogs (last complete set ended at #294). They are added now. Trade-secret, sealed, military-detail and nuclear rows are **named only** in the private catalogs and are **excluded** from the buyer-safe view. Lesser C / M / P versions stay as buyer options. Prices are OPEN where no sourced basis exists. Everything is 100% project’s.
 
-### #295 — FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/im…
+### #295 — FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/im…
 - **Filing status:** Filed-text coverage OPEN until counsel checks the 27 filed provisionals (and the unfiled PN-5A–D drafts).
 - **Ownership:** 100% the project (see the inventions master for the source tag).
 - **C/M/P:** OPEN to counsel if dual-use; otherwise offered with C / M / P modes kept, lesser versions not pruned.
@@ -3220,7 +3220,7 @@ These rows were on the inventions master and were missing from the go-to-market 
 - **Market reach:** US-only / restricted.
 - **Planning price:** OPEN — named only; not priced for sale in this catalog.
 
-### #315 — SECURE CONTRACT-FAB STRATEGY (TS-STRAT, sealed strategy, named only; acis14-run/sealed/MANUFACTURING-STRATEGY-SEALED.md; X1 split-secret bound)
+### #315 — SECURE CONTRACT-FAB STRATEGY (TS-STRAT, sealed strategy, named only; ref-item14-run/sealed/MANUFACTURING-STRATEGY-SEALED.md; X1 split-secret bound)
 - **Status:** NAMED ONLY. Secret, military-detail or nuclear content stays in sealed files. Not for buyer-safe, teasers, or marketing.
 - **Market reach:** US-only / restricted.
 - **Planning price:** OPEN — named only; not priced for sale in this catalog.
@@ -3250,7 +3250,7 @@ These rows were on the inventions master and were missing from the go-to-market 
 - **Market reach:** US-only / restricted.
 - **Planning price:** OPEN — named only; not priced for sale in this catalog.
 
-### #321 — WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v1 = the Sep 29 2026 plan, public on X (post …
+### #321 — WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v1 = the Sep 29 2026 plan, public on X (post …
 - **Status:** NAMED ONLY. Secret, military-detail or nuclear content stays in sealed files. Not for buyer-safe, teasers, or marketing.
 - **Market reach:** US-only / restricted.
 - **Planning price:** OPEN — named only; not priced for sale in this catalog.
@@ -3270,12 +3270,12 @@ These rows were on the inventions master and were missing from the go-to-market 
 - **Market reach:** US-only / restricted.
 - **Planning price:** OPEN — named only; not priced for sale in this catalog.
 
-### #325 — IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created): verbatim msg 1 "Build an interacti…
+### #325 — IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created): verbatim msg 1 "Build an interacti…
 - **Status:** NAMED ONLY. Secret, military-detail or nuclear content stays in sealed files. Not for buyer-safe, teasers, or marketing.
 - **Market reach:** US-only / restricted.
 - **Planning price:** OPEN — named only; not priced for sale in this catalog.
 
-### #326 — SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solvency: Interactive 3D US National Debt Solver", created): verbati…
+### #326 — SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solvency: Interactive 3D US National Debt Solver", created): verbati…
 - **Status:** NAMED ONLY. Secret, military-detail or nuclear content stays in sealed files. Not for buyer-safe, teasers, or marketing.
 - **Market reach:** US-only / restricted.
 - **Planning price:** OPEN — named only; not priced for sale in this catalog.
@@ -3619,7 +3619,7 @@ These rows were on the inventions master and were missing from the go-to-market 
 - **Planning price (ESTIMATE, not a quote):** OPEN — no sourced per-item licensee-sales basis for this new row yet. Not a quote. Floor $0 until a deal. A running-royalty planning band, when a license happens at all, would follow the already-cited LES 2021 / PatentAuditor 2026 field bands used in this catalog (non-exclusive about 0.5–5%, exclusive or tightly limited core about 3–8%, telecom often 1–3%, aerospace/defense often 3–7%). Do not invent a dollar mid.
 - **Market reach:** OPEN in detail until a counsel-reviewed map is attached. Commercial default is global after review; defense / space / security versions US + allied or US-only, EAR/ITAR flag.
 
-### #376 — P27 first-time decontamination-method options (hedged):  a vortex bath might do it; or ions; st…
+### #376 — P27 first-time decontamination-method options (hedged):  a vortex bath might execute the step; or ions; st…
 - **Filing status:** Filed-text coverage OPEN until counsel checks the 27 filed provisionals (and the unfiled PN-5A–D drafts).
 - **Ownership:** 100% the project (see the inventions master for the source tag).
 - **C/M/P:** OPEN to counsel if dual-use; otherwise offered with C / M / P modes kept, lesser versions not pruned.
@@ -3635,7 +3635,7 @@ These rows were on the inventions master and were missing from the go-to-market 
 
 
 ### #378 — Plug-in memory stick (DIMM-form) tier, lowest C-tier buyer option in the memory family
-- **Filing status:** NOT FILED. Coverage OPEN — see the counsel Dec 7 (ACIS-42) note in `counsel/COUNSEL-DEC7-QUESTIONS.md`. Existing optical-memory filings (including PPA-FS-A 64/205,038) cover the package / path / hold-until-change family, not clearly a drop-in client DIMM form.
+- **Filing status:** NOT FILED. Coverage OPEN — see the counsel Dec 7 (ref-item) note in `counsel/COUNSEL-DEC7-QUESTIONS.md`. Existing optical-memory filings (including PPA-FS-A 64/205,038) cover the package / path / hold-until-change family, not clearly a drop-in client DIMM form.
 - **Ownership:** ADOPTED (optional design choice accepted in the words). Source: card answer,: .
 - **C/M/P:** C — this is the lowest C-tier buyer option in the memory family. Existing optical-package C,  are kept as lesser or higher versions and are not pruned.
 - **Planning price (ESTIMATE, not a quote):** OPEN — no sourced per-item licensee-sales basis, and no modeled SKU cost. Not a quote. Floor $0 until a deal. Do not invent a dollar mid.

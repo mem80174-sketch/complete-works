@@ -1,7 +1,7 @@
 """ WRITE GUARD (import first). Any write / chmod / rename / delete / mkdir outside full-run-/ is redirected into scratch/redirected-/ or dropped, and logged.
 Covers builtins.open, io.open, os.open, pathlib.Path.open/write_text/write_bytes/touch/chmod/mkdir/unlink/rename/replace, os.chmod/remove/unlink/rename/replace/makedirs/mkdir, shutil.copy*/move/rmtree."""
 import builtins, io, os, pathlib, shutil
-RUN='/workspace/legal/09-new-ideas/full-run-/'; RED=RUN+'scratch/redirected-/'
+RUN='repo-path/legal/09-new-ideas/full-run-/'; RED=RUN+'scratch/redirected-/'
 _mk0=os.makedirs; _mk0(RED,exist_ok=True)
 LOG=[]
 def inside(p):

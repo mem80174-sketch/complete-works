@@ -1,5 +1,5 @@
 import re,json
-DB='/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/catalogs/atnf/psrcat_tar/psrcat.db'
+DB='repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/catalogs/atnf/psrcat_tar/psrcat.db'
 recs=open(DB).read().split('@-----------------------------------------------------------------')
 want={'Crab (B0531+21)':'B0531+21','PSR J1748-2446ad':'J1748-2446ad','PSR B1937+21':'B1937+21','Vela (B0833-45)':'B0833-45'}
 out={}

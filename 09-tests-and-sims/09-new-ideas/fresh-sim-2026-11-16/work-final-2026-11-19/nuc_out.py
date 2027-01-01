@@ -1,6 +1,6 @@
 import json, os, sys, hashlib
 sys.path.insert(0, "."); import md2pdf
-FS = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"
+FS = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"
 R = {k: v for k, v in json.load(open("ck/g2_hisonly_main.json"))["rows"].items if k.startswith("nuc")}
 R0 = {k: v for k, v in json.load(open("ck/g2_hisonly_strict.json"))["rows"].items if k.startswith("nuc")}
 R2 = {k: v for k, v in json.load(open("ck/g2_hisonly_main_r2.json"))["rows"].items if k.startswith("nuc")}

@@ -1,6 +1,6 @@
 from classify import *
 import csv, collections, datetime
-OUT='/workspace/legal/09-new-ideas/maxed-audit-/'
+OUT='repo-path/legal/09-new-ideas/maxed-audit-/'
 APPDATE={}
 for a in ['PPA-1','PPA-2','PPA-3','PPA-4','PPA-5','PPA-6','PPA-FS-A','PPA-FS-B','PPA-FS-C','PPA-FS-D','PPA-FS-E','PPA-FS-F','PPA-FS-G','PPA-14','PPA-15']: APPDATE[a]=('Nov 23, 2026','Nov 23, 2027')
 APPDATE['PPA-16']=('Nov 24, 2026','Nov 24, 2027'); APPDATE['PPA-17']=('Nov 24, 2026','Nov 24, 2027')
@@ -22,7 +22,7 @@ for n in range(1,382):
     d=APPDATE.get(app,('',''))
     readiness=''
     if fl[0]=='PN-9A': readiness='READY - in PN-9A: numbers reproduced exactly in Dec 1 full run, claims approved Dec 1, 2026'
-    elif n in (378,379): readiness='WAIT - new sim-only (ASSUMED inputs); counsel coverage open (ACIS-42); no measured gain; no new filing needed yet'
+    elif n in (378,379): readiness='WAIT - new sim-only (ASSUMED inputs); counsel coverage open (ref-item-42); no measured gain; no new filing needed yet'
     elif n in H8: readiness='WAIT - held in PN-8H until counsel finishes export / secrecy-order review (, Nov 30, 2026)'
     elif n==320: readiness='WAIT - hold, counsel first; sims fail as stoppers'
     elif fl[0]=='UNFILED': readiness='NO FILING NEEDED - policy/security note; concept already in filed text'

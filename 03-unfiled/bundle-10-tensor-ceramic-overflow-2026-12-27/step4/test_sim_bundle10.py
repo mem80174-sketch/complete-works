@@ -2,7 +2,7 @@
 """Unit tests verifying all MYSTERIUM-BUNDLE-10 simulations (honest physics,
 conservation bounds, non-negative metrics, and scenario monotonicity)."""
 import json, os, sys
-sys.path.insert(0, "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/step4")
+sys.path.insert(0, "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/step4")
 import sim_bundle10 as s
 
 def run_tests():

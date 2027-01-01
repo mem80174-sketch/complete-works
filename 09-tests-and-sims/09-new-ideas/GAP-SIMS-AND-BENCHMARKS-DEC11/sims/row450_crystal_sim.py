@@ -114,5 +114,5 @@ pl["face_area_hex_side_10mm_cm2"]=(3*math.sqrt(3)/2)*(10.0**2)/100
 pl["electric_W_from_one_10mm_hex_face_at_record_11.4Wcm2_and_68.9pct"]=11.4*pl["face_area_hex_side_10mm_cm2"]*eta_best
 R["power_by_light"]=pl
 R["published_compute_density_refs"]={"NVL72_rack_kW_PUBLISHED":120.0,"per_GPU_slot_kW_DERIVED":120.0/72,"CS3_system_kW_PUBLISHED":23.0}
-json.dump(R,open("/workspace/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/row450_crystal_results.json","w"),indent=1,default=float)
+json.dump(R,open("repo-path/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/row450_crystal_results.json","w"),indent=1,default=float)
 print("done")

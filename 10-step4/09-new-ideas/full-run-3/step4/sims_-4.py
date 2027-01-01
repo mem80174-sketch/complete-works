@@ -57,7 +57,7 @@ def liftoff_massratio_derived_t4152u:
         out[bk]=ob
     mrs.sort; pe=sorted(per_engine)
     import json as _j, hashlib as _h, os as _o
-    CF='/workspace/legal/09-new-ideas/full-run-/CASES--LIFTOFF-MASSRATIO.json'
+    CF='repo-path/legal/09-new-ideas/full-run-/CASES--LIFTOFF-MASSRATIO.json'
     blob=_j.dumps(out,separators=(',',':')).encode; open(CF,'wb').write(blob)
     out={'every_case_kept_in':CF,'sha256':_h.sha256(blob).hexdigest,'case_count_standing':len(mrs),
          'by_outline_height_diameter (min/max MR over standing walls, fuels, O/F; derived)':{bk:{hd:[r4(min(x)),r4(max(x))] if (x:=[f['mass_ratio_upper (derived)'] for st_ in rows.values for m_ in st_.values for f in m_.values if f['stands_full_and_thin_shell (buckling margin>=1 with this propellant, derived)']]) else None for hd,rows in ob_.items} for bk,ob_ in out.items}}
@@ -133,4 +133,4 @@ if __name__=='__main__':
     R={}
     for k,f in MODELS.items:
         t0=time.time; v=f; R[k]=v; print(k,'|',v['worst'],v['mid'],v['best'],'|',round(time.time-t0,1),'s\n  ',v['verdict'][:600])
-    json.dump({'when':time.strftime('%Y-%m-%d %H:%M %Z'),'results':R},open('/workspace/legal/09-new-ideas/full-run-/RESULTS--REALPHYS-ISOLATED.json','w'),indent=1,default=str)
+    json.dump({'when':time.strftime('%Y-%m-%d %H:%M %Z'),'results':R},open('repo-path/legal/09-new-ideas/full-run-/RESULTS--REALPHYS-ISOLATED.json','w'),indent=1,default=str)

@@ -65,7 +65,7 @@ def build(md, pdf, mob, timeout=720):
     return pages
 
 def main():
-    G = Path("/workspace/legal/11-go-to-market")
+    G = Path("repo-path/legal/11-go-to-market")
     K = G / "outreach-kit-"
     jobs = [
         (G / "CATALOG-BUYER-SAFE.md", G / "CATALOG-BUYER-SAFE.pdf", G / "catalog-buyer-safe-mobile"),
@@ -79,7 +79,7 @@ def main():
         (G / "ranking-/WHAT-CHANGED-.md", G / "ranking-/WHAT-CHANGED-.pdf", G / "ranking-/what-changed-mobile"),
         (K / "teasers/TEASERS.md", K / "teasers/TEASERS--PHONE.pdf", K / "teasers/phone-"),
         (K / "teasers/TEASERS.md", K / "teasers/TEASERS.pdf", K / "teasers/png"),
-        (Path("/workspace/legal/10-filing-packet/FILING-PACKET-INDEX.md"), Path("/workspace/legal/10-filing-packet/FILING-PACKET-INDEX.pdf"), None),
+        (Path("repo-path/legal/10-filing-packet/FILING-PACKET-INDEX.md"), Path("repo-path/legal/10-filing-packet/FILING-PACKET-INDEX.pdf"), None),
     ]
     # optional only-one
     want = sys.argv[1:]

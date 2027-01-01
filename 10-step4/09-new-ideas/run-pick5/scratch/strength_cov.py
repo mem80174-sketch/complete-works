@@ -10,7 +10,7 @@ PN1={'cl 1 factory system':['work unit','appendage|limb','road-legal|section','j
 'cl 77 searching with flying work units':['flying','probability|cell','sweep','hive'],
 'cl 79 universal coupler/terrain kit':['universal coupler|coupler','outrigger','track','pontoon|float'],
 'cl 80 constructing a facility in order':['seed module|seed','print','tool','directed']}
-spec19=txt('/workspace/legal/ppa-19-packet-2026-11-27/PPA-19-specification-and-claims.pdf'); dr19=txt('/workspace/legal/ppa-19-packet-2026-11-27/PPA-19-drawings.pdf')
+spec19=txt('repo-path/legal/ppa-19-packet-2026-11-27/PPA-19-specification-and-claims.pdf'); dr19=txt('repo-path/legal/ppa-19-packet-2026-11-27/PPA-19-drawings.pdf')
 i=spec19.find('17. parts lists and making order'); parts19=spec19[i:i+120000] if i>0 else spec19
 def cov(terms,*docs):
     out=[]
@@ -29,7 +29,7 @@ PN2={'20A cl1 vehicle':['work bay','stabilis','load-retention|load retention','s
 '20B cl2 path system':['path pair|path','node','switchable midpoint|midpoint','depot','control layer'],
 '20B cl3 rack':['store','front buffer','recycle unit','loss node'],
 '20B cl4 enclosure':['flood port','tile channel','cooling medium','housing']}
-s20a=txt('/workspace/legal/ppa-20-build-detail-draft/PPA-20A-specification.pdf'); s20b=txt('/workspace/legal/ppa-20b-build-detail-draft/PPA-20B-specification.pdf')
+s20a=txt('repo-path/legal/ppa-20-build-detail-draft/PPA-20A-specification.pdf'); s20b=txt('repo-path/legal/ppa-20b-build-detail-draft/PPA-20B-specification.pdf')
 rows2=[]
 for k,terms in PN2.items():
     s=s20a if k.startswith('20A') else s20b

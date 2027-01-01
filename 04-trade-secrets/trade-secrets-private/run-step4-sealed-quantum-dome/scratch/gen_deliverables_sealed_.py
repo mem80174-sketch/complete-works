@@ -7,10 +7,10 @@ from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle
 from reportlab.lib import colors
 
-PRIV = "/workspace/legal/trade-secrets-private/run-step4-sealed-quantum-dome-"
+PRIV = "repo-path/legal/trade-secrets-private/run-step4-sealed-quantum-dome-"
 COMB = json.load(open(os.path.join(PRIV, "step4", "COMBINE-SEALED-QUANTUM-DOME-.json")))
 SIMS = json.load(open(os.path.join(PRIV, "step4", "SIM-RESULTS-SEALED-QUANTUM-DOME-.json")))
-TS_CSV = "/workspace/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv"
+TS_CSV = "repo-path/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv"
 
 TA = COMB["track_a_sealed"]
 TB = COMB["track_b_nuclear_conceptual"]
@@ -37,7 +37,7 @@ def write_priv(relpath, content):
 res_lines = [
     "# PRIVATE SEALED STEP 4 ALL-AGAINST-ALL COMBINE & PHYSICS SIMS ( / )",
     "",
-    f"- **Classification:** STRICTLY PRIVATE VAULT ONLY ({B}/workspace/legal/trade-secrets-private/run-step4-sealed-quantum-dome-/{B}). Never copy into open folders, emails, or public searches.",
+    f"- **Classification:** STRICTLY PRIVATE VAULT ONLY ({B}repo-path/legal/trade-secrets-private/run-step4-sealed-quantum-dome-/{B}). Never copy into open folders, emails, or public searches.",
     "- **Run Date:** December 17, 2026 (America/Los_Angeles)",
     f"- **Trigger Messages:** {B}{B} (\"Do sealed first\") and {B}{B} (\"\")",
     f"- **Standing Controls:** Syldrun control layer ({B}HSYLCTL1{B}) active; recapture rule active (bounded strictly by unused return); honest first-order physics only (worst / middle / best); zero over-unity; zero perpetual-motion claims; small civilian energy-only nuclear conceptual track strictly separated with GREEN / YELLOW / RED gating intact.",
@@ -78,7 +78,7 @@ res_lines += [
     "project asked (): \"\". Full verification across both Track A (3,145 items) and Track B (3,176 items):",
     "",
     f"- **Open & Registered AI Vision / Eye-Like Sensing Entries:** ALL 6 entries ({B}INV385{B}, {B}HAIVISION1{B}, {B}INV285{B}, {B}STAND-NOSE-EYE{B}, {B}INV334{B}, {B}PUB-PAIVISION1{B}) were ALREADY present in the all-against-all combine and scored against EVERY item in Track A (3,144 directed partners each, 0 skipped) and Track B (3,175 directed partners each, 0 skipped).",
-    f"- **Sealed Hybrid Cross-Check:** In {B}/workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/{B}, #385 ({B}OPEN-VIS385{B}) was already paired with sealed stray-light/stealth shielding ({B}SHYB-05{B}) and sealed Syldrun defense/tamper layers ({B}PRIV-SYLCUDA-01/04/05/07/08{B}). Unmapped sealed AI-vision items missing: 0.",
+    f"- **Sealed Hybrid Cross-Check:** In {B}repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/{B}, #385 ({B}OPEN-VIS385{B}) was already paired with sealed stray-light/stealth shielding ({B}SHYB-05{B}) and sealed Syldrun defense/tamper layers ({B}PRIV-SYLCUDA-01/04/05/07/08{B}). Unmapped sealed AI-vision items missing: 0.",
     "",
     "### Top AI Vision x Quantum Round 2, Dome, and Sealed Pairings",
     "",
@@ -200,7 +200,7 @@ nm_lines = [
     "- **Question / Chat Only Messages:** All non-invention conversational turns accounted for in step4_loader without dropping any idea.",
     "- **AI Vision () Explicit Audit:** INV385, HAIVISION1, INV285, STAND-NOSE-EYE, INV334, and PUB-PAIVISION1 are ALL verified present with 0 skipped directed pairs in Track A (3,144 partners each) and Track B (3,175 partners each). Sealed hybrid links (SHYB-05 and PRIV-SYLCUDA-*) confirmed; 0 unmapped sealed AI-vision items exist.",
     "- **Protected Claim/Patent Checksums:** 375/375 SHA256-verified unchanged before and after run.",
-    "- **Vault Isolation Check:** 0 files written to /workspace/legal/09-new-ideas/.",
+    "- **Vault Isolation Check:** 0 files written to repo-path/legal/09-new-ideas/.",
 ]
 write_priv("NO-MISSES-AUDIT-SEALED-.md", "\n".join(nm_lines) + "\n")
 
@@ -298,7 +298,7 @@ def make_table(headers, rows, col_widths):
 
 story = [
     Paragraph("PRIVATE SEALED STEP 4 ALL-AGAINST-ALL COMBINE &amp; PHYSICS SIMS ( / )", title_style),
-    Paragraph("STRICTLY PRIVATE VAULT ONLY - /workspace/legal/trade-secrets-private/run-step4-sealed-quantum-dome-/ - Dec 17, 2026 (PT)", body_style),
+    Paragraph("STRICTLY PRIVATE VAULT ONLY - repo-path/legal/trade-secrets-private/run-step4-sealed-quantum-dome-/ - Dec 17, 2026 (PT)", body_style),
     Paragraph(f"Track A (Sealed Trade Secrets): {TA['n_total_items']:,} items (40 sealed + 3,105 open), {TA['pairs_total']:,} directed pairs, 0 skipped, hub-fair top10_concentration {TA['top10_concentration_before']:.4f} to {TA['top10_concentration_after']:.4f} (max hub share {TA['max_hub_share_after']:.4f}, 0 hubs &gt; 40%). Track B (Civilian Energy-Only Nuclear Conceptual, Strictly Separated): {TB['n_total_items']:,} items (31 conceptual: 8 GREEN, 15 YELLOW, 8 RED + 3,145), {TB['pairs_total']:,} directed pairs, 0 skipped, top10_concentration {TB['top10_concentration_before']:.4f} to {TB['top10_concentration_after']:.4f}. Verbatim messages audited: {COMB['messages_checked']:,}. Private physics sims: 48/48 assertions PASSED (0 failed). Protected claim/patent checksums: 375/375 unchanged.", body_style),
     Paragraph("1. Top Sealed Trade Secrets x Quantum Round 2 Pairings (Track A)", h2_style),
     make_table(["Rank", "Sealed ID", "Quantum R2 Knob", "Two-Way", "Private Label"], [[i, x["sealed_id"], x["open_id"], f"{x['two_way']:.4f}", x["sealed_name"][:68]] for i, x in enumerate(TA["top20_sealed_x_qr2"][:8], 1)], [0.4*inch, 1.0*inch, 1.5*inch, 0.65*inch, 3.65*inch]),

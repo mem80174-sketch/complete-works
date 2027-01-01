@@ -1,7 +1,7 @@
 #!/bin/bash
 # Q57 BENCH pipeline, one large job at a time (OOM rule). Resumable: each step skips finished parts.
-umask 077; cd "$(dirname "$0")"; export NT=7 HF_HOME=/workspace/kvbench-hf HF_HUB_OFFLINE=1
-PY=/workspace/kvbench-venv/bin/python
+umask 077; cd "$(dirname "$0")"; export NT=7 HF_HOME=repo-path/kvbench-hf HF_HUB_OFFLINE=1
+PY=repo-path/kvbench-venv/bin/python
 [ -f data/Q57-GAP-C192.pkl ] || $PY q57_train_gsm.py > logs/train_gsm.log 2>&1 || exit 1
 $PY q57_ppl.py > logs/ppl.log 2>&1 || echo "ppl failed" >> logs/pipeline.log
 PH=$($PY -c "import json;print(json.load(open('data/Q57-GSM-VAL-C192.json'))['pick_hybrid'])")

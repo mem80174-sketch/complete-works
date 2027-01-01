@@ -4,9 +4,9 @@ pass 2 restarts from the reached P and must apply 0. Every option is combined (e
 P is NOT written as the ceiling where (a) P sits on the edge of a model range that is not the number (it could go further), (b) the ranking metric is a PUBLIC proxy and not the goal,
 or (c) a line the words name is not in the grid. Options labelled PUBLIC / EXAMPLE / NOT the are never used as the options. No 10 % structure cap and no PUBLIC reference
 material (Al 7075) is used as the ceiling. Engine = the whole unit incl. the bell; engine thrust / mass / Isp / internals stay needs_sim and are not invented. Nothing locked."""
-import sys, json; sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as GU
+import sys, json; sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as GU
 import json,time,re,collections
-S='/workspace/legal/09-new-ideas/full-run-/'
+S='repo-path/legal/09-new-ideas/full-run-/'
 PASS=' (2026-12-03 PT)'
 HISRE=re.compile(r"\bHIS\b|\bhis\b|\bt\d{3,4}u\b|the drawing|the sketch|the photo|the option|the written|\(the",re.I)
 NOTHIS=re.compile(r"PUBLIC|EXAMPLE|NOT the|not the|comparison",re.I)
@@ -149,7 +149,7 @@ def compute(SIMS):
     pk=SIMS.get('needs_engine_bunch_move_stack_',{}).get('packing_table',{})
     fill={int(k):v.get('hole_fill') for k,v in pk.items if k.isdigit}
     try:   # : walk continues past the end of the PUBLIC best-known table (n<=20) on packings COMPUTED this pass (feasible, upper-bound ratios); not the number
-        _PX=json.load(open('/workspace/legal/09-new-ideas/full-run-/PACKING-EXT-.json'))['table']
+        _PX=json.load(open('repo-path/legal/09-new-ideas/full-run-/PACKING-EXT-.json'))['table']
         for _k,_v in _PX.items:
             if int(_k) not in fill: fill[int(_k)]=_v['hole_fill_computed']
     except Exception as _e: print('packing ext not loaded',_e)
@@ -184,7 +184,7 @@ def compute(SIMS):
         lanes.append({'planform':key[0],'fill_time':key[1],'medium':key[2],'paper_start':' | '.join(order[0]),'P':' | '.join(P),'P_value':round(tab[P],4),'improvements_pass1':i1,'improvements_pass2':i2})
     # ---------- F.  LINE WALK: EVERY option phrase in the words each item row cites (no cap), the alternatives in the order; walked where 2+ of them are options of an executed sim of that item
     import linewalk_t4448u as LWK, loader_t4448u as LDR
-    MT=open('/workspace/legal/INVENTIONS-MASTER.md').read; rows={}
+    MT=open('repo-path/legal/INVENTIONS-MASTER.md').read; rows={}
     for l in MT.split('\n'):
         m=re.match(r'^\| *(\d+) *\|',l)
         if m and int(m.group(1)) not in rows: rows[int(m.group(1))]=l

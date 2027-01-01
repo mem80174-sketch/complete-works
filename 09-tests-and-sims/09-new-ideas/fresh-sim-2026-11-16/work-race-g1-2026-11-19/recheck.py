@@ -83,9 +83,9 @@ if __name__ == "__main__":
     for cs, v in cj.items:
         p = tuple(v["A"]["best"]); bc.append(abs(CSR.model(p, cs) - v["A"]["J"]) < 1e-9 * v["A"]["J"] and v["truth_J"] >= max(v["A"]["J"], v["B"]["J"]) * (1 - 1e-9) and v["A"]["J"] > v["base_J"])
     chk("R13", "Coldest-stage sizing: stored winners recomputed, exhaustive best >= both lanes, both beat the stainless/no-spread/no-sim baseline", all(bc), str(bc))
-    wt = open("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/project-WORDS-FROM-CHAT.txt").read + open(HERE + "/PROGRESS.txt").read; ids = ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+    wt = open("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/project-WORDS-FROM-CHAT.txt").read + open(HERE + "/PROGRESS.txt").read; ids = ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
     miss = [i for i in ids if i not in wt]; chk("R14", "Every steering message id this run received is logged (words file + progress)", not miss, f"missing: {miss}; , , ,  now logged verbatim (phase 1)")
-    r = subprocess.run("cd /workspace/legal/10-software-code && python3 -m unittest discover -s tests -t . 2>&1 | tail -3", shell=True, capture_output=True, text=True).stdout.strip.split("\n"); chk("R6", "swstack unit tests (162)", "OK" in r[-1], " ".join(r[-3:]))
-    m = subprocess.run("cd /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/claims && md5sum CLAIMS-DRAFT-v9.md CLAIMS-DRAFT-v10.md CLAIMS-DRAFT-v11.md", shell=True, capture_output=True, text=True).stdout
-    base = open("/workspace/legal/backups/claims-v9-v11-md5-PRE-race-g1-20261119.txt").read; chk("R7", "Claims v9-v11 md5 unchanged", sorted(m.split[::2]) == sorted(base.split[::2]), m.replace("\n", " "))
+    r = subprocess.run("cd repo-path/legal/10-software-code && python3 -m unittest discover -s tests -t . 2>&1 | tail -3", shell=True, capture_output=True, text=True).stdout.strip.split("\n"); chk("R6", "swstack unit tests (162)", "OK" in r[-1], " ".join(r[-3:]))
+    m = subprocess.run("cd repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/claims && md5sum CLAIMS-DRAFT-v9.md CLAIMS-DRAFT-v10.md CLAIMS-DRAFT-v11.md", shell=True, capture_output=True, text=True).stdout
+    base = open("repo-path/legal/backups/claims-v9-v11-md5-PRE-race-g1-20261119.txt").read; chk("R7", "Claims v9-v11 md5 unchanged", sorted(m.split[::2]) == sorted(base.split[::2]), m.replace("\n", " "))
     json.dump(res, open(CK + "/recheck.json", "w"), indent=1)

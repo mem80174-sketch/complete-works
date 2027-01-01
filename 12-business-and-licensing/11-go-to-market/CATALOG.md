@@ -331,28 +331,28 @@ Market reach is US-only / restricted, US + allied export, or global, plus where 
 See `CATALOG-PER-ITEM-BREAKDOWN-PRIVATE.md` for the full 285-row sheet.
 
 
-**ACIS-14 :** new rows #286–#289 (H-tree superlink, 3-H energy ledger, energy-degradation cleaner, crystal test cores + gravity sensing) added to the private catalogs with planning prices and market reach. PPA-18 was FILED Nov 25, 2026, as 64/206,175. Packet remains at 03-unfiled/ppa-18-packet-2026-11-24. Older 'NOT FILED' wording is historical. Gravity/time exploration lane sealed. Private catalogs now complete through #289.
+**ref-item :** new rows #286–#289 (H-tree superlink, 3-H energy ledger, energy-degradation cleaner, crystal test cores + gravity sensing) added to the private catalogs with planning prices and market reach. PPA-18 was FILED Nov 25, 2026, as 64/206,175. Packet remains at 03-unfiled/ppa-18-packet-2026-11-24. Older 'NOT FILED' wording is historical. Gravity/time exploration lane sealed. Private catalogs now complete through #289.
 
 
-**ACIS-14 add :** row #290 surroundings-mesh opt-in help added (civilian lane only). Defense (sensing/early-warning/tracking) and offensive (infiltrate/shutdown/destroy a nuke or enemy satellite) lanes are SEALED, named only, LAWYER-FLAGGED (weapons, ITAR/EAR); never in a normal or public filing. Civilian lane is in the PPA-18 draft (6.6, FIG. 7, claims 25–28). Private catalogs complete through #290.
+**ref-item add :** row #290 surroundings-mesh opt-in help added (civilian lane only). Defense (sensing/early-warning/tracking) and offensive (infiltrate/shutdown/destroy a nuke or enemy satellite) lanes are SEALED, named only, LAWYER-FLAGGED (weapons, ITAR/EAR); never in a normal or public filing. Civilian lane is in the PPA-18 draft (6.6, FIG. 7, claims 25–28). Private catalogs complete through #290.
 
 
-**ACIS-14 add :** row #291 deep-space sensing + relay mesh (safe sensing/relay only; marked-path forward/back relay for mapping and early warning). Range/latency/link budget OPEN until sims. In PPA-18 draft (6.7, FIG. 8, claims 29–31). Likely US + allied, export-controlled. Private catalogs complete through #291.
+**ref-item add :** row #291 deep-space sensing + relay mesh (safe sensing/relay only; marked-path forward/back relay for mapping and early warning). Range/latency/link budget OPEN until sims. In PPA-18 draft (6.7, FIG. 8, claims 29–31). Likely US + allied, export-controlled. Private catalogs complete through #291.
 
 
-**ACIS-14 add :** row #292 through-pass + radar-like mapping and health check (measure/map objects, planets, space equipment; verify health; warn and plan evacuation/supplies). Safe sensing only; resolution/range/accuracy OPEN. In PPA-18 draft (6.8, FIG. 9, claims 32–34). Private catalogs complete through #292.
+**ref-item add :** row #292 through-pass + radar-like mapping and health check (measure/map objects, planets, space equipment; verify health; warn and plan evacuation/supplies). Safe sensing only; resolution/range/accuracy OPEN. In PPA-18 draft (6.8, FIG. 9, claims 32–34). Private catalogs complete through #292.
 
 
-**ACIS-14 add :** row #293 two-way hum/vibration transducers (guitar principle) — harvest stray hum/vibration for power, run in reverse for controlled sound/vibration (sensing, signaling, cooling, defense), optional active noise damping; combined with the #288 energy cleaner and piezo/acoustic levers. Efficiency/SPL/frequencies OPEN. In PPA-18 draft (6.9, FIG. 10, claims 35–38). Private catalogs complete through #293.
+**ref-item add :** row #293 two-way hum/vibration transducers (guitar principle) — harvest stray hum/vibration for power, run in reverse for controlled sound/vibration (sensing, signaling, cooling, defense), optional active noise damping; combined with the #288 energy cleaner and piezo/acoustic levers. Efficiency/SPL/frequencies OPEN. In PPA-18 draft (6.9, FIG. 10, claims 35–38). Private catalogs complete through #293.
 
 
-**ACIS-14 add :** row #293 extended — the hum/vibration lever can also be reworked in reverse as an AMPLIFIER to boost signal, power, sound or vibration where more output is wanted (gain drawn from input energy; no over-unity). PPA-18 draft (6.9, FIG. 10, claim 39).
+**ref-item add :** row #293 extended — the hum/vibration lever can also be reworked in reverse as an AMPLIFIER to boost signal, power, sound or vibration where more output is wanted (gain drawn from input energy; no over-unity). PPA-18 draft (6.9, FIG. 10, claim 39).
 
 
-**ACIS-14 add :** row #294 fusion / "mini sun" energy + fast plasma/ion propulsion is a SEALED, named-only research/design lane (nuclear + ITAR/EAR; lawyer-flagged). NOT in PPA-18, NOT in buyer-safe or public catalogs; detail in sealed files for project and counsel only. Private catalogs now list named-only through #294.
+**ref-item add :** row #294 fusion / "mini sun" energy + fast plasma/ion propulsion is a SEALED, named-only research/design lane (nuclear + ITAR/EAR; lawyer-flagged). NOT in PPA-18, NOT in buyer-safe or public catalogs; detail in sealed files for project and counsel only. Private catalogs now list named-only through #294.
 
 
-**ACIS-14 add :** test-core lane (#289) extended to digital, virtual and quantum simulation versions, applied across all the inventions; the sealed fusion/propulsion lane (#294) also gets digital/virtual/quantum simulation versions in its own private step-4 (named only). PPA-18 draft adds claim 40 (quantum/digital/virtual cores).
+**ref-item add :** test-core lane (#289) extended to digital, virtual and quantum simulation versions, applied across all the inventions; the sealed fusion/propulsion lane (#294) also gets digital/virtual/quantum simulation versions in its own private step-4 (named only). PPA-18 draft adds claim 40 (quantum/digital/virtual cores).
 
 ## — 27 filed provisionals; catalogs complete through #377 ((America/Los_Angeles))
 
@@ -369,4 +369,4 @@ No separate lesser-combos catalog folder was found under 11-go-to-market; lesser
 
 The words, verbatim: "". Logged in WORDS-MASTER.txt. Inventions-master row **#378**, label **ADOPTED**.
 
-This is now the lowest C-tier buyer option in the memory family (#7 and related). Existing optical-package C,  are kept and are not pruned. No figures were invented. The only public comparison bar used  (RESULTS-). . Filing coverage is OPEN for counsel (ACIS-42). Implementation details stay sealed as options that can be accept or reject. Not added to the buyer-safe catalog (unfiled). Filed packets were not edited.
+This is now the lowest C-tier buyer option in the memory family (#7 and related). Existing optical-package C,  are kept and are not pruned. No figures were invented. The only public comparison bar used  (RESULTS-). . Filing coverage is OPEN for counsel (ref-item). Implementation details stay sealed as options that can be accept or reject. Not added to the buyer-safe catalog (unfiled). Filed packets were not edited.

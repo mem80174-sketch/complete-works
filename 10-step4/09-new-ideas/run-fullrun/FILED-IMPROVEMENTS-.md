@@ -154,7 +154,7 @@ This is a facts note, not a filing decision and not legal advice. Nothing should
 
 - **No.** There is no measured (BENCH) result large enough, on its own, to be a clear "filed item now beats its prior score." The CUDA hybrid/gap gains are inside noise, and one fair comparison (gap+KV3 vs public+KV3) is slightly worse.
 - The **largest new modeled number** on filed items is exhaust-heat recovery on large filed rows **#260 (PPA-FS-C 64/205,061)** and **#301 (PPA-20D 64/209,236)**: about **12.375%** net mid and **19.893%** best (sim, ASSUMED ZT and overhead). Mid-size exhaust filed items (#149, #241, #273, #319) can show **+16.572%** only in the best case, and do not pay at mid. The older #210 sim never modeled 250–600 °C. Whether exhaust-temperature thermoelectric harvest is already covered by #106 in PPA-17 (it already names a thermoelectric harvester) and by #210 in PPA-FS-D is a coverage question for counsel, not something this sim settles. I would **show her these figures**, but I would **not** treat this sim-only, assumption-heavy add-on as a sufficient reason to start a continuation or a new provisional by itself.
-- **#378** is an unfiled new buyer form. Counsel coverage was already marked OPEN in the queue (ACIS-42). Syldrun shrinking the cut is sim with an assumed duty; path A still needs a large cut; path C already fitted. That is a product-option / coverage question, not a measured performance leap on a filed item.
+- **#378** is an unfiled new buyer form. Counsel coverage was already marked OPEN in the queue (ref-item). Syldrun shrinking the cut is sim with an assumed duty; path A still needs a large cut; path C already fitted. That is a product-option / coverage question, not a measured performance leap on a filed item.
 - **#379, #380, #381** are new unfiled rows. This run did not produce a new measured improvement that would, by itself, justify filing them. Coverage of the rows (as opposed to scores) remains for counsel.
 - Most of what looks like a gain is **sim-only**. The honest split is: one small CPU bench (inside noise), and models with assumed ZT, overhead, duty cycle, and rack/site loads.
 
@@ -218,7 +218,7 @@ There is no after-value that is higher than those before-values.
 | #381 altermagnetic hold / record / sense | **Yes** (spec §6.9, claims 10–13, FIG. 13) | No change (reproduced) | No |
 | #380 Rubik's-cube / light-trap rooms  | **No** (only the earlier gelled-water "water cube") | No better score; numbers already existed and were reproduced | Optional coverage only, and only with the go and a packet update. Not a GPU score increase. I have not edited the packet. |
 | CUDA hybrid / gap benches | **No** (CUDA held) | Inside noise; one comparison slightly worse | **No** — do not add |
-| #378 plug-in memory stick | **No** | New unfiled buyer form; not a GPU metric | **No** for this GPU filing; coverage already marked open for counsel (ACIS-42) |
+| #378 plug-in memory stick | **No** | New unfiled buyer form; not a GPU metric | **No** for this GPU filing; coverage already marked open for counsel (ref-item) |
 | #379 heat split cell / paths / mats | **No** | New sim; mid-size chip recovery does not pay at mid | **No** required for this filing. Not a GPU peak improvement |
 
 **Before the owner files PN-9A, as the filing card already says:** approve or change claims 1–18 in chat; confirm held items stay out of the upload; then the owner files. I have not changed the packet and I have not filed it.

@@ -5,7 +5,7 @@ Routing: R1 all in one core, R2 grouped by type (colluders share a core), R3 ran
 Effects modelled: isolation between cores (cascade chance rho when one is cracked), load sharing (a core above its capacity weakens: breakout rises with overload), collusion inside a core (threats in the same core help each other: breakout grows with the number inside), attacker correlation across cores (side-channel leak lets an attacker that learned one core crack others), redundancy (if one core is cracked the others hold unless cascade), cost (fixed overhead per core + lazy layer upkeep).
 Metrics: expected share of contained threats freed (blast radius), P(any threat gets out), P(majority of cores cracked = systemic), overload share, cost per threat (single core = 1.0)."""
 import numpy as np, json, os
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
 CASE = dict(worst=dict(b=.020, rho=.30, gam=.65, leak=.10, cap=20), mid=dict(b=.005, rho=.10, gam=.50, leak=.04, cap=20), best=dict(b=.001, rho=.03, gam=.40, leak=.01, cap=20))
 ROUTE = {"R1 all in one core": "one", "R2 grouped by type": "type", "R3 random per threat": "rand", "R4 diverse core designs + random": "div"}
 MS = (1, 2, 3, 5, 10, 30, 100); NS = (10, 100, 1000)

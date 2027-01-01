@@ -439,7 +439,7 @@ Snapshot: (SHA-256 in the file beside it).
 
 **P-021.** At the bottom of the sea the case is crushed from outside. How would you balance pressure without letting water near the optics?
 
-**P-022.** Starting cold needs heat before the stack can run. Where would that heat come from, and how little could be stored to do it?
+**P-022.** Starting cold needs heat before the stack can run. Where would that heat come from, and how little could be stored to execute the step?
 
 **P-023.** Each place has its own medium and role for cooling. How would you want each place described so the same part works in all of them?
 

@@ -1,6 +1,6 @@
 import json,re
-d=json.load(open('/workspace/legal/11-go-to-market/tiers-/TIERS--ROWS.json'))
-M=open('/workspace/legal/INVENTIONS-MASTER.md').read
+d=json.load(open('repo-path/legal/11-go-to-market/tiers-/TIERS--ROWS.json'))
+M=open('repo-path/legal/INVENTIONS-MASTER.md').read
 full={int(m.group(1)):m.group(2) for m in re.finditer(r'^\| (\d+) \| ([^|]+)\|',M,re.M)}
 CAT={ # keyword -> why own-power + plug-in helps (first order)
  'ride-through':(r'rack|server|superunit|package|board|interposer|core|gpu|cpu|hbm|memory|latch|store',"keeps state through a supply dip: local store carries the load until the source returns"),

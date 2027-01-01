@@ -1,6 +1,6 @@
 import os, json
 os.umask(0o077)
-OUT = "/workspace/legal/step4-bundle09-new-mats-sweep-2026-12-27"
+OUT = "repo-path/legal/step4-bundle09-new-mats-sweep-2026-12-27"
 d = json.load(open(os.path.join(OUT, "STEP4-B09-MATS-SWEEP-MATRIX.json")))
 c = d["verdict_counts"]
 

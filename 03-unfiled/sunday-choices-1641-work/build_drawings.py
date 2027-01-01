@@ -2,7 +2,7 @@ import io, os, re
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
 import fitz
-B='/workspace/legal/unfiled-sealed-nonsecret-2026-12-20'
+B='repo-path/legal/unfiled-sealed-nonsecret-2026-12-20'
 W,H=letter
 
 class D:
@@ -243,7 +243,7 @@ def rebuild(pkt, sheet_maker, figs):
     doc=fitz.open(src)
     old=len(doc); new=old+1
     buf=io.BytesIO(); 
-    tmp=f'/workspace/legal/sunday-choices-1641-work/{pkt}-newsheet.pdf'
+    tmp=f'repo-path/legal/sunday-choices-1641-work/{pkt}-newsheet.pdf'
     sheet_maker(tmp,figs,new,new)
     # remove old header text in top band
     for p in doc:

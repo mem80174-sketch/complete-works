@@ -1,6 +1,6 @@
 # Public song pack
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This folder is the public, Commercial/public deliverable of the song / symphony only. Other items in the larger run are not re-tiered. Sealed material is not here.
 

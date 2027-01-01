@@ -6,7 +6,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 import math
 pdfmetrics.registerFont(TTFont('S','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
 pdfmetrics.registerFont(TTFont('SB','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'))
-O='/workspace/legal/09-new-ideas/STANDALONE-CATCHUP-PARTS-ASSEMBLY-FIRMWARE-2026-12-12'
+O='repo-path/legal/09-new-ideas/STANDALONE-CATCHUP-PARTS-ASSEMBLY-FIRMWARE-2026-12-12'
 c=canvas.Canvas(O+'/STANDALONE-CATCHUP-DRAWINGS.pdf',pagesize=letter,initialFontName='S')
 c.setTitle('Standalone provisional drawings FIG. 1 to FIG. 5'); c.setAuthor('the project'); c.setCreator(''); c.setProducer('')
 c.setStrokeColorRGB(0,0,0); c.setFillColorRGB(0,0,0)

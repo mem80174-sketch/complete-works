@@ -1,6 +1,6 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 sc=json.load(open(R+'strength/strength-coverage.json'))
 ck={k:json.load(open(R+p)) for k,p in (('PN-3','pn3/pn3-check.json'),('PN-5','twin/twin-check.json'),('PN-4','ppa21/ppa21-check.json'))}
 f19,f20=sc['f19'],sc['f20']

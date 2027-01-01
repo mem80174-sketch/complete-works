@@ -1,11 +1,11 @@
 import sys,json,re,collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4')
 import guard_t4311u
 import improve_t4311u as I, linewalk_t4324u as LW, loader_t4311u as LD
-S='/workspace/legal/09-new-ideas/full-run-/'
+S='repo-path/legal/09-new-ideas/full-run-/'
 SIMS=json.load(open(S+'step4/LOOP-RESULTS-.json'))['sims']
 G=json.load(open(S+'GAP-LEDGER-.json'))
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read
 rows={}
 for l in MT.split('\n'):
     m=re.match(r'^\| *(\d+) *\|',l)

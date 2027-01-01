@@ -1,6 +1,6 @@
 # F8 runs, Dec 10 2026. Relay transmission T from the earlier SIM prism_route_74 (stealth- run, Nov 26 2026): worst 0.582, mid 0.782, best 0.953.
 import json, math, itertools
-NIR = json.load(open('/workspace/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))['NIR_pct_2025e']
+NIR = json.load(open('repo-path/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))['NIR_pct_2025e']
 R = {}
 T = {'worst':0.582,'mid':0.782,'best':0.953}
 # 1. Top-up: transparent emissive layer on the relay exit adds (1-T)*Ls; exact match up to Ls* = Lmax/(1-T)

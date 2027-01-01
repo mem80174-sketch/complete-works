@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unit tests for Christmas Day All-Against-All Step 4 simulation (sim_christmas_all.py)."""
 import os, json, math, unittest, sys
-sys.path.insert(0, "/workspace/legal/09-new-ideas/step4-christmas-all-against-all-2026-12-25/step4")
+sys.path.insert(0, "repo-path/legal/09-new-ideas/step4-christmas-all-against-all-2026-12-25/step4")
 import sim_christmas_all as s
 
 with open(s.OUT, encoding="utf-8") as f:

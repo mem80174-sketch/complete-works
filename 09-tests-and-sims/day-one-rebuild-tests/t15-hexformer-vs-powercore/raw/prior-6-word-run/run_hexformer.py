@@ -1,7 +1,7 @@
 """Item 2: Hexformer (120) Exhaustive Inventory & Head-to-Head vs Tesla Powercore (Nov 17, 2026: 7.4 MW, 34.5 kV, ~98.9%) and 7.5 MVA Utility Transformer."""
 import csv, datetime, hashlib, json, math, os, re
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t15-hexformer-vs-powercore"
 os.makedirs(f"{work}/raw", exist_ok=True)
 os.makedirs(f"{work}/private", exist_ok=True)

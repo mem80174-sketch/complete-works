@@ -33,7 +33,7 @@ Working copies (text pulled from the PDFs for this read): `work/txt/*.txt`, `wor
 - (Nov 29): "… "
 - (Dec 2): "I loved my HelioMesh name … "
 - – (Dec 2): " … "
-- Aug 18, 2026 Grok share (logged at , msg 13): "Combine with satellites to make work for optimal non stop sunlight to power the satellites and Texas hub to market energy."
+- Aug 18, 2026 project-tooling share (logged at , msg 13): "Combine with satellites to make work for optimal non stop sunlight to power the satellites and Texas hub to market energy."
 
 **Facts on how the item was recorded on disk (not the words):**
 - Chain ledger row 4 reads "Orbital solar compute blocks and rechargeable energy-return packs (working name: Sunreach)". It cites the #0080 pack words and maps the row to PPA-5.
@@ -143,7 +143,7 @@ The filing date is the USPTO (Eastern) receipt date. For the 27 filings with a f
    - PPA-18: Nov 25, 2027 (that day is Thanksgiving; the standing file says plan on Nov 23).
    - PPA-19, 20A–D and PN-3/4/6/7: Nov 30, 2027.
    - PN-8A–8E2 and PN-9A/9B: Dec 1, 2027.
-5. An inventor's own public disclosure starts a one-year US grace period (35 U.S.C. 102(b)(1)). Most other countries give none. records the Sep 26, 2026 X post naming HelioMesh, and HelioMesh Grok shares marked "isPublic true". The share record shows "created Aug 18, 2026"; the date they became public is not in what was read here. The existing note uses Sep 29, 2026, giving about Sep 29, 2027.
+5. An inventor's own public disclosure starts a one-year US grace period (35 U.S.C. 102(b)(1)). Most other countries give none. records the Sep 26, 2026 X post naming HelioMesh, and HelioMesh project-tooling shares marked "isPublic true". The share record shows "created Aug 18, 2026"; the date they became public is not in what was read here. The existing note uses Sep 29, 2026, giving about Sep 29, 2027.
 6. Fees, as facts from the logs: PPA-17 (117 sheets) and PPA-20C (106 sheets) are over 100 sheets. The logs say the 37 CFR 1.16(s) size fee was not paid for either and to watch for a USPTO notice.
 
 ---

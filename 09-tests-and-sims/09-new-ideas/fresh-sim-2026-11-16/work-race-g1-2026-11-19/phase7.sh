@@ -1,5 +1,5 @@
 #!/bin/sh
-cd /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19
+cd repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19
 export OMP_NUM_THREADS=1 PYTHONHASHSEED=0
 # determinism: rerun the final pass from the same starting store and compare
 cp ck/supermax_p6.json ck/supermax_p6.keep; cp ck/sealed25_combos.json ck/sealed25_combos.p6

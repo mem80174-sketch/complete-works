@@ -9,7 +9,7 @@ CS = ["worst", "mid", "best"]
 L = []
 A = L.append
 A(f"# PRIVATE: pocket / vacuum-flash / outlet / packing / nozzle family on the nuclear run (–), {now}\n")
-A("**PRIVATE. Stays only in /workspace/legal/nuclear-private/.** Conceptual only: heat, power, cooling, materials, shapes, structure. No core, fuel, enrichment, weapons, shield design, safety-system, or thermal-propulsion design.\n")
+A("**PRIVATE. Stays only in repo-path/legal/nuclear-private/.** Conceptual only: heat, power, cooling, materials, shapes, structure. No core, fuel, enrichment, weapons, shield design, safety-system, or thermal-propulsion design.\n")
 A("The words:  \"\" /  \"\" /  \"...\" /  direct holes as the default, plus tiny movable nozzles with full-sphere aim /  compressed air and lighter substances /  all nozzle shapes and sizes.\n")
 A(f"Model `s4n_pockets_vac.py` ({sum(1 for x in T if x[1])}/{len(T)} tests pass). Same honest physics as the public run: choked flow into vacuum; the benefit is the low boiling point; closed loops recycle coolant (no overboard dump, no thrust credit). Direct holes are the default for cooling numbers. Stand-in, not proof.\n")
 

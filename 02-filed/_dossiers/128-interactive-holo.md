@@ -30,7 +30,7 @@ Tiers: the filing uses a four-stage build chain rather than C, M and P labels.
 
 ## Missing or altered
 
-- The static-field screen, charged dust shell, layered safety field, grounded center rod and ambient air charge (to) are in no filing. They are only in 03-unfiled/workspace-unfiled-ideas/interactive-holo/COMBINED-v1.md:18-79. The Dec 15 pause was released on Dec 18. No hold on these additions was found.
+- The static-field screen, charged dust shell, layered safety field, grounded center rod and ambient air charge (to) are in no filing. They are only in 03-unfiledrepo-path-unfiled-ideas/interactive-holo/COMBINED-v1.md:18-79. The Dec 15 pause was released on Dec 18. No hold on these additions was found.
 - The HyperID pixel medium and coolant and the optional GEM base are not in Part V. GEM and HyperID are filed separately in T/42 Parts I and VIII.
 - The arms that lift or flip toward the center are not described; the filing has adjustable heights only.
 - Magnetic fluid or metal in the hub and DC hitting chosen points are not described. The filing uses a static magnetic bias on graphite shells. the capsule-trapping method was deliberately left out as a trade secret (T/42.txt:524-526).
@@ -58,4 +58,4 @@ Read all 57 rows tagged to this entry in the source map, searched all rows for h
 - Strongest real-world alternative: A commercial swept volumetric display or a light-field display.
 - Versions to test separately: Filed sealed-housing version; static-field version; combined version with the static field added.
 - Combinations from the full day-one set: Anatomy sensing, AI vision, the crystal all-in-one, HyperID, GEM, the super cable, the prism and reverse-prism work, the capsules and the robot medical scans. Included for the full day-one set in every run, including the engine, battery, fuel and energy tech and the reuse and healing tech, and for sealed and unfiled items to be included. Syldrun is the control layer required in every test.
-- Earlier models: 03-unfiled/workspace-unfiled-ideas/interactive-holo/model.py; 03-unfiled/workspace-unfiled-ideas/interactive-holo/HOLO-EYE-SAFETY-AND-MAX-VOXEL-DEC18.py
+- Earlier models: 03-unfiledrepo-path-unfiled-ideas/interactive-holo/model.py; 03-unfiledrepo-path-unfiled-ideas/interactive-holo/HOLO-EYE-SAFETY-AND-MAX-VOXEL-DEC18.py

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # JX-PPA-064 drawings, Dec 11, 2026
-import sys, math; sys.path.insert(0, '/workspace/legal/09-new-ideas/packet-064-mobile-underwater-tunnels/src')
+import sys, math; sys.path.insert(0, 'repo-path/legal/09-new-ideas/packet-064-mobile-underwater-tunnels/src')
 from gap_common import *
-P = '/workspace/legal/09-new-ideas/packet-064-mobile-underwater-tunnels'
+P = 'repo-path/legal/09-new-ideas/packet-064-mobile-underwater-tunnels'
 HATCH = '<defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="black" stroke-width="1"/></pattern><pattern id="w" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="black" stroke="none"/></pattern></defs>'
 def hexp(cx, cy, r, rot):
     pts = ' '.join('%.1f,%.1f' % (cx + r * math.cos(math.radians(rot + 60 * k)), cy + r * math.sin(math.radians(rot + 60 * k))) for k in range(6))

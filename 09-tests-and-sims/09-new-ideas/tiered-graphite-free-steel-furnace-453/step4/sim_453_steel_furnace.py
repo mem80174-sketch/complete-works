@@ -4,7 +4,7 @@ Honest first-order pointers, not proof. Strict mass and energy conservation; zer
 All cases: worst / mid / best. Basis: 1 metric tonne (t) of liquid steel tapped, unless noted."""
 import os, json, math
 os.umask(0o077)
-OUT = "/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/step4"
+OUT = "repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/step4"
 C = ("worst", "mid", "best")
 
 # ---------------- constants (public engineering values) ----------------

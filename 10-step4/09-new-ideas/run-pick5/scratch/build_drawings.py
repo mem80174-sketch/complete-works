@@ -1,6 +1,6 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 items=[
 ('DI-N1','48','Tray processor (FS-A, tray 18); mechanical load-retention device (PPA-1, on lift 28); distribution piping (PPA-6, from island 40 to each building)','Three parts share numeral 48 in PPA-20A','Three part views, one per application, each a callout on a view of the parent assembly','Numeral collision: renumber two of the three in the combined set (e.g. 48a, 48b, 48c) — flagged for the OK'),
 ('DI-N2','55','Rail (PPA-1, along bay 20, guides robot arm 54)','PPA-1 bay section','Bay plan view showing rail 55 and arms 54','New drawing item'),

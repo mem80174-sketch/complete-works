@@ -5,7 +5,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import black, white
 
-OUT = "/workspace/legal/09-new-ideas/coal-stack-refinery-ppa-451/DRAWINGS-451-COAL-STACK-REFINERY.pdf"
+OUT = "repo-path/legal/09-new-ideas/coal-stack-refinery-ppa-451/DRAWINGS-451-COAL-STACK-REFINERY.pdf"
 W, H = letter
 TOTAL = 8
 c = canvas.Canvas(OUT, pagesize=letter)

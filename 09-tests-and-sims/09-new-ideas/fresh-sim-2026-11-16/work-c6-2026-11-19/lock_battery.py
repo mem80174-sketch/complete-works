@@ -5,7 +5,7 @@ All effect sizes are stand-in assumptions [A]; attack classes are standard publi
 import sys, os, json, itertools, math, time
 import numpy as np
 from multiprocessing import Pool
-sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
+sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
 from lane_util import lane_A, lane_B
 CASES = ("worst", "mid", "best")
 ATK = ["brute force", "side-channel / timing", "replay", "man-in-the-middle", "fault injection", "insider / key theft", "scanning / recon", "denial of service", "malware / persistence"]

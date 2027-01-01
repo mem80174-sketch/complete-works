@@ -6,7 +6,7 @@ import pypdf
 from pypdf.generic import NameObject, TextStringObject, BooleanObject, DictionaryObject
 
 os.umask(0o077)
-BASE = '/workspace/legal/day-one-full-audit-2026-12-20'
+BASE = 'repo-path/legal/day-one-full-audit-2026-12-20'
 SRC = BASE + '/packets'
 OUT = BASE + '/bundled-6'
 TPL_DIR = SRC + '/B7-MYSTERIUM-NUC-001'

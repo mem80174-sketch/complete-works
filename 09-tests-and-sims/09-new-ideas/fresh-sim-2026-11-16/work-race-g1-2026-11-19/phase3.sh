@@ -1,5 +1,5 @@
 #!/bin/sh
-cd /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19
+cd repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19
 export OMP_NUM_THREADS=1
 rm -f ck/supermax.store ck/supermax.store.prev
 python3 supermax.py p3 > supermax_p3.log 2>&1

@@ -5,7 +5,7 @@ Model (STAND-IN, generic, no real exploit code): n agents; the first T 'trusted 
 Outcomes: escape (share of malicious agents that cause harm outside), trapped share, dormant-persistence share (staged and waiting: NOT harm yet, a residual), benign agents wrongly trapped, throughput cost, export leakage / human-destruction residual.
 Policies: P0 reactive only (all open), P1 stage everyone over 1, P2 THE RULE (over 3) plain endless, P3 over 3 + shadows+temps (the full), P4 over 0 (stage all) full, P5 over 10 full."""
 import numpy as np, json, os
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"
 CS = ("worst", "mid", "best")
 CASE = dict(worst=dict(mal=.10, d_open=.35, d_stg=.80, b_plain=.12, b_full=.04, sd=.35, grab=3.0, fp=.06, exp_leak=.03, hum_fail=.02),
             mid=dict(mal=.05, d_open=.55, d_stg=.92, b_plain=.05, b_full=.012, sd=.20, grab=2.0, fp=.04, exp_leak=.01, hum_fail=.008),

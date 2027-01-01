@@ -5,8 +5,8 @@ Canvas "Wellspring: a modular power-and-compute system for AI and cities" (https
 import {
   Page, Section, Text, Callout, Table, Properties, Status, Grid, Metrics, Bars, LineChart,
   Segmented, Button, Legend, LinkCards, Steps, NumberedList, BulletList, TableOfContents,
-  useGrokTheme, useState, useEffect, useMemo, ChangeEvent, Select, Toggle, ReactNode,
-} from "grok/canvas";
+  useProject-toolingTheme, useState, useEffect, useMemo, ChangeEvent, Select, Toggle, ReactNode,
+} from "project-tooling/canvas";
 
 type FlowKind = "energy" | "data" | "heat" | "build";
 
@@ -324,7 +324,7 @@ type DemandKey = "steps" | "nze" | "abundance";
 const DEMAND: Record<DemandKey, { label: string; tw2035: number; tw2050: number; note: string }> = {
   steps: { label: "IEA Stated Policies", tw2035: 4.32, tw2050: 5.67, note: "37,800 TWh in 2035 and 49,657 TWh of demand in 2050 (IEA WEO 2025)." },
   nze: { label: "IEA Net Zero", tw2035: 5.84, tw2050: 9.15, note: "80,175 TWh of generation in 2050 (IEA WEO 2025); the 2035 point is a straight-line estimate." },
-  abundance: { label: "Abundance: 12 TW", tw2035: 6.98, tw2050: 12, note: "Grok Bot's stretch target for 'as much power as possible': about 3.3 times today by 2050. Not a forecast; 2035 is a straight-line estimate." },
+  abundance: { label: "Abundance: 12 TW", tw2035: 6.98, tw2050: 12, note: "project-tooling's stretch target for 'as much power as possible': about 3.3 times today by 2050. Not a forecast; 2035 is a straight-line estimate." },
 };
 const NOW_TW = 3.63;
 const FOSSIL_TW = 2.0;
@@ -444,7 +444,7 @@ const PHASES: Phase[] = [
 ];
 
 export default function App {
-  const theme = useGrokTheme;
+  const theme = useProject-toolingTheme;
   const cat = theme.dataviz.categorical;
   const flowColor: Record<FlowKind, string> = { energy: cat[0], data: cat[1], heat: cat[2], build: theme.dataviz.other };
 
@@ -686,7 +686,7 @@ export default function App {
               ["2050, IEA Stated Policies (demand)", "49,657 TWh", "5.67 TW", "IEA WEO 2025 Annex A"],
               ["2050, IEA Net Zero (generation)", "80,175 TWh", "9.15 TW", "IEA WEO 2025 Annex A"],
               ["Data centres 2024, 2030, 2035", "415, 945, 1,200 TWh", "0.05, 0.11, 0.14 TW", "IEA Energy and AI, base case"],
-              ["Abundance stretch target, 2050", "105,000 TWh", "12 TW", "Grok Bot target, not a forecast"],
+              ["Abundance stretch target, 2050", "105,000 TWh", "12 TW", "project-tooling target, not a forecast"],
             ]}
           />
           <Text>AI is the fastest-growing slice but a small share: even the IEA's highest 2035 case (1,720 TWh) is about 0.2 TW. Air conditioning, EVs, industry and growing economies drive most of the rise. Replacing today's coal (10,797 TWh) and gas (6,785 TWh) power would need about 2.0 TW more on top.</Text>
@@ -869,7 +869,7 @@ export default function App {
         <Text>Not available yet: filmed or narrated video. Why: these explainers are animated diagrams built into the page; no video file was produced.</Text>
       </Section>
 
-      <Section heading="Most wanted and needed products" id="products" caption="Score is need times feasibility times market size, each rated 1 to 5 by Grok Bot (estimates). Market figures are sourced; prices and times are estimates unless a source is named.">
+      <Section heading="Most wanted and needed products" id="products" caption="Score is need times feasibility times market size, each rated 1 to 5 by project-tooling (estimates). Market figures are sourced; prices and times are estimates unless a source is named.">
         <Segmented<"score" | "time">
           options={[{ value: "score", label: "Rank by score" }, { value: "time", label: "Fastest to market" }]}
           value={prodSort}
@@ -1285,17 +1285,17 @@ export default function App {
         <Steps steps={[
           { title: "Decide: a free gift to everyone, or keep rights", detail: "A free gift is simplest; keeping rights means a patent attorney first, before posting publicly." },
           { title: "Date and save copies", detail: "Export each page with today's date as a record of authorship." },
-          { title: "Add a CC0 line", detail: "For example: 'project dedicates this work to the public domain under CC0 1.0.' Ask Grok Bot to add it once decided." },
+          { title: "Add a CC0 line", detail: "For example: 'project dedicates this work to the public domain under CC0 1.0.' Ask project-tooling to add it once decided." },
           { title: "Share it publicly", detail: "Make the page public with its share control and post the link, for example on X tagging Elon. Expect no reply, credit or payment." },
         ]} />
-        <Text>Not available yet: legal review of this section. Why: Grok Bot is not a lawyer, and rules differ by country.</Text>
+        <Text>Not available yet: legal review of this section. Why: project-tooling is not a lawyer, and rules differ by country.</Text>
       </Section>
 
       {stash.el}
 
       <Section heading="Sources" id="sources">
         <LinkCards links={[
-          { title: "Swiftforge: the companion fab and memory page", site: "Grok Bot Page", href: "https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850" },
+          { title: "Swiftforge: the companion fab and memory page", site: "project-tooling Page", href: "https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850" },
           { title: "World Energy Outlook 2025", site: "IEA", href: "https://www.iea.org/files/0a7a40a4-5dcb-4d6e-a7ad-76a1c90ec8eb/WorldEnergyOutlook2025.pdf" },
           { title: "WEO 2025 Annex A figures for 2050, summarised", site: "Energy Rankings", href: "https://energyrankings.com/forecasts" },
           { title: "Energy supply for AI (data-centre demand)", site: "IEA", href: "https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai" },
@@ -1332,7 +1332,7 @@ export default function App {
           { title: "Aetherflux becomes Cowboy Space", site: "Payload", href: "https://payloadspace.com/aetherflux-rebrands-pivots-business-and-raises-275m/" },
           { title: "Introducing Cowboy Space (formerly Aetherflux)", site: "Cowboy Space", date: "May 2026", href: "https://www.cowboyspace.com/news/introducing-cowboy-space-series-b" },
           { title: "Aetherflux rebrands as Cowboy Space", site: "Via Satellite", date: "May 2026", href: "https://www.satellitetoday.com/finance/2026/05/11/aetherflux-rebrands-as-cowboy-space-expanding-plans-to-in-orbit-compute-and-launch/" },
-          { title: "Swiftforge: Supply chain for every project — opens at the top of Swiftforge; choose \"Supply chain for every project\" under On this page", site: "Grok Bot Page", href: "https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850#supply" },
+          { title: "Swiftforge: Supply chain for every project — opens at the top of Swiftforge; choose \"Supply chain for every project\" under On this page", site: "project-tooling Page", href: "https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850#supply" },
           { title: "China suspends US ban on gallium, germanium, antimony to 27 Nov 2026", site: "Xinhua", date: "Nov 2025", href: "https://english.news.cn/20251109/5edd761a05be48a0b369f12cdea0e78c/c.html" },
           { title: "China extends rare earth pause to 10 Jan 2027", site: "Skillings", date: "Nov 2026", href: "https://www.skillings.net/china-extends-october-export-control-pause/" },
           { title: "Gallium's pause ends 27 November", site: "Tantalum Strategy", date: "Nov 2026", href: "https://tantalum.info/articles/china-rare-earth-pause-61-days-gallium-november-27" },

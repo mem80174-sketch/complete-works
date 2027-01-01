@@ -4,7 +4,7 @@ Analytic (expected-value) version of the step-2 resource Monte Carlo (s2_resourc
 avail = 1 - sum_r p_r*scale_r(design) * E[downtime_r] / T ; E[downtime] depends on isolation (shared = failures also come from neighbours: blast) and backups (failover gap, common-cause chain, long repair when exhausted).
 Cost: power/area overhead = OVH * sum_r SHARE_r*(iso + 0.6*backups). Everything here is a stand-in (A); worst / mid / best use the step-2 tables."""
 import os, sys, math
-W2 = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step2-security-2026-11-19"; sys.path.insert(0, W2)
+W2 = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step2-security-2026-11-19"; sys.path.insert(0, W2)
 import s2_resources as RS
 RES = RS.RES; P = RS.P; RHO = RS.RHO; GAP = RS.GAP; SHARE = RS.SHARE; BLAST = RS.BLAST
 T_MISSION = 200.0; D_LONG = 30.0; OVH = 0.03

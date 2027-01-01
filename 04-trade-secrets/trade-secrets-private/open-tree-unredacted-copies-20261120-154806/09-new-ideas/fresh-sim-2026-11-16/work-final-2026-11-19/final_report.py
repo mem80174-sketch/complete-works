@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os, sys, json, glob, collections, datetime, hashlib
 sys.path.insert(0, "."); import md2pdf
-FS = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; FIN = FS + "/work-final-2026-11-19"; os.chdir(FIN)
+FS = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; FIN = FS + "/work-final-2026-11-19"; os.chdir(FIN)
 L = lambda p: json.load(open(p))
 o = []; w = o.append
 G2 = L("ck/g2_hisonly_main.json")["rows"]; G2S = L("ck/g2_hisonly_strict.json")["rows"]; G2B = L("ck/g2_hisonly_main_plus_bas.json")["rows"]; G2D = L("ck/g2_hisonly_main_with_diamond.json")["rows"]

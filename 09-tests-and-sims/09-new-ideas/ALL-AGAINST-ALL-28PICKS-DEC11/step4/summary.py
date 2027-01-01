@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import json, gzip, csv, collections, os, re, subprocess
-N='/workspace/legal/09-new-ideas/ALL-AGAINST-ALL-28PICKS-DEC11/'; R3='/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'
+N='repo-path/legal/09-new-ideas/ALL-AGAINST-ALL-28PICKS-DEC11/'; R3='repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'
 C=json.load(open(N+'step4/COMBINE.json')); O=json.load(open(R3+'step4/COMBINE.json'))
 NOW=subprocess.run(['date','+%a %b %-d, %Y, %-I:%M %p'],capture_output=True,text=True).stdout.strip()+' PT'
 PT=C['packet_ties']

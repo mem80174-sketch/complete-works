@@ -222,7 +222,7 @@ W(f"Automated checks: **{sum(1 for c in _ck if c['ok'])} of {len(_ck)} pass** (p
 W("| Check | What it tests | Result |\n|---|---|---|")
 for c in _ck: W(f"| {c['id']} | {c['name']} | {'pass' if c['ok'] else 'FAIL'} |")
 W("\nCorrections found in this pass are logged as row 50 of CORRECTIONS-LOG.md (backup of the log from before this pass: backups/CORRECTIONS-LOG.md.pre-redo2-20261118-082335). Claims v9 to v11: checksum list from before the pass, all 77 files unchanged. Nothing was filed, sent, paid, published or shared; no drawings or claims were refreshed; no catalog was built.\n")
-W(f"Snapshot: `/workspace/legal/backups/REDO2-pass-{_ts}.tar.gz` (SHA-256 in the file beside it).\n")
+W(f"Snapshot: `repo-path/legal/backups/REDO2-pass-{_ts}.tar.gz` (SHA-256 in the file beside it).\n")
 W("\n## 13. Question lists\n")
 W("### A. MUST-ANSWER before filing (open problems; the-only)\n")
 W("**F1. Core and qubits.** File the provisional now without the core and qubits, or keep inventing them first?\n")

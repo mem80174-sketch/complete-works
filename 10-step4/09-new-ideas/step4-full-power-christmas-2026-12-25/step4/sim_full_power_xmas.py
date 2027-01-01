@@ -7,7 +7,7 @@ zero over-unity. All lab-only quantities remain explicitly flagged needs_measure
 import os, json, math
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
+RUN = "repo-path/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
 OUT = os.path.join(RUN, "step4", "SIM-RESULTS.json")
 
 # IUPAC molar masses (g/mol)

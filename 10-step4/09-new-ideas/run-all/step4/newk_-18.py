@@ -1,5 +1,5 @@
 # : the owner answered () "Ok I'll pick [B1] now... ." and () picks SC--1 yes, 2 yes, 3 just keep logged for reminder, 4 yes (cheat sheet), 5 two days before claims.
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/run-all-/step4')
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/run-all-/step4')
 from newk_t3282u import NEWK_T3282U
 _A='the PICK '; _B='the DECISION '
 _X=[('PICK--1','bench-result recorder one page sheet and script re-fit model loss coefficients from measurements re-run fin and manifold sweeps with measured values fin heat cool liquid water oil dielectric copper rack bench test manifold (picked  "1 yes")',_A),

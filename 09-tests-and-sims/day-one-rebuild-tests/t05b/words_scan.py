@@ -1,5 +1,5 @@
 import csv, json, re, sys
-R='/workspace/legal/day-one-rebuild-2026-12-29/'
+R='repo-path/legal/day-one-rebuild-2026-12-29/'
 rows=[json.loads(x) for x in open(R+'WORDS-COMPLETE.jsonl')]
 mm=list(csv.DictReader(open(R+'MESSAGE-MAP.csv')))
 sib=['116','115','111','126','117','118','120','107','110','108','66','21','102','104','78','91','103']

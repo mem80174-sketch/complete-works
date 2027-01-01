@@ -271,7 +271,7 @@ md = f"""# Top list — sell / license offerings by money potential and time-to-
 
 This list ranks every offering in the realistically deduplicated **164** (`PRODUCT-LADDER.md` §12), plus a **breakdown of factory / manufacturing-method sub-licenses** already counted as bundle 0b, plus **trade-secret packages that are not in the 164** and are licensed only under NDA, never published (substance of the 4:06 AM direction).
 
-Old 16 Nov top-10 / top-20 / top-50 charts ranked *uses of the methods* from `MASTER-IMPROVE-LIST.md`. Those PNGs were copied to `/workspace/legal/backups/improve-list-charts.pre-final-checks-20261117-043948/` and are replaced here by this catalogue ranking.
+Old 16 Nov top-10 / top-20 / top-50 charts ranked *uses of the methods* from `MASTER-IMPROVE-LIST.md`. Those PNGs were copied to `repo-path/legal/backups/improve-list-charts.pre-final-checks-20261117-043948/` and are replaced here by this catalogue ranking.
 
 ## How the scores work (transparent rules)
 

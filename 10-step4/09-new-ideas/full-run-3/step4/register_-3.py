@@ -3,7 +3,7 @@ built from the frozen LOOPSTART backup. The LIVE STEP4-SIM-LIBRARY/REGISTRY.json
 ( pattern: register_.py only set executed flags on entries that already existed in the live registry; new entries are a different
 kind of write, so they stay in this clearly named copy until he/parent decides.)"""
 import json, os, sys, hashlib
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; sys.path.insert(0,S)
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; sys.path.insert(0,S)
 import sims_t4121u as S121, newk_t4121u as NK, newk_t4026u as N
 FREEZE=open(S+'../scratch//REG_START_PATH.txt').read.strip
 assert 'pre--LOOPSTART' in FREEZE

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # JX-PPA-063 (row 450) drawings, Dec 11, 2026
-import sys; sys.path.insert(0, '/workspace/legal/09-new-ideas/packet-450-airgap-prism-gate/src')
+import sys; sys.path.insert(0, 'repo-path/legal/09-new-ideas/packet-450-airgap-prism-gate/src')
 from gap_common import *
-P = '/workspace/legal/09-new-ideas/packet-450-airgap-prism-gate'
+P = 'repo-path/legal/09-new-ideas/packet-450-airgap-prism-gate'
 def fig1:
     s = R(250, 180, 480, 600, sw=5) + lead(730, 220, 12900, 30, -20) + lead(250, 700, 12950, -40, 30)
     s += B(440, 420, 220, 120, 'computing unit', 12910, 'no radio, no data cable')

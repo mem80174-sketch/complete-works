@@ -8,7 +8,7 @@ M0=best_mix(t,P,'ALS'); D0=diesel_hybrid(t,P)
 o=dict(sofc_heat_kW=M0['sofc_heat_kW'], diesel_heat_kW=D0['sofc_heat_kW'],
        als_surface_loss_kW=M0['standby_kW'], gem_break_even_Whkg=chem('ALS',P)['cell']*0.73)
 json.dump(o, open(os.path.join(H,'private.json'),'w'), indent=1)
-R='/workspace/legal/day-one-rebuild-2026-12-29/'
+R='repo-path/legal/day-one-rebuild-2026-12-29/'
 rows=[]; owed=[]
 for it in csv.DictReader(open(R+'tests/all-things/ITEMS.csv')):
     if it['kind'] not in ('dossier','candidate'): continue

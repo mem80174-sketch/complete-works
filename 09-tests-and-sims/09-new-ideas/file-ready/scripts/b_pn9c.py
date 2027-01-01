@@ -3,7 +3,7 @@ Writes only ../../packet-JX-PPA-039-PN-9C/. No military, nuclear, space (#318/#3
 import json, os, re
 from pk import *
 DK, SH = 'JX-PPA-039', 'PN-9C'
-PK = '/workspace/legal/09-new-ideas/packet-JX-PPA-039-PN-9C/'
+PK = 'repo-path/legal/09-new-ideas/packet-JX-PPA-039-PN-9C/'
 os.makedirs(PK + 'src', mode=0o700, exist_ok=True); os.chmod(PK, 0o700)
 S = json.load(open('../outputs/maximprove_.json'))['379']['lane']
 W_ = {

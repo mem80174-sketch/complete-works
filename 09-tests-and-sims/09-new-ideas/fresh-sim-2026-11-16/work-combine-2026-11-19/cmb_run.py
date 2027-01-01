@@ -3,7 +3,7 @@
 Exhaustive scan of the whole (the-only) option space is the ground truth. Usage: cmb_run.py PASS  (PASS = 1,2,3: learned store carried over)"""
 import sys, os, json, time, heapq, itertools, random
 from multiprocessing import Pool
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
 import cmb_model as M
 from lane_util import lane_A, lane_B
 TIERS = {"iso-bandwidth (m=1)": 1, "m up to 2": 2, "m up to 8 (free)": 8}

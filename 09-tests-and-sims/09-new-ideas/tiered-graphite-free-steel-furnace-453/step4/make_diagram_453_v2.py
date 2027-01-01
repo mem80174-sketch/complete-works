@@ -151,7 +151,7 @@ for i, (title, col, lns) in enumerate(boxes):
 rbox(36, 1780, W-36, 2280, "#141b24", "#58a6ff", 3)
 txt((60, 1798), "4. HONEST FIRST-ORDER SIM: BASELINE AC EAF vs #453 v1 vs #453 v2 (worst / mid / best)", 25, "#58a6ff", True)
 
-sim = json.load(open("/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/step4/SIM-RESULTS-453-V2.json"))
+sim = json.load(open("repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/step4/SIM-RESULTS-453-V2.json"))
 ct = sim["comparison_table"]
 def tr(k, fmt="{:.1f}"): return " / ".join(fmt.format(ct[c][k]) for c in ("worst", "mid", "best"))
 
@@ -198,7 +198,7 @@ for i, (tname, col, lns) in enumerate(tiers_txt):
 
 txt((W//2, 2608), "Pointer simulation only, not proof. Hot trials required for Cu de-wetting, slag wear, hot hoist, and MHD chaos stirring.", 19, "#6e7f91", False, "ma")
 
-out = "/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/tiered_steel_furnace_v2_diagram.png"
+out = "repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/tiered_steel_furnace_v2_diagram.png"
 img.save(out)
 os.chmod(out, 0o600)
 print("Saved diagram:", img.size)

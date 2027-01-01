@@ -6,7 +6,7 @@ gaps listed in . No 100.000% claim."""
 import os, json, time
 os.umask(0o077)
 t0 = time.time
-OUT = "/workspace/legal/bundle-11-3d-conical-stack-2026-12-27"
+OUT = "repo-path/legal/bundle-11-3d-conical-stack-2026-12-27"
 CASES = ["worst", "middle", "best"]
 
 #  AFTER residuals (from BENCHMARK-TEMPCLOUD-UNDO--PRIVATE.json), absolute probabilities

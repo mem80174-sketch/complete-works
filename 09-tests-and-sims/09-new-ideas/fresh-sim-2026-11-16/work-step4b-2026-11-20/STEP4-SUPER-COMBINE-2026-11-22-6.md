@@ -125,9 +125,9 @@ Fresh soft check of official step-4 cards, plus the on-record leftover cards nam
 
 None of these cards is solved in this wrap. Official CARD1 and CARD2 leftovers remain open.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 231/231, the 269, word tags 588, ev sims this run 0, no-misses C=851.
 - Unique rows added in this authorized pass through include #173-#184, #185-#189, #190-#191, #192-#193, #194-#196, #197, #198-#204, #205-#210, #211-#215, #216-#222, #223-#224, #225, and #226-#231. adds tiny wall-like switches, filaments anywhere in all inventions, piano keys and attached strings for analog, a fuse box with buttons, a spark plug and igniter, and vehicle mechanics applied across everything. is a claiming-strategy observation, not a new unique mechanism row. No combo supplies the per-converter conversion-rate core, including on ADC. was not invented. was not invented.

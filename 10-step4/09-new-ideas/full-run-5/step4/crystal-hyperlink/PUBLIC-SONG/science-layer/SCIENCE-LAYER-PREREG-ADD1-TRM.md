@@ -1,6 +1,6 @@
 # Science layer, pre-registration addendum 1: TRM-refocus stimulus (frozen before the rig simulation runs)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This adds to `SCIENCE-LAYER-PREREG.md` (sha256 91983ab428d2a04ae9590162167cf8a8bb1c3e917e0319074c43854585f8f289) and does not change it. The hash of this addendum is in `SCIENCE-LAYER-PREREG-ADD1-TRM.sha256`. No rig-simulation result had been computed when it was written.
 

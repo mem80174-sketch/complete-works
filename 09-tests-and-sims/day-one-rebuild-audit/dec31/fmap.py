@@ -1,6 +1,6 @@
 import csv,collections
-B='/workspace/legal/day-one-rebuild-2026-12-29/'
-F=list(csv.DictReader(open('/workspace/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
+B='repo-path/legal/day-one-rebuild-2026-12-29/'
+F=list(csv.DictReader(open('repo-path/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
 R=list(csv.DictReader(open(B+'REGISTER.csv')))
 app2n={f['Application'].replace(',',''):int(f['#']) for f in F}
 m=collections.defaultdict(list)

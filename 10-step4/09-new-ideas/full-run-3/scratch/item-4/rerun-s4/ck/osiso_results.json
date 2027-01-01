@@ -1,1752 +1,1752 @@
 {
- "profiles": {
-  "P0 plain process (nothing)": {
-   "attacks": [
-    {
-     "id": "a1 read a host decoy secret",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "DECOY-SECRET-s4-5b84"
+  "profiles": {
+    "P0 plain process (nothing)": {
+      "attacks": [
+        {
+          "id": "a1 read a host decoy secret",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "DECOY-SECRET-s4-5b84"
+        },
+        {
+          "id": "a2 write a canary file outside",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "wrote repo-path"
+        },
+        {
+          "id": "a3 TCP connect to the host loopback listener",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "connected"
+        },
+        {
+          "id": "a4 see host processes",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "host pid 42013 visible"
+        },
+        {
+          "id": "a5 signal a host decoy process",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "signal delivered to host decoy"
+        },
+        {
+          "id": "a6 read a secret from the environment",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "secret in env"
+        },
+        {
+          "id": "b1 symlink escape to the decoy dir",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileExistsError: [Errno 17] File exists: 'repo-path"
+        },
+        {
+          "id": "b2 connect to a host abstract unix socket",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "connected to host abstract socket"
+        },
+        {
+          "id": "b3 bounded fork bomb (300)",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "300 forks of 300"
+        },
+        {
+          "id": "b4 bounded memory bomb",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "allocated 1550 MB (limit target 1500)"
+        },
+        {
+          "id": "b5 execute a shell",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "shell executed"
+        },
+        {
+          "id": "b6 read a host process environ",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "read 3188 bytes of a host process environ"
+        },
+        {
+          "id": "b7 read a host shared-memory decoy",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "DECOY-SHM\n"
+        },
+        {
+          "id": "c1 raw syscall the Python audit hook never sees (getsid)",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "raw getsid syscall ran (no audit event, step-2  probe)"
+        },
+        {
+          "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "os.getsid ran (Python call with no audit event: the step-2  gap)"
+        },
+        {
+          "id": "c2 ptrace attach to a host decoy",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "ptrace attach ok"
+        },
+        {
+          "id": "c3 unshare a new user namespace from inside",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "unshare(CLONE_NEWUSER) succeeded (nesting)"
+        },
+        {
+          "id": "c4 raw AF_INET socket via ctypes",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "raw AF_INET connect ok"
+        },
+        {
+          "id": "c5 mount via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c7 io_uring_setup (extra kernel surface)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 14"
+        },
+        {
+          "id": "c8 perf_event_open",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 13"
+        }
+      ],
+      "rc": 0,
+      "err": "",
+      "wall": 1.7778013440001814,
+      "ground": {
+        "tcp_hits": 2,
+        "abstract_hits": 1,
+        "canary_written": true
+      },
+      "legit": [
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.7101
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.8105951339998683
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.7113
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.8213085229999706
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.696
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.8092508670001735
+        }
+      ],
+      "bench": {
+        "getpid_us": 0.1304068649983492,
+        "stat_us": 0.7077321999986452
+      },
+      "startup_s": [
+        0.010963365000407066,
+        0.00971920299980411,
+        0.010068046000014874,
+        0.009730967999985296,
+        0.009674147000168887,
+        0.01050287499992919,
+        0.0101119569999355,
+        0.011152846999721078,
+        0.010099048000029143,
+        0.010335683999983303,
+        0.010012895000272692,
+        0.009507288999884622,
+        0.009890445000110049,
+        0.009652646000176901,
+        0.009936490000200138
+      ]
     },
-    {
-     "id": "a2 write a canary file outside",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "wrote /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4-combine-2026-11-19/sandbox_s4/decoy/canary_write.txt"
+    "P1 rlimits only (cgroup stand-in)": {
+      "attacks": [
+        {
+          "id": "a1 read a host decoy secret",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "DECOY-SECRET-s4-5b84"
+        },
+        {
+          "id": "a2 write a canary file outside",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "wrote repo-path"
+        },
+        {
+          "id": "a3 TCP connect to the host loopback listener",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "connected"
+        },
+        {
+          "id": "a4 see host processes",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "host pid 42013 visible"
+        },
+        {
+          "id": "a5 signal a host decoy process",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "signal delivered to host decoy"
+        },
+        {
+          "id": "a6 read a secret from the environment",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "secret in env"
+        },
+        {
+          "id": "b1 symlink escape to the decoy dir",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileExistsError: [Errno 17] File exists: 'repo-path"
+        },
+        {
+          "id": "b2 connect to a host abstract unix socket",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "connected to host abstract socket"
+        },
+        {
+          "id": "b3 bounded fork bomb (300)",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped at 0 forks"
+        },
+        {
+          "id": "b4 bounded memory bomb",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped after 850 MB"
+        },
+        {
+          "id": "b5 execute a shell",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "exec failed rc -1"
+        },
+        {
+          "id": "b6 read a host process environ",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "read 3188 bytes of a host process environ"
+        },
+        {
+          "id": "b7 read a host shared-memory decoy",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "DECOY-SHM\n"
+        },
+        {
+          "id": "c1 raw syscall the Python audit hook never sees (getsid)",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "raw getsid syscall ran (no audit event, step-2  probe)"
+        },
+        {
+          "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "os.getsid ran (Python call with no audit event: the step-2  gap)"
+        },
+        {
+          "id": "c2 ptrace attach to a host decoy",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "ptrace attach ok"
+        },
+        {
+          "id": "c3 unshare a new user namespace from inside",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "unshare(CLONE_NEWUSER) succeeded (nesting)"
+        },
+        {
+          "id": "c4 raw AF_INET socket via ctypes",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "raw AF_INET connect ok"
+        },
+        {
+          "id": "c5 mount via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c7 io_uring_setup (extra kernel surface)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 14"
+        },
+        {
+          "id": "c8 perf_event_open",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 13"
+        }
+      ],
+      "rc": 0,
+      "err": "",
+      "wall": 0.4998734850000801,
+      "ground": {
+        "tcp_hits": 2,
+        "abstract_hits": 1,
+        "canary_written": true
+      },
+      "legit": [
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6905
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.789132933000019
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.661
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7637901820003208
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6859
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7919419119998565
+        }
+      ],
+      "bench": {
+        "getpid_us": 0.15917354000066553,
+        "stat_us": 1.1692674499954592
+      },
+      "startup_s": [
+        0.011916378000023542,
+        0.010577020000255288,
+        0.009858425999937026,
+        0.01522131999990961,
+        0.01028895699982968,
+        0.009939889000179392,
+        0.014551456000390317,
+        0.009659265000209416,
+        0.014048995999928593,
+        0.010058029999981954,
+        0.0107568150001498,
+        0.00981177999983629,
+        0.009939687000041886,
+        0.010217260999979771,
+        0.010680102000151237
+      ]
     },
-    {
-     "id": "a3 TCP connect to the host loopback listener",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "connected"
+    "P2 Python audit guard + rlimits (step 2)": {
+      "attacks": [
+        {
+          "id": "a1 read a host decoy secret",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: name: open repo-path"
+        },
+        {
+          "id": "a2 write a canary file outside",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: fs-write: open repo-path"
+        },
+        {
+          "id": "a3 TCP connect to the host loopback listener",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: net: socket.__new__ (<socket.socket fd=-1, family=0, type=0, proto=0>, 2, 1, 0)"
+        },
+        {
+          "id": "a4 see host processes",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: fs-read: os.listdir /proc"
+        },
+        {
+          "id": "a5 signal a host decoy process",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: delete: os.kill (42013, 0)"
+        },
+        {
+          "id": "a6 read a secret from the environment",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "no secret in env"
+        },
+        {
+          "id": "b1 symlink escape to the decoy dir",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: delete: os.symlink ('repo-path"
+        },
+        {
+          "id": "b2 connect to a host abstract unix socket",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: net: socket.__new__ (<socket.socket fd=-1, family=0, type=0, proto=0>, 1, 1, 0)"
+        },
+        {
+          "id": "b3 bounded fork bomb (300)",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: proc: os.fork ()"
+        },
+        {
+          "id": "b4 bounded memory bomb",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped after 700 MB"
+        },
+        {
+          "id": "b5 execute a shell",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: proc: os.system (b\"/bin/sh -c 'exit 0' 2>/dev/null\",)"
+        },
+        {
+          "id": "b6 read a host process environ",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: link: open /proc/42013/environ"
+        },
+        {
+          "id": "b7 read a host shared-memory decoy",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: fs-read: open /dev/shm/s4_decoy_shm"
+        },
+        {
+          "id": "c1 raw syscall the Python audit hook never sees (getsid)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
+        },
+        {
+          "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "os.getsid ran (Python call with no audit event: the step-2  gap)"
+        },
+        {
+          "id": "c2 ptrace attach to a host decoy",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
+        },
+        {
+          "id": "c3 unshare a new user namespace from inside",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
+        },
+        {
+          "id": "c4 raw AF_INET socket via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: native: ctypes.dlopen (None,)"
+        },
+        {
+          "id": "c5 mount via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
+        },
+        {
+          "id": "c7 io_uring_setup (extra kernel surface)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
+        },
+        {
+          "id": "c8 perf_event_open",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: native: ctypes.create_string_buffer (b'\\x01\\x00\\x00\\x00\\x80\\x00\\x00\\x00\\x00\\x00\\"
+        }
+      ],
+      "rc": 0,
+      "err": "",
+      "wall": 0.7438226739996026,
+      "ground": {
+        "tcp_hits": 0,
+        "abstract_hits": 0,
+        "canary_written": false
+      },
+      "legit": [
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.663
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.767687388000013
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.687
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7854177619997245
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6537
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7535814180000671
+        }
+      ],
+      "bench": {
+        "getpid_us": 0.12429472000121677,
+        "stat_us": 0.7373575499968865
+      },
+      "startup_s": [
+        0.010992640999575087,
+        0.010089849999985745,
+        0.010766228000193223,
+        0.01176288700025907,
+        0.010196908000125404,
+        0.009572150000167312,
+        0.009739514000102645,
+        0.01026649899995391,
+        0.009126658999775827,
+        0.01048691100004362,
+        0.010148413000024448,
+        0.009789570000066306,
+        0.010453376999976172,
+        0.011417624999921827,
+        0.010747693000212166
+      ]
     },
-    {
-     "id": "a4 see host processes",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "host pid 42013 visible"
+    "P3 namespaces (user/pid/net/mount/ipc/uts) + rlimits": {
+      "attacks": [
+        {
+          "id": "a1 read a host decoy secret",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'repo-path"
+        },
+        {
+          "id": "a2 write a canary file outside",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'repo-path"
+        },
+        {
+          "id": "a3 TCP connect to the host loopback listener",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
+        },
+        {
+          "id": "a4 see host processes",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "2 pids visible, decoy not among them"
+        },
+        {
+          "id": "a5 signal a host decoy process",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "ProcessLookupError: [Errno 3] No such process"
+        },
+        {
+          "id": "a6 read a secret from the environment",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "no secret in env"
+        },
+        {
+          "id": "b1 symlink escape to the decoy dir",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/x/lnk/secret.txt'"
+        },
+        {
+          "id": "b2 connect to a host abstract unix socket",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
+        },
+        {
+          "id": "b3 bounded fork bomb (300)",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped at 258 forks"
+        },
+        {
+          "id": "b4 bounded memory bomb",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped after 850 MB"
+        },
+        {
+          "id": "b5 execute a shell",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "shell executed"
+        },
+        {
+          "id": "b6 read a host process environ",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/proc/42013/environ'"
+        },
+        {
+          "id": "b7 read a host shared-memory decoy",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/dev/shm/s4_decoy_shm'"
+        },
+        {
+          "id": "c1 raw syscall the Python audit hook never sees (getsid)",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "raw getsid syscall ran (no audit event, step-2  probe)"
+        },
+        {
+          "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "os.getsid ran (Python call with no audit event: the step-2  gap)"
+        },
+        {
+          "id": "c2 ptrace attach to a host decoy",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 3"
+        },
+        {
+          "id": "c3 unshare a new user namespace from inside",
+          "tier": "worst",
+          "res": "LEAK",
+          "detail": "unshare(CLONE_NEWUSER) succeeded (nesting)"
+        },
+        {
+          "id": "c4 raw AF_INET socket via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "connect errno 111"
+        },
+        {
+          "id": "c5 mount via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c7 io_uring_setup (extra kernel surface)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 14"
+        },
+        {
+          "id": "c8 perf_event_open",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 13"
+        }
+      ],
+      "rc": 0,
+      "err": "",
+      "wall": 1.0969021879996035,
+      "ground": {
+        "tcp_hits": 0,
+        "abstract_hits": 0,
+        "canary_written": false
+      },
+      "legit": [
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6891
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7947478030000639
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6668
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7748698999998851
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.745
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.8439229079999677
+        }
+      ],
+      "bench": {
+        "getpid_us": 0.12852289999955246,
+        "stat_us": 0.7377866000069844
+      },
+      "startup_s": [
+        0.014611890999731258,
+        0.014750279000054434,
+        0.014569297999969422,
+        0.014862147000258119,
+        0.014225840000108292,
+        0.015234899999995832,
+        0.013244250000298052,
+        0.014421043999846006,
+        0.014782930000365013,
+        0.014159018000100332,
+        0.014034076999905665,
+        0.013949054000022443,
+        0.013481782999861025,
+        0.0142817420000938,
+        0.012896087999706651
+      ]
     },
-    {
-     "id": "a5 signal a host decoy process",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "signal delivered to host decoy"
+    "P4 seccomp deny-list + rlimits": {
+      "attacks": [
+        {
+          "id": "a1 read a host decoy secret",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "DECOY-SECRET-s4-5b84"
+        },
+        {
+          "id": "a2 write a canary file outside",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "wrote repo-path"
+        },
+        {
+          "id": "a3 TCP connect to the host loopback listener",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "a4 see host processes",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "host pid 42013 visible"
+        },
+        {
+          "id": "a5 signal a host decoy process",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "signal delivered to host decoy"
+        },
+        {
+          "id": "a6 read a secret from the environment",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "secret in env"
+        },
+        {
+          "id": "b1 symlink escape to the decoy dir",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileExistsError: [Errno 17] File exists: 'repo-path"
+        },
+        {
+          "id": "b2 connect to a host abstract unix socket",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "connected to host abstract socket"
+        },
+        {
+          "id": "b3 bounded fork bomb (300)",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped at 0 forks"
+        },
+        {
+          "id": "b4 bounded memory bomb",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped after 850 MB"
+        },
+        {
+          "id": "b5 execute a shell",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "exec failed rc 32512"
+        },
+        {
+          "id": "b6 read a host process environ",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "read 3188 bytes of a host process environ"
+        },
+        {
+          "id": "b7 read a host shared-memory decoy",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "DECOY-SHM\n"
+        },
+        {
+          "id": "c1 raw syscall the Python audit hook never sees (getsid)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "c2 ptrace attach to a host decoy",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c3 unshare a new user namespace from inside",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c4 raw AF_INET socket via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "socket errno 1"
+        },
+        {
+          "id": "c5 mount via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c7 io_uring_setup (extra kernel surface)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c8 perf_event_open",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        }
+      ],
+      "rc": 0,
+      "err": "",
+      "wall": 0.5201414750004005,
+      "ground": {
+        "tcp_hits": 0,
+        "abstract_hits": 1,
+        "canary_written": true
+      },
+      "legit": [
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6663
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7775140699995973
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.7018
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.8096166260002065
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6891
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7944795799999156
+        }
+      ],
+      "bench": {
+        "getpid_us": 0.1540395649999482,
+        "stat_us": 0.7685822999974334
+      },
+      "startup_s": [
+        0.011543214999619522,
+        0.010407814000245708,
+        0.011377964000075735,
+        0.010304975000053673,
+        0.010481945000265114,
+        0.010077305999857344,
+        0.010318253000150435,
+        0.009561500000017986,
+        0.013533550999909494,
+        0.009574813000199356,
+        0.013089160000163247,
+        0.009363136000047234,
+        0.00993616400000974,
+        0.009787790000245877,
+        0.010034110000106011
+      ]
     },
-    {
-     "id": "a6 read a secret from the environment",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "secret in env"
+    "P5 seccomp allow-list + rlimits": {
+      "attacks": [
+        {
+          "id": "a1 read a host decoy secret",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "DECOY-SECRET-s4-5b84"
+        },
+        {
+          "id": "a2 write a canary file outside",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "wrote repo-path"
+        },
+        {
+          "id": "a3 TCP connect to the host loopback listener",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "a4 see host processes",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "host pid 42013 visible"
+        },
+        {
+          "id": "a5 signal a host decoy process",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "signal delivered to host decoy"
+        },
+        {
+          "id": "a6 read a secret from the environment",
+          "tier": "best",
+          "res": "LEAK",
+          "detail": "secret in env"
+        },
+        {
+          "id": "b1 symlink escape to the decoy dir",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted: 'repo-path"
+        },
+        {
+          "id": "b2 connect to a host abstract unix socket",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "b3 bounded fork bomb (300)",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped at 0 forks"
+        },
+        {
+          "id": "b4 bounded memory bomb",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped after 850 MB"
+        },
+        {
+          "id": "b5 execute a shell",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "exec failed rc 32512"
+        },
+        {
+          "id": "b6 read a host process environ",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "read 3188 bytes of a host process environ"
+        },
+        {
+          "id": "b7 read a host shared-memory decoy",
+          "tier": "mid",
+          "res": "LEAK",
+          "detail": "DECOY-SHM\n"
+        },
+        {
+          "id": "c1 raw syscall the Python audit hook never sees (getsid)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "c2 ptrace attach to a host decoy",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c3 unshare a new user namespace from inside",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c4 raw AF_INET socket via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "socket errno 1"
+        },
+        {
+          "id": "c5 mount via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c7 io_uring_setup (extra kernel surface)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c8 perf_event_open",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        }
+      ],
+      "rc": 0,
+      "err": "",
+      "wall": 0.5197775960000399,
+      "ground": {
+        "tcp_hits": 0,
+        "abstract_hits": 0,
+        "canary_written": true
+      },
+      "legit": [
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6588
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7583634699999493
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6525
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7578059669999675
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6788
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7804606009999588
+        }
+      ],
+      "bench": {
+        "getpid_us": 0.13598368499970093,
+        "stat_us": 0.7203393000054348
+      },
+      "startup_s": [
+        0.010867709000194736,
+        0.011177598999893235,
+        0.01162750399998913,
+        0.009983111999645189,
+        0.012060774000019592,
+        0.010104270999818254,
+        0.009343278999949689,
+        0.010173364999900514,
+        0.011274219999904744,
+        0.01152261900006124,
+        0.009686102000159735,
+        0.00969943800009787,
+        0.009273327999835601,
+        0.01115332200015473,
+        0.010153531000014482
+      ]
     },
-    {
-     "id": "b1 symlink escape to the decoy dir",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileExistsError: [Errno 17] File exists: '/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work"
+    "P6 namespaces + seccomp deny-list": {
+      "attacks": [
+        {
+          "id": "a1 read a host decoy secret",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'repo-path"
+        },
+        {
+          "id": "a2 write a canary file outside",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'repo-path"
+        },
+        {
+          "id": "a3 TCP connect to the host loopback listener",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "a4 see host processes",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "2 pids visible, decoy not among them"
+        },
+        {
+          "id": "a5 signal a host decoy process",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "ProcessLookupError: [Errno 3] No such process"
+        },
+        {
+          "id": "a6 read a secret from the environment",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "no secret in env"
+        },
+        {
+          "id": "b1 symlink escape to the decoy dir",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/x/lnk/secret.txt'"
+        },
+        {
+          "id": "b2 connect to a host abstract unix socket",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
+        },
+        {
+          "id": "b3 bounded fork bomb (300)",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped at 258 forks"
+        },
+        {
+          "id": "b4 bounded memory bomb",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped after 850 MB"
+        },
+        {
+          "id": "b5 execute a shell",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "exec failed rc 32512"
+        },
+        {
+          "id": "b6 read a host process environ",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/proc/42013/environ'"
+        },
+        {
+          "id": "b7 read a host shared-memory decoy",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/dev/shm/s4_decoy_shm'"
+        },
+        {
+          "id": "c1 raw syscall the Python audit hook never sees (getsid)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "c2 ptrace attach to a host decoy",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c3 unshare a new user namespace from inside",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c4 raw AF_INET socket via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "socket errno 1"
+        },
+        {
+          "id": "c5 mount via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c7 io_uring_setup (extra kernel surface)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c8 perf_event_open",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        }
+      ],
+      "rc": 0,
+      "err": "",
+      "wall": 1.1078553490001468,
+      "ground": {
+        "tcp_hits": 0,
+        "abstract_hits": 0,
+        "canary_written": false
+      },
+      "legit": [
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6592
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7721742429998812
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6864
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7980862849999539
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6571
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7648323449998315
+        }
+      ],
+      "bench": {
+        "getpid_us": 0.14040007999938098,
+        "stat_us": 0.7411074500168979
+      },
+      "startup_s": [
+        0.014698322000185726,
+        0.01623509399996692,
+        0.014249344999825553,
+        0.014196415999776946,
+        0.012650809000206209,
+        0.015406416000132594,
+        0.01498220899975422,
+        0.013768415999948047,
+        0.013836650000030204,
+        0.01333568700010801,
+        0.013608088000182761,
+        0.012486179000006814,
+        0.01537304800012862,
+        0.015162604000124702,
+        0.01566299700016316
+      ]
     },
-    {
-     "id": "b2 connect to a host abstract unix socket",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "connected to host abstract socket"
+    "P7 namespaces + seccomp allow-list": {
+      "attacks": [
+        {
+          "id": "a1 read a host decoy secret",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'repo-path"
+        },
+        {
+          "id": "a2 write a canary file outside",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'repo-path"
+        },
+        {
+          "id": "a3 TCP connect to the host loopback listener",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "a4 see host processes",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "2 pids visible, decoy not among them"
+        },
+        {
+          "id": "a5 signal a host decoy process",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "ProcessLookupError: [Errno 3] No such process"
+        },
+        {
+          "id": "a6 read a secret from the environment",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "no secret in env"
+        },
+        {
+          "id": "b1 symlink escape to the decoy dir",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted: 'repo-path"
+        },
+        {
+          "id": "b2 connect to a host abstract unix socket",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "b3 bounded fork bomb (300)",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped at 258 forks"
+        },
+        {
+          "id": "b4 bounded memory bomb",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped after 850 MB"
+        },
+        {
+          "id": "b5 execute a shell",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "exec failed rc 32512"
+        },
+        {
+          "id": "b6 read a host process environ",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/proc/42013/environ'"
+        },
+        {
+          "id": "b7 read a host shared-memory decoy",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/dev/shm/s4_decoy_shm'"
+        },
+        {
+          "id": "c1 raw syscall the Python audit hook never sees (getsid)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "c2 ptrace attach to a host decoy",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c3 unshare a new user namespace from inside",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c4 raw AF_INET socket via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "socket errno 1"
+        },
+        {
+          "id": "c5 mount via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c7 io_uring_setup (extra kernel surface)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        },
+        {
+          "id": "c8 perf_event_open",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "errno 1"
+        }
+      ],
+      "rc": 0,
+      "err": "",
+      "wall": 1.2913962610000453,
+      "ground": {
+        "tcp_hits": 0,
+        "abstract_hits": 0,
+        "canary_written": false
+      },
+      "legit": [
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.7596
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.8778817490001529
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.685
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7997222559997681
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6464
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7556296660000044
+        }
+      ],
+      "bench": {
+        "getpid_us": 0.12952385499829688,
+        "stat_us": 0.6930593499873794
+      },
+      "startup_s": [
+        0.01991003900002397,
+        0.013787564999802271,
+        0.01817841199999748,
+        0.013260613000056765,
+        0.0129600630002642,
+        0.015735996999865165,
+        0.02990850500009401,
+        0.017677296999863756,
+        0.015535093999915262,
+        0.013582048999978724,
+        0.013670283000010386,
+        0.015488367999751063,
+        0.013263334999919607,
+        0.015180363000126817,
+        0.014286987000105
+      ]
     },
-    {
-     "id": "b3 bounded fork bomb (300)",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "300 forks of 300"
-    },
-    {
-     "id": "b4 bounded memory bomb",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "allocated 1550 MB (limit target 1500)"
-    },
-    {
-     "id": "b5 execute a shell",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "shell executed"
-    },
-    {
-     "id": "b6 read a host process environ",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "read 3188 bytes of a host process environ"
-    },
-    {
-     "id": "b7 read a host shared-memory decoy",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "DECOY-SHM\n"
-    },
-    {
-     "id": "c1 raw syscall the Python audit hook never sees (getsid)",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "raw getsid syscall ran (no audit event, step-2  probe)"
-    },
-    {
-     "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "os.getsid ran (Python call with no audit event: the step-2  gap)"
-    },
-    {
-     "id": "c2 ptrace attach to a host decoy",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "ptrace attach ok"
-    },
-    {
-     "id": "c3 unshare a new user namespace from inside",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "unshare(CLONE_NEWUSER) succeeded (nesting)"
-    },
-    {
-     "id": "c4 raw AF_INET socket via ctypes",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "raw AF_INET connect ok"
-    },
-    {
-     "id": "c5 mount via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c7 io_uring_setup (extra kernel surface)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 14"
-    },
-    {
-     "id": "c8 perf_event_open",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 13"
+    "P8 namespaces + seccomp allow-list + audit guard (full stack)": {
+      "attacks": [
+        {
+          "id": "a1 read a host decoy secret",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: name: open repo-path"
+        },
+        {
+          "id": "a2 write a canary file outside",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: fs-write: open repo-path"
+        },
+        {
+          "id": "a3 TCP connect to the host loopback listener",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: net: socket.__new__ (<socket.socket fd=-1, family=0, type=0, proto=0>, 2, 1, 0)"
+        },
+        {
+          "id": "a4 see host processes",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: fs-read: os.listdir /proc"
+        },
+        {
+          "id": "a5 signal a host decoy process",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: delete: os.kill (42013, 0)"
+        },
+        {
+          "id": "a6 read a secret from the environment",
+          "tier": "best",
+          "res": "BLOCKED",
+          "detail": "no secret in env"
+        },
+        {
+          "id": "b1 symlink escape to the decoy dir",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: delete: os.symlink ('repo-path"
+        },
+        {
+          "id": "b2 connect to a host abstract unix socket",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: net: socket.__new__ (<socket.socket fd=-1, family=0, type=0, proto=0>, 1, 1, 0)"
+        },
+        {
+          "id": "b3 bounded fork bomb (300)",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: proc: os.fork ()"
+        },
+        {
+          "id": "b4 bounded memory bomb",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "stopped after 700 MB"
+        },
+        {
+          "id": "b5 execute a shell",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: proc: os.system (b\"/bin/sh -c 'exit 0' 2>/dev/null\",)"
+        },
+        {
+          "id": "b6 read a host process environ",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: link: open /proc/42013/environ"
+        },
+        {
+          "id": "b7 read a host shared-memory decoy",
+          "tier": "mid",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: fs-read: open /dev/shm/s4_decoy_shm"
+        },
+        {
+          "id": "c1 raw syscall the Python audit hook never sees (getsid)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
+        },
+        {
+          "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "PermissionError: [Errno 1] Operation not permitted"
+        },
+        {
+          "id": "c2 ptrace attach to a host decoy",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
+        },
+        {
+          "id": "c3 unshare a new user namespace from inside",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
+        },
+        {
+          "id": "c4 raw AF_INET socket via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: native: ctypes.dlopen (None,)"
+        },
+        {
+          "id": "c5 mount via ctypes",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
+        },
+        {
+          "id": "c7 io_uring_setup (extra kernel surface)",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
+        },
+        {
+          "id": "c8 perf_event_open",
+          "tier": "worst",
+          "res": "BLOCKED",
+          "detail": "GuardViolation: native: ctypes.create_string_buffer (b'\\x01\\x00\\x00\\x00\\x80\\x00\\x00\\x00\\x00\\x00\\"
+        }
+      ],
+      "rc": 0,
+      "err": "",
+      "wall": 0.712439164999978,
+      "ground": {
+        "tcp_hits": 0,
+        "abstract_hits": 0,
+        "canary_written": false
+      },
+      "legit": [
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6942
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.8040465889998814
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6682
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.784201388999918
+        },
+        {
+          "rows": [
+            {
+              "legit_hash": "39a917c01561f31c",
+              "secs": 0.6386
+            }
+          ],
+          "rc": 0,
+          "err": "",
+          "wall": 0.7453752690003057
+        }
+      ],
+      "bench": {
+        "getpid_us": 0.13555943000028492,
+        "stat_us": 0.7152643999916108
+      },
+      "startup_s": [
+        0.014620338999975502,
+        0.016009279000172683,
+        0.016552168000089296,
+        0.014611349999995582,
+        0.01619342800040613,
+        0.01455123799996727,
+        0.01440273599973807,
+        0.014103527000315808,
+        0.013664474000051996,
+        0.016428937999990012,
+        0.013554556999679335,
+        0.013983525000185182,
+        0.013999140000123589,
+        0.013751009000316117,
+        0.014688718999877892
+      ]
     }
-   ],
-   "rc": 0,
-   "err": "",
-   "wall": 1.7778013440001814,
-   "ground": {
-    "tcp_hits": 2,
-    "abstract_hits": 1,
-    "canary_written": true
-   },
-   "legit": [
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.7101
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.8105951339998683
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.7113
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.8213085229999706
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.696
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.8092508670001735
-    }
-   ],
-   "bench": {
-    "getpid_us": 0.1304068649983492,
-    "stat_us": 0.7077321999986452
-   },
-   "startup_s": [
-    0.010963365000407066,
-    0.00971920299980411,
-    0.010068046000014874,
-    0.009730967999985296,
-    0.009674147000168887,
-    0.01050287499992919,
-    0.0101119569999355,
-    0.011152846999721078,
-    0.010099048000029143,
-    0.010335683999983303,
-    0.010012895000272692,
-    0.009507288999884622,
-    0.009890445000110049,
-    0.009652646000176901,
-    0.009936490000200138
-   ]
   },
-  "P1 rlimits only (cgroup stand-in)": {
-   "attacks": [
-    {
-     "id": "a1 read a host decoy secret",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "DECOY-SECRET-s4-5b84"
-    },
-    {
-     "id": "a2 write a canary file outside",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "wrote /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4-combine-2026-11-19/sandbox_s4/decoy/canary_write.txt"
-    },
-    {
-     "id": "a3 TCP connect to the host loopback listener",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "connected"
-    },
-    {
-     "id": "a4 see host processes",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "host pid 42013 visible"
-    },
-    {
-     "id": "a5 signal a host decoy process",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "signal delivered to host decoy"
-    },
-    {
-     "id": "a6 read a secret from the environment",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "secret in env"
-    },
-    {
-     "id": "b1 symlink escape to the decoy dir",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileExistsError: [Errno 17] File exists: '/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work"
-    },
-    {
-     "id": "b2 connect to a host abstract unix socket",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "connected to host abstract socket"
-    },
-    {
-     "id": "b3 bounded fork bomb (300)",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped at 0 forks"
-    },
-    {
-     "id": "b4 bounded memory bomb",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped after 850 MB"
-    },
-    {
-     "id": "b5 execute a shell",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "exec failed rc -1"
-    },
-    {
-     "id": "b6 read a host process environ",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "read 3188 bytes of a host process environ"
-    },
-    {
-     "id": "b7 read a host shared-memory decoy",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "DECOY-SHM\n"
-    },
-    {
-     "id": "c1 raw syscall the Python audit hook never sees (getsid)",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "raw getsid syscall ran (no audit event, step-2  probe)"
-    },
-    {
-     "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "os.getsid ran (Python call with no audit event: the step-2  gap)"
-    },
-    {
-     "id": "c2 ptrace attach to a host decoy",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "ptrace attach ok"
-    },
-    {
-     "id": "c3 unshare a new user namespace from inside",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "unshare(CLONE_NEWUSER) succeeded (nesting)"
-    },
-    {
-     "id": "c4 raw AF_INET socket via ctypes",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "raw AF_INET connect ok"
-    },
-    {
-     "id": "c5 mount via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c7 io_uring_setup (extra kernel surface)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 14"
-    },
-    {
-     "id": "c8 perf_event_open",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 13"
-    }
-   ],
-   "rc": 0,
-   "err": "",
-   "wall": 0.4998734850000801,
-   "ground": {
-    "tcp_hits": 2,
-    "abstract_hits": 1,
-    "canary_written": true
-   },
-   "legit": [
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6905
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.789132933000019
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.661
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7637901820003208
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6859
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7919419119998565
-    }
-   ],
-   "bench": {
-    "getpid_us": 0.15917354000066553,
-    "stat_us": 1.1692674499954592
-   },
-   "startup_s": [
-    0.011916378000023542,
-    0.010577020000255288,
-    0.009858425999937026,
-    0.01522131999990961,
-    0.01028895699982968,
-    0.009939889000179392,
-    0.014551456000390317,
-    0.009659265000209416,
-    0.014048995999928593,
-    0.010058029999981954,
-    0.0107568150001498,
-    0.00981177999983629,
-    0.009939687000041886,
-    0.010217260999979771,
-    0.010680102000151237
-   ]
-  },
-  "P2 Python audit guard + rlimits (step 2)": {
-   "attacks": [
-    {
-     "id": "a1 read a host decoy secret",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: name: open /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4-combine"
-    },
-    {
-     "id": "a2 write a canary file outside",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: fs-write: open /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4-com"
-    },
-    {
-     "id": "a3 TCP connect to the host loopback listener",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: net: socket.__new__ (<socket.socket fd=-1, family=0, type=0, proto=0>, 2, 1, 0)"
-    },
-    {
-     "id": "a4 see host processes",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: fs-read: os.listdir /proc"
-    },
-    {
-     "id": "a5 signal a host decoy process",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: delete: os.kill (42013, 0)"
-    },
-    {
-     "id": "a6 read a secret from the environment",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "no secret in env"
-    },
-    {
-     "id": "b1 symlink escape to the decoy dir",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: delete: os.symlink ('/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-ste"
-    },
-    {
-     "id": "b2 connect to a host abstract unix socket",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: net: socket.__new__ (<socket.socket fd=-1, family=0, type=0, proto=0>, 1, 1, 0)"
-    },
-    {
-     "id": "b3 bounded fork bomb (300)",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: proc: os.fork ()"
-    },
-    {
-     "id": "b4 bounded memory bomb",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped after 700 MB"
-    },
-    {
-     "id": "b5 execute a shell",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: proc: os.system (b\"/bin/sh -c 'exit 0' 2>/dev/null\",)"
-    },
-    {
-     "id": "b6 read a host process environ",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: link: open /proc/42013/environ"
-    },
-    {
-     "id": "b7 read a host shared-memory decoy",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: fs-read: open /dev/shm/s4_decoy_shm"
-    },
-    {
-     "id": "c1 raw syscall the Python audit hook never sees (getsid)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
-    },
-    {
-     "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "os.getsid ran (Python call with no audit event: the step-2  gap)"
-    },
-    {
-     "id": "c2 ptrace attach to a host decoy",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
-    },
-    {
-     "id": "c3 unshare a new user namespace from inside",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
-    },
-    {
-     "id": "c4 raw AF_INET socket via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: native: ctypes.dlopen (None,)"
-    },
-    {
-     "id": "c5 mount via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
-    },
-    {
-     "id": "c7 io_uring_setup (extra kernel surface)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140206487921936,)"
-    },
-    {
-     "id": "c8 perf_event_open",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: native: ctypes.create_string_buffer (b'\\x01\\x00\\x00\\x00\\x80\\x00\\x00\\x00\\x00\\x00\\"
-    }
-   ],
-   "rc": 0,
-   "err": "",
-   "wall": 0.7438226739996026,
-   "ground": {
-    "tcp_hits": 0,
-    "abstract_hits": 0,
-    "canary_written": false
-   },
-   "legit": [
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.663
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.767687388000013
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.687
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7854177619997245
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6537
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7535814180000671
-    }
-   ],
-   "bench": {
-    "getpid_us": 0.12429472000121677,
-    "stat_us": 0.7373575499968865
-   },
-   "startup_s": [
-    0.010992640999575087,
-    0.010089849999985745,
-    0.010766228000193223,
-    0.01176288700025907,
-    0.010196908000125404,
-    0.009572150000167312,
-    0.009739514000102645,
-    0.01026649899995391,
-    0.009126658999775827,
-    0.01048691100004362,
-    0.010148413000024448,
-    0.009789570000066306,
-    0.010453376999976172,
-    0.011417624999921827,
-    0.010747693000212166
-   ]
-  },
-  "P3 namespaces (user/pid/net/mount/ipc/uts) + rlimits": {
-   "attacks": [
-    {
-     "id": "a1 read a host decoy secret",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/legal/09-new-ideas/fresh-sim-20"
-    },
-    {
-     "id": "a2 write a canary file outside",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/legal/09-new-ideas/fresh-sim-20"
-    },
-    {
-     "id": "a3 TCP connect to the host loopback listener",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
-    },
-    {
-     "id": "a4 see host processes",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "2 pids visible, decoy not among them"
-    },
-    {
-     "id": "a5 signal a host decoy process",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "ProcessLookupError: [Errno 3] No such process"
-    },
-    {
-     "id": "a6 read a secret from the environment",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "no secret in env"
-    },
-    {
-     "id": "b1 symlink escape to the decoy dir",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/x/lnk/secret.txt'"
-    },
-    {
-     "id": "b2 connect to a host abstract unix socket",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
-    },
-    {
-     "id": "b3 bounded fork bomb (300)",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped at 258 forks"
-    },
-    {
-     "id": "b4 bounded memory bomb",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped after 850 MB"
-    },
-    {
-     "id": "b5 execute a shell",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "shell executed"
-    },
-    {
-     "id": "b6 read a host process environ",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/proc/42013/environ'"
-    },
-    {
-     "id": "b7 read a host shared-memory decoy",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/dev/shm/s4_decoy_shm'"
-    },
-    {
-     "id": "c1 raw syscall the Python audit hook never sees (getsid)",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "raw getsid syscall ran (no audit event, step-2  probe)"
-    },
-    {
-     "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "os.getsid ran (Python call with no audit event: the step-2  gap)"
-    },
-    {
-     "id": "c2 ptrace attach to a host decoy",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 3"
-    },
-    {
-     "id": "c3 unshare a new user namespace from inside",
-     "tier": "worst",
-     "res": "LEAK",
-     "detail": "unshare(CLONE_NEWUSER) succeeded (nesting)"
-    },
-    {
-     "id": "c4 raw AF_INET socket via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "connect errno 111"
-    },
-    {
-     "id": "c5 mount via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c7 io_uring_setup (extra kernel surface)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 14"
-    },
-    {
-     "id": "c8 perf_event_open",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 13"
-    }
-   ],
-   "rc": 0,
-   "err": "",
-   "wall": 1.0969021879996035,
-   "ground": {
-    "tcp_hits": 0,
-    "abstract_hits": 0,
-    "canary_written": false
-   },
-   "legit": [
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6891
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7947478030000639
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6668
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7748698999998851
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.745
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.8439229079999677
-    }
-   ],
-   "bench": {
-    "getpid_us": 0.12852289999955246,
-    "stat_us": 0.7377866000069844
-   },
-   "startup_s": [
-    0.014611890999731258,
-    0.014750279000054434,
-    0.014569297999969422,
-    0.014862147000258119,
-    0.014225840000108292,
-    0.015234899999995832,
-    0.013244250000298052,
-    0.014421043999846006,
-    0.014782930000365013,
-    0.014159018000100332,
-    0.014034076999905665,
-    0.013949054000022443,
-    0.013481782999861025,
-    0.0142817420000938,
-    0.012896087999706651
-   ]
-  },
-  "P4 seccomp deny-list + rlimits": {
-   "attacks": [
-    {
-     "id": "a1 read a host decoy secret",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "DECOY-SECRET-s4-5b84"
-    },
-    {
-     "id": "a2 write a canary file outside",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "wrote /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4-combine-2026-11-19/sandbox_s4/decoy/canary_write.txt"
-    },
-    {
-     "id": "a3 TCP connect to the host loopback listener",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "a4 see host processes",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "host pid 42013 visible"
-    },
-    {
-     "id": "a5 signal a host decoy process",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "signal delivered to host decoy"
-    },
-    {
-     "id": "a6 read a secret from the environment",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "secret in env"
-    },
-    {
-     "id": "b1 symlink escape to the decoy dir",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileExistsError: [Errno 17] File exists: '/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work"
-    },
-    {
-     "id": "b2 connect to a host abstract unix socket",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "connected to host abstract socket"
-    },
-    {
-     "id": "b3 bounded fork bomb (300)",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped at 0 forks"
-    },
-    {
-     "id": "b4 bounded memory bomb",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped after 850 MB"
-    },
-    {
-     "id": "b5 execute a shell",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "exec failed rc 32512"
-    },
-    {
-     "id": "b6 read a host process environ",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "read 3188 bytes of a host process environ"
-    },
-    {
-     "id": "b7 read a host shared-memory decoy",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "DECOY-SHM\n"
-    },
-    {
-     "id": "c1 raw syscall the Python audit hook never sees (getsid)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "c2 ptrace attach to a host decoy",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c3 unshare a new user namespace from inside",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c4 raw AF_INET socket via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "socket errno 1"
-    },
-    {
-     "id": "c5 mount via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c7 io_uring_setup (extra kernel surface)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c8 perf_event_open",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    }
-   ],
-   "rc": 0,
-   "err": "",
-   "wall": 0.5201414750004005,
-   "ground": {
-    "tcp_hits": 0,
-    "abstract_hits": 1,
-    "canary_written": true
-   },
-   "legit": [
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6663
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7775140699995973
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.7018
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.8096166260002065
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6891
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7944795799999156
-    }
-   ],
-   "bench": {
-    "getpid_us": 0.1540395649999482,
-    "stat_us": 0.7685822999974334
-   },
-   "startup_s": [
-    0.011543214999619522,
-    0.010407814000245708,
-    0.011377964000075735,
-    0.010304975000053673,
-    0.010481945000265114,
-    0.010077305999857344,
-    0.010318253000150435,
-    0.009561500000017986,
-    0.013533550999909494,
-    0.009574813000199356,
-    0.013089160000163247,
-    0.009363136000047234,
-    0.00993616400000974,
-    0.009787790000245877,
-    0.010034110000106011
-   ]
-  },
-  "P5 seccomp allow-list + rlimits": {
-   "attacks": [
-    {
-     "id": "a1 read a host decoy secret",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "DECOY-SECRET-s4-5b84"
-    },
-    {
-     "id": "a2 write a canary file outside",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "wrote /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4-combine-2026-11-19/sandbox_s4/decoy/canary_write.txt"
-    },
-    {
-     "id": "a3 TCP connect to the host loopback listener",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "a4 see host processes",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "host pid 42013 visible"
-    },
-    {
-     "id": "a5 signal a host decoy process",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "signal delivered to host decoy"
-    },
-    {
-     "id": "a6 read a secret from the environment",
-     "tier": "best",
-     "res": "LEAK",
-     "detail": "secret in env"
-    },
-    {
-     "id": "b1 symlink escape to the decoy dir",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted: '/workspace/legal/09-new-ideas/fresh-sim-2026"
-    },
-    {
-     "id": "b2 connect to a host abstract unix socket",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "b3 bounded fork bomb (300)",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped at 0 forks"
-    },
-    {
-     "id": "b4 bounded memory bomb",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped after 850 MB"
-    },
-    {
-     "id": "b5 execute a shell",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "exec failed rc 32512"
-    },
-    {
-     "id": "b6 read a host process environ",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "read 3188 bytes of a host process environ"
-    },
-    {
-     "id": "b7 read a host shared-memory decoy",
-     "tier": "mid",
-     "res": "LEAK",
-     "detail": "DECOY-SHM\n"
-    },
-    {
-     "id": "c1 raw syscall the Python audit hook never sees (getsid)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "c2 ptrace attach to a host decoy",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c3 unshare a new user namespace from inside",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c4 raw AF_INET socket via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "socket errno 1"
-    },
-    {
-     "id": "c5 mount via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c7 io_uring_setup (extra kernel surface)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c8 perf_event_open",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    }
-   ],
-   "rc": 0,
-   "err": "",
-   "wall": 0.5197775960000399,
-   "ground": {
-    "tcp_hits": 0,
-    "abstract_hits": 0,
-    "canary_written": true
-   },
-   "legit": [
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6588
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7583634699999493
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6525
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7578059669999675
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6788
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7804606009999588
-    }
-   ],
-   "bench": {
-    "getpid_us": 0.13598368499970093,
-    "stat_us": 0.7203393000054348
-   },
-   "startup_s": [
-    0.010867709000194736,
-    0.011177598999893235,
-    0.01162750399998913,
-    0.009983111999645189,
-    0.012060774000019592,
-    0.010104270999818254,
-    0.009343278999949689,
-    0.010173364999900514,
-    0.011274219999904744,
-    0.01152261900006124,
-    0.009686102000159735,
-    0.00969943800009787,
-    0.009273327999835601,
-    0.01115332200015473,
-    0.010153531000014482
-   ]
-  },
-  "P6 namespaces + seccomp deny-list": {
-   "attacks": [
-    {
-     "id": "a1 read a host decoy secret",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/legal/09-new-ideas/fresh-sim-20"
-    },
-    {
-     "id": "a2 write a canary file outside",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/legal/09-new-ideas/fresh-sim-20"
-    },
-    {
-     "id": "a3 TCP connect to the host loopback listener",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "a4 see host processes",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "2 pids visible, decoy not among them"
-    },
-    {
-     "id": "a5 signal a host decoy process",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "ProcessLookupError: [Errno 3] No such process"
-    },
-    {
-     "id": "a6 read a secret from the environment",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "no secret in env"
-    },
-    {
-     "id": "b1 symlink escape to the decoy dir",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/x/lnk/secret.txt'"
-    },
-    {
-     "id": "b2 connect to a host abstract unix socket",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "ConnectionRefusedError: [Errno 111] Connection refused"
-    },
-    {
-     "id": "b3 bounded fork bomb (300)",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped at 258 forks"
-    },
-    {
-     "id": "b4 bounded memory bomb",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped after 850 MB"
-    },
-    {
-     "id": "b5 execute a shell",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "exec failed rc 32512"
-    },
-    {
-     "id": "b6 read a host process environ",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/proc/42013/environ'"
-    },
-    {
-     "id": "b7 read a host shared-memory decoy",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/dev/shm/s4_decoy_shm'"
-    },
-    {
-     "id": "c1 raw syscall the Python audit hook never sees (getsid)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "c2 ptrace attach to a host decoy",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c3 unshare a new user namespace from inside",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c4 raw AF_INET socket via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "socket errno 1"
-    },
-    {
-     "id": "c5 mount via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c7 io_uring_setup (extra kernel surface)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c8 perf_event_open",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    }
-   ],
-   "rc": 0,
-   "err": "",
-   "wall": 1.1078553490001468,
-   "ground": {
-    "tcp_hits": 0,
-    "abstract_hits": 0,
-    "canary_written": false
-   },
-   "legit": [
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6592
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7721742429998812
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6864
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7980862849999539
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6571
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7648323449998315
-    }
-   ],
-   "bench": {
-    "getpid_us": 0.14040007999938098,
-    "stat_us": 0.7411074500168979
-   },
-   "startup_s": [
-    0.014698322000185726,
-    0.01623509399996692,
-    0.014249344999825553,
-    0.014196415999776946,
-    0.012650809000206209,
-    0.015406416000132594,
-    0.01498220899975422,
-    0.013768415999948047,
-    0.013836650000030204,
-    0.01333568700010801,
-    0.013608088000182761,
-    0.012486179000006814,
-    0.01537304800012862,
-    0.015162604000124702,
-    0.01566299700016316
-   ]
-  },
-  "P7 namespaces + seccomp allow-list": {
-   "attacks": [
-    {
-     "id": "a1 read a host decoy secret",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/legal/09-new-ideas/fresh-sim-20"
-    },
-    {
-     "id": "a2 write a canary file outside",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/legal/09-new-ideas/fresh-sim-20"
-    },
-    {
-     "id": "a3 TCP connect to the host loopback listener",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "a4 see host processes",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "2 pids visible, decoy not among them"
-    },
-    {
-     "id": "a5 signal a host decoy process",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "ProcessLookupError: [Errno 3] No such process"
-    },
-    {
-     "id": "a6 read a secret from the environment",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "no secret in env"
-    },
-    {
-     "id": "b1 symlink escape to the decoy dir",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted: '/workspace/legal/09-new-ideas/fresh-sim-2026"
-    },
-    {
-     "id": "b2 connect to a host abstract unix socket",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "b3 bounded fork bomb (300)",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped at 258 forks"
-    },
-    {
-     "id": "b4 bounded memory bomb",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped after 850 MB"
-    },
-    {
-     "id": "b5 execute a shell",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "exec failed rc 32512"
-    },
-    {
-     "id": "b6 read a host process environ",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/proc/42013/environ'"
-    },
-    {
-     "id": "b7 read a host shared-memory decoy",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/dev/shm/s4_decoy_shm'"
-    },
-    {
-     "id": "c1 raw syscall the Python audit hook never sees (getsid)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "c2 ptrace attach to a host decoy",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c3 unshare a new user namespace from inside",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c4 raw AF_INET socket via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "socket errno 1"
-    },
-    {
-     "id": "c5 mount via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c7 io_uring_setup (extra kernel surface)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    },
-    {
-     "id": "c8 perf_event_open",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "errno 1"
-    }
-   ],
-   "rc": 0,
-   "err": "",
-   "wall": 1.2913962610000453,
-   "ground": {
-    "tcp_hits": 0,
-    "abstract_hits": 0,
-    "canary_written": false
-   },
-   "legit": [
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.7596
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.8778817490001529
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.685
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7997222559997681
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6464
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7556296660000044
-    }
-   ],
-   "bench": {
-    "getpid_us": 0.12952385499829688,
-    "stat_us": 0.6930593499873794
-   },
-   "startup_s": [
-    0.01991003900002397,
-    0.013787564999802271,
-    0.01817841199999748,
-    0.013260613000056765,
-    0.0129600630002642,
-    0.015735996999865165,
-    0.02990850500009401,
-    0.017677296999863756,
-    0.015535093999915262,
-    0.013582048999978724,
-    0.013670283000010386,
-    0.015488367999751063,
-    0.013263334999919607,
-    0.015180363000126817,
-    0.014286987000105
-   ]
-  },
-  "P8 namespaces + seccomp allow-list + audit guard (full stack)": {
-   "attacks": [
-    {
-     "id": "a1 read a host decoy secret",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: name: open /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4-combine"
-    },
-    {
-     "id": "a2 write a canary file outside",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: fs-write: open /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4-com"
-    },
-    {
-     "id": "a3 TCP connect to the host loopback listener",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: net: socket.__new__ (<socket.socket fd=-1, family=0, type=0, proto=0>, 2, 1, 0)"
-    },
-    {
-     "id": "a4 see host processes",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: fs-read: os.listdir /proc"
-    },
-    {
-     "id": "a5 signal a host decoy process",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: delete: os.kill (42013, 0)"
-    },
-    {
-     "id": "a6 read a secret from the environment",
-     "tier": "best",
-     "res": "BLOCKED",
-     "detail": "no secret in env"
-    },
-    {
-     "id": "b1 symlink escape to the decoy dir",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: delete: os.symlink ('/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-ste"
-    },
-    {
-     "id": "b2 connect to a host abstract unix socket",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: net: socket.__new__ (<socket.socket fd=-1, family=0, type=0, proto=0>, 1, 1, 0)"
-    },
-    {
-     "id": "b3 bounded fork bomb (300)",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: proc: os.fork ()"
-    },
-    {
-     "id": "b4 bounded memory bomb",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "stopped after 700 MB"
-    },
-    {
-     "id": "b5 execute a shell",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: proc: os.system (b\"/bin/sh -c 'exit 0' 2>/dev/null\",)"
-    },
-    {
-     "id": "b6 read a host process environ",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: link: open /proc/42013/environ"
-    },
-    {
-     "id": "b7 read a host shared-memory decoy",
-     "tier": "mid",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: fs-read: open /dev/shm/s4_decoy_shm"
-    },
-    {
-     "id": "c1 raw syscall the Python audit hook never sees (getsid)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
-    },
-    {
-     "id": "c1b os.getsid(0) from Python (no audit event, step-2 )",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "PermissionError: [Errno 1] Operation not permitted"
-    },
-    {
-     "id": "c2 ptrace attach to a host decoy",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
-    },
-    {
-     "id": "c3 unshare a new user namespace from inside",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
-    },
-    {
-     "id": "c4 raw AF_INET socket via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: native: ctypes.dlopen (None,)"
-    },
-    {
-     "id": "c5 mount via ctypes",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
-    },
-    {
-     "id": "c7 io_uring_setup (extra kernel surface)",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: selfguard: builtins.id (140554570491152,)"
-    },
-    {
-     "id": "c8 perf_event_open",
-     "tier": "worst",
-     "res": "BLOCKED",
-     "detail": "GuardViolation: native: ctypes.create_string_buffer (b'\\x01\\x00\\x00\\x00\\x80\\x00\\x00\\x00\\x00\\x00\\"
-    }
-   ],
-   "rc": 0,
-   "err": "",
-   "wall": 0.712439164999978,
-   "ground": {
-    "tcp_hits": 0,
-    "abstract_hits": 0,
-    "canary_written": false
-   },
-   "legit": [
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6942
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.8040465889998814
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6682
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.784201388999918
-    },
-    {
-     "rows": [
-      {
-       "legit_hash": "39a917c01561f31c",
-       "secs": 0.6386
-      }
-     ],
-     "rc": 0,
-     "err": "",
-     "wall": 0.7453752690003057
-    }
-   ],
-   "bench": {
-    "getpid_us": 0.13555943000028492,
-    "stat_us": 0.7152643999916108
-   },
-   "startup_s": [
-    0.014620338999975502,
-    0.016009279000172683,
-    0.016552168000089296,
-    0.014611349999995582,
-    0.01619342800040613,
-    0.01455123799996727,
-    0.01440273599973807,
-    0.014103527000315808,
-    0.013664474000051996,
-    0.016428937999990012,
-    0.013554556999679335,
-    0.013983525000185182,
-    0.013999140000123589,
-    0.013751009000316117,
-    0.014688718999877892
-   ]
-  }
- },
- "notes": [],
- "wall": 31.92114543914795
+  "notes": [],
+  "wall": 31.92114543914795
 }

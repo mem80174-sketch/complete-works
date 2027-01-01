@@ -344,7 +344,7 @@ def build_concept:
 
 # ---------------------------------------------------------------- open problems
 def build_problems:
-    import glob; old=open(sorted(glob.glob("/workspace/legal/backups/CPU-OPEN-PROBLEMS-2026-11-18.md.pre-space-recombine-*"))[0]).read
+    import glob; old=open(sorted(glob.glob("repo-path/legal/backups/CPU-OPEN-PROBLEMS-2026-11-18.md.pre-space-recombine-*"))[0]).read
     # keep problems 1 to 9f unchanged; update header and P5 pick wording; add Q10 to Q20
     body=old.split("## The problems")[1].split("Rules that still hold")[0]
     body=body.replace("New joins from your own words, waiting for your pick:","New joins from your own words (your pick,  Nov 18 - inventor pick  Nov 18):")

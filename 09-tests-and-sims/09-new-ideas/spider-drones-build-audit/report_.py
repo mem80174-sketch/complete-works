@@ -1,8 +1,8 @@
 import json,subprocess,os,sys,markdown
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-R='/workspace/legal/09-new-ideas/spider-drones-build-audit-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+R='repo-path/legal/09-new-ideas/spider-drones-build-audit-/'
 C=json.load(open(R+'step4/COMBINE--RESULTS.json')); AU=json.load(open(R+'step4/AUDIT-SUMMARY-.json')); PKG=json.load(open(R+'step4/PACKET-BUILD-GRADES-.json'))
-REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+REG=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 en=S.spider_drone_endurance_346; sv=S.spider_drone_survey_346; se=S.spider_drone_search_346; tf=S.spider_drone_traffic_346; lk=S.spider_drone_link_346; ca=S.spider_drone_climber_assist_346; ti=S.spider_drone_tiers_346; sp=S.spider_drone_spill_combos_346
 w=lambda t: ' / '.join(str(x) for x in t); g=lambda d:f"{d['worst']} / **{d['mid']}** / {d['best']}"
 cnt=AU['counts']; B=AU['buckets']

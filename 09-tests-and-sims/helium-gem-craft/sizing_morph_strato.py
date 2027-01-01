@@ -180,5 +180,5 @@ out["paschen"] = pas
 # prop station-keeping power scaling: power for given thrust ~ rho^-0.5 (momentum theory) -> at 20 km factor
 out["prop_power_factor_vs_sl_same_thrust_same_disk"] = round((RHO/rho20)**0.5, 2)
 
-json.dump(out, open("/workspace/helium-gem-craft/results_morph_strato.json", "w"), indent=1)
+json.dump(out, open("repo-path/helium-gem-craft/results_morph_strato.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

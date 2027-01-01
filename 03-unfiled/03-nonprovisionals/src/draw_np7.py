@@ -1,7 +1,7 @@
 """Black-and-white patent-style SVGs for NP-7. ViewBox 1000x760, FIG. n at bottom."""
 import os
 
-OUT = "/workspace/legal/03-nonprovisionals/NP-7/drawings"
+OUT = "repo-path/legal/03-nonprovisionals/NP-7/drawings"
 os.makedirs(OUT, exist_ok=True)
 
 def wrap(name, body):

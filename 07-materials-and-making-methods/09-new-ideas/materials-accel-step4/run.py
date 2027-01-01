@@ -23,7 +23,7 @@ ACC=[('ACC1 resonant cavities (RF or optical) store and release energy at pocket
 ('ACC6 ion implantation / ion-beam processing to make or dope the materials (BAs, diamond, AlN, metasurfaces)','industrial implanters (public);  the diamond mat'),
 ('ACC7 compact / laser-plasma accelerator principle (very high gradient)','public research'),
 ('ACC8 sealed: any radiation or nuclear aspects','sealed records, named only')]
-rows=[l for l in open('/workspace/legal/INVENTIONS-MASTER.md').read.split('\n')[27:306] if re.match(r'\| \d+ \|',l)]
+rows=[l for l in open('repo-path/legal/INVENTIONS-MASTER.md').read.split('\n')[27:306] if re.match(r'\| \d+ \|',l)]
 knobs_prev=56+15+3
 pairs=(len(MAT)+len(ACC))*(len(rows)+knobs_prev)
 f=0.2; mix=[round(f*400+(1-f)*k) for k in (170,230,285)]

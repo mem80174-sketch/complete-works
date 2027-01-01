@@ -36,7 +36,7 @@ The words: "?"; .
 - **Filed overlap:** PPA-17 (64/206,028) [0075], [0076], [0081]. Residual: one paired unit with the buffer, loop and cooling.
 
 ### #384 — Liquid-salt drying + evaporative cooling with overnight recharge (Q64)
-The words: "This principle could be useful"; "Please 😌".
+The words: "This principle could be useful"; "😌".
 - **Best pick:** recharge the salt with liquid-cooled rack waste heat, Syldrun timing recharge to low-rate hours (HSALTAC-WASTE1).
 - **Modes kept:** grid-heat recharge; overnight concentrated-salt store; tie-in with ice stores (#351) and system-wide cooling (#104).
 - **Placement (tests):** liquid-cooled compute rooms in humid climates; not 40 C air exhaust. Tag-model fit: #351 (0.982), #86 (0.929).

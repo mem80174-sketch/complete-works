@@ -1,7 +1,7 @@
 import json,numpy as np,collections,re,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import step4_scorer as Q
-H='/workspace/legal/09-new-ideas/run-step4-all3-quantum-/item-level-/'
+H='repo-path/legal/09-new-ideas/run-step4-all3-quantum-/item-level-/'
 m=json.load(open(H+'reproduced-meta-ITEM-LEVEL-.json'))
 z=np.load(H+'reproduced-arrays-ITEM-LEVEL-.npz')
 X=z['X'];neg=z['neg'];S=z['S']

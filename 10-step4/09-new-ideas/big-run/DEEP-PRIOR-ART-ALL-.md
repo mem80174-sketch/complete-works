@@ -5,7 +5,7 @@
 **Status:** Private working memo. Do not upload with any filing.  
 **What this is:** A *deep free public screen* (Google Patents + free literature + named commercial patents with ids and links), run at the same claim-by-claim depth as the / passes, across every family that had not already had that depth.  
 **What this is not:** A paid comprehensive search, a freedom-to-operate opinion, or a legal opinion. A professional search is still required before conversion. An examiner or a paid searcher will find more.  
-**Rules honored:** Read-only on filings. No claims drafted or changed. Nothing filed, sent, or paid. Everything remains the and source-tagged. Grok/optional ideas, if any, stay out of the drafts (none were added here). Sealed / nuclear / military items are named only. Simulated numbers are not treated as test data.
+**Rules honored:** Read-only on filings. No claims drafted or changed. Nothing filed, sent, or paid. Everything remains the and source-tagged. project-tooling/optional ideas, if any, stay out of the drafts (none were added here). Sealed / nuclear / military items are named only. Simulated numbers are not treated as test data.
 
 the words (, verbatim): *"?"*
 

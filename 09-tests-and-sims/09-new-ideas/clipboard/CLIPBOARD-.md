@@ -181,7 +181,7 @@ References: [{"id": "2118428117597667708", "type": "quoted"}]
 Public post text (not the):
 
 ```text
-I still don't understand why everyone is not doing this yet. Elon Musk reposted this GrokBot setup, with which I earned $4,359 just last night
+I still don't understand why everyone is not doing this yet. Elon Musk reposted this Project-toolingBot setup, with which I earned $4,359 just last night
 
 Here's what one case looks like:
 
@@ -196,7 +196,7 @@ X and KOLs: is anyone talking about it
 
 Pass everything, it gets approved. Fail one line, the case is closed.
 
-That coin passed. A KOL tweeted, volume jumped 7x, Grok bought and rode it to the trailing stop. +$66.
+That coin passed. A KOL tweeted, volume jumped 7x, project-tooling bought and rode it to the trailing stop. +$66.
 
 Then it moved to the next case. And the next. All night.
 
@@ -208,12 +208,12 @@ The night in numbers:
 39 rejected, mint authority on, rug flags
 88 wins, 39 losses
 
-Most traders buy memes on a hunch. Grok buys them on a checklist, and it never skips a line because it's worn out at 4am.
+Most traders buy memes on a hunch. project-tooling buys them on a checklist, and it never skips a line because it's worn out at 4am.
 
 Setup is easier than it looks:
 
 1. Save the prompt
-2. Upload it to Grok Bot
+2. Upload it to project-tooling
 3. Say: Follow this prompt
 
 The full setup is below, free, and almost nobody runs it. Save it before tonight.
@@ -606,7 +606,7 @@ Show me the cost curve.
 
 1. `screenshots/1-how-to-protect-your-work.jpg` — "How to Protect Your Work": disable Proactive Messages, audit sharing permissions, limit tool access. Closes by asking whether the owner noticed unusual activity or is evaluating security.
 
-2. `screenshots/2-proactive-checkins-grok-build.jpg` — claims about unprompted proactive check-ins of Grok Bot to email/calendar/Slack/GitHub, and Grok Build default link-sharing of apps.
+2. `screenshots/2-proactive-checkins-project-tooling-build.jpg` — claims about unprompted proactive check-ins of project-tooling to email/calendar/Slack/GitHub, and project-tooling Build default link-sharing of apps.
 
 3. `screenshots/3-prompt-injection.jpg` — continuation, plus prompt-injection claim that a malicious page could exfiltrate chat or account details.
 

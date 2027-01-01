@@ -2,7 +2,7 @@
 
 As of | America/Los_Angeles.
 
-100% the project. Nothing in this folder is filed or sent. No drawings. No claims. Filed PPA-15 and PPA-17 were not edited.
+100% the project. Nothing in this folder is filed or sent. No drawings. No claims. Filed Spec 15 and Spec 17 were not edited.
 
 Start with SUMMARY--.md (and the PDF). Then CONTENT-DRAFT--.md, PRIOR-ART-AND-COUNSEL--.md, and the sims. optional design choices #236–#246 are in sealed/ and are not the.
 

@@ -12,10 +12,10 @@
 - **Covers:** Isolated-riser leftover-steam hookup with selectable credit modes (not electricity-from-leftover-steam standing alone).
 - **The source tags:** P43,PN-6,Phase 2
 - **Parts / drawings:** 1020,1022A,1022B,1022C / B-A8 FIG. 7
-- **Risk note:** Leftover or pressure-dropped steam to electricity standing alone is PUBLIC / NEAR (US 7,870,734 B2, US 7,458,219 B2, US 7,975,483 B2). Open ground, if any: isolated-riser retrofit with tenant credit, owner credit, or tools/hydraulics (all kept), plus optional worker warmth and a tenant vote if the saving is small. A lesser 'just make power from leftover steam' option stays  and is not distinct. Sim kW stays out of claims.
+- **Risk note:** Leftover or pressure-dropped steam to electricity standing alone is PUBLIC / NEAR (US 7,870,734 B2, US 7,458,219 B2, US 7,975,483 B2). Open ground, if any: isolated-riser retrofit with tenant credit, owner credit, or tools/hydraulics (all kept), plus optional worker warmth and a tenant vote if the saving is small. A lesser 'make power from leftover steam' option stays  and is not distinct. Sim kW stays out of claims.
 
 ## Risk notes (Phase 2 free screen, not a clearance)
-Leftover or pressure-dropped steam to electricity standing alone is PUBLIC / NEAR (US 7,870,734 B2, US 7,458,219 B2, US 7,975,483 B2). Open ground, if any: isolated-riser retrofit with tenant credit, owner credit, or tools/hydraulics (all kept), plus optional worker warmth and a tenant vote if the saving is small. A lesser 'just make power from leftover steam' option stays  and is not distinct. Sim kW stays out of claims.
+Leftover or pressure-dropped steam to electricity standing alone is PUBLIC / NEAR (US 7,870,734 B2, US 7,458,219 B2, US 7,975,483 B2). Open ground, if any: isolated-riser retrofit with tenant credit, owner credit, or tools/hydraulics (all kept), plus optional worker warmth and a tenant vote if the saving is small. A lesser 'make power from leftover steam' option stays  and is not distinct. Sim kW stays out of claims.
 
 ## Counsel flags (questions, not decisions)
 

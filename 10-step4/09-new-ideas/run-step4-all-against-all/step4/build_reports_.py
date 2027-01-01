@@ -1,8 +1,8 @@
 import os, sys, re, json, csv, html
 
-OPEN_DIR = "/workspace/legal/09-new-ideas/run-step4-all-against-all-"
-PRIV_DIR = "/workspace/legal/trade-secrets-private/run-step4-sealed-all-against-all-"
-REG_PATH = "/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json"
+OPEN_DIR = "repo-path/legal/09-new-ideas/run-step4-all-against-all-"
+PRIV_DIR = "repo-path/legal/trade-secrets-private/run-step4-sealed-all-against-all-"
+REG_PATH = "repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json"
 BT = chr(96)
 
 open_data = json.load(open(OPEN_DIR + "/step4/COMBINE-OPEN-.json"))
@@ -32,7 +32,7 @@ new_reg_entries = [
     {"id": "sim_spectral_4stage_recapture_", "function": "sim_spectral_4stage_recapture_ (quadratic 2-photon serrodyne 0.2994/0.5698/0.7859 across 3/2/1 passes;  recapture; no over-unity)", "serves": ["Q-SPECTRAL-4STG-1", "Q-OPT-SHAPES-1"], "added": "2026-12-17 ", "needs_sim": False, "executed": True, "executed_in": " open Step 4 run (2026-12-17 PT)", "loop_verdict": "PASS"},
     {"id": "sim_coupler_airgap_tamper_fab_", "function": "sim_coupler_airgap_tamper_fab_ (0.0580/0.0043/0.0012 dB cryo hex-wall coupler loss with OIS/gyro + copper foam + tamper potting; 1.0x/2.24x/15.56x fab speedup)", "serves": ["Q-HEX-COUPLER-1", "Q-MULTI-APERTURE-1", "Q-FAB-STENCIL-1", "Q-CRYSTAL-RACK-1", "H-TAMPER-POT-1", "INV450"], "added": "2026-12-17 ", "needs_sim": False, "executed": True, "executed_in": " open Step 4 run (2026-12-17 PT)", "loop_verdict": "PASS"},
     {"id": "sim_fading_noise_wave_tuning_needs_sim", "function": "sim_fading_noise_wave_tuning_needs_sim (timed fading-dot capsules + wave-interference T2 coherence extension; needs_sim pending Lindblad/bench solver)", "serves": ["Q-FADING-NOISE-1", "Q-ION-OPT3-PHOT-OPT1"], "added": "2026-12-17 ", "needs_sim": True, "executed": False, "loop_verdict": "NEEDS_SIM"},
-    {"id": "ptr_sealed_nuclear_", "function": "Opaque pointers to private sealed + nuclear Step 4 run in /workspace/legal/trade-secrets-private/run-step4-sealed-all-against-all-/", "serves": ["SEALED-PTR-VAULT40", "SEALED-PTR-HYBRIDS-DEC17", "NUCLEAR-PTR-SMALL-CIVILIAN"], "added": "2026-12-17 ", "needs_sim": False, "executed": True, "executed_in": " private sealed/nuclear Step 4 run (2026-12-17 PT)", "loop_verdict": "PASS (PRIVATE TRACK)"},
+    {"id": "ptr_sealed_nuclear_", "function": "Opaque pointers to private sealed + nuclear Step 4 run in repo-path/legal/trade-secrets-private/run-step4-sealed-all-against-all-/", "serves": ["SEALED-PTR-VAULT40", "SEALED-PTR-HYBRIDS-DEC17", "NUCLEAR-PTR-SMALL-CIVILIAN"], "added": "2026-12-17 ", "needs_sim": False, "executed": True, "executed_in": " private sealed/nuclear Step 4 run (2026-12-17 PT)", "loop_verdict": "PASS (PRIVATE TRACK)"},
 ]
 added_reg = 0
 for e in new_reg_entries:
@@ -58,7 +58,7 @@ res_lines = [
     "",
     f"- **Run timestamp:** {ts_str}",
     "- **Catalog scope:** Day-one verbatim log through  (7,165 entries), all 450 numbered rows in INVENTIONS-MASTER.md, section 2 materials, MS register, all registered the knobs (including standing Syldrun control layer HSYLCTL1), all picked choices, Dec 14-17 quantum/Para-Shotty/capsule/thermal/fabrication/tamper additions, PUBLIC enablers, and opaque pointers only for private sealed and nuclear tracks.",
-    "- **Catalog segregation:** Zero trade-secret recipes or sensitive nuclear details appear in this open run folder. Full sealed and conceptual small-unit nuclear combines are stored strictly inside /workspace/legal/trade-secrets-private/run-step4-sealed-all-against-all-/.",
+    "- **Catalog segregation:** Zero trade-secret recipes or sensitive nuclear details appear in this open run folder. Full sealed and conceptual small-unit nuclear combines are stored strictly inside repo-path/legal/trade-secrets-private/run-step4-sealed-all-against-all-/.",
     "",
     "## 1. Combine Scale & Hub-Fair Scorer Audit ( Fix)",
     "",
@@ -96,8 +96,8 @@ res_lines += [
     "",
     "## 5. Segregated Private Sealed & Nuclear Track Summary (Opaque Open View)",
     "",
-    f"- **Private Sealed Vault Track (Track A):** {ta['n_sealed_total']} private trade-secret items combined two ways against {ta['n_open']:,} open items ({ta['sealed_x_open_directed_pairs']:,} sealed-vs-open + {ta['sealed_x_sealed_directed_pairs']:,} sealed-vs-sealed directed pairs; top10_concentration {ta['top10_concentration_before']:.4f} -> {ta['top10_concentration_after']:.4f}). Full results strictly in /workspace/legal/trade-secrets-private/run-step4-sealed-all-against-all-/SEALED-STEP4-RESULTS-.md.",
-    f"- **Private Conceptual Nuclear Track (Track B):** {tb['n_nuclear_items']} conceptual items (8 GREEN, 15 YELLOW, 8 RED, strictly small civilian energy-only units per /) combined two ways against {tb['n_total_items']:,} total items ({tb['pairs_total']:,} directed pairs; top10_concentration {tb['top10_concentration_before']:.4f} -> {tb['top10_concentration_after']:.4f}). Full conceptual report strictly in /workspace/legal/trade-secrets-private/run-step4-sealed-all-against-all-/NUCLEAR-PRIVATE-TRACK-.md.",
+    f"- **Private Sealed Vault Track (Track A):** {ta['n_sealed_total']} private trade-secret items combined two ways against {ta['n_open']:,} open items ({ta['sealed_x_open_directed_pairs']:,} sealed-vs-open + {ta['sealed_x_sealed_directed_pairs']:,} sealed-vs-sealed directed pairs; top10_concentration {ta['top10_concentration_before']:.4f} -> {ta['top10_concentration_after']:.4f}). Full results strictly in repo-path/legal/trade-secrets-private/run-step4-sealed-all-against-all-/SEALED-STEP4-RESULTS-.md.",
+    f"- **Private Conceptual Nuclear Track (Track B):** {tb['n_nuclear_items']} conceptual items (8 GREEN, 15 YELLOW, 8 RED, strictly small civilian energy-only units per /) combined two ways against {tb['n_total_items']:,} total items ({tb['pairs_total']:,} directed pairs; top10_concentration {tb['top10_concentration_before']:.4f} -> {tb['top10_concentration_after']:.4f}). Full conceptual report strictly in repo-path/legal/trade-secrets-private/run-step4-sealed-all-against-all-/NUCLEAR-PRIVATE-TRACK-.md.",
     "- **Decision cards:** Zero new decision cards required right now; every prior card answer and Dec 17 instruction is locked in and executed.",
 ]
 open(OPEN_DIR + "/RESULTS-STEP4-ALL-AGAINST-ALL-.md", "w").write(clean_ascii("\n".join(res_lines) + "\n"))
@@ -107,7 +107,7 @@ safe_lines = [
     "# Safe Plain Summary - Step 4 All-Against-All ()",
     "",
     f"- **Date:** {ts_str}",
-    f"- **What ran:** Full two-way Step 4 combine across all {open_data['n_items']:,} open portfolio items ({open_data['pairs_scored']:,} directed pairs, 0 skipped, all 450 inventions-master rows mapped), plus two segregated private runs in /workspace/legal/trade-secrets-private/run-step4-sealed-all-against-all-/ (40 sealed vault items and 31 conceptual small-unit civilian nuclear items).",
+    f"- **What ran:** Full two-way Step 4 combine across all {open_data['n_items']:,} open portfolio items ({open_data['pairs_scored']:,} directed pairs, 0 skipped, all 450 inventions-master rows mapped), plus two segregated private runs in repo-path/legal/trade-secrets-private/run-step4-sealed-all-against-all-/ (40 sealed vault items and 31 conceptual small-unit civilian nuclear items).",
     f"- **Hub-fairness check:** top10_concentration dropped from {open_data['top10_concentration_before']:.4f} to {open_data['top10_concentration_after']:.4f} (open) and {ta['top10_concentration_before']:.4f} to {ta['top10_concentration_after']:.4f} (sealed). Max single-item hub share dropped from 60.03% to 24.33% (zero hubs above 40%).",
     f"- **Verbatim audit:** Checked all {au['messages_checked']:,} verbatim entries from day one through  ({au['ideas_and_instructions_found']:,} ideas/instructions/cards found, {au['already_exact']:,} already exact, {au['fixed_mismatches']} mismatches fixed, {au['newly_added_msgs__']} newly added Dec 17 messages mapped into {au['newly_added_knobs']} new knobs, {au['question_or_chat_only']:,} chat/question-only entries, {au['mean_word_coverage']*100:.2f}% mean word match).",
     "- **Top open takeaways:**",
@@ -231,7 +231,7 @@ sres = [
     "# PRIVATE SEALED STEP 4 ALL-AGAINST-ALL RESULTS ()",
     "",
     f"- **Timestamp:** {ts_str}",
-    "- **Classification:** PRIVATE TRADE-SECRETS VAULT ONLY - DO NOT COPY OUTSIDE /workspace/legal/trade-secrets-private/.",
+    "- **Classification:** PRIVATE TRADE-SECRETS VAULT ONLY - DO NOT COPY OUTSIDE repo-path/legal/trade-secrets-private/.",
     "",
     "## 1. Track A (Sealed Vault x ALL Open + Sealed x Sealed) Counts & Hub-Fair Audit",
     "",
@@ -262,7 +262,7 @@ open(PRIV_DIR + "/SEALED-STEP4-RESULTS-.md", "w").write(clean_ascii("\n".join(sr
 
 # 3b. SEALED-INCLUSION-MATRIX
 sinc = ["# PRIVATE SEALED INCLUSION MATRIX ()", "", "Strictly private. Lists all 40 trade-secret catalog items verified present in Track A.", "", "| Sealed ID | Item Name | Kind | Band | Status |", "|---|---|---|---|---|"]
-with open("/workspace/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv") as f:
+with open("repo-path/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv") as f:
     for idx, r in enumerate(csv.DictReader(f), 1):
         sinc.append(f"| SEALED-TS-{idx:02d} | {clean_ascii(r['name'][:80])} | {clean_ascii(r['kind'])} | {clean_ascii(r['band'])} | INCLUDED + SCORED (2-way) |")
 open(PRIV_DIR + "/SEALED-INCLUSION-MATRIX-.md", "w").write(clean_ascii("\n".join(sinc) + "\n"))
@@ -281,7 +281,7 @@ snm_lines = [
     "| Sealed x Open directed pairs scored | **247,360** (0 skipped) |",
     "| Sealed x Sealed directed pairs scored | **1,560** (0 skipped) |",
     "| Nuclear Track B total directed pairs scored | **10,001,406** (0 skipped) |",
-    "| Open-folder leak check | Verified zero private recipes in /workspace/legal/09-new-ideas/run-step4-all-against-all-/ |",
+    "| Open-folder leak check | Verified zero private recipes in repo-path/legal/09-new-ideas/run-step4-all-against-all-/ |",
 ]
 open(PRIV_DIR + "/SEALED-NO-MISSES-.md", "w").write(clean_ascii("\n".join(snm_lines) + "\n"))
 

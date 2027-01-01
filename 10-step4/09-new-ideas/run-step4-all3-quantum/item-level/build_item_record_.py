@@ -2,10 +2,10 @@
 """: build the item-level Step 4 record from the reproduced  arrays."""
 import csv, json, os, re, collections
 import numpy as np
-RUN = "/workspace/legal/09-new-ideas/run-step4-all3-quantum-"
+RUN = "repo-path/legal/09-new-ideas/run-step4-all3-quantum-"
 HERE = RUN + "/item-level-"
-PRIV = "/workspace/legal/trade-secrets-private/step4-item-level-"
-PK = "/workspace/legal/provisional-packets-new/"
+PRIV = "repo-path/legal/trade-secrets-private/step4-item-level-"
+PK = "repo-path/legal/provisional-packets-new/"
 os.umask(0o077)
 
 m = json.load(open(HERE + "/reproduced-meta-ITEM-LEVEL-.json"))

@@ -1,6 +1,6 @@
 # WHAT-CHANGED 
 
-Credit: the project, with the AI assistant review (Grok Bot). Old renders and files are kept. New ones have new names.
+Credit: the project, with the AI assistant review (project-tooling). Old renders and files are kept. New ones have new names.
 
 ## Structure
 - **Two layers.** The SONG LAYER keeps every module as a voice (He, SRF/superconductors, Pb mist/lead water as sound only, moon focus, decay intensity, all three magnet types, smoke, oil, walkers, time mirror, still point, ghost pass, double helix, pulse percussion, bullet hit, volley). The SCIENCE LAYER keeps one pre-registered primary and at most 3 secondaries.

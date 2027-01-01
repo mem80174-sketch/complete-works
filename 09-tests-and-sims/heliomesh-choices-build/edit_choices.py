@@ -1,7 +1,7 @@
 import os
 os.umask(0o077)
 from pathlib import Path
-p = Path('/workspace/legal/heliomesh-us-provisional-2026-12-20/01-MYSTERIUM-HELIOMESH-001-SPECIFICATION.md')
+p = Path('repo-path/legal/heliomesh-us-provisional-2026-12-20/01-MYSTERIUM-HELIOMESH-001-SPECIFICATION.md')
 md = p.read_text(encoding='utf-8')
 
 def rep(old, new, count=1):
@@ -27,7 +27,7 @@ rep("No single option is locked as the only choice; each option listed below rem
 rep("may be built at Tier C (2102), Tier M (2104), or Tier P (2106), and may be used alone",
     "may be built at Tier C (2102), Tier M (2104), or Tier P (2106), which are kept on equal footing with no lead tier locked in, and may be used alone")
 
-part = open('/workspace/heliomesh-choices-build/part_xiic.md', encoding='utf-8').read()
+part = open('repo-path/heliomesh-choices-build/part_xiic.md', encoding='utf-8').read()
 k = md.index('## PART XIII: COMPLETE BI-DIRECTIONALLY MATCHED BILL OF PARTS')
 md = md[:k] + part + md[k:]
 
@@ -61,7 +61,7 @@ new_rows = rows + """| 2200 | Dual-wavelength atmospheric compensation pair (HM-
 """
 rep(rows, new_rows)
 
-asm = open('/workspace/heliomesh-choices-build/asm_1414.md', encoding='utf-8').read()
+asm = open('repo-path/heliomesh-choices-build/asm_1414.md', encoding='utf-8').read()
 k = md.index('## ABSTRACT')
 md = md[:k] + asm + md[k:]
 

@@ -2,9 +2,9 @@
 import docx, sys
 from docx.shared import Pt, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-sys.path.insert(0,'/workspace/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17/work')
+sys.path.insert(0,'repo-path/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17/work')
 from parts import PARTS
-H='/workspace/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17'
+H='repo-path/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17'
 DOCKET='MYSTERIUM-4MOD-001'
 TITLE='FOUR SELECTABLE MODES OF STORAGE-ONLY, COMPUTE-ONLY, MIXED AND SHARED KEY-VALUE CACHE POOL OPERATION IN CONTAINER, RACK, CHASSIS AND MODULE COMPUTING EQUIPMENT WITH REQUIRED TAMPER PROTECTION'
 S=[]

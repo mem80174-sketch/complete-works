@@ -1,6 +1,6 @@
 import pymupdf, math, re
-SRC='/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/backups-pre-options-/02-MYSTERIUM-BUNDLE-001-DRAWINGS.pdf'
-OUT='/workspace/-opt/draw-new.pdf'
+SRC='repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/backups-pre-options-/02-MYSTERIUM-BUNDLE-001-DRAWINGS.pdf'
+OUT='repo-path/-opt/draw-new.pdf'
 K=(0,0,0); TOTAL=25
 src=pymupdf.open(SRC)
 def ctext(p,cx,base,text,size,font='hebo'):

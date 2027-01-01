@@ -1,5 +1,5 @@
 import re, json, collections
-T='/workspace/legal/filings-rigor-review-2026-12-28/work/txt/'
+T='repo-path/legal/filings-rigor-review-2026-12-28/work/txt/'
 res={}
 for n in range(1,62):
     L=open(T+f'{n:02d}.txt',errors='ignore').read().splitlines()

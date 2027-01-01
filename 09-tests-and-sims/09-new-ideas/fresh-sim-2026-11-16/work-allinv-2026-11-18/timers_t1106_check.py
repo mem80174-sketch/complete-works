@@ -3,7 +3,7 @@
 Each brain estimates the item's sensitivity with noise; a bad brain (wrong or compromised) answers at random. The timer follows the estimate through the table of best timers per sensitivity.
 All numbers (A) stand-ins; the timer lengths per sensitivity stay a sensitivity run, the DECIDER is what is tested."""
 import sys, json, math, random
-sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-optimal-2026-11-18")
+sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-optimal-2026-11-18")
 import opt_sw as S
 S.CACHE.clear()
 CASES = ("worst", "middle", "best"); LEVELS = (0.2, 0.5, 1.0, 2.0, 5.0)
@@ -40,7 +40,7 @@ def run(kind, c, policy, N=3000, seed=1106, fixed=None):
     return dict(eff=eff / N, wrong=wrong / N, unsafe=unsafe / N, cost=cost / N, disagree=dis / N)
 def run_auto(kind, c, N=3000, seed=1106):
     """the built TimerDecider in 'auto' (and the other modes) driven by the same noisy brains; returns the same metrics"""
-    sys.path.insert(0, "/workspace/legal/10-software-code")
+    sys.path.insert(0, "repo-path/legal/10-software-code")
     from swstack.timers import TimerDecider
     J, g = KINDS[kind]; tab = table(kind, c); rnd = random.Random(seed); st = {}
     def mk():

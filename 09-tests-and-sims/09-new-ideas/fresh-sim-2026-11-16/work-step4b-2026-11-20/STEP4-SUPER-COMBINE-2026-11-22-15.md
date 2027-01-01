@@ -112,9 +112,9 @@ Fresh soft check of official step-4 cards, plus the on-record leftover cards nam
 
 None of these cards is solved in this wrap. Official CARD1 and CARD2 leftovers remain open.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 197/197, the 235, word tags 578, ev sims this run 0, no-misses C=841.
 - Unique rows added in this authorized pass through include #173-#184, #185-#189, #190-#191, #192-#193, #194-#196, and #197. and added no new unique mechanism row (confirms #186; is a combine-all direction on #196). adds #197 HHGCONV1, a candidate HoldGate-combined converter, not a finished converter or SerDes mechanism. was not invented.

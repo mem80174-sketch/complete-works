@@ -19,4 +19,4 @@ with open('MAPPING.csv','w',newline='') as f:
     w=csv.writer(f); w.writerow(['audit_id','name','status','filing_rows','owner','reason']); w.writerows(out)
 json.dump(mine,open('mine.json','w'),indent=1)
 print(len(mine))
-for a in mine: print(a['id'],a['name'][:60],'||',a['claim'][:110],'||',a['base'][:70],'||',a['old'].replace('/workspace/legal/','')[:90])
+for a in mine: print(a['id'],a['name'][:60],'||',a['claim'][:110],'||',a['base'][:70],'||',a['old'].replace('repo-path/legal/','')[:90])

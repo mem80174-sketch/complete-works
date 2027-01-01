@@ -1,6 +1,6 @@
 #  sims runner: every new *_309 sim + re-run every registered library sim + tests + needs_sim check (all picks #1-#158 the)
 import sys,json,subprocess,collections
-L='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'; sys.path.insert(0,L); import simlib as S
+L='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'; sys.path.insert(0,L); import simlib as S
 F=sorted(n for n in dir(S) if n.endswith(('_309','_311','_314','_315','_316','_318','_319')) and not n.startswith('_') and callable(getattr(S,n)))
 out={f:getattr(S,f) for f in F}
 reg=json.load(open(L+'/REGISTRY.json')); allrun={}; bad=[]

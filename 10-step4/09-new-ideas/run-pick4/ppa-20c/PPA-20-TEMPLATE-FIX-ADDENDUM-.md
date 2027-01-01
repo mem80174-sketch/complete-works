@@ -2,7 +2,7 @@
 
 **DRAFT FOR the REVIEW. Content only. The PPA-20A and PPA-20B draft files were NOT edited (they are protected); this addendum sits beside them. Nothing filed, sent or paid. PPA-21 stays HELD.**
 
-Date: Saturday, Nov 28, 2026, America/Los_Angeles. Run, PICK--2 ("2 yes please").
+Date: Saturday, Nov 28, 2026, America/Los_Angeles. Run, PICK--2 ("2 yes").
 
 ## 1. Correction to an earlier note
 

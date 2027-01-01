@@ -2,7 +2,7 @@
 """Card 5 addition,  ("Also allow temp clouds"): temporary clouds opened on demand, expiring or wiped after use, beside the personal, buyer and third-party clouds.
 Worst / middle / best: leaks (cross-owner, guessed, expired and wrong-tier attempts), leftover data after expiry or wipe, and speed. Costs are (A) stand-ins; all figures modeled."""
 import sys, json, time, random
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack.memory import CloudBank, CloudDenied, Memory, FALLBACK_LATENCY
 CASES = ("worst", "middle", "best")
 N = {"worst": 400, "middle": 100, "best": 20}                    # temp clouds opened per case

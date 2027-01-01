@@ -2,7 +2,7 @@
 """Hint-free final open-question cards (8). Problem only; the parts are '?'."""
 import importlib.util
 from pathlib import Path
-src="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/visuals-cpu-open-2026-11-18/make_cpu_cards.py"
+src="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/visuals-cpu-open-2026-11-18/make_cpu_cards.py"
 spec=importlib.util.spec_from_file_location("cc",src); cc=importlib.util.module_from_spec(spec); spec.loader.exec_module(cc)
 G=cc.G; G.OUT=Path(__file__).resolve.parent
 from matplotlib.patches import Rectangle

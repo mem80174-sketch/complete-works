@@ -9,6 +9,6 @@ Use the official form PTO/AIA/01 ("Declaration (37 CFR 1.63) for Utility or Desi
 - Signature: /[project TO FILL: Full Name]/   (an S-signature: type your name between forward slashes)
 - Date: [project TO FILL]
 
-Inventorship note: only a natural person can be an inventor. Grok Bot's drafting is tool assistance; project signs only if the owner conceived the claimed invention. If anyone else contributed to conception of any claim, ask the reviewing attorney before signing.
+Inventorship note: only a natural person can be an inventor. project-tooling's drafting is tool assistance; project signs only if the owner conceived the claimed invention. If anyone else contributed to conception of any claim, ask the reviewing attorney before signing.
 
 If the declaration is not filed on day one, USPTO allows it later with a $34 micro-entity surcharge (37 CFR 1.16(f)); file it with the application to avoid that.

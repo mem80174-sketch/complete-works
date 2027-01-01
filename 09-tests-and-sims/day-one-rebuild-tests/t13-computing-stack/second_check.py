@@ -1,7 +1,7 @@
 """SECOND-CHECK.csv: Recompute every key number in t13-computing-stack by a second, independent method."""
 import csv, json, math
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
 bench = json.load(open(f"{work}/raw/bench_cpu.json"))
 ws = json.load(open(f"{work}/raw/whole_stack.json"))["results"]
 g = {r["format"]: r for r in bench["gemm_1024_outlier1pct"]}

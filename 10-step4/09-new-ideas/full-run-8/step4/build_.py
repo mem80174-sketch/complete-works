@@ -1,10 +1,10 @@
 """Build  PRE-LOOP outputs (reads saved JSON only; executes no sims, no loops)."""
 import json,os,re,csv,subprocess,datetime,collections,markdown
-R='/workspace/legal/09-new-ideas/full-run-/'; S=R+'step4/'
+R='repo-path/legal/09-new-ideas/full-run-/'; S=R+'step4/'
 def W(p,t): open(p,'w').write(t if t.endswith('\n') else t+'\n'); os.chmod(p,0o600)
 J=lambda p: json.load(open(p))
 C=J(S+'COMBINE-.json'); CB=J(S+'COMBINE--BASE.json'); A=J(S+'AUDIT-.json'); SC=J(S+'SIM-COVERAGE-.json'); TI=J(S+'TIERS-ALL-ITEMS-.json')
-ID=J(S+'IDDESC-.json'); PL=J(S+'PLACEMENT-.json'); REG=J('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
+ID=J(S+'IDDESC-.json'); PL=J(S+'PLACEMENT-.json'); REG=J('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
 import sys; sys.path.insert(0,S); from newk_t4015u import NEWK_T4015U,PUB_T4015U; from defs_t4015u import DEFS
 now=datetime.datetime.now; STAMP=now.strftime('%A, %B %-d, %Y, %-I:%M %p')+' PT (America/Los_Angeles)'
 BANNER='**PRE-LOOP RESULTS ONLY. The maxloop / tests loop has NOT started. The improvement loop has NOT started. No new sim was executed. project says when the loop begins.** Nothing filed, sent, paid or contacted.'

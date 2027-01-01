@@ -4,11 +4,11 @@ import coverage2 as C2
 BAD=re.compile(r'known on its own|none is claimed|BACKGROUND|prior art|Prior art|NEAR as above|CROWDED|US \d,\d{3},\d{3}|CN \d{6}',re.I)
 C2.sents=[x for x in C2.sents if not BAD.search(x[1])]
 toks=C2.toks
-NI='/workspace/legal/09-new-ideas'
+NI='repo-path/legal/09-new-ideas'
 S4=f'{NI}/run-full-phase1-/step4'
 words=json.load(open('words_index.json')); rows=json.load(open('master_rows.json')); cards=json.load(open('catalog_cards.json'))
 iddesc=json.load(open(f'{S4}/IDDESC-.json')); tiers=json.load(open(f'{S4}/TIERS-ALL-ITEMS-.json'))
-WRAW=open('/workspace/legal/WORDS-MASTER.txt').read
+WRAW=open('repo-path/legal/WORDS-MASTER.txt').read
 # sims serving
 simserve=collections.defaultdict(list)
 reg=json.load(open(f'{NI}/STEP4-SIM-LIBRARY/REGISTRY.json'))

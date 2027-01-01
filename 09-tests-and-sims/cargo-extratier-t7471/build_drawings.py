@@ -3,8 +3,8 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
 import pypdf
 
-SRC = '/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/backups-pre-fix-/02-MYSTERIUM-BUNDLE-002-DRAWINGS.pdf'
-OUT = '/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/02-MYSTERIUM-BUNDLE-002-DRAWINGS.pdf'
+SRC = 'repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/backups-pre-fix-/02-MYSTERIUM-BUNDLE-002-DRAWINGS.pdf'
+OUT = 'repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-002/02-MYSTERIUM-BUNDLE-002-DRAWINGS.pdf'
 
 def header_overlay(n, total=20):
     b = io.BytesIO()
@@ -223,12 +223,12 @@ def fig20(path):
     c.drawCentredString(306, 62, 'AND TAMPER-PROTECTED CONTROLLER BLOCK DIAGRAM')
     c.save()
 
-fig19('/workspace/cargo-extratier-/fig19.pdf')
-fig20('/workspace/cargo-extratier-/fig20.pdf')
+fig19('repo-path/cargo-extratier-/fig19.pdf')
+fig20('repo-path/cargo-extratier-/fig20.pdf')
 
 w = pypdf.PdfWriter(clone_from=SRC)
 for f in ('fig19.pdf', 'fig20.pdf'):
-    w.add_page(pypdf.PdfReader('/workspace/cargo-extratier-/' + f).pages[0])
+    w.add_page(pypdf.PdfReader('repo-path/cargo-extratier-/' + f).pages[0])
 with open(OUT, 'wb') as fh:
     w.write(fh)
 print('pages', len(w.pages))

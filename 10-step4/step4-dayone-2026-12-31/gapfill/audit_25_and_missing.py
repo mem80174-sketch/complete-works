@@ -1,7 +1,7 @@
 import csv, json, os, re, glob
 from collections import defaultdict
 
-BASE = "/workspace/legal/step4-dayone-2026-12-31"
+BASE = "repo-path/legal/step4-dayone-2026-12-31"
 GAP = os.path.join(BASE, "gapfill")
 
 # 1. Load all project words from WORDS-DAY1-TO-.jsonl and WORDS-COMPLETE.jsonl
@@ -28,7 +28,7 @@ def load_words(path):
     return msgs
 
 w_step4 = load_words(os.path.join(BASE, "words/WORDS-DAY1-TO-.jsonl"))
-w_comp = load_words("/workspace/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl")
+w_comp = load_words("repo-path/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl")
 
 # Merge unique messages by id
 by_id = {}

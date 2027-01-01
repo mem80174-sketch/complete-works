@@ -228,7 +228,7 @@ def thin_liquid_sensitivity_t3273u(dT=20.0, L=0.10):
     return {**_W73(round(min(sat.values), 3), round(sum(sat.values) / 3, 3), round(max(sat.values), 3), 'ratio of q at 300 mm fin height to q at 100 mm (worst / mean / best over fluids)',
         'Height / gap sensitivity (Al, wavy, 10 kPa): ' + ' | '.join('%s: by height mm %s; by gap mm %s' % (fl, out[fl]['W_per_m2_by_height_mm'], out[fl]['W_per_m2_by_gap_mm']) for fl in out), 'same model; ASSUMED multipliers; bench test'), 'sens': out}
 
-_FT73 = '/workspace/legal/09-new-ideas/run-pick14-/scratch/filetxt/'
+_FT73 = 'repo-path/legal/09-new-ideas/run-pick14-/scratch/filetxt/'
 _F18_73 = [('PPA-1', '64/204,907'), ('PPA-2', '64/204,951'), ('PPA-3', '64/204,976'), ('PPA-4', '64/204,991'), ('PPA-5', '64/205,008'), ('PPA-6', '64/205,021'), ('PPA-FS-A', '64/205,038'), ('PPA-FS-B', '64/205,050'), ('PPA-FS-C', '64/205,061'), ('PPA-FS-D', '64/205,065'), ('PPA-FS-E', '64/205,075'), ('PPA-FS-F', '64/205,084'), ('PPA-FS-G', '64/205,090'), ('PPA-14', '64/205,094'), ('PPA-15', '64/205,101'), ('PPA-16', '64/205,358'), ('PPA-17', '64/206,028'), ('PPA-18', '64/206,175')]
 
 def filing_completeness_gap_t3273u:

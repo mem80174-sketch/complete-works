@@ -13,7 +13,7 @@ Kachelriess & Martinez 2020 PRD 102, 083001: signal non-significant (underestima
 import numpy as np, json, os
 from astropy.io import fits
 HERE = os.path.dirname(os.path.abspath(__file__)); rng = np.random.default_rng(446155); R = {}
-GRB = os.environ.get("GRB_DIR", "/workspace/baorewind-/grb")
+GRB = os.environ.get("GRB_DIR", "repo-path/baorewind-/grb")
 H0 = 67.36e3 / 3.0857e22
 def hc(Omega, f): return np.sqrt(3 * H0**2 * Omega / (4 * np.pi**2 * f**2))
 rows = []

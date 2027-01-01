@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 PRIVATE PHYSICS & SYSTEM SIMULATION SUITES ( / ).
-Strictly isolated inside /workspace/legal/trade-secrets-private/run-step4-sealed-quantum-dome-/.
+Strictly isolated inside repo-path/legal/trade-secrets-private/run-step4-sealed-quantum-dome-/.
 Honest first-order physics only: worst / middle / best cases, strict energy conservation,
 no over-unity, no perpetual motion, conversion and storage losses always accounted for.
 """
@@ -10,7 +10,7 @@ import math
 import os
 import numpy as np
 
-PRIV_DIR = "/workspace/legal/trade-secrets-private/run-step4-sealed-quantum-dome-"
+PRIV_DIR = "repo-path/legal/trade-secrets-private/run-step4-sealed-quantum-dome-"
 OUT_JSON = os.path.join(PRIV_DIR, "step4", "SIM-RESULTS-SEALED-QUANTUM-DOME-.json")
 
 rng = np.random.default_rng(7354)

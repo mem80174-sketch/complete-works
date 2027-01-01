@@ -16,7 +16,7 @@ import re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-LEGAL = Path("/workspace/legal")
+LEGAL = Path("repo-path/legal")
 INV_PATH = LEGAL / "INVENTIONS-MASTER.md"
 WORDS_PATH = LEGAL / "WORDS-MASTER.txt"
 W = LEGAL / "09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"
@@ -240,7 +240,7 @@ def list_card_files -> list[str]:
         PRIV_DIR,
         LEGAL / "work-step4b-2026-11-20",
         LEGAL / "09-new-ideas/fresh-sim-2026-11-16",
-        Path("/workspace/cards"),
+        Path("repo-path/cards"),
     ]
     out = []
     seen = set
@@ -256,7 +256,7 @@ def list_card_files -> list[str]:
                 continue
             name = p.name
             ok = name.startswith(prefixes) or (
-                str(root) == "/workspace/cards"
+                str(root) == "repo-path/cards"
                 and name.lower.endswith((".md", ".png", ".jpg", ".pdf", ".json", ".txt"))
             )
             if ok and name.lower.endswith((".md", ".png", ".jpg", ".pdf", ".json", ".txt")):
@@ -698,7 +698,7 @@ def check_master_ingest -> dict:
                 "verbatim_": "",
                 "verbatim_": "",
                 "logged_at": " and , America/Los_Angeles",
-                "deliverable": ["/workspace/cards/PUBLIC-WATTS-BRIEFING--.png", "/workspace/cards/INDEX---PUBLIC-WATTS.md"],
+                "deliverable": ["repo-path/cards/PUBLIC-WATTS-BRIEFING--.png", "repo-path/cards/INDEX---PUBLIC-WATTS.md"],
                 "honesty": "Public-reference briefing with cited sources and dates, not a new invention row and not a leftover max card. No invented numbers. No free energy. Headlines unchanged. Sealed energy-door card stays hint-free. Not a filing.",
             },
             "_pinhole_converter_prism_and_second_station": {
@@ -722,26 +722,26 @@ def check_master_ingest -> dict:
                 "honesty": "Nozzles, gravity-spin, and gating regulate, sort, and utilize flow; they do not create energy and do not close or measurably narrow any adopted door. Possible utilization or recapture-matching gains stay needs_sim. No invented ev or over-unity. Headlines unchanged. CARD1 and CARD2 stay open.",
             },
             "v5_max_theory_best_visual_process_cards": [
-                "/workspace/cards/v5-01-CARD2-visual-process.png",
-                "/workspace/cards/v5-02-CARD1-visual-process.png",
-                "/workspace/cards/v5-03-SYL-S1-visual-process.png",
-                "/workspace/cards/v5-04-SYL-S2-visual-process.png",
-                "/workspace/cards/v5-05-KNOWN-LIMIT-visual-process.png",
-                "/workspace/cards/v5-06-AFTER-THE-FACT-STACK-visual-process.png",
-                "/workspace/cards/v5-07-DETERRENCE-visual-process.png",
-                "/workspace/cards/v5-08-PPA-FAMILY-visual-process.png",
-                "/workspace/cards/v5-09-COOLING-RACKS-visual-process.png",
-                "/workspace/cards/v5-10-PRISM-MEMORY-visual-process.png",
-                "/workspace/cards/v5-11-COMPUTE-CORES-visual-process.png",
-                "/workspace/cards/v5-12-MATERIALS-DEVICES-visual-process.png",
-                "/workspace/cards/v5-13-PATH-STORE-FLOW-visual-process.png",
-                "/workspace/cards/v5-14-KEYS-DMZ-TRANSLATOR-visual-process.png",
-                "/workspace/cards/v5-15-SYLDRUN-PRODUCT-visual-process.png",
-                "/workspace/cards/v5-16-SCALE-PIXEL-CAMERA-visual-process.png",
-                "/workspace/cards/v5-17-SPECIAL-TRACKS-visual-process.png",
-                "/workspace/cards/v5-18-EARTH-LAYER-COMBOS-visual-process.png",
-                "/workspace/cards/INDEX---V5.md",
-                "/workspace/cards/INDEX---V5.md",
+                "repo-path/cards/v5-01-CARD2-visual-process.png",
+                "repo-path/cards/v5-02-CARD1-visual-process.png",
+                "repo-path/cards/v5-03-SYL-S1-visual-process.png",
+                "repo-path/cards/v5-04-SYL-S2-visual-process.png",
+                "repo-path/cards/v5-05-KNOWN-LIMIT-visual-process.png",
+                "repo-path/cards/v5-06-AFTER-THE-FACT-STACK-visual-process.png",
+                "repo-path/cards/v5-07-DETERRENCE-visual-process.png",
+                "repo-path/cards/v5-08-PPA-FAMILY-visual-process.png",
+                "repo-path/cards/v5-09-COOLING-RACKS-visual-process.png",
+                "repo-path/cards/v5-10-PRISM-MEMORY-visual-process.png",
+                "repo-path/cards/v5-11-COMPUTE-CORES-visual-process.png",
+                "repo-path/cards/v5-12-MATERIALS-DEVICES-visual-process.png",
+                "repo-path/cards/v5-13-PATH-STORE-FLOW-visual-process.png",
+                "repo-path/cards/v5-14-KEYS-DMZ-TRANSLATOR-visual-process.png",
+                "repo-path/cards/v5-15-SYLDRUN-PRODUCT-visual-process.png",
+                "repo-path/cards/v5-16-SCALE-PIXEL-CAMERA-visual-process.png",
+                "repo-path/cards/v5-17-SPECIAL-TRACKS-visual-process.png",
+                "repo-path/cards/v5-18-EARTH-LAYER-COMBOS-visual-process.png",
+                "repo-path/cards/INDEX---V5.md",
+                "repo-path/cards/INDEX---V5.md",
             ],
             "locked_syldrun_layered_containment_stack": {
                 "rows": list(range(127, 137)),

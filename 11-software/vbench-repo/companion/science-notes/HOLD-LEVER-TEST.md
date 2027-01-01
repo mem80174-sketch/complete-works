@@ -2,7 +2,7 @@
 
 Status: the plan in `HOLD-LEVER-TEST-PREREG.md` was committed as `2583435` on 5 December 2026, **before** any hold-offset or lever-track audio was rendered. This file is the result of that plan. It is a **sonification design test, not a physics measurement**. Nothing here is a detection, and nothing is claimed about the real sky.
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 ## 1. The generator
 

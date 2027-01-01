@@ -1,7 +1,7 @@
 import json,re,sys,math,collections
 sys.path.insert(0,'.')
 from msgs_all import load
-G='/workspace/legal/'
+G='repo-path/legal/'
 M=load
 src=open(G+'INVENTIONS-MASTER.md').read.split('\n')
 inv={}

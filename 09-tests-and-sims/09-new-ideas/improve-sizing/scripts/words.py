@@ -1,6 +1,6 @@
 """Search the words master (WORDS-MASTER.txt) for multi-keyword hits; returns (id/date header, text)."""
 import re,sys,json
-T=open('/workspace/legal/WORDS-MASTER.txt').read
+T=open('repo-path/legal/WORDS-MASTER.txt').read
 # split entries: '#NNNN [date]' blocks and '[tNNNNu | date | project...] "..."' lines
 ents=[]
 for m in re.finditer(r'^#(\d{4}) \[(.*?)\][^\n]*\n(.*?)(?=^#\d{4} \[|^={10}|\Z)',T,re.M|re.S):

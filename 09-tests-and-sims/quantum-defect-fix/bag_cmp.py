@@ -1,5 +1,5 @@
 import subprocess, re, collections
-R='/workspace/legal/provisional-packets-new'
+R='repo-path/legal/provisional-packets-new'
 def txt(f): return subprocess.run(['pdftotext','-layout',f,'-'],capture_output=True,text=True).stdout
 def norm_words(t, bundle):
     t=re.sub(r'-\n\s*(?=\S)','-',t)  # rejoin hyphenated line breaks

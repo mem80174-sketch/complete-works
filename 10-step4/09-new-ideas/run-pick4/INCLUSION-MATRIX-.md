@@ -5,4 +5,4 @@ Every one of the 2681 messages in (day one through) checked (INCLUSION-PER-MESSA
 |---|---|---|---|---|---|
 | Picks 1-4 yes |  | | PICK--1..4 -> ppa20c_build_detail, filing_drawing_numeral_crosscheck + template_fix, standard_fin_block, hybrid_fin_option | tests | the |
 | Pick 3 condition |  | | COND--3 -> standard_fin_block_ (792 modes, 2,376 offerings) |.test_standard_block_tiers_kept | the |
-| Send 4 please | "Send 4 please. I fell asleep" | | logged; the 4 sealed choices were sent by the parent | | the |
+| Send 4 | "Send 4. I fell asleep" | | logged; the 4 sealed choices were sent by the parent | | the |

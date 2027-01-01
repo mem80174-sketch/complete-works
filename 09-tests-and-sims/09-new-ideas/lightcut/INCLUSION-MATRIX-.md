@@ -4,7 +4,7 @@ As of | America/Los_Angeles. 100% the project. Content only — no drawings, no 
 
 | Idea | Verbatim | Earliest | Included as | Sims | Status | PUBLIC | Fix |
 |---|---|---|---|---|---|---|---|
-| Light-cut / dot-through | "super fine light cutting or dotting thru" | (Nov 19), ACIS-14 p.A (Nov 24), | HLIGHTCUT1 | lightcut_dot_through_, hbm_lightcut_stack_, light_slicing_ | the | stealth dicing/SDBG/KABRA | was missing from sims; added |
+| Light-cut / dot-through | "super fine light cutting or dotting thru" | (Nov 19), ref-item p.A (Nov 24), | HLIGHTCUT1 | lightcut_dot_through_, hbm_lightcut_stack_, light_slicing_ | the | stealth dicing/SDBG/KABRA | was missing from sims; added |
 | Regular light | "regular light" | | HMAKEALL1 #1 | making_methods_ | the | PEC etch, flash lamp | — |
 | Waves | "waves" | | HMAKEALL1 #2 | making_methods_ | the | ultrasonic grind, plasma dicing | — |
 | Injection | "the injection thing" | | HMAKEALL1 #3 | making_methods_, infiltration_densify_ | the | Smart Cut | read as implant layer transfer AND infiltration (both kept) |

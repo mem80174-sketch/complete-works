@@ -6,7 +6,7 @@ project, (verbatim):
 
 project, (verbatim): "......"
 
-project, (verbatim): "Make sure nothing is missed 😌"
+project, (verbatim): "ensure nothing is missed 😌"
 
 ## Plain answer
 

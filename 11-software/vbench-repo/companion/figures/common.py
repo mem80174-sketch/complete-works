@@ -1,11 +1,11 @@
 import numpy as np, json, math, glob, os
 from scipy.io import wavfile
 from scipy import signal
-MUS='/workspace/vbench-repo/companion/music/'
+MUS='repo-path/vbench-repo/companion/music/'
 SR=44100
 TRACKS=sorted(os.path.basename(f)[:-4] for f in glob.glob(MUS+'*.mp3'))
 def load(n):
-    sr,x=wavfile.read(f'/workspace/ping-map-work/wav/{n}.wav'); x=x.astype(float)
+    sr,x=wavfile.read(f'repo-path/ping-map-work/wav/{n}.wav'); x=x.astype(float)
     return sr,(x if x.ndim==2 else x[:,None])
 def cands():
     C=[]

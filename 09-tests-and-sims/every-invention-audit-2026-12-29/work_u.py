@@ -1,7 +1,7 @@
 
 import csv,collections
 csv.field_size_limit(10**8)
-p='/workspace/legal/trade-secrets-private/step4-item-level-/UNMATCHED-IDEA-MESSAGES-PRIVATE-FULL-DEC19.csv'
+p='repo-path/legal/trade-secrets-private/step4-item-level-/UNMATCHED-IDEA-MESSAGES-PRIVATE-FULL-DEC19.csv'
 R=list(csv.DictReader(open(p,errors='replace')))
 ks=list(R[0]); print(len(R),ks)
 for k in ks:

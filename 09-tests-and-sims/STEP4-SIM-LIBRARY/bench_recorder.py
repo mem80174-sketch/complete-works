@@ -6,9 +6,9 @@ CSV columns (one row per measurement): test, mode_key, measured_dP_kPa, measured
   mode_key: fluid|material|tier|fin_height_mm|shape   (same keys as manifold3-modes.json)
 Usage: python3 bench_recorder.py selftest | summarize data.csv | refit data.csv [--rerun]"""
 import csv, json, math, sys, statistics as st, multiprocessing as mp
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib as S
-MODES = '/workspace/legal/09-new-ideas/run-pick5-/manifold3/manifold3-modes.json'
+MODES = 'repo-path/legal/09-new-ideas/run-pick5-/manifold3/manifold3-modes.json'
 TIERS = {'C': 2e3, 'M': 1e4, 'P': 5e4}
 FEED_Q = {'B2', 'B3', 'B10', 'B14', 'B12'}
 FEED_DP = {'B1', 'B8'}

@@ -1,5 +1,5 @@
 import json,sys,re
-A={a['id']:a for a in json.load(open('/workspace/legal/fair-retest-2026-12-29/batch3-other/all.json'))}
+A={a['id']:a for a in json.load(open('repo-path/legal/fair-retest-2026-12-29/batch3-other/all.json'))}
 n=int(sys.argv[2]) if len(sys.argv)>2 else 1500
 for i in sys.argv[1].split(','):
     a=A[int(i)]
@@ -13,4 +13,4 @@ for i in sys.argv[1].split(','):
         except Exception as x: print('  missing',p); continue
         txt='\n'.join(L[s-1:max(t,s+15)])
         txt=re.sub(r'\s+',' ',txt)
-        print(' --',e.replace('/workspace/legal/','').replace('filings-rigor-review-2026-12-28/work/txt/',''),':',txt[:n])
+        print(' --',e.replace('repo-path/legal/','').replace('filings-rigor-review-2026-12-28/work/txt/',''),':',txt[:n])

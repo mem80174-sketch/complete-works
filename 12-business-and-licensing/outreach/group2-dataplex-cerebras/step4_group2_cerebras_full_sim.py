@@ -17,7 +17,7 @@ Hard exclusions enforced (0 exceptions, verified by automated audit):
 import json, os, re
 
 os.umask(0o077)
-OUT_DIR = "/workspace/legal/outreach/group2-dataplex-cerebras"
+OUT_DIR = "repo-path/legal/outreach/group2-dataplex-cerebras"
 os.makedirs(OUT_DIR, exist_ok=True)
 os.chmod(OUT_DIR, 0o700)
 
@@ -1098,7 +1098,7 @@ def run_audit(res_full, res_lic, res_mu):
     ck("cerebras_side_a_internal_use_clause", "deployed internally" in res_full["cerebras_side_a"]["pricing_rule"])
 
     # 2. Group 1 per-100MW parity check
-    g1_path = "/workspace/legal/outreach/group1-dataplex/04-GROUP1-FULL-PORTFOLIO-RESULTS.json"
+    g1_path = "repo-path/legal/outreach/group1-dataplex/04-GROUP1-FULL-PORTFOLIO-RESULTS.json"
     if os.path.exists(g1_path):
         g1 = json.load(open(g1_path))
         for t in TIERS:

@@ -134,7 +134,7 @@ def build:
     import doc_q
     o+="Kept: 1 to 9f, 10 to 15, 17, 18, 20, 21. Dropped as covered: 16, 19. New: "+"; ".join(f"{n}. {t.strip('.')}" for n,t,q,w in doc_q.NEW)+".\n\n"
     o+="## 13. Files\n\n"
-    o+=f"- `{REP_DOC}` and its PDF `FULL-REPORT-REDO-2026-11-18.pdf`\n- `{MEDIA_DOC}`\n- `{INV_DOC}`\n- `{Q_DOC}` (rebuilt; backup at `/workspace/legal/backups/CPU-OPEN-PROBLEMS-2026-11-18.md.pre-redo-final-20261118-013420`)\n- `{SUM_DOC}` (one page)\n- `STRINGENT-CHECK-redo-2026-11-18.md`\n- Work files: `work-redo-2026-11-18/` (content `c_*.py`, sims, `results/*.json`, `charts/`)\n- Logged: `IDEA-PRISM-OPTICAL-STACK.md`, `DECISIONS-ROUND-2026-11-17.md` (appends), `CORRECTIONS-LOG.md` entry 46\n"
+    o+=f"- `{REP_DOC}` and its PDF `FULL-REPORT-REDO-2026-11-18.pdf`\n- `{MEDIA_DOC}`\n- `{INV_DOC}`\n- `{Q_DOC}` (rebuilt; backup at `repo-path/legal/backups/CPU-OPEN-PROBLEMS-2026-11-18.md.pre-redo-final-20261118-013420`)\n- `{SUM_DOC}` (one page)\n- `STRINGENT-CHECK-redo-2026-11-18.md`\n- Work files: `work-redo-2026-11-18/` (content `c_*.py`, sims, `results/*.json`, `charts/`)\n- Logged: `IDEA-PRISM-OPTICAL-STACK.md`, `DECISIONS-ROUND-2026-11-17.md` (appends), `CORRECTIONS-LOG.md` entry 46\n"
     return o
 if __name__=="__main__":
     open(FS/REP_DOC,"w").write(build); print("ok")

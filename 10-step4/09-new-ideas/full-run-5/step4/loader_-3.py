@@ -3,7 +3,7 @@ the words log uses from  on (Fri Dec 4 2026). Without this, the  loader stops at
 The '> ' lines are the entry text; any other line under the header (a parent note) is kept after a '= note:' marker so the the-only reader cuts it off.
 Digit runs shaped like a phone number are written as [number withheld] in the loaded text. The words log is only read."""
 import sys,re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4')
 import loader_t4400u as _L4
 WL=_L4._L.WL
 PH=re.compile(r'(?<!\d)(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)')

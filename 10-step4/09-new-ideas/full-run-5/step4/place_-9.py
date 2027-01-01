@@ -1,7 +1,7 @@
 #  FULL RUN copy (from the *_.py chain; that chain is NOT changed). Outputs only in full-run-/.
 #  FULL RUN: NEW copy of place_.py (that file is NOT changed); outputs in step4/combine-/ and *- files.
 """Placement chosen by test ()  FULL RUN (NEW copy of place_.py): for each new knob, the master rows where it ranks highest (two-way score, percentile within the row)."""
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4400u  #  full write guard
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4400u  #  full write guard
 import json
 F = json.load(open('combine-/ROWS-VS-NEW-.json')); D = json.load(open('combine-/IDDESC-.json'))
 SEAL = {30, 43, 296, 297, 298, 299, 303, 304} | set(range(306, 316))

@@ -17,7 +17,7 @@ This disclosure relates to self-propelled electric vehicles that carry a deploya
 
 ## BACKGROUND
 
-Mobile vehicle-service units are known: service trailers with ramps and elevating legs, trucks with tool bodies, and self-propelled crawlers that lift a car. Mobile medical units with slide-out rooms and satellite telemedicine are also known. These units are usually towed by a separate tractor, or they rely on an operator's procedure rather than enforced interlocks to make sure the unit is parked, level and stabilised before anything deploys or lifts. When an expanding wall or remote link is unavailable, many care units also lose core function. A single self-propelled body is needed whose deployable bay, lift and expansions are enforced in a safe order. Its core function must keep working with every expansion stowed and with communications lost.
+Mobile vehicle-service units are known: service trailers with ramps and elevating legs, trucks with tool bodies, and self-propelled crawlers that lift a car. Mobile medical units with slide-out rooms and satellite telemedicine are also known. These units are usually towed by a separate tractor, or they rely on an operator's procedure rather than enforced interlocks to ensure the unit is parked, level and stabilised before anything deploys or lifts. When an expanding wall or remote link is unavailable, many care units also lose core function. A single self-propelled body is needed whose deployable bay, lift and expansions are enforced in a safe order. Its core function must keep working with every expansion stowed and with communications lost.
 
 ## SUMMARY
 

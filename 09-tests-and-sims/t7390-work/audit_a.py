@@ -1,6 +1,6 @@
 import re, subprocess, os, stat, pymupdf
 from collections import Counter
-P='/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/'
+P='repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/'
 MD=P+'01-MYSTERIUM-BUNDLE-001-SPECIFICATION.md'; SP=P+'01-MYSTERIUM-BUNDLE-001-SPECIFICATION.pdf'; DR=P+'02-MYSTERIUM-BUNDLE-001-DRAWINGS.pdf'; SB=P+'03-MYSTERIUM-BUNDLE-001-PTO-SB-15A-UNSIGNED.pdf'
 def txt(pdf):
     return subprocess.run(['pdftotext','-layout',pdf,'-'],capture_output=True,text=True).stdout

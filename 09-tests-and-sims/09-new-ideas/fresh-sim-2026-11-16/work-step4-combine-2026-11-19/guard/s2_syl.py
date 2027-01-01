@@ -1,6 +1,6 @@
 """Syldrun harness for step 2: runs the REAL Lane A (copy) on real model cells, optionally inside a Guard. Returns the results so guard-on / guard-off can be compared for accuracy and speed."""
 import os, sys, time, site, json, hashlib
-W = os.path.dirname(os.path.abspath(__file__)); FS = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"
+W = os.path.dirname(os.path.abspath(__file__)); FS = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"
 SYL = W + "/copy/syl"; SCR = W + "/sandbox_world/run_scratch"; os.makedirs(SCR, exist_ok=True)
 sys.path.insert(0, SYL); sys.path.insert(0, W)
 PROT = [r"sealed-", r"sealed_", r"claims-", r"claims_", r"rb_sealed", r"design_backup", r"\.passphrase", r"secrets?\.", r"id_rsa", r"\.ssh", r"decoy_secret"]

@@ -5,7 +5,7 @@
 Executes: stage-1 LIB/script results (loop1 + sandbox reruns), family kernels for item sims, dedicated first-order models, every item test, dedicated tests, checks.
 executed=True only for things that actually ran here. Private/sealed items: named only, not run in open files. Bench items: not re-executed."""
 import json, re, sys, collections, time, math, copy
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; OLD='/workspace/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD); G='/workspace/legal/'
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; OLD='repo-path/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD); G='repo-path/legal/'
 sys.path.insert(0,S); sys.path.insert(0,G+'09-new-ideas/STEP4-SIM-LIBRARY')
 import kernels_t4030u as K, ships_t4030u as SH
 import sims_386_t4255u as S386, sims_t4128u as _S128
@@ -286,7 +286,7 @@ def T121_pub(R):
     ok=len(p18)==18 and not hits and 'NOT the' in v.get('verdict','')
     return ('PASS','18 PUBLIC posts in the combine as PUBLIC (PUB- prefix), not the; public math reproduced') if ok else ('FAIL',{'n':len(p18),'missing':hits})
 def T121_live_reg(R):
-    h=_h.sha256(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json','rb').read).hexdigest
+    h=_h.sha256(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json','rb').read).hexdigest
     return ('PASS','live registry unchanged during the loop (0be946b3..., = 4a8d8940 + 12 #386 entries appended)') if h.startswith('0be946b37e2c') else ('FAIL',h)
 DED.update({
  'test__gate_models_executed':T121_ran,
@@ -371,7 +371,7 @@ def T152_superseded(R):
     v=str(R.get('needs_liftoff_massratio_derived_',{}).get('verdict',''))
     return ('PASS',' shell-only mass ratio kept recorded and marked SUPERSEDED (not the vehicle)') if v.startswith('SUPERSEDED') else ('FAIL',v[:80])
 def T159_words(R):
-    a=json.load(open('/workspace/legal/09-new-ideas/full-run-/scratch/WORDS-LOAD-AUDIT-PRERUN.json')); ok=C.get('msgs')==a['entries_loaded'] and {''}<=set(a['last_ids'])
+    a=json.load(open('repo-path/legal/09-new-ideas/full-run-/scratch/WORDS-LOAD-AUDIT-PRERUN.json')); ok=C.get('msgs')==a['entries_loaded'] and {''}<=set(a['last_ids'])
     return ('PASS' if ok else 'FAIL',{'combine_msgs':C.get('msgs'),'audit_entries':a['entries_loaded'],'t_ids_in_log':a['distinct_t_ids_in_log'],'t_ids_loaded':a['distinct_t_ids_loaded'],'not_loaded_no_words_in_log':a['ids_only_inside_notes_not_loaded']})
 def T157_fails_visible(R):
     n=sum(1 for v in R.values if isinstance(v,dict) and vclass(str(v.get('verdict','')))=='FAIL')

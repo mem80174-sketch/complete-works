@@ -6,7 +6,7 @@ from reportlab.lib.units import inch
 from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 
-OUT = "/workspace/legal/09-new-ideas/run-step4-quantum-round2-"
+OUT = "repo-path/legal/09-new-ideas/run-step4-quantum-round2-"
 SIM = json.load(open(f"{OUT}/step4/SIM-RESULTS-QUANTUM-ROUND2-.json"))
 CMB = json.load(open(f"{OUT}/step4/COMBINE-QUANTUM-ROUND2-.json"))
 
@@ -281,7 +281,7 @@ write_600(f"{OUT}/SIM-COVERAGE-.md", simcov_md)
 
 nomiss_md = f"""# No-Misses Verbatim Inclusion Audit - Step 4 Quantum Round 2 ()
 
-- **Source Log:** /workspace/legal/WORDS-MASTER.txt (day one through , Dec 17, 2026 PT)
+- **Source Log:** repo-path/legal/WORDS-MASTER.txt (day one through , Dec 17, 2026 PT)
 - **Messages Checked:** {aud['messages_checked']:,}
 - **Ideas & Instructions Found:** {aud['ideas_and_instructions_found']:,}
 - **Already Exact:** {aud['already_exact']:,}
@@ -329,14 +329,14 @@ safe_md = f"""# Safe Summary - Quantum Upgrades Round 2 + Domes Step 4 Run ()
 write_600(f"{OUT}/SAFE-SUMMARY-.md", safe_md)
 
 # 4. optional design-Only Suggestions (kept strictly outside open folder)
-os.makedirs("/workspace/legal/trade-secrets-private", mode=0o700, exist_ok=True)
+os.makedirs("repo-path/legal/trade-secrets-private", mode=0o700, exist_ok=True)
 sealed_sugg = """# Optional-Only Numbered Choices - Quantum Round 2 Follow-Up (Sealed, )
 
 1. **Choice 1 (Experimental Validation Bench):** Prototype a single 4 K SnV- diamond arch + Euler-bend TFLN racetrack (R = 80 um, Le = 2.0 mm) with a 3-lane parity entry gate to measure actual insertion loss and switching jitter before multi-module wafer tapeout.
 2. **Choice 2 (9-Barrel Tripod Optical Fan-Out Tolerance):** Run a physical beam-propagation (BPM/FDTD) tolerance sweep on the 1-to-9 ball-lens + 3-way star (*) splitter to bound misalignment sensitivity at 4 K thermal cooldown.
 3. **Choice 3 (Patent Filing Sequence):** When counsel is retained, consider splitting the cleanest wedges into (a) Split-Path Parity / Rounding-First Optical Router + Euler Serrodyne, (b) 6/9-Barrel Tripod Optical Para-Shotty QEC Decoder, and (c) 24.44 deg Bounce-Mapped Diamond Recapture Stack.
 """
-write_600("/workspace/legal/trade-secrets-private/OPTIONAL-SUGGESTIONS-QUANTUM-ROUND2-.md", sealed_sugg)
+write_600("repo-path/legal/trade-secrets-private/OPTIONAL-SUGGESTIONS-QUANTUM-ROUND2-.md", sealed_sugg)
 
 # 5. Render Clean PDF with ReportLab
 pdf_path = f"{OUT}/RESULTS-STEP4-QUANTUM-ROUND2-.pdf"

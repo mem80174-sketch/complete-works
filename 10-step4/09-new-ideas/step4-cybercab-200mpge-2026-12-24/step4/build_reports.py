@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os, sys, json, csv, subprocess, html, re
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/step4-cybercab-200mpge-2026-12-24"
+RUN = "repo-path/legal/09-new-ideas/step4-cybercab-200mpge-2026-12-24"
 R = RUN + "/step4"
 sys.path.insert(0, R)
 import sim_cybercab_physics as s

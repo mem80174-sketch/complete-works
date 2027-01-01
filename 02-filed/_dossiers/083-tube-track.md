@@ -42,7 +42,7 @@ Works with: the crater-sea city, Dataplex, the utility pickup, noise-reshaping w
 
 ## Parts, assembly and drawings
 
-Filed parts: T/41.txt:2514-2548 and 3470-3494. Assembly: only T/41.txt:2126. Drawing: Figure 29. Notes: 03-unfiled/workspace-unfiled-ideas/tube-track/NOTES.md.
+Filed parts: T/41.txt:2514-2548 and 3470-3494. Assembly: only T/41.txt:2126. Drawing: Figure 29. Notes: 03-unfiledrepo-path-unfiled-ideas/tube-track/NOTES.md.
 
 ## Scope note
 

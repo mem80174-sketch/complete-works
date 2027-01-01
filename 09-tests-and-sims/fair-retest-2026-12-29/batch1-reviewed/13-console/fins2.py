@@ -2,7 +2,7 @@
 import json, math, os, sys, importlib.util
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode=True
-sp=importlib.util.spec_from_file_location('old','/workspace/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12/flipped_hex_sim.py')
+sp=importlib.util.spec_from_file_location('old','repo-path/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12/flipped_hex_sim.py')
 m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
 def dT(hf,k,t,Q=0.01973,P=300.):
     v=Q/(2*math.pi*0.075*hf*0.70); h,_,_=m.base_nu(v)

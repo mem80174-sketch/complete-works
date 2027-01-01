@@ -11,9 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve.parent))
 import s4b_bwlevers as bw
 import s4b_his_physics as hisphys
 
-WDIR = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
-CARDS = Path("/workspace/cards")
-CLAIMS = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/claims")
+WDIR = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+CARDS = Path("repo-path/cards")
+CLAIMS = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/claims")
 FONT_REG = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 C_BG=(12,14,16); C_GREEN=(46,204,113); C_LIME=(160,230,80)
@@ -146,7 +146,7 @@ def build:
             "Part",
             "the entry exit lines (<->) can be in any direction but best directions or shapes, doesn't have to be lines like fins",
         ],
-        "sketch_file":"/workspace/legal/private/sketches/-HAND-SKETCH-gardenhose-chambers.jpg",
+        "sketch_file":"repo-path/legal/private/sketches/-HAND-SKETCH-gardenhose-chambers.jpg",
         "picks":{
             "choice_1":{"status":"the pick, ", "text":"Prefer a fusion splice at mid chambers when the joint can stay closed."},
             "choice_2_condition":{

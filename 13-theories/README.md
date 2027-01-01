@@ -1,14 +1,16 @@
-# `13-theories/`
+# 13-theories/
 
-Theoretical physics and cosmology collection: 52 theories across 7 topics (THEORIES.md and THEORIES-INDEX.csv).
+## What Is In Here and Where to Look First
 
-- **Files:** 2
+52 theoretical physics and cosmology notes across 7 topics, written in plain technical prose with linked inventions and earlier test records.
+
+- **Files:** 3
 - **Size:** 0.06 MB
 
-## Contents
+### Most Useful Starting Files
 
-- `THEORIES.md`: 52 theories across 7 topics, written in clean technical prose with predictions, earlier test outcomes (including misses), and linked inventions.
-- `THEORIES-INDEX.csv`: Structured index of all 52 entries.
+- [THEORIES.md](THEORIES.md): Full text of all 52 theoretical notes
+- [THEORIES-INDEX.csv](THEORIES-INDEX.csv): Structured CSV index of all 52 entries
 
 ## Top-Level Files
 

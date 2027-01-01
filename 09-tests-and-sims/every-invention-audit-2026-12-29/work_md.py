@@ -1,5 +1,5 @@
 import json,collections,re
-O='/workspace/legal/every-invention-audit-2026-12-29/'
+O='repo-path/legal/every-invention-audit-2026-12-29/'
 E=[json.loads(l) for l in open(O+'work_entries.jsonl') if l.strip()]
 SEV=['Severe','Significant','Minor','No real problem found',"Can't tell"]
 ST=['Filed','Unfiled','Trade secret']
@@ -51,7 +51,7 @@ t='\n\n'.join(o)+'\n'
 t=re.sub(r'(\|)\n\n(\|)',r'\1\n\2',t); t=re.sub(r'(\|)\n\n(\|)',r'\1\n\2',t)
 t=re.sub(r'(\n- [^\n]*)\n\n(- )',r'\1\n\2',t); t=re.sub(r'(\n- [^\n]*)\n\n(- )',r'\1\n\2',t)
 open(O+'AUDIT.md','w').write(t)
-for pat in ['\u2013','\u2014',r'\bok\b','cleared','file-ready','covered','nothing is missing','at the ceiling','you will get the patent','should not have been filed','the go was wrong',r'\bPPA',r'\bPN-',r'\bFS-',r'\bJX',r'MYSTERIUM',r'\bBundle',r'64/\d',r'/workspace']:
+for pat in ['\u2013','\u2014',r'\bok\b','cleared','file-ready','covered','nothing is missing','at the ceiling','you will get the patent','should not have been filed','the go was wrong',r'\bPPA',r'\bPN-',r'\bFS-',r'\bJX',r'MYSTERIUM',r'\bBundle',r'64/\d',r'repo-path']:
     m=re.findall(pat,t,re.I)
     if m: print('BAD',pat,len(m))
 print(len(t), t.count('\n### '))

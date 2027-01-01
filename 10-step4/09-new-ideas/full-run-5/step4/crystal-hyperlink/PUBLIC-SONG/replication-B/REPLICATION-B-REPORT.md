@@ -1,6 +1,6 @@
 # REPLICATION-B — blind, independent replication of the public song's residual search
 
-the project, with the AI assistant review (Grok Bot). Open science, public-safe. Written Sat Dec 5 2026 (America/Los_Angeles).
+the project, with the AI assistant review (project-tooling). Open science, public-safe. Written Sat Dec 5 2026 (America/Los_Angeles).
 
 ## 1. Plain-English summary
 

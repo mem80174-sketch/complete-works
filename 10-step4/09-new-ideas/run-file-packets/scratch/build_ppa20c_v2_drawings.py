@@ -8,8 +8,8 @@ from reportlab.lib.units import inch
 from reportlab.pdfgen import canvas as pdfcanvas
 from reportlab.pdfbase.pdfmetrics import stringWidth
 
-SCR = Path("/workspace/legal/09-new-ideas/run-file-packets-/scratch")
-OUT_PDF = Path("/workspace/legal/09-new-ideas/run-file-packets-/packets/JX-PPA-020C-PPA-20C/PPA-20C-drawings-v2.pdf")
+SCR = Path("repo-path/legal/09-new-ideas/run-file-packets-/scratch")
+OUT_PDF = Path("repo-path/legal/09-new-ideas/run-file-packets-/packets/JX-PPA-020C-PPA-20C/PPA-20C-drawings-v2.pdf")
 DOCKET = "JX-PPA-020C"
 DATA = json.loads((SCR / "ppa20c-v2-data.json").read_text())
 ORDERS = {k: v for k, v in json.loads((SCR / "ppa20c-v2-orders.json").read_text()).items()}

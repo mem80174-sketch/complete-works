@@ -24,7 +24,7 @@ This is a **living list**. Add rows when a new method or existing product is ide
 
 ## 0. How to read this
 
-- **Whose idea is what.** Section 1 lists only project’s conceptions, with the date or source. Anything added by Grok Bot is marked **(implementation option)**. Do not treat options as the inventions.
+- **Whose idea is what.** Section 1 lists only project’s conceptions, with the date or source. Anything added by project-tooling is marked **(implementation option)**. Do not treat options as the inventions.
 - **Each use is listed explicitly** (50 ranked uses). A short generic embodiment paragraph for each is in `EMBODIMENT-USES.md`, with a target filing.
 - **Benefit figures** are engineering estimates from existing studies, or qualitative where no sim was run. None is a measured lab result. Unproven until a demo exists. Do not move a number from one row (for example the 101 TB/s memory figure) onto a different product.
 - **Market sizes** are public figures opened on 16 Nov 2026 PT. Sources often disagree; conflicts are noted. A large market is not a valuable patent.

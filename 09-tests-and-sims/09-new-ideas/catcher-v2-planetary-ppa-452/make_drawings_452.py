@@ -3,7 +3,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
 
-OUT_PDF = "/workspace/legal/09-new-ideas/catcher-v2-planetary-ppa-452/DRAWINGS-452-CATCHER-V2.pdf"
+OUT_PDF = "repo-path/legal/09-new-ideas/catcher-v2-planetary-ppa-452/DRAWINGS-452-CATCHER-V2.pdf"
 W, H = letter  # 612 x 792 pt
 
 # Strict USPTO margins: top >= 1.0", left >= 1.0", right >= 0.625", bottom >= 0.5"

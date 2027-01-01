@@ -10,12 +10,12 @@ into the same locked C/M/P method on their own structural physics; none dropped,
 Sealed / military rows and private INV296-INV315 / trade-secret rows are named only as excluded, not tiered here. No legal or patent-outcome line."""
 import json,re,collections,time,glob as _g
 PUBSET_T=set
-for _f in _g.glob('/workspace/legal/09-new-ideas/full-run-/step4/newk_t40*.py'):
+for _f in _g.glob('repo-path/legal/09-new-ideas/full-run-/step4/newk_t40*.py'):
     PUBSET_T|=set(re.findall(r"\('(P[A-Z0-9-]+1)'",open(_f).read))
-S='/workspace/legal/09-new-ideas/full-run-/'
+S='repo-path/legal/09-new-ideas/full-run-/'
 L=json.load(open(S+'step4/LOOP-RESULTS-.json')); SIMS=L['sims']
 SR=json.load(open(S+'SEPARATE-PHYSICS-RANKINGS-.json'))
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read
 rows={}
 for l in MT.split('\n'):
     m=re.match(r'^\| *(\d+) *\|([^|]*)\|',l)
@@ -43,7 +43,7 @@ for n,l in rows.items:
 # pointer rows #399-#404 point at filed packets (PN-9A 64/210,233; PN-3 64/209,221; PPA-20D 64/209,236; PN-4 64/209,213; PN-6 64/209,228; PN-7 64/209,246 per FILED-LOG.md);
 # #405 PN-5 set UNFILED; #382-#398 not found in the filing logs checked (incl. #395 shape and #398 engine) -> not filed.
 FILEDMAP={}
-_A=open('/workspace/legal/09-new-ideas/maxed-audit-/MAXED-AUDIT-.md').read.split('\n'); _i=[k for k,l in enumerate(_A) if l.startswith('## 8. Full table')][0]
+_A=open('repo-path/legal/09-new-ideas/maxed-audit-/MAXED-AUDIT-.md').read.split('\n'); _i=[k for k,l in enumerate(_A) if l.startswith('## 8. Full table')][0]
 for l in _A[_i:]:
     m=re.match(r'^\| *(\d+) *\|',l)
     if m:

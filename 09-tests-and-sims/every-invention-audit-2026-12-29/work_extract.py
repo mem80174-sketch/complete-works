@@ -1,6 +1,6 @@
 
 import re, json, collections
-L = open('/workspace/legal/INVENTIONS-MASTER.md', encoding='utf-8', errors='replace').read().split('\n')
+L = open('repo-path/legal/INVENTIONS-MASTER.md', encoding='utf-8', errors='replace').read().split('\n')
 print(len(L))
 rows=[]
 last={}
@@ -16,7 +16,7 @@ print('missing', [k for k in range(1,max(nums)+1) if k not in nums][:80])
 # show sample positions
 for r in rows[::40]:
     print(r[0], r[1], ' | '.join(c[:100] for c in r[2]))
-json.dump(rows, open('/workspace/legal/every-invention-audit-2026-12-29/work_master.json','w'))
+json.dump(rows, open('repo-path/legal/every-invention-audit-2026-12-29/work_master.json','w'))
 # headings later
 for i,l in enumerate(L,1):
     if i>1200 and re.match(r'^#{1,3} ', l):

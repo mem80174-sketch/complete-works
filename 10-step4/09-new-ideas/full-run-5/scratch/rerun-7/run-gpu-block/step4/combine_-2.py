@@ -1,7 +1,7 @@
 import json,re,sys,numpy as np
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from step4_scorer import hub_fair_scores, top10_concentration
-d=json.load(open('/workspace/legal/09-new-ideas/run-altermag-c2c-/step4/COMBINE--ITEMS.json'))
+d=json.load(open('repo-path/legal/09-new-ideas/run-altermag-c2c-/step4/COMBINE--ITEMS.json'))
 ids,texts,orig=list(d['ids']),list(d['texts']),list(d['orig'])
 r=json.load(open('SIM-RESULTS-.json'))
 NEW=[(p['key']+'-',p['name']) for p in r['packages']]+[

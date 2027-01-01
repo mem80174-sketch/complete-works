@@ -373,7 +373,7 @@ Civilian Commercial and Private (C and P) chip-package uses for drones / UAVs an
 
 ## Instruction received 17 Nov 2026, 2:20– (verbatim)
 
-project, (card answer): “I want drawings of my chips in each setting I want to design my own new CPU Add quantum computer control racks as a use [card@2662] my claims, not just the write-up Have the lawyer tighten my placement, fiber and spinning claim wording”
+project, (card answer): “the target is drawings of my chips in each setting the design aims to design my own new CPU Add quantum computer control racks as a use [card@2662] my claims, not just the write-up Have the lawyer tighten my placement, fiber and spinning claim wording”
 
 project,: “ 🙏 😀”
 

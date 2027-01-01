@@ -11,7 +11,7 @@ from reportlab.lib import colors
 from pypdf import PdfReader, PdfWriter
 
 os.umask(0o077)
-BASE = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
+BASE = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
 SRC = f"{BASE}/backups/pre-bom-audit-54sheets/04-SPECIFICATION-BUNDLE-11.pdf"
 PART = "/tmp/b11bom/bom.pdf"
 OUT = f"{BASE}/04-SPECIFICATION-BUNDLE-11.pdf"

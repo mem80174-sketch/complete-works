@@ -1,6 +1,6 @@
 # BREAKTHROUGH-SHORTLIST 
 
-Credit: the project, with the AI assistant review (Grok Bot). The ranking is honest: "unpredicted" means outside the digital twin's standard-physics prediction.
+Credit: the project, with the AI assistant review (project-tooling). The ranking is honest: "unpredicted" means outside the digital twin's standard-physics prediction.
 
 | idea | chance of an unpredicted bench result | chance of a publishable null | cost / time | precision needed vs BOM |
 |---|---|---|---|---|

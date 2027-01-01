@@ -1,8 +1,8 @@
 """: run every distinct option line of the not-held items through its idea model and rank on that model's metric."""
 import sys,json,re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4452u as M
-R='/workspace/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4452u as M
+R='repo-path/legal/09-new-ideas/full-run-/'
 D=json.load(open(R+'scratch-distinct-.json'))
 S=sorted(D.items,key=lambda x:(int(x[1]['t'][1:-1]),x[0]))
 MAP={}

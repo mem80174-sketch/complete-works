@@ -19,7 +19,7 @@ K={'HLATSNAP':('snap-through / bistable member, holds each state with zero holdi
 'HLATSPARK':('latch strikes the spark source (thermal snap → flint/ferro/piezo)',' "included with the flint"'),
 'HLATLEVER':('lever ratio trades force for travel (no energy gain)',' "levers"')}
 rows=[]
-for l in open('/workspace/legal/INVENTIONS-MASTER.md').read.split('\n')[27:300]:
+for l in open('repo-path/legal/INVENTIONS-MASTER.md').read.split('\n')[27:300]:
     m=re.match(r'\| (\d+) \|(.*?)\|',l)
     if m: rows.append((int(m.group(1)),m.group(2).lower))
 extra=['COREA','CONVZ','ROUTES']+['HSPARK'+x for x in 'FLINT FERRO PYRITE PIEZO PYRO LIGHT THERM MEAS CONV REUSE'.split]+['HOWNPWRHIS']+['BL%d'%i for i in range(1,10)]

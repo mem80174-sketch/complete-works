@@ -1,5 +1,5 @@
 import csv,collections,re,json
-B='/workspace/legal/day-one-rebuild-2026-12-29/audit/'
+B='repo-path/legal/day-one-rebuild-2026-12-29/audit/'
 rows={r['gap_id']:r for r in csv.DictReader(open(B+'GAPS-ALL.csv'))}
 for v in csv.DictReader(open(B+'GAPS-VERIFIED.csv')):
     g=rows.get(v['gap_id'])

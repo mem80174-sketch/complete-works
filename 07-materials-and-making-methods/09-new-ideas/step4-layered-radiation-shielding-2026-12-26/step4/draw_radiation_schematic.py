@@ -152,7 +152,7 @@ proc_right = [
 ax.text(52.0, 11.9, "\n".join(proc_right), color="#1e293b", fontsize=8.1, va="top", linespacing=1.42)
 
 plt.tight_layout(pad=0.3)
-out_png = "/workspace/legal/09-new-ideas/step4-layered-radiation-shielding-2026-12-26/LAYERED-RADIATION-SHIELDING-SCHEMATIC-2026-12-26.png"
+out_png = "repo-path/legal/09-new-ideas/step4-layered-radiation-shielding-2026-12-26/LAYERED-RADIATION-SHIELDING-SCHEMATIC-2026-12-26.png"
 plt.savefig(out_png, dpi=200, bbox_inches="tight")
 os.chmod(out_png, 0o600)
 print("SCHEMATIC_UPDATED:", out_png)

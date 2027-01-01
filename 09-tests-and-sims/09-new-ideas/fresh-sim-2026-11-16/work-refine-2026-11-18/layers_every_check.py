@@ -2,7 +2,7 @@
 """: every layer runs all six checks (the words as read) against one check per layer. Modeled stand-ins (A): fault rates 15%/5%/1% (worst/middle/best), each check catches its own fault kind with
 probability d = 0.90/0.95/0.99 per look, independent looks. Overhead = filter units per item (down then up pass, early exit); escape = share of faulty items that get through every look. Real chains give the overhead."""
 import sys, json, random
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack import layers as L
 RATE = {"worst": 0.15, "middle": 0.05, "best": 0.01}; D = {"worst": 0.90, "middle": 0.95, "best": 0.99}
 out = {"modeled": True, "cases": {}}

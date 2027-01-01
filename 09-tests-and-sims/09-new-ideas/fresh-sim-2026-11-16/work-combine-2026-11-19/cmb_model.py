@@ -4,7 +4,7 @@ Tags: [PUB] public figure with source (see report sec. 8); [SIM] number read fro
 Worst/mid/best = adverse-to-the-claim / middle / favourable-to-the-claim: the derating cases (SIM) AND the baseline-side assumptions that move against/with the claim.
 Public baseline = Vera Rubin NVL72 (HBM4), same code with mem=HBM and every the-piece off. Compute dies are public in every stack (the inventions are the memory feed, CPU package/core, software, materials, cooling, sharing)."""
 import os, sys, json, math, itertools
-H = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; G1 = H + "/work-race-g1-2026-11-19"; CK = G1 + "/ck"; OLD = H + "/work-race-2026-11-18"
+H = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; G1 = H + "/work-race-g1-2026-11-19"; CK = G1 + "/ck"; OLD = H + "/work-race-2026-11-18"
 CASES = ("worst", "mid", "best")
 # ---------------- public hardware profiles [PUB], sources in report sec. 8
 HW = {

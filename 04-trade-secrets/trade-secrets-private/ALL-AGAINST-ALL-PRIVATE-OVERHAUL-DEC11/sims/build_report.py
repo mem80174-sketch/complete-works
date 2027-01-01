@@ -12,9 +12,9 @@ L = []
 w = L.append
 w("# PRIVATE - TRADE SECRET - DO NOT SHARE")
 w("")
-w("TRADE SECRET LEGEND: Confidential and proprietary to the project (sole inventor). Keep inside /workspace/legal/trade-secrets-private only. Never into any packet, public folder, safe summary, post or message. No claim text. Not legal advice. Nothing filed, signed, paid, sent or posted.")
+w("TRADE SECRET LEGEND: Confidential and proprietary to the project (sole inventor). Keep inside repo-path/legal/trade-secrets-private only. Never into any packet, public folder, safe summary, post or message. No claim text. Not legal advice. Nothing filed, signed, paid, sent or posted.")
 w("")
-w("# ACIS-147 Private and Sealed All-Against-All Overhaul Combine - Dec 11, 2026")
+w("# ref-item-147 Private and Sealed All-Against-All Overhaul Combine - Dec 11, 2026")
 w("")
 w("Written Fri Dec 11, 2026, afternoon PT (America/Los_Angeles). Simulation and math only: no vault spec, backup or public file was edited. The master words file was not opened.")
 w("")

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # JX-PPA-050 card, README, RUNS addendum and prior-art HTML/PDF, standalone-bin update, Dec 11, 2026 (run after build_dc_standalone_dec11.py).
 import sys, re, json
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
+P = 'repo-path/legal/09-new-ideas/packet-B2-earth-sheltered-data-center'
 B = P + '/backups/pre-dec11-standalone-bin'
 res = json.load(open('/tmp/dc_res.json'))
 spec = open(P + '/src/PPA-B2-DC-spec.md').read()

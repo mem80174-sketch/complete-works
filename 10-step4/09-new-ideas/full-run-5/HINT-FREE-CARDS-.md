@@ -7,11 +7,11 @@
 - INV142 Persistent carried re-entry key / link, company-triggered full reverse, and last-resort legally gated destructive kill: doors can no longer: inputs in LIB-rollback_ok, sim_item_INV142_
 - INV143 Redundant multi-copy clone bubbles running both ways, with camouflage / scenery-mimic hiding: for added layers of security, multiple copies: inputs in LIB-layered_escape, sim_item_INV143_
 - INV144 Known-presence deterrence layer for the "action itself is the harm" limit: if everyone knows Syldrun is there — don't mess with this — it wi: inputs in LIB-layered_escape, sim_item_INV144_
-- INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run by people brought in to operat: inputs in LIB-creature_swap_worktime_376, LIB-food_heat_farm_337, LIB-greenhouse_co2_loop_343
+- INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run by people brought in to operat: inputs in LIB-creature_swap_worktime_376, LIB-food_heat_farm_337, LIB-greenhouse_co2_loop_343
 - INV317 SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open): " a: inputs in LIB-bat_fuel_dense_, LIB-climate_78, LIB-co2_to_olefins_341, LIB-cooling_reuse_all_, LIB-creature_hybrid_modules_
 - INV320 CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken: ", tom: inputs in LIB-bat_fuel_dense_, LIB-climate_78, LIB-co2_to_olefins_341, LIB-cooling_reuse_all_, LIB-creature_hybrid_modules_
-- INV325 IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created): verbatim msg 1 : inputs in LIB-hunger_insitu_325, LIB-hunger_steps_215
-- INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solvency: Interactive 3D US National Debt Solver", created Aug 26 2026 12:: inputs in LIB-debt_path_216
+- INV325 IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created): verbatim msg 1 : inputs in LIB-hunger_insitu_325, LIB-hunger_steps_215
+- INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solvency: Interactive 3D US National Debt Solver", created Aug 26 2026 12:: inputs in LIB-debt_path_216
 - INV328 Syldrun space-unit retrieve, trajectory reroute, or toss-to-deep-space options (named only; military details general / sealed): inputs in sim_item_INV328_
 - INV329 Creature-form combos (armor + pill bug + mole / best diggers) with missile- or cannonball-style fast deployment: inputs in sim_item_INV329_
 - INV369 Main or extra ground hub on Earth that catches power beamed from HelioMesh; can be wherever (Texas was only because Elon's facilities are th: inputs in sim_ground_hub_receive_, sim_item_INV369_, sim_nose_eye_beam_safety_

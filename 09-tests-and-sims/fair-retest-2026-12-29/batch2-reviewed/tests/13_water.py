@@ -1,5 +1,5 @@
 import json, math
-src=open('/workspace/legal/fair-retest-2026-12-29/batch2-other/tests/13b_water.py').read().split('print(json.dumps')[0]
+src=open('repo-path/legal/fair-retest-2026-12-29/batch2-other/tests/13b_water.py').read().split('print(json.dumps')[0]
 ns={}; exec(src,ns)
 o0=ns['o']; frac=ns['frac']; carnot=ns['carnot']; F2K=ns['F2K']
 o={'validation_70F_err_pct':o0['validation_70F'][2]}

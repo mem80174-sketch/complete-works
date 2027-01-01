@@ -5,7 +5,7 @@ Tags: [DERIVED] computed from spec geometry, [NOMINAL] nominal range for provisi
 No claim text. Commercial Tier-C consumer hardware only."""
 import sys, os, json, math
 sys.dont_write_bytecode = True
-sys.path.insert(0, "/workspace/legal/private-concepts/rev5-hex-diamond-sim-2026-12-12")
+sys.path.insert(0, "repo-path/legal/private-concepts/rev5-hex-diamond-sim-2026-12-12")
 import run_rev5_hex_diamond_sweep as r5
 HERE = os.path.dirname(os.path.abspath(__file__))
 S3 = math.sqrt(3.0)

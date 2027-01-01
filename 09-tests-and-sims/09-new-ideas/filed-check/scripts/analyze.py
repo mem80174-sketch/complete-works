@@ -1,6 +1,6 @@
 import re, csv, json, collections, os
-B='/workspace/legal/09-new-ideas/filed-check-'
-L='/workspace/legal'
+B='repo-path/legal/09-new-ideas/filed-check-'
+L='repo-path/legal'
 pdfs=[l.rstrip('\n').split('\t') for l in open(f'{B}/work/pdfs.tsv')]
 names=[p[0] for p in pdfs]
 txt={n:open(f'{B}/work/txt/{n}.txt',errors='ignore').read for n in names}

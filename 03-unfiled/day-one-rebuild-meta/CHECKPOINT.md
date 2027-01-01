@@ -2,7 +2,7 @@
 
 Done:
 - WORDS-COMPLETE.jsonl (9718 rows) and GAPS.md
-- EMAIL-CHECK.md
+- EMAIL-repository-notes
 - All rows 0-9717 read in context and tagged per message with REGISTER ids, new-candidate ids or ALL.
   - Rows 0-8647 in work/cls2/c*.json
   - Rows 8648-9717 normalized in work/cls3/c*.json

@@ -10,7 +10,7 @@
 - The tunnel itself is the track: 8-sided tube.
 - Field "bowling bumpers": ion/polar or maglev magnetic fields along the walls keep the car centered, so it can floor it the whole way at full speed.
 - Prior art to check: tunnel car loops (Boring Co. Loop), Hyperloop, maglev guideways, magnetic lane-keeping, guided-bus kerbs. New-looking part to test: field bumpers in a shaped tube letting ordinary cars run full throttle safely.
-- Thursday tie-in: crater sea / dataplex packet (ACIS-202) - ask project whether it's its own packet.
+- Thursday tie-in: crater sea / dataplex packet (ref-item) - ask project whether it's its own packet.
 - 16:04 project: the game was F-Zero (tube/pipe tracks). Brand name stays out of filings; inspiration only.
 - 16:05 project: this is the ABOVE-ground version of the underground car tunnels (Boring Co. Loop is the underground prior art). Elevated/surface tubes over land, water walkways and bridges; tube shields from weather, sun and wildlife crossings (ties to leave-alone desert zones). No brand names in filings.
 - 16:09 project: since the underground loop uses normal cars, the owner can drive it. Asked if above-ground is really cheaper (would make the fast sports car a normal thing). Also: the big electric pickup should be "saved" - it has serious uses; if price is the issue, give it more real-world benefit, and cheaper-but-as-good if possible. Idea list sent 16:09 to pick from (tube-track rated, home/dataplex backup power, crater-sea work and rescue rig, elder freedom mobile base, robot/drone mothership).

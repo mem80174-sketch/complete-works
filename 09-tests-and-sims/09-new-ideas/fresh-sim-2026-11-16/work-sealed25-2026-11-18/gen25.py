@@ -1,6 +1,6 @@
 import sys, textwrap, importlib.util, shutil, time
 from pathlib import Path
-BASE=Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16")
+BASE=Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16")
 sys.path.insert(0,str(Path(__file__).parent))
 from data25 import ITEMS
 spec=importlib.util.spec_from_file_location("mq",str(BASE/"work-allinv-2026-11-18/make_open_q_cards.py")); G=importlib.util.module_from_spec(spec); spec.loader.exec_module(G)

@@ -1,7 +1,7 @@
 # PPA-20D data. All parts, numerals and part descriptions come from filed PPA-19 (64/209,179),
 # Sections 1-17 and parts tables [0123]-[0130]. Grouping and step order are PROPOSED.
 import json
-ROWS = json.load(open('/workspace/legal/09-new-ideas/run-ppa20d-/scratch/p19rows.json'))
+ROWS = json.load(open('repo-path/legal/09-new-ideas/run-ppa20d-/scratch/p19rows.json'))
 TABLE = {}
 for r in ROWS:
     c = r['cells']

@@ -1,6 +1,6 @@
 """-: append ONLY test entries for the three newly added the knobs to the LIVE registry (entries appended; nothing else touched). Sims named already exist in the live registry."""
 import json, hashlib
-LIVE='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
+LIVE='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
 R=json.load(open(LIVE)); ids={e['id'] for e in R['sims']}
 ADD='2026-12-03 - (items verified missing from the  item set: engine as one entry, PN-9A crystal unit, PN-3 fin block)'
 T={'HENG-ENGINE-FROM-DRAWINGS-T4128U1':['needs_engine_sketch_items_','needs_engine_bunch_move_stack_','needs_engine_holes_nipple_flame_fuel_','needs_engine_holes_clusters_move_','needs_inout_photo_shape_frame_engine_','needs_inout_sketch_three_frame_engine_','needs_inout_frame_engine_capacity_fuels_'],

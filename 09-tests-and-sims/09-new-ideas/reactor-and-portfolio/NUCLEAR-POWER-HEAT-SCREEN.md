@@ -53,7 +53,7 @@ This screen stays on the **balance-of-plant / campus** side: electricity in, use
 
 ## 2. Questions for project (implementation options — review, pending the selection)
 
-Please choose, drop, or replace any of these. None of the type names or hook-ups below are claimed as the.
+choose, drop, or replace any of these. None of the type names or hook-ups below are claimed as the.
 
 **Earth campus — power**
 

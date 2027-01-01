@@ -1,7 +1,7 @@
 """check_q392_starwars_flag_AFTER_ — runs AFTER the loop converged (: keep anything; afterward flag; flagged removed or saved for counsel; not the until counsel says)."""
 import json, re, sys
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; sys.path.insert(0,S)
-ref=open('/workspace/legal/09-new-ideas/eaw-mods-/PUBLIC-REFERENCE-EAW-TOP4-MODS.md').read
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; sys.path.insert(0,S)
+ref=open('repo-path/legal/09-new-ideas/eaw-mods-/PUBLIC-REFERENCE-EAW-TOP4-MODS.md').read
 names=set
 for l in ref.split('\n'):
     if l.startswith('- ') and ':' in l:
@@ -20,7 +20,7 @@ for k,(d,o) in ID.items:
     if re.search(r'ship|hull|boat|vessel|barge|sub|shell|gyro|wave|keel|capsule|hex',d,re.I): cands['item '+k]=d
 for k,v in L['sims'].items:
     if re.search(r'q39[0-4]|shell|q67|space',k): cands['result '+k]=json.dumps(v)
-cands['drawings DRAWINGS-.md']=open('/workspace/legal/09-new-ideas/eaw-mods-/drawings-/DRAWINGS-.md').read
+cands['drawings DRAWINGS-.md']=open('repo-path/legal/09-new-ideas/eaw-mods-/drawings-/DRAWINGS-.md').read
 flags=[]; common=[]
 for k,txt in cands.items:
     for nm in names:

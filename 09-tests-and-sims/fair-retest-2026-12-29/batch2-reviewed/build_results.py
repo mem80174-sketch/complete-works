@@ -9,12 +9,12 @@ for i,e in enumerate(E,1):
     outs={}
     for c in e['code']:
         if c.startswith('..'):
-            p='/workspace/legal/fair-retest-2026-12-29/'+c[3:].replace('tests/','checkpoints/')+'.json'
+            p='repo-path/legal/fair-retest-2026-12-29/'+c[3:].replace('tests/','checkpoints/')+'.json'
             outs[c]=json.load(open(p))
         else:
             outs[c]=json.loads(subprocess.run(['python3',f'tests/{c}.py'],capture_output=True,text=True,check=True).stdout)
     json.dump({'entry':e,'outputs':outs},open(f'checkpoints/{i:02d}.json','w'),indent=1)
-def cp(c): return ('/workspace/legal/fair-retest-2026-12-29/'+c[3:]+'.py') if c.startswith('..') else f'tests/{c}.py'
+def cp(c): return ('repo-path/legal/fair-retest-2026-12-29/'+c[3:]+'.py') if c.startswith('..') else f'tests/{c}.py'
 md=["# Reviewed retests of the non-device inventions","","Each of the 15 earlier retests was checked against the filed design and later work. Three were kept and twelve were redone. Pass lines for the redone tests were written before they ran. These are computer calculations, not physical builds.","","## Summary",""]
 for e in E: md.append(f"- {e['n']}: {e['v']}")
 for e in E:

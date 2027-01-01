@@ -2,10 +2,10 @@
 # + trade secrets / nuclear as private pointers (named only) + PUBLIC enablers; all x all, both ways; old vs new; skipped cycled back.
 import re,json,math,collections,glob,sys
 import numpy as np
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load  # shared loader ( fix)
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load  # shared loader ( fix)
 from registry import knobs,NEW,PUB
-R='/workspace/legal/09-new-ideas/big-run-/step4/'
-G='/workspace/legal/'
+R='repo-path/legal/09-new-ideas/big-run-/step4/'
+G='repo-path/legal/'
 MT=open(G+'INVENTIONS-MASTER.md').read
 pre,rest=MT.split('## 2. The 11 sweep items',1); sec2,post=rest.split('## 3.',1)
 rows={}
@@ -227,7 +227,7 @@ NEWK+=[('HGPCLEAN1','clean the great pacific garbage patch with spidey rafts and
 ('HGPCLEANEARTH1','get the earth clean again: planet-wide cleanup goal dashboard () clean earth goal',''),
 ('SEAL-SJ','sealed line S-J military/strategic waste uses, nuclear named only (private pointer, named only) security','SEALED ')]
 NEWK+=[('HGPWATER1','space cable/tube to drop or spray water down to dry regions from space; space spider station () water space cable tube spray drop region drought',''),
-('HWATERPLAN1','the water plan built on Grok Build, FILLED  from the Sep 29 2026 Grok share (row #321) water plan desal tunnel','/')]
+('HWATERPLAN1','the water plan built on Project-tooling Build, FILLED  from the Sep 29 2026 Project-tooling share (row #321) water plan desal tunnel','/')]
 NEWK+=[('HWTV1','the v1 water tunnel network: Boring Company 12-ft tunnels between bodies of water and drought lands + separate storage desal transport facility (the Sep 29 2026 turn 1) water tunnel desal store pipe path','the v1 2026-09-29 turn1'),
 ('HWTOCEAN1','add an ocean connection; make the ocean the main and the others secondary (the Sep 29 2026 turns 3-5) ocean intake desal water path','the v1 2026-09-29 turns3-5'),
 ('HWTCOST1','all costs to complete, time-lines and expected profits (the Sep 29 2026 turn 5) cost revenue timeline','the v1 2026-09-29 turn5'),
@@ -250,7 +250,7 @@ NEWK+=[('HWTV1','the v1 water tunnel network: Boring Company 12-ft tunnels betwe
 ('HWTBETTER1','v2 vs v1 comparison () compare',''),
 ('HWTHELIO1','HelioMesh Prime chain-link satellites store sun energy and relay to a large Earth-orbit collector to beam power down to cities (/) as a future power option for desal and inland pumps space solar beam power','/'),
 ('SEAL-SK','sealed line S-K strategic water security (private pointer, named only) security','SEALED ')]
-NEWK+=[('HHELIO1','HelioMesh (the, from the Grok chats; E does it for compute, the beams power down like fast Starlink to cities) () space solar beam power',''),
+NEWK+=[('HHELIO1','HelioMesh (the, from the Project-tooling chats; E does it for compute, the beams power down like fast Starlink to cities) () space solar beam power',''),
 ('HHMPRIME1','HelioMesh Prime chain link: sats relay power hop by hop back to father hubs, beam down to cities (/, row #322) space solar beam relay chain power','/'),
 ('HHMDEPLOY1','basic satellites deployed that go to their locations by themselves () deploy self-drive space satellite orbit autonom solar power module',''),
 ('HHMSUN1','close to the Sun as makes sense () solar heat thermal distance',''),
@@ -359,7 +359,7 @@ NEWK+=[('HREGEN1','animals that can regenerate; regrow damaged sections from spa
 ('HAGESLOW1','slow cells to stop for aging: low-power dormancy to slow wear () energy store battery standby control',''),
 ('HAGEREV1','even reverse aging: planned renewal back toward as-new, bounded () module maintenance material',''),
 ('HBIOSCI1','take the science, the DNA and molecules and so on: telomere counters, DNA-repair style self-healing materials () material mats sensor control',''),
-('HLIGHTCUT1','super fine light cutting or dotting thru for the thinning and shrinking making methods; light pokes holes in clear mats to make thinner pieces (; ; ACIS-14 page A) laser light thin chip die stack material mats making',' (builds on #7 #10 #12 #155)'),
+('HLIGHTCUT1','super fine light cutting or dotting thru for the thinning and shrinking making methods; light pokes holes in clear mats to make thinner pieces (; ; ref-item-14 page A) laser light thin chip die stack material mats making',' (builds on #7 #10 #12 #155)'),
 ('HMAKEALL1','; tiny but same power because dense () light wave plasma implant etch chemical molecule thin chip die stack material mats making dense',''),
 ('HMATSWAP1',': SiC GaN diamond Ge 2D TMD graphene hBN carbon nanotube IGZO plus the families #258 #261 #266 #267 #274 () material mats chip semiconductor heat power',''),
 ('HHEXSHAPE1',': honeycomb, hollow-hex sandwich panels, truss, gyroid, hex channels, porous low-k () hexagon honeycomb structure cooling channel rack panel',''),
@@ -549,7 +549,7 @@ src=open(G+'09-new-ideas/supermax-step4-/run.py').read
 blk=src[src.index('TAG={'):src.index('pairs_total=n*(n-1)')]
 blk=blk.replace("'path':r'path|cable|channel|pipe|hose|lane|route|link'}","'path':r'path|cable|channel|pipe|hose|lane|route|link|superlink|h-tree|shield'}")
 exec(blk)
-#  fix (the 'Yes please fix and rerun'): hub-fair scorer so tag-rich rows (#317-type) don't dominate
+#  fix (the 'Yes fix and rerun'): hub-fair scorer so tag-rich rows (#317-type) don't dominate
 sys.path.insert(0,G+'09-new-ideas/STEP4-SIM-LIBRARY'); import step4_scorer as Q
 S_OLD=S.copy; S=Q.hub_fair_scores(X,E,neg)
 pairs_total=n*(n-1)

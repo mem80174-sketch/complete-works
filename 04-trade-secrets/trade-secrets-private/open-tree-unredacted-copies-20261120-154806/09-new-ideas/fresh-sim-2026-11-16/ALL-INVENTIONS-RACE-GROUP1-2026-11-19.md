@@ -171,7 +171,7 @@ The sensors read timing, interference and signals best and magnetic and vibratio
 | 7 | What the original six run for, and for how long | (everything stated in their drafts; life by testing) | 5h | |
 | 8 | Who may open the sealed file | as relayed: only project, and the lawyer if needed | rule, not a test; see 13 | |
 
-Verbatim texts of, and were not delivered to this run; they were applied from the parent's one-line descriptions and the question cards. Please compare with the chat log (flag F12).
+Verbatim texts of, and were not delivered to this run; they were applied from the parent's one-line descriptions and the question cards. compare with the chat log (flag F12).
 
 **5e. Q3 the coldest stage : scaled-down simulations, insulation, thin spreading.** Stand-in sizing model of a 10-20 mK plate (qubits per cost, plate held at or below 15 mK including the step across the spreading film). Hold: plate radius, support material, insulation layers, thin-film thickness, scaled-simulation factor.
 

@@ -1,7 +1,7 @@
 """ FULL RUN: run copy of the registry = frozen LOOPSTART backup of the LIVE registry (already holds the / adds)
 + the  run-copy entries that were never written live (16 gate sims, 27 tests) + the 4  test fixes. Live REGISTRY.json is NOT written."""
 import json, hashlib, os
-S='/workspace/legal/09-new-ideas/full-run-/step4/'
+S='repo-path/legal/09-new-ideas/full-run-/step4/'
 FREEZE=open(S+'../scratch//REG_START_PATH.txt').read().strip(); assert 'pre--LOOPSTART' in FREEZE
 R=json.load(open(FREEZE)); ids={e['id']:i for i,e in enumerate(R['sims'])}
 R121=json.load(open(S+'combine-/REGISTRY--RUN.json'))

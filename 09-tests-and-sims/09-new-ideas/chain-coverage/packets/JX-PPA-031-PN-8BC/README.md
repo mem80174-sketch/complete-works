@@ -1,11 +1,11 @@
-# PN-8BC packet (JX-PPA-031)
+# PN-8BC packet (JX-Spec 031)
 
 Monday, November 30, 2026, America/Los_Angeles. Draft packet for project. **Nothing filed, sent, or paid.**
 
 ## Flags before filing
-- **URGENT — #321 water tunnel network:** v1 was public on X (Grok share) Sep 29, 2026. US bar date **Sep 29, 2027**; file well before then. Foreign rights to v1 likely lost.
+- **URGENT — #321 water tunnel network:** v1 was public on X (project-tooling share) Sep 29, 2026. US bar date **Sep 29, 2027**; file well before then. Foreign rights to v1 likely lost.
 - #320 hurricane stoppers and its storm-family versions stay on HOLD (not in this packet). Sealed, military and nuclear items and PN-5 are not in this packet.
-- **Export / secrecy-order screen done :** space power beaming, space platforms, launch and return, qubit / trapped-ion, rocket / propulsion and shield-type entries were moved to the held PN-8H (JX-PPA-036). None remain in this packet.
+- **Export / secrecy-order screen done :** space power beaming, space platforms, launch and return, qubit / trapped-ion, rocket / propulsion and shield-type entries were moved to the held PN-8H (JX-Spec 036). None remain in this packet.
 
 ## Contents
 - PN-8BC-specification.pdf — 54 pages

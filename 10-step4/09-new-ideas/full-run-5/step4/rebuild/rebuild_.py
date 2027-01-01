@@ -9,7 +9,7 @@ import kernels_t4030u as K, ships_t4030u as SH
 import sims_386_t4255u as S386, sims_t4128u as _S128, sims_386_t4266u as S386F, models_notexec_t4278u as MNX, sims_t4091u as S91, sims_t4121u as S121
 import simlib as SL
 SH.MODELS.update(S386.MODELS); SH.MODELS.update(S386F.MODELS); SH.MODELS.update(MNX.MODELS); SH.MODELS.update(S91.MODELS); SH.MODELS.update(S121.MODELS)
-HERE=os.path.dirname(os.path.abspath(__file__))+'/'; B='/workspace/legal/09-new-ideas/'
+HERE=os.path.dirname(os.path.abspath(__file__))+'/'; B='repo-path/legal/09-new-ideas/'
 LOOP=json.load(open(E.S+'LOOP-RESULTS-.json'))['sims']
 class _TO(Exception): pass
 def _al(*a): raise _TO()

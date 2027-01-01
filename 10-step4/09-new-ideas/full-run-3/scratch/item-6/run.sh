@@ -1,5 +1,5 @@
 set -e
-cd /workspace/legal/09-new-ideas/full-run-/step4
+cd repo-path/legal/09-new-ideas/full-run-/step4
 L=../scratch/
 { time python3 run_combine_.py > $L/combine.log 2>&1 ; } 2> $L/combine.time
 python3 place_.py > $L/place.log 2>&1

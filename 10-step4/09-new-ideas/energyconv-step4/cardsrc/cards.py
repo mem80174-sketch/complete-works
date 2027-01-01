@@ -28,5 +28,5 @@ for i,(color,title,secs) in enumerate(C,1):
         elif k=='b': d.text((M,y),l,font=fb,fill='black'); y+=42
         else: y+=18
     d.text((M,H-60),f'ENERGY-STEP4--{i:02d} · Tue Nov 24 2026 PT · nothing filed',font=font(F,28),fill=(90,90,90))
-    p=f'/workspace/cards/ENERGY-STEP4--{i:02d}.png'; im.save(p); os.chmod(p,0o600); out.append((p,H))
+    p=f'repo-path/cards/ENERGY-STEP4--{i:02d}.png'; im.save(p); os.chmod(p,0o600); out.append((p,H))
 print(out)

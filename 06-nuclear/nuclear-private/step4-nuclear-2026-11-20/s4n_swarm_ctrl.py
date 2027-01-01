@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PRIVATE: swarm load on the nuclear site's control/monitoring AI layer (conceptual;  'all my ai' +  ''). Reuses the hardware swarm engine with a stand-in target. Government-flagged control logic is NOT modeled; this is only the generic compute/availability picture."""
 import sys, json, os
-W = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"; sys.path.insert(0, W); os.chdir(W)
+W = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"; sys.path.insert(0, W); os.chdir(W)
 import s4b_swarm_hw as H
 NAME = "nuclear control/monitoring computer (conceptual)"; H.T[NAME] = (500, (.70, 200, .30, .30, .30), (1.0, 100, .35, .50, .40))
 GR = json.load(open(W + "/syl/SWARM-GRID.json")); CS = H.CS; SIZES = (10, 100, 1000, 10000)
@@ -14,7 +14,7 @@ for which in ("the", "public"):
             g0, f0 = gate_for(case, N, "K0"); g7, f7 = gate_for(case, N, "K7"); rl = dict(worst=.05, mid=.25, best=.6)[case]
             for gate, g, f, sep in (("none", 0, 0, False), ("ratelimit", rl, .005, False), ("syl existing", g0, f0, False), ("syl full (swarm correlation)", g7, f7, False), ("syl full, separate safety compute", g7, f7, True)):
                 res[f"{which}|{case}|{N}|{gate}"] = H.sim(NAME, which, case, N, "syl" if gate.startswith("syl") else gate, g, f, H.TD[case], sep) | dict(g=g, f=f)
-NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; json.dump(res, open(NP + "/ck/swarm_ctrl_nuclear.json", "w"), default=float)
+NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; json.dump(res, open(NP + "/ck/swarm_ctrl_nuclear.json", "w"), default=float)
 L = ["# PRIVATE: swarm load on the nuclear control/monitoring AI layer (conceptual), 2026-11-20\n", "Stand-in model, generic availability picture only; government-flagged control logic is flagged for the lawyer and NOT modeled. The-vs-public rows use the thermal/pulsed ideas as modest assumptions. Availability = share of legitimate requests served; swarm served = share of swarm traffic served.\n", "| case | swarm size | gate | availability | availability (public) | swarm served | energy x |", "|---|---|---|---|---|---|---|"]
 for case in CS:
     for N in (100, 1000, 10000):

@@ -4,7 +4,7 @@
              the computed result is P of every option table in its output and of its worst/mid/best cases, with every crossover; pass 2 re-ran it and the result is unchanged;
  or a 'not done' record with the exact reason. The written verdict text is kept as text only and is not used as a result."""
 import json,os,sys,glob,collections
-H=os.path.dirname(os.path.abspath(__file__))+'/'; R='/workspace/legal/09-new-ideas/full-run-/'
+H=os.path.dirname(os.path.abspath(__file__))+'/'; R='repo-path/legal/09-new-ideas/full-run-/'
 LIST=json.load(open(H+'SERVING-305-LIST-.json'))
 def load(tags):
     out={}

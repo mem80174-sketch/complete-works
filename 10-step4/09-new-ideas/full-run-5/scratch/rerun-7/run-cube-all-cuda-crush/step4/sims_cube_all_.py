@@ -1,7 +1,7 @@
 """ part 1: cube light-trap rooms + diodes applied to every device-family item (and the rest of the master where it fits).
 Model-only, needs bench. Reuses  cube sims and  W11 results; W1 numbers from CUDA-WEAK-SPOTS (on record)."""
 import json, collections, itertools
-K = json.load(open('/workspace/legal/09-new-ideas/run-cuda-w11-/step4/SIM-CUBE-.json'))
+K = json.load(open('repo-path/legal/09-new-ideas/run-cuda-w11-/step4/SIM-CUBE-.json'))
 CASES = ('worst', 'mid', 'best')
 cap = K['light_sweep_top'][0]['capture']; leak = K['light_sweep_top'][0]['leak']
 import math

@@ -1,6 +1,6 @@
 
 import json, os, sys
-B="/workspace/legal/09-new-ideas/"
+B="repo-path/legal/09-new-ideas/"
 SRC={
  "W3":"063-WAVE3-NEW-MATERIALS-DEC11/results/sim_063_new_materials.json",
  "CL":"PUBLIC-WAVE2-LEFTOVERS-CANAL-LOCK-DEC11/results/sim_canal_lock_leftovers.json",

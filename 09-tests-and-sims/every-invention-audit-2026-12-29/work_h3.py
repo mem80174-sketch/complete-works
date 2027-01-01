@@ -1,6 +1,6 @@
 
 import re, sys
-D='/workspace/legal/filings-rigor-review-2026-12-28/work/txt/'
+D='repo-path/legal/filings-rigor-review-2026-12-28/work/txt/'
 for n in map(int, sys.argv[1:]):
     L=open(D+f'{n:02d}.txt',encoding='utf-8',errors='replace').read().split('\n')
     print('=====',n, ' '.join(l.strip() for l in L[:12] if l.strip())[:900])

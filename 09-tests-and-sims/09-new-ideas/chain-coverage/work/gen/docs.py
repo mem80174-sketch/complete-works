@@ -1,6 +1,6 @@
 import json,re,os,subprocess,collections,markdown
 import gen,merge,bundle_d
-ROOT='/workspace/legal/09-new-ideas/chain-coverage-'
+ROOT='repo-path/legal/09-new-ideas/chain-coverage-'
 S=json.load(open('summary.json'))
 TODAY='Monday, November 30, 2026, America/Los_Angeles'
 FEEURL='https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule'

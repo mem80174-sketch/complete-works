@@ -10,7 +10,7 @@ PUB = Path("PUBLIC-SONG"); V2 = PUB / "v2"; RV2 = PUB / "residuals-v2"
 for d in (V2, RV2):
     d.mkdir(mode=0o700, exist_ok=True); os.chmod(d, 0o700)
 SR = 44100
-CREDIT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT = "the project, with the AI assistant review (Project-tooling Bot)"
 PRIV = "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded."
 
 # ---- F1: collision-avoiding fold for the voices ----

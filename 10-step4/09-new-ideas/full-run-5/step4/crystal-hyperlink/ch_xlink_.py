@@ -3,7 +3,7 @@ line numbers given; sealed lines are not quoted), into the field-dress soft-to-h
 containers / Hyperids, crystals / rack, chips (shock / vibration), vessels. Each item is tagged the or PUBLIC. Writes XLINK-SOFTHARD-.json (new)."""
 import json,os
 H=os.path.dirname(os.path.abspath(__file__))+'/'
-WL='/workspace/legal/WORDS-MASTER.txt'; L=open(WL,encoding='utf-8',errors='replace').read.split('\n')
+WL='repo-path/legal/WORDS-MASTER.txt'; L=open(WL,encoding='utf-8',errors='replace').read.split('\n')
 Q=[(6616,'','mat stretching'),(13731,'','meta stretch / flex / breathe + trapping'),(10683,'','jiggle + ion trapping makes spaces'),(10684,' (as quoted in the log note)','ion trapping means'),
    (9540,'Q11 answers (near  / )','trapped ion, pressure, flip electrons'),(3610,'early list (no id on line)','trap / bounce / store / release filters'),(9483,'(see log)','spreading molecules / atoms in making'),(2826,'early list (no id on line)','split / add to molecules')]
 the=[dict(line=n,id=i,topic=t,verbatim=L[n-1].strip) for n,i,t in Q if n!=512]

@@ -27,7 +27,7 @@ Built Dec 29, 2026 (PT).
 4. Reactions to messages are not in the transcript view, apart from two logged ones.
 5. Card answer times. Card entries use the time the card was shown.
 6. Message ids. to and to are inferred from sequence. Other ids were checked against logged ids. The call-ended system notice at position 29888 is excluded as not the words.
-7. Other sessions. Only the main chat was read. Older Grok share conversations saved under private-log were not merged. 20 cloud-agent notices in the main chat were excluded.
+7. Other sessions. Only the main chat was read. Older project-tooling share conversations saved under private-log were not merged. 20 cloud-agent notices in the main chat were excluded.
 8. The 7 Part B "tid-quote (candidate)" fragments were not added separately; they are abbreviated or annotated quotes of messages already present.
 
 ## Method note on the old-log comparison

@@ -1,7 +1,7 @@
 import csv, json, os, glob, subprocess
 
 # 1. Verify protected checksums
-with open("/workspace/legal/step4-dayone-2026-12-31/work/checksums_start.json") as f:
+with open("repo-path/legal/step4-dayone-2026-12-31/work/checksums_start.json") as f:
     cs = json.load(f)
 print("=== CHECKSUMS ===")
 for c in cs["checks"]:
@@ -11,12 +11,12 @@ for c in cs["checks"]:
     print(p, "rc=", r.returncode, r.stderr.strip()[:120])
 
 # 2. Load 25 needs_sim from SIM-COVERAGE.csv and step4_catalog.json
-with open("/workspace/legal/step4-dayone-2026-12-31/SIM-COVERAGE.csv") as f:
+with open("repo-path/legal/step4-dayone-2026-12-31/SIM-COVERAGE.csv") as f:
     cov = [r for r in csv.DictReader(f) if r["status"] == "needs_sim"]
 need_ids = {r["idea_id"] for r in cov}
 print(f"\n=== 25 NEEDS_SIM ({len(cov)}) ===")
 
-with open("/workspace/legal/step4-dayone-2026-12-31/work/step4_catalog.json") as f:
+with open("repo-path/legal/step4-dayone-2026-12-31/work/step4_catalog.json") as f:
     cat = json.load(f)
 cat_by_id = {}
 if isinstance(cat, list):
@@ -29,7 +29,7 @@ elif isinstance(cat, dict):
 
 # Find dossier files
 dossiers = {}
-for base in ["/workspace/legal/day-one-rebuild-2026-12-29/dossiers", "/workspace/legal/day-one-rebuild-2026-12-29/private"]:
+for base in ["repo-path/legal/day-one-rebuild-2026-12-29/dossiers", "repo-path/legal/day-one-rebuild-2026-12-29/private"]:
     if os.path.isdir(base):
         for p in sorted(glob.glob(os.path.join(base, "**/*"), recursive=True)):
             if os.path.isfile(p):
@@ -51,10 +51,10 @@ for r in cov:
     out.append(info)
     print(f"{iid:16s} | {r['kind']:11s} | {r['name'][:55]:55s} | dossiers={len(matched_dossiers)} | fam={cx.get('family')}")
 
-with open("/workspace/legal/step4-dayone-2026-12-31/gapfill/needs25_index.json", "w") as f:
+with open("repo-path/legal/step4-dayone-2026-12-31/gapfill/needs25_index.json", "w") as f:
     json.dump(out, f, indent=2)
 
 # Check top combos structure
-with open("/workspace/legal/step4-dayone-2026-12-31/work/family_top_combos.json") as f:
+with open("repo-path/legal/step4-dayone-2026-12-31/work/family_top_combos.json") as f:
     ftc = json.load(f)
 print("\nfamily_top_combos keys:", list(ftc.keys())[:15] if isinstance(ftc, dict) else type(ftc))

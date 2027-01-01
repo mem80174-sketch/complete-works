@@ -1,6 +1,6 @@
 # SEALED: optional implementations used in the rerun. NOT the. Numbered choices to pick or reject.
 
-Private. Not filed. Grok Bot is not an inventor. The words set only the goal: ("...") and ("Rerun please"). Everything below is the optional choice for how to make the test run. It becomes the only if selection open it in the words.
+Private. Not filed. project-tooling is not an inventor. The words set only the goal: ("...") and ("Rerun"). Everything below is the optional choice for how to make the test run. It becomes the only if selection open it in the words.
 
 ## Learned-recall predictor (the "right target" retrain)
 - OPT-R-1: Same inputs as "marks + history", with one change: position is scaled by the current step instead of the 1,024-token window. Inputs: cumulative attention before the step, marks (times the token was in the top-C while resident), steps since last mark, age, steps since eviction, relative position, 4 token-type flags (newline, punctuation, digit, capital), and the evicted key's attention at the last step, the step before, the max over the last 5 steps and the mean over the last 17.

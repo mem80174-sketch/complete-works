@@ -1,17 +1,18 @@
-# `10-step4/`
+# 10-step4/
 
-Step 4 day-one results (2,451 items; 2,970,703 unordered pairs), gapfill runs, and earlier Step 4 combine runs.
+## What Is In Here and Where to Look First
 
-- **Files:** 21,696
-- **Size:** 5415.76 MB
+Full-catalog Step 4 combination runs (2,451 items across 2,970,703 unordered pairs), test tables, independent second checks, and items left out.
 
-## Key Entry Points
+- **Files:** 11,227
+- **Size:** 5329.28 MB
 
-- `step4-dayone-2026-12-31/SAFE-SUMMARY.md`: Executive summary of the full 2,451-item / 2,970,703-pair combine.
-- `step4-dayone-2026-12-31/TESTED.csv`: 641 verified test and audit rows.
-- `step4-dayone-2026-12-31/PREDICTIONS-COMPARE.csv`: 47 pre-locked benchmark comparisons against published baselines.
-- `step4-dayone-2026-12-31/LEFT-OUT.csv`: 32 items requiring lab hardware, discrete GPUs, or physical test stands.
-- `step4-dayone-2026-12-31/SECOND-CHECK.csv`: 45 independent second-method verifications.
+### Most Useful Starting Files
+
+- [step4-dayone-2026-12-31/SAFE-SUMMARY.md](step4-dayone-2026-12-31/SAFE-SUMMARY.md): Overview of the full-catalog Step 4 combine
+- [step4-dayone-2026-12-31/TESTED.csv](step4-dayone-2026-12-31/TESTED.csv): Executed test data table
+- [step4-dayone-2026-12-31/SECOND-CHECK.csv](step4-dayone-2026-12-31/SECOND-CHECK.csv): Independent second-method checks
+- [step4-dayone-2026-12-31/LEFT-OUT.csv](step4-dayone-2026-12-31/LEFT-OUT.csv): Items not yet physically tested
 
 ## Subfolders
 
@@ -25,4 +26,4 @@ Step 4 day-one results (2,451 items; 2,970,703 unordered pairs), gapfill runs, a
 ## Top-Level Files
 
 - `STEP4-MASTER-INGEST-REGISTRY.json`
-- `STEP4--QUEUED-AWAITING-GO.md`
+- `STEP4-PENDING-QUEUE.md`

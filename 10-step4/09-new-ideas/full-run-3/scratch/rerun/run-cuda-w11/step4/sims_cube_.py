@@ -5,7 +5,7 @@ U3 tiling/packing, U4 doors/routing (neighbour count, hops), U5 moving cells (ac
 U6 KV/cache rooms (virtual), U7 identification/crosstalk containment."""
 import json, math, itertools, collections
 CASES = ('worst', 'mid', 'best')
-REG = '/workspace/legal/09-new-ideas/full-run-/scratch/rerun/run-gpu-block-/step4/'
+REG = 'repo-path/legal/09-new-ideas/full-run-/scratch/rerun/run-gpu-block-/step4/'
 SH42 = json.load(open(REG + 'SIM-SHAPES-.json'))
 WC43 = json.load(open(REG + 'SIM-WATERCUBE-.json'))
 

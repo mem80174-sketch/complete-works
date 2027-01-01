@@ -1,7 +1,7 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
 sys.path.insert(0,'.'); from newk_t3255a import NEWK_T3255A as NEWK_T3205U
-R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 res=json.load(open('COMBINE-T3255A-RUNALL.json'))
 errors=[]; allsims={}; served=set()
 for s in R['sims']:

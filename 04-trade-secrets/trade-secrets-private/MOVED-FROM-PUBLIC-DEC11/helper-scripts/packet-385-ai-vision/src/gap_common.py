@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Shared helpers for the Dec 11, 2026 gap packets (#385, 056, 057, row 450). Reads build_common from released-four-dec10 (read only).
 import sys, os, re, json, math, html, subprocess, glob
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import md_html, pdf, pages, md_pdf, T, arrow, box, lead, build_figs, DASH, W, Hh
 def R(x, y, w, h, dash=False, sw=None):
     d = ' stroke-dasharray="7 5"' if dash else ''

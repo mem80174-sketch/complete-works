@@ -2,7 +2,7 @@
 
 Written: Saturday, Nov 21, 2026, America/Los_Angeles. PRIVATE. For project only. NOT A FILING.
 
-project, (verbatim): "Make sure nothing is missed 😌"
+project, (verbatim): "ensure nothing is missed 😌"
 
 - Unique message ids present in the words master: **1867** (min , max).
 - Integers in 1..1949 that were **never issued** (not misses): **82**, including and (no such messages exist).

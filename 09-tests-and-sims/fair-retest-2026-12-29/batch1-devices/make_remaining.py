@@ -1,6 +1,6 @@
 import csv,json,re
-R=list(csv.DictReader(open('/workspace/legal/every-invention-audit-2026-12-29/EVIDENCE.csv')))
-F=list(csv.DictReader(open('/workspace/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
+R=list(csv.DictReader(open('repo-path/legal/every-invention-audit-2026-12-29/EVIDENCE.csv')))
+F=list(csv.DictReader(open('repo-path/legal/filings-rigor-review-2026-12-28/FILINGS.csv')))
 app={f['Application']:int(f['#']) for f in F}
 mine={7,8,9,10,11,12,13,14,16,17,18,24,33,34,37,42,43,46,47,48,60}
 tested={'1','8','9','10','11','12','13','14','18','24','26','27','39','47','48'}

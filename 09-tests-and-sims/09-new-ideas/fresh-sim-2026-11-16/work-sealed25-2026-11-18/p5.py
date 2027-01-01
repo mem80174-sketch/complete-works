@@ -1,5 +1,5 @@
 import sys, itertools
-sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19")
+sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19")
 import models2 as M
 sp=M.ITEMS["PPA-5"]["space"]; pts=[p for p in itertools.product(*[v for _,v in sp]) if p[1] in ("whitepaint","basaltdust","osr","goldfoil","blackpaint","polal","vo2") ]
 his_surf=set(M.MAT.keys())

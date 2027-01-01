@@ -11,8 +11,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas as rlcanvas
 from xml.sax.saxutils import escape
 
-W='/workspace/legal/09-new-ideas/STANDALONE-CATCHUP-WORK-2026-12-12'
-O='/workspace/legal/09-new-ideas/STANDALONE-CATCHUP-PARTS-ASSEMBLY-FIRMWARE-2026-12-12'
+W='repo-path/legal/09-new-ideas/STANDALONE-CATCHUP-WORK-2026-12-12'
+O='repo-path/legal/09-new-ideas/STANDALONE-CATCHUP-PARTS-ASSEMBLY-FIRMWARE-2026-12-12'
 D=json.load(open(W+'/parsed.json'))
 import sys; sys.path.insert(0,W)
 from polish import DROP_NUMS, trim_trunc, walk

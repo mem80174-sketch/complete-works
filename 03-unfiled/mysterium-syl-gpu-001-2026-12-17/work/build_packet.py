@@ -8,7 +8,7 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 from pypdf import PdfReader, PdfWriter
 
-OUT = '/workspace/legal/mysterium-syl-gpu-001-2026-12-17'
+OUT = 'repo-path/legal/mysterium-syl-gpu-001-2026-12-17'
 PRIV = os.path.join(OUT, 'private-claims-and-counsel')
 WORK = os.path.join(OUT, 'work')
 DOCKET = 'MYSTERIUM-SYL-GPU-001'
@@ -379,7 +379,7 @@ story += [
 doc.build(story, onFirstPage=add_page_number, onLaterPages=add_page_number)
 
 # 3. UNSIGNED PRE-FILLED PTO/SB/15A
-SB_SRC = '/workspace/legal/legacy-topic-bundles-2026-12-17/MYSTERIUM-LEG-001-optics-photonic-relays-and-isolation/PTO-SB-15A-Micro-Entity.pdf'
+SB_SRC = 'repo-path/legal/legacy-topic-bundles-2026-12-17/MYSTERIUM-LEG-001-optics-photonic-relays-and-isolation/PTO-SB-15A-Micro-Entity.pdf'
 SB_OUT = os.path.join(OUT, 'PTO-SB-15A-Micro-Entity.pdf')
 reader = PdfReader(SB_SRC); writer = PdfWriter(); writer.append(reader)
 for page in writer.pages:
@@ -473,7 +473,7 @@ turn_tags = re.findall(r'\bt\d{3,5}[us]\b', spec_txt + '\n' + draw_txt)
 pick_hits = re.findall(r'\b(?:PICK\d+|HSYLCTL1|HRECAP1|HTAMP1)\b', spec_txt + '\n' + draw_txt)
 forb_hits = [w for w in ['file-ready', 'nothing is missing', 'at the ceiling', 'covered', 'cleared', 'ok'] if re.search(r'\b' + re.escape(w) + r'\b', spec_no_docket + '\n' + draw_no_docket, re.I)]
 
-TS_CATALOG = '/workspace/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv'
+TS_CATALOG = 'repo-path/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv'
 sealed_hits = []
 if os.path.exists(TS_CATALOG):
     with open(TS_CATALOG, encoding='utf-8', errors='replace') as f:

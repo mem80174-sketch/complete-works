@@ -3,16 +3,16 @@
 for Part V (Bundle 11 wave folded into MYSTERIUM-BUNDLE-10 Part V), Dec 27, 2026 ().
 
 STRICTLY PRIVATE OUTPUTS (mode 600):
-  /workspace/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-ALL-VS-ALL-WITH-SECRETS-PRIVATE.md
-  /workspace/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-ALL-VS-ALL-WITH-SECRETS-PRIVATE.json
+  repo-path/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-ALL-VS-ALL-WITH-SECRETS-PRIVATE.md
+  repo-path/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-ALL-VS-ALL-WITH-SECRETS-PRIVATE.json
 """
 import os, sys, re, json, collections, datetime
 os.umask(0o077)
 import numpy as np
 
-RUN = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
+RUN = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
 R = os.path.join(RUN, "step4")
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 fin35_src = open(G + "09-new-ideas/full-run-/step4/run_combine__fin35.py").read
 pre_src = fin35_src[:fin35_src.index("ALL=items+pubitems+")]
@@ -199,8 +199,8 @@ hc = collections.Counter(top10_idx.ravel)
 top_hubs = [(ids[i], round(c / n, 4), item_class[ids[i]]) for i, c in hc.most_common(12)]
 
 words_base = step4_loader.load
-dec27_supp = "/workspace/legal/bundle-11-3d-conical-stack-2026-12-27/backups/DEC27-BUNDLE10-WORDS-SUPPLEMENT-PRIVATE.txt"
-b11_supp = "/workspace/legal/bundle-11-3d-conical-stack-2026-12-27/DEC27-BUNDLE11-WORDS-SUPPLEMENT-PRIVATE.txt"
+dec27_supp = "repo-path/legal/bundle-11-3d-conical-stack-2026-12-27/backups/DEC27-BUNDLE10-WORDS-SUPPLEMENT-PRIVATE.txt"
+b11_supp = "repo-path/legal/bundle-11-3d-conical-stack-2026-12-27/DEC27-BUNDLE11-WORDS-SUPPLEMENT-PRIVATE.txt"
 dec27_msgs = set(re.findall(r"t\d+u", open(dec27_supp, encoding="utf-8").read)) | set("t" + m for m in re.findall(r"\[t(\d+u)", open(b11_supp, encoding="utf-8").read))
 messages_total = len(words_base) + len(dec27_msgs)
 

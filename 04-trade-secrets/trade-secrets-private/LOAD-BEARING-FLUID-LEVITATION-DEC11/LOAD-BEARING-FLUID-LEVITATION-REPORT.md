@@ -1,4 +1,4 @@
-# Load-Bearing Core: Zero-Contact Fluid and Field Levitation (ACIS-157)
+# Load-Bearing Core: Zero-Contact Fluid and Field Levitation (ref-item)
 
 PRIVATE - TRADE SECRET - DO NOT SHARE.. Idea source: project (float the core on a fluid that repels, water or superfluid, and ionize or DC / AC charge the inner walls), plus the Switchoff Bat Phone / 3rd phone upgrade and the "Pasta-Maker" micro-strand extrusion idea (Dec 11, 2026).
 

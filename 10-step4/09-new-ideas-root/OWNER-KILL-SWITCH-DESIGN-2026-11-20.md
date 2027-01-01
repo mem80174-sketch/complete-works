@@ -20,7 +20,7 @@ This note specifies that architecture honestly, using well-known security-engine
 
 ---
 
-## 2. Attribution (please read; this matters for rights)
+## 2. Attribution (read; this matters for rights)
 
 **What is project’s direction (the words, to be treated as the requirement):**
 

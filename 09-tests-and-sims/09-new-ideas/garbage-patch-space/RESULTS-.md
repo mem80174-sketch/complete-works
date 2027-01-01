@@ -29,7 +29,7 @@ World MSW ~2.0–2.1 Bt/yr. Starship ~100–150 t to LEO, far less to escape.
 - Lunar/asteroid ice delivered DOWN: delta-v to land mass on Earth is extreme per tonne and re-entry would boil/scatter it; ice is useful IN space, not rained on Earth.
 - Atmospheric option: the hurricane/moisture sensing net (#320) can TARGET and time rain/cloud-seeding where moisture already exists (contested ~0–15% locally, physical test) — far cheaper than importing water.
 **Verdict:** Earth desalination + solar e-fuel (the #79 island plant) + targeted atmospheric/irrigation is ~1,000–2,600x better than any space-water scheme. Space-to-ground watering is NOT worth it. Sealed choices #127–#128.
-**the "WATER PLAN (Grok Build)" — PLACEHOLDER, pending the file (no content, not invented):** built by project on Grok Build, NOT on this box. Blank stub in INVENTIONS-MASTER.md until the owner provides it. The FAIL above is about the space-to-ground route only, not about the pending plan.
+**the "WATER PLAN (project-tooling Build)" — PLACEHOLDER, pending the file (no content, not invented):** built by project on project-tooling Build, NOT on this box. Blank stub in INVENTIONS-MASTER.md until the owner provides it. The FAIL above is about the space-to-ground route only, not about the pending plan.
 
 ## Best combos (C < M < P, least to best)
 - **Commercial:** GPGP raft fleet + river interceptors + on-site pyrolysis (#119–#121); ME tire pyrolysis train (#125); ground-side desalination for dry regions (#127). Earth-only; no space launch.
@@ -52,7 +52,7 @@ London Convention / London Protocol (ocean), MARPOL Annex V, Outer Space Treaty 
 
 ## ERRATA (improvement sweep, Thu Nov 26 2026 ~7 PM PT)
 - Stale: "#119–#128 ... None picked yet" → all PICKED = the (card).
-- Stale: "WATER PLAN (Grok Build) — PLACEHOLDER" → filled as row #321 , improved to v2.1.
+- Stale: "WATER PLAN (project-tooling Build) — PLACEHOLDER" → filled as row #321 , improved to v2.1.
 - Overstated: #119 "fleet largely fuels itself" → onboard pyrolysis covers ~4% / 33% / 100% of raft fuel (worst/mid/best) (imp_gpgp_hive_309).
 - Hive resupply (#98/#99) barely changes clear time (8.8 → 9.0 yr mid) because sea state caps work days; the gain is fewer port trips.
 - Missing audit files for this run (INCLUSION-MATRIX, SIM-COVERAGE, NO-MISSES, SKIPPED, SAFE-SUMMARY) are now covered in the sweep tables.

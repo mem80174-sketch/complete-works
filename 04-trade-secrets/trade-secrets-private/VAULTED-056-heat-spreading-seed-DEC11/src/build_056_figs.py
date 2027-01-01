@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # JX-PPA-056 drawings, Dec 11, 2026
-import sys; sys.path.insert(0, '/workspace/legal/09-new-ideas/packet-056-heat-spreading-seed/src')
+import sys; sys.path.insert(0, 'repo-path/legal/09-new-ideas/packet-056-heat-spreading-seed/src')
 from gap_common import *
-P = '/workspace/legal/09-new-ideas/packet-056-heat-spreading-seed'
+P = 'repo-path/legal/09-new-ideas/packet-056-heat-spreading-seed'
 def fins(x, y, w, n=9, hgt=70):
     s = R(x, y, w, 24)
     for i in range(n): fx = x + 10 + i * (w - 20) / (n - 1); s += L(fx, y + 24, fx, y + 24 + hgt, sw=3)

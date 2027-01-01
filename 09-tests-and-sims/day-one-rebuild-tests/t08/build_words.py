@@ -1,7 +1,7 @@
 import json, csv, re, os
 H=os.path.dirname(os.path.abspath(__file__))
 W=json.load(open(H+'/private/words_raw.json'))
-D=open('/workspace/legal/day-one-rebuild-2026-12-29/dossiers/039-hex-game-console.md').read+open('/workspace/legal/day-one-rebuild-2026-12-29/dossiers/041-floating-console.md').read
+D=open('repo-path/legal/day-one-rebuild-2026-12-29/dossiers/039-hex-game-console.md').read+open('repo-path/legal/day-one-rebuild-2026-12-29/dossiers/041-floating-console.md').read
 acc={}
 for m in re.finditer(r'### (\S+) \|[^\n]*\n((?:(?!###).)*)',D,re.S):
     a=re.search(r"optional proposals? accepted: (.*)",m.group(2))
@@ -75,7 +75,7 @@ special={'':('use the best combo','search.py'),'':('whole ecosystem','ecosystem.
 }
 priv_ids=set
 import csv as c2
-for i in c2.DictReader(open('/workspace/legal/day-one-rebuild-2026-12-29/tests/all-things/ITEMS.csv')):
+for i in c2.DictReader(open('repo-path/legal/day-one-rebuild-2026-12-29/tests/all-things/ITEMS.csv')):
     if i['kind']=='dossier' and i['private']=='yes': priv_ids.add(int(i['id']))
 pub=[];prv=[]
 for o in W:

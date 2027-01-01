@@ -1,6 +1,6 @@
 import csv, json, re, glob, collections, os
 os.umask(0o077)
-R='/workspace/legal/day-one-rebuild-2026-12-29/'
+R='repo-path/legal/day-one-rebuild-2026-12-29/'
 D=R+'tests/t02-review-c/'
 rows=list(csv.DictReader(open(R+'MESSAGE-MAP.csv')))
 W=[json.loads(l) for l in open(R+'WORDS-COMPLETE.jsonl')]

@@ -34,4 +34,4 @@ s=d['HARMONICA']['detected_stats']; ax.text(0.0,y+0.33,'blow/draw alternation 0.
 ax.set_yticks([ypos[r] for r in rows]); ax.set_yticklabels(['MIST','BUBBLES','BIG-SMALL','ELEMENT-\nCHORD','HARMONICA'],fontsize=9)
 ax.set_ylim(0.5,8.3); ax.set_xlabel('time in the 12 s stem (s)'); ax.set_xticks(range(13))
 ax.set_title('Pings in the five 12-second stems: detected from audio; each ping labeled with its source\n(MIST/BIG-SMALL/HARMONICA = production clocks; BUBBLES = seeded random; ELEMENT-CHORD = none)',fontsize=9)
-plt.tight_layout(); plt.savefig('/workspace/vbench-repo/companion/figures/ping-raster-12s-stems.png',dpi=150)
+plt.tight_layout(); plt.savefig('repo-path/vbench-repo/companion/figures/ping-raster-12s-stems.png',dpi=150)

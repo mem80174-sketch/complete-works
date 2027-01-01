@@ -106,4 +106,4 @@ The claim-review sheet, prior-art check, README, held list or this card.
 ## Before you press Submit
 1. Approve, change or drop claims 19-29 in chat (claims 1-18 are already approved).
 2. Check that the title box matches the specification title (the title now ends with "and Rubik's-cube light-trap rooms").
-3. Make sure the held items (HELD-FOR-COUNSEL.md) are **not** in any upload; they are not in these PDFs.
+3. ensure the held items (HELD-FOR-COUNSEL.md) are **not** in any upload; they are not in these PDFs.

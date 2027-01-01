@@ -4,7 +4,7 @@
 #  fix (Nov 27 2026 8:1x PM PT): also reads "[tNNNNu] ... (relayed by parent as a summary ...):" headers so a relay-summary entry is its own message, not merged into the previous one.
 # SHARED step-4 words loader ( process fix). One copy for every run: import from here instead of copying loader.py/msgs_all.py into each run.
 import re
-P='/workspace/legal/WORDS-MASTER.txt'
+P='repo-path/legal/WORDS-MASTER.txt'
 
 def _match_header(l):
     # 1. [2026-12-17 15:48 PT]  text
@@ -28,7 +28,7 @@ def _match_header(l):
     # 7. [tNNNNu] 2026-12-03  ...  OR  [tNNNNu] Dec 2, 2026, ...: text  OR  [tNNNNu] Wed Dec 2 2026 ...: text
     m = re.match(r'^\[(t\d+u(?:a\d+)?(?:-card)?)(?: / t\d+u)?\]\s+((?:20\d\d-\d\d-\d\d|(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\w{3}\s+\d{1,2}|[A-Z][a-z]{2}\s+\d{1,2},?\s+20\d\d)[^:\n]*?)(?::\s*(.*)|$)', l)
     if m: return m.group(1), m.group(2).strip(), (m.group(3) or '')
-    # 8. [tNNNNu] text (bare tag header, e.g.  Ok so we have all 34 now?)
+    # 8. [tNNNNu] text (bare tag header, e.g.  accordingly we have all 34 now?)
     m = re.match(r'^\[(t\d+u(?:a\d+)?(?:-card)?)\]\s+(.*)$', l)
     if m: return m.group(1), '', m.group(2)
     # 9. tNNNNu | date] text  OR  tNNNNu, date (relayed verbatim): text

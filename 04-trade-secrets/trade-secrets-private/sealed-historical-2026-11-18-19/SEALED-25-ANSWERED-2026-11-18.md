@@ -44,7 +44,7 @@ Lane A order (in final letters): A > B > C. Lane B order: A > C > B. Agree on #1
 
 The ideas used:
 - ""
-- "Make sure all combos are tried"
+- "ensure all combos are tried"
 - "never sacrificing speed"
 
 - **Option A**: Search everything; drop any combo slower than your best so far; keep the rest ranked.  _(Same floor as S1-2 (100% of best).)_
@@ -83,7 +83,7 @@ Lane A order (in final letters): A > B > C. Lane B order: C > B > A. Agree on #1
 ### 5. S3-2c: Feeding the coldest stage  [DIRECT]
 
 The ideas used:
-- "Let's remove the wires entirely ... "
+- "this step remove the wires entirely ... "
 - "if we pulsed the laser ... wouldn't that lower heat?"
 - "along the sides ... "
 

@@ -8,11 +8,11 @@ stays 100% the project. Not a filing. Headlines unchanged.
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-OUT_DIR = Path("/workspace/cards")
+OUT_DIR = Path("repo-path/cards")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 OUT = OUT_DIR / "ENERGY-DOOR-EXAMPLES-PICTURE--.png"
 INDEX = OUT_DIR / "INDEX---ENERGY-DOOR-EXAMPLES.md"
-INDEX2 = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/ENERGY-DOOR-EXAMPLES-PICTURE-.md")
+INDEX2 = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/ENERGY-DOOR-EXAMPLES-PICTURE-.md")
 
 W = 1080
 FONT_R = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"

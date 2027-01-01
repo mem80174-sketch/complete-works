@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Dec 11, 2026 fold-in (ACIS-144): spec additions, claim guardrails, Day-1 cleanups, card refresh, rebuilds, manifests.
+# Dec 11, 2026 fold-in (ref-item): spec additions, claim guardrails, Day-1 cleanups, card refresh, rebuilds, manifests.
 import sys, os, re, json, shutil, hashlib, subprocess, importlib, datetime
-B = '/workspace/legal/09-new-ideas/'
-PRIV_BK = '/workspace/legal/trade-secrets-private/FOLDIN-BACKUPS-DEC11/'
+B = 'repo-path/legal/09-new-ideas/'
+PRIV_BK = 'repo-path/legal/trade-secrets-private/FOLDIN-BACKUPS-DEC11/'
 sys.path.insert(0, B + 'released-four-dec10'); import build_common as bc
 cfg = json.load(open(B + 'COMBINED-CLAIMS-REVIEW-DEC11/scripts/phase3-claims.json'))
 ACTIVE = [k for k in cfg if k != 'JX-PPA-056']

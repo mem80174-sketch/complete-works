@@ -3,7 +3,7 @@ from scipy.sparse import lil_matrix
 from scipy.sparse.linalg import spsolve
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode=True
-sp=importlib.util.spec_from_file_location('old','/workspace/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12/flipped_hex_sim.py')
+sp=importlib.util.spec_from_file_location('old','repo-path/legal/private-concepts/flipped-hex-airflow-sim-2026-12-12/flipped_hex_sim.py')
 m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
 R={}
 # Test 1 fin height

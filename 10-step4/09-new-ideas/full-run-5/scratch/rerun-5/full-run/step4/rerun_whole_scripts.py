@@ -1,7 +1,7 @@
 """Sandbox re-run of the 11 whole-script registered sims (copies of their step4 folders under scratch/rerun2, paths redirected,
 originals untouched). The 4 CPU benches (/) are not re-executed here: the  baselines were reproduced again in the Q57 bench."""
 import json, os, shutil, subprocess, collections
-G = '/workspace/legal/'; BASE = G + '09-new-ideas/full-run-/scratch/rerun2/'
+G = 'repo-path/legal/'; BASE = G + '09-new-ideas/full-run-/scratch/rerun2/'
 r = json.load(open(G + '09-new-ideas/full-run-/step4/REGISTRY-RERUN-.json'))
 for sid, v in r.items():
     if v['status'] not in ('no_function', 'script_error'): continue

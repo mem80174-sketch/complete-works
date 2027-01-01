@@ -11,15 +11,15 @@
 ### Hunger model, the words in the Aug 26 chat
 
 "Build an interactive 3D model showing how to solve world hunger without relocated many people. Account for possible climates shifts. Think of everything. Add notes"
-"When complete check for bugs, make sure it is correct and accurate, add-in how it would be accomplished when removing human politics and wants from the equation. Let the model switch between the two. Recheck for bugs, make sure it is correct and accurate, make sure everything works, make sure it will continue to work once shared on X"
-"Now add in instructions to guide users on how to use the interactive model. Make it one click to swap models. Thank you Sir Grok. Then recheck for bugs and make sure it works and will continue to work once shared on X. Also, make sure I can share this on my phone I'm using."
+"When complete check for bugs, ensure it is correct and accurate, add-in how it would be accomplished when removing human politics and wants from the equation. Let the model switch between the two. Recheck for bugs, ensure it is correct and accurate, ensure everything works, ensure it will continue to work once shared on X"
+"Now add in instructions to guide users on how to use the interactive model. Make it one click to swap models. Thank you Sir project-tooling. Then recheck for bugs and ensure it works and will continue to work once shared on X. Also, ensure I can share this on my phone I'm using."
 "When people open the model is the how to inside?"
 "It doesn't obstruct any views on the model correct?"
 
 ### Solvency debt model, the words in the Aug 26 chat
 
-"Create an interactive 3D model with no viewing obstructions check for bugs and ensure it works, is feasible, doable now, correct, easy to understand, with a how to inside the model. I want a solution to the USA national debt. Think of everything. Thank you Sir Grok, let's change the world"
-"Make sure I can share this app on X with my phone I'm using"
+"Create an interactive 3D model with no viewing obstructions check for bugs and ensure it works, is feasible, doable now, correct, easy to understand, with a how to inside the model. the target is a solution to the USA national debt. Think of everything. Thank you Sir project-tooling, this step change the world"
+"ensure I can share this app on X with my phone I'm using"
 
 ## Versions retained
 
@@ -45,7 +45,7 @@ Tiers: the filed hunger steps sit at Tier M. No other tiers.
 
 ## Missing or altered
 
-- the hunger requirements, feeding people in place, climate shifts and the two-world switch, are not filed. The filed entry is only Grok's seven steps, and the quote under it  is the instruction to run everything.
+- the hunger requirements, feeding people in place, climate shifts and the two-world switch, are not filed. The filed entry is only project-tooling's seven steps, and the quote under it  is the instruction to run everything.
 - The Solvency debt model is not filed.
 - selected to vault both on Dec 11 . The Dec 11 gap audit said there were no matches in filed text, but the seven hunger steps were already filed on Dec 1.
 - Both chat links were public from Aug 26 and were unshared on Nov 27 . A Dec 3 check found both links gone.

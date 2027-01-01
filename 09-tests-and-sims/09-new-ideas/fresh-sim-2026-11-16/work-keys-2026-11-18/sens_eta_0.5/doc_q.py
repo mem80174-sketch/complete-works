@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from doc_common import *
 import re
-OLD=open("/workspace/legal/backups/CPU-OPEN-PROBLEMS-2026-11-18.md.pre-redo-final-20261118-013420").read
+OLD=open("repo-path/legal/backups/CPU-OPEN-PROBLEMS-2026-11-18.md.pre-redo-final-20261118-013420").read
 blocks={}
 for m in re.finditer(r"\*\*(\d+[a-f]?)\. .*?(?=\n\*\*\d+[a-f]?\. |\n\nRules that still hold)",OLD,re.S): blocks[m.group(1)]=m.group(0).strip
 NEW=[

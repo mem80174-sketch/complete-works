@@ -2,7 +2,7 @@
 import sys, os, re, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
 from data import PIECES, FLAGS, C, VERDICT, TITLES
-B = "/workspace/legal/09-new-ideas/"
+B = "repo-path/legal/09-new-ideas/"
 F = B + "fresh-sim-2026-11-16/"
 def norm(t):
     t = t.replace("“",'"').replace("”",'"').replace("’","'").replace("‘","'")
@@ -10,7 +10,7 @@ def norm(t):
 srcs = ["IDEA-PRISM-OPTICAL-STACK.md","fresh-sim-2026-11-16/project-WORDS-FROM-CHAT.txt","fresh-sim-2026-11-16/project-WORDS-FULLTEXT-CHECK.txt","fresh-sim-2026-11-16/project-WORDS-ORIGINAL6-ERA.txt","fresh-sim-2026-11-16/DECISIONS-ROUND-2026-11-17.md","fresh-sim-2026-11-16/INVENTORSHIP-CHOICES-2026-11-17.md","fresh-sim-2026-11-16/CORRECTIONS-LOG.md"]
 # use the pre-edit backup of the idea log so this check does not read its own log lines
 import glob
-bk = sorted(glob.glob("/workspace/legal/backups/IDEA-PRISM-OPTICAL-STACK.md.pre-combo-pass-*"))
+bk = sorted(glob.glob("repo-path/legal/backups/IDEA-PRISM-OPTICAL-STACK.md.pre-combo-pass-*"))
 corpus = ""
 for s in srcs:
     p = B + s
@@ -18,7 +18,7 @@ for s in srcs:
     corpus += norm(open(p, errors="ignore").read) + "\n"
 claims = open(F + "claims/CLAIMS-DRAFT-v11.md").read
 claim_nums = set(int(x) for x in re.findall(r"^\*\*(\d+)\.", claims, re.M))
-concept_bk = sorted(glob.glob("/workspace/legal/backups/CONCEPT-PRISM-OPTICAL-STACK.md.pre-combo-pass-*"))[0]
+concept_bk = sorted(glob.glob("repo-path/legal/backups/CONCEPT-PRISM-OPTICAL-STACK.md.pre-combo-pass-*"))[0]
 concept = open(concept_bk).read
 headings = set(re.findall(r"^#{2,3} (\d+(?:\.\d+)?)[ .]", concept, re.M))
 res = []

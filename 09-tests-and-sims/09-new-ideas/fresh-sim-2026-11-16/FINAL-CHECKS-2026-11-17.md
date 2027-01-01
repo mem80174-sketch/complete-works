@@ -54,7 +54,7 @@ Gen-2.5 P square is in `gen25_projection.json`: **15,814.7 TB/s**, rack estimate
 
 ## 4. Drawings vs spec
 
-Every on-sheet EXAMPLE or RANGE in `drawings/CONSISTENCY-CHECK.md` still has a specification source (120 × 150, 150 × 180, 300 × 400, 5.0 µm, 2.6 µm, 55 mm, 20–40 µm, 12–24). Consistency status **PASS**, 0 issues. Visual geometry is in `VISUAL-QA.md` (separate pass, 4:20–4:35 AM).
+Every on-sheet EXAMPLE or RANGE in `drawings/CONSISTENCY-repository-notes` still has a specification source (120 × 150, 150 × 180, 300 × 400, 5.0 µm, 2.6 µm, 55 mm, 20–40 µm, 12–24). Consistency status **PASS**, 0 issues. Visual geometry is in `VISUAL-QA.md` (separate pass, 4:20–4:35 AM).
 
 SVG text on FIG. 1–30 was scanned for 16.8×, recipes, bin maps, tooling secrets, and nuclear: **clean**. Limitation notes stay in the index/spec only, as required by the visual-QA pass.
 

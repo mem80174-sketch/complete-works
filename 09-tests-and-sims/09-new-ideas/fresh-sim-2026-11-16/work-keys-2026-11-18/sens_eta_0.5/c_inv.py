@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """PHASE A3 content: ALL inventions, smallest to largest, with the media slots each uses. Chip line = the 32 components K01-K32 of the space pass (imported, unchanged).
 CPU package pieces (CONCEPT 26, 28, 29) and the original 6 (PPA-1..6 drafts) are listed from the draft text. No new core, qubit, or mechanism. Nuclear: pointer only, kept separate."""
-import sys; sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-space-2026-11-18")
+import sys; sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-space-2026-11-18")
 import content as SP
 CHIP=SP.COMP     # K01..K32 tuples (id, level, name, codes, counts, size, shape, materials, positions, sims, the)
 # media slots touched by each chip component (where a medium can improve it)

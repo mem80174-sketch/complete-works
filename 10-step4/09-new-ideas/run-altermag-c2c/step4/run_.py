@@ -1,9 +1,9 @@
 import json,re,sys,collections,math
 import numpy as np
-SRC=open('/workspace/legal/09-new-ideas/run-altermag-c2c-/step4/base_head.py').read
+SRC=open('repo-path/legal/09-new-ideas/run-altermag-c2c-/step4/base_head.py').read
 # inject  knobs + post-master words before ALL is built
 inj='''
-import sys as _s3726; _s3726.path.insert(0,'/workspace/legal/09-new-ideas/run-altermag-c2c-/step4')
+import sys as _s3726; _s3726.path.insert(0,'repo-path/legal/09-new-ideas/run-altermag-c2c-/step4')
 from newk_ import NEWK_, PUB_
 _ex={x[0] for x in items}
 for k,t,o in NEWK_:
@@ -15,7 +15,7 @@ for m in _POST:
 '''
 SRC=SRC.replace("ALL=items+pubitems",inj+"\nALL=items+pubitems",1)
 exec(SRC)
-OUT='/workspace/legal/09-new-ideas/run-altermag-c2c-/step4/'
+OUT='repo-path/legal/09-new-ideas/run-altermag-c2c-/step4/'
 tc,maxshare=Q.top10_concentration(S)
 idx={k:i for i,k in enumerate(ids)}
 NEWIDS=[k for k,_,_ in NEWK_T3726U]+[k for k,_,_ in PUB_T3726U]

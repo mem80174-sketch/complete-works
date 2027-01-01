@@ -2,7 +2,7 @@
 Sims are first-order pointers, not proof. Values: the words, cited public sources (q68_sources.SRC) or computed.
 Anything not covered -> needs_measurement / needs_sim. 100% the project invention; public parts marked PUBLIC."""
 import math, sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import numpy as np
 import q68_physics as P
 from q68_physics import fmt_t

@@ -123,7 +123,7 @@ if True:
         add_csv("full", "POCKET", "budget", "Nozzle shape, size, width and expansion-ratio sweep for dump / flash outlets ()", "ASSY", "mass flow is set by throat area and Cd; shape sets Isp, coverage and atmospheric loss; slit/showerhead for parts, bell/trumpet for rocket dump", offer="license | contract", flag="first-order physics (A); ")
         OUTC["full"]["md"].append("Vacuum-flash / outlet / packing / nozzle family applied to all inventions (-): direct rounded holes are the default for cooling numbers (cooler than vents in the matched compare). A tiny full-sphere movable nozzle can improve those numbers when a hot-spot or a pointing job is real. Lighter compressed gases do not carry more mass in less volume. Details: `POCKETS-APPLY-ALL-2026-11-20.md`. The private nuclear run of the same family stays in nuclear-private/.\n")
         add_csv("syldrun", "POCKET", "lite", "Pocket / vacuum-flash / nozzle family: no physical role on Syldrun software", "NOTE", "N/A", offer="none", flag="does not apply")
-        NUCp = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20/ck/pockets_vac_nuclear.json"
+        NUCp = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20/ck/pockets_vac_nuclear.json"
         import os as _os
         if _os.path.exists(NUCp):
             add_csv("nuclear", "POCKET", "best", "Closed-loop vacuum flash / vacuum ice / flash tanks on N1 N2 N4 (conceptual, public practice + the enablers only where already in the nuclear run)", "ASSY", "direct showerhead/bell on water or ammonia after removing a wrong thrust credit; coolant recycled", offer="private", flag="conceptual only (A); -; not a core design")

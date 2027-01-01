@@ -6,8 +6,8 @@ Every 'after' figure is computed here from the same model with ONE lever changed
 All results are SIM ONLY (first-order) and still need real-world tests. No over-unity. Never put these figures in claims."""
 import sys, json, math, io, contextlib
 import numpy as np
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-OUT = '/workspace/legal/09-new-ideas/improve-sizing-/outputs/'
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+OUT = 'repo-path/legal/09-new-ideas/improve-sizing-/outputs/'
 def q(f, *a, **k):
     with contextlib.redirect_stdout(io.StringIO): return f(*a, **k)
 def pct(a, b):

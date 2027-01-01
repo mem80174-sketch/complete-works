@@ -1,7 +1,7 @@
 import json, math
 o={}
 import json as J
-d=J.load(open('/workspace/legal/09-new-ideas/coal-stack-refinery-step4-/step4/SIM-V2-RESULTS.json'))['full_500_v2']
+d=J.load(open('repo-path/legal/09-new-ideas/coal-stack-refinery-step4-/step4/SIM-V2-RESULTS.json'))['full_500_v2']
 for k,c in d.items():
     o[k+'_filed']=dict(net=c['net_ex45q_m'],capex=c['capex_m'],geo=c['geo_rev_m'],carbon=c['c_rev_m'],reo=c['reo_rev_m'],acid_x=c['acid_self_sufficiency_x'])
 c=d['mid']

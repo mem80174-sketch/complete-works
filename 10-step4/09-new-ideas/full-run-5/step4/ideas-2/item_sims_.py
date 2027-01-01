@@ -2,9 +2,9 @@
 the item models, and the drawing). Every table is executed twice (pass 1 / pass 2) and P (top rank group) compared. Ties stay ties. Nothing locked. No number invented:
 open properties are walked; PUBLIC constants are labelled in each model doc. Rule / record / statement rows are not given a device sim (they run in the ledger as rule rows)."""
 import sys,json,math,collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4454u as M
-R='/workspace/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4454u as M
+R='repo-path/legal/09-new-ideas/full-run-/'
 IR=json.load(open(R+'IDEA-RANKS-.json')); EX=json.load(open(R+'IDEA-RANKS-EXTRA-.json'))
 PACK=json.load(open(R+'PACKING-EXT-.json'))['table']; RR={int(n):v['R_over_r_computed'] for n,v in PACK.items}
 RULE={'INV041':'a name','INV044':'selling / licensing tiers (commercial structure)','INV045':'company / product names','INV089':'an inventorship hand-off rule','INV090':'a cards-and-solve working pattern',

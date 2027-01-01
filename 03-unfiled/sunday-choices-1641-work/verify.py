@@ -1,5 +1,5 @@
 import fitz,re,subprocess
-B='/workspace/legal/unfiled-sealed-nonsecret-2026-12-20'
+B='repo-path/legal/unfiled-sealed-nonsecret-2026-12-20'
 for d in ['UNF-001','UNF-002','MIL-001','NUC-PRIVATE-001']:
     P=f'{B}/MYSTERIUM-{d}'
     a=fitz.open(f'{P}/backup-before-sunday-choices-20261220-164440/02-MYSTERIUM-{d}-DRAWINGS.pdf')

@@ -5,7 +5,7 @@ DETECTOR SIDE: photon-number counting with m multiplexed detector bins. Exact ph
 HONEST LIMIT: a classical filter cannot make a photon out of nothing; it SELECTS among pulses using a second detection, so the result is a probabilistic heralded source (the release rate is a few percent), not an on-demand single-photon emitter; its purity is limited by multi-pair pulses, dark counts, stray light and loss.
 Benchmark (published, public): quantum-dot / colour-centre emitters reach g2(0) of about 0.01 to 0.05 on demand. All numbers here are assumptions (A)."""
 import sys, os, json, math, random
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, "/workspace/legal/10-software-code"); sys.path.insert(0, os.path.abspath(HERE + "/../work-race-2026-11-18"))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, "repo-path/legal/10-software-code"); sys.path.insert(0, os.path.abspath(HERE + "/../work-race-2026-11-18"))
 from swstack import common as CO
 from swstack.translator import timing as TM
 from race_common import Evaluator, coord_descent, bayes_opt

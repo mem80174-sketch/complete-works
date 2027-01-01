@@ -10,10 +10,10 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve.parent
-LEGAL = Path("/workspace/legal")
+LEGAL = Path("repo-path/legal")
 WORDS = LEGAL / "WORDS-MASTER.txt"
 INV = LEGAL / "INVENTIONS-MASTER.md"
-CLAIMS = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/claims")
+CLAIMS = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/claims")
 PT = timezone(timedelta(hours=-8))
 sys.path.insert(0, str(HERE))
 

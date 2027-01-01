@@ -67,5 +67,5 @@ for i, (k, n) in enumerate(cards, 1):
     r = [o["single"][c][k]["ach"] for c in CS]
     S.append(f"{i}. Card {k}: {n}. Model alone worst/mid/best {r[0]} / {r[1]} / {r[2]} TB/s (baseline {b['worst']['ach']} / {b['mid']['ach']} / {b['best']['ach']}). Choices: 1) keep  2) drop  3) test later in the free sim  4) ask counsel first")
 S.append(f"6. Card S6: lever combinations that clear 2.8 in the mid case using the parts or the sealed options ({len(hissets)} sets): " + "; ".join(" + ".join(s) + f" -> {full[tuple(s)]['ach']} TB/s" for s in hissets) + ". Choices: 1) keep all  2) keep only the ones with the parts  3) drop  4) ask counsel first")
-p = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/SEALED-STEP4B-BANDWIDTH-2026-11-20.md"
+p = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/SEALED-STEP4B-BANDWIDTH-2026-11-20.md"
 open(p, "w").write("\n".join(S) + "\n"); print("ok", len(cards) + 1)

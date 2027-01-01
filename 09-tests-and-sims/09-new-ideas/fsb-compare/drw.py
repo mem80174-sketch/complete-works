@@ -1,6 +1,6 @@
 import os,subprocess,glob,sys,re,tempfile
 from concurrent.futures import ThreadPoolExecutor
-base=[l.split(None,1)[1].strip() for l in open('/workspace/legal/09-new-ideas/filed-check-/SHA256-FILED-PDFS-READ.txt')]
+base=[l.split(None,1)[1].strip() for l in open('repo-path/legal/09-new-ideas/filed-check-/SHA256-FILED-PDFS-READ.txt')]
 jobs=[]
 for p in base:
     d=os.path.dirname(p)

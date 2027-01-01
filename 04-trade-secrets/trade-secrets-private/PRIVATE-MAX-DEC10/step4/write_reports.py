@@ -1,6 +1,6 @@
 """Writes the private reports from PRIVATE_COMBINE.json and PRIVATE_SIMS.json. Plain hyphens only, no claim text."""
 import json, re, os, datetime
-B = '/workspace/legal/trade-secrets-private/PRIVATE-MAX-DEC10/'; NB = '/workspace/legal/nuclear-private/PRIVATE-MAX-DEC10/'
+B = 'repo-path/legal/trade-secrets-private/PRIVATE-MAX-DEC10/'; NB = 'repo-path/legal/nuclear-private/PRIVATE-MAX-DEC10/'
 C = json.load(open(B + 'step4/PRIVATE_COMBINE.json')); S = json.load(open(B + 'sims/PRIVATE_SIMS.json'))
 P1, P2, X = C['P1'], C['P2'], C['compare']
 NOW = ' (America/Los_Angeles)'
@@ -89,6 +89,6 @@ t += '## 6. Counsel checks on novelty\n- PPA17-NOV: PPA-17 novelty note on PN-9C
 wr(B + 'COUNSEL-HANDOFF-SUMMARY.md', t)
 # ---------- nuclear pointer ----------
 nb = [i for i in C['items'] if i['id'] in ('NUC-43', 'ELEM-TRAP', 'ALCHEMY')]
-t = '# Nuclear pointer - PRIVATE MAX DEC10\n\nPRIVATE. Small units only, by project\'s rule. Written %s.\n\n- Nuclear-adjacent sealed items in the private max run: %s.\n- They were scored only against safety partners (walls, sensing, control, gates); all capability pairs were suppressed.\n- No nuclear, blast or element-change numbers were made or changed. Recapture rule holds (no over-unity).\n- Prior private nuclear runs in this folder remain the reference.\n- Main private results: /workspace/legal/trade-secrets-private/PRIVATE-MAX-DEC10/PRIVATE-RESULTS.md\n' % (NOW, ', '.join(i['id'] for i in nb))
+t = '# Nuclear pointer - PRIVATE MAX DEC10\n\nPRIVATE. Small units only, by project\'s rule. Written %s.\n\n- Nuclear-adjacent sealed items in the private max run: %s.\n- They were scored only against safety partners (walls, sensing, control, gates); all capability pairs were suppressed.\n- No nuclear, blast or element-change numbers were made or changed. Recapture rule holds (no over-unity).\n- Prior private nuclear runs in this folder remain the reference.\n- Main private results: repo-path/legal/trade-secrets-private/PRIVATE-MAX-DEC10/PRIVATE-RESULTS.md\n' % (NOW, ', '.join(i['id'] for i in nb))
 wr(NB + 'NUCLEAR-POINTER-PRIVATE.md', t)
 print('ok')

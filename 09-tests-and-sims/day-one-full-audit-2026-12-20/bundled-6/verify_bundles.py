@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os, glob, subprocess, hashlib, re, json
 import pypdf
-BASE='/workspace/legal/day-one-full-audit-2026-12-20'; SRC=BASE+'/packets'; OUT=BASE+'/bundled-6'
+BASE='repo-path/legal/day-one-full-audit-2026-12-20'; SRC=BASE+'/packets'; OUT=BASE+'/bundled-6'
 LAY=[('BUNDLE-01-MYSTERIUM-COMPUTE-TAMP',['B5-MYSTERIUM-UNF-COMPUTE-TAMP-001'],92),
 ('BUNDLE-02-MYSTERIUM-PN8H-UNF001',['B8-MYSTERIUM-PN8H-001','B2-MYSTERIUM-UNF-001'],91),
 ('BUNDLE-03-MYSTERIUM-HELIOMESH-PN5BD-UNF002',['B1-MYSTERIUM-HELIOMESH-001','B6-MYSTERIUM-UNF-PN5BD-001','B3-MYSTERIUM-UNF-002'],93),

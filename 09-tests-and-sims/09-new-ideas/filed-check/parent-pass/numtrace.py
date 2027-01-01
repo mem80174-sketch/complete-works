@@ -1,6 +1,6 @@
 import sys,re,glob;sys.path.insert(0,'.');from lib import *
 src='\n'.join(W)
-for f in glob.glob('/workspace/legal/private-log/*/CONVERSATION*.txt'):
+for f in glob.glob('repo-path/legal/private-log/*/CONVERSATION*.txt'):
     src+='\n'+open(f,errors='ignore').read()
 S=src.replace(',','')
 U=r'(?:mm|cm|km|m|nm|µm|um|kW|MW|GW|W|kWh|MWh|V|kV|A|°C|C|K|%|kPa|MPa|bar|psi|t|kg|g|h|s|ms|min|GB/s|TB/s|Gb/s|pJ/bit|GHz|MHz|x|×|L|m3|m²|m2|days?|years?)'

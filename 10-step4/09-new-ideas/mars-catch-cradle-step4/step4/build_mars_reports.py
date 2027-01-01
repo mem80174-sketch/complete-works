@@ -5,7 +5,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 
 os.umask(0o077)
-RUN_DIR = "/workspace/legal/09-new-ideas/mars-catch-cradle-step4-"
+RUN_DIR = "repo-path/legal/09-new-ideas/mars-catch-cradle-step4-"
 R = os.path.join(RUN_DIR, "step4")
 S = json.load(open(os.path.join(R, "MARS-STEP4-SUMMARY.json"), encoding="utf-8"))
 SIMS = S["sims"]
@@ -398,7 +398,7 @@ h = hashlib.sha256(open(tgz_path, "rb").read).hexdigest
 write600(tgz_path + ".sha256", f"{h}  SNAPSHOT-MARS-CATCH-CRADLE-STEP4-.tgz\n")
 print(f"Generated tarball ({os.path.getsize(tgz_path):,} bytes), sha256={h[:16]}...")
 
-ptr_path = "/workspace/legal/private-ideas/2026-12-22-mars-starship-catch-cradle-step4.md"
+ptr_path = "repo-path/legal/private-ideas/2026-12-22-mars-starship-catch-cradle-step4.md"
 ptr_md = f"""# Pre-Deployed Modular Mesh-Weave Mars/Lunar Starship Catch-Cradle & Unloading Pad — Step 4 Pointer (Dec 22, 2026)
 
 - **Master Row:** **#452** (INV452, 100% the project, private/unfiled, -).

@@ -2,7 +2,7 @@
 
 Status: pre-registered on 5 December 2026 , before any twin code for this test was written or run. This file is the plan. Results go in `FEEDING-TEST-RESULTS.md` after the run, and the commit that adds this file is meant to predate the results commit.
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 This is a **sensitivity design test** of a digital twin, not a physics measurement. It asks what a laboratory could detect if the "Feeding the other side" hypothesis of Addendum 9, part (f), were true. It cannot say whether nature does it. No rig has been built, no data have been taken, and nothing here is a detection.
 

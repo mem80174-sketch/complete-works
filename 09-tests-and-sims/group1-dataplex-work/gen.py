@@ -1,5 +1,5 @@
 import json
-OUT="/workspace/legal/outreach/group1-dataplex/"
+OUT="repo-path/legal/outreach/group1-dataplex/"
 H=8760; P=0.0896; GAL=264.172052; WPRICE=15.66/1000*GAL
 CAP=[(0.165,260172.0),(0.3655,576320.0)]
 PUE={"best":1.04355,"mid":1.10043,"worst":1.23726}
@@ -149,9 +149,9 @@ A("- Every figure is a model estimate, not benched. Nothing has been built or me
 A("")
 A("## What was checked")
 A("")
-A("- /workspace/legal/outreach/: the 17-company contacts and teasers file, the 3-state contacts file, the licensing teaser template, and the one-page mutual NDA draft.")
+A("- repo-path/legal/outreach/: the 17-company contacts and teasers file, the 3-state contacts file, the licensing teaser template, and the one-page mutual NDA draft.")
 A("- DataPlex records: the earth-sheltered data-center packet (JX-PPA-050, named Dataplex by project on Dec 11, 2026) and its Dec 10-11 run notes, and MYSTERIUM-BUNDLE-001 Part III (earth-sheltered computing halls, farm, mound city and regular versions).")
-A("- The Dec 20, 2026 day-one full audit folder and its Bundles 1-4 filing record. The DataPlex material is in MYSTERIUM-BUNDLE-001; the Bundles 1-4 specs filed Dec 20-21 do not contain it. No file named ACIS-251 or ACIS-5 with DataPlex numbers was found; the ACIS-5 note on file is a Dec 1 outreach record.")
+A("- The Dec 20, 2026 day-one full audit folder and its Bundles 1-4 filing record. The DataPlex material is in MYSTERIUM-BUNDLE-001; the Bundles 1-4 specs filed Dec 20-21 do not contain it. No file named ref-item-251 or ref-item-5 with DataPlex numbers was found; the ref-item-5 note on file is a Dec 1 outreach record.")
 A("- Public campus figures were checked on company, state, SEC and news pages on Dec 21, 2026.")
 A("")
 A("## the portfolio figures used (modeled, private)")
@@ -245,4 +245,4 @@ for i,t in enumerate(T,1):
     S += ["## Teaser %d - %s" % (i,t["name"]),"", "~~~", teaser(t), "~~~", ""]
 open(OUT+"01-GROUP1-NDA-SAFE-EMAILS.md","w").write("\n".join(E))
 open(OUT+"02-GROUP1-NDA-SAFE-TEASERS.md","w").write("\n".join(S))
-json.dump([{**t, "email": email(t), "teaser": teaser(t)} for t in T], open("/workspace/group1-dataplex-work/targets.json","w"), indent=1)
+json.dump([{**t, "email": email(t), "teaser": teaser(t)} for t in T], open("repo-path/group1-dataplex-work/targets.json","w"), indent=1)

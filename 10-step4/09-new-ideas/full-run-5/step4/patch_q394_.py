@@ -4,12 +4,12 @@
 - recording records ( /  / ): 'executed' = a check that every t-id they cite is in the words log and that the record's quoted words are found there.
 Writes only this pass's LOOP-RESULTS-.json (a backup of it is kept in scratch first)."""
 import sys,json,re,shutil
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import model_t4040u_t4041u as M
-R='/workspace/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import model_t4040u_t4041u as M
+R='repo-path/legal/09-new-ideas/full-run-/'
 P=R+'step4/LOOP-RESULTS-.json'; shutil.copy(P,R+'scratch/LOOP-RESULTS-.before-q394-patch.json')
 L=json.load(open(P)); S=L['sims']
-W=open('/workspace/legal/WORDS-MASTER.txt',encoding='utf-8',errors='replace').read()
+W=open('repo-path/legal/WORDS-MASTER.txt',encoding='utf-8',errors='replace').read()
 phys={n:getattr(M,n)() for n in ('paper_buoyancy_reserve','paper_stability_gm','paper_wave_and_depth','paper_run_resistance','paper_energy','paper_shell','paper_flood_layers','paper_versions_types')}
 done=[]
 for k in ('sim_q394_types_all_versions_','sim_q394_types_military_option_','sim_q394_types_onpaper_all_'):

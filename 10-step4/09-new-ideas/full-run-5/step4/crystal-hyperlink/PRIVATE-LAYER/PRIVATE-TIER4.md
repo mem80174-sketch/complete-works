@@ -1,5 +1,5 @@
 # PRIVATE-TIER4 (sealed; do not publish)
-Credit: the project, with the AI assistant review (Grok Bot). Twin-only numbers for the Tier 4 partner licensed-lab tests, per the 2:09- additions. Code: `tier4_licensed_lab_twins.py`; results: `tier4_licensed_lab_results.json`.
+Credit: the project, with the AI assistant review (project-tooling). Twin-only numbers for the Tier 4 partner licensed-lab tests, per the 2:09- additions. Code: `tier4_licensed_lab_twins.py`; results: `tier4_licensed_lab_results.json`.
 Scope guard: no source strength, flux, dose, shielding or handling content, and no acquisition guidance. Counts are DETECTED counts (a Poisson budget). A licensed facility (NRC-licensed, e.g. a university reactor lab or a national lab) owns its safety case, sources and approvals. Home rig stays KCl only.
 
 ## 1. Cf-252 decay-constancy under song/heat/light lock-in (twin)

@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/workspace/tiers-buildchains-work")
+sys.path.insert(0, "repo-path/tiers-buildchains-work")
 from common import *
 from content import *
 res = {}

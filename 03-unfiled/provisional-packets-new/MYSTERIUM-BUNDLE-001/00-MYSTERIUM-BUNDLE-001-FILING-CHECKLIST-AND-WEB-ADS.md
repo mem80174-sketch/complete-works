@@ -142,7 +142,7 @@ Compare this exact $65.00 total against the Patent Center fee page before clicki
 
 ---
 
-## 9. UPDATE AFTER ADDING THE FARM VERSION AND THE REGULAR VERSION WITHOUT A CITY (December 18, 2026, morning PT, the "Yes add please", audit-update)
+## 9. UPDATE AFTER ADDING THE FARM VERSION AND THE REGULAR VERSION WITHOUT A CITY (December 18, 2026, morning PT, the "Yes add", audit-update)
 
 - Backup of the packet before this change: backups-pre-add-audit-update/ (with SHA256SUMS.txt).
 - Specification: new Part III Section 5A, "Farm Version, Mound City Version, and Regular Version Without a City of the Earth-Sheltered Computing Hall Cluster (FIG. 17, FIG. 17A, FIG. 17B)", paragraphs [0133] to [0137]. It names the three versions together (farm, mound city, regular without a city) and gives the reasons for the regular version without a city: terrain, climate, and permits or law. The other regular placements without a city are included in [0136]: mountain or hill, desert, under water, and under an existing place. Paragraph [0094] (summary) and [0104] (brief description of drawings, now describing FIG. 17A and FIG. 17B) were extended. Assembly: step S1 [0156] (site survey selects the version), step S5 [0160] (finishing the farm surface or leaving the natural ground), and unified steps U1 and U8.

@@ -8,7 +8,7 @@ Verbatim, typo-accurate, logged, America/Los_Angeles:
 
 Verbatim, typo-accurate, logged, America/Los_Angeles: 
 
-Verbatim, typo-accurate, logged, America/Los_Angeles: "So do all Sims and tests please"
+Verbatim, typo-accurate, logged, America/Los_Angeles: "So do all Sims and tests"
 
 Public-physics sims and tests were run for #155 watt-to-bit, #156 no-recycle savings, heat-reuse/sewer recovery, and #33 clock/throttle brain. Public bounds/ceilings computed; the-specific hardware numbers named as real-world tests. Self-tests PASS. ev mid-edge remains 1.609 / 1.609. No invented ev. No over-unity. Headlines unchanged.
 

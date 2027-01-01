@@ -236,7 +236,7 @@ def md_to_pdf(md_text, out_pdf, header_left, header_right):
     os.chmod(out_pdf, 0o600)
 
 # --- 1. UPDATE MYSTERIUM-BUNDLE-001 ---
-b_orig_md = open("/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/backups-pre-all3-quantum-/01-MYSTERIUM-BUNDLE-001-SPECIFICATION.md").read()
+b_orig_md = open("repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/backups-pre-all3-quantum-/01-MYSTERIUM-BUNDLE-001-SPECIFICATION.md").read()
 abs_idx = b_orig_md.rfind("## ABSTRACT")
 b_head = b_orig_md[:abs_idx].rstrip()
 b_abs = b_orig_md[abs_idx:]
@@ -246,13 +246,13 @@ b_abs_upd = b_abs.rstrip() + " The disclosure further includes standalone modula
 b_new_md = b_head + "\n\n" + p5_md + "\n" + p6_md + "\n" + b_abs_upd
 # Clean any em-dashes just in case
 b_new_md = b_new_md.replace("\u2014", "-").replace("\u2013", "-")
-b_md_path = "/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/01-MYSTERIUM-BUNDLE-001-SPECIFICATION.md"
-b_pdf_path = "/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/01-MYSTERIUM-BUNDLE-001-SPECIFICATION.pdf"
+b_md_path = "repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/01-MYSTERIUM-BUNDLE-001-SPECIFICATION.md"
+b_pdf_path = "repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/01-MYSTERIUM-BUNDLE-001-SPECIFICATION.pdf"
 open(b_md_path, "w").write(b_new_md); os.chmod(b_md_path, 0o600)
 md_to_pdf(b_new_md, b_pdf_path, "Attorney Docket No.: MYSTERIUM-BUNDLE-001", "")
 
 # --- 2. UPDATE MYSTERIUM-Q4K-001 (Standalone All-3-Quantum-Types Packet) ---
-q_orig_md = open("/workspace/legal/provisional-packets-new/MYSTERIUM-Q4K-001/backups-pre-all3-quantum-/01-MYSTERIUM-Q4K-001-SPECIFICATION.md").read()
+q_orig_md = open("repo-path/legal/provisional-packets-new/MYSTERIUM-Q4K-001/backups-pre-all3-quantum-/01-MYSTERIUM-Q4K-001-SPECIFICATION.md").read()
 q_abs_idx = q_orig_md.rfind("## ABSTRACT")
 q_head = q_orig_md[:q_abs_idx].rstrip()
 q_abs = q_orig_md[q_abs_idx:]
@@ -261,8 +261,8 @@ qp3_md, q_next_p = make_part_pure_photonic("PART III", 10, 11, 12, 1000, q_next_
 q_abs_upd = q_abs.rstrip() + " Standalone modular Part II discloses a 2D/3D open-middle stacked-cup/half-pipe cryo-UHV trapped-ion quantum computing system (700) with 3D mirror/prism fluorescence collection (710), polarization-timed/shaking/distance and 0/1/2 parity encoding (800-804), golden-ratio recirculation (806), 9-barrel tripod QEC (808), and mandatory potted tamper zeroization (812-816). Standalone modular Part III discloses a zero-vacuum pure 3D all-photonic quantum computing system (1000) with micro-drilled 3D prism/mirror routing (1004), M=6 multiplexed Type-II fusion gates (1010), Euler-bend racetrack trimmers (1014), golden-ratio recirculation (1100), isolated 2-4 K cryo-SNSPD pod (1106), and mandatory potted tamper zeroization (1110-1114).\n"
 q_new_md = q_head + "\n\n" + qp2_md + "\n" + qp3_md + "\n" + q_abs_upd
 q_new_md = q_new_md.replace("\u2014", "-").replace("\u2013", "-")
-q_md_path = "/workspace/legal/provisional-packets-new/MYSTERIUM-Q4K-001/01-MYSTERIUM-Q4K-001-SPECIFICATION.md"
-q_pdf_path = "/workspace/legal/provisional-packets-new/MYSTERIUM-Q4K-001/01-MYSTERIUM-Q4K-001-SPECIFICATION.pdf"
+q_md_path = "repo-path/legal/provisional-packets-new/MYSTERIUM-Q4K-001/01-MYSTERIUM-Q4K-001-SPECIFICATION.md"
+q_pdf_path = "repo-path/legal/provisional-packets-new/MYSTERIUM-Q4K-001/01-MYSTERIUM-Q4K-001-SPECIFICATION.pdf"
 open(q_md_path, "w").write(q_new_md); os.chmod(q_md_path, 0o600)
 md_to_pdf(q_new_md, q_pdf_path, "PROVISIONAL PATENT APPLICATION SPECIFICATION", "Docket: MYSTERIUM-Q4K-001")
 

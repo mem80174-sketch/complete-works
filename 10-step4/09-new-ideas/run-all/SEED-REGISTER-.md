@@ -75,4 +75,4 @@ C-series compiled relay (-, compiled by parent; individual verbatims not in the 
 | | | "Yes try both" capsule + pill, both sides; cooling channels + reuse + all the cooling; hollow body maybe filled | RUN DONE: 09-new-ideas/run-shapes-/ (needs_sim 0; 2,090 items; 327/327 rows; 0 skipped). |
 | | (parent summary, not verbatim) | PICKED all 5 sealed battery choices SC--1..5 + the extras (link modes, dimples, traffic light, one-unit forms, fold hybrids), applied everything both ways | RUN DONE -> 09-new-ideas/run-picks-/ (needs_sim 0; 140 tests; nothing filed) |
 | | | "remember my latches thing......" | RUN DONE -> 09-new-ideas/run-full-/ (full all-vs-all 2,146 items; needs_sim 0; 145 tests; nothing filed) |
-| | | "... 10. See if flat is best... don't forget the bending flexible" (adopts all 10 sealed choices) | RUN DONE -> 09-new-ideas/run-adopt10-/ (2,171 items; 4,711,070 pairs; needs_sim 0; 154 tests; nothing filed) |
+| | | "... 10. See if flat is best... note the bending flexible" (adopts all 10 sealed choices) | RUN DONE -> 09-new-ideas/run-adopt10-/ (2,171 items; 4,711,070 pairs; needs_sim 0; 154 tests; nothing filed) |

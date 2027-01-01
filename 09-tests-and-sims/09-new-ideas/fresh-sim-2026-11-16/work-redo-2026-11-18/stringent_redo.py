@@ -2,7 +2,7 @@
 """PHASE D: process checks for the redo. Writes results/stringent_redo.json and ../STRINGENT-CHECK-redo-2026-11-18.md"""
 import os, re, json, hashlib, subprocess, glob
 from doc_common import *
-B=FS.parent; BK="/workspace/legal/backups/"; TSB=open("/tmp/tsb_redo").read.strip
+B=FS.parent; BK="repo-path/legal/backups/"; TSB=open("/tmp/tsb_redo").read.strip
 NEWDOCS=[MEDIA_DOC,INV_DOC,REP_DOC,Q_DOC,SUM_DOC]
 CHK=[]
 def chk(i,t,ok,d): CHK.append(dict(id=i,title=t,pass_=bool(ok),detail=d)); print(("PASS " if ok else "FAIL "),i,t,"|",d)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Dec 11, 2026 prior-art sync for the 17 built Batch 2 / 2b packets. Re-confirms every USPTO link (PDF retrieved Dec 11), labels every row OPENED / INTERNAL / LISTING, and adds rows for subject matter added to the specs on Dec 11.
 import re, json, subprocess
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 US=json.load(open(B+'packet-B2-runs/dec11-sync/uspto_status.json'))
 NOW=subprocess.run(['date','+%a %b %-d, %Y, %-I:%M %p'],capture_output=True,text=True).stdout.strip+' PT (America/Los_Angeles)'
 PA={'C':'packet-B2-chaos-uses/PRIOR-ART-CHECK.md','p384':'packet-384-desiccant-cooling/PRIOR-ART-CHECK.md','V':'packet-B2-vessel-gyro/PRIOR-ART-CHECK.md','F8':'packet-B2-see-through-relay/PRIOR-ART-CHECK.md','p044':'packet-B2-gel-ring-lightgate/PRIOR-ART-CHECK.md','p382':'packet-382-interlocking-layers/PRIOR-ART-CHECK.md','p046':'packet-B2-pipe-protection-sensing/PRIOR-ART-CHECK.md','HY':'packet-B2-hyperid-gel-medium/PRIOR-ART-CHECK.md','T':'packet-B2-two-note-trumpet/PRIOR-ART-CHECK.md','F7':'packet-B2-anatomy-sensing/PRIOR-ART-CHECK.md','p383':'packet-383-hybrid-store/PRIOR-ART-CHECK.md','p045':'packet-B2-waste-energy-hubs/PRIOR-ART-CHECK.md','PN9C':'packet-JX-PPA-039-PN-9C/PN-9C-prior-art-check.md','p047':'packet-B2-gravity-uses/PRIOR-ART-CHECK.md','p386':'ppa-386-lanes-draft/PRIOR-ART-CHECK-JX-PPA-040.md','CX':'packet-B2-unit-arrays-light-source/PRIOR-ART-CHECK.md','DC':'packet-B2-earth-sheltered-data-center/PRIOR-ART-CHECK.md'}

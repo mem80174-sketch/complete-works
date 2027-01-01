@@ -6,7 +6,7 @@ import math, random
 TOTAL=12
 DOCKET='MYSTERIUM-4MOD-001'
 W,H=letter; L,R,T,B=2.5*cm,1.5*cm,2.5*cm,1.0*cm
-OUT='/workspace/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17/MYSTERIUM-4MOD-001_Provisional_Drawings.pdf'
+OUT='repo-path/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17/MYSTERIUM-4MOD-001_Provisional_Drawings.pdf'
 def frame(c,fig,sub,s):
     c.setFont('Helvetica-Bold',16); c.drawCentredString(W/2,H-T-6,fig)
     c.setFont('Helvetica',9); c.drawCentredString(W/2,H-T-22,sub)

@@ -1,6 +1,6 @@
 import csv, os, json, collections
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-A='/workspace/legal/day-one-rebuild-2026-12-29/tests/all-things/'
+A='repo-path/legal/day-one-rebuild-2026-12-29/tests/all-things/'
 items={i['id']:i for i in csv.DictReader(open(A+'ITEMS.csv'))}
 links=list(csv.DictReader(open(A+'LINKS.csv')))
 N=['004','005']

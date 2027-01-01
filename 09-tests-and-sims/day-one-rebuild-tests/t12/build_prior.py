@@ -1,6 +1,6 @@
 import csv, re, os, glob
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-L='/workspace/legal/'
+L='repo-path/legal/'
 B10=L+'bundle-10-tensor-ceramic-overflow-2026-12-27/'
 B11=L+'bundle-11-3d-conical-stack-2026-12-27/'
 FR=L+'fair-retest-2026-12-29/'

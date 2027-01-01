@@ -1,5 +1,5 @@
 import re,json,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from docgen import topdf
 
 STD_NOTES=['LATER WORDS (, ): on the 55-row parts and problems sheet noted "". Every distinguishing part, design choice and fourth part listed on that sheet is therefore ACCEPTED, and each remains an optional design choice, accepted by project  (not reworded as the idea). INVENTORSHIP FLAG STAYS: accepting optional proposals is not the same as conceiving them; counsel decides inventorship (USPTO revised guidance of Nov 28, 2025, Fed. Reg. 2025-21457: AI is a tool; only a natural person who conceives the complete invention is an inventor).',
@@ -117,7 +117,7 @@ class Draft:
         w('')
         w('## Notes and open items')
         import os
-        _rj=json.load(open('/workspace/legal/09-new-ideas/run-pick5-/scratch/related.json')) if os.path.exists('/workspace/legal/09-new-ideas/run-pick5-/scratch/related.json') else {}
+        _rj=json.load(open('repo-path/legal/09-new-ideas/run-pick5-/scratch/related.json')) if os.path.exists('repo-path/legal/09-new-ideas/run-pick5-/scratch/related.json') else {}
         _key=s.pn.split(' ')[0]
         _rel=[_rj[_key]] if _key in _rj else []
         for n in list(s.notes)+_rel+STD_NOTES: w('- '+n)

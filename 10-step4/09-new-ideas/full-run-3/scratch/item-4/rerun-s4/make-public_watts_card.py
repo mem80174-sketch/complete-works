@@ -11,9 +11,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W = 1080
 M = 48
 INNER = 28
-ASSET = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/card-assets-")
-OUT_PNG = Path("/workspace/cards/PUBLIC-WATTS-BRIEFING--.png")
-OUT_IDX = Path("/workspace/cards/INDEX---PUBLIC-WATTS.md")
+ASSET = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/card-assets-")
+OUT_PNG = Path("repo-path/cards/PUBLIC-WATTS-BRIEFING--.png")
+OUT_IDX = Path("repo-path/cards/INDEX---PUBLIC-WATTS.md")
 FONT_R = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 FONT_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 FONT_I = "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf"

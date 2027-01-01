@@ -1,6 +1,6 @@
 # DIGITAL TWINS (open code)
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 **A digital twin validates sensitivity and the analysis pipeline. It cannot prove new physics.** Every extra term is HYPOTHETICAL and has a coupling dial eps (0 = standard physics).
 

@@ -2,10 +2,10 @@
 now over the words log through  (loader_) and the inventions master row text. Read-only. Finds the numbers with units only;
 does not assign them to specs (that needs the row context); rows with no number from the words stay needs_sim. Nothing invented."""
 import csv, re, json, os, sys
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; sys.path.insert(0,S)
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; sys.path.insert(0,S)
 from loader_t4121u import load
 M={m['id']:m for m in load}
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read.split('\n')
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read.split('\n')
 rowl={}
 for l in MT:
     m=re.match(r'^\| *(\d+) *\|',l)

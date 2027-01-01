@@ -2,7 +2,7 @@
 
 Labels used throughout: **[measured]** = computed from the published mp3 files with the scripts in `../figures/`; **[code]** = taken from `../music/MUSICAL-EQUATION.md`, `MUSICAL-EQUATION-PARAMS.json`, `PUBLIC-VOICES.json` or the mock-array twin numbers in `../figures/ping_map_data.json`; **HYPOTHESIS** = the sketch ideas, not tested. Nothing here is a detection. The generator scripts for the tracks are not in this repository, so where a cause is read from the equation file and the audio but not from the generator, the text says so.
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 ## 1. What you hear, in the words, and what it is
 

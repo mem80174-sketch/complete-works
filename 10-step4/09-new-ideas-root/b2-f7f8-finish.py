@@ -1,7 +1,7 @@
 import sys, json, subprocess, re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/released-four-dec10')
 from finish_packet import finish
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 T7=open(B+'packet-B2-anatomy-sensing/src/PPA-B2F7-spec.md').read().split('## TITLE\n')[1].split('\n')[0]
 T8=open(B+'packet-B2-see-through-relay/src/PPA-B2F8-spec.md').read().split('## TITLE\n')[1].split('\n')[0]
 out={}

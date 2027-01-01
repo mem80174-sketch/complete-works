@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/screen')
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/screen')
 from art_pn4 import ART4
 from art_pn5 import ART5
 from art_pn123 import ART123
@@ -6,7 +6,7 @@ from narrow_data import NAR4,DEMOTE4,NAR5,G,GNAME
 from ppa21_data import FAM
 from twin_data import ITEMS
 from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 L=[]; w=L.append
 w('# PRIOR-ART CLAIM SCREEN — all drafts ()\n')
 w('**PRIVATE. Free web-search screen only.** Prepared Sat Nov 28, 2026 (Pacific time). Claim text was read where the search result showed it; otherwise the abstract or summary was read. NOT a freedom-to-operate opinion, NOT a legal-status or expiry check, NOT a counsel search. A hit means "read this before filing and narrow the claim", not "blocked". Links are the public pages the search returned; a few are search-index copies (exa.ai library, patents.justia, freepatentsonline, Google Patents), and non-patent items are labelled (paper / article).\n')

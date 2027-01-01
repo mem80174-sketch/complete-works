@@ -1,6 +1,6 @@
 /-
   PRIVATE - TRADE SECRET - DO NOT SHARE
-  ACIS-151 Wave-3: Syldrun check-timing controller and Switchoff threshold.
+  ref-item-151 Wave-3: Syldrun check-timing controller and Switchoff threshold.
   Scope of what is proven: the discrete controller logic below. Not proven here:
   the unpredictability of the CSPRNG itself (a cryptographic assumption), and any
   physical sensor or hardware property.

@@ -69,7 +69,7 @@ chk("S11","Order: content.py was last changed before every sim result file (sims
 # S12 quotes from the words exist in logs (pre-this-pass backup + words files)
 def norm(t):
     t=t.replace("“",'"').replace("”",'"').replace("’","'").replace("‘","'"); return re.sub(r"\s+"," ",t).lower
-bk=sorted(glob.glob("/workspace/legal/backups/IDEA-PRISM-OPTICAL-STACK.md.pre-space-recombine-*"))[0]
+bk=sorted(glob.glob("repo-path/legal/backups/IDEA-PRISM-OPTICAL-STACK.md.pre-space-recombine-*"))[0]
 corp=norm(open(bk,errors="ignore").read)
 for f in ["project-WORDS-FROM-CHAT.txt","project-WORDS-FULLTEXT-CHECK.txt","project-WORDS-ORIGINAL6-ERA.txt","DECISIONS-ROUND-2026-11-17.md"]:
     p=FS+f

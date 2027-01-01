@@ -62,7 +62,7 @@ Inventorship 100% the project. review is not a co-inventor.
 
 ---
 
-A later process request, (America/Los_Angeles), confirmed that these folds are logged into step 4 and ran a fresh softcheck. CARD1, CARD2, SYL-S1, and SYL-S2 remain adjust_keep / open; none were solved. See STEP4--UNLOCKED-LOG-AND-CARD-CHECK.md.
+A later process request, (America/Los_Angeles), confirmed that these folds are logged into step 4 and ran a fresh softcheck. CARD1, CARD2, SYL-S1, and SYL-S2 remain adjust_keep / open; none were solved. See STEP4--UNLOCKED-LOG-AND-CARD-repository-notes.
 
 ---
 

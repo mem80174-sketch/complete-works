@@ -1,7 +1,7 @@
 # Step 4 Results - U.S. Waste-to-Mobility Closed-Loop System (Dec 24, 2026)
 
 - **Inventor:** the project (sole inventor; review is not a co-inventor). Private, unfiled. Nothing filed, sent, paid or published.
-- **Request:** "Step4 please", on the combine requested for in  and "Not the mats list ofc".
+- **Request:** "Step4", on the combine requested for in  and "Not the mats list ofc".
 - **Scope:** messages - (Dec 24, 2026, 10:56-). The plentiful-materials list itself is context only; the materials selected from it are in scope.
 - **Method:** first-order stoichiometry and mass balance, published electricity bounds, labelled scenario assumptions. Sims are pointers, not proof. No over-unity.
 - **Unit tests:** Ran 16 tests in 0.003s, ALL PASS.

@@ -1,10 +1,10 @@
 """: add ONLY the missing the entries to the LIVE STEP4-SIM-LIBRARY/REGISTRY.json (entries appended; nothing else touched; same indent=1 format the loader reads).
 Run once after backup. Also runs the four new models IN ISOLATION (not a loop, not the separate rankings) and writes RESULTS--INOUT-ISOLATED.json."""
 import json, sys, hashlib, os, time
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; sys.path.insert(0,S)
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; sys.path.insert(0,S)
 import sims_t4128u as M, newk_t4128u as NK
-LIVE='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
-OUTR='/workspace/legal/09-new-ideas/full-run-/RESULTS--INOUT-ISOLATED.json'
+LIVE='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'
+OUTR='repo-path/legal/09-new-ideas/full-run-/RESULTS--INOUT-ISOLATED.json'
 ADD='2026-12-03 - (the instructions: always put new items/sims/results into the master; sims derive size/capacity from the made things + public physics + size references; outside/inside tests that were supposed to be in)'
 RES={i:f for i,f in M.MODELS.items}
 json.dump({'run':'- ISOLATED execution of the four new models only (no loop, no combine, no separate rankings)','at':time.strftime('%Y-%m-%d %H:%M:%S PT'),'results':RES},open(OUTR,'w'),indent=1,default=str); os.chmod(OUTR,0o600)

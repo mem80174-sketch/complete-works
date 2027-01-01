@@ -143,7 +143,7 @@ Multi-pass loop loss compounds quadratically in two-photon entanglement (\`eta^2
 ## 5. Module 5 - Target #4: Cryo-Stable Hex-Wall Couplers + OIS/Gyro + Clean-Room Fabrication 
 
 ### 5A. Head-to-Head Cryogenic Coupler Alignment & Loss (300 K -> 4 K + 1-2 Hz Pulse-Tube Vibration)
-Baseline verification: 10 um lateral shift on bare single-mode (\`w0 = 2.5 um\`) = **69.4871 dB**; expanded-beam microlens (\`w_exp = 31.3 um\`) = **0.4433 dB** (exact match to ACIS-239).
+Baseline verification: 10 um lateral shift on bare single-mode (\`w0 = 2.5 um\`) = **69.4871 dB**; expanded-beam microlens (\`w_exp = 31.3 um\`) = **0.4433 dB** (exact match to ref-item).
 Active OIS / cryo-piezo tip-tilt + gyro feedback (30 dB loop gain at 1-2 Hz) suppresses pulse-tube vibration from **2.800 um rms / 0.150 mrad** down to **0.0885 um rms / 0.00474 mrad**.
 
 | Coupler Family | Static Shift \`dx\` (um) | Bare SM Static Loss (dB) | Expanded-Beam Static Loss (dB) | Exp-Beam + 1-2 Hz Vib (dB) | Exp-Beam + OIS/Gyro (dB) | Binding Risk | Serviceability |

@@ -1,7 +1,7 @@
 """Claim review, prior-art check, held list, filing card and README for PN-9B and PN-9C ()."""
 import json, os
 from pk import *
-BASE = '/workspace/legal/09-new-ideas/'
+BASE = 'repo-path/legal/09-new-ideas/'
 PA = {}
 PA['PN-9B'] = dict(rows=[
  ('US 10,928,585 B2 (Micron, granted 2021-02-23)', 'https://patents.google.com/patent/US10928585B2/en', 'a DIMM whose board has an optical routing layer; memories optically coupled to an optical connector, powered through the board', 'optical memory on a DIMM (claims 1, 2, 4)', 'towers sized to the slot link ceiling; hold-until-change towers of the filed PPA-FS-A; three-path buyer family with and without the control layer'),

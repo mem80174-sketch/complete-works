@@ -1,9 +1,9 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from drafts_lib import *
 import simlib as S
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 sr=S.septic_ride_through_t3187u; vf=S.vault_flood_cool_t3187u; ai=S.apt_hp_ice_t3187u; hy=S.hypocaust_wall_t3206u
 d=Draft('PN-7','JX-PPA-029 (proposed)','Water-side building retrofits: a sewage-rated pump ride-through with a spider service dock; a flood-water heat sink with protective mats for network vaults; an isolated, backflow-safe in-unit heat-pump loop rejecting into a fibre-ice store under a remainder cap; and a managed passive wall loop',
  'The invention relates to retrofits for existing buildings and utility vaults that handle water: keeping a sewage pit pumping through a power failure, cooling equipment in a flooded network vault, rejecting the heat of in-unit heat pumps into a fibre-ice store on an isolated loop, and moving heat passively through channels in walls.',

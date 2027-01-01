@@ -1,5 +1,5 @@
 import json,re,glob
-B='/workspace/legal/day-one-rebuild-2026-12-29/'
+B='repo-path/legal/day-one-rebuild-2026-12-29/'
 W=[json.loads(l) for l in open(B+'WORDS-COMPLETE.jsonl')]
 idx={w['id']:i for i,w in enumerate(W)}
 corpus=''

@@ -2,11 +2,11 @@
 (doubling / halving until the sim's verdict class has not changed for 10 doublings each way; grid bounds of range() 3 doublings). A verdict class that changes inside the walk is
 reported with the crossover; the item cannot keep the all-true mark on a verdict that flips inside the walk of a value the run chose."""
 import sys,ast,inspect,textwrap,copy,json,math,re,signal,types
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as SL
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as SL
 class _TO(Exception): pass
 def _al(*a): raise _TO()
 signal.signal(signal.SIGALRM,_al)
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 def fsrc(path,name):
     t=ast.parse(open(path).read())
     for n in t.body:
@@ -61,5 +61,5 @@ for sid,(where,name) in TARGETS.items():
         rows.append({'line':c0.lineno,'recorded_value':c0.value,'kind':'grid bound' if isg else 'value','verdict_changes':ch,'stopped_by':err})
     mv=[r for r in rows if r['verdict_changes']]
     out[sid]={'function':name,'verdict_class_at_recorded_inputs':bv,'inputs_walked':len(rows),'inputs_that_flip_the_verdict':len(mv),'worst_mid_best_moved_in_the_walk':(True in nums_moved),'verdict_follows_the_numbers':not ((True in nums_moved) and not mv),'flips':mv,'all':rows}
-json.dump(out,open('/workspace/legal/09-new-ideas/full-run-/SERVING-SIM-INPUT-WALK-.json','w'),indent=1,default=str)
+json.dump(out,open('repo-path/legal/09-new-ideas/full-run-/SERVING-SIM-INPUT-WALK-.json','w'),indent=1,default=str)
 for k,v in out.items(): print(k,v.get('verdict_class_at_recorded_inputs'),v.get('inputs_walked'),v.get('inputs_that_flip_the_verdict'),v.get('verdict_follows_the_numbers'),v.get('note',''))

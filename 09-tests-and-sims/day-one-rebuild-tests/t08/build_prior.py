@@ -2,7 +2,7 @@ import json, csv, os
 H=os.path.dirname(os.path.abspath(__file__))
 J=lambda n: json.load(open(H+'/raw/'+n+'.json'))
 V,E,F,P,S,R,X=J('versions'),J('ecosystem'),J('float'),J('partners'),J('search'),J('retest'),J('extra')
-pc='/workspace/legal/private-concepts/'; rv='/workspace/rev6-prov/'
+pc='repo-path/legal/private-concepts/'; rv='repo-path/rev6-prov/'
 f0=lambda x:f'{x:.0f}'
 C=E['cartridges']; D=C['bays']['drop_in']
 rows=[
@@ -52,12 +52,12 @@ rows=[
 ('monitor thermal',rv+'staged_monitor/monitor_thermal.py','display heat','partners.py 040','display partner only'),
 ('GEM study',rv+'staged_gem/gem_sim2.py','GEM carrier','partners.py top_tier_compute','about even with a board'),
 ('compute screen match',rv+'staged_specs/compute_screen_match.py','RTX 5080 class gives about 73 fps','extra.py floor_0p8',f"matches the conservative case: {f0(X['floor_0p8']['0.09']['fps'])} fps"),
-('4K ray tracing check','/workspace/legal/09-new-ideas/console-4k-rt-check-2026-12-19/run_console_4k_rt_check.py','only tandem clears 60 fps RT','retest.py rt_stack; extra.py',f"holds for 5080 class; a 5090 clears it alone if die resistance is under {X['Rdie_for_60fps_RT']:.3f} K/W"),
-('fair retest console','/workspace/legal/fair-retest-2026-12-29/batch1-devices/13-console/console.py','shape does not change cooling','versions.py shell_physics','holds'),
-('fair retest reviewed','/workspace/legal/fair-retest-2026-12-29/batch1-reviewed/13-console/console2.py','taller fins help a little','retest.py heights','holds'),
-('fair retest fins','/workspace/legal/fair-retest-2026-12-29/batch1-reviewed/13-console/fins2.py','fin material and height','versions.py optimized','heat pipes matter most'),
-('levitating console sim','/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/part8_sim/levit_console_b09mats_sim.py','5 to 32 W hover, 88% wireless, 360 degree cooling','float_model.py; search.py tiers','filed magnets float at 51 to 65 mm; wireless loss similar; passive shell cannot shed 150 W'),
-('fair retest float','/workspace/legal/fair-retest-2026-12-29/batch3-devices/tests/041_float/test.py','about 32 W wireless loss','float_model.py wpt','holds'),
+('4K ray tracing check','repo-path/legal/09-new-ideas/console-4k-rt-check-2026-12-19/run_console_4k_rt_check.py','only tandem clears 60 fps RT','retest.py rt_stack; extra.py',f"holds for 5080 class; a 5090 clears it alone if die resistance is under {X['Rdie_for_60fps_RT']:.3f} K/W"),
+('fair retest console','repo-path/legal/fair-retest-2026-12-29/batch1-devices/13-console/console.py','shape does not change cooling','versions.py shell_physics','holds'),
+('fair retest reviewed','repo-path/legal/fair-retest-2026-12-29/batch1-reviewed/13-console/console2.py','taller fins help a little','retest.py heights','holds'),
+('fair retest fins','repo-path/legal/fair-retest-2026-12-29/batch1-reviewed/13-console/fins2.py','fin material and height','versions.py optimized','heat pipes matter most'),
+('levitating console sim','repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/part8_sim/levit_console_b09mats_sim.py','5 to 32 W hover, 88% wireless, 360 degree cooling','float_model.py; search.py tiers','filed magnets float at 51 to 65 mm; wireless loss similar; passive shell cannot shed 150 W'),
+('fair retest float','repo-path/legal/fair-retest-2026-12-29/batch3-devices/tests/041_float/test.py','about 32 W wireless loss','float_model.py wpt','holds'),
 ('HyperID review','tests/t08a-review/RESULT.md','crystal and HyperID on the console core','partners.py top_tier_compute','crystal about 5% ahead; HyperID modules behind'),
 ('GEM and interconnect combos','tests/t04-combos/RESULT.md','GEM about even with a board','partners.py top_tier_compute','carried into the top tier'),
 ('math and lane system','tests/t12/RESULT.md','about even on ordinary data','COMBOS-OWED','not rerun inside the console'),
@@ -66,8 +66,8 @@ with open(H+'/PRIOR-TESTS.csv','w',newline='') as f:
     w=csv.writer(f); w.writerow(['test','path','earlier_claim','retested_in','retest_finding']); w.writerows(rows)
 with open(H+'/private/PRIOR-TESTS-PRIVATE.csv','w',newline='') as f:
     w=csv.writer(f); w.writerow(['test','path','earlier_claim','retested_in','retest_finding'])
-    w.writerow(['fluid levitation core','/workspace/legal/trade-secrets-private/LOAD-BEARING-FLUID-LEVITATION-DEC11/sims/sim_fluid_levitation_core.py','trapped-field superconducting bearing carries the load','private/private_model.py; float_model.py fluid','cooler cost 10 to 139 W per watt of cryostat load'])
-    w.writerow(['sealed hybrids','/workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/run_sealed_hybrids.py','sealed hybrid combinations','private/COMBOS-OWED-PRIVATE.csv','not rerun'])
+    w.writerow(['fluid levitation core','repo-path/legal/trade-secrets-private/LOAD-BEARING-FLUID-LEVITATION-DEC11/sims/sim_fluid_levitation_core.py','trapped-field superconducting bearing carries the load','private/private_model.py; float_model.py fluid','cooler cost 10 to 139 W per watt of cryostat load'])
+    w.writerow(['sealed hybrids','repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/run_sealed_hybrids.py','sealed hybrid combinations','private/COMBOS-OWED-PRIVATE.csv','not rerun'])
 b=S['top'][0]
 bc=[
 ('amphitheater study','center hot core with fans around','same fans and fin volume',f"ties center fan with heat pipes at {f0(R['center_core_hp'])} W"),

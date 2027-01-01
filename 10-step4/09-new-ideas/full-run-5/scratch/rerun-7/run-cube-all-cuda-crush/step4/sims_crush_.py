@@ -4,7 +4,7 @@ K8V4 ~ KV8 and K4V2 ~ KV4 (perplexity, 9 models); nearly lossless 3.25-bit on ma
 Best public setup = TriAttention compaction (any interval) + KIVI/KVQuant/KVTuner packing (incl. K8V4, K4V2)
 + ArkVale-style recall of evicted pages over PCIe or NVLink-C2C (GH200, public) + SGLang token pages."""
 import json, math, itertools, sys
-OLD = '/workspace/legal/09-new-ideas/run-cuda-w11-/step4/'
+OLD = 'repo-path/legal/09-new-ideas/run-cuda-w11-/step4/'
 G = json.load(open(OLD + 'PAGED-GRID-.json')); W = json.load(open(OLD + 'SIM-W11-.json'))
 a = W['calib']['a_ms'] / 1e3; b = W['calib']['b_us_per_slot'] / 1e6; SCALE = W['calib']['scale_to_public']
 LAYERS, KVH, HD = 36, 8, 128; BYTES16 = 2 * LAYERS * KVH * HD * 2; POSMETA = 4 * KVH * LAYERS; L = 32768

@@ -1,27 +1,27 @@
 {
- "what": "Blind residual-search protocol, frozen before unblinding. This addendum does not overwrite PUBLIC-METHOD.md.",
- "credit": "the project, with the AI assistant review (Grok Bot)",
- "frozen_before_unblind": true,
- "search": {
-  "residual_definition": "r(t) = s_measured(t) - s_model(t), where s_model is the musical equation (all voices, percussion, filters, decay tails, gates). In this run the WAV is generated from the equation, so r(t) before quantization is numerical error; after 16-bit, r includes quantization. Raw per-note and full-mix residual arrays are saved and are never discarded.",
-  "spectrum": "One-sided rFFT, Hann window, median-smoothed noise floor, line search for isolated peaks.",
-  "threshold": "A peak is a candidate if its local SNR z >= z_local corresponding to a global 5-sigma after look-elsewhere over n_bins_independent * n_songs * n_conditions. zthr = the usual family-wise 5-sigma threshold.",
-  "controls": [
-   "silent (zeros)",
-   "phase-shuffled surrogate of the residual",
-   "detuned model (each f_k * 2**(15/1200))",
-   "random-line / random-notch"
-  ],
-  "injection_recovery": "Inject known sinusoids at a grid of SNRs into the residual, rerun the frozen pipeline, report detection fraction vs SNR. Limits are quoted only with this recovery curve.",
-  "unblind_rule": "Unblind once. No threshold retuning after looking.",
-  "leftovers": "Leftover / rounding-trick remainders stay routed to the feedback and noise term F_fb(t)."
- },
- "protocol": {
-  "play": "Each top song, forward and inverted, as harmonica harmonics across the dent, with DENT-SWEEP and ANGLES.",
-  "measure_inside": "Dent volume and declared focal point: gain, spectrometer, decay/heat, residuals.",
-  "measure_outside": "A ring of stations beyond the dent rim, plus a far-field station: noise, waves, heat, light, residuals.",
-  "primary_metric": "Inside-minus-outside difference, forward vs inverse, against controls.",
-  "overlay": "(a) forward+inverse sum (null test). In a linear model they cancel; the residual measures nonlinearity or system-added content, vs the linear-model and numerical floors. (b) inside/outside coherence, cross-correlation, transfer, difference map. (c) overlay (a) and (b)."
- },
- "privacy": "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded."
+  "what": "Blind residual-search protocol, frozen before unblinding. This addendum does not overwrite PUBLIC-METHOD.md.",
+  "credit": "the project, with the AI assistant review (project-tooling)",
+  "frozen_before_unblind": true,
+  "search": {
+    "residual_definition": "r(t) = s_measured(t) - s_model(t), where s_model is the musical equation (all voices, percussion, filters, decay tails, gates). In this run the WAV is generated from the equation, so r(t) before quantization is numerical error; after 16-bit, r includes quantization. Raw per-note and full-mix residual arrays are saved and are never discarded.",
+    "spectrum": "One-sided rFFT, Hann window, median-smoothed noise floor, line search for isolated peaks.",
+    "threshold": "A peak is a candidate if its local SNR z >= z_local corresponding to a global 5-sigma after look-elsewhere over n_bins_independent * n_songs * n_conditions. zthr = the usual family-wise 5-sigma threshold.",
+    "controls": [
+      "silent (zeros)",
+      "phase-shuffled surrogate of the residual",
+      "detuned model (each f_k * 2**(15/1200))",
+      "random-line / random-notch"
+    ],
+    "injection_recovery": "Inject known sinusoids at a grid of SNRs into the residual, rerun the frozen pipeline, report detection fraction vs SNR. Limits are quoted only with this recovery curve.",
+    "unblind_rule": "Unblind once. No threshold retuning after looking.",
+    "leftovers": "Leftover / rounding-trick remainders stay routed to the feedback and noise term F_fb(t)."
+  },
+  "protocol": {
+    "play": "Each top song, forward and inverted, as harmonica harmonics across the dent, with DENT-SWEEP and ANGLES.",
+    "measure_inside": "Dent volume and declared focal point: gain, spectrometer, decay/heat, residuals.",
+    "measure_outside": "A ring of stations beyond the dent rim, plus a far-field station: noise, waves, heat, light, residuals.",
+    "primary_metric": "Inside-minus-outside difference, forward vs inverse, against controls.",
+    "overlay": "(a) forward+inverse sum (null test). In a linear model they cancel; the residual measures nonlinearity or system-added content, vs the linear-model and numerical floors. (b) inside/outside coherence, cross-correlation, transfer, difference map. (c) overlay (a) and (b)."
+  },
+  "privacy": "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded."
 }

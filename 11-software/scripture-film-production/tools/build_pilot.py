@@ -1,5 +1,5 @@
 import json, subprocess, re, os, hashlib
-os.chdir('/workspace/scripture-film-production')
+os.chdir('repo-path/scripture-film-production')
 W='work'; O='output'; os.makedirs(f'{W}/clips',exist_ok=True); os.makedirs(O,exist_ok=True)
 verses=json.load(open('pilot-script.json'))['verses']
 def dur(p): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p],capture_output=True,text=True).stdout)

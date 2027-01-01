@@ -5,7 +5,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/coal-stack-refinery-step4-"
+RUN = "repo-path/legal/09-new-ideas/coal-stack-refinery-step4-"
 V3D = RUN + "/v3-step4"
 D3 = json.load(open(V3D + "/SIM-V3-RESULTS.json"))
 D2 = json.load(open(RUN + "/step4/SIM-V2-RESULTS.json"))
@@ -185,7 +185,7 @@ while i < len(lines):
 pdf = RUN + "/RESULTS-V3.pdf"
 SimpleDocTemplate(pdf, pagesize=letter, leftMargin=40, rightMargin=40, topMargin=40, bottomMargin=40).build(story)
 
-P = "/workspace/legal/private-ideas/2026-12-22-coal-stack-subfurnace-refinery-step4.md"
+P = "repo-path/legal/private-ideas/2026-12-22-coal-stack-subfurnace-refinery-step4.md"
 pt = open(P).read()
 if "## v3" not in pt:
     x = D3["full_500_v3"]

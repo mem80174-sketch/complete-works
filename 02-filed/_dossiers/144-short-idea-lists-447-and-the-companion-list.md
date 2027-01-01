@@ -43,7 +43,7 @@
 
 ### Light, paths and carriers
 
-- capsule-style jumping and hopping on the paths kept in the cup-guide design (5 "Don't forget the jumping and... (P; T/31.txt:164)
+- capsule-style jumping and hopping on the paths kept in the cup-guide design (5 "note the jumping and... (P; T/31.txt:164)
 - cup-guide P-tier: printed guide rail with one-way detents, cups hold and ricochet the whole way; keep the jumping... (M, adopted pick; T/31.txt:221)
 - the speed-boost / slow-down scheduling (effective, bursty traffic only; not peak TB/s) (P; T/31.txt:232)
 - the Card 1 path/road system: cul-de-sacs (buffer/turnaround pockets), circular/ring or other shapes... (C; T/31.txt:241)
@@ -211,7 +211,7 @@
 - Deep bore under the passes (Cajon/Mountain Pass, In-Ko-Pah) so static lift falls toward the end elevation; geotech +... (M, adopted pick; T/31.txt:1179)
 - brackish groundwater desal supplements inland (v1 turn 1) (C; T/31.txt:1933)
 - water v2.1: #321 + picks #130 exchanges, #131 flex, #132 turbines, #135 fault vault (combine) (P; T/31.txt:2146)
-- the water plan built on Grok Build, FILLED from the Sep 29 2026 Grok share (row #321) (P; T/31.txt:2243)
+- the water plan built on project-tooling Build, FILLED from the Sep 29 2026 project-tooling share (row #321) (P; T/31.txt:2243)
 - Desal as the flexible load for the drag arrays: run plants at normal size and buy/run harder in surplus-wind hours,... (P, adopted pick; T/31.txt:2276)
 - First-plant mineral pilot train: Mg(OH)2 + bromine + salt, sales capped to market size (wt_brine_minerals_98), as... (M, adopted pick; T/31.txt:2324)
 - 1-1.5 MAF/yr from 800-1,200 MGD SWRO fleet Pacific + Gulf (v1 turn 7) (P; T/31.txt:2338)
@@ -225,7 +225,7 @@
 - Ground-side water, not space water: pair the #79 solar island plant with coastal desalination (~3.5 kWh/m3)... (M, adopted pick; T/32.txt:1007)
 - In-line turbines on downhill legs after each pass recover ~80-90% of the drop (never over-unity;... (M, adopted pick; T/32.txt:1018)
 - Fault-crossing segment for the LA->Las Vegas line (San Andreas at Cajon): flexible/oversized vault + Syldrun... (M, adopted pick; T/32.txt:1029)
-- Water model (Grok's): ocean-primary seawater desal on Pacific and Gulf coasts, screened low-velocity intakes, about... (M, adopted pick; T/32.txt:1136)
+- Water model (project-tooling's): ocean-primary seawater desal on Pacific and Gulf coasts, screened low-velocity intakes, about... (M, adopted pick; T/32.txt:1136)
 - secondary inland interbasin tunnels, pipelines, aqueduct links, rail/truck for unreached areas (v1 turn 7) (P; T/32.txt:1501)
 
 ### Coastal barriers, waves and islands
@@ -270,15 +270,15 @@
 
 - Two-section drive pair: the individual drive sections travel as two coupled self- driving units, each <=40 ft,... (M, adopted pick; T/31.txt:1259)
 - See-through A-pillar / blind-spot kit for trucks, RVs and the #305 road sections: camera + display panel, or a... (M, adopted pick; T/31.txt:1359)
-- Split drive: hydraulic cylinders + linear guides + shear pins, about 1.38 m stroke a side (Grok) / other. (M, adopted pick; T/31.txt:1716)
-- Closed box: 45 ft x 102 in x 11 ft 6 in (Grok; 45 ft and 102 in are already... (M, adopted pick; T/31.txt:1725)
-- Outriggers hold the body while (Grok; filed PPA-1 already has... (M, adopted pick; T/31.txt:1738)
-- Robot docks: both humanoid robots charge in side docks and walk out on catwalks after pins unlock (Grok). (M, adopted pick; T/31.txt:1747)
+- Split drive: hydraulic cylinders + linear guides + shear pins, about 1.38 m stroke a side (project-tooling) / other. (M, adopted pick; T/31.txt:1716)
+- Closed box: 45 ft x 102 in x 11 ft 6 in (project-tooling; 45 ft and 102 in are already... (M, adopted pick; T/31.txt:1725)
+- Outriggers hold the body while (project-tooling; filed PPA-1 already has... (M, adopted pick; T/31.txt:1738)
+- Robot docks: both humanoid robots charge in side docks and walk out on catwalks after pins unlock (project-tooling). (M, adopted pick; T/31.txt:1747)
 - Stock list: tire stack, oil drums, gas cans, DC charge cabinet, compressor, extinguisher, fluids, side bins with... (M, adopted pick; T/31.txt:1756)
-- Power nose with no seats holding (Grok's form of... (M, adopted pick; T/31.txt:1766)
+- Power nose with no seats holding (project-tooling's form of... (M, adopted pick; T/31.txt:1766)
 - pros cons of making it 40ft, versions compliant to each state, optimal sizes whether 45 or whatever, for all things... (P; T/31.txt:2082)
 - Opening pattern: sides slide out, nose slides forward, tail splits, floor leaves with the shells, roof opens... (M, adopted pick; T/32.txt:1113)
-- SPLITBAY job presets from Grok's model (brakes, tires, 12 V, coolant, bushings) with bin counts and restock. (M, adopted pick; T/32.txt:1147)
+- SPLITBAY job presets from project-tooling's model (brakes, tires, 12 V, coolant, bushings) with bin counts and restock. (M, adopted pick; T/32.txt:1147)
 - Extend-on-site length: drive at 40 ft (legal in all 50 states), slide the nose/tail out on the pad to 45, 50 ft of... (M, adopted pick; T/32.txt:1293)
 - the SPLITBAY trailer split tech (mobile mechanic / mobile AAA trailer and mobile ER version) reused or modified for... (M; T/32.txt:1489)
 
@@ -400,7 +400,7 @@
 ### Space, models and process notes
 
 - patent-style assembly drawings A-1 to A-4 for the 18 filed: picked, HELD until get all ready to file (picked... (M, adopted pick; T/31.txt:1126)
-- Hunger model (Grok's): seven "physics" steps (climate-fit crops; keep rain on the plot; dry grain storage; grain as... (M, adopted pick; T/31.txt:1213)
+- Hunger model (project-tooling's): seven "physics" steps (climate-fit crops; keep rain on the plot; dry grain storage; grain as... (M, adopted pick; T/31.txt:1213)
 - Sun-ring crossing timetable: sections part on a published schedule at each Earth- Sun-line crossing (~1 day, twice a... (M, adopted pick; T/31.txt:1696)
 - Haven water corner tanks (#318) sized as the 45-day supply AND a ~20 cm water storm-shelter wall (~5 m3 for 7 crew)... (P, adopted pick; T/31.txt:2492)
 - (M; T/32.txt:247)

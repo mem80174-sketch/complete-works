@@ -15,11 +15,11 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_LEFT, TA_CENTER, TA_JUSTIFY
 from reportlab.lib.colors import HexColor, black, white
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-file-packets-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-file-packets-")
 OUT = ROOT / "packets" / "JX-PPA-020C-PPA-20C"
 SCR = ROOT / "scratch"
-SRC_MD = Path("/workspace/legal/09-new-ideas/run-pn2-fix-/drafts/PPA-20C-DRAFT-.md")
-SEQ_DIR = Path("/workspace/legal/09-new-ideas/run-pick4-/ppa-20c")
+SRC_MD = Path("repo-path/legal/09-new-ideas/run-pn2-fix-/drafts/PPA-20C-DRAFT-.md")
+SEQ_DIR = Path("repo-path/legal/09-new-ideas/run-pick4-/ppa-20c")
 
 TITLE = (
     "BUILD DETAIL, PARTS LISTS, SUB-ASSEMBLIES AND PROPOSED ASSEMBLY ORDER "

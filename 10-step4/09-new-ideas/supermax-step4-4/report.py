@@ -1,11 +1,11 @@
 import json,re,os,subprocess,markdown,collections
-R='/workspace/legal/09-new-ideas/supermax-step4-/'
+R='repo-path/legal/09-new-ideas/supermax-step4-/'
 D=json.load(open(R+'sims/SUPERMAX--RESULTS.json')); S=json.load(open(R+'sims/SIMS--RESULTS.json')); SR=S['R']; C=SR['CABLES']; P=SR['PICKS21_25']
-NUC=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+NUC=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
 ROWS=json.load(open(R+'ROW-INCLUSION-.json')); FL=json.load(open(R+'FLAGGED-MESSAGES-.json'))
 from registry import knobs
 K=knobs
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read
 T={}
 for l in MT.split('## 2. The 11 sweep items')[0].split('\n')+MT.split('## 3.',1)[1].split('\n'):
     m=re.match(r'^\| *(\d+) *\|([^|]*)\|',l)

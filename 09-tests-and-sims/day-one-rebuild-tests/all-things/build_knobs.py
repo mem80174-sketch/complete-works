@@ -2,7 +2,7 @@
 """Add the knobs, materials and picks from the Step 4 registry (read only) to the staged items, mapped to dossiers."""
 import csv, json, os, re, collections
 os.umask(0o077)
-B = '/workspace/legal/day-one-rebuild-2026-12-29'
+B = 'repo-path/legal/day-one-rebuild-2026-12-29'
 OUT = B + '/tests/all-things'
 stage = json.load(open(OUT + '/private/_items_stage.json'))
 items = [i for i in stage['items'] if i['kind'] not in ('knob', 'material', 'pick')]
@@ -14,8 +14,8 @@ if len(dup) > 1:
     items = [i for i in items if not (i['id'] == '183' and i is not dup[0])]
 items = [i for i in items if not (i['parent'] == '183')]
 
-cat = {x['id']: x for x in json.load(open('/workspace/legal/09-new-ideas/run-step4-all-against-all-/step4/OPEN-CATALOG-.json'))}
-R = json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+cat = {x['id']: x for x in json.load(open('repo-path/legal/09-new-ideas/run-step4-all-against-all-/step4/OPEN-CATALOG-.json'))}
+R = json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 serves = collections.Counter(v for x in R['sims'] for v in (x.get('serves') or []) if isinstance(v, str))
 pref = lambda k: (re.match(r'[A-Za-z#]+', k).group(0) if re.match(r'[A-Za-z#]+', k) else k)
 

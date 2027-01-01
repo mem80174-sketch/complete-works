@@ -1,6 +1,6 @@
 # Fresh full simulation pass — the project chip work (PRIVATE)
 
-CONFIDENTIAL. Prepared 16 Nov 2026, 8:30– (America/Los_Angeles) on the box only. **Nothing was filed, sent, uploaded, bought or downloaded.** Not legal, patent, tax or investment advice. Every number is a **simulation estimate, not a lab measurement**. Assumptions are marked **(A)**. the ideas are the; anything Grok Bot added is an **implementation option**. **No drawings were started** (waiting for the go).
+CONFIDENTIAL. Prepared 16 Nov 2026, 8:30– (America/Los_Angeles) on the box only. **Nothing was filed, sent, uploaded, bought or downloaded.** Not legal, patent, tax or investment advice. Every number is a **simulation estimate, not a lab measurement**. Assumptions are marked **(A)**. the ideas are the; anything project-tooling added is an **implementation option**. **No drawings were started** (waiting for the go).
 
 **Updated 17 Nov 2026, 12:00–:**
 - §16–§33 added: ceramics through skipped options, plus the bulletproof audit; glossary renumbered.
@@ -49,7 +49,7 @@ CONFIDENTIAL. Prepared 16 Nov 2026, 8:30– (America/Los_Angeles) on the box onl
 - Preferred-embodiment drawings can still start under the 2:53 AM rules; the set is not claims-ready and not “everything is finished.” The workstation / laptop SKU remains an open product choice, not a block on those drawing rules.
 
 **Updated 17 Nov 2026, about 4:09–:**
-- project said to go on drawings. A preferred-embodiment set for the chip / optical-memory filing (not nuclear) is in `drawings/` (`DRAWINGS.pdf`, 30 sheets, FIG. 1–30 including 17A/17B; `DRAWINGS-INDEX.md`; `CONSISTENCY-CHECK.md`). The 2:53 AM rules are applied (Si or mirror faces primary; T4 on a glass panel, not today's EMIB-T; T3 120×150 mm on EMIB-T; one mode-field per interface; C5 with F8/C4 alternate). Dimensions on the sheets are EXAMPLES; coverage is shown as ranges; recipes and production thresholds are not drawn. The consistency check passed. The set is still not claims-ready (G1–G16 flagged). A registered draftsperson and the lawyer review before filing. Nothing was filed or sent.
+- project said to go on drawings. A preferred-embodiment set for the chip / optical-memory filing (not nuclear) is in `drawings/` (`DRAWINGS.pdf`, 30 sheets, FIG. 1–30 including 17A/17B; `DRAWINGS-INDEX.md`; `CONSISTENCY-repository-notes`). The 2:53 AM rules are applied (Si or mirror faces primary; T4 on a glass panel, not today's EMIB-T; T3 120×150 mm on EMIB-T; one mode-field per interface; C5 with F8/C4 alternate). Dimensions on the sheets are EXAMPLES; coverage is shown as ranges; recipes and production thresholds are not drawn. The consistency check passed. The set is still not claims-ready (G1–G16 flagged). A registered draftsperson and the lawyer review before filing. Nothing was filed or sent.
 
 Input: frozen snapshot (sha256 `d76403322f003862df84a9d093bba39753154e5ba273bb943b4181d45f882d37`). All reruns ran on copies in `work/` and `work1pct/`; the original model folders were not touched.
 
@@ -539,7 +539,7 @@ The models' own improvement loops normally keep a change only if it gains ≥ 2 
 
 ## 11. Second-method checks and cross-checks
 
-*In plain words: each key number was worked out a second, separate way to make sure it is right.*
+*In plain words: each key number was worked out a second, separate way to ensure it is right.*
 
 | Number | First method | Second method | Agree? |
 |---|---|---|---|
@@ -625,7 +625,7 @@ The models' own improvement loops normally keep a change only if it gains ≥ 2 
 6. **Older documents quoting GB200-based ratios** (e.g. 28.8×) overstate the advantage vs the current NVIDIA rack.
 7. **Singapore/Malaysia friendly-country wording** in the research file conflicts with the new BIS rule.
 8. **Ga/Ge/Sb suspension expiry 27 Nov 2026** could hit laser, power and detector inputs.
-9. **Ownership:** the vented enclosure is logged as the idea (8:49 PM). Implementation details here (valve speeds, look-ahead values, fail-open, actuator types) are Grok Bot implementation options.
+9. **Ownership:** the vented enclosure is logged as the idea (8:49 PM). Implementation details here (valve speeds, look-ahead values, fail-open, actuator types) are project-tooling implementation options.
 
 10. **Added 17 Nov (details in §32 and `BULLETPROOF-AUDIT.md`):**
    - **Prism faces:** glass 45° faces next to coolant or underfill get no TIR, and LN fails above underfill n ≈ 1.5. Claim A4 names glass, so counsel should consider Si / mirror dependents (G1).
@@ -636,9 +636,9 @@ The models' own improvement loops normally keep a change only if it gains ≥ 2 
      - tester active thermal control and BIST / loopback (manufacturing claims)
      - PCM stores and heat reuse
    - **Inventorship:**
-     - Grok Bot implementation options throughout.
+     - project-tooling implementation options throughout.
      - **Hot-tolerant (95–105 °C) towers are optional-suggested, not the conception** (§28.1).
-     - The 12:47 AM hot-loop combination is the direction, but the goal came from Grok Bot's analysis.
+     - The 12:47 AM hot-loop combination is the direction, but the goal came from project-tooling's analysis.
    - **PEAK-CEILING-STUDY row 12 wording:** the correction is proposed, NOT applied (needs the OK).
    - **Oval-pin gains** rest on a 2-D model. Don't claim numbers before 3-D CFD.
    - **Claim range gaps:**
@@ -1692,7 +1692,7 @@ The golden angle spreads points evenly but packs **35 % fewer** beams than hex. 
 
 **Who thought of what:**
 - **project:** the direction to adopt these, and the underlying ideas the owner raised (sound 10:40 PM, vacuum 10:43, radiator 10:44, places 10:55, angles 11:08, nature shapes 12:10).
-- **Grok Bot (implementation options):** the specific values above (pin ratios, louvre angles, face materials).
+- **project-tooling (implementation options):** the specific values above (pin ratios, louvre angles, face materials).
 
 ---
 
@@ -1896,7 +1896,7 @@ Source: `parallel-shapes-gen3/MERGE-NOTES.md` (folder read-only; nothing written
 ### 28.1 Hot-tolerant (95–105 °C) memory towers and latches: **optional-suggested implementation option (projection, needs lab proof)**
 
 **INVENTORSHIP FLAG FOR COUNSEL:**
-- This concept came from Grok Bot's radiator analysis (parallel-env-angles §2.3), **not from project**.
+- This concept came from project-tooling's radiator analysis (parallel-env-angles §2.3), **not from project**.
 - It must **not** be claimed as the conception unless the owner contributes the specific approach (counsel to confirm).
 - the 12:47 AM direction (§28.2), to combine the methods for this goal, is recorded separately as the.
 
@@ -1954,10 +1954,10 @@ Source: `parallel-shapes-gen3/MERGE-NOTES.md` (folder read-only; nothing written
 
 **Lab-proof items 80–82** (to add): DRAM / latch retention at 95–105 °C; laser and detector life at 105 °C; solder and bond fatigue at 105 °C cycling.
 
-### 28.2 Hot loop using ONLY the existing methods (project, 12:47 AM: "combine all my things")
+### 28.2 Hot loop using ONLY the existing methods (project, 12:47 AM: "full combination my things")
 
 **Inventorship note for counsel:**
-- The **problem / goal** (run hot to shrink radiators and avoid chillers) came from Grok Bot's analysis.
+- The **problem / goal** (run hot to shrink radiators and avoid chillers) came from project-tooling's analysis.
 - The **combination and direction** came from project.
 - The **mechanisms** are the existing methods.
 - Generic textbook materials are implementation options.
@@ -2237,7 +2237,7 @@ These are tracked, not variants:
 **What this is:** project asked at 12:29 AM, 17 Nov 2026: "…"
 - **Written:** 17 Nov 2026, about 12:45 AM–.
 - **Not legal advice.** Nothing was filed, sent or published.
-- the ideas are the. Grok Bot additions are implementation options. Inventorship is for counsel.
+- the ideas are the. project-tooling additions are implementation options. Inventorship is for counsel.
 
 ### 32.0 What this means for you
 - **Nothing is filed yet.** In the US, the first person to file wins. No sim, check or audit protects an idea until a patent application that describes it is filed. **The single biggest step toward "bulletproof" is getting counsel to file soon**, with everything below in the spec.
@@ -2269,7 +2269,7 @@ These are tracked, not variants:
 **Owner key:**
 - **J** = the conception or direction.
 - **A** = optional implementation option.
-- **J+A** = the direction, Grok Bot's specifics.
+- **J+A** = the direction, project-tooling's specifics.
 
 #### 32.1a Core optical memory (12–13 Nov)
 | # | When (PT) | Idea | Owner | Sim / check result | Planned claim / embodiment | Gap |
@@ -2328,7 +2328,7 @@ These are tracked, not variants:
 | 44 | 12:29 | Bulletproof audit | J | this file | — | — |
 | 45 | 12:34 | Adopt the parallel results; include the "strong invention" | J (direction) | §24c; §28 | see #46 | — |
 | 46 | (analysis) | Hot-tolerant (95–105 °C) towers and latches | **A** (optional-suggested) | §28: radiator −46 to −69 %; desert speed +80 % at +20 K (projection) | **not the conception unless the owner contributes an approach** | **G13** |
-| 47 | 12:47 | Combine all the methods to run a hot loop | J (combination / direction); goal from A | §28.2: best combo +10 % at hot inlets; nothing runs at 80 °C; predictive margin conditional (droop) | method-combination embodiment | **G13** |
+| 47 | 12:47 | full combination the methods to run a hot loop | J (combination / direction); goal from A | §28.2: best combo +10 % at hot inlets; nothing runs at 80 °C; predictive margin conditional (droop) | method-combination embodiment | **G13** |
 
 | 52 | 12:51 | Reverse mode: run hot and feed heat stores / recovery | J | §29: Gen-2 ceiling net +3 to +5 % per kW with ORC at 45–60 °C, but −30 to −60 % per package; Gen-1 loses; molten salt fails | Dependent: latch-predicted store charging + heat export (B7 / E1(ii)) | G15 |
 | 53 | 12:51 | Covers / blankets (foil, MLI, powders, volcanic, gases, water, solar, combos) | J | §30: help on stores, radiator backs / faces, space; hurt on chips (−1.99 % per K) | Range language (P11) + latch-switched ε (P4) | G15 |
@@ -2460,7 +2460,7 @@ These are tracked, not variants:
 4. **Definiteness:** "more frequently occurring value" (window 8–4,096 bits is stated ✓); "about"; "high-ε" (state ε ≥ 0.85); "hot-tolerant" (state a temperature).
 5. **Inventorship per claim:**
    - the conception list (v3 header + decisions log).
-   - Grok Bot specifics are implementation options.
+   - project-tooling specifics are implementation options.
    - USPTO Nov 2025 guidance: AI is a tool; only humans are inventors. Counsel should tie each independent claim to the conception.
 6. **Best mode:** the preferred builds are stated (glass core, tray lasers + rack backup, receive-end hub latch, 12-site, Si faces).
 7. **Prior-art map** (v3 03-PRIOR-ART-MAP + this pass): Lightmatter US11367711B2; TSMC US12210188B2; Samsung US9449653B2; Avicena WO2025207532A1; US 2020/0049388 (piezo / cooling); Stan & Burleson 1995 bus-invert; Natick / Lefdal / HiCloud (underwater / underground); APC / ISS radiators; tester active thermal control; BIST / loopback.
@@ -2492,7 +2492,7 @@ These are tracked, not variants:
 
    Broad claims to unproven builds risk enablement rejections.
 5. **Examiner practice.** Expect a restriction requirement with five or more groups (fees / divisionals), §112 definiteness rejections on terms like "high-ε" or "hot-tolerant", and possible §101 issues for the pure method / control claims.
-6. **Inventorship.** Mixing the conception with Grok Bot's specifics (and the analysis-suggested hot-tolerant *goal*) must be handled per claim. As of 1:43 AM, project has directed specific mechanisms toward that goal (§34); those mechanisms are the direction, but they do not by themselves enable a 95–105 °C DRAM cell rating. Wrong inventorship can invalidate a patent.
+6. **Inventorship.** Mixing the conception with project-tooling's specifics (and the analysis-suggested hot-tolerant *goal*) must be handled per claim. As of 1:43 AM, project has directed specific mechanisms toward that goal (§34); those mechanisms are the direction, but they do not by themselves enable a 95–105 °C DRAM cell rating. Wrong inventorship can invalidate a patent.
 7. **Export control and secrecy.** Military versions, US-only secret lines and process details may need licences or trigger a secrecy-order review. Allied manufacturing shares technical data.
 8. **Trade secret vs patent.** Anything patented becomes public. US-only process know-how may be better kept secret. This is a counsel decision before filing (§26.3).
 9. **Detectability / enforcement.** Latch-gating inside a chip is hard to see from outside. Prefer claims to observable structure (prism faces, tower shapes, package layouts) alongside method claims.
@@ -2510,9 +2510,9 @@ These are tracked, not variants:
 - **Do we beat all competitors with this?** Honest answer below (§34.7): the big modelled lead versus Vera Rubin NVL72 (16.8× per kW) was already there from the optical design. Tonight adds a real but smaller space-radiator area cut, better latch-predicted buffers, and rugged pump options. A lot of the rest is claim breadth, and some ideas fail.
 
 **INVENTORSHIP FLAG FOR COUNSEL:**
-- The *high-temperature goal* (towers / latches rated 95–105 °C to shrink radiators and avoid chillers) came from Grok Bot's analysis (§28.1). It remains optional-suggested as a goal.
+- The *high-temperature goal* (towers / latches rated 95–105 °C to shrink radiators and avoid chillers) came from project-tooling's analysis (§28.1). It remains optional-suggested as a goal.
 - The *specific mechanisms directed tonight* (sound / vibration / frequency; solar; safe endothermic analogs of "gunpowder"; magnets and pumps; shielding; animal-store materials; field-to-energy; the coupled loop; the electrical + thermal buffer; spinning parts and power-line harvesting in the combinations) came from project.
-- Generic textbook device classes used to implement those directions are implementation options of the direction, not a new conception by Grok Bot.
+- Generic textbook device classes used to implement those directions are implementation options of the direction, not a new conception by project-tooling.
 - These approaches can support claims to *those mechanisms* applied to the towers, latches, radiators and loop. They are **not** a complete enabling means for "memory towers rated 95–105 °C." Counsel should split inventorship that way and not over-claim.
 
 **Also done in this pass (the 1:23 AM direction):**
@@ -2754,7 +2754,7 @@ Sunshade / OSR ENV reduction on orbit or in thermal-vac (A: ENV 150→50); stray
 | CDU | Coolant distribution unit: the rack pump and heat exchanger |
 | Actuator lag | How long a valve, flap or pump takes to respond |
 | Arrhenius / Coffin–Manson | Standard rules for how heat level and heat swings wear out parts |
-| Implementation option | Detail added by Grok Bot, not the invention |
+| Implementation option | Detail added by project-tooling, not the invention |
 | Fixed seeds / RNG fix | Every model call now gets its own random stream keyed to what it computes, so results don't depend on run order |
 | Spread table | One table with cheapest, in-between and best-in-slot builds for every size, with speed, cost, yield and timing |
 | Merged run | The fixed-seed models after adding the tower-shape knob from the parallel shapes job |

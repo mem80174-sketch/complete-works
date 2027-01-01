@@ -9,9 +9,9 @@ import {
   Callout,
   Divider,
   useState,
-  useGrokTheme,
-} from "grok/canvas";
-import type { ChangeEvent, CSSProperties, ReactNode } from "grok/canvas";
+  useProject-toolingTheme,
+} from "project-tooling/canvas";
+import type { ChangeEvent, CSSProperties, ReactNode } from "project-tooling/canvas";
 
 type Tab = "demo" | "guide";
 type Op = "+" | "-";
@@ -213,7 +213,7 @@ function evaluateChain(): RoundView {
 }
 
 function FlowBars(props: { vendor: number; native: number; vendorLabel: string; nativeLabel: string }) {
-  const theme = useGrokTheme();
+  const theme = useProject-toolingTheme();
   const row = (label: string, share: number, detail: string, color: string, active: boolean): ReactNode => (
     <div style={{ marginBottom: 12 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap", color: theme.text.primary, fontSize: 14 }}>
@@ -242,7 +242,7 @@ function FlowBars(props: { vendor: number; native: number; vendorLabel: string; 
 }
 
 function PathSwitcher() {
-  const theme = useGrokTheme();
+  const theme = useProject-toolingTheme();
   const [step, setStep] = useState(0);
   const stage = STAGES[step];
   const chip = (i: number): CSSProperties => ({
@@ -290,7 +290,7 @@ function PathSwitcher() {
 }
 
 function SealedZone() {
-  const theme = useGrokTheme();
+  const theme = useProject-toolingTheme();
   const [inspect, setInspect] = useState(false);
   const [phase, setPhase] = useState(0);
   const box = (title: string, detail: string, active: boolean, locked: boolean): ReactNode => (
@@ -347,7 +347,7 @@ function SealedZone() {
 }
 
 function RoundingExplorer() {
-  const theme = useGrokTheme();
+  const theme = useProject-toolingTheme();
   const [preset, setPreset] = useState("sum");
   const [aText, setAText] = useState("0.1");
   const [bText, setBText] = useState("0.2");
@@ -424,7 +424,7 @@ function RoundingExplorer() {
 }
 
 function Ladder() {
-  const theme = useGrokTheme();
+  const theme = useProject-toolingTheme();
   const [open, setOpen] = useState(0);
   return (
     <div style={{ display: "grid", gap: 8 }}>

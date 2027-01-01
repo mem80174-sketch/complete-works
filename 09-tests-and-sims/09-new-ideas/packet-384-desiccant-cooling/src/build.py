@@ -1,7 +1,7 @@
 import sys, json, os, math
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-384-desiccant-cooling'
+P = 'repo-path/legal/09-new-ideas/packet-384-desiccant-cooling'
 D = 'JX-PPA-042'
 def plate:
     s = '<rect x="250" y="200" width="60" height="560"/><rect x="310" y="200" width="40" height="560"/><rect x="350" y="200" width="60" height="560"/>'

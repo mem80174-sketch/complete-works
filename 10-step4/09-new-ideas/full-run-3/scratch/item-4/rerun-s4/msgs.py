@@ -1,6 +1,6 @@
 import re
 def load():
-    L=open("/workspace/legal/WORDS-MASTER.txt").read().split("\n")
+    L=open("repo-path/legal/WORDS-MASTER.txt").read().split("\n")
     end=next(i for i,l in enumerate(L) if l.startswith("PART B — EARLIER"))
     msgs=[];cur=None
     for l in L[7:end]:

@@ -273,9 +273,9 @@ Private notes only. Do not file, publish, or show this to a company until a pate
   Written-concept update (private, box only; same evening, America/Los_Angeles): `09-tests-and-sims/09-new-ideas/prism-concept/CONCEPT-PRISM-OPTICAL-STACK.md` and `CONCEPT-PRISM-OPTICAL-STACK.pdf`. New Sections 21 and 22 and new drawings `fig10a-highest-width-bandwidth`, `fig10b-highest-width-family`, `fig11a-on-gpu-placement`, and `fig11b-beside-gpu-fallback` (png and svg), FIG. 10 and FIG. 11. New draft angles 29–31 on the 8,192–16,384-bit logical width range and on narrow on-GPU and beside-GPU placement dependents, limited to the combination. Sections 18, 19, and 20 remain alternatives. Section 10 remains the fallback best mode.
 
 - 2026-11-12, project chose all three placements as main picks (separate stack, on-GPU, beside-GPU). Verbatim: "?"
-  At noted "Please" to updating the written concept and PDF so that all three placements are treated as main picks.
+  At noted "" to updating the written concept and PDF so that all three placements are treated as main picks.
 
-- 2026-11-12, — the direction (the words): "Please"
+- 2026-11-12, — the direction (the words): ""
   requested that the written concept and PDF be updated for the 9:43 PM decision: all three placements are co-equal preferred package embodiments — (1) the standalone optical stack already on the record (Sections 19 and 21, FIG. 8), (2) the stack mounted on the GPU with an interlayer optical die (FIG. 11(a)), and (3) the stack beside the GPU on an interposer with an optical hop in place of the PHY (FIG. 11(b)). None is ranked as the single best-mode placement over the others. The detailed disclosure of each is kept so the best-mode requirement can be satisfied for each. A short target-buyer note is added: (1) memory makers; (2) GPU designers such as NVIDIA or AMD; (3) hyperscaler custom chips and packaging (for example a TSMC-style 2.5D flow). Draft angles 30–32 cover the three placements as dependents of the 8,192–16,384-bit range (angle 29), limited to the combination. Selling the same optical stack in these three package versions can make sense because they point at different buyers; the nine-version width/tier family remains the performance catalog, and the three placements are package variants, not a requirement to build 27 products on day one.
   Written-concept update (private, box only; same evening, America/Los_Angeles): `09-tests-and-sims/09-new-ideas/prism-concept/CONCEPT-PRISM-OPTICAL-STACK.md` and `CONCEPT-PRISM-OPTICAL-STACK.pdf`. Section 22 revised; FIG. 11 captions updated. Sections 18, 19, and 20 remain alternatives. Section 10 remains the fallback best mode of the intra-stack combination.
 
@@ -297,7 +297,7 @@ Private notes only. Do not file, publish, or show this to a company until a pate
   - Note for the lawyer: the military 16,384-bit rows in the 9:56 PM four-version plan are now roadmap figures. The plan itself is unchanged.
   PDF rebuilt: `prism-concept/CONCEPT-PRISM-OPTICAL-STACK.pdf`, 94 pages, new FIG. 12 and FIG. 13. Nothing filed, published, or sent.
 
-- 2026-11-12 — project (verbatim): "Can we improve the 3 designs" then "Try please 🙏"
+- 2026-11-12 — project (verbatim): "Can we improve the 3 designs" then "Try 🙏"
   Rates were not lowered (C 16 / P 18 / M 17 Gb/s), widths stayed at 8,192 / 10,240 / 12,288, and the inventive elements are unchanged. Speed-neutral implementation options (not the conception) evaluated in new Section 23.11:
   (a) two-sided cooling, (b) hybrid bonding instead of micro-bumps + underfill (thinner dies alone barely help), (c) fine-grained DRAM banks (optimistic, may double-count roadmap gains), (d) moving the electro-optic switch die off the stack.
   Result (engineering estimates, roadmap-class DRAM energy, 6.0 dB):
@@ -308,7 +308,7 @@ Private notes only. Do not file, publish, or show this to a company until a pate
   - Nothing is feasible at today's DRAM energy.
   New FIG. 14. PDF rebuilt (96 pages). Nothing filed, published, or sent.
 
-- 2026-11-12 — project (verbatim): "Please do, are mine better?"
+- 2026-11-12 — project (verbatim): "do, are mine better?"
   This rechecked the older families at **today's** DRAM energy (2.72 pJ/bit, published HBM2 data), in new Section 23.12. Results are engineering estimates:
   - **Single-sided (~75 W):** C-2000…2750, P-2000 and M-2000/2250 are feasible. The largest are about 2.7–2.8 TB/s.
   - **Two-sided cooling + hybrid bonding (~125 W):** all 15 Section 18/19 versions are feasible. The largest are about 4.6 TB/s.
@@ -339,7 +339,7 @@ Private notes only. Do not file, publish, or show this to a company until a pate
   - The Military line is in its own subsection, 23.14-M, for the separate application, in general wording. Its maxima: today S3 2,560, today S5 3,584, 2035 S3 12,800, 2035 S5 15,360.
   New FIG. 16. PDF rebuilt (104 pages). Nothing filed, published, or sent.
 
-- 2026-11-12 11:48– — project (verbatim): "?" then "Yes please make.it correct"
+- 2026-11-12 11:48– — project (verbatim): "?" then "Yes make.it correct"
 - 2026-11-12 — project (verbatim): 
   The tier order is now Commercial (lowest, everyday buyers, lower price) < Military (middle, robustness/hardening; separate section 23.14-M and separate application) < Private (best, companies). It holds at every matching tier, on both bits and TB/s, in Gen-1 (today's DRAM) and Gen-2 (2035 DRAM). Commercial is unchanged.
   - Private Gen-1: 3,072 / 3,584 / 4,096, premium 4,608 bits (6.9–10.4 TB/s).
@@ -355,7 +355,7 @@ project (verbatim, 12:16 AM): "?"
 project (verbatim, 12:19 AM): ""
 Note: the inventive element — pulse/gate the laser in coordination with the top latch (storage) so light is emitted only for 0/1 transitions; mainly cuts total (laser) power, little effect on in-stack DRAM heat. Normal (LED) light judged unsuitable (too slow/broad for per-layer colors). Not yet written into concept document or simulated; pending after Nov 19 usage reset. (Update 12:20 AM: run now at the approval — see Section 23.15 and entry below.)
 
-- 2026-11-13 — project (verbatim): "Let's run it now"
+- 2026-11-13 — project (verbatim): "this step run it now"
   The laser-gating idea (12:16–12:19 AM) is now modelled and written into new Section 23.15, with a suggested dependent claim and FIG. 17. Engineering estimates:
   - **Bursty traffic, Premium models:** package power falls about 49–51 % (Gen-2) and 23–25 % (Gen-1) at 10 % activity; about 24–25 % (Gen-2) and 12 % (Gen-1) at 50 %; nothing at 100 %.
   - **Random traffic:** savings are about 0–1.6 %.
@@ -439,35 +439,35 @@ Recorded as the idea: ceramic materials (like the heat-shield type) combined wit
 ## 2026-11-16 — the new idea (verbatim)
 "?"
 Follow-up, (verbatim): 
-Recorded as the idea: using sound, frequency or vibration (acoustic, ultrasonic, piezo, acousto-optic, MEMS/acoustic resonators, SAW/BAW, vibration harvesting and vibration-based health monitoring) with the methods, at every level (package, base, board, tray, rack, enclosure). Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, acoustic section; `sims/acoustic_screen.py`). Specific device values, valve speeds and circuit details added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: using sound, frequency or vibration (acoustic, ultrasonic, piezo, acousto-optic, MEMS/acoustic resonators, SAW/BAW, vibration harvesting and vibration-based health monitoring) with the methods, at every level (package, base, board, tray, rack, enclosure). Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, acoustic section; `sims/acoustic_screen.py`). Specific device values, valve speeds and circuit details added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-16 — the new idea (verbatim)
 ""
-Recorded as the idea: vacuum used with the methods at every level — evacuated light paths and gaps, vacuum-gap insulation between the GPU and memory towers, vacuum-sealed enclosures, vacuum microelectronics, vacuum chambers in heat pipes / vapor chambers, and space / orbital versions with radiative cooling only. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, vacuum section; `sims/vacuum_screen.py`). Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: vacuum used with the methods at every level — evacuated light paths and gaps, vacuum-gap insulation between the GPU and memory towers, vacuum-sealed enclosures, vacuum microelectronics, vacuum chambers in heat pipes / vapor chambers, and space / orbital versions with radiative cooling only. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, vacuum section; `sims/vacuum_screen.py`). Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-16 — the new idea (verbatim)
 ""
-Recorded as the idea: a radiator for vacuum / space builds and sealed vacuum enclosures on Earth that uses the methods (latch / gating-signal-predicted heat routing to the radiator and storage, radiator panels or emissivity switched by the signal, best shapes, ceramic or high-emissivity coatings). Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, radiator part of the vacuum section; `sims/radiator_screen.py`). Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: a radiator for vacuum / space builds and sealed vacuum enclosures on Earth that uses the methods (latch / gating-signal-predicted heat routing to the radiator and storage, radiator panels or emissivity switched by the signal, best shapes, ceramic or high-emissivity coatings). Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, radiator part of the vacuum section; `sims/radiator_screen.py`). Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-16 — the new idea (verbatim)
 "."
-Recorded as the idea: environment-optimized versions of the system (outer space / orbital; Earth climates: hot desert, hot humid / tropical, temperate, cold / arctic, high altitude; underground; underwater: sea, lakes, pools, subsea modules), each with its own best cooling, materials, shapes, enclosure, vents and acoustic / vacuum options. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, environment section; `sims/env_screen.py`). Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: environment-optimized versions of the system (outer space / orbital; Earth climates: hot desert, hot humid / tropical, temperate, cold / arctic, high altitude; underground; underwater: sea, lakes, pools, subsea modules), each with its own best cooling, materials, shapes, enclosure, vents and acoustic / vacuum options. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, environment section; `sims/env_screen.py`). Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-16 — the new idea (verbatim)
 ""
-Recorded as the idea: tuning angles throughout the system to raise performance. This covers prism face and split angles (including TIR margin with coolant / underfill / oxide behind the face, mirror-coated vs silicon / LN faces, and the two-reflection turn); light-path turn and delay angles; beam entry angles; tower tilt and fan-out (sun-ray layout); latch detector incidence; cooling pin and attack angles; coolant channel branch angles; vent louver angles; airflow and rack inlet angles; and radiator panel angles for space. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, angle section; `sims/angle_screen.py`). Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: tuning angles throughout the system to raise performance. This covers prism face and split angles (including TIR margin with coolant / underfill / oxide behind the face, mirror-coated vs silicon / LN faces, and the two-reflection turn); light-path turn and delay angles; beam entry angles; tower tilt and fan-out (sun-ray layout); latch detector incidence; cooling pin and attack angles; coolant channel branch angles; vent louver angles; airflow and rack inlet angles; and radiator panel angles for space. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, angle section; `sims/angle_screen.py`). Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-16 — the new idea (verbatim)
 "."
-Recorded as the idea: for every part whose lab demo could fail, keep one or more fallback versions of the system that work by a different mechanism (e.g. mirror vs total internal reflection vs grating turns; optical vs electronic hold-until-change latch; laser vs comb vs LED light; side-wall vs core vs two-phase cooling). Each is to be covered as a claim alternate. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, "Fallbacks if a demo fails"). Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: for every part whose lab demo could fail, keep one or more fallback versions of the system that work by a different mechanism (e.g. mirror vs total internal reflection vs grating turns; optical vs electronic hold-until-change latch; laser vs comb vs LED light; side-wall vs core vs two-phase cooling). Each is to be covered as a claim alternate. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, "Fallbacks if a demo fails"). Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-16 — the new idea (verbatim)
 "."
-Recorded as the idea: every tier of the system gets sourcing variants (US-only, which can also be kept secret; US plus allies; global), abundant-material variants that avoid scarce inputs, and cost-capped variants. Anything too costly for now moves to a later generation. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, tier rebuild / sourcing section; `sims/sourcing_variants.py`). Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: every tier of the system gets sourcing variants (US-only, which can also be kept secret; US plus allies; global), abundant-material variants that avoid scarce inputs, and cost-capped variants. Anything too costly for now moves to a later generation. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, tier rebuild / sourcing section; `sims/sourcing_variants.py`). Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-17 — the new idea (verbatim)
 ""
-Recorded as the idea: use the methods (TwinPath, HoldGate latch, latch-driven laser gating, latch-activity predictive power / cooling / routing, vented case, ceramics, shapes) to make advanced packaging and manufacturing faster, easier or cheaper — e.g. latch-signal built-in self-test and known-good-die sorting, ceramic vs organic substrates, modular towers for assembly and repair — plus factory strategy (upgrade / use existing fabs and packaging houses vs new sites, including land) for each sourcing variant. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, manufacturing / factory section). Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: use the methods (TwinPath, HoldGate latch, latch-driven laser gating, latch-activity predictive power / cooling / routing, vented case, ceramics, shapes) to make advanced packaging and manufacturing faster, easier or cheaper — e.g. latch-signal built-in self-test and known-good-die sorting, ceramic vs organic substrates, modular towers for assembly and repair — plus factory strategy (upgrade / use existing fabs and packaging houses vs new sites, including land) for each sourcing variant. Screened in the fresh sim pass (`fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`, manufacturing / factory section). Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ### 2026-11-17: project: "bulletproof" coverage request
 the words, verbatim: "."
@@ -480,7 +480,7 @@ Action: a final BULLETPROOF-AUDIT.md in fresh-sim-2026-11-16/ with four parts:
 
 Honest note: no patent claim can be made "untouchable". Examiners, prior art and courts decide validity. The audit reduces gaps; it cannot guarantee outcomes.
 
-Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-17: the new idea (verbatim)
 ""
@@ -500,7 +500,7 @@ Recorded as the idea. Covered: nature / biomimetic shapes, screened at every com
 
 Screened in `fresh-sim-2026-11-16/parallel-env-angles/ENV-VACUUM-SOUND-ANGLES-REPORT.md` §5. (Merged into the decisions log by the main job from parallel MERGE-NOTES M0. Logged out of time order because it arrived via the parallel job.)
 
-Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-17: the direction (verbatim)
 " 😊"
@@ -516,7 +516,7 @@ Recorded as the direction (not a new conception):
   - latch-timed piezo / ultrasonic / health helpers and the latch-error-steered aligner
 - Add a concept section on high-temperature (95–105 °C rated) memory towers and latches.
 
-**INVENTORSHIP FLAG:** the high-temperature tower / latch idea came from Grok Bot's analysis (the parallel-env-angles radiator work), NOT from project. It is labelled an "optional-suggested implementation option". It must not be claimed as the conception unless the owner contributes the specific approach. Counsel decides inventorship. Nothing filed, published or sent.
+**INVENTORSHIP FLAG:** the high-temperature tower / latch idea came from project-tooling's analysis (the parallel-env-angles radiator work), NOT from project. It is labelled an "optional-suggested implementation option". It must not be claimed as the conception unless the owner contributes the specific approach. Counsel decides inventorship. Nothing filed, published or sent.
 
 ## 2026-11-17: the direction (verbatim)
 "?"
@@ -528,7 +528,7 @@ Context: make the towers, latches, lasers / detectors and CPU / GPU / HBM run re
 - sound / vibration helpers, vacuum / radiator
 
 Recorded as **the direction and combination**. Inventorship notes:
-- The *problem / goal* (hot-tolerant towers to shrink radiators and avoid chillers) came from Grok Bot's analysis.
+- The *problem / goal* (hot-tolerant towers to shrink radiators and avoid chillers) came from project-tooling's analysis.
 - The *direction to solve it by combining the methods* came from project.
 - The *specific mechanisms* are the existing methods.
 - Generic textbook materials (e.g. wide-bandgap semiconductors, high-temperature solders) are implementation options.
@@ -548,7 +548,7 @@ Recorded as the ideas:
    - combinations and solar-assisted versions
 3. **Every previously skipped option** (e.g. more latches per path, the two-way latch) is chosen as a variant or embodiment across climates, supplies, cost, manufacturing speed, marketing and geopolitics.
 
-Screened in `fresh-sim-2026-11-16/` report §29–§31. Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Screened in `fresh-sim-2026-11-16/` report §29–§31. Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-17 — the standing rule (verbatim; logged with the 1:23 AM entry)
 "."
@@ -564,9 +564,9 @@ Recorded as the direction:
 3. the approaches to making the memory towers / latches / lasers / detectors work at 95–105 °C (mainly space, also hot climates): sound / vibration / frequency; solar; "gunpowder" (interpreted honestly as safe endothermic / chemical heat-storage analogs only — actual explosives or propellants are unsafe and unsuitable inside chips and are not recorded as a design); and mixes of these with the existing methods.
 
 **INVENTORSHIP FLAG FOR COUNSEL:**
-- The *high-temperature goal* (towers / latches rated 95–105 °C to shrink space radiators and avoid chillers) came from Grok Bot's analysis (parallel-env-angles radiator work; §28.1). It remains optional-suggested as a goal.
+- The *high-temperature goal* (towers / latches rated 95–105 °C to shrink space radiators and avoid chillers) came from project-tooling's analysis (parallel-env-angles radiator work; §28.1). It remains optional-suggested as a goal.
 - The *specific mechanisms directed here* (sound / vibration / frequency, solar, safe endothermic analogs, and their mixes with the methods) came from project.
-- Generic textbook physics and device classes used to implement those directions (e.g. phononic structures, thermoacoustic or ultrasonic coolers, solar-selective coatings / sunshades, phase-change or reversible heat stores) are implementation options of the direction, not a new conception by Grok Bot.
+- Generic textbook physics and device classes used to implement those directions (e.g. phononic structures, thermoacoustic or ultrasonic coolers, solar-selective coatings / sunshades, phase-change or reversible heat stores) are implementation options of the direction, not a new conception by project-tooling.
 - Whether this is enough to list project as inventor of a "hot-tolerant tower" claim is for counsel. An honest engineering note is attached in `fresh-sim-2026-11-16/FRESH-SIM-REPORT.md` §34: these approaches are cooling, heat-storage, optical-frequency and environmental methods; they do not by themselves supply a proven way to make a DRAM cell retain data at 95–105 °C.
 
 Screened in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` (report §34). Nothing filed, published or sent.
@@ -574,7 +574,7 @@ Screened in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` (report §34). 
 ## 2026-11-17 — the new idea (verbatim)
 "Or magnets?"
 
-Recorded as the idea, screened as magnetic options for the towers, hot operation, and any spinning / rotating parts: magnetocaloric (magnetic-refrigeration) cooling; magnetohydrodynamic (MHD) pumping of liquid-metal coolant with no moving parts; magnetic bearings or levitation for vibration-free pumps (and for a mechanical spinning ring if one is used — the design's optical microrings do not mechanically spin); magnetic fields for latch-cell hold (and the risk of those fields to optics and electronics); and magnetic induction harvesting. Mixed with the existing methods. Screened in the same §34 short magnets subsection. Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel (same split as the 1:23 AM entry: the high-temp *goal* was optional-suggested; this mechanism class is the direction). Nothing filed, published or sent.
+Recorded as the idea, screened as magnetic options for the towers, hot operation, and any spinning / rotating parts: magnetocaloric (magnetic-refrigeration) cooling; magnetohydrodynamic (MHD) pumping of liquid-metal coolant with no moving parts; magnetic bearings or levitation for vibration-free pumps (and for a mechanical spinning ring if one is used — the design's optical microrings do not mechanically spin); magnetic fields for latch-cell hold (and the risk of those fields to optics and electronics); and magnetic induction harvesting. Mixed with the existing methods. Screened in the same §34 short magnets subsection. Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel (same split as the 1:23 AM entry: the high-temp *goal* was optional-suggested; this mechanism class is the direction). Nothing filed, published or sent.
 
 ## 2026-11-17 — the direction (verbatim)
 "?"
@@ -584,39 +584,39 @@ Recorded as the direction:
 2. Screen animal-derived materials from plentiful animals, if they fit, otherwise skip honestly: down feathers (insulation for heat stores); animal fats / lard / tallow (phase-change heat storage; they melt around 30–50 °C); skins / leather / collagen.
 3. Options for lowering, dispersing or absorbing magnetic fields (shielding and field-control), so magnets used near the towers, latches, lasers or detectors do not spoil the optics or electronics.
 
-Screened in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34. Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel (same split: high-temp goal optional-suggested; these mechanism and material classes are the direction). Nothing filed, published or sent.
+Screened in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34. Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel (same split: high-temp goal optional-suggested; these mechanism and material classes are the direction). Nothing filed, published or sent.
 
 ## 2026-11-17 — the direction (verbatim)
 ""
 
 Recorded as the direction: test every magnetic shielding option (mu-metal, silicon steel, ferrites, nanocrystalline / amorphous alloys, superconducting shields, Halbach arrays, distance and geometry, active cancellation coils, copper / aluminum eddy shields) and combine them with the magnetic uses, the animal-derived materials, and the other approaches (sound / frequency, solar, safe endothermic analogs, existing methods). Keep the combinations that are best or otherwise worth including as claim embodiments (best / mid / cheapest per environment). Skip honestly what is not worth it.
 
-Screened in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34. Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Screened in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34. Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-17 — the idea (verbatim)
 ""
 
-Recorded as the idea: store magnetic fields and/or convert them into energy (heat, power, electricity, or other useful forms). Screened honestly in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34: harvesting from changing fields (induction coils near pumps, a mechanical spinning part if used, and AC power lines); eddy-current heating into heat stores; superconducting magnetic energy storage (SMES); and recovering energy absorbed by shields. **Physics note (not a dismissal of the idea):** a static magnetic field is not a source of free energy. Only a changing field or relative motion can yield energy, and that energy comes from whatever is already driving the change (the pump, the AC line, a spinning shaft). The net benefit is compared with simply not wasting that drive power in the first place. Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: store magnetic fields and/or convert them into energy (heat, power, electricity, or other useful forms). Screened honestly in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34: harvesting from changing fields (induction coils near pumps, a mechanical spinning part if used, and AC power lines); eddy-current heating into heat stores; superconducting magnetic energy storage (SMES); and recovering energy absorbed by shields. **Physics note (not a dismissal of the idea):** a static magnetic field is not a source of free energy. Only a changing field or relative motion can yield energy, and that energy comes from whatever is already driving the change (the pump, the AC line, a spinning shaft). The net benefit is compared with simply not wasting that drive power in the first place. Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-17 — the idea (verbatim)
 "?"
 
-Recorded as the idea: a coupled loop in which one subsystem supplies heat and another supplies power, cross-feeding (for example waste heat through a thermoelectric or heat engine to power pumps or a rotor; rotor eddy heat into heat stores; both scheduled by the latch-activity signal). Screened honestly in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34: every conversion loses energy; there is no perpetual loop. The screen states where a coupled heat-and-power loop beats separate systems (Earth cogeneration, some off-grid sites) and where it does not (space thermal balance, because a heat engine needs a colder radiator and that grows the panel). Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: a coupled loop in which one subsystem supplies heat and another supplies power, cross-feeding (for example waste heat through a thermoelectric or heat engine to power pumps or a rotor; rotor eddy heat into heat stores; both scheduled by the latch-activity signal). Screened honestly in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34: every conversion loses energy; there is no perpetual loop. The screen states where a coupled heat-and-power loop beats separate systems (Earth cogeneration, some off-grid sites) and where it does not (space thermal balance, because a heat engine needs a colder radiator and that grows the panel). Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-17 — the idea (verbatim)
 ""
 
-Recorded as the idea: add a battery or other storage device to the coupled heat/power loop, in the same style as an earlier on-chip or near-chip storage idea the owner recalls for the HBM chips. The earlier wording (if found in the files) is quoted in report §34; if not found, that is stated honestly and nothing is invented. Screened as an electrical buffer (supercapacitor / battery) plus the thermal store, sized for the rotor / loop and latch-predicted peaks. `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34. Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the idea: add a battery or other storage device to the coupled heat/power loop, in the same style as an earlier on-chip or near-chip storage idea the owner recalls for the HBM chips. The earlier wording (if found in the files) is quoted in report §34; if not found, that is stated honestly and nothing is invented. Screened as an electrical buffer (supercapacitor / battery) plus the thermal store, sized for the rotor / loop and latch-predicted peaks. `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34. Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-17 — the direction (verbatim)
 "Try the pump and other ideas too"
 
-Recorded as the direction: test every idea from tonight alone and in combination with the coupled heat/power loop and the electrical + thermal storage, including magnetic (MHD) pumps, piezo / acoustic pumps, magnetic bearings, magnetocaloric cooling, induction harvesting, spinning-magnet rotor drives (pulsed-electric, acoustic, resonant), a combustion ring, solar, safe endothermic ('gunpowder') analogs, animal-derived materials, magnetic shielding, covers and heat capture. Rank the best combinations per environment, with fallbacks. Screened in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34. Specific values added by Grok Bot are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
+Recorded as the direction: test every idea from tonight alone and in combination with the coupled heat/power loop and the electrical + thermal storage, including magnetic (MHD) pumps, piezo / acoustic pumps, magnetic bearings, magnetocaloric cooling, induction harvesting, spinning-magnet rotor drives (pulsed-electric, acoustic, resonant), a combustion ring, solar, safe endothermic ('gunpowder') analogs, animal-derived materials, magnetic shielding, covers and heat capture. Rank the best combinations per environment, with fallbacks. Screened in `fresh-sim-2026-11-16/sims/hot_approaches_screen.py` and report §34. Specific values added by project-tooling are implementation options. Inventorship is a legal question for counsel. Nothing filed, published or sent.
 
 ## 2026-11-17 — the direction (verbatim)
 ""
 
-Recorded as the direction: (1) make sure spinning parts (rotor, pumps, bearings) and power-line field harvesting are included in all combinations; (2) say honestly, so far, whether tonight's work gives us something that beats the competitors. Report §34 includes a plain comparison against Vera Rubin NVL72 and against space / datacentre thermal systems (ISS-type radiators, Natick and similar), and states whether the new combinations add a real performance edge or are mainly claim breadth. Nothing filed, published or sent.
+Recorded as the direction: (1) ensure spinning parts (rotor, pumps, bearings) and power-line field harvesting are included in all combinations; (2) say honestly, so far, whether tonight's work gives us something that beats the competitors. Report §34 includes a plain comparison against Vera Rubin NVL72 and against space / datacentre thermal systems (ISS-type radiators, Natick and similar), and states whether the new combinations add a real performance edge or are mainly claim breadth. Nothing filed, published or sent.
 
 ## 2026-11-17 — the direction (verbatim)
 "."
@@ -659,7 +659,7 @@ Recorded as the questions and direction: (1) why some C/M rows (rack-scale ×, a
 Recorded as the direction: (1) any nuclear material stays only in `reactor-and-portfolio/` (a one-line pointer is allowed elsewhere; no nuclear content in chip, claim or draft files); (2) the idea of adding nuclear heat or power to the methods is **the**. Specific reactor-type or loop configurations written as options are **implementation options (review), pending the selection** — listed as questions that can be choose or replace, not presented as the inventions. Nothing filed, published or sent.
 
 ## 2026-11-17 — the direction (verbatim)
-"Please do"
+"do"
 
 Recorded as the approval and direction: (1) define T1 Edge and T2 Workstation enclosure power budgets, justified from public references (edge-server / workstation wall-power classes, cited), and compute C/M/P rack-style × for them, all gens and versions, with the same method already used for T3/T4; (2) recheck the 8 of 35 independent physics checks that do not pass: for each, state why it fails, whether a model or logic fix resolves it (and fix it if there is no legal issue, under the standing 11:51 PM permission), a design change or fallback alternative mechanism that passes, or confirm it truly needs a lab test (add to LAB-PROOF-LIST). Also note the T4-vs-EMIB-T size issue and the 47° LN prism face, and confirm fallbacks are covered. Flag anything that would touch claim scope or inventorship rather than changing it. Backups first, fixed seeds, no invented numbers; update the ladder, report, audit and corrections log, then snapshot. Nothing filed, published or sent.
 
@@ -708,7 +708,7 @@ Recorded as the direction, kept as **the**: for (1) the workstation 120 V fit an
 Recorded as the direction, kept as **the**: for question 3 (whether a workstation or edge box should keep, shrink, or drop the modelled scale-up / board fabric), **try all** of those options, and combine them with (1) smaller and/or fewer HBM, GPU stacks and towers for the 120 V workstation fit and (2) smaller and/or fewer stacks for the laptop fit, together with the latch-gated laser and the C / M / P order, and report the **best combined options** per hook-up. Keep / shrink / drop are **the** Q3 options to screen, not a single pick made for the owner. A specific new GPU part remains an implementation question unless it is already an existing class in the model. Nothing filed, published or sent.
 
 ## 2026-11-17 — the decision (verbatim)
-"Go on drawings please 😊💛"
+"Go on drawings 😊💛"
 
 Recorded as the decision, kept as **the**: start the preferred-embodiment **drawings phase** for the chip / optical-memory filing. The owner is going to sleep; only real decisions that still need the owner should be brought back. Nuclear material stays only in `reactor-and-portfolio/` and gets **no drawings** in this set. Nothing filed, published or sent. The lawyer reviews before filing.
 
@@ -731,7 +731,7 @@ The continuation task cites project, ****: nuclear stays only as a pointer to it
 - 2:45 AM (card answer): "Pause counsel's booking until the claims are done"
 - 4:06 AM: " 🙏."
 - 4:07 AM: "And nuclear separate ofc"
-- 4:09 AM: "Go on drawings please 😊💛"
+- 4:09 AM: "Go on drawings 😊💛"
 
 ### Verbatim (Nov 17, 2026, PT) — the words
 - 9:18 AM (card answer): "Wait until I make the decisions first" (counsel booking stays paused)
@@ -787,7 +787,7 @@ When ranking buyers or deals, do not maximize cash price alone. A buyer who pays
 
 - 2:09 PM: ""
 
-- 2:20 PM (card answer): "I want drawings of my chips in each setting I want to design my own new CPU Add quantum computer control racks as a use [card@2662] my claims, not just the write-up Have the lawyer tighten my placement, fiber and spinning claim wording"
+- 2:20 PM (card answer): "the target is drawings of my chips in each setting the design aims to design my own new CPU Add quantum computer control racks as a use [card@2662] my claims, not just the write-up Have the lawyer tighten my placement, fiber and spinning claim wording"
 
 - 2:23 PM: " 🙏 😀"
 

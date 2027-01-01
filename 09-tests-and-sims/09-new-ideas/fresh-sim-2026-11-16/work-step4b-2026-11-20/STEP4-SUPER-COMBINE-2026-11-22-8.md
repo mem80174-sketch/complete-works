@@ -62,9 +62,9 @@ Per / /: every already-run public sim set is in this step4, and new sims needed 
 - (#180 HPULCTRL1): R=80 stays at 32 when electronics are 32; fast region capped by dispersion 50 in the illustration; use-for-specific beats use-for-all on a slow region.
 - / (#181 direction, no new mechanism knob): derived combos D1-D7 cite source rows and stay the. They do not raise the SerDes/DAC/ADC ceiling. Remaining gap issued as a hint-free solving card.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 181/181, the 219, word tags 569, ev sims this run 0, no-misses C=832.
 - Unique rows added in this authorized pass through: #173-#180 plus #181 the direction (no new mechanism knob). clarifies and has no separate unique row.

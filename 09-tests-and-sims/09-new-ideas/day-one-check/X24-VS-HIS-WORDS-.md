@@ -14,7 +14,7 @@ The private engine wording stays only in the files, e.g. sketch "Coolant intake 
 6 NVIDIA Kyber Galaxy in orbit: related. #0080 power-pack "deployed off Starship"; #0674 ; memory-verbatim "[card@1609]"; the filed PPA-5 Sunreach orbital compute and return packs.
 7 3-4-5 gravity: loose. #1182 "…magnetics, gravity, forced gravity,". "three-body" not found.
 8 Website on a vape chip: "vape", "landfill", "e-waste" not found; no close related quote found in further searches (recycle, old chip, USB).
-9 $4,359 GrokBot promo: not the topic; scam-like. the words: #0107 "Someone tried to scam me." The "crypto" words are only security-trap ideas (Nov 20, Nov 21), not trading.
+9 $4,359 Project-toolingBot promo: not the topic; scam-like. the words: #0107 "Someone tried to scam me." The "crypto" words are only security-trap ideas (Nov 20, Nov 21), not trading.
 10 Chaitin quote / Mandelbrot: "Mandelbrot/fractal" not found; only general math-check words (#0130 Nov 12 "").
 11 Rocketdyne F-1 18.5 ft: related topic only. ; . 18.5 ft is NOT the size.
 12 Satirical Claude "hardware handshake": not real news. The related concern only: #0104 Nov 12 ; #1278 "???"
@@ -29,11 +29,11 @@ The private engine wording stays only in the files, e.g. sketch "Coolant intake 
 21 Particles as knots on a torus (geometric model only): related shape words. #0910 "……"; "…."
 22 UX word list: not found (latency/deadlock/optimistic UI); nothing related.
 23 "Free Google GPU masterclass" link: link-bait; not opened. The GPU words exist (e.g. #0302) but nothing about this.
-24 Desalination = energy problem: related, and the item here is already public by the words. "."; "It's old and public…"; the Aug 20 2026 public Grok chat (grok-share-) "…a separate facility for water storage desalination and transport across the country…". Space and water stay separate.
+24 Desalination = energy problem: related, and the item here is already public by the words. "."; "It's old and public…"; the Aug 20 2026 public project-tooling chat (project-tooling-share-) "…a separate facility for water storage desalination and transport across the country…". Space and water stay separate.
 The parent's earlier read of the 24 matches this check.
 
-## The Grok shares / Grok Build items (not opened, not changed)
-- Said public by the owner: the Grok Build water plan ("It's old and public").
+## The project-tooling shares / project-tooling Build items (not opened, not changed)
+- Said public by the owner: the project-tooling Build water plan ("It's old and public").
 - Public links the owner sent the owner, isPublic/allowIndexing true in saved share.json (fetched Nov 27): HelioMesh chats (Aug 18–19; //), Boring Company / water tunnel chats (Aug 20, Sep 29; –, –), hunger model (Aug 26), national debt solver (Aug 26). I did not find the owner using the word "public" for these, other than the water plan; noted .
 - FLAG for the decision: SPLITBAY / mobile-mechanic share (created Nov 6, isPublic true when saved Nov 27). On (#0135) written . The owner re-sent the link the owner on Nov 27. Current sharing status not checked.
 - grok.me apps in the words: https://jesusholybible.grok.me (#0001 Nov 7) and https://mobile-mechanic.grok.me (#0021 Nov 8). Not fetched; status unknown.

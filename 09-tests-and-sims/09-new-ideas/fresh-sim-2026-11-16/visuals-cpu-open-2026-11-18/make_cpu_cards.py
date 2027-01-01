@@ -2,7 +2,7 @@
 """Hint-free CPU-core open-question cards (problem only, the parts are '?'). Reuses helpers from the earlier card script."""
 import sys, importlib.util
 from pathlib import Path
-src = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-allinv-2026-11-18/make_open_q_cards.py"
+src = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-allinv-2026-11-18/make_open_q_cards.py"
 spec = importlib.util.spec_from_file_location("mq", src); mq = importlib.util.module_from_spec(spec); spec.loader.exec_module(mq)
 mq.OUT = Path(__file__).resolve.parent
 G=mq

@@ -1,9 +1,9 @@
 import json,re,sys,subprocess,markdown,html
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick4-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick4-/scratch')
 from crosscheck import sec20, APP
 import addendum_rows as AR
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-D='/workspace/legal/09-new-ideas/run-pick4-/'
+D='repo-path/legal/09-new-ideas/run-pick4-/'
 cc=json.load(open(D+'scratch/crosscheck-data.json')); ocr=json.load(open(D+'scratch/ocr-fs-summary.json'))
 st=json.load(open(D+'scratch/ppa20c-stats.json'))['stats']
 def esc(s): return html.escape(str(s)).replace('|','/')

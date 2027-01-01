@@ -952,7 +952,7 @@ BaseDragResult run_base_drag_cfd() {
 }
 
 int main() {
-    std::string out_dir = "/workspace/legal/bundle-11-high-fidelity-sims-2026-12-27";
+    std::string out_dir = "repo-path/legal/bundle-11-high-fidelity-sims-2026-12-27";
     double t0 = omp_get_wtime();
 
     printf("=== CASE 2A: Body-Fitted Axisymmetric HLLC-MUSCL Nozzle CFD (gamma=1.20, Pc=300 bar) ===\n");

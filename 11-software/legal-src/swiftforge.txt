@@ -5,8 +5,8 @@ Canvas "Swiftforge: building chip, memory and packaging factories fast" (https:/
 import {
   Page, Section, Text, Callout, Table, Properties, Status, Grid, Metrics, LineChart, Bars,
   Button, Legend, LinkCards, Steps, NumberedList, BulletList, TableOfContents, Segmented, Select, Fragment,
-  useGrokTheme, useState, useEffect, useMemo, ChangeEvent,
-} from "grok/canvas";
+  useProject-toolingTheme, useState, useEffect, useMemo, ChangeEvent,
+} from "project-tooling/canvas";
 
 type Flow = "utility" | "material" | "wafer" | "enable";
 
@@ -382,7 +382,7 @@ function money(v: number): string {
 type Idea = "space" | "undersea" | "shaft" | "tunnel" | "starship";
 
 export default function App() {
-  const theme = useGrokTheme();
+  const theme = useProject-toolingTheme();
   const cat = theme.dataviz.categorical;
   const fc: Record<Flow, string> = { utility: cat[0], material: cat[1], wafer: cat[2], enable: theme.dataviz.other };
   const [sel, setSel] = useState<string>("tools");
@@ -1003,7 +1003,7 @@ export default function App() {
 
       <Section heading="Sources" id="sources">
         <LinkCards links={[
-          { title: "Wellspring: the companion power-and-compute page", site: "Grok Bot Page", href: "https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/83250fc0-7ac1-4af9-83d4-44404af06039" },
+          { title: "Wellspring: the companion power-and-compute page", site: "project-tooling Page", href: "https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/83250fc0-7ac1-4af9-83d4-44404af06039" },
           { title: "US fabs cost twice as much and take twice as long", site: "Tom's Hardware", href: "https://www.tomshardware.com/tech-industry/building-a-chipmaking-fab-in-the-us-costs-twice-as-much-takes-twice-as-long-as-in-taiwan" },
           { title: "Fab construction data (Exyte at SEMI ISS)", site: "ChipNews", href: "https://chipnews.io/want-to-build-a-fab-in-america-not-taiwan-get-ready-to-burn-twice-the-cash-and-twice-the-clock/" },
           { title: "CSET fab build times by country", site: "TrendForce", href: "https://www.trendforce.com/news/2024/02/20/news-opening-of-tsmc-kumamoto-plant-nears-yet-delay-in-arizona-plant-why-is-us-semiconductor-fab-construction-lagging-globally/" },

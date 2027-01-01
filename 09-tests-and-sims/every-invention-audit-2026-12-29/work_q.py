@@ -1,6 +1,6 @@
 
 import re,sys,os
-D='/workspace/legal/filings-rigor-review-2026-12-28/work/txt/'
+D='repo-path/legal/filings-rigor-review-2026-12-28/work/txt/'
 T={i:re.sub(r'\s+',' ',open(D+f'{i:02d}.txt',errors='replace').read()) for i in range(1,62)}
 for q in sys.argv[1:]:
     res=[]

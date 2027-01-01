@@ -2,11 +2,11 @@
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, BooleanObject
 
-SRC_15A = "/workspace/legal/christmas-5pillar-bundle-07-2026-12-25/05-PTO-SB-15A-UNSIGNED.pdf"
-SRC_16  = "/workspace/legal/christmas-5pillar-bundle-07-2026-12-25/06-PTO-SB-16-UNSIGNED.pdf"
+SRC_15A = "repo-path/legal/christmas-5pillar-bundle-07-2026-12-25/05-PTO-SB-15A-UNSIGNED.pdf"
+SRC_16  = "repo-path/legal/christmas-5pillar-bundle-07-2026-12-25/06-PTO-SB-16-UNSIGNED.pdf"
 
-OUT_16  = "/workspace/legal/oil-family-bundle-08-2026-12-26/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
-OUT_15A = "/workspace/legal/oil-family-bundle-08-2026-12-26/06-PTO-SB-15A-MICRO-ENTITY-UNSIGNED.pdf"
+OUT_16  = "repo-path/legal/oil-family-bundle-08-2026-12-26/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
+OUT_15A = "repo-path/legal/oil-family-bundle-08-2026-12-26/06-PTO-SB-15A-MICRO-ENTITY-UNSIGNED.pdf"
 
 TITLE = (
     "MODULAR HORIZONTAL STAGED-VACUUM SAWTOOTH AND CHARGED-MESH CASCADE "

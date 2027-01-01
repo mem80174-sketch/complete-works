@@ -22,4 +22,4 @@
 
 **Who thought of what:**
 - **project:** the direction to adopt these, and the underlying ideas the owner raised (sound 10:40 PM, vacuum 10:43, radiator 10:44, places 10:55, angles 11:08, nature shapes 12:10).
-- **Grok Bot (implementation options):** the specific values above (pin ratios, louvre angles, face materials).
+- **project-tooling (implementation options):** the specific values above (pin ratios, louvre angles, face materials).

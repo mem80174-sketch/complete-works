@@ -1,12 +1,12 @@
 import sys,re,collections,json,math,csv,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import audit_words as A
-RUN='/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'
-ROOT='/workspace/legal/09-new-ideas/'
+RUN='repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3/'
+ROOT='repo-path/legal/09-new-ideas/'
 M,nsupp=A.all_messages
 assert A.RAW[511]==''
 mp=A.cited_map; cites={k:sum(v.values) for k,v in mp.items}
-ML=open('/workspace/legal/INVENTIONS-MASTER.md',encoding='utf-8').read.split('\n')
+ML=open('repo-path/legal/INVENTIONS-MASTER.md',encoding='utf-8').read.split('\n')
 ROWS=[]
 for i,l in enumerate(ML):
     m=re.match(r'^\| *#?(\d+[a-z]?) *\|(.*)',l)

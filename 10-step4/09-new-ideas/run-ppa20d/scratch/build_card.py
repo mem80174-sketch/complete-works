@@ -1,7 +1,7 @@
 import json, subprocess, shutil, markdown
 from pathlib import Path
 C=json.load(open('counts.json'))
-OUT=Path('/workspace/legal/09-new-ideas/run-file-packets-/packets/JX-PPA-020D-PPA-20D')
+OUT=Path('repo-path/legal/09-new-ideas/run-file-packets-/packets/JX-PPA-020D-PPA-20D')
 fee_line = ("No. %d sheets (specification %d + drawings %d), not more than 100, so no size fee. Do not select fee 3085." % (C['total'],C['spec'],C['drw'])) if not C['fee'] else "YES: add fee code 3085 at $90.00 micro per 50-sheet block over 100."
 md=f"""# Patent Center filing card: JX-PPA-020D (PPA-20D)
 

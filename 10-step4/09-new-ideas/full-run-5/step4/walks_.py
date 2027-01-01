@@ -8,9 +8,9 @@ Rule used (no number picked):
 Output per sim: the range of its output over the walk, the walk point where the record's own better-direction is best (P), and whether P sits at a walked-range edge.
 Nothing here is the number. Public constants inside the sims stay PUBLIC."""
 import sys,json,math,itertools,inspect,random,re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as SL
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import ships_t4030u as SH, kernels_t4030u as K
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as SL
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import ships_t4030u as SH, kernels_t4030u as K
 FRAC=re.compile(r'^(p_|p$|prob|share|frac|eff|golden|eps|gain|cop_|condense|calm|heal|recap|fix|pb_|climate|fit_crop|storage|sigma_ctrl|chan)',re.I)
 PRICE=re.compile(r'price',re.I)
 def num(x):
@@ -110,5 +110,5 @@ while True:
     if v<1: break
     s*=2
 out['family_kernel load / stress']={'walk':'applied stress from 1 MPa doubling until safety factor < 1','points':sf,'capacity_stress_MPa (SF=1)':250.0,'note':'the kernel material is PUBLIC mild steel (yield 250 MPa); capacity = yield x the item cross-section; the item cross-section and material are not in the words for these items, so the item-specific capacity stays item-model work','status':'walked; optional-chosen loads removed'}
-json.dump(out,open('/workspace/legal/09-new-ideas/full-run-/WALKS-.json','w'),indent=1,default=str)
+json.dump(out,open('repo-path/legal/09-new-ideas/full-run-/WALKS-.json','w'),indent=1,default=str)
 print('walked',len(out),G.report)

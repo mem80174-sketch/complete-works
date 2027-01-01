@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: verify.sh outfile ; verifies 54 protected + packets
-cd /workspace/legal
+cd repo-path/legal
 {
 sha256sum -c 09-new-ideas/big-run-/scratch/protected.sha 2>&1
 echo "===PACKETS==="

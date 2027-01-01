@@ -1,5 +1,5 @@
 import json,re,subprocess
-FS="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/"
+FS="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/"
 W=FS+"work-match-2026-11-18/"
 o=json.load(open(W+'docs_tables.json')); V2=json.load(open(W+'volley_check2.json')); IM=json.load(open(W+'improve_pass.json')); TT=json.load(open(W+'totaled_check.json'))
 NOW=subprocess.run(["date","+%-I:%M %p"],capture_output=True,text=True).stdout.strip+" PT"

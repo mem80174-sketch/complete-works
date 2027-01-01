@@ -1,6 +1,6 @@
 import json, math
 import numpy as np
-src=open('/workspace/legal/fair-retest-2026-12-29/batch2-reviewed/tests/03_dataplex.py').read().split('print(json.dumps')[0]
+src=open('repo-path/legal/fair-retest-2026-12-29/batch2-reviewed/tests/03_dataplex.py').read().split('print(json.dumps')[0]
 ns={}; exec(src,ns); b=ns['o']
 o={'validation_psat30_err_pct':b['err30_pct']}
 C=0.72; MW=100; A=1e5; S=1e6; acre=4046.86; sq=10.7639

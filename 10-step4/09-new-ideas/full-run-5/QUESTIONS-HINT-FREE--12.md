@@ -58,8 +58,8 @@
 - For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: rates?
 - For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: erdict": "PASS as spin-energy sizing; Syldrun gating saves r?
 - For INV322 (HELIOMESH + HELIOMESH PRIME (the space solar power relay chain) + STAT), what value or range of yours should the sim use for: speeds/widths?
-- For INV325 (IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D), what value or range of yours should the sim use for: all shares?
-- For INV326 (SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solv), what value or range of yours should the sim use for: r and g?
+- For INV325 (IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D), what value or range of yours should the sim use for: all shares?
+- For INV326 (SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solv), what value or range of yours should the sim use for: r and g?
 - For INV386 (SELF-REFILLING / SELF-RESHAPING WIDE-AND-THIN LANES, using a FIXED SHA), what value or range of yours should the sim use for: spread factors?
 - For INV390 (GYRO STABILIZATION, useful for things generally: a gyroscope or like d), what value or range of yours should the sim use for: erdict": "PASS as spin-energy sizing; Syldrun gating saves r?
 - For INV391 (SEA-WAVE COUNTER / SPLIT / WEAKEN FOR SHIPS AND BOATS: using everythin), what value or range of yours should the sim use for: "sim", "worst": , "mid": , "best": , "unit": "sha?

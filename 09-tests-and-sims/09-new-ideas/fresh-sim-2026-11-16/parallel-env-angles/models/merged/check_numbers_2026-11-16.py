@@ -1,7 +1,7 @@
 # Prism optical stack -- gap checks, 16 Nov 2026. Engineering estimates; assumptions labelled.
-# Canonical numbers come from /workspace/notes/prism_family.json (PDF is source of truth). PDF not edited.
+# Canonical numbers come from repo-path (PDF is source of truth). PDF not edited.
 import json, math
-d = json.load(open('/workspace/notes/prism_family.json'))
+d = json.load(open('repo-path/notes/prism_family.json'))
 print("== 1. TB/s re-check, all 24 models (bits x rate / 8000)")
 bad = 0
 for m in d['models']:

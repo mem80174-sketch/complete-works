@@ -1,5 +1,5 @@
 import csv, json, re, sys
-R='/workspace/legal/day-one-rebuild-2026-12-29/'
+R='repo-path/legal/day-one-rebuild-2026-12-29/'
 rows=list(csv.DictReader(open(R+'MESSAGE-MAP.csv')))
 W=[json.loads(l) for l in open(R+'WORDS-COMPLETE.jsonl')]
 assert len(W)==len(rows)
@@ -30,7 +30,7 @@ out=[]
 for i in sorted(sel):
     r=rows[i]; w=W[i]
     out.append(dict(row=i,id=r['id'],time=r['time_pt'],kind=r['kind'],cat=r['category'],inv=r['invention'],why=sel[i],text=w.get('text') or '', wid=w['id']))
-json.dump(out,open('/workspace/legal/day-one-rebuild-2026-12-29/tests/t12/private/words_raw.json','w'))
+json.dump(out,open('repo-path/legal/day-one-rebuild-2026-12-29/tests/t12/private/words_raw.json','w'))
 import collections
 print(len(out), collections.Counter(o['why'] for o in out))
 print(collections.Counter(o['cat'] for o in out if o['why']=='tagged'))

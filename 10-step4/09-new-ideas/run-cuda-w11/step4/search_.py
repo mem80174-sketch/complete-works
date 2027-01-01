@@ -1,5 +1,5 @@
 import sys,re,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from step4_loader import load
 M=load()
 print('messages',len(M),M[0]['id'],M[-1]['id'])

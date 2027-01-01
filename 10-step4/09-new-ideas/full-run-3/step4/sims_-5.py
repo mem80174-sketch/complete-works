@@ -5,7 +5,7 @@ sys.path.insert(0,'.')
 from kernels_t4030u import W,r,RHO_W
 import ships_t4030u as sh
 from pathlib import Path
-REG=Path('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
+REG=Path('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
 L=15.0; S=3*L*L; alpha=math.radians(5)   # example hull length, wetted ~3L^2 (NOT the)
 def mode(N,span,chord):
     AR=span/chord; cla=2*math.pi*AR/(AR+2); A=N*span*chord

@@ -15,7 +15,7 @@ def lines(t): return [l.strip for l in t.split("\n") if 30 <= len(l.strip) <= 20
 def corpora:
     R = {NAMES[f]: strip(open(f"{C}/{f}", errors="replace").read) for f in NAMES if os.path.exists(f"{C}/{f}")}
     repo = ""
-    for p in sorted(glob.glob("/workspace/legal/10-software-code/**/*", recursive=True)):
+    for p in sorted(glob.glob("repo-path/legal/10-software-code/**/*", recursive=True)):
         if os.path.isfile(p) and p.endswith((".md", ".py", ".txt")) and ".pre-" not in p: repo += open(p, errors="replace").read + "\n"
     return R, repo
 def comp(t):

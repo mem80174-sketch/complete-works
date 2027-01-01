@@ -5,7 +5,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/coal-stack-refinery-step4-"
+RUN = "repo-path/legal/09-new-ideas/coal-stack-refinery-step4-"
 D = json.load(open(RUN + "/step4/SIM-V2-RESULTS.json"))
 V1 = json.load(open(RUN + "/step4/COAL-STEP4-SUMMARY.json"))["sims"]
 O = ["worst", "mid", "best"]
@@ -211,7 +211,7 @@ pdf = RUN + "/RESULTS-V2.pdf"
 SimpleDocTemplate(pdf, pagesize=letter, leftMargin=40, rightMargin=40, topMargin=40, bottomMargin=40).build(story)
 
 # private pointer v2 section
-P = "/workspace/legal/private-ideas/2026-12-22-coal-stack-subfurnace-refinery-step4.md"
+P = "repo-path/legal/private-ideas/2026-12-22-coal-stack-subfurnace-refinery-step4.md"
 pt = open(P).read
 if "## v2" not in pt:
     pt = pt.rstrip("\n") + "\n\n## v2 (project approved all 5 upgrades,  / , Dec 22, 2026 PT)\n\n" + \

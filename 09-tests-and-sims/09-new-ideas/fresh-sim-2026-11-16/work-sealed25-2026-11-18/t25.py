@@ -1,6 +1,6 @@
 import sys, os, itertools, json, re, math
-B="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/"
-sys.path.insert(0,B+"work-race-g1-2026-11-19"); sys.path.insert(0,"/workspace/legal/10-software-code")
+B="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/"
+sys.path.insert(0,B+"work-race-g1-2026-11-19"); sys.path.insert(0,"repo-path/legal/10-software-code")
 out={}
 # --- film (S4-4): the-tagged materials only
 import diamond_lanes as DL

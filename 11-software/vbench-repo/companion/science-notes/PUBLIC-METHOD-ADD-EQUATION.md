@@ -1,6 +1,6 @@
 # Public method addendum: frozen residual search, protocol, overlay
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This addendum is a new file. It does not overwrite `PUBLIC-METHOD.md`.
 

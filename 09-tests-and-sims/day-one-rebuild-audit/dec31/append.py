@@ -1,5 +1,5 @@
 import json, shutil, os, re
-B='/workspace/legal/day-one-rebuild-2026-12-29/'
+B='repo-path/legal/day-one-rebuild-2026-12-29/'
 src=B+'WORDS-COMPLETE.jsonl'
 bak=B+'audit/dec31/WORDS-COMPLETE.before-dec31-append.jsonl'
 if not os.path.exists(bak): shutil.copy2(src,bak)
@@ -18,7 +18,7 @@ def pt(p):
     return datetime.datetime.fromisoformat(times[p].replace('Z','+00:00')).astimezone(PT).strftime('%Y-%m-%d %H:%M:%S PT')
 callrow={"id":"","time_pt":pt(29888),"position":29888,"text":txt(call),"source":"main transcript (spoken projection); system notice from the call, speaker 'the call', not the words; kept so ids run continuously","id_basis":"inferred from sequence; matches GAPS.md item 6","kind":"system_notice","attachments":[],"in_old_log":False}
 att={
- '':[{"note":"screenshot received about 1 s after this message (file time ): phone screenshot of the Grok Bot app chat list, pinned chat 'review · Chief IP Strategi...' with a changed icon, beside an X post about a 3D trident edge coupler. Inferred match by file time.","source":"attachment store file 7b203f9ff35e...jpg"}],
+ '':[{"note":"screenshot received about 1 s after this message (file time ): phone screenshot of the Project-tooling Bot app chat list, pinned chat 'review · Chief IP Strategi...' with a changed icon, beside an X post about a 3D trident edge coupler. Inferred match by file time.","source":"attachment store file 7b203f9ff35e...jpg"}],
  '':[{"note":"screenshot received about 2 s after this message (file time ): phone screenshot of an earlier optional message listing lawyer cost estimates, including 'All 61 ... roughly $280,000 just to redo the provisionals, or $530,000 to $775,000 for full applications.' Inferred match by file time.","source":"attachment store file 511d2a42154c...jpg"}],
 }
 add=[]

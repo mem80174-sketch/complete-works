@@ -1,6 +1,6 @@
 # Worth filing + sims — Thu Nov 26 2026, ~2:05– (America/Los_Angeles)
 
-PRIVATE. the project, sole inventor, 100% the. Answers (verbatim): "." Folds in: all 16 choices picked ("Ok yes, all please") — tagged "picked " in sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md.
+PRIVATE. the project, sole inventor, 100% the. Answers (verbatim): "." Folds in: all 16 choices picked ("Ok yes, all") — tagged "picked " in sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md.
 Nothing filed, paid or sent. No claims or drawings touched. Sims are first-order pointers on public constants, not hardware proof. Secrets/sealed are named only. Not legal advice; counsel/counsel confirms.
 
 Checks: start — protected tree 124/124 OK; backup backups/pre-worth-sims--20261126-140516.tgz (sha256 f4298f69…a4340). End — see bottom.

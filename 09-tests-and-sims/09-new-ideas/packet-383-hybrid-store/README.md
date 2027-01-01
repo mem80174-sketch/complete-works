@@ -1,14 +1,14 @@
-# #383 battery + capacitor hybrid store (JX-PPA-041), draft provisional packet, NOT FILED
+# #383 battery + capacitor hybrid store (JX-Spec 041), draft provisional packet, NOT FILED
 
-Thursday, Dec 10, 2026 (America/Los_Angeles).. Released from the lawyer hold Dec 10, 2026, 4:22-. Docket JX-PPA-041 is a proposed number (JX-PPA-040 is #386).
+Thursday, Dec 10, 2026 (America/Los_Angeles).. Released from the lawyer hold Dec 10, 2026, 4:22-. Docket JX-Spec 041 is a proposed number (JX-Spec 040 is #386).
 
 | File | Upload? |
 |---|---|
-| PPA-383-specification.pdf | YES, as "Specification" |
-| PPA-383-drawings.pdf | YES, as "Drawings-only black and white line drawings" |
-| PTO-SB-15A-blank-unsigned.pdf | YES, after project fills and signs it the owner |
+| Spec 383-specification.pdf | YES, as "Specification" |
+| Spec 383-drawings.pdf | YES, as "Drawings-only black and white line drawings" |
+| PTO-SB-15A-blank-unsigned.pdf | YES, after project fills and signs it the project |
 | FILING-CARD.md / .pdf | no (copy the boxes) |
-| PRIOR-ART-CHECK.md / .pdf | no |
+| PRIOR-ART-repository-notes / .pdf | no |
 | RUNS-DEC10.md | no |
 | src/ | no |
 
@@ -34,7 +34,7 @@ Spec-only edit for the cross-run proposals in CROSS-RUN-BATCH1-DEC10.md. No clai
 
 ## Dec 17, 2026 Wave 2 cleanup (Thu Dec 17, 2026 (America/Los_Angeles))
 - Backup before this change: `backups/pre-wave2-cleanup-20261217-140443/`.
-- Legacy `CLAIMS` section extracted verbatim to `private-claims-and-counsel/JX-PPA-041-private-claims.md` (mode 600) and stripped from `src/PPA-383-spec.md` and `PPA-383-specification.pdf` (verified zero claims text in PDF via `pdftotext`). Abstract renumbered to `7. ABSTRACT`.
+- Legacy `CLAIMS` section extracted verbatim to `private-claims-and-counsel/JX-Spec 041-private-claims.md` (mode 600) and stripped from `src/Spec 383-spec.md` and `Spec 383-specification.pdf` (verified zero claims text in PDF via `pdftotext`). Abstract renumbered to `7. ABSTRACT`.
 - Required tamper protection added as section `6.14`, final physical assembly step `7`, reference numerals `9795-9798`, and new drawing sheet `FIG. 10` (with supplemental callouts for 100% two-way reference-numeral match).
 - Updated sheet totals: specification 13 pages + drawings 10 sheets = 23 sheets (under 100, $65.00 Micro Entity fee with signed PTO/SB/15A). Filing card MD/HTML/PDF and `SHA256SUMS.txt` regenerated and verified.
-- Note: prior pre-Dec-16 entries above referring to claims inside the provisional PDF are superseded by this cleanup. Legacy docket `JX-PPA-041` should be assigned a `MYSTERIUM-` docket before Patent Center upload.
+- Note: prior pre-Dec-16 entries above referring to claims inside the provisional PDF are superseded by this cleanup. Legacy docket `JX-Spec 041` should be assigned a `MYSTERIUM-` docket before Patent Center upload.

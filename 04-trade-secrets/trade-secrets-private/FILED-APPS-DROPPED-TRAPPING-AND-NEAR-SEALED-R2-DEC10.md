@@ -2,7 +2,7 @@ CONFIDENTIAL - TRADE SECRET OF the project
 
 # Trapping and near-sealed pieces not in the filed applications (PRIVATE)
 
-Source: 09-new-ideas/filed-check-/FILED-CHECK-.csv (Dec 3, 2026 check of all 34 filed apps; the closest file on the box to the ACIS-75 check, which itself was not found). Columns used: not_found_rows, hand_items_not_in_spec, rows_moved_to_held_before_filing, held_out. Item text cut at 220 characters. Filed applications cannot be amended (37 CFR 1.53(c)); these are for later filings and counsel.
+Source: 09-new-ideas/filed-check-/FILED-CHECK-.csv (Dec 3, 2026 check of all 34 filed apps; the closest file on the box to the ref-item check, which itself was not found). Columns used: not_found_rows, hand_items_not_in_spec, rows_moved_to_held_before_filing, held_out. Item text cut at 220 characters. Filed applications cannot be amended (37 CFR 1.53(c)); these are for later filings and counsel.
 
 Totals: trapping 5, near-sealed 99.
 ## PPA-1 (64/204,907)

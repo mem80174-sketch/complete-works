@@ -1,6 +1,6 @@
 import re, subprocess
 from collections import Counter
-P='/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/'
+P='repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/'
 def txt(f): return subprocess.run(['pdftotext','-layout',P+f,'-'],capture_output=True,text=True).stdout
 md=open(P+'01-MYSTERIUM-BUNDLE-001-SPECIFICATION.md').read()
 sp=txt('01-MYSTERIUM-BUNDLE-001-SPECIFICATION.pdf'); dr=txt('02-MYSTERIUM-BUNDLE-001-DRAWINGS.pdf')

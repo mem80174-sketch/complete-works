@@ -4,7 +4,7 @@ import math, os, json, wave, subprocess
 from pathlib import Path
 import numpy as np
 
-CREDIT_DEFAULT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT_DEFAULT = "the project, with the AI assistant review (Project-tooling Bot)"
 MINNAERT = 3.26  # Hz * m, atmospheric-pressure approximation (Minnaert 1933)
 
 def gate_with_tail(G, a):

@@ -9,7 +9,7 @@ from reportlab.lib.enums import TA_JUSTIFY, TA_LEFT
 from pypdf import PdfReader, PdfWriter
 
 os.umask(0o077)
-BASE = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
+BASE = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
 SRC = f"{BASE}/backups/pre-parts5to9-44sheets/04-SPECIFICATION-BUNDLE-11.pdf"
 PART = "/tmp/b11p59/parts5to9.pdf"
 OUT = f"{BASE}/04-SPECIFICATION-BUNDLE-11.pdf"

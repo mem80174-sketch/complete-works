@@ -3,7 +3,7 @@
 Private line, each lineup level, cumulative improvement packages. Engineering estimates; ASSUMPTION tags mark guesses. Improvements = implementation options."""
 import json, os, sys, math, copy, contextlib, io
 HERE=os.path.dirname(os.path.abspath(__file__)); PC=os.path.abspath(os.path.join(HERE,"..","..")); VER=os.path.join(PC,"verification")
-sys.path.insert(0,VER); sys.path.insert(0,PC); sys.path.insert(0,'/workspace/legal/09-new-ideas/prism-concept/lawyer-package/v3'); from sandbox import load  # 16 Nov fix: never import originals (side effects)
+sys.path.insert(0,VER); sys.path.insert(0,PC); sys.path.insert(0,'repo-path/legal/09-new-ideas/prism-concept/lawyer-package/v3'); from sandbox import load  # 16 Nov fix: never import originals (side effects)
 R,S,T,G,M=load('redesign','simulate','thermal2','gating','prism_materials')
 LU=json.load(open(os.path.join(PC,"prism_lineup.json"))); MIN_PITCH=LU["assumptions"]["min_edge_pitch_um"]
 CF={"C1":M.LEV["C1 today: S3+L1+L2"],"C2":M.LEV["C2 near: S3+L4+L2"],"C3":M.LEV["C3 future: L4+L5+L3+L2"]}

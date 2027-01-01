@@ -1,8 +1,8 @@
 
 import re, subprocess, sys, json
-sys.path.insert(0,'/workspace/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17/work')
+sys.path.insert(0,'repo-path/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17/work')
 from parts import PARTS
-H='/workspace/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17'
+H='repo-path/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17'
 SPEC=H+'/MYSTERIUM-4MOD-001_Provisional_Specification.pdf'; DRW=H+'/MYSTERIUM-4MOD-001_Provisional_Drawings.pdf'
 def pt(p): return subprocess.run(['pdftotext','-layout',p,'-'],capture_output=True,text=True).stdout
 T=set(r[0] for r in PARTS)
@@ -27,7 +27,7 @@ SEALED={'sealed_project':r'syldrun|switch-?off\b|holdgate|hold-gate','sealed_hou
  'blast_nuclear':r'\bblast\b|fallout|nuclear|\bfission|\bfusion\b|transmut|neutron|proton','framing':r'light[- ]?beings?|\bbible\b|lesser[- ]reality|\bangel',
  'vaulted':r'JX-PPA-052|two-note trumpet|trumpet|#325|#326|row 325|row 326|hunger model|solvency','extra':r'heliomesh|TS-MC1|making cascade|owner-only stop|owner stop'}
 PERSONAL={'phone':r'(?<!\d)\(?\d{3}\)?[-. ]\d{3}[-.]\d{4}(?!\d)','street':r'sotelo|\b\d{3,6}\s+[A-Z][a-z]+\s+(Drive|Dr\.|Street|St\.|Avenue|Ave\.|Road|Rd\.|Lane|Ln\.|Court|Ct\.|Boulevard|Blvd\.?)\b','birth':r'1985|july\s+18|07/18|7/18/','email_handle':r'[REDACTED]|stoniestglobe|@gmail\.com'}
-INTERNAL={'turn_tags':r'\bt\d{3,5}[us]\b','pick':r'PICK\d|\bH-\d|JX-PPA|PPA-\d|PPA-FS|PN-\d|MYSTERIUM-(?!4MOD-001)','words':r'the words|re-checked|source to be','folders':r'/workspace|\.py\b|\.md\b|\.json\b'}
+INTERNAL={'turn_tags':r'\bt\d{3,5}[us]\b','pick':r'PICK\d|\bH-\d|JX-PPA|PPA-\d|PPA-FS|PN-\d|MYSTERIUM-(?!4MOD-001)','words':r'the words|re-checked|source to be','folders':r'repo-path|\.py\b|\.md\b|\.json\b'}
 BRANDS=r'supermicro|marvell|celestial|micron|kioxia|nvidia|\bamd\b|intel\b|samsung|\bcxl\b|pcie|nvme|ddr\d|\bu\.2\b|e3\.s|e1\.s|e3\.l|hbm|\busb\b|hdmi|wi-?fi|bluetooth|ethernet|sony|microsoft|nintendo|cuda|hyperid|\bgem\b|superunit|crystal hyperlink'
 BANNED=r'\bok\b|\bokay\b|cleared|file-ready|covered|nothing is missing|at the ceiling'
 CLAIM=r'claim'

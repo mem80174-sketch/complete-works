@@ -1,8 +1,8 @@
 import json,subprocess,os,markdown
-R='/workspace/legal/09-new-ideas/spidey-allpurpose-/'
+R='repo-path/legal/09-new-ideas/spidey-allpurpose-/'
 X=json.load(open(R+'sims/SIMS--RESULTS.json')); N=X['new']
 D=json.load(open(R+'step4/sims/SUPERMAX--RESULTS.json'))
-NU=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+NU=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
 ui=N['universal_interface_92']; cat=N['catalog_summary_92']; SEC=N['sectors']
 L=[];A=L.append
 A('# Spidey all-purpose quick-attach system: universal interface + 20-sector attachment catalog (–)\n')
@@ -50,7 +50,7 @@ A('- **SEALED LINE S-I** (new): S-I1 military engineering/clearance (breaching, 
 A('## 9. Physical tests needed (no invented numbers)\n')
 A('Coupler cycle life and leak/torque verify; sort accuracy; underwater buoyancy/pressure and shallow-seabed walking; forestry head on steep/soft ground; mining ventilation/flame (ATEX) safety; live-line insulated-arm safety; tunneling spoil/vent; dredging rate; and field trials for the win sectors to firm productivity and cost.\n')
 A('## 10. New sealed choices #111–#118 (optional ideas, NOT picked; the to accept or decline)\n')
-for l in open('/workspace/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md',encoding='utf-8'):
+for l in open('repo-path/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md',encoding='utf-8'):
     if l[:4] in ('111.','112.','113.','114.','115.','116.','117.','118.'): A('- **#'+l.split('.')[0]+'** '+l.split('.',1)[1].strip)
 A('\n## 11. Checks\n')
 A('- Backups and checksums at the start and end (PPA-17, PPA-18 and filing packet SHA256 all OK; protected tree 124/124; claims v9–v11 unchanged). Filed packets untouched. Files 600, folders 700, umask 077.')
@@ -61,7 +61,7 @@ open(R+'RESULTS-.md','w').write('\n'.join(L))
 css='<style>body{font-family:DejaVu Sans,Arial;font-size:9px;margin:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:2px;vertical-align:top}th{background:#eee}h1{font-size:15px}h2{font-size:12px}</style>'
 open(R+'t.html','w').write('<html><head><meta charset="utf-8">'+css+'</head><body>'+markdown.markdown('\n'.join(L),extensions=['tables'])+'</body></html>')
 subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--no-pdf-header-footer',f'--print-to-pdf={R}RESULTS-.pdf','file://'+R+'t.html'],stderr=subprocess.DEVNULL,stdout=subprocess.DEVNULL,timeout=120); os.remove(R+'t.html')
-REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+REG=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 M=['# INCLUSION MATRIX –\n','| Idea | The words (verbatim) | Earliest id/date | Where included | Sims/tests | Status |','|---|---|---|---|---|---|',
 '| widen applications, all-purpose | "Widen spiders applications ... handle as much as possible ... all purpose unit for anyone\'s needs" |   | #305, HAPWIDE1, catalog | catalog_summary_92, _sectors_92; T8 | PASS (20 sectors) |',
 '| quick attachments base | "" |  ; base  | HAPEXIST1, HAPIFACE1 | universal_interface_92 | PASS (no duplicate; builds on ) |',

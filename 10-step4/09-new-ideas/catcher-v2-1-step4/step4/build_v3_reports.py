@@ -5,8 +5,8 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 
 os.umask(0o077)
-RUN_DIR = "/workspace/legal/09-new-ideas/catcher-v2-1-step4-"
-V2 = "/workspace/legal/09-new-ideas/catcher-v2-moon-mars-step4-"
+RUN_DIR = "repo-path/legal/09-new-ideas/catcher-v2-1-step4-"
+V2 = "repo-path/legal/09-new-ideas/catcher-v2-moon-mars-step4-"
 S = json.load(open(os.path.join(RUN_DIR, "step4", "CATCHER-V21-STEP4-SUMMARY.json"), encoding="utf-8"))
 B = S["sims"]["trip1_regolith_builders_"]
 T = S["sims"]["tier_manifests_v3"]
@@ -213,7 +213,7 @@ st.append(P("Nothing filed, sent, paid, or published."))
 doc.build(st)
 os.chmod(pdf, 0o600)
 
-ptr = "/workspace/legal/private-ideas/2026-12-22-mars-starship-catch-cradle-step4.md"
+ptr = "repo-path/legal/private-ideas/2026-12-22-mars-starship-catch-cradle-step4.md"
 old = open(ptr, encoding="utf-8").read
 if "Catcher v2.1" not in old:
     bk = ptr + ".bak-pre-v21"

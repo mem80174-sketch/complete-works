@@ -2,9 +2,9 @@
 """Simple-name + ID + 0-10 grade scorecards for EVERY item in all four catalogs (project , ). 10 = best. HONEST rule: no stand-in-model item can reach 10; grades are capped by evidence (see GRADE KEY in each file).
 Grade = strength (from the modelled gain, rung, or measured rate) limited by an evidence cap: measured on real text 8, first-order physics sim 7, screen only 6, rubric / concept 4-5, documentation 3. Items flagged for the lawyer are listed with no grade."""
 import csv, re, os, sys, json, datetime, collections
-W = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"; os.chdir(W)
-sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19/tiers"); import tier_data as T
-NUC = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; TSD = "/workspace/legal/trade-secrets-private"
+W = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"; os.chdir(W)
+sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19/tiers"); import tier_data as T
+NUC = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; TSD = "repo-path/legal/trade-secrets-private"
 LN = {l["code"]: l["name"].split(" (")[0].split(":")[0] for l in T.LINES}
 NEWLN = dict(POCKET='Pockets of gas / fluid (substance per use)', RELTX='Free religious texts (content source)', LANG='Languages / scripts / codes / signals', BAIT='Bait / demo (public-only, after filing)', OPEN='Open-problem coupling', OPENFLAG='Prior-art caution (not built)', PS='Auto pre-stage into the endless', DEP='Deep layered endless', EXP='Expel paths (separate channels)', MC='Multiple separate endless cores', ENC='Per-item refreshed encasing / force-move', MAG='Counters with an attracting mark', CK='Compute power as a dynamic knob', KS='Human killswitch + layered kill', FIL='Per-entry filter layers', SG='Self-naming / numbering / grading', GM='Decoy games and puzzles', SHIP='Stacked nature-shape ship')
 LN.update(NEWLN)
@@ -69,7 +69,7 @@ def process(cat, path, dirpath, title):
     os.chmod(path + "-GRADED.csv", 0o600); return out
 KEY = ["## Grade key (10 = best)", "", "| Grade | Meaning |", "|---|---|", "| 9-10 | not used: nothing built on stand-in models earns this |", "| 7-8 | strong in the model AND measured or well-supported (rare here) |", "| 5-6 | good in the model, but first-order or screen-level |", "| 3-4 | small gain, public-practice level, or a rubric / projection |", "| 1-2 | no gain over the best public, or idea only |", "| none | flagged for the lawyer: not modelled, so not graded |", ""]
 def card(cat, out, title, extra=None):
-    L = [f"# SCORECARD: {title}, {now}", "", "project  / : simple name, ID number and a 0-10 grade (10 best) for every item, with one honest line on why. " + ("**PRIVATE. Stays only in /workspace/legal/nuclear-private/.**" if cat == "NUCLEAR" else "**PRIVATE (trade secrets): stays in /workspace/legal/trade-secrets-private/.**" if cat == "TRADE-SECRETS" else ""), ""] + KEY
+    L = [f"# SCORECARD: {title}, {now}", "", "project  / : simple name, ID number and a 0-10 grade (10 best) for every item, with one honest line on why. " + ("**PRIVATE. Stays only in repo-path/legal/nuclear-private/.**" if cat == "NUCLEAR" else "**PRIVATE (trade secrets): stays in repo-path/legal/trade-secrets-private/.**" if cat == "TRADE-SECRETS" else ""), ""] + KEY
     gs = [int(r["grade"]) for r in out if r["grade"] != ""]; L += [f"Items: {len(out)}; graded: {len(gs)}; mean grade {sum(gs)/max(len(gs),1):.1f}; distribution: " + ", ".join(f"{k}: {v}" for k, v in sorted(collections.Counter(gs).items)), ""]
     if extra: L += extra
     cur = None

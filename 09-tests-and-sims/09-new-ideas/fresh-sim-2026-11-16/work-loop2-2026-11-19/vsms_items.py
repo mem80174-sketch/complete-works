@@ -2,7 +2,7 @@
 Pseudo-materials vip_w / vip_m / vip_b (k = worst / mid / best effective value from vsms.VAC-1) are injected at run time into models2.MAT; nothing on disk changes. Estimates pending a maker's data (A). usage: vsms_items.py -> ck/vsms_items.json"""
 import os, sys, json, itertools, math
 os.environ.update(HISONLY="1",HIS_EXCLUDE="diamond",HIS_INCLUDE="naion,cfrp,bas",OMP_NUM_THREADS="1")
-FS="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; G1=FS+"/work-race-g1-2026-11-19"; C2=FS+"/work-check2-2026-11-19"; HERE=os.getcwd()
+FS="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; G1=FS+"/work-race-g1-2026-11-19"; C2=FS+"/work-check2-2026-11-19"; HERE=os.getcwd()
 sys.path.insert(0,G1); sys.path.insert(0,FS+"/work-race2-2026-11-19"); sys.path.insert(0,C2); sys.path.insert(0,HERE)
 os.chdir(G1); import models2; os.chdir(HERE)
 INC="naion,cfrp,bas"; sys.argv=["g2_check2.py","x",INC]

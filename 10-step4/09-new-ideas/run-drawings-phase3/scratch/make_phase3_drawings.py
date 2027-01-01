@@ -16,7 +16,7 @@ from fig_builders import (
 )
 from family_defs import family_defs
 
-ROOT = Path("/workspace/legal/09-new-ideas/run-drawings-phase3-")
+ROOT = Path("repo-path/legal/09-new-ideas/run-drawings-phase3-")
 FAMDIR = ROOT / "families"
 SCRATCH = ROOT / "scratch"
 TRACE_ROWS = []

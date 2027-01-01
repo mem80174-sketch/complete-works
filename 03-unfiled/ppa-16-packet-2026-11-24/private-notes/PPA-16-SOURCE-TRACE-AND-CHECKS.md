@@ -58,7 +58,7 @@ Tag key: **the** = the typo-accurate words (turn, date/time PT). **PUBLIC** = pu
 | 8.12 Worst/mid/best | analysis of the elements, honesty rule | step4 reports (HOSESNAKE, STRIPATH, SKETCH, SUPERCABLE) |
 | 8.12 "not yet measured" list | honesty rule | no measured values exist |
 | 8.13 C/M/P configurations | the framework | "C m p" + BEST-TIERS report — JUDGMENT CALL J6 |
-| 8.14 Combine all ways | the | "super combine all"; #0677 variations |
+| 8.14 full combination ways | the | "super full combination"; #0677 variations |
 
 ## B. Claims → support
 

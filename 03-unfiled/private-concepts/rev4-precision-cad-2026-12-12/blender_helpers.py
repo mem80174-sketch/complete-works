@@ -2,7 +2,7 @@
 import bpy, bmesh, math, json, os
 from mathutils import Vector, Matrix
 
-BASE = "/workspace/legal/private-concepts/"
+BASE = "repo-path/legal/private-concepts/"
 OUT = BASE + "renders-150mm-exact3d/"
 os.makedirs(OUT, exist_ok=True)
 G = json.load(open(BASE + "cad-plates-150mm/geom_150mm.json"))

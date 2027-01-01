@@ -5,10 +5,10 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, BooleanObject
 
 os.umask(0o077)
-SRC_16 = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
-SRC_15A = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/06-PTO-SB-15A-MICRO-ENTITY-UNSIGNED.pdf"
-OUT_16 = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
-OUT_15A = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/06-PTO-SB-15A-MICRO-ENTITY-UNSIGNED.pdf"
+SRC_16 = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
+SRC_15A = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/06-PTO-SB-15A-MICRO-ENTITY-UNSIGNED.pdf"
+OUT_16 = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
+OUT_15A = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/06-PTO-SB-15A-MICRO-ENTITY-UNSIGNED.pdf"
 TITLE = (
     "CLUSTER-FED HULL-INTEGRATED STAGED CONVERGING-DIVERGING NOZZLE WITH SLIDE-DOWN LAMPSHADE REENTRY SKIRT, "
     "TWIST-LAYERED OUTER SHELL, OVERLAPPING LIP, POSITIVE-PRESSURE PURGE, AND DIFFERENTIAL-THROTTLE LANDING CLEARANCE"

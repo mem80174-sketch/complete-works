@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Day-1 private audit writer (Dec 11, 2026). Writes only into this private folder (and fixes one line of the public summary text before checksums).
 import json, os, re, subprocess, collections
-B='/workspace/legal/09-new-ideas/'; L='/workspace/legal/'
+B='repo-path/legal/09-new-ideas/'; L='repo-path/legal/'
 PRIV=L+'trade-secrets-private/DAY1-PRIVATE-AUDIT-DEC11/'; PUB=B+'DAY1-FULL-AUDIT-DEC11/'
 # public summary: list every smallest packet
 G=json.load(open(PRIV+'gen-data.json')); rows=G['rows']
@@ -26,7 +26,7 @@ for x in sorted(os.listdir(TS)):
     inv.append((x,'dir' if os.path.isdir(p) else 'file',m,cnt(p) if os.path.isdir(p) else 1))
 ps=B+'private-science/'
 psinv=[(x,oct(os.lstat(ps+x).st_mode&0o777)[2:],cnt(ps+x) if os.path.isdir(ps+x) else 1) for x in sorted(os.listdir(ps))]
-work=subprocess.run(r"find /workspace/legal/09-new-ideas -path /workspace/legal/09-new-ideas/private-science -prune -o -type d \( -iname '*sealed*' -o -iname '*private*' -o -iname '*vault*' -o -iname '*secret*' \) -printf '%m %p\n'",shell=True,capture_output=True,text=True).stdout.splitlines
+work=subprocess.run(r"find repo-path/legal/09-new-ideas -path repo-path/legal/09-new-ideas/private-science -prune -o -type d \( -iname '*sealed*' -o -iname '*private*' -o -iname '*vault*' -o -iname '*secret*' \) -printf '%m %p\n'",shell=True,capture_output=True,text=True).stdout.splitlines
 work=[w for w in work if '/private-science' not in w.split(' ',1)[1] or not w.endswith('private-science')]
 def ck(dirp,f):
     r=subprocess.run(['sha256sum','-c',f],cwd=dirp,capture_output=True,text=True)
@@ -78,13 +78,13 @@ a('- 114 older working folders with sealed or private names sit in the shared 09
 a('- The box runs one account (box), so group and other bits only matter if another account or a share is added. Still loose by the 700/600 rule.')
 a('')
 a('Exact commands (NOT run; for project to approve):')
-a('    chmod 700 /workspace/legal/trade-secrets-private')
-a('    find /workspace/legal/trade-secrets-private -type d ! -perm 700 -exec chmod 700 {} +')
-a('    chmod 600 /workspace/legal/trade-secrets-private/.v3-start-marker')
-a('    chmod -R go-rwx /workspace/legal/09-new-ideas/private-science/spin-test/venv   # keeps venv executables working')
-a('    find /workspace/legal/nuclear-private /workspace/legal/private /workspace/legal/private-log /workspace/legal/12-nuclear-energy-only-review -type d ! -perm 700 -exec chmod 700 {} +')
-a('    chmod 600 /workspace/legal/09-new-ideas/HELD-B2-rocket-engine/SHA256SUMS.txt')
-a("    find /workspace/legal/09-new-ideas -path /workspace/legal/09-new-ideas/private-science -prune -o -type d \\( -iname '*sealed*' -o -iname '*private*' -o -iname '*vault*' -o -iname '*secret*' \\) -exec chmod go-rwx {} +")
+a('    chmod 700 repo-path/legal/trade-secrets-private')
+a('    find repo-path/legal/trade-secrets-private -type d ! -perm 700 -exec chmod 700 {} +')
+a('    chmod 600 repo-path/legal/trade-secrets-private/.v3-start-marker')
+a('    chmod -R go-rwx repo-path/legal/09-new-ideas/private-science/spin-test/venv   # keeps venv executables working')
+a('    find repo-path/legal/nuclear-private repo-path/legal/private repo-path/legal/private-log repo-path/legal/12-nuclear-energy-only-review -type d ! -perm 700 -exec chmod 700 {} +')
+a('    chmod 600 repo-path/legal/09-new-ideas/HELD-B2-rocket-engine/SHA256SUMS.txt')
+a("    find repo-path/legal/09-new-ideas -path repo-path/legal/09-new-ideas/private-science -prune -o -type d \\( -iname '*sealed*' -o -iname '*private*' -o -iname '*vault*' -o -iname '*secret*' \\) -exec chmod go-rwx {} +")
 a('')
 a('Per-entry table: PRIVATE-PERMISSIONS-AUDIT.csv (%d rows).'%(sum(1 for _ in open(PRIV+'PRIVATE-PERMISSIONS-AUDIT.csv'))-1))
 a('')

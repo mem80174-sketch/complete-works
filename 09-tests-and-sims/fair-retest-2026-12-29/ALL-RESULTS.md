@@ -819,7 +819,7 @@ Whole system: Splitting a secret across partners lowers the chance that one leak
 What comes from the design: Split manufacturing is a known practice. the contribution is applying it to the methods.
 ### Hunger model and Solvency debt model
 Verdict: Not a technical test
-Result: The hunger model and the Solvency debt model are policy prompts, and their numbers came from the Grok replies.
+Result: The hunger model and the Solvency debt model are policy prompts, and their numbers came from the project-tooling replies.
 Versions included: The in-place hunger model with two switchable worlds, and the interactive debt solver.
 Baseline: Standard economic models
 Whole system: the part is the goals and the interactive format. There is no model of the to test for accuracy.

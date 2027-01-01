@@ -6,7 +6,7 @@ import os, sys, json, re, shutil, collections
 import numpy as np
 
 os.umask(0o077)
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import step4_loader as L
 
 # 1. Back up before editing
@@ -135,7 +135,7 @@ for i, iid in enumerate(ids):
         if m_code:
             app_tag_map[m_code.group(1)] = X[i].copy
 
-# Explicit content-based tags for technical non-words-log base/Sunday items that had 0 tags
+# Explicit content-based tags for technical non-source-catalog base/Sunday items that had 0 tags
 MANUAL_TECH_TAGS = {
     'INV020': ('make','structure','mats'),
     'INV-020': ('make','structure','mats'),
@@ -215,7 +215,7 @@ PROCESS_BASE_REASONS = {
     'MSG--CARD': 'short card confirmation ("Both please") without standalone technical mechanism text',
 }
 
-# High-precision technical subject patterns for previously zero-tag words-log message knobs
+# High-precision technical subject patterns for previously zero-tag source-catalog message knobs
 # Carefully avoids conversational false positives ("po box", "bot tier", "health issues", "stack up")
 HIGH_PREC_TECH = {
     'make': r'\b(cnc|extrud\w*|sinter\w*|lathe|milling|prototyp\w*|machin(?:ed|ing)|inject(?:ion)?\s+mold|3d\s+print\w*|fabricat\w*|tooling)\b',
@@ -271,7 +271,7 @@ for i in range(len(ids)):
     if iid in PROCESS_BASE_REASONS:
         still_zero_reasons[iid] = PROCESS_BASE_REASONS[iid]
         continue
-    # 4. Words-log message knobs: high-precision technical tagger
+    # 4. source-catalog message knobs: high-precision technical tagger
     s = d.lower
     hits = [t for t, pat in HIGH_PREC_TECH.items if re.search(pat, s)]
     if hits:

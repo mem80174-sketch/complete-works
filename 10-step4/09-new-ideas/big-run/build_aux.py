@@ -1,6 +1,6 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-D='/workspace/legal/09-new-ideas/big-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+D='repo-path/legal/09-new-ideas/big-run-/'
 res=json.load(open(D+'step4/COMBINE--RESULTS.json'))['']
 inc=json.load(open(D+'step4/FLAGGED-MESSAGES-.json'))
 rowinc=json.load(open(D+'step4/ROW-INCLUSION-.json'))
@@ -28,7 +28,7 @@ M.append('\nAll 327 master rows in the combine (ROW-INCLUSION shows in_combine=T
 open(D+'INCLUSION-MATRIX-.md','w').write('\n'.join(M)+'\n')
 
 # SIM-COVERAGE
-reg=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+reg=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 new=[s for s in reg['sims'] if s['added'].startswith('') or s['added'].startswith('') or s['added'].startswith('')]
 C=['# SIM-COVERAGE — big run \n','As of %s. %s\n'%(NOW,HEAD),
  'Registered library sims: **%d** (0 errors). Every new idea id maps to a kept, reusable sim + a unit test. needs_sim = **%d**.\n'%(ns['registry_sims'],ns['needs_sim']),

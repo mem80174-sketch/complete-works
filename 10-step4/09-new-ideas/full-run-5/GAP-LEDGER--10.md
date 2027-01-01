@@ -260,7 +260,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
 - not at P, exact reasons (counts): {"the line not in a ranked loop (no sim serves it in this run; row says SEALED, named only)": 1}
-### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-s
+### INV295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-s
 - 
 - ready note: OPEN: no executed sim of this item has an option table of the alternatives: the words its row cites (read in full) name a goal and no alternatives, so there is nothing of the to put in a table
 - inputs by class: {"PUBLIC": 1}
@@ -308,7 +308,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - of those, not referenced in any of its sims:, 
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
 - not at P, exact reasons (counts): {"the line not in a ranked loop": 3}
-### INV325 IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", 
+### INV325 IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", 
 - 
 - ready note: CEILING-TEST CHECKS ALL TRUE ON PAPER (item sim of the alternatives executed, P unmoved on pass 2; every serving sim executed; no generic-kernel PARTIAL in place of the item model; no FAIL; no QUESTION and no spread left open; no optional-chosen; item model built; Nov 18 W/M/B executed; combine current; the lines ranked on the right item; ties kept); physics PARTIALs of the design kept visible: 0
 - inputs by class: {"SWEEP (walked: WALKS-.json / WALKS-.json)": 1, "PUBLIC": 1}
@@ -316,7 +316,7 @@ Found by a search of the words for assum / estimate / approximat / guess / place
 - of those, not referenced in any of its sims: -
 - in a filed spec: not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this
 - not at P, exact reasons (counts): {}
-### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solvency: Interactive 3D
+### INV326 SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the project-tooling share "Solvency: Interactive 3D
 - 
 - ready note: OPEN: no executed sim of this item has an option table of the alternatives: its words ask for one solver (no alternatives named); the solver is walked over PUBLIC rates in WALKS-.json
 - inputs by class: {"SWEEP (walked: WALKS-.json / WALKS-.json)": 1}

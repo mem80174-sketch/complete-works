@@ -10,7 +10,7 @@ The safe sandbox in this folder is a simulation of the design. It is the right f
 
 The design calls for a **built-in** pad: an operating-system or secure-enclave credential, plus a small **system** pop-up at unlock, with the 1 / 4 / 7 mapping provisioned so you only press the digit, and with your normal unlock code unchanged.
 
-That is a **lock-screen / credential-level** feature. A normal Android app is not allowed to take over the stock lock screen, read your real unlock PIN from the system, or hook the secure enclave the way the phone vendor’s own unlock path does. There is no honest way for a remote optional to “just put it on the phone” in the background.
+That is a **lock-screen / credential-level** feature. A normal Android app is not allowed to take over the stock lock screen, read your real unlock PIN from the system, or hook the secure enclave the way the phone vendor’s own unlock path does. There is no honest way for a remote optional to “put it on the phone” in the background.
 
 ---
 

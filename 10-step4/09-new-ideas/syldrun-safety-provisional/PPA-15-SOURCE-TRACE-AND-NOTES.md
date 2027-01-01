@@ -24,4 +24,4 @@ Built Sun Nov 22 2026, about 7:01–, on the instruction: "Yes, add all new item
 - Section 5.41 traces to and. The box-4 "human pressing something" case is recorded as an ACCEPTED CEILING, not an open gap.
 - Claims 1–25 are drawn only from the sections above.
 - The ~99.9983% figure is not used. No catch rates or scores are used. No product names are used.
-- The prior check is in PPA-15-PRIOR-PATENT-CHECK.md. Its verdict: claims 8–10 (owner kill) are at high risk standing alone; claims 11–20 look strongest.
+- The prior check is in PPA-15-PRIOR-PATENT-repository-notes. Its verdict: claims 8–10 (owner kill) are at high risk standing alone; claims 11–20 look strongest.

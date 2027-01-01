@@ -87,7 +87,7 @@ Searched in all 27 filed specifications: no "rack feet," "leveling feet" on a co
 - **PN-3** uses hex lattice and gyroid as **fin-field shapes** in a liquid cooling block, not as a wrap for rack feet.
 - Unfiled **PN-5D** has "leveling feet" on a mobile base frame for a remote work site (TW-12, part 2211). That is a field-base frame, not a compute rack, and PN-5D is not filed.
 
- "?" is in the spider / factory-choices thread (–), not the rack-feet thread. The owner then said "Ok yes, all please." That is about spider support-foot counts, already in the PPA-19 family, not about rack feet.
+ "?" is in the spider / factory-choices thread (–), not the rack-feet thread. The owner then said "Ok yes, all." That is about spider support-foot counts, already in the PPA-19 family, not about rack feet.
 
 The P08 wrap of rack pieces / feet / pads / the whole (hollow hex, honeycomb, lattice, gyroid, and the other shapes named at) is also **(d)** as applied to those rack accessories. Structure-scale hollow-hex / gyroid ideas are logged in the master (–, HHEXSHAPE1 / HSHAPECOOL1) and gyroid/hex lattice appear in PN-3 as fins, but the "wrap the whole" rack-feet/pads application is not in filed text.
 

@@ -1,5 +1,5 @@
 # : selected SC--1..5 ( words logged verbatim, answers 1 yes.. 5 yes). Pick 2 (assembly drawings) is HELD until "get all ready to file". Nothing filed.
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/run-all-/step4')
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/run-all-/step4')
 from newk_t3276u import NEWK_T3276U
 _A='the PICK '
 _X=[('PICK--1','numeral-bearing spec sentences for FS-A to FS-G and PPA-15 so text and drawings use the same numerals (picked  "1 yes") filing parts list numeral build detail drawing spec sentence',_A),

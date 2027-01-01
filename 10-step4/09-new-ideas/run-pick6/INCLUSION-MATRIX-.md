@@ -3,7 +3,7 @@ Verbatim inclusion audit: every one of the 2674 messages in (day one through) wa
 
 | The item | The words (verbatim) | Message | Where handled | Test | Status | Public-art note | Note |
 |---|---|---|---|---|---|---|---|
-| Show me the 6 choices | "6 choices please" | | chat instruction (SC--1..6 shown by the parent); no knob; HPICKS3267CONFIRM1 context | - | chat only | - | - |
+| Show me the 6 choices | "6 choices" | | chat instruction (SC--1..6 shown by the parent); no knob; HPICKS3267CONFIRM1 context | - | chat only | - | - |
 | Pick 1 stabilizer | "1 yes" | | PICK--1 -> gyro_stabilizer_options_, pilot_feedback_sensors_, picks_combined_ | gyro +.test_picks_combined_no_overunity | the | US 5,203,220 complementary split public | - |
 | Pick 2 dot ledger | "2 yes" | | PICK--2 -> capsule_dots_energy_, picks_combined_ | dots test | the | counting / metering public; ledger open | - |
 | Pick 3 lane edge | "3 yes" | | PICK--3 -> light_strip_layouts_, picks_combined_ | light-strip test | the | geometry public | - |

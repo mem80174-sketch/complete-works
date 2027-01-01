@@ -9,8 +9,8 @@ V3 reference numbers are read directly from the V3 SIM-RESULTS.json (apples-to-a
 import os, json, math
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-electric-mesh-cascade-refinery-2026-12-26"
-V3_JSON = "/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/step4/SIM-RESULTS.json"
+RUN = "repo-path/legal/09-new-ideas/step4-electric-mesh-cascade-refinery-2026-12-26"
+V3_JSON = "repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/step4/SIM-RESULTS.json"
 OUT_JSON = os.path.join(RUN, "step4", "SIM-RESULTS.json")
 V3 = json.load(open(V3_JSON, encoding="utf-8"))["sims"]
 

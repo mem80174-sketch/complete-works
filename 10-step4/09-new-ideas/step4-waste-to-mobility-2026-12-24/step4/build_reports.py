@@ -2,7 +2,7 @@
 """Build Step 4 Waste-to-Mobility reports and PDF (Dec 24, 2026). Private."""
 import os, json, subprocess, html
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/step4-waste-to-mobility-2026-12-24"
+RUN = "repo-path/legal/09-new-ideas/step4-waste-to-mobility-2026-12-24"
 S = json.load(open(RUN + "/step4/SIM-RESULTS.json"))
 C = json.load(open(RUN + "/step4/COMBINE-RESULTS.json"))
 TESTS = open(RUN + "/step4/TEST-OUTPUT.txt").read

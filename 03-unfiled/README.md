@@ -1,15 +1,18 @@
-# `03-unfiled/`
+# 03-unfiled/
 
-Unfiled invention dossiers, REGISTER.csv (187 entries across 14 families), nonprovisional/provisional drafts, bundles, private concepts/ideas, and family IMPROVED-DESIGN.md write-ups.
+## What Is In Here and Where to Look First
 
-- **Files:** 885
-- **Size:** 25.02 MB
+Unfiled invention dossiers, the master 187-entry catalog (REGISTER.csv), and all 14 family improved-design write-ups.
 
-## Key Entry Points
+- **Files:** 903
+- **Size:** 25.01 MB
 
-- `day-one-rebuild-meta/REGISTER.csv`: Master 187-entry catalog across all 14 invention families.
-- `improved-designs/`: Per-family `IMPROVED-DESIGN.md` files preserving every original option and tier while adding grounded engineering upgrades and Step 4 combinations.
-- `dossiers/`: Standalone unfiled dossiers and their `IMPROVED-DESIGN.md` synthesis.
+### Most Useful Starting Files
+
+- [day-one-rebuild-meta/REGISTER.csv](day-one-rebuild-meta/REGISTER.csv): Master list of all 187 inventions across 14 families
+- [improved-designs/INDEX.md](improved-designs/INDEX.md): Index of all 14 family improved-design documents
+- [INVENTIONS-MASTER.md](INVENTIONS-MASTER.md): Master overview of inventions
+- [dossiers/IMPROVED-DESIGN.md](dossiers/IMPROVED-DESIGN.md): Unfiled dossiers synthesis
 
 ## Subfolders
 
@@ -31,6 +34,7 @@ Unfiled invention dossiers, REGISTER.csv (187 entries across 14 families), nonpr
 - `filed-follow-on-fixes-2026-12-17/`
 - `heliomesh-build-0928/`
 - `heliomesh-us-provisional-2026-12-20/`
+- `improved-designs/`
 - `legacy-topic-bundles-2026-12-17/`
 - `materials-shielding-bundle-09-2026-12-26/`
 - `mysterium-syl-gpu-001-2026-12-17/`
@@ -47,8 +51,7 @@ Unfiled invention dossiers, REGISTER.csv (187 entries across 14 families), nonpr
 - `provisional-packets-new/`
 - `scrapped-packets-2026-12-17/`
 - `sunday-choices-1641-work/`
-- `unfiled-sealed-nonsecret-2026-12-20/`
-- `workspace-unfiled-ideas/`
+- *(plus 2 more subfolders)*
 
 ## Top-Level Files
 

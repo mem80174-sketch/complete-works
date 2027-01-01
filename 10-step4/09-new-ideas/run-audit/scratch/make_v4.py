@@ -11,10 +11,10 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 from reportlab.lib.colors import HexColor
 
-ROOT = Path("/workspace/legal")
-P5 = Path("/workspace/legal/09-new-ideas/run-file-ready-phase5-")
-P4 = Path("/workspace/legal/09-new-ideas/run-claims-phase4-")
-DRAW = Path("/workspace/legal/09-new-ideas/run-drawings-phase3-")
+ROOT = Path("repo-path/legal")
+P5 = Path("repo-path/legal/09-new-ideas/run-file-ready-phase5-")
+P4 = Path("repo-path/legal/09-new-ideas/run-claims-phase4-")
+DRAW = Path("repo-path/legal/09-new-ideas/run-drawings-phase3-")
 SCR = P5 / "scratch"
 
 FILED_META = {
@@ -144,10 +144,10 @@ WM = {
         "your words, Nov 29, 2026", "Nov 29, 2026", ""),
     "factory": Q(
         "Construct whole factories using all things. Super fast construction. Maybe a self building machine that builds from the inside out or reverse or best way. Ideally stacked with all mats and fuel, solar and electric or whatever, so it can go straight to a site",
-        "your words, from the ACIS-14 log append, Nov 24, 2026", "Nov 24, 2026", "ACIS-14 log"),
+        "your words, from the ref-item-14 log append, Nov 24, 2026", "Nov 24, 2026", "ref-item-14 log"),
     "roadlegal": Q(
         ".",
-        "your words, Nov 24, 2026 (relayed verbatim in the ACIS-14 log)", "Nov 24, 2026", "ACIS-14 log"),
+        "your words, Nov 24, 2026 (relayed verbatim in the ref-item-14 log)", "Nov 24, 2026", "ref-item-14 log"),
     "": Q(
         "",
         "your words, Nov 29, 2026", "Nov 29, 2026", ""),
@@ -435,8 +435,8 @@ for d in draw_needs:
 outj = {"claims": built, "drawings": draw_built, "needs": [
     {"family": r["family_id"], "claim": f"{r['claim_kind']} {r['n']}: {r['plain']}", "flag": r["flag"], "has_draft_quote": bool(r["quotes"])} for r in needs
 ], "draw_needs": [{"family": d["id"], "title": d["title"], "flag": d["flag"]} for d in draw_needs]}
-(Path("/workspace/legal/09-new-ideas/run-audit-/scratch") / "v4-pages-data.json").write_text(json.dumps(outj, ensure_ascii=False, indent=2))
-(Path("/workspace/legal/09-new-ideas/run-audit-/scratch") / "v4-pages-data.json").chmod(0o600)
+(Path("repo-path/legal/09-new-ideas/run-audit-/scratch") / "v4-pages-data.json").write_text(json.dumps(outj, ensure_ascii=False, indent=2))
+(Path("repo-path/legal/09-new-ideas/run-audit-/scratch") / "v4-pages-data.json").chmod(0o600)
 
 # ---------- PDF typography ----------
 styles = getSampleStyleSheet
@@ -494,7 +494,7 @@ def claim_flow(r):
     if r.get("lesser") or "lesser" in (r.get("n") or "").lower:
         story.append(P("This is a lesser / buyer option, kept so you have a choice. It is not being used as the main claim if it overlaps known public art.", "Body"))
     if r.get("flag") and not r.get("quotes"):
-        story.append(P("My wording — needs your OK or drop. After a full day-one search of your words master, the 18 filed texts, unfiled drafts, decisions logs, inventions log, Grok shares, notebooks, and transcripts, I still do not have a saved quote of yours that this item can stand on.", "Warn"))
+        story.append(P("My wording — needs your OK or drop. After a full day-one search of your words master, the 18 filed texts, unfiled drafts, decisions logs, inventions log, Project-tooling shares, notebooks, and transcripts, I still do not have a saved quote of yours that this item can stand on.", "Warn"))
     for q in r.get("quotes") or []:
         quote_block(story, q)
     if r.get("optional") and r.get("text"):
@@ -540,7 +540,7 @@ INTRO = (
 DECISIONS = (
     "Your words, Nov 29, 2026 (): “.” "
     "A full issue audit of the 18 filed provisionals and of everything planned for filing is in "
-    "/workspace/legal/09-new-ideas/run-audit-/FULL-ISSUE-AUDIT-.md. "
+    "repo-path/legal/09-new-ideas/run-audit-/FULL-ISSUE-AUDIT-.md. "
     "Filed packets were not edited."
 )
 

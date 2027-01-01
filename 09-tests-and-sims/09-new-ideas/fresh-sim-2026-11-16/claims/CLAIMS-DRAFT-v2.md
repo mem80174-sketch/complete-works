@@ -6,7 +6,7 @@
 
 **Updated about 10:38– the same day** after project answered the five inventorship problems (verbatim in the idea log and in `DECISIONS-ROUND-2026-11-17.md`). New dependents **101–116** are drafted from *the* words. Suggestions on record not yet picked are in `INVENTORSHIP-CHOICES-2026-11-17.md` and are **not** written into these claims. “And keep it mine. Always.” / “.”
 
-**Named inventor (conception of the core methods):** the project. Implementation options added by review / Grok Bot are **not** silently treated as the. Those elements are listed in `CLAIMS-NOTES.md` under “Inventorship review,” and are classified in `DECISIONS-ROUND-2026-11-17.md` §D3. Counsel and project decide inventorship and what is cancelled, recast, or moved to a continuation.
+**Named inventor (conception of the core methods):** the project. Implementation options added by review / project-tooling are **not** silently treated as the. Those elements are listed in `CLAIMS-NOTES.md` under “Inventorship review,” and are classified in `DECISIONS-ROUND-2026-11-17.md` §D3. Counsel and project decide inventorship and what is cancelled, recast, or moved to a continuation.
 
 **How to read this draft.** Claim terms are used consistently with the glossary in `FRESH-SIM-REPORT.md` §35 (TwinPath, HoldGate / latch, latch-driven laser gating, activity signal). The word **“about” is not used** in any claim (the specification has no claim-term definition of “about”). Device claims say “a processor,” not a brand. Ranges are taken from the specification and drawings, not invented here. Exact process recipes, tool set-points, test-sorting thresholds, supplier lists, production tooling millimetres, and measured field maps stay **out** (`TRADE-SECRET-vs-PATENT.md`).
 

@@ -1,6 +1,6 @@
 # PREREG-FREEZE (OSF-style) for the TOP-5 home tests, 
 
-**STATUS: DRAFT, NOT posted.** Nothing has been registered anywhere. Twins cannot prove physics; every sensitivity number below is a twin or an assumption. Credit: the project, with the AI assistant review (Grok Bot).
+**STATUS: DRAFT, NOT posted.** Nothing has been registered anywhere. Twins cannot prove physics; every sensitivity number below is a twin or an assumption. Credit: the project, with the AI assistant review (project-tooling).
 
 ## 0. What is frozen before the first bench data are analysed
 Hypotheses, estimators, thresholds, blind-salting procedure, stop rules, vetoes, the look-elsewhere count, and the hashes of the sealed keys (section 6). Changes after the freeze are logged as deviations, never overwritten.

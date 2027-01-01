@@ -1,5 +1,5 @@
 import json, os, sys
-B='/workspace/legal/09-new-ideas/'; O=json.load(open(B+'packet-B2-runs/RUNS-B2.json'))
+B='repo-path/legal/09-new-ideas/'; O=json.load(open(B+'packet-B2-runs/RUNS-B2.json'))
 CMPN={'C':'C (Commercial)','M':'M (second of the c m p tiers; its hosts stay held for counsel and none is described)','P':'P (Private / top grade)'}
 def tier_md(t):
     rows=['| Tier | Pick | Performance | Cost index | Custom parts | Max import reliance | C/M/P |','|---|---|---|---|---|---|---|']

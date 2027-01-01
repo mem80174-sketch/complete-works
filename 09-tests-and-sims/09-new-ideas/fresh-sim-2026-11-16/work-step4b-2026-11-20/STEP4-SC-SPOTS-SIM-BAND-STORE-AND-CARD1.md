@@ -10,7 +10,7 @@ Folded into existing HMATSEL1 / HPLCOPT1 / HSTORPLC1, not a new unique invention
 
 Reserved / “new” materials and a reserved superconductor invent stay on a **private pointer only**. No recipe or material details appear in this file or in any open search.
 
-Logged typo-accurately, including put a super in the correct spots, better yet cheap still,  give me the card please:
+Logged typo-accurately, including put a super in the correct spots, better yet cheap still,  give me the card:
 
 [Chat quote omitted]
 

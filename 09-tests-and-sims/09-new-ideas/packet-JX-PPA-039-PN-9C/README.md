@@ -1,4 +1,4 @@
-# PN-9C (JX-PPA-039) version 4, draft provisional packet, NOT FILED
+# PN-9C (JX-Spec 039) version 4, draft provisional packet, NOT FILED
 
 Thursday, Dec 10, 2026 (America/Los_Angeles).. project approved claims 1-24 of v3 as written on, and said the air crane and aerial items are included, with only space (and military) staying held. Version 1 is in superseded-v1/, version 2 in superseded-v2/, version 3 in superseded-v3/, and a full copy of the folder before the v4 edits is in backups/pre-v4-20261210-1740/.
 
@@ -6,7 +6,7 @@ Thursday, Dec 10, 2026 (America/Los_Angeles).. project approved claims 1-24 of v
 |---|---|
 | PN-9C-specification-v5-dec11.pdf (24 pages, 26 claims) | YES, as "Specification" |
 | PN-9C-drawings-v4-dec10.pdf (12 sheets) | YES, as "Drawings-only black and white line drawings" |
-| PTO-SB-15A-blank-unsigned.pdf | YES, after project fills and signs it the owner |
+| PTO-SB-15A-blank-unsigned.pdf | YES, after project fills and signs it the project |
 | PN-9C-filing-card.md / .pdf | no (copy the boxes) |
 | PN-9C-prior-art-check.md / .pdf | no |
 | RUNS-DEC10.md, HELD-FOR-COUNSEL.md, src/ | no |
@@ -40,7 +40,7 @@ Spec-only edit to section 6.13 (ties 1 to 4) for the cross-run proposals: peak-t
 
 ## Dec 17, 2026 legacy claims and tamper-protection cleanup (Thu Dec 17, 2026, America/Los_Angeles)
 - Backup before this change: `backups/pre-legacy-cleanup-20261217-134018/`.
-- Legacy `7. CLAIMS` extracted verbatim to `private-claims-and-counsel/JX-PPA-039-private-claims.md` (mode 600) and stripped from the provisional specification; Abstract renumbered to `7. ABSTRACT`.
+- Legacy `7. CLAIMS` extracted verbatim to `private-claims-and-counsel/JX-Spec 039-private-claims.md` (mode 600) and stripped from the provisional specification; Abstract renumbered to `7. ABSTRACT`.
 - Added required tamper protection (section 6.20, assembly step 7 in section 6.8, parts-list numerals 9404-9407 in section 6.15, and formal drawing sheet FIG. 13 in `src/figs-v4/FIG-13.svg`).
 - Bi-directional reference-numeral check: 80/80 matched both ways (0 gaps). Verified zero claims text in `PN-9C-specification-v5-dec11.pdf`.
 - Updated totals: specification 24 pages + drawings 13 sheets = 37 sheets (under 100, micro fee $65.00 with signed PTO/SB/15A). Filing card MD/HTML and `SHA256SUMS.txt` refreshed.

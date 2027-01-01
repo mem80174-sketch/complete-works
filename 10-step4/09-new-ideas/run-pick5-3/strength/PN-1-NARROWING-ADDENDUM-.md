@@ -1,6 +1,6 @@
 # PN-1 (PPA-19 v2) NARROWING ADDENDUM — OPTIONS ONLY 
 
-**PRIVATE. The filed/protected PPA-19 v2 is NOT edited.** requested: "Let's narrow the claims to strengthen." This addendum adds narrower claims keyed to the free prior-art screen (screen/PRIOR-ART-CLAIM-SCREEN-.md). Every item is an OPTION; every item changes claim scope and needs the OK (or the lawyer's). It supplements `PN-1-STRENGTH-ADDENDUM-`.
+**PRIVATE. The filed/protected PPA-19 v2 is NOT edited.** requested: "this step narrow the claims to strengthen." This addendum adds narrower claims keyed to the free prior-art screen (screen/PRIOR-ART-CLAIM-SCREEN-.md). Every item is an OPTION; every item changes claim scope and needs the OK (or the lawyer's). It supplements `PN-1-STRENGTH-ADDENDUM-`.
 
 | Existing claim | Closest art found (links in the screen file) | What the art covers | Narrowing option (add as a dependent or replace the lead claim) |
 |---|---|---|---|

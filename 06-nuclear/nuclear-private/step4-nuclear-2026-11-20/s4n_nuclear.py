@@ -10,7 +10,7 @@ The enablers (from step 4, applied here as knobs): materials / coated tree-vein 
 All numbers are assumptions (A) until measured. No perpetual motion: every recovered joule comes from heat that was already being rejected and sits below Carnot (asserted in the tests)."""
 import os, sys, json, math, itertools
 W = os.path.dirname(os.path.abspath(__file__)); CS = ("worst", "mid", "best"); I = {c: i for i, c in enumerate(CS)}
-S4 = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"
+S4 = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"
 def sv_cooling(cs):
     """non-nuclear step-4 numbers pulled IN (one-way): pump saving of coated channels + pulsing on a cooling loop"""
     d = json.load(open(S4 + "/ck/stack_opt.json"))["cooling"][cs]; return d

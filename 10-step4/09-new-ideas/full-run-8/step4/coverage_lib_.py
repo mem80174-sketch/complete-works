@@ -1,6 +1,6 @@
 """ PRE-LOOP sim/test coverage mapping (reads registry + combine outputs; executes NO sims)."""
 import json,re,collections
-G='/workspace/legal/'; S=G+'09-new-ideas/full-run-/step4/'
+G='repo-path/legal/'; S=G+'09-new-ideas/full-run-/step4/'
 def norm(tok):
     t=tok.strip(); out=set()
     for m in re.finditer(r'(?<![\w-])#(\d{1,3})(?!\d)',t): out.add('INV%03d'%int(m.group(1)))

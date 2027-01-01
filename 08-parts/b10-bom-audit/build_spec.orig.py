@@ -15,11 +15,11 @@ from reportlab.platypus import (
 )
 from reportlab.lib import colors
 import sys
-sys.path.insert(0, '/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/build_scripts')
+sys.path.insert(0, 'repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/build_scripts')
 from part8_content import PART8_BRIEF, PART8_BODY, PART8_CLAIMS
 
 os.umask(0o077)
-OUT_PDF = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/04-SPECIFICATION-BUNDLE-10.pdf"
+OUT_PDF = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/04-SPECIFICATION-BUNDLE-10.pdf"
 DOCKET = "MYSTERIUM-BUNDLE-10"
 TITLE = (
     "HOLDGATE TENSOR ENGINE, 3D CUBE, CERAMIC-HEX PANEL, OVERFLOW & SANDWICHED LANES, 3D CONICAL X-HUB & MORPHING EXITS, GEM-SILICON & ADAPTIVE SUBSTRATES, AND MULTI-PLANE CUDA FALLBACK, FORMAL SAFETY & DECEPTION CONTROL ARCHITECTURE"

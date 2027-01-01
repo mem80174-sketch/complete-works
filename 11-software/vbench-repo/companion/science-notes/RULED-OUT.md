@@ -1,6 +1,6 @@
 # RULED-OUT
 
-Credit: the project, with the AI assistant review (Grok Bot). Module ideas and names are the; the analysis was run by review. Every module and hybrid with **no hit**: the limit we actually reached, the confidence level, the data, and the best published limit (sourced). 'NEW' only marks a new parametrisation; **no row is a new or tighter physical limit** unless stated, and none is.
+Credit: the project, with the AI assistant review (project-tooling). Module ideas and names are the; the analysis was run by review. Every module and hybrid with **no hit**: the limit we actually reached, the confidence level, the data, and the best published limit (sourced). 'NEW' only marks a new parametrisation; **no row is a new or tighter physical limit** unless stated, and none is.
 
 | module | parameter | our limit | CL | data | best published | comparison | flag |
 |---|---|---|---|---|---|---|---|

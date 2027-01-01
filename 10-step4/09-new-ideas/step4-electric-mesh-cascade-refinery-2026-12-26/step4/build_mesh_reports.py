@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os, json, html, re, base64
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/step4-electric-mesh-cascade-refinery-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-electric-mesh-cascade-refinery-2026-12-26"
 SIM = json.load(open(os.path.join(RUN, "step4", "SIM-RESULTS.json")))["sims"]
 C = json.load(open(os.path.join(RUN, "step4", "COMBINE-RESULTS.json")))
 E1, E2, E3, E4, E5, E6 = (SIM[k] for k in ["sim_E1", "sim_E2", "sim_E3", "sim_E4", "sim_E5", "sim_E6"])

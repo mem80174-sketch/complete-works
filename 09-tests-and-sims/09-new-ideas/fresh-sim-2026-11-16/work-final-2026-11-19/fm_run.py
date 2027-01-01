@@ -3,7 +3,7 @@
 (qp in {0,1}, ql=0, qubit=0: the other quantum bits, secure link/timing and the qubit-support load are cost-only in this model, so J can only fall when they are on; proven in fm_dominance check) and the public Vera Rubin NVL72 baseline."""
 import os, sys, json, time, heapq, itertools, random
 from multiprocessing import Pool
-FIN = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19"; CMB = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-combine-2026-11-19"
+FIN = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19"; CMB = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-combine-2026-11-19"
 sys.path.insert(0, FIN); sys.path.insert(0, CMB); os.environ["OMP_NUM_THREADS"] = "1"
 import fm as M
 from lane_util import lane_A, lane_B

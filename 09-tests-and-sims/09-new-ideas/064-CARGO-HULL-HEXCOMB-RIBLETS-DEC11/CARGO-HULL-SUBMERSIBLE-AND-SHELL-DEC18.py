@@ -13,7 +13,7 @@ import json
 import math
 from pathlib import Path
 
-OUT_DIR = Path("/workspace/legal/09-new-ideas/064-CARGO-HULL-HEXCOMB-RIBLETS-DEC11")
+OUT_DIR = Path("repo-path/legal/09-new-ideas/064-CARGO-HULL-HEXCOMB-RIBLETS-DEC11")
 EXTRATIER_JSON = OUT_DIR / "results_extratier_dec18.json"
 OUT_JSON = OUT_DIR / "results_submersible_shell_dec18.json"
 OUT_MD = OUT_DIR / "CARGO-HULL-SUBMERSIBLE-AND-SHELL-DEC18.md"

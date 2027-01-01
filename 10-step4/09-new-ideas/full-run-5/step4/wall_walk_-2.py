@@ -4,8 +4,8 @@ Walk: 1 in, then every 1 in upward, on the outlines (photo + 3 sketches), the he
 (none locked; the 'proportional diameter' is NOT used as one of the diameters), the filed material CFRP (PPA-3 claim 7; property values PUBLIC).
 The walk does NOT stop at the PUBLIC thin-shell marker (t <= R/10); that is reported as a public model marker only. It runs until the wall leaves no inside
 (geometric end of the walk). Every check the run has is reported per step; the highest step that passes each check is reported; nothing is locked as the number or the only best."""
-import sys,json; sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import sims_t4128u as S
+import sys,json; sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import sims_t4128u as S
 INCH=S.INCH; cf=[m for m in S.WALL_MATS if m.startswith('CFRP')][0]
 keys=[S.PHOTO_KEY]+list(S.SKETCH_KEYS); out=[]
 def hi(seq,cond):
@@ -39,6 +39,6 @@ res={'pass':'','his_words':{'start':'.','upper':'.'},
  'class':'SWEEP (walked from the start; not a question; not a card; no number invented; nothing locked)',
  'finding':'Strength (buckling margin) rises at every step and inside room falls at every step, so along the wall line each step trades one for the other; the run reports, per case, the first step that stands, the highest step that passes every run check, the public markers, and the walk end. Which of strength or room counts as best for the large size is the same trade at every case; no single thickness is written as the or as the only best.',
  'cases':len(out),'rows':out}
-json.dump(res,open('/workspace/legal/09-new-ideas/full-run-/WALL-WALK-.json','w'),indent=1)
+json.dump(res,open('repo-path/legal/09-new-ideas/full-run-/WALL-WALK-.json','w'),indent=1)
 print(len(out)); print({k:v for k,v in out[0].items if k!='steps'})
 L=[o for o in out if o['height'].startswith('option 128') and o['diameter']=='the diameter 21 m']; print([{k:v for k,v in o.items if k!='steps'} for o in L])

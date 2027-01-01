@@ -10,7 +10,7 @@
 - Notebook transcript (`NOTEBOOK-TRANSCRIPT-.md`) and screenshot indexes (`screenshots-`, `screenshots-`)
 - Filed-18 text copies, used only as a cross-check for descriptions that came from the words
 - The ingest registry was used only as a pointer; optional-only registry entries were not counted as the answers
-- Grok share logs the owner pointed at (including SPLITBAY). HelioMesh pitch text was not counted as the
+- project-tooling share logs the owner pointed at (including SPLITBAY). HelioMesh pitch text was not counted as the
 
 The rule was strict: a problem is a proposed match only when the logged words give the solution or a clear position, with a verbatim quote and message id. Generic mentions, “do all combos,” and “yes to all rows/options” were not counted as answers. optional ideas were not reworded as the.
 

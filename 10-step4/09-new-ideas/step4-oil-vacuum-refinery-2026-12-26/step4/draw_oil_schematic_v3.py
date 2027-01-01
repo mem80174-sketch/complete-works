@@ -205,6 +205,6 @@ ax.text(52.0, 1.95, "V3 TIERS (Middle): C2 $29.2M / $14.0M / 2.08 yr | M2 $232M 
         color="#86efac", fontsize=7.8, ha="center", va="center", zorder=5)
 
 plt.tight_layout(pad=0.3)
-plt.savefig("/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V3-FINAL-SCHEMATIC-2026-12-26.png", dpi=180, facecolor=fig.get_facecolor())
-os.chmod("/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V3-FINAL-SCHEMATIC-2026-12-26.png", 0o600)
-print("V3_SCHEMATIC_SAVED", "/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V3-FINAL-SCHEMATIC-2026-12-26.png")
+plt.savefig("repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V3-FINAL-SCHEMATIC-2026-12-26.png", dpi=180, facecolor=fig.get_facecolor())
+os.chmod("repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V3-FINAL-SCHEMATIC-2026-12-26.png", 0o600)
+print("V3_SCHEMATIC_SAVED", "repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/OIL-VACUUM-REFINERY-V3-FINAL-SCHEMATIC-2026-12-26.png")

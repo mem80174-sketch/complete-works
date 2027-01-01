@@ -5,7 +5,7 @@ STAND-IN model, generic. N marked threats (a swarm) all try to escape; each has 
 Designs: M0 no marks (counters search), M1 static visible mark, M2 rotating RNG-keyed mark verified by the counters, M3 M2 + mark bound inside the per-item refreshed encasing (), M4 M3 + multi-core routing/force-move destinations (), M5 full = M4 + inward-only gradient + decoy marks + cheap temp/shadow counters (2x counters).
 Metrics: retention (share of threats pulled in and moved before they escape), mean lock-on time, interception reliability, force-teleport success, escape-hazard leak, compute cost."""
 import numpy as np, json, os
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
 CASE = dict(worst=dict(h=.030, spoof=.50, strip=.15, leak=.50, find=.04), mid=dict(h=.015, spoof=.30, strip=.08, leak=.30, find=.08), best=dict(h=.006, spoof=.10, strip=.03, leak=.10, find=.15))
 # per design: (marked, spoof factor, strip factor, leak factor, drop-lock rate, move success (mid base), tau steps, counters multiplier, cost)
 DES = {"M0 no marks (counters search)": (0, 1.0, 1.0, 0.0, .10, .51, 6, 1, 1.0), "M1 static visible attracting mark": (1, 1.0, 1.0, 1.0, .08, .51, 3, 1, 1.2), "M2 rotating RNG-keyed mark, verified": (1, .10, .60, .30, .08, .51, 3, 1, 1.5),

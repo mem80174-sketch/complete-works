@@ -3,9 +3,9 @@ PRIVATE, UNFILED. Local analysis only. No patent packet was modified, and nothin
 
 Tags: [PUBLISHED] = value printed in the cited source; [DERIVED] = arithmetic on published values; [MODELED] = output of the stated model; [ASSUMED] = my choice, project can change it; [NOMINAL] = standard textbook value; [OPEN] = not demonstrated.
 
-Script: `03-unfiled/workspace-unfiled-ideas/interactive-holo/HOLO-EYE-SAFETY-AND-MAX-VOXEL-DEC18.py`  
-Raw output: `03-unfiled/workspace-unfiled-ideas/interactive-holo/holo_eye_safety_max_voxel_dec18_results.txt`  
-JSON: `03-unfiled/workspace-unfiled-ideas/interactive-holo/holo_eye_safety_max_voxel_dec18.json`
+Script: `03-unfiledrepo-path-unfiled-ideas/interactive-holo/HOLO-EYE-SAFETY-AND-MAX-VOXEL-DEC18.py`  
+Raw output: `03-unfiledrepo-path-unfiled-ideas/interactive-holo/holo_eye_safety_max_voxel_dec18_results.txt`  
+JSON: `03-unfiledrepo-path-unfiled-ideas/interactive-holo/holo_eye_safety_max_voxel_dec18.json`
 
 ## Short answer
 - **Laser eye safety:** an open-air femtosecond plasma filler cannot be a Class 1 product. One 50 uJ pulse is about 1,300x the IEC 60825-1 Class 1 single-pulse limit (about 3,300x if that pulse were 40 fs), and the filler average powers of 0.015 W to 0.75 W are about 7.9x to 393x the Class 1 average-power limit at 1045 nm. The direct-beam single-pulse hazard distance is about 0.61 m to 2.5 m from the focal point, so the beam stays hazardous across a room-scale distance. The consumer product can only be **Class 1 as an enclosed product**: laser, scanners and plasma volume sealed inside the housing, beam dump after the focal volume, IR-blocking / visible-pass windows on the AIRR light path, safety-interlocked access panels, and a hardware shutter. Hand-blanking is a backup, not the primary protection, because users touch the AIRR copy outside the housing, not the plasma.
@@ -234,4 +234,4 @@ So the strict 0.5 m limit needs skew at or below about 73 us, which one 25 us ti
 - WO2007028961A2, retro-reflective coatings (bead diameters): https://patents.google.com/patent/WO2007028961A2/en
 - Kheibarihafshejani and Park, review of retroreflector arrays, J. Phys. Photonics 8 (2026) 042001: https://iopscience.iop.org/article/10.1088/2515-7647/aeaf98/pdf
 - AIRR MTF papers not retrieved (listed for follow-up): https://doi.org/10.1364/oe.408983 ; https://doi.org/10.1364/osac.416504 ; https://doi.org/10.1587/transele.e100.c.958
-- Earlier holo sources (Marzo 2019, Hirayama 2019, Fushimi 2019, Ochiai Pixie Dust 2014, Yamamoto 2014 AIRR): `03-unfiled/workspace-unfiled-ideas/interactive-holo/SOURCES.md`
+- Earlier holo sources (Marzo 2019, Hirayama 2019, Fushimi 2019, Ochiai Pixie Dust 2014, Yamamoto 2014 AIRR): `03-unfiledrepo-path-unfiled-ideas/interactive-holo/SOURCES.md`

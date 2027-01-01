@@ -1,7 +1,7 @@
 """SECOND-CHECK.csv: Recompute every key number across Items 1-4 by a second, independent method."""
 import csv, json, math
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
 G0 = 9.80665
 
 e103 = json.load(open(f"{work}/raw/engine_103.json"))

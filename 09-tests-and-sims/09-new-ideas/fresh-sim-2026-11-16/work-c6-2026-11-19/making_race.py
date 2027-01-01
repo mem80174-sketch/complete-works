@@ -5,7 +5,7 @@ PUBLIC steps are marked public. The ideas are from the words (quotes in the repo
 Everything is Syldrun-found and needs the pick/tweak for inventorship. Usage: python3 making_race.py [pass]"""
 import sys, os, json, itertools, math, time
 from multiprocessing import Pool
-sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
+sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
 from lane_util import lane_A, lane_B
 CASES = ("worst", "mid", "best")
 KCAP = 1300.0; KFLOOR = 400.0      # best measured BAs crystal, public (Science 2018); floor = copper (400): a 'diamond replacement' must at least beat copper

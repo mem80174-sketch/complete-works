@@ -1,7 +1,7 @@
 """Mandatory full verbatim inclusion audit: EVERY words-log entry (day one -> ) and EVERY master row.  PRE-LOOP RERUN. No sim execution."""
 import json, re, csv, sys, collections
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
-G = '/workspace/legal/'; R = G + '09-new-ideas/full-run-/'
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
+G = 'repo-path/legal/'; R = G + '09-new-ideas/full-run-/'
 M = load; inc = {a['id']: a for a in json.load(open(R + 'step4/INCLUSION-PER-MESSAGE-.json'))}
 MT = open(G + 'INVENTIONS-MASTER.md').read; Q = open(G + '09-new-ideas/FULL-RUN-QUEUE-.md').read
 D = json.load(open(R + 'step4/IDDESC-.json'))
@@ -46,7 +46,7 @@ FIX = [
  {'id': '', 'old': 'MISS found in the  audit: no WITH/WITHOUT Möbius tier knob', 'the': '"."', 'fix': 'knob HMOBIUS-TIER1 kept in this rerun (tool stays a trade secret, named only)'},
  {'id': '', 'old': 'MISS found in the  audit: #385 knobs did not carry the end-goal', 'the': '"."', 'fix': 'knob HAIVIS-SYL1 kept in this rerun'},
  {'id': '  ', 'old': ' reverse prisms as the default across prism tech', 'the': '"."', 'fix': 'HPRISM-BESTPER1 carries  (both kept), not reverse-only'},
- {'id': '   ', 'old': 'n/a', 'the': '.', 'fix': 'build templates kept OUT: 0 catalog items reference /workspace/legal/reference/build-templates/'},
+ {'id': '   ', 'old': 'n/a', 'the': '.', 'fix': 'build templates kept OUT: 0 catalog items reference repo-path/legal/reference/build-templates/'},
  {'id': '', 'old': 'none (new row #394)', 'the': '"."', 'fix': 'row #394 / HSUBSHIP* knobs; depth not invented; with-shell and without-shell both stay; won\'t-sink is a goal to test; PUBLIC PSUBSHIP1'},
  {'id': ' ', 'old': 'none (not a new row)', 'the': '". 🤔" / "Safe not sage"', 'fix': 'PUBLIC PFLOOD1 + known public SAFE methods; compare every the thing; residual is a candidate only; folded into #394 won\'t-sink and #390-#393 ships/boats/barges'},
  {'id': '  ', 'old': 'five sealed optional questions unanswered', 'the': '"." plus depth / quick-drop / already-the ion-mag words;  "The 5 here are good 👍"', 'fix': 'picks 1/4/5 accepted, 2 can\'t paid bench, 3 sim model if possible not a paid flume/tank; public sea-state table plus combos/hybrids not locked; all shapes / mold-and-shape not locked; each #393 route twice, all the things, no over-unity; , no invented depth; rogue and tsunami kept different; quick-drop if possible, dive system not invented; already-the ion/mag/polar/#381 on inner and/or outer shell. Answers not changed after .'},

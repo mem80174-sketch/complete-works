@@ -1,5 +1,5 @@
 import os,re
-G='/workspace/legal/11-go-to-market'; W='/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/TIERS--2026-11-24.md'
+G='repo-path/legal/11-go-to-market'; W='repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/TIERS--2026-11-24.md'
 TAG=''
 NAMES='#30 Reserved heating / cooling or process media; DM line (diamond-replacement making methods); NM line (new media making); growth / making chamber line; Pockets line; coated-channel recipe line'
 BLOCK=f"""

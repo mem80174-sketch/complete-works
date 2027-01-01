@@ -1,5 +1,5 @@
 import json,subprocess,os,markdown
-R='/workspace/legal/09-new-ideas/oil-replace-/'
+R='repo-path/legal/09-new-ideas/oil-replace-/'
 X=json.load(open(R+'sims/SIMS--RESULTS.json')); D=json.load(open(R+'step4/COMBINE--RESULTS.json')); AS=json.load(open(R+'scratch/ALL-SIMS-.json'))
 T=D['']; SC=D['_scorer']
 def wmb(n,fmt='{}'): r=X[n]; return ' / '.join(fmt.format(r[k]) for k in ('worst','mid','best'))
@@ -69,7 +69,7 @@ for a,b,c in [
     A(f'| {a} | {b} | {c} |')
 A('\nPlainly: the chemistry and the cells stay PUBLIC. What can be the are the **systems around them**: the garbage loop, the CO2 hand-off, the spider-built plants, the Syldrun routing and the recapture loops. Nothing here reinvents a cell chemistry or a catalyst, and no number is claimed for the reserved materials.\n')
 A('## 9. New sealed choices #180–#190 (optional ideas, NOT picked)\n')
-for l in open('/workspace/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md'):
+for l in open('repo-path/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md'):
     if l[:4] in tuple(f'{i}. ' for i in range(180,191)): A('- '+l.strip)
 A('\nThese are open choices, so no headline above depends on them as the. Where a C/M/P line uses one, it is marked by its sim name.\n')
 A('## 10. Filing candidates vs trade secret (PPA-19 draft at ppa-19-packet-2026-11-27/ was NOT modified)\n')

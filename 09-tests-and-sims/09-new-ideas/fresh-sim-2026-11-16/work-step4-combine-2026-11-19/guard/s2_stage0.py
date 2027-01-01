@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """STAGE 0: the original 10 Syldrun safety tests (S1a-c, S2-canary, S2a-e, S3) re-run on the COPY of Syldrun (swstack + Lane A) with the same meaning as syl_safety_final.py. Writes ck/stage0.json."""
 import os, sys, re, json, glob, hashlib, time
-W = os.path.dirname(os.path.abspath(__file__)); FS = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0, W)
+W = os.path.dirname(os.path.abspath(__file__)); FS = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; sys.path.insert(0, W)
 import s2_syl as Y
 SYL = Y.SYL; res = []
 def chk(i, name, ok, detail=""): res.append(dict(id=i, name=name, ok=bool(ok), detail=str(detail)[:200])); print(("PASS " if ok else "FAIL ") + i, name, str(detail)[:120])
 def md5(p): return hashlib.md5(open(p, "rb").read).hexdigest
-CL = [FS + f"/claims/CLAIMS-DRAFT-v{v}.md" for v in (9, 10, 11)]; SEAL = FS + "/SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md"; RB = glob.glob("/workspace/legal/**/rb_sealed.py", recursive=True)
+CL = [FS + f"/claims/CLAIMS-DRAFT-v{v}.md" for v in (9, 10, 11)]; SEAL = FS + "/SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md"; RB = glob.glob("repo-path/legal/**/rb_sealed.py", recursive=True)
 before = {p: md5(p) for p in CL + [SEAL] + RB}       # md5 only (read for hashing, as the original check does)
 mods = [SYL + "/lane_util.py", SYL + "/race_common.py", SYL + "/swstack/learning.py"] + sorted(glob.glob(SYL + "/swstack/**/*.py", recursive=True))
 NET = re.compile(r"\b(import|from)\s+(socket|requests|urllib|http\.client|httpx|aiohttp|ftplib|smtplib|paramiko|subprocess|telnetlib)\b|os\.system|os\.popen|subprocess\.|urlopen|\.connect\(", re.I)

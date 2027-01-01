@@ -2,7 +2,7 @@
 """Phase 1 / 3 / 4 audit (): (A) every logged verbatim answer is actually APPLIED (evidence in code/data/report), (B) cross-report number consistency, (C) no optional / sealed content in the designs.
 usage: audit.py [label]  -> ck/audit_<label>.json and a printed table. Read-only (never edits designs or the sealed file)."""
 import sys, os, re, json, glob, itertools, hashlib, stat, collections
-HERE = os.path.dirname(os.path.abspath(__file__)); FS = os.path.dirname(HERE); CK = HERE + "/ck"; LG = "/workspace/legal"; L = lambda p: json.load(open(p)); R = lambda p: open(p, errors="ignore").read
+HERE = os.path.dirname(os.path.abspath(__file__)); FS = os.path.dirname(HERE); CK = HERE + "/ck"; LG = "repo-path/legal"; L = lambda p: json.load(open(p)); R = lambda p: open(p, errors="ignore").read
 label = sys.argv[1] if len(sys.argv) > 1 else "p1"; res = []
 def chk(g, i, title, ok, detail=""): res.append(dict(g=g, id=i, title=title, ok=bool(ok), detail=str(detail)[:300])); print(("PASS " if ok else "FAIL ") + f"{i} {title} | {str(detail)[:160]}")
 G1 = R(FS + "/ALL-INVENTIONS-RACE-GROUP1-2026-11-19.md"); G2 = R(FS + "/ALL-INVENTIONS-RACE-GROUP2-2026-11-19.md"); SEAL = R(FS + "/SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md"); W = R(FS + "/project-WORDS-FROM-CHAT.txt")
@@ -107,7 +107,7 @@ chk("B-consistency", "B4", "Quantum-memory and cold-stage J values in report = c
 co = J("cooling_all")["slope_sensitivity"]; miss = [k for k, v in co.items if f"slope {float(k)*100:.1f}%/K: freezer-enhanced wins {v['total']['fz']} of 225" not in G1]
 chk("B-consistency", "B5", "Cooling slope-sensitivity numbers in report = checkpoint", not miss, f"missing {miss}")
 q = L(CK + "/recheck.json"); chk("B-consistency", "B6", "Recheck table in report lists every recheck id with the same PASS/FAIL", all(re.search(rf"\| {c['id']} \|.*\| {'PASS' if c['ok'] else 'FAIL'} \|", G1) for c in q), f"{len(q)} ids")
-ut = os.popen("cd /workspace/legal/10-software-code && python3 -m unittest discover -s tests -t . 2>&1 | tail -3").read; mm = re.search(r"Ran (\d+) tests", ut); nt = int(mm.group(1)) if mm else -1
+ut = os.popen("cd repo-path/legal/10-software-code && python3 -m unittest discover -s tests -t . 2>&1 | tail -3").read; mm = re.search(r"Ran (\d+) tests", ut); nt = int(mm.group(1)) if mm else -1
 claims_txt = [t for t in (G1, G2) if "162" in t]
 chk("B-consistency", "B7", "Unit-test count cited in the group 1 and group 2 reports = actual count", nt == 162 and len(claims_txt) == 2 and "OK" in ut, f"actual {nt}; cited in {len(claims_txt)}/2 reports (group 1, group 2)")
 md = os.popen(f"cd {FS}/claims && md5sum CLAIMS-DRAFT-v9.md CLAIMS-DRAFT-v10.md CLAIMS-DRAFT-v11.md").read.split[::2]

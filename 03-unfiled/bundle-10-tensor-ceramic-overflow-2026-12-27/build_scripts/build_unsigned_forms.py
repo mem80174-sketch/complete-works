@@ -7,11 +7,11 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, BooleanObject, NumberObject, TextStringObject
 
 os.umask(0o077)
-SRC_15A = "/workspace/legal/christmas-5pillar-bundle-07-2026-12-25/05-PTO-SB-15A-UNSIGNED.pdf"
-SRC_16  = "/workspace/legal/christmas-5pillar-bundle-07-2026-12-25/06-PTO-SB-16-UNSIGNED.pdf"
+SRC_15A = "repo-path/legal/christmas-5pillar-bundle-07-2026-12-25/05-PTO-SB-15A-UNSIGNED.pdf"
+SRC_16  = "repo-path/legal/christmas-5pillar-bundle-07-2026-12-25/06-PTO-SB-16-UNSIGNED.pdf"
 
-OUT_16  = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
-OUT_15A = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/06-PTO-SB-15A-MICRO-ENTITY-UNSIGNED.pdf"
+OUT_16  = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
+OUT_15A = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/06-PTO-SB-15A-MICRO-ENTITY-UNSIGNED.pdf"
 
 TITLE = (
     "HOLDGATE TENSOR ENGINE, 3D CUBE, CERAMIC-HEX PANEL, OVERFLOW & SANDWICHED LANES, 3D CONICAL X-HUB & MORPHING EXITS, GEM-SILICON & ADAPTIVE SUBSTRATES, AND MULTI-PLANE CUDA FALLBACK, FORMAL SAFETY & DECEPTION CONTROL ARCHITECTURE"

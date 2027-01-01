@@ -12,7 +12,7 @@ Purpose: catch wrong-sized bits, spoofed devices and hidden activity by measurin
 
 The design: Syldrun's heat-measuring trick detects bits of wrong sizes compared with archives, libraries and logs of all known devices, plus energy frequency, for both NCC and SSC, with EM waves, laser or light and multiple laser colors added. confirmed again on Dec 28 that the owner uses heat measuring.
 
-optional proposal accepted: the readings also improve the code by catching silent faults for failover and steering work around hotspots (optional replies before and; answered "yes please step4 everything vs everything").
+optional proposal accepted: the readings also improve the code by catching silent faults for failover and steering work around hotspots (optional replies before and; answered "yes step4 everything vs everything").
 
 Filed form: four channels (heat, power-rail energy frequency, EM emissions, multi-color WDM optical parity) compared with temperature-normalized baselines indexed by signed kernel hash; corroboration across channels for ordinary alarms and a fast path for optical taps; responses to temp-cloud quarantine, rollback, key revocation, path cut or plane failover; and NCC scheduling from the same readings.
 

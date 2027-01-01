@@ -317,7 +317,7 @@ Parsed: Part A 1279, Part B 521, appended t-messages 934 (ids, card-answers, car
 | A | 0377 | ? |
 | A | 0383 |  |
 | A | 0384 |  |
-| A | 0403 | Yes please make.it correct |
+| A | 0403 | Yes make.it correct |
 | A | 0471 |  possibl |
 | A | 0537 |  |
 | A | 0601 |  🙏 |
@@ -396,7 +396,7 @@ Parsed: Part A 1279, Part B 521, appended t-messages 934 (ids, card-answers, car
 | C | |: Just don't run step4 |
 | C | |: |
 | C | |: stori |
-| C | |: Include newest in the scoring please |
+| C | |: Include newest in the scoring |
 | C | |: Include magnify glass n concepts into step4 |
 | C | |: |
 | C | |: Include diffraction I'm step4 too |

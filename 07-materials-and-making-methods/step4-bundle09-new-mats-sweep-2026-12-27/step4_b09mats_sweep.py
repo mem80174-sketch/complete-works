@@ -5,7 +5,7 @@
 # first-order modeling summary. Nothing here is a lab, field, or flight measurement.
 import json, math, os, hashlib
 
-OUT = "/workspace/legal/step4-bundle09-new-mats-sweep-2026-12-27"
+OUT = "repo-path/legal/step4-bundle09-new-mats-sweep-2026-12-27"
 os.umask(0o077)
 
 SIGMA = 5.670374419e-8  # W/m2/K4

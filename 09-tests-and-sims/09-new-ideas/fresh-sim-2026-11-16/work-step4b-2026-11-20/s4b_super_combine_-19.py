@@ -23,8 +23,8 @@ from s4b_super_combine_t2032u import claim_md5s, write_pdf
 from s4b_super_combine_t2235u import coverage, inclusion_and_nomisses
 
 PT = ZoneInfo("America/Los_Angeles")
-WORDS = Path("/workspace/legal/WORDS-MASTER.txt")
-INV = Path("/workspace/legal/INVENTIONS-MASTER.md")
+WORDS = Path("repo-path/legal/WORDS-MASTER.txt")
+INV = Path("repo-path/legal/INVENTIONS-MASTER.md")
 NOM = HERE / "ck" / "nomiss4.json"
 
 NEW_KNOBS = [
@@ -282,11 +282,11 @@ def main:
     a("-  (#178 HNEUTCV1): electrical already steerable; photons cannot be charged; one-way O-E break-even tax about 0.0928; O-E-O about 0.0475 each pass; converting with no jam hurts.")
     a("-  (#179 HTETRIS1 / HPATTRN1): gappy tetris 0.8000 -> 0.8740 after header and reorder; already-packed can hurt. Better pattern at or under Shannon 4.0000 bits/symbol at SNR=15. Compression only helps compressible data.")
     a("-  (#180 HPULCTRL1): R=80 stays at 32 when electronics are 32; fast region capped by dispersion 50 in the illustration; use-for-specific beats use-for-all on a slow region.")
-    a("-  /  (#181 direction, no new mechanism knob): derived combos D1-D7 cite source rows and stay the. They do not raise the SerDes/DAC/ADC ceiling. Remaining gap issued as a hint-free solving card at `/workspace/cards/ENDPOINT-ELECTRONICS-LONGEVITY-THROUGHPUT--.md`.")
+    a("-  /  (#181 direction, no new mechanism knob): derived combos D1-D7 cite source rows and stay the. They do not raise the SerDes/DAC/ADC ceiling. Remaining gap issued as a hint-free solving card at `repo-path/cards/ENDPOINT-ELECTRONICS-LONGEVITY-THROUGHPUT--.md`.")
     a("")
-    a("## ACIS-6 step4 results")
+    a("## ref-item-6 step4 results")
     a("")
-    a("There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through .")
+    a("There is no separate ref-item-6 file on disk. This section is the ref-item-6 step4 results for the running full combine through .")
     a("")
     a(f"- Ingest PASS, latest=, rows 181/181, the 219, word tags 569, ev sims this run 0, no-misses C={nom_c}.")
     a("- Unique rows added in this authorized pass through : #173-#180 plus #181 the direction (no new mechanism knob).  clarifies  and has no separate unique row.")

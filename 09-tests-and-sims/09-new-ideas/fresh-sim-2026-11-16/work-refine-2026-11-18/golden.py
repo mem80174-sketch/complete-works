@@ -3,7 +3,7 @@
 usage: golden.py save|check"""
 import sys, json, hashlib, random
 sys.set_int_max_str_digits(0)
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 import numpy as np
 from swstack.kits import run_kit
 from swstack.translator import codes as C, checks as K, overflow as O, rounding as R

@@ -5,7 +5,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image as RLImage, PageBreak
 
 os.umask(0o077)
-RUN_DIR = "/workspace/legal/09-new-ideas/catcher-v2-moon-mars-step4-"
+RUN_DIR = "repo-path/legal/09-new-ideas/catcher-v2-moon-mars-step4-"
 R = os.path.join(RUN_DIR, "step4")
 S = json.load(open(os.path.join(R, "CATCHER-V2-STEP4-SUMMARY.json"), encoding="utf-8"))
 SIMS = S["sims"]
@@ -214,7 +214,7 @@ write600(os.path.join(RUN_DIR, "SIM-COVERAGE.md"), sim_cov_md)
 
 no_misses_md = f"""# NO-MISSES AUDIT - Catcher v2 (#452) Step 4 Run (Dec 22, 2026)
 
-- **Loader:** STEP4-SIM-LIBRARY/step4_loader.py (load) over /workspace/legal/WORDS-MASTER.txt (Day 1 through ).
+- **Loader:** STEP4-SIM-LIBRARY/step4_loader.py (load) over repo-path/legal/WORDS-MASTER.txt (Day 1 through ).
 - **Master Rows Checked:** #001 through #{S["master_row_max"]} ({S["master_rows_unique"]} unique rows).
 - **Protected File Checksums:** Verified identical before and after run (CHECKSUMS-START.txt == CHECKSUMS-END.txt).
 
@@ -408,13 +408,13 @@ h = hashlib.sha256(open(tgz_path, "rb").read).hexdigest
 write600(tgz_path + ".sha256", f"{h}  SNAPSHOT-CATCHER-V2-STEP4-.tgz\n")
 print("Generated tarball:", os.path.getsize(tgz_path), "bytes, sha256=" + h[:16])
 
-ptr_path = "/workspace/legal/private-ideas/2026-12-22-mars-starship-catch-cradle-step4.md"
+ptr_path = "repo-path/legal/private-ideas/2026-12-22-mars-starship-catch-cradle-step4.md"
 ptr_md = f"""# Catcher v2 (#452): Split Arched Semidome/Bowl Starship Catcher, Solar Tanker & Mini-Lander (Moon + Mars) - Step 4 Pointer (Dec 22, 2026)
 
 - **Master Row:** **#452** (INV452, 100% the project, private/unfiled, v1 - + Catcher v2 - + sketch project-SKETCH-.jpg).
 - **Latest Run Folder (Catcher v2):** {RUN_DIR}/
 - **PDF Deliverable:** {RUN_DIR}/RESULTS-V2.pdf
-- **Prior v1 Run Folder:** /workspace/legal/09-new-ideas/mars-catch-cradle-step4-/
+- **Prior v1 Run Folder:** repo-path/legal/09-new-ideas/mars-catch-cradle-step4-/
 - **Combine Scope:** {S["items_total"]:,} items, {S["pairs_directed"]:,} directed pairs (0 skipped), hub-fair top10_concentration = {S["top10_concentration"]:.4f} (0 hubs > 40%), {S["words_master_entries_checked"]:,} messages audited (0 missed), {S["unit_tests"]}.
 - **Key Catcher v2 Verified Findings:**
   - **Split Arched Semidome/Bowl ():** 2-Half (2x135 deg) or 3-Third (3x90 deg) outward-arching shells cut outer-leg heat **64-69%**, shrink hot-spot Starship hex tiles to **464 tiles (~572 kg)**, boost dock reliability to **94.1-95.6%**, open **7.1-10.5 m** cargo drive-out corridors, and require **angled helical regolith augers** to resist arch spread (SF_spread = 2.83-13.08 Mars; 5.24-26.12 Moon).

@@ -1,6 +1,6 @@
 # Phase 1 mine: find UNFILED build detail in internal sources, map to audit rows. Private. No network.
 import re,json,glob,math,collections,os
-L='/workspace/legal'
+L='repo-path/legal'
 def norm(s): return re.findall(r'[a-z0-9]+',s.lower)
 def grams(w): return set(zip(w,w[1:],w[2:],w[3:]))
 F=set

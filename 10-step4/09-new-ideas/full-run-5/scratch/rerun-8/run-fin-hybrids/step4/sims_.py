@@ -6,8 +6,8 @@ from __future__ import annotations
 import math, itertools, json, os, csv, time, hashlib
 from collections import defaultdict
 
-LIB = '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'
-RUN = '/workspace/legal/09-new-ideas/run-fin-hybrids-'
+LIB = 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'
+RUN = 'repo-path/legal/09-new-ideas/run-fin-hybrids-'
 import sys
 if LIB not in sys.path:
     sys.path.insert(0, LIB)

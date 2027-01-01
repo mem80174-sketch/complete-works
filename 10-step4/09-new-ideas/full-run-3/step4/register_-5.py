@@ -1,7 +1,7 @@
 """Mark executed=true ONLY for registry entries that actually ran in the  loops (backup taken at run start)."""
 import json, collections
-G='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'; S='/workspace/legal/09-new-ideas/full-run-/step4/'
-reg=json.load(open('/workspace/legal/09-new-ideas/full-run-/backups/REGISTRY.json.bak-20261202-212248-pre-')); L=json.load(open(S+'LOOP-FINAL-.json'))
+G='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'; S='repo-path/legal/09-new-ideas/full-run-/step4/'
+reg=json.load(open('repo-path/legal/09-new-ideas/full-run-/backups/REGISTRY.json.bak-20261202-212248-pre-')); L=json.load(open(S+'LOOP-FINAL-.json'))
 c=collections.Counter()
 for e in reg['sims']:
     i=e['id']

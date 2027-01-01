@@ -6,7 +6,7 @@ Searched this bot's store (backups, logs, run folders, screenshots index, standi
 **Corrections to the earlier gap list:** and are in the log (screenshot-batch notes), so they are not missing.
 
 **No entry anywhere on the box (need the text):**
- (ACIS14 run notes it was "not relayed"), (only a reference "added Nov 24 (/)" in a sealed propulsion note),.
+ (ref-item14 run notes it was "not relayed"), (only a reference "added Nov 24 (/)" in a sealed propulsion note),.
 
 **Logged as relay notes only, verbatim still pending:**,.
 

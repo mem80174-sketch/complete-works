@@ -7,14 +7,14 @@ import csv, json, math, os, re, struct, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 
-ROOT = Path("/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
+ROOT = Path("repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
 PUB = ROOT / "PUBLIC-SONG"
 CAT = PUB / "catalogs"
 AME = ROOT / "public-sources" / "mass_1.mas20.txt"
 sys.path.insert(0, str(ROOT))
 import ch_sweep7_t4460u as S
 
-CREDIT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT = "the project, with the AI assistant review (Project-tooling Bot)"
 PHI = (1.0 + math.sqrt(5.0)) / 2.0
 PSI = -1.0 / PHI
 ABS_PSI = abs(PSI)

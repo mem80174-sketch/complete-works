@@ -25,7 +25,7 @@ project:. The full matrix `VERBATIM-INCLUSION-MATRIX-2026-11-20.csv` was REBUILT
 | |... | s4b_stacked_shapes.py (stacked nature-shape ship) |
 | | s | s4b_cross.py: mass-trade knob and every shape on every part, rigid / non-rigid, curved / angled |
 | | | s4b_cross.py cross-application of recent inclusions |
-| | Don't forget quantum and nuclear | all quantum parts in s4b_cross.py; the nuclear part in the private folder |
+| | note quantum and nuclear | all quantum parts in s4b_cross.py; the nuclear part in the private folder |
 | | | s4b_cross.py all-vs-all (65 items x 45 targets) |
 | | | private all-vs-all (private folder only) |
 | |. | syl/syl_swarm.py bot-swarm family, ladder K0-K9 |

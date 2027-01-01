@@ -2,7 +2,7 @@
 Executes: stage-1 LIB/script results (loop1 + sandbox reruns), family kernels for item sims, dedicated first-order models, every item test, dedicated tests, checks.
 executed=True only for things that actually ran here. Private/sealed items: named only, not run in open files. Bench items: not re-executed."""
 import json, re, sys, collections, time, math, copy
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; G='/workspace/legal/'
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; G='repo-path/legal/'
 sys.path.insert(0,S); sys.path.insert(0,G+'09-new-ideas/STEP4-SIM-LIBRARY')
 import kernels_t4030u as K, ships_t4030u as SH
 import sims_t4091u as S91

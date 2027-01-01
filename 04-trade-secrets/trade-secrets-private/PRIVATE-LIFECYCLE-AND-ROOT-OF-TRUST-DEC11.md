@@ -2,7 +2,7 @@ CONFIDENTIAL - TRADE SECRET OF the project
 
 # Private Lifecycle and Root-of-Trust Specification (Dec 11, 2026)
 
-Task ACIS-148. Prepared Friday, Dec 11, 2026 (America/Los_Angeles). Closes private gap audit items P1-2 (root of trust, signed firmware, measured boot), P1-3 (key lifecycle), P2-1 (decommissioning) and P2-2 (environmental envelopes) for the active private systems: Syldrun V4-plus (including the Dec 11 site addendum in SYLDRUN-V4-CEILING-DEC11/V4-PLUS-ADDENDUM-NOTES-DEC11.md), the 5-layer stress design, the vaulted 056 heat-spreading seed, and the PRIVATE-DEEP, PRIVATE-MAX and PRIVATE-NARROWING lines. All values are design targets [TARGET] drawn from public standards; none is a measured result. A prototype must confirm each one.
+Task ref-item. Prepared Friday, Dec 11, 2026 (America/Los_Angeles). Closes private gap audit items P1-2 (root of trust, signed firmware, measured boot), P1-3 (key lifecycle), P2-1 (decommissioning) and P2-2 (environmental envelopes) for the active private systems: Syldrun V4-plus (including the Dec 11 site addendum in SYLDRUN-V4-CEILING-DEC11/V4-PLUS-ADDENDUM-NOTES-DEC11.md), the 5-layer stress design, the vaulted 056 heat-spreading seed, and the PRIVATE-DEEP, PRIVATE-MAX and PRIVATE-NARROWING lines. All values are design targets [TARGET] drawn from public standards; none is a measured result. A prototype must confirm each one.
 
 Standing rules carried over: hardware-first, air-gapped where the design calls for it (063-style one-way light entry, hands-on service only), and life safety always overrides security (no lock, zeroization or moving room may trap a person).
 

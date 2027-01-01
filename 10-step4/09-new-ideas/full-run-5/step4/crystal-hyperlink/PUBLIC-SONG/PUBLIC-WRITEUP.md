@@ -1,6 +1,6 @@
 # A universal song (public write-up)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This is a public sonification and an open test protocol. It is not a claim of a new scientific discovery.
 

@@ -14,7 +14,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 
 os.umask(0o077)
-BASE = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
+BASE = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
 SRC = f"{BASE}/backups/pre-fig1-fig2-match-65sheets/03-DRAWINGS-BUNDLE-11.pdf"
 P1 = "/tmp/b11-match/fig1.pdf"
 P2 = "/tmp/b11-match/fig2.pdf"

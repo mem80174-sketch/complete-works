@@ -1,6 +1,6 @@
 import json,statistics as st,collections
-R='/workspace/legal/09-new-ideas/run-pick5-/'
-m2=json.load(open(R+'manifold2/manifold2-modes.json')); m1=json.load(open('/workspace/legal/09-new-ideas/run-pick5-/manifold/manifold-modes.json'))
+R='repo-path/legal/09-new-ideas/run-pick5-/'
+m2=json.load(open(R+'manifold2/manifold2-modes.json')); m1=json.load(open('repo-path/legal/09-new-ideas/run-pick5-/manifold/manifold-modes.json'))
 out={'n':len(m2)}
 def key1(k): return k
 # v1 vs v2 ratio per mode (floor 5 'all' vs v1; floor 1 'all' vs v1)
@@ -42,7 +42,7 @@ out['hyb_max_dP_gain']={f:max([r['dP'] for r in rows if r['floor']==f and r['rat
 out['hyb_ratio_2k']={f:{r['fluid'].split(' (')[0]+' '+r['H']:round(r['ratio'],3) for r in rows if r['floor']==f and r['dP']==2000 and r['ratio']} for f in ('1','5')}
 out['hyb_best_ratio']={f:max([(r['ratio'],r['fluid'].split(' (')[0],r['H'],r['dP']) for r in rows if r['floor']==f and r['ratio']]) for f in ('1','5')}
 # v1 hybrid cross for compare
-h1=json.load(open('/workspace/legal/09-new-ideas/run-pick5-/manifold/hybrid-manifold.json'))
+h1=json.load(open('repo-path/legal/09-new-ideas/run-pick5-/manifold/hybrid-manifold.json'))
 out['v1_hybrid_cross']=h1.get('cross') if isinstance(h1,dict) else None
 json.dump(out,open(R+'manifold2/manifold2-stats.json','w'),indent=1,default=str)
 for k,v in out.items():

@@ -2,7 +2,7 @@
 """: ''. Key count n (1..6) per case and profile; security trade-off; Military/Private floor of 3.
 Model (A, stand-ins): each key is independently compromised or failed with chance pc (worst 1e-2, middle 1e-3, best 1e-4); a session passes when t = default_threshold(n) keys mesh."""
 import sys, json
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack.translator import dmz as D
 CASES = {"worst": 1e-2, "middle": 1e-3, "best": 1e-4}
 def run():

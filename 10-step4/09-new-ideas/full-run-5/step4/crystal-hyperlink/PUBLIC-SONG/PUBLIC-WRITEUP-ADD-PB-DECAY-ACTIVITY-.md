@@ -1,6 +1,6 @@
 # Pb-210 activity citations (addendum)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This is a **new file**. It does not overwrite `PUBLIC-WRITEUP-ADD-EQUATION-.md`. Numbers are public literature. Chemical lead toxicity is not nuclear emission. No health use.
 

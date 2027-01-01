@@ -1,5 +1,5 @@
 import markdown,subprocess,os
-R='/workspace/legal/09-new-ideas/heliomesh-prime-/'
+R='repo-path/legal/09-new-ideas/heliomesh-prime-/'
 md=open(R+'RESULTS-.md').read()
 md+='\n\n## Drawings\n\n![FIG1](drawings/FIG1-ARCHITECTURES-.png)\n\n![FIG2](drawings/FIG2-CHAIN-SCHEMATIC-.png)\n\n'
 md+='\n\n'+open(R+'INCLUSION-MATRIX-.md').read()+'\n\n'+open(R+'SIM-COVERAGE-.md').read()+'\n\n'+open(R+'SKIPPED-AND-LOW-RANKED-.md').read()+'\n\n'+open(R+'NO-MISSES-AUDIT-.md').read()

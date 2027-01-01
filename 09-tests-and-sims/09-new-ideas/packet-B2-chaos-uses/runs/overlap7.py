@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 7-word overlap scan of B2 packet texts against sealed, private, nuclear and trade-secret roots (read only; nothing copied out)
 import os, re, sys, subprocess, json, hashlib
-ROOT='/workspace/legal'
+ROOT='repo-path/legal'
 KEYS=('sealed','trade-secret','trade_secret','private','nuclear','syldrun')
 EXT=('.md','.txt','.json','.html','.py','.csv','.tsv')
 SKIP=('/.lake/','/.git/','venv','/site-packages/','/node_modules/')
@@ -40,5 +40,5 @@ for pk in sys.argv[1:]:
                 if h in S: hits.append((os.path.relpath(p,pk),' '.join(w[i:i+7])))
     uniq=sorted(set(h[1] for h in hits))
     res[pk]=dict(hit_windows=len(hits),unique=len(uniq),samples=uniq[:400])
-json.dump(res,open('/workspace/legal/09-new-ideas/batch2-B2-work/OVERLAP-7WORD.json','w'),indent=1)
+json.dump(res,open('repo-path/legal/09-new-ideas/batch2-B2-work/OVERLAP-7WORD.json','w'),indent=1)
 for k,v in res.items(): print(k.split('/')[-1],v['hit_windows'],v['unique'])

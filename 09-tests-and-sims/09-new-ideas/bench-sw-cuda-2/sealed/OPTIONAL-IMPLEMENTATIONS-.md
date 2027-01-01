@@ -1,6 +1,6 @@
 # SEALED: optional implementations used in the software bench. NOT the. Numbered choices to pick or reject.
 
-Private. Not filed. Grok Bot is not an inventor. These are the exact choices made so the tests could run. The words set the goal only. They become the only if selection open them in the words.
+Private. Not filed. project-tooling is not an inventor. These are the exact choices made so the tests could run. The words set the goal only. They become the only if selection open them in the words.
 
 The words used:
 -: "packing more number into a single space...."

@@ -3,7 +3,7 @@
 **Inventor:** the project (sole).  
 **Date:** Friday, Nov 27, 2026, evening PT (America/Los_Angeles).  
 **Status:** Private working memo. Do not upload with any filing. Fun-game scouring pass, content only.  
-**Rules:** Everything remains the and source-tagged. List A is applications of *the existing pieces*. List B items are **sealed numbered CHOICES** (optional/Grok ideas) to pick — never folded into the drafts as the. Nothing filed, sent, or paid. No claims drafted. Sensitive / recipe / military items stay trade secrets and are named only. Honest numbers: published market reports are labeled as estimates, often optimistic; worst/mid/best are order-of-magnitude capture ranges, not a promise the owner gets the whole market. If anything is selected later, it goes through add → combines → tests/sims before it is done.
+**Rules:** Everything remains the and source-tagged. List A is applications of *the existing pieces*. List B items are **sealed numbered CHOICES** (optional/project-tooling ideas) to pick — never folded into the drafts as the. Nothing filed, sent, or paid. No claims drafted. Sensitive / recipe / military items stay trade secrets and are named only. Honest numbers: published market reports are labeled as estimates, often optimistic; worst/mid/best are order-of-magnitude capture ranges, not a promise the owner gets the whole market. If anything is selected later, it goes through add → combines → tests/sims before it is done.
 
 the words (, verbatim): *"."*
 
@@ -36,7 +36,7 @@ These use pieces already on record (filed or already-invented unfiled). They may
 **List A top picks (one line each)**
 
 1. ★ **PPA-4 as a transformer-wait bridge** — the need is acute and current; it does not invent "temporary power," it gives the already-strongest PPA-4 combination a buyer who cannot wait 160 weeks.  
-2. ★ **PPA-4 + PPA-2 + PPA-18 for campus heat reuse / seasonal store** — real and growing money, already written into the selected combinations; just do not claim generic ice TES or a greenhouse.  
+2. ★ **PPA-4 + PPA-2 + PPA-18 for campus heat reuse / seasonal store** — real and growing money, already written into the selected combinations; do not claim generic ice TES or a greenhouse.  
 3. ★ **PPA-1 for EV-fleet service and/or rural/disaster care** — clear customers for a vehicle already filed; the five-channel + stowed-evac wedge is what the owner should sell, not a new workshop patent.  
 4. ★ **PPA-14 onto NPU / RISC-V / sovereign silicon** — same sealed-zone invention, new backends; worth supporting in PPA-21 if the owner files one.  
 5. **PPA-18 into hospital campuses** — real resilience need, but microgrids are a crowded field; only the remainder-capped equal-length lending is worth adding.
@@ -102,4 +102,4 @@ A professional search is still required before any of this is filed. This is a d
 
 ---
 ## ERRATA (appended  | America/Los_Angeles,  run-all; earlier text left unchanged)
-Stale-on-pick fix: since (".... But you decide please") and ("Sounds good to me..."), the four filing picks are **locked: C2+C3, C1, C6, B1** (optional-selected at the request, agreed by the owner). They are now keyed in REGISTRY.json as `PICK-C2C3`, `PICK-C1`, `PICK-C6`, `PICK-B1`. Any "not the until selection open" / "until selection open B1" wording above is superseded **for those four only**; the owner still invents the actual method/kit before claims. All other seeds and sealed choices stay open and selectable (keep all). B1 now has a dedicated sim (`b1_steam_hp_`). Nothing filed, sent or paid.
+Stale-on-pick fix: since (".... But you decide") and ("Sounds good to me..."), the four filing picks are **locked: C2+C3, C1, C6, B1** (optional-selected at the request, agreed by the owner). They are now keyed in REGISTRY.json as `PICK-C2C3`, `PICK-C1`, `PICK-C6`, `PICK-B1`. Any "not the until selection open" / "until selection open B1" wording above is superseded **for those four only**; the owner still invents the actual method/kit before claims. All other seeds and sealed choices stay open and selectable (keep all). B1 now has a dedicated sim (`b1_steam_hp_`). Nothing filed, sent or paid.

@@ -78,7 +78,7 @@ No official inbound licensing, partnerships, or business-development email was f
 | Starlink | Starlink Sales Consultation form | Selling Starlink service to businesses, not licensing | https://form.starlink.com/sales |
 | Tesla | Press, Americas: press@tesla.com | Press only | https://www.tesla.com/contact |
 | Tesla | Investor relations: ir@tesla.com | Investors. The Board excludes "New product suggestions" and "Business solicitations". | https://ir.tesla.com/contact-us |
-| Tesla | Legal contact page form (topic "Intellectual Property") | Patent Pledge and infringement notices. The page says: "Please do not use this form for unsolicited idea submissions." | https://www.tesla.com/legal/contact (read from the archived copy dated June 7, 2026, because tesla.com returned 403 to direct fetches) |
+| Tesla | Legal contact page form (topic "Intellectual Property") | Patent Pledge and infringement notices. The page says: "do not use this form for unsolicited idea submissions." | https://www.tesla.com/legal/contact (read from the archived copy dated June 7, 2026, because tesla.com returned 403 to direct fetches) |
 | Tesla | Other emails on that legal page: agoinquiries@tesla.com (regulators), energynotices@tesla.com (energy legal notices) | Wrong doors | same archived page |
 | SpaceXAI | Contact page: media@x.ai (press), safety@x.ai (safety reports). Sales is a form. | No licensing or partnerships email | https://x.ai/contact and https://spacexsi.com/contact ; sales form https://spacexsi.com/contact-sales |
 | SpaceXAI | Partner Network (systems integrators, marketplace software vendors, product integrations) | Software and reseller partners, not patent licensing | https://spacexsi.com/partners |
@@ -90,7 +90,7 @@ No official inbound licensing, partnerships, or business-development email was f
 
 ## 4. Unsolicited-ideas policies (read before any send)
 
-**SpaceX** (https://www.spacex.com/trademark/, checked Dec 19, 2026): "SpaceX and its employees can't accept or consider unsolicited materials or ideas, including ideas for new or improved technologies, processes or materials... Unless we have a prior agreement with you, please don't submit unsolicited materials, ideas, concepts, suggestions or other works in any form to us." It adds that if something is submitted anyway, "."
+**SpaceX** (https://www.spacex.com/trademark/, checked Dec 19, 2026): "SpaceX and its employees can't accept or consider unsolicited materials or ideas, including ideas for new or improved technologies, processes or materials... Unless we have a prior agreement with you, don't submit unsolicited materials, ideas, concepts, suggestions or other works in any form to us." It adds that if something is submitted anyway, "."
 
 **Tesla** (https://www.tesla.com/legal/contact, archived June 7, 2026): "Tesla does not accept or consider any unsolicited ideas, works, materials, proposals, suggestions... including... products, services, technologies, product enhancements, processes..."
 

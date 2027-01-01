@@ -1,7 +1,7 @@
 """SECOND-CHECK.csv: Independent second-way recomputation of every key number in t03-review-c-pods."""
 import csv, json, math
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-c-pods"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-c-pods"
 G0 = 9.80665
 d = json.load(open(f"{work}/raw/pods_whole_ship.json"))
 res = {r["section"] + "|" + r["version"][:25]: r for r in d["results"]}

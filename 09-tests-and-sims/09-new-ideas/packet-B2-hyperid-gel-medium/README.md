@@ -1,4 +1,4 @@
-# packet-B2-hyperid-gel-medium (docket JX-PPA-048, proposed)
+# packet-B2-hyperid-gel-medium (docket JX-Spec 048, proposed)
 
 NOT FILED, NOT SIGNED, NOT SENT. Built Dec 10, 2026 for one combined review.
 
@@ -6,7 +6,7 @@ NOT FILED, NOT SIGNED, NOT SENT. Built Dec 10, 2026 for one combined review.
 
 - PPA-B2-HY-specification.pdf: 18 pages; abstract 143 words; 19 placeholder claims
 - PPA-B2-HY-drawings.pdf: 13 sheets (total 31, under 100: micro fee $65)
-- FILING-CARD.md/.pdf, PRIOR-ART-CHECK.md/.pdf, RUNS-DEC10-B2.md, PTO-SB-15A-blank-unsigned.pdf (project signs the owner)
+- FILING-CARD.md/.pdf, PRIOR-ART-repository-notes/.pdf, RUNS-DEC10-B2.md, PTO-SB-15A-blank-unsigned.pdf (project signs the project)
 - src/: spec markdown, HTML and figure SVGs; build script in ../b2-work/build_b2.py
 - Reference numerals: 10500-10599 (moved off 101xx-103xx, which another batch-2 executor is using); 10582-10599 added Dec 11 (evening update)
 
@@ -39,7 +39,7 @@ SCAN: 7-word overlap vs sealed, private and trade-secret roots (120 roots, 1761 
 
 ## Dec 17, 2026 Wave 2 cleanup (Thu Dec 17, 2026 (America/Los_Angeles))
 - Backup before this change: `backups/pre-wave2-cleanup-20261217-140732/`.
-- Legacy `CLAIMS` section extracted verbatim to `private-claims-and-counsel/JX-PPA-048-private-claims.md` (mode 600) and stripped from `src/PPA-B2-HY-spec.md` and `PPA-B2-HY-specification.pdf` (verified zero claims text in PDF via `pdftotext`). Abstract renumbered to `7. ABSTRACT`.
+- Legacy `CLAIMS` section extracted verbatim to `private-claims-and-counsel/JX-Spec 048-private-claims.md` (mode 600) and stripped from `src/PPA-B2-HY-spec.md` and `PPA-B2-HY-specification.pdf` (verified zero claims text in PDF via `pdftotext`). Abstract renumbered to `7. ABSTRACT`.
 - Required tamper protection added as section `6.18`, final physical assembly step `7`, reference numerals `10576-10579`, and new drawing sheet `FIG. 14` (with supplemental callouts for 100% two-way reference-numeral match).
 - Updated sheet totals: specification 19 pages + drawings 14 sheets = 33 sheets (under 100, $65.00 Micro Entity fee with signed PTO/SB/15A). Filing card MD/HTML/PDF and checksums regenerated and verified.
-- Note: prior pre-Dec-16 entries above referring to claims inside the provisional PDF are superseded by this cleanup. Legacy docket `JX-PPA-048` should be assigned a `MYSTERIUM-` docket before Patent Center upload.
+- Note: prior pre-Dec-16 entries above referring to claims inside the provisional PDF are superseded by this cleanup. Legacy docket `JX-Spec 048` should be assigned a `MYSTERIUM-` docket before Patent Center upload.

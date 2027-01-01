@@ -38,7 +38,7 @@ Card structure , applied to every card below: (1) the single binding limit; (2) 
 
 ## (1) Full Syldrun improvement pass
 
-Sources reused (not re-invented): `SCORECARD-SYLDRUN-2026-11-20.md` (20 Nov 2026), `SYL-CATCH-RATE-LOOP-RESULTS-2026-11-20.md`, `SYL-OBSERVER-LEARNING-2026-11-20.md`, `SYL-SWARM-AND-AI-RESULTS-2026-11-20.md`, the CUDA card file, and the ACIS-1 Card 1 / Card 2 numbers in the 21 Nov 2026 combined notes. Later ideas after those scorecards (rooms, inventorship-preservation, cards-and-solve, view-only observer temp connections, HSYLCTL1, 1/4/7 kill/duress) have **no new scored hook** in those sims, so they stay needs_sim.
+Sources reused (not re-invented): `SCORECARD-SYLDRUN-2026-11-20.md` (20 Nov 2026), `SYL-CATCH-RATE-LOOP-RESULTS-2026-11-20.md`, `SYL-OBSERVER-LEARNING-2026-11-20.md`, `SYL-SWARM-AND-AI-RESULTS-2026-11-20.md`, the CUDA card file, and the ref-item Card 1 / Card 2 numbers in the 21 Nov 2026 combined notes. Later ideas after those scorecards (rooms, inventorship-preservation, cards-and-solve, view-only observer temp connections, HSYLCTL1, 1/4/7 kill/duress) have **no new scored hook** in those sims, so they stay needs_sim.
 
 ### CUDA replacement (pure + CUDA paths, tier unlocks)
 
@@ -187,7 +187,7 @@ Or leave this for later: ________
 
 ---
 
-### (b) Other-improvement cards (ACIS-1, carried forward)
+### (b) Other-improvement cards (ref-item, carried forward)
 
 Ordered by biggest gain toward the existing ceilings: Card 1 first (largest unused room at the store door in mid and best), then Card 2 (the 2.8 tough-case door).
 

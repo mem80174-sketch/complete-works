@@ -6,7 +6,7 @@ Enforces zero forbidden words, zero em/en dashes, and zero Syldrun commercial cr
 import os, json, html, re, base64
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26"
 STEP4 = os.path.join(RUN, "step4")
 COMBINE = json.load(open(os.path.join(STEP4, "COMBINE-RESULTS.json"), encoding="utf-8"))
 SIMS = json.load(open(os.path.join(STEP4, "SIM-RESULTS.json"), encoding="utf-8"))["sims"]

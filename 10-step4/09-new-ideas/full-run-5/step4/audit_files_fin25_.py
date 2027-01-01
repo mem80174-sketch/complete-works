@@ -1,9 +1,9 @@
 """ (from the / script; reads combine--fin25 (latest combine, log through the latest entry, sealed pairings redacted); writes NO INCLUSION-PER-MESSAGE file): the five per-run audit files the step-4 skill requires (INCLUSION-MATRIX, SIM-COVERAGE, NO-MISSES, SKIPPED-AND-LOW-RANKED, SAFE-SUMMARY), from this pass's own outputs.
 Line 512 of the words log (contact details) is blanked in every new file; phone-shaped digit runs are withheld."""
 import sys,json,re,csv,collections,os
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u
-R='/workspace/legal/09-new-ideas/full-run-/'; C=R+'step4/combine--fin25/'
-WL='/workspace/legal/WORDS-MASTER.txt'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u
+R='repo-path/legal/09-new-ideas/full-run-/'; C=R+'step4/combine--fin25/'
+WL='repo-path/legal/WORDS-MASTER.txt'
 L512=open(WL,encoding='utf-8',errors='replace').read.split('\n')[511]
 CH=[L512[i:i+20] for i in range(0,max(1,len(L512)-20),5)]
 PH=re.compile(r'(?<!\d)(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)')
@@ -18,7 +18,7 @@ ROWINC=json.load(open(C+'ROW-INCLUSION-.json'))
 COMB=json.load(open(C+'COMBINE-.json'))
 import os as _o; G=json.load(open(R+'GAP-LEDGER-%s.json'%_o.environ.get('OUT_SUFFIX','')))
 LP=json.load(open(R+'step4/LOOP-RESULTS-.json')); SIMS=LP['sims']
-MT=open('/workspace/legal/INVENTIONS-MASTER.md',encoding='utf-8').read
+MT=open('repo-path/legal/INVENTIONS-MASTER.md',encoding='utf-8').read
 cites=collections.defaultdict(list)
 for l in MT.split('\n'):
     m=re.match(r'^\| *(\d+) *\|',l)

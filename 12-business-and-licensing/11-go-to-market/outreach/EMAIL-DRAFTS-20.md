@@ -55,7 +55,7 @@ You launched in July to make steam with high-temperature heat pumps so buildings
 
 These might widen what you can offer building owners who cannot do one central change at once. Each comes as a lesser-to-best ladder.
 
-Would you be open to a short call under a mutual NDA? If a licensing or product lead is the right person, please point me to them. This is not an offer for sale.
+Would you be open to a short call under a mutual NDA? If a licensing or product lead is the right person, point me to them. This is not an offer for sale.
 
 Thank you,
 [Signature]

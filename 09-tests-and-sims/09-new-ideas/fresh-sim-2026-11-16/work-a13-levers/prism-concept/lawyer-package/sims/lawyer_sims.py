@@ -10,7 +10,7 @@ import scipy.sparse as sp, scipy.sparse.linalg as spl
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 HERE=os.path.dirname(os.path.abspath(__file__)); PC=os.path.abspath(os.path.join(HERE,"..","..")); VER=os.path.join(PC,"verification")
 sys.path.insert(0,VER); sys.path.insert(0,PC)
-sys.path.insert(0,'/workspace/legal/09-new-ideas/prism-concept/lawyer-package/v3'); from sandbox import load  # 16 Nov fix: never import originals (side effects)
+sys.path.insert(0,'repo-path/legal/09-new-ideas/prism-concept/lawyer-package/v3'); from sandbox import load  # 16 Nov fix: never import originals (side effects)
 S,M=load('simulate','prism_materials')
 SIM=json.load(open(os.path.join(VER,"sim_results.json"))); LU=json.load(open(os.path.join(PC,"prism_lineup.json")))
 OUT={}

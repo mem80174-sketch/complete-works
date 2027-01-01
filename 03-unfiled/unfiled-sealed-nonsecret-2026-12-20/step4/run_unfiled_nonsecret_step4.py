@@ -4,9 +4,9 @@ import os, sys, re, json, math, collections, glob, hashlib
 import numpy as np
 
 os.umask(0o077)
-RUN_DIR = "/workspace/legal/unfiled-sealed-nonsecret-2026-12-20"
+RUN_DIR = "repo-path/legal/unfiled-sealed-nonsecret-2026-12-20"
 R = RUN_DIR + "/step4/"
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 # 1. Protected master checksums
 PROTECTED = [G + "WORDS-MASTER.txt", G + "INVENTIONS-MASTER.md"]

@@ -9,9 +9,9 @@ for ALL THREE Quantum Types ( / ):
 import collections, glob, json, math, os, re, sys
 import numpy as np
 
-OUT_DIR = "/workspace/legal/09-new-ideas/run-step4-all3-quantum-"
+OUT_DIR = "repo-path/legal/09-new-ideas/run-step4-all3-quantum-"
 R = OUT_DIR + "/step4/"
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 NEWK_DOMES_T7328U = [
     ("DOME-CLUSTER-1", "Interconnected modular hexagonal dome clusters (100-500 m, sweet spot 150 m Hex-Body Capsule Dome with 6 flat shared-wall portals + faceted low dome roof, N=1/3/7/19 honeycomb tiling at 100% land utilization); structure heat light path energy make mats. Verbatim //.", " 2026-12-17"),

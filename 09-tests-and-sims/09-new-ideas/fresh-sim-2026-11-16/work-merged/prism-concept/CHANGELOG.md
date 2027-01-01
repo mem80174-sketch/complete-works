@@ -2,7 +2,7 @@
 Times are America/Los_Angeles (PT).
 
 ## 16 Nov 2026 — timestamp slip, investigated and fixed
-**What happened.** Between 14:08 and 14:14 PT, Grok Bot's v1/v2 lawyer-package scripts imported the existing model modules. Those modules write their outputs when imported, so the following files were regenerated in place:
+**What happened.** Between 14:08 and 14:14 PT, project-tooling's v1/v2 lawyer-package scripts imported the existing model modules. Those modules write their outputs when imported, so the following files were regenerated in place:
 - prism_lineup.json and fig21-lineup.png (14:10)
 - prism_materials_results.json and fig19-materials.png (14:13)
 - verification/combos_results.json and chart9_sec23_13_combos.png (14:09)

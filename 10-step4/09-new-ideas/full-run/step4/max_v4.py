@@ -2,7 +2,7 @@
 repeated improvement loops on every knob until gains stop or a named physical limit / cited cap stops them.
 First-order sims, pointers not proof. Caps come from cited sources; unknowns stay needs_measurement."""
 import sys, json, csv, math, re, itertools, collections, datetime
-RUN='/workspace/legal/09-new-ideas/full-run-/'
+RUN='repo-path/legal/09-new-ideas/full-run-/'
 sys.path[:0]=[RUN+'sims',RUN+'step4']
 import q69_tests as T
 from q69_sources import SRC

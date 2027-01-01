@@ -1,9 +1,9 @@
 import sys,json,time,multiprocessing as mp
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib as S
-exec(open('/workspace/legal/09-new-ideas/run-pick5-/step4/sims__a.py').read(),S.__dict__)
-exec(open('/workspace/legal/09-new-ideas/run-pick5-/step4/sims__a.py').read(),S.__dict__)
-OUT='/workspace/legal/09-new-ideas/run-pick5-/header/'
+exec(open('repo-path/legal/09-new-ideas/run-pick5-/step4/sims__a.py').read(),S.__dict__)
+exec(open('repo-path/legal/09-new-ideas/run-pick5-/step4/sims__a.py').read(),S.__dict__)
+OUT='repo-path/legal/09-new-ideas/run-pick5-/header/'
 TIERS=(('C',2e3),('M',1e4),('P',5e4)); HS=(0.06,0.10,0.15,0.30)
 COM=S._COMMON76+S._HIS76
 W=tuple(x/1000.0 for x in (1,1.25,1.5,1.75,2,2.5,3,3.5,4,4.5,5,5.5,6,7,8,10,20))

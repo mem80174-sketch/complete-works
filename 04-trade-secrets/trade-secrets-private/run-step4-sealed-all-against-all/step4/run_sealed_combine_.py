@@ -1,16 +1,16 @@
 """PRIVATE SEALED + NUCLEAR STEP 4 ALL-AGAINST-ALL COMBINE (, Dec 17, 2026).
-Runs strictly inside /workspace/legal/trade-secrets-private/run-step4-sealed-all-against-all-/.
-NEVER write any secret recipe or nuclear detail outside /workspace/legal/trade-secrets-private/."""
+Runs strictly inside repo-path/legal/trade-secrets-private/run-step4-sealed-all-against-all-/.
+NEVER write any secret recipe or nuclear detail outside repo-path/legal/trade-secrets-private/."""
 import os, sys, re, csv, json, collections
 import numpy as np
 
-PRIV_DIR = "/workspace/legal/trade-secrets-private/run-step4-sealed-all-against-all-"
-OPEN_CAT_PATH = "/workspace/legal/09-new-ideas/run-step4-all-against-all-/step4/OPEN-CATALOG-.json"
-TS_CSV = "/workspace/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv"
-NUC_MD = "/workspace/legal/12-nuclear-energy-only-review/NUCLEAR-ENERGY-ONLY-REVIEW-.md"
-HYB_MD = "/workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SEALED-HYBRID-RESULTS.md"
+PRIV_DIR = "repo-path/legal/trade-secrets-private/run-step4-sealed-all-against-all-"
+OPEN_CAT_PATH = "repo-path/legal/09-new-ideas/run-step4-all-against-all-/step4/OPEN-CATALOG-.json"
+TS_CSV = "repo-path/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv"
+NUC_MD = "repo-path/legal/12-nuclear-energy-only-review/NUCLEAR-ENERGY-ONLY-REVIEW-.md"
+HYB_MD = "repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SEALED-HYBRID-RESULTS.md"
 
-sys.path.insert(0, "/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY")
+sys.path.insert(0, "repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY")
 import step4_scorer as Q
 
 # 1. Load open catalog
@@ -61,7 +61,7 @@ for line in nuc_txt.splitlines():
         })
 
 # Scoring engine (identical TAG / E / neg to open run)
-src = open("/workspace/legal/09-new-ideas/supermax-step4-/run.py").read()
+src = open("repo-path/legal/09-new-ideas/supermax-step4-/run.py").read()
 blk = src[src.index("TAG={"):src.index("pairs_total=n*(n-1)")]
 blk = blk.replace(
     "'path':r'path|cable|channel|pipe|hose|lane|route|link'}",

@@ -2,7 +2,7 @@
 physical range (from 0 or its physical floor to its physical end, or until the ranking stops changing for 10 doublings) and the option is placed at every point of the walk:
 P over the walk, the crossovers and the rank at each point are reported. Nothing picked is averaged. Ties stay ties."""
 import sys,math
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4454u as M4
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4454u as M4
 D_HIS=M4.D_HIS; IN=0.0254
 def groups(vals,better):
     r=sorted(vals,key=lambda o:vals[o],reverse=(better=='higher')); g=[]

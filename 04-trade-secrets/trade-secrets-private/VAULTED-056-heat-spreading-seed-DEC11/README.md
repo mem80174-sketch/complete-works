@@ -1,6 +1,6 @@
 CONFIDENTIAL - TRADE SECRET OF the project
 
-# packet-056-heat-spreading-seed (docket JX-PPA-056, proposed in SUPER-COMBINE-DEC10-R2/DOCKET-MAP.md; numerals 12100-12199)
+# packet-056-heat-spreading-seed (docket JX-Spec 056, proposed in SUPER-COMBINE-DEC10-R2/DOCKET-MAP.md; numerals 12100-12199)
 
 NOT FILED, NOT SIGNED, NOT SENT. Built Friday, Dec 11, 2026 (America/Los_Angeles) from the Dec 11 pre-claims gap audit (../PRE-CLAIMS-GAP-AUDIT-DEC11/GAP-AUDIT.md). Built from the R2 per-packet note BA.md and BA-PLACEHOLDER.md (master row 49; chaos pick CH1-P12, row 421).
 
@@ -8,7 +8,7 @@ NOT FILED, NOT SIGNED, NOT SENT. Built Friday, Dec 11, 2026 (America/Los_Angeles
 
 - Specification PDF: 7 pages; abstract 133 words; 10 placeholder claims
 - Drawings PDF: 7 sheets, 7 figures (total 14, under 100: micro fee $65)
-- FILING-CARD.md/.pdf, PRIOR-ART-CHECK.md/.pdf (each row marked OPENED or LISTING), RUNS-DEC11.md, LEAK-CHECK.txt, CHECKSUMS.txt (verify with: sha256sum -c CHECKSUMS.txt), PTO-SB-15A-blank-unsigned.pdf (blank, copied from packet-B2-earth-sheltered-data-center; project signs the owner)
+- FILING-CARD.md/.pdf, PRIOR-ART-repository-notes/.pdf (each row marked OPENED or LISTING), RUNS-DEC11.md, LEAK-CHECK.txt, CHECKSUMS.txt (verify with: sha256sum -c CHECKSUMS.txt), PTO-SB-15A-blank-unsigned.pdf (blank, copied from packet-B2-earth-sheltered-data-center; project signs the project)
 - src/: spec markdown and HTML, figure SVGs, build scripts (build_*_figs.py, finish_packet.py, gap_common.py, packet-config.json); helper library ../released-four-dec10/build_common.py is read only
 - backups/pre-dec11-packet-build/: the sources this packet was built from, untouched
 - Both versions (works today with normal equipment; with the units) and the full C0 to C4 build chain are in the spec (sections named "Version A", "Version B", "Build chain") and in FIG. 6 or FIG. 7.

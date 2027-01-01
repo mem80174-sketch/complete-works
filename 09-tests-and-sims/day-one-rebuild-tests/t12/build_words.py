@@ -1,6 +1,6 @@
 import csv, json, re, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-R='/workspace/legal/day-one-rebuild-2026-12-29/'
+R='repo-path/legal/day-one-rebuild-2026-12-29/'
 W=json.load(open('private/words_raw.json'))
 items={i['id']:i for i in csv.DictReader(open(R+'tests/all-things/ITEMS.csv'))}
 priv={int(k) for k,v in items.items if v['kind']=='dossier' and v['private']=='yes'}

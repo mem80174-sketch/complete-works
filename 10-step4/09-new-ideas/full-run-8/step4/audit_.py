@@ -1,8 +1,8 @@
 """Mandatory full verbatim inclusion audit (): EVERY words-log entry (day one -> ) —  PRE-LOOP and EVERY master row checked.
 Writes INCLUSION-MATRIX-.csv (all messages, verbatim quote), ROW-MATRIX, and NO-MISSES counts json."""
 import json, re, csv, sys, collections
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
-G = '/workspace/legal/'; R = G + '09-new-ideas/full-run-/'
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
+G = 'repo-path/legal/'; R = G + '09-new-ideas/full-run-/'
 M = load; inc = {a['id']: a for a in json.load(open(R + 'step4/INCLUSION-PER-MESSAGE-.json'))}
 MT = open(G + 'INVENTIONS-MASTER.md').read; Q = open(G + '09-new-ideas/FULL-RUN-QUEUE-.md').read
 D = json.load(open(R + 'step4/IDDESC-.json'))
@@ -48,7 +48,7 @@ FIX = [
  {'id': '', 'old': 'MISS: after the  audit; card A DECISION.md said apply as a tier knob next run, but no knob existed', 'the': '"."', 'fix': 'knob HMOBIUS-TIER1 added to the main combine + sim__mobius_tier_ registered (Mobius tool stays trade secret per , named only)'},
  {'id': '', 'old': 'MISS: #385 knobs did not carry the end-goal / Syldrun built-in plan', 'the': '"."', 'fix': 'knob HAIVIS-SYL1 (mode of #385) + sim_q385_syldrun_builtin_ + test_q385_gates_on_builtin_ registered'},
  {'id': '  ', 'old': ' reverse prisms as the default across prism tech', 'the': '"."', 'fix': 'HPRISM-BESTPER1 carries  (both kept), not reverse-only'},
- {'id': '   ', 'old': 'n/a', 'the': '.', 'fix': 'build templates kept OUT: 0 catalog items reference /workspace/legal/reference/build-templates/'},
+ {'id': '   ', 'old': 'n/a', 'the': '.', 'fix': 'build templates kept OUT: 0 catalog items reference repo-path/legal/reference/build-templates/'},
 ]
 for f in FIX:
     for o in out:

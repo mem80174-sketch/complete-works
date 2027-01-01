@@ -2,7 +2,7 @@
 PRIVATE. NOT A FILING. 100% the project. Run: Sat Nov 28, 2026, America/Los_Angeles. Nothing filed, sent, paid, contacted or unsealed. No over-unity. Model numbers use ASSUMED inputs (labelled); bench tests flagged. PPA-21 stays HELD. Sealed, secret, nuclear and military stay named only.
 
 ## 0. What happened
-- backed up; the **** ("Send 4 please. I fell asleep") and **** logged verbatim. is still a labelled placeholder (words never supplied).
+- backed up; the **** ("Send 4. I fell asleep") and **** logged verbatim. is still a labelled placeholder (words never supplied).
 - **Registered PICK--1..4 as the**. The condition on #3 is recorded word for word as COND--3 and honoured: every C, M and P tier and every license option stays a separate selectable mode.
 - **PPA-20C draft done** (PPA-14 to 18): 641 parts rows, 42 sub-assemblies, 47 ordered assembly steps, 57 assembly drawings listed; PDF with sequence charts.
 - **Template fix done** as a separate addendum (PPA-20A/20B untouched): 57 new rows for FS-B to FS-G (FS-F from 10 to 31 rows), assembly drawing lists, and the 18-filing drawing-list / numeral cross-check. **Correction found:** the FS-A..G drawings are raster images; reading them with OCR shows they DO carry numerals (the  note that they did not came from the empty text layer).
@@ -15,7 +15,7 @@ PRIVATE. NOT A FILING. 100% the project. Run: Sat Nov 28, 2026, America/Los_Ange
 | Pick | The words (verbatim) | Registered as |
 |---|---|---|
 | 1 | "1 yes and thank you 😊" | PICK--1 (PPA-20C draft) |
-| 2 | "2 yes please" | PICK--2 (template fix + cross-check) |
+| 2 | "2 yes" | PICK--2 (template fix + cross-check) |
 | 3 |  | PICK--3 + COND--3 (condition kept) |
 | 4 | "4 yes" | PICK--4 (hybrid fin option) |
 

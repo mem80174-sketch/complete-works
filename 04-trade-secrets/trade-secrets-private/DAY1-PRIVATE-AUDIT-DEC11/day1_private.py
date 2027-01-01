@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Day-1 private audit helper (Dec 11, 2026). Read-only on everything outside this folder.
 import os, stat, csv, json, hashlib, subprocess, re
-L='/workspace/legal/'; OUT=L+'trade-secrets-private/DAY1-PRIVATE-AUDIT-DEC11/'
+L='repo-path/legal/'; OUT=L+'trade-secrets-private/DAY1-PRIVATE-AUDIT-DEC11/'
 SELF='DAY1-PRIVATE-AUDIT-DEC11'
 roots=[('trade-secrets-private',True),('09-new-ideas/private-science',True),('nuclear-private',False),('private',False),('private-log',False),('12-nuclear-energy-only-review',False),('09-new-ideas/HELD-B2-rocket-engine',False)]
 rows=[]; agg={}
@@ -35,7 +35,7 @@ for (typ,m),n in sorted(agg.items()):
     st='LOOSE' if (typ=='dir' and m!='700') or (typ=='file' and m not in ('600','700')) else 'match' if typ!='symlink' else 'symlink'
     rows.append(['09-new-ideas/private-science/spin-test/venv/** (%d entries, aggregated)'%n,typ,m,exp,st])
 with open(OUT+'PRIVATE-PERMISSIONS-AUDIT.csv','w',newline='') as f:
-    w=csv.writer(f); w.writerow(['path_under_/workspace/legal','type','mode','expected','status']); w.writerows(rows)
+    w=csv.writer(f); w.writerow(['path_under_repo-path/legal','type','mode','expected','status']); w.writerows(rows)
 summ={}
 for r,_ in roots:
     sub=[x for x in rows if x[0].startswith(r+'/') or x[0].startswith(r+'/')]

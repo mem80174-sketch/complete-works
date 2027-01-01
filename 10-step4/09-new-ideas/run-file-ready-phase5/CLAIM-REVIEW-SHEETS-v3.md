@@ -2,7 +2,7 @@
 
  (Pacific Time), and after. Draft for your review. Not filed.
 
-This is version 3 of the claim review. Version 1 and version 2 were not overwritten. You were right: the earlier “no quote” list was too narrow. It looked only in the words master. This version searched from day one across your words master (1,581 saved messages), the 18 filed provisional texts (256 pages), unfiled drafts (including PN-4 through PN-7 and the PPA-19 / PPA-20A / PPA-20B draft packets), the inventions log, decisions logs, question-card logs, early chat word files, notebook transcript, Grok-share conversations, and on-disk transcripts. For every filed family, the quote is your actual filed text (usually claim 1), with a plain date and the page. Your own chat words are in quotation marks with a plain date. Draft wording that is not your saved words is labelled plainly. I never write “no quote” here. If an item still does not rest on your saved or filed words, it is marked “My wording — needs your OK or drop.” Approve / Change / Drop boxes are kept. This is a draft for your review. Nothing has been filed, sent, or paid.
+This is version 3 of the claim review. Version 1 and version 2 were not overwritten. You were right: the earlier “no quote” list was too narrow. It looked only in the words master. This version searched from day one across your words master (1,581 saved messages), the 18 filed provisional texts (256 pages), unfiled drafts (including PN-4 through PN-7 and the PPA-19 / PPA-20A / PPA-20B draft packets), the inventions log, decisions logs, question-card logs, early chat word files, notebook transcript, project-tooling-share conversations, and on-disk transcripts. For every filed family, the quote is your actual filed text (usually claim 1), with a plain date and the page. Your own chat words are in quotation marks with a plain date. Draft wording that is not your saved words is labelled plainly. I never write “no quote” here. If an item still does not rest on your saved or filed words, it is marked “My wording — needs your OK or drop.” Approve / Change / Drop boxes are kept. This is a draft for your review. Nothing has been filed, sent, or paid.
 
 ## PN-4 (PPA-21) improvements, including FIG. 12 / measuring part
 
@@ -377,7 +377,7 @@ Your words (Unfiled PN-5C draft ) (excerpt of a longer message; words not change
 
 [Chat quote omitted]
 
-Your words (Grok-share ideas log) (excerpt of a longer message; words not changed):
+Your words (project-tooling-share ideas log) (excerpt of a longer message; words not changed):
 
 [Chat quote omitted; message IDs:]
 
@@ -813,7 +813,7 @@ Your decision:
 
 Split-body vehicle: side and roof shells with the lift and related equipment, plus a latch stack whose mode is test-chosen.
 
-Your words (Grok-share ideas log) (excerpt of a longer message; words not changed):
+Your words (project-tooling-share ideas log) (excerpt of a longer message; words not changed):
 
 [Chat quote omitted; message IDs:]
 

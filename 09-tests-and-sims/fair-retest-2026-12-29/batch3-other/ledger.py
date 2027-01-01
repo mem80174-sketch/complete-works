@@ -1,5 +1,5 @@
 import csv, os, json, sys
-D='/workspace/legal/fair-retest-2026-12-29/batch3-other/'
+D='repo-path/legal/fair-retest-2026-12-29/batch3-other/'
 def pre(i,text):
     with open(D+'PREREG.md','a') as f: f.write(f'## {i}\n{text}\n\n')
 def done(i,name,verdict,result,base,code,detail=None):

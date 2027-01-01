@@ -3,7 +3,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path("/workspace/cards")
+OUT = Path("repo-path/cards")
 OUT.mkdir(parents=True, exist_ok=True)
 
 W = 1080
@@ -315,7 +315,7 @@ FOOT = (
 
 
 import sys
-sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 from s4b_function_map import check_card_issue
 from s4b_softcheck import require_fresh_softcheck, card_allowed
 

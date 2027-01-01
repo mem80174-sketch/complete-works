@@ -2,7 +2,7 @@
  for INV058; - and  for INV036;  for INV329), with open properties WALKED (not invented, not asked).
 not-a-device class kept ONLY for name / rule / record / statement rows; it is not used to drop option lines (every line is mapped to the item its words are about)."""
 import json,collections
-R='/workspace/legal/09-new-ideas/full-run-/'
+R='repo-path/legal/09-new-ideas/full-run-/'
 IR=json.load(open(R+'IDEA-RANKS-.json'))
 per=collections.defaultdict(list)
 for h,v in IR['lines'].items: per[v['item (what the words are about)']].append(v)

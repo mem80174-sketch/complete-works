@@ -2,7 +2,7 @@
 """Speed (CPU seconds, a proxy for power) of the settled design, per case. usage: bench.py NAME  -> writes bench_NAME.json. Best of 3 runs each."""
 import sys, json, time, random, resource
 sys.set_int_max_str_digits(0)
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack.kits import run_kit
 from swstack.translator import codes as C, checks as K, overflow as O
 def best(fn, n=3):

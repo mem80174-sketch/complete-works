@@ -13,9 +13,9 @@ Private control-layer commercial credit: $0 (strictly excluded from open commerc
 import os, json
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-refinery-byproducts-2026-12-26"
-V3_SIM_PATH = "/workspace/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/step4/SIM-RESULTS.json"
-MESH_SIM_PATH = "/workspace/legal/09-new-ideas/step4-electric-mesh-cascade-refinery-2026-12-26/step4/SIM-RESULTS.json"
+RUN = "repo-path/legal/09-new-ideas/step4-refinery-byproducts-2026-12-26"
+V3_SIM_PATH = "repo-path/legal/09-new-ideas/step4-oil-vacuum-refinery-2026-12-26/step4/SIM-RESULTS.json"
+MESH_SIM_PATH = "repo-path/legal/09-new-ideas/step4-electric-mesh-cascade-refinery-2026-12-26/step4/SIM-RESULTS.json"
 
 V3_SIM = json.load(open(V3_SIM_PATH))["sims"]
 MESH_SIM = json.load(open(MESH_SIM_PATH))["sims"]

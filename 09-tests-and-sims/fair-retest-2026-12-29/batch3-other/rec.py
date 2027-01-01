@@ -1,5 +1,5 @@
 import sys, json, subprocess
-sys.path.insert(0,'/workspace/legal/fair-retest-2026-12-29/batch3-other')
+sys.path.insert(0,'repo-path/legal/fair-retest-2026-12-29/batch3-other')
 from ledger import pre, done, D
 def T(i,prereg,code):
     pre(i,prereg)

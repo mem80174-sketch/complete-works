@@ -3,7 +3,7 @@
 import os, json, html, re, base64
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-refinery-byproducts-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-refinery-byproducts-2026-12-26"
 SIM = json.load(open(os.path.join(RUN, "step4", "SIM-RESULTS.json")))["sims"]
 C = json.load(open(os.path.join(RUN, "step4", "COMBINE-RESULTS.json")))
 B1, B2, B3, B4, B5 = (SIM[k] for k in ["sim_B1", "sim_B2", "sim_B3", "sim_B4", "sim_B5"])

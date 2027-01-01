@@ -1,7 +1,7 @@
 import sys,json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from drafts_lib import *
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 ms=json.load(open(R+'manifold2/manifold2-stats.json'))
 d=Draft('PN-3','JX-PPA-022 (proposed)','Pumped thin-fin liquid cooling block with a selectable pump-head tier, a selectable header (flat, thin or branched) and an optional perforated-wall hybrid mode',
  'The invention relates to heat removal from electronic, power and industrial devices by a pumped liquid flowing through a field of thin fins on a base plate, and to the selection of fin shape, header form and pump class for a given liquid and a given pump-head tier.',

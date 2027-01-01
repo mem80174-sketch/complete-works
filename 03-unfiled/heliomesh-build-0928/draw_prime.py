@@ -1,6 +1,6 @@
 
 import fitz, math
-SRC='/workspace/legal/heliomesh-us-provisional-2026-12-20/02-MYSTERIUM-HELIOMESH-001-DRAWINGS.pdf'
+SRC='repo-path/legal/heliomesh-us-provisional-2026-12-20/02-MYSTERIUM-HELIOMESH-001-DRAWINGS.pdf'
 src=fitz.open(SRC)
 out=fitz.open()
 N=21
@@ -157,5 +157,5 @@ for k in range(7):
     x0=56+k*72+32
     pg.draw_line((x0,480),(x0,520), width=0.6)
 label(pg, 262, 740, "FIG. 21", 13)
-out.save('/workspace/legal/heliomesh-us-provisional-2026-12-20/02-MYSTERIUM-HELIOMESH-001-DRAWINGS.pdf', garbage=3, deflate=True)
+out.save('repo-path/legal/heliomesh-us-provisional-2026-12-20/02-MYSTERIUM-HELIOMESH-001-DRAWINGS.pdf', garbage=3, deflate=True)
 print('saved', len(out))

@@ -1,6 +1,6 @@
 import json,csv,re,os,collections
-O='/workspace/legal/every-invention-audit-2026-12-29/'
-L='/workspace/legal/'
+O='repo-path/legal/every-invention-audit-2026-12-29/'
+L='repo-path/legal/'
 D=L+'filings-rigor-review-2026-12-28/work/txt/'
 F={int(r['#']):r for r in csv.DictReader(open(L+'filings-rigor-review-2026-12-28/FILINGS.csv'))}
 E=[json.loads(l) for l in open(O+'work_entries.jsonl') if l.strip()]

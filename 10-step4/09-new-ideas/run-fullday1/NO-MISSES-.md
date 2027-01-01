@@ -1,5 +1,5 @@
 # NO-MISSES — (the words since day one: ideas and instructions)
-Counts: messages checked 2,669; mean coverage 0.981; flagged 39 (the same 38 older chat / non-invention rows as  + , a chat sentence whose content is captured by HFREELAWYER1; flagged only on unmatched words "sadly / afford"). New this run: 6 message groups (-). Ideas / instructions found 25, already correct 3, fixed mismatches 2 (crossed-polarizer baffle; "not picked" wording for SC-), newly added 25 (HRAILENCL1 ... HUNSEALNOTE1 + the 14 PICK keys), question or chat only 3 (pause;  acknowledgement; "Please run").
+Counts: messages checked 2,669; mean coverage 0.981; flagged 39 (the same 38 older chat / non-invention rows as  + , a chat sentence whose content is captured by HFREELAWYER1; flagged only on unmatched words "sadly / afford"). New this run: 6 message groups (-). Ideas / instructions found 25, already correct 3, fixed mismatches 2 (crossed-polarizer baffle; "not picked" wording for SC-), newly added 25 (HRAILENCL1 ... HUNSEALNOTE1 + the 14 PICK keys), question or chat only 3 (pause;  acknowledgement; "run").
 
 | The item (verbatim) | Where handled |
 |---|---|

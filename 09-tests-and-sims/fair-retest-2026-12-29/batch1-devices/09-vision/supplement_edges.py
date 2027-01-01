@@ -1,7 +1,7 @@
 # Supplementary: rescore the main selections with edge-map error, a measure the selector does not use.
 import numpy as np, subprocess, json, os, glob
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-clips=sorted(glob.glob('/workspace/x-*.mp4'))+['/workspace/aorus-z990.mp4','/workspace/extropic.mp4','/workspace/logicnlab-led.mp4']+sorted(glob.glob('/workspace/xvid/*.mp4'))
+clips=sorted(glob.glob('repo-path/x-*.mp4'))+['repo-path/aorus-z990.mp4','repo-path/extropic.mp4','repo-path/logicnlab-led.mp4']+sorted(glob.glob('repo-path/xvid/*.mp4'))
 W,H=64,36
 def load(p):
     r=subprocess.run(['ffmpeg','-v','error','-t','60','-i',p,'-vf',f'fps=10,scale={W}:{H},format=gray','-f','rawvideo','-'],capture_output=True)

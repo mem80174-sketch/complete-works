@@ -1,6 +1,6 @@
 # Bench-test plan (safe, low-power)
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This is a standalone copy of the bench plan also printed in `PUBLIC-WRITEUP-ADD-EQUATION-.md`. It does not overwrite that file.
 

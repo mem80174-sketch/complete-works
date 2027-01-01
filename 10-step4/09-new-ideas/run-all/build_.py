@@ -1,7 +1,7 @@
 import sys,json,re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
 from step4_loader import load
-D='/workspace/legal/09-new-ideas/run-all-/'
+D='repo-path/legal/09-new-ideas/run-all-/'
 M=load; d={m['id']:m for m in M}
 aud=json.load(open(D+'step4/INCLUSION-PER-MESSAGE-.json')); flag=json.load(open(D+'step4/FLAGGED-MESSAGES-.json'))
 rowinc=json.load(open(D+'step4/ROW-INCLUSION-.json')); res=json.load(open(D+'step4/COMBINE--RUNALL.json')); ns=json.load(open(D+'step4/NEEDS-SIM-CHECK-.json'))

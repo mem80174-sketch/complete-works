@@ -5,7 +5,7 @@
 4. path/polar stacking here or other things → adopt4 nest + where-map (5 places); polarization alternative screened.
 5. , either or both ends, shapes, hybrids, combos → adopt5 N, ends, fill, shapes.
 6. "previous questions may answer plus my stuff" → adopt10_everywhere map + pick1 link modes.
-7. sealed-or-not part at the bottom, channels on the sides plus something under → adopt7 (2.71x); airgapped: what it is, can we use it or do it, or both → answered (modes A/B/C; sealed named-only).
+7. sealed-or-not part at the bottom, channels on the sides plus something under → adopt7 (2.71x); airgapped: what it is, can we use it or execute the step, or both → answered (modes A/B/C; sealed named-only).
 8. prism to spread amber, adaptive, better measuring, tongue or other methods → adopt8 (prism, tongue, FBG, swell, acoustic, fused).
 9. inside one, inside all, inside some, spread out, hive, all connected into one / superunit / superlink → adopt9 (6 layouts).
 10. flat best?, all shapes and sizes, whole / strips / dots / hexagons / comb / hollow, folding other ways, holes to breathe, bending flexible → adopt10 fold shapes.

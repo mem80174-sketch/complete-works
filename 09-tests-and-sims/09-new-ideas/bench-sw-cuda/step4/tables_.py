@@ -2,7 +2,7 @@ import json, os, math, glob
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 def load(n):
     p = os.path.join(D, n); return json.load(open(p)) if os.path.exists(p) else {}
-PPL = load('RESULTS--PPL.json'); OLD = load('/workspace/legal/09-new-ideas/bench-sw-cuda-/data/RESULTS-T2-RECALL.json') if False else json.load(open('/workspace/legal/09-new-ideas/bench-sw-cuda-/data/RESULTS-T2-RECALL.json'))
+PPL = load('RESULTS--PPL.json'); OLD = load('repo-path/legal/09-new-ideas/bench-sw-cuda-/data/RESULTS-T2-RECALL.json') if False else json.load(open('repo-path/legal/09-new-ideas/bench-sw-cuda-/data/RESULTS-T2-RECALL.json'))
 GS = {}
 for f in sorted(glob.glob(os.path.join(D, 'GSM-TEST-C192-*.json'))): GS.update(json.load(open(f)))
 VAL = load('GSM-PRED-VAL-C192.json')

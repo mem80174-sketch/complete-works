@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve.parent
-WORDS = Path("/workspace/legal/WORDS-MASTER.txt")
+WORDS = Path("repo-path/legal/WORDS-MASTER.txt")
 APPLIED_PATH = HERE / "STEP4-FUNCTION-APPLIED.json"
 MAP_PATH = HERE / "STEP4-FUNCTION-MAP.json"
 

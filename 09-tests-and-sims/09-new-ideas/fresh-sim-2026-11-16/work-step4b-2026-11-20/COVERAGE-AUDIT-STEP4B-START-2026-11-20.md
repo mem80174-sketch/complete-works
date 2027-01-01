@@ -166,7 +166,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | shed-jacket-snake | 0 | step4 | s4_shed (jacket Pareto, snake features); section 8i2 |  |
 | counter-agents-pulsed | 0 | step4 | s4_counter (counter agents, continuous vs pulsed vs controlled bursts); section 8i3 |  |
 
-## Idea-like messages that matched no class (48): please review
+## Idea-like messages that matched no class (48): review
 
 | Message | Text (first 160 chars) |
 |---|---|
@@ -185,7 +185,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | #0377 | ? |
 | #0383 |  |
 | #0384 |  |
-| #0403 | Yes please make.it correct |
+| #0403 | Yes make.it correct |
 | #0471 |  possibl |
 | #0537 |  |
 | #0601 |  🙏 |

@@ -293,7 +293,7 @@ Not captured outside (dropped or pending):
 2. - (Dec 16, 3:56-): check the underwater and surface vessel and shell items against the filings, and whether cargo and the other water items still beat the competition. No result file found.
 3. (Dec 16): "not even in best shape from runs". The hull re-optimization for best shape has not started.
 4.: , replying to an optional message. The packet it belongs to is not named in the log. Ask the owner which filing.
-5. -: "make sure nothing interrupt and got left out" and "we need this taken care of". Same open question.
+5. -: "ensure nothing interrupt and got left out" and "we need this taken care of". Same open question.
 6. Dec 14 console asks not found in filed 979 by keyword: dual DC one on each side , actuators , heat sink round the screens' thin strip , 3-way switch for the companion and handheld screens , hyperids . See A6.
 7.: final weights in pounds vs competitors and all important specs. "pounds" appears 27 times in 979. The comparison table vs competitors is in study files, not checked line by line today.
 8. - mini reactor: HOLD by the choice. This is a deliberate hold, not a drop.

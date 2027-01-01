@@ -1,6 +1,6 @@
 # Public write-up addendum: the composed universal song
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This is a **new file**. It does not overwrite `PUBLIC-WRITEUP.md`. It is a public sonification and an open test protocol. It is not a claim of a new scientific discovery.
 

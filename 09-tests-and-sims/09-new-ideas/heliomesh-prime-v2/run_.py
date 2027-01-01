@@ -1,6 +1,6 @@
 #  sims runner: every new *_308 sim + the reused sims + re-run every registered library sim + tests + needs_sim check
 import sys,json,subprocess,collections
-L='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'; sys.path.insert(0,L); import simlib as S
+L='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'; sys.path.insert(0,L); import simlib as S
 F=sorted(n for n in dir(S) if n.endswith('_308') and not n.startswith('_') and callable(getattr(S,n)))
 out={f:getattr(S,f) for f in F}
 for ref in ['hm_chain_vs_direct_301','hm_store_per_sat_301','hm_sun_proximity_301','hm_beam_spread_301','hm_rectenna_safety_301','hm_cost_per_kWh_301','hm_station_power_301','hm_rescue_modes_301','hm_father_hubs_301','wt_flex_load_98','wt_energy_recovery_98','beam_86','space_dv_78','space_power_85','space_rank_78','space_tether_86','island_base_85','drag_array_86','wt_energy_supply_98','motherload_hive_88']:

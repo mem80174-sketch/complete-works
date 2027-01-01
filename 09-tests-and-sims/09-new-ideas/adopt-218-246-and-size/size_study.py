@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import state_size_limits as Z, simlib as S
 r=S.size_compliance_t3084u
 L=[]; A=L.append
@@ -30,7 +30,7 @@ A('\n## 5. All applicable items — size / compliance matrix (worst / mid / best
 A('| Item | Road form | Worst | Mid | Best | C (least) | M | P (best) |'); A('|---|---|---|---|---|---|---|---|')
 items=[
 ('SPLITBAY mobile mechanic / mobile ER (#1, #196; PPA-1)','single self-driving body','45 ft: 25 states, 33% of people; permits elsewhere','40 ft: 50 states, 100%','40 ft + extend-on-site work length 45-50 ft (open choice #251)','40 ft national','40 ft national + 45 ft version for the 25 states','40 ft drive / 45-50 ft on pad (#251) or two-section drive pair (#252)'),
-('Closed box (CHOICE 203, still OPEN)','single body 102 in x 11.5 ft','45 ft as Grok drew it: 25 states','40 ft: all 50','both lengths offered (keep all, )','40 ft','40 + 45 ft','40 ft + #251'),
+('Closed box (CHOICE 203, still OPEN)','single body 102 in x 11.5 ft','45 ft as Project-tooling drew it: 25 states','40 ft: all 50','both lengths offered (keep all, )','40 ft','40 + 45 ft','40 ft + #251'),
 ('Trailer form ( msg 1 "trailers split in two")','semitrailer behind a tractor','53 ft: needs kingpin-to-rear-axle <=40 ft in CA (others 41-43 ft)','48 ft: guaranteed on the National Network in all states','53 ft with sliding tandems set per state','48 ft','53 ft, tandems set per state','53 ft + self-powered dolly; but a tractor conflicts with the "no truck needed" — single body preferred'),
 ('Giant creature units (large 20 t, mega 200 t) and #305 hex spider factory / #324 carrier sections','modules on trucks/trailers','mega as one piece: superload permits + escorts + route surveys in every state','modules <= 40 ft x 8.5 ft x <= 9.5 ft, <= ~44,000 lb payload: legal loads; mega = >= 10 loads','ISO 40 ft high-cube module size so the same piece rides truck, rail and ship','standard class (1.5 t) rides inside SPLITBAY','large class as 1 legal load per unit','mega as >= 10 self-joining modules (the pop-off sections )'),
 ('Campus modules (#197)','building modules','14-16 ft wide: permit + escorts + route survey in every state','12 ft wide: routine oversize permit','8.5 ft wide ISO-size: no permit','8.5 ft x 40 ft','12 ft x 40-60 ft (permit)','8.5 ft no-permit modules that join on site (fastest, cheapest moves)'),

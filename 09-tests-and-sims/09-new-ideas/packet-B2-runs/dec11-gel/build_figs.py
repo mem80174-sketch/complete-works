@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Dec 11, 2026: new figure sheets 9-13 for JX-PPA-048 and numeral/footer fix of sheets 1-8 (101xx -> 105xx to match the specification).
 import math, re, glob, html, random
-F = '/workspace/legal/09-new-ideas/packet-B2-hyperid-gel-medium/src/figs/'
+F = 'repo-path/legal/09-new-ideas/packet-B2-hyperid-gel-medium/src/figs/'
 N_SHEETS = 13
 def T(x, y, s, size=13, anchor='middle'):
     return '<text x="%.1f" y="%.1f" text-anchor="%s" font-size="%d" fill="black" stroke="none">%s</text>' % (x, y, anchor, size, html.escape(s))

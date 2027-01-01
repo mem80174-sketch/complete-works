@@ -81,9 +81,9 @@ Per / /: every already-run public sim set is in this step4, and new sims needed 
 -: logged typo-accurately, including kinda, aerdes cad n adc, and thr latter. No new unique invention row and no new knob. Confirms already-logged #186. requested for cards specifically for the last gap and thinks it is the latter (SerDes, CAD, and ADC).
 - After the combine confirmed the core speed gap remains, a fresh soft check was run (CARD1, CARD2, SYL-S1, SYL-S2 all adjust_keep / stay open). Hint-free solving cards were then issued for SerDes, DAC, and ADC, with the on-record answers shown and not re-asked. Paths: index.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 191/191, the 229, word tags 573, ev sims this run 0, no-misses C=836.
 - Unique rows added in this authorized pass through include #173-#184, #185-#189, and #190-#191. added no new unique row (it confirms #186). was not invented.

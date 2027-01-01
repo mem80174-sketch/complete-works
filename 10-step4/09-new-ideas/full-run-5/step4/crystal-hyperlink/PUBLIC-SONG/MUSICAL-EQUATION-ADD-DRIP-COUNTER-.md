@@ -1,6 +1,6 @@
 # Musical equation addendum: drip, lead-water, Pb-210, counter-decay, sequence
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This is a new file. It does not overwrite `MUSICAL-EQUATION.md`.
 

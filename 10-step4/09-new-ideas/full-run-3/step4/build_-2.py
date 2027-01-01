@@ -1,6 +1,6 @@
 """ FULL RUN: write NEW audit files + results (md). Reads loop/combine outputs only. No sims run here."""
 import json, re, os, sys, csv, collections, datetime
-R='/workspace/legal/09-new-ideas/full-run-/'; S=R+'step4/'; G='/workspace/legal/'
+R='repo-path/legal/09-new-ideas/full-run-/'; S=R+'step4/'; G='repo-path/legal/'
 sys.path.insert(0,S); sys.path.insert(0,G+'09-new-ideas/STEP4-SIM-LIBRARY')
 from step4_loader import load
 import newk_t4026u as N, sims_t4091u as S91

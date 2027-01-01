@@ -6,7 +6,7 @@ Placement is ordinal, from these facts only, against the options in each item-si
 Ties stay ties. Where it does not beat the options it is kept visible, ranked lower. The bare effect is PUBLIC prior art (2026-12-03); the application inside the items is the new part.
 Filed items and packets are not changed: for items outside this run the application is listed only."""
 import json,os,re
-R='/workspace/legal/09-new-ideas/full-run-/'
+R='repo-path/legal/09-new-ideas/full-run-/'
 I=json.load(open(R+'ITEM-SIMS-.json'))['sims']
 TI=json.load(open(R+'step4/combine--otr/TIERS-ALL-ITEMS-.json'))
 ID=json.load(open(R+'step4/combine--otr/IDDESC-.json'))

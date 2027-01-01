@@ -2,7 +2,7 @@
 """Task 4: re-sort the improve-list scoreboard strictly by Score (= M x E x C). Ties: higher M, then higher E, then old rank.
 Keeps the IMPROVE/REINVENT marks. Adds a 'Use #' column (the old rank = the use number used everywhere else, e.g. REINVENT picks)."""
 import re,sys,json
-P="/workspace/legal/09-new-ideas/improve-list/MASTER-IMPROVE-LIST.md"; s=open(P).read()
+P="repo-path/legal/09-new-ideas/improve-list/MASTER-IMPROVE-LIST.md"; s=open(P).read()
 pre,rest=s.split("### 2.1 Scoreboard",1); blk,post=rest.split("### 2.2",1)
 rx=re.compile(r"^\| (\d+) \| ([^|]+) \| ([^|]+) \| (\d) \| (\d) \| (\d) \| (\d+) \| (.*) \| (\*\*(?:IMPROVE|REINVENT)\*\*) \|$",re.M)
 rows=[dict(old=int(m[1]),name=m[2].strip(),sector=m[3].strip(),M=int(m[4]),E=int(m[5]),C=int(m[6]),S=int(m[7]),filing=m[8].strip(),path=m[9]) for m in rx.finditer(blk)]
@@ -20,5 +20,5 @@ note=("\n\n**Re-sorted strictly by Score (fresh sim pass, 16 Nov 2026 ~9 PM PT, 
       "Backup of the previous list: `backups/MASTER-IMPROVE-LIST.pre-freshsim-*.md`. Details: `../fresh-sim-2026-11-16/FRESH-SIM-REPORT.md`.\n\n")
 blk2="\n\n"+head+note+"\n".join(tbl)+"\n\n"
 open(P,"w").write(pre+"### 2.1 Scoreboard"+blk2+"### 2.2"+post)
-json.dump([dict(rank=i,**r) for i,r in enumerate(rows,1)],open("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/results/improve_resort.json","w"),indent=1)
+json.dump([dict(rank=i,**r) for i,r in enumerate(rows,1)],open("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/results/improve_resort.json","w"),indent=1)
 for i,r in enumerate(rows[:15],1): print(i,r["old"],r["name"],r["S"],r["path"])

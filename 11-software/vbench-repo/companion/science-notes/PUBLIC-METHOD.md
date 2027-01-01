@@ -1,6 +1,6 @@
 # Public method: a pre-registered, replicable test
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 This note states the test in enough detail to repeat it. It makes no claim beyond the data. The current number of look-elsewhere survivors is 0.
 

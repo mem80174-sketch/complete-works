@@ -1,5 +1,5 @@
 import csv, glob, os
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 items = []
 for d in ("dossiers", "private"):
     for p in sorted(glob.glob(f"{base}/{d}/*.md")):

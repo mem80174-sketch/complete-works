@@ -316,7 +316,7 @@ def main():
         "part2_ceramic_hex_sandwich": sim_part2_ceramic_hex_sandwich(),
         "part3_overflow_lane": sim_part3_overflow_lane(),
     }
-    out_path = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/step4/SIM-RESULTS.json"
+    out_path = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/step4/SIM-RESULTS.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
     os.chmod(out_path, 0o600)

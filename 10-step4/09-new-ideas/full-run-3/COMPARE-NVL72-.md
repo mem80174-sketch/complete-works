@@ -31,7 +31,7 @@ Filed texts (read from the filed PDFs):
 
 1. **Nov 30, 2026, evening PT ** `10-step4/09-new-ideas-root/COVERAGE-RACK-SUPERLINK-.md`. requested: "?" The file answers only whether each option is written in the filed texts: "Almost every option in this group is written into a filed provisional as a named embodiment, not only the preferred one. The Superlink, the new racks, the containers... are all in filed specification text." It has no NVIDIA / NVLink / Rubin comparison. It names one gap: rack feet / rack pads.
 2. **Thu Nov 26, 2026, about 3 PM PT ** the words: "the cable issue is ok now right?" Recorded as internal sims, `09-tests-and-sims/SIM-REGISTRY.md`: "cables C1-C14 ... 28 records: 24 PASS, 1 partial (C7 #240 ...), 3 needs_sim". Master #286: "reach with 1 alternate per branch 94.2% at 10% break odds, 98.4% at 5%, 99.93% at 1%; 2 alternates 99.4-100%." That is a model of the branch redundancy. No NVIDIA reference.
-3. **Dec 2, 2026, about 9:18- **: "Is the no cable thing like mine?" / "Can you check?..." note says the check compared #243, #266 RACKLINK, PPA-FS-C and PPA-16 with the Vera Rubin copper midplane. I found **no write-up file** of that check on disk. It covered the cable / midplane piece only, not the hive / H-link / container method. The "Phewww ok I'm safe" is the reaction, not a recorded clearance.
+3. **Dec 2, 2026, about 9:18- **: "Is the no cable thing like mine?" / "this procedure can check?..." note says the check compared #243, #266 RACKLINK, PPA-FS-C and PPA-16 with the Vera Rubin copper midplane. I found **no write-up file** of that check on disk. It covered the cable / midplane piece only, not the hive / H-link / container method. The "Phewww ok I'm safe" is the reaction, not a recorded clearance.
 4. **Nov 26, 2026** `12-business-and-licensing/11-go-to-market/BEST-IN-WORLD-VS-MINE.md`: NVLink 6 "3.6 TB/s per GPU" row marked "No." (no defensible mapping to the headline set).
 
 ### 0c. NVIDIA public answer: is connecting the whole rack as one new?
@@ -153,7 +153,7 @@ Rule used: only the real rows and words. No flop rate, memory size, price, or co
 | Master # | What the owner actually said (short) | Relates to NVL72 how | Number on record? |
 |---|---|---|---|
 | #12 | "" | Rack power and cooling. NVL72 is public 100% liquid-cooled. | None |
-| #104 | "make sure it's built so that " | Whole-system cooling topology. Closest of the to "acting as one." | None |
+| #104 | "ensure it's built so that " | Whole-system cooling topology. Closest of the to "acting as one." | None |
 | #146 | Self-contained flood / empty / seal for every piece or the rack itself (the row notes ordinary immersion / liquid cooling is PUBLIC) | Liquid cooling of racks | None |
 | #151 | Gravity / aqueduct / water-wheel circulation for plumbing and loops (row says needs lifting energy, not free energy) | Cooling loop | None |
 | #152 | ; shape menu open, hex only a starting test, not locked | Rack and box shape. NVL72 is the standard MGX rack: PUBLIC. | None |
@@ -240,7 +240,7 @@ How to read the columns: "Filed" = in the filed set I counted (27 provisionals p
 | #7 Prism optical memory / HBM stack, C/M/P | FS-A (hold-until-change) filed; stack tiers in master | See Part 2b | D8 HBM4, 1,400 TB/s | **Only item in the Nov 17-18 yardstick.** MODEL, memory TB/s per kW only. |
 | PPA-FS-C multi-lane paths in a package or rack | Filed | "path system for a computing package or rack"; midpoint switch, depot | D7 NVLink 6 / NVSwitch | NVIDIA does not publish NVSwitch lane geometry on the pages I read, so no mechanism compare. the Nov 20 sweep: "trails NVLink-5-class copper bandwidth" at board scale (modeled). |
 | FS-A, FS-B, FS-D, FS-F, PPA-17 core | Filed | optical hold-until-change, intake cone, edge-length store, control layer | D8, D7 | No counterpart seen in NVIDIA's rack pages; they are at memory / path level, not rack level. Not a clearance. |
-| #104 whole-system distributed cooling; #93, #105, #106 | Master; #104 in filed cooling text only where PN-3 / PPA-17 cover | #104: "make sure it's built so that  the entire system" | D4 | Public rack cooling reaches CPUs, GPUs, NICs by cold plates (DGX guide). The is a goal and a topology idea with no number. |
+| #104 whole-system distributed cooling; #93, #105, #106 | Master; #104 in filed cooling text only where PN-3 / PPA-17 cover | #104: "ensure it's built so that  the entire system" | D4 | Public rack cooling reaches CPUs, GPUs, NICs by cold plates (DGX guide). The is a goal and a topology idea with no number. |
 | PN-8A, PN-8E1 rack feet, pads, whole-rack wrap, super path to the processing unit | **Not filed** (draft, "proposed" docket) | master row number not found; the words (rack feet, pads, wrap) | not in NVIDIA's NVL72 pages | Nothing public found on the pages I read for rack-foot wrap. Unfiled. |
 | PN-9C exhaust split cells (#379) | **Held, not filed** | | | no NVL72 counterpart read |
 | #386 / JX-PPA-040 self-refilling lanes | filing status not found | | | not compared |

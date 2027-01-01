@@ -1,6 +1,6 @@
 # PPA-17 prior-art / prior-patent check (PRIVATE — do not upload)
 
- (America/Los_Angeles). Source: "Don't forget priors". Not legal advice. This is a first-pass screen, not a formal search or freedom-to-operate opinion. Searches used generic technical terms only. No claim text, no secrets and no product names went into any query. Engines: Google Patents, Justia / FreePatentsOnline / exa patent library, and public literature (web search). Counsel should run a formal search before any nonprovisional.
+ (America/Los_Angeles). Source: "note priors". Not legal advice. This is a first-pass screen, not a formal search or freedom-to-operate opinion. Searches used generic technical terms only. No claim text, no secrets and no product names went into any query. Engines: Google Patents, Justia / FreePatentsOnline / exa patent library, and public literature (web search). Counsel should run a formal search before any nonprovisional.
 
 ## Summary
 

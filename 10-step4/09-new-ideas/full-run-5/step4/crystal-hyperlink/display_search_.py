@@ -1,6 +1,6 @@
 """: search the 34 filed specification PDFs (list = filed-check-, SHA file) for screens / displays / monitors / light output. Words log NOT searched here (never grepped)."""
 import csv,re,subprocess,json,os,collections
-B='/workspace/legal/09-new-ideas/filed-check-/'
+B='repo-path/legal/09-new-ideas/filed-check-/'
 rows=list(csv.DictReader(open(B+'FILED-CHECK-.csv')))
 pdfs=[l.split(None,1)[1].strip() for l in open(B+'SHA256-FILED-PDFS-READ.txt') if 'specification' in l]
 W=re.compile(r'\b(screens?|displays?|monitors?|pixels?|LED|OLED|micro-?LED|backlight|brightness|luminance|nits?|contrast ratio|refresh|panel display|holograph\w*|projector|light output|emitter|emissive)\b',re.I)

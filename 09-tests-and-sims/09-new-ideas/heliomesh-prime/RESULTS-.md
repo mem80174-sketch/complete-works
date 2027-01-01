@@ -1,4 +1,4 @@
-# HelioMesh Prime: space solar power relay chain + station power + space rescue spiders (ACIS-29, –)
+# HelioMesh Prime: space solar power relay chain + station power + space rescue spiders (ref-item, –)
 
  (America/Los_Angeles). Sole inventor the project (micro entity, California CA), 100% the. Nothing filed, sent, paid or shared. First-order physics: sims are pointers, not proof. Tiers: C least, M middle, P best (the owner may let Commercial use Private items, especially for saving lives).
 
@@ -7,7 +7,7 @@
 - ****: " 😀"
 - ****: 
 - ****: 
-- Origin: the earlier Grok chats (date unknown; original chat is not on this computer). Master row **#322** added (no earlier HelioMesh row; no duplicate).
+- Origin: the earlier project-tooling chats (date unknown; original chat is not on this computer). Master row **#322** added (no earlier HelioMesh row; no duplicate).
 
 ## 1. Lean verdict
 **Worth keeping, with three honest changes.** Space solar power itself is old public art, and it still costs more than ground solar plus storage today. The chain wins where hops are short and power is scarce: (1) selling power to spacecraft and stations, (2) a short "fast Starlink" last hop to many small ground sites, and (3) Earth and Moon "father" hubs. Taken literally, two parts fail: storing then converting and re-sending at every hop (only ~0.4–4% survives 4 hops), and microwaves from near the Sun (they need a receiver thousands of km wide). The fixes: relays pass the beam on optically and convert once (~73–94% kept over 4 hops vs one hop); batteries serve as a short buffer only; near-Sun collectors become a later P stage. Of the rescue spiders, the **safe haven** mode is the best fit.
@@ -48,8 +48,8 @@ Docking: IDSS-compatible port. Reused the sims: space_dv_78 (0.9–3.4 km/s chem
 ## 6. Prior art and fileability note for counsel (counsel, Dec 7)
 **PUBLIC (well known):** space solar power (Glaser 1968, US 3,781,647; DOE/NASA 1979); NASA OTPS 2024; Caltech SSPD-1/MAPLE 2023 in-space microwave transfer; ESA SOLARIS 2022–2024 (no development programme funded Nov 2025); Star Catcher space-to-space optical beaming (Protostar, launched Oct 1 2026); Overview Energy near-IR onto solar farms; Cowboy Space (ex-Aetherflux) Reason-1 LEO-to-ground laser (Oct 2026); relay-mirror laser studies; SpaceX/xAI Starmind compute sats (FCC, Nov 25 2026); Soyuz/Dragon lifeboats, IDSS.
 **Possibly the (ask counsel):** (a) a store-when-full, forward-to-next chain of identical self-deploying sats with father hubs orbiting several bodies (Earth + Moon) as one routed network; (b) that network combined with rescue spiders in three modes (return / haven / ferry) powered by the beam; (c) beamed power tied to the desal (#321) and drag-array system as flexible loads; (d) Syldrun routing and safety control of beams. The fixes in choices #137+ are the optional and stay sealed until selection open them.
-**Date flag:** HelioMesh came from the earlier Grok chats (date unknown). ask whether that chat was ever shared publicly (as the water plan was on X Sep 29). If it was, the US one-year grace clock may already be running.
-**Other flags:** AI-assisted conception (Grok, and this run's sealed choices): inventorship rules apply. Export control and ITAR for high-power beams (sealed S-L). Spectrum (ITU/FCC), FAA/FCC licensing, and laser safety (ANSI Z136, FAA airspace).
+**Date flag:** HelioMesh came from the earlier project-tooling chats (date unknown). ask whether that chat was ever shared publicly (as the water plan was on X Sep 29). If it was, the US one-year grace clock may already be running.
+**Other flags:** AI-assisted conception (project-tooling, and this run's sealed choices): inventorship rules apply. Export control and ITAR for high-power beams (sealed S-L). Spectrum (ITU/FCC), FAA/FCC licensing, and laser safety (ANSI Z136, FAA airspace).
 
 ## 7. Sealed
 - Military line **S-L** (after S-K): names only, in sealed/S-L-MILITARY-BEAM-RESCUE-SEALED.md. Five named items, no designs.

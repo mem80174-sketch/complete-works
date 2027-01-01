@@ -1,5 +1,5 @@
 #!/bin/sh
-cd /workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19
+cd repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19
 export OMP_NUM_THREADS=1
 python3 recompute_check.py > recompute_p4.log 2>&1
 python3 recheck.py > recheck_p4.log 2>&1

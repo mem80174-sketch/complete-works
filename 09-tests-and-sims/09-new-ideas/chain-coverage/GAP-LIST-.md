@@ -108,12 +108,12 @@ Monday, November 30, 2026, America/Los_Angeles. Every gap and where it now goes.
 | 258 A stacked-cup packing of path carriers, with Syldrun keeping them den… | GENERAL | PN-8D |
 | 259 No-fade capsules and dots carried especially on top-layer path carrie… | GENERAL | PN-8D |
 | 290 SURROUNDINGS MESH + OPT-IN OUTSIDE-SYSTEM HELP: consent-gated licensed add-on services to  | GENERAL | kept out (policy/security/not a product) |
-| 295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-s | GENERAL | kept out (policy/security/not a product) |
+| 295 FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-s | GENERAL | kept out (policy/security/not a product) |
 | 300 OLD-TV (CRT-ERA) MECHANISMS APPLIED TO ALL: "Take those mechs, techs, and principles. Appl | GAP | PN-8A |
 | 316 TSUNAMI STOP / BOUNCE-BACK + ENERGY DEVICE: an underwater (or partly above-water) device o | GENERAL | PN-8D |
 | 318 SPIDEY SPACE VERSION + ALL-SHAPES SWEEP (/; #305 family): "build a space versi | GENERAL | PN-8D |
 | 320 CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken : "Cat5 hur | GAP | HOLD (export/military-adjacent delivery modes; counsel first) |
-| 321 WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROV | GAP | PN-8BC — claims APPROVED via chat |
+| 321 WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROV | GAP | PN-8BC — claims APPROVED via chat |
 | 322 HELIOMESH + HELIOMESH PRIME (the space solar power relay chain) + STATION POWER + SPACE RE | GAP | PN-8BC — claims APPROVED via chat  |
 | 323 SUN RING — HELIOMESH FAR-FUTURE P-TOP TIER (own row per  card): verbatim "Th | GAP | PN-8BC — claims APPROVED via chat  |
 | 327 Inflated, high-salience Syldrun baits that force interactions regardless, plus entry-and-e | GENERAL | kept out (policy/security/not a product) |
@@ -226,7 +226,7 @@ Monday, November 30, 2026, America/Los_Angeles. Every gap and where it now goes.
 | H2POINT1 | v2 pointing: beacon lock + eye-like tracking (#285)  sens detect beam laser control safety | PN-8E1 §9 numeral 6010 |
 | H2PUBLIC1 | other versions went public; HelioMesh may have been only in DMs (//) public prior  | not placed — disclosure record (kept for the ⚠ flag) |
 | H2RECV1 | v2 receivers: 1550 nm strips at solar farms + dual-use rectennas  solar beam laser receiver  | PN-8E1 §9 numeral 6012 |
-| H2V2 | improve HelioMesh Prime the most; the new will be way better  improve combine all space sola | PN-8E1 §9 numeral 6019 |
+| H2V2 | improve HelioMesh Prime the most; the new will be way better  improve full combination space sola | PN-8E1 §9 numeral 6019 |
 | H2WATER1 | v2 water tunnel desal on HelioMesh power with picks #131 #132 (#321) water desal power pump | PN-8E1 §9 numeral 5992 |
 | H2WEATHER1 | v2 weather: multi-site routing + microwave fallback  route path sens beam | PN-8E1 §9 numeral 6020 |
 | H5 | the TS-M02 TIR-safe spacer on prism/pillar faces | VERIFY — the words for this version not found in the words index; held until the words are located |
@@ -238,7 +238,7 @@ Monday, November 30, 2026, America/Los_Angeles. Every gap and where it now goes.
 | HAB | the anatomy / biomimicry inspiration: add into step 4 all things related to human anatomy, inside an | PN-8BC §9 numeral 5842 |
 | HACDC1 | the AC and DC current concepts : include AC and DC current concepts in the combine. Already  | PN-8E1 §9 numeral 4844 |
 | HADAPT1 | the adaptive on/off of Syldrun metering (options to increase, decrease, store, divert, or use | PN-8E1 §9 numeral 4956 |
-| HADOPT-AIRGAP1 | air-gapped mode:  cannot be hacked; can we use or do it or b | PN-8BC §9 numeral 5843 |
+| HADOPT-AIRGAP1 | air-gapped mode:  cannot be hacked; can we use or execute the step or b | PN-8BC §9 numeral 5843 |
 | HADOPT-ALL1 | run the 10 adopted picks with extras two-way across GPU, qubit and the other families, every option  | PN-8BC §9 numeral 5844 |
 | HADOPT-BOTTOM1 |  so channels run on the sides plus something under  batter | SEALED |
 | HADOPT-FOLDSHAPE1 | see if flat is best: all shapes and sizes, whole/strips/dots/hexagons/comb/hollow; other fold ways w | PN-8BC §9 numeral 5845 |
@@ -355,7 +355,7 @@ Monday, November 30, 2026, America/Los_Angeles. Every gap and where it now goes.
 | HFINEHOLES1 | super fine breathable holes via the other methods, breathable if it helps (7) mats make thin  | PN-8BC §9 numeral 5865 |
 | HFINWAY1 | fins: the better way or options with a cpu or similar, found in the record - and applied | PN-8E1 §9 numeral 4863 |
 | HFIRST18 | include the first 18 additions with this filing PPA-20A 20B 20C parts assembly filing parts list ass | not placed — process / filing note, not a product |
-| HFOOD1 | food security + self-sufficient farms "Concepts to make sure ppl don't go hungry." / "Get Nigerians  | PN-8A §9 numeral 4810 |
+| HFOOD1 | food security + self-sufficient farms "Concepts to ensure ppl don't go hungry." / "Get Nigerians  | PN-8A §9 numeral 4810 |
 | HFREELAWYER1 | wait for the free lawyer (CLA LRIS, counsel Dec 7) because paid search is unaffordable; NO paid search  | not placed — process / filing note, not a product |
 | HFSLIGHT1 | the filed light-only path: light/laser shot straight through free space (air or clear window, not fi | PN-8E2 §9 numeral 6041 |
 | HFTOSCOPE1 | paid-FTO scope prep for TwinPath+HoldGate inside GPU routes, for counsel, not ordered (item 4) f | not placed — process / filing note, not a product |
@@ -408,7 +408,7 @@ Monday, November 30, 2026, America/Los_Angeles. Every gap and where it now goes.
 | HHMRESCUE1 |   rescue spider space life support orbit modu | PN-8E2 §9 numeral 6062 |
 | HHMRETURN1 | rescue spider capable of return  reentry crew return heat shield | PN-8E1 §9 numeral 5982 |
 | HHMSTARLINK1 | much like fast Starlink  constellation LEO relay network | PN-8E1 §9 numeral 4873 |
-| HHOPCAP1 | capsule-style jumping and hopping on the paths kept in the cup-guide design (5 "Don't forget | PN-8E1 §9 numeral 4816 |
+| HHOPCAP1 | capsule-style jumping and hopping on the paths kept in the cup-guide design (5 "note | PN-8E1 §9 numeral 4816 |
 | HHOPCONFIG1 | experiment with different options, shapes and configurations of the light-aimed hops (new 2)  | PN-8E2 §9 numeral 6063 |
 | HHURBEAM1 | : microwave or laser power beaming, rec | HOLD (#320 storm family) |
 | HHURDISR1 | disrupt the storm engine: inner core, eyewall, inflow  storm energy | HOLD (#320 storm family) |
@@ -618,7 +618,7 @@ Monday, November 30, 2026, America/Los_Angeles. Every gap and where it now goes.
 | HVENTHEAT1 | vent heat through the half-pipe / almost-closed tunnel wall so the filled stack does not overheat (t | PN-8E1 §9 numeral 5977 |
 | HVORTEDGE1 | outside edges be the targets to shape bond strong denser thinner  edge bond thin dense | PN-8E1 §9 numeral 5905 |
 | HVORTEX2 | whirlpool vortex spinning with the making methods, spreading molecules electrons atoms  vort | PN-8E1 §9 numeral 5906 |
-| HWATERPLAN1 | the water plan built on Grok Build, FILLED from the Sep 29 2026 Grok share (row #321) water p | PN-8E1 §9 numeral 5981 |
+| HWATERPLAN1 | the water plan built on project-tooling Build, FILLED from the Sep 29 2026 project-tooling share (row #321) water p | PN-8E1 §9 numeral 5981 |
 | HWATERV21N1 | include water: Water v2.1 post-disclosure specifics as candidates  water file | PN-8A §9 numeral 4811 |
 | HWAVE1 | the ocean-wave + water-viscosity / oscillatory-flow lever : apply the principles behind ocea | PN-8E1 §9 numeral 5997 |
 | HWHSE1 | the store-organization idea : treat the stores / warehouses like parking garages (multi-leve | PN-8A §9 numeral 4807 |
@@ -789,20 +789,20 @@ Monday, November 30, 2026, America/Los_Angeles. Every gap and where it now goes.
 | PICK194 | Tethered watch mode: a drone powered by a thin tether from a spider, vehicle or the carrier for hour | PN-8E2 §9 numeral 6150 |
 | PICK195 | Search grid by probability: Syldrun assigns drone sweeps by a probability-of-detection map and re-sw | PN-8E1 §9 numeral 5998 |
 | PICK20 | Super cable (#264): word the gain as routing/heat reuse/higher voltage, not as lower loss from one c | PN-8E1 §9 numeral 4833 |
-| PICK202 | Split drive: hydraulic cylinders + linear guides + shear pins, about 1.38 m stroke a side (Grok) / o | PN-8E1 §9 numeral 5926 |
-| PICK203 | Closed box: 45 ft x 102 in x 11 ft 6 in (Grok; 45 ft and 10 | PN-8E1 §9 numeral 5927 |
-| PICK205 | Outriggers hold the body while (Grok; filed PPA-1 alr | PN-8E1 §9 numeral 5928 |
+| PICK202 | Split drive: hydraulic cylinders + linear guides + shear pins, about 1.38 m stroke a side (project-tooling) / o | PN-8E1 §9 numeral 5926 |
+| PICK203 | Closed box: 45 ft x 102 in x 11 ft 6 in (project-tooling; 45 ft and 10 | PN-8E1 §9 numeral 5927 |
+| PICK205 | Outriggers hold the body while (project-tooling; filed PPA-1 alr | PN-8E1 §9 numeral 5928 |
 | PICK206 | Robot docks: both humanoid robots charge in side docks and walk out on catwalks after pins unlock (G | PN-8E1 §9 numeral 5929 |
 | PICK207 | Stock list: tire stack, oil drums, gas cans, DC charge cabinet, compressor, extinguisher, fluids, si | PN-8E1 §9 numeral 5930 |
 | PICK208 | Power nose with no seats holding | PN-8E1 §9 numeral 5931 |
 | PICK209 | Opening pattern: sides slide out, nose slides forward, tail splits, floor leaves with the shells, ro | PN-8E2 §9 numeral 6151 |
 | PICK21 | Flyback-style recapture: recycle the coil/driver energy every cycle in the path drivers and energy d | PN-8E2 §9 numeral 6152 |
-| PICK211 | Grok's review fixes for that pitch (show a link budget, space-laser thermal margin, ground laser-to- | not placed — third-party review notes, not an invention |
-| PICK212 | Grok's competitor / funding breakdown and its "best SpaceX product" answer (replies to msgs 6 | not placed — third-party business breakdown |
-| PICK213 | Grok's marketable pricing / profit breakdowns for both options . space solar beam wa | not placed — third-party pricing breakdown |
-| PICK214 | Water model (Grok's): ocean-primary seawater desal on Pacific and Gulf coasts, screened low-velocity | PN-8E2 §9 numeral 6153 |
-| PICK215 | Hunger model (Grok's): seven "physics" steps (climate-fit crops; keep rain on the plot; dry grain st | PN-8E1 §9 numeral 4937 |
-| PICK217 | SPLITBAY job presets from Grok's model (brakes, tires, 12 V, coolant, bushings) with bin counts and  | PN-8E2 §9 numeral 6154 |
+| PICK211 | project-tooling's review fixes for that pitch (show a link budget, space-laser thermal margin, ground laser-to- | not placed — third-party review notes, not an invention |
+| PICK212 | project-tooling's competitor / funding breakdown and its "best SpaceX product" answer (replies to msgs 6 | not placed — third-party business breakdown |
+| PICK213 | project-tooling's marketable pricing / profit breakdowns for both options . space solar beam wa | not placed — third-party pricing breakdown |
+| PICK214 | Water model (project-tooling's): ocean-primary seawater desal on Pacific and Gulf coasts, screened low-velocity | PN-8E2 §9 numeral 6153 |
+| PICK215 | Hunger model (project-tooling's): seven "physics" steps (climate-fit crops; keep rain on the plot; dry grain st | PN-8E1 §9 numeral 4937 |
+| PICK217 | SPLITBAY job presets from project-tooling's model (brakes, tires, 12 V, coolant, bushings) with bin counts and  | PN-8E2 §9 numeral 6154 |
 | PICK218 | Octopus form: 8 soft continuum arms with suction cups that wrap and hold odd shapes (pipes, wrecks,  | PN-8E1 §9 numeral 4812 |
 | PICK219 | Inchworm form: two-anchor climber for poles, towers, pipes and hulls without a winch; ~3/7.5/21 m/mi | PN-8E1 §9 numeral 5959 |
 | PICK22 | Getter inside the sealed vacuum pockets / bubbles / stores to hold vacuum for years (CRT2; VIP gette | SEALED |

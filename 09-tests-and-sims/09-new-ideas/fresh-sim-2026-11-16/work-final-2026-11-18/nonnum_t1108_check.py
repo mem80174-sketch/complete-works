@@ -2,7 +2,7 @@
 """: '' - divide-by-zero / not-a-number word. Every single code and every combo of up to 3 of the codes
 (8 codes of codes.py + colour = 129 candidates), worst / middle / best. All figures modeled stand-ins (A): slot flip chance f per wire slot, silent-wrong penalty weight."""
 import sys, json, itertools, math
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack.translator import nonnum as N
 from swstack.translator.codes import DecodeError
 CASES = {"worst": 1e-2, "middle": 1e-3, "best": 1e-4}      # chance a wire slot flips (A)

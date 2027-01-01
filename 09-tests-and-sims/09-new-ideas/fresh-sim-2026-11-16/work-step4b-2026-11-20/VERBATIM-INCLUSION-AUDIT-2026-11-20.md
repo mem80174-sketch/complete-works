@@ -172,7 +172,7 @@ The rest are in SIM-COVERAGE-2026-11-20-STEP4B.csv (column `label_check`). They 
 | |... | ADDED (live addition, own sim + tests) | s4b_stacked_shapes |
 |  |   | ADDED (live addition, own sim + tests) | s4b_cross mass_trade |
 | | | ADDED (live addition, own sim + tests) | s4b_cross |
-| | Don't forget quantum and nuclear | ADDED (live addition, own sim + tests) | s4b_cross |
+| | note quantum and nuclear | ADDED (live addition, own sim + tests) | s4b_cross |
 | | | ADDED (live addition, own sim + tests) | s4b_cross screen (65 items x 45 targets), 200-draw robustness |
 | | | ADDED (live addition, own sim + tests) | s4b_cross (private outputs) |
 | |. | ADDED (live addition, own sim + tests) | syl_swarm ladder K0-K7, swarm_share, swarm_run |
@@ -216,18 +216,18 @@ The rest are in SIM-COVERAGE-2026-11-20-STEP4B.csv (column `label_check`). They 
 | | | ADDED (live addition, own sim + tests) | COMPUTE-POWER-KNOB report |
 | | Dude this is frecking fun ☺️🤠 | n/a (question or chat) | s4_post, s4_flow, s4_enable |
 | | Okies bout how long till results? | n/a (question or chat) | combine rounds r9-r11 (s4_combine.py on ultra_combine) |
-| | Cards too if need be please | ALREADY CORRECT (hand-mapped) | 'Cards too if need be' / 'Also after with results if need be': handled in the final report as a list of genuine open dec |
+| | Cards too if need be | ALREADY CORRECT (hand-mapped) | 'Cards too if need be' / 'Also after with results if need be': handled in the final report as a list of genuine open dec |
 | | Also after with results if need be | ALREADY CORRECT (hand-mapped) | s4_rocket |
-| | Make sure nothing is lost or damaged | NO SIM NEEDED (process, legal, market, c | s4_growth |
+| | ensure nothing is lost or damaged | NO SIM NEEDED (process, legal, market, c | s4_growth |
 | |. | ADDED (live addition, own sim + tests) | OPEN-PROBLEM-ADDITIONS report |
-| | Just add them all | ADDED (live addition, own sim + tests) | OPEN-PROBLEM-ADDITIONS report |
+| | Just include all entries | ADDED (live addition, own sim + tests) | OPEN-PROBLEM-ADDITIONS report |
 | | | ADDED (live addition, own sim + tests) | OPEN-PROBLEM-ADDITIONS report |
 | | ? | n/a (question or chat) | s4_bas, s4_enable |
-| | Please 🙏 | n/a (question or chat) | s4_post, s4_flow, s4_enable |
+| | 🙏 | n/a (question or chat) | s4_post, s4_flow, s4_enable |
 | | Yes | ADDED (live addition, own sim + tests) | OPEN-PROBLEM-ADDITIONS report |
 | | 🤔 | n/a (question or chat) | questions to the analysis about completeness / filing Syldrun whole or in parts: for the parent and counsel |
 | | | n/a (question or chat) | questions to the analysis about completeness / filing Syldrun whole or in parts: for the parent and counsel |
-| | Oh ok so I'm good then | n/a (question or chat) | questions to the analysis about completeness / filing Syldrun whole or in parts: for the parent and counsel |
+| | Oh accordingly I'm good then | n/a (question or chat) | questions to the analysis about completeness / filing Syldrun whole or in parts: for the parent and counsel |
 | | | ALREADY CORRECT (hand-mapped) | BAIT-DEMO-KNOB report |
 | | | ADDED (live addition, own sim + tests) | BAIT-DEMO-KNOB report |
 | | | n/a (question or chat) | questions about what can be provisionally filed before the lawyer / whether counsel is needed for the Syldrun filing: for t |
@@ -254,7 +254,7 @@ The rest are in SIM-COVERAGE-2026-11-20-STEP4B.csv (column `label_check`). They 
 | | are | ADDED (live addition, own sim + tests) | pockets/s4b_apply_all.py + pockets/s4b_vacphys.py (public); nuclear-private s4n_pockets_vac.py (private, conceptual) |
 | | 🤔 | ADDED (live addition, own sim + tests) | pockets/s4b_apply_all.py + pockets/s4b_vacphys.py (public); nuclear-private s4n_pockets_vac.py (private, conceptual) |
 | | | ADDED (live addition, own sim + tests) | pockets/s4b_apply_all.py + pockets/s4b_vacphys.py (public); nuclear-private s4n_pockets_vac.py (private, conceptual) |
-| | Ok so like a hour, awesome 😄 | NO SIM NEEDED (process, legal, market, c | s4_post, s4_flow, s4_enable |
+| | accordingly like a hour, awesome 😄 | NO SIM NEEDED (process, legal, market, c | s4_post, s4_flow, s4_enable |
 
 ## 6. Public / the flags
 - Nuclear stays in `nuclear-private/` (separate run). Trade secrets stay in the private catalogs. Neither was copied into any shared file by this audit.

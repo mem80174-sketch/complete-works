@@ -3,11 +3,11 @@
 Cybertruck construction-truck fleet economics model (Dec 18, 2026).
 the project "save the Cybertruck" plan, MYSTERIUM-BUNDLE-002 Part III.
 Local analysis only. Every input is tagged PUBLISHED (with source key) or ASSUMED.
-Outputs: /workspace/legal/09-new-ideas/cybertruck_construction_economics_dec18.json
+Outputs: repo-path/legal/09-new-ideas/cybertruck_construction_economics_dec18.json
 """
 import json, math
 
-OUT = "/workspace/legal/09-new-ideas/cybertruck_construction_economics_dec18.json"
+OUT = "repo-path/legal/09-new-ideas/cybertruck_construction_economics_dec18.json"
 
 # ---------------------------------------------------------------- sources
 SOURCES = {

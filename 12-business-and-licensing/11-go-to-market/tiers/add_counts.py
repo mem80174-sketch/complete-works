@@ -1,5 +1,5 @@
 import json,os
-W='/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20'; G='/workspace/legal/11-go-to-market'
+W='repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20'; G='repo-path/legal/11-go-to-market'
 d=json.load(open(W+'/COUNTS--2026-11-24.json'))['results']
 lab={'20ft':'20 ft container','40ft':'40 ft high-cube (reference)','the hex':'The hex case (R 1.2 m, per m)','the round':'The round case (R 1.2 m, per m)','open room':'Open room 10×3 m (per m)','wall unit':'Wall unit 0.6×2.7 m (per m of wall)','flood':'Flood / gel setup in 40 ft HC','one standard':'Inside one 42U cabinet space'}
 def L(n): return next(v for k,v in lab.items if n.startswith(k))

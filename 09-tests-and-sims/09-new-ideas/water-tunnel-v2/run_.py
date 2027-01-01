@@ -1,6 +1,6 @@
 #  sims runner: every new *_98 sim + re-run every registered library sim + tests + needs_sim check
 import sys,json,subprocess,collections
-L='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'; sys.path.insert(0,L); import simlib as S
+L='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'; sys.path.insert(0,L); import simlib as S
 F=sorted(n for n in dir(S) if n.endswith('_98') and not n.startswith('_') and callable(getattr(S,n)))
 out={f:getattr(S,f) for f in F}
 out['space_watering_92 (by reference)']=S.space_watering_92; out['beam_86 (by reference, HelioMesh Prime)']=S.beam_86

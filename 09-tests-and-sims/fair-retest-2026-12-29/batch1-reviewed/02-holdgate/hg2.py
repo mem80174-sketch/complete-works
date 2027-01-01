@@ -1,6 +1,6 @@
 import subprocess, re, json, os, statistics, numpy as np
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-LIB='/workspace/legal/fair-retest-2026-12-29/batch1-devices/tools/nangate45.lib'
+LIB='repo-path/legal/fair-retest-2026-12-29/batch1-devices/tools/nangate45.lib'
 def std(n,b,W):
     return f"""module {n}(input clk,input clr,input signed [{b-1}:0] a,input signed [{b-1}:0] c,output [{W-1}:0] y);
 wire signed [{2*b-1}:0] p=a*c; reg [{W-1}:0] acc; wire [{W-1}:0] pe={{{{{W-2*b}{{p[{2*b-1}]}}}},p}};

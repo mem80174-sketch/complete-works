@@ -98,7 +98,7 @@ From the gap list (re-read, counts re-checked against the filed texts):
 | Hypocaust coupling (PICK-SC5, folded as dependent material in C2+C3) | PN-7 claims 27-29 and 32 (wall loop link, wall channels, dampers); standalone hypocaust kit stays a mode | YES (dependent only) |
 | B1 steam-riser retrofit | PN-6 (21 claims) | YES (built , rebuilt) |
 
-### Other picks that are in NO numbered draft and in NO filed text (keyword search; please confirm)
+### Other picks that are in NO numbered draft and in NO filed text (keyword search; confirm)
 
 | Pick or family | Evidence | Note |
 |---|---|---|

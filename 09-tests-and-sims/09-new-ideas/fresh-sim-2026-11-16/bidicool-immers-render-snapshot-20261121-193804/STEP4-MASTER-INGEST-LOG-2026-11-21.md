@@ -32,6 +32,6 @@ Write-up: STEP4---BIDICOOL-FINS-COMBINE.md /.json (includes /).
 ## Render
 
 CONCEPT ART, not a photo, not a filing drawing. 64 TFLOPS is placeholder art, not a spec.
-/cursor/stores/user/grok-bot/agents/b567aaf5-ed93-4f3e-8af5-c11023c07b09/assets/1439f8eb821258d9e025583b90454a66df8fdc6c3b3804b4e27639b98e4c7a7c.jpg
+repo-path
 
 Nothing filed.

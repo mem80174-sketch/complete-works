@@ -11,7 +11,7 @@ Monte Carlo (e.g., HZETRN / GEANT4) transport results.
 import json, math, os
 
 os.umask(0o077)
-OUT_DIR = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/part4-b09mats"
+OUT_DIR = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/part4-b09mats"
 SIGMA = 5.670374419e-8  # W/m2/K4
 
 # ---------------------------------------------------------------- material data (assumed)

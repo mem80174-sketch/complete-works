@@ -1,6 +1,6 @@
 
 import re,json,collections
-g=json.load(open('/workspace/tester-cleanup-2026-12-28/traces/gmail_design_sent_bodies.json'))
+g=json.load(open('repo-path/tester-cleanup-2026-12-28/traces/gmail_design_sent_bodies.json'))
 ms=[m for p in g for m in p.get('messages',[])]
 print(len(ms))
 for m in ms:

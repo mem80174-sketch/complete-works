@@ -148,6 +148,6 @@ out={'row':'#265 HSUPUNIT1','public_tag':'sized from the shape via public math',
      'container_40HC_internal_m':CONT,'racks_in_40HC':racks,'superunit_in_40HC':superunit,'superunit_over_racks_ratio':ratio,
      'part_volume_m3':round(PART,5),'part_cube_edge_m':round(a,3),'parts_compared':NP,'hop_geometry':hop,
      'not_measured':['real chamber/cell size','real channel fraction','real access/service allowance','real cable radius','real part sizes','coupling efficiency','energy-door mark (unchanged)']}
-json.dump(out,open('/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/SUPERUNIT--2026-11-24.json','w'),indent=1)
+json.dump(out,open('repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/SUPERUNIT--2026-11-24.json','w'),indent=1)
 print(json.dumps({k:out[k] for k in ('racks_in_40HC','superunit_in_40HC','superunit_over_racks_ratio','hop_geometry','public_3d_ceilings')},indent=1))
 for k,v in shape_sweep.items: print(k); [print('  ',r) for r in v]

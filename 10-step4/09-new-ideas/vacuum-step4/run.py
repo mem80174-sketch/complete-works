@@ -12,7 +12,7 @@ K={'HVACSUCT':('suction (partial vacuum) at one end or many points pulls air, co
 'HVACREUSE':('pump and ionizer heat and exhaust flow fed to the reuse methods (capped)',' "reuse of excess methods"'),
 'HVACCTRL':('control layer runs every zone with Lean-checked calculators (pressure, Paschen, ozone, energy ledger)',' ""; HSYLCTL1')}
 rows=[]
-for l in open('/workspace/legal/INVENTIONS-MASTER.md').read.split('\n')[27:302]:
+for l in open('repo-path/legal/INVENTIONS-MASTER.md').read.split('\n')[27:302]:
     m=re.match(r'\| (\d+) \|(.*?)\|',l)
     if m: rows.append((int(m.group(1)),m.group(2).lower))
 extra=26+15+3  # spark/own/battery knobs + latch knobs + corea/convz/routes

@@ -3,8 +3,8 @@
 import json, os, re, math, glob, subprocess, collections, csv
 from datetime import datetime
 import markdown
-R = '/workspace/legal/09-new-ideas/run-fullrun-/'; S = R + 'step4/'; B = R + 'bench/data/'
-B3 = '/workspace/legal/09-new-ideas/bench-sw-cuda-/data/'
+R = 'repo-path/legal/09-new-ideas/run-fullrun-/'; S = R + 'step4/'; B = R + 'bench/data/'
+B3 = 'repo-path/legal/09-new-ideas/bench-sw-cuda-/data/'
 STAMP = datetime.now.strftime('%A, %B %-d, %Y, %-I:%M %p') + ' PT'
 def W(p, t):
     open(p, 'w').write(t if t.endswith('\n') else t + '\n'); os.chmod(p, 0o600)

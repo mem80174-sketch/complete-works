@@ -4,10 +4,10 @@ and the filed text (49.txt Part 2). Unmeasured materials labeled 'depends on an 
 import sys, os, math, json, csv
 import numpy as np
 
-sys.path.insert(0, "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03/common")
+sys.path.insert(0, "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03/common")
 import engine_model as em
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-b"
 G0 = 9.80665
 
 def bartz_q(Pc, cstar, Dt, Tc, gam, cp, mu=9.5e-5, Pr=0.72, Tw=900.0):

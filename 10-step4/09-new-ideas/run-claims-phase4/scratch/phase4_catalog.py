@@ -167,7 +167,7 @@ F(
         dict(n="d-lesser", of="amended 21", text="A lesser IceBank-class or ordinary ice tank stays as a buyer option () and is not a distinguishing core claim. No labelled market capacity figures are claimed.", lesser=True, optional=False, parts="1024", sources=",Phase 2"),
     ],
     changes=[
-        "Updated draft: /workspace/legal/09-new-ideas/run-claims-phase4-/updated-drafts/PN-7-WATER-SIDE-RETROFITS-PROVISIONAL-DRAFT-.md",
+        "Updated draft: repo-path/legal/09-new-ideas/run-claims-phase4-/updated-drafts/PN-7-WATER-SIDE-RETROFITS-PROVISIONAL-DRAFT-.md",
         "Parts list 1668 and assembly steps 1 and 6: ice always above; fire / heat source below; sides a test-placed mode.",
         "Added part 1026 (fire / heat source below).",
         "Claims 21 and 30 amended for placement. Claims 3 and 26: assumed hour and cubic-metre figures removed; tests choose size/duration.",
@@ -193,7 +193,7 @@ F(
         dict(n="d1", of="outline A", text="Already-added waste-feedstock loop, mobile kits / driver units, no-petroleum energy option, and small flying work units stay as modes already in the draft, to the extent the cards accepted them.", lesser=False, optional=False, parts="", sources=",,"),
         dict(n="d2", of="outline A", text="Lesser single-building or ordinary modular-factory embodiments stay as buyer options () and are not distinguishing core claims.", lesser=True, optional=False, parts="", sources=",Phase 2"),
     ],
-    changes=["No edit to /workspace/legal/ppa-19-packet-2026-11-27/ (checksummed packet). This is a claim-direction proposal only.", "Do not import counsel-gated items into the independents."],
+    changes=["No edit to repo-path/legal/ppa-19-packet-2026-11-27/ (checksummed packet). This is a claim-direction proposal only.", "Do not import counsel-gated items into the independents."],
     approvals=["Keep independents focused on the drafted combo rather than a generic modular factory?", "Confirm #322/#323/#321 v2/#317 stay deferred?"],
     counsel=["Professional search on modular factory art.", "Inventorship on accepted optional design choices already flagged in COUNSEL-DEC7-QUESTIONS.md.", "counsel-gated items stay out until expressly lifted."],
     notes="Packet is DRAFT, not filed. Nothing sent.",
@@ -212,7 +212,7 @@ F(
     dependents=[
         dict(n="d1", of="outline A", text="C<M<P and lesser buyer-option modes of each described system stay as method modes ().", lesser=True, optional=False, parts="", sources=""),
     ],
-    changes=["No edit to /workspace/legal/ppa-20-build-detail-draft/.", "Align later method claims with Phase 3 assembly-step sheets when the owner approves those drawings."],
+    changes=["No edit to repo-path/legal/ppa-20-build-detail-draft/.", "Align later method claims with Phase 3 assembly-step sheets when the owner approves those drawings."],
     approvals=["Use  little-sections-then-join as the core method outline?"],
     counsel=["Method claims should not import assumed model numbers from unfiled build-detail tables.", "Inherit family prior-art risks of the systems described."],
     notes="Checksummed packet not edited.",
@@ -231,7 +231,7 @@ F(
     dependents=[
         dict(n="d1", of="outline A", text="Lesser / lower-tier making options stay as buyer options ().", lesser=True, optional=False, parts="", sources=""),
     ],
-    changes=["No edit to /workspace/legal/ppa-20b-build-detail-draft/."],
+    changes=["No edit to repo-path/legal/ppa-20b-build-detail-draft/."],
     approvals=["Use the same  method outline for PPA-20B?"],
     counsel=["Same as PPA-20A."],
     notes="Checksummed packet not edited.",

@@ -23,7 +23,7 @@ Master rows: 394/394 in the combine. Mean keyword coverage 0.982. Keyword flags:
 | |  | | | sims 0 (executed 0); tests {} | complaint (not an invention item) | the | |
 | |  | | | sims 0 (executed 0); tests {} | complaint (usage) | the | |
 | |  | | PUB-P3MASS-GRAV1; PUB-PBASEL1; PUB-PCHAITIN1; PUB-PDESAL-PUB1; PUB-PERASE-FREE1; PUB-PF1-PUB1; PUB-PGIMBAL-QUAT1; PUB-PKNOT-TORUS1; PUB-PLATTICE-ENC1; PUB-PPAULI1...(18) | sims 1 (executed 1); tests {} | instruction: add the whole posts -> done (18 PUBLIC tests PASS) | PUBLIC (not the) | |
-| | "Close the grok enhances visionary thing" | | | sims 0 (executed 0); tests {} | instruction (app chore, not invention) | the | |
+| | "Close the project-tooling enhances visionary thing" | | | sims 0 (executed 0); tests {} | instruction (app chore, not invention) | the | |
 | |  | | | sims 0 (executed 0); tests {} | question (security links) | the | |
 | | "Yea check." | | | sims 0 (executed 0); tests {} | chat | the | |
 | | "Those are fine. Normal things." | | | sims 0 (executed 0); tests {} | chat | the | |

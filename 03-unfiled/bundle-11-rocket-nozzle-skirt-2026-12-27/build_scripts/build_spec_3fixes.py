@@ -8,7 +8,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, ListFlowabl
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 
 os.umask(0o077)
-OUT = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/04-SPECIFICATION-BUNDLE-11.pdf"
+OUT = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/04-SPECIFICATION-BUNDLE-11.pdf"
 
 def header_footer(canvas, doc):
     canvas.saveState()

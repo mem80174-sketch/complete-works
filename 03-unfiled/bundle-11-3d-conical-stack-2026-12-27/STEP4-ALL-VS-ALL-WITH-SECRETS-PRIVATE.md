@@ -116,7 +116,7 @@
 ### `P5_HOLLOW_HEX_STACK` (Civilian-Safe Winners)
 - **`HSYSCOOL1`** (`1.7742`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: the system-wide distributed cooling network : build the cooling so it runs through the entire system, so as many sub-pieces inside every component (chip
 - **`INV453`** (`1.7521`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: TIERED GRAPHITE-FREE STEEL RECOVERY FURNACE & STEEL-PLANT STACK/SLAG/DUST REFINERY (Filed Dec 23, 2026 - U.S. Provisional 64/228,045 (Conf 5598, PC 86609856, $6
-- **`INV325`** (`1.7289`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D Climate Solution", created): verbatim msg 1 "Build an interactiv
+- **`INV325`** (`1.7289`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: IN-SITU HUNGER MODEL (the project-tooling share "In-Situ Hunger Model: 3D Climate Solution", created): verbatim msg 1 "Build an interactiv
 - **`HENG-ENGINE-FROM-DRAWINGS-T4128U1`** (`1.7183`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: the ENGINE from the drawings as ONE entry (pointers to the existing words, nothing new): sketch (the main engine drawing: "This is the Engine or Nozzle o
 - **`INV398`** (`1.7183`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: THE ENGINE, AS ONE the ENTRY (CURRENT WORD: ENGINE = the whole unit, bell included (;
 ### `P5_CERAMIC_EDGE_FRAME` (Civilian-Safe Winners)
@@ -124,7 +124,7 @@
 - **`INV396`** (`1.4887`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: the FUELS, BATTERIES AND ENERGY CONVERSION: INDEX + DERIVED INPUT (they are NOT gone; this row only points to the existing text, no new spec): #319 new fuel + b
 - **`INV453`** (`1.4851`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: TIERED GRAPHITE-FREE STEEL RECOVERY FURNACE & STEEL-PLANT STACK/SLAG/DUST REFINERY (Filed Dec 23, 2026 - U.S. Provisional 64/228,045 (Conf 5598, PC 86609856, $6
 - **`INV319`** (`1.4624`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: NEW FUEL + BEST FUEL/POWER COMBOS FOR ALL the PLATFORMS : " lo
-- **`INV295`** (`1.4420`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to make sure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/imm
+- **`INV295`** (`1.4420`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: FOOD SECURITY + SELF-SUFFICIENT FARMS: "Concepts to ensure ppl don't go hungry"; self-sufficient farms run by people brought in to operate them (staffing/imm
 ### `P5_8DOOR_HG_EXIT` (Civilian-Safe Winners)
 - **`HWRING-T4537U1`** (`1.2597`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: the item: wring-out energy release - twist, squeeze, stretch, light, ions, polars, the 3 mag types, jiggle, stretch-through, like wringing a towel or sponge. wr
 - **`INV434`** (`1.2151`) -- *CIVILIAN-SAFE (carry into Bundle 10 Part V)*: CHAOS PLACEMENT CH4-P25 (pick 4): LightGate (JX-PPA-044): deformed (chaotic) loop for directional store and release. Sort a; method etched or written loops

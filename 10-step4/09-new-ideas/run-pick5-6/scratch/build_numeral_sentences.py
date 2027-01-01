@@ -1,6 +1,6 @@
 import json,re,sys,collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
-EY='/workspace/legal/09-new-ideas/run-pick5-/eyecheck/'; OUT='/workspace/legal/09-new-ideas/run-pick5-/ppa-20c/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
+EY='repo-path/legal/09-new-ideas/run-pick5-/eyecheck/'; OUT='repo-path/legal/09-new-ideas/run-pick5-/ppa-20c/'
 u=json.load(open(EY+'uniq.json')); pm=u['pagemap']; uq=u['uniq']; o2=json.load(open(EY+'ocr2.json'))
 corr=json.load(open(EY+'numerals-corrected.json'))
 BAD={'000','0000','00','0０００'}; FIX={'9421':'942'}
@@ -29,7 +29,7 @@ def tables(path,start,end):
         c=[x.strip() for x in line.strip().strip('|').split('|')]
         if len(c)>=4 and re.fullmatch(r'\d{1,4}',c[0]): d[c[0]]=c[1:5]
     return d
-A='/workspace/legal/ppa-20-build-detail-draft/src/spec-body.md'; B='/workspace/legal/ppa-20b-build-detail-draft/src/spec-body.md'
+A='repo-path/legal/ppa-20-build-detail-draft/src/spec-body.md'; B='repo-path/legal/ppa-20b-build-detail-draft/src/spec-body.md'
 names={'PPA-FS-A':tables(A,'### 8. Optical','### 9.')}
 heads=[('PPA-FS-B','### 2. Intake'),('PPA-FS-C','### 3. Path family'),('PPA-FS-D','### 4. Edge-length'),('PPA-FS-E','### 5. Function-placed'),('PPA-FS-F','### 6. Control layer'),('PPA-FS-G','### 7. Container')]
 for k,(n,h) in enumerate(heads):
@@ -71,7 +71,7 @@ def sentence(n,fig,e):
     else: s+='the reference numerals shown are '+', '.join(unk)+'.'
     return s,unk
 FD={}
-rows15=json.load(open('/workspace/legal/09-new-ideas/run-pick4-/ppa-20c/data/ppa20c-rows.json'))['PPA-15']
+rows15=json.load(open('repo-path/legal/09-new-ideas/run-pick4-/ppa-20c/data/ppa20c-rows.json'))['PPA-15']
 md=[]
 md.append('# PPA-20C-N: spec sentences that carry the drawing reference numerals — CONTENT DRAFT ( pick 1)\n')
 md.append('**For project\'s review and for counsel. Nothing is filed, sent or contacted.** Prepared Sat Nov 28, 2026, Pacific time. Source of every numeral: the filed drawing sheets, read by OCR (two passes) and then **checked by eye** (see `eyecheck/EYE-CHECK-LOG-.md`). Source of every part name: the PPA-20A / 20B parts tables (FS filings) and the PPA-20C rows (PPA-15). A name that is not in those tables is shown as "[name to confirm]"; nothing is invented.\n')
@@ -79,7 +79,7 @@ md.append('**How to use.** (1) The sentence for each FIG says only what the shee
 md.append('**Finding about FS-F.** The filed FS-F drawing file repeats the sheets of the other FS filings: 58 of its 68 sheets are byte-identical to FS-A sheets, and FIG. 57 to FIG. 67 repeat sheets of FS-B, C, D, E and G. Its own sheet is FIG. 78. Its specification text describes only the control layer. So FS-F is drawn with 65 figures its own text does not describe (cross-check, ). Question for counsel: is repeating sheets across applications fine, or should the nonprovisional keep each figure with one family?\n')
 tot=0;unkall=0;summary=[]
 for n in ('PPA-FS-A','PPA-FS-B','PPA-FS-C','PPA-FS-D','PPA-FS-E','PPA-FS-F','PPA-FS-G'):
-    figs=out[n]; md.append('\n## %s (%s)\n'%(n.replace('PPA-',''),'application '+json.load(open('/workspace/legal/09-new-ideas/run-pick4-/scratch/crosscheck-data.json'))[n]['app']))
+    figs=out[n]; md.append('\n## %s (%s)\n'%(n.replace('PPA-',''),'application '+json.load(open('repo-path/legal/09-new-ideas/run-pick4-/scratch/crosscheck-data.json'))[n]['app']))
     md.append('| FIG. | Sheet(s) | Numerals on the sheet (checked) | Proposed spec sentence | Names to confirm |\n|---|---|---|---|---|')
     k=0
     for f,e in figs.items():

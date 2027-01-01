@@ -3,7 +3,7 @@ import os, html, urllib.parse
 from http.server import ThreadingHTTPServer as HTTPServer, BaseHTTPRequestHandler
 import pymupdf
 
-BASE = "/workspace/legal/christmas-5pillar-bundle-07-2026-12-25"
+BASE = "repo-path/legal/christmas-5pillar-bundle-07-2026-12-25"
 IN_15A = os.path.join(BASE, "05-PTO-SB-15A-UNSIGNED.pdf")
 IN_16  = os.path.join(BASE, "06-PTO-SB-16-UNSIGNED.pdf")
 OUT_15A = os.path.join(BASE, "05-PTO-SB-15A-SIGNED.pdf")

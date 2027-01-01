@@ -93,6 +93,6 @@ A("- **Qubits:** water flash is far too warm (mK–4 K needed). LHe is the only 
 A("- **Syldrun / software / locks / observers:** no physical pocket, nozzle, or cooling role.\n")
 
 A("## 6. What this does not prove")
-A("Stand-in first-order models, not measurements. Choked-flow and Clausius-Clapeyron are textbook; tank PV/W, insulation factors, actuator masses, boiling heat-transfer, and the good-score weights are assumptions (worst / mid / best). A real vent, gimbal seal, or showerhead in vacuum has freeze, leak, and clog risks that are named but not fully scored. Nuclear results, including any BAs-in-nuclear pairing, stay in `/workspace/legal/nuclear-private/` only.\n")
+A("Stand-in first-order models, not measurements. Choked-flow and Clausius-Clapeyron are textbook; tank PV/W, insulation factors, actuator masses, boiling heat-transfer, and the good-score weights are assumptions (worst / mid / best). A real vent, gimbal seal, or showerhead in vacuum has freeze, leak, and clog risks that are named but not fully scored. Nuclear results, including any BAs-in-nuclear pairing, stay in `repo-path/legal/nuclear-private/` only.\n")
 open(W + "/POCKETS-APPLY-ALL-2026-11-20.md", "w").write("\n".join(L) + "\n")
 print("public report ok", W + "/POCKETS-APPLY-ALL-2026-11-20.md")

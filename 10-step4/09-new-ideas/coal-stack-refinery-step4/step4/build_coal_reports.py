@@ -5,7 +5,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 os.umask(0o077)
-RUN_DIR = "/workspace/legal/09-new-ideas/coal-stack-refinery-step4-"
+RUN_DIR = "repo-path/legal/09-new-ideas/coal-stack-refinery-step4-"
 R = os.path.join(RUN_DIR, "step4")
 S = json.load(open(os.path.join(R, "COAL-STEP4-SUMMARY.json")))
 
@@ -162,7 +162,7 @@ open(os.path.join(RUN_DIR, "SIM-COVERAGE.md"), "w").write(sim_cov_md)
 no_misses_md = f"""# NO-MISSES AUDIT — Closed-Loop Coal-Stack & Sub-Furnace Refinery Retrofit (Dec 22, 2026)
 
 - **Audit Date:** Tuesday, December 22, 2026 (America/Los_Angeles, PT)
-- **Sources Checked:** /workspace/legal/WORDS-MASTER.txt (via step4_loader.load) and /workspace/legal/INVENTIONS-MASTER.md (rows #1-#{S['master_row_max']}).
+- **Sources Checked:** repo-path/legal/WORDS-MASTER.txt (via step4_loader.load) and repo-path/legal/INVENTIONS-MASTER.md (rows #1-#{S['master_row_max']}).
 
 | Audit Metric | Exact Count |
 |---|---:|
@@ -221,8 +221,8 @@ open(os.path.join(RUN_DIR, "sealed", "SEALED-OPTIONAL-CHOICES.md"), "w").write(s
 priv_ptr = f"""# Closed-Loop Coal-Stack & Sub-Furnace Refinery Retrofit — Step 4 Summary Pointer (Dec 22, 2026)
 
 - **Master Row:** **#451** (INV451, 100% the project, private/unfiled, -).
-- **Full Run Folder:** /workspace/legal/09-new-ideas/coal-stack-refinery-step4-/
-- **PDF Deliverable:** /workspace/legal/09-new-ideas/coal-stack-refinery-step4-/RESULTS.pdf
+- **Full Run Folder:** repo-path/legal/09-new-ideas/coal-stack-refinery-step4-/
+- **PDF Deliverable:** repo-path/legal/09-new-ideas/coal-stack-refinery-step4-/RESULTS.pdf
 - **Combine Scope:** {S['items_total']:,} items, {S['pairs_directed']:,} directed pairs (0 skipped), hub-fair top10_concentration = {S['top10_concentration']:.4f} (0 hubs > 40%), 12/12 physics/economics unit tests PASS.
 - **500 MW Full 4-Angle Hub (Worst / Mid / Best):**
   - Ash processed: {s500['worst']['ash_tpy']:,} / {s500['mid']['ash_tpy']:,} / {s500['best']['ash_tpy']:,} t/yr
@@ -233,7 +233,7 @@ priv_ptr = f"""# Closed-Loop Coal-Stack & Sub-Furnace Refinery Retrofit — Step
 - **500 MW Tier C Ash-Only Retrofit (Worst / Mid / Best):** CapEx $65M/$50M/$38M, Net Cash Flow **${s500c['worst']['net_cf_m']:.2f}M / ${s500c['mid']['net_cf_m']:.2f}M / ${s500c['best']['net_cf_m']:.2f}M/yr**, Payback **{s500c['worst']['payback_yr']:.2f} / {s500c['mid']['payback_yr']:.2f} / {s500c['best']['payback_yr']:.2f} yr**.
 - **Nothing filed, sent, or published.**
 """
-priv_path = "/workspace/legal/private-ideas/2026-12-22-coal-stack-subfurnace-refinery-step4.md"
+priv_path = "repo-path/legal/private-ideas/2026-12-22-coal-stack-subfurnace-refinery-step4.md"
 open(priv_path, "w").write(priv_ptr)
 os.chmod(priv_path, 0o600)
 
@@ -302,8 +302,8 @@ def sha256_file(p):
     return h.hexdigest
 
 protected_files = [
-    "/workspace/legal/INVENTIONS-MASTER.md",
-    "/workspace/legal/WORDS-MASTER.txt",
+    "repo-path/legal/INVENTIONS-MASTER.md",
+    "repo-path/legal/WORDS-MASTER.txt",
 ]
 with open(os.path.join(RUN_DIR, "CHECKSUMS-END.txt"), "w") as f:
     for p in protected_files:

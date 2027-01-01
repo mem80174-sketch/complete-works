@@ -1,4 +1,4 @@
-# PN-8B packet (JX-PPA-031)
+# PN-8B packet (JX-Spec 031)
 
 Monday, November 30, 2026, America/Los_Angeles. Draft packet for the review. **Nothing filed, sent, or paid.**
 

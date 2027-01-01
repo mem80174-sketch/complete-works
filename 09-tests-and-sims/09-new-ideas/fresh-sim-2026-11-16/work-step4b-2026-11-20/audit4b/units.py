@@ -1,7 +1,7 @@
 import re, sys, os
-sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 import msgs
-MASTER = "/workspace/legal/WORDS-MASTER.txt"
+MASTER = "repo-path/legal/WORDS-MASTER.txt"
 def load_all():
     """returns list of dict(id, when, src, text). Part A (#0001..#1279), live t-id additions (after Part B), Part B-only fragments (those whose text is not found inside A or live)."""
     U = [dict(id="#" + a, when=b, src="A", text=t) for a, b, t in msgs.load()]

@@ -1,6 +1,6 @@
 # DISCOVERY-RANKING 
 
-Credit: the project, with the AI assistant review (Grok Bot). Twin/analysis scoring only. **No score is a probability of new physics**; they are relative weights built from stated, mostly judgement-based inputs (`p_prior`, `S`, `R`) and twin results (`D`). Partner-lab and Tier-4 rows are in the sealed PRIVATE-LAYER, not here.
+Credit: the project, with the AI assistant review (project-tooling). Twin/analysis scoring only. **No score is a probability of new physics**; they are relative weights built from stated, mostly judgement-based inputs (`p_prior`, `S`, `R`) and twin results (`D`). Partner-lab and Tier-4 rows are in the sealed PRIVATE-LAYER, not here.
 
 Formula: `DC = p_prior x S x D x (1 - R)`; per-$ index `DC / (cost/1000 + 0.05)`; per-hour index `DC / (hours/100)`; combined `DC / sqrt(cost_k x hours/100)`.
 

@@ -9,7 +9,7 @@ hig = [r["higuchi_rank_p_two_sided"] for r in rows if r.get("higuchi_rank_p_two_
 ks = [r["ks_uniform_p"] for r in rows if r.get("ks_uniform_p") is not None]
 flags = {"OF-1": ("artifact (by design)", A["OF1"]["explanation"]), "OF-2": ("artifact (miscalibrated statistic)", A["OF2"]["explanation"]), "OF-3": ("model-explained; old proxy VOID (circular)", A["OF3"]["explanation"]),
          "OF-4": ("artifact (sign error in a reported field)", A["OF4"]["explanation"]), "OF-5": ("by design (truncated stand-in ring-down)", A["OF5"]["explanation"])}
-res = dict(credit="the project, with the AI assistant review (Grok Bot)", prereg="DEEP-DIG-PREREG-.json (sha256 file alongside), frozen before tests",
+res = dict(credit="the project, with the AI assistant review (Project-tooling Bot)", prereg="DEEP-DIG-PREREG-.json (sha256 file alongside), frozen before tests",
   flags={k: dict(classification=v[0], root_cause=v[1]) for k, v in flags.items}, n_residual_arrays=len(rows), n_bins_total=nb,
   global_threshold_p=glob, local_threshold_per_bin=loc_thr, smallest_local_p=mins, any_line_below_threshold=bool(min(mins["mt_min_p"], mins["bh_min_p"]) < loc_thr), fullmix_line_below_threshold=bool(min(rows[0]["mt_min_p"], rows[0]["bh_min_p"]) < loc_thr), dither_retest="DD-PART-D-QUANT-LINES-.json",
   surrogate_complexity=dict(higuchi_min_rank_p=min(hig) if hig else None, sampen_min_rank_p=min(se) if se else None, n=len(hig)), amplitude_uniformity_min_ks_p=min(ks) if ks else None,

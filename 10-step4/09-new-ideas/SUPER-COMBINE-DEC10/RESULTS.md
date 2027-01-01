@@ -96,8 +96,8 @@ Gain a measured chaos path would need to give the lower design to pass the leade
 ## 6. Docket and numerals (proposed, not applied)
 039-050 keep. 051 vessel, 052 trumpet, 053 chaos, 054 F7, 055 F8, 056 BA seed, 057 earth detectors if picked, 058-061 reserved for rocket ground versions, space version numbered by counsel. Numeral collisions found: F7 overlaps 044-046, F8 overlaps 047/HY/CX, vessel uses 201 outside 100-199, 386 uses 9613 outside 9500-9612. Fix map in DOCKET-MAP.md; 28 cross-references to update.
 
-## 7. ACIS-75 fold-in
-ACIS-75 file not on the box; filed texts scanned instead. HoldGate in 7 filed apps (trademark or rename, counsel). Trapping wording in 5 filed apps and trap-and-hold in PN-8E1 (counsel to confirm plain trapping only). See ACIS-75-FOLD-IN.md.
+## 7. ref-item fold-in
+ref-item file not on the box; filed texts scanned instead. HoldGate in 7 filed apps (trademark or rename, counsel). Trapping wording in 5 filed apps and trap-and-hold in PN-8E1 (counsel to confirm plain trapping only). See ref-item-FOLD-IN.md.
 
 ## 8. Cards
 None (see CARDS.md).
@@ -115,4 +115,4 @@ None (see CARDS.md).
 Sealed results live only in the private roots (see sealed/SEALED-POINTER.md).
 
 ## 11. Files
-RESULTS.md/.pdf, SAFE-SUMMARY.md, INCLUSION-MATRIX.md/.csv, INCLUSION-MATRIX-MASTER-ROWS.csv, SIM-COVERAGE.md, NO-MISSES.md, SKIPPED-AND-LOW-RANKED.md, CHAOS-PLACEMENTS.md, DOCKET-MAP.md, ACIS-75-FOLD-IN.md, CARDS.md, per-packet/, claims/, sims/, step4/, scratch/, sealed/, backups/, snapshot/.
+RESULTS.md/.pdf, SAFE-SUMMARY.md, INCLUSION-MATRIX.md/.csv, INCLUSION-MATRIX-MASTER-ROWS.csv, SIM-COVERAGE.md, NO-MISSES.md, SKIPPED-AND-LOW-RANKED.md, CHAOS-PLACEMENTS.md, DOCKET-MAP.md, ref-item-FOLD-IN.md, CARDS.md, per-packet/, claims/, sims/, step4/, scratch/, sealed/, backups/, snapshot/.

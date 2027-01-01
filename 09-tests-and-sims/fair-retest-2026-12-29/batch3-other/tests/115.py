@@ -1,7 +1,7 @@
 import json, math
 o={}
 import json as J
-S=J.load(open('/workspace/legal/09-new-ideas/step4-full-power-christmas-2026-12-25/step4/SIM-RESULTS.json'))
+S=J.load(open('repo-path/legal/09-new-ideas/step4-full-power-christmas-2026-12-25/step4/SIM-RESULTS.json'))
 c=S['refinery']['Tier_C_middle']; out=c['outputs_t_yr']
 o['filed_net_M']=c['margins_m_yr']['net_profit_full_with_ag_and_siox']
 # ferrous sulfate market price is for heptahydrate

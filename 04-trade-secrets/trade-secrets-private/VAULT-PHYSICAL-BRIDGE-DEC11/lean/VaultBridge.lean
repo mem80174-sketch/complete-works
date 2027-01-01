@@ -1,6 +1,6 @@
 /-
   PRIVATE - TRADE SECRET - DO NOT SHARE
-  ACIS-159: vault physical bridge platform interlock.
+  ref-item-159: vault physical bridge platform interlock.
   Scope of what is proven: the discrete interlock logic below. The position variable is
   an angle (Mode A rotating turret) or a cam slide position (Mode B non-rotating
   quick-connect); the logic is identical. Not proven here: any physical property

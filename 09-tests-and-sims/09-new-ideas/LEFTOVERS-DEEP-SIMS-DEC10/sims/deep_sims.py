@@ -5,7 +5,7 @@
 # Today-equipment versions only: off-the-shelf parts are swapped in for rough guesses; the inventions and Version B are untouched.
 import json, math, os
 H = os.path.dirname(os.path.abspath(__file__))
-REL = '/workspace/legal/09-new-ideas/released-four-dec10'
+REL = 'repo-path/legal/09-new-ideas/released-four-dec10'
 R4 = json.load(open(REL + '/RUNS-RESULTS.json'))
 REGEN_BEFORE = json.load(open(REL + '/RUNS-384-REGEN.json'))
 OUT = {}

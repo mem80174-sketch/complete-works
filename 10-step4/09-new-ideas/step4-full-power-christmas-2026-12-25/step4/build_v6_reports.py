@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os, json, re, html
 os.umask(0o077)
-RUN = "/workspace/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
+RUN = "repo-path/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
 def wfile(rel, text):
     text = text.replace("\u2014", " - ").replace("\u2013", "-")
     p = os.path.join(RUN, rel); open(p, "w", encoding="utf-8").write(text); os.chmod(p, 0o600)

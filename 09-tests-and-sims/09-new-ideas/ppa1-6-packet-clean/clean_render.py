@@ -3,7 +3,7 @@ norm=lambda t:re.sub(r'[^a-z0-9]+','',t.lower)
 BAD_SENT=re.compile(r'nuclear|reactor|export[- ]control|export flag|export review|export-flagged|\bX = export|counsel|`|\.md\b|fresh-sim|this addendum|amend the claims|Basis D|Flag:|chip draft|chip written description|CONCEPT Section|claims draft|draft v\d|Not legal advice|for clarity only|does not add|adds no new|This draft is the source|ITAR|secrecy order|America/Los_Angeles|PM PT|AM PT',re.I)
 log={}
 for n in range(1,7):
-    src=glob.glob(f'/workspace/legal/02-patents/PPA-{n}-*.md')[0]; md=open(src).read
+    src=glob.glob(f'repo-path/legal/02-patents/PPA-{n}-*.md')[0]; md=open(src).read
     P=norm(subprocess.run(['pdftotext',f'before/PPA-{n}/PPA-{n}-specification-and-claims.pdf','-'],capture_output=True,text=True).stdout)
     # PPA-4 holdouts exactly as the packet
     if n==4:

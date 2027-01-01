@@ -1,5 +1,5 @@
 import csv,collections,re,glob,json
-B='/workspace/legal/day-one-rebuild-2026-12-29/'
+B='repo-path/legal/day-one-rebuild-2026-12-29/'
 M=list(csv.DictReader(open(B+'MESSAGE-MAP.csv')))
 docs={}
 for p in glob.glob(B+'dossiers/*')+glob.glob(B+'private/*'):

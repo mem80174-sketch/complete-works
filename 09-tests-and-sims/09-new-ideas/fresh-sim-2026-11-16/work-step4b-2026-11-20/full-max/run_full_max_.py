@@ -12,9 +12,9 @@ from __future__ import annotations
 import csv, hashlib, json, math, os, re, shutil, sys, time, itertools, importlib.util, collections
 from pathlib import Path
 
-LIVE = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+LIVE = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 HERE = Path(__file__).resolve.parent
-LEGAL = Path("/workspace/legal")
+LEGAL = Path("repo-path/legal")
 WORDS = LEGAL / "WORDS-MASTER.txt"
 MASTER = LEGAL / "INVENTIONS-MASTER.md"
 CLAIMS = {
@@ -550,8 +550,8 @@ def write_open_results(bw_res, allthings, nuc_summary, optics, audit, claims, te
     w("## 0. Scope confirmation (as run)")
     w("")
     w("- **Everything both ways:** one main combine of the inventions and knobs (H1–H7, HS1/HS2, HD1A–HD1M, HC2–HC5, HD7, HAB, HPL1, plus already-modeled inventions including Syldrun in section D of the all-the-things model). Way A = the stack only (public card levers not auto-applied as the answers). Way B = the same the stack plus public/engineering levers as a labelled PUBLIC comparison. optional design options S1–S5 are not applied (historical comparison only).")
-    w("- **Nuclear both ways:** separate private conceptual run (heat / power / cooling / materials only) at `/workspace/legal/nuclear-private/step4-nuclear-2026-11-20/-rerun/`. Government-sensitive / weapons-relevant items flagged for counsel and not modeled.")
-    w("- **Secrets and nuclear in the results:** included, with open-file redaction (TS-M01–TS-M10, [REDACTED media A/B], material codes). Unredacted material stays only in `/workspace/legal/trade-secrets-private/` and `/workspace/legal/nuclear-private/`.")
+    w("- **Nuclear both ways:** separate private conceptual run (heat / power / cooling / materials only) at `repo-path/legal/nuclear-private/step4-nuclear-2026-11-20/-rerun/`. Government-sensitive / weapons-relevant items flagged for counsel and not modeled.")
+    w("- **Secrets and nuclear in the results:** included, with open-file redaction (TS-M01–TS-M10, [REDACTED media A/B], material codes). Unredacted material stays only in `repo-path/legal/trade-secrets-private/` and `repo-path/legal/nuclear-private/`.")
     w("- **Live additions included from the start of this run (the run had not passed simulation execution when they arrived):** HD1M (); Part 1 optics sub-sim (– window; exact wording not on file and not invented); Part 2 second-home-test sub-sim and restated light instructions ().")
     w("- **, , , :** not on the words log; not invented; marked UNCHECKED/ABSENT in the audit.")
     w("")
@@ -615,12 +615,12 @@ def write_open_results(bw_res, allthings, nuc_summary, optics, audit, claims, te
     w("")
     w("## 4. Nuclear both ways (conceptual, private) — included, redacted here")
     w("")
-    w("Private results: `/workspace/legal/nuclear-private/step4-nuclear-2026-11-20/-rerun/`.")
+    w("Private results: `repo-path/legal/nuclear-private/step4-nuclear-2026-11-20/-rerun/`.")
     w("Open note only: conceptual heat / power / cooling / materials; public/generic vs with-the enablers; no core / fuel / enrichment / device / weapons modeling. Flags for counsel are in the private file. New knobs such as HD1M / HAB / HPL1 are conceptual add-ins only on that track and invent no nuclear numbers.")
     w("")
     w("## 5. Trade secrets — included, redacted here")
     w("")
-    w("Open results use TS-M01–TS-M10 and [REDACTED media A/B] only. The second home test uses TS-M01 paste as in the earlier open allthings model (index is a prior-model assumption, not a new measurement). Unredacted catalog and any private result notes stay in `/workspace/legal/trade-secrets-private/` (see also `-step4-private/` if present). Making/growth methods are not written in this open file.")
+    w("Open results use TS-M01–TS-M10 and [REDACTED media A/B] only. The second home test uses TS-M01 paste as in the earlier open allthings model (index is a prior-model assumption, not a new measurement). Unredacted catalog and any private result notes stay in `repo-path/legal/trade-secrets-private/` (see also `-step4-private/` if present). Making/growth methods are not written in this open file.")
     w("")
     w("## 6. Verbatim inclusion audit")
     w("")

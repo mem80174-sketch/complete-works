@@ -37,7 +37,7 @@ Monday, November 30, 2026, America/Los_Angeles. These 122 items are options you 
 | PICK105 | Storm charge and lightning sensing net from the ionization/charge ideas (#0926): buoy, drone and space-spider sensors that read eyewall lightning bursts |
 | PICK162 | Calm-season surge fleet: lease +50% rafts for ~150 calm days a year, since sea state (not uptime) caps work; clear time ~9.0 -> ~7.3 yr mid (gpgp_calm_season_30 |
 | PICK177 | When the owner opens PPA-19: file a high-level independent mechanical stop and the spider-print factory method (with a prior-art and PPA-6 overlap check); keep Switcho |
-| PICK211 | Grok's review fixes for that pitch (show a link budget, space-laser thermal margin, ground laser-to-PV test first, Starship cost sensitivity). |
+| PICK211 | project-tooling's review fixes for that pitch (show a link budget, space-laser thermal margin, ground laser-to-PV test first, Starship cost sensitivity). |
 | PICK-SC2 | the pick: spider cord = co-extruded printed jacket/splice over fed copper/aluminium + higher voltage tether; printed-conductor backup kept |
 | PICK--4 | GPU capsule PCM end caps plus flowing coolant core (adopted) |
 | PICK--2 | AR-coated clear-carrier windows, short hops: carriers with clear shell and clear fill and anti-reflection coatings, light through 10-20 carriers per hop (picked |
@@ -78,12 +78,12 @@ Monday, November 30, 2026, America/Los_Angeles. These 122 items are options you 
 | PICK191 | Perch-and-watch mode: the spider drone lands on a wall, pole or a climber's back and holds with the fan-stick/gecko pads , flying only to reposition; tu |
 | PICK192 | Climber-back dock: each larger climber carries one or two drones on a charging dock, so look-ahead is always on the wall with the climber (spider_drone_climber_ |
 | PICK194 | Tethered watch mode: a drone powered by a thin tether from a spider, vehicle or the carrier for hours-long traffic/accident or site watch at fixed height (spide |
-| PICK209 | Opening pattern: sides slide out, nose slides forward, tail splits, floor leaves with the shells, roof opens overhead (Grok's form of the msg 6). |
+| PICK209 | Opening pattern: sides slide out, nose slides forward, tail splits, floor leaves with the shells, roof opens overhead (project-tooling's form of the msg 6). |
 | PICK21 | Flyback-style recapture: recycle the coil/driver energy every cycle in the path drivers and energy door (CRT1: ~64 W saved per TV-class coil at 90%). |
-| PICK212 | Grok's competitor / funding breakdown and its "best SpaceX product" answer (replies to msgs 6-8, 14-15). |
-| PICK213 | Grok's marketable pricing / profit breakdowns for both options . |
-| PICK214 | Water model (Grok's): ocean-primary seawater desal on Pacific and Gulf coasts, screened low-velocity intakes, about 12-ft bored tunnels inland, brine outfalls, |
-| PICK217 | SPLITBAY job presets from Grok's model (brakes, tires, 12 V, coolant, bushings) with bin counts and restock. |
+| PICK212 | project-tooling's competitor / funding breakdown and its "best SpaceX product" answer (replies to msgs 6-8, 14-15). |
+| PICK213 | project-tooling's marketable pricing / profit breakdowns for both options . |
+| PICK214 | Water model (project-tooling's): ocean-primary seawater desal on Pacific and Gulf coasts, screened low-velocity intakes, about 12-ft bored tunnels inland, brine outfalls, |
+| PICK217 | SPLITBAY job presets from project-tooling's model (brakes, tires, 12 V, coolant, bushings) with bin counts and restock. |
 | PICK222 | Beetle form (rhinoceros/dung beetle): horn-lever lift and push-roll of heavy loads; ~5/10/18x own mass on rollers/wheels. |
 | PICK223 | Gecko form: whole-body dry-adhesive climber for glass, panels and hulls; safety factor 0.5/2.3/10 for a 20 kg unit (worst FAILS on rough or dirty surfaces). |
 | PICK225 | Hermit-crab whole-shell swap: the unit swaps its whole protective shell per job (armored, insulated, flotation, solar); ~20/10/5 min. |

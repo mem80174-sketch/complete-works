@@ -2,7 +2,7 @@
 """Card 4 (, ): compare on NaN / the non-number codes / out-of-range values. Options: (a) round and return, (b) pass on as the code, (c) pass on to apps.
 Metrics per case (worst/middle/best): correct vs the vendor float32 compare, silent-wrong, passed-on share, modeled time and power. Resolution odds and hop costs are (A) stand-ins. All figures modeled."""
 import sys, json, random, time, math
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 import numpy as np
 from fractions import Fraction as Fr
 from swstack import memory as M

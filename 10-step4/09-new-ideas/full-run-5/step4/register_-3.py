@@ -1,9 +1,9 @@
 #  FULL RUN copy (from the *_.py chain; that chain is NOT changed). Outputs only in full-run-/.
 """ FULL RUN: run copy of the registry = frozen LOOPSTART backup of the LIVE registry (already holds the / adds)
 + the  run-copy entries that were never written live (16 gate sims, 27 tests) + the 4  test fixes. Live REGISTRY.json is NOT written."""
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4298u  #  full write guard
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4298u  #  full write guard
 import json, hashlib, os
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; OLD='/workspace/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD)
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; OLD='repo-path/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD)
 FREEZE=open(S+'../scratch/REG_START_PATH.txt').read().strip(); assert 'pre--LOOPSTART' in FREEZE
 R=json.load(open(FREEZE)); ids={e['id']:i for i,e in enumerate(R['sims'])}
 R121=json.load(open(OLD+'combine-/REGISTRY--RUN.json'))

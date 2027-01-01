@@ -1,5 +1,5 @@
 import csv,json,re,collections
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 led={int(x['row']):x for x in csv.DictReader(open(B+'chain-coverage-/CHAIN-LEDGER-.csv')) if x['kind']=='ROW'}
 master={int(k):v for k,v in json.load(open('/tmp/master_rows.json')).items()}
 heat={r['row']:r for r in json.load(open(B+'run-fullrun-/step4/HEAT-ALL-ROWS-.json'))['rows']}

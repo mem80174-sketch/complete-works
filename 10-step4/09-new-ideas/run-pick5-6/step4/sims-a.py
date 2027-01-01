@@ -2,7 +2,7 @@
 # ===== : PICK--1..5 (numeral sentences, bench plan, manifold models, real flow lengths, offering matrix) =====
 import json as _j78, math as _m78
 _W78 = W
-_D78 = '/workspace/legal/09-new-ideas/run-pick5-/'
+_D78 = 'repo-path/legal/09-new-ideas/run-pick5-/'
 _WM78 = (0.005, 0.01, 0.02, 0.04, 0.08)   # 5 mm is the narrowest practical full-height slot (ASSUMED manufacturing limit);          # header width options, m (design variable)
 _CFG78 = ('U', 'Z')                              # header arrangement: U = inlet and outlet on the same side, Z = opposite sides
 _K78 = {'K_port_in': 1.0, 'K_port_out': 1.0, 'regain': 1.0, 'mom_return': 1.0, 'kappa_lam': 0.5, 'kappa_turb': 0.36}   # ASSUMED loss coefficients (bench test B11)

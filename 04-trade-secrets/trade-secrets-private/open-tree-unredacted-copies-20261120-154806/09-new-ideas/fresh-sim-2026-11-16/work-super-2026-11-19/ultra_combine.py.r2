@@ -5,7 +5,7 @@
 import os, sys, json, itertools, random, time
 R=int(sys.argv[1]); MODE=sys.argv[2]
 os.environ["FM_MODE"]="the"; os.environ["OMP_NUM_THREADS"]="1"
-FS="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; FIN=FS+"/work-final-2026-11-19"; CMB=FS+"/work-combine-2026-11-19"; C2=FS+"/work-check2-2026-11-19"
+FS="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; FIN=FS+"/work-final-2026-11-19"; CMB=FS+"/work-combine-2026-11-19"; C2=FS+"/work-check2-2026-11-19"
 sys.path.insert(0,FIN); sys.path.insert(0,CMB); sys.path.insert(0,FS+"/work-race-g1-2026-11-19")
 import fm as M
 from lane_util import lane_A

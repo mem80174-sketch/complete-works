@@ -4,8 +4,8 @@
 DOCKET = "MYSTERIUM-HX6-001"
 import json, os, re, subprocess, sys
 OUT = os.path.dirname(os.path.abspath(__file__))
-SPEC = "/workspace/legal/private-concepts/rev6-hex-diamond-drawerfree-2026-12-12/console-hex-diamond-spec-rev6-2026-12-12.json"
-SCH = "/workspace/legal/private-concepts/rev6-utility-schematics-2026-12-13"
+SPEC = "repo-path/legal/private-concepts/rev6-hex-diamond-drawerfree-2026-12-12/console-hex-diamond-spec-rev6-2026-12-12.json"
+SCH = "repo-path/legal/private-concepts/rev6-utility-schematics-2026-12-13"
 d = json.load(open(SPEC))
 dd = json.load(open(os.path.join(SCH, "rev6_derived_dimensions.json")))
 m = d["modeled_results_rev6"]

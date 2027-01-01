@@ -1,6 +1,6 @@
 import re,json
-B='/workspace/legal/09-new-ideas/filed-check-'
-W=open('/workspace/legal/WORDS-MASTER.txt',errors='ignore').read.split('\n')
+B='repo-path/legal/09-new-ideas/filed-check-'
+W=open('repo-path/legal/WORDS-MASTER.txt',errors='ignore').read.split('\n')
 the='\n'.join(l for l in W if not l.lstrip.startswith('=') and 'optional note' not in l[:80].lower and 'INGEST NOTE' not in l[:40])
 hisn=re.sub(r'\s+',' ',the)
 UNIT=r'(?:mm|cm|km|m|nm|um|µm|kW|MW|GW|W|kWh|kJ|J|mJ|kPa|bar|°C|C|K|%|percent|GB/s|TB/s|Gb/s|ms|s|dB|hours|h|kg|g|V|A|x|mW|W/m2|W/m-K|pJ/bit)'

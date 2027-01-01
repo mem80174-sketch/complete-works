@@ -1,10 +1,10 @@
 """Build  PRE-LOOP RERUN outputs (reads saved JSON only; executes no sims, no loops)."""
 import json,os,re,csv,subprocess,datetime,collections,markdown
-R='/workspace/legal/09-new-ideas/full-run-/'; S=R+'step4/'
+R='repo-path/legal/09-new-ideas/full-run-/'; S=R+'step4/'
 def W(p,t): open(p,'w').write(t if t.endswith('\n') else t+'\n'); os.chmod(p,0o600)
 J=lambda p: json.load(open(p))
 C=J(S+'COMBINE-.json'); A=J(S+'AUDIT-.json'); SC=J(S+'SIM-COVERAGE-.json'); TI=J(S+'TIERS-ALL-ITEMS-.json')
-ID=J(S+'IDDESC-.json'); PL=J(S+'PLACEMENT-.json'); REG=J('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
+ID=J(S+'IDDESC-.json'); PL=J(S+'PLACEMENT-.json'); REG=J('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
 import sys; sys.path.insert(0,S); from newk_t4026u import NEWK_T4015U,PUB_T4015U; from defs_t4026u import DEFS
 now=datetime.datetime.now; STAMP=now.strftime('%A, %B %-d, %Y, %-I:%M %p')+' PT (America/Los_Angeles)'
 BANNER='**PRE-LOOP RESULTS ONLY. This is the  rerun from the start. The maxloop / tests loop has NOT started. The improvement loop has NOT started. No new sim was executed. project says when the loop begins.** Nothing filed, sent, paid or contacted. The earlier RESULTS--PRELOOP.pdf and ADDENDUM--PRELOOP.pdf were not rewritten. The  folder is kept intact.'
@@ -52,7 +52,7 @@ This folder is that rerun. It starts from the beginning of the pre-loop method, 
 - ONE main combine, everything against everything, both ways: **{C['n_items']:,} items, {C['pairs_total']:,} ordered pairs, {C['scored']:,} scored, {C['skipped']} skipped.** All {C['rows']} rows in the combine ({C['rows_in_combine']}/{C['rows']}). Scorer step4_scorer.hub_fair_scores; Syldrun control layer HSYLCTL1 in the combine. Missing knobs: {C['missing'] or 'none'}.
 - {len(NEWK_T4015U)} the knobs and {len(PUB_T4015U)} PUBLIC reference knobs from the Q67 / ship / salt / hybrid / flood /  /  adds are in the combine.
 - Sims, tests and checks: registry **{SC['registry_after']:,}** entries ({SC['kinds_in_registry']}). Dedicated definitions already registered from the  pre-loop and the paused adds: {len(DEFS)} ({dict(kinds)}). Gaps added on this rerun: {SC['gaps_found']}. **None executed** (executed_new = {SC['executed_new']}).
-- Build templates in /workspace/legal/reference/build-templates/ stay OUT. Nothing was added to the #386 filing. Space and water stay separate. The Star Wars look check stays AFTER the loop and was not run.
+- Build templates in repo-path/legal/reference/build-templates/ stay OUT. Nothing was added to the #386 filing. Space and water stay separate. The Star Wars look check stays AFTER the loop and was not run.
 
 ## 2. Combine health
 - top10_concentration (all items, hub-fair): **{C['top10_concentration_all_after']:.3f}** (old scorer would be {C['top10_concentration_all_before']:.3f}). No single item above 40%.
@@ -175,7 +175,7 @@ On  order, the full pre-loop was rerun from the start and paused again at these 
 """)
 W(R+'CHANGELOG-.md',f"""# CHANGELOG —  PRE-LOOP RERUN
 {STAMP}. Backups first; umask 077; files 600, folders 700.
-- New folder /workspace/legal/09-new-ideas/full-run-/. The  folder was not destroyed. RESULTS--PRELOOP.pdf and ADDENDUM--PRELOOP.pdf were not rewritten.
+- New folder repo-path/legal/09-new-ideas/full-run-/. The  folder was not destroyed. RESULTS--PRELOOP.pdf and ADDENDUM--PRELOOP.pdf were not rewritten.
 - Backups: words log, inventions master, queue, REGISTRY.json, step4_loader.py (full-run-/backups/).
 - Full combine rerun (all vs all, both ways) and a fresh verbatim inclusion audit through . Sims/tests/checks registered or confirmed, executed=false.
 - Not edited: filed packets, ppa-386-lanes-draft, ppa-385-vision-draft, inventions master, words log, queue.
@@ -183,7 +183,7 @@ W(R+'CHANGELOG-.md',f"""# CHANGELOG —  PRE-LOOP RERUN
 """)
 W(R+'STATUS.md',f"""# STATUS  — PRE-LOOP RERUN COMPLETE, PAUSED ({STAMP})
 
-This is a new pre-loop in /workspace/legal/09-new-ideas/full-run-/. The  folder is intact. RESULTS--PRELOOP.pdf and ADDENDUM--PRELOOP.pdf were not rewritten.
+This is a new pre-loop in repo-path/legal/09-new-ideas/full-run-/. The  folder is intact. RESULTS--PRELOOP.pdf and ADDENDUM--PRELOOP.pdf were not rewritten.
 
 Pre-loop rerun done: backups, start checksums, full-master ingest (#1–#394, words through , all knobs, Q67 adds), combine ({C['n_items']:,} items, {C['pairs_total']:,} pairs, 0 skipped), sims/tests/checks registered or confirmed ({SC['registry_after']:,}, executed_new=0), five audit files, Q20 table (candidates, not locked picks), RESULTS md/pdf.
 

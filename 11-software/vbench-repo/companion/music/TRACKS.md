@@ -1,6 +1,6 @@
 # Track index: every audio file in this release
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 22 mp3 files, 9.38 MB in total (the largest is under 1.3 MB). Lengths, channels and sample rates were read from each file with `ffprobe`. "Section" is the section of `SONG-GUIDE.md` that explains the track; the figures are in `../figures/`. The audio and figures are licensed CC BY 4.0 (see `../../LICENSE-MEDIA.md`). These are sonifications of published numbers and mock data, not measurements.
 

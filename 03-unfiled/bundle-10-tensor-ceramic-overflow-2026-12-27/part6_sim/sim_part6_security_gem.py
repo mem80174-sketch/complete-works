@@ -180,7 +180,7 @@ def main():
         "C_gem_silicon_hybrids": sim_gem_silicon_hybrids(),
         "D_adaptive_stiffness_substrates": sim_adaptive_stiffness(),
     }
-    out_dir = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/part6_sim"
+    out_dir = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27/part6_sim"
     os.makedirs(out_dir, exist_ok=True)
     out_json = os.path.join(out_dir, "PART6-SIM-RESULTS.json")
     with open(out_json, "w") as f:

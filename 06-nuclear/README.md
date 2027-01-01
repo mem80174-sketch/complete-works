@@ -1,13 +1,17 @@
-# `06-nuclear/`
+# 06-nuclear/
 
-Peaceful nuclear containment dossier, nuclear-private runs, nuclear energy-only review, and civilian/safety-only design notes.
+## What Is In Here and Where to Look First
 
-- **Files:** 131
+Strictly civilian passive nuclear containment, decay-heat removal, and safety-only design records.
+
+- **Files:** 133
 - **Size:** 1.35 MB
 
-## Scope Boundary
+### Most Useful Starting Files
 
-Nuclear design notes in this folder cover peaceful civilian energy and safety/containment improvements only.
+- [dossiers/IMPROVED-DESIGN.md](dossiers/IMPROVED-DESIGN.md): Civilian passive containment and safety synthesis
+- [../01-how-its-made/22-standalone-peaceful-nuclear-containment-BUILD-GUIDE.md](../01-how-its-made/22-standalone-peaceful-nuclear-containment-BUILD-GUIDE.md): Plain-English civilian containment build guide
+- [../02-filed/56-peaceful-energy-containment-and-passive-safety-concept-sensitive/spec-56.txt](../02-filed/56-peaceful-energy-containment-and-passive-safety-concept-sensitive/spec-56.txt): Filed civilian containment specification
 
 ## Subfolders
 

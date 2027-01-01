@@ -1,6 +1,6 @@
 import json,sys,csv
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/matrix/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
+R='repo-path/legal/09-new-ideas/run-pick5-/matrix/'
 fl=['water','dielectric (fluorinated class)','oil (mineral-oil class)']; mats=['Al','Cu']; tiers=['C','M','P']
 LIC=['Sell','License','Rent']; TER=['US only','US + allies','Global']
 Hn=4; sh=10+1   # 10 plain shapes + hybrid

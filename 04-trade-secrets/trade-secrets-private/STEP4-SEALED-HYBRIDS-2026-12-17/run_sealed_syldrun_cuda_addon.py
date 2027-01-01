@@ -2,7 +2,7 @@
 """
 Private Sealed-Vault Syldrun CUDA Step 4 Add-On Combine & Hybrid Tracks
 Date: Thursday, Dec 17, 2026 (America/Los_Angeles)
-STRICTLY PRIVATE - STAYS INSIDE /workspace/legal/trade-secrets-private/ ONLY.
+STRICTLY PRIVATE - STAYS INSIDE repo-path/legal/trade-secrets-private/ ONLY.
 Stdout prints ONLY safe aggregate counts and file paths (zero sealed content).
 """
 import os, sys, re, math, hashlib
@@ -13,9 +13,9 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 from reportlab.lib.units import inch
 
-VAULT = '/workspace/legal/trade-secrets-private'
+VAULT = 'repo-path/legal/trade-secrets-private'
 OUT = os.path.join(VAULT, 'STEP4-SEALED-HYBRIDS-2026-12-17')
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from step4_scorer import hub_fair_scores, top10_concentration
 
 def ascii_clean(s):

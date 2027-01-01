@@ -3,7 +3,7 @@ MODELED (simple model, pointer only), ASSUMED (sweep input), CARRIED (value copi
 No nuclear, blast, weapon or element-change numbers are computed here (non-harm boundary; small energy-only units only)."""
 import json, math, os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'PRIVATE_SIMS.json')
-R2 = json.load(open('/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/sims/SIMS.json'))
+R2 = json.load(open('repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/sims/SIMS.json'))
 S = {}
 def put(k, label, unit, w, m, b, verdict, src='', tier='', cls=''):
     S[k] = dict(label=label, unit=unit, worst=w, mid=m, best=b, verdict=verdict, src=src, tier=tier, cls=cls)

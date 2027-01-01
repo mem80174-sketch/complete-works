@@ -1,6 +1,6 @@
 import json,re,sys,os
-O='/workspace/legal/every-invention-audit-2026-12-29/'
-L='/workspace/legal/'
+O='repo-path/legal/every-invention-audit-2026-12-29/'
+L='repo-path/legal/'
 D=L+'filings-rigor-review-2026-12-28/work/txt/'
 E=[json.loads(l) for l in open(O+'v1/work_entries.jsonl')]
 def ex(p): return p.replace('T/',D).replace('N/',L+'09-new-ideas/').replace('S/',L+'trade-secrets-private/').replace('L/',L)

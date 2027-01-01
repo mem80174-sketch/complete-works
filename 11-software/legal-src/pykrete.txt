@@ -2,8 +2,8 @@
 
 Canvas "Pykrete-X: the WWII ice ship material, verified and modernised" (https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/cee57887-fb93-4824-8c72-72c9fe6beb4d):
 
-import { Page, Section, Text, Callout, Properties, Rows, Table, Bars, Scatter, Segmented, Toggle, Select, Input, Steps, BulletList, LinkCards, TableOfContents, Status, Grid, ProsCons, Quote, Metrics, StackedBars, Button, useState, useMemo, useEffect, useGrokTheme } from "grok/canvas";
-import type { CSSProperties } from "grok/canvas";
+import { Page, Section, Text, Callout, Properties, Rows, Table, Bars, Scatter, Segmented, Toggle, Select, Input, Steps, BulletList, LinkCards, TableOfContents, Status, Grid, ProsCons, Quote, Metrics, StackedBars, Button, useState, useMemo, useEffect, useProject-toolingTheme } from "project-tooling/canvas";
+import type { CSSProperties } from "project-tooling/canvas";
 
 type Mat = { name: string; rho: string; comp: number; compD: string; ten: number; tenD: string; floats: string; fire: string; ballistic: string; cooling: string; src: string; heavy: boolean };
 
@@ -39,7 +39,7 @@ function fmt(v: number, digits: number): string {
 }
 
 function CrossSection() {
-  const t = useGrokTheme();
+  const t = useProject-toolingTheme();
   const c = t.dataviz.categorical;
   const layers: { label: string; h: number; color: string; note: string }[] = [
     { label: "Strike and wear skin", h: 26, color: t.dataviz.other, note: "10–20 mm UHMWPE or HDPE sheet; sacrificial on deck" },
@@ -110,7 +110,7 @@ function clamp01(x: number): number {
 }
 
 function HullAnim({ scheme, playing }: { scheme: Scheme; playing: boolean }) {
-  const t = useGrokTheme();
+  const t = useProject-toolingTheme();
   const c = t.dataviz.categorical;
   const [ph, setPh] = useState<number>(0);
   useEffect(() => {
@@ -172,7 +172,7 @@ function HullAnim({ scheme, playing }: { scheme: Scheme; playing: boolean }) {
 }
 
 function BuildAnim({ playing }: { playing: boolean }) {
-  const t = useGrokTheme();
+  const t = useProject-toolingTheme();
   const c = t.dataviz.categorical;
   const f = t.font.family;
   const [m, setM] = useState<number>(0);

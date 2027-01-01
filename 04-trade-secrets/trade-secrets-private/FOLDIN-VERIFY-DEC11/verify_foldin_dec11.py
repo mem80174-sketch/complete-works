@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Dec 11, 2026 fold-in: finalize summary files, then verify (leaks, dashes, verdict words, permissions) and write the public log.
 import os, re, json, hashlib, subprocess, csv, io, datetime, sys
-B = '/workspace/legal/09-new-ideas/'
-PRIV = '/workspace/legal/trade-secrets-private/'
+B = 'repo-path/legal/09-new-ideas/'
+PRIV = 'repo-path/legal/trade-secrets-private/'
 st = json.load(open(PRIV + 'FOLDIN-BACKUPS-DEC11/foldin-state.json'))
 cfg = json.load(open(B + 'COMBINED-CLAIMS-REVIEW-DEC11/scripts/phase3-claims.json'))
 CR = B + 'COMBINED-CLAIMS-REVIEW-DEC11/'
@@ -82,7 +82,7 @@ for k, p in files:
     if vs: (res['verdict'] if len(vs) > len(v0) or not ot else res['verdict_pre'])[rel] = (len(v0), len(vs), sorted(set(x.lower() for x in vs)))
 # permissions
 perm = {}
-for d in [PRIV, '/workspace/legal/private/', '/workspace/legal/nuclear-private/']:
+for d in [PRIV, 'repo-path/legal/private/', 'repo-path/legal/nuclear-private/']:
     bad_d = sum(1 for r_, ds, fs in os.walk(d) for x in [r_] if (os.stat(x).st_mode & 0o777) != 0o700)
     bad_f = sum(1 for r_, ds, fs in os.walk(d) for x in fs if (os.stat(os.path.join(r_, x)).st_mode & 0o777) != 0o600)
     nd = sum(1 for _ in os.walk(d)); nf = sum(len(fs) for _, _, fs in os.walk(d))

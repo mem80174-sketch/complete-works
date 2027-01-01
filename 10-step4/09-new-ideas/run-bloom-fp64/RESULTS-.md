@@ -16,7 +16,7 @@ The words (verbatim):
 
 ## 1. Search for "bloom" (deep, multi-keyword)
 
-**Where I looked:** `WORDS-MASTER.txt` (842 KB, every message of the main chat plus Part B and the later t-lines through), `INVENTIONS-MASTER.md` (1.25 MB), all of (filed provisional texts, packets, results files, private-log Grok/X shares, source texts, excluding binary snapshots, backups and the large public corpora), and the bot's memory.
+**Where I looked:** `WORDS-MASTER.txt` (842 KB, every message of the main chat plus Part B and the later t-lines through), `INVENTIONS-MASTER.md` (1.25 MB), all of (filed provisional texts, packets, results files, private-log project-tooling/X shares, source texts, excluding binary snapshots, backups and the large public corpora), and the bot's memory.
 
 **Variants searched (case-insensitive and whole-word):** bloom, blooming, bloomed, blooms, blossom, bloon, balloon, blume, blum, bluum, bloombox, "bloom box".
 
@@ -24,7 +24,7 @@ The words (verbatim):
 
 | Where | What | Whose |
 |---|---|---|
-| `src/swiftforge.txt`, `src/wellspring.txt`, `MARKET-SUPPLY-2026-11-16.md`, a Grok share log | "Bloomberg" / "BloombergNEF" as a news source name | Source citations, not your words |
+| `src/swiftforge.txt`, `src/wellspring.txt`, `MARKET-SUPPLY-2026-11-16.md`, a project-tooling share log | "Bloomberg" / "BloombergNEF" as a news source name | Source citations, not your words |
 | `ADDITIONS-RESEARCH-2026-11-20.md` | "Micro Blossom" (a quantum decoder paper) | My research note, not yours |
 | Large public corpora in the folder (KJV, Gita, Koran, MITRE, CAPEC) | "bloom"/"blossom" in ordinary text | Public texts, not yours |
 
@@ -97,7 +97,7 @@ My read on what you may have meant: if you said it in voice or a shortened word,
 - **SOFC and SOFC-gas-turbine hybrids are public.** Your own #319 run tags them PUBLIC, and Bloom holds 380 US plus 252 international patents on its SOFC platform (10-K). Do not claim the fuel cell. Any claim on #73/#74/#75 would sit on your combination (router, carrier choice, heat-paid release) only.
 - **Heat-paid hydrogen release** (#75, SOFC heat releasing LOHC or hydride hydrogen) is a coupling that may have public literature; unknown, needs a search.
 - **Freedom to operate** matters only if you make or sell a SOFC. Licensing a Bloom-class stack in a system you design is a different path than building one.
-- **Held for counsel (Dec 7, ACIS-42):** add this to her list. Nothing was filed or disclosed.
+- **Held for counsel (Dec 7, ref-item):** add this to her list. Nothing was filed or disclosed.
 
 ## 3. Comparison B: your GPU block and crystal unit running ETH Zurich's FP64 trick (Ozaki II)
 

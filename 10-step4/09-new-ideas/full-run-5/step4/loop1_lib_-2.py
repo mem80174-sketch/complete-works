@@ -2,7 +2,7 @@
 import json, sys, signal, importlib.util, os, time, traceback, math
 #  WRITE GUARD: any write outside full-run-/ is redirected into full-run-/scratch/redirected--stage1/ (parent: write nowhere else)
 import builtins as _b, os as _os2
-_RUN='/workspace/legal/09-new-ideas/full-run-/'; _RED=_RUN+'scratch/redirected--stage1/'; _os2.makedirs(_RED,exist_ok=True)
+_RUN='repo-path/legal/09-new-ideas/full-run-/'; _RED=_RUN+'scratch/redirected--stage1/'; _os2.makedirs(_RED,exist_ok=True)
 _open0=_b.open
 def _gopen(f,mode='r',*a,**k):
     if isinstance(f,str) and any(c in mode for c in 'wax+'):
@@ -13,9 +13,9 @@ def _gopen(f,mode='r',*a,**k):
 _b.open=_gopen
 _chmod0=_os2.chmod
 
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib
-G='/workspace/legal/'; R=G+'09-new-ideas/full-run-/'
+G='repo-path/legal/'; R=G+'09-new-ideas/full-run-/'
 reg=json.load(open(G+'09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 class TO(Exception): pass
 def h(s,f): raise TO()

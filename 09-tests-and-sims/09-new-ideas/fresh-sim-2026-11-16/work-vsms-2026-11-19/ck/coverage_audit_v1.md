@@ -50,7 +50,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | superfluids-ionization | 4 | earlier-screen | exotic.py screen; no combine knob | #0803, #0924, #0925, #0926 |
 | reverse-loop-pump | 10 | earlier-screen | solved-by-test items; no combine knob | #0733, #0738, #0739, #0741, #0742, #0808, #0810, #0867, #0892, #0973 |
 
-## Idea-like messages that matched no class (134): please review
+## Idea-like messages that matched no class (134): review
 
 | Message | Text (first 160 chars) |
 |---|---|
@@ -84,7 +84,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | #0384 |  |
 | #0389 | Can we improve the 3 designs |
 | #0398 |  |
-| #0403 | Yes please make.it correct |
+| #0403 | Yes make.it correct |
 | #0420 |  |
 | #0454 |  |
 | #0465 | ? |
@@ -105,7 +105,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | #0625 | ? |
 | #0628 |  😌 |
 | #0632 |  |
-| #0660 | A please make sure no loss period |
+| #0660 | A ensure no loss period |
 | #0692 |  |
 | #0694 |  |
 | #0696 |  |
@@ -157,7 +157,7 @@ Messages read: 1279 (Part A of WORDS-MASTER.txt). Keyword triage; one message ca
 | #0995 |  👌 |
 | #0999 |  |
 | #1006 |  |
-| #1013 | Make sure all combos are tried |
+| #1013 | ensure all combos are tried |
 | #1015 |  |
 | #1025 |  |
 | #1041 |  |

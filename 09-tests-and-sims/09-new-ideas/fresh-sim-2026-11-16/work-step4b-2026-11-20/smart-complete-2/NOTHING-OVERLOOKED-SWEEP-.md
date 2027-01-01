@@ -121,7 +121,7 @@ Core already-quantified the (H1–H7) stay the exhaustive core; new quantified t
 
 ## Syldrun Section-D items added this pass
 - HALSR1 : ARCHIVE, LIBRARY, and STORAGE ROOMS inside the AI's self-contained areas.
-- HIPRES1 (+): standing inventorship-preservation command (route+log to project; no silent auto-adopt) plus secure, provenance-stamped hand-off and integrity-checked, access-controlled backups/saves/logs in those rooms. Also relevant to ACIS-2. Design/process safeguard tied to the counsel-list AI-inventorship question. Nothing filed.
+- HIPRES1 (+): standing inventorship-preservation command (route+log to project; no silent auto-adopt) plus secure, provenance-stamped hand-off and integrity-checked, access-controlled backups/saves/logs in those rooms. Also relevant to ref-item. Design/process safeguard tied to the counsel-list AI-inventorship question. Nothing filed.
 - HCARDS1 : cards-and-solve pattern (hint-free numbered cards/options, not finished inventions; project solves/decides). Tied to HIPRES1 + HALSR1. Mirrors the sealed-suggestion/card process already used. Nothing filed.
 - HALSR1, HIPRES1, HCARDS1, and HOBS1 (view-only observers) are in `D_run` as architecture/process rows (design only — no invented containment score). `s4b_allthings.py` `__main__` was not run, so historical `ck/allthings_main.json` was not overwritten.
 - HOBS1 (/ pt1862u): view-only observers cannot be touched or tampered with; they make temporary secure connections to the contained "brains" while those brains sit secure in temporary isolated spaces, to update them; one or as many as  already-handled "bad things," but can cover that path too if needed.

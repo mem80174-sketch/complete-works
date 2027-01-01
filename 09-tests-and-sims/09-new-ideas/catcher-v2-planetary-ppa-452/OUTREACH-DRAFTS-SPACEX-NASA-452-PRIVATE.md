@@ -17,7 +17,7 @@ Teaser: `BLIND-NDA-TEASER-452.pdf` (1 page, mode 600, leak scan 0 hits). Do not 
 | media@spacex.com | Trademark / media only - do not use | https://www.spacex.com/trademark |
 | Written: Corporate Secretary, Space Exploration Technologies Corp., 1 Rocket Road, Starbase, TX 78725; IR email investors@spacex.com | Shareholders / investors | https://ir.spacex.com/faqs-and-contact/default.aspx |
 
-SpaceX policy (https://www.spacex.com/trademark, re-read Dec 22, 2026): cannot accept or consider unsolicited materials or ideas; "Unless we have a prior agreement with you, please don't submit unsolicited materials"; anything submitted anyway may be used by SpaceX "without any liability or payment". So the SpaceX first email asks only for the right contact and a mutual NDA (prior agreement); no teaser attached, no application number.
+SpaceX policy (https://www.spacex.com/trademark, re-read Dec 22, 2026): cannot accept or consider unsolicited materials or ideas; "Unless we have a prior agreement with you, don't submit unsolicited materials"; anything submitted anyway may be used by SpaceX "without any liability or payment". So the SpaceX first email asks only for the right contact and a mutual NDA (prior agreement); no teaser attached, no application number.
 
 ### NASA (verified on live nasa.gov pages)
 | Address | Role | Source |

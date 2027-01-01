@@ -5,7 +5,7 @@ Black-and-white vector line drawings, USPTO margins, ASCII labels only.
 """
 import os, sys
 os.umask(0o077)
-BASE = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27"
+BASE = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27"
 sys.path.insert(0, BASE + "/build_scripts")
 import build_drawings as bd
 from reportlab.pdfgen import canvas

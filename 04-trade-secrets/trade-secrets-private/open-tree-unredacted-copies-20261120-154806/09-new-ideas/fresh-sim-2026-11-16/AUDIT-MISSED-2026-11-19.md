@@ -120,7 +120,7 @@ Quantum under-represented: Q1 (one check), Q2 (links, timing, compute parts), Q1
 
 ---
 
-## 6. Please check in the main chat (could not be read here)
+## 6. check in the main chat (could not be read here)
 
 - Did the owner ever write "BAs", "boron arsenide", "cubic" or a film / molecule design? (P1, P3). If not, the "the word" labels in C6, group 1 U2, the SEALED-25 card and the DM tier line must change to optional (a numbered choice) before anything leaves the box.
 -: confirm the exact wording and time ("Include my new mats creations"); it is missing from `project-WORDS-FROM-CHAT.txt`.

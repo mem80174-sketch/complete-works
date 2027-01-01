@@ -9,9 +9,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path("/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
+ROOT = Path("repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-")
 PUB = ROOT / "PUBLIC-SONG"
-CREDIT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT = "the project, with the AI assistant review (Project-tooling Bot)"
 PRIVACY = "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded. The wording 7 (the month) remains allowed where that month marker is already used."
 SR = 44100
 PING = 0.00309 * (2 ** 9)  # 1.58208 Hz

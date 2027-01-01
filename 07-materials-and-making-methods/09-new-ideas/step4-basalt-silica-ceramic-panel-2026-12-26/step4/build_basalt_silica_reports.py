@@ -5,7 +5,7 @@ SEALED-SUGGESTIONS.md (mode 600), and HTML for PDF rendering."""
 import os, json, html, re, base64
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-basalt-silica-ceramic-panel-2026-12-26"
+RUN = "repo-path/legal/09-new-ideas/step4-basalt-silica-ceramic-panel-2026-12-26"
 with open(os.path.join(RUN, "step4", "COMBINE-RESULTS.json"), encoding="utf-8") as f:
     comb = json.load(f)
 with open(os.path.join(RUN, "step4", "SIM-RESULTS.json"), encoding="utf-8") as f:

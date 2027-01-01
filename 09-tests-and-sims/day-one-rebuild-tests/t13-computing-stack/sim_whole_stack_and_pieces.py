@@ -1,7 +1,7 @@
 """Whole Computing Stack (HBM to Rack) TOGETHER, then each piece separately, pulling exact measured numbers from bench_cpu.json."""
 import json
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
 bench = json.load(open(f"{work}/raw/bench_cpu.json"))
 g = {r["format"]: r for r in bench["gemm_1024_outlier1pct"]}
 fp32 = g["Standard FP32 (NumPy BLAS)"]

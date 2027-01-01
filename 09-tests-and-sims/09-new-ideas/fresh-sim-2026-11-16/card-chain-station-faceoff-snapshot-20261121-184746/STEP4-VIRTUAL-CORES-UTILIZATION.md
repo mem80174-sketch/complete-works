@@ -3,7 +3,7 @@
 **Logged:**;, America/Los_Angeles
 **Evaluated:**, America/Los_Angeles
 **Credit:** 100% the project. review is not a co-inventor. Public vCPU / SMT / logical-core practice standing alone is PUBLIC (PVCPU1).
-**Fold:** into existing **#139 / HVCORE1** (notes on #107, #125, #140). “Please” is approval to fold them in and sim the utilization gain, not a new unique row. never issued, not a miss.
+**Fold:** into existing **#139 / HVCORE1** (notes on #107, #125, #140). “” is approval to fold them in and sim the utilization gain, not a new unique row. never issued, not a miss.
 
 ## Direct answers
 

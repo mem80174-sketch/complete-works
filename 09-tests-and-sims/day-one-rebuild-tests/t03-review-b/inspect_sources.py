@@ -1,6 +1,6 @@
 import csv, json, re, collections, hashlib, os, datetime
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t03-review-b"
 
 # 1. Write SNAPSHOT.txt (frozen input hashes at start)
@@ -16,8 +16,8 @@ snap_files = [
     f"{base}/dossiers/108-drop-pods.md",
     f"{base}/dossiers/110-moon-and-mars-mission-plans.md",
     f"{base}/tests/t03-review-a/COMBOS-OWED.csv",
-    "/workspace/legal/filings-rigor-review-2026-12-28/work/txt/49.txt",
-    "/workspace/legal/filings-rigor-review-2026-12-28/work/txt/61.txt",
+    "repo-path/legal/filings-rigor-review-2026-12-28/work/txt/49.txt",
+    "repo-path/legal/filings-rigor-review-2026-12-28/work/txt/61.txt",
 ]
 with open(f"{work}/SNAPSHOT.txt", "w") as sf:
     sf.write(f"Frozen snapshot created: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S %Z')}\n")
@@ -50,7 +50,7 @@ for mid, txt in new_hits:
     print(f"  {mid}: {txt}")
 
 # 3. Extract 61.txt key specs (Bundle 11: nozzle, skirt, drop pods, interlock, screw-jack, landing legs)
-L61 = open("/workspace/legal/filings-rigor-review-2026-12-28/work/txt/61.txt", errors="ignore").read().splitlines()
+L61 = open("repo-path/legal/filings-rigor-review-2026-12-28/work/txt/61.txt", errors="ignore").read().splitlines()
 print(f"\n61.txt total lines: {len(L61)}")
 for i, l in enumerate(L61, 1):
     s = l.strip()

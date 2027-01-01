@@ -100,6 +100,6 @@ results["sim_fading_noise_wave_tuning_needs_sim"] = {
     "verdict": "NEEDS_SIM - retained in combine and registry without invented coherence multiplier (bench/Lindblad solver required)",
 }
 
-out_path = "/workspace/legal/09-new-ideas/run-step4-all-against-all-/step4/SIM-RESULTS-OPEN-.json"
+out_path = "repo-path/legal/09-new-ideas/run-step4-all-against-all-/step4/SIM-RESULTS-OPEN-.json"
 json.dump(results, open(out_path, "w"), indent=2)
 print("=== OPEN SIMS PASSED ===", len(results), "suites verified (all assertions passed)")

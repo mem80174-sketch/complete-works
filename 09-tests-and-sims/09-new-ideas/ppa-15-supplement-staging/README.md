@@ -1,4 +1,4 @@
-# PPA-15 supplement staging — isolated-space three-factory enclosure (–)
+# Spec 15 supplement staging — isolated-space three-factory enclosure (–)
 
 As of | America/Los_Angeles.
 
@@ -8,7 +8,7 @@ Inventorship: 100% the project. review is not a co-inventor.
 
 The word "teleport" here means in-system data moves through temporary shadow links that vanish as you travel. It is not a physics claim and is not over-unity.
 
-The product name Switchoff is recorded in private files and, per existing PPA-15 practice, does not go in patent claim text.
+The product name Switchoff is recorded in private files and, per existing Spec 15 practice, does not go in patent claim text.
 
  typo-accurately included "alef contains". typo-accurately clarified that as self-contains: the upload and download places. Claims use the clarified meaning, not the typo.
 

@@ -1,5 +1,5 @@
 import sys, json
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib as S
 g=dict(vars(S))
 exec(compile(open('sims_.py').read(),'sims_.py','exec'),g)

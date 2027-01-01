@@ -1,6 +1,6 @@
 import glob, re, os, shutil
 from build import *
-L='/workspace/legal'
+L='repo-path/legal'
 names={1:"PPA-1-starhitch-lifehaven.md",2:"PPA-2-px2-cold-core-module.md",3:"PPA-3-pxl-pxs-lightweight-hull.md",4:"PPA-4-wellspring-power-compute-campus.md",5:"PPA-5-sunreach-orbital-compute-and-return-packs.md",6:"PPA-6-swiftforge-fab-park.md"}
 os.makedirs('/tmp/ppa',exist_ok=True)
 for i in range(1,7):

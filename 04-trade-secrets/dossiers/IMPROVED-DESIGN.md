@@ -2,7 +2,7 @@
 
 ## 1. Summary
 
-Engineering synthesis across the 13 trade-secret dossiers in 04-trade-secrets/dossiers/ (#059 Sealed Syldrun security layers, #176 Fusion mini sun, #177 Element-changing ideas, #179 Two sealed option cards, #180 Private tuning notes, #181 Helium GEM craft, #182 Jiggly hiss heat floor, #183 Private science notes + additions, #184 Hunger & Solvency models, #186 Creature-form combos [civilian only], #187 Syldrun space-unit retrieve, and PENDING-LATER-NOTES). Note: Any public upload ends trade-secret protection immediately; see UPLOAD-NOTES.md.
+Engineering synthesis across the 13 trade-secret dossiers in 04-trade-secrets/dossiers/ (#059 Sealed Syldrun security layers, #176 Fusion mini sun, #177 Element-changing ideas, #179 Two sealed option cards, #180 Private tuning notes, #181 Helium GEM craft, #182 Jiggly hiss heat floor, #183 Private science notes + additions, #184 Hunger & Solvency models, #186 Creature-form combos [civilian only], #187 Syldrun space-unit retrieve, and PENDING-LATER-NOTES). Note: Any public upload ends trade-secret protection immediately; see repository-notes.
 
 ## 2. All Original Options, Variants, Choices, and Tiers
 
@@ -32,7 +32,7 @@ Every original item, option, variant, and tier is preserved intact below. Engine
 | --- | --- | --- | --- |
 | **Defense-in-Depth Pairing of #059 Sealed Syldrun with SPDM/TPM 2.0 + Orthogonal 4-Way Sensing** | Layer #059 sealed Syldrun options with standard cryptographic attestation (SPDM/TPM 2.0), keyed 8-plane backup hopping (#053), and physically independent 4-way sensors (#052). | Combines verified 1.64 us physical admission speed with cryptographic tamper resistance and raises multi-sensor detection from 6% to 48%. | Grounded: 10-step4/step4-dayone-2026-12-31/TESTED.csv (#052, #053, #057 rows) |
 | **Standalone PMIC Bursty-Traffic Power-Gating Profile from #180** | Extract the verified zero-residual bursty idle-leakage tuning rule from #180 into a hardware-agnostic PMIC firmware table. | TESTED.csv confirms idle-leakage wins on bursty traffic with zero penalty on uniform traffic. | Grounded: 10-step4/step4-dayone-2026-12-31/TESTED.csv (bursty idle-leakage row) |
-| **Clear Trade-Secret vs Public-Release Quarantine Checklist** | Tag every dossier in 04-trade-secrets/dossiers/ with an explicit public-release impact flag (trade-secret loss & prior-art bar warning) before any remote push. | Protects licensing leverage while keeping all technical options intact for evaluation. | **not yet tested** (IP governance & hygiene upgrade (UPLOAD-NOTES.md)) |
+| **Clear Trade-Secret vs Public-Release Quarantine Checklist** | Tag every dossier in 04-trade-secrets/dossiers/ with an explicit public-release impact flag (trade-secret loss & prior-art bar warning) before any remote push. | Protects licensing leverage while keeping all technical options intact for evaluation. | **not yet tested** (IP governance & hygiene upgrade (repository-notes)) |
 | **Civilian-Only Safety Interlocks for #176/#177 & Scope Isolation for #186** | Document mandatory civilian radiation-safety interlocks (10 CFR 20) for #176/#177 and keep #186 strictly on civilian inspection/rescue forms. | Ensures clean safety and regulatory compliance across all unfiled/private tracks. | **not yet tested** (safety & regulatory compliance upgrade) |
 
 ## 5. Known Weak Spots, Test Misses, and Fixes
@@ -41,7 +41,7 @@ All test losses, thermal/mass penalties, and unmeasured dependencies remain full
 
 | Weak Spot / Loss | Recorded Evidence (`TESTED.csv`) | Engineering Fix or Scope Boundary |
 | --- | --- | --- |
-| **Immediate loss of trade-secret status upon public upload** | UPLOAD-NOTES.md: publishing 04-trade-secrets/ publicly ends trade-secret protection. | Keep repository local-only until an explicit release/redaction decision is made. |
+| **Immediate loss of trade-secret status upon public upload** | repository-notes: publishing 04-trade-secrets/ publicly ends trade-secret protection. | Keep repository local-only until an explicit release/redaction decision is made. |
 | **Unmeasured physical claims in #176, #177, #181, #183** | TESTED.csv [depends on an unmeasured property]: require lab verification before scoring. | Gate all Tier 3 items behind third-party lab coupon/bench data. |
 
 ## 6. Comparison Against Strongest Real Industry Alternatives

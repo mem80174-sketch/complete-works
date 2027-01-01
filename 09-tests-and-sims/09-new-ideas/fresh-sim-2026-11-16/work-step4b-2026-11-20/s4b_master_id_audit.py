@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verbatim inclusion audit: every id .. has a header line in the words master; addenda map ..."""
 import re, glob, collections
-L = open("/workspace/legal/WORDS-MASTER.txt", encoding="utf-8").read().split("\n")
+L = open("repo-path/legal/WORDS-MASTER.txt", encoding="utf-8").read().split("\n")
 ids = collections.Counter()
 for l in L:
     if l.startswith("["):

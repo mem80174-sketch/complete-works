@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # G32 wave-link test for MYSTERIUM-GEM-001. Reads staged_gem files read-only; writes only in this folder.
 import json, math, os
-os.chdir('/workspace/g32_wavelink_test')
+os.chdir('repo-path/g32_wavelink_test')
 R = repr
-rb = json.load(open('/workspace/rev6-prov/staged_gem/res_boost.json'))
+rb = json.load(open('repo-path/rev6-prov/staged_gem/res_boost.json'))
 CN = ['worst','normal','best']
 out = {}
 # ---------- old model

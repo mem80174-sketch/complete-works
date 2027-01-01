@@ -79,11 +79,11 @@ chk("E13","No single worst-value loss improves on paper",not bad,str(bad))
 # 14 claims md5
 old=dict(l.split("  ",1)[::-1] for l in open("/tmp/claims_md5_derate_before.txt").read.strip.splitlines); chg=[]
 for p,h in old.items:
-    if hashlib.md5(open(p if os.path.isabs(p) else os.path.join("/workspace/legal",p),"rb").read).hexdigest!=h: chg.append(p)
+    if hashlib.md5(open(p if os.path.isabs(p) else os.path.join("repo-path/legal",p),"rb").read).hexdigest!=h: chg.append(p)
 chk("E14","Claims, nonprovisional and provisional text files unchanged (md5)",not chg,f"{len(old)} files, changed: {chg}")
 CL=f"{len(old)} files unchanged" if not chg else "CHANGED"
 # 15 appends pure
-ts=open("/tmp/tsd").read.strip; bk="/workspace/legal/backups/"; pairs=[("IDEA-PRISM-OPTICAL-STACK.md","/workspace/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md"),("DECISIONS-ROUND-2026-11-17.md",FS+"/DECISIONS-ROUND-2026-11-17.md"),("CORRECTIONS-LOG.md",FS+"/CORRECTIONS-LOG.md")]
+ts=open("/tmp/tsd").read.strip; bk="repo-path/legal/backups/"; pairs=[("IDEA-PRISM-OPTICAL-STACK.md","repo-path/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md"),("DECISIONS-ROUND-2026-11-17.md",FS+"/DECISIONS-ROUND-2026-11-17.md"),("CORRECTIONS-LOG.md",FS+"/CORRECTIONS-LOG.md")]
 bad=[]
 for n,p in pairs:
     a=open(bk+f"{n}.pre-derate-{ts}","rb").read; b=open(p,"rb").read
@@ -110,12 +110,12 @@ ok=len(TL["rows"])==36 and all(r["make"] in ("Easiest","Middle","Hardest") and r
 chk("E24","36 saved builds carry manufacturability, time and cost labels",ok)
 ok=all(r["months_case"]["best"]<=r["months_case"]["mid"]<=r["months_case"]["worst"] and r["price_idx"]["best"]<=r["price_idx"]["mid"]<=r["price_idx"]["worst"] for r in TL["rows"])
 chk("E25","Time and cost ranges are ordered best <= normal <= worst for every build",ok)
-cat=glob.glob(FS+"/CATALOG*")+glob.glob("/workspace/legal/**/CATALOG*",recursive=True)
+cat=glob.glob(FS+"/CATALOG*")+glob.glob("repo-path/legal/**/CATALOG*",recursive=True)
 chk("E26","No catalog document exists (the 8:10 AM hold)",not cat,str(cat))
 hard=[r for r in TL["rows"] if r["make"]=="Hardest"]; easy=[r for r in TL["rows"] if r["make"]=="Easiest"]
 chk("E27","Hardest builds are all T4 and never the cheapest version; easiest are never the best-in-slot version",all("T4" in r["cell"] and not r["ver"].startswith("Cheap") for r in hard) and all(not r["ver"].startswith("Best") for r in easy),f"{len(hard)} hardest, {len(easy)} easiest")
 # 23 no drawings touched
-new=subprocess.run("find /workspace/legal -path '*drawings*' -newer /tmp/claims_md5_derate_before.txt -type f | head",shell=True,capture_output=True,text=True).stdout.strip
+new=subprocess.run("find repo-path/legal -path '*drawings*' -newer /tmp/claims_md5_derate_before.txt -type f | head",shell=True,capture_output=True,text=True).stdout.strip
 chk("E23","No drawing files created or changed",not new,new)
 json.dump(dict(total=len(CHK),passed=sum(c["ok"] for c in CHK),checks=CHK,claims=CL),open(RES+"/der_checks.json","w"),indent=1)
 print(sum(c["ok"] for c in CHK),"of",len(CHK))

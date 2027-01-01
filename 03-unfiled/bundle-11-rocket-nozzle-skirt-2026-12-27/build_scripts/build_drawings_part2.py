@@ -6,7 +6,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 
 os.umask(0o077)
-OUT = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/03-DRAWINGS-BUNDLE-11.pdf"
+OUT = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27/03-DRAWINGS-BUNDLE-11.pdf"
 W, H = letter
 TOTAL = 8
 

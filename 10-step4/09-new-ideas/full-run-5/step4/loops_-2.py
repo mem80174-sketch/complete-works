@@ -1,4 +1,4 @@
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4284u as GU  #  full write guard (builtins/io/os.open, Path writes, chmod, rename, delete, mkdir, shutil)
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4284u as GU  #  full write guard (builtins/io/os.open, Path writes, chmod, rename, delete, mkdir, shutil)
 PASS=' (2026-12-03 PT)'
 #  FULL RUN copy (from the *_.py chain; that chain is NOT changed). Outputs only in full-run-/.
 #  FULL RUN: NEW copy of loops_.py (that file is NOT changed); outputs in step4/combine-/ and *- files.
@@ -9,7 +9,7 @@ executed=True only for things that actually ran here. Private/sealed items: name
 import json, re, sys, collections, time, math, copy
 #  WRITE GUARD: any write outside full-run-/ is redirected into full-run-/scratch/redirected--old-guard/ (parent: write nowhere else)
 import builtins as _b, os as _os2
-_RUN='/workspace/legal/09-new-ideas/full-run-/'; _RED=_RUN+'scratch/redirected--old-guard/'; _os2.makedirs(_RED,exist_ok=True)
+_RUN='repo-path/legal/09-new-ideas/full-run-/'; _RED=_RUN+'scratch/redirected--old-guard/'; _os2.makedirs(_RED,exist_ok=True)
 _open0=_b.open
 def _gopen(f,mode='r',*a,**k):
     if isinstance(f,str) and any(c in mode for c in 'wax+'):
@@ -29,7 +29,7 @@ _pl.Path.write_bytes=lambda self,*a,**k:_wb0(_redir(self),*a,**k)
 _pl.Path.chmod=lambda self,*a,**k:(_ch0(self,*a,**k) if _os2.path.abspath(str(self)).startswith(_RUN) else None)
 _chmod0=_os2.chmod
 _os2.chmod=lambda p,m,*a,**k: _chmod0(p,m,*a,**k) if _os2.path.abspath(str(p)).startswith(_RUN) else None
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; OLD='/workspace/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD); G='/workspace/legal/'
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; OLD='repo-path/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD); G='repo-path/legal/'
 sys.path.insert(0,S); sys.path.insert(0,G+'09-new-ideas/STEP4-SIM-LIBRARY')
 import kernels_t4030u as K, ships_t4030u as SH
 import sims_386_t4255u as S386, sims_t4128u as _S128
@@ -319,7 +319,7 @@ def T121_pub(R):
     ok=len(p18)==18 and not hits and 'NOT the' in v.get('verdict','')
     return ('PASS','18 PUBLIC posts in the combine as PUBLIC (PUB- prefix), not the; public math reproduced') if ok else ('FAIL',{'n':len(p18),'missing':hits})
 def T121_live_reg(R):
-    h=_h.sha256(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json','rb').read).hexdigest
+    h=_h.sha256(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json','rb').read).hexdigest
     return ('PASS','live registry unchanged during the loop (0be946b3..., = 4a8d8940 + 12 #386 entries appended)') if h.startswith('0be946b37e2c') else ('FAIL',h)
 DED.update({
  'test__gate_models_executed':T121_ran,
@@ -404,7 +404,7 @@ def T152_superseded(R):
     v=str(R.get('needs_liftoff_massratio_derived_',{}).get('verdict',''))
     return ('PASS',' shell-only mass ratio kept recorded and marked SUPERSEDED (not the vehicle)') if v.startswith('SUPERSEDED') else ('FAIL',v[:80])
 def T159_words(R):
-    a=json.load(open('/workspace/legal/09-new-ideas/full-run-/scratch/WORDS-LOAD-AUDIT-.json'))
+    a=json.load(open('repo-path/legal/09-new-ideas/full-run-/scratch/WORDS-LOAD-AUDIT-.json'))
     inc=json.load(open(C91+'INCLUSION-PER-MESSAGE-.json')); ids=[x.get('id') for x in inc if isinstance(x,dict)]
     mx=max(int(i[1:-1]) for i in ids if i and re.match(r't\d+u$',i))
     ok=mx>=4284 and len(ids)==C.get('msgs')

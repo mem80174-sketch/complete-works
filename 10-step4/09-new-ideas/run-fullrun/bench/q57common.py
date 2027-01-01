@@ -3,7 +3,7 @@ only from tokens query-aware did NOT pick ("fills only its misses"); (b) gap-tar
 query-aware's misses (evicted tokens outside the lag top-R set). Equal memory: always C resident + R=32 recall slots.
 Reuses the  bench (read-only import)."""
 import os, sys
-B3 = '/workspace/legal/09-new-ideas/bench-sw-cuda-/step4'
+B3 = 'repo-path/legal/09-new-ideas/bench-sw-cuda-/step4'
 sys.path.insert(0, B3)
 import rcommon as rc
 import numpy as np

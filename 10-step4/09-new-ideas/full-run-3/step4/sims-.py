@@ -6,12 +6,12 @@ Nothing into #386. Build templates out.
 """
 import math, json, os, sys
 from pathlib import Path
-sys.path.insert(0, '/workspace/legal/09-new-ideas/full-run-/step4')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/full-run-/step4')
 from kernels_t4030u import W, r
 import ships_t4030u as sh
 
-OUT = Path('/workspace/legal/09-new-ideas/full-run-')
-REG_PATH = Path('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
+OUT = Path('repo-path/legal/09-new-ideas/full-run-')
+REG_PATH = Path('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
 STAMP = '2026-12-02 - LIVE ADD (executed first-order, not a maxloop)'
 
 def band(frac, sea):

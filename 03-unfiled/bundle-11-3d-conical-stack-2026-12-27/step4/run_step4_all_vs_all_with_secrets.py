@@ -3,16 +3,16 @@
 for Part V (Bundle 11 wave folded into MYSTERIUM-BUNDLE-10 Part V), Dec 27, 2026 ().
 
 STRICTLY PRIVATE OUTPUTS (mode 600):
-  /workspace/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-ALL-VS-ALL-WITH-SECRETS-PRIVATE.md
-  /workspace/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-ALL-VS-ALL-WITH-SECRETS-PRIVATE.json
+  repo-path/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-ALL-VS-ALL-WITH-SECRETS-PRIVATE.md
+  repo-path/legal/bundle-11-3d-conical-stack-2026-12-27/STEP4-ALL-VS-ALL-WITH-SECRETS-PRIVATE.json
 """
 import os, sys, re, json, collections, datetime
 os.umask(0o077)
 import numpy as np
 
-RUN = "/workspace/legal/bundle-11-3d-conical-stack-2026-12-27"
+RUN = "repo-path/legal/bundle-11-3d-conical-stack-2026-12-27"
 R = os.path.join(RUN, "step4")
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 fin35_src = open(G + "09-new-ideas/full-run-/step4/run_combine__fin35.py").read
 pre_src = fin35_src[:fin35_src.index("ALL=items+pubitems+")]

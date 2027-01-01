@@ -5,7 +5,7 @@
 |---|---|---|---|---|---|
 | Tapered tree/root/vein all-direction spreading | "?" |, | Bundle 10 Sec. 8C.6, Claim 94, Table 14 | sim_flashpoint_roots_maxloops.py (taper, cooling) | Included |
 | Unequal direct-to-exit paths + Flashpoints | "." |, | Bundle 10 Sec. 8C.6, Claims 95-96, Table 14 | same (routes, Flashpoint placement) | Included |
-| Step 4 max ceiling loops | "Step4 please max ceiling loops" |, | STEP4-FLASHPOINT-ROOTS-MAXLOOPS-PRIVATE.md/.json; 7 optimization loops | step4/run_step4_flashpoint_roots_.py | Done |
+| Step 4 max ceiling loops | "Step4 max ceiling loops" |, | STEP4-FLASHPOINT-ROOTS-MAXLOOPS-PRIVATE.md/.json; 7 optimization loops | step4/run_step4_flashpoint_roots_.py | Done |
 | Fold into Bundle 10 |  |, | Bundle 10 Sec. 8C.6 | n/a | Done |
 
 ## Sim coverage

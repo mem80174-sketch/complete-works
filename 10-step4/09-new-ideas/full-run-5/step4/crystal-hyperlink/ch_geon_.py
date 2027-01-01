@@ -3,7 +3,7 @@
 import json,os,sys
 H=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,H)
 import ch_sweep7_t4460u as S
-SD='/workspace/legal/09-new-ideas/full-run-/sealed--fin11/'
+SD='repo-path/legal/09-new-ideas/full-run-/sealed--fin11/'
 def open_part:
     return dict(what=' GEON idea in the hidden-particle branch (the-OPEN)',
         the='geons remind the owner of an orb seen rising in a large explosion cloud (visual detail kept in the sealed file only)',

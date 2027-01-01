@@ -44,7 +44,7 @@ for nu_cst in (20, 100, 500, 1000):
   visc_res[nu_cst] = dict(window=win, stable=stable.copy, Mrt=Mrt.copy, Mfa=Mfa.copy); print(nu_cst, win[:6], flush=True)
 best_nu = max(visc_res, key=lambda v: len(visc_res[v]['window'])) if any(visc_res[v]['window'] for v in visc_res) else 1000
 stable, Mrt, Mfa = visc_res[best_nu]['stable'], visc_res[best_nu]['Mrt'], visc_res[best_nu]['Mfa']; win = visc_res[best_nu]['window']
-R = dict(credit="the project, with the AI assistant review (Grok Bot)",
+R = dict(credit="the project, with the AI assistant review (Project-tooling Bot)",
   inverted_layer=dict(ref="Apffel, Novkoski, Eddi & Fort, 'Floating under a levitating liquid', Nature 585, 48 (2020)", fluid="%g cSt PDMS, 5 mm layer, 20 mm container ASSUMED" % NU_CST,
      model="Linear interface modes with gravity reversed; vertical vibration Gamma = A w^2/g enters as parametric forcing; viscous damping 2 nu k^2 + bottom friction; Floquet multipliers over one period. Lower bound: Rayleigh-Taylor modes (k < k_c) stabilized; upper bound: Faraday modes stay quiet.",
      capillary_k_c_per_m=kc, capillary_length_mm=1e3/kc, windows_by_viscosity_cSt={str(v): visc_res[v]['window'] for v in visc_res}, plotted_viscosity_cSt=best_nu,

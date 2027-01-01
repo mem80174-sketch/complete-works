@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PRIVATE card sheets for project, : TC1, TC2, X2.
 
-Stays only in /workspace/legal/trade-secrets-private/card-sheets/.
+Stays only in repo-path/legal/trade-secrets-private/card-sheets/.
 Recites already-sealed prompts so the owner can decide. Does not recommend.
 Does not extend any making or growth method.
 """
@@ -301,7 +301,7 @@ def render(code, title, catalog, about, sealed_prompt, model, diag, opts, trade,
 
     md = (
         f"# PRIVATE Card {code} — {title}\n\n"
-        f"**PRIVATE. Stays only in** `/workspace/legal/trade-secrets-private/card-sheets/`.\n"
+        f"**PRIVATE. Stays only in** `repo-path/legal/trade-secrets-private/card-sheets/`.\n"
         f"Do not copy into open files.\n\n"
         f"**Status:** not applied. Waiting on your decision. 20 Nov 2026, Pacific Time.\n\n"
         f"**Read first.** Neutral choice card. It does not recommend an answer. the analysis is not an inventor. "

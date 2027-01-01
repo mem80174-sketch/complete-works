@@ -1,8 +1,8 @@
 import json,sys,os,subprocess,markdown,csv,re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import simlib as S
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-D='/workspace/legal/09-new-ideas/run-pick4-/'; RA='/workspace/legal/09-new-ideas/run-all-/step4/'
+D='repo-path/legal/09-new-ideas/run-pick4-/'; RA='repo-path/legal/09-new-ideas/run-all-/step4/'
 run=json.load(open(RA+'COMBINE--RUNALL.json')); base=json.load(open(RA+'COMBINE--BASE.json')); ns=json.load(open(RA+'NEEDS-SIM-CHECK-.json'))
 TESTS=os.environ.get('TESTS','244/244'); CK=os.environ.get('CK','see section 11')
 SB=S.standard_fin_block_t3276u; HY=S.hybrid_fin_option_t3276u; FL=S.fin_flow_length_sensitivity_t3276u; XC=S.filing_drawing_numeral_crosscheck_t3276u; P20=S.ppa20c_build_detail_t3276u; TF=S.template_fix_t3276u; SC=S.sealed_choices_t3276u
@@ -179,7 +179,7 @@ rows=[('Picks 1-4 yes','""','','PICK--1..4 -> ppa20c_build_detail, filing_drawin
 ('Pick 3 condition','""','','COND--3 -> standard_fin_block_ (792 modes, 2,376 offerings)','.test_standard_block_tiers_kept','the'),
 ('Send 4 please','"Send 4 please. I fell asleep"','','logged; the 4 sealed choices were sent by the parent','words log','the')]
 open(D+'INCLUSION-MATRIX-.md','w').write("# INCLUSION MATRIX — \nEvery one of the %d messages in the words log (day one through ) checked (INCLUSION-PER-MESSAGE-.json; mean coverage %s; flagged %d older chat rows).  is a placeholder (words not supplied).\n\n| Item | The words (verbatim) | Msg | Where | Test | Owner |\n|---|---|---|---|---|---|\n"%(run['msgs'],run['mean_cov'],run['flagged'])+''.join('| %s | %s | %s | %s | %s | %s |\n'%r for r in rows))
-reg=[s for s in json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
+reg=[s for s in json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))['sims'] if s['function'].endswith('_')]
 sc_="# SIM COVERAGE — \n- Registry %d sims (+%d). Ran OK %d; errors %s; needs_sim %d; unserved new keys %d; picks unserved %d; skipped %d; missing %d.\n- Tests %s (234 + 10 in ).\n"%(ns['registry_sims'],len(reg),ns['ran_ok'],ns['errors'] or 'none',ns['needs_sim'],len(ns['unserved_new_keys']),len(ns['picks_unserved']),ns['combine_skipped'],len(ns['missing_in_combine']),TESTS)+''.join('  - %s -> %s\n'%(', '.join(s['serves']),s['function']) for s in reg)
 open(D+'SIM-COVERAGE-.md','w').write(sc_)
 open(D+'NO-MISSES-.md','w').write("# NO-MISSES — \nMessages checked %d; mean coverage %s; flagged %d (older chat rows; none new). New: ,  ( still a placeholder). Ideas / instructions found 7; all handled:\n\n| The words | Where |\n|---|---|\n| \"Send 4 please\" | parent sent the sealed choices; logged |\n| \"1 yes and thank you\" | PPA-20C draft (ppa-20c/PPA-20C-DRAFT.pdf) |\n| \"2 yes please\" | template-fix addendum + 18-filing cross-check |\n| \"3 yes\" | standard fin block (STANDARD-FIN-BLOCK-) |\n| \"\" | 792 selectable modes, 2,376 offerings, C / M / P tiers, three trees, sell / license / rent; COND--3 |\n| \"4 yes\" | hybrid fin option mode (default OFF) |\n| standing parts-and-assembly rule | PPA-20C + addendum; drawings still to draw |\n"%(run['msgs'],run['mean_cov'],run['flagged']))

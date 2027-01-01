@@ -71,7 +71,7 @@ for sa in (0.30,0.49):
         if rr:
             b=max(rr,key=lambda r:(r['notes_with_octave_pair'],-r['short_branch_cyl_m']))
             grid.append(dict(split_at_m=sa,narrowing=nar,best_short_branch_cyl_m=b['short_branch_cyl_m'],notes_with_octave_pair=b['notes_with_octave_pair'],rows_walked=len(rr)))
-json.dump(grid,open('/workspace/legal/09-new-ideas/batch2-B2-work/RUNS-TRUMPET-GRID.json','w'),indent=1)
+json.dump(grid,open('repo-path/legal/09-new-ideas/batch2-B2-work/RUNS-TRUMPET-GRID.json','w'),indent=1)
 res['grid']=grid
 best=sorted(rows,key=lambda r:(-r['notes_with_octave_pair'],r['short_branch_cyl_m']))[:8]
 res['walk_rows']=len(rows); res['best']=best
@@ -81,7 +81,7 @@ pk=peaks(lead,[b1,b2]); det=[]
 for fp,_ in pk[1:6]:
     d=dyad(lead,[b1,b2],fp); det.append((round(fp,1),int(np.argmax(d[0]))+1,int(np.argmax(d[1]))+1))
 res['bell_end_split_comparison']=dict(peaks_Hz=[round(p[0],1) for p in pk[:8]],detail=det)
-json.dump(res,open('/workspace/legal/09-new-ideas/batch2-B2-work/RUNS-TRUMPET.json','w'),indent=1)
+json.dump(res,open('repo-path/legal/09-new-ideas/batch2-B2-work/RUNS-TRUMPET.json','w'),indent=1)
 print(res['standard_peaks_Hz']); print(res['walk_rows']); 
 for b in best: print(b['split_at_m'],b['short_branch_cyl_m'],b['narrowing'],b['notes_with_octave_pair'],b['peaks_Hz'],b['detail'])
 print(res['bell_end_split_comparison'])

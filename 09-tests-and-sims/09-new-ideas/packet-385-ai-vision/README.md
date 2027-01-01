@@ -6,7 +6,7 @@ NOT FILED, NOT SIGNED, NOT SENT. Built Friday, Dec 11, 2026 (America/Los_Angeles
 
 - Specification PDF: `MYSTERIUM-VIS-001-specification.pdf` (12 pages; 0 claims in provisional; private draft claims in `private-claims-and-counsel/`)
 - Drawings PDF: `MYSTERIUM-VIS-001-drawings.pdf` (7 sheets, `1/7` through `7/7`, FIG. 1 through FIG. 7; combined total 19 sheets, <= 100, micro fee `$65.00` with signed `PTO-SB-15A-Micro-Entity.pdf`)
-- FILING-CARD.md/.pdf, PRIOR-ART-CHECK.md/.pdf (each row marked OPENED or LISTING), RUNS-DEC11.md, LEAK-CHECK.txt, CHECKSUMS.txt (verify with: sha256sum -c CHECKSUMS.txt), PTO-SB-15A-Micro-Entity.pdf (pre-filled with the owner and title, unsigned; project e-signs and dates it the owner). PTO-SB-15A-blank-unsigned.pdf is an unused blank copy kept in the folder; do not upload it
+- FILING-CARD.md/.pdf, PRIOR-ART-repository-notes/.pdf (each row marked OPENED or LISTING), RUNS-DEC11.md, LEAK-CHECK.txt, CHECKSUMS.txt (verify with: sha256sum -c CHECKSUMS.txt), PTO-SB-15A-Micro-Entity.pdf (pre-filled with the project and title, unsigned; project e-signs and dates it the project). PTO-SB-15A-blank-unsigned.pdf is an unused blank copy kept in the folder; do not upload it
 - src/: spec markdown and HTML, figure SVGs, build scripts (build_*_figs.py, packet-config.json; the shared finish and gap helper scripts were moved out of this public folder on Dec 11, 2026 and are kept in the private vault); helper library ../released-four-dec10/build_common.py is read only
 - backups/pre-dec11-packet-build/: the sources this packet was built from, untouched
 - Both versions (works today with normal equipment; with the units) and the full C0 to C4 build chain are in the spec (sections named "Version A", "Version B", "Build chain") and in FIG. 6 or FIG. 7.
@@ -38,13 +38,13 @@ Changes from the Dec 2 draft:
 
 ## Dec 17, 2026 legacy claims cleanup (Thu Dec 17, 2026, America/Los_Angeles)
 - Backup before this change: `backups/pre-legacy-cleanup-20261217-133434/`.
-- Legacy `7. CLAIMS` section extracted verbatim to the private claims draft in `private-claims-and-counsel/` (mode 600) and removed from `src/PPA-385-spec.md`, `src/PPA-385-specification.html`, and `MYSTERIUM-VIS-001-specification.pdf (formerly PPA-385-specification.pdf)`.
-- Abstract renumbered to `7. ABSTRACT`. Verified zero claims text in `MYSTERIUM-VIS-001-specification.pdf (formerly PPA-385-specification.pdf)` and 100% two-way reference-numeral match (29/29).
+- Legacy `7. CLAIMS` section extracted verbatim to the private claims draft in `private-claims-and-counsel/` (mode 600) and removed from `src/Spec 385-spec.md`, `src/Spec 385-specification.html`, and `MYSTERIUM-VIS-001-specification.pdf (formerly Spec 385-specification.pdf)`.
+- Abstract renumbered to `7. ABSTRACT`. Verified zero claims text in `MYSTERIUM-VIS-001-specification.pdf (formerly Spec 385-specification.pdf)` and 100% two-way reference-numeral match (29/29).
 - Updated totals: specification 13 pages + drawings 7 sheets = 20 sheets (under 100, micro fee $65.00 with signed PTO/SB/15A). Filing card MD/HTML/PDF and `CHECKSUMS.txt` refreshed.
 
 ## Dec 17, 2026 tiers addendum (Thu Dec 17, 2026, America/Los_Angeles)
 - Backup before this change:.
-- Specification: new section 6.17 "Product and scaling tiers" (Entry Tier, Mid Tier, Top Tier) with a three-stage build chain for the tiers (Stage 1, Stage 2, Stage 3), appended as specification page 14; also added to `src/PPA-385-spec.md` and `src/PPA-385-specification.html`.
+- Specification: new section 6.17 "Product and scaling tiers" (Entry Tier, Mid Tier, Top Tier) with a three-stage build chain for the tiers (Stage 1, Stage 2, Stage 3), appended as specification page 14; also added to `src/Spec 385-spec.md` and `src/Spec 385-specification.html`.
 - Updated totals: specification 14 pages + drawings 7 sheets = 21 sheets (under 100, micro fee $65.00 with signed PTO/SB/15A). Filing card MD/HTML/PDF, `SHA256SUMS.txt` and `CHECKSUMS.txt` refreshed.
 
 ## Current Sheet Count (Dec 18, 2026, final fix)

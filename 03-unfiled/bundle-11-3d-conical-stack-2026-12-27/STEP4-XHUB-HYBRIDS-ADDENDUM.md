@@ -1,7 +1,7 @@
 # STEP 4 ADDENDUM - PRIVATE BUNDLE 11: 3D INTERSECTING-X HUB, GEOMETRIC ROUTING LIBRARY, RIGHT-SIZED / MORPHING EXITS
 
 **Date:** Sunday Dec 27, 2026 (PT) | **Inventor:** the project | Private. Nothing filed, sent, or published.
-**the words:**, (Dec 27, 2026), logged verbatim in DEC27-BUNDLE11-WORDS-SUPPLEMENT-PRIVATE.txt. ("Please") was the go-ahead for the Cone + Mini-H + W comparison. was not available to this run and is not recorded.
+**the words:**, (Dec 27, 2026), logged verbatim in DEC27-BUNDLE11-WORDS-SUPPLEMENT-PRIVATE.txt. ("") was the go-ahead for the Cone + Mini-H + W comparison. was not available to this run and is not recorded.
 **Honesty label:** first-order software models, not taped-out silicon, not measured hardware. Civilian commercial/industrial compute only.
 **Script:** sim_bundle11_3d_xhub_hybrids.py | **Numbers:** BENCHMARK-3D-XHUB-HYBRIDS.txt / .json
 **Constants:** same as sim_bundle11_conical.py and sim_cone_htree_w.py (100 ps/mm; 90-deg corner +5% delay / +3% energy; via 2 ps per layer; mild bend +1.5% / +1%; 1.0 mm lateral pitch; 0.05 mm layer pitch; per-endpoint path-sum energy proxy).

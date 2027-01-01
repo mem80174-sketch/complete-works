@@ -1,6 +1,6 @@
 import json, os, hashlib
 os.umask(0o077)
-D="/workspace/legal/outreach/group1-dataplex/"
+D="repo-path/legal/outreach/group1-dataplex/"
 o=json.load(open(D+"03-GROUP1-STEP4-RESULTS.json"))
 CASES=["worst","mid","best"]
 def m(x):

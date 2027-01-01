@@ -13,7 +13,7 @@ import sims_t4128u as S, sims_t4152u as S2
 W=S.W; r4=S.r4; G0=S.G0; INCH=S.INCH
 PAYLOAD_PUBLIC={'payload 0 t (frame + the engines only)':0.0,'payload 100 t (PUBLIC reference, low end of the public 100-150 t class)':1.0e5,'payload 150 t (PUBLIC reference, high end)':1.5e5}
 DV_PUBLIC={'LEO 9.3 km/s incl. losses (PUBLIC, low)':9300.0,'LEO 9.7 km/s incl. losses (PUBLIC, high)':9700.0}
-CF='/workspace/legal/09-new-ideas/full-run-/CASES--VEHICLE-REQUIREMENTS.json'
+CF='repo-path/legal/09-new-ideas/full-run-/CASES--VEHICLE-REQUIREMENTS.json'
 def vehicle_requirements_t4159u:
     F,un=S2._fuels; out={}; vreq=[]; total=0; thr=[]
     Hs=sorted(S.HISH.items,key=lambda x:x[1])
@@ -55,4 +55,4 @@ def vehicle_requirements_t4159u:
 MODELS={'needs_vehicle_requirements_':vehicle_requirements_t4159u}
 if __name__=='__main__':
     import time; t0=time.time; v=vehicle_requirements_t4159u; print(v['worst'],v['mid'],v['best'],round(time.time-t0,1),'s'); print(v['verdict'])
-    json.dump({'when':time.strftime('%Y-%m-%d %H:%M %Z'),'results':{'needs_vehicle_requirements_':v}},open('/workspace/legal/09-new-ideas/full-run-/RESULTS--VEHICLE-ISOLATED.json','w'),indent=1)
+    json.dump({'when':time.strftime('%Y-%m-%d %H:%M %Z'),'results':{'needs_vehicle_requirements_':v}},open('repo-path/legal/09-new-ideas/full-run-/RESULTS--VEHICLE-ISOLATED.json','w'),indent=1)

@@ -190,10 +190,10 @@ Source: project. card answer:  (row #378, ADOPTED).: "Can my things make one tho
 Folder: `09-new-ideas/run-micron-ddr5-/` (RESULTS-.md/.pdf §8, OPTIONAL-IMPLEMENTATIONS-.md). The fit-check of existing #7 / PPA-FS-A / PN-8E1 cut-downs vs public DDR5 DIMM / SODIMM / CAMM2 limits is in RESULTS §8.
 Full-run scope (do not start until): test and keep as tiers all three stick paths — (A) JEDEC DDR5 stick with a bridge/PHY; (B) own-protocol plug-in (e.g. CXL); (C) public DDR5 plus the towers on the package — and test each of A, B, and C both with and without Syldrun; keep all of those versions as tiers. Existing optical-package C, cut-downs, and M/P stay as lesser or higher versions.
 Full run NOT started; waits for the explicit go . Logged only.
-Leftover to finish in the full run: size / height / power / thermal / interface sim of each #378 path and of the with/without-Syldrun variants (needs_sim; no figures invented); sealed OI rows map to the adopted tests (OI-M6 ≈ A, OI-M7 ≈ B, OI-M2 ≈ C) but no SKU figures are invented; counsel coverage remains OPEN (ACIS-42) — whether #378 is supported by an existing filing or needs a new provisional. Nothing filed, sent, paid, or unsealed.
+Leftover to finish in the full run: size / height / power / thermal / interface sim of each #378 path and of the with/without-Syldrun variants (needs_sim; no figures invented); sealed OI rows map to the adopted tests (OI-M6 ≈ A, OI-M7 ≈ B, OI-M2 ≈ C) but no SKU figures are invented; counsel coverage remains OPEN (ref-item) — whether #378 is supported by an existing filing or needs a new provisional. Nothing filed, sent, paid, or unsealed.
 
 ## Q56. Learned recall (/ Syldrun) retrained on recovered attention mass, plus the software-bench results — test both sides of the whole Syldrun (correction; Tue Dec 1, 2026, 1:28–)
-Source: project.: "Rerun please 🙏" (the software bench).: "." corrects that typo: "Whole * not while." Read as: include both sides of **the whole Syldrun**, meaning the full run tests **with the entire Syldrun system and without it**.
+Source: project.: "Rerun 🙏" (the software bench).: "." corrects that typo: "Whole * not while." Read as: include both sides of **the whole Syldrun**, meaning the full run tests **with the entire Syldrun system and without it**.
 Folder: `09-new-ideas/bench-sw-cuda-/` (RESULTS-.md/.pdf; sealed OPTIONAL-IMPLEMENTATIONS-.md). Measured (bench, small model, CPU, indicative): learned recall trained on attention mass is **LEVEL** with PUBLIC query-aware on GSM8K (200 questions, seed 0): the C 40.5% (81/200) vs public 40.0% (80/200), sign test p = 1.0; the A 39.5%. On wikitext-2 perplexity it is still slightly behind in all four settings (best gap +0.09 at C=128, d=1: 15.534 vs 15.442). Combined with KV3, both sides scored 43.5% (87/200), level with each other. The right-target gap is mostly closed; the RESULTS- conditional lead is still not confirmed.
 Full-run scope (do not start until): log and test all of the / software-bench items, and test **both sides of the whole Syldrun** — with the entire Syldrun system, and without the entire Syldrun system. Keep every version as a tier, including: all learned-recall variants (v0 top-set, A mass, B share, C top-32, D marks-only); PUBLIC query-aware; PUBLIC static; eviction-only; with and without KV3; and each of those with Syldrun and without Syldrun. "There's a chance it could help" stays hedged. Needs bench on larger models / hardware where that is the point of the full run.
 Full run NOT started; waits for the explicit go. Logged only.
@@ -283,7 +283,7 @@ Already partly filed: PPA-17 (64/206,028) [0075], [0076], [0081] (supercapacitor
 Run scope: combine with all the items (#85 shared buffer, #86 stores fund loop, power cubes, cooling, mats, #382); test paired vs blended per role; best pick, options as modes, test-chosen placement, full specs ; keep lesser tiers. Public hybrids reference only (PHYBCAP1). No run started. Nothing filed.
 
 ### Q64. #384 Liquid-salt drying + evaporative cooling with overnight recharge (, Wed Dec 2 2026, 10:53–) — QUEUED FOR NEXT FULL RUN
-The words (verbatim): "This principle could be useful"; "Please 😌".
+The words (verbatim): "This principle could be useful"; "😌".
 Not in the filed texts. Public reference only (PSALTAC1, Blue Frontier/NLR liquid-desiccant AC).
 Run scope: combine with all the items (waste heat from compute/power units to recharge salt, PPA-17 stores/timing, cooling loops, #383, #382, mats); best pick, options as modes, test-chosen placement, full specs ; keep lesser tiers. No run started. Nothing filed.
 
@@ -534,7 +534,7 @@ This is the go to BEGIN. It is NOT a go to start the max loop or the tests loop.
 Pre-loop only:
 - Backup. Verify protected claim checksums the way. Do not edit filed packets or the JX-PPA-040 / #386 packet.
 - Log, ingest, combine. ALL the stuff. Everything vs everything, both ways, deep, never narrow. Every Q67 item through /. Every master row. through.
-- Make sure every test, sim, and check is IN the run. Add any that are missing (register them, worst/middle/best). Do NOT execute the test/sim loop or the improvement loop yet.
+- ensure every test, sim, and check is IN the run. Add any that are missing (register them, worst/middle/best). Do NOT execute the test/sim loop or the improvement loop yet.
 - Show pre-loop results. Then STOP. The owner says when the maxloop/tests loop begins.
 - Build templates stay out. Do not invent designs. Do not output a finished best ship as the. Keep anything. Flag Star Wars afterward, not by pre-deleting. Space and water stay separate. No invented numbers. Nothing filed, sent, or paid.
 
@@ -614,7 +614,7 @@ Register only. Do NOT execute. Do NOT start the loop. Do not invent the attachme
 
 The words, verbatim: ""
 
-Order: FIRST finish the in-progress + / register-only adds. THEN rerun the full run from the start (backup, checksums, full-master ingest of ALL the stuff, never a subset, combine all vs all both ways 0 skipped, REGISTER every sim/test/check worst/middle/best, write results). PAUSE at the results. Do NOT start the maxloop, tests loop, improvement loop, or execute the registered sims. The owner still says when the loop begins.
+Order: FIRST finish the in-progress + / register-only adds. THEN rerun the full run from the start (backup, checksums, full-master ingest of ALL the stuff, never a subset, full combination vs all both ways 0 skipped, REGISTER every sim/test/check worst/middle/best, write results). PAUSE at the results. Do NOT start the maxloop, tests loop, improvement loop, or execute the registered sims. The owner still says when the loop begins.
 
 Include everything through: #393, #394, public SAFE flood methods, five answers + + only deep enough to survive all waves + quick drop submerge if possible + already-the ion/mag/polar/new mag on inner and/or outer shell, shell attachment (mags no parts connecting first; if not, perhaps Da Vinci double helix combo, screws and reverse screws and grooved indents, sprockets and spokes), the 5 are good.
 

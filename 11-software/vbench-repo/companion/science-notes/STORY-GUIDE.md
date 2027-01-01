@@ -1,6 +1,6 @@
 # Story guide: the science notes, the atlas and the sketch, with the side stories
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 Status: Published Dec 5, 2026. Written Dec 5, 2026. Companion to `../README.md` and to `../music/SONG-GUIDE.md` (which does the same job for the tracks).
 
@@ -278,4 +278,4 @@ A plain list of every noise floor, leftover, near-miss, withdrawn result, miss, 
 11. A held-up floor, a driven nuclear rhythm, and a floor that rides the waves (Addendum 8): existing clock comparisons already limit a species-dependent drift (Rosenband 2008 α̇/α = (−1.6 ± 2.3) × 10^{-17} per year; Wcisło 2018 |δα/α| < 1.6 × 10^{-16} for d = 10,000 km; BACON 2021 ratio uncertainties at or below 8 × 10^{-18}); a common-mode periodic modulation matching Addendum 5 has not been searched here.
 12. Nothing is perfectly round, a tug, ghost particles and echoes, and a possible feed to the white side (Addendum 9): Earth's flattening, nuclear deformation and porosity have local explanations; the electron EDM (|d_e| < 4.1 × 10^{-30} e·cm at 90% CL, Roussy et al. 2023) and Hughes-Drever / Michelson-Morley bounds (neutron c^n_jk at 10^{-29}; Δν/ν of (9.2 ± 10.7) × 10^{-19} at 95% CI) are the bars a universal or sky-fixed tug has to clear; Donadi et al. 2020 ruled out the parameter-free Diósi-Penrose flash (R_0 > 0.54 × 10^{-10} m at 95% probability); LIGO/Virgo found no significant gravitational-wave echoes; no dedicated bound on an energy shortfall at each entanglement split has been set yet (the FEEDING twin gives only what a calorimeter could detect, for example about 2 × 10^{-25} J per split at 10^6 cycles per arm for the best published device, statistics only).
 
-the project, with the AI assistant review (Grok Bot).
+the project, with the AI assistant review (project-tooling).

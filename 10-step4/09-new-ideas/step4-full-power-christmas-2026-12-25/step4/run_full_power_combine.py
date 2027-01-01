@@ -8,10 +8,10 @@ import os, sys, re, json, collections
 os.umask(0o077)
 import numpy as np
 
-RUN = "/workspace/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
+RUN = "repo-path/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
 R = os.path.join(RUN, "step4")
 SEALED = os.path.join(RUN, "sealed")
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 fin35_src = open(G + "09-new-ideas/full-run-/step4/run_combine__fin35.py").read
 pre_src = fin35_src[:fin35_src.index("ALL=items+pubitems+")]

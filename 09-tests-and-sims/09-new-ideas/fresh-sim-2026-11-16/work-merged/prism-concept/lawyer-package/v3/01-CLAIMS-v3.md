@@ -10,7 +10,7 @@
 - the hybrid shaft-to-edge route;
 - laser gating coordinated with the latch.
 
-Every other feature is an implementation option added by review/Grok Bot. Counsel decides inventorship for any claim built on one.
+Every other feature is an implementation option added by review/project-tooling. Counsel decides inventorship for any claim built on one.
 
 **Numerals:** v3 drawings (DRAWINGS-v3-KEY.md).
 

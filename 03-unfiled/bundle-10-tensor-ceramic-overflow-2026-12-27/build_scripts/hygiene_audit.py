@@ -4,7 +4,7 @@ and 100% numeral-match audit for MYSTERIUM-BUNDLE-10 (Parts I-VII, 54 sheets tot
 import re, subprocess, sys
 from pypdf import PdfReader
 
-BASE = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27"
+BASE = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27"
 SPEC = f"{BASE}/04-SPECIFICATION-BUNDLE-10.pdf"
 DRAW = f"{BASE}/03-DRAWINGS-BUNDLE-10.pdf"
 SB16 = f"{BASE}/05-PTO-SB-16-COVER-SHEET-UNSIGNED.pdf"
@@ -57,9 +57,9 @@ FORBIDDEN = [
     ("erin", r"\berin\b"),
     ("1/4/7", r"1/4/7"),
     ("internal_id", r"\b(?:HSYLCTL1|INV275|INV327|PICK241|SYLCUDA-)"),
-    ("workspace_path", r"/workspace/"),
+    ("workspace_path", r"repo-path/"),
     ("home_box_path", r"/home/box/"),
-    ("task_key", r"ACIS-\d+"),
+    ("task_key", r"ref-item-\d+"),
     ("em-dash", r"\u2014"),
     ("en-dash", r"\u2013"),
     ("cleared", r"\bcleared\b"),

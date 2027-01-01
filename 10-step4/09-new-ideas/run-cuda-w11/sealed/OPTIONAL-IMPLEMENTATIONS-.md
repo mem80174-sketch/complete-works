@@ -1,6 +1,6 @@
 # SEALED: optional optional implementations . NOT the. Numbered choices to pick or reject.
 
-Private. Not filed. Grok Bot is not an inventor. These are settings used to make the sims run. They become the only if selection open them in the words.
+Private. Not filed. project-tooling is not an inventor. These are settings used to make the sims run. They become the only if selection open them in the words.
 
 - OPT-W11-1: Recall size of 4096 tokens per step from the divert tier, layer-pipelined with double-buffer staging (2·R/36 tokens).
 - OPT-W11-2: Divert tier stored at 4-bit (8-bit for the no-loss mode), quantization group 32 (FP16 scale + zero).

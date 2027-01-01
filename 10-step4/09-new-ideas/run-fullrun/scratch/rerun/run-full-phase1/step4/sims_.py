@@ -6,7 +6,7 @@ Deep prior-art screens are Phase 2 and are not run here.
 """
 import json, math
 from pathlib import Path
-OUT = Path("/workspace/legal/09-new-ideas/run-fullrun-/scratch/rerun/run-full-phase1-/step4")
+OUT = Path("repo-path/legal/09-new-ideas/run-fullrun-/scratch/rerun/run-full-phase1-/step4")
 results = []
 
 def rec(name, serves, inputs, worst, mid, best, unit, notes, needs_bench=True, model_only=True):

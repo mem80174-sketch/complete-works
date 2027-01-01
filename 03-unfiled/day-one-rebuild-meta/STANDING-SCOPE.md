@@ -12,7 +12,7 @@
   - Name plainly anything left out.
 
 ## Reminder from project, Dec 29, 2026, 12:43-: "Hyperids." "All things remember"
-- Every test considers ALL of the inventions, not only HyperIDs. This includes the standing Dec 13 instruction that the inventions work standalone and tie into the others so they can be used for anything, and that. Also "Don't forget hyperids and gem".
+- Every test considers ALL of the inventions, not only HyperIDs. This includes the standing Dec 13 instruction that the inventions work standalone and tie into the others so they can be used for anything, and that. Also "note hyperids and gem".
 - The full set is every dossier in dossiers/ and private/, the individual items inside catalog dossiers (142, 144 and similar), the candidates in NEW-CANDIDATES.md, and every the knob, material and pick in 09-tests-and-sims/STEP4-SIM-LIBRARY.
 
 ## Correction from project,  

@@ -3,7 +3,7 @@
 **Sole Inventor:** the project (California)
 **Customer Number:** REDACTED_CUSTOMER_NUMBER
 **Docket Number:** ROW-451-COAL-REFINERY-V3
-**Updated:** Tuesday, December 22, 2026 (PT), after the double-check request and "Please"
+**Updated:** Tuesday, December 22, 2026 (PT), after the double-check request and ""
 **Status:** READY FOR INVENTOR REVIEW & SIGNATURE (Nothing filed, uploaded, submitted, paid, or published)
 
 ---

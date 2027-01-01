@@ -3,7 +3,7 @@
 # Lane A (Syldrun, multi-start) on the full space + exhaustive local scan (tower x msg x ql x mem x m x base) around the Lane A best. usage: combine_all.py <mode>  (the | hisonly | iffy | no[REDACTED media A]). Check only.
 import os, sys, json, itertools, random, time
 os.environ["FM_MODE"]="the"; os.environ["OMP_NUM_THREADS"]="1"
-W="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; FIN=W+"/work-final-2026-11-19"; CMB=W+"/work-combine-2026-11-19"
+W="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; FIN=W+"/work-final-2026-11-19"; CMB=W+"/work-combine-2026-11-19"
 sys.path.insert(0,FIN); sys.path.insert(0,CMB); sys.path.insert(0,W+"/work-race-g1-2026-11-19")
 import fm as M
 from lane_util import lane_A

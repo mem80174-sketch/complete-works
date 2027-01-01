@@ -253,7 +253,7 @@ def pack(res):
 
 # reference designs (like-for-like with the earlier run inside this model)
 REF = {}
-REF['ref_acis153_like_6_identical_no_channel_dynamics_lock_checks_C2_C3'] = run_design(Design(6, 'identical', 'none', filt=False), chk=['C2_keyed_challenge_response', 'C3_closed_hold_step'])
+REF['ref_ref-item153_like_6_identical_no_channel_dynamics_lock_checks_C2_C3'] = run_design(Design(6, 'identical', 'none', filt=False), chk=['C2_keyed_challenge_response', 'C3_closed_hold_step'])
 REF['ref_6_identical_lockstep_all_moving_together_all_checks'] = run_design(Design(6, 'identical', 'lockstep'))
 REF['ref_6_identical_no_iris_all_checks'] = run_design(Design(6, 'identical', 'none'))
 GRID = {}

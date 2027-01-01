@@ -1,10 +1,10 @@
 """ extras: (1) item models for rows whose cited words gave 0 option phrases to the search, (2) the 'no better-direction' lines ranked on a model metric,
 (3) walks for the creature sims' optional-chosen penalties / speeds."""
 import sys,json,math,inspect,hashlib
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4452u as M
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as SL
-R='/workspace/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4452u as M
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as SL
+R='repo-path/legal/09-new-ideas/full-run-/'
 out={'items_with_no_option_phrase':{},'lines':{},'walks':{}}
 # INV383 battery + capacitor hybrid: the words "?"
 EB=(150,250); PB=(300,1000); EC=(5,10); PC=(5000,10000)   # Wh/kg, W/kg PUBLIC classes (Li-ion; supercapacitor)

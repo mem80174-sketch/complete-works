@@ -2,12 +2,12 @@ import os, sys, re, json, math, collections, glob, hashlib
 import numpy as np
 
 os.umask(0o077)
-RUN_DIR = "/workspace/legal/09-new-ideas/mars-catch-cradle-step4-"
+RUN_DIR = "repo-path/legal/09-new-ideas/mars-catch-cradle-step4-"
 R = os.path.join(RUN_DIR, "step4")
 os.makedirs(R, mode=0o700, exist_ok=True)
 os.makedirs(os.path.join(RUN_DIR, "sealed"), mode=0o700, exist_ok=True)
 os.chmod(RUN_DIR, 0o700)
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 protected_files = [
     G + "INVENTIONS-MASTER.md",

@@ -1,7 +1,7 @@
 # Graphite side-wrap thickness test, 19 Nov 2026 (). Reads the saved tower model (read-only); writes only ck/graphite.json.
 import sys, json, math, numpy as np
-sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-redo-2026-11-18")
-sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
+sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-redo-2026-11-18")
+sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
 import mlib
 G=mlib.load; M=G["M"]; SHAPE=G["SHAPE"]
 # Panasonic PGS datasheet (a-b plane k W/mK, density g/cm3, thickness tolerance um); 35 and 75 um interpolated (not catalog sizes)

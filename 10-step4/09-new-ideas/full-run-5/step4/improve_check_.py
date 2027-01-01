@@ -1,6 +1,6 @@
 """ check of IMPROVE-LOOP-: does each step-wise P equal the best over ALL of the steps / grid cells for that option (no local stop)?"""
 import json,importlib.util,sys,collections
-S='/workspace/legal/09-new-ideas/full-run-/'
+S='repo-path/legal/09-new-ideas/full-run-/'
 sys.argv=['x']; spec=importlib.util.spec_from_file_location('imp',S+'step4/improve_.py')
 I=json.load(open(S+'IMPROVE-LOOP-.json'))
 src=open(S+'step4/improve_.py').read.split('# #386')[0]

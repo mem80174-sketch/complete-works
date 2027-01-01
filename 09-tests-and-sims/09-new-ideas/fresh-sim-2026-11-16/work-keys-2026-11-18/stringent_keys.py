@@ -2,7 +2,7 @@
 """PHASE D: process checks for the keys pass. Writes results/stringent_keys.json and ../STRINGENT-CHECK-keys-2026-11-18.md"""
 import os, re, json, hashlib, subprocess, glob, sys
 from pathlib import Path
-WK=Path(__file__).resolve.parent; FS=WK.parent; WR=FS/"work-redo-2026-11-18"; B=FS.parent; BK="/workspace/legal/backups/"
+WK=Path(__file__).resolve.parent; FS=WK.parent; WR=FS/"work-redo-2026-11-18"; B=FS.parent; BK="repo-path/legal/backups/"
 sys.path.insert(0,str(WK)); sys.path.insert(0,str(WR))
 import c_keys as K
 from doc_keys import T, box, TS, W146

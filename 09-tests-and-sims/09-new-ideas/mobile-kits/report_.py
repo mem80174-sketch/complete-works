@@ -1,8 +1,8 @@
 import json,subprocess,os,sys,markdown
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-R='/workspace/legal/09-new-ideas/mobile-kits-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+R='repo-path/legal/09-new-ideas/mobile-kits-/'
 C=json.load(open(R+'step4/COMBINE--RESULTS.json')); AS=json.load(open(R+'scratch/ALL-SIMS-.json'))
-REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+REG=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 mk=S.mobile_kit_fleet_344; dr=S.driver_fly_or_drive_344; cg=S.carrier_ground_maneuver_344; pc=S.noil_powertrain_compare_344; vr=S.noil_vehicle_range_344; al=S.al_sell_keep_both_344; tr=S.mobile_noil_tiers_344
 w=lambda t: ' / '.join(str(x) for x in t)
 L=[];A=L.append

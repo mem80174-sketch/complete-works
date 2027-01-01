@@ -1,10 +1,10 @@
 #  FULL RUN copy (from the *_.py chain; that chain is NOT changed). Outputs only in full-run-/.
 #  FULL RUN: NEW copy of starwars_after_.py (that file is NOT changed); outputs in step4/combine-/ and *- files.
 """: NEW copy of starwars_after_.py. check_q392_starwars_flag_AFTER_ — runs AFTER the loop converged (: keep anything; afterward flag; flagged removed or saved for counsel; not the until counsel says)."""
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4324u  #  full write guard
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4324u  #  full write guard
 import json, re, sys
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; OLD='/workspace/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD); sys.path.insert(0,S)
-ref=open('/workspace/legal/09-new-ideas/eaw-mods-/PUBLIC-REFERENCE-EAW-TOP4-MODS.md').read
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; OLD='repo-path/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD); sys.path.insert(0,S)
+ref=open('repo-path/legal/09-new-ideas/eaw-mods-/PUBLIC-REFERENCE-EAW-TOP4-MODS.md').read
 names=set
 for l in ref.split('\n'):
     if l.startswith('- ') and ':' in l:
@@ -25,7 +25,7 @@ for k,(d,o) in ID.items:
     if re.search(r'ship|hull|boat|vessel|barge|sub|shell|gyro|wave|keel|capsule|hex|engine|nozzle|shaft|rocket|triang|comb',d,re.I): cands['item '+k]=d
 for k,v in L['sims'].items:
     if re.search(r'q39[0-4]|shell|q67|space|engine|shape|earlier_s4|shaft|split||||',k): cands['result '+k]=json.dumps(v)
-cands['drawings DRAWINGS-.md']=open('/workspace/legal/09-new-ideas/eaw-mods-/drawings-/DRAWINGS-.md').read
+cands['drawings DRAWINGS-.md']=open('repo-path/legal/09-new-ideas/eaw-mods-/drawings-/DRAWINGS-.md').read
 flags=[]; common=[]
 for k,txt in cands.items:
     for nm in names:

@@ -4,7 +4,7 @@ Why: loop attempt 1 marked the 18 PUBLIC post tests PARTIAL 'no tier placement'.
 Their placement is a PUBLIC-OVERLAP list for the prior-art phase: the items sharing the most words with the post text (keyword pointers, not physics, not the).
 The words for this: none needed (it is a labelling step for public items); nothing invented."""
 import json, re, os
-S='/workspace/legal/09-new-ideas/full-run-/step4/'
+S='repo-path/legal/09-new-ideas/full-run-/step4/'
 ID=json.load(open(S+'combine-/IDDESC-.json'))
 import sys; sys.path.insert(0,S); from newk_t4026u import PUB_T4015U
 STOP=set('the and for with from that this are was not the her its post public text start end media video pubic one two the of a an to in on at by or as is be it'.split)

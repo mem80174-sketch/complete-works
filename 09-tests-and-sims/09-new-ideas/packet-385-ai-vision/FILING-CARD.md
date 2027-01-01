@@ -31,7 +31,7 @@ Prepared and verified: December 18, 2026 (America/Los_Angeles). **Draft packet o
 - Fee code `3005` provisional filing fee, micro entity: **$65.00** (size fee `$0.00` for 21 total sheets <= 100).
 
 ## Do Not Upload
-`README.md`, `PRIOR-ART-CHECK.md`, `PRIOR-ART-CHECK.pdf`, `FILING-CARD.md`, `FILING-CARD.pdf`, `COUNSEL-NOTE.md`, `RUNS-DEC11.md`, `LEAK-CHECK.txt`, `CHECKSUMS.txt`, `SHA256SUMS.txt`, `PTO-SB-15A-blank-unsigned.pdf`, `private-claims-and-counsel/`, `src/`, `backups/`, `backups-pre-numbering-fix-audit-update/`.
+`README.md`, `PRIOR-ART-repository-notes`, `PRIOR-ART-CHECK.pdf`, `FILING-CARD.md`, `FILING-CARD.pdf`, `COUNSEL-NOTE.md`, `RUNS-DEC11.md`, `LEAK-CHECK.txt`, `CHECKSUMS.txt`, `SHA256SUMS.txt`, `PTO-SB-15A-blank-unsigned.pdf`, `private-claims-and-counsel/`, `src/`, `backups/`, `backups-pre-numbering-fix-audit-update/`.
 
 
 ## Verified Cross-System Tie-Ins (Checked Against Official Filed Records, Dec 18, 2026)

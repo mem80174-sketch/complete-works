@@ -2,7 +2,7 @@
 
 Clean rebuild of the 20 public packets and the combined follow-on provisional (micro-entity fee 65 USD), prepared Friday, Dec 11, 2026 (America/Los_Angeles) for the project, sole inventor. Nothing was filed, paid, signed, sent or posted.
 
-- packets/ - 20 public packets (JX-PPA-039 to JX-PPA-064, public set)
+- packets/ - 20 public packets (JX-Spec 039 to JX-Spec 064, public set)
 - drawings/ - FIG-1 to FIG-6 as SVG and PNG, plus COMBINED-PROVISIONAL-DRAWINGS.pdf
 - COMBINED-FOLLOWON-PROVISIONAL/ - spec (md and pdf), drawings pdf, cover sheet data, final claims for review
 - PRIOR-ART-VERIFICATION.md - verified citations

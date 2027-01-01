@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import json, os, re, subprocess, glob, hashlib
-HERE=os.path.dirname(os.path.abspath(__file__)); FS=os.path.dirname(HERE); LEG="/workspace/legal"
+HERE=os.path.dirname(os.path.abspath(__file__)); FS=os.path.dirname(HERE); LEG="repo-path/legal"
 O=json.load(open(HERE+"/results/rb_summary.json")); RB=json.load(open(HERE+"/results/rb_run.json"))
 SF=json.load(open(HERE+"/results/sf_study.json")); EF=json.load(open(HERE+"/results/ef_study.json"))
 DER=json.load(open(os.path.dirname(HERE)+"/work-derate-2026-11-18/results/der_summary.json"))
@@ -61,10 +61,10 @@ try:
 except Exception as e: chk("R14","CoolProp",False,e)
 chk("R16","He II counterflow ratio vs copper > 100x at 1.9 K (known: He II 1e3 to 1e4 x copper)",SF["heat_transport"][1]["ratio"]>100,SF["heat_transport"][1]["ratio"])
 # R17 claims md5
-r=subprocess.run("cd /workspace/legal && md5sum -c /tmp/claims_md5_redo2_before.txt 2>&1 | grep -vc ': OK$'",shell=True,capture_output=True,text=True)
+r=subprocess.run("cd repo-path/legal && md5sum -c /tmp/claims_md5_redo2_before.txt 2>&1 | grep -vc ': OK$'",shell=True,capture_output=True,text=True)
 chk("R17","claims md5 unchanged (77 files)",r.stdout.strip=="0",r.stdout.strip+" not OK")
 # R18 no catalog/drawing file created or touched
-r=subprocess.run("find /workspace/legal -newer /tmp/tsr \\( -iname '*catalog*' -o -iname '*drawing*' -o -iname '*.dwg' -o -iname '*.svg' \\) -not -path '*/backups/*' -not -path '*/work-*' 2>/dev/null",shell=True,capture_output=True,text=True)
+r=subprocess.run("find repo-path/legal -newer /tmp/tsr \\( -iname '*catalog*' -o -iname '*drawing*' -o -iname '*.dwg' -o -iname '*.svg' \\) -not -path '*/backups/*' -not -path '*/work-*' 2>/dev/null",shell=True,capture_output=True,text=True)
 chk("R18","no catalog or drawing file touched since start",r.stdout.strip=="",r.stdout.strip[:200])
 # R19 report text rules
 rp=os.path.join(FS,"FULL-REPORT-REDO2-2026-11-18.md")
@@ -81,7 +81,7 @@ if os.path.exists(rp):
 sp=os.path.join(FS,"SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md")
 chk("R26","sealed file exists and is marked internal",os.path.exists(sp) and "INTERNAL ONLY" in open(sp).read)
 # R27 verbatim log
-il=open("/workspace/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md",encoding="utf-8").read
+il=open("repo-path/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md",encoding="utf-8").read
 need=["8:22","8:23","8:36","8:37","8:39","8:41","8:46","8:50"]
 chk("R27","idea log has all 8 verbatim entries",all(n in il for n in need))
 json.dump([dict(id=a,name=b,ok=c,detail=str(d)[:200]) for a,b,c,d in R],open(HERE+"/results/rb_checks.json","w"),indent=1)

@@ -1,6 +1,6 @@
 # WHAT-IFS 
 
-Credit: the project, with the AI assistant review (Grok Bot). Every term here is HYPOTHETICAL. Minimum detectable eps values come from the digital twins (10 runs per arm, 80% power). **The twins cannot prove any of these exist.**
+Credit: the project, with the AI assistant review (project-tooling). Every term here is HYPOTHETICAL. Minimum detectable eps values come from the digital twins (10 runs per arm, 80% power). **The twins cannot prove any of these exist.**
 
 ## T1 note-locked force
 - **Label:** mainstream-extension (an unknown short-range or frequency-selective force; no theory predicts it)

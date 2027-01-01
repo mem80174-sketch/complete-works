@@ -74,9 +74,9 @@ Per / /: every already-run public sim set is in this step4, and new sims needed 
 - Best combine from the rows only: timing guard, HoldGates at clogs, light-plus-slower sync, noise dampener, recapture of unused leftover (0.0500 from 0.20 at eta 0.25), and no-moving-parts plus the mats, non-stick fluids, encasing, gel or paste. Syldrun is control only. No combo invents a new SerDes, DAC, or ADC.
 - On '': already-logged HoldGates, timing, pulse/pattern, converters, noise dampener, cooling/vacuum/media/immersion, and #181 address parts of the leftover. They do not invent a better SerDes, CAD/DAC, or ADC. That residual stays on the existing endpoint-electronics card. A follow-up card was checked and is not issued.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 189/189, the 227, word tags 571, ev sims this run 0, no-misses C=834.
 - Unique rows added in this authorized pass through include #173-#184 and #185-#189. was not invented.

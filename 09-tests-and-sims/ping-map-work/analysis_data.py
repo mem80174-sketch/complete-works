@@ -44,7 +44,7 @@ D['not_on_sky']=[
 s=schedule(); D['schedule']=dict(perc2000=[(h['t'],h['accent']) for h in s['perc2000']],mist3500=[h['t'] for h in s['mist3500']],decay1200=s['decay1200'],bubbles={str(k):v for k,v in s['bubbles'].items()})
 D['ping_Hz']=0.00309*2**9; D['canon_delay_s']=60/((1+5**.5)/2)
 # ---- BAO twin
-z=np.load('/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/digital-twins/twin-results/bao_rewind_arrays.npz')
+z=np.load('repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/digital-twins/twin-results/bao_rewind_arrays.npz')
 k,Ppre,Ppost,z20,z20i=z['k'],z['Ppre'],z['Ppost'],z['z20'],z['z20inj']
 sm=lambda P: uniform_filter1d(np.log(P),15,mode='nearest'); wig=lambda P: np.exp(np.log(P)-sm(P))
 wpre,wpost=wig(Ppre),wig(Ppost)
@@ -85,7 +85,7 @@ P=json.load(open(MUS+'MUSICAL-EQUATION-PARAMS.json'))
 sg=[(v['name'],v['f'],v['s'],v['A']) for v in P['voices']]
 D['polarity']=dict(voices=[dict(name=a,f=b,s=c,A=d) for a,b,c,d in sg],sum_A_pos=sum(d for a,b,c,d in sg if c>0),sum_A_neg=sum(d for a,b,c,d in sg if c<0),net_signed_A=sum(c*d for a,b,c,d in sg),n_pos=sum(1 for x in sg if x[2]>0),n_neg=sum(1 for x in sg if x[2]<0))
 # mp3 vs wav residual (compose)
-L='/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/PUBLIC-COMPOSE-EQUATION-.wav'
+L='repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/PUBLIC-COMPOSE-EQUATION-.wav'
 sr,xw=wavfile.read(L); xw=xw/32768.0; sr2,xm=load('PUBLIC-COMPOSE-EQUATION'); n=min(len(xw),len(xm)); r=xm[:n]-xw[:n]
 D['mp3_vs_wav_compose']=dict(resid_rms_dBFS=float(20*np.log10(np.sqrt(np.mean(r**2)))),signal_rms_dBFS=float(20*np.log10(np.sqrt(np.mean(xw[:n]**2)))),SNR_dB=float(20*np.log10(np.sqrt(np.mean(xw[:n]**2))/np.sqrt(np.mean(r**2)))))
 D['quantization_documented']=dict(rms_residual=8.808883434393506e-06,mix_rms=0.08496232577808426,source='SONG-GUIDE.md section 7 (residual line search)')

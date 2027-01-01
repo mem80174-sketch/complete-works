@@ -1,7 +1,7 @@
 """ loader: loader_.load (read-only, not changed) PLUS the newer '=== tNNNNu <date> ===' header form the words log uses from  on.
 Text kept as written; the verbatim line ('project, verbatim: "..."') is put first so the the-only readers take it. The words log is only read."""
 import sys,re
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4')
 import loader_t4159u as _L
 WL=_L.WL
 def _eqhdr(have):

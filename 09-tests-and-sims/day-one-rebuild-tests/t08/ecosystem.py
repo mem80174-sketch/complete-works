@@ -52,7 +52,7 @@ O['cartridges']=C; save()
 # ---- controllers
 hands=[]
 for f in ('ansur_m.csv','ansur_f.csv'):
-    for r in csv.DictReader(open('/workspace/legal/private-concepts/grip-hybrid-sim-2026-12-12/'+f,encoding='latin1')):
+    for r in csv.DictReader(open('repo-path/legal/private-concepts/grip-hybrid-sim-2026-12-12/'+f,encoding='latin1')):
         hands.append((float(r['handlength']),float(r['handbreadth']),float(r['handcircumference'])))
 H=np.array(hands)
 # optimal grip diameter ~ 19.7% of hand length (Kong and Lowe 2005)

@@ -2,7 +2,7 @@
 
 ## Versions retained
 
-- Nov 6, Splitbay, a self-driving split trailer mobile mechanic with robot arms and two humanoid robots, from the Grok chat saved.
+- Nov 6, Splitbay, a self-driving split trailer mobile mechanic with robot arms and two humanoid robots, from the project-tooling chat saved.
 - Nov 8, Starhitch, the self-driving service vehicle, and Lifehaven, the mobile ER trauma version (to).
 - Nov 23, the filed single long body with an interlocked deployable work bay.
 - Nov 27, the split body restored with five opening options, individual drive sections and driving in any direction (to).
@@ -45,7 +45,7 @@ A self-driving, street-legal service vehicle with no tractor, in a sleek long bo
 ## Assumed values (not measured)
 
 - Given value: One or two humanoid robots; all four sides plus floor and roof open.
-- Assumed value: 45 ft long, 102 in closed width and 224 in deployed width from the Grok model; 400 to 700 kWh battery; about 1.38 m of split stroke per side; lift of 2 to 5 t.
+- Assumed value: 45 ft long, 102 in closed width and 224 in deployed width from the project-tooling model; 400 to 700 kWh battery; about 1.38 m of split stroke per side; lift of 2 to 5 t.
 
 ## Parts, assembly and drawings
 

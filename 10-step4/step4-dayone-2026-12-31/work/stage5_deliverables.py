@@ -3,8 +3,8 @@ import os, sys, csv, json, math, re, glob, hashlib, subprocess, datetime, collec
 import numpy as np
 
 os.umask(0o077)
-OUT = "/workspace/legal/step4-dayone-2026-12-31"
-REBUILD = "/workspace/legal/day-one-rebuild-2026-12-29"
+OUT = "repo-path/legal/step4-dayone-2026-12-31"
+REBUILD = "repo-path/legal/day-one-rebuild-2026-12-29"
 AT = os.path.join(REBUILD, "tests", "all-things")
 
 ts_now = datetime.datetime.now.strftime("%Y-%m-%d %H:%M:%S PT")
@@ -383,10 +383,10 @@ with open(os.path.join(OUT, "STEP4-DAYONE-RESULTS.md"), "w") as f:
 os.chmod(os.path.join(OUT, "STEP4-DAYONE-RESULTS.md"), 0o600)
 
 checksum_files = [
-    "/workspace/legal/09-new-ideas/ppa-386-lanes-draft/SHA256SUMS.txt",
-    "/workspace/legal/09-new-ideas/packet-057-earth-detector-network/SHA256SUMS.txt",
-    "/workspace/legal/09-new-ideas/HELD-B2-rocket-engine/SHA256SUMS.txt",
-    "/workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SHA256SUMS.txt",
+    "repo-path/legal/09-new-ideas/ppa-386-lanes-draft/SHA256SUMS.txt",
+    "repo-path/legal/09-new-ideas/packet-057-earth-detector-network/SHA256SUMS.txt",
+    "repo-path/legal/09-new-ideas/HELD-B2-rocket-engine/SHA256SUMS.txt",
+    "repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SHA256SUMS.txt",
 ]
 cs_end_ok = True
 for cf in checksum_files:

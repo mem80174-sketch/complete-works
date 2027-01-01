@@ -87,9 +87,9 @@ Per / /: every already-run public sim set is in this step4, and new sims needed 
 - Cable bottleneck illustration: electronics 32, useful 20.0000 when the cable is 20, and 32.0000 when the cable is 40 (then limited by electronics). An existing pipe around an unchanged cable of 20 stays 20.0000 and does not raise the cable ceiling.
 - After that check and a fresh soft check (all four cards adjust_keep / stay open), a hint-free fiber / cable bandwidth card was issued, with on-record answers shown and not re-asked: index. No new fiber mechanism was invented.
 
-## ACIS-6 step4 results
+## ref-item step4 results
 
-There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+There is no separate ref-item file on disk. This section is the ref-item step4 results for the running full combine through.
 
 - Ingest PASS, latest=, rows 193/193, the 231, word tags 574, ev sims this run 0, no-misses C=837.
 - Unique rows added in this authorized pass through include #173-#184, #185-#189, #190-#191, and #192-#193. added no new unique row (it confirms #186). was not invented.

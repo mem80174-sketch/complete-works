@@ -218,5 +218,5 @@ for name, sc in SCALES.items():
                          for mph in ([5, 10, 15, 20, 25, 30, 40, 50] if name.startswith("A") else [10, 20, 30, 40, 50, 60, 70, 80])]
     out[name] = res
 
-json.dump(out, open("/workspace/helium-gem-craft/results.json", "w"), indent=1)
+json.dump(out, open("repo-path/helium-gem-craft/results.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

@@ -11,7 +11,7 @@ import numpy as np, json, os
 from astropy.io import fits
 from scipy.integrate import quad
 HERE = os.path.dirname(os.path.abspath(__file__)); rng = np.random.default_rng(446144); R = {}
-GRB = os.environ.get("GRB_DIR", "/workspace/baorewind-/grb")
+GRB = os.environ.get("GRB_DIR", "repo-path/baorewind-/grb")
 # ---------------- bench twin ----------------
 N = 128
 def screen(seed_noise, r0=8.0):

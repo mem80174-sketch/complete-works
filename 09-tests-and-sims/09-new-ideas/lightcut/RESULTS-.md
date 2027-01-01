@@ -5,7 +5,7 @@ As of | America/Los_Angeles. 100% the project. Content only — no drawings, no 
 the (, verbatim): "?"
 the (, verbatim): ""
 
-**the, not an optional idea:** earliest ("...make them super thin. Lasers.... super tiny holes punctured...") and the handwritten ACIS-14 page A (logged Nov 24 2026: "...transition those, when they get too small to continue, to light... to create smaller or thinner pieces. Perhaps the mat its made of clear and has properties that allow you to poke holes on the smallest things possible for the light"). Builds on the #7, #10 (pulse control), #12, #155 (pinhole lasers). PUBLIC overlap for prior art: stealth dicing / SDBG (Hamamatsu, DISCO), KABRA laser slicing, plasma dicing, Smart Cut, ALE, CMP.
+**the, not an optional idea:** earliest ("...make them super thin. Lasers.... super tiny holes punctured...") and the handwritten ref-item page A (logged Nov 24 2026: "...transition those, when they get too small to continue, to light... to create smaller or thinner pieces. Perhaps the mat its made of clear and has properties that allow you to poke holes on the smallest things possible for the light"). Builds on the #7, #10 (pulse control), #12, #155 (pinhole lasers). PUBLIC overlap for prior art: stealth dicing / SDBG (Hamamatsu, DISCO), KABRA laser slicing, plasma dicing, Smart Cut, ALE, CMP.
 
 **Answer: was it in before?** No. The sims assumed grinding + blade dicing (the 2 µm edge flaw was that damage). It is now simmed and added as a selectable making method.
 

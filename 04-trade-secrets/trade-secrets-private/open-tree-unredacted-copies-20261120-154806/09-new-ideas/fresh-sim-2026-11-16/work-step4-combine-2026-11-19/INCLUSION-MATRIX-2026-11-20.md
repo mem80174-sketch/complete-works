@@ -231,7 +231,7 @@ Status key: INCLUDED = in a step-4 or earlier combine model; ADDED = found missi
 | 9 | Every sim gets worst, middle and best cases ("") | 18 Nov 7:47 AM  | process-rules table (section 9) and verification (section 11) | STANDING RULE: checked in the final verification |
 | 10 | Syldrun: best outcomes, fastest and most accurate | | process-rules table (section 9) and verification (section 11) | STANDING RULE: checked in the final verification |
 | 11 | "" | —  | process-rules table (section 9) and verification (section 11) | STANDING RULE: checked in the final verification |
-| 12 | "Yes any nuclear keep separate please" | 17 Nov 2:35 AM  | process-rules table (section 9) and verification (section 11) | STANDING RULE: checked in the final verification |
+| 12 | "Yes any nuclear keep separate" | 17 Nov 2:35 AM  | process-rules table (section 9) and verification (section 11) | STANDING RULE: checked in the final verification |
 | 13 | "." / "" | —  | process-rules table (section 9) and verification (section 11) | STANDING RULE: checked in the final verification |
 | 14 |  | | process-rules table (section 9) and verification (section 11) | STANDING RULE: checked in the final verification |
 | 15 | "" | —  | process-rules table (section 9) and verification (section 11) | STANDING RULE: checked in the final verification |
@@ -337,7 +337,7 @@ Gaps found and filled: see SIM-COVERAGE-2026-11-20.md section 1. Rows: 278. Gene
 | standing rule | 9 | Every sim gets worst, middle and best cases ("") |  | process-rules table (section 9) and verification (section 11) | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 10 | Syldrun: best outcomes, fastest and most accurate  |  | process-rules table (section 9) and verification (section 11) | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 11 | "" |  | process-rules table (section 9) and verification (section 11) | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
-| standing rule | 12 | "Yes any nuclear keep separate please" |  | process-rules table (section 9) and verification (section 11) | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
+| standing rule | 12 | "Yes any nuclear keep separate" |  | process-rules table (section 9) and verification (section 11) | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 13 | "." / " |  | process-rules table (section 9) and verification (section 11) | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 14 | "" |  | process-rules table (section 9) and verification (section 11) | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |
 | standing rule | 15 | "" |  | process-rules table (section 9) and verification (section 11) | process rule: s4_gate G1-G5 and the verify.json checks (claims md5, originals untouched, permissions) |  | n/a | RULE (checked by gate + verify) |  |

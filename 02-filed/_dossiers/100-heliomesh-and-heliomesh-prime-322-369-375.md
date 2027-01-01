@@ -2,7 +2,7 @@
 
 ## Versions retained
 
-- Original HelioMesh, shared earlier on Grok and X (date unknown).
+- Original HelioMesh, shared earlier on project-tooling and X (date unknown).
 - HelioMesh Prime, the store-and-forward chain-link relay.
 - V2, reflector swarm and pass-through relays with one conversion at the hub (choices #137 to #158).
 - Ground hub and on-board communications (to).

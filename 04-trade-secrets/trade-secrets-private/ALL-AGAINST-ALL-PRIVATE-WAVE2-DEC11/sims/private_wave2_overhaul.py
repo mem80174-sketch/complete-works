@@ -1,5 +1,5 @@
 # PRIVATE - TRADE SECRET - DO NOT SHARE
-# ACIS-150 Wave-2 Private and Syldrun All-Against-All Overhaul Combine (Dec 11, 2026)
+# ref-item Wave-2 Private and Syldrun All-Against-All Overhaul Combine (Dec 11, 2026)
 # Paper models only. Deterministic: fixed seeds, no clock reads, sorted JSON.
 import json, math, os, sys
 import numpy as np
@@ -8,7 +8,7 @@ from scipy.integrate import solve_ivp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'results', 'private_wave2_overhaul.json')
-W1 = '/workspace/legal/trade-secrets-private/ALL-AGAINST-ALL-PRIVATE-OVERHAUL-DEC11/results/private_all_against_all_overhaul.json'
+W1 = 'repo-path/legal/trade-secrets-private/ALL-AGAINST-ALL-PRIVATE-OVERHAUL-DEC11/results/private_all_against_all_overhaul.json'
 PHI = (1 + 5 ** 0.5) / 2
 GOLD_DEG = 360.0 * (1 - 1 / PHI)
 
@@ -947,7 +947,7 @@ def run_matrix():
             'P052_note': 'P052 treated only as a generic sealed family for walls, skins, filters and material tiers; its packet details were not read in this run'}
 
 def main():
-    res = {'meta': {'task': 'ACIS-150', 'status': 'paper models only; every result needs hardware prototyping', 'seeds': [150, 1500, 4150]},
+    res = {'meta': {'task': 'ref-item-150', 'status': 'paper models only; every result needs hardware prototyping', 'seeds': [150, 1500, 4150]},
            'F_multi_signal_filters': run_filters(), 'H_hex_carbon': run_hex(), 'M_modes_layers_tiers': run_modes(),
            'S_vault_nov20_22_mechanisms': run_syl(), 'W_wave1_fixes_and_additions': run_fixes(), 'X_matrix': run_matrix()}
     with open(OUT, 'w') as f:
@@ -968,13 +968,13 @@ def build_report():
     A = L.append
     A('# PRIVATE - TRADE SECRET - DO NOT SHARE')
     A('')
-    A('# ACIS-150 Wave-2 Private and Syldrun All-Against-All Overhaul Combine - Dec 11, 2026')
+    A('# ref-item-150 Wave-2 Private and Syldrun All-Against-All Overhaul Combine - Dec 11, 2026')
     A('')
-    A('. Written Fri Dec 11, 2026, afternoon PT (America/Los_Angeles). Private: keep inside /workspace/legal/trade-secrets-private/ only. Nothing filed, sent or posted. No claim work (Dec 10 rule).')
+    A('. Written Fri Dec 11, 2026, afternoon PT (America/Los_Angeles). Private: keep inside repo-path/legal/trade-secrets-private/ only. Nothing filed, sent or posted. No claim work (Dec 10 rule).')
     A('')
     A('Every result below is a paper model and needs hardware prototyping. Tags: [PUBLISHED] literature value, [MODELED] simulation output, [DERIVED] closed-form from stated inputs, [ASSUMED] input chosen for this run. Numbers are printed to 6 significant digits; full precision is in the JSON.')
     A('')
-    A('Code: sims/private_wave2_overhaul.py (seeds 150 / 1500 / 4150, fixed logistic seed 0.4150, no clock reads). Results: results/private_wave2_overhaul.json, SHA-256 ' + h + '. Anchored on Wave-1 private overhaul (ACIS-147) results, the V4-plus addendum notes, the lifecycle and root-of-trust spec, and the Nov 20-22 vault files SYL-S1/S2, Switchoff, ISO3FAB, best-CUDA gaps and camera/pixel principles.')
+    A('Code: sims/private_wave2_overhaul.py (seeds 150 / 1500 / 4150, fixed logistic seed 0.4150, no clock reads). Results: results/private_wave2_overhaul.json, SHA-256 ' + h + '. Anchored on Wave-1 private overhaul (ref-item-147) results, the V4-plus addendum notes, the lifecycle and root-of-trust spec, and the Nov 20-22 vault files SYL-S1/S2, Switchoff, ISO3FAB, best-CUDA gaps and camera/pixel principles.')
     A('')
     # ---- section 1
     A('## 1. Multi-signal diverse runtime filter suites [MODELED]')

@@ -1,7 +1,7 @@
 
 import bpy, bmesh, math, json, os
 from mathutils import Vector, Matrix
-OUT = "/workspace/legal/private-concepts/rev7-controller-real3d-2026-12-12/"
+OUT = "repo-path/legal/private-concepts/rev7-controller-real3d-2026-12-12/"
 SAMPLES = int(os.environ.get("R7_SAMPLES", "150"))
 RW, RH = int(os.environ.get("R7_W", "1800")), int(os.environ.get("R7_H", "1100"))
 WHICH = os.environ.get("R7_SCENE", "all")

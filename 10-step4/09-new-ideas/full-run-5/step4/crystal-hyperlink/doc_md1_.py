@@ -5,7 +5,7 @@ R = json.load(open("PUBLIC-SONG/deep-dig/DEEP-DIG-RESULTS.json")); nb = R["natur
 fl = "\n".join("| %s | %s | %s |" % (k, v["classification"], v["root_cause"][:220].replace("|", "/")) for k, v in R["flags"].items)
 w("PUBLIC-SONG/deep-dig/DEEP-DIG-.md", f"""# DEEP-DIG : second pass on the 5 ODD-FINDER flags and 45 residual files
 
-Credit: the project, with the AI assistant review (Grok Bot). Plan frozen first in `DEEP-DIG-PREREG-.json` (sha256 next to it) and `FIXES-PREREG-ADD-.json`.
+Credit: the project, with the AI assistant review (Project-tooling Bot). Plan frozen first in `DEEP-DIG-PREREG-.json` (sha256 next to it) and `FIXES-PREREG-ADD-.json`.
 
 ## Bottom line
 {R["verdict"]}

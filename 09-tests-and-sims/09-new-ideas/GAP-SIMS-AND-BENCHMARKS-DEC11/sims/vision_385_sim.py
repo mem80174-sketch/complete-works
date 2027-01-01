@@ -180,5 +180,5 @@ for duty in (0.05,0.15,0.40):
     for tile_share in (1.0,0.25,0.05):
         bw.append({"duty":duty,"tile_share":tile_share,"forwarded_over_raw":duty*tile_share,"reduction_x":1/(duty*tile_share)})
 R["selection_bandwidth_reduction"]=bw
-json.dump(R,open("/workspace/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/vision_385_results.json","w"),indent=1,default=float)
+json.dump(R,open("repo-path/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/vision_385_results.json","w"),indent=1,default=float)
 print("done")

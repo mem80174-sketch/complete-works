@@ -4,7 +4,7 @@ Not FEA. Not flight-tested. Worst / middle / best are assumed design cases.
 """
 import json, math, os
 os.umask(0o077)
-OUT = "/workspace/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
+OUT = "repo-path/legal/bundle-11-rocket-nozzle-skirt-2026-12-27"
 G0 = 9.80665
 D = 9.0
 R = D / 2.0

@@ -10,12 +10,12 @@ Nothing into #386. Private TS named only. Max loops not started.
 """
 import math, json, os, sys
 from pathlib import Path
-sys.path.insert(0, '/workspace/legal/09-new-ideas/full-run-/step4')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/full-run-/step4')
 from kernels_t4030u import W, r, g, RHO_W
 import ships_t4030u as sh
 
-OUT = Path('/workspace/legal/09-new-ideas/full-run-')
-REG_PATH = Path('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
+OUT = Path('repo-path/legal/09-new-ideas/full-run-')
+REG_PATH = Path('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')
 STAMP = '2026-12-02 - on-paper model (executed first-order; not a maxloop)'
 # Example hull heights for a pressure sweep ONLY — NOT the. Earlier loop used 15 m as an example.
 EX_HULL_H_M = (5.0, 15.0, 40.0)  # labelled example, not the
@@ -220,8 +220,8 @@ def main:
             'hydrostatic_MPa_at_200m_top': r(RHO_W*g*HIS_DEPTH_TOP_M/1e6),
             'hydrostatic_MPa_keel_example_5_15_40m': [r(RHO_W*g*(HIS_DEPTH_TOP_M+h)/1e6) for h in EX_HULL_H_M],
         },
-        'drawings': '/workspace/legal/09-new-ideas/eaw-mods-/drawings-/',
-        'drawings_notes': '/workspace/legal/09-new-ideas/eaw-mods-/drawings-/DRAWINGS-.md',
+        'drawings': 'repo-path/legal/09-new-ideas/eaw-mods-/drawings-/',
+        'drawings_notes': 'repo-path/legal/09-new-ideas/eaw-mods-/drawings-/DRAWINGS-.md',
         'n_model_executed': len(ran),
         'model_ids': ran,
         'model_executed_but_proof_still_needs_sim': still,

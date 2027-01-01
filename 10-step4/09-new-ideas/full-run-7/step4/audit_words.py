@@ -2,9 +2,9 @@
 Line 512 of the words log holds private contact data: it is never printed, quoted or copied; any text
 equal to it is replaced by [private line withheld]. Health / benefits / birth-date / address patterns are withheld too."""
 import sys, re, csv, json, subprocess, collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from step4_loader import load
-P='/workspace/legal/WORDS-MASTER.txt'
+P='repo-path/legal/WORDS-MASTER.txt'
 RAW=open(P,encoding='utf-8',errors='ignore').read.split('\n')
 PRIV=RAW[511].strip            # held in memory only, never output
 PRIVATE_PAT=re.compile(r'disab|calfresh|ssi\b|ssdi|medical|diagnos|\bshore\b|birth|\bborn\b|1985|7/18|july 18|\bstreet\b|\bave\b|\bapt\b|phone ?(number|#|no\.)|\(\d{3}\)\s*\d{3}|\d{3}[-.]\d{3}[-.]\d{4}|zip|password|passphrase|pin code',re.I)
@@ -50,7 +50,7 @@ def coverage(txt,corpus):
     w=set(words(txt))
     return (round(sum(1 for x in w if x in corpus)/len(w),3) if w else 1.0)
 def cited_ids:
-    r=subprocess.run(['rg','-o','--no-filename','-g','*.md','-g','*.csv','-g','!**/lean/**','-g','!**/full-run-/**','--max-filesize','3M',r't(4[6-9]\d\d|5[01]\d\d)u','/workspace/legal/09-new-ideas'],capture_output=True,text=True)
+    r=subprocess.run(['rg','-o','--no-filename','-g','*.md','-g','*.csv','-g','!**/lean/**','-g','!**/full-run-/**','--max-filesize','3M',r't(4[6-9]\d\d|5[01]\d\d)u','repo-path/legal/09-new-ideas'],capture_output=True,text=True)
     return collections.Counter(r.stdout.split)
 def classify(m, cites):
     t=m['txt'].strip; tl=t.lower

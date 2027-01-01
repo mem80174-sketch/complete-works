@@ -212,5 +212,5 @@ for bf, lab in ((1.0, "neutral"), (0.8, "hybrid80")):
         env[f"closure_{lab}_{tier}"] = envelope(Vc, bf)
 out["envelopes"] = env
 
-json.dump(out, open("/workspace/helium-gem-craft/results_fullfast.json", "w"), indent=1)
+json.dump(out, open("repo-path/helium-gem-craft/results_fullfast.json", "w"), indent=1)
 print("ok")

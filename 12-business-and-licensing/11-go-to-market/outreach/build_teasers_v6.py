@@ -2,7 +2,7 @@
 """v6 (): chips-only master. Based on v5 (): minimal teasers. Benefits only, ONE or TWO Commercial-tier numbers, no boxes, no tables, no ladders."""
 import subprocess, os, re, html
 from pathlib import Path
-OUT = Path("/workspace/legal/11-go-to-market/outreach-/teaser"); VAR = OUT/"variants"
+OUT = Path("repo-path/legal/11-go-to-market/outreach-/teaser"); VAR = OUT/"variants"
 LINES = {
  "D": ("Compute devices", "A new processor and memory architecture, built to work with existing GPU software. Patent pending."),
  "C": ("Cooling", "Liquid cooling options, from lesser to best."),

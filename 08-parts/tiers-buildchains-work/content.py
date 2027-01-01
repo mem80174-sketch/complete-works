@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/workspace/tiers-buildchains-work")
+sys.path.insert(0, "repo-path/tiers-buildchains-work")
 from common import *
 
 TAMPER_FIL = "In every hardware embodiment described in this addendum that has control electronics, the control electronics are encased in a potting compound in which a tamper detector is embedded; when opening, drilling, cutting or removal of the potting trips the detector, a key-erase circuit powered by a backup cell erases a stored key. Tamper protection is required in every stage and every tier, and is not optional."

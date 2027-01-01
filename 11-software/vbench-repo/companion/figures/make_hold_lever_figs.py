@@ -12,7 +12,7 @@ BG, FG, GRID = "#0e1117", "#e6e6e6", "#2a2f3a"
 plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG,
     "text.color": FG, "axes.labelcolor": FG, "xtick.color": FG, "ytick.color": FG,
     "axes.edgecolor": "#555b66", "font.size": 9, "font.family": "DejaVu Sans"})
-CREDIT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT = "the project, with the AI assistant review (Project-tooling Bot)"
 
 def decode(name):
     p = os.path.join(MUS, name)

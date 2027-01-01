@@ -1,1159 +1,1159 @@
 {
-"what": "every combo of the screened option sets, scored on 26 computed metrics; baseline = single PN-9A crystal | HoldGate latch | fixed | lightly gelled water | silicon | flexible copper ribbon (PUBLIC) | none | edge direct | direct path (no mirrors) | monitor separate from the crystal PC",
-"metrics": [
-[
-"silicon per good system (rel. single)",
--1
-],
-[
-"PDN loss %",
--1
-],
-[
-"memory path class",
-1
-],
-[
-"swap class",
-1
-],
-[
-"inter-crystal link loss dB",
--1
-],
-[
-"fatigue life rel.",
-1
-],
-[
-"vibration isolation class",
-1
-],
-[
-"stray field (0 none)",
--1
-],
-[
-"gel burst seconds (40 cm3, 10 % of 4P)",
-1
-],
-[
-"gel conductivity class at contacts",
--1
-],
-[
-"body k W/mK (after lattice)",
-1
-],
-[
-"body CTE mismatch to Si",
--1
-],
-[
-"optical: body transparent at 1310/1550 (0/1)",
-1
-],
-[
-"face confinement (Fresnel R or stop-band class)",
-1
-],
-[
-"gap crossing transmission",
-1
-],
-[
-"bridge k W/mK",
-1
-],
-[
-"bridge fatigue class",
-1
-],
-[
-"skew ps",
--1
-],
-[
-"path mm",
--1
-],
-[
-"site density rel. hex",
-1
-],
-[
-"role mean hops",
--1
-],
-[
-"capture at parts",
-1
-],
-[
-"capture at centre",
-1
-],
-[
-"position window nm",
-1
-],
-[
-"monitor passive-cooling ok",
-1
-],
-[
-"boxes",
--1
-]
-],
-"families": {
-"arrangement": [
-"single PN-9A crystal",
-"joined stack of whole crystals (2 units, top/under or side, the shapes)",
-"giant monolithic crystal (2 units of area)",
-"giant built from pre-tested modules (2 units)",
-"role crystals joined (HBM face-to-face, converter under GPU)",
-"separate role crystals (metamaterial / superlink links)"
-],
-"coupler": [
-"HoldGate latch",
-"magnetized edge (replaceable)",
-"flexible wrap",
-"gel fill as coupler"
-],
-"mode": [
-"fixed",
-"tiny",
-"sway"
-],
-"gel": [
-"none",
-"lightly gelled water",
-"oil (the-named)",
-"silicone gel (the-named silicone)",
-"ionic liquid (PUBLIC)"
-],
-"body": [
-"silicon",
-"diamond CVD (the-named)",
-"silicon carbide (the-named)",
-"boron arsenide (the-named)",
-"glass / fused silica",
-"aluminium (the-named)",
-"cubic boron nitride (PUBLIC)"
-],
-"bridge": [
-"flexible copper ribbon (PUBLIC)",
-"liquid-metal trace (the-named)",
-"silicon nitride waveguide bridge",
-"free-space light / radio link (the RACKLINK)",
-"silver (the-named)"
-],
-"metamaterial": [
-"none",
-"photonic (Bragg) faces",
-"thermal lattice body",
-"phononic lattice body"
-],
-"layout": [
-"edge direct",
-"edge equal-length",
-"centred sun (hub at centre, parts in rings)"
-],
-"catch": [
-"direct path (no mirrors)",
-"along the wave (antinode at the bounce)",
-"centre-source catch only",
-"both (along the wave + centre)"
-],
-"monitor": [
-"monitor separate from the crystal PC",
-"all-in-one: crystal inside the monitor"
-]
-},
-"interactions_computed": {
-"movement x antinode catch": "position window 12.5-54.7 nm (PUBLIC bands, the media) vs movement; sway >= 1 mode radius loses the antinode; tiny = the-OPEN amplitude (worst = incoherent)",
-"gel x Bragg faces": {
-"none": 0.7469,
-"lightly gelled water": 0.5887,
-"oil (the-named)": 0.5324,
-"silicone gel (the-named silicone)": 0.5606,
-"ionic liquid (PUBLIC)": 0.5565
-},
-"gel x plain faces (Fresnel R, Si to medium)": {
-"none": 0.3064,
-"lightly gelled water": 0.199,
-"oil (the-named)": 0.1649,
-"silicone gel (the-named silicone)": 0.1817,
-"ionic liquid (PUBLIC)": 0.1792
-},
-"gel x free-space gap (2 glass faces, transmission)": {
-"none": 0.93367,
-"lightly gelled water": 0.99647,
-"oil (the-named)": 0.99991,
-"silicone gel (the-named silicone)": 0.99938,
-"ionic liquid (PUBLIC)": 0.99961
-},
-"role crystals x centred hub": {
-"GPU at centre (no hub)": 1.3333,
-"hub at centre, roles on the ring (best assignment, exact)": 1.8
-},
-"thermal lattice": "k_eff <= phi/3 of the solid (computed earlier): conduction always loses",
-"conducting gel x metal bridges": "gel conductivity class counted at exposed metal bridges (leakage risk); optical bridges 0",
-"magnet x PIN / altermagnetic": "stray field flagged; disturbing threshold the-OPEN / PUBLIC-unknown (no stand-in)",
-"monitor all-in-one": "crystal power (>= 3600 W) vs passive monitor cooling (helps: prism colour split (power, up to the 3x filter-stage bound), gel index match (reflections, ambient contrast), stray-light catch (contrast where stray lig)"
-},
-"worst": {
-"combos_scored": 404736,
-"invalid_pruned": {
-"a centre-source catch needs the centred-sun hub": 403200,
-"free-space link through an opaque metal body": 23040,
-"no inter-crystal joint in this arrangement: coupler and movement mode do not apply (same as the fixed latch at rack level)": 339456,
-"gel-fill coupler needs a gel": 39168
-},
-"invalid_examples": {
-"a centre-source catch needs the centred-sun hub": [
-"single PN-9A crystal",
-"HoldGate latch",
-"fixed",
-"none",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"none",
-"edge direct",
-"centre-source catch only",
-"monitor separate from the crystal PC"
-],
-"free-space link through an opaque metal body": [
-"single PN-9A crystal",
-"HoldGate latch",
-"fixed",
-"none",
-"aluminium (the-named)",
-"free-space light / radio link (the RACKLINK)",
-"none",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-"no inter-crystal joint in this arrangement: coupler and movement mode do not apply (same as the fixed latch at rack level)": [
-"single PN-9A crystal",
-"HoldGate latch",
-"tiny",
-"none",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"none",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-"gel-fill coupler needs a gel": [
-"single PN-9A crystal",
-"gel fill as coupler",
-"fixed",
-"none",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"none",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-]
-},
-"vs_baseline": {
-"trade": 404620,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"unique_vectors": 163200,
-"pareto_unique": 2520,
-"pareto_combos": 7224,
-"options_on_front": {
-"arrangement": {
-"single PN-9A crystal": 420,
-"joined stack of whole crystals (2 units, top/under or side, the shapes)": 3402,
-"role crystals joined (HBM face-to-face, converter under GPU)": 3402
-},
-"coupler": {
-"HoldGate latch": 2940,
-"flexible wrap": 2520,
-"gel fill as coupler": 1764
-},
-"mode": {
-"fixed": 2688,
-"tiny": 2268,
-"sway": 2268
-},
-"gel": {
-"none": 1638,
-"lightly gelled water": 2394,
-"oil (the-named)": 1596,
-"silicone gel (the-named silicone)": 1596
-},
-"body": {
-"silicon": 2408,
-"diamond CVD (the-named)": 2408,
-"boron arsenide (the-named)": 2408
-},
-"bridge": {
-"flexible copper ribbon (PUBLIC)": 2940,
-"silicon nitride waveguide bridge": 1344,
-"silver (the-named)": 2940
-},
-"metamaterial": {
-"photonic (Bragg) faces": 7224
-},
-"layout": {
-"edge direct": 2064,
-"edge equal-length": 2064,
-"centred sun (hub at centre, parts in rings)": 3096
-},
-"catch": {
-"direct path (no mirrors)": 2064,
-"along the wave (antinode at the bounce)": 3096,
-"centre-source catch only": 1032,
-"both (along the wave + centre)": 1032
-},
-"monitor": {
-"monitor separate from the crystal PC": 3612,
-"all-in-one: crystal inside the monitor": 3612
-}
-},
-"options_never_on_front (pruned, dominated in every combo)": {
-"arrangement": [
-"giant monolithic crystal (2 units of area)",
-"giant built from pre-tested modules (2 units)",
-"separate role crystals (metamaterial / superlink links)"
-],
-"coupler": [
-"magnetized edge (replaceable)"
-],
-"mode": [],
-"gel": [
-"ionic liquid (PUBLIC)"
-],
-"body": [
-"silicon carbide (the-named)",
-"glass / fused silica",
-"aluminium (the-named)",
-"cubic boron nitride (PUBLIC)"
-],
-"bridge": [
-"liquid-metal trace (the-named)",
-"free-space light / radio link (the RACKLINK)"
-],
-"metamaterial": [
-"none",
-"thermal lattice body",
-"phononic lattice body"
-],
-"layout": [],
-"catch": [],
-"monitor": []
-},
-"per_option_vs_baseline": {
-"arrangement": {
-"single PN-9A crystal": {
-"trade": 10863,
-"tie": 2,
-"win": 1,
-"lose": 14
-},
-"joined stack of whole crystals (2 units, top/under or side, the shapes)": {
-"trade": 123965,
-"tie": 6,
-"win": 3,
-"lose": 58
-},
-"giant monolithic crystal (2 units of area)": {
-"trade": 10864,
-"lose": 16
-},
-"giant built from pre-tested modules (2 units)": {
-"trade": 10864,
-"lose": 16
-},
-"role crystals joined (HBM face-to-face, converter under GPU)": {
-"trade": 124032
-},
-"separate role crystals (metamaterial / superlink links)": {
-"trade": 124032
-}
-},
-"coupler": {
-"HoldGate latch": {
-"trade": 130494,
-"tie": 4,
-"win": 2,
-"lose": 60
-},
-"magnetized edge (replaceable)": {
-"trade": 97904,
-"lose": 16
-},
-"flexible wrap": {
-"trade": 97903,
-"tie": 2,
-"win": 1,
-"lose": 14
-},
-"gel fill as coupler": {
-"tie": 2,
-"trade": 78319,
-"win": 1,
-"lose": 14
-}
-},
-"mode": {
-"fixed": {
-"trade": 156556,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"tiny": {
-"trade": 124032
-},
-"sway": {
-"trade": 124032
-}
-},
-"gel": {
-"none": {
-"trade": 65280
-},
-"lightly gelled water": {
-"tie": 8,
-"trade": 84804,
-"win": 4,
-"lose": 48
-},
-"oil (the-named)": {
-"trade": 84864
-},
-"silicone gel (the-named silicone)": {
-"trade": 84864
-},
-"ionic liquid (PUBLIC)": {
-"lose": 56,
-"trade": 84808
-}
-},
-"body": {
-"silicon": {
-"trade": 59474,
-"tie": 8,
-"win": 4,
-"lose": 34
-},
-"diamond CVD (the-named)": {
-"trade": 59520
-},
-"silicon carbide (the-named)": {
-"trade": 59506,
-"lose": 14
-},
-"boron arsenide (the-named)": {
-"trade": 59520
-},
-"glass / fused silica": {
-"trade": 59478,
-"lose": 42
-},
-"aluminium (the-named)": {
-"trade": 47602,
-"lose": 14
-},
-"cubic boron nitride (PUBLIC)": {
-"trade": 59520
-}
-},
-"bridge": {
-"flexible copper ribbon (PUBLIC)": {
-"trade": 83212,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"liquid-metal trace (the-named)": {
-"trade": 83328
-},
-"silicon nitride waveguide bridge": {
-"trade": 83328
-},
-"free-space light / radio link (the RACKLINK)": {
-"trade": 71424
-},
-"silver (the-named)": {
-"trade": 83328
-}
-},
-"metamaterial": {
-"none": {
-"trade": 101156,
-"tie": 4,
-"lose": 24
-},
-"photonic (Bragg) faces": {
-"trade": 101180,
-"win": 4
-},
-"thermal lattice body": {
-"trade": 101128,
-"lose": 56
-},
-"phononic lattice body": {
-"trade": 101156,
-"tie": 4,
-"lose": 24
-}
-},
-"layout": {
-"edge direct": {
-"trade": 101068,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"edge equal-length": {
-"trade": 101184
-},
-"centred sun (hub at centre, parts in rings)": {
-"trade": 202368
-}
-},
-"catch": {
-"direct path (no mirrors)": {
-"trade": 151660,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"along the wave (antinode at the bounce)": {
-"trade": 151776
-},
-"centre-source catch only": {
-"trade": 50592
-},
-"both (along the wave + centre)": {
-"trade": 50592
-}
-},
-"monitor": {
-"monitor separate from the crystal PC": {
-"trade": 202252,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"all-in-one: crystal inside the monitor": {
-"trade": 202368
-}
-}
-},
-"undominated_wins": {
-"n_vectors": 1,
-"tie_groups": [
-{
-"metrics": {
-"silicon per good system (rel. single)": 1.0,
-"PDN loss %": 1.4,
-"memory path class": 1.0,
-"swap class": 1.0,
-"inter-crystal link loss dB": 0.0,
-"fatigue life rel.": 1000000000.0,
-"vibration isolation class": 0.0,
-"stray field (0 none)": 0.0,
-"gel burst seconds (40 cm3, 10 % of 4P)": 9.2889,
-"gel conductivity class at contacts": 1.0,
-"body k W/mK (after lattice)": 148.0,
-"body CTE mismatch to Si": 0.0,
-"optical: body transparent at 1310/1550 (0/1)": 1.0,
-"face confinement (Fresnel R or stop-band class)": 1.5887,
-"gap crossing transmission": 1.0,
-"bridge k W/mK": 400.0,
-"bridge fatigue class": 2.0,
-"skew ps": 397.6094,
-"path mm": 40.8231,
-"site density rel. hex": 1.0,
-"role mean hops": 0.0,
-"capture at parts": 0.5079,
-"capture at centre": 0.0,
-"position window nm": 1000000000.0,
-"monitor passive-cooling ok": 1.0,
-"boxes": 2.0
-},
-"n_tied_combos": 4,
-"examples": [
-[
-"single PN-9A crystal",
-"HoldGate latch",
-"fixed",
-"lightly gelled water",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"photonic (Bragg) faces",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-[
-"joined stack of whole crystals (2 units, top/under or side, the shapes)",
-"HoldGate latch",
-"fixed",
-"lightly gelled water",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"photonic (Bragg) faces",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-[
-"joined stack of whole crystals (2 units, top/under or side, the shapes)",
-"flexible wrap",
-"fixed",
-"lightly gelled water",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"photonic (Bragg) faces",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-[
-"joined stack of whole crystals (2 units, top/under or side, the shapes)",
-"gel fill as coupler",
-"fixed",
-"lightly gelled water",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"photonic (Bragg) faces",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-]
-]
-}
-]
-}
-},
-"best": {
-"combos_scored": 404736,
-"invalid_pruned": {
-"a centre-source catch needs the centred-sun hub": 403200,
-"free-space link through an opaque metal body": 23040,
-"no inter-crystal joint in this arrangement: coupler and movement mode do not apply (same as the fixed latch at rack level)": 339456,
-"gel-fill coupler needs a gel": 39168
-},
-"invalid_examples": {
-"a centre-source catch needs the centred-sun hub": [
-"single PN-9A crystal",
-"HoldGate latch",
-"fixed",
-"none",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"none",
-"edge direct",
-"centre-source catch only",
-"monitor separate from the crystal PC"
-],
-"free-space link through an opaque metal body": [
-"single PN-9A crystal",
-"HoldGate latch",
-"fixed",
-"none",
-"aluminium (the-named)",
-"free-space light / radio link (the RACKLINK)",
-"none",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-"no inter-crystal joint in this arrangement: coupler and movement mode do not apply (same as the fixed latch at rack level)": [
-"single PN-9A crystal",
-"HoldGate latch",
-"tiny",
-"none",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"none",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-"gel-fill coupler needs a gel": [
-"single PN-9A crystal",
-"gel fill as coupler",
-"fixed",
-"none",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"none",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-]
-},
-"vs_baseline": {
-"trade": 404620,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"unique_vectors": 163200,
-"pareto_unique": 2520,
-"pareto_combos": 7224,
-"options_on_front": {
-"arrangement": {
-"single PN-9A crystal": 420,
-"joined stack of whole crystals (2 units, top/under or side, the shapes)": 3402,
-"role crystals joined (HBM face-to-face, converter under GPU)": 3402
-},
-"coupler": {
-"HoldGate latch": 2940,
-"flexible wrap": 2520,
-"gel fill as coupler": 1764
-},
-"mode": {
-"fixed": 2688,
-"tiny": 2268,
-"sway": 2268
-},
-"gel": {
-"none": 1638,
-"lightly gelled water": 2394,
-"oil (the-named)": 1596,
-"silicone gel (the-named silicone)": 1596
-},
-"body": {
-"silicon": 2408,
-"diamond CVD (the-named)": 2408,
-"boron arsenide (the-named)": 2408
-},
-"bridge": {
-"flexible copper ribbon (PUBLIC)": 2940,
-"silicon nitride waveguide bridge": 1344,
-"silver (the-named)": 2940
-},
-"metamaterial": {
-"photonic (Bragg) faces": 7224
-},
-"layout": {
-"edge direct": 2064,
-"edge equal-length": 2064,
-"centred sun (hub at centre, parts in rings)": 3096
-},
-"catch": {
-"direct path (no mirrors)": 2064,
-"along the wave (antinode at the bounce)": 3096,
-"centre-source catch only": 1032,
-"both (along the wave + centre)": 1032
-},
-"monitor": {
-"monitor separate from the crystal PC": 3612,
-"all-in-one: crystal inside the monitor": 3612
-}
-},
-"options_never_on_front (pruned, dominated in every combo)": {
-"arrangement": [
-"giant monolithic crystal (2 units of area)",
-"giant built from pre-tested modules (2 units)",
-"separate role crystals (metamaterial / superlink links)"
-],
-"coupler": [
-"magnetized edge (replaceable)"
-],
-"mode": [],
-"gel": [
-"ionic liquid (PUBLIC)"
-],
-"body": [
-"silicon carbide (the-named)",
-"glass / fused silica",
-"aluminium (the-named)",
-"cubic boron nitride (PUBLIC)"
-],
-"bridge": [
-"liquid-metal trace (the-named)",
-"free-space light / radio link (the RACKLINK)"
-],
-"metamaterial": [
-"none",
-"thermal lattice body",
-"phononic lattice body"
-],
-"layout": [],
-"catch": [],
-"monitor": []
-},
-"per_option_vs_baseline": {
-"arrangement": {
-"single PN-9A crystal": {
-"trade": 10863,
-"tie": 2,
-"win": 1,
-"lose": 14
-},
-"joined stack of whole crystals (2 units, top/under or side, the shapes)": {
-"trade": 123965,
-"tie": 6,
-"win": 3,
-"lose": 58
-},
-"giant monolithic crystal (2 units of area)": {
-"trade": 10864,
-"lose": 16
-},
-"giant built from pre-tested modules (2 units)": {
-"trade": 10864,
-"lose": 16
-},
-"role crystals joined (HBM face-to-face, converter under GPU)": {
-"trade": 124032
-},
-"separate role crystals (metamaterial / superlink links)": {
-"trade": 124032
-}
-},
-"coupler": {
-"HoldGate latch": {
-"trade": 130494,
-"tie": 4,
-"win": 2,
-"lose": 60
-},
-"magnetized edge (replaceable)": {
-"trade": 97904,
-"lose": 16
-},
-"flexible wrap": {
-"trade": 97903,
-"tie": 2,
-"win": 1,
-"lose": 14
-},
-"gel fill as coupler": {
-"tie": 2,
-"trade": 78319,
-"win": 1,
-"lose": 14
-}
-},
-"mode": {
-"fixed": {
-"trade": 156556,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"tiny": {
-"trade": 124032
-},
-"sway": {
-"trade": 124032
-}
-},
-"gel": {
-"none": {
-"trade": 65280
-},
-"lightly gelled water": {
-"tie": 8,
-"trade": 84804,
-"win": 4,
-"lose": 48
-},
-"oil (the-named)": {
-"trade": 84864
-},
-"silicone gel (the-named silicone)": {
-"trade": 84864
-},
-"ionic liquid (PUBLIC)": {
-"lose": 56,
-"trade": 84808
-}
-},
-"body": {
-"silicon": {
-"trade": 59474,
-"tie": 8,
-"win": 4,
-"lose": 34
-},
-"diamond CVD (the-named)": {
-"trade": 59520
-},
-"silicon carbide (the-named)": {
-"trade": 59506,
-"lose": 14
-},
-"boron arsenide (the-named)": {
-"trade": 59520
-},
-"glass / fused silica": {
-"trade": 59478,
-"lose": 42
-},
-"aluminium (the-named)": {
-"trade": 47602,
-"lose": 14
-},
-"cubic boron nitride (PUBLIC)": {
-"trade": 59520
-}
-},
-"bridge": {
-"flexible copper ribbon (PUBLIC)": {
-"trade": 83212,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"liquid-metal trace (the-named)": {
-"trade": 83328
-},
-"silicon nitride waveguide bridge": {
-"trade": 83328
-},
-"free-space light / radio link (the RACKLINK)": {
-"trade": 71424
-},
-"silver (the-named)": {
-"trade": 83328
-}
-},
-"metamaterial": {
-"none": {
-"trade": 101156,
-"tie": 4,
-"lose": 24
-},
-"photonic (Bragg) faces": {
-"trade": 101180,
-"win": 4
-},
-"thermal lattice body": {
-"trade": 101128,
-"lose": 56
-},
-"phononic lattice body": {
-"trade": 101156,
-"tie": 4,
-"lose": 24
-}
-},
-"layout": {
-"edge direct": {
-"trade": 101068,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"edge equal-length": {
-"trade": 101184
-},
-"centred sun (hub at centre, parts in rings)": {
-"trade": 202368
-}
-},
-"catch": {
-"direct path (no mirrors)": {
-"trade": 151660,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"along the wave (antinode at the bounce)": {
-"trade": 151776
-},
-"centre-source catch only": {
-"trade": 50592
-},
-"both (along the wave + centre)": {
-"trade": 50592
-}
-},
-"monitor": {
-"monitor separate from the crystal PC": {
-"trade": 202252,
-"tie": 8,
-"win": 4,
-"lose": 104
-},
-"all-in-one: crystal inside the monitor": {
-"trade": 202368
-}
-}
-},
-"undominated_wins": {
-"n_vectors": 1,
-"tie_groups": [
-{
-"metrics": {
-"silicon per good system (rel. single)": 1.0,
-"PDN loss %": 1.4,
-"memory path class": 1.0,
-"swap class": 1.0,
-"inter-crystal link loss dB": 0.0,
-"fatigue life rel.": 1000000000.0,
-"vibration isolation class": 0.0,
-"stray field (0 none)": 0.0,
-"gel burst seconds (40 cm3, 10 % of 4P)": 9.2889,
-"gel conductivity class at contacts": 1.0,
-"body k W/mK (after lattice)": 148.0,
-"body CTE mismatch to Si": 0.0,
-"optical: body transparent at 1310/1550 (0/1)": 1.0,
-"face confinement (Fresnel R or stop-band class)": 1.5887,
-"gap crossing transmission": 1.0,
-"bridge k W/mK": 400.0,
-"bridge fatigue class": 2.0,
-"skew ps": 397.6094,
-"path mm": 40.8231,
-"site density rel. hex": 1.0,
-"role mean hops": 0.0,
-"capture at parts": 0.5079,
-"capture at centre": 0.0,
-"position window nm": 1000000000.0,
-"monitor passive-cooling ok": 1.0,
-"boxes": 2.0
-},
-"n_tied_combos": 4,
-"examples": [
-[
-"single PN-9A crystal",
-"HoldGate latch",
-"fixed",
-"lightly gelled water",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"photonic (Bragg) faces",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-[
-"joined stack of whole crystals (2 units, top/under or side, the shapes)",
-"HoldGate latch",
-"fixed",
-"lightly gelled water",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"photonic (Bragg) faces",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-[
-"joined stack of whole crystals (2 units, top/under or side, the shapes)",
-"flexible wrap",
-"fixed",
-"lightly gelled water",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"photonic (Bragg) faces",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-],
-[
-"joined stack of whole crystals (2 units, top/under or side, the shapes)",
-"gel fill as coupler",
-"fixed",
-"lightly gelled water",
-"silicon",
-"flexible copper ribbon (PUBLIC)",
-"photonic (Bragg) faces",
-"edge direct",
-"direct path (no mirrors)",
-"monitor separate from the crystal PC"
-]
-]
-}
-]
-}
-},
-"interaction_pairs_scored": [
-{
-"a": "free-space link bridge",
-"b": "gel between crystals",
-"computed": "index-matched gap: transmission across two glass faces rises from 0.9337 (air) to 0.9999 (oil) / 0.9965 (water gel)",
-"his_words": "the gel 6.4 + the RACKLINK free-space link"
-},
-{
-"a": "centred sun",
-"b": "centre-source catch + monitor all-in-one",
-"computed": "light caught back at the centre hub is the registered-light output the PIN catch already names; at the centre it sits next to the monitor feed",
-"his_words": "the PIN catch / registered-light output + crystal monitor"
-},
-{
-"a": "role crystals joined",
-"b": "replaceable coupler",
-"computed": "swap one role crystal without opening a permanent bond: swap class 1 -> 2 while memory path stays in-crystal class",
-"his_words": "the per-part crystals + replaceable magnet/latch coupler"
-},
-{
-"a": "fixed coupler",
-"b": "antinode catch at the mirror face",
-"computed": "fixed joints keep the tens-of-nm window; the antinode gain (0.9934 vs 0.9772 at the parts) only survives with the fixed mode",
-"his_words": "the holdgate / latch + catch at the bounce"
-},
-{
-"a": "Bragg faces",
-"b": "insulating gel (oil / silicone)",
-"computed": "gel outside the Bragg face narrows the stop band from 0.7469 (air) to 0.5606 (silicone) / 0.5324 (oil): confinement and gel cooling trade, so the pair is a trade not a win",
-"his_words": "the room/trap shapes + gel 6.4"
-},
-{
-"a": "magnet edge",
-"b": "sway mode",
-"computed": "isolation class 2 but link 4.343 dB and fatigue 1.00 rel: wins only where vibration isolation is worth the link loss (disturbance spectrum the-OPEN)",
-"his_words": "the magnetized movable edges"
-}
-],
-"candidate_items_no_packet": [
-{
-"name": "index-matched gel gap for the crystal-to-crystal light link",
-"from": "the gel on/between crystals + the free-space / RACKLINK light link",
-"computed": "index-matched gap: transmission across two glass faces rises from 0.9337 (air) to 0.9999 (oil) / 0.9965 (water gel)",
-"filed_check": "gel 6.4 and free-space links are in PN-9A / RACKLINK; the pairing as an index-matching gap was not found by name in the display/metamaterial searches (words log not searched)",
-"status": "candidate, open"
-},
-{
-"name": "centre-hub light catch feeding the monitor",
-"from": "the centred sun + catch at the centre + crystal monitor",
-"computed": "centre capture 0.0534 of the light with both catches vs 0 without the hub (a 0.3, R 0.99 sweep point)",
-"filed_check": "PN-9A registered-light output 9285 and PPA-17 output monitor 360 exist; the hub-centred pairing is new by name here",
-"status": "candidate, open (value of caught light the-OPEN; the model values it for clean signals, 0.03-0.92 % energy back)"
-},
-{
-"name": "role crystals on a replaceable coupler",
-"from": "the per-part crystals + replaceable coupler",
-"computed": "swap one role crystal without opening a permanent bond: swap class 1 -> 2 while memory path stays in-crystal class",
-"filed_check": "per-part crystals are the new words; swap interface computed in parts section",
-"status": "candidate, open"
-},
-{
-"name": "antinode catch at the mirror face with fixed joints",
-"from": "the catch along the wave + holdgate latch",
-"computed": "fixed joints keep the tens-of-nm window; the antinode gain (0.9934 vs 0.9772 at the parts) only survives with the fixed mode; window 12.5-54.7 nm",
-"filed_check": "PN-9A PIN catch / reflector room values exist; standing-wave placement not found by name in filed text searches",
-"status": "candidate, open"
-},
-{
-"name": "hub-at-centre role cluster (light hub in the centre, role crystals on the ring)",
-"from": "the centred sun + the per-part crystals",
-"computed": "mean hops 1.8000 (hub at centre) vs 1.3333 (GPU at centre): loses on hops, wins on equal light paths (skew 0)",
-"filed_check": "new by name here",
-"status": "candidate, open (trade, not a win)"
-}
-],
-"pass2": {
-"result": "unchanged",
-"what": "full re-run of every combo (worst case) - counts and front size compared"
-}
+  "what": "every combo of the screened option sets, scored on 26 computed metrics; baseline = single PN-9A crystal | HoldGate latch | fixed | lightly gelled water | silicon | flexible copper ribbon (PUBLIC) | none | edge direct | direct path (no mirrors) | monitor separate from the crystal PC",
+  "metrics": [
+    [
+      "silicon per good system (rel. single)",
+      -1
+    ],
+    [
+      "PDN loss %",
+      -1
+    ],
+    [
+      "memory path class",
+      1
+    ],
+    [
+      "swap class",
+      1
+    ],
+    [
+      "inter-crystal link loss dB",
+      -1
+    ],
+    [
+      "fatigue life rel.",
+      1
+    ],
+    [
+      "vibration isolation class",
+      1
+    ],
+    [
+      "stray field (0 none)",
+      -1
+    ],
+    [
+      "gel burst seconds (40 cm3, 10 % of 4P)",
+      1
+    ],
+    [
+      "gel conductivity class at contacts",
+      -1
+    ],
+    [
+      "body k W/mK (after lattice)",
+      1
+    ],
+    [
+      "body CTE mismatch to Si",
+      -1
+    ],
+    [
+      "optical: body transparent at 1310/1550 (0/1)",
+      1
+    ],
+    [
+      "face confinement (Fresnel R or stop-band class)",
+      1
+    ],
+    [
+      "gap crossing transmission",
+      1
+    ],
+    [
+      "bridge k W/mK",
+      1
+    ],
+    [
+      "bridge fatigue class",
+      1
+    ],
+    [
+      "skew ps",
+      -1
+    ],
+    [
+      "path mm",
+      -1
+    ],
+    [
+      "site density rel. hex",
+      1
+    ],
+    [
+      "role mean hops",
+      -1
+    ],
+    [
+      "capture at parts",
+      1
+    ],
+    [
+      "capture at centre",
+      1
+    ],
+    [
+      "position window nm",
+      1
+    ],
+    [
+      "monitor passive-cooling ok",
+      1
+    ],
+    [
+      "boxes",
+      -1
+    ]
+  ],
+  "families": {
+    "arrangement": [
+      "single PN-9A crystal",
+      "joined stack of whole crystals (2 units, top/under or side, the shapes)",
+      "giant monolithic crystal (2 units of area)",
+      "giant built from pre-tested modules (2 units)",
+      "role crystals joined (HBM face-to-face, converter under GPU)",
+      "separate role crystals (metamaterial / superlink links)"
+    ],
+    "coupler": [
+      "HoldGate latch",
+      "magnetized edge (replaceable)",
+      "flexible wrap",
+      "gel fill as coupler"
+    ],
+    "mode": [
+      "fixed",
+      "tiny",
+      "sway"
+    ],
+    "gel": [
+      "none",
+      "lightly gelled water",
+      "oil (the-named)",
+      "silicone gel (the-named silicone)",
+      "ionic liquid (PUBLIC)"
+    ],
+    "body": [
+      "silicon",
+      "diamond CVD (the-named)",
+      "silicon carbide (the-named)",
+      "boron arsenide (the-named)",
+      "glass / fused silica",
+      "aluminium (the-named)",
+      "cubic boron nitride (PUBLIC)"
+    ],
+    "bridge": [
+      "flexible copper ribbon (PUBLIC)",
+      "liquid-metal trace (the-named)",
+      "silicon nitride waveguide bridge",
+      "free-space light / radio link (the RACKLINK)",
+      "silver (the-named)"
+    ],
+    "metamaterial": [
+      "none",
+      "photonic (Bragg) faces",
+      "thermal lattice body",
+      "phononic lattice body"
+    ],
+    "layout": [
+      "edge direct",
+      "edge equal-length",
+      "centred sun (hub at centre, parts in rings)"
+    ],
+    "catch": [
+      "direct path (no mirrors)",
+      "along the wave (antinode at the bounce)",
+      "centre-source catch only",
+      "both (along the wave + centre)"
+    ],
+    "monitor": [
+      "monitor separate from the crystal PC",
+      "all-in-one: crystal inside the monitor"
+    ]
+  },
+  "interactions_computed": {
+    "movement x antinode catch": "position window 12.5-54.7 nm (PUBLIC bands, the media) vs movement; sway >= 1 mode radius loses the antinode; tiny = the-OPEN amplitude (worst = incoherent)",
+    "gel x Bragg faces": {
+      "none": 0.7469,
+      "lightly gelled water": 0.5887,
+      "oil (the-named)": 0.5324,
+      "silicone gel (the-named silicone)": 0.5606,
+      "ionic liquid (PUBLIC)": 0.5565
+    },
+    "gel x plain faces (Fresnel R, Si to medium)": {
+      "none": 0.3064,
+      "lightly gelled water": 0.199,
+      "oil (the-named)": 0.1649,
+      "silicone gel (the-named silicone)": 0.1817,
+      "ionic liquid (PUBLIC)": 0.1792
+    },
+    "gel x free-space gap (2 glass faces, transmission)": {
+      "none": 0.93367,
+      "lightly gelled water": 0.99647,
+      "oil (the-named)": 0.99991,
+      "silicone gel (the-named silicone)": 0.99938,
+      "ionic liquid (PUBLIC)": 0.99961
+    },
+    "role crystals x centred hub": {
+      "GPU at centre (no hub)": 1.3333,
+      "hub at centre, roles on the ring (best assignment, exact)": 1.8
+    },
+    "thermal lattice": "k_eff <= phi/3 of the solid (computed earlier): conduction always loses",
+    "conducting gel x metal bridges": "gel conductivity class counted at exposed metal bridges (leakage risk); optical bridges 0",
+    "magnet x PIN / altermagnetic": "stray field flagged; disturbing threshold the-OPEN / PUBLIC-unknown (no stand-in)",
+    "monitor all-in-one": "crystal power (>= 3600 W) vs passive monitor cooling (helps: prism colour split (power, up to the 3x filter-stage bound), gel index match (reflections, ambient contrast), stray-light catch (contrast where stray lig)"
+  },
+  "worst": {
+    "combos_scored": 404736,
+    "invalid_pruned": {
+      "a centre-source catch needs the centred-sun hub": 403200,
+      "free-space link through an opaque metal body": 23040,
+      "no inter-crystal joint in this arrangement: coupler and movement mode do not apply (same as the fixed latch at rack level)": 339456,
+      "gel-fill coupler needs a gel": 39168
+    },
+    "invalid_examples": {
+      "a centre-source catch needs the centred-sun hub": [
+        "single PN-9A crystal",
+        "HoldGate latch",
+        "fixed",
+        "none",
+        "silicon",
+        "flexible copper ribbon (PUBLIC)",
+        "none",
+        "edge direct",
+        "centre-source catch only",
+        "monitor separate from the crystal PC"
+      ],
+      "free-space link through an opaque metal body": [
+        "single PN-9A crystal",
+        "HoldGate latch",
+        "fixed",
+        "none",
+        "aluminium (the-named)",
+        "free-space light / radio link (the RACKLINK)",
+        "none",
+        "edge direct",
+        "direct path (no mirrors)",
+        "monitor separate from the crystal PC"
+      ],
+      "no inter-crystal joint in this arrangement: coupler and movement mode do not apply (same as the fixed latch at rack level)": [
+        "single PN-9A crystal",
+        "HoldGate latch",
+        "tiny",
+        "none",
+        "silicon",
+        "flexible copper ribbon (PUBLIC)",
+        "none",
+        "edge direct",
+        "direct path (no mirrors)",
+        "monitor separate from the crystal PC"
+      ],
+      "gel-fill coupler needs a gel": [
+        "single PN-9A crystal",
+        "gel fill as coupler",
+        "fixed",
+        "none",
+        "silicon",
+        "flexible copper ribbon (PUBLIC)",
+        "none",
+        "edge direct",
+        "direct path (no mirrors)",
+        "monitor separate from the crystal PC"
+      ]
+    },
+    "vs_baseline": {
+      "trade": 404620,
+      "tie": 8,
+      "win": 4,
+      "lose": 104
+    },
+    "unique_vectors": 163200,
+    "pareto_unique": 2520,
+    "pareto_combos": 7224,
+    "options_on_front": {
+      "arrangement": {
+        "single PN-9A crystal": 420,
+        "joined stack of whole crystals (2 units, top/under or side, the shapes)": 3402,
+        "role crystals joined (HBM face-to-face, converter under GPU)": 3402
+      },
+      "coupler": {
+        "HoldGate latch": 2940,
+        "flexible wrap": 2520,
+        "gel fill as coupler": 1764
+      },
+      "mode": {
+        "fixed": 2688,
+        "tiny": 2268,
+        "sway": 2268
+      },
+      "gel": {
+        "none": 1638,
+        "lightly gelled water": 2394,
+        "oil (the-named)": 1596,
+        "silicone gel (the-named silicone)": 1596
+      },
+      "body": {
+        "silicon": 2408,
+        "diamond CVD (the-named)": 2408,
+        "boron arsenide (the-named)": 2408
+      },
+      "bridge": {
+        "flexible copper ribbon (PUBLIC)": 2940,
+        "silicon nitride waveguide bridge": 1344,
+        "silver (the-named)": 2940
+      },
+      "metamaterial": {
+        "photonic (Bragg) faces": 7224
+      },
+      "layout": {
+        "edge direct": 2064,
+        "edge equal-length": 2064,
+        "centred sun (hub at centre, parts in rings)": 3096
+      },
+      "catch": {
+        "direct path (no mirrors)": 2064,
+        "along the wave (antinode at the bounce)": 3096,
+        "centre-source catch only": 1032,
+        "both (along the wave + centre)": 1032
+      },
+      "monitor": {
+        "monitor separate from the crystal PC": 3612,
+        "all-in-one: crystal inside the monitor": 3612
+      }
+    },
+    "options_never_on_front (pruned, dominated in every combo)": {
+      "arrangement": [
+        "giant monolithic crystal (2 units of area)",
+        "giant built from pre-tested modules (2 units)",
+        "separate role crystals (metamaterial / superlink links)"
+      ],
+      "coupler": [
+        "magnetized edge (replaceable)"
+      ],
+      "mode": [],
+      "gel": [
+        "ionic liquid (PUBLIC)"
+      ],
+      "body": [
+        "silicon carbide (the-named)",
+        "glass / fused silica",
+        "aluminium (the-named)",
+        "cubic boron nitride (PUBLIC)"
+      ],
+      "bridge": [
+        "liquid-metal trace (the-named)",
+        "free-space light / radio link (the RACKLINK)"
+      ],
+      "metamaterial": [
+        "none",
+        "thermal lattice body",
+        "phononic lattice body"
+      ],
+      "layout": [],
+      "catch": [],
+      "monitor": []
+    },
+    "per_option_vs_baseline": {
+      "arrangement": {
+        "single PN-9A crystal": {
+          "trade": 10863,
+          "tie": 2,
+          "win": 1,
+          "lose": 14
+        },
+        "joined stack of whole crystals (2 units, top/under or side, the shapes)": {
+          "trade": 123965,
+          "tie": 6,
+          "win": 3,
+          "lose": 58
+        },
+        "giant monolithic crystal (2 units of area)": {
+          "trade": 10864,
+          "lose": 16
+        },
+        "giant built from pre-tested modules (2 units)": {
+          "trade": 10864,
+          "lose": 16
+        },
+        "role crystals joined (HBM face-to-face, converter under GPU)": {
+          "trade": 124032
+        },
+        "separate role crystals (metamaterial / superlink links)": {
+          "trade": 124032
+        }
+      },
+      "coupler": {
+        "HoldGate latch": {
+          "trade": 130494,
+          "tie": 4,
+          "win": 2,
+          "lose": 60
+        },
+        "magnetized edge (replaceable)": {
+          "trade": 97904,
+          "lose": 16
+        },
+        "flexible wrap": {
+          "trade": 97903,
+          "tie": 2,
+          "win": 1,
+          "lose": 14
+        },
+        "gel fill as coupler": {
+          "tie": 2,
+          "trade": 78319,
+          "win": 1,
+          "lose": 14
+        }
+      },
+      "mode": {
+        "fixed": {
+          "trade": 156556,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "tiny": {
+          "trade": 124032
+        },
+        "sway": {
+          "trade": 124032
+        }
+      },
+      "gel": {
+        "none": {
+          "trade": 65280
+        },
+        "lightly gelled water": {
+          "tie": 8,
+          "trade": 84804,
+          "win": 4,
+          "lose": 48
+        },
+        "oil (the-named)": {
+          "trade": 84864
+        },
+        "silicone gel (the-named silicone)": {
+          "trade": 84864
+        },
+        "ionic liquid (PUBLIC)": {
+          "lose": 56,
+          "trade": 84808
+        }
+      },
+      "body": {
+        "silicon": {
+          "trade": 59474,
+          "tie": 8,
+          "win": 4,
+          "lose": 34
+        },
+        "diamond CVD (the-named)": {
+          "trade": 59520
+        },
+        "silicon carbide (the-named)": {
+          "trade": 59506,
+          "lose": 14
+        },
+        "boron arsenide (the-named)": {
+          "trade": 59520
+        },
+        "glass / fused silica": {
+          "trade": 59478,
+          "lose": 42
+        },
+        "aluminium (the-named)": {
+          "trade": 47602,
+          "lose": 14
+        },
+        "cubic boron nitride (PUBLIC)": {
+          "trade": 59520
+        }
+      },
+      "bridge": {
+        "flexible copper ribbon (PUBLIC)": {
+          "trade": 83212,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "liquid-metal trace (the-named)": {
+          "trade": 83328
+        },
+        "silicon nitride waveguide bridge": {
+          "trade": 83328
+        },
+        "free-space light / radio link (the RACKLINK)": {
+          "trade": 71424
+        },
+        "silver (the-named)": {
+          "trade": 83328
+        }
+      },
+      "metamaterial": {
+        "none": {
+          "trade": 101156,
+          "tie": 4,
+          "lose": 24
+        },
+        "photonic (Bragg) faces": {
+          "trade": 101180,
+          "win": 4
+        },
+        "thermal lattice body": {
+          "trade": 101128,
+          "lose": 56
+        },
+        "phononic lattice body": {
+          "trade": 101156,
+          "tie": 4,
+          "lose": 24
+        }
+      },
+      "layout": {
+        "edge direct": {
+          "trade": 101068,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "edge equal-length": {
+          "trade": 101184
+        },
+        "centred sun (hub at centre, parts in rings)": {
+          "trade": 202368
+        }
+      },
+      "catch": {
+        "direct path (no mirrors)": {
+          "trade": 151660,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "along the wave (antinode at the bounce)": {
+          "trade": 151776
+        },
+        "centre-source catch only": {
+          "trade": 50592
+        },
+        "both (along the wave + centre)": {
+          "trade": 50592
+        }
+      },
+      "monitor": {
+        "monitor separate from the crystal PC": {
+          "trade": 202252,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "all-in-one: crystal inside the monitor": {
+          "trade": 202368
+        }
+      }
+    },
+    "undominated_wins": {
+      "n_vectors": 1,
+      "tie_groups": [
+        {
+          "metrics": {
+            "silicon per good system (rel. single)": 1.0,
+            "PDN loss %": 1.4,
+            "memory path class": 1.0,
+            "swap class": 1.0,
+            "inter-crystal link loss dB": 0.0,
+            "fatigue life rel.": 1000000000.0,
+            "vibration isolation class": 0.0,
+            "stray field (0 none)": 0.0,
+            "gel burst seconds (40 cm3, 10 % of 4P)": 9.2889,
+            "gel conductivity class at contacts": 1.0,
+            "body k W/mK (after lattice)": 148.0,
+            "body CTE mismatch to Si": 0.0,
+            "optical: body transparent at 1310/1550 (0/1)": 1.0,
+            "face confinement (Fresnel R or stop-band class)": 1.5887,
+            "gap crossing transmission": 1.0,
+            "bridge k W/mK": 400.0,
+            "bridge fatigue class": 2.0,
+            "skew ps": 397.6094,
+            "path mm": 40.8231,
+            "site density rel. hex": 1.0,
+            "role mean hops": 0.0,
+            "capture at parts": 0.5079,
+            "capture at centre": 0.0,
+            "position window nm": 1000000000.0,
+            "monitor passive-cooling ok": 1.0,
+            "boxes": 2.0
+          },
+          "n_tied_combos": 4,
+          "examples": [
+            [
+              "single PN-9A crystal",
+              "HoldGate latch",
+              "fixed",
+              "lightly gelled water",
+              "silicon",
+              "flexible copper ribbon (PUBLIC)",
+              "photonic (Bragg) faces",
+              "edge direct",
+              "direct path (no mirrors)",
+              "monitor separate from the crystal PC"
+            ],
+            [
+              "joined stack of whole crystals (2 units, top/under or side, the shapes)",
+              "HoldGate latch",
+              "fixed",
+              "lightly gelled water",
+              "silicon",
+              "flexible copper ribbon (PUBLIC)",
+              "photonic (Bragg) faces",
+              "edge direct",
+              "direct path (no mirrors)",
+              "monitor separate from the crystal PC"
+            ],
+            [
+              "joined stack of whole crystals (2 units, top/under or side, the shapes)",
+              "flexible wrap",
+              "fixed",
+              "lightly gelled water",
+              "silicon",
+              "flexible copper ribbon (PUBLIC)",
+              "photonic (Bragg) faces",
+              "edge direct",
+              "direct path (no mirrors)",
+              "monitor separate from the crystal PC"
+            ],
+            [
+              "joined stack of whole crystals (2 units, top/under or side, the shapes)",
+              "gel fill as coupler",
+              "fixed",
+              "lightly gelled water",
+              "silicon",
+              "flexible copper ribbon (PUBLIC)",
+              "photonic (Bragg) faces",
+              "edge direct",
+              "direct path (no mirrors)",
+              "monitor separate from the crystal PC"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "best": {
+    "combos_scored": 404736,
+    "invalid_pruned": {
+      "a centre-source catch needs the centred-sun hub": 403200,
+      "free-space link through an opaque metal body": 23040,
+      "no inter-crystal joint in this arrangement: coupler and movement mode do not apply (same as the fixed latch at rack level)": 339456,
+      "gel-fill coupler needs a gel": 39168
+    },
+    "invalid_examples": {
+      "a centre-source catch needs the centred-sun hub": [
+        "single PN-9A crystal",
+        "HoldGate latch",
+        "fixed",
+        "none",
+        "silicon",
+        "flexible copper ribbon (PUBLIC)",
+        "none",
+        "edge direct",
+        "centre-source catch only",
+        "monitor separate from the crystal PC"
+      ],
+      "free-space link through an opaque metal body": [
+        "single PN-9A crystal",
+        "HoldGate latch",
+        "fixed",
+        "none",
+        "aluminium (the-named)",
+        "free-space light / radio link (the RACKLINK)",
+        "none",
+        "edge direct",
+        "direct path (no mirrors)",
+        "monitor separate from the crystal PC"
+      ],
+      "no inter-crystal joint in this arrangement: coupler and movement mode do not apply (same as the fixed latch at rack level)": [
+        "single PN-9A crystal",
+        "HoldGate latch",
+        "tiny",
+        "none",
+        "silicon",
+        "flexible copper ribbon (PUBLIC)",
+        "none",
+        "edge direct",
+        "direct path (no mirrors)",
+        "monitor separate from the crystal PC"
+      ],
+      "gel-fill coupler needs a gel": [
+        "single PN-9A crystal",
+        "gel fill as coupler",
+        "fixed",
+        "none",
+        "silicon",
+        "flexible copper ribbon (PUBLIC)",
+        "none",
+        "edge direct",
+        "direct path (no mirrors)",
+        "monitor separate from the crystal PC"
+      ]
+    },
+    "vs_baseline": {
+      "trade": 404620,
+      "tie": 8,
+      "win": 4,
+      "lose": 104
+    },
+    "unique_vectors": 163200,
+    "pareto_unique": 2520,
+    "pareto_combos": 7224,
+    "options_on_front": {
+      "arrangement": {
+        "single PN-9A crystal": 420,
+        "joined stack of whole crystals (2 units, top/under or side, the shapes)": 3402,
+        "role crystals joined (HBM face-to-face, converter under GPU)": 3402
+      },
+      "coupler": {
+        "HoldGate latch": 2940,
+        "flexible wrap": 2520,
+        "gel fill as coupler": 1764
+      },
+      "mode": {
+        "fixed": 2688,
+        "tiny": 2268,
+        "sway": 2268
+      },
+      "gel": {
+        "none": 1638,
+        "lightly gelled water": 2394,
+        "oil (the-named)": 1596,
+        "silicone gel (the-named silicone)": 1596
+      },
+      "body": {
+        "silicon": 2408,
+        "diamond CVD (the-named)": 2408,
+        "boron arsenide (the-named)": 2408
+      },
+      "bridge": {
+        "flexible copper ribbon (PUBLIC)": 2940,
+        "silicon nitride waveguide bridge": 1344,
+        "silver (the-named)": 2940
+      },
+      "metamaterial": {
+        "photonic (Bragg) faces": 7224
+      },
+      "layout": {
+        "edge direct": 2064,
+        "edge equal-length": 2064,
+        "centred sun (hub at centre, parts in rings)": 3096
+      },
+      "catch": {
+        "direct path (no mirrors)": 2064,
+        "along the wave (antinode at the bounce)": 3096,
+        "centre-source catch only": 1032,
+        "both (along the wave + centre)": 1032
+      },
+      "monitor": {
+        "monitor separate from the crystal PC": 3612,
+        "all-in-one: crystal inside the monitor": 3612
+      }
+    },
+    "options_never_on_front (pruned, dominated in every combo)": {
+      "arrangement": [
+        "giant monolithic crystal (2 units of area)",
+        "giant built from pre-tested modules (2 units)",
+        "separate role crystals (metamaterial / superlink links)"
+      ],
+      "coupler": [
+        "magnetized edge (replaceable)"
+      ],
+      "mode": [],
+      "gel": [
+        "ionic liquid (PUBLIC)"
+      ],
+      "body": [
+        "silicon carbide (the-named)",
+        "glass / fused silica",
+        "aluminium (the-named)",
+        "cubic boron nitride (PUBLIC)"
+      ],
+      "bridge": [
+        "liquid-metal trace (the-named)",
+        "free-space light / radio link (the RACKLINK)"
+      ],
+      "metamaterial": [
+        "none",
+        "thermal lattice body",
+        "phononic lattice body"
+      ],
+      "layout": [],
+      "catch": [],
+      "monitor": []
+    },
+    "per_option_vs_baseline": {
+      "arrangement": {
+        "single PN-9A crystal": {
+          "trade": 10863,
+          "tie": 2,
+          "win": 1,
+          "lose": 14
+        },
+        "joined stack of whole crystals (2 units, top/under or side, the shapes)": {
+          "trade": 123965,
+          "tie": 6,
+          "win": 3,
+          "lose": 58
+        },
+        "giant monolithic crystal (2 units of area)": {
+          "trade": 10864,
+          "lose": 16
+        },
+        "giant built from pre-tested modules (2 units)": {
+          "trade": 10864,
+          "lose": 16
+        },
+        "role crystals joined (HBM face-to-face, converter under GPU)": {
+          "trade": 124032
+        },
+        "separate role crystals (metamaterial / superlink links)": {
+          "trade": 124032
+        }
+      },
+      "coupler": {
+        "HoldGate latch": {
+          "trade": 130494,
+          "tie": 4,
+          "win": 2,
+          "lose": 60
+        },
+        "magnetized edge (replaceable)": {
+          "trade": 97904,
+          "lose": 16
+        },
+        "flexible wrap": {
+          "trade": 97903,
+          "tie": 2,
+          "win": 1,
+          "lose": 14
+        },
+        "gel fill as coupler": {
+          "tie": 2,
+          "trade": 78319,
+          "win": 1,
+          "lose": 14
+        }
+      },
+      "mode": {
+        "fixed": {
+          "trade": 156556,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "tiny": {
+          "trade": 124032
+        },
+        "sway": {
+          "trade": 124032
+        }
+      },
+      "gel": {
+        "none": {
+          "trade": 65280
+        },
+        "lightly gelled water": {
+          "tie": 8,
+          "trade": 84804,
+          "win": 4,
+          "lose": 48
+        },
+        "oil (the-named)": {
+          "trade": 84864
+        },
+        "silicone gel (the-named silicone)": {
+          "trade": 84864
+        },
+        "ionic liquid (PUBLIC)": {
+          "lose": 56,
+          "trade": 84808
+        }
+      },
+      "body": {
+        "silicon": {
+          "trade": 59474,
+          "tie": 8,
+          "win": 4,
+          "lose": 34
+        },
+        "diamond CVD (the-named)": {
+          "trade": 59520
+        },
+        "silicon carbide (the-named)": {
+          "trade": 59506,
+          "lose": 14
+        },
+        "boron arsenide (the-named)": {
+          "trade": 59520
+        },
+        "glass / fused silica": {
+          "trade": 59478,
+          "lose": 42
+        },
+        "aluminium (the-named)": {
+          "trade": 47602,
+          "lose": 14
+        },
+        "cubic boron nitride (PUBLIC)": {
+          "trade": 59520
+        }
+      },
+      "bridge": {
+        "flexible copper ribbon (PUBLIC)": {
+          "trade": 83212,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "liquid-metal trace (the-named)": {
+          "trade": 83328
+        },
+        "silicon nitride waveguide bridge": {
+          "trade": 83328
+        },
+        "free-space light / radio link (the RACKLINK)": {
+          "trade": 71424
+        },
+        "silver (the-named)": {
+          "trade": 83328
+        }
+      },
+      "metamaterial": {
+        "none": {
+          "trade": 101156,
+          "tie": 4,
+          "lose": 24
+        },
+        "photonic (Bragg) faces": {
+          "trade": 101180,
+          "win": 4
+        },
+        "thermal lattice body": {
+          "trade": 101128,
+          "lose": 56
+        },
+        "phononic lattice body": {
+          "trade": 101156,
+          "tie": 4,
+          "lose": 24
+        }
+      },
+      "layout": {
+        "edge direct": {
+          "trade": 101068,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "edge equal-length": {
+          "trade": 101184
+        },
+        "centred sun (hub at centre, parts in rings)": {
+          "trade": 202368
+        }
+      },
+      "catch": {
+        "direct path (no mirrors)": {
+          "trade": 151660,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "along the wave (antinode at the bounce)": {
+          "trade": 151776
+        },
+        "centre-source catch only": {
+          "trade": 50592
+        },
+        "both (along the wave + centre)": {
+          "trade": 50592
+        }
+      },
+      "monitor": {
+        "monitor separate from the crystal PC": {
+          "trade": 202252,
+          "tie": 8,
+          "win": 4,
+          "lose": 104
+        },
+        "all-in-one: crystal inside the monitor": {
+          "trade": 202368
+        }
+      }
+    },
+    "undominated_wins": {
+      "n_vectors": 1,
+      "tie_groups": [
+        {
+          "metrics": {
+            "silicon per good system (rel. single)": 1.0,
+            "PDN loss %": 1.4,
+            "memory path class": 1.0,
+            "swap class": 1.0,
+            "inter-crystal link loss dB": 0.0,
+            "fatigue life rel.": 1000000000.0,
+            "vibration isolation class": 0.0,
+            "stray field (0 none)": 0.0,
+            "gel burst seconds (40 cm3, 10 % of 4P)": 9.2889,
+            "gel conductivity class at contacts": 1.0,
+            "body k W/mK (after lattice)": 148.0,
+            "body CTE mismatch to Si": 0.0,
+            "optical: body transparent at 1310/1550 (0/1)": 1.0,
+            "face confinement (Fresnel R or stop-band class)": 1.5887,
+            "gap crossing transmission": 1.0,
+            "bridge k W/mK": 400.0,
+            "bridge fatigue class": 2.0,
+            "skew ps": 397.6094,
+            "path mm": 40.8231,
+            "site density rel. hex": 1.0,
+            "role mean hops": 0.0,
+            "capture at parts": 0.5079,
+            "capture at centre": 0.0,
+            "position window nm": 1000000000.0,
+            "monitor passive-cooling ok": 1.0,
+            "boxes": 2.0
+          },
+          "n_tied_combos": 4,
+          "examples": [
+            [
+              "single PN-9A crystal",
+              "HoldGate latch",
+              "fixed",
+              "lightly gelled water",
+              "silicon",
+              "flexible copper ribbon (PUBLIC)",
+              "photonic (Bragg) faces",
+              "edge direct",
+              "direct path (no mirrors)",
+              "monitor separate from the crystal PC"
+            ],
+            [
+              "joined stack of whole crystals (2 units, top/under or side, the shapes)",
+              "HoldGate latch",
+              "fixed",
+              "lightly gelled water",
+              "silicon",
+              "flexible copper ribbon (PUBLIC)",
+              "photonic (Bragg) faces",
+              "edge direct",
+              "direct path (no mirrors)",
+              "monitor separate from the crystal PC"
+            ],
+            [
+              "joined stack of whole crystals (2 units, top/under or side, the shapes)",
+              "flexible wrap",
+              "fixed",
+              "lightly gelled water",
+              "silicon",
+              "flexible copper ribbon (PUBLIC)",
+              "photonic (Bragg) faces",
+              "edge direct",
+              "direct path (no mirrors)",
+              "monitor separate from the crystal PC"
+            ],
+            [
+              "joined stack of whole crystals (2 units, top/under or side, the shapes)",
+              "gel fill as coupler",
+              "fixed",
+              "lightly gelled water",
+              "silicon",
+              "flexible copper ribbon (PUBLIC)",
+              "photonic (Bragg) faces",
+              "edge direct",
+              "direct path (no mirrors)",
+              "monitor separate from the crystal PC"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "interaction_pairs_scored": [
+    {
+      "a": "free-space link bridge",
+      "b": "gel between crystals",
+      "computed": "index-matched gap: transmission across two glass faces rises from 0.9337 (air) to 0.9999 (oil) / 0.9965 (water gel)",
+      "his_words": "the gel 6.4 + the RACKLINK free-space link"
+    },
+    {
+      "a": "centred sun",
+      "b": "centre-source catch + monitor all-in-one",
+      "computed": "light caught back at the centre hub is the registered-light output the PIN catch already names; at the centre it sits next to the monitor feed",
+      "his_words": "the PIN catch / registered-light output + crystal monitor"
+    },
+    {
+      "a": "role crystals joined",
+      "b": "replaceable coupler",
+      "computed": "swap one role crystal without opening a permanent bond: swap class 1 -> 2 while memory path stays in-crystal class",
+      "his_words": "the per-part crystals + replaceable magnet/latch coupler"
+    },
+    {
+      "a": "fixed coupler",
+      "b": "antinode catch at the mirror face",
+      "computed": "fixed joints keep the tens-of-nm window; the antinode gain (0.9934 vs 0.9772 at the parts) only survives with the fixed mode",
+      "his_words": "the holdgate / latch + catch at the bounce"
+    },
+    {
+      "a": "Bragg faces",
+      "b": "insulating gel (oil / silicone)",
+      "computed": "gel outside the Bragg face narrows the stop band from 0.7469 (air) to 0.5606 (silicone) / 0.5324 (oil): confinement and gel cooling trade, so the pair is a trade not a win",
+      "his_words": "the room/trap shapes + gel 6.4"
+    },
+    {
+      "a": "magnet edge",
+      "b": "sway mode",
+      "computed": "isolation class 2 but link 4.343 dB and fatigue 1.00 rel: wins only where vibration isolation is worth the link loss (disturbance spectrum the-OPEN)",
+      "his_words": "the magnetized movable edges"
+    }
+  ],
+  "candidate_items_no_packet": [
+    {
+      "name": "index-matched gel gap for the crystal-to-crystal light link",
+      "from": "the gel on/between crystals + the free-space / RACKLINK light link",
+      "computed": "index-matched gap: transmission across two glass faces rises from 0.9337 (air) to 0.9999 (oil) / 0.9965 (water gel)",
+      "filed_check": "gel 6.4 and free-space links are in PN-9A / RACKLINK; the pairing as an index-matching gap was not found by name in the display/metamaterial searches (words log not searched)",
+      "status": "candidate, open"
+    },
+    {
+      "name": "centre-hub light catch feeding the monitor",
+      "from": "the centred sun + catch at the centre + crystal monitor",
+      "computed": "centre capture 0.0534 of the light with both catches vs 0 without the hub (a 0.3, R 0.99 sweep point)",
+      "filed_check": "PN-9A registered-light output 9285 and PPA-17 output monitor 360 exist; the hub-centred pairing is new by name here",
+      "status": "candidate, open (value of caught light the-OPEN; the model values it for clean signals, 0.03-0.92 % energy back)"
+    },
+    {
+      "name": "role crystals on a replaceable coupler",
+      "from": "the per-part crystals + replaceable coupler",
+      "computed": "swap one role crystal without opening a permanent bond: swap class 1 -> 2 while memory path stays in-crystal class",
+      "filed_check": "per-part crystals are the new words; swap interface computed in parts section",
+      "status": "candidate, open"
+    },
+    {
+      "name": "antinode catch at the mirror face with fixed joints",
+      "from": "the catch along the wave + holdgate latch",
+      "computed": "fixed joints keep the tens-of-nm window; the antinode gain (0.9934 vs 0.9772 at the parts) only survives with the fixed mode; window 12.5-54.7 nm",
+      "filed_check": "PN-9A PIN catch / reflector room values exist; standing-wave placement not found by name in filed text searches",
+      "status": "candidate, open"
+    },
+    {
+      "name": "hub-at-centre role cluster (light hub in the centre, role crystals on the ring)",
+      "from": "the centred sun + the per-part crystals",
+      "computed": "mean hops 1.8000 (hub at centre) vs 1.3333 (GPU at centre): loses on hops, wins on equal light paths (skew 0)",
+      "filed_check": "new by name here",
+      "status": "candidate, open (trade, not a win)"
+    }
+  ],
+  "pass2": {
+    "result": "unchanged",
+    "what": "full re-run of every combo (worst case) - counts and front size compared"
+  }
 }

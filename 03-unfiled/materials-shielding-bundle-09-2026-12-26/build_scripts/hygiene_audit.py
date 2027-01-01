@@ -2,7 +2,7 @@
 import os, re, subprocess
 from pypdf import PdfReader
 
-DIR = "/workspace/legal/materials-shielding-bundle-09-2026-12-26"
+DIR = "repo-path/legal/materials-shielding-bundle-09-2026-12-26"
 targets = [
     "01-PRIOR-PATENT-SEARCH.md",
     "02-PRIOR-ART-SCREEN-NPL.md",

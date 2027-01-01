@@ -72,6 +72,6 @@ To error values on g_obs are translated in the same way:
 
 ## 3) Questions:
 
-For additional information, please read the sections in Brouwer et al. (2021) corresponding to the respective figures.
-If the answer is not in B21 or if you find an error, please see the data source page: https://kids.strw.leidenuniv.nl/sciencedata.php Thank you!
+For additional information, read the sections in Brouwer et al. (2021) corresponding to the respective figures.
+If the answer is not in B21 or if you find an error, see the data source page: https://kids.strw.leidenuniv.nl/sciencedata.php Thank you!
 [note: a contact e-mail address in the original README was replaced by the source-page link; the original tarball is kept outside the public folder.]

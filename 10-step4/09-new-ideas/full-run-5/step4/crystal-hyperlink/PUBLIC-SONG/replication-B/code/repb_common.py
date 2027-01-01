@@ -1,5 +1,5 @@
 import numpy as np, glob, os, json
-PS = '/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG'
+PS = 'repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG'
 RB = PS + '/replication-B'
 WORK = RB + '/work'
 SEED = 20261205

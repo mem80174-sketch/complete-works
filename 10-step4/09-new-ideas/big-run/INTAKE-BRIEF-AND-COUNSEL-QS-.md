@@ -97,39 +97,39 @@ If time is short on the 30–45 minute call, the useful intake cluster is: **18 
 
 A narrow combination claim, even if allowed, does not by itself give the owner the right to *practice* a blocking patent.
 
-## B1. Freedom-to-operate reads (please read these patents / portfolios)
+## B1. Freedom-to-operate reads (read these patents / portfolios)
 
-7. **Hamamatsu / DISCO stealth dicing.** Please read US 6,992,026 B2, US 8,598,015 B2, SDBG US 8,268,704 B2, and DISCO KABRA US 9,884,389 B2, and advise on FTO if the owner practices a light-cut / "dot-through" or SDBG-like step in a later making-method flow. We have already marked that step **LIKELY ANTICIPATED** as a standalone claim. Should the owner try a narrow combination with the #171 channels, design around, license, or leave the recipes as trade secret?
+7. **Hamamatsu / DISCO stealth dicing.** read US 6,992,026 B2, US 8,598,015 B2, SDBG US 8,268,704 B2, and DISCO KABRA US 9,884,389 B2, and advise on FTO if the owner practices a light-cut / "dot-through" or SDBG-like step in a later making-method flow. We have already marked that step **LIKELY ANTICIPATED** as a standalone claim. Should the owner try a narrow combination with the #171 channels, design around, license, or leave the recipes as trade secret?
 
-8. **Soitec Smart Cut.** Please read Bruel US 5,374,564 and advise on FTO for any ion-implant / split-layer transfer step. Same continue-or-trade-secret question.
+8. **Soitec Smart Cut.** read Bruel US 5,374,564 and advise on FTO for any ion-implant / split-layer transfer step. Same continue-or-trade-secret question.
 
-9. **Panasonic / Plasma-Therm plasma dicing.** Please read US 7,994,026 and US 9,070,760 (and whatever else you think is in that portfolio) and advise the same way.
+9. **Panasonic / Plasma-Therm plasma dicing.** read US 7,994,026 and US 9,070,760 (and whatever else you think is in that portfolio) and advise the same way.
 
-10. **US 9,481,476** (tether-spin escape toss). Please read this before any deep-space toss description is written into a draft. How close is it to the non-explosive retrieve-or-toss option? What, if anything, can still be claimed?
+10. **US 9,481,476** (tether-spin escape toss). read this before any deep-space toss description is written into a draft. How close is it to the non-explosive retrieve-or-toss option? What, if anything, can still be claimed?
 
-11. **US 9,500,454 B1** (mortar projectile, GPS parafoil deployed at or near apogee; a small **explosive** charge separates the tail). Also the mortar glide-kit neighbors US 8,237,096 B1 and US 11,624,594 B1. Please read these before any fast-deploy / disposable-glider sentence is copied into a draft. The ejector is specified as spring or cold-gas, never an explosion. Is that enough of a distinction, or is the glider-from-ballistic idea simply not claimable? We have already advised: **do not file a standalone glider-from-ballistic or submunition-dispersal claim.**
+11. **US 9,500,454 B1** (mortar projectile, GPS parafoil deployed at or near apogee; a small **explosive** charge separates the tail). Also the mortar glide-kit neighbors US 8,237,096 B1 and US 11,624,594 B1. read these before any fast-deploy / disposable-glider sentence is copied into a draft. The ejector is specified as spring or cold-gas, never an explosion. Is that enough of a distinction, or is the glider-from-ballistic idea simply not claimable? We have already advised: **do not file a standalone glider-from-ballistic or submunition-dispersal claim.**
 
 ## B2. Inventorship
 
-12. **#210–217 (HelioMesh batch).** This text was flagged as **AI-origin** in the run and carried forward. Most of the batch is business/strategy, not patent material. **#216** (debt/GDP model) also **fails worst case** (1.31 > 1.0; Lean-refuted). Please advise: (a) can any of #210–217 support a claim with project as sole inventor; (b) should they stay out of PPA-19 and the NPs entirely; (c) does #216 belong in a patent at all?
+12. **#210–217 (HelioMesh batch).** This text was flagged as **AI-origin** in the run and carried forward. Most of the batch is business/strategy, not patent material. **#216** (debt/GDP model) also **fails worst case** (1.31 > 1.0; Lean-refuted). advise: (a) can any of #210–217 support a claim with project as sole inventor; (b) should they stay out of PPA-19 and the NPs entirely; (c) does #216 belong in a patent at all?
 
-13. **PPA-16 adopted optional design choices.** Packet flags: picks 1 and 3 (fusion splicing; keeping superconductors away from waste heat) started as optional-offered options that were later adopted. Both are public techniques applied to the structure. Please confirm this does not disturb sole inventorship.
+13. **PPA-16 adopted optional design choices.** Packet flags: picks 1 and 3 (fusion splicing; keeping superconductors away from waste heat) started as optional-offered options that were later adopted. Both are public techniques applied to the structure. confirm this does not disturb sole inventorship.
 
 ## B3. Making-method recipes — file or keep as trade secret?
 
-14. The screen found no standalone novelty in stealth dicing, Smart Cut, plasma dicing, ALE, or ultrasonic/CMP thinning. The only making-method story still worth discussing is a **combined** thinning/densifying flow tied to the #171 channels — and even that is **NARROW** and faces *KSR* combination-obviousness, plus the FTO issues in B1. Reserved recipes for the materials are currently held as trade secret. **Please advise: new provisional / continuation, or stay trade secret?** Reserved recipes will not be dumped into an open spec unless assigned counsel says so.
+14. The screen found no standalone novelty in stealth dicing, Smart Cut, plasma dicing, ALE, or ultrasonic/CMP thinning. The only making-method story still worth discussing is a **combined** thinning/densifying flow tied to the #171 channels — and even that is **NARROW** and faces *KSR* combination-obviousness, plus the FTO issues in B1. Reserved recipes for the materials are currently held as trade secret. **advise: new provisional / continuation, or stay trade secret?** Reserved recipes will not be dumped into an open spec unless assigned counsel says so.
 
 ## B4. New-matter confirmation
 
-15. Please confirm that **physical** retrieve / intercept-and-reroute / deep-space toss, and the fast-deploy family (missile/carrier, non-explosive cannonball eject, apogee glider, roll-to-target insertion), are **new matter** and are **not** supported by:
+15. confirm that **physical** retrieve / intercept-and-reroute / deep-space toss, and the fast-deploy family (missile/carrier, non-explosive cannonball eject, apogee glider, roll-to-target insertion), are **new matter** and are **not** supported by:
     - PPA-15 (64/205,101) — marking, one-way containment, sealed-bubble hand-off, owner-controlled *software* stopping;
     - PPA-17 (64/206,028) — light-decoded core / converter / recapture;
     - PPA-18 (64/206,175) — sensing / relay / early warning, not a physical intercept.
     If you agree, should these go in a new provisional, a continuation, or wait? Military / hostile uses stay sealed by name only (S-SH-SPACE).
 
-16. If the deploy family is described at all, please confirm we should: keep the **non-explosive** ejector explicit; not claim the glider itself; draw any claim to the multi-trait work unit plus calculated roll-to-target insertion (still NARROW — IROS 2014, US 8,977,485 B2, US 2019/0022858 A1); and keep worst-case limits in the description (unflared landing ~206 g fails; space glider fails; forest/city/water roll fails; mid one-pack endurance finishes 0 of 16 named jobs).
+16. If the deploy family is described at all, confirm we should: keep the **non-explosive** ejector explicit; not claim the glider itself; draw any claim to the multi-trait work unit plus calculated roll-to-target insertion (still NARROW — IROS 2014, US 8,977,485 B2, US 2019/0022858 A1); and keep worst-case limits in the description (unflared landing ~206 g fails; space glider fails; forest/city/water roll fails; mid one-pack endurance finishes 0 of 16 named jobs).
 
-17. Hybrid / creature-form claims: please confirm they must be drawn to **combinations + the coupler/hive/armor system**, not to a single public form (US 7,769,487, US 11,161,578, pill-bug and burrowing art). The "armor + pill-bug + mole" example is not even the best dig-rate stack in the sim.
+17. Hybrid / creature-form claims: confirm they must be drawn to **combinations + the coupler/hive/armor system**, not to a single public form (US 7,769,487, US 11,161,578, pill-bug and burrowing art). The "armor + pill-bug + mole" example is not even the best dig-rate stack in the sim.
 
 18. Rows previously held for counsel OK before they go into the PPA-19 draft: **#322 v2, #323 as a short P-tier under #322, #321 v2 only, #317 civilian only.** Also **pick #10** if you confirm it is new matter. #300 (CRT) is still hold unless you later sign off on a specific new use. #320, if it goes anywhere, is the **civilian coastal sliver only** (ENMOD, Outer Space Treaty, 15 CFR 908, export flags already noted). These were earlier labeled “counsel-gated”; they are **assigned-counsel** holds, not intake-coordinator holds.
 
@@ -147,37 +147,37 @@ Provisionals are not examined; these are the claims already expected to lose or 
 
 23. **PPA-3 / NP-3.** Rated **High** (SPS / sandwich hulls are known: US 6,630,249 B2 and others). Independents already try to lead with foam-glass **outboard only**. Is that enough? Secrecy-order / export caution is already noted.
 
-24. **PPA-18 independents 1, 9, 15, and 21** were flagged in the packet prior-art memo as broad and likely to read on H-trees, microgrids, ordinary energy accounting, and waste-heat recovery. Please confirm they should be narrowed at conversion and that PPA-18 should not be treated as covering a physical shield.
+24. **PPA-18 independents 1, 9, 15, and 21** were flagged in the packet prior-art memo as broad and likely to read on H-trees, microgrids, ordinary energy accounting, and waste-heat recovery. confirm they should be narrowed at conversion and that PPA-18 should not be treated as covering a physical shield.
 
-25. **PPA-17.** Packet memo: 45 element rows HIGH; every building block is public; novelty has to rest on combinations. The filed set is **175 claims, 25 independents**. Please confirm a hard trim before conversion (excess-claim fees). Gate-size and prism-cooling look like weak leads (prisms shed ~1% of stack heat mid in the sim, Lean-refuted vs a 10% target). Park them?
+25. **PPA-17.** Packet memo: 45 element rows HIGH; every building block is public; novelty has to rest on combinations. The filed set is **175 claims, 25 independents**. confirm a hard trim before conversion (excess-claim fees). Gate-size and prism-cooling look like weak leads (prisms shed ~1% of stack heat mid in the sim, Lean-refuted vs a 10% target). Park them?
 
-26. **PPA-1 / NP-1.** Medium overall. The public SPLITBAY page already shows the 7-step sequence. Claims 1, 10, and 15 still appear to stand on five independent-channel interlocks and the care-vehicle outage mode, which the page does not show. An examiner may still call the checks an obvious safety mix. Is that the U.S. remainder? Please also advise on foreign rights (B6).
+26. **PPA-1 / NP-1.** Medium overall. The public SPLITBAY page already shows the 7-step sequence. Claims 1, 10, and 15 still appear to stand on five independent-channel interlocks and the care-vehicle outage mode, which the page does not show. An examiner may still call the checks an obvious safety mix. Is that the U.S. remainder? also advise on foreign rights (B6).
 
-27. **PPA-2, PPA-6, PPA-14, PPA-15, PPA-16, FS-A…G.** Medium to Medium-High, or still awaiting a professional search (FS set and PPA-14 translator art: binary translation, ZLUDA/HIP, US 6,343,280; PPA-15 e-stops US 9,553,969 and US 2017/0230179). Please confirm the plan: claim combinations only, and run a professional search (and an IDS later) before drawings and claims are locked.
+27. **PPA-2, PPA-6, PPA-14, PPA-15, PPA-16, FS-A…G.** Medium to Medium-High, or still awaiting a professional search (FS set and PPA-14 translator art: binary translation, ZLUDA/HIP, US 6,343,280; PPA-15 e-stops US 9,553,969 and US 2017/0230179). confirm the plan: claim combinations only, and run a professional search (and an IDS later) before drawings and claims are locked.
 
 ## B6. Public disclosures, foreign rights, and conversion hygiene
 
-28. **SPLITBAY** (mobile-mechanic.grok.me) was live at least by, and may be older. Under 35 U.S.C. 102(b)(1) the U.S. grace deadline is **before Nov 7, 2027**, or earlier if the page is older. Most foreign offices have no grace period — features shown on the page (7-step sequence, opening body, lift, robot arms, crab-steer shop) are **probably already unpatentable abroad**. Please confirm, and advise whether the owner should take the page down (it does not undo the disclosure; it only limits further copying). NP-1 should be planned around this date, not Nov 23, 2027.
+28. **SPLITBAY** (mobile-mechanic.grok.me) was live at least by, and may be older. Under 35 U.S.C. 102(b)(1) the U.S. grace deadline is **before Nov 7, 2027**, or earlier if the page is older. Most foreign offices have no grace period — features shown on the page (7-step sequence, opening body, lift, robot arms, crab-steer shop) are **probably already unpatentable abroad**. confirm, and advise whether the owner should take the page down (it does not undo the disclosure; it only limits further copying). NP-1 should be planned around this date, not Nov 23, 2027.
 
-29. **X posts of Nov 11–12, 2026** (about 20 minutes, then deleted), possibly linking a Wellspring page that may have included Pykrete-X / hull information. Content is not fully verified. If they were a public disclosure, U.S. grace for the shown features runs until **before Nov 11, 2027**, and foreign rights may already be gone for PPA-2 / 3 / 4 content that was visible. Please advise how to treat this, and what the owner should gather (screenshots, saved posts, page captures) for the IDS.
+29. **X posts of Nov 11–12, 2026** (about 20 minutes, then deleted), possibly linking a Wellspring page that may have included Pykrete-X / hull information. Content is not fully verified. If they were a public disclosure, U.S. grace for the shown features runs until **before Nov 11, 2027**, and foreign rights may already be gone for PPA-2 / 3 / 4 content that was visible. advise how to treat this, and what the owner should gather (screenshots, saved posts, page captures) for the IDS.
 
-30. Please confirm a single conversion/PCT plan built around **Nov 7, 2027** (NP-1 / SPLITBAY), **Nov 11, 2027** (X-post families), then **Nov 23, 2027** for the rest (PPA-18: plan on Nov 23, not Nov 26).
+30. confirm a single conversion/PCT plan built around **Nov 7, 2027** (NP-1 / SPLITBAY), **Nov 11, 2027** (X-post families), then **Nov 23, 2027** for the rest (PPA-18: plan on Nov 23, not Nov 26).
 
-31. **PPA-19** has not been shown publicly. Please confirm: file it (and any rows you approve from B4) **before** the owner pitches or shows it to anyone, including under NDA.
+31. **PPA-19** has not been shown publicly. confirm: file it (and any rows you approve from B4) **before** the owner pitches or shows it to anyone, including under NDA.
 
-32. **Micro-entity on nonprovisionals.** Please advise a consolidation plan so the owner does not assume 18 micro NPs (see Part A, item 6).
+32. **Micro-entity on nonprovisionals.** advise a consolidation plan so the owner does not assume 18 micro NPs (see Part A, item 6).
 
-33. Please confirm live USPTO fees at the time of any filing (provisionals have been $65 micro, code 3005; size fee $90 per extra 50 sheets over 100, code 3085). Nothing was paid or filed in this work.
+33. confirm live USPTO fees at the time of any filing (provisionals have been $65 micro, code 3005; size fee $90 per extra 50 sheets over 100, code 3085). Nothing was paid or filed in this work.
 
-34. **Do not put simulated numbers in filings as if they were test data.** Worst-case sims already on the record include: bare 16-high HBM **102 °C** (stripped, no #171; designed-with-channels mid/best is a sim band ~48.6–75 °C, not a measured value); warpage worst **22 µm** vs a ~10 µm bond target; #250 C-tier hold **1.62** (unsafe without the tether; P-tier 2.47 is safe); #216 debt/GDP worst **1.31**; prisms mid shed ~1% of stack heat; mid deploy endurance 0 of 16 jobs on one pack. Real hardware values are "not yet measured." Please confirm this hygiene for PPA-19, 20A/20B, and the NPs.
+34. **Do not put simulated numbers in filings as if they were test data.** Worst-case sims already on the record include: bare 16-high HBM **102 °C** (stripped, no #171; designed-with-channels mid/best is a sim band ~48.6–75 °C, not a measured value); warpage worst **22 µm** vs a ~10 µm bond target; #250 C-tier hold **1.62** (unsafe without the tether; P-tier 2.47 is safe); #216 debt/GDP worst **1.31**; prisms mid shed ~1% of stack heat; mid deploy endurance 0 of 16 jobs on one pack. Real hardware values are "not yet measured." confirm this hygiene for PPA-19, 20A/20B, and the NPs.
 
-35. **Claims stay last.** No claims were drafted or changed in the – work. Please confirm claim revisions should wait until the professional search and the FTO reads in B1 are done, and then only on the go.
+35. **Claims stay last.** No claims were drafted or changed in the – work. confirm claim revisions should wait until the professional search and the FTO reads in B1 are done, and then only on the go.
 
 36. **A professional search is still required**, and an IDS later, before drawings are locked and claims are finalized. The screens on the box are public (Google Patents / literature), not Derwent/STN, and not a freedom-to-operate opinion.
 
 ## B7. Annex (older list, not repeated in full)
 
-`12-business-and-licensing/counsel/COUNSEL-DEC7-QUESTIONS.md` already has questions from earlier turns, including watering dry regions / Water Tunnel Network, sun-ring items, C-tier licensing wording, and PPA-19 fill decisions from the Nov 27 morning card. Those remain open for **assigned counsel** unless closed later. That list was titled for the Dec 7 call when counsel was mistaken for counsel; please treat legal items on it as Part B, not as intake questions for counsel.
+`12-business-and-licensing/counsel/COUNSEL-DEC7-QUESTIONS.md` already has questions from earlier turns, including watering dry regions / Water Tunnel Network, sun-ring items, C-tier licensing wording, and PPA-19 fill decisions from the Nov 27 morning card. Those remain open for **assigned counsel** unless closed later. That list was titled for the Dec 7 call when counsel was mistaken for counsel; treat legal items on it as Part B, not as intake questions for counsel.
 
 ---
 

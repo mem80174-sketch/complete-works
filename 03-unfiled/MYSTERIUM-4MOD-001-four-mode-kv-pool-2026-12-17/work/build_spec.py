@@ -2,7 +2,7 @@
 import docx, subprocess, os, sys
 from docx.shared import Pt, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-sys.path.insert(0,'/workspace/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17/work')
+sys.path.insert(0,'repo-path/legal/MYSTERIUM-4MOD-001-four-mode-kv-pool-2026-12-17/work')
 from spec_text import S, TITLE, DOCKET, H
 from parts import PARTS
 TABLES={

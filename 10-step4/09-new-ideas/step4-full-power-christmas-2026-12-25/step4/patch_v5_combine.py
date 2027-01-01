@@ -1,6 +1,6 @@
 import os
 os.umask(0o077)
-RUN="/workspace/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
+RUN="repo-path/legal/09-new-ideas/step4-full-power-christmas-2026-12-25"
 p=RUN+"/DEC24-25-WORDS-SUPPLEMENT-PRIVATE.txt"
 s=open(p,encoding="utf-8").read
 add=[]

@@ -2,7 +2,7 @@
 # ===== : PICK--1..4 (PPA-20C draft, template fix, standard fin block, hybrid fin option) =====
 import json as _j76
 _W76 = W
-_D76 = '/workspace/legal/09-new-ideas/run-pick4-/ppa-20c/data/'
+_D76 = 'repo-path/legal/09-new-ideas/run-pick4-/ppa-20c/data/'
 _TIER76 = (('C', 'least', 2e3), ('M', 'mid', 1e4), ('P', 'best', 5e4))     # tier -> pump class (ASSUMED pump classes, same as )
 _HGT76 = (0.06, 0.10, 0.15, 0.30)
 _COMMON76 = ('plate (stretched vertical rect duct)', 'louvered plate', 'wavy plate', 'offset-strip plate', 'pin round')     # commons tree

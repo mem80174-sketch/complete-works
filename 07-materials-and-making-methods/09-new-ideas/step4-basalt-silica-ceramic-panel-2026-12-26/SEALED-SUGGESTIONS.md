@@ -24,7 +24,7 @@
 | HSLAGBASALT26 | INV231 | 0.9565 | Vehicle mechanics, concepts, and principles applied across everything (typo-accurately said 'add vehicle mechanics, concepts and prin |
 | HSLAGBASALT26 | PVEHMEC1 | 0.9565 | row#231 Vehicle mechanics, concepts, and principles applied across everything (typo-accurately said 'add vehicle mechanics, concepts |
 | HSLAGBASALT26 | HVEHMEC1 | 0.9565 | row#231 Vehicle mechanics, concepts, and principles applied across everything (typo-accurately said 'add vehicle mechanics, concepts |
-| HSLAGBASALT26 | INV321 | 0.9535 | WATER TUNNEL NETWORK (the "WATER PLAN (Grok Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v1 = the Sep 29 2026 plan, |
+| HSLAGBASALT26 | INV321 | 0.9535 | WATER TUNNEL NETWORK (the "WATER PLAN (project-tooling Build)", filled; v1 public) + v2 IMPROVED WITH ALL the PIECES: v1 = the Sep 29 2026 plan, |
 | HSLAGBASALT26 | INV141 | 0.9140 | Reverse-time retrieval bubbles: attached bubbles carry spare bubbles, or can spawn them, so every forward or back action is left with one. E |
 | HSLAGBASALT26 | INV275 | 0.9084 | SYLDRUN BAIT / DECEPTION LAYER: baits with no legitimate use placed all over the inventions (decoy credentials, canary files/data, decoy ser |
 | HSLAGBASALT26 | INV229 | 0.9020 | A fuse box with buttons instead of switches (typo-accurately said ; CARD1 / CARD2 / pat |

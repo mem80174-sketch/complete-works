@@ -1,7 +1,7 @@
 """ (Item 2, 4th card): vendor load/store -> the memory plus a direct cloud server, then add/subtract/multiply/divide or conversion to the codes.
 Uses the real swstack code (codes, rounding, overflow, shadows.SealedLink). Stand-ins (A): flip rates, access times, loss rates, uptimes."""
 import sys, random, json, time, math
-sys.path.insert(0,'/workspace/legal/10-software-code')
+sys.path.insert(0,'repo-path/legal/10-software-code')
 import numpy as np
 from fractions import Fraction
 from swstack.translator.codes import CodeBook

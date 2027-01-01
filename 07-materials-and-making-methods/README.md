@@ -1,14 +1,17 @@
-# `07-materials-and-making-methods/`
+# 07-materials-and-making-methods/
 
-All 30 materials and making methods dossiers, private-science records, ceramic/boron/shielding runs, and improved design write-ups.
+## What Is In Here and Where to Look First
 
-- **Files:** 277
-- **Size:** 150.97 MB
+All 30 materials and making-method dossiers (BAs crystal growth, coated channels, diamond-replacement films, multi-chamber making), plus ceramic-hex sandwich and radiation-shielding studies.
 
-## Key Entry Points
+- **Files:** 274
+- **Size:** 150.98 MB
 
-- `dossiers/`: 30 materials and making-method dossiers plus `dossiers/IMPROVED-DESIGN.md`.
-- `ceramic-hex-sandwich-step4-2026-12-26/` and `step4-bundle09-new-mats-sweep-2026-12-27/`: Materials simulation and sweep reports.
+### Most Useful Starting Files
+
+- [dossiers/IMPROVED-DESIGN.md](dossiers/IMPROVED-DESIGN.md): Synthesis across all 30 making-method dossiers
+- [dossiers/164-bas-growth-chamber-306.md](dossiers/164-bas-growth-chamber-306.md): Boron-arsenide growth chamber dossier
+- [ceramic-hex-sandwich-step4-2026-12-26/STEP4-CERAMIC-HEX-TUBE-FOAM-SANDWICH-REPORT.md](ceramic-hex-sandwich-step4-2026-12-26/STEP4-CERAMIC-HEX-TUBE-FOAM-SANDWICH-REPORT.md): Ceramic-hex sandwich report
 
 ## Subfolders
 

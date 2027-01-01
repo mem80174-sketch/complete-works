@@ -480,7 +480,7 @@ def m_size(options):
 def m_rocket_walks(options):
     """links to walks already executed in this run (not rebuilt): wall SWEEP (WALL-WALK-.json), engines-per-hole walk (PACKING-EXT-.json), the heights/diameters walk (IMPROVE-LOOP- rocket section)"""
     import json
-    R='/workspace/legal/09-new-ideas/full-run-/'
+    R='repo-path/legal/09-new-ideas/full-run-/'
     W=json.load(open(R+'WALL-WALK-.json')); P=json.load(open(R+'PACKING-EXT-.json'))
     out={}
     for o in options:

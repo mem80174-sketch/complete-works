@@ -1,8 +1,8 @@
 import sys,json,csv
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from drafts_lib import *
 from twin_data import ITEMS
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 d=Draft('PN-5','JX-PPA-024 (proposed)','Civilian twins: twenty-eight general-purpose systems for disaster relief, logistics, remote power, water, waste and space services, each in capacity tiers C, M and P',
  'The invention relates to civil systems for relief, logistics, remote-site power and supply, water, waste handling, protective construction and space services, and to offering each system in three capacity tiers, to several customer classes, and under several licence kinds.',
  'Each of the twenty-eight systems below is described in general terms using parts that are publicly known in kind. The filing is directed to civil use; a public-sector customer is only a customer class. The three capacity tiers C, M and P are defined by capacity class, in general wording, with no invented numbers.',
@@ -43,7 +43,7 @@ d.abstract='Twenty-eight civil systems, each built from a frame, a control layer
 d.notes=['ASSUMPTION FLAG: the part names, where-it-goes and what-it-does entries in this draft are the analysis\'s proposals written from the titles and facts on file; each needs OK before filing (optional suggestions, labelled as options).','General civil wording only; the mapping from TW numbers to the sealed items is in sealed/TWIN-MAP-.csv (sealed, not for the filing).','Export-control check stays on counsel\'s list: some systems (space, beamed power, hazardous handling) may need classification before filing; the public text is generic and civil.','Claims per system are a starting ladder; the 28 independent apparatus claims may be too many for one provisional: counsel may split into groups.','TW-05 (fuel router) and TW-27 (regeneration) are generic only; control-layer detail of the sealed items is excluded.','Drawings: one new drawing item per system (28) plus a common sheet: production HELD until "get all ready to file".']
 open(R+'twin/PN-5-CIVILIAN-TWIN-PROVISIONAL-DRAFT-.md','w').write(d.md('Status: DRAFT, content ready; drawings HELD.'))
 json.dump(d.check,open(R+'twin/twin-check.json','w'),indent=1)
-sc=list(csv.DictReader(open('/workspace/legal/09-new-ideas/run-pick5-/sealed/SEALED-REVIEW-.csv'))); by={x['id']:x for x in sc}
+sc=list(csv.DictReader(open('repo-path/legal/09-new-ideas/run-pick5-/sealed/SEALED-REVIEW-.csv'))); by={x['id']:x for x in sc}
 with open(R+'sealed/TWIN-MAP-.csv','w',newline='') as f:
     w=csv.writer(f); w.writerow(['TW id','sealed id','sealed title','flags','what stays out of the public draft']); 
     for tw,sid in tmap: w.writerow([tw,sid,by[sid]['name-level title'],by[sid]['flags'],by[sid]['path']])

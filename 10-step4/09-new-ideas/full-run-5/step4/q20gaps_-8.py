@@ -3,12 +3,12 @@
 """ gate: re-do the deep search for the 249 Q20 rows that still only had a generic public pointer (GAPS-GENERIC-249-.csv),
 now over the words log through  (loader_) and the inventions master row text. Read-only. Finds the numbers with units only;
 does not assign them to specs (that needs the row context); rows with no number from the words stay needs_sim. Nothing invented."""
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4311u  #  full write guard
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4311u  #  full write guard
 import csv, re, json, os, sys
-S='/workspace/legal/09-new-ideas/full-run-/step4/'; OLD='/workspace/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD); sys.path.insert(0,S)
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); from loader_t4311u import load  # : all the words incl. === header form
+S='repo-path/legal/09-new-ideas/full-run-/step4/'; OLD='repo-path/legal/09-new-ideas/full-run-/step4/'; import sys as _sx; _sx.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); _sx.path.insert(1,OLD); sys.path.insert(0,S)
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); from loader_t4311u import load  # : all the words incl. === header form
 M={m['id']:m for m in load}
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read.split('\n')
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read.split('\n')
 rowl={}
 for l in MT:
     m=re.match(r'^\| *(\d+) *\|',l)

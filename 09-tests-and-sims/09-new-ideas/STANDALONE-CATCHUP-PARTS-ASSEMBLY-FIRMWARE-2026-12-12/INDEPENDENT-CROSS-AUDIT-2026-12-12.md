@@ -73,7 +73,7 @@ Still open (not in this packet, not fixable here): official Patent Center receip
 - Claims section: 0 ("What is claimed" / "Claims" heading absent).
 - Fonts embedded (DejaVu Serif / Sans subsets). PDF metadata: Author the project; Creator and Producer blank; no tool or AI names.
 - PII: 0 street address, phone, email, birth date, 1985, July 18, CalFresh, SSA, ORCID, customer number. Only "California" (inventor city of residence on the cover line, normal for a provisional). The one "41" hit is "Page 41 of 93". The address-pattern hits are part numbers ("1418 hydraulic-ram drive pipe", "4034 closed circle tunnel", "5070 independent drive shaft", "5926 Split drive").
-- AI / chat artifacts: Grok, review, Cursor, ChatGPT, Claude, OpenAI, HELD, LAWYER-HELD, "not filed", tNNNNu, ACIS-, first-person I / my / me, "the": 0 hits. Verdict words: 0.
+- AI / chat artifacts: project-tooling, review, project-tooling, ChatGPT, Claude, OpenAI, HELD, LAWYER-HELD, "not filed", tNNNNu, ref-item-, first-person I / my / me, "the": 0 hits. Verdict words: 0.
 
 Rough wording to scrub (all inherited from filed PN-8 text; not legal blockers for a provisional, but they read as notes):
 - R1. "(picked; adopted pick]" bracket tags: 5 rows, paras 0216, 0223.

@@ -4,23 +4,23 @@ As of | America/Los_Angeles. 100% the project (sole inventor). Content only — 
 
 | Idea | Verbatim / source | Earliest id | Included as | Sims | Status | PUBLIC | Wording fix |
 |---|---|---|---|---|---|---|---|
-| PICK201 | Lift: A scissor lift in the centre lane (Grok) / B the hydraulic ramp only (the | the picked (origin -; | knob PICK201 | lift_options_201, lift_options_201_rev_ | the | no | "not picked" -> PICK |
+| PICK201 | Lift: A scissor lift in the centre lane (project-tooling) / B the hydraulic ramp only (the | the picked (origin -; | knob PICK201 | lift_options_201, lift_options_201_rev_ | the | no | "not picked" -> PICK |
 | PICK202 | Split drive: hydraulic cylinders + linear guides + shear pins, about 1.38 m stro | the picked (origin -; | knob PICK202 | split_drive_202, split_drive_202_rev_ | the | no | "not picked" -> PICK |
 | PICK203 | Closed box: 45 ft x 102 in x 11 ft 6 in | the picked (origin -; | knob PICK203 | closed_box_203, closed_box_203_rev_ | the | no | "not picked" -> PICK |
-| PICK204 | Crab mode: all six wheels yaw to 90 deg and slide the trailer sideways (Grok's f | the picked (origin -; | knob PICK204 | creature_crab_sideways_376 | the | no | "not picked" -> PICK |
+| PICK204 | Crab mode: all six wheels yaw to 90 deg and slide the trailer sideways (project-tooling's f | the picked (origin -; | knob PICK204 | creature_crab_sideways_376 | the | no | "not picked" -> PICK |
 | PICK205 | Outriggers hold the body while (G | the picked (origin -; | knob PICK205 | strut_retract_205 | the | no | "not picked" -> PICK |
 | PICK206 | Robot docks: both humanoid robots charge in side docks and walk out on catwalks | the picked (origin -; | knob PICK206 | robot_dock_206, robot_dock_206_rev_ | the | no | "not picked" -> PICK |
 | PICK207 | Stock list: tire stack, oil drums, gas cans, DC charge cabinet, compressor, exti | the picked (origin -; | knob PICK207 | stock_list_207 | the | no | "not picked" -> PICK |
 | PICK208 | Power nose with no seats holding ele | the picked (origin -; | knob PICK208 | power_nose_208, power_nose_208_rev_ | the | no | "not picked" -> PICK |
 | PICK209 | Opening pattern: sides slide out, nose slides forward, tail splits, floor leaves | the picked (origin -; | knob PICK209 | open_pattern_209, open_pattern_209_rev_ | the | no | "not picked" -> PICK |
-| PICK210 | HelioMesh pitch specifics (pasted pitch, Grok-written): Texas Link = one LEO sat | the picked (origin -; | knob PICK210 | hm_architectures_301 | the | no | "not picked" -> PICK |
-| PICK211 | Grok's review fixes for that pitch (show a link budget, space-laser thermal marg | the picked (origin -; | knob PICK211 | hm_beam_spread_301, hm_architectures_301 | the | no | "not picked" -> PICK |
-| PICK212 | Grok's competitor / funding breakdown and its "best SpaceX product" answer (| the picked (origin -; | knob PICK212 | hm_cost_per_kWh_301 | the | no | "not picked" -> PICK |
-| PICK213 | Grok's marketable pricing / profit breakdowns for both options. | the picked (origin -; | knob PICK213 | hm_cost_per_kWh_301 | the | no | "not picked" -> PICK |
-| PICK214 | Water model (Grok's): ocean-primary seawater desal on Pacific and Gulf coasts, s | the picked (origin -; | knob PICK214 | wt_v1_recheck_98, imp_water_v21_309 | the | no | "not picked" -> PICK |
-| PICK215 | Hunger model (Grok's): seven "physics" steps (climate-fit crops; keep rain on th | the picked (origin -; | knob PICK215 | hunger_steps_215 | the | no | "not picked" -> PICK |
-| PICK216 | Debt model (Grok's): six-station compact (entitlements, health prices, revenue i | the picked (origin -; | knob PICK216 | debt_path_216 | the | no | "not picked" -> PICK |
-| PICK217 | SPLITBAY job presets from Grok's model (brakes, tires, 12 V, coolant, bushings) | the picked (origin -; | knob PICK217 | job_presets_217 | the | no | "not picked" -> PICK |
+| PICK210 | HelioMesh pitch specifics (pasted pitch, project-tooling-written): Texas Link = one LEO sat | the picked (origin -; | knob PICK210 | hm_architectures_301 | the | no | "not picked" -> PICK |
+| PICK211 | project-tooling's review fixes for that pitch (show a link budget, space-laser thermal marg | the picked (origin -; | knob PICK211 | hm_beam_spread_301, hm_architectures_301 | the | no | "not picked" -> PICK |
+| PICK212 | project-tooling's competitor / funding breakdown and its "best SpaceX product" answer (| the picked (origin -; | knob PICK212 | hm_cost_per_kWh_301 | the | no | "not picked" -> PICK |
+| PICK213 | project-tooling's marketable pricing / profit breakdowns for both options. | the picked (origin -; | knob PICK213 | hm_cost_per_kWh_301 | the | no | "not picked" -> PICK |
+| PICK214 | Water model (project-tooling's): ocean-primary seawater desal on Pacific and Gulf coasts, s | the picked (origin -; | knob PICK214 | wt_v1_recheck_98, imp_water_v21_309 | the | no | "not picked" -> PICK |
+| PICK215 | Hunger model (project-tooling's): seven "physics" steps (climate-fit crops; keep rain on th | the picked (origin -; | knob PICK215 | hunger_steps_215 | the | no | "not picked" -> PICK |
+| PICK216 | Debt model (project-tooling's): six-station compact (entitlements, health prices, revenue i | the picked (origin -; | knob PICK216 | debt_path_216 | the | no | "not picked" -> PICK |
+| PICK217 | SPLITBAY job presets from project-tooling's model (brakes, tires, 12 V, coolant, bushings) | the picked (origin -; | knob PICK217 | job_presets_217 | the | no | "not picked" -> PICK |
 | PICK251 | Extend-on-site length: drive at 40 ft (legal in all 50 states), slide the nose/t | the picked (origin) | knob PICK251 | size_compliance_ | the | no | "not picked" -> PICK |
 | PICK252 | Two-section drive pair: the individual drive sections travel as two coupled self | the picked (origin) | knob PICK252 | size_compliance_ | the | no | "not picked" -> PICK |
 | PICK253 | Blastema-style regrow: each unit carries spare "stem" modules that a damaged sec | the picked (origin) | knob PICK253 | regen_selfheal_ | the | no | "not picked" -> PICK |

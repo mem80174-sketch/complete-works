@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Day-1 audit markdown writer (Dec 11, 2026). Writes only into the two audit folders.
 import json, os, re, collections, subprocess
-B='/workspace/legal/09-new-ideas/'; L='/workspace/legal/'
+B='repo-path/legal/09-new-ideas/'; L='repo-path/legal/'
 PRIV=L+'trade-secrets-private/DAY1-PRIVATE-AUDIT-DEC11/'; PUB=B+'DAY1-FULL-AUDIT-DEC11/'
 G=json.load(open(PRIV+'gen-data.json')); rows=G['rows']; inv=G['inv']
 PX=json.load(open(PRIV+'private-crosscheck.json')); PK=json.load(open(PRIV+'packet-flag-detail.json')); SC=json.load(open(PRIV+'serial-crosscheck.json'))

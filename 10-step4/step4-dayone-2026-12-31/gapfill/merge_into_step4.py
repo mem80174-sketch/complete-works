@@ -7,7 +7,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 from reportlab.lib import colors
 
-BASE = "/workspace/legal/step4-dayone-2026-12-31"
+BASE = "repo-path/legal/step4-dayone-2026-12-31"
 GAP  = os.path.join(BASE, "gapfill")
 
 def read_csv(path):

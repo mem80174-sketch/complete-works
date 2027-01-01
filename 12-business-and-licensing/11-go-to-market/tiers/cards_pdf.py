@@ -1,6 +1,6 @@
 import markdown, subprocess, os
 from PIL import Image, ImageDraw, ImageFont
-G='/workspace/legal/11-go-to-market'
+G='repo-path/legal/11-go-to-market'
 md=open(G+'/TIERS--2026-11-24.md').read()
 html="<html><head><meta charset='utf-8'><style>body{font-family:DejaVu Sans;font-size:9pt}table{border-collapse:collapse;font-size:6.5pt}td,th{border:1px solid #999;padding:2px}</style></head><body>"+markdown.markdown(md,extensions=['tables'])+"</body></html>"
 open('/tmp/.html','w').write(html)
@@ -35,5 +35,5 @@ for i,(c,t,body) in enumerate(cards,1):
     d.rectangle([0,0,1080,110],fill=COL[c]); d.text((40,32),t,font=B,fill='white')
     y=140
     for ln in lines: d.text((40,y),ln,font=F,fill=(20,20,20)); y+=44
-    p='/workspace/cards/TIERS--%02d.png'%i; im.save(p); os.chmod(p,0o600); paths.append((p,h))
+    p='repo-path/cards/TIERS--%02d.png'%i; im.save(p); os.chmod(p,0o600); paths.append((p,h))
 print(paths)

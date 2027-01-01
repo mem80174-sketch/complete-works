@@ -1,8 +1,8 @@
 import json,subprocess,os,markdown
-R='/workspace/legal/09-new-ideas/stealth-/'
+R='repo-path/legal/09-new-ideas/stealth-/'
 D=json.load(open(R+'step4/sims/SUPERMAX--RESULTS.json')); S=json.load(open(R+'sims/SIMS--RESULTS.json'))
-N=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
-REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+N=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+REG=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 L=[];A=L.append
 A('# See-through / low-heat craft () — add, step-4 combine, sims and worth-it\n')
 A('PRIVATE.  (America/Los_Angeles). Sole inventor the project, 100% the. Nothing filed, sent or paid. No claims, no drawings. Sims are first-order public physics, not proof; unknowns are needs_sim or OPEN. Military pieces are SEALED and named only (line S-C). No countermeasure designs are written anywhere.\n')

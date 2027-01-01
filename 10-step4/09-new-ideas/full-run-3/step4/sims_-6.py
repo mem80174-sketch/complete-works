@@ -4,7 +4,7 @@ No invented shaft count stop, length, diameter, spacing, wall, compartment count
 Bench items: numbers RE-READ from recorded real bench outputs (, ); the long benches are NOT re-run.
 Importing computes nothing; MODELS are called by loops_.py only."""
 import math, json, os, sys
-STEP4='/workspace/legal/09-new-ideas/full-run-/step4/'
+STEP4='repo-path/legal/09-new-ideas/full-run-/step4/'
 sys.path.insert(0,STEP4)
 import sims_t4091u as S91
 NOTLOCK='Nothing locked; the run compares; the choice stays open.'
@@ -107,8 +107,8 @@ def realrocket_hiseng:
       'PASS (rule check): the real rocket in the run uses the engines; the owner makes the frame and the engines; no company, internals or product name invented. '+NOTLOCK,
       better='label',his_words={'':Q4092,'':"."},closure='rule_check')
 # ---------------- bench re-reads (fix: 3 of the 4 NOT RUN tests) ----------------
-B78='/workspace/legal/09-new-ideas/bench-sw-cuda-/data/RESULTS--PPL.json'
-B37='/workspace/legal/09-new-ideas/run-fullrun-/bench/data/Q57-PPL.json'
+B78='repo-path/legal/09-new-ideas/bench-sw-cuda-/data/RESULTS--PPL.json'
+B37='repo-path/legal/09-new-ideas/run-fullrun-/bench/data/Q57-PPL.json'
 SET=[('C128','d1'),('C128','d4'),('C256','d1'),('C256','d4')]
 def _ppl(path,key):
     d=json.load(open(path)); return {c+'/'+dd:d[c][dd][key]['ppl'] for c,dd in SET}

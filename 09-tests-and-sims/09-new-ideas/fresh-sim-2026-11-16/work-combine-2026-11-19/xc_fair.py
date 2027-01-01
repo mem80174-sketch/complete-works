@@ -1,5 +1,5 @@
 import sys, json
-sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"); import xchip_race as X
+sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19"); import xchip_race as X
 R = json.load(open(X.HERE + "/ck/xchip.json")); out = {}
 def knobs(best):
     d = dict(X.OFFK)

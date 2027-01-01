@@ -2,7 +2,7 @@
 plus restart, chill-down, battery cycle life, and diamond lenslet cost."""
 import csv, json, math
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t03-review-b"
 G0 = 9.80665
 

@@ -12,7 +12,7 @@ Includes dedicated sims for:
 Zero over-unity, zero perpetual motion, zero Syldrun commercial savings."""
 import os, json, math, unittest
 os.umask(0o077)
-OUT = "/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/step4"
+OUT = "repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/step4"
 C = ("worst", "mid", "best")
 
 # Physical constants

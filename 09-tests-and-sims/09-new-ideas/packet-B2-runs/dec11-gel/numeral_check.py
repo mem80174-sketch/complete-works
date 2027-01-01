@@ -1,5 +1,5 @@
 import re,glob
-P='/workspace/legal/09-new-ideas/packet-B2-hyperid-gel-medium/'
+P='repo-path/legal/09-new-ideas/packet-B2-hyperid-gel-medium/'
 spec=open(P+'src/PPA-B2-HY-spec.md').read()
 nums=re.findall(r'^- (105\d\d): (.*)$',spec,re.M)
 ids=[n for n,_ in nums]

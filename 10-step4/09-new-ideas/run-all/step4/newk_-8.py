@@ -1,5 +1,5 @@
 # : selected SC--1..5 (answers 1 yes /  / 4 yes / 5 yes) and gave  decisions: US only for now (all licence/territory options kept as modes), 7 names ok, 48/60 check and fix, parts lists accepted, narrow claims, real prior art, split pn5. Nothing filed.
-import sys; sys.path.insert(0,'/workspace/legal/09-new-ideas/run-all-/step4')
+import sys; sys.path.insert(0,'repo-path/legal/09-new-ideas/run-all-/step4')
 from newk_t3280u import NEWK_T3280U
 _A='the PICK '; _B='the DECISION '
 _X=[('PICK--1','bench-test one-page checklist for the fin block fin heat cool liquid water oil dielectric copper rack bench test manifold (picked  "")',_A),

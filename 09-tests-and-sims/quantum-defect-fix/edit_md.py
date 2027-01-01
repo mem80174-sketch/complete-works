@@ -1,5 +1,5 @@
 import re, os
-R='/workspace/legal/provisional-packets-new'
+R='repo-path/legal/provisional-packets-new'
 B=R+'/MYSTERIUM-BUNDLE-001/01-MYSTERIUM-BUNDLE-001-SPECIFICATION.md'
 Q=R+'/MYSTERIUM-Q4K-001/01-MYSTERIUM-Q4K-001-SPECIFICATION.md'
 md=open(B).read()

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import sys, os, re, json, glob, shutil, subprocess
-sys.path.insert(0,'/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import md_html, pdf, pages
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 R=json.load(open(B+'packet-B2-runs/dec11-sync/REBUILD-PAGES.json'))
 SY=json.load(open(B+'packet-B2-runs/dec11-sync/SYNC-LOG.json'))['log']
 NOW=subprocess.run(['date','+%a %b %-d, %Y, about %-I:%M %p'],capture_output=True,text=True).stdout.strip()+' PT (America/Los_Angeles)'
@@ -29,7 +29,7 @@ for k,d in D.items():
     rd=P+'README.md'; t=open(rd).read()
     t=t.replace('PN-9C-specification-v4-dec10.pdf','PN-9C-specification-v5-dec11.pdf') if k=='PN9C' else t
     t=t.rstrip('\n')+'\n\n## Dec 11, 2026 sync (%s)\n- Backup of every file before this sync: backups/pre-dec11-delta-chaos-sync/ (earlier backups untouched).\n- Specification: Dec 10-11 run results added (section %s)%s%s; exact labelled numbers, nothing rounded from its source.\n- %s\n- Prior-art file synced with the updated specification (every row labelled OPENED / INTERNAL / LISTING; USPTO links re-retrieved Dec 11).\n- PDFs rebuilt: specification %d pages, drawings %d sheets (total %d, under 100). Claims unchanged rough placeholders (%d). PTO-SB-15A-blank-unsigned.pdf untouched.\n- Scripts: ../packet-B2-runs/dec11-sync/ (sync_deltas_chaos.py, renumber.py, prior_art_sync.py, rebuild.py).\n' % (NOW, SY[k]['sections'][0], (' and chaotic-path placements %s (section %s)'%(', '.join(SY[k]['picks']), SY[k]['sections'][1])) if SY[k]['picks'] and k!='C' else '', ' plus the Dec 10 chaos draft with all 28 placements (sections 6.10, 6.11)' if k=='C' else '', NUMFIX.get(k,'No numeral collision in this packet; numerals unchanged.'), r['spec_pages'], r['drawing_sheets'], r['total'], r['claims'])
-    if '../packet-B2-runs' in t and d.startswith('ppa-386'): t=t.replace('../packet-B2-runs/dec11-sync/','/workspace/legal/09-new-ideas/packet-B2-runs/dec11-sync/')
+    if '../packet-B2-runs' in t and d.startswith('ppa-386'): t=t.replace('../packet-B2-runs/dec11-sync/','repo-path/legal/09-new-ideas/packet-B2-runs/dec11-sync/')
     open(rd,'w').write(t)
     LOG[k]=dict(card=card, card_changed=(t0!=open(P+card).read()))
 # PN-9C supersede v4

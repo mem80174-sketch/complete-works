@@ -1,7 +1,7 @@
 """STEP 1: Lock blind first-principles predictions BEFORE comparing with published measurements."""
 import datetime, hashlib, json, math
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t13-computing-stack"
 
 # First-principles calculations (no tuning to published tables):
 # 1. GB200 NVL72: 72 GPUs x 208B transistors, ~1400 W GPU + 150 W CPU/switch/cooling overhead per GPU = 1550 W/GPU -> 111.6 kW rack

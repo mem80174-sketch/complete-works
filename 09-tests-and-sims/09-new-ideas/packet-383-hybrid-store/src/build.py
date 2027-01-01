@@ -1,11 +1,11 @@
 import sys, json, os, math
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-383-hybrid-store'
+P = 'repo-path/legal/09-new-ideas/packet-383-hybrid-store'
 D = 'JX-PPA-041'
 s = open(P+'/src/PPA-383-spec.md').read.replace('as described in application JX-PPA-039 filed on or near the same day', 'as described in provisional application with docket JX-PPA-039')
 open(P+'/src/PPA-383-spec.md','w').write(s)
-R = json.load(open('/workspace/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))
+R = json.load(open('repo-path/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))
 def wave:
     s = '<line x1="100" y1="300" x2="720" y2="300"/>' + T(410, 325, 'time', 11)
     pts = []; x = 100

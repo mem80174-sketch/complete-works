@@ -1,7 +1,7 @@
 import json,csv,re,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from docgen import topdf
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 F=R+'filed18/'
 scan=json.load(open(F+'filed18-scan.json')); cp=json.load(open(F+'claims-parse.json'))
 sv=json.load(open(F+'src-vs-filed.json')); bn=json.load(open(F+'benefit-newmatter.json'))

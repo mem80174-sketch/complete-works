@@ -12,7 +12,7 @@ import json
 from math import floor
 from pathlib import Path
 
-W = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+W = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 OUT_JSON = W / "STEP4--COOKIE-PACK.json"
 OUT_MD = W / "STEP4--COOKIE-PACK.md"
 QUEUE = W / "STEP4-QUEUED-FULL-COOKIE-INVENT-NEXT-FULL-STEP4.md"

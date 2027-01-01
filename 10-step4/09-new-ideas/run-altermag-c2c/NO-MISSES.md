@@ -16,7 +16,7 @@ Zero-coverage messages (token check against master + combine): **34**. All are c
 - #0169 (2026-11-12): "" uncovered=['household']
 - #0262 (2026-11-12): "What's forgep" uncovered=['forgep']
 - #0290 (2026-11-12): "Are ndas feee" uncovered=['ndas', 'feee']
-- #0343 (2026-11-12): "Ok please resume" uncovered=['resume']
+- #0343 (2026-11-12): "Ok resume" uncovered=['resume']
 - #0522 (2026-11-16): "WOOO!!!" uncovered=['wooo']
 - #0567 (2026-11-16): " %?" uncovered=['mins']
 - #0597 (2026-11-16): "6* sorry" uncovered=['sorry']

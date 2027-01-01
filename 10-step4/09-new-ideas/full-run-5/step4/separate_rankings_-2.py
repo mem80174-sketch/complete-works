@@ -2,9 +2,9 @@
 """ SEPARATE PHYSICS RANKINGS ( / : "the real ones that matter physics and such"; run right after the  loops maxed).
 Reads ONLY the loop's physics results (LOOP-RESULTS-.json) and the isolated shape/wall model outputs. Keyword combine scores are NOT used.
 Nothing locked; original and every variation kept; derived numbers labelled derived. NEW files only."""
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4311u  #  full write guard
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4311u  #  full write guard
 import json, re, collections, time, math
-S='/workspace/legal/09-new-ideas/full-run-/'; OLDP='/workspace/legal/09-new-ideas/full-run-/'
+S='repo-path/legal/09-new-ideas/full-run-/'; OLDP='repo-path/legal/09-new-ideas/full-run-/'
 L=json.load(open(S+'step4/LOOP-RESULTS-.json')); SIMS=L['sims']; TESTS=L['tests']
 def cls(v):
     t=str(v.get('verdict') or v.get('loop_verdict') or '').strip

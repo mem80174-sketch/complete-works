@@ -12,7 +12,7 @@ def wnew(p, b):
 def png(fig, name): fig.savefig(VB/name, dpi=125, bbox_inches="tight"); plt.close(fig); os.chmod(VB/name, 0o600)
 def null_amp(da, ph):  # exact: |1-(1+da)e^{i ph}| (formally checked in PUBLIC-SONG/lean)
     return np.sqrt(da**2 + 2*(1+da)*(1-np.cos(ph)))
-R = dict(credit="the project, with the AI assistant review (Grok Bot)",
+R = dict(credit="the project, with the AI assistant review (Project-tooling Bot)",
          precedents=["LIGO dark-fringe (dark-port) readout: the interferometer is held near destructive interference so the carrier is suppressed and a differential arm signal appears at the antisymmetric port (Abbott et al., PRL 116, 061102 (2016); Fricke et al., Class. Quantum Grav. 29, 065005 (2012) on DC readout)",
                      "Bracewell nulling interferometry: starlight cancelled on axis by a pi phase shift so a faint off-axis planet can be seen (Bracewell, Nature 274, 780 (1978))",
                      "Wheatstone bridge null method (Christie 1833; Wheatstone 1843): balance to zero, then the detector only sees the imbalance"],

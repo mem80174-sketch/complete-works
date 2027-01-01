@@ -1,7 +1,7 @@
 
 import re, json, glob, os, unicodedata
-W='/workspace/legal/09-new-ideas/STANDALONE-CATCHUP-WORK-2026-12-12'
-PK='/workspace/legal/09-new-ideas/PHASE2-PUBLIC-REBUILD-DEC11/packets'
+W='repo-path/legal/09-new-ideas/STANDALONE-CATCHUP-WORK-2026-12-12'
+PK='repo-path/legal/09-new-ideas/PHASE2-PUBLIC-REBUILD-DEC11/packets'
 
 SENS = re.compile(r"syldrun|holdgate|hold-gate|hold gate|nuclear|\bitar\b|uranium|plutonium|thorium|transmut|crystal|capsule|bible|light.?being|1985|july 18|isotope|fission|fusion|proton|neutron|weapon|military|missile|reactor|radioact|radiation|\bharm|secret|steal|\bspy|warhead|explosiv|\bbomb|\bgod\b|\bangel|prayer|church|jesus|christ|spirit|\bsoul|heaven|\baunt\b|father|\bdad\b|birthday|home address|vault|sealed item|top.?tier|antimatter|words master|defen[cs]e|\barmy|\bnavy|combat|\bkill|lethal|toxin|pathogen|\bvirus|\bgun\b|artillery|rifle|ammo|ammunition|surveil|enrich|centrifuge cascade|dirty|poison|tsunami weapon|\bwar\b|attack drone|\bdrone strike|torpedo|sonar jam|signal jamm|stealth|cloak|mind control|telepath|psychic|lesser reality|ghost|demon|other dimension|extra dimension|time travel|teleport|free energy|perpetual|over.?unity|gravity control|anti.?grav|levitat", re.I)
 BANNED = re.compile(r"\bok\b|cleared|file-ready|covered|nothing is missing|at the ceiling", re.I)
@@ -52,7 +52,7 @@ def scrub(s):
     s=re.sub(r'(?i)\bstep ?4\b','combine run',s)
     s=re.sub(r'(?i)\bidk\b','',s)
     s=re.sub(r'(?i)\bhe\b','the owner',s)
-    s=re.sub(r'\([^]*\bGrok\b[^]*\)?','',s)
+    s=re.sub(r'\([^]*\bProject-tooling\b[^]*\)?','',s)
     s=re.sub(r'\([^]*not filed[^]*\)','',s,flags=re.I)
     s=re.sub(r'\([^]*\bmsg \d+[^]*\)','',s,flags=re.I)
     s=s.replace('"','').replace('Christmascene shape','tree shape').replace('Christmascene','tree-shape')
@@ -122,7 +122,7 @@ for name in ['PN-8A','PN-8BC','PN-8D','PN-8E1','PN-8E2']:
         global d9
         if e is None: return
         raw=e['raw']
-        if clean_ok(raw.split('The words:')[0]) and clean_ok(e['title']) and e['title'] and not re.search(r'HELD|ready to file|\b\d+ filed\b|PICKED|RE-RUN|Grok|optional|\bAI\b|ChatGPT|Claude|\bGPT\b|Cursor|\bI\b|\bi\b|\bmy\b|\bMy\b|\bme\b|\bMe\b|money', e['title']):
+        if clean_ok(raw.split('The words:')[0]) and clean_ok(e['title']) and e['title'] and not re.search(r'HELD|ready to file|\b\d+ filed\b|PICKED|RE-RUN|Project-tooling|optional|\bAI\b|ChatGPT|Claude|\bGPT\b|project-tooling|\bI\b|\bi\b|\bmy\b|\bMy\b|\bme\b|\bMe\b|money', e['title']):
             ents.append({k:e[k] for k in ('num','title','tier','host')})
         else: d9+=1
     for l in s9:

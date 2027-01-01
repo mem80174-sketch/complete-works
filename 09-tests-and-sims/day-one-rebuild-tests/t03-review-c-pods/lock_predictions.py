@@ -1,7 +1,7 @@
 """STEP 1: Lock blind first-principles predictions BEFORE comparing with published measurements."""
 import datetime, hashlib, json, math
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-c-pods"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-c-pods"
 G0 = 9.80665
 
 # 1. Pressurized aluminum habitat cylinder (4.4 m dia x 8.5 m long = 129.2 m3, ~15 t equipped) -> 8.61 m3/t

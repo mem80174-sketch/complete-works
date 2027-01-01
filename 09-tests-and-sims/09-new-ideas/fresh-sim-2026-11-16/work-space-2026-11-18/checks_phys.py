@@ -2,7 +2,7 @@
 """PHASE 3: math, physics and quantum checks (classical formulas, independent of the sims), plus consistency rechecks on the sim outputs. PASS/FAIL printed and saved to results/checks_phys.json."""
 import json, math
 from pathlib import Path
-H=Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT=Path(__file__).resolve().parent
+H=Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT=Path(__file__).resolve().parent
 kB=1.380649e-23; hP=6.62607015e-34; c0=2.99792458e8; sig=5.670374e-8; q=1.602176634e-19
 P1=json.load(open(OUT/"results/space_sims_part1.json")); P2=json.load(open(OUT/"results/space_sims_part2.json"))
 P3=json.load(open(OUT/"results/space_sims_part3.json")); P4=json.load(open(OUT/"results/space_sims_part4.json"))

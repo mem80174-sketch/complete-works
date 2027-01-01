@@ -3,7 +3,7 @@
 (filing fee, inventorship / coverage statement, a value of another row or an optional packet value) -> kept as a record, not spread. Item W/M/B is then taken from the
 executed item sim (ITEM-SIMS-.json): per table worst group, middle (median of the walked values) and best group. No number invented."""
 import json,math,statistics
-R='/workspace/legal/09-new-ideas/full-run-/'
+R='repo-path/legal/09-new-ideas/full-run-/'
 N=json.load(open(R+'NOV18-WMB-PASS-.json'))['items']; IS=json.load(open(R+'ITEM-SIMS-.json')); S=IS['sims']; RULE=IS['rule_rows (no device sim; run as rule rows)']
 L=json.load(open(R+'GAP-LEDGER-.json'))['items']
 # US Standard Atmosphere 1976 (PUBLIC) base pressures, Pa

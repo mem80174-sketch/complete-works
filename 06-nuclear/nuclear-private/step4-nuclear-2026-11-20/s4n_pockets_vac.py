@@ -2,10 +2,10 @@
 """PRIVATE nuclear run of the pocket / vacuum-flash / outlet / packing / nozzle family (-).
 Conceptual only: heat, power, cooling, materials, shapes, structure.
 Government-flagged topics are listed and NOT modelled, and get no grade.
-Results stay in /workspace/legal/nuclear-private/ only.
+Results stay in repo-path/legal/nuclear-private/ only.
 """
 import json, math, os, sys
-sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/pockets")
+sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/pockets")
 from s4b_vacphys import CS, OUTLETS, SHAPES, pack, flash, ba_dT, k_bas, K_CU, K_AIN, d_sized, PUB_PACK
 W = os.path.dirname(os.path.abspath(__file__))
 

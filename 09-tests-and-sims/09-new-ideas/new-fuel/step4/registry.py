@@ -1,5 +1,5 @@
 import re,json,glob
-G='/workspace/legal/'; N='/workspace/legal/09-new-ideas/'
+G='repo-path/legal/'; N='repo-path/legal/09-new-ideas/'
 def inventions:
     L=open(G+'INVENTIONS-MASTER.md').read.split('\n'); rows={}
     for l in L:
@@ -36,7 +36,7 @@ PUB=[ # public enablers, never the
 ('PUB-AGENTHIER','multi-agent hierarchy: chief-of-staff agent, managers, workers','X post Nov 26 2026 (usernamentality)'),
 ('PUB-EVROUTER','event-driven router: wake specialist agents only on real work; risky actions stop at a draft','X post Nov 24 2026 (irongiantXBT)'),
 ('PUB-2NDBRAIN','second brain in local markdown: calls/voice/people streams, linked notes','X post Nov 26 2026 (tsukiema_) + screenshot'),
-('PUB-AGENTPAT','agentic design patterns; Grok Bot harness article','screenshots –'),
+('PUB-AGENTPAT','agentic design patterns; Project-tooling Bot harness article','screenshots –'),
 ('PUB-LETHAIN','~150 production PRs/week with an agent harness','@Lethain Nov 22 2026'),
 ('PUB-SIM2REAL','robot hardware characterization is the sim-to-real bottleneck','X post Nov 26 2026 (darrell_dai)'),
 ('PUB-DOVETAIL','ancient poured-metal dovetail clamps joining stone blocks','X post Nov 26 2026 (Rainmaker1973)'),

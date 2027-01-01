@@ -1,5 +1,5 @@
 
-# ---------------- loader fix (): the row #325 (, grok-share- msgs 1, 3-4, Aug 26 2026): solve hunger in place
+# ---------------- loader fix (): the row #325 (, project-tooling-share- msgs 1, 3-4, Aug 26 2026): solve hunger in place
 # ("without relocating many people"), accounting for climate shifts, with a switch for "human politics and wants removed". First-order; not a forecast.
 def hunger_insitu_325(gap_share=1.0, climate_yield=(-0.15,-0.08,-0.03), fit_crop_gain=(0.10,0.15,0.20), storage_gain=(0.05,0.08,0.12),
                       politics_loss=(0.35,0.25,0.15), logistics=(0.70,0.80,0.90)):

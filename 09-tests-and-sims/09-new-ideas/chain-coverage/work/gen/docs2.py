@@ -1,6 +1,6 @@
 import json,re,os,subprocess,markdown
 import gen,merge,bundle_d,entries as EN
-ROOT='/workspace/legal/09-new-ideas/chain-coverage-'
+ROOT='repo-path/legal/09-new-ideas/chain-coverage-'
 TODAY='Monday, November 30, 2026, America/Los_Angeles'
 FEEURL='https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule'
 APPROVAL=('""',', ')
@@ -31,7 +31,7 @@ def flags(k):
     if 341 in rows: f.append('**Export check before filing — trapped-ion quantum:** item row #341.')
     ex=[nums[i] for i in ids if re.search(EN.EXPORT_RX,EN.gen.vtext(BYID[i]['v'])+' '+BYID[i]['v']['name'],re.I)]
     if ex: f.append(f"**Export check before filing — space / qubit versions in section 9:** {len(ex)} entries, numerals {', '.join(map(str,ex[:60]))}{' …' if len(ex)>60 else ''}.")
-    if 321 in rows: f.append('**URGENT — #321 water tunnel network:** v1 was public on X (Grok share) Sep 29, 2026. US bar date **Sep 29, 2027**; file well before then. Foreign rights to v1 likely lost.')
+    if 321 in rows: f.append('**URGENT — #321 water tunnel network:** v1 was public on X (Project-tooling share) Sep 29, 2026. US bar date **Sep 29, 2027**; file well before then. Foreign rights to v1 likely lost.')
     wt=[nums[i] for i in ids if re.match(r'HWT',i)]
     if wt: f.append(f"**URGENT — water-plan v1 versions (same Sep 29, 2027 US bar date):** numerals {', '.join(map(str,wt))}.")
     tr=[nums[i] for i in ids if i=='HTRAILSPLIT1']

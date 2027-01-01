@@ -2,7 +2,7 @@ import re, json, glob, os, collections, itertools
 from msgs_all import load
 from etopics import ROUTES, MATS
 ev=json.load(open('EVIDENCE-ENERGY.json'))['ev']
-INV='/workspace/legal/INVENTIONS-MASTER.md'
+INV='repo-path/legal/INVENTIONS-MASTER.md'
 lines=open(INV,encoding='utf-8').read.split('\n')
 rows=[];mats=[];seen=set;inmat=False
 for l in lines:

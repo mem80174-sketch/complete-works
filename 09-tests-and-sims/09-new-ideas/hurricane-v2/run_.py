@@ -1,6 +1,6 @@
 #  sims runner: runs every new *_86 library sim + re-runs every registered library sim + test suite (: run all before finishing)
 import sys,json,subprocess,collections
-L='/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'; sys.path.insert(0,L); import simlib as S
+L='repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'; sys.path.insert(0,L); import simlib as S
 F=sorted(n for n in dir(S) if n.endswith('_90') and callable(getattr(S,n)))
 out={f:getattr(S,f) for f in F}
 reg=json.load(open(L+'/REGISTRY.json')); allrun={}; bad=[]

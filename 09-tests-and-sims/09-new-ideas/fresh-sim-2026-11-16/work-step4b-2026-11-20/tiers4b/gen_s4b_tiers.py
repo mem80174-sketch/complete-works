@@ -2,10 +2,10 @@
 """Part C (step 4b): trees and tiers for everything -> four separate catalogs (full, Syldrun, nuclear private, trade secrets private).
 Reads the step-4b result files; re-run after the AI combine (rounds 12-13) finishes to refresh the AI-stack numbers. Prices are PLACEHOLDERS (the owner can change any price any time, #1245). Every number is a modelled first-order result (A), not a quote."""
 import json, os, sys, csv, re, datetime, math
-W = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"; os.chdir(W)
-sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19/tiers")
+W = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20"; os.chdir(W)
+sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-final-2026-11-19/tiers")
 import tier_data as T
-NUC = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; TS_DIR = "/workspace/legal/trade-secrets-private"
+NUC = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"; TS_DIR = "repo-path/legal/trade-secrets-private"
 J = lambda f: json.load(open(f)); CS = ("worst", "mid", "best")
 RUNGS = ["lite", "budget", "good", "better", "best", "max"]; RB = dict(zip(RUNGS, (2, 4, 5, 6, 8, 10)))
 def ph(rung, kind="ASSY"):
@@ -69,7 +69,7 @@ A("## 5. Other step-4b results as offerings (patent candidates; numbers in the R
 A("\n".join(table(["Line", "Rungs (lite to max)", "Where the numbers are"], [
  ["Vehicle shapes / spin / shed jacket / throat modules", "public-practice baseline -> the combination (tree/vein channels, BAs spreader, umbrella + bullet bodies, extendable fins, disposable shed jacket)", "ck/vehicle_results.json, spin_results.json, shed_results.json, rocket_results.json; RESULTS-STEP4B-*"],
  ["Lane count / TwinPath bits / linked latches", "N1-N3: single lane up to 64, 0/1 split with flip, single / pair / triple latches", "ck/inclusion_adds.json (35 tests)"]])) + "\n")
-A("## 6. Pointers\n- Syldrun: `TIER-CATALOG-SYLDRUN-2026-11-20.md` (its own catalog).\n- Nuclear: `/workspace/legal/nuclear-private/` (private, separate).\n- Trade secrets: `/workspace/legal/trade-secrets-private/` (private).\n- Deal types on every line: " + OFFER + ".\n")
+A("## 6. Pointers\n- Syldrun: `TIER-CATALOG-SYLDRUN-2026-11-20.md` (its own catalog).\n- Nuclear: `repo-path/legal/nuclear-private/` (private, separate).\n- Trade secrets: `repo-path/legal/trade-secrets-private/` (private).\n- Deal types on every line: " + OFFER + ".\n")
 # ============================================================ SYLDRUN
 Sy = new("syldrun", f"TIER CATALOG, SYLDRUN (the name, ), {now}", "Syldrun gets its own catalog because it is first out ( / : ''). " + HONEST + " Catch rates on the full stack depend on STAND-IN attacker parameters; only the content-only figure is measured on real text.")
 A = Sy["md"].append

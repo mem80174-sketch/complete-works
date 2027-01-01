@@ -23,7 +23,7 @@ Yes, it is worth adding. Each body type does something the plain spider does not
 | Small flying spider units 740 and picks #191–#195 (perch, climber-back dock, line-carry, tether, POD grid) | PPA-19 v3 §16, FIG. 19–20;; |
 | All living creatures + free public things as design sources; SP7 survey (crabs/lobsters, ants, octopus, snakes, geckos…) |; supermax-step4-/spider/ADDENDUM-SPIDER-.md |
 | Main heavy legs + smaller limbs; detachable/swappable arms and hands; split into worker sections and rejoin |;; #148 |
-| SPLITBAY split body, drive sections, lateral wheels ("Let the wheels rotate so it can move laterally") | row #1;; grok-share- msg 4 |
+| SPLITBAY split body, drive sections, lateral wheels ("Let the wheels rotate so it can move laterally") | row #1;; project-tooling-share- msg 4 |
 | Swap only after park + level + stabilise; independent mechanical stop; ask-first undoable observer | SP6/HX5; PPA-19 §9; #302 |
 | Carrier #324, mobile kits, garbage loop #305/, ocean #305/, tsunami #316, hurricane #320, water tunnels #321, HelioMesh #322 | inventions master |
 | Tiers listed C, M, P; graded C least, P best; options always |;; |
@@ -119,7 +119,7 @@ Full matrix with source tags: APPLY-ACROSS-MATRIX-.md. Quick checks: one crab cr
 - Full two-way combine (same scorer as, hub-fair fix): **1775 items, 3,148,850 ordered pairs scored, skipped 0**; all 326 master rows in; 2491 messages checked through; 193 picks; 35 open choices (#201–#235). Old pairs raised by the new items: 44,807; low-ranked pairs cycled back: 31,492.
 - top10_concentration 0.525: row #301 (the self-building factory, the parent of the spider family) appears in 21 of 40 new-item top-10 lists. That is above the ~40% flag; it is a real parent link, not tag noise, but tag-based partner lists are a broad screen only. The engineering matrix in section 8 is the one to read.
 - New sims: **35** registered in STEP4-SIM-LIBRARY (17 for the items, 18 for sealed choices). Results: PASS 32, SEALED (named only) 1, PASS mid/best, FAIL worst 2. Whole registry re-run: 359 sims, 0 crashes. Test suite: 39 tests OK (new T34, T35).
-- **needs_sim = 0** for every new item (–, 21 knobs, SEAL-SCR, CHOICE218–235). Pre-existing gap found: CHOICE201–203, 205–209, 215–217 and PICK196–200 (from the PPA-20 and Grok-share runs) have no registry sim; CHOICE204/210–214 were mapped to existing sims this run. Listed in NO-MISSES.
+- **needs_sim = 0** for every new item (–, 21 knobs, SEAL-SCR, CHOICE218–235). Pre-existing gap found: CHOICE201–203, 205–209, 215–217 and PICK196–200 (from the PPA-20 and project-tooling-share runs) have no registry sim; CHOICE204/210–214 were mapped to existing sims this run. Listed in NO-MISSES.
 
 | Sim | Serves | worst / **mid** / best | unit | Status |
 |---|---|---|---|---|

@@ -1,5 +1,5 @@
 import os, sys, json, collections
-os.environ["FM_MODE"] = "the"; sys.path.insert(0, "."); sys.path.insert(0, "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
+os.environ["FM_MODE"] = "the"; sys.path.insert(0, "."); sys.path.insert(0, "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race-g1-2026-11-19")
 import fm as M
 H = json.load(open(os.environ.get("FM_SRC", "ck/fm_his.json"))); C = json.load(open("ck/fm_asst.json")) if os.path.exists("ck/fm_asst.json") else None
 out = dict(wl=list(M.WL), names=list(M.NAMES))

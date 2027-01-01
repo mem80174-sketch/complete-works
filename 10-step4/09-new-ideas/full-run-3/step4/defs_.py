@@ -115,7 +115,7 @@ D('check_run_preloop_stop_','check',['',''],'pre-loop writes results and stops; 
 D('check_run_all_rows_','check',['ALL','#1-#393'],'every master row #1-#393 in the combine; fails if any unmapped','-','-','-'),
 D('check_run_hsylctl1_','check',['HSYLCTL1'],'Syldrun control layer present in every combine; no invented TB/s or utilization','-','-','-'),
 D('check_run_hub_fair_','check',['step4_scorer'],'hub_fair_scores used; top10_concentration reported; flag any item > ~40% of top-10 lists','-','-','-'),
-D('check_run_build_templates_out_','check',[''],'/workspace/legal/reference/build-templates/ not referenced by any catalog item','-','-','-'),
+D('check_run_build_templates_out_','check',[''],'repo-path/legal/reference/build-templates/ not referenced by any catalog item','-','-','-'),
 D('sim__mobius_tier_','sim',['HMOBIUS-TIER1','HMOBIUS1','','#7','#19','#218'],'tier WITH vs WITHOUT the Mobius design tool: design-sweep cost N element steps vs 1 composed map per beam (exact, paraxial); product performance difference from better-tuned prism chains needs full ray/wave sims',
   'without tool (still very good)','with tool on some prism rows','with tool on all prism/chip rows',note='Tool stays trade secret (design method); named only in open files.'),
 D('sim_q385_syldrun_builtin_','sim',['#385','HAIVIS-SYL1','HAIVISION1','HSYLCTL1',''],'Syldrun with built-in seeing/watching: frames per task, tokens per minute with change-only selection ( sim reused as input), latency budget; all #385 gates (privacy, no military, deepfake, surveillance) applied',

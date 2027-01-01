@@ -1,6 +1,6 @@
 import json,math,csv,sys,statistics
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
-B='/workspace/legal/09-new-ideas/run-pick5-/bench/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch'); from docgen import topdf
+B='repo-path/legal/09-new-ideas/run-pick5-/bench/'
 ND=statistics.NormalDist(); ZA=ND.inv_cdf(0.975); ZB=ND.inv_cdf(0.80)
 def nreq(cv,delta): return max(2,math.ceil((ZA+ZB)**2*cv*cv/(delta*delta)))
 CVS={'worst':0.10,'mid':0.06,'best':0.03}

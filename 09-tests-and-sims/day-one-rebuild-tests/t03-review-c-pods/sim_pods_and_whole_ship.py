@@ -1,11 +1,11 @@
 """Test ALL pod jobs together AND the whole ship built to maximize payload vs Starship Block 3 and real job-specific alternatives."""
 import json, math
 
-work = "/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-c-pods"
+work = "repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-c-pods"
 G0 = 9.80665
 
 # Load calibrated Starship Block 3 LEO effective delta-v from t03-review-b (100.0 t LEO, 154.5 t Mars, 100.4 t Moon)
-rb = json.load(open("/workspace/legal/day-one-rebuild-2026-12-29/tests/t03-review-b/raw/rocket_missions.json"))
+rb = json.load(open("repo-path/legal/day-one-rebuild-2026-12-29/tests/t03-review-b/raw/rocket_missions.json"))
 DV_LEO_CAL = rb["dv_leo_calibrated"]
 
 def leo_payload(m_b_prop, m_b_dry, m_b_res, isp_b, m_s_prop, m_s_dry, m_s_res, isp_s, dv_tot):

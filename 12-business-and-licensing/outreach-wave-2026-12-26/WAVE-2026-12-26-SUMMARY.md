@@ -99,7 +99,7 @@ I am not sharing any confidential or technical details in this message. Could yo
 
 1. Are you accepting new independent-inventor hardware clients?
 2. Do you offer a flat fee agreed up front, staged or deferred payment, or licensing-counsel work paid from a first deal, without equity or a royalty share?
-3. Can we do a written conflict check, and can you confirm that drafting and file handling stay in the United States?
+3. Can we do a written conflict check, and this procedure can confirm that drafting and file handling stay in the United States?
 
 Email works best for me. No call needed.
 
@@ -132,7 +132,7 @@ I am not sharing any confidential or technical details in this message. Could yo
 
 1. Are you accepting new independent-inventor hardware clients?
 2. Do you offer a flat fee agreed up front, staged or deferred payment, or licensing-counsel work paid from a first deal, without equity or a royalty share?
-3. Can we do a written conflict check, and can you confirm that drafting and file handling stay in the United States?
+3. Can we do a written conflict check, and this procedure can confirm that drafting and file handling stay in the United States?
 
 Email works best for me. No call needed.
 
@@ -165,7 +165,7 @@ I am not sharing any confidential or technical details in this message. Could yo
 
 1. Are you accepting new independent-inventor hardware clients?
 2. Do you offer a flat fee agreed up front, staged or deferred payment, or licensing-counsel work paid from a first deal, without equity or a royalty share?
-3. Can we do a written conflict check, and can you confirm that drafting and file handling stay in the United States?
+3. Can we do a written conflict check, and this procedure can confirm that drafting and file handling stay in the United States?
 
 Email works best for me. No call needed.
 
@@ -198,7 +198,7 @@ I am not sharing any confidential or technical details in this message. Could yo
 
 1. Are you accepting new independent-inventor hardware clients?
 2. Do you offer a flat fee agreed up front, staged or deferred payment, or licensing-counsel work paid from a first deal, without equity or a royalty share?
-3. Can we do a written conflict check, and can you confirm that drafting and file handling stay in the United States?
+3. Can we do a written conflict check, and this procedure can confirm that drafting and file handling stay in the United States?
 
 Email works best for me. No call needed.
 
@@ -231,7 +231,7 @@ I am not sharing any confidential or technical details in this message. Could yo
 
 1. Are you accepting new independent-inventor hardware clients?
 2. Do you offer a flat fee agreed up front, staged or deferred payment, or licensing-counsel work paid from a first deal, without equity or a royalty share?
-3. Can we do a written conflict check, and can you confirm that drafting and file handling stay in the United States?
+3. Can we do a written conflict check, and this procedure can confirm that drafting and file handling stay in the United States?
 
 Email works best for me. No call needed.
 
@@ -264,7 +264,7 @@ I am not sharing any confidential or technical details in this message. Could yo
 
 1. Are you accepting new independent-inventor hardware clients?
 2. Do you offer a flat fee agreed up front, staged or deferred payment, or licensing-counsel work paid from a first deal, without equity or a royalty share?
-3. Can we do a written conflict check, and can you confirm that drafting and file handling stay in the United States?
+3. Can we do a written conflict check, and this procedure can confirm that drafting and file handling stay in the United States?
 
 Email works best for me. No call needed.
 
@@ -383,7 +383,7 @@ Independent Inventor, California
 - Verified at: https://investor.hubbell.com/ar2025/docs/HUBB031_2026_Proxy_Statement_Bookmarked.pdf
 - Source note: Hubbell 2026 proxy statement lists By Email: Secretary@hubbell.com for communications to directors.
 - Caution: Fresh. This inbox is published for interested-party communications to the Board, not as a licensing desk. Used because no licensing or IR email was found.
-- Subject: Attn: Corporate Secretary - please route - U.S. patent-pending hardened modular grid transformer hardware
+- Subject: Attn: Corporate Secretary - route - U.S. patent-pending hardened modular grid transformer hardware
 
 ```
 Attn: Corporate Secretary, for routing to Hubbell's utility and grid hardware team
@@ -415,7 +415,7 @@ Independent Inventor, California
 - Verified at: https://www.gevernova.com/investors/shareholder-resources
 - Source note: Official GE Vernova shareholder resources page lists GE Vernova Board of Directors contact Email: board@gevernova.com, Attn: Corporate Secretary. The same page lists investors@gevernova.com for investor relations.
 - Caution: Fresh. Board/secretary inbox, used with an Attn line. IR alternative on the same page is investors@gevernova.com.
-- Subject: Attn: Corporate Secretary - please route - U.S. patent-pending hardened modular grid transformer hardware
+- Subject: Attn: Corporate Secretary - route - U.S. patent-pending hardened modular grid transformer hardware
 
 ```
 Attn: Corporate Secretary, for routing to GE Vernova Grid Solutions

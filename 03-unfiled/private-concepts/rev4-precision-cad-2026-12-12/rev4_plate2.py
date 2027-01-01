@@ -1,5 +1,5 @@
 import math, json, sys
-sys.path.insert(0, "/workspace/legal/private-concepts/rev4-precision-cad-2026-12-12")
+sys.path.insert(0, "repo-path/legal/private-concepts/rev4-precision-cad-2026-12-12")
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")

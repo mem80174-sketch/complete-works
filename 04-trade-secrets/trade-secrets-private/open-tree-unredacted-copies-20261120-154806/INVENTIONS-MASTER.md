@@ -67,7 +67,7 @@ Words that adopt or broaden, cited below:
 | 40 | Syldrun software: main, sub, observer, shadow and temporary brains; layers acting as filters; temp clouds; never cheat; self-diagnostics; idle rerouting | the | "Never cheat steal or lie"; "Self diagnostic and fixes"; "layers act as a filtering device";; "Also allow temp clouds";;; | to |
 | 41 | Name **Syldrun** | the pick | "Syldrun num 1" | |
 | 42 | Lock: shadows, interceptors, filters, mazes, quarantine (erase/scramble/falsify), temp shadow clouds with bouncing/rerouting | the | to: "...... they can vanish in temp shadow clouds..." | to |
-| 43 | Nuclear reactors (fusion/fission) as heat or power, **kept separate** | the |  / "Yes any nuclear keep separate please" | 17 Nov 2:32 and |
+| 43 | Nuclear reactors (fusion/fission) as heat or power, **kept separate** | the |  / "Yes any nuclear keep separate" | 17 Nov 2:32 and |
 | 44 | Tiers for selling, renting, licensing and contracting, from components up to full equipment | the |  /  | 17 Nov;; |
 | 45 | Company / product names (Wardlyte chips; Aarkion considered for the LLC) | the picks pending | "wardlyte is good for the chips" / | 16 Nov 4:46 PM; |
 
@@ -120,7 +120,7 @@ That is down from up to 11 cards to **3 real cards plus 1 optional**.
 | Every sim gets worst, middle and best cases ("") | 18 Nov 7:47 AM | Met in the files sampled. |
 | Syldrun: best outcomes, fastest and most accurate | | **FLAG**: scorecard #1 (+1,054%) is a 5 mm diamond base plate the reports themselves call not buildable at that size. |
 | "" | — | **Minor**: tonight's 2026-11-19 result files are mode 644 (the nuclear and sealed files are 600). Suggest chmod 600. |
-| "Yes any nuclear keep separate please" | 17 Nov 2:35 AM | Met (separate files, mode 600). |
+| "Yes any nuclear keep separate" | 17 Nov 2:35 AM | Met (separate files, mode 600). |
 | "." / "" | — | Met (nothing sent or spent). |
 |  | | Met as far as can be seen. |
 | "" | — | Met (prices are placeholders). |

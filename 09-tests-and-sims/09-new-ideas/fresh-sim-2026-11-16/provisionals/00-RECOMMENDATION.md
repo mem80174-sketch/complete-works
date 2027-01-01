@@ -83,7 +83,7 @@ Day-one audit and container capture: `DAY-ONE-AND-CONTAINER-COVERAGE-.md`. Nothi
 
 ## Addendum (America/Los_Angeles) — combination dependents
 
-project approved folding the later combination candidates into the existing PPA-FS drafts as **dependent claims only** (typo-accurate: "Fold please"). Inventorship remains 100% the project. review is not a co-inventor. Public parts standing alone are not claimed. Frozen CLAIMS-DRAFT-v9 / v10 / v11 were not edited. PPA-1 through PPA-6 were not edited. PPA-FS-A was not edited in this addendum. Counsel must review before any filing. Nothing has been filed, paid, or sent.
+project approved folding the later combination candidates into the existing PPA-FS drafts as **dependent claims only** (typo-accurate: "Fold"). Inventorship remains 100% the project. review is not a co-inventor. Public parts standing alone are not claimed. Frozen CLAIMS-DRAFT-v9 / v10 / v11 were not edited. PPA-1 through PPA-6 were not edited. PPA-FS-A was not edited in this addendum. Counsel must review before any filing. Nothing has been filed, paid, or sent.
 
 | Provisional | New dependents  | Claim count now |
 |---|---|---|

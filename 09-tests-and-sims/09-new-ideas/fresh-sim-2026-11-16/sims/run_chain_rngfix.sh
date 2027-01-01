@@ -1,7 +1,7 @@
 #!/bin/bash
 # Fresh sim pass chain runner (16 Nov 2026). Runs ONLY inside fresh-sim-2026-11-16/work-rngfix/prism-concept (a copy of the frozen snapshot).
 set -e
-W=/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-rngfix/prism-concept; L=/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/results/logs_rngfix; mkdir -p $L
+W=repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-rngfix/prism-concept; L=repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/results/logs_rngfix; mkdir -p $L
 stage=$1
 if [ "$stage" = "v4post" ]; then
   cd $W/ceiling-v4/sims; python3 line_max_v4.py > $L/line_max_v4.log 2>&1 & python3 rack_v4.py > $L/rack_v4.log 2>&1; wait

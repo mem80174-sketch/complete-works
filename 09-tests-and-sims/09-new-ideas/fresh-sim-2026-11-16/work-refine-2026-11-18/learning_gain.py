@@ -3,7 +3,7 @@
 Warm(k) = a store trained by k earlier runs (different seeds, same use pattern), then the evaluation run (seed 100). Speed = CPU seconds (min of 5 after a warm-up), power = vein hops (modeled units),
 accuracy = failed first attempts (attempts minus lookups) and lookups lost. All figures modeled stand-ins (A)."""
 import sys, json, shutil, os, tempfile
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 from swstack.learning import LearnedStore, learning_run
 out = {"modeled": True, "note": "throwaway stores; not the later 4 learning runs", "cases": {}}
 for case in ("worst", "middle", "best"):

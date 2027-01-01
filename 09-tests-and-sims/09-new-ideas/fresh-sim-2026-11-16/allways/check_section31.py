@@ -2,7 +2,7 @@ import re, sys, hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent))
 from combos import *
-ROOT=Path("/workspace/legal/09-new-ideas"); FS=ROOT/"fresh-sim-2026-11-16"
+ROOT=Path("repo-path/legal/09-new-ideas"); FS=ROOT/"fresh-sim-2026-11-16"
 t=(ROOT/"prism-concept"/"CONCEPT-PRISM-OPTICAL-STACK.md").read_text
 m=re.search(r"## 31\. All-ways improvement pass.*?(?=\n## Figure list \(files\))",t,re.S); sec=m.group(0)
 res=[]
@@ -29,7 +29,7 @@ chk("A11 export list equals flagged items",ST_X:=True)
 miss=[]
 for i in items:
     for p,pars in re.findall(r"PPA-(\d)((?: \[\d{4}\](?:-\[\d{4}\])?,?)+)",i):
-        txt=Path("/workspace/legal/02-patents/"+[f for f in __import__('os').listdir("/workspace/legal/02-patents") if f.startswith(f"PPA-{p}-")][0]).read_text
+        txt=Path("repo-path/legal/02-patents/"+[f for f in __import__('os').listdir("repo-path/legal/02-patents") if f.startswith(f"PPA-{p}-")][0]).read_text
         for n in re.findall(r"\[(\d{4})\]",pars):
             if f"[{n}]" not in txt: miss.append((p,n))
 chk("every cited PPA paragraph number exists in that PPA file",not miss,str(miss))
@@ -39,8 +39,8 @@ kw={("2","0020"):"thermosyphon",("2","0021"):"chiller",("2","0023"):"controller"
     ("5","0019"):"pack",("6","0014"):"skids",("6","0017"):"spare",("1","0025"):"emergency stop",("1","0033"):"outage",("1","0031"):"robot arm",("3","0024"):"cement",("2","0024"):"geopolymer"}
 bad=[]
 for (p,n),w in kw.items:
-    f=[f for f in __import__('os').listdir("/workspace/legal/02-patents") if f.startswith(f"PPA-{p}-")][0]
-    txt=Path("/workspace/legal/02-patents/"+f).read_text
+    f=[f for f in __import__('os').listdir("repo-path/legal/02-patents") if f.startswith(f"PPA-{p}-")][0]
+    txt=Path("repo-path/legal/02-patents/"+f).read_text
     m2=re.search(rf"\[{n}\](.*?)(?=\n\[\d{{4}}\]|\n#)",txt,re.S)
     if not m2 or w.lower not in m2.group(1).lower: bad.append((p,n,w))
 chk("key citations contain the idea they are cited for (21 spot checks)",not bad,str(bad))

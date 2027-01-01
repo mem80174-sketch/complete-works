@@ -6,9 +6,9 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 
-RUN_DIR = "/workspace/legal/09-new-ideas/heliomesh-step4-2026-12-20"
+RUN_DIR = "repo-path/legal/09-new-ideas/heliomesh-step4-2026-12-20"
 R = RUN_DIR + "/step4/"
-G = "/workspace/legal/"
+G = "repo-path/legal/"
 
 # 1. Log 8:32-8:34 AM messages verbatim
 wm_path = G + "WORDS-MASTER.txt"
@@ -369,7 +369,7 @@ t2.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.lightgrey),("GRID",(0,
 story.append(t2)
 doc.build(story)
 
-subprocess.run("sha256sum /workspace/legal/09-new-ideas/chain-coverage-/packets/JX-PPA-036-PN-8H/PN-8H-specification.pdf /workspace/legal/09-new-ideas/chain-coverage-/packets/JX-PPA-036-PN-8H/PN-8H-drawings.pdf /workspace/legal/INVENTIONS-MASTER.md > " + os.path.join(RUN_DIR, "CHECKSUMS-END.txt"), shell=True, check=True)
+subprocess.run("sha256sum repo-path/legal/09-new-ideas/chain-coverage-/packets/JX-PPA-036-PN-8H/PN-8H-specification.pdf repo-path/legal/09-new-ideas/chain-coverage-/packets/JX-PPA-036-PN-8H/PN-8H-drawings.pdf repo-path/legal/INVENTIONS-MASTER.md > " + os.path.join(RUN_DIR, "CHECKSUMS-END.txt"), shell=True, check=True)
 assert _REAL_OPEN(os.path.join(RUN_DIR, "CHECKSUMS-START.txt")).read == _REAL_OPEN(os.path.join(RUN_DIR, "CHECKSUMS-END.txt")).read, "CHECKSUM MISMATCH!"
 
 for root, dirs, files in os.walk(RUN_DIR):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import sys, math, json
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-B = '/workspace/legal/09-new-ideas/'
+B = 'repo-path/legal/09-new-ideas/'
 which = sys.argv[1]
 def ring(cx, cy, r, sw=1.4): return f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke-width="{sw}"/>'
 def coil(x0, y0, x1, r, turns, ph=0):

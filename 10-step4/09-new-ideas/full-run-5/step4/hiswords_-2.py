@@ -1,5 +1,5 @@
 """: the words only (read-only loader;  private words excluded). the(m): the leading quoted string, else the text before any '=', 'Decision:', 'optional' or parent-note marker."""
-import sys,re; sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import loader_t4159u as LW
+import sys,re; sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import loader_t4159u as LW
 def the(m):
     t=m['txt']
     if m['id'].startswith('#'): return t

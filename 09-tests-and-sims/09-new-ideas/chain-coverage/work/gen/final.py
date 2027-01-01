@@ -1,7 +1,7 @@
 import json,re,collections,csv
 import gen,merge,bundle_d,entries as EN
 from docs2 import md2pdf,TODAY,FEEURL,APPROVAL,S
-ROOT='/workspace/legal/09-new-ideas/chain-coverage-'
+ROOT='repo-path/legal/09-new-ideas/chain-coverage-'
 FP=json.load(open('final_packets.json'))
 R=list(csv.DictReader(open(f'{ROOT}/CHAIN-LEDGER-.csv')))
 def cat(b):

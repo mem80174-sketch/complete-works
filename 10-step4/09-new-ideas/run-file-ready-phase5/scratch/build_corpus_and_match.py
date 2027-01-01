@@ -6,10 +6,10 @@ from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
 
-ROOT = Path("/workspace/legal")
-OUT = Path("/workspace/legal/09-new-ideas/run-file-ready-phase5-/scratch")
+ROOT = Path("repo-path/legal")
+OUT = Path("repo-path/legal/09-new-ideas/run-file-ready-phase5-/scratch")
 CORPUS = OUT / "corpus"
-CLAIMS_P4 = Path("/workspace/legal/09-new-ideas/run-claims-phase4-")
+CLAIMS_P4 = Path("repo-path/legal/09-new-ideas/run-claims-phase4-")
 
 FILED_META = {
     "PPA-1": ("64/204,907", "Nov 23, 2026"),
@@ -329,7 +329,7 @@ def load_drafts_and_logs(records, counts):
         (ROOT / "09-new-ideas/run-55-problems-/ANSWERS-LOG.md", "question-card answers log", ""),
         (ROOT / "09-new-ideas/run-dayone-check-/ANSWERS-LOG-.md", "day-one answers log ()", ""),
         (ROOT / "09-new-ideas/notebook-pages-/NOTEBOOK-TRANSCRIPT-.md", "notebook transcript", ""),
-        (ROOT / "09-new-ideas/grok-shares--/IDEAS-LOG-GROK-SHARES.md", "Grok-share ideas log", ""),
+        (ROOT / "09-new-ideas/shared-ideas/IDEAS-LOG-SHARED.md", "Project-tooling-share ideas log", ""),
         (ROOT / "09-new-ideas/big-run-/C-SERIES-RUN-.md", "C-series run log", ""),
         (ROOT / "09-new-ideas/improve-list/project-DECISIONS.md", "project decisions file", ""),
     ]
@@ -372,11 +372,11 @@ def load_inventions_master(records, counts):
         n += 1
     counts["inventions-master-the-rows"] = n
 
-def load_grok_and_transcripts(records, counts):
+def load_project-tooling_and_transcripts(records, counts):
     n = 0
     skip = ("trade-secrets-private", "nuclear-private", "/sealed/", "SSA-RECORDS")
-    paths = list(Path("/workspace/legal/private-log").rglob("CONVERSATION*.txt"))
-    paths += list(Path("/workspace/legal/private-log").rglob("*.txt"))
+    paths = list(Path("repo-path/legal/private-log").rglob("CONVERSATION*.txt"))
+    paths += list(Path("repo-path/legal/private-log").rglob("*.txt"))
     seen = set
     for path in paths:
         if str(path) in seen:
@@ -394,8 +394,8 @@ def load_grok_and_transcripts(records, counts):
             turns = chunk_text(text)
             for ch in turns:
                 add_record(records, {
-                    "kind": "grok-share",
-                    "label": f"Grok-share chat ({path.parent.name})",
+                    "kind": "project-tooling-share",
+                    "label": f"Project-tooling-share chat ({path.parent.name})",
                     "date": "",
                     "footnote": path.name,
                     "family": "",
@@ -407,12 +407,12 @@ def load_grok_and_transcripts(records, counts):
         else:
             for t in turns:
                 # skip obvious optional-only if labeled
-                if re.match(r"(Grok|Optional|System)\s*[:\-]", t, re.I):
+                if re.match(r"(Project-tooling|Optional|System)\s*[:\-]", t, re.I):
                     continue
                 for ch in chunk_text(t):
                     add_record(records, {
-                        "kind": "grok-share",
-                        "label": f"Grok-share chat ({path.parent.name})",
+                        "kind": "project-tooling-share",
+                        "label": f"Project-tooling-share chat ({path.parent.name})",
                         "date": "",
                         "footnote": path.name,
                         "family": "",
@@ -421,9 +421,9 @@ def load_grok_and_transcripts(records, counts):
                         "prio": 4,
                     })
                     n += 1
-    counts["grok-share-chunks"] = n
+    counts["project-tooling-share-chunks"] = n
     n2 = 0
-    for path in Path("/workspace/cloud-agent-transcripts").glob("*.jsonl"):
+    for path in Path("repo-path/cloud-agent-transcripts").glob("*.jsonl"):
         try:
             for line in path.read_text(encoding="utf-8", errors="replace").splitlines:
                 if not line.strip:
@@ -585,13 +585,13 @@ def main:
     print("loading inventions master...")
     load_inventions_master(records, counts)
     print("  the rows", counts.get("inventions-master-the-rows"))
-    print("loading grok shares and transcripts...")
-    load_grok_and_transcripts(records, counts)
+    print("loading project-tooling shares and transcripts...")
+    load_project-tooling_and_transcripts(records, counts)
     counts["total-records"] = len(records)
     print("TOTAL records", len(records))
     print(json.dumps(counts, indent=2))
     inv = build_index(records)
-    # persist corpus counts and a compact records meta (not full text dump of grok if huge)
+    # persist corpus counts and a compact records meta (not full text dump of project-tooling if huge)
     (OUT / "source-counts-.json").write_text(json.dumps(counts, indent=2))
     (OUT / "source-counts-.json").chmod(0o600)
 

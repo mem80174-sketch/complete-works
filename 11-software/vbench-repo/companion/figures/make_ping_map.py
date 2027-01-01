@@ -2,7 +2,7 @@
 """Ping map figures for the universal-song companion.
 Reads ../music/*.mp3 (decoded with ffmpeg) and ping_map_data.json (numbers computed from the generating code and twin arrays,
 and measured on the mp3 files). Writes PNGs next to this file. Illustration layers are labelled HYPOTHESIS in the figures.
-Credit: the project, with the AI assistant review (Grok Bot)."""
+Credit: the project, with the AI assistant review (Project-tooling Bot)."""
 import json, math, os, subprocess, glob
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
@@ -15,7 +15,7 @@ DATA = json.load(open(os.path.join(HERE, "ping_map_data.json"))); A = DATA["anal
 BG, FG, GRID = "#0e1117", "#e6e6e6", "#2a2f3a"
 plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG, "text.color": FG, "axes.labelcolor": FG,
     "xtick.color": FG, "ytick.color": FG, "axes.edgecolor": "#555b66", "font.size": 10, "axes.titlesize": 11, "font.family": "DejaVu Sans"})
-CREDIT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT = "the project, with the AI assistant review (Project-tooling Bot)"
 TRACKS = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(MUS, "*.mp3")))
 
 def decode(name):

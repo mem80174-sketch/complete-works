@@ -1,6 +1,6 @@
 import docx, re, copy
 from docx.shared import Pt
-P='/workspace/legal/MYSTERIUM-HX6-002-console-follow-on-2026-12-17/MYSTERIUM-HX6-002_Provisional_Specification.docx'
+P='repo-path/legal/MYSTERIUM-HX6-002-console-follow-on-2026-12-17/MYSTERIUM-HX6-002_Provisional_Specification.docx'
 d=docx.Document(P)
 
 def fix_runs_text(container_paras):

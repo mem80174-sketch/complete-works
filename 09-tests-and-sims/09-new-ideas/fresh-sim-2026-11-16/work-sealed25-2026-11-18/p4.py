@@ -1,7 +1,7 @@
 import sys, itertools, json
-sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19")
+sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19")
 import models2 as M
-src=open("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19/models2.py").read()
+src=open("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19/models2.py").read()
 sp=M.ITEMS["PPA-4"]["space"]; pts=list(itertools.product(*[v for _,v in sp]))
 def run(w,thr):
     s=src.split("def p4_core")[1].split("def p4_diag")[0]

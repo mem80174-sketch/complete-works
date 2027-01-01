@@ -1,6 +1,6 @@
 # COMMON side-wall options (19 Nov steering: commons allowed): ultra-thin vapor-chamber side wall (contact-limited) and Cu 25 + PGS 25 laminate. Writes ck/common_wrap.json
 import sys, json
-sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-redo-2026-11-18")
+sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-redo-2026-11-18")
 import mlib, graphite_test as GT
 G=GT.G; M=GT.M; C=GT.CASES; A=GT.A_mm2; out={}
 for case,c in C.items():

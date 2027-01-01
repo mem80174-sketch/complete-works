@@ -3,7 +3,7 @@
 but runs every line (C, M, P) instead of P only, on the merged ceiling_v4 (work-a13-levers copy). Writes results/space_sims_part2.json."""
 import sys, json, math, time, statistics
 from pathlib import Path
-H = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT = Path(__file__).resolve().parent
+H = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"); OUT = Path(__file__).resolve().parent
 sys.argv=[sys.argv[0]]
 import importlib.util
 spec = importlib.util.spec_from_file_location("a13", H/"sims/a13_gen1_levers_run_2026_11_17.py"); a13 = importlib.util.module_from_spec(spec); spec.loader.exec_module(a13)

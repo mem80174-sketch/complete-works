@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""COSMIC-PUSH (), capstone, credit 'review (Grok Bot), with the project'. Natural time-stamped astrophysical events (GW, GRB, solar flares) as the BLIND drive A; side B = all channels (bench + public networks). Superposed-epoch stacks in two windows:
+"""COSMIC-PUSH (), capstone, credit 'review (Project-tooling Bot), with the project'. Natural time-stamped astrophysical events (GW, GRB, solar flares) as the BLIND drive A; side B = all channels (bench + public networks). Superposed-epoch stacks in two windows:
 (1) POST-arrival at fixed/scanned lag: an exotic field accompanying the GW. Dailey et al., Nature Astronomy 5, 150-158 (2021) (VERIFIED: arXiv:2002.04352; exotic low-mass-field bursts, atomic magnetometer and clock networks, ELF bursts lag the GW because of dispersion).
 (2) PRE-arrival: precursor / time-message test. FRINGE label.
 Anchor: GW170817 (GWOSC GWTC-1: GPS 1187008882.4, luminosity distance 40 Mpc = ~130 Mly) and GRB 170817A ~1.74 s later (read from the literature summary, VERIFIED).
@@ -23,7 +23,7 @@ N = 90; null_max = np.array([np.abs(stack_z(N, C, seed=s)).max() for s in range(
 rec = []
 for A in (0.1, 0.2, 0.3, 0.5):
     hit = np.mean([np.abs(stack_z(N, C, A=A, lag_bin=nb // 2 + 5, seed=1000 + s))[0, nb // 2 + 5] > thr for s in range(100)]); rec.append(dict(A_per_event=A, detect_fraction=float(hit)))
-R["COSMIC_PUSH"] = dict(label="Capstone. Post-arrival window = exotic-field test (Dailey 2021 framework); PRE-arrival window = FRINGE (precursor/time-message).", credit="review (Grok Bot), with the project",
+R["COSMIC_PUSH"] = dict(label="Capstone. Post-arrival window = exotic-field test (Dailey 2021 framework); PRE-arrival window = FRINGE (precursor/time-message).", credit="review (Project-tooling Bot), with the project",
     anchor=dict(event="GW170817", GPS=1187008882.4, luminosity_distance_Mpc=40.0, light_years_M=round(40 * 3.26156, 1), GRB170817A_delay_s="~1.74 (literature summary, verified)", note="the 1.74 s offset over ~130 Mly shows c_GW = c to ~1e-15; it is the model for the LAG in the stack: an ELF burst, if massive, arrives later (Dailey et al)"),
     sources=dict(GW="GWOSC GWTC catalogs (GWTC-1: 11 events, GPS list read; GWTC-2/3 pending)", GRB="Fermi GBM burst catalog / Swift (pending)", solar="NOAA GOES flare list (pending)", note="Solar flares have STANDARD ground-sensor effects (geomagnetic crochet, ionosphere): they are POSITIVE CONTROLS, not exotic searches; GRBs and GW events have no conventional ground effect (except very rare very bright ones)."),
     channels=dict(bench=["walkers", "lockstep PLV", "NOISE-AS-SIGNAL streams (variance, Allan deviation)", "clocks/oscillators", "oil lever, tilt, torsion"], public=["GNOME magnetometers", "IGETS gravimeters (registration)", "IRIS/EarthScope seismometers (open)", "Schumann stations", "NMDB neutron monitors"]),

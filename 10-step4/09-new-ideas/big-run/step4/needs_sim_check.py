@@ -1,6 +1,6 @@
 import sys,json,collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-R=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+R=json.load(open('repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json'))
 res=json.load(open('COMBINE--RESULTS.json'))['']
 # 1. run every registered sim and every simlib function; collect results + errors
 errors=[]; allsims={}

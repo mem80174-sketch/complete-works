@@ -7,7 +7,7 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 PUB = Path("PUBLIC-SONG"); V2 = PUB/"v2"; TM = PUB/"time-mirror"
 TM.mkdir(mode=0o700, exist_ok=True); os.chmod(TM, 0o700)
 SR = 44100; C0 = 343.0
-CREDIT = "the project, with the AI assistant review (Grok Bot)"
+CREDIT = "the project, with the AI assistant review (Project-tooling Bot)"
 PRIV = "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded."
 def wnew(p, b):
     if Path(p).exists: return

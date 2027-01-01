@@ -4,7 +4,7 @@ Part VIII / new drawings / new claims separation, claims 1-126 unchanged, numera
 import os, re, subprocess, sys, stat
 from pypdf import PdfReader
 
-BASE = "/workspace/legal/bundle-10-tensor-ceramic-overflow-2026-12-27"
+BASE = "repo-path/legal/bundle-10-tensor-ceramic-overflow-2026-12-27"
 BK = BASE + "/backups/pre-levit-mats-71sheets"
 ok = True
 

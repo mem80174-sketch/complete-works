@@ -14,7 +14,7 @@ As of | America/Los_Angeles. 100% the project. Content only; nothing filed, sent
 - ** regeneration / slow-aging / reversal line**, applied to all. Knobs: HREGEN1, HAGESLOW1, HAGEREV1, HBIOSCI1, HEXPLORE1. Detail: REGENERATION-.md.
 - ** bond-level counter**: exploration path EXP-9 (HBONDCTR1).
 - **Still sealed and open:**
-  - #201–#217: Grok items. The relayed scope was #218–#246.
+  - #201–#217: project-tooling items. The relayed scope was #218–#246.
   - #251–#252: size ideas.
   - #253–#261: engineering analogues for /.
   - EXP-1..9: exploration paths.

@@ -1,5 +1,5 @@
 import csv,collections
-rows=list(csv.DictReader(open('/workspace/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv')))
+rows=list(csv.DictReader(open('repo-path/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv')))
 print(len(rows))
 print(collections.Counter(r['category'] for r in rows).most_common(40))
 print(collections.Counter(r['reviewed'] for r in rows).most_common(10))

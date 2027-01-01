@@ -93,7 +93,7 @@ Hello Supermicro team,
 
 I wrote to sales-USA@supermicro.com on November 30 to ask for an NDA conversation. Since then I have additional U.S. patent-pending hardware that is relevant to your Data Center Building Block Solutions line, and it could open a new product line for Supermicro.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact for partnerships or licensing, or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact for partnerships or licensing, or your NDA process.
 
 Thank you for your time.
 
@@ -111,7 +111,7 @@ Hello Vertiv team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for Vertiv. I'm writing because of your prefabricated modular data center line.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 
@@ -129,7 +129,7 @@ Hello HPE team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for HPE. I'm writing because of your modular data center and AI systems line.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 
@@ -147,7 +147,7 @@ Hello Dell team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for Dell. I'm writing because of your modular data center line.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 
@@ -165,7 +165,7 @@ Hello Chatsworth Products team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for Chatsworth Products. I'm writing because of your data center and edge infrastructure line.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 
@@ -183,7 +183,7 @@ Hello Panduit team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for Panduit. I'm writing because of your data center cabinet and infrastructure line.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 
@@ -201,7 +201,7 @@ Hello Jabil team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for Jabil. I'm writing because of your AI data center infrastructure business.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 
@@ -219,7 +219,7 @@ Hello CoreWeave team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for CoreWeave. I'm writing because of your AI data center build-out.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 
@@ -237,7 +237,7 @@ Hello Crusoe team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for Crusoe. I'm writing because of your Crusoe Spark modular data center line.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 
@@ -255,7 +255,7 @@ Hello Applied Digital team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for Applied Digital. I'm writing because of your Polaris Forge data center campuses.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 
@@ -273,7 +273,7 @@ Hello Core Scientific team,
 
 I'm an independent inventor in California with a new U.S. patent-pending hardware invention for data center infrastructure that could open a new product line for Core Scientific. I'm writing because of your high-density AI data center line.
 
-I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so please reply here with the right contact or your NDA process.
+I believe it offers a clear benefit for your customers and a strong opportunity for your business. I would welcome an NDA conversation about licensing or an exclusive option. I work by email only, so reply here with the right contact or your NDA process.
 
 Thank you for your time.
 

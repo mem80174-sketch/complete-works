@@ -1,5 +1,5 @@
 import re
-P='/workspace/legal/WORDS-MASTER.txt'
+P='repo-path/legal/WORDS-MASTER.txt'
 L=open(P,encoding='utf-8').read().split('\n')
 V={
 '':"5 please",

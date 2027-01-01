@@ -1,5 +1,5 @@
 import sys, itertools
-sys.path.insert(0,"/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19")
+sys.path.insert(0,"repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-race2-2026-11-19")
 import models2 as M
 for iid in ("M3-cover","M4-surface","M7-superconductor-link"):
     it=M.ITEMS[iid]; sp=it["space"]; names=[n for n,_ in sp]

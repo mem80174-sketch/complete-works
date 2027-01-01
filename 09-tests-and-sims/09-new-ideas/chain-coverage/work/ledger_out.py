@@ -2,7 +2,7 @@ import json,re,csv,collections,html
 L=json.load(open('ledger-final.json'))
 byid={e['id']:e for e in L}
 rowst={e['row']:e for e in L if e.get('row')}
-tiers=json.load(open('/workspace/legal/09-new-ideas/run-full-phase1-/step4/TIERS-ALL-ITEMS-.json'))
+tiers=json.load(open('repo-path/legal/09-new-ideas/run-full-phase1-/step4/TIERS-ALL-ITEMS-.json'))
 # inheritance: a version that restates a row (#N / row#N at start) takes that row's manual verdict
 for e in L:
     if e['kind']!='VERSION' or e['status'] not in('GAP','GENERAL'): continue

@@ -1,9 +1,9 @@
 import sys, math
-sys.path.insert(0, '/workspace/legal/09-new-ideas/released-four-dec10')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/released-four-dec10')
 from build_common import *
-P = '/workspace/legal/09-new-ideas/packet-B2-see-through-relay'; D = 'JX-PPA-B2F8'
+P = 'repo-path/legal/09-new-ideas/packet-B2-see-through-relay'; D = 'JX-PPA-B2F8'
 s = open(P+'/src/PPA-B2F8-spec.md').read
-x = open('/workspace/legal/09-new-ideas/packet-382-interlocking-layers/src/PPA-382-spec.md').read
+x = open('repo-path/legal/09-new-ideas/packet-382-interlocking-layers/src/PPA-382-spec.md').read
 s = s.replace('{{XREF}}', x.split('## 1. CROSS-REFERENCE TO RELATED APPLICATIONS\n')[1].split('\n\nIn particular')[0].strip)
 s = s.replace(' The later notes set the tiers and kept the more advanced parts private; this application is limited to the civilian pieces the runs kept open:', ' This application covers the civilian pieces the runs kept open:')
 open(P+'/src/PPA-B2F8-spec-built.md','w').write(s)

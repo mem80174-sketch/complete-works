@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fuzz the / additions: convert_format, classify, shield, unlock tokens, learned-state files, coder view. Pass = only documented exceptions, never a silently wrong answer."""
 import sys, random, json, os, tempfile, shutil
-sys.path.insert(0, "/workspace/legal/10-software-code")
+sys.path.insert(0, "repo-path/legal/10-software-code")
 sys.set_int_max_str_digits(0)
 from fractions import Fraction as F
 from swstack.translator import rounding as R

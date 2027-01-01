@@ -1,5 +1,5 @@
 import json, os
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"
 d = json.load(open(NP + "/ck/selfgrade_all.json"))
 def tbl(o, grade):
     L = []

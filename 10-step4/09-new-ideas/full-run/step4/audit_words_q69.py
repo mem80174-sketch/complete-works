@@ -2,8 +2,8 @@
 Words-log line 512 is blanked in memory the moment the file is split; it is never kept, printed, quoted or copied.
 The shared step4_loader is fed this blanked text (its open is patched), so it never sees line 512 either."""
 import sys, re, io, builtins, collections, subprocess
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
-P='/workspace/legal/WORDS-MASTER.txt'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+P='repo-path/legal/WORDS-MASTER.txt'
 _L=open(P,encoding='utf-8',errors='ignore').read.split('\n'); _L[511]=''
 TEXT='\n'.join(_L); RAW=_L
 import step4_loader as SL
@@ -50,7 +50,7 @@ def all_messages:
 STOP=set("the and that this with have from your what would will they them then just like also maybe make could should into there their about been were when which some more than only other ones these those because does dont cant isnt its it's ok yes yeah please thank thanks lol haha".split)
 def words(t): return [w for w in re.findall(r"[a-z][a-z']{3,}",t.lower) if w not in STOP]
 def cited_ids:
-    r=subprocess.run(['rg','-o','--no-filename','-g','*.md','-g','*.csv','-g','!**/lean/**','-g','!**/full-run-/**','--max-filesize','3M',r't\d{4}u','/workspace/legal/09-new-ideas'],capture_output=True,text=True)
+    r=subprocess.run(['rg','-o','--no-filename','-g','*.md','-g','*.csv','-g','!**/lean/**','-g','!**/full-run-/**','--max-filesize','3M',r't\d{4}u','repo-path/legal/09-new-ideas'],capture_output=True,text=True)
     return collections.Counter(r.stdout.split)
 def classify(m,cites):
     t=m['txt'].strip; tl=t.lower

@@ -1,7 +1,7 @@
 """Build WORDS-USED.csv, PRIOR-TESTS.csv, TESTED.csv, LEFT-OUT.csv, SUMMARY.csv, RESULT.md, run_all.sh for t03-review-c-pods."""
 import csv, json, os, re
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t03-review-c-pods"
 
 data  = json.load(open(f"{work}/raw/pods_whole_ship.json"))
@@ -44,8 +44,8 @@ with open(f"{work}/WORDS-USED.csv", "w", newline="") as f:
 # 2. PRIOR-TESTS.csv
 prior_rows = [
     {"prior_path": "tests/t03-review-b/RESULT.md", "inventions": "106;107;108;110", "what_it_tested": "Calibrated Starship Block 3 LEO/Mars/Moon baselines and drop pods scored only as cargo landers", "how_used_here": "Calibrated Starship baselines carried forward; expanded pods to all 6 jobs plus whole-ship payload maximization"},
-    {"prior_path": "/workspace/legal/filings-rigor-review-2026-12-28/work/txt/61.txt", "inventions": "106;107;108", "what_it_tested": "Bundle 11 hull-integrated nozzle, lampshade skirt, push-and-twist ring, 13 m drop pods", "how_used_here": "Used for closed-overlap skirt mass/Isp, interlock ring/seam purge mass, and 13 m drop pod EDL"},
-    {"prior_path": "/workspace/legal/filings-rigor-review-2026-12-28/work/txt/53.txt", "inventions": "107;110", "what_it_tested": "Catcher V2 6-pod split-arch catcher with screw-jack lowering kit", "how_used_here": "Used for leg-pad pod Catcher assembly and leg-free Mars/Moon ship payload trade"},
+    {"prior_path": "repo-path/legal/filings-rigor-review-2026-12-28/work/txt/61.txt", "inventions": "106;107;108", "what_it_tested": "Bundle 11 hull-integrated nozzle, lampshade skirt, push-and-twist ring, 13 m drop pods", "how_used_here": "Used for closed-overlap skirt mass/Isp, interlock ring/seam purge mass, and 13 m drop pod EDL"},
+    {"prior_path": "repo-path/legal/filings-rigor-review-2026-12-28/work/txt/53.txt", "inventions": "107;110", "what_it_tested": "Catcher V2 6-pod split-arch catcher with screw-jack lowering kit", "how_used_here": "Used for leg-pad pod Catcher assembly and leg-free Mars/Moon ship payload trade"},
 ]
 with open(f"{work}/PRIOR-TESTS.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(prior_rows[0].keys()))

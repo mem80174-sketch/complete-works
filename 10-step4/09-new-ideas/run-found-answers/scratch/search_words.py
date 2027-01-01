@@ -4,8 +4,8 @@ import re, json, os, html
 from pathlib import Path
 from collections import defaultdict
 
-OUT = Path("/workspace/legal/09-new-ideas/run-found-answers-/scratch")
-MASTER = Path("/workspace/legal/WORDS-MASTER.txt")
+OUT = Path("repo-path/legal/09-new-ideas/run-found-answers-/scratch")
+MASTER = Path("repo-path/legal/WORDS-MASTER.txt")
 
 OPEN = """P07 P09 P13 P15 P16 P17 P18 P19 P20 P21 P22 P23 P24 P25 P26 P27 P28 P29 P30 P31 P32 P33 P34 P35 P36 P37 P38 P39 P40 P41 P42 P44 P45 P47 P54 P55 P56 P57 P58 P59 P60 P61 P62 P63 P64 P65 P68 P69 P71 P72 P73 P75 P76 P77 P79""".split()
 ANSWERED = """P01 P02 P03 P04 P05 P06 P08 P10 P11 P12 P14 P43 P46 P48 P49 P50 P51 P52 P53 P66 P67 P70 P74 P78""".split()
@@ -362,7 +362,7 @@ def parse_master(text):
         r'|\[([^|\]]+?),\s*(t\d+[a-z]?)[^\]]*\]\s*(.*)$'  # [, ] text
         r'|(t\d+[a-z]?)\s*\|\s*([^\]]+?)\]?\s*(.*)$'  #  | 2026-11-29 12:19 PT] text (missing [)
         r'|\[(W\d+ card answer[^\]]*)\]\s*(.*)$'
-        r'|\[(ACIS-14[^\]]*)\]\s*(.*)$'
+        r'|\[(ref-item-14[^\]]*)\]\s*(.*)$'
         r'|\[(BACKFILL NOTE[^\]]*)\]\s*(.*)$'
         r'|\[(RELAYED[^\]]*)\]\s*(.*)$'
         r'|\[(2026-\d\d-\d\d[^\]]*)\]\s*(.*)$'
@@ -406,10 +406,10 @@ def parse_master(text):
             mid = mtid.group(1) if mtid else "RELAYED"
             date = ""
             rest = l
-        elif l.startswith("[ACIS-14"):
-            these_flags.append("ACIS-14-mixed")
+        elif l.startswith("[ref-item-14"):
+            these_flags.append("ref-item-14-mixed")
             is_header = True
-            mid = "ACIS-14-note"
+            mid = "ref-item-14-note"
             date = ""
             rest = l
         elif l.startswith("[BACKFILL NOTE"):
@@ -530,7 +530,7 @@ def main():
         summary[pid] = {
             "n_hits": len(hits),
             "ids": [h["id"] for h in hits],
-            "n_relayed": sum(1 for h in hits if "RELAYED-not-exact" in h["flags"] or "ACIS-14-mixed" in h["flags"]),
+            "n_relayed": sum(1 for h in hits if "RELAYED-not-exact" in h["flags"] or "ref-item-14-mixed" in h["flags"]),
         }
         # write a readable hit file (cap body at 2000 chars)
         lines = [f"# Hits for {pid} ({len(hits)} messages)\n"]

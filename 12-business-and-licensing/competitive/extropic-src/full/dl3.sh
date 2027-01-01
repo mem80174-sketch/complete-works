@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /workspace/legal/competitive/extropic-src/full
+cd repo-path/legal/competitive/extropic-src/full
 for p in 20260081600 20250284562 20250284948 20250373202 20260127244 20250284999 20250284949 20250390737 20250165761 20250284867 20250238670 20250238675; do
   f=US${p}A1.pdf
   pdfinfo $f >/dev/null 2>&1 && continue

@@ -4,7 +4,7 @@ PRIVATE SEALED + CIVILIAN ENERGY-ONLY NUCLEAR STEP 4 ALL-AGAINST-ALL COMBINE ( /
 Pairs the 40 private trade-secret items (Track A) and the 31 small civilian energy-only nuclear
 conceptual items (Track B, strictly separated) against the full 3,105-item open portfolio
 (including all 5 Dome knobs, all 5 Quantum Round 2 knobs, and AI Vision #385 / HAIVISION1 / #285).
-Strictly isolated inside /workspace/legal/trade-secrets-private/run-step4-sealed-quantum-dome-/.
+Strictly isolated inside repo-path/legal/trade-secrets-private/run-step4-sealed-quantum-dome-/.
 """
 import collections
 import csv
@@ -14,12 +14,12 @@ import re
 import sys
 import numpy as np
 
-PRIV_DIR = "/workspace/legal/trade-secrets-private/run-step4-sealed-quantum-dome-"
+PRIV_DIR = "repo-path/legal/trade-secrets-private/run-step4-sealed-quantum-dome-"
 R = PRIV_DIR + "/step4/"
-G = "/workspace/legal/"
-TS_CSV = "/workspace/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv"
-NUC_MD = "/workspace/legal/12-nuclear-energy-only-review/NUCLEAR-ENERGY-ONLY-REVIEW-.md"
-T7325_JSON = "/workspace/legal/trade-secrets-private/run-step4-sealed-all-against-all-/step4/COMBINE-SEALED-NUCLEAR-.json"
+G = "repo-path/legal/"
+TS_CSV = "repo-path/legal/trade-secrets-private/TIER-CATALOG-TRADE-SECRETS-PRIVATE-2026-11-20.csv"
+NUC_MD = "repo-path/legal/12-nuclear-energy-only-review/NUCLEAR-ENERGY-ONLY-REVIEW-.md"
+T7325_JSON = "repo-path/legal/trade-secrets-private/run-step4-sealed-all-against-all-/step4/COMBINE-SEALED-NUCLEAR-.json"
 
 sys.path.insert(0, G + "09-new-ideas/STEP4-SIM-LIBRARY")
 import step4_scorer as Q

@@ -52,7 +52,7 @@ if __name__=='__main__':
         verdict='real: accretion is the most efficient known engine (to 42%), BZ jets tap spin, BH cores make high-energy neutrinos (NGC 1068). Not supported: that jets add gravity (they remove mass-energy) or make hidden matter (bounded, open). Lab analogs reproduce the flow/field physics, not the gravity.')
     a=build; b=build; a['pass2']='unchanged (re-run identical: %s)'%(json.dumps(a,sort_keys=True)==json.dumps(b,sort_keys=True))
     S.wj(H+'JET-.json',a)
-    sd='/workspace/legal/09-new-ideas/full-run-/sealed--fin11/'
+    sd='repo-path/legal/09-new-ideas/full-run-/sealed--fin11/'
     S.wj(sd+'JET-SEALED-POINTER-.json',dict(what='SEALED pointer for  jet lab analog',pairs='the plasma/ion items ( lane; named only) x vortex / counter-spin / magnetic patterns / dense capsule',
         note='no parameters written; fusion / plasma-propulsion detail stays sealed + lawyer flag; open file JET-.json carries none'))
     j=a['jet_end_search']; print(a['pass2'],j['trials'],j['z_local_threshold_5sigma_global'],j['survivors'])

@@ -20,7 +20,7 @@ Prepared. Nothing has been sent, drafted in any mailbox, or submitted to any for
 - **Direct CEO / legal email:** not publicly published.
 - **Best route:** Google Patent Opportunity Submission portal: https://www.google.com/patents/opportunitysubmission/ (info: https://www.google.com/patents/licensing/). No email is published for it.
 - **Other verified company inbox (not a licensing door):** corporatesecretary@abc.xyz (Alphabet DEF 14A, Apr 24, 2026). It is listed only for shareholder director recommendations, so use it only if a counsel-routed letter is needed.
-- **Caveat:** Google says it "will consider licensing offers for granted patents" and "If your patent application has not been granted and is still in the application stage, please do not submit." Provisionals do not qualify yet. A counsel-introduced contact is the realistic path before grant.
+- **Caveat:** Google says it "will consider licensing offers for granted patents" and "If your patent application has not been granted and is still in the application stage, do not submit." Provisionals do not qualify yet. A counsel-introduced contact is the realistic path before grant.
 - **Attn:** Attn: Kent Walker, President, Global Affairs and Chief Legal Officer (or Google Patents licensing team).
 
 ### 2. Meta (Huntsville and Montgomery, AL; Richland Parish, LA)

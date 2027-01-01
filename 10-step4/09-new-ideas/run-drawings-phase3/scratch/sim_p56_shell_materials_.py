@@ -85,7 +85,7 @@ def main:
         "all_scores": rows,
         "sources": "Q7 (); ; ; ; ; ; the MS-14 CFRP (filed PPA-3).",
     }
-    p = Path("/workspace/legal/09-new-ideas/run-drawings-phase3-/scratch/SIM-P56-SHELL-.json")
+    p = Path("repo-path/legal/09-new-ideas/run-drawings-phase3-/scratch/SIM-P56-SHELL-.json")
     p.write_text(json.dumps(out, indent=2), encoding="utf-8")
     p.chmod(0o600)
     print("WINNERS")

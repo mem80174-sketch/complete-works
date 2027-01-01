@@ -1,6 +1,6 @@
 import csv,json
-W=[json.loads(l) for l in open('/workspace/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl')]
-M=list(csv.DictReader(open('/workspace/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv')))
+W=[json.loads(l) for l in open('repo-path/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl')]
+M=list(csv.DictReader(open('repo-path/legal/day-one-rebuild-2026-12-29/MESSAGE-MAP.csv')))
 out=open('instr.txt','w')
 n=0
 for i,(w,m) in enumerate(zip(W,M)):

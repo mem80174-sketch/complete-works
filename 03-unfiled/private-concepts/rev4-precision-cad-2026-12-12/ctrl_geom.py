@@ -3,7 +3,7 @@ Frame: x lateral (right +), y forward (toward screen), z up (face normal). Grips
 raked back toward the player by 19.0 deg and splayed outward by 12.5288 deg (inverted V in front elevation).
 """
 import math, json
-C = json.load(open("/workspace/legal/private-concepts/rev4-precision-cad-2026-12-12/rev4_coords.json"))["controller"]
+C = json.load(open("repo-path/legal/private-concepts/rev4-precision-cad-2026-12-12/rev4_coords.json"))["controller"]
 PHI = math.radians(C["splay_deg"]); RHO = math.radians(C["rake_deg"])
 STICK_X = C["stick_spacing"] / 2.0
 THIN, STD = C["thin"], C["std"]; A0, B0 = C["core_a"], C["core_b"]

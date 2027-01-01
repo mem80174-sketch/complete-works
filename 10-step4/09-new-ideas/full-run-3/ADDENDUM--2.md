@@ -32,7 +32,7 @@ A search of found these, which apply:
 -,: "."
 -,: 
 -, point 3 (this question sits at line 9782; it is, not a separate message): "?"
-- Earlier related: Nov 16, 2026, "also don't forget robust for military" (robustness language already the, not a new mechanism invented tonight).
+- Earlier related: Nov 16, 2026, "also note robust for military" (robustness language already the, not a new mechanism invented tonight).
 -: military is just the ship, no weapons, optional, "doesn't have to be Military."
 -: "Keep military stuff sealed." Later option: "." No offer was made then; none is made now.
 

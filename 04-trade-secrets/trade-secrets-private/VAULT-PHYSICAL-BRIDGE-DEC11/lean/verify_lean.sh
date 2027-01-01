@@ -16,7 +16,7 @@ MUTERR=$(echo "$MUT" | grep -m3 error | cut -c1-160)
 rm -f /tmp/VaultBridgeMutant.$$.lean
 {
 echo "PRIVATE - TRADE SECRET - DO NOT SHARE"
-echo "Lean 4 machine check of VaultBridge.lean (ACIS-159)"
+echo "Lean 4 machine check of VaultBridge.lean (ref-item-159)"
 echo "Command: lean VaultBridge.lean"
 lean --version
 echo "Library: Lean 4 core only (no Mathlib)"

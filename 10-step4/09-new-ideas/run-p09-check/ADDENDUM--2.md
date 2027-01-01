@@ -130,9 +130,9 @@ Redundant, dual, or voted latches and fail-safe pairs are public. “A unique do
 
 “Dual-latching” solenoid valves often mean one valve that **holds both open and closed** with no power — a bistable, not two latches.
 
-## 8. an open question (please answer; nothing is picked)
+## 8. an open question (answer; nothing is picked)
 
-You said the latches / double latches were for **sausage links and energy paths**, and you were not sure if more. also has HoldGates on inner doors and twinpaths, at clog points, in a converter / prism sampler, as a tongue-sensor pair, as general self-moving metal/mat latches (including flint), and in the P09 fail-safe thread. Please say whether those count as “more,” or whether the product setting is only sausage links + energy paths.
+You said the latches / double latches were for **sausage links and energy paths**, and you were not sure if more. also has HoldGates on inner doors and twinpaths, at clog points, in a converter / prism sampler, as a tongue-sensor pair, as general self-moving metal/mat latches (including flint), and in the P09 fail-safe thread. say whether those count as “more,” or whether the product setting is only sausage links + energy paths.
 
 Which tested option did you mean by “the double latch was best”?
 
@@ -141,7 +141,7 @@ Which tested option did you mean by “the double latch was best”?
 3. **Diverse pair plus a 2-of-3 vote** (three bodies).
 4. **Two (or one extra) HoldGates**, linked to meet in the middle (your  /).
 5. **Two HoldGates, or one that catches both**, as a sensor with the tongue (your).
-6. Something else (please say).
+6. Something else (say).
 
 The tests also said a **single bistable snap-gate** had the best shape score on the sausage neck, **strips** used the least space there, **receiving end + hub tile** was the best **energy-path / HoldGate** placement, and the later **ladder** model had the lowest fail numbers (that ladder is an optional design choice). You already said to keep the lesser ones as modes for licensing. Shapes and placements can follow whichever of 1–6 you confirm, using the test winners for that family.
 

@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.io import wavfile
 from scipy import signal
-L='/workspace/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/'
+L='repo-path/legal/09-new-ideas/full-run-/step4/crystal-hyperlink-/PUBLIC-SONG/'
 sr,xm=wavfile.read('wav/PUBLIC-COMPOSE-EQUATION.wav'); 
 sr2,xw=wavfile.read(L+'PUBLIC-COMPOSE-EQUATION-.wav'); print(sr,sr2,xw.dtype,xw.shape,xm.shape)
 xw=xw/32768.0

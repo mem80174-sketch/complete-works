@@ -1,7 +1,7 @@
 """ line map. Every one of the 359 distinct lines is mapped to the item its WORDS are about (rows cite whole messages, so the citing rows are kept only as a fact),
 and every line that names alternatives, a combo, try-all, or start-here-and-go-up is an option line ranked on an item model or walked as SWEEP.
 Only process / chat / instruction / record text with no design alternative stays NOTOPT, with the verbatim line kept in IDEA-RANKS-.json."""
-R='/workspace/legal/09-new-ideas/full-run-/'
+R='repo-path/legal/09-new-ideas/full-run-/'
 OLD={}
 for l in open(R+'step4/ideas-/line_map_.txt'):
     p=l.rstrip('\n').split('|'); OLD[int(p[0])]=p[1:]

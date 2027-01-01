@@ -1,5 +1,5 @@
 import numpy as np, pandas as pd, re, glob, os
-W='/workspace/ratio-rig-work'
+W='repo-path/ratio-rig-work'
 rng=np.random.default_rng(41)
 G=4.300917270e-6  # kpc (km/s)^2 / Msun ; derived from CODATA G (6.67430e-11) with IAU nominal M_sun and kpc; standard conversion
 rows=[]

@@ -1,5 +1,5 @@
 import json, os
-W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"
+W = os.path.dirname(os.path.abspath(__file__)); NP = "repo-path/legal/nuclear-private/step4-nuclear-2026-11-20"
 CS = ("worst", "mid", "best"); P = ["P0 reactive only (everyone open)", "P1 stage everyone over 1", "P2 THE RULE: over 3 into plain endless", "P3 THE RULE + shadows + temps + mirror (the full)", "P4 stage all (over 0), full", "P5 stage over 10, full"]
 def pre_tbl(res, doms):
     L = []

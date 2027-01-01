@@ -2,15 +2,15 @@
 or ordered by the words; a name choice stays open (no physics metric). Ties stay ties (tie groups). Options a model cannot place on its metric are listed as
 'walked, not placed' with the reason. Pass 2 re-runs every model and compares the rank groups."""
 import sys,json,collections
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4454u as M
-R='/workspace/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u as G
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4/ideas-'); import models_t4454u as M
+R='repo-path/legal/09-new-ideas/full-run-/'
 D=json.load(open(R+'scratch-distinct-.json'))
 S=sorted(D.items,key=lambda x:(int(x[1]['t'][1:-1]),x[0]))
 MAP={}
 for l in open(R+'step4/ideas-/line_map_.txt'):
     p=l.rstrip('\n').split('|'); MAP[int(p[0])]=p
-L512=open('/workspace/legal/WORDS-MASTER.txt',errors='replace').read.split('\n')[511][:40]
+L512=open('repo-path/legal/WORDS-MASTER.txt',errors='replace').read.split('\n')[511][:40]
 def rank_once(model,opts):
     f=M.MODELS[model]; res,unit,better,key=f(opts)
     vals={o:res[o].get(key) for o in opts if o in res and isinstance(res[o],dict) and isinstance(res[o].get(key),(int,float))}

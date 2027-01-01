@@ -1,5 +1,5 @@
 """REPLICATION-B analysis library. Written from scratch (numpy/scipy only).
-the project, with the AI assistant review (Grok Bot). Public, open science."""
+the project, with the AI assistant review (Project-tooling Bot). Public, open science."""
 import numpy as np
 from numpy.fft import rfft, irfft, fft
 from scipy.signal.windows import dpss

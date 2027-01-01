@@ -1,8 +1,8 @@
 import json,subprocess,os,markdown,re
-R='/workspace/legal/09-new-ideas/hurricane-v2-/'
+R='repo-path/legal/09-new-ideas/hurricane-v2-/'
 X=json.load(open(R+'sims/SIMS--RESULTS.json')); N=X['new']
 D=json.load(open(R+'step4/sims/SUPERMAX--RESULTS.json'))
-NU=json.load(open('/workspace/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
+NU=json.load(open('repo-path/legal/nuclear-private/step4-nuclear-/NUCLEAR-STEP4--PRIVATE-RESULTS.json'))
 FM=json.load(open(R+'step4/FORM-MATCH-.json'))
 C=N['storm_category_90']['by_category']; SH=N['sst_heat_90']; DV=N['dispersal_vs_solid_90']['by_media']; CO=N['coastline_90']
 L=[];A=L.append
@@ -91,7 +91,7 @@ A('- **S-H** (military, names/outlines only): S-H1 non-explosive carrier deliver
 A('- **Label fix:** the  builders military line is now **S-G** (was "S-E", which is the  fuel line); fixed in its results files, the sealed index, the sim library verdict and registry; S-F () and S-H indexed. Filed packets untouched.')
 A('- counsel Dec 7: OST + FAA re-entry, MPRSA/London Protocol, ENMOD, 15 CFR 908, USACE/NEPA/CZMA/BOEM, C-uses-P license terms.\n')
 A('## 12. New sealed choices #102–#110 (optional ideas, NOT picked)\n')
-sealed=open('/workspace/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md').read
+sealed=open('repo-path/legal/09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md').read
 for l in sealed.split('\n'):
     m=re.match(r'^(10[2-9]|110)\. (.*)$',l)
     if m: A(f"- **#{m.group(1)}** {m.group(2)}")

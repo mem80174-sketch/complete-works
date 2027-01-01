@@ -1,6 +1,6 @@
 # Wheel-portal sketch (the project, Dec 5, 2026) — HYPOTHESIS
 
-the project, with the AI assistant review (Grok Bot)
+the project, with the AI assistant review (project-tooling)
 
 Sketch: a "white light side" above and "our side" below, separated by a wavy surface labelled spacetime. Paired "bucket water wheels" dip through that surface at one trough. Annotation: "they run cross perpendicular like waves thru rings."
 

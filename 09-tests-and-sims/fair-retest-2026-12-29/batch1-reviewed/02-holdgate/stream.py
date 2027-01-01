@@ -2,7 +2,7 @@
 # Compared with round-to-nearest, stochastic rounding and the known error-feedback (delta-sigma) quantizer.
 import numpy as np, json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-D=np.load('/workspace/legal/fair-retest-2026-12-29/batch1-devices/02-holdgate/qwen_data.npz'); rng=np.random.default_rng(0)
+D=np.load('repo-path/legal/fair-retest-2026-12-29/batch1-devices/02-holdgate/qwen_data.npz'); rng=np.random.default_rng(0)
 R={}
 for k in D:
     if not k.endswith('_x'): continue

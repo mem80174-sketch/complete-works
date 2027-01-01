@@ -137,7 +137,7 @@ def main:
     base_rows = list(out)
     out = out + rocket_rows(base_rows) + tonight_rows
     import re as _re
-    _log = open("/workspace/legal/WORDS-MASTER.txt").read
+    _log = open("repo-path/legal/WORDS-MASTER.txt").read
     for r in out:
         if r.get("earliest_date", "").startswith("?") and _re.fullmatch(r"t\d+u", r.get("earliest_id", "")):
             m = _re.search(r"\[([^\]]*PT)\] " + r["earliest_id"] + ":", _log)

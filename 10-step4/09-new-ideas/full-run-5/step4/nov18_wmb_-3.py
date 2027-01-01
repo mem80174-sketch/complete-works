@@ -4,11 +4,11 @@ Inputs allowed: the numbers (row text, the words citing the row, the saved Nov 1
 Optional-tagged (A) loss factors from Nov 18 section 3 are NOT used (not from the design). Over-capped best uses only the better options; nothing past physics.
 Over-unity: any efficiency / share above 100 % is flagged FAIL. Where the text gives one value only for a quantity, worst / best for that quantity come from the OTHER options for it
 if any; otherwise the spread for that quantity is an open question (hint-free), the paper value still stands. Bench / measured is not the test."""
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4350u  #  full write guard
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4350u  #  full write guard
 import json,re,statistics as stt,time,sys,collections
-S='/workspace/legal/09-new-ideas/full-run-/'
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import loader_t4350u as LW
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+S='repo-path/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import loader_t4350u as LW
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read
 rows={}
 for l in MT.split('\n'):
     m=re.match(r'^\| *(\d+) *\|([^|]*)\|',l)
@@ -49,7 +49,7 @@ def nums(txt):
         v=float(m.group(1).replace(',',''))*{'B':1e9,'M':1e6,'K':1e3,'k':1e3,None:1}[m.group(2)]; out.append(('$',v,txt[max(0,m.start-60):m.end+30].replace('\n',' ')))
     return out
 # the counters from Nov 18 section 8 (tagged the) for the chip / package family
-D=open('/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/DERATING-2026-11-18.md').read
+D=open('repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/DERATING-2026-11-18.md').read
 sec8=D.split('## 8. Counters',1)[1].split('## 9.',1)[0]
 C8={}
 for l in sec8.split('\n'):
@@ -60,7 +60,7 @@ LOSSW=['heat','cool','leak','wear','drag','loss','vibrat','wave','corros','foul'
 def lossset(t): t=t.lower; return {w for w in LOSSW if w in t}
 import glob as _gl
 PK=[]
-for _f in _gl.glob('/workspace/legal/09-new-ideas/run-file-packets-/packets/*/*.md')+_gl.glob('/workspace/legal/09-new-ideas/run-file-packets-/scratch/*spec*.md'):
+for _f in _gl.glob('repo-path/legal/09-new-ideas/run-file-packets-/packets/*/*.md')+_gl.glob('repo-path/legal/09-new-ideas/run-file-packets-/scratch/*spec*.md'):
     if '.bak' in _f: continue
     for _p in re.split(r'\n\s*\n',open(_f,errors='replace').read): PK.append((_f.split('/')[-2]+'/'+_f.split('/')[-1],_p))
 IDD=json.load(open(S+'step4/combine-/IDDESC-.json'))

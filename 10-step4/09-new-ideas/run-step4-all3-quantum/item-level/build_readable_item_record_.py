@@ -2,7 +2,7 @@
 """: readable Markdown + PDF of the item-level Step 4 record."""
 import csv, json, os, re
 from xml.sax.saxutils import escape
-RUN = "/workspace/legal/09-new-ideas/run-step4-all3-quantum-"
+RUN = "repo-path/legal/09-new-ideas/run-step4-all3-quantum-"
 HERE = RUN + "/item-level-"
 os.umask(0o077)
 rows = list(csv.DictReader(open(HERE + "/INCLUSION-MATRIX-ITEM-LEVEL-.csv", encoding="utf-8")))
@@ -82,7 +82,7 @@ A("- Gap: most messages are not cited by id inside any catalog entry, so an id-c
 A("")
 A("## Private items")
 A("")
-A("- %d items are listed in the open files by id only: " % C['private_items_redacted_in_open_files'] + ", ".join("%d %s" % (v, k) for k, v in C["private_kind_counts"].items()) + ". Their descriptions, earliest ids and cited messages are kept only in /workspace/legal/trade-secrets-private/step4-item-level-/INCLUSION-MATRIX-ITEM-LEVEL-PRIVATE-FULL-.csv.")
+A("- %d items are listed in the open files by id only: " % C['private_items_redacted_in_open_files'] + ", ".join("%d %s" % (v, k) for k, v in C["private_kind_counts"].items()) + ". Their descriptions, earliest ids and cited messages are kept only in repo-path/legal/trade-secrets-private/step4-item-level-/INCLUSION-MATRIX-ITEM-LEVEL-PRIVATE-FULL-.csv.")
 A("- Their scores and status are shown, because scores are numbers only.")
 A("")
 A("## Filing specification check")

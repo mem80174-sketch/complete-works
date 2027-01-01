@@ -5,9 +5,9 @@ Adds: Sunday Dec 20 the items as individual knobs, and every words-log message (
 and not cited or content-matched to a catalog item, as its own message knob (full-master ingest). Private texts stay in private files."""
 import sys, json, re, csv, math, collections, os
 import numpy as np
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 import step4_loader as L
-G='/workspace/legal/'
+G='repo-path/legal/'
 H=G+'09-new-ideas/run-step4-all3-quantum-/item-level-/'
 PRIV=G+'trade-secrets-private/step4-item-level-/'
 m=json.load(open(H+'reproduced-meta-ITEM-LEVEL-.json'))
@@ -88,7 +88,7 @@ CHAT_RE = re.compile(r"^(ok|okay|yes|yeah|yep|nope|no|thanks|thank you|cool|nice
 def is_chat(txt):
     txt=txt.strip
     return (len(txt)<22 and bool(CHAT_RE.match(txt))) or (txt.endswith('?') and len(txt)<30 and not re.search(r'(quantum|qubit|ion|photonic|0/1|dome|prism|laser|cryo|syldrun|tamper|prior|patent|all 3|three)',txt,re.I))
-STOP=set("please thanks thank you okay yes yeah yep nope sure cool nice great good check list file files pdf email gmail send sent draft drafts read write save saved update fix look see know think want need like just really maybe going let lets put get got give take keep tell ask try start stop done doing grok bot lawyer claims claim drawings drawing pick reminder anything everything something nothing possible choices choice usage tiers search wait forget cover method uspto patents nonprovisional nda outreach company companies money time today tomorrow tonight morning night week the a an and or to of in on for with is are was were be been it its this that these those i me my you your we our they them the owner she the her at by from as so if then than but not do does did have has had can could would should will shall about into over under out up down all any more most very much many also too there here what which who whom whose when where why how".split)
+STOP=set("please thanks thank you okay yes yeah yep nope sure cool nice great good check list file files pdf email gmail send sent draft drafts read write save saved update fix look see know think want need like just really maybe going let lets put get got give take keep tell ask try start stop done doing project-tooling bot lawyer claims claim drawings drawing pick reminder anything everything something nothing possible choices choice usage tiers search wait forget cover method uspto patents nonprovisional nda outreach company companies money time today tomorrow tonight morning night week the a an and or to of in on for with is are was were be been it its this that these those i me my you your we our they them the owner she the her at by from as so if then than but not do does did have has had can could would should will shall about into over under out up down all any more most very much many also too there here what which who whom whose when where why how".split)
 def toks(t):
     return [w for w in re.findall(r'[a-z0-9][a-z0-9\-/]{2,}', t.lower) if w not in STOP]
 # TF-IDF over catalog descriptions

@@ -1,7 +1,7 @@
 """Job B: Exhaustive Rocket/Ship/Pod/Mission Gap Audit + Test ALL 26 Missed Items + Whole-Ship All-In Rerun."""
 import csv, datetime, hashlib, json, math, os, re
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t03-review-d-gaps"
 os.makedirs(f"{work}/raw", exist_ok=True)
 os.makedirs(f"{work}/private", exist_ok=True)
@@ -73,9 +73,9 @@ snap = [
     f"{base}/audit/ROCKET-GAPS-2026-12-31.csv",
     f"{base}/tests/t03-review-b/raw/rocket_missions.json",
     f"{base}/tests/t03-review-c-pods/raw/pods_whole_ship.json",
-    "/workspace/legal/filings-rigor-review-2026-12-28/work/txt/49.txt",
-    "/workspace/legal/filings-rigor-review-2026-12-28/work/txt/53.txt",
-    "/workspace/legal/filings-rigor-review-2026-12-28/work/txt/61.txt",
+    "repo-path/legal/filings-rigor-review-2026-12-28/work/txt/49.txt",
+    "repo-path/legal/filings-rigor-review-2026-12-28/work/txt/53.txt",
+    "repo-path/legal/filings-rigor-review-2026-12-28/work/txt/61.txt",
 ]
 def sha256_file(p):
     h = hashlib.sha256()

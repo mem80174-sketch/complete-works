@@ -6,7 +6,7 @@ All unmeasured quantities remain explicitly flagged needs_measurement."""
 import os, json, math
 os.umask(0o077)
 
-RUN = "/workspace/legal/09-new-ideas/step4-christmas-all-against-all-2026-12-25"
+RUN = "repo-path/legal/09-new-ideas/step4-christmas-all-against-all-2026-12-25"
 OUT = os.path.join(RUN, "step4", "SIM-RESULTS.json")
 
 # Molar masses (g/mol, IUPAC conventional)

@@ -1164,7 +1164,7 @@ Related applications: None (standalone). This application does not seek the bene
 | 4805 | Ship C and M hex+channel modules on a standard rectangular interposer first, so hex dicing tools are not on the critical path; move to a hex interposer later | M | Pulsed / change-only laser with the top latch |
 | 4807 | the store-organization idea: treat the stores / warehouses like parking garages (multi-level, ramps), an automated multi-bay vending-tower elevator dispenser | M | Pulsed / change-only laser with the top latch |
 | 4809 | try the movie Cube concept: shifting cellular rooms on a cycle | P | Original 6 began with the tow/service vehicle |
-| 4810 | food security + self-sufficient farms Concepts to make sure ppl don't go hungry. / Get Nigerians + others here possibly running the self sufficient farms | P | Pykrete-X ice module / cold core and hull |
+| 4810 | food security + self-sufficient farms Concepts to ensure ppl don't go hungry. / Get Nigerians + others here possibly running the self sufficient farms | P | Pykrete-X ice module / cold core and hull |
 | 4811 | include water: Water v2.1 post-disclosure specifics as candidates | M | any host apparatus |
 
 [0130] Assembly sequence for tier C chain versions of family PN-8A (numerals 4800):
@@ -1428,7 +1428,7 @@ Related applications: None (standalone). This application does not seek the bene
 
 [0157] Assembly sequence for family PN-8BC, section 374 (numerals 5220 to 5222): (1) choose the host apparatus and the C, M or P mode; (2) fit each part 5220 to 5222 in numeral order at the mounting or interface stated for it in the table above; (3) size the parts by the tests or calculation models of this section, connect any control-layer link through a keyed latched connector 220, and keep every lesser mode that passes as an option. Commercial (C) build using today's equipment: the element built from ordinary parts at today's market level, used alone or in the host apparatus.
 
-##### Family PN-8BC, section 376 - P27 first-time decontamination-method options (hedged):  a vortex bath might do it; or ions; standard
+##### Family PN-8BC, section 376 - P27 first-time decontamination-method options (hedged):  a vortex bath might execute the step; or ions; standard
 
 | Numeral | Component | Mounting / interface | Function |
 |---|---|---|---|

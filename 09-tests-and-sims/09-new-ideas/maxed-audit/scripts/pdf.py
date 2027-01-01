@@ -4,7 +4,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 from xml.sax.saxutils import escape
-OUT='/workspace/legal/09-new-ideas/maxed-audit-/'
+OUT='repo-path/legal/09-new-ideas/maxed-audit-/'
 lines=open(OUT+'MAXED-AUDIT-.md').read().split('\n')
 ss=getSampleStyleSheet()
 body=ParagraphStyle('b',parent=ss['BodyText'],fontSize=8.5,leading=10.5)

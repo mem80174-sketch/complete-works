@@ -1,5 +1,5 @@
 import json,glob,re,sys
-sys.path.insert(0,'/workspace/ocrvenv')
+sys.path.insert(0,'repo-path/ocrvenv')
 from rapidocr_onnxruntime import RapidOCR
 ocr=RapidOCR(); out={}
 for f in sorted(glob.glob('hi/*.png')):

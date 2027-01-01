@@ -17,10 +17,10 @@ from reportlab.lib import colors
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 from reportlab.lib.units import inch
 
-LEG = '/workspace/legal'
-ROOT = '/workspace/legal/09-new-ideas'
-OUT = '/workspace/legal/09-new-ideas/STEP4-SUPER-COMBINE-2026-12-17'
-R3_DIR = '/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3'
+LEG = 'repo-path/legal'
+ROOT = 'repo-path/legal/09-new-ideas'
+OUT = 'repo-path/legal/09-new-ideas/STEP4-SUPER-COMBINE-2026-12-17'
+R3_DIR = 'repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10-R2/R3'
 sys.path.insert(0, os.path.join(ROOT, 'STEP4-SIM-LIBRARY'))
 
 import step4_loader
@@ -673,7 +673,7 @@ no_misses = [
     '# Step 4 No-Misses Audit (Day One #0001 through )',
     '',
     'Run date: Thursday, Dec 17, 2026 (America/Los_Angeles).',
-    'Shared words loader: /workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/step4_loader.py (upgraded with backup to parse all Dec 4-17 header formats; 0 unparsed tNNNNu headers remaining).',
+    'Shared words loader: repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY/step4_loader.py (upgraded with backup to parse all Dec 4-17 header formats; 0 unparsed tNNNNu headers remaining).',
     '',
     '## Exact Audit Counts',
     f'- **Messages checked:** {counts["messages_checked"]}',
@@ -686,7 +686,7 @@ no_misses = [
     f'- **Filed provisionals included:** {len(FILED_37)} of 37',
     f'- **Upcoming filing packets included:** {len(UPCOMING_14)} of 14 (27 active specs)',
     f'- **Export-hold items included:** {len(EXPORT_HOLD)} (PN-5A..5D + HELD-B2-rocket-engine)',
-    '- **Private sealed & nuclear generic pointers included:** 35 (31 sealed + 4 nuclear; full private combine runs separately in /workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/)',
+    '- **Private sealed & nuclear generic pointers included:** 35 (31 sealed + 4 nuclear; full private combine runs separately in repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/)',
     f'- **Total items in ONE main combine:** {N}',
     f'- **Total two-way pairs scored:** {total_pairs} ({total_directions} directed evaluations; 0 skipped for volume or budget)',
     '',
@@ -724,7 +724,7 @@ safe_md = [
     '## What Was Combined',
     f'- Audited all {counts["messages_checked"]} verbatim messages from day one (#0001) through  (Dec 17, 2026) with 0 unparsed headers.',
     f'- Combined {N} open-catalog items in ONE main two-way combine ({total_pairs} pairs, {total_directions} directions, 0 skipped): 449 active inventions-master rows (#449 two-note trumpet scrapped per ), all 37 filed U.S. provisionals, all 14 upcoming filing packets (27 active specs), 5 export-hold items, 18 standing the and Dec 11-17 knobs (including Syldrun control HSYLCTL1, recapture HRECAP1, and mandatory tamper HTAMP1), {cycled_back_count} cycled-back leftovers, and 35 generic pointers to the private sealed and nuclear catalogs.',
-    '- All sealed-inclusive and nuclear-track hybrid upgrades ran strictly inside /workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/ with zero secret details in open files.',
+    '- All sealed-inclusive and nuclear-track hybrid upgrades ran strictly inside repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/ with zero secret details in open files.',
     '',
     '## Scorer Fairness Check ( Fix)',
     f'- Old scorer top10_concentration: {old_conc:.6f} (max single share {old_max_share:.6f})',
@@ -794,7 +794,7 @@ for rank, (aid, anm, bid, bnm, sn, so) in enumerate(top_cross_pairs, 1):
 res_md += [
     '',
     '## 5. Private Sealed & Nuclear Hybrid Pointer',
-    '- Full sealed-inclusive combo/hybrid upgrades, small-unit nuclear track private Step 4 run, and numbered optional suggestions are stored strictly in /workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SEALED-HYBRID-RESULTS.md and SEALED-HYBRID-RESULTS.pdf.',
+    '- Full sealed-inclusive combo/hybrid upgrades, small-unit nuclear track private Step 4 run, and numbered optional suggestions are stored strictly in repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/SEALED-HYBRID-RESULTS.md and SEALED-HYBRID-RESULTS.pdf.',
     '- Zero secret recipes, zero trade-secret mechanisms, and zero nuclear technical details appear in this open directory.',
 ]
 with open(os.path.join(OUT, 'RESULTS.md'), 'w', encoding='utf-8') as f:
@@ -877,7 +877,7 @@ pdf_summary = [
     f"Messages audited verbatim (#0001 through ): {counts['messages_checked']} | Ideas/instructions found: {counts['ideas_found']} | Already accurate: {counts['already_correct']} | Fixed mismatches: {counts['fixed_mismatches']} | Newly added: {counts['newly_added']} | Question/chat only: {counts['question_or_chat_only']} ({counts['public_links']} public links).",
     f"Total items in ONE main combine: {N} | Pairs scored both ways: {total_pairs} ({total_directions} directions) | Skipped: 0 | Cycled-back leftovers: {cycled_back_count}.",
     f"Hub-fair top10_concentration: {new_conc:.6f} (old scorer: {old_conc:.6f}) | Max single share: {new_max_share:.6f} (old: {old_max_share:.6f}) | 40% hub flag: {'TRIGGERED' if hub_flag_triggered else 'NOT TRIGGERED'}.",
-    "All sealed-inclusive and nuclear-track hybrid upgrades run strictly in /workspace/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/. Zero secret recipes in this PDF.",
+    "All sealed-inclusive and nuclear-track hybrid upgrades run strictly in repo-path/legal/trade-secrets-private/STEP4-SEALED-HYBRIDS-2026-12-17/. Zero secret recipes in this PDF.",
 ]
 build_pdf(
     os.path.join(OUT, 'RESULTS.pdf'),

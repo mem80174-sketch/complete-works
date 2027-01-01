@@ -5,7 +5,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfbase.pdfmetrics import stringWidth
 
-OUT = '/workspace/heliomesh-choices-build/fig22.pdf'
+OUT = 'repo-path/heliomesh-choices-build/fig22.pdf'
 c = canvas.Canvas(OUT, pagesize=letter)
 W, H = letter
 c.setStrokeColorRGB(0,0,0); c.setFillColorRGB(0,0,0)

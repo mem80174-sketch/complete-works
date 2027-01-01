@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve.parent
-INV = Path("/workspace/legal/INVENTIONS-MASTER.md")
+INV = Path("repo-path/legal/INVENTIONS-MASTER.md")
 OUT_JSON = HERE / "STEP4-MATERIALS-ALLROWS-.json"
 OUT_MD = HERE / "STEP4-MATERIALS-ALLROWS-.md"
 

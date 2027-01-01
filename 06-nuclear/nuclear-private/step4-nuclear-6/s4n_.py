@@ -1,10 +1,10 @@
 # PRIVATE nuclear conceptual run  (hurricane stoppers): every nuclear catalog line x every combine item, both ways, tag links only.
 # Conceptual / control-layer and safety only. No designs, no numbers beyond counts. Stays in nuclear-private.
 import csv,json,re,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/hurricane-/step4')
-NC=list(csv.DictReader(open('/workspace/legal/nuclear-private/step4-nuclear-2026-11-20/TIER-CATALOG-NUCLEAR-PRIVATE-2026-11-20.csv')))
-D=json.load(open('/workspace/legal/09-new-ideas/hurricane-/step4/sims/SUPERMAX--RESULTS.json'))
-ns={}; src=open('/workspace/legal/09-new-ideas/hurricane-/step4/run.py').read()
+sys.path.insert(0,'repo-path/legal/09-new-ideas/hurricane-/step4')
+NC=list(csv.DictReader(open('repo-path/legal/nuclear-private/step4-nuclear-2026-11-20/TIER-CATALOG-NUCLEAR-PRIVATE-2026-11-20.csv')))
+D=json.load(open('repo-path/legal/09-new-ideas/hurricane-/step4/sims/SUPERMAX--RESULTS.json'))
+ns={}; src=open('repo-path/legal/09-new-ideas/hurricane-/step4/run.py').read()
 # rebuild item list only (no scoring) by running the item block
 exec(src[:src.index('# --- identical scoring')],ns)
 ALL=ns['ALL']

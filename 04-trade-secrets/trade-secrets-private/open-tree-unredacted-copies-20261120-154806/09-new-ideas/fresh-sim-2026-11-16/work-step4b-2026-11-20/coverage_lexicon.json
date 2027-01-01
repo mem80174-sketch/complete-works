@@ -1,588 +1,588 @@
 {
- "targets": [
-  "AI-combine",
-  "group2",
-  "family",
-  "lock",
-  "software",
-  "VSMS",
-  "earlier-screen",
-  "nuclear",
-  "no-sim",
-  "no-model",
-  "V2"
- ],
- "classes": [
-  {
-   "id": "shapes",
-   "re": "shape|hexagon|honeycomb|\\begg\\b|golden|helix|helices|\\broot|tree\\b|veins|alphabet|spiral|sphere",
-   "target": "VSMS+step4",
-   "where": "SHP-1..6 first pass; s4_reverse R4 golden/hex layouts, R5 Murray; s4_film strip wraps"
-  },
-  {
-   "id": "optical-lanes",
-   "re": "prism|laser|light lane|lightway|optical|photon|holdgate|latch|twinpath|volley|polariz|lens|shutter",
-   "target": "AI-combine",
-   "where": "mem/omtune/m knobs; families photon2, link2"
-  },
-  {
-   "id": "hbm-memory",
-   "re": "\\bhbm\\b|memory stack|memory chip|stacks",
-   "target": "AI-combine",
-   "where": "mem tiers"
-  },
-  {
-   "id": "base-ceramic",
-   "re": "ceramic|interposer|substrate|glass core|package board|\\bbase\\b",
-   "target": "AI-combine",
-   "where": "base knob"
-  },
-  {
-   "id": "tower-heat-spread",
-   "re": "graphite|copper|tower|heat spread|spreader|diamond|vapor|baseplate",
-   "target": "AI-combine",
-   "where": "tower variants W1-W3, M6"
-  },
-  {
-   "id": "coolant-fluids",
-   "re": "coolant|cooling|fluid|liquid|\\bgas\\b|gases|water\\b|oil\\b",
-   "target": "group2",
-   "where": "M1-coolant"
-  },
-  {
-   "id": "heat-store-battery",
-   "re": "heat store|storage unit|battery|pcm|phase change|thermal storage",
-   "target": "group2",
-   "where": "M2-heatstore, PPA-1"
-  },
-  {
-   "id": "insulation-cover",
-   "re": "insulat|foil|aerogel|blanket|cover",
-   "target": "group2",
-   "where": "M3-cover"
-  },
-  {
-   "id": "radiator-surface",
-   "re": "radiator|surface|paint|solar|reflect",
-   "target": "group2",
-   "where": "M4-surface, PPA-5"
-  },
-  {
-   "id": "structure-hull",
-   "re": "hull|pykrete|structural|ice\\b|sawdust|strength",
-   "target": "group2",
-   "where": "M5, PPA-2, PPA-3"
-  },
-  {
-   "id": "superconductor",
-   "re": "superconduct|supermetal|\\bsupers\\b",
-   "target": "group2",
-   "where": "M7"
-  },
-  {
-   "id": "freezer-chiller",
-   "re": "freezer|chiller|refrigerat",
-   "target": "AI-combine",
-   "where": "fz knob"
-  },
-  {
-   "id": "paste-newmedia",
-   "re": "paste|gel\\b|gels\\b|powder|new mat|media|thermal interface",
-   "target": "AI-combine",
-   "where": "tim knob (N1, N8, hispaste)"
-  },
-  {
-   "id": "quantum",
-   "re": "quantum|qubit|entangle",
-   "target": "family",
-   "where": "qp/ql/qubit knobs, quantum families"
-  },
-  {
-   "id": "brains-core",
-   "re": "brain|observer|shadow|vote|\\bcore\\b|cpu|gpu",
-   "target": "AI-combine",
-   "where": "brains / core knobs"
-  },
-  {
-   "id": "lock-keys",
-   "re": "\\block\\b|\\bkey\\b|keys|clock|gear|maze|encas|cipher|enigma|ink\\b|encrypt|translator|matcher",
-   "target": "lock",
-   "where": "lock stack"
-  },
-  {
-   "id": "games-boards",
-   "re": "checkers|chess|\\bgo\\b|mahjong|domino|connect 4|games",
-   "target": "lock",
-   "where": "game-board layer"
-  },
-  {
-   "id": "vacuum",
-   "re": "vacuum",
-   "target": "step4",
-   "where": "s4_film vacuum wraps, s4_enable radiative vacuum (process chamber), R9 air-gap layer, s4_heatlight H1 (vacuum radiation limit)"
-  },
-  {
-   "id": "sound-vibration",
-   "re": "\\bsound|vibrat|frequenc|acoustic|ultrason",
-   "target": "step4",
-   "where": "s4_incl_sims sound (thermoacoustic cooling vs Carnot, ultrasound streaming in the channels, vibration harvest); s4_flow E1 oscillator numerics"
-  },
-  {
-   "id": "magnets",
-   "re": "magnet|induction|\\bspin the|spinning",
-   "target": "step4",
-   "where": "s4_incl_sims magnets (field-energy store vs battery, magnetocaloric, MHD pump, mu-metal shield) + s4_bas route 6 (magnetic carrier) + MAG-1..4 (VSMS)"
-  },
-  {
-   "id": "gravity",
-   "re": "gravity",
-   "target": "step4",
-   "where": "s4_incl_sims gravity (pump-free thermosiphon, gravity store); s4_flow E1 pendulum (gravity as restoring force); s4_extra_sims spin ring (orbital build family)"
-  },
-  {
-   "id": "gunpowder-explosions",
-   "re": "gunpowder|explosi",
-   "target": "excluded-safety",
-   "where": "energy numbers recorded in s4_incl_sims explosives_cold; EXCLUDED from the design set for safety (MAG-4 flag); no sim of use"
-  },
-  {
-   "id": "superfluids-ionization",
-   "re": "superfluid|supersolid|supergas|ionization|electrolysis|filament",
-   "target": "step4",
-   "where": "s4_incl_sims superfluid_ion (He II transport, electrolysis / hydrogen store round trip, ion-wind cooling)"
-  },
-  {
-   "id": "reverse-loop-pump",
-   "re": "reverse|loop system|pump|power line|spin",
-   "target": "step4",
-   "where": "s4_flow E3/E5 slow-down recovery diverted to targets"
-  },
-  {
-   "id": "animal-natural",
-   "re": "feather|animal|fat\\b|lard|skins|shell powder|crab|lobster|natural",
-   "target": "group2",
-   "where": "material library (M1-M7 libraries)"
-  },
-  {
-   "id": "place-climate",
-   "re": "outer space|moon|mars|underground|under a large|climate|ocean|desert|arctic",
-   "target": "AI-combine",
-   "where": "worst/mid/best cases and place families"
-  },
-  {
-   "id": "original-six",
-   "re": "starhitch|lifehaven|cybertrailer|wellspring|sunreach|swiftforge|ppa-?[1-6]|trailer|orbital|fab park|factory",
-   "target": "group2",
-   "where": "PPA-1..6"
-  },
-  {
-   "id": "nuclear",
-   "re": "nuclear|fission|fusion|reactor",
-   "target": "nuclear",
-   "where": "separate secure files"
-  },
-  {
-   "id": "software-syldrun",
-   "re": "syldrun|software|code\\b|app\\b",
-   "target": "software",
-   "where": "Syldrun lane A"
-  },
-  {
-   "id": "tiers-selling",
-   "re": "tier|licens|sell|rent|customer|price|profit|revenue",
-   "target": "no-sim",
-   "where": "tier lists (not a physics sim)"
-  },
-  {
-   "id": "legal-admin",
-   "re": "lawyer|patent|claim|trademark|\\bllc\\b|file\\b|filing|name\\b|erin|calfresh|usage|plan",
-   "target": "no-sim",
-   "where": "legal / admin"
-  },
-  {
-   "id": "bible-apps",
-   "re": "bible|movie|verse|scripture|narrat|video|voice",
-   "target": "no-sim",
-   "where": "apps"
-  },
-  {
-   "id": "organic-molecule-shapes",
-   "re": "nautilus|periodic table|molecule|organic design",
-   "target": "V2",
-   "where": "NAT-1..3 (nautilus channel, heat-powered circulation, molecule / periodic-table layouts)"
-  },
-  {
-   "id": "pulsing",
-   "re": "pulsing|pulse|pulsed",
-   "target": "step4",
-   "where": "s4_flow E1 pendulum/resonance, s4_reverse R2 pulsed monitors, s4_lockphase L1-L5"
-  },
-  {
-   "id": "chip-arithmetic-splits",
-   "re": "divid|multipl|subtract|by 0|0s or 1s|flip the 0s|chip splits|splits side|equal parts",
-   "target": "software",
-   "where": "swstack (overflow.py, rounding.py, memory.py; tests) + V2 CHIP-1..3 exerciser"
-  },
-  {
-   "id": "eyeglass-test",
-   "re": "eye ?glass|phoropter|eye doctor|lens strengths",
-   "target": "AI-combine",
-   "where": "phoropter search (eye_search) plus s4 phoropter tuning of security knobs"
-  },
-  {
-   "id": "dmz-mesh-software",
-   "re": "\\bdmz\\b|mesh|bypass",
-   "target": "software",
-   "where": "software lane (10-software-code: dmz, mesh)"
-  },
-  {
-   "id": "vehicles-places",
-   "re": "drone|aircraft|ships|vehicles|workstation",
-   "target": "group2",
-   "where": "PPA place families and workload set"
-  },
-  {
-   "id": "stronger-lighter",
-   "re": "stronger and lighter|mat composition",
-   "target": "group2",
-   "where": "M5 / PPA-2 material search"
-  },
-  {
-   "id": "method-instructions",
-   "re": "make sure|best of the best|rerun|combos|combine|recombine|resume|security|diagnostic|ask me|remember|simulation|math check|improve|ceiling|speed (it )?up|speed up|\\bmine\\b|legal|options",
-   "target": "no-sim",
-   "where": "method instructions (handled by the combine / tier loops / legal rules)"
-  },
-  {
-   "id": "restamp-software",
-   "re": "restamp",
-   "target": "software",
-   "where": "swstack (restamp fixtures)"
-  },
-  {
-   "id": "supply-chain-variants",
-   "re": "geopolit|supply chain|logistics|countries",
-   "target": "step4",
-   "where": "s4_extra_sims supply-chain variants (US-only / allies / world: cost, availability, cost per good unit); market research stays separate"
-  },
-  {
-   "id": "missed-common-materials",
-   "re": "common materials|anything on earth|organic or not",
-   "target": "group2",
-   "where": "material libraries (M1-M7 and PPA lists)"
-  },
-  {
-   "id": "gen-tiers",
-   "re": "\\bgen ?[12]\\b|years of development",
-   "target": "AI-combine",
-   "where": "Gen-1 / Gen-2 tiers"
-  },
-  {
-   "id": "derating-handicap",
-   "re": "handicap|over ?cap|paper edge",
-   "target": "earlier-screen+",
-   "where": "tier-cap rechecks (final_audit) re-run in checks"
-  },
-  {
-   "id": "ac-dc",
-   "re": "\\bac\\b|\\bdc\\b|alternating|direct current|\\bcurrent concepts",
-   "target": "step4",
-   "where": "s4_flow E2/E5 (DC distribution, phase/power factor, ripple)"
-  },
-  {
-   "id": "pendulum-resonance",
-   "re": "pendulum|resonan|oscillat|swing",
-   "target": "step4",
-   "where": "s4_flow E1/E5 pendulum exchange; E7 M2 resonance timing"
-  },
-  {
-   "id": "staged-boost-slow",
-   "re": "speed ?boost|speed up|slow(?:s|ing)? down|slows",
-   "target": "step4",
-   "where": "s4_flow E3/E5/E7 net balance, diversion, zero-added-input boosts"
-  },
-  {
-   "id": "self-running",
-   "re": "run non ?stop|on its own|run on its|run forever|non stop",
-   "target": "step4",
-   "where": "s4_flow self-run fraction and outside-energy cut with recovery share"
-  },
-  {
-   "id": "catalog-release",
-   "re": "catalog|samples for|release|overlap with the others",
-   "target": "no-sim",
-   "where": "release order / catalogs: later, no sim (-)"
-  },
-  {
-   "id": "film-wrap",
-   "re": "film|wraps|strip",
-   "target": "step4",
-   "where": "s4_film strip/overlap wrap model; M3-cover item race"
-  },
-  {
-   "id": "robot-arms-optimus",
-   "target": "step4",
-   "re": "robot arm|optimus|autonomous|robotic",
-   "where": "s4_bas route 2 (AI-printed arms) + part B; PPA-1 / PPA-6 families in s4_post / s4_flow"
-  },
-  {
-   "id": "heat-reuse-energy",
-   "target": "step4",
-   "re": "reuse (?:the )?heat|absorb and reuse|heat as an energy|energy source|covert|convert(?:ed)? (?:to|into)|divert",
-   "where": "s4_flow E3/E5 (slow-down recovery, diversion), s4_heatlight (heat to power: thermoelectric, mechanical, TPV, thermionic, within Carnot)"
-  },
-  {
-   "id": "obsidian-volcanic",
-   "target": "step4",
-   "re": "obsidian|volcanic",
-   "where": "s4_bas route 4 (obsidian blunts on BAs; diamond / cBN edges); volcanic / all materials in the combine material sets"
-  },
-  {
-   "id": "magnet-field-energy",
-   "target": "step4",
-   "re": "magnetic field|stored and or converted|magnetically",
-   "where": "s4_bas route 6 (temporary magnetic carrier); MAG-1..4 (VSMS) for storing / converting fields; not a combine knob"
-  },
-  {
-   "id": "weld-mesh-lock",
-   "target": "step4",
-   "re": "weld|meshing|locking in place|fus(?:e|ing)|junk boat",
-   "where": "s4_bas route 1 (joins: laser fuse, diffusion bond, braze, regrowth; seam resistance and arsenic)"
-  },
-  {
-   "id": "bas-thin-film",
-   "target": "step4",
-   "re": "boron|arsenide|\\bbas\\b|thin film|super thin|assembly line|stencil|tattoo|molding method",
-   "where": "s4_bas (routes 1-6, part B), s4_film, s4_enable"
-  },
-  {
-   "id": "heat-as-light",
-   "target": "step4",
-   "re": "leave as light|bounce it round|tiny channels|channels coated",
-   "where": "s4_heatlight H1 (guided thermal light through coated channels, blackbody limit) and anti-Stokes cooling"
-  },
-  {
-   "id": "prism-mats-enablers",
-   "target": "step4",
-   "re": "prism and so on|help with all concepts|my prism",
-   "where": "s4_enable (the prism / optical work and materials as enablers across all concepts and inventions)"
-  },
-  {
-   "id": "light-instead-of-wires",
-   "target": "step4",
-   "re": "remove the wires|without wires|wireless",
-   "where": "s4_enable B (optical data energy, power by light), s4_flow E6; prism optical memory in the combine"
-  },
-  {
-   "id": "pulsed-instead-of-constant",
-   "target": "step4",
-   "re": "\\bpuls(e|ed|es|ing)\\b",
-   "where": "s4_pulse (pulsing per medium: power, heating, cooling, magnets, lasers, fluids, data; BAs; 16 inventions) + stacked loop knobs pulsed_*; the pulsed laser #10 earlier (s4_enable pulsed HAZ, s4_reverse R2)"
-  },
-  {
-   "id": "heat-powers-cooling",
-   "target": "step4",
-   "re": "absorb the excess heat|excess (energy|heat).{0,60}(power|run|drive).{0,30}cool|heat.{0,30}to power cool|absorption (chill|cool)|adsorption",
-   "where": "s4_pulse heat_driven_cooling (absorption / adsorption / thermoelectric chain, Carnot-checked) + knob heat_driven_cooling; s4_heatlight conversions"
-  },
-  {
-   "id": "conduit-materials",
-   "target": "step4",
-   "re": "conduit|fluids and gases|gases and the rest|gas liquid water",
-   "where": "s4_pulse conduit (13 fluids and gases incl. the new gel placeholder; capillary barrier in BAs stencils) + knob conduit_fluid; s4_channels"
-  },
-  {
-   "id": "arsenic-recapture",
-   "target": "step4",
-   "re": "burning off arsenic|reintroduced to the stuff|arsenic as radiation",
-   "where": "s4_growth recapture (capture x reincorporation, stable-time extension, energy in the lost vapour) + furnace heat recovery; knob recapture"
-  },
-  {
-   "id": "dilution-flux-growth",
-   "target": "step4",
-   "re": "dilutions\\.|be diluted|diluting it",
-   "where": "s4_growth dilution (flux / solution growth: boron solubility, temperature drop, growth-rate, energy); knob dilution_flux"
-  },
-  {
-   "id": "dosed-injection",
-   "target": "step4",
-   "re": "injected as often|injecting the bonds",
-   "where": "s4_growth dosing (reservoir temperature, window P_eq to cold-spot, pulsed valve) + feeding (steady vs intermittent); knobs dosed_overpressure, intermittent_feed"
-  },
-  {
-   "id": "liquid-trap",
-   "target": "step4",
-   "re": "if the solution is a liquid|gas comes out it can't escape",
-   "where": "s4_growth feeding (liquid trap vs open chamber) + knob liquid_trap; s4_vessel liquid cover and funnel"
-  },
-  {
-   "id": "intermittent-feed",
-   "target": "step4",
-   "re": "not steady supply|keep not steady",
-   "where": "s4_growth feeding: intermittent sawtooth vs steady supply, film per arsenic fed"
-  },
-  {
-   "id": "gap-fill-next-best",
-   "target": "step4",
-   "re": "next best things|fills that smooth",
-   "where": "s4_fill (Bruggeman voids, grain boundaries, rough interface; 10 fillers; the methods) + knob gap_fill in s4_growth"
-  },
-  {
-   "id": "larger-grains",
-   "target": "step4",
-   "re": "larger not smaller pieces",
-   "where": "s4_fill larger grain size and tile size vs boundary resistance"
-  },
-  {
-   "id": "coated-channels-tree-vein",
-   "target": "step4",
-   "re": "coated channels should|leaf veins",
-   "where": "s4_channels (tree / vein / root / helix networks with coatings), s4_pulse conduit media"
-  },
-  {
-   "id": "stencils-templates",
-   "target": "step4",
-   "re": "stencil|templates for painting|super tiny holes",
-   "where": "s4_bas route 5 (stencils / templates), s4_fill methods (stencil push), s4_enable ceramic stencils"
-  },
-  {
-   "id": "sim-tests-coverage",
-   "target": "step4",
-   "re": "proper sims|sims n teats|sims n tests",
-   "where": "s4_simcov (SIM-COVERAGE table), s4_module_tests (tests for every step-4 sim), SIM-REGISTRY section 7, s4_loop.sh"
-  },
-  {
-   "id": "vessel-shapes",
-   "target": "step4",
-   "re": "things it sits in|giant rectangle tub|beakers and funnels|distilleries",
-   "where": "s4_vessel vessels (tub, hole in the ground, lids, funnel head, reflux)"
-  },
-  {
-   "id": "centrifugal",
-   "target": "step4",
-   "re": "centrifugal",
-   "where": "s4_vessel spin (centrifugal drift of bubbles and grains, pulsed spin with regeneration); earlier spinning ideas #0733 / #0738 / #0742 (s4_flow E1 oscillators)"
-  },
-  {
-   "id": "centripetal-reverse",
-   "target": "step4",
-   "re": "reverse of th[a-z]+ force",
-   "where": "s4_vessel spin (inflow vortex, cyclone-style inward collection, counter-rotation)"
-  },
-  {
-   "id": "multi-chamber",
-   "target": "step4",
-   "re": "multi chambers",
-   "where": "s4_vessel canals (staged multi-chamber transfer) + architectures"
-  },
-  {
-   "id": "generic-designs",
-   "target": "step4",
-   "re": "generic designs",
-   "where": "s4_vessel architectures: PUBLIC ampoule, multi-zone CVD, cluster tool, cascade reactor vs the"
-  },
-  {
-   "id": "webs",
-   "target": "step4",
-   "re": "\\bwebs? too\\b|spiderweb|spider web",
-   "where": "s4_vessel webs (film pattern, radial / spiral channels, lattice scaffold, gas gutters)"
-  },
-  {
-   "id": "canals-locks",
-   "target": "step4",
-   "re": "canals n locks|canals and locks",
-   "where": "s4_vessel canals (gated stages, side ponds, lock energy) + staged_paths for cooling / data / power; knob staged_levels in s4_stack_opt"
-  },
-  {
-   "id": "names-equation",
-   "target": "step4",
-   "re": "names equation",
-   "where": "s4_extra_sims names equation (speed, ingenuity, uniqueness weights; first pass)"
-  },
-  {
-   "id": "mold-ported-near-net",
-   "target": "step4",
-   "re": "make a mold in the proper shape|solid mold at the end|openings for the gas to cycle",
-   "where": "s4_mold (vapour / liquid / powder routes through N ports, placement coverage, mold materials and release, the shapes as molds, rebuild in place)"
-  },
-  {
-   "id": "seed-crystal",
-   "target": "step4",
-   "re": "large chunk of crystal|bigger pieces faster",
-   "where": "s4_mold seeded: seed size, orientation, quality, growth rate vs defects, slicing and seed reuse"
-  },
-  {
-   "id": "heatshield-space-note",
-   "target": "step4",
-   "re": "heatshield|heat shield|starship",
-   "where": "NOTE kept (): section 10 notes kept for later; space family (PPA-5 Sunreach) already in s4_flow / s4_enable / s4_heatlight; no heat-shield sim yet (carry-forward)"
-  },
-  {
-   "id": "rocket-engine-track",
-   "target": "step4",
-   "re": "rocket engines|hourglass|engine thing|new engine or nozzle|better engine",
-   "where": "s4_rocket (PUBLIC Raptor basics + nozzle / Bartz / regen / film / transpiration physics; throat, materials, system pairings, instability, coolants, fuels, parts, priorities, clog / wear); section 8f"
-  },
-  {
-   "id": "engine-goal-cards",
-   "target": "step4",
-   "re": "Engine flash cards|Engine and heat shield problems|Rocket engine choices",
-   "where": "s4_rocket goals (six goals), fuels, priority, clog_wear; every option kept; filing decided after step 4 results"
-  },
-  {
-   "id": "throat-wear-direction",
-   "target": "step4",
-   "re": "the neck how and where|which direction does it wear",
-   "where": "s4_rocket neck_wear (how, where, direction, recession by channel option); section 8f"
-  },
-  {
-   "id": "throat-ideas-",
-   "target": "step4",
-   "re": "tree root veins and new boron|rifled screw|sheet welds shut|how bout magnetic forces|how about the boron methods",
-   "where": "s4_rocket throat_modules 1-5; s4_allcombos; section 8g"
-  },
-  {
-   "id": "suction",
-   "target": "step4",
-   "re": "add suction in",
-   "where": "s4_rocket throat module 6; s4_allcombos; s4_vehicle; s4_spin"
-  },
-  {
-   "id": "cycle-back-combos",
-   "target": "step4",
-   "re": "miss combos|cycle them back in",
-   "where": "cycle-in (s4_cycle_in, s4_allcombos, s4_vehicle, s4_spin) and appendix (section 8j)"
-  },
-  {
-   "id": "vehicle-shape",
-   "target": "step4",
-   "re": "more surface area means|starship itself needs a new design|umbrella shape|umbrella shaped|egg shaped|every egg on earth",
-   "where": "s4_vehicle (bodies, fins, vents, umbrella, eggs); section 8h"
-  },
-  {
-   "id": "spin-rotate",
-   "target": "step4",
-   "re": "spinning and rotating|going up than landing",
-   "where": "s4_spin (three phases, 26,352 combinations); section 8i"
-  },
-  {
-   "id": "tests-demand",
-   "target": "step4",
-   "re": "proper sims n tests",
-   "where": "dedicated tests per addition; SIM-COVERAGE tonight table"
-  },
-  {
-   "id": "shed-jacket-snake",
-   "target": "step4",
-   "re": "disposable like a snake|all snake designs|snake shedding",
-   "where": "s4_shed (jacket Pareto, snake features); section 8i2"
-  },
-  {
-   "id": "counter-agents-pulsed",
-   "target": "step4",
-   "re": "counter agents|controlled bursts|sparying a gas|slow the warping",
-   "where": "s4_counter (counter agents, continuous vs pulsed vs controlled bursts); section 8i3"
-  }
- ],
- "ideaverbs": "\\b(add|try|what about|what if|how about|include|combine|test|invent|make|use|run|could|can we|maybe|perhaps|idea)\\b"
+  "targets": [
+    "AI-combine",
+    "group2",
+    "family",
+    "lock",
+    "software",
+    "VSMS",
+    "earlier-screen",
+    "nuclear",
+    "no-sim",
+    "no-model",
+    "V2"
+  ],
+  "classes": [
+    {
+      "id": "shapes",
+      "re": "shape|hexagon|honeycomb|\\begg\\b|golden|helix|helices|\\broot|tree\\b|veins|alphabet|spiral|sphere",
+      "target": "VSMS+step4",
+      "where": "SHP-1..6 first pass; s4_reverse R4 golden/hex layouts, R5 Murray; s4_film strip wraps"
+    },
+    {
+      "id": "optical-lanes",
+      "re": "prism|laser|light lane|lightway|optical|photon|holdgate|latch|twinpath|volley|polariz|lens|shutter",
+      "target": "AI-combine",
+      "where": "mem/omtune/m knobs; families photon2, link2"
+    },
+    {
+      "id": "hbm-memory",
+      "re": "\\bhbm\\b|memory stack|memory chip|stacks",
+      "target": "AI-combine",
+      "where": "mem tiers"
+    },
+    {
+      "id": "base-ceramic",
+      "re": "ceramic|interposer|substrate|glass core|package board|\\bbase\\b",
+      "target": "AI-combine",
+      "where": "base knob"
+    },
+    {
+      "id": "tower-heat-spread",
+      "re": "graphite|copper|tower|heat spread|spreader|diamond|vapor|baseplate",
+      "target": "AI-combine",
+      "where": "tower variants W1-W3, M6"
+    },
+    {
+      "id": "coolant-fluids",
+      "re": "coolant|cooling|fluid|liquid|\\bgas\\b|gases|water\\b|oil\\b",
+      "target": "group2",
+      "where": "M1-coolant"
+    },
+    {
+      "id": "heat-store-battery",
+      "re": "heat store|storage unit|battery|pcm|phase change|thermal storage",
+      "target": "group2",
+      "where": "M2-heatstore, PPA-1"
+    },
+    {
+      "id": "insulation-cover",
+      "re": "insulat|foil|aerogel|blanket|cover",
+      "target": "group2",
+      "where": "M3-cover"
+    },
+    {
+      "id": "radiator-surface",
+      "re": "radiator|surface|paint|solar|reflect",
+      "target": "group2",
+      "where": "M4-surface, PPA-5"
+    },
+    {
+      "id": "structure-hull",
+      "re": "hull|pykrete|structural|ice\\b|sawdust|strength",
+      "target": "group2",
+      "where": "M5, PPA-2, PPA-3"
+    },
+    {
+      "id": "superconductor",
+      "re": "superconduct|supermetal|\\bsupers\\b",
+      "target": "group2",
+      "where": "M7"
+    },
+    {
+      "id": "freezer-chiller",
+      "re": "freezer|chiller|refrigerat",
+      "target": "AI-combine",
+      "where": "fz knob"
+    },
+    {
+      "id": "paste-newmedia",
+      "re": "paste|gel\\b|gels\\b|powder|new mat|media|thermal interface",
+      "target": "AI-combine",
+      "where": "tim knob (N1, N8, hispaste)"
+    },
+    {
+      "id": "quantum",
+      "re": "quantum|qubit|entangle",
+      "target": "family",
+      "where": "qp/ql/qubit knobs, quantum families"
+    },
+    {
+      "id": "brains-core",
+      "re": "brain|observer|shadow|vote|\\bcore\\b|cpu|gpu",
+      "target": "AI-combine",
+      "where": "brains / core knobs"
+    },
+    {
+      "id": "lock-keys",
+      "re": "\\block\\b|\\bkey\\b|keys|clock|gear|maze|encas|cipher|enigma|ink\\b|encrypt|translator|matcher",
+      "target": "lock",
+      "where": "lock stack"
+    },
+    {
+      "id": "games-boards",
+      "re": "checkers|chess|\\bgo\\b|mahjong|domino|connect 4|games",
+      "target": "lock",
+      "where": "game-board layer"
+    },
+    {
+      "id": "vacuum",
+      "re": "vacuum",
+      "target": "step4",
+      "where": "s4_film vacuum wraps, s4_enable radiative vacuum (process chamber), R9 air-gap layer, s4_heatlight H1 (vacuum radiation limit)"
+    },
+    {
+      "id": "sound-vibration",
+      "re": "\\bsound|vibrat|frequenc|acoustic|ultrason",
+      "target": "step4",
+      "where": "s4_incl_sims sound (thermoacoustic cooling vs Carnot, ultrasound streaming in the channels, vibration harvest); s4_flow E1 oscillator numerics"
+    },
+    {
+      "id": "magnets",
+      "re": "magnet|induction|\\bspin the|spinning",
+      "target": "step4",
+      "where": "s4_incl_sims magnets (field-energy store vs battery, magnetocaloric, MHD pump, mu-metal shield) + s4_bas route 6 (magnetic carrier) + MAG-1..4 (VSMS)"
+    },
+    {
+      "id": "gravity",
+      "re": "gravity",
+      "target": "step4",
+      "where": "s4_incl_sims gravity (pump-free thermosiphon, gravity store); s4_flow E1 pendulum (gravity as restoring force); s4_extra_sims spin ring (orbital build family)"
+    },
+    {
+      "id": "gunpowder-explosions",
+      "re": "gunpowder|explosi",
+      "target": "excluded-safety",
+      "where": "energy numbers recorded in s4_incl_sims explosives_cold; EXCLUDED from the design set for safety (MAG-4 flag); no sim of use"
+    },
+    {
+      "id": "superfluids-ionization",
+      "re": "superfluid|supersolid|supergas|ionization|electrolysis|filament",
+      "target": "step4",
+      "where": "s4_incl_sims superfluid_ion (He II transport, electrolysis / hydrogen store round trip, ion-wind cooling)"
+    },
+    {
+      "id": "reverse-loop-pump",
+      "re": "reverse|loop system|pump|power line|spin",
+      "target": "step4",
+      "where": "s4_flow E3/E5 slow-down recovery diverted to targets"
+    },
+    {
+      "id": "animal-natural",
+      "re": "feather|animal|fat\\b|lard|skins|shell powder|crab|lobster|natural",
+      "target": "group2",
+      "where": "material library (M1-M7 libraries)"
+    },
+    {
+      "id": "place-climate",
+      "re": "outer space|moon|mars|underground|under a large|climate|ocean|desert|arctic",
+      "target": "AI-combine",
+      "where": "worst/mid/best cases and place families"
+    },
+    {
+      "id": "original-six",
+      "re": "starhitch|lifehaven|cybertrailer|wellspring|sunreach|swiftforge|ppa-?[1-6]|trailer|orbital|fab park|factory",
+      "target": "group2",
+      "where": "PPA-1..6"
+    },
+    {
+      "id": "nuclear",
+      "re": "nuclear|fission|fusion|reactor",
+      "target": "nuclear",
+      "where": "separate secure files"
+    },
+    {
+      "id": "software-syldrun",
+      "re": "syldrun|software|code\\b|app\\b",
+      "target": "software",
+      "where": "Syldrun lane A"
+    },
+    {
+      "id": "tiers-selling",
+      "re": "tier|licens|sell|rent|customer|price|profit|revenue",
+      "target": "no-sim",
+      "where": "tier lists (not a physics sim)"
+    },
+    {
+      "id": "legal-admin",
+      "re": "lawyer|patent|claim|trademark|\\bllc\\b|file\\b|filing|name\\b|erin|calfresh|usage|plan",
+      "target": "no-sim",
+      "where": "legal / admin"
+    },
+    {
+      "id": "bible-apps",
+      "re": "bible|movie|verse|scripture|narrat|video|voice",
+      "target": "no-sim",
+      "where": "apps"
+    },
+    {
+      "id": "organic-molecule-shapes",
+      "re": "nautilus|periodic table|molecule|organic design",
+      "target": "V2",
+      "where": "NAT-1..3 (nautilus channel, heat-powered circulation, molecule / periodic-table layouts)"
+    },
+    {
+      "id": "pulsing",
+      "re": "pulsing|pulse|pulsed",
+      "target": "step4",
+      "where": "s4_flow E1 pendulum/resonance, s4_reverse R2 pulsed monitors, s4_lockphase L1-L5"
+    },
+    {
+      "id": "chip-arithmetic-splits",
+      "re": "divid|multipl|subtract|by 0|0s or 1s|flip the 0s|chip splits|splits side|equal parts",
+      "target": "software",
+      "where": "swstack (overflow.py, rounding.py, memory.py; tests) + V2 CHIP-1..3 exerciser"
+    },
+    {
+      "id": "eyeglass-test",
+      "re": "eye ?glass|phoropter|eye doctor|lens strengths",
+      "target": "AI-combine",
+      "where": "phoropter search (eye_search) plus s4 phoropter tuning of security knobs"
+    },
+    {
+      "id": "dmz-mesh-software",
+      "re": "\\bdmz\\b|mesh|bypass",
+      "target": "software",
+      "where": "software lane (10-software-code: dmz, mesh)"
+    },
+    {
+      "id": "vehicles-places",
+      "re": "drone|aircraft|ships|vehicles|workstation",
+      "target": "group2",
+      "where": "PPA place families and workload set"
+    },
+    {
+      "id": "stronger-lighter",
+      "re": "stronger and lighter|mat composition",
+      "target": "group2",
+      "where": "M5 / PPA-2 material search"
+    },
+    {
+      "id": "method-instructions",
+      "re": "ensure|best of the best|rerun|combos|combine|recombine|resume|security|diagnostic|ask me|remember|simulation|math check|improve|ceiling|speed (it )?up|speed up|\\bmine\\b|legal|options",
+      "target": "no-sim",
+      "where": "method instructions (handled by the combine / tier loops / legal rules)"
+    },
+    {
+      "id": "restamp-software",
+      "re": "restamp",
+      "target": "software",
+      "where": "swstack (restamp fixtures)"
+    },
+    {
+      "id": "supply-chain-variants",
+      "re": "geopolit|supply chain|logistics|countries",
+      "target": "step4",
+      "where": "s4_extra_sims supply-chain variants (US-only / allies / world: cost, availability, cost per good unit); market research stays separate"
+    },
+    {
+      "id": "missed-common-materials",
+      "re": "common materials|anything on earth|organic or not",
+      "target": "group2",
+      "where": "material libraries (M1-M7 and PPA lists)"
+    },
+    {
+      "id": "gen-tiers",
+      "re": "\\bgen ?[12]\\b|years of development",
+      "target": "AI-combine",
+      "where": "Gen-1 / Gen-2 tiers"
+    },
+    {
+      "id": "derating-handicap",
+      "re": "handicap|over ?cap|paper edge",
+      "target": "earlier-screen+",
+      "where": "tier-cap rechecks (final_audit) re-run in checks"
+    },
+    {
+      "id": "ac-dc",
+      "re": "\\bac\\b|\\bdc\\b|alternating|direct current|\\bcurrent concepts",
+      "target": "step4",
+      "where": "s4_flow E2/E5 (DC distribution, phase/power factor, ripple)"
+    },
+    {
+      "id": "pendulum-resonance",
+      "re": "pendulum|resonan|oscillat|swing",
+      "target": "step4",
+      "where": "s4_flow E1/E5 pendulum exchange; E7 M2 resonance timing"
+    },
+    {
+      "id": "staged-boost-slow",
+      "re": "speed ?boost|speed up|slow(?:s|ing)? down|slows",
+      "target": "step4",
+      "where": "s4_flow E3/E5/E7 net balance, diversion, zero-added-input boosts"
+    },
+    {
+      "id": "self-running",
+      "re": "run non ?stop|on its own|run on its|run forever|non stop",
+      "target": "step4",
+      "where": "s4_flow self-run fraction and outside-energy cut with recovery share"
+    },
+    {
+      "id": "catalog-release",
+      "re": "catalog|samples for|release|overlap with the others",
+      "target": "no-sim",
+      "where": "release order / catalogs: later, no sim (-)"
+    },
+    {
+      "id": "film-wrap",
+      "re": "film|wraps|strip",
+      "target": "step4",
+      "where": "s4_film strip/overlap wrap model; M3-cover item race"
+    },
+    {
+      "id": "robot-arms-optimus",
+      "target": "step4",
+      "re": "robot arm|optimus|autonomous|robotic",
+      "where": "s4_bas route 2 (AI-printed arms) + part B; PPA-1 / PPA-6 families in s4_post / s4_flow"
+    },
+    {
+      "id": "heat-reuse-energy",
+      "target": "step4",
+      "re": "reuse (?:the )?heat|absorb and reuse|heat as an energy|energy source|covert|convert(?:ed)? (?:to|into)|divert",
+      "where": "s4_flow E3/E5 (slow-down recovery, diversion), s4_heatlight (heat to power: thermoelectric, mechanical, TPV, thermionic, within Carnot)"
+    },
+    {
+      "id": "obsidian-volcanic",
+      "target": "step4",
+      "re": "obsidian|volcanic",
+      "where": "s4_bas route 4 (obsidian blunts on BAs; diamond / cBN edges); volcanic / all materials in the combine material sets"
+    },
+    {
+      "id": "magnet-field-energy",
+      "target": "step4",
+      "re": "magnetic field|stored and or converted|magnetically",
+      "where": "s4_bas route 6 (temporary magnetic carrier); MAG-1..4 (VSMS) for storing / converting fields; not a combine knob"
+    },
+    {
+      "id": "weld-mesh-lock",
+      "target": "step4",
+      "re": "weld|meshing|locking in place|fus(?:e|ing)|junk boat",
+      "where": "s4_bas route 1 (joins: laser fuse, diffusion bond, braze, regrowth; seam resistance and arsenic)"
+    },
+    {
+      "id": "bas-thin-film",
+      "target": "step4",
+      "re": "boron|arsenide|\\bbas\\b|thin film|super thin|assembly line|stencil|tattoo|molding method",
+      "where": "s4_bas (routes 1-6, part B), s4_film, s4_enable"
+    },
+    {
+      "id": "heat-as-light",
+      "target": "step4",
+      "re": "leave as light|bounce it round|tiny channels|channels coated",
+      "where": "s4_heatlight H1 (guided thermal light through coated channels, blackbody limit) and anti-Stokes cooling"
+    },
+    {
+      "id": "prism-mats-enablers",
+      "target": "step4",
+      "re": "prism and so on|help with all concepts|my prism",
+      "where": "s4_enable (the prism / optical work and materials as enablers across all concepts and inventions)"
+    },
+    {
+      "id": "light-instead-of-wires",
+      "target": "step4",
+      "re": "remove the wires|without wires|wireless",
+      "where": "s4_enable B (optical data energy, power by light), s4_flow E6; prism optical memory in the combine"
+    },
+    {
+      "id": "pulsed-instead-of-constant",
+      "target": "step4",
+      "re": "\\bpuls(e|ed|es|ing)\\b",
+      "where": "s4_pulse (pulsing per medium: power, heating, cooling, magnets, lasers, fluids, data; BAs; 16 inventions) + stacked loop knobs pulsed_*; the pulsed laser #10 earlier (s4_enable pulsed HAZ, s4_reverse R2)"
+    },
+    {
+      "id": "heat-powers-cooling",
+      "target": "step4",
+      "re": "absorb the excess heat|excess (energy|heat).{0,60}(power|run|drive).{0,30}cool|heat.{0,30}to power cool|absorption (chill|cool)|adsorption",
+      "where": "s4_pulse heat_driven_cooling (absorption / adsorption / thermoelectric chain, Carnot-checked) + knob heat_driven_cooling; s4_heatlight conversions"
+    },
+    {
+      "id": "conduit-materials",
+      "target": "step4",
+      "re": "conduit|fluids and gases|gases and the rest|gas liquid water",
+      "where": "s4_pulse conduit (13 fluids and gases incl. the new gel placeholder; capillary barrier in BAs stencils) + knob conduit_fluid; s4_channels"
+    },
+    {
+      "id": "arsenic-recapture",
+      "target": "step4",
+      "re": "burning off arsenic|reintroduced to the stuff|arsenic as radiation",
+      "where": "s4_growth recapture (capture x reincorporation, stable-time extension, energy in the lost vapour) + furnace heat recovery; knob recapture"
+    },
+    {
+      "id": "dilution-flux-growth",
+      "target": "step4",
+      "re": "dilutions\\.|be diluted|diluting it",
+      "where": "s4_growth dilution (flux / solution growth: boron solubility, temperature drop, growth-rate, energy); knob dilution_flux"
+    },
+    {
+      "id": "dosed-injection",
+      "target": "step4",
+      "re": "injected as often|injecting the bonds",
+      "where": "s4_growth dosing (reservoir temperature, window P_eq to cold-spot, pulsed valve) + feeding (steady vs intermittent); knobs dosed_overpressure, intermittent_feed"
+    },
+    {
+      "id": "liquid-trap",
+      "target": "step4",
+      "re": "if the solution is a liquid|gas comes out it can't escape",
+      "where": "s4_growth feeding (liquid trap vs open chamber) + knob liquid_trap; s4_vessel liquid cover and funnel"
+    },
+    {
+      "id": "intermittent-feed",
+      "target": "step4",
+      "re": "not steady supply|keep not steady",
+      "where": "s4_growth feeding: intermittent sawtooth vs steady supply, film per arsenic fed"
+    },
+    {
+      "id": "gap-fill-next-best",
+      "target": "step4",
+      "re": "next best things|fills that smooth",
+      "where": "s4_fill (Bruggeman voids, grain boundaries, rough interface; 10 fillers; the methods) + knob gap_fill in s4_growth"
+    },
+    {
+      "id": "larger-grains",
+      "target": "step4",
+      "re": "larger not smaller pieces",
+      "where": "s4_fill larger grain size and tile size vs boundary resistance"
+    },
+    {
+      "id": "coated-channels-tree-vein",
+      "target": "step4",
+      "re": "coated channels should|leaf veins",
+      "where": "s4_channels (tree / vein / root / helix networks with coatings), s4_pulse conduit media"
+    },
+    {
+      "id": "stencils-templates",
+      "target": "step4",
+      "re": "stencil|templates for painting|super tiny holes",
+      "where": "s4_bas route 5 (stencils / templates), s4_fill methods (stencil push), s4_enable ceramic stencils"
+    },
+    {
+      "id": "sim-tests-coverage",
+      "target": "step4",
+      "re": "proper sims|sims n teats|sims n tests",
+      "where": "s4_simcov (SIM-COVERAGE table), s4_module_tests (tests for every step-4 sim), SIM-REGISTRY section 7, s4_loop.sh"
+    },
+    {
+      "id": "vessel-shapes",
+      "target": "step4",
+      "re": "things it sits in|giant rectangle tub|beakers and funnels|distilleries",
+      "where": "s4_vessel vessels (tub, hole in the ground, lids, funnel head, reflux)"
+    },
+    {
+      "id": "centrifugal",
+      "target": "step4",
+      "re": "centrifugal",
+      "where": "s4_vessel spin (centrifugal drift of bubbles and grains, pulsed spin with regeneration); earlier spinning ideas #0733 / #0738 / #0742 (s4_flow E1 oscillators)"
+    },
+    {
+      "id": "centripetal-reverse",
+      "target": "step4",
+      "re": "reverse of th[a-z]+ force",
+      "where": "s4_vessel spin (inflow vortex, cyclone-style inward collection, counter-rotation)"
+    },
+    {
+      "id": "multi-chamber",
+      "target": "step4",
+      "re": "multi chambers",
+      "where": "s4_vessel canals (staged multi-chamber transfer) + architectures"
+    },
+    {
+      "id": "generic-designs",
+      "target": "step4",
+      "re": "generic designs",
+      "where": "s4_vessel architectures: PUBLIC ampoule, multi-zone CVD, cluster tool, cascade reactor vs the"
+    },
+    {
+      "id": "webs",
+      "target": "step4",
+      "re": "\\bwebs? too\\b|spiderweb|spider web",
+      "where": "s4_vessel webs (film pattern, radial / spiral channels, lattice scaffold, gas gutters)"
+    },
+    {
+      "id": "canals-locks",
+      "target": "step4",
+      "re": "canals n locks|canals and locks",
+      "where": "s4_vessel canals (gated stages, side ponds, lock energy) + staged_paths for cooling / data / power; knob staged_levels in s4_stack_opt"
+    },
+    {
+      "id": "names-equation",
+      "target": "step4",
+      "re": "names equation",
+      "where": "s4_extra_sims names equation (speed, ingenuity, uniqueness weights; first pass)"
+    },
+    {
+      "id": "mold-ported-near-net",
+      "target": "step4",
+      "re": "make a mold in the proper shape|solid mold at the end|openings for the gas to cycle",
+      "where": "s4_mold (vapour / liquid / powder routes through N ports, placement coverage, mold materials and release, the shapes as molds, rebuild in place)"
+    },
+    {
+      "id": "seed-crystal",
+      "target": "step4",
+      "re": "large chunk of crystal|bigger pieces faster",
+      "where": "s4_mold seeded: seed size, orientation, quality, growth rate vs defects, slicing and seed reuse"
+    },
+    {
+      "id": "heatshield-space-note",
+      "target": "step4",
+      "re": "heatshield|heat shield|starship",
+      "where": "NOTE kept (): section 10 notes kept for later; space family (PPA-5 Sunreach) already in s4_flow / s4_enable / s4_heatlight; no heat-shield sim yet (carry-forward)"
+    },
+    {
+      "id": "rocket-engine-track",
+      "target": "step4",
+      "re": "rocket engines|hourglass|engine thing|new engine or nozzle|better engine",
+      "where": "s4_rocket (PUBLIC Raptor basics + nozzle / Bartz / regen / film / transpiration physics; throat, materials, system pairings, instability, coolants, fuels, parts, priorities, clog / wear); section 8f"
+    },
+    {
+      "id": "engine-goal-cards",
+      "target": "step4",
+      "re": "Engine flash cards|Engine and heat shield problems|Rocket engine choices",
+      "where": "s4_rocket goals (six goals), fuels, priority, clog_wear; every option kept; filing decided after step 4 results"
+    },
+    {
+      "id": "throat-wear-direction",
+      "target": "step4",
+      "re": "the neck how and where|which direction does it wear",
+      "where": "s4_rocket neck_wear (how, where, direction, recession by channel option); section 8f"
+    },
+    {
+      "id": "throat-ideas-",
+      "target": "step4",
+      "re": "tree root veins and new boron|rifled screw|sheet welds shut|how bout magnetic forces|how about the boron methods",
+      "where": "s4_rocket throat_modules 1-5; s4_allcombos; section 8g"
+    },
+    {
+      "id": "suction",
+      "target": "step4",
+      "re": "add suction in",
+      "where": "s4_rocket throat module 6; s4_allcombos; s4_vehicle; s4_spin"
+    },
+    {
+      "id": "cycle-back-combos",
+      "target": "step4",
+      "re": "miss combos|cycle them back in",
+      "where": "cycle-in (s4_cycle_in, s4_allcombos, s4_vehicle, s4_spin) and appendix (section 8j)"
+    },
+    {
+      "id": "vehicle-shape",
+      "target": "step4",
+      "re": "more surface area means|starship itself needs a new design|umbrella shape|umbrella shaped|egg shaped|every egg on earth",
+      "where": "s4_vehicle (bodies, fins, vents, umbrella, eggs); section 8h"
+    },
+    {
+      "id": "spin-rotate",
+      "target": "step4",
+      "re": "spinning and rotating|going up than landing",
+      "where": "s4_spin (three phases, 26,352 combinations); section 8i"
+    },
+    {
+      "id": "tests-demand",
+      "target": "step4",
+      "re": "proper sims n tests",
+      "where": "dedicated tests per addition; SIM-COVERAGE tonight table"
+    },
+    {
+      "id": "shed-jacket-snake",
+      "target": "step4",
+      "re": "disposable like a snake|all snake designs|snake shedding",
+      "where": "s4_shed (jacket Pareto, snake features); section 8i2"
+    },
+    {
+      "id": "counter-agents-pulsed",
+      "target": "step4",
+      "re": "counter agents|controlled bursts|sparying a gas|slow the warping",
+      "where": "s4_counter (counter agents, continuous vs pulsed vs controlled bursts); section 8i3"
+    }
+  ],
+  "ideaverbs": "\\b(add|try|what about|what if|how about|include|combine|test|invent|make|use|run|could|can we|maybe|perhaps|idea)\\b"
 }

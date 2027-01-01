@@ -119,7 +119,7 @@ DIAGRAM = '''<svg viewBox="0 0 640 400" role="img" aria-label="Which heat level 
 <text x="620" y="394" text-anchor="end" class="h">Temperatures are public figures; see sources.</text>
 </svg>'''
 
-CSS = open('/workspace/legal/research-bloom-sofc-/REPORT-BLOOM-SOFC-.html').read().split('<style>')[1].split('</style>')[0]
+CSS = open('repo-path/legal/research-bloom-sofc-/REPORT-BLOOM-SOFC-.html').read().split('<style>')[1].split('</style>')[0]
 CSS = CSS.replace('font-size: 15.5px','font-size: 15.5px')
 CSS += '''
 .card{background:#fbfaf6;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:10px 12px;margin:0 0 12px;page-break-inside:avoid}
@@ -177,7 +177,7 @@ H = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Heat-a
 
 <h2 class="pb">Sources</h2>
 <ol class="src">{''.join(f'<li value="{k}">{e(v)}</li>' for k,v in SRC.items())}</ol>
-<footer>Private. Modeled or computed figures are labelled in the text; all others are from the public sources above. Nothing filed, sent, paid, built or contacted. Files: /workspace/legal/09-new-ideas/run-heat-split-cell-/.</footer>
+<footer>Private. Modeled or computed figures are labelled in the text; all others are from the public sources above. Nothing filed, sent, paid, built or contacted. Files: repo-path/legal/09-new-ideas/run-heat-split-cell-/.</footer>
 </body></html>'''
 open('REPORT-HEAT-SPLIT-CELL-.html','w').write(H)
 

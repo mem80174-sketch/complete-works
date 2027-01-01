@@ -1,7 +1,7 @@
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-D='/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/visuals-open-2026-11-18/'
+D='repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/visuals-open-2026-11-18/'
 GREY="#d9dde3"; YEL="#fff3b0"; BLU="#cfe3ff"
 def fig(title,q):
     f,a=plt.subplots(figsize=(9,5.2),dpi=130); a.set_xlim(0,10); a.set_ylim(0,6); a.axis('off')

@@ -1,7 +1,7 @@
 
 ### 23.12 Buildable-today family (direction)
 
-**the question (verbatim):** "Please do, are mine better?" This section checks the **older** families with **today's** DRAM energy, not 2035 projections. It uses the same corrected power and thermal models as Sections 23 and 23.11 (`verification/today.py`, `today_results.json`). Everything here is an **engineering estimate**, not a measurement.
+**the question (verbatim):** "do, are mine better?" This section checks the **older** families with **today's** DRAM energy, not 2035 projections. It uses the same corrected power and thermal models as Sections 23 and 23.11 (`verification/today.py`, `today_results.json`). Everything here is an **engineering estimate**, not a measurement.
 
 **Assumptions**
 

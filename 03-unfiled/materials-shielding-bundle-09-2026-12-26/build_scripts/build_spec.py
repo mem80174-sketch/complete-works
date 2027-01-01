@@ -10,7 +10,7 @@ from reportlab.platypus import (
 )
 from reportlab.lib import colors
 
-OUT_PDF = "/workspace/legal/materials-shielding-bundle-09-2026-12-26/04-SPECIFICATION-BUNDLE-09.pdf"
+OUT_PDF = "repo-path/legal/materials-shielding-bundle-09-2026-12-26/04-SPECIFICATION-BUNDLE-09.pdf"
 DOCKET = "MYSTERIUM-BUNDLE-09"
 TITLE = (
     "TUNABLE SLAG-BASALT, WOVEN HIGH-SILICA/SILICON-CARBIDE MESH, AND "

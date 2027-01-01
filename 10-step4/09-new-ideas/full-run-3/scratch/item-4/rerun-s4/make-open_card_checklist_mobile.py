@@ -57,8 +57,8 @@ F_BODY_B = font(64, 700)
 F_SMALL = font(60, 500)      # 30 min
 F_FOOT = font(60, 400)
 
-OUT_DIR = Path("/workspace/cards")
-COPY_DIR = Path("/workspace/legal/12-card-explainers")
+OUT_DIR = Path("repo-path/cards")
+COPY_DIR = Path("repo-path/legal/12-card-explainers")
 
 def wrap(draw, text, font, width):
     words = text.split()

@@ -36,7 +36,7 @@ P25, rapid hardened shelter; P27, hazardous-materials handling and decontaminati
 P27 stays closed-general on the standard-government-practice baseline, plus first-time hedged method options from (“?”) and (“Or ions”), which tests/sims may choose (Q53). Those do not by themselves make a distinguishing claim; a deep prior-art screen is queued, not run.
 
 ### held — 1
-P20, aluminum and seawater power for boats (“P20 let's hold.” Delivery/fill from  stays on file; the core “what’s different” is not closed. Hedged guesses are test criteria only.)
+P20, aluminum and seawater power for boats (“P20 this step hold.” Delivery/fill from  stays on file; the core “what’s different” is not closed. Hedged guesses are test criteria only.)
 
 ### Skipped — 0
 No P01–P55 card is currently in a skipped bucket.
@@ -48,7 +48,7 @@ These 33 are already inside the 55, not additional cards: closed-answered 22 (P0
 
 ## View A — first 18 corrections (P56–P79). Counted: 24.
 
-All 24 are closed in card-answer terms. **0 held. 0 still open.** P57 was skipped at (“Next please”) and was later closed-general at on the general measuring / gyro / sensor / Syldrun words; **current bucket is closed-general, not skipped.** Drawings and filing for this view remain on hold (see phases).
+All 24 are closed in card-answer terms. **0 held. 0 still open.** P57 was skipped at (“Next”) and was later closed-general at on the general measuring / gyro / sensor / Syldrun words; **current bucket is closed-general, not skipped.** Drawings and filing for this view remain on hold (see phases).
 
 ### Closed-answered — 16
 P56, how to make the shells of the split-body service vehicle; P58, the campus cooling loop: pipes and what runs in them; P59, what carries heat out of the computing packages; P60, how to stack the memory dies into a tower; P61, seating a memory tower so a failed one can be replaced; P62, a layer that can steer light when a signal is applied; P65, the order for making one optical memory package; P66, grouping the service-vehicle parts and the order to assemble it; P67, grouping and site-build order for the power island and compute campus; P68, grouping and order for the fibre-ice module and the hull; P70, grouping and integration order for the orbital blocks and return packs; P74, names for seven unnamed marks on the FS-A drawings; P75, marking parts of the intake and the path system that have no number on the filed drawings; P76, marking parts of the store, the rack regions, and the enclosure that have no number on the filed drawings; P77, marking parts of the control layer that have no number on the filed drawings; P78, two drawing numbers that each got used for three different parts

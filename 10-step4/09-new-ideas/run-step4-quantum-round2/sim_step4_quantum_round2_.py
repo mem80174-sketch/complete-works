@@ -58,7 +58,7 @@ TIER1_HIT_R1_D5 = 0.999831
 TIER1_LAT_R1_NS = 3.5506
 T_OP_R1_K = 0.100
 
-OUT_JSON = "/workspace/legal/09-new-ideas/run-step4-quantum-round2-/step4/SIM-RESULTS-QUANTUM-ROUND2-.json"
+OUT_JSON = "repo-path/legal/09-new-ideas/run-step4-quantum-round2-/step4/SIM-RESULTS-QUANTUM-ROUND2-.json"
 
 
 def db_to_lin(db: float) -> float:

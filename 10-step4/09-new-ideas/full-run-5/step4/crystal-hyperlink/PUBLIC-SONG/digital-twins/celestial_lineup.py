@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """CELESTIAL-LINEUP and BAO-ISOTROPY (). PUBLIC data: USGS ComCat (M>=6, 1973-2026), IERS finals2000A (EOP), DESI DR1/DR2 and BOSS DR12 BAO tables.
 Analysis only, cannot claim new physics. Honesty: the electron EDM is unrelated to Earth's axial tilt. Tidal triggering of large earthquakes (Ide, Yabe & Tanaka 2016) is a published, DISPUTED, small effect; a 'lineup' (syzygy) link beyond the tidal model is FRINGE.
-Data files are read from /workspace/celestial- (downloaded, not copied: ComCat 1.2 MB, finals 4 MB); URLs are in the output JSON."""
+Data files are read from repo-path/celestial- (downloaded, not copied: ComCat 1.2 MB, finals 4 MB); URLs are in the output JSON."""
 import numpy as np, json, os, csv, datetime as dt
 from scipy.stats import chi2, norm
 rng = np.random.default_rng(4460)
-HERE = os.path.dirname(os.path.abspath(__file__)); W = "/workspace/celestial-"; R = {}
+HERE = os.path.dirname(os.path.abspath(__file__)); W = "repo-path/celestial-"; R = {}
 # ---------- A. earthquakes vs lunar phase ----------
 ev = []
 for r in csv.DictReader(open(f"{W}/comcat_m6.csv")):

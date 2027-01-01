@@ -1,229 +1,229 @@
 {
- "credit": "the project, with the AI assistant review (Grok Bot)",
- "precedents": [
-  "LIGO dark-fringe (dark-port) readout: the interferometer is held near destructive interference so the carrier is suppressed and a differential arm signal appears at the antisymmetric port (Abbott et al., PRL 116, 061102 (2016); Fricke et al., Class. Quantum Grav. 29, 065005 (2012) on DC readout)",
-  "Bracewell nulling interferometry: starlight cancelled on axis by a pi phase shift so a faint off-axis planet can be seen (Bracewell, Nature 274, 780 (1978))",
-  "Wheatstone bridge null method (Christie 1833; Wheatstone 1843): balance to zero, then the detector only sees the imbalance"
- ],
- "principle": "A null removes the carrier and carrier-proportional noise. It does NOT remove thermal noise or room noise at the sensor, and it removes any fingerprint that is itself proportional to the local pressure. The true floor at the dark port is thermal, not absolute nothing.",
- "leak_budget": {
-  "72Hz_room_tone_trimmed": {
-   "inputs": {
-    "f_Hz": 72,
-    "path_m": 0.5,
-    "mic_position_error_m": 0.001,
-    "path_temperature_difference_K": 0.1,
-    "air_current_m_s": 0.05,
-    "amp_mismatch": 0.01,
-    "phase_mismatch_deg": 0.5,
-    "reflection_leak": 0.03
-   },
-   "terms": {
-    "amp_mismatch": 0.01,
-    "phase_mismatch_rad": 0.008726646259971648,
-    "position_error_rad": 0.0026363015274879385,
-    "temperature_gradient_rad": 0.0001124126525451108,
-    "air_current_rad": 9.601914071561546e-05
-   },
-   "combined_phase_rad": 0.009117362391083749,
-   "direct_null_dB": -37.352837326922284,
-   "reflection_leak_dB": -30.45757490560675,
-   "total_null_dB": -29.649879543615324,
-   "dominant": "reflections"
-  },
-  "72Hz_outdoors_or_damped_corner": {
-   "inputs": {
-    "f_Hz": 72,
-    "path_m": 0.5,
-    "mic_position_error_m": 0.001,
-    "path_temperature_difference_K": 0.1,
-    "air_current_m_s": 0.05,
-    "amp_mismatch": 0.003,
-    "phase_mismatch_deg": 0.2,
-    "reflection_leak": 0.005
-   },
-   "terms": {
-    "amp_mismatch": 0.003,
-    "phase_mismatch_rad": 0.003490658503988659,
-    "position_error_rad": 0.0026363015274879385,
-    "temperature_gradient_rad": 0.0001124126525451108,
-    "air_current_rad": 9.601914071561546e-05
-   },
-   "combined_phase_rad": 0.004376829767667412,
-   "direct_null_dB": -45.4953413645147,
-   "reflection_leak_dB": -46.020599913279625,
-   "total_null_dB": -42.73973457662422,
-   "dominant": "reflections"
-  },
-  "40kHz_levitator_scale": {
-   "inputs": {
-    "f_Hz": 40000.0,
-    "path_m": 0.02,
-    "mic_position_error_m": 1e-05,
-    "path_temperature_difference_K": 0.1,
-    "air_current_m_s": 0.05,
-    "amp_mismatch": 0.01,
-    "phase_mismatch_deg": 0.5,
-    "reflection_leak": 0.01
-   },
-   "terms": {
-    "amp_mismatch": 0.01,
-    "phase_mismatch_rad": 0.008726646259971648,
-    "position_error_rad": 0.014646119597155215,
-    "temperature_gradient_rad": 0.0024980589454469074,
-    "air_current_rad": 0.0021337586825692333
-   },
-   "combined_phase_rad": 0.01736249978578022,
-   "direct_null_dB": -33.931208638786224,
-   "reflection_leak_dB": -40.0,
-   "total_null_dB": -32.971704112739715,
-   "dominant": "position_error_rad"
-  },
-  "40kHz_position_100um": {
-   "inputs": {
-    "f_Hz": 40000.0,
-    "path_m": 0.02,
-    "mic_position_error_m": 0.0001,
-    "path_temperature_difference_K": 0.1,
-    "air_current_m_s": 0.05,
-    "amp_mismatch": 0.01,
-    "phase_mismatch_deg": 0.5,
-    "reflection_leak": 0.01
-   },
-   "terms": {
-    "amp_mismatch": 0.01,
-    "phase_mismatch_rad": 0.008726646259971648,
-    "position_error_rad": 0.14646119597155213,
-    "temperature_gradient_rad": 0.0024980589454469074,
-    "air_current_rad": 0.0021337586825692333
-   },
-   "combined_phase_rad": 0.14675772383412888,
-   "direct_null_dB": -16.612608538422492,
-   "reflection_leak_dB": -40.0,
-   "total_null_dB": -16.592745228396726,
-   "dominant": "position_error_rad"
-  },
-  "broadband_song_5kHz_edge_room": {
-   "inputs": {
-    "f_Hz": 5000,
-    "path_m": 0.5,
-    "mic_position_error_m": 0.001,
-    "path_temperature_difference_K": 0.1,
-    "air_current_m_s": 0.05,
-    "amp_mismatch": 0.01,
-    "phase_mismatch_deg": 0.5,
-    "reflection_leak": 0.03
-   },
-   "terms": {
-    "amp_mismatch": 0.01,
-    "phase_mismatch_rad": 0.008726646259971648,
-    "position_error_rad": 0.18307649496444017,
-    "temperature_gradient_rad": 0.007806434204521585,
-    "air_current_rad": 0.006667995883028853
-   },
-   "combined_phase_rad": 0.1835716752320384,
-   "direct_null_dB": -14.68009507375151,
-   "reflection_leak_dB": -30.45757490560675,
-   "total_null_dB": -14.566761823849268,
-   "dominant": "position_error_rad"
-  }
- },
- "leak_budget_notes": "Reflection leak ASSUMED: -30 dB in a room after trimming at the mic position (trim cancels the total field only at the trim frequency and point), -46 dB outdoors/damped, -40 dB at levitator scale with absorber. Position error dominates at 40 kHz (lambda 8.6 mm): 10 um of mic/droplet offset already costs ~-37 dB. A broadband song null is limited by the highest frequencies.",
- "thermal_floor_air": {
-  "formula": "p_n^2 per Hz = 4 pi k T rho f^2 / c (thermal radiation noise of the medium seen by a small omnidirectional receiver; Mellen, J. Acoust. Soc. Am. 24, 478 (1952), derived for water; the same mode-counting result applies to air. Sivian & White, J. Acoust. Soc. Am. 4, 288 (1933) give a piston-in-wall value 3 dB higher. Check: the Mellen form reproduces the textbook sea thermal-noise level of -15 dB re 1 uPa^2/Hz at 1 kHz)",
-  "per_frequency": {
-   "72": {
-    "Pa_per_rtHz": 9.617531621845018e-10,
-    "dB_SPL_per_rtHz": -86.35932745499142
-   },
-   "1000": {
-    "Pa_per_rtHz": 1.335768280811808e-08,
-    "dB_SPL_per_rtHz": -63.50597738361679
-   },
-   "40000": {
-    "Pa_per_rtHz": 5.343073123247232e-07,
-    "dB_SPL_per_rtHz": -31.464777557057538
-   }
-  },
-  "band_20Hz_20kHz_dB_SPL": 0.7537099347630805,
-  "note": "Real microphones are limited by their own membrane/electronics noise first: good measurement MEMS/electret mics are ~20-30 dBA SPL self-noise, about 45 dB above the air's thermal floor per root-Hz at 1 kHz (25 dBA spread over ~20 kHz is about -18 dB SPL/rtHz vs -63.5). So the practical dark-port floor is the mic, then room noise, and finally air thermal noise."
- },
- "droplet_brownian_floor": {
-  "x_rms_m": 5.118242480811455e-10,
-  "force_noise_N_per_rtHz": 5.2552264826579434e-14,
-  "note": "1 mm oil droplet in the 40 kHz node (equipartition; fluctuation-dissipation with Stokes drag)"
- },
- "laser_lever_floor": {
-  "photons_per_frame": 136247778113.15694,
-  "shot_noise_centroid_m": 2.7091639357501474e-09,
-  "pixel_centroid_floor_m": 2.0833333333333336e-05,
-  "slope_floor_shot_rad_single": 6.772909839375368e-10,
-  "slope_floor_pixel_rad_single": 5.208333333333334e-06,
-  "verdict": "Pixel/centroid limit (~2e-5 m) dominates the shot-noise limit (~3e-09 m) by orders of magnitude; the phone camera, not light quanta, sets the floor."
- },
- "dark_vs_bright": {
-  "model": "noise_bright^2 = (sigma_carrier*A)^2 + n_add^2; noise_dark^2 = (sigma_carrier*A*null)^2 + n_add^2 + leak_drift^2. sigma_carrier (calibration/fluctuation) = 1% ASSUMED; n_add = room noise 35 dB SPL vs 94 dB carrier (-59 dB) ASSUMED; leak drift = 30% of the leak ASSUMED.",
-  "cases": {
-   "72Hz_room_tone_trimmed": {
-    "null_dB": -29.649879543615324,
-    "gain_fingerprint_independent_of_drive_dB": 0.10134063732623669,
-    "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
-    "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
-   },
-   "72Hz_outdoors_or_damped_corner": {
-    "null_dB": -42.73973457662422,
-    "gain_fingerprint_independent_of_drive_dB": 12.23425774205694,
-    "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
-    "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
-   },
-   "40kHz_levitator_scale": {
-    "null_dB": -32.971704112739715,
-    "gain_fingerprint_independent_of_drive_dB": 3.360134983771596,
-    "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
-    "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
-   },
-   "40kHz_position_100um": {
-    "null_dB": -16.592745228396726,
-    "gain_fingerprint_independent_of_drive_dB": -12.90293772747857,
-    "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
-    "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
-   },
-   "broadband_song_5kHz_edge_room": {
-    "null_dB": -14.566761823849268,
-    "gain_fingerprint_independent_of_drive_dB": -14.927889340153818,
-    "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
-    "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
-   }
-  },
-  "per_term": {
-   "T1_note_locked_force": "drive-independent -> dark-port gain applies",
-   "T2_non_reciprocal": "proportional to drive -> no gain (measure at bright port)",
-   "T3_still_point_damping": "defined at the still point; damping read from ring-down/threshold, gain from removing carrier fluctuation",
-   "T4_B_acoustic_coupling": "spin readout, carrier-independent -> small benefit (less acoustic streaming torque at the null)",
-   "T5_yukawa": "carrier-independent but excluded anyway",
-   "T6_timing_locked_streaming": "streaming ~ |v|^2, maximal at a pressure node -> survives; dark port is natural place"
-  }
- },
- "hidden_fuel": {
-  "label": "HYPOTHETICAL what-if, analogy level",
-  "solar_nu_flux_cm2_s": 65000000000.0,
-  "cross_section_cm2": 1e-44,
-  "mean_deposit_eV_ASSUMED": 200000.0,
-  "interactions_per_atom_per_s": 6.5e-34,
-  "years_between_interactions_per_atom": 4.8747197036170425e+25,
-  "energy_per_atom_eV_per_s": 1.3e-28,
-  "ratio_to_13p6eV_per_s": 9.558823529411765e-30,
-  "per_kg_water_interactions_per_s": 6.513e-08,
-  "per_kg_W": 2.0867652000000003e-21,
-  "clocks": [
-   "Aeppli et al., PRL 133, 023401 (2024): JILA Sr lattice clock, total systematic uncertainty 8.1e-19",
-   "Brewer et al., PRL 123, 033201 (2019): NIST Al+ quantum-logic clock, 9.4e-19 systematic uncertainty, 1.2e-15/sqrt(tau) stability"
+  "credit": "the project, with the AI assistant review (project-tooling)",
+  "precedents": [
+    "LIGO dark-fringe (dark-port) readout: the interferometer is held near destructive interference so the carrier is suppressed and a differential arm signal appears at the antisymmetric port (Abbott et al., PRL 116, 061102 (2016); Fricke et al., Class. Quantum Grav. 29, 065005 (2012) on DC readout)",
+    "Bracewell nulling interferometry: starlight cancelled on axis by a pi phase shift so a faint off-axis planet can be seen (Bracewell, Nature 274, 780 (1978))",
+    "Wheatstone bridge null method (Christie 1833; Wheatstone 1843): balance to zero, then the detector only sees the imbalance"
   ],
-  "annual_modulation": [
-   "Clock-comparison searches for an annual (Sun-distance) modulation of the electron-proton mass ratio: best existing amplitude constraint ~2.3e-16, with projections to ~1e-17 (summarized in arXiv:2504.07179, Table 1)",
-   "Claims of annual modulation of nuclear decay rates correlated with Sun distance have been tested and not confirmed (e.g., Pomme et al., Phys. Lett. B 761, 281 (2016))"
-  ],
-  "sr_clock_energy_eV": 1.7753213033707864,
-  "clock_bound_eV": 1.4380102557303372e-18
- }
+  "principle": "A null removes the carrier and carrier-proportional noise. It does NOT remove thermal noise or room noise at the sensor, and it removes any fingerprint that is itself proportional to the local pressure. The true floor at the dark port is thermal, not absolute nothing.",
+  "leak_budget": {
+    "72Hz_room_tone_trimmed": {
+      "inputs": {
+        "f_Hz": 72,
+        "path_m": 0.5,
+        "mic_position_error_m": 0.001,
+        "path_temperature_difference_K": 0.1,
+        "air_current_m_s": 0.05,
+        "amp_mismatch": 0.01,
+        "phase_mismatch_deg": 0.5,
+        "reflection_leak": 0.03
+      },
+      "terms": {
+        "amp_mismatch": 0.01,
+        "phase_mismatch_rad": 0.008726646259971648,
+        "position_error_rad": 0.0026363015274879385,
+        "temperature_gradient_rad": 0.0001124126525451108,
+        "air_current_rad": 9.601914071561546e-05
+      },
+      "combined_phase_rad": 0.009117362391083749,
+      "direct_null_dB": -37.352837326922284,
+      "reflection_leak_dB": -30.45757490560675,
+      "total_null_dB": -29.649879543615324,
+      "dominant": "reflections"
+    },
+    "72Hz_outdoors_or_damped_corner": {
+      "inputs": {
+        "f_Hz": 72,
+        "path_m": 0.5,
+        "mic_position_error_m": 0.001,
+        "path_temperature_difference_K": 0.1,
+        "air_current_m_s": 0.05,
+        "amp_mismatch": 0.003,
+        "phase_mismatch_deg": 0.2,
+        "reflection_leak": 0.005
+      },
+      "terms": {
+        "amp_mismatch": 0.003,
+        "phase_mismatch_rad": 0.003490658503988659,
+        "position_error_rad": 0.0026363015274879385,
+        "temperature_gradient_rad": 0.0001124126525451108,
+        "air_current_rad": 9.601914071561546e-05
+      },
+      "combined_phase_rad": 0.004376829767667412,
+      "direct_null_dB": -45.4953413645147,
+      "reflection_leak_dB": -46.020599913279625,
+      "total_null_dB": -42.73973457662422,
+      "dominant": "reflections"
+    },
+    "40kHz_levitator_scale": {
+      "inputs": {
+        "f_Hz": 40000.0,
+        "path_m": 0.02,
+        "mic_position_error_m": 1e-05,
+        "path_temperature_difference_K": 0.1,
+        "air_current_m_s": 0.05,
+        "amp_mismatch": 0.01,
+        "phase_mismatch_deg": 0.5,
+        "reflection_leak": 0.01
+      },
+      "terms": {
+        "amp_mismatch": 0.01,
+        "phase_mismatch_rad": 0.008726646259971648,
+        "position_error_rad": 0.014646119597155215,
+        "temperature_gradient_rad": 0.0024980589454469074,
+        "air_current_rad": 0.0021337586825692333
+      },
+      "combined_phase_rad": 0.01736249978578022,
+      "direct_null_dB": -33.931208638786224,
+      "reflection_leak_dB": -40.0,
+      "total_null_dB": -32.971704112739715,
+      "dominant": "position_error_rad"
+    },
+    "40kHz_position_100um": {
+      "inputs": {
+        "f_Hz": 40000.0,
+        "path_m": 0.02,
+        "mic_position_error_m": 0.0001,
+        "path_temperature_difference_K": 0.1,
+        "air_current_m_s": 0.05,
+        "amp_mismatch": 0.01,
+        "phase_mismatch_deg": 0.5,
+        "reflection_leak": 0.01
+      },
+      "terms": {
+        "amp_mismatch": 0.01,
+        "phase_mismatch_rad": 0.008726646259971648,
+        "position_error_rad": 0.14646119597155213,
+        "temperature_gradient_rad": 0.0024980589454469074,
+        "air_current_rad": 0.0021337586825692333
+      },
+      "combined_phase_rad": 0.14675772383412888,
+      "direct_null_dB": -16.612608538422492,
+      "reflection_leak_dB": -40.0,
+      "total_null_dB": -16.592745228396726,
+      "dominant": "position_error_rad"
+    },
+    "broadband_song_5kHz_edge_room": {
+      "inputs": {
+        "f_Hz": 5000,
+        "path_m": 0.5,
+        "mic_position_error_m": 0.001,
+        "path_temperature_difference_K": 0.1,
+        "air_current_m_s": 0.05,
+        "amp_mismatch": 0.01,
+        "phase_mismatch_deg": 0.5,
+        "reflection_leak": 0.03
+      },
+      "terms": {
+        "amp_mismatch": 0.01,
+        "phase_mismatch_rad": 0.008726646259971648,
+        "position_error_rad": 0.18307649496444017,
+        "temperature_gradient_rad": 0.007806434204521585,
+        "air_current_rad": 0.006667995883028853
+      },
+      "combined_phase_rad": 0.1835716752320384,
+      "direct_null_dB": -14.68009507375151,
+      "reflection_leak_dB": -30.45757490560675,
+      "total_null_dB": -14.566761823849268,
+      "dominant": "position_error_rad"
+    }
+  },
+  "leak_budget_notes": "Reflection leak ASSUMED: -30 dB in a room after trimming at the mic position (trim cancels the total field only at the trim frequency and point), -46 dB outdoors/damped, -40 dB at levitator scale with absorber. Position error dominates at 40 kHz (lambda 8.6 mm): 10 um of mic/droplet offset already costs ~-37 dB. A broadband song null is limited by the highest frequencies.",
+  "thermal_floor_air": {
+    "formula": "p_n^2 per Hz = 4 pi k T rho f^2 / c (thermal radiation noise of the medium seen by a small omnidirectional receiver; Mellen, J. Acoust. Soc. Am. 24, 478 (1952), derived for water; the same mode-counting result applies to air. Sivian & White, J. Acoust. Soc. Am. 4, 288 (1933) give a piston-in-wall value 3 dB higher. Check: the Mellen form reproduces the textbook sea thermal-noise level of -15 dB re 1 uPa^2/Hz at 1 kHz)",
+    "per_frequency": {
+      "72": {
+        "Pa_per_rtHz": 9.617531621845018e-10,
+        "dB_SPL_per_rtHz": -86.35932745499142
+      },
+      "1000": {
+        "Pa_per_rtHz": 1.335768280811808e-08,
+        "dB_SPL_per_rtHz": -63.50597738361679
+      },
+      "40000": {
+        "Pa_per_rtHz": 5.343073123247232e-07,
+        "dB_SPL_per_rtHz": -31.464777557057538
+      }
+    },
+    "band_20Hz_20kHz_dB_SPL": 0.7537099347630805,
+    "note": "Real microphones are limited by their own membrane/electronics noise first: good measurement MEMS/electret mics are ~20-30 dBA SPL self-noise, about 45 dB above the air's thermal floor per root-Hz at 1 kHz (25 dBA spread over ~20 kHz is about -18 dB SPL/rtHz vs -63.5). So the practical dark-port floor is the mic, then room noise, and finally air thermal noise."
+  },
+  "droplet_brownian_floor": {
+    "x_rms_m": 5.118242480811455e-10,
+    "force_noise_N_per_rtHz": 5.2552264826579434e-14,
+    "note": "1 mm oil droplet in the 40 kHz node (equipartition; fluctuation-dissipation with Stokes drag)"
+  },
+  "laser_lever_floor": {
+    "photons_per_frame": 136247778113.15694,
+    "shot_noise_centroid_m": 2.7091639357501474e-09,
+    "pixel_centroid_floor_m": 2.0833333333333336e-05,
+    "slope_floor_shot_rad_single": 6.772909839375368e-10,
+    "slope_floor_pixel_rad_single": 5.208333333333334e-06,
+    "verdict": "Pixel/centroid limit (~2e-5 m) dominates the shot-noise limit (~3e-09 m) by orders of magnitude; the phone camera, not light quanta, sets the floor."
+  },
+  "dark_vs_bright": {
+    "model": "noise_bright^2 = (sigma_carrier*A)^2 + n_add^2; noise_dark^2 = (sigma_carrier*A*null)^2 + n_add^2 + leak_drift^2. sigma_carrier (calibration/fluctuation) = 1% ASSUMED; n_add = room noise 35 dB SPL vs 94 dB carrier (-59 dB) ASSUMED; leak drift = 30% of the leak ASSUMED.",
+    "cases": {
+      "72Hz_room_tone_trimmed": {
+        "null_dB": -29.649879543615324,
+        "gain_fingerprint_independent_of_drive_dB": 0.10134063732623669,
+        "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
+        "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
+      },
+      "72Hz_outdoors_or_damped_corner": {
+        "null_dB": -42.73973457662422,
+        "gain_fingerprint_independent_of_drive_dB": 12.23425774205694,
+        "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
+        "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
+      },
+      "40kHz_levitator_scale": {
+        "null_dB": -32.971704112739715,
+        "gain_fingerprint_independent_of_drive_dB": 3.360134983771596,
+        "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
+        "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
+      },
+      "40kHz_position_100um": {
+        "null_dB": -16.592745228396726,
+        "gain_fingerprint_independent_of_drive_dB": -12.90293772747857,
+        "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
+        "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
+      },
+      "broadband_song_5kHz_edge_room": {
+        "null_dB": -14.566761823849268,
+        "gain_fingerprint_independent_of_drive_dB": -14.927889340153818,
+        "gain_fingerprint_proportional_to_local_pressure_dB": "<= 0 (the null removes the fingerprint too; no gain)",
+        "gain_fingerprint_on_velocity_or_gradient_dB": "same as drive-independent (pressure node = velocity antinode: velocity-coupled terms survive)"
+      }
+    },
+    "per_term": {
+      "T1_note_locked_force": "drive-independent -> dark-port gain applies",
+      "T2_non_reciprocal": "proportional to drive -> no gain (measure at bright port)",
+      "T3_still_point_damping": "defined at the still point; damping read from ring-down/threshold, gain from removing carrier fluctuation",
+      "T4_B_acoustic_coupling": "spin readout, carrier-independent -> small benefit (less acoustic streaming torque at the null)",
+      "T5_yukawa": "carrier-independent but excluded anyway",
+      "T6_timing_locked_streaming": "streaming ~ |v|^2, maximal at a pressure node -> survives; dark port is natural place"
+    }
+  },
+  "hidden_fuel": {
+    "label": "HYPOTHETICAL what-if, analogy level",
+    "solar_nu_flux_cm2_s": 65000000000.0,
+    "cross_section_cm2": 1e-44,
+    "mean_deposit_eV_ASSUMED": 200000.0,
+    "interactions_per_atom_per_s": 6.5e-34,
+    "years_between_interactions_per_atom": 4.8747197036170425e+25,
+    "energy_per_atom_eV_per_s": 1.3e-28,
+    "ratio_to_13p6eV_per_s": 9.558823529411765e-30,
+    "per_kg_water_interactions_per_s": 6.513e-08,
+    "per_kg_W": 2.0867652000000003e-21,
+    "clocks": [
+      "Aeppli et al., PRL 133, 023401 (2024): JILA Sr lattice clock, total systematic uncertainty 8.1e-19",
+      "Brewer et al., PRL 123, 033201 (2019): NIST Al+ quantum-logic clock, 9.4e-19 systematic uncertainty, 1.2e-15/sqrt(tau) stability"
+    ],
+    "annual_modulation": [
+      "Clock-comparison searches for an annual (Sun-distance) modulation of the electron-proton mass ratio: best existing amplitude constraint ~2.3e-16, with projections to ~1e-17 (summarized in arXiv:2504.07179, Table 1)",
+      "Claims of annual modulation of nuclear decay rates correlated with Sun distance have been tested and not confirmed (e.g., Pomme et al., Phys. Lett. B 761, 281 (2016))"
+    ],
+    "sr_clock_energy_eV": 1.7753213033707864,
+    "clock_bound_eV": 1.4380102557303372e-18
+  }
 }

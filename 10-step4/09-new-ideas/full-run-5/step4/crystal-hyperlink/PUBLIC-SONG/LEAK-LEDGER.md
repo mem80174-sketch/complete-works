@@ -1,6 +1,6 @@
 # LEAK-LEDGER 
 
-Credit: the project, with the AI assistant review (Grok Bot). Code: `digital-twins/leak_ledger.py`.
+Credit: the project, with the AI assistant review (project-tooling). Code: `digital-twins/leak_ledger.py`.
 
 Could a leak be a diamond in the rough? Sometimes, yes. The cosmic microwave background began as an unexplained antenna excess (Penzias & Wilson 1965), and the first pulsar began as 'scruff' on a chart (Bell 1967; Hewish et al. 1968). Both survived because they were logged, re-measured, and failed every mundane explanation. This ledger does that for every channel.
 

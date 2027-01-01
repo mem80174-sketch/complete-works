@@ -1,4 +1,4 @@
-# PN-5A packet (JX-PPA-024A)
+# PN-5A packet (JX-Spec 024A)
 
 Monday, November 30, 2026, America/Los_Angeles. Draft packet for the review. **Nothing filed, sent, or paid.**
 
@@ -27,6 +27,6 @@ Monday, November 30, 2026, America/Los_Angeles. Draft packet for the review. **N
 
 ## Final Pre-Filing Fix Update (Dec 17, 2026)
 - Current sheet counts: specification 5 pages + drawings 10 sheets = 15 total sheets (0 claims in provisional; <= 100 sheets, $65.00 Micro Entity fee with signed PTO/SB/15A and Customer Number REDACTED_CUSTOMER_NUMBER).
-- Suggested MYSTERIUM docket: `MYSTERIUM-PN5A-001` (legacy cross-reference: `JX-PPA-024A`).
+- Suggested MYSTERIUM docket: `MYSTERIUM-PN5A-001` (legacy cross-reference: `JX-Spec 024A`).
 - Added mandatory tamper protection (2010, 2012, 2014, 2016, 2018), numbered 8-step physical assembly sequence, and FIG. 9; moved counsel/counsel note to `private-claims-and-counsel/`.
 - **HOLD:** Remains on hold pending counsel's export-control review before filing.

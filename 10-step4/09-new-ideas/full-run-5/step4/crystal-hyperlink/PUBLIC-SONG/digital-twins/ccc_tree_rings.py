@@ -13,7 +13,7 @@ import numpy as np, healpy as hp, json, os, time
 from astropy.io import fits
 from scipy.stats import ks_2samp
 HERE = os.path.dirname(os.path.abspath(__file__)); rng = np.random.default_rng(446088); R = {}
-PL = os.environ.get("PLANCK_DIR", "/workspace/baorewind-/planck")
+PL = os.environ.get("PLANCK_DIR", "repo-path/baorewind-/planck")
 CNS = int(os.environ.get("CCC_CNS", "16")); NSIDE = 128; FWHM_DEG = 1.0; NSIM = int(os.environ.get("CCC_NSIM", "100")); BCUT = 30.0
 RADII = np.arange(2.0, 20.01, 0.5); WIDTH = 0.5; ZTH = -3.0; nb = len(RADII)
 t0 = time.time()

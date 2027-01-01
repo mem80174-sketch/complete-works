@@ -1,6 +1,6 @@
 # write FINAL-RESULTS-SUPER-2026-11-19.md, SEALED-SUPER-2026-11-19.md and the 1-page summary from ck/super_numbers.json. usage: make_reports.py <final combine round>
 import json, sys, os
-CF=sys.argv[1]; N=json.load(open("ck/super_numbers.json")); FS="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"
+CF=sys.argv[1]; N=json.load(open("ck/super_numbers.json")); FS="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"
 P=lambda x: "n/a" if x is None else f"{100*x:+.1f}%"
 H=N["headline"]; d70=H["decode-70B-b256-8k"]; G=N["g2"]
 def g3(item,key="best",fmt="{:.4g}"): return " / ".join(fmt.format(G[f"{item}|{c}"][key]) for c in ("worst","middle","best"))

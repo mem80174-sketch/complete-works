@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Day-1 audit report generator (Dec 11, 2026). Writes only into the two audit folders.
 import json, csv, re, os, subprocess, datetime
-B='/workspace/legal/09-new-ideas/'; L='/workspace/legal/'
+B='repo-path/legal/09-new-ideas/'; L='repo-path/legal/'
 PRIV=L+'trade-secrets-private/DAY1-PRIVATE-AUDIT-DEC11/'; PUB=B+'DAY1-FULL-AUDIT-DEC11/'
 J=json.load(open(PRIV+'scan-results.json')); SC=json.load(open(PRIV+'serial-crosscheck.json')); PX=json.load(open(PRIV+'private-crosscheck.json'))
 cfg=json.load(open(B+'COMBINED-CLAIMS-REVIEW-DEC11/scripts/phase3-claims.json'))

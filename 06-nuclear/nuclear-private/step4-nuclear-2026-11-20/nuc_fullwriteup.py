@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os, subprocess, datetime
 NP = os.path.dirname(os.path.abspath(__file__)); os.chdir(NP)
-PDF = "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/s4_pdf.py"
+PDF = "repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/s4_pdf.py"
 now = datetime.datetime.now.strftime("%Y-%m-%d %H:%M (America/Los_Angeles)")
 def demote(t, n=2):
     out = []; fence = False

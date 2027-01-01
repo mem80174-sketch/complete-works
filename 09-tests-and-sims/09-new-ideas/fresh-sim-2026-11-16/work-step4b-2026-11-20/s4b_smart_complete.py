@@ -26,8 +26,8 @@ from pathlib import Path
 
 os.umask(0o077)
 
-WORK = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
-LEGAL = Path("/workspace/legal")
+WORK = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+LEGAL = Path("repo-path/legal")
 OUT = WORK / "smart-complete--"
 STATUS = WORK / "STEP4-SMART-RUN-STATUS.md"
 CLAIMS = {

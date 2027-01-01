@@ -8,16 +8,16 @@ Input classes (per input found in an item's executed sims):
   QUESTION   an optional-chosen value with no source in the words: listed as a hint-free question (no suggested value); nothing put in its place
 Ready note (;  wording): an item has CEILING-TEST CHECKS ALL TRUE ON PAPER only when an executed item sim whose option tables are the alternatives did not move on pass 2 and the full combine loop's P line did not move on pass 2, every serving sim executed in this run,
 no QUESTION input sits on its lines, and the Nov 18 W/M/B pass executed for it. Real-world measured is NOT the test. No legal or filing conclusion is written."""
-import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4448u  #  full write guard
+import sys as _gs; _gs.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import guard_t4448u  #  full write guard
 
 import re as _re, json as _js
-_C=_js.load(open('/workspace/legal/09-new-ideas/full-run-/step4/combine--fin28/COMBINE-.json')); _CLAST=_C['last_msgs'][-1] if isinstance(_C['last_msgs'][-1],str) else str(_C['last_msgs'][-1])  # : latest combine (fin11)
-_ids=_re.findall(r'^(t\d+u)\s+[—-]+\s',open('/workspace/legal/WORDS-MASTER.txt',encoding='utf-8',errors='replace').read,_re.M); _LLAST=max(_ids,key=lambda x:int(x[1:-1]))
+_C=_js.load(open('repo-path/legal/09-new-ideas/full-run-/step4/combine--fin28/COMBINE-.json')); _CLAST=_C['last_msgs'][-1] if isinstance(_C['last_msgs'][-1],str) else str(_C['last_msgs'][-1])  # : latest combine (fin11)
+_ids=_re.findall(r'^(t\d+u)\s+[—-]+\s',open('repo-path/legal/WORDS-MASTER.txt',encoding='utf-8',errors='replace').read,_re.M); _LLAST=max(_ids,key=lambda x:int(x[1:-1]))
 _WORDS_CURRENT=(_re.search(r't\d+u',_CLAST) is not None and _re.search(r't\d+u',_CLAST).group(0)==_LLAST)
 print('words current',_WORDS_CURRENT,_CLAST[:40],_LLAST)
 import json,re,collections,time,sys
-S='/workspace/legal/09-new-ideas/full-run-/'
-sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import loader_t4448u as LW
+S='repo-path/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); sys.path.insert(0,'repo-path/legal/09-new-ideas/full-run-/step4'); import loader_t4448u as LW
 import json,re,collections,time,sys
 L=json.load(open(S+'step4/LOOP-RESULTS-.json')); SIMS=L['sims']
 _IS=json.load(open(S+'ITEM-SIMS-.json')); RULE=_IS['record_rows']; SEALED=set(_IS['sealed (named only; no sim)'])
@@ -31,7 +31,7 @@ LINE2SIM={(_r['serves'][0],_t.get('line_n')):_i for _i,_r in _IS['sims'].items f
 POINTER={'-backfill--organizers':'record only, not a sim: its record has no callable, no table, no worst/mid/best and no verdict (status "needs_sim (kept; covered by the LIB sims named in the registry note)", stage 1 "no_callable_in_record"); models_notexec_.py line 39 names its physics sim sim_backfill__organizers_, which serves exactly the same list (#87, , , HALSR1) and executed; dropped from serving_sims, not counted as executed'}
 T=json.load(open(S+'TIERS-CMP-.json')); N18=json.load(open(S+'NOV18-WMB-.json'))['items']   # : no spread left as a question
 SR=json.load(open(S+'SEPARATE-PHYSICS-RANKINGS-.json'))
-MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+MT=open('repo-path/legal/INVENTIONS-MASTER.md').read
 IMP=json.load(open(S+'IMPROVE-LOOP-.json')); IC=IMP['counts']; LWI=IMP['linewalk']['items']
 import hashlib as _hl
 _IRF=json.load(open(S+'IDEA-RANKS-.json')); _IR=_IRF['lines']
@@ -129,7 +129,7 @@ for _k in list(serv):
 SUPERSEDED=collections.defaultdict(list)
 MARK=re.compile(r'item-specific (?:model|number) (?:stays needs_sim|not derived)|never a public stand-in|stays needs_sim|SWEEP|EXAMPLE|\bassumed\b|\bASSUMED\b|\bguess\w*|PUBLIC|public',re.I)
 import json as _jw
-_WK=_jw.load(open('/workspace/legal/09-new-ideas/full-run-/WALKS-.json'))
+_WK=_jw.load(open('repo-path/legal/09-new-ideas/full-run-/WALKS-.json'))
 REPL={'LIB-creature_hybrid_modules_','LIB-creature_apply_across_376','sim_q390_gyro_power_','LIB-prism_eye_heat_','LIB-ice_cold_store_341','LIB-inline_cleaner_','LIB-syldrun_regen_','LIB-hbm_stack_thermal_','LIB-hunger_insitu_325','LIB-debt_path_216','LIB-redundancy_74','LIB-sec_redundancy_78','LIB-space_shutdown_','LIB-space_shutdown__handled','LIB-sw_target_thin_','LIB-cooling_reuse_all_','sim_q393_vessel_fit_','sim_q394_powering_'}   # : every input of these sims walked over its bounded range or until the output stopped moving (WALKS-.json)
 def classify(sim,ctx):
     c=ctx

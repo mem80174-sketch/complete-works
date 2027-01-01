@@ -1,5 +1,5 @@
 import json,collections,re
-rows=[json.loads(l) for l in open('/workspace/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl')]
+rows=[json.loads(l) for l in open('repo-path/legal/day-one-rebuild-2026-12-29/WORDS-COMPLETE.jsonl')]
 print(len(rows))
 ids=[r['id'] for r in rows]
 print(collections.Counter(r['kind'] for r in rows))

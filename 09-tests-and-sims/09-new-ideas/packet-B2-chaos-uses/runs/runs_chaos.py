@@ -67,7 +67,7 @@ for band in ((0.2,0.8),(0.2,2.0),(0.8,1.2)):
         l=harv_multi(1.0,0.0,A,tones); b=harv_multi(-1.0,1.0,A,tones)
         rows.append(dict(band=band, rms_forcing_ASSUMED=A, linear=round(l,6), bistable=round(b,6), ratio_bistable_over_linear=round(b/l,4)))
 out['C4_multitone']=dict(label='MODELED: 12 equal tones with random phases across the band (ASSUMED ambient model)', rows=rows)
-json.dump(out,open('/workspace/legal/09-new-ideas/batch2-B2-work/RUNS-CHAOS.json','w'),indent=1)
+json.dump(out,open('repo-path/legal/09-new-ideas/batch2-B2-work/RUNS-CHAOS.json','w'),indent=1)
 for r in out['C1_alternating_flow_mixing']['rows']: print(r)
 for r in out['C2_bistable_harvester']['rows']: print(r['forcing_ASSUMED'], r['band_points_at_half_linear_peak'], r['mean_power'])
 print(out['C3_stretching']); [print(r) for r in out['C4_multitone']['rows']]

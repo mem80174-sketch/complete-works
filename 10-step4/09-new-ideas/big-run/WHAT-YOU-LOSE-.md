@@ -2,7 +2,7 @@
 
 As of | America/Los_Angeles. 100% the project (sole inventor). Read-only audit. **No filing, draft, or claim was changed. Nothing was filed, sent, or paid.** This is not legal advice and not an examination result. counsel/counsel confirms. Sealed, nuclear, and military items are named only.
 
-**The words (verbatim, the, logged after backup):** "." "Ok so you checked filings and compared?"
+**The words (verbatim, the, logged after backup):** "." "accordingly you checked filings and compared?"
 
 **What this is.** An honest downside pass across every filed provisional (PPA-1–6, FS-A…G, PPA-14–18) and the unfiled drafts (PPA-19, 20A, 20B, NP-1–6). It uses the prior-art already on the box (`04-novelty/NOVELTY-REPORT.md`, packet PRIOR-ART / lawyer-flag notes, `PRIOR-ART-.md` including the  section, `FILINGS-CROSSCHECK-.md`, `ANIMAL-COMBOS-DEPLOY-.md`, Lean certificate refutations in the  run). It does **not** invent new patent numbers. Where a family never got a named-ID search, that is said plainly. Provisionals are not examined; "lose" here means: scope the owner is unlikely to keep at nonprovisional/PCT examination, rights already gone, or a simulated worst-case that undercuts a story the owner might want to tell.
 

@@ -84,5 +84,5 @@ hold={}
 for H in (0.05,0.2,1.0):
     hold[f"H={H:g} m"]={"rho_g_H_Pa":gel["rho"]*g*H,"min_tau_y_to_stand_free_Pa_approx":gel["rho"]*g*H/ (2.0)}   # ~rho g H/2 scale (vane/slump criterion, order of magnitude)
 R["gel_free_standing_yield_stress"]=hold
-json.dump(R,open("/workspace/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/gem_civil_results.json","w"),indent=1)
+json.dump(R,open("repo-path/legal/09-new-ideas/GAP-SIMS-AND-BENCHMARKS-DEC11/results/gem_civil_results.json","w"),indent=1)
 print("done")

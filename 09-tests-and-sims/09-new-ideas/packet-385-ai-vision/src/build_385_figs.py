@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # MYSTERIUM-VIS-001 (#385) drawings, Dec 11, 2026
-import sys; sys.path.insert(0, '/workspace/legal/09-new-ideas/packet-385-ai-vision/src')
+import sys; sys.path.insert(0, 'repo-path/legal/09-new-ideas/packet-385-ai-vision/src')
 from gap_common import *
-P = '/workspace/legal/09-new-ideas/packet-385-ai-vision'
+P = 'repo-path/legal/09-new-ideas/packet-385-ai-vision'
 def fig1():
     s = ''; ys = [140, 250, 360, 470, 640, 760]; x, w, h = 170, 360, 70
     s += B(x, ys[0], w, h, 'visual input', 12710)

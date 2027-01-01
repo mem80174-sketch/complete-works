@@ -45,7 +45,7 @@ Works with: the tsunami stopper, the hurricane stoppers, the spider family, Heli
 - Filing of 12/01/2026 (64/209,409), T/31.txt:2502-2515: Flexible load without oversizing.
 - Filing of 12/01/2026 (64/209,410), T/32.txt:804-869: Tunnel bores, multi-use annulus, drag-array power, routing and version 1.
 - Filing of 12/01/2026 (64/209,410), T/32.txt:1007-1041: Ground-side desalination, downhill turbines and fault crossing.
-- Filing of 12/01/2026 (64/209,410), T/32.txt:1136-1146: The Grok-written water model.
+- Filing of 12/01/2026 (64/209,410), T/32.txt:1136-1146: The project-tooling-written water model.
 - Filing of 12/01/2026 (64/209,410), T/32.txt:1501-1510: Secondary inland transport.
 - Filing of 12/12/2026 (64/218,617), T/36.txt:2184-2223: Later parts and assembly for the master flush and network.
 - Filing of 12/12/2026 (64/218,617), T/36.txt:2367-2384: Later parts and assembly for the section doors.
@@ -72,14 +72,14 @@ Works with: the tsunami stopper, the hurricane stoppers, the spider family, Heli
 - Spider units building and maintaining the network, and the first-phase plan, have no entries of their own. Related: intakes cleaned by spider units (T/31.txt:2472) and tunnel inspection units (T/31.txt:2155, T/32.txt:449).
 - The nose and eye sensors are not in these sections.
 - The link to Dataplex is not in the Dataplex filing. The crater-sea filing connects data halls to ocean tunnels (T/41.txt:1533-1545).
-- Brine mineral recovery and fiber and power in the tunnel came from the Grok replies, not the prompts. The Grok-written model was accepted (Nov 27 card).
+- Brine mineral recovery and fiber and power in the tunnel came from the project-tooling replies, not the prompts. The project-tooling-written model was accepted (Nov 27 card).
 - The original plan was public. The chat dates from Aug 20, 2026 and was posted on X on Sep 29, 2026, with an Aug 20 X post about the idea. Counsel should confirm the dates.
 - The catalog entries attach unrelated partners and quotes, such as optical memory for the master flush (T/29.txt:490-501).
 
 ## Assumed values (not measured)
 
 - Given value: None.
-- Assumed value: All capacity, cost, energy, timeline, gate height and flush timing figures. The version 1 figures came from the Grok chat.
+- Assumed value: All capacity, cost, energy, timeline, gate height and flush timing figures. The version 1 figures came from the project-tooling chat.
 
 ## Parts, assembly and drawings
 

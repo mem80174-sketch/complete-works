@@ -2,7 +2,7 @@
 """PHASE C: math, physics and quantum checks for the redo (independent of the sims where possible). Writes results/checks_redo.json. PASS/FAIL printed."""
 import json, math, random, os
 import c_media as C, c_places as P, media_lib as L
-H="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; MAT=C.MATS
+H="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; MAT=C.MATS
 R=json.load(open("results/media.json")); S=json.load(open("results/media_stack.json")); G=json.load(open("results/gaps.json"))
 CH=[]; kB=1.380649e-23; sig=5.670374419e-8
 def chk(i,t,ok,d,k): CH.append(dict(id=i,title=t,pass_=bool(ok),detail=d,kind=k)); print(("PASS " if ok else "FAIL ")+i+" "+t+" | "+d)

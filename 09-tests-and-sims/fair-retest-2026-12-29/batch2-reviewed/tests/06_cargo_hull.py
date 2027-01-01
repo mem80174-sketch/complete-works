@@ -1,5 +1,5 @@
 import json, math
-src=open('/workspace/legal/fair-retest-2026-12-29/batch2-other/tests/06b_cargo_hull.py').read().split('o={}')[0]
+src=open('repo-path/legal/fair-retest-2026-12-29/batch2-other/tests/06b_cargo_hull.py').read().split('o={}')[0]
 ns={}; exec(src,ns)
 H=ns['holtrop']; KT=ns['KT']; rho=ns['rho']; nu=ns['nu']; g=ns['g']
 o={}

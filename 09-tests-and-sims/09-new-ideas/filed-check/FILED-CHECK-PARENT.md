@@ -8,7 +8,7 @@ Written Thursday, Dec 3, 2026 (America/Los_Angeles, PT). Draft for the parent to
 - **Receipt list.** The parent checked that Patent Center Receipt History shows exactly these 34 application numbers. PN-8H, PN-9C and JX-PPA-040 are not on it.
 - **Each filing stands on its own date.** Under 37 CFR 1.53(c), a provisional application cannot be amended after filing except to comply with the statute and regulations. A later provisional is a new application with its own filing date and does not change the earlier PDFs. Where an item first appears in a later filing, this file names that filing and its date only. It does not treat the later filing as changing the earlier one.
 - **Max records.** "At its limit", "max improve", "full combine", "step 4" and "max to ceiling" are treated as one thing here. For each filing or group, the record on disk before filing is quoted with its file and date, and its kind is stated. Real-world measurement is not required for maxed. An ASSUMED paper input is still listed as a gap.
-- **Numbers.** A number is listed as ASSUMED only where the local spec or its run record labels it assumed and the words search found no source for it in the words, the drawing notes or the packet approved. A string trace of every number-with-unit in each spec against the words and saved Grok shares is in parent-pass/numtrace.tsv. A string match there does not prove the source, and a miss does not make a number assumed. None of those misses is called ASSUMED here.
+- **Numbers.** A number is listed as ASSUMED only where the local spec or its run record labels it assumed and the words search found no source for it in the words, the drawing notes or the packet approved. A string trace of every number-with-unit in each spec against the words and saved project-tooling shares is in parent-pass/numtrace.tsv. A string match there does not prove the source, and a miss does not make a number assumed. None of those misses is called ASSUMED here.
 - **Hand reads.** Every not_found_rows item and the worker-flagged items are in parent-pass/items-notes.tsv (filing, item, the words, message id and date, in this spec, not in this spec, in a later filed spec, how it was read). On disk there is no single list titled "28 worker-flagged items". This pass used the earlier pass's hand_items, its words-after-filing items (PPA-5 #354 and #370, PPA-15 #302 and #336, PPA-17 #347) and its rows moved to held PN-8H before filing (PN-8A #58 and #341, PN-8BC #322, #323, #365, #369 and #375, PN-8D #36, #318, #354 and #370). With PN-8BC #366, PN-9A #380/#381/wafer and PN-9B #378, that is about 28.
 - **Labels.** Searched in every local spec: UNFILED DRAFT, optional design choice, optional PROPOSAL, ASSUMPTION FLAG, PROPOSED, NOT FILED, DRAFT, TODO/TBD, "not stated in filed text". They are listed with pages, as they appear in the local PDFs.
 - **Upload-file uncertainty.** PPA-16 and PPA-18 folders also hold a COMBINED-upload-set.pdf. For PPA-20C, v1 and v2 are both on disk and no record says which was uploaded. This file names the spec PDF the CSV used and does not call any one of them the filed file.
@@ -18,7 +18,7 @@ Written Thursday, Dec 3, 2026 (America/Los_Angeles, PT). Draft for the parent to
 
 The local PPA-5 spec (64/205,008, filed) says no electric power is beamed: p.2 [0006] and claim 1 (p.5) "wherein no electric power is transmitted from the spacecraft to the ground"; p.4 [0018] "Only data crosses the atmosphere; no electric power is beamed from the compute block 100 to the ground"; the abstract (p.6) says the same. Energy reaches the ground only in return packs ([0007], [0019], claims 7-16). The words HelioMesh, Sunreach, Texas, hub, rectenna and receiver are not in it.
 
-The words say HelioMesh and Sunreach beam power to Earth and a Texas hub catches it: ; ; "...Sunreach was the new name for HelioMesh...." Before the filing written #0085 "." The Aug 18, 2026 Grok share "HelioMesh: Texas Beam Constellation Utility" (saved on the box Nov 27) has in the turn "Start with one beam into Texas" and "One receiver in West Texas".
+The words say HelioMesh and Sunreach beam power to Earth and a Texas hub catches it: ; ; "...Sunreach was the new name for HelioMesh...." Before the filing written #0085 "." The Aug 18, 2026 project-tooling share "HelioMesh: Texas Beam Constellation Utility" (saved on the box Nov 27) has in the turn "Start with one beam into Texas" and "One receiver in West Texas".
 
 No filed spec has HelioMesh or Texas. PN-8E1 p.39 part 5923 (receiver strips at solar farms) and PN-8E2 p.25 part 6143 (beacon-locked beams) are generic parts with their own date (USPTO Dec 1). The HelioMesh rows were moved to held PN-8H, which was not filed. That is a different kind of thing from the leftover labels in the Nov 30 specs, and it is reported separately.
 
@@ -48,7 +48,7 @@ Each filing lists: (a) what noted that is in the local spec; (b) what noted that
 Local spec PDF: (11 pages). Upload file: Named as the upload file in 10-filing-packet/FILING-PACKET-INDEX.md; SHA matches 10-filing-packet/SHA256SUMS.txt. File mtime (Nov 26 13:26-13:27 PT) is the box-restore time, so mtime cannot show it predates filing. Byte-for-byte identity with the USPTO copy is not proven on disk.
 
 - **(a)** Row #1 (src/starhitch.txt): "..." -> service and care vehicle with interlocked work bay and robot arm 54 (pp.3, 6-8, 10-11).
-- **(b)** Split body. The SPLITBAY Grok share, msg 1 (chat dated Nov 6, 2026; relayed, Nov 27): "Make the trailers split in two revealing a hydraulic ramp..."; (Nov 27): "?". Not in the PPA-1 local text. It is in PPA-20A p.6 and p.28 (filed Nov 30, 2026, own date).
+- **(b)** Split body. The SPLITBAY project-tooling share, msg 1 (chat dated Nov 6, 2026; relayed, Nov 27): "Make the trailers split in two revealing a hydraulic ramp..."; (Nov 27): "?". Not in the PPA-1 local text. It is in PPA-20A p.6 and p.28 (filed Nov 30, 2026, own date).
 - **(c)** Group A plus the PPA-1 to PPA-6 extra (above).
 - **(d)** No ASSUMED-labelled value in the local text.
 - **(e)** none found in local text (searched UNFILED DRAFT, optional design choice/PROPOSAL, ASSUMPTION FLAG, PROPOSED, NOT FILED, DRAFT, TODO/TBD)
@@ -96,7 +96,7 @@ Local spec PDF: (9 pages). Upload file: Named as the upload file in 10-filing-pa
 Local spec PDF: (7 pages). Upload file: Named as the upload file in 10-filing-packet/FILING-PACKET-INDEX.md; SHA matches 10-filing-packet/SHA256SUMS.txt. File mtime (Nov 26 13:26-13:27 PT) is the box-restore time, so mtime cannot show it predates filing. Byte-for-byte identity with the USPTO copy is not proven on disk.
 
 - **(a)** #0080 : "......" -> return packs: p.2 [0007], p.4 [0019], claims 7-16 (parachute or propulsive landing, claim 12 p.6). Orbital solar compute blocks, 100 MW block (p.3).
-- **(b)** Power beamed to Earth. Local spec text: p.2 [0006] and claim 1 (p.5) "wherein no electric power is transmitted from the spacecraft to the ground"; p.4 [0018] "Only data crosses the atmosphere; no electric power is beamed from the compute block 100 to the ground"; abstract p.6 the same. The words HelioMesh, Sunreach, Texas, hub, rectenna and receiver are not in it. The words: #0085 "."; ; ; "...Sunreach was the new name for HelioMesh...." Earlier record of the beam idea: the Aug 18, 2026 Grok share "HelioMesh: Texas Beam Constellation Utility" (saved on the box Nov 27 at private-log/grok-share-heliomesh-texas-nov11/), human turn: "Start with one beam into Texas"... "One receiver in West Texas"... "make the first option a workable utility not just a demo". Where filed: no filed spec has HelioMesh, Sunreach-as-beam or Texas. PN-8E1 p.39 part 5923 (1550 nm receiver strips at solar farms) and PN-8E2 p.25 part 6143 (beacon-locked beams) are generic parts (USPTO date Dec 1, own date). PN-8E1 p.48 names "item #4 (Sunreach orbital compute and return packs (PPA-5))" as a host name only. The HelioMesh rows #322, #323, #365, #369, #375 were moved to held PN-8H (not filed). Words after filing: #354 (Nov 29) hitch a ride / return on its own: not in any filed spec; #370 (/) built on Earth, completed in space: not in any filed spec.
+- **(b)** Power beamed to Earth. Local spec text: p.2 [0006] and claim 1 (p.5) "wherein no electric power is transmitted from the spacecraft to the ground"; p.4 [0018] "Only data crosses the atmosphere; no electric power is beamed from the compute block 100 to the ground"; abstract p.6 the same. The words HelioMesh, Sunreach, Texas, hub, rectenna and receiver are not in it. The words: #0085 "."; ; ; "...Sunreach was the new name for HelioMesh...." Earlier record of the beam idea: the Aug 18, 2026 project-tooling share "HelioMesh: Texas Beam Constellation Utility" (saved on the box Nov 27 at private-log/project-tooling-share-heliomesh-texas-nov11/), human turn: "Start with one beam into Texas"... "One receiver in West Texas"... "make the first option a workable utility not just a demo". Where filed: no filed spec has HelioMesh, Sunreach-as-beam or Texas. PN-8E1 p.39 part 5923 (1550 nm receiver strips at solar farms) and PN-8E2 p.25 part 6143 (beacon-locked beams) are generic parts (USPTO date Dec 1, own date). PN-8E1 p.48 names "item #4 (Sunreach orbital compute and return packs (PPA-5))" as a host name only. The HelioMesh rows #322, #323, #365, #369, #375 were moved to held PN-8H (not filed). Words after filing: #354 (Nov 29) hitch a ride / return on its own: not in any filed spec; #370 (/) built on Earth, completed in space: not in any filed spec.
 - **(c)** Group A plus the PPA-1 to PPA-6 extra (above).
 - **(d)** No ASSUMED-labelled value in the local text.
 - **(e)** none found in local text (searched UNFILED DRAFT, optional design choice/PROPOSAL, ASSUMPTION FLAG, PROPOSED, NOT FILED, DRAFT, TODO/TBD)
@@ -253,10 +253,10 @@ Local spec PDF: (16 pages). Upload file: Folder also has PPA-18-COMBINED-upload-
 
 - **(a)** #286-#289 (-). #245 time crystals p.6 (is a question); #288 energy-degradation cleaner p.5-6 §6.3 and the p.12 claim .
 - **(b)** Trace notes say the exact - texts were not relayed; wording built.
-- **(c)** Record before the filing (from the earlier pass): acis14-run/ACIS14-RESULTS.md: "Sims are first-order pointers, not proof. Unknowns OPEN"; #287 and #288 OPEN. No line says P would go no further.
+- **(c)** Record before the filing (from the earlier pass): ref-item14-run/ref-item14-RESULTS.md: "Sims are first-order pointers, not proof. Unknowns OPEN"; #287 and #288 OPEN. No line says P would go no further.
 - **(d)** No ASSUMED-labelled value in the local text.
 - **(e)** none found in local text (searched UNFILED DRAFT, optional design choice/PROPOSAL, ASSUMPTION FLAG, PROPOSED, NOT FILED, DRAFT, TODO/TBD)
-- **(f)** README: 'NOT in this packet: 09-tests-and-sims/09-new-ideas/acis14-run/sealed'.
+- **(f)** README: 'NOT in this packet: 09-tests-and-sims/09-new-ideas/ref-item14-run/sealed'.
 - **(g)** none survived the words search
 
 ### PPA-20C: 64/209,170, filed
@@ -268,7 +268,7 @@ Local spec PDF: (49 pages). Upload file: v1 (PPA-20C-specification.pdf, 9:04 AM)
 - **(c)** Group B (above).
 - **(d)** No ASSUMED-labelled value; 'not stated in filed text' notes on many pages.
 - **(e)** "optional design choice" (with "PROPOSED") p.1, 4, 8, 9, 10, 24, 25, 29, 30, 31, 42, 43, 47, 49; "not stated in filed text" p.6, 26-29, 31-42, 44-47.
-- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ACIS-14 sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
+- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ref-item sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
 - **(g)** none survived the words search
 
 ### PPA-19: 64/209,179, filed
@@ -280,7 +280,7 @@ Local spec PDF: (43 pages). Upload file: Only spec PDF in the packet folder; mti
 - **(c)** Group B (above).
 - **(d)** No ASSUMED-labelled value in the local text.
 - **(e)** none found in local text (searched UNFILED DRAFT, optional design choice/PROPOSAL, ASSUMPTION FLAG, PROPOSED, NOT FILED, DRAFT, TODO/TBD)
-- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ACIS-14 sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
+- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ref-item sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
 - **(g)** none survived the words search
 
 ### PPA-20A: 64/209,196, filed
@@ -292,7 +292,7 @@ Local spec PDF: (28 pages). Upload file: FILED-LOG says "v2 spec 28pp + drawings
 - **(c)** Group B (above).
 - **(d)** No ASSUMED-labelled value in the local text.
 - **(e)** "optional design choice" p.1, 4, 5, 7-13, 16, 19, 24, 26, 27; "PROPOSED" p.4, 7-13, 19; "UNFILED DRAFT" p.1.
-- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ACIS-14 sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
+- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ref-item sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
 - **(g)** none survived the words search
 
 ### PPA-20B: 64/209,206, filed
@@ -304,7 +304,7 @@ Local spec PDF: (26 pages). Upload file: FILED-LOG says "v2 spec 26pp + drawings
 - **(c)** Group B (above).
 - **(d)** No ASSUMED-labelled value in the local text.
 - **(e)** "optional design choice" p.3-7, 19-25; "PROPOSED" p.4-7, 21, 22; "UNFILED DRAFT" p.1.
-- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ACIS-14 sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
+- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ref-item sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
 - **(g)** none survived the words search
 
 ### PN-4: 64/209,213, filed
@@ -316,7 +316,7 @@ Local spec PDF: (14 pages). Upload file: Only spec PDF in the packet folder; mti
 - **(c)** Group B (above).
 - **(d)** p.1 and p.6: model numbers from ASSUMED inputs.
 - **(e)** "ASSUMPTION FLAG" p.13: the label says the part names, where-it-goes and what-it-does entries are the optional proposals and that each needs the sign-off before filing; "PROPOSED" p.13.
-- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ACIS-14 sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
+- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ref-item sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
 - **(g)** Q9
 
 ### PN-3: 64/209,221, filed
@@ -328,7 +328,7 @@ Local spec PDF: (7 pages). Upload file: Only spec PDF in the packet folder; mtim
 - **(c)** Group B (above). Extra for PN-3: run-pick5- RESULTS- (Nov 28), a fin/pump mode sweep on ASSUMED inputs.
 - **(d)** p.1, 3, 4, 6: pump classes about 2/10/50 kPa, loss coefficients, copper +1/4 to 1/3, sizes (chip 63 mm, tray 190 x 235 mm, rack 450 mm, campus 1 m), default shapes per liquid: ASSUMED. Claims 2-3 and 13 rest on ASSUMED values that the spec flags for the sign-off. RESULTS- line 3: "All performance numbers are model-only with ASSUMED inputs (pump classes C 2 / M 10 / P 50 kPa, loss coefficients K, fin multipliers)". Not found in the words (searched kPa, pump head/pressure, 63 mm, copper, pump class). "." (the quote; which 19 is not recorded).
 - **(e)** "ASSUMPTION FLAG" p.6 (same wording as PN-4 p.13).
-- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ACIS-14 sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
+- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ref-item sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
 - **(g)** Q1
 
 ### PN-6: 64/209,228, filed
@@ -340,7 +340,7 @@ Local spec PDF: (8 pages). Upload file: Only spec PDF in the packet folder; mtim
 - **(c)** Group B (above).
 - **(d)** p.1, 4, 6, 7: COP curve, prices, radiator exponent 1.3, leak-rate limits, 0.25-0.75 bar range, DHW options: ASSUMED / optional design choices. Prices: the #1245  "." Other values not found in the words.
 - **(e)** "optional design choice" p.1, 3, 4, 8 (p.1: "DHW options: ASSUMED optional design choices").
-- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ACIS-14 sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
+- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ref-item sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
 - **(g)** Q2, Q3
 
 ### PPA-20D: 64/209,236, filed
@@ -352,7 +352,7 @@ Local spec PDF: (13 pages). Upload file: Only spec PDF in the packet folder; mti
 - **(c)** Group B (above).
 - **(d)** No ASSUMED-labelled value in the local text.
 - **(e)** "PROPOSED" p.1, 3, 9, 12 (sub-assembly grouping and assembly order).
-- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ACIS-14 sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
+- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ref-item sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
 - **(g)** none survived the words search
 
 ### PN-7: 64/209,246, filed
@@ -364,7 +364,7 @@ Local spec PDF: (8 pages). Upload file: Only spec PDF in the packet folder; mtim
 - **(c)** Group B (above).
 - **(d)** p.1, 4, 7: store about 4/16/60 h, vault 1/3/10 kW, ice store 0.5/1/..., hydro wheel 0/40/120 W: ASSUMED. Not found in the words.  (the quote). Claim 26 p.7 says the size is "test-chosen"; itself says .
 - **(e)** "optional design choice" p.3, 4; "optional PROPOSAL" p.7 ("the earlier assumed cubic-metre figures are not claimed").
-- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ACIS-14 sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
+- **(f)** MASTER-SUMMARY- 'What is excluded': card P20 (held); sewage ride-through + solar trickle + spider dock ('not sure'); military sealed B-series (53) and C-series (3); five sealed Syldrun options; nuclear specifics; owner-stop keys/codes/timings; ref-item sealed lanes; trade-secret rows #296-#299, sealed #303/#304; PN-5A-D held for export check.
 - **(g)** Q4
 
 ### PN-8A: 64/209,401, filed (ET; USPTO date Dec 1)

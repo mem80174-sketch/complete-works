@@ -1,5 +1,5 @@
 import sys,os
-sys.path.insert(0,'/workspace/legal/09-new-ideas/translator-provisional-')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/translator-provisional-')
 import make_drawings as M
 M.OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'svg')
 class S2(M.S):

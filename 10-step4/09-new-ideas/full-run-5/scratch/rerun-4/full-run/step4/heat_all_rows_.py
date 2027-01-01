@@ -1,7 +1,7 @@
 """Q-HEAT-SPLIT scope ( 'all things'): apply #379 (3 gates) + #380 rooms + #381 magnetism + the  heat-vs-cooling re-score
 to EVERY inventions-master row #1-#381. Keyword class -> heat type / size; closable-gap from SIM-RESULTS- (sim, ASSUMED)."""
 import json, re
-D = json.load(open('IDDESC-.json')); SIM = json.load(open('/workspace/legal/09-new-ideas/run-fullrun-/step4/SIM-RESULTS-.json'))
+D = json.load(open('IDDESC-.json')); SIM = json.load(open('repo-path/legal/09-new-ideas/run-fullrun-/step4/SIM-RESULTS-.json'))
 rs = SIM['rescore']
 def cls(t):
     t = t.lower()

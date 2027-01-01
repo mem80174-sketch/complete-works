@@ -1,6 +1,6 @@
 import pymupdf, math
-SRC='/workspace/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/backups-pre-add-/02-MYSTERIUM-BUNDLE-001-DRAWINGS.pdf'
-OUT='/workspace/-add/draw-new.pdf'
+SRC='repo-path/legal/provisional-packets-new/MYSTERIUM-BUNDLE-001/backups-pre-add-/02-MYSTERIUM-BUNDLE-001-DRAWINGS.pdf'
+OUT='repo-path/-add/draw-new.pdf'
 K=(0,0,0)
 src=pymupdf.open(SRC)
 TOTAL=24

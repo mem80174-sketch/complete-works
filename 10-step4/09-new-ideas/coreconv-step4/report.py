@@ -10,7 +10,7 @@ def f(x):
 def wmb(k): v=R[k]; return f"{f(v['worst'])} / {f(v['mid'])} / {f(v['best'])} {v['unit']}"
 # ALL rows
 rows=[]
-for l in open('/workspace/legal/INVENTIONS-MASTER.md',encoding='utf-8'):
+for l in open('repo-path/legal/INVENTIONS-MASTER.md',encoding='utf-8'):
     m=re.match(r'^\| *(\d+) *\|([^|]*)\|',l)
     if m and int(m.group(1)) not in [r[0] for r in rows]: rows.append((int(m.group(1)),m.group(2).strip))
 SLOTRX=[('decode/execute/core',r'cpu|core|instruction|compare|decode|software|cuda|translator'),('converter',r'conver|adc|dac|serdes|analog|diode|prism'),('timing/clock',r'clock|timing|pulse|gate|holdgate|latch'),('paths/carriers',r'path|lane|cable|fiber|fibre|radio|light|laser|capsule|dot'),('thermal/materials',r'cool|heat|mat|gel|fluid|coat|material|boron|diamond|ice'),('control (Syldrun)',r'syldrun|control|brain|observer|security|bubble|swarm'),('structures/sites',r'rack|container|vehicle|hull|campus|fab|orbital|ship|pontoon|board|superunit')]

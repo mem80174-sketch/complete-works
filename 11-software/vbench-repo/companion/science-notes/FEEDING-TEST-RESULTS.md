@@ -2,7 +2,7 @@
 
 Run on 5 December 2026 . The plan was committed first in `FEEDING-TEST-PREREG.md` (commit `a0822a8`), and the twin code was written after that commit. Twin: `companion/figures/feeding_twin.py`; output numbers: `companion/figures/feeding_twin.json`; figure: `companion/figures/feeding-test-sensitivity.png`. Fixed seed 20261205. Run with `PYTHONPATH=src python3 companion/figures/feeding_twin.py` (about 5 seconds).
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 ## What this is, and what it is not
 

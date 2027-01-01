@@ -4,7 +4,7 @@ Status: pre-registered on 5 December 2026, before any hold-offset or lever-track
 
 This is a **sonification design test**, not a physics measurement. It asks whether the residual-scan pings in `PUBLIC-BAO-REWIND.mp3` are tied to the mock-array data independently of the rewind/replay sweep, or whether they move when the sweep's hold is raised. Nothing here is a detection, and nothing is claimed about the real sky. The arrays are from a twin run on mock catalogues; the real BOSS reconstruction was not run.
 
-Credit: the project, with the AI assistant review (Grok Bot).
+Credit: the project, with the AI assistant review (project-tooling).
 
 ## 1. What is being changed
 

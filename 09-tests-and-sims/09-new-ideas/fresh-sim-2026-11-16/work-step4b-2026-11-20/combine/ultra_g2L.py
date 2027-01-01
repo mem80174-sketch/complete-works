@@ -5,7 +5,7 @@ import os, sys, json, itertools, math, random
 R=int(sys.argv[1]); CAPO=sys.argv[2]; SET="f1"+CAPO
 INC="naion,cfrp,bas,aerographite,radfilm,cudia,fesc,basalt"
 os.environ.update(HISONLY="1",HIS_EXCLUDE="diamond",HIS_INCLUDE=INC,OMP_NUM_THREADS="1")
-FS="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; G1=FS+"/work-race-g1-2026-11-19"; C2=FS+"/work-check2-2026-11-19"
+FS="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; G1=FS+"/work-race-g1-2026-11-19"; C2=FS+"/work-check2-2026-11-19"
 sys.path.insert(0,G1); sys.path.insert(0,os.getcwd); sys.path.insert(0,FS+"/work-race2-2026-11-19"); sys.path.insert(0,C2)
 _c=os.getcwd; os.chdir(G1); import lib2, models2; from lane_util import lane_A; os.chdir(_c)
 sys.argv=["g2_check2.py","x",INC]

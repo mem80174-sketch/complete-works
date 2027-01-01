@@ -1,6 +1,6 @@
 # BUILD-ORDER 
 
-Credit: the project, with the AI assistant review (Grok Bot). Captain's staging. The reason for the order: **clean baselines first.** Each stage proves its own floor (with the twin and the KNOWN-FAINT calibration) before the next stage adds complexity, so any later oddity can be traced.
+Credit: the project, with the AI assistant review (project-tooling). Captain's staging. The reason for the order: **clean baselines first.** Each stage proves its own floor (with the twin and the KNOWN-FAINT calibration) before the next stage adds complexity, so any later oddity can be traced.
 
 ## TIER-1: home rig, under $300 (`PUBLIC-SONG/DETECTOR-BUILD.md`)
 1. **Oil laser lever.** The simplest, most sensitive channel. Establishes vibration and draft floors (twin `oil_lever`).

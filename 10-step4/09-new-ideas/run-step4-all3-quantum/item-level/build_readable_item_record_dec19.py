@@ -8,7 +8,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 os.umask(0o077)
-HERE = "/workspace/legal/09-new-ideas/run-step4-all3-quantum-/item-level-"
+HERE = "repo-path/legal/09-new-ideas/run-step4-all3-quantum-/item-level-"
 
 c_old = json.load(open(HERE + "/CHECKS-ITEM-LEVEL-.json", encoding="utf-8"))
 c = json.load(open(HERE + "/CHECKS-ITEM-LEVEL-DEC19.json", encoding="utf-8"))
@@ -59,7 +59,7 @@ KNOB_COLS = ["T1a","T1b","","T1d","T1e","T2a","T2b","","T2d","T3a","T3b","","X"]
 lines = []
 lines.append("# Step 4 All-3-Quantum Item-by-Item Private Records Check (Dec 19, 2026)")
 lines.append("")
-lines.append("Generated Saturday Dec 19, 2026 (America/Los_Angeles). This updated record sits beside the original  files without overwriting them and without modifying any filing packet file. Private, sealed, and trade-secret items are listed by ID only here; full descriptions and full message texts remain strictly inside /workspace/legal/trade-secrets-private/step4-item-level-/.")
+lines.append("Generated Saturday Dec 19, 2026 (America/Los_Angeles). This updated record sits beside the original  files without overwriting them and without modifying any filing packet file. Private, sealed, and trade-secret items are listed by ID only here; full descriptions and full message texts remain strictly inside repo-path/legal/trade-secrets-private/step4-item-level-/.")
 lines.append("")
 lines.append("## 1. Executive Summary: Before () vs After (Dec 19)")
 lines.append("")

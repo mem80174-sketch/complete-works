@@ -16,7 +16,7 @@ def det(img):
     k=np.array(cv2.dnn.NMSBoxes(b.tolist(),sc.tolist(),0.4,0.45)).reshape(-1)
     return np.concatenate([b[k],sc[k,None]],1) if len(k) else np.zeros((0,5))
 os.makedirs('cache2',exist_ok=True)
-clips=sorted(glob.glob('/workspace/x-*.mp4'))+['/workspace/aorus-z990.mp4','/workspace/extropic.mp4','/workspace/logicnlab-led.mp4']+sorted(glob.glob('/workspace/xvid/*.mp4'))
+clips=sorted(glob.glob('repo-path/x-*.mp4'))+['repo-path/aorus-z990.mp4','repo-path/extropic.mp4','repo-path/logicnlab-led.mp4']+sorted(glob.glob('repo-path/xvid/*.mp4'))
 for c in clips:
     out='cache2/'+os.path.basename(c)[:-4]+'.npz'
     if os.path.exists(out): continue

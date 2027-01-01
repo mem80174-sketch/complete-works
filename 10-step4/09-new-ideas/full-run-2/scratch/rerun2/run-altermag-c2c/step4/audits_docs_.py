@@ -1,6 +1,6 @@
 import json,re,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
-O='/workspace/legal/09-new-ideas/full-run-/scratch/rerun2/run-altermag-c2c-/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); from step4_loader import load
+O='repo-path/legal/09-new-ideas/full-run-/scratch/rerun2/run-altermag-c2c-/'
 R=json.load(open(O+'step4/COMBINE--RESULTS.json')); A=json.load(open(O+'step4/AUDIT-.json')); SR=json.load(open(O+'step4/SIM-RESULTS-.json'))
 M={m['id']:m for m in load}
 def q(i,n=300): return M[i]['txt'][:n].replace('|','/').replace('\n',' ')

@@ -12,7 +12,7 @@ import json, math, os
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-HERE = Path("/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
+HERE = Path("repo-path/legal/09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20")
 OUT_JSON = HERE / "STEP4-WAREHOUSE-CAPACITY-.json"
 OUT_MD = HERE / "STEP4-WAREHOUSE-CAPACITY-.md"
 

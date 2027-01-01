@@ -1,9 +1,9 @@
 
 import sys,re,subprocess,os
-sys.path.insert(0,'/workspace/legal/09-new-ideas/released-four-dec10'); sys.path.insert(0,'/workspace/legal/09-new-ideas')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/released-four-dec10'); sys.path.insert(0,'repo-path/legal/09-new-ideas')
 from build_common import md_pdf,pages
 from finish_packet import finish,leak_scan
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 def claimsof(t): return t.split('## 7. CLAIMS')[1].split('## 8. ABSTRACT')[0]
 def abswords(t): return len(t.split('## 8. ABSTRACT')[1].split())
 def latest(d,prefix):

@@ -85,7 +85,7 @@ def build:
      ["`work-keys-2026-11-18/`","c_keys.py, keys_sim.py, checks_keys.py, charts, results, pump-efficiency side runs"],
      ["`../IDEA-PRISM-OPTICAL-STACK.md`, `DECISIONS-ROUND-2026-11-17.md`","The  words, appended verbatim"],
      ["`../prism-concept/CONCEPT-PRISM-OPTICAL-STACK.md` §35, `CORRECTIONS-LOG.md` entry 47","Logged"],
-     ["`/workspace/legal/backups/FRESH-SIM-keys-20261118-pass3.tgz` (+ `.sha256`)","Snapshot"]])
+     ["`repo-path/legal/backups/FRESH-SIM-keys-20261118-pass3.tgz` (+ `.sha256`)","Snapshot"]])
     o+="\n---\n\n# PART B. The earlier full-redo report (unchanged), included so this is one combined report\n\n"
     b=open(FS/"FULL-REPORT-REDO-2026-11-18.md").read
     b="\n".join(("#"+l if l.startswith("#") else l) for l in b.split("\n"))

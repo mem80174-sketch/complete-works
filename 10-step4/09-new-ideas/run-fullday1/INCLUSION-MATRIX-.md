@@ -26,4 +26,4 @@ Verbatim inclusion audit: every one of the 2,669 messages in (day one through) w
 | Big + smaller beams, pulse / burst / constant |  | | light_pilot_burst_wdm_, throughput_absolute_bounds_ (HBIGSMALL1, HPULSEBURST1, HRAILTHRU1) |.test_pilot_helps_pointing_not_format, test_throughput_open_closed_split | the | pilot-beacon art public (US 7,609,972 B2) | none |
 | Reflect coating or mats, dimples filled with stuff, prism tech |  | | light_coat_dimple_fill_, dimple_carrier_drag_ (HREFLECTCOAT1, HDIMPLEFILL1, HPRISMTECH1) |.test_coat_dimple_fill, test_dimple_drag_window | the | microlens fills public | none |
 | Settle the three keepers |  | | keeper_verdicts_ (HKEEPERBUNDLE1) |.test_verdicts_modes_sealed | the | see screen | none promoted |
-| Please run | "Please run" | | this run | all | instruction done | no | none |
+| run | "run" | | this run | all | instruction done | no | none |

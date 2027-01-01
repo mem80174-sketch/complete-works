@@ -17,7 +17,7 @@ None. No still-open card is already fully answered in the words.
 7. **P34** (on-orbit rescue) — space-rescue spiders (return or house until a launch from Earth).
 8. **P31** (deployable desalination packs) — the Aug 20, 2026 water-plan share (desalination facility); not yet a pack-level difference.
 9. **P32** (dual-use utility tunnels) — same share (water-transfer tunnels); not yet dual-use.
-10. Weaker: **P30** (water storage in that share), **P33** (HelioMesh in the high-level words; Grok pitch text is not the), **P42** (P53 ice-store placement, related only), **P62** (prisms steer light; not a signal-applied layer), **P68** (pykrete origin + filed PPA-2 steps; still needs the grouping/order).
+10. Weaker: **P30** (water storage in that share), **P33** (HelioMesh in the high-level words; project-tooling pitch text is not the), **P42** (P53 ice-store placement, related only), **P62** (prisms steer light; not a signal-applied layer), **P68** (pykrete origin + filed PPA-2 steps; still needs the grouping/order).
 
 ## NONE
 

@@ -1,5 +1,5 @@
 import re,json,sys
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from docgen import topdf
 
 def low(s): return s[0].lower()+s[1:] if s else s

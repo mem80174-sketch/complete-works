@@ -1,6 +1,6 @@
 import json,re,collections,gen,merge,bundle_d
 from docs import md2pdf,TODAY,FEEURL,S
-ROOT='/workspace/legal/09-new-ideas/chain-coverage-'
+ROOT='repo-path/legal/09-new-ideas/chain-coverage-'
 L=gen.L; byid=gen.byid
 pk={'A':'JX-PPA-030-PN-8A','B':'JX-PPA-031-PN-8B','C':'JX-PPA-032-PN-8C','BC':'JX-PPA-031-PN-8BC','D':'JX-PPA-033-PN-8D'}
 bun={n:b for b in 'ABCD' for n in gen.BUN[b]['rows']}
@@ -11,7 +11,7 @@ for b in 'ABC':
         elif gen.keep_variant(v): inpk[v['id']]=b
 sealv={v['id'] for v in gen.SEALEDV}; holdv={v['id'] for v in gen.HOLDV}
 EXPORT={322:'space power beaming',323:'space power (sun ring)',365:'space residence units',375:'space power relay coordination',369:'ground receiving hub for space power',341:'trapped-ion quantum'}
-DISC={321:'v1 shared publicly on X (Grok share) Sep 29, 2026 — US grace period ends Sep 29, 2027; foreign rights likely lost for v1',322:'HelioMesh "came from grok too" — check whether any Grok share link was ever public',323:'same HelioMesh check',375:'same HelioMesh check'}
+DISC={321:'v1 shared publicly on X (Project-tooling share) Sep 29, 2026 — US grace period ends Sep 29, 2027; foreign rights likely lost for v1',322:'HelioMesh "came from project-tooling too" — check whether any Project-tooling share link was ever public',323:'same HelioMesh check',375:'same HelioMesh check'}
 R=[e for e in L if e['kind']=='ROW']
 def nm(e): return gen.short_title(e['name'])[:110].replace('|','/')
 g=[f'# GAP-LIST — chain coverage ()\n\n{TODAY}. Ranked list of everything in your chain that was **not** yet covered by filed text, and where each now goes. Nothing filed, sent or paid. ⚠ = public-disclosure risk; ✈ = export check first.\n']

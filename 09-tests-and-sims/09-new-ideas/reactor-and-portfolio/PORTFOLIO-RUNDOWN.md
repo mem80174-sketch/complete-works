@@ -1,6 +1,6 @@
 # Portfolio rundown: everything the methods can improve, and what to pursue first (PRIVATE)
 
-CONFIDENTIAL — the project. 16 Nov 2026 (PT). Business input from review (Grok Bot), review role. **Not legal, tax or investment advice. Nothing filed, sent, shared or paid for.** The inventions are the. Product mappings marked *(option)* are review implementation options.
+CONFIDENTIAL — the project. 16 Nov 2026 (PT). Business input from review (project-tooling), review role. **Not legal, tax or investment advice. Nothing filed, sent, shared or paid for.** The inventions are the. Product mappings marked *(option)* are review implementation options.
 
 the request (pt475u): *" … and separate a full breakdown … ."*
 

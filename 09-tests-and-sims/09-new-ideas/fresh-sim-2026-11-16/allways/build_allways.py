@@ -3,7 +3,7 @@ import re, sys, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from combos import *
-ROOT = Path("/workspace/legal/09-new-ideas")
+ROOT = Path("repo-path/legal/09-new-ideas")
 FS = ROOT/"fresh-sim-2026-11-16"
 CONCEPT = ROOT/"prism-concept"/"CONCEPT-PRISM-OPTICAL-STACK.md"
 

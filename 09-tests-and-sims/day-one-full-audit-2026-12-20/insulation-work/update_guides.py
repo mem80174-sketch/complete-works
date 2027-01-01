@@ -11,7 +11,7 @@ note='Modular-interface insulation pass:  (America/Los_Angeles), per project (, 
 if 'Modular-interface insulation pass' not in s:
     lines.insert(5, note)
 open(g,'w').write('\n'.join(lines))
-v='/workspace/legal/TRADE-SECRETS-VAULT-PRIVATE/00-TRADE-SECRET-VS-PATENT-INDEX.md'
+v='repo-path/legal/TRADE-SECRETS-VAULT-PRIVATE/00-TRADE-SECRET-VS-PATENT-INDEX.md'
 t=open(v).read()
 old='External civilian cooling insulated via modular interface port; 35 USC 181 / ITAR / EAR counsel review note in checklist.\n- B11'
 if old in t:

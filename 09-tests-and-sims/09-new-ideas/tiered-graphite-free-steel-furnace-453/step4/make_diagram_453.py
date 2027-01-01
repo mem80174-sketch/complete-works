@@ -156,7 +156,7 @@ box(40, ly, W-40, ly+250, "#161b22", "#30363d", 3)
 text((70, ly+16), "FIRST-ORDER SIM (mid case, per tonne liquid steel)", 32, "#58a6ff", True)
 m = None
 import json
-sim = json.load(open("/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/step4/SIM-RESULTS-453.json"))
+sim = json.load(open("repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/step4/SIM-RESULTS-453.json"))
 def trip(fn): return " / ".join((f"{fn(sim[c]):,.0f}" if isinstance(fn(sim[c]), float) else str(fn(sim[c]))) for c in ("worst", "mid", "best"))
 lines = [
  "Theoretical floor to melt cold steel: ~%.0f kWh/t" % sim["mid"]["energy"]["theoretical_floor_kwh_t_cold_to_1600C"],
@@ -170,7 +170,7 @@ for k, s in enumerate(lines):
 text((W//2, ly+270), "Pointer sim only, not proof. Copper cling and zinc path need hot trials.", 24, "#6e7f91", False, "ma")
 
 img = img.crop((0, 0, W, min(H, ly+330)))
-out = "/workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/tiered_steel_furnace_diagram.png"
+out = "repo-path/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/tiered_steel_furnace_diagram.png"
 img.save(out)
 os.chmod(out, 0o600)
 print(img.size)

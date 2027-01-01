@@ -126,7 +126,7 @@ Parsed: Part A 1279, Part B 521, appended t-messages 168 (ids, card-answers, car
 | A | 0377 | ? |
 | A | 0383 |  |
 | A | 0384 |  |
-| A | 0403 | Yes please make.it correct |
+| A | 0403 | Yes make.it correct |
 | A | 0471 |  possibl |
 | A | 0537 |  |
 | A | 0601 |  🙏 |

@@ -60,7 +60,7 @@ Each packet folder has a specification PDF, a drawings PDF when this package has
 - **The five sealed Syldrun options** — excluded, sealed.
 - **Nuclear specifics** — excluded. Named only where a filed or draft text already had to mention a general box.
 - **Sealed keys, codes, timings, and parameters for the owner-only stop** — named only. No key material is in these packets.
-- **ACIS-14 sealed lanes** (fusion/propulsion, gravity/time, manufacturing strategy, mesh defense/offensive), translator internals, contract-fab strategy, and the nuclear track — named only, not packed for filing.
+- **ref-item sealed lanes** (fusion/propulsion, gravity/time, manufacturing strategy, mesh defense/offensive), translator internals, contract-fab strategy, and the nuclear track — named only, not packed for filing.
 - **Trade-secret rows held out of PPA-19** (including #296–#299 and sealed #303/#304) — stay out.
 - **A-MARKS reserved number bands** — optional bookkeeping, not an invention to file as its own provisional.
 - **Separate extras-only provisionals (X-A1 to X-A9)** — not made as extra cases, so the same idea is not filed twice. Their Phase 3 drawings were placed with the related family (cooling with PN-3, water/hazmat with PN-5A, fuel with PN-5B, HelioMesh with PN-5C, hive with PN-5D, ice/steam with PN-6 and PN-7, optical/latch support with PN-4). The owner can still ask for a split later.

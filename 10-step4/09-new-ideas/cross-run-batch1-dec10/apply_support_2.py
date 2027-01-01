@@ -1,6 +1,6 @@
 
 import re
-B='/workspace/legal/09-new-ideas/'
+B='repo-path/legal/09-new-ideas/'
 def rd(p): return open(p).read()
 def wr(p,s): open(p,'w').write(s)
 def sub1(s,a,b):

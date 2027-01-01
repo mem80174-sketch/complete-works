@@ -2,7 +2,7 @@
 import csv, datetime, hashlib, json, math, os, re, time
 import numpy as np
 
-base = "/workspace/legal/day-one-rebuild-2026-12-29"
+base = "repo-path/legal/day-one-rebuild-2026-12-29"
 work = f"{base}/tests/t14-quantum-full"
 os.makedirs(f"{work}/raw", exist_ok=True)
 os.makedirs(f"{work}/private", exist_ok=True)
@@ -18,7 +18,7 @@ with open(f"{base}/WORDS-COMPLETE.jsonl") as f:
             q_msgs.append({"message_id": d.get("id",""), "time_pt": d.get("time_pt",""), "excerpt": (d.get("text") or "").replace("\n"," ")[:140]})
 
 # Read 49.txt lines 1860-1875 to confirm molded lopsided-yet-uniform qubits
-t49_path = "/workspace/legal/filings-rigor-review-2026-12-28/work/txt/49.txt"
+t49_path = "repo-path/legal/filings-rigor-review-2026-12-28/work/txt/49.txt"
 t49_lines = open(t49_path).read().splitlines()
 mold_snippet = " ".join(t49_lines[1860:1872])[:300]
 

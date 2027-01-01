@@ -1,6 +1,6 @@
 import sys, json, os, subprocess
-sys.path.insert(0,'/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
-G='/workspace/legal/09-new-ideas/'; RUN=G+'run-hybrid-fsa-/'; R=G+'run-all-/step4/'
+sys.path.insert(0,'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY'); import simlib as S
+G='repo-path/legal/09-new-ideas/'; RUN=G+'run-hybrid-fsa-/'; R=G+'run-all-/step4/'
 J=lambda f: json.load(open(R+f))
 ns=J('NEEDS-SIM-CHECK-.json'); ru=J('COMBINE--RUNALL.json')
 L=S.hcupric2_light_side_t3258u; B=S.hcupric2_split_blend_t3258u; H=S.hcupric2_rail_hold_t3258u; T=S.hcupric2_clear_through_t3258u; V=S.hcupric2_verdict_t3258u

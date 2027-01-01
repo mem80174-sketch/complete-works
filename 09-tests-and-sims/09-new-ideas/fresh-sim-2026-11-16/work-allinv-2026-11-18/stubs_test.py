@@ -1,4 +1,4 @@
-# : re-test every idea of the against the 19 open items in /workspace/legal/10-software-code/STUBS-AWAITING-project.md. No design is filled in; this only runs the ideas and reports.
+# : re-test every idea of the against the 19 open items in repo-path No design is filled in; this only runs the ideas and reports.
 # Every parameter marked (A) is my assumption.
 import json, math, random
 random.seed(7)

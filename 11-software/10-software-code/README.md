@@ -51,7 +51,7 @@ Every area is tested in worst, middle and best cases (see `swstack/kits/suites.p
 Original code; permissive licenses only (see SOURCES-AND-LICENSES.md); no downloads; nothing public; secrets not in code; sealed files (`rb_sealed.py` and other sealed notes) were not touched or rerun; claims v9-v11 checksums verified unchanged (see TEST-RESULTS.md).
 
 ## Added 18 Nov 2026 (3:00 to 3:15 PM answers; permissive/stdlib only; open parts stay `TODO(project)`)
-| Settled by the owner | File | What it does | Still open (TODO) |
+| Settled by the project | File | What it does | Still open (TODO) |
 |---|---|---|---|
 | overflow/exceptions | `translator/overflow.py`, `translator/rounding.py` (`divide_totaled`, `overflow_policy`) | too big: equal parts + whole remainder; by 0 or 1; not-a-number named by one of the codes; too small: grown by a power of two; division with the whole-difference rule | `MAX_PARTS`, what 'optimal size' is (`OPTIMAL_EXP` stand-in), which code names a non-number (stand-in), divide-by-zero reading, `convert_format` |
 | short-path size | `translator/shadows.py`, `translator/routing.py` | unbounded shadow table on the short path, optional timers (off), sealed keyed link (stand-in crypto, not production) | timer length |

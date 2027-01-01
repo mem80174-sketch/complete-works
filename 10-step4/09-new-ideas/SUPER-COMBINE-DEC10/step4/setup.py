@@ -1,6 +1,6 @@
 import json,re
-RUN='/workspace/legal/09-new-ideas/SUPER-COMBINE-DEC10/'
-ROOT='/workspace/legal/09-new-ideas/'
+RUN='repo-path/legal/09-new-ideas/SUPER-COMBINE-DEC10/'
+ROOT='repo-path/legal/09-new-ideas/'
 P={
 'PN-9C':dict(name='Heat-activated split cells on exhaust (PN-9C)',docket='JX-PPA-039',dir='packet-JX-PPA-039-PN-9C',spec='packet-JX-PPA-039-PN-9C/src/PN-9C-spec-v4-dec10.md',runs='packet-JX-PPA-039-PN-9C/RUNS-DEC10.md',batch=1,rows=['379'],num='9400-9499'),
 '386':dict(name='Self-refilling wide-and-thin lanes with a fixed shaper (#386)',docket='JX-PPA-040',dir='ppa-386-lanes-draft',spec='ppa-386-lanes-draft/src/PPA-386-spec-v7-dec10.md',runs='ppa-386-lanes-draft/RUNS-DEC10.md',batch=1,rows=['386'],num='9500-9617'),
@@ -59,7 +59,7 @@ h('','FIXED: chaos pick 3, snap-between-two-positions catchers tied to the under
 h(' ','FIXED: chaos pick 4, channels, coils and antennas along chaos curves; bit paths and pure-energy paths; all-in-one superfluid; re-score lower-tier shapes','CHAOS-PLACEMENTS.md; re-score table',fix='old: pointer only, not run | the words: pick 4 yes; less than top tier may surpass | fix: CH4 sims and breakeven re-score of every lower-tier shape',sims='CH4, CH1-RESCORE')
 h('','FIXED: chaos pick 5, chaotic pipe flow for treatment mixing and wall scrubbing; making methods; clean while building','JX-PPA-046 and JX-PPA-B2C',fix='old: pipe-clogging flow pointer only | the words: precise mixing, fewer chemicals, cleaning while building | fix: CH5 sims',sims='CH5')
 h('      ','IDEA/INSTRUCTION: BA seed filing question; do not resume the paused run; apply all new math and science','this run started fresh; BA candidate')
-h('','IDEA/INSTRUCTION: HoldGate in a filed spec means trademark before publication or rename','ACIS-75 fold-in note (counsel)')
+h('','IDEA/INSTRUCTION: HoldGate in a filed spec means trademark before publication or rename','ref-item-75 fold-in note (counsel)')
 h('','FIXED: tiny BA seed sizing, heat-to-electric, placement last','BA candidate (this run)',fix='old: B2-DECLINED said no structure or conversion path, not built | the words: max size first, shapes and sizes by use, public heat-to-electric and/or the things, placement last | fix: BA-1..BA-4 sims; candidate packet with public growth cited only',sims='BA-1 max size, BA-2 spreader, BA-3 converter pairing, BA-4 shapes')
 h(' ','FIXED: all-in-ones not sealed (crystal all-in-one PC, fluid or gel all-in-one, GEM all-in-one); GEM stun side sealed','JX-PPA-048, JX-PPA-049; sealed sort',fix='old: some lists grouped all-in-ones with sealed items | the words: all-in-ones are not sealed, GEM has a sealed side | fix: all-in-ones allowed in packets; GEM stun stays sealed')
 json.dump(H,open(RUN+'step4/hand_classes.json','w'),indent=1)

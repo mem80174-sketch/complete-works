@@ -1,10 +1,10 @@
 import sys,json,csv,re,subprocess
-sys.path.insert(0,'/workspace/legal/09-new-ideas/run-pick5-/scratch')
+sys.path.insert(0,'repo-path/legal/09-new-ideas/run-pick5-/scratch')
 from drafts_lib import *
 from twin_data import ITEMS
 from narrow_data import NAR5,G,GNAME
 from art_pn5 import ART5
-R='/workspace/legal/09-new-ideas/run-pick5-/'
+R='repo-path/legal/09-new-ideas/run-pick5-/'
 FIELDTXT={'A':'water supply, waste handling, hazardous-materials handling, protective construction and utility corridors','B':'remote-site power, fuel supply, beamed power and thermal storage','C':'civil services in orbit: servicing, towing, rescue, relay and electric tugs','D':'vehicles, cargo handling, sensor delivery, routing and plant-maintenance methods for logistics and remote work sites'}
 ART_SUM={}
 stats={}

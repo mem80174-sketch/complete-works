@@ -1,6 +1,6 @@
 # write FINAL-RESULTS-ULTIMATE-2026-11-19.md from ck/ult_numbers.json, final audit, checks. usage: make_ultimate.py <final combine flag round>
 import json, sys, os, re
-CF=sys.argv[1]; FS="/workspace/legal/09-new-ideas/fresh-sim-2026-11-16"; L=lambda p: json.load(open(p))
+CF=sys.argv[1]; FS="repo-path/legal/09-new-ideas/fresh-sim-2026-11-16"; L=lambda p: json.load(open(p))
 N=L("ck/ult_numbers.json"); S=L("../work-super-2026-11-19/ck/super_numbers.json"); AU=L(f"ck/final_audit_r{CF}.json"); CH=L("ck/checks_ult.json")
 P=lambda x: "n/a" if x is None else f"{100*x:+.1f}%"; CS=("worst","mid","best")
 H=N["headline"]; HS=S["headline"]; sup=open(FS+"/FINAL-RESULTS-SUPER-2026-11-19.md").read

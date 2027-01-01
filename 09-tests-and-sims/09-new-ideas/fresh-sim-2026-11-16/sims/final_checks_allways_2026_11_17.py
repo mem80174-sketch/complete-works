@@ -272,7 +272,7 @@ add("prose", "Report still carries 16.8× (28 times as ×)",
     "FRESH-SIM-REPORT.md")
 
 # Idea log 2:42 / 4:06 / 4:07
-idea = Path("/workspace/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md").read_text()
+idea = Path("repo-path/legal/09-new-ideas/IDEA-PRISM-OPTICAL-STACK.md").read_text()
 has_242 = "2:42 AM" in idea or "" in idea
 has_406 = "4:06 AM" in idea
 has_407 = "4:07 AM" in idea

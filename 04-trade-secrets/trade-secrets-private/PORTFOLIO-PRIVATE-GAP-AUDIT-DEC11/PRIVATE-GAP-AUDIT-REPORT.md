@@ -1,15 +1,15 @@
 # PRIVATE - TRADE SECRET - DO NOT SHARE
-# Portfolio Private Gap Audit - Dec 11, 2026 (ACIS-145)
+# Portfolio Private Gap Audit - Dec 11, 2026 (ref-item)
 
 Prepared (America/Los_Angeles). Strictly read-only on every existing file. The master words file was not opened. Companion public report: 09-tests-and-sims/09-new-ideas/PORTFOLIO-GAP-AUDIT-DEC11/GAP-AUDIT-REPORT.md (holds the filed and unfiled detail; this file holds the sealed side).
 
-Snapshot note: ACIS-144 is locking permissions and saving today's private V4-plus notes at the same time. Permission counts below are from; recheck after ACIS-144 finishes.
+Snapshot note: ref-item is locking permissions and saving today's private V4-plus notes at the same time. Permission counts below are from; recheck after ref-item finishes.
 
 Scope read: 04-trade-secrets/trade-secrets-private (56 top-level files plus 19 subfolders) (2 files), 06-nuclear/nuclear-private (4 top-level files plus 20 subfolders). Total regular files walked: 1,949 (1,419 of them in the two Nov 20 backup trees).
 
 ## Counts
-- Tier 1 Crucial: 4 (new 3, ACIS-144 1)
-- Tier 2 Medium: 6 (new 5, ACIS-144 1)
+- Tier 1 Crucial: 4 (new 3, ref-item 1)
+- Tier 2 Medium: 6 (new 5, ref-item 1)
 - Tier 3 Minor: 4 (new 2, Day-1 open 2)
 
 ## Tier 1 - Crucial (4)
@@ -41,7 +41,7 @@ P1-2 [NEW] Hardware root of trust, immutable signed firmware and measured boot: 
 
 P1-3 [NEW] Key lifecycle: key generation, rotation, escrow and zeroization have 0 hits in active folders (1 hit only inside the Nov 20 backup trees). For a security system this is a core block: where keys are born, how often they rotate, who can never see them, and how a tamper event wipes them (zeroize on tamper trip, on enclosure open, on out-of-envelope temperature or voltage).
 
-P1-4 [ACIS-144] Permissions: 263 loose items (directories 755, files 644), led by trade-secrets-private itself (755) and the two Nov 20 backup trees. ACIS-144 is applying 700 and 600 now; recheck with: find 04-trade-secrets/trade-secrets-private 06-nuclear/nuclear-private \( -type d -perm /077 -o -type f -perm /077 \) | wc -l (target 0).
+P1-4 [ref-item] Permissions: 263 loose items (directories 755, files 644), led by trade-secrets-private itself (755) and the two Nov 20 backup trees. ref-item is applying 700 and 600 now; recheck with: find 04-trade-secrets/trade-secrets-private 06-nuclear/nuclear-private \( -type d -perm /077 -o -type f -perm /077 \) | wc -l (target 0).
 
 ## Tier 2 - Medium (6)
 
@@ -51,7 +51,7 @@ P2-2 [NEW] Environmental envelopes (operating temperature, humidity, shock, vibr
 
 P2-3 [NEW] Failure-mode and recovery procedures: light in active work (V4-CEILING 3 files, VAULTED-056 3, root 3, NARROWING 1, DEEP 0, V2 0, V3 0, 5LAYER 0). A short FMEA table for V4-plus (each layer: failure, detection, safe state, recovery, who is told) would close it. Supply-chain or second-source notes do exist in 7 active folders (V2 4, V3 5, V4 4, 5LAYER 5, DEEP 4, NARROWING 4, root 1); dual-vendor naming per critical part is still worth one line each.
 
-P2-4 [ACIS-144] Today's physical-site notes for V4-plus are not yet in the vault at snapshot time: egg or sphere rooms on a double-helix (Da Vinci) lift with separate up and down paths, the same non-crossing layout inside the hardware, active chaos-keyed masking noise, non-contact multi-band entry screening, dead single-use non-conductive gowns, spoke-from-hub isolation, escorts and 1-week shuffled shifts, size-band energy filters with observers and logs, 2-up 1-down random checks with golden-ratio and logistic timing, micro shaking and tilting, reverse-prism tamper trigger. Also the life-safety exit and seam-gasket constraints. Confirm they land with a dated entry and a checksum line.
+P2-4 [ref-item] Today's physical-site notes for V4-plus are not yet in the vault at snapshot time: egg or sphere rooms on a double-helix (Da Vinci) lift with separate up and down paths, the same non-crossing layout inside the hardware, active chaos-keyed masking noise, non-contact multi-band entry screening, dead single-use non-conductive gowns, spoke-from-hub isolation, escorts and 1-week shuffled shifts, size-band energy filters with observers and logs, 2-up 1-down random checks with golden-ratio and logistic timing, micro shaking and tilting, reverse-prism tamper trigger. Also the life-safety exit and seam-gasket constraints. Confirm they land with a dated entry and a checksum line.
 
 P2-5 [NEW] nuclear-private checksums: only 1 of 20 subfolders has a manifest (step4-nuclear-2026-11-20 SNAPSHOT, passes). The other 19 step4 folders (3 files each) and the 4 top-level pointer files, plus PRIVATE-MAX-DEC10, have no manifest. Add one manifest for the folder.
 

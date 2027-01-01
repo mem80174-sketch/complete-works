@@ -3,7 +3,7 @@
 As of | America/Los_Angeles. 100% the project. Content only — no drawings, no claims; nothing filed, sent or paid.
 
 - Messages logged this step:, - (late, verbatim),.
-- Found missing: the light-cut / dot-through (ACIS-14 p.A) was not in the making sims -> added.
+- Found missing: the light-cut / dot-through (ref-item p.A) was not in the making sims -> added.
 - EXP-1..EXP-5 stay the (confirmed); new exploration paths only EXP-8, EXP-10, EXP-11 (-).
 - "Keep all", "All": consistent with the adoption (all options kept).
 - logged (verbatim) and included: HMATSWAP1, HHEXSHAPE1; numbering mismatch in the relayed brief fixed (picks vs master rows).

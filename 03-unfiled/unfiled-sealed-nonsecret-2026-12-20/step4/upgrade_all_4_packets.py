@@ -7,7 +7,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from pypdf import PdfReader, PdfWriter
 
-BASE = Path("/workspace/legal/unfiled-sealed-nonsecret-2026-12-20")
+BASE = Path("repo-path/legal/unfiled-sealed-nonsecret-2026-12-20")
 SRC_PY = BASE / "step4" / "build_all_packets.py"
 
 # Load PACKETS list cleanly by executing only the data definitions from build_all_packets.py

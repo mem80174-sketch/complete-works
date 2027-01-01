@@ -3,10 +3,10 @@ plus tier hosts (Commercial, Military-defensive, Private) and Version B hosts. H
 Non-harm boundary: boundary items (weapon-adjacent or element-change) may pair only with safety tags (wall, sense, control, gate); every other pair
 with them is suppressed and listed. Pass P1 = full all-against-all; Pass P2 = P1 pool + top 40 P1 pairs added back as combo items."""
 import sys, re, json, collections, numpy as np, os
-sys.path.insert(0, '/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY')
+sys.path.insert(0, 'repo-path/legal/09-new-ideas/STEP4-SIM-LIBRARY')
 from step4_scorer import hub_fair_scores, old_scores, top10_concentration
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'PRIVATE_COMBINE.json')
-TS = '/workspace/legal/trade-secrets-private/'
+TS = 'repo-path/legal/trade-secrets-private/'
 TAGS = {'light': r'light|optic|photon|laser|beam|relay|see-through|prism|mobius', 'gate': r'holdgate|gate|latch|door|switch|valve|diode|trigger|ask-first',
  'store': r'stor|memory|buffer|battery|capacitor|pocket', 'cool': r'cool|heat|therm|cold|radiat|exhaust|spread', 'gel': r'\bgel|paste|fluid|liquid|media|medium|\bmats?\b|hyperid',
  'magnet': r'magnet|coil|charge|polar|ion\b|ions|current', 'control': r'syldrun|control|software|observer|learning|security|timing|schedul', 'sense': r'sensor|sens|detect|probe|camera|monitor|inspect|attometer',

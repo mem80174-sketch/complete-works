@@ -80,7 +80,7 @@
 - Not available yet: cheap carbon capture or clean fuel for turbines. Why: capture adds large cost, and clean hydrogen supply is tiny.
 - Not available yet: any orbit-to-ground power at kilowatt scale. Why: demos are just starting (Japan's OHISAMA, FY2026), and NASA assumed operations from 2050.
 - 80,175 TWh of generation in 2050 (IEA WEO 2025); the 2035 point is a straight-line estimate.
-- Grok Bot's stretch target for 'as much power as possible': about 3.3 times today by 2050. Not a forecast; 2035 is a straight-line estimate.
+- Project-tooling Bot's stretch target for 'as much power as possible': about 3.3 times today by 2050. Not a forecast; 2035 is a straight-line estimate.
 - Power plants make the electricity. Solar and wind are the cheapest new energy; geothermal, nuclear and hydro run day and night.
 - Transmission carries it to where it is used. HVDC lines lose about 3% per 1,000 km (estimate), so far-off sun and wind can reach cities.
 - Batteries soak up the midday solar surplus and release it at night; 307 GWh were installed worldwide in 2025 (BNEF).
@@ -118,7 +118,7 @@
 - Fast permits and enough cable and transformer factories. Why: DC cable waits exceed 5 years and big transformers take up to 4 (IEA).
 - Each slider is new capacity built every year from 2026 (space solar from 2040). Average power is capacity times a typical capacity factor. Old plants retiring are not subtracted. Costs are in today's dollars with no learning curve. All results are estimates.
 - Animated, step-by-step explainers. Play runs the steps automatically; use the step buttons to go at your own pace.
-- Score is need times feasibility times market size, each rated 1 to 5 by Grok Bot (estimates). Market figures are sourced; prices and times are estimates unless a source is named.
+- Score is need times feasibility times market size, each rated 1 to 5 by Project-tooling Bot (estimates). Market figures are sourced; prices and times are estimates unless a source is named.
 - Energy is only about 10% of what a GPU-hour costs; the chip is about 70%. So power that comes fast matters more than power that comes cheap, and every idle month of a $56,000 accelerator is lost money.
 - A battery turns a rigid load into a flexible one. A Duke study found US grids could add 76 GW of new load if it can be curtailed 0.25% of the time, about 1.7 hours per event. Wellspring's 4 GWh covers about 3.5 hours at full load, so the grid gets flexibility 
 - Every watt becomes heat. Sell it as a product instead of evaporating water to get rid of it.
@@ -161,7 +161,7 @@
 - CYBERTRAILER has a pending US trademark application by Living Vehicle Holdings for electric trailers, and Tesla has cited CYBER- names as confusing with CYBERTRUCK. Don't use Cybertrailer commercially; the service vehicle is now named Starhitch (Hitchhiker was
 - If project wants credit, payment or a patent; plans to use a name in business; or is asked to sign anything. For a pure free gift, CC0 plus public posting usually needs no lawyer.
 - A free gift is simplest; keeping rights means a patent attorney first, before posting publicly.
-- For example: 'project dedicates this work to the public domain under CC0 1.0.' Ask Grok Bot to add it once decided.
+- For example: 'project dedicates this work to the public domain under CC0 1.0.' Ask Project-tooling Bot to add it once decided.
 - Make the page public with its share control and post the link, for example on X tagging Elon. Expect no reply, credit or payment.
 - https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850
 - https://www.gwec.net/news/global-wind-installations-rise-record-40-as-industry-charts-way-out-of-energy-crisis
@@ -226,4 +226,4 @@
 - Not available yet: vendor quotes, taxes, interest and tax credits. Why: nobody was contacted, and tax treatment depends on current law and the deal structure. Capex per MW and GPU-hour prices come from analyst reports and rental trackers, not company guidance.
 - Not available yet: a real site, partner or funding. Why: this is a concept; the months are estimates.
 - Not available yet: legal and engineering review. Why: no lawyer, regulator or engineer has reviewed this page.
-- Not available yet: legal review of this section. Why: Grok Bot is not a lawyer, and rules differ by country.
+- Not available yet: legal review of this section. Why: Project-tooling Bot is not a lawyer, and rules differ by country.

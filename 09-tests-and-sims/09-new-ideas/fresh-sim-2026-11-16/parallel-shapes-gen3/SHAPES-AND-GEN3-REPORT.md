@@ -1,6 +1,6 @@
 # Best shapes for every part + Gen-3 / Gen-4 forward concept: the project chip work (PRIVATE)
 
-CONFIDENTIAL. Prepared Mon 16 Nov 2026, about 9:55– (America/Los_Angeles), on the box only. **Nothing was filed, sent, uploaded, bought or downloaded.** Not legal, patent or investment advice. Every number is a **model estimate, not a lab measurement**. **(A)** marks an assumption. the ideas are the. Anything Grok Bot added is an **implementation option**. **No drawings were started.**
+CONFIDENTIAL. Prepared Mon 16 Nov 2026, about 9:55– (America/Los_Angeles), on the box only. **Nothing was filed, sent, uploaded, bought or downloaded.** Not legal, patent or investment advice. Every number is a **model estimate, not a lab measurement**. **(A)** marks an assumption. the ideas are the. Anything project-tooling added is an **implementation option**. **No drawings were started.**
 
 the request (verbatim): *""*. The owner also asked for Gen-3 and newer generations, plus cut-down versions, *"."*
 
@@ -305,7 +305,7 @@ Comparing these package-level TB/s per kW figures with the NVL72 *rack* number i
 
 ---
 
-## Claims: suggested wording (for counsel; Grok Bot drafts, project decides)
+## Claims: suggested wording (for counsel; project-tooling drafts, project decides)
 
 *In plain words: wording that keeps every shape inside your claims so changing the shape doesn't get around them.*
 

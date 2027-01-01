@@ -11,7 +11,7 @@ import os, html, urllib.parse, datetime
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import pymupdf
 
-ROOT = "/workspace/legal/day-one-full-audit-2026-12-20/bundled-6-ready-2026-12-23"
+ROOT = "repo-path/legal/day-one-full-audit-2026-12-20/bundled-6-ready-2026-12-23"
 B5 = os.path.join(ROOT, "BUNDLE-05-MYSTERIUM-DEFENSE-STEALTH-ARMOR-452M")
 B6 = os.path.join(ROOT, "BUNDLE-06-MYSTERIUM-NUC-001")
 FORMS = [

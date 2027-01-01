@@ -1,144 +1,144 @@
 {
- "credit": "the project, with the AI assistant review (Grok Bot)",
- "seed": 44620,
- "thermometry_refs": [
-  "2019 SI: k_B fixed at 1.380649e-23 J/K from CODATA 2017 (Newell et al., Metrologia 55, L13 (2018)); inputs reviewed in Fischer et al., 'The Boltzmann project', Metrologia 55, R1 (2018)",
-  "Acoustic gas thermometry (speed of sound in a resonator) gave the most precise k_B inputs (review: Moldover, Gavioso, Mehl, Pitre, de Podesta & Zhang, Metrologia 51, R1 (2014))",
-  "Johnson-noise thermometry gave an independent electronic k_B value (Qu et al., Metrologia 54, 549 (2017))"
- ],
- "droplet_for_fdt": {
-  "diameter_m": 6e-06,
-  "mass_kg": 1.0744246875277093e-13,
-  "gamma_kg_s": 1.0235308865395545e-09,
-  "K_N_per_m": 1e-09,
-  "relax_time_s": 1.0235308865395545,
-  "thermal_rms_m": 2.0118082770234342e-06,
-  "gravity_sag_m": 0.0010540106184646829,
-  "readout": "USB microscope or phone + macro lens, 60 fps, 0.3 um centroid noise ASSUMED",
-  "why": "A 1 mm droplet in a stiff 40 kHz node moves only ~0.5 nm thermally (invisible to a camera). A ~6 um droplet held just above the levitation minimum moves ~2 um, which a cheap microscope can see."
- },
- "lorentzian_fit_10min": {
-  "fc_true": 0.15549598471813658,
-  "fc_fit": 0.1386115543194715,
-  "K_fit": 8.914156501901254e-10,
-  "T_from_D": 264.4064616000537,
-  "note": "Fit gives stiffness and damping (fluctuation-dissipation); song vs control changes in K or gamma are the readout."
- },
- "kick_vs_hiss": {
-  "Teff_over_T_mean": 0.9940299797148455,
-  "sd_per_10min_run": 0.09612804867643368,
-  "sd_10_runs": 0.030398358084506475,
-  "injected_20pct_excess_recovered": 1.1863188116016448,
-  "unmodeled_song_drive_3fN": 1.1850845953563796,
-  "precedents": [
-   "Mizuno, Tardin, Schmidt & MacKintosh, Science 315, 370 (2007): FDT violation in active cytoskeletal networks",
-   "Martin, Hudspeth & Julicher, PNAS 98, 14380 (2001): FDT violation in hair-bundle motion",
-   "aging glasses: effective temperatures from FDT ratios (Cugliandolo, Kurchan & Peliti, PRE 55, 3898 (1997))"
+  "credit": "the project, with the AI assistant review (project-tooling)",
+  "seed": 44620,
+  "thermometry_refs": [
+    "2019 SI: k_B fixed at 1.380649e-23 J/K from CODATA 2017 (Newell et al., Metrologia 55, L13 (2018)); inputs reviewed in Fischer et al., 'The Boltzmann project', Metrologia 55, R1 (2018)",
+    "Acoustic gas thermometry (speed of sound in a resonator) gave the most precise k_B inputs (review: Moldover, Gavioso, Mehl, Pitre, de Podesta & Zhang, Metrologia 51, R1 (2014))",
+    "Johnson-noise thermometry gave an independent electronic k_B value (Qu et al., Metrologia 54, 549 (2017))"
   ],
-  "rule": "T_eff/T = 1 is the standard result. A candidate needs |T_eff/T - 1| beyond the error budget in song runs but not in silence/scrambled controls, and in >= 2 independent senses.",
-  "confounds": "Speaker/transducer heating (thermal convection), air currents (enclosure), the song itself driving the droplet (shown: an unmodeled 3 fN drive inflates T_eff), camera-centroid noise bias (subtracted)."
- },
- "stochastic_resonance": {
-  "refs": [
-   "Benzi, Sutera & Vulpiani, J. Phys. A 14, L453 (1981)",
-   "Gammaitoni, Hanggi, Jung & Marchesoni, Rev. Mod. Phys. 70, 223 (1998)",
-   "Douglass, Wilkens, Pantazelou & Moss, Nature 365, 337 (1993) (crayfish mechanoreceptors)"
-  ],
-  "threshold_detector_best_noise_sd": 0.7436760536467554,
-  "threshold_detector_peak_z": 97.4820856429127,
-  "linear_detector_z_at_that_noise": 167.52720532220607,
-  "linear_detector_z_lowest_noise": 441.12857215547905,
-  "verdict": "Added noise helps a THRESHOLD detector (peak at an optimal noise level), but a linear matched filter on the same data is always better with less noise. Our finder is linear, so stochastic resonance does not improve it; it would matter only for an intrinsically threshold sensor (a MOS gas sensor trip, a Faraday onset, a walker transition)."
- },
- "fixed_antiwave": {
-  "var_before": 1.004781157274734,
-  "var_after_best_constant": 1.004781157274734,
-  "var_after_best_periodic_template_period100": 1.0038453000995424,
-  "lean": "fixed_antiwave_cannot_cancel in PUBLIC-SONG/lean/SongProofs/Stats.lean proves sum (n_i - s)^2 >= sum (n_i - mean)^2 for any fixed s.",
-  "verdict": "A fixed anti-wave removes only the predictable part; random thermal noise is unpredictable, so the residual variance stays (a periodic template removes ~1/(cycles) of it by overfitting). Only feedback (measure-then-act) or squeezing changes the noise."
- },
- "feedback_cooling": {
-  "rows": [
-   {
-    "delay_ms": 33.333333333333336,
-    "gain_rel_K": 0.5,
-    "Teff_over_T": 0.6752429192429651
-   },
-   {
-    "delay_ms": 33.333333333333336,
-    "gain_rel_K": 1,
-    "Teff_over_T": 0.527234808169002
-   },
-   {
-    "delay_ms": 33.333333333333336,
-    "gain_rel_K": 2,
-    "Teff_over_T": 0.34002264425579093
-   },
-   {
-    "delay_ms": 33.333333333333336,
-    "gain_rel_K": 4,
-    "Teff_over_T": 0.23583833685066977
-   },
-   {
-    "delay_ms": 33.333333333333336,
-    "gain_rel_K": 8,
-    "Teff_over_T": 0.1567045082976931
-   },
-   {
-    "delay_ms": 33.333333333333336,
-    "gain_rel_K": 16,
-    "Teff_over_T": 0.12314666918000185
-   },
-   {
-    "delay_ms": 33.333333333333336,
-    "gain_rel_K": 32,
-    "Teff_over_T": 0.2862421928981941
-   },
-   {
-    "delay_ms": 66.66666666666667,
-    "gain_rel_K": 0.5,
-    "Teff_over_T": 0.7868382644592893
-   },
-   {
-    "delay_ms": 66.66666666666667,
-    "gain_rel_K": 1,
-    "Teff_over_T": 0.5652281752293875
-   },
-   {
-    "delay_ms": 66.66666666666667,
-    "gain_rel_K": 2,
-    "Teff_over_T": 0.36596116424529573
-   },
-   {
-    "delay_ms": 66.66666666666667,
-    "gain_rel_K": 4,
-    "Teff_over_T": 0.2714615141332039
-   },
-   {
-    "delay_ms": 66.66666666666667,
-    "gain_rel_K": 8,
-    "Teff_over_T": 0.205272643370931
-   },
-   {
-    "delay_ms": 66.66666666666667,
-    "gain_rel_K": 16,
-    "Teff_over_T": 0.27332530014569495
-   },
-   {
-    "delay_ms": 66.66666666666667,
-    "gain_rel_K": 32,
-    "Teff_over_T": Infinity
-   }
-  ],
-  "best": {
-   "delay_ms": 33.333333333333336,
-   "gain_rel_K": 16,
-   "Teff_over_T": 0.12314666918000185
+  "droplet_for_fdt": {
+    "diameter_m": 6e-06,
+    "mass_kg": 1.0744246875277093e-13,
+    "gamma_kg_s": 1.0235308865395545e-09,
+    "K_N_per_m": 1e-09,
+    "relax_time_s": 1.0235308865395545,
+    "thermal_rms_m": 2.0118082770234342e-06,
+    "gravity_sag_m": 0.0010540106184646829,
+    "readout": "USB microscope or phone + macro lens, 60 fps, 0.3 um centroid noise ASSUMED",
+    "why": "A 1 mm droplet in a stiff 40 kHz node moves only ~0.5 nm thermally (invisible to a camera). A ~6 um droplet held just above the levitation minimum moves ~2 um, which a cheap microscope can see."
   },
-  "refs": [
-   "Li, Kheifets & Raizen, Nat. Phys. 7, 527 (2011) (feedback cooling of a trapped microsphere)"
-  ],
-  "note": "For the overdamped 6 um droplet, cold damping is effectively added stiffness: variance (effective temperature of the coordinate) drops until delay instability and measurement noise fed back (imprecision heating) set a floor. For a 1 mm droplet (underdamped, ~28 Hz trap) a 30-60 ms phone latency exceeds a quarter period, so cold damping fails.",
-  "squeezing_lab_tier": "Squeezed light lowered quantum noise below the shot-noise limit in LIGO (LIGO Scientific Collaboration, Nat. Photon. 7, 613 (2013); Tse et al., PRL 123, 231107 (2019)). Describe-only lab tier: the tabletop rig is limited by camera and room noise long before any quantum limit."
- }
+  "lorentzian_fit_10min": {
+    "fc_true": 0.15549598471813658,
+    "fc_fit": 0.1386115543194715,
+    "K_fit": 8.914156501901254e-10,
+    "T_from_D": 264.4064616000537,
+    "note": "Fit gives stiffness and damping (fluctuation-dissipation); song vs control changes in K or gamma are the readout."
+  },
+  "kick_vs_hiss": {
+    "Teff_over_T_mean": 0.9940299797148455,
+    "sd_per_10min_run": 0.09612804867643368,
+    "sd_10_runs": 0.030398358084506475,
+    "injected_20pct_excess_recovered": 1.1863188116016448,
+    "unmodeled_song_drive_3fN": 1.1850845953563796,
+    "precedents": [
+      "Mizuno, Tardin, Schmidt & MacKintosh, Science 315, 370 (2007): FDT violation in active cytoskeletal networks",
+      "Martin, Hudspeth & Julicher, PNAS 98, 14380 (2001): FDT violation in hair-bundle motion",
+      "aging glasses: effective temperatures from FDT ratios (Cugliandolo, Kurchan & Peliti, PRE 55, 3898 (1997))"
+    ],
+    "rule": "T_eff/T = 1 is the standard result. A candidate needs |T_eff/T - 1| beyond the error budget in song runs but not in silence/scrambled controls, and in >= 2 independent senses.",
+    "confounds": "Speaker/transducer heating (thermal convection), air currents (enclosure), the song itself driving the droplet (shown: an unmodeled 3 fN drive inflates T_eff), camera-centroid noise bias (subtracted)."
+  },
+  "stochastic_resonance": {
+    "refs": [
+      "Benzi, Sutera & Vulpiani, J. Phys. A 14, L453 (1981)",
+      "Gammaitoni, Hanggi, Jung & Marchesoni, Rev. Mod. Phys. 70, 223 (1998)",
+      "Douglass, Wilkens, Pantazelou & Moss, Nature 365, 337 (1993) (crayfish mechanoreceptors)"
+    ],
+    "threshold_detector_best_noise_sd": 0.7436760536467554,
+    "threshold_detector_peak_z": 97.4820856429127,
+    "linear_detector_z_at_that_noise": 167.52720532220607,
+    "linear_detector_z_lowest_noise": 441.12857215547905,
+    "verdict": "Added noise helps a THRESHOLD detector (peak at an optimal noise level), but a linear matched filter on the same data is always better with less noise. Our finder is linear, so stochastic resonance does not improve it; it would matter only for an intrinsically threshold sensor (a MOS gas sensor trip, a Faraday onset, a walker transition)."
+  },
+  "fixed_antiwave": {
+    "var_before": 1.004781157274734,
+    "var_after_best_constant": 1.004781157274734,
+    "var_after_best_periodic_template_period100": 1.0038453000995424,
+    "lean": "fixed_antiwave_cannot_cancel in PUBLIC-SONG/lean/SongProofs/Stats.lean proves sum (n_i - s)^2 >= sum (n_i - mean)^2 for any fixed s.",
+    "verdict": "A fixed anti-wave removes only the predictable part; random thermal noise is unpredictable, so the residual variance stays (a periodic template removes ~1/(cycles) of it by overfitting). Only feedback (measure-then-act) or squeezing changes the noise."
+  },
+  "feedback_cooling": {
+    "rows": [
+      {
+        "delay_ms": 33.333333333333336,
+        "gain_rel_K": 0.5,
+        "Teff_over_T": 0.6752429192429651
+      },
+      {
+        "delay_ms": 33.333333333333336,
+        "gain_rel_K": 1,
+        "Teff_over_T": 0.527234808169002
+      },
+      {
+        "delay_ms": 33.333333333333336,
+        "gain_rel_K": 2,
+        "Teff_over_T": 0.34002264425579093
+      },
+      {
+        "delay_ms": 33.333333333333336,
+        "gain_rel_K": 4,
+        "Teff_over_T": 0.23583833685066977
+      },
+      {
+        "delay_ms": 33.333333333333336,
+        "gain_rel_K": 8,
+        "Teff_over_T": 0.1567045082976931
+      },
+      {
+        "delay_ms": 33.333333333333336,
+        "gain_rel_K": 16,
+        "Teff_over_T": 0.12314666918000185
+      },
+      {
+        "delay_ms": 33.333333333333336,
+        "gain_rel_K": 32,
+        "Teff_over_T": 0.2862421928981941
+      },
+      {
+        "delay_ms": 66.66666666666667,
+        "gain_rel_K": 0.5,
+        "Teff_over_T": 0.7868382644592893
+      },
+      {
+        "delay_ms": 66.66666666666667,
+        "gain_rel_K": 1,
+        "Teff_over_T": 0.5652281752293875
+      },
+      {
+        "delay_ms": 66.66666666666667,
+        "gain_rel_K": 2,
+        "Teff_over_T": 0.36596116424529573
+      },
+      {
+        "delay_ms": 66.66666666666667,
+        "gain_rel_K": 4,
+        "Teff_over_T": 0.2714615141332039
+      },
+      {
+        "delay_ms": 66.66666666666667,
+        "gain_rel_K": 8,
+        "Teff_over_T": 0.205272643370931
+      },
+      {
+        "delay_ms": 66.66666666666667,
+        "gain_rel_K": 16,
+        "Teff_over_T": 0.27332530014569495
+      },
+      {
+        "delay_ms": 66.66666666666667,
+        "gain_rel_K": 32,
+        "Teff_over_T": Infinity
+      }
+    ],
+    "best": {
+      "delay_ms": 33.333333333333336,
+      "gain_rel_K": 16,
+      "Teff_over_T": 0.12314666918000185
+    },
+    "refs": [
+      "Li, Kheifets & Raizen, Nat. Phys. 7, 527 (2011) (feedback cooling of a trapped microsphere)"
+    ],
+    "note": "For the overdamped 6 um droplet, cold damping is effectively added stiffness: variance (effective temperature of the coordinate) drops until delay instability and measurement noise fed back (imprecision heating) set a floor. For a 1 mm droplet (underdamped, ~28 Hz trap) a 30-60 ms phone latency exceeds a quarter period, so cold damping fails.",
+    "squeezing_lab_tier": "Squeezed light lowered quantum noise below the shot-noise limit in LIGO (LIGO Scientific Collaboration, Nat. Photon. 7, 613 (2013); Tse et al., PRL 123, 231107 (2019)). Describe-only lab tier: the tabletop rig is limited by camera and room noise long before any quantum limit."
+  }
 }

@@ -1,5 +1,5 @@
 import markdown, subprocess, os, re, shutil, glob
-G='/workspace/legal/11-go-to-market'
+G='repo-path/legal/11-go-to-market'
 COLS=['#147832','#3f8a1e','#7a9a10','#a89400','#c27a00','#c85a10','#b83020']
 CSS="""@page{size:1080px 1920px;margin:56px 48px}body{font-family:'DejaVu Sans';font-size:30px;line-height:1.38;color:#151515}
 h1{font-size:46px;color:#fff;background:#147832;padding:18px}h2{font-size:40px;color:#fff;padding:14px;page-break-after:avoid}h3{font-size:34px;page-break-after:avoid}

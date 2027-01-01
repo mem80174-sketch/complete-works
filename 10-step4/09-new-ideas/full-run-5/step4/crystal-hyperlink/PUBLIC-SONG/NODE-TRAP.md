@@ -1,6 +1,6 @@
 # NODE-TRAP : what can sit in the cancelled space
 
-Credit: the project, with the AI assistant review (Grok Bot). Numbers come from `detector/DETECTOR-B2-NODE-TRAP-RESULTS-.json`. PNGs: `detector/NODE-TRAP-KHZ-SWEEP.png`, `NODE-TRAP-FORCE-VS-SIZE-.png`, `DOUBLE-HELIX-VORTEX-.png`.
+Credit: the project, with the AI assistant review (project-tooling). Numbers come from `detector/DETECTOR-B2-NODE-TRAP-RESULTS-.json`. PNGs: `detector/NODE-TRAP-KHZ-SWEEP.png`, `NODE-TRAP-FORCE-VS-SIZE-.png`, `DOUBLE-HELIX-VORTEX-.png`.
 
 **Ions and electrons: no.** An ion is molecule-sized: its acoustic trap depth is ~1e-8 kT or less, and it collides with gas molecules ~1e9-1e10 times per second, so it simply moves with the air. The continuum radiation-force picture does not even apply. A free electron in air attaches to O2 within ~10-100 ns and is then an ion. Neither can be acoustically trapped; charged particles are trapped with electric/magnetic fields (Paul/Penning traps).
 

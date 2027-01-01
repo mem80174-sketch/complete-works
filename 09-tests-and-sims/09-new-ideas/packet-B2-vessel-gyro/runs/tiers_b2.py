@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # B2 six tiers (the Dec 6 tiers), Thu Dec 10, 2026. Cost and custom-part counts are ASSUMED index weights, not dollars or days. Import reliance: USGS MCS 2026 (2025e), from ../released-four-dec10/RUNS-RESULTS.json.
 import json, itertools
-H='/workspace/legal/09-new-ideas/batch2-B2-work'
-NIR=json.load(open('/workspace/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))['NIR_pct_2025e']; NIR['magnesium metal']=75  # MCS 2026 prints >75 for 2025e; 75 used as the floor
+H='repo-path/legal/09-new-ideas/batch2-B2-work'
+NIR=json.load(open('repo-path/legal/09-new-ideas/released-four-dec10/RUNS-RESULTS.json'))['NIR_pct_2025e']; NIR['magnesium metal']=75  # MCS 2026 prints >75 for 2025e; 75 used as the floor
 V=json.load(open(H+'/RUNS-VESSEL-GYRO.json')); TR=json.load(open(H+'/RUNS-TRUMPET.json')); CH=json.load(open(H+'/RUNS-CHAOS.json'))
 def tiers(configs):
     out={}
