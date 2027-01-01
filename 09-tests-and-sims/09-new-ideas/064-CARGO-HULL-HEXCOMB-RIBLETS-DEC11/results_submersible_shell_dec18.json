@@ -1,0 +1,527 @@
+{
+  "meta": {
+    "study": "Dual-Mode Surface, Submersible Storm-Shelter, Deep-Ocean Transit, and Commercial Storm-Shield Shell Feasibility Model (Dec 18, 2026)",
+    "deterministic": true,
+    "civilian_commercial_only": true,
+    "source_surface_baselines": "/workspace/legal/09-new-ideas/064-CARGO-HULL-HEXCOMB-RIBLETS-DEC11/results_extratier_dec18.json"
+  },
+  "constants": {
+    "rho_sw_kg_m3": 1025.0,
+    "g_m_s2": 9.80665,
+    "nu_sw_m2_s": 1.188e-06
+  },
+  "assumed_parameters": {
+    "riblet_cf_reduction": 0.05,
+    "steel_yield_ah36_mpa": 355.0,
+    "steel_yield_ht_mpa": 550.0,
+    "pressure_hull_sf": 2.0,
+    "ring_frame_mass_factor": 1.35,
+    "hexcomb_shell_areal_mass_kg_m2": 55.0,
+    "wind_cd_box_stacks": 1.1,
+    "wind_cd_curved_shell": 0.55,
+    "rough_sea_added_drag_frac": 0.25,
+    "bg_min_submerged_m": 0.5,
+    "rogue_wave_height_m": 20.0,
+    "rogue_wavelengths_m": [
+      200.0,
+      300.0
+    ]
+  },
+  "hydrostatic_pressures_mpa": {
+    "15m": 0.1508,
+    "25m": 0.2513,
+    "40m": 0.4021,
+    "50m": 0.5026,
+    "75m": 0.7539,
+    "100m": 1.0052
+  },
+  "rogue_wave_20m_attenuation": [
+    {
+      "depth_m": 15,
+      "wavelength_m": 200.0,
+      "k_per_m": 0.03142,
+      "orbital_velocity_ratio": 0.6242,
+      "orbital_velocity_reduction_pct": 37.6,
+      "wave_drag_force_ratio": 0.3897,
+      "wave_drag_force_reduction_pct": 61.0
+    },
+    {
+      "depth_m": 25,
+      "wavelength_m": 200.0,
+      "k_per_m": 0.03142,
+      "orbital_velocity_ratio": 0.4559,
+      "orbital_velocity_reduction_pct": 54.4,
+      "wave_drag_force_ratio": 0.2079,
+      "wave_drag_force_reduction_pct": 79.2
+    },
+    {
+      "depth_m": 40,
+      "wavelength_m": 200.0,
+      "k_per_m": 0.03142,
+      "orbital_velocity_ratio": 0.2846,
+      "orbital_velocity_reduction_pct": 71.5,
+      "wave_drag_force_ratio": 0.081,
+      "wave_drag_force_reduction_pct": 91.9
+    },
+    {
+      "depth_m": 60,
+      "wavelength_m": 200.0,
+      "k_per_m": 0.03142,
+      "orbital_velocity_ratio": 0.1518,
+      "orbital_velocity_reduction_pct": 84.8,
+      "wave_drag_force_ratio": 0.0231,
+      "wave_drag_force_reduction_pct": 97.7
+    },
+    {
+      "depth_m": 15,
+      "wavelength_m": 300.0,
+      "k_per_m": 0.02094,
+      "orbital_velocity_ratio": 0.7304,
+      "orbital_velocity_reduction_pct": 27.0,
+      "wave_drag_force_ratio": 0.5335,
+      "wave_drag_force_reduction_pct": 46.7
+    },
+    {
+      "depth_m": 25,
+      "wavelength_m": 300.0,
+      "k_per_m": 0.02094,
+      "orbital_velocity_ratio": 0.5924,
+      "orbital_velocity_reduction_pct": 40.8,
+      "wave_drag_force_ratio": 0.3509,
+      "wave_drag_force_reduction_pct": 64.9
+    },
+    {
+      "depth_m": 40,
+      "wavelength_m": 300.0,
+      "k_per_m": 0.02094,
+      "orbital_velocity_ratio": 0.4327,
+      "orbital_velocity_reduction_pct": 56.7,
+      "wave_drag_force_ratio": 0.1872,
+      "wave_drag_force_reduction_pct": 81.3
+    },
+    {
+      "depth_m": 60,
+      "wavelength_m": 300.0,
+      "k_per_m": 0.02094,
+      "orbital_velocity_ratio": 0.2846,
+      "orbital_velocity_reduction_pct": 71.5,
+      "wave_drag_force_ratio": 0.081,
+      "wave_drag_force_reduction_pct": 91.9
+    }
+  ],
+  "vessels": [
+    {
+      "class_name": "Class 1: Coastal Feeder (100-135 m)",
+      "variant": "Stretched 101 m",
+      "dimensions": {
+        "L_m": 101.0,
+        "B_m": 16.0,
+        "T_m": 6.5,
+        "D_m": 8.5,
+        "Cb": 0.72,
+        "disp_t": 7752.0,
+        "lightship_t": 1161.5,
+        "teu": 500.2,
+        "v_kn": 14.0,
+        "Fn": 0.229
+      },
+      "mode_A_surface": {
+        "KB_m": 3.5,
+        "KG_m": 6.63,
+        "GM_m": 0.58,
+        "R_calm_kN": 132.4,
+        "R_rough_kN": 165.5,
+        "feasible": true
+      },
+      "mode_B_storm_shelter_15_40m": {
+        "reserve_buoyancy_hull_only_pct": 25.5,
+        "reserve_buoyancy_dry_deck_pct": 61.0,
+        "required_ballast_wetlock_pct": 16.6,
+        "BG_unmodified_surface_stack_m": -2.21,
+        "BG_redesigned_submersible_m": 0.59,
+        "pod_wall_25m_mm": 12.0,
+        "pod_wall_40m_mm": 12.0,
+        "lightship_penalty_pct": 14.0,
+        "feasible": "Conditional (semi-submersible / shallow 5-15 m storm trim only)",
+        "feasibility_note": "Narrow 16 m beam and shallow coastal routes limit full submergence; semi-submersible deck-awash storm trim (5-15 m) is feasible only if deck stacks are enclosed or removed and keel ballast added."
+      },
+      "mode_C_deep_ocean_50_100m": {
+        "S_surf_m2": 2280.0,
+        "S_sub_m2": 3761.0,
+        "R_sub_deep_kN": 188.7,
+        "drag_vs_calm_surface_pct": 42.5,
+        "drag_vs_rough_surface_pct": 14.0,
+        "pod_wall_75m_mm": 12.0,
+        "pod_wall_100m_mm": 12.9,
+        "full_hull_wall_100m_mm": 14.0,
+        "wetlock_lightship_penalty_pct": 32.0,
+        "full_dry_lightship_penalty_pct": 58.0,
+        "feasible": "No (not practical)",
+        "feasibility_note": "Coastal feeder routes are mostly <50 m deep, service speed (14 kn) has low wave-making drag, and deep pressure-hull weight destroys payload."
+      },
+      "outer_storm_shield_shell_civilian": {
+        "shell_area_m2": 2089.0,
+        "shell_mass_t": 114.9,
+        "shell_pct_lightship": 9.9,
+        "delta_KG_surface_m": 0.085,
+        "storm_wind_heeling_reduction_pct": 50.0,
+        "recommended_shell_type": "Light retractable curved hexcomb bow/deck storm-shield fairing (optional)",
+        "shell_note": "Only light retractable deck-spray / bow storm-shield fairing recommended due to tight 16 m beam GM margin."
+      }
+    },
+    {
+      "class_name": "Class 1: Coastal Feeder (100-135 m)",
+      "variant": "Enlarged 135 m",
+      "dimensions": {
+        "L_m": 135.0,
+        "B_m": 23.0,
+        "T_m": 8.0,
+        "D_m": 12.6,
+        "Cb": 0.7,
+        "disp_t": 17822.7,
+        "lightship_t": 2255.9,
+        "teu": 1204.2,
+        "v_kn": 15.0,
+        "Fn": 0.212
+      },
+      "mode_A_surface": {
+        "KB_m": 4.33,
+        "KG_m": 8.34,
+        "GM_m": 2.29,
+        "R_calm_kN": 251.6,
+        "R_rough_kN": 314.5,
+        "feasible": true
+      },
+      "mode_B_storm_shelter_15_40m": {
+        "reserve_buoyancy_hull_only_pct": 39.1,
+        "reserve_buoyancy_dry_deck_pct": 62.4,
+        "required_ballast_wetlock_pct": 24.0,
+        "BG_unmodified_surface_stack_m": -1.79,
+        "BG_redesigned_submersible_m": 0.88,
+        "pod_wall_25m_mm": 12.0,
+        "pod_wall_40m_mm": 12.0,
+        "lightship_penalty_pct": 14.0,
+        "feasible": "Yes (15-25 m storm-shelter submergence with enclosed/wet-lock cargo)",
+        "feasibility_note": "Wider 23 m beam and 12.6 m depth allow shallow 15-25 m storm-shelter dive in open-shelf waters when cargo is hold-centric or wet-locked with upper buoyancy wings."
+      },
+      "mode_C_deep_ocean_50_100m": {
+        "S_surf_m2": 4009.0,
+        "S_sub_m2": 6616.0,
+        "R_sub_deep_kN": 364.1,
+        "drag_vs_calm_surface_pct": 44.7,
+        "drag_vs_rough_surface_pct": 15.8,
+        "pod_wall_75m_mm": 13.9,
+        "pod_wall_100m_mm": 18.5,
+        "full_hull_wall_100m_mm": 20.7,
+        "wetlock_lightship_penalty_pct": 32.0,
+        "full_dry_lightship_penalty_pct": 58.0,
+        "feasible": "No (coastal routes too shallow)",
+        "feasibility_note": "Shelf/coastal ports lack 50-100 m transit depth and 15 kn Froude number does not recover the increased wetted-surface friction."
+      },
+      "outer_storm_shield_shell_civilian": {
+        "shell_area_m2": 3472.0,
+        "shell_mass_t": 191.0,
+        "shell_pct_lightship": 8.5,
+        "delta_KG_surface_m": 0.087,
+        "storm_wind_heeling_reduction_pct": 50.0,
+        "recommended_shell_type": "Retractable curved hexcomb outer storm-shield shell",
+        "shell_note": "Strong fit: 23 m beam easily absorbs small KG shift from the curved hexcomb deck shell while cutting storm wind-heeling by ~50%."
+      }
+    },
+    {
+      "class_name": "Class 2: Panamax Container Ship (200-266 m)",
+      "variant": "Stretched 204 m",
+      "dimensions": {
+        "L_m": 204.0,
+        "B_m": 32.2,
+        "T_m": 12.0,
+        "D_m": 17.0,
+        "Cb": 0.74,
+        "disp_t": 59789.2,
+        "lightship_t": 8160.0,
+        "teu": 3504.7,
+        "v_kn": 19.0,
+        "Fn": 0.219
+      },
+      "mode_A_surface": {
+        "KB_m": 6.42,
+        "KG_m": 11.63,
+        "GM_m": 2.83,
+        "R_calm_kN": 860.2,
+        "R_rough_kN": 1075.2,
+        "feasible": true
+      },
+      "mode_B_storm_shelter_15_40m": {
+        "reserve_buoyancy_hull_only_pct": 31.6,
+        "reserve_buoyancy_dry_deck_pct": 63.6,
+        "required_ballast_wetlock_pct": 20.5,
+        "BG_unmodified_surface_stack_m": -2.79,
+        "BG_redesigned_submersible_m": 1.19,
+        "pod_wall_25m_mm": 12.0,
+        "pod_wall_40m_mm": 13.6,
+        "lightship_penalty_pct": 14.0,
+        "feasible": "Yes (15-40 m storm-shelter submergence)",
+        "feasibility_note": "32.2 m beam and 17 m depth support full 15-40 m storm-shelter dive beneath rogue waves when equipped with sealed/wet-lock cargo bays, keel ballast, and upper buoyancy tanks (BG > 1.1 m)."
+      },
+      "mode_C_deep_ocean_50_100m": {
+        "S_surf_m2": 9023.0,
+        "S_sub_m2": 14887.0,
+        "R_sub_deep_kN": 1213.9,
+        "drag_vs_calm_surface_pct": 41.1,
+        "drag_vs_rough_surface_pct": 12.9,
+        "pod_wall_75m_mm": 16.4,
+        "pod_wall_100m_mm": 21.9,
+        "full_hull_wall_100m_mm": 28.0,
+        "wetlock_lightship_penalty_pct": 32.0,
+        "full_dry_lightship_penalty_pct": 58.0,
+        "feasible": "Conditional (50-75 m deep transit variant possible, lower payload)",
+        "feasibility_note": "Eliminating rough-sea wave drag makes 50-75 m transit hydrodynamically competitive in heavy ocean lanes, but Panamax beam cap (32.2 m) limits internal pressure-pod volume."
+      },
+      "outer_storm_shield_shell_civilian": {
+        "shell_area_m2": 8020.0,
+        "shell_mass_t": 441.1,
+        "shell_pct_lightship": 5.4,
+        "delta_KG_surface_m": 0.091,
+        "storm_wind_heeling_reduction_pct": 50.0,
+        "recommended_shell_type": "Retractable curved hexcomb outer storm-shield shell + optional full fairing",
+        "shell_note": "High value: cuts storm wind-heeling ~50% and protects deck stacks from green-water slam; retractable panels preserve port crane access."
+      }
+    },
+    {
+      "class_name": "Class 2: Panamax Container Ship (200-266 m)",
+      "variant": "Enlarged 266 m",
+      "dimensions": {
+        "L_m": 266.0,
+        "B_m": 32.31,
+        "T_m": 12.04,
+        "D_m": 19.64,
+        "Cb": 0.74,
+        "disp_t": 78487.5,
+        "lightship_t": 11234.7,
+        "teu": 4815.5,
+        "v_kn": 19.5,
+        "Fn": 0.196
+      },
+      "mode_A_surface": {
+        "KB_m": 6.44,
+        "KG_m": 13.25,
+        "GM_m": 1.27,
+        "R_calm_kN": 1120.9,
+        "R_rough_kN": 1401.1,
+        "feasible": true
+      },
+      "mode_B_storm_shelter_15_40m": {
+        "reserve_buoyancy_hull_only_pct": 41.2,
+        "reserve_buoyancy_dry_deck_pct": 66.5,
+        "required_ballast_wetlock_pct": 24.0,
+        "BG_unmodified_surface_stack_m": -3.03,
+        "BG_redesigned_submersible_m": 1.37,
+        "pod_wall_25m_mm": 12.0,
+        "pod_wall_40m_mm": 13.6,
+        "lightship_penalty_pct": 14.0,
+        "feasible": "Yes (15-40 m storm-shelter submergence)",
+        "feasibility_note": "19.64 m hull depth gives strong BG (+1.37 m) in redesigned submersible trim; requires enclosed/wet-lock cargo bay and keel ballast."
+      },
+      "mode_C_deep_ocean_50_100m": {
+        "S_surf_m2": 11804.0,
+        "S_sub_m2": 19477.0,
+        "R_sub_deep_kN": 1615.7,
+        "drag_vs_calm_surface_pct": 44.1,
+        "drag_vs_rough_surface_pct": 15.3,
+        "pod_wall_75m_mm": 16.4,
+        "pod_wall_100m_mm": 21.9,
+        "full_hull_wall_100m_mm": 32.3,
+        "wetlock_lightship_penalty_pct": 32.0,
+        "full_dry_lightship_penalty_pct": 58.0,
+        "feasible": "Conditional (50-75 m deep transit variant)",
+        "feasibility_note": "Hydrodynamically viable in rough seas with wet-lock cargo pods, though canal-width beam cap favors storm-shelter dual-mode over full-time submarine operation."
+      },
+      "outer_storm_shield_shell_civilian": {
+        "shell_area_m2": 10478.0,
+        "shell_mass_t": 576.3,
+        "shell_pct_lightship": 5.1,
+        "delta_KG_surface_m": 0.098,
+        "storm_wind_heeling_reduction_pct": 50.0,
+        "recommended_shell_type": "Retractable curved hexcomb outer storm-shield shell",
+        "shell_note": "Very high value on 266 m Panamax because surface GM is tight (1.27 m) and cutting storm wind-heeling moment by ~50% improves storm margin."
+      }
+    },
+    {
+      "class_name": "Class 3: Ocean Container Ship (300-366 m)",
+      "variant": "Stretched 303 m",
+      "dimensions": {
+        "L_m": 303.0,
+        "B_m": 43.0,
+        "T_m": 14.5,
+        "D_m": 24.5,
+        "Cb": 0.67,
+        "disp_t": 129741.2,
+        "lightship_t": 18180.0,
+        "teu": 10100.0,
+        "v_kn": 21.0,
+        "Fn": 0.198
+      },
+      "mode_A_surface": {
+        "KB_m": 7.93,
+        "KG_m": 16.91,
+        "GM_m": 3.39,
+        "R_calm_kN": 1746.1,
+        "R_rough_kN": 2182.7,
+        "feasible": true
+      },
+      "mode_B_storm_shelter_15_40m": {
+        "reserve_buoyancy_hull_only_pct": 43.6,
+        "reserve_buoyancy_dry_deck_pct": 71.7,
+        "required_ballast_wetlock_pct": 24.0,
+        "BG_unmodified_surface_stack_m": -4.17,
+        "BG_redesigned_submersible_m": 1.71,
+        "pod_wall_25m_mm": 12.0,
+        "pod_wall_40m_mm": 13.6,
+        "lightship_penalty_pct": 14.0,
+        "feasible": "Yes (15-40 m storm-shelter submergence)",
+        "feasibility_note": "43 m beam and 24.5 m depth provide generous internal ballast and upper buoyancy volume (BG +1.72 m redesigned) for 25-40 m storm-shelter submergence."
+      },
+      "mode_C_deep_ocean_50_100m": {
+        "S_surf_m2": 16198.0,
+        "S_sub_m2": 26727.0,
+        "R_sub_deep_kN": 2510.4,
+        "drag_vs_calm_surface_pct": 43.8,
+        "drag_vs_rough_surface_pct": 15.0,
+        "pod_wall_75m_mm": 16.4,
+        "pod_wall_100m_mm": 21.9,
+        "full_hull_wall_100m_mm": 40.3,
+        "wetlock_lightship_penalty_pct": 32.0,
+        "full_dry_lightship_penalty_pct": 58.0,
+        "feasible": "Yes (50-80 m deep-ocean transit variant with wet-lock cargo pods)",
+        "feasibility_note": "At 21 kn in rough ocean lanes, eliminating surface wave-making and sea-state drag offsets much of the extra wetted surface; requires wet-lock pressure-compensated cargo bays + full outer fairing."
+      },
+      "outer_storm_shield_shell_civilian": {
+        "shell_area_m2": 14268.0,
+        "shell_mass_t": 784.7,
+        "shell_pct_lightship": 4.3,
+        "delta_KG_surface_m": 0.088,
+        "storm_wind_heeling_reduction_pct": 50.0,
+        "recommended_shell_type": "Retractable curved hexcomb storm-shield shell (surface) OR full hydrodynamic outer shell (dual-mode)",
+        "shell_note": "Both shell types work well: shell mass is 4.3% of lightship and surface KG rise is +0.088 m."
+      }
+    },
+    {
+      "class_name": "Class 3: Ocean Container Ship (300-366 m)",
+      "variant": "Enlarged 366 m",
+      "dimensions": {
+        "L_m": 366.0,
+        "B_m": 49.0,
+        "T_m": 15.2,
+        "D_m": 27.8,
+        "Cb": 0.67,
+        "disp_t": 187205.9,
+        "lightship_t": 24985.6,
+        "teu": 15214.5,
+        "v_kn": 22.0,
+        "Fn": 0.189
+      },
+      "mode_A_surface": {
+        "KB_m": 8.31,
+        "KG_m": 17.89,
+        "GM_m": 5.75,
+        "R_calm_kN": 2462.0,
+        "R_rough_kN": 3077.5,
+        "feasible": true
+      },
+      "mode_B_storm_shelter_15_40m": {
+        "reserve_buoyancy_hull_only_pct": 48.1,
+        "reserve_buoyancy_dry_deck_pct": 72.3,
+        "required_ballast_wetlock_pct": 24.0,
+        "BG_unmodified_surface_stack_m": -3.44,
+        "BG_redesigned_submersible_m": 1.95,
+        "pod_wall_25m_mm": 12.0,
+        "pod_wall_40m_mm": 13.6,
+        "lightship_penalty_pct": 14.0,
+        "feasible": "Yes (15-40 m storm-shelter submergence)",
+        "feasibility_note": "49 m beam and 27.8 m depth easily accommodate dive ballast tanks and upper buoyancy wings (BG +1.95 m redesigned) for 25-40 m storm-shelter diving."
+      },
+      "mode_C_deep_ocean_50_100m": {
+        "S_surf_m2": 21473.0,
+        "S_sub_m2": 35431.0,
+        "R_sub_deep_kN": 3554.0,
+        "drag_vs_calm_surface_pct": 44.4,
+        "drag_vs_rough_surface_pct": 15.5,
+        "pod_wall_75m_mm": 16.4,
+        "pod_wall_100m_mm": 21.9,
+        "full_hull_wall_100m_mm": 45.7,
+        "wetlock_lightship_penalty_pct": 32.0,
+        "full_dry_lightship_penalty_pct": 58.0,
+        "feasible": "Yes (50-100 m deep-ocean transit variant with wet-lock cargo pods)",
+        "feasibility_note": "At 22 kn in North Pacific / North Atlantic seas, submerged drag is close to rough-sea surface drag with zero slamming or container loss; wet-lock pressure-compensated pods avoid prohibitive dry-hull wall thickness."
+      },
+      "outer_storm_shield_shell_civilian": {
+        "shell_area_m2": 18815.0,
+        "shell_mass_t": 1034.8,
+        "shell_pct_lightship": 4.1,
+        "delta_KG_surface_m": 0.093,
+        "storm_wind_heeling_reduction_pct": 50.0,
+        "recommended_shell_type": "Full streamlined outer hydrodynamic shield shell (dual-mode) OR retractable deck storm-shield shell (surface)",
+        "shell_note": "Shell mass is 4.1% of lightship with modest KG impact (+0.093 m) and ~50% storm wind-heeling reduction."
+      }
+    },
+    {
+      "class_name": "Class 4: Ultra-Large Deep-Ocean Submersible Cargo Vessel (350-450 m)",
+      "variant": "Purpose-Built 400 m Offshore-Barge Submersible",
+      "dimensions": {
+        "L_m": 400.0,
+        "B_m": 48.0,
+        "T_m": 17.5,
+        "D_m": 26.0,
+        "Cb": 0.78,
+        "disp_t": 268000.0,
+        "lightship_t": 54000.0,
+        "teu": 16000.0,
+        "v_kn": 20.0,
+        "Fn": 0.164
+      },
+      "mode_A_surface": {
+        "KB_m": 9.4,
+        "KG_m": 11.96,
+        "GM_m": 4.8,
+        "R_calm_kN": 2403.0,
+        "R_rough_kN": 3003.7,
+        "feasible": true
+      },
+      "mode_B_storm_shelter_15_40m": {
+        "reserve_buoyancy_hull_only_pct": 34.9,
+        "reserve_buoyancy_dry_deck_pct": 34.9,
+        "required_ballast_wetlock_pct": 16.0,
+        "BG_unmodified_surface_stack_m": 1.56,
+        "BG_redesigned_submersible_m": 2.6,
+        "pod_wall_25m_mm": 12.0,
+        "pod_wall_40m_mm": 13.6,
+        "lightship_penalty_pct": 12.0,
+        "feasible": "Yes (native 15-40 m storm-shelter and transition depth)",
+        "feasibility_note": "Zero exposed deck stacks and native low-CG internal holds give BG = +2.60 m; dives seamlessly beneath rogue waves and tsunamis."
+      },
+      "mode_C_deep_ocean_50_100m": {
+        "S_surf_m2": 26500.0,
+        "S_sub_m2": 39220.0,
+        "R_sub_deep_kN": 3040.4,
+        "drag_vs_calm_surface_pct": 26.5,
+        "drag_vs_rough_surface_pct": 1.2,
+        "pod_wall_75m_mm": 16.4,
+        "pod_wall_100m_mm": 21.9,
+        "full_hull_wall_100m_mm": 42.8,
+        "wetlock_lightship_penalty_pct": 24.0,
+        "full_dry_lightship_penalty_pct": 48.0,
+        "feasible": "Yes (primary design mode: 50-100 m deep-ocean transit)",
+        "feasibility_note": "Purpose-built teardrop/ovoid hull with riblet outer shell and wet-lock pressure-compensated cargo bays; achieves lower drag than rough-sea surface transit and surfaces offshore to offload onto barges/feeders."
+      },
+      "outer_storm_shield_shell_civilian": {
+        "shell_area_m2": 17280.0,
+        "shell_mass_t": 950.4,
+        "shell_pct_lightship": 1.8,
+        "delta_KG_surface_m": 0.05,
+        "storm_wind_heeling_reduction_pct": 50.0,
+        "recommended_shell_type": "Full streamlined outer hydrodynamic shield shell (permanent integrated)",
+        "shell_note": "Continuous curved hexcomb/composite outer hydrodynamic fairing shields internal pressure lobes from wave slam, floating debris, and sea ice while carrying the rounded-tip riblet film."
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Nautilus pressure-drop first-order bound, and gravity-gate / mechanical-cycler speed bounds",
+  "date_pt": "2026-11-17",
+  "purpose": "Update the nautilus 'upper bound' ranking honestly; bound flood-gate and phoropter-like cycler speed. No new package TB/s is computed.",
+  "sources_of_dimensions": "FRESH-SIM-REPORT.md coolant core 2.75 mm (c20), 11\u201314 mm long; nature screen inner wall \u00d73 for nautilus spiral septum (seed 1116107).",
+  "assumptions": {
+    "coolant": "water-like textbook properties at about 25 C, not a measured loop fluid",
+    "tube": "circular equivalent of diameter 2.75 mm \u2014 order-of-magnitude, not a CFD of the real core",
+    "spiral_path_length": "first-order reading of inner-wall \u00d73 as a 3\u00d7 flow path; if the septum instead only adds wall area or shrinks hydraulic diameter, the penalty can be different and possibly larger (\u0394P scales as 1/Dh^4 at fixed Q)",
+    "flows": "illustrative only, not design points",
+    "thermosiphon": "buoyancy head over the core height only; a taller external loop could be larger and is not modelled here"
+  },
+  "dP_ratio_pathlength": 3.0000000000000004,
+  "hagen_poiseuille_rows": [
+    {
+      "flow_label": "0.01 mL/s (illustrative, small)",
+      "Q_m3_s": 1e-08,
+      "dP_straight_Pa": 0.079,
+      "dP_spiral_pathlength_Pa": 0.238,
+      "pump_power_straight_W": 7.925548743185835e-10,
+      "pump_power_spiral_W": 2.3776646229557514e-09,
+      "pump_power_ratio": 3.0000000000000004
+    },
+    {
+      "flow_label": "0.1 mL/s (illustrative)",
+      "Q_m3_s": 1e-07,
+      "dP_straight_Pa": 0.793,
+      "dP_spiral_pathlength_Pa": 2.378,
+      "pump_power_straight_W": 7.925548743185834e-08,
+      "pump_power_spiral_W": 2.3776646229557505e-07,
+      "pump_power_ratio": 3.0000000000000004
+    },
+    {
+      "flow_label": "1.0 mL/s (illustrative)",
+      "Q_m3_s": 1e-06,
+      "dP_straight_Pa": 7.926,
+      "dP_spiral_pathlength_Pa": 23.777,
+      "pump_power_straight_W": 7.925548743185834e-06,
+      "pump_power_spiral_W": 2.3776646229557507e-05,
+      "pump_power_ratio": 3.0000000000000004
+    }
+  ],
+  "thermosiphon": [
+    {
+      "dT_K": 10,
+      "buoyancy_dP_Pa": 0.2567,
+      "illustrative_Q_straight_mL_s": 0.03239396675476103,
+      "illustrative_Q_spiral_mL_s": 0.010797988918253676
+    },
+    {
+      "dT_K": 20,
+      "buoyancy_dP_Pa": 0.5135,
+      "illustrative_Q_straight_mL_s": 0.06478793350952206,
+      "illustrative_Q_spiral_mL_s": 0.021595977836507352
+    },
+    {
+      "dT_K": 30,
+      "buoyancy_dP_Pa": 0.7702,
+      "illustrative_Q_straight_mL_s": 0.0971819002642831,
+      "illustrative_Q_spiral_mL_s": 0.03239396675476102
+    },
+    {
+      "dT_K": 40,
+      "buoyancy_dP_Pa": 1.027,
+      "illustrative_Q_straight_mL_s": 0.1295758670190441,
+      "illustrative_Q_spiral_mL_s": 0.043191955673014704
+    }
+  ],
+  "conclusion_nautilus": "A first-order path-length reading of the stored \u00d73 wall factor gives about 3\u00d7 pressure drop and 3\u00d7 pumping power versus a straight core at the same hydraulic diameter and flow. A 12.5 mm thermosiphon buoyancy head is under 2 Pa even at 40 K, so it can drive only a very small illustrative flow in this tube. Excess electrical power (a pump), including the MHD / magnetic-bearing pump or battery/storage, is the practical drive. The previous nautilus package TB/s (15,335.4 Gen-2 ceiling) remains an upper bound that did not include this pumping penalty and is not a net-best rank. The hollow 4:1 c20 control winner and the ribbed-core variant stay the preferred solid ranks. Nautilus and all other channel shapes are still claimed.",
+  "gate_timescales_s": {
+    "freefall_100_um_s": 0.004515236409857309,
+    "freefall_1_mm_s": 0.014278431229270645,
+    "washburn_L1mm_R50um_s": 0.0004944444444444444,
+    "washburn_L1mm_R10um_s": 0.002472222222222222,
+    "UI_8Gbps_s": 1.25e-10,
+    "UI_32Gbps_s": 3.125e-11,
+    "freefall_1mm_over_8G_UI": 114227449.83416516,
+    "washburn_L1mm_R50um_over_8G_UI": 3955555.5555555546
+  },
+  "speed_classes": {
+    "electro_optic_modulator": "typically nanoseconds to a few tens of nanoseconds (device class; not measured on this invention)",
+    "SOA_gate": "typically sub-nanosecond to nanoseconds (device class)",
+    "MEMS_shutter": "typically tens of microseconds to milliseconds (device class)",
+    "phoropter_like_mechanical_cycler": "a clinical phoropter is seconds per step; a miniaturized motorized cycler might be tens of milliseconds to seconds \u2014 still far slower than a bit period",
+    "gravity_flood_gate": "milliseconds to tens of milliseconds in the free-fall / Washburn bounds below; powders and solids slower and prone to clogging"
+  },
+  "conclusion_steering": "A gravity or flood-gate movement of gas, liquid, solid, or powder is many orders of magnitude slower than an 8\u201332 Gb/s unit interval (free-fall over 1 mm is about 14 ms, or about 1e8 unit intervals at 8 Gb/s). It is claimed for slower path setup, blocking, or reconfiguration, not as a per-bit TwinPath selector. Bit-rate steering remains polarization, path-length, electro-optic, or the change-only gate. Mechanical shutters and a phoropter-like cycler have the same class of speed limit versus an electro-optic version."
+}

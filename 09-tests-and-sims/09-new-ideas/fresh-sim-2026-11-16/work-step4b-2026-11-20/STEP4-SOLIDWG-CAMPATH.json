@@ -1,0 +1,288 @@
+{
+  "title": " public-physics: solid waveguide vs fiber, and camera/pixel tech along the path",
+  "timestamp_pt": ", America/Los_Angeles",
+  "credit": "100% the project. review is not a co-inventor. Public fiber, integrated-photonics, and image-sensor roles stay public.",
+  "not_a_filing": true,
+  "no_invented_ev": true,
+  "no_over_unity": true,
+  "headlines_moved": false,
+  "knobs": [
+    "HSOLIDWG1",
+    "HCAMPATH1"
+  ],
+  "new_unique_row": false,
+  "folded_into": {
+    "solid_waveguide": [
+      7,
+      8,
+      10,
+      108,
+      148,
+      155,
+      156
+    ],
+    "camera_along_path": [
+      111,
+      112,
+      113,
+      126,
+      7,
+      10,
+      108,
+      155
+    ]
+  },
+  "principles_pointer": "/workspace/legal/09-new-ideas/SYLDRUN-CAM-PIXEL-PRINCIPLES--2026-11-21.md",
+  "bands": {
+    "silica_SMF": {
+      "alpha_db_per_m": 0.0002,
+      "note": "Public SMF order-of-magnitude (~0.2 dB/km at 1550 nm). Connector/coupling is the usual short-reach cost, not the fiber glass itself."
+    },
+    "polymer_or_glass_PLC_mid": {
+      "alpha_db_per_m": 10.0,
+      "note": "Mid illustration for board-level polymer or glass PLC waveguides (public range is wide; often cited around several 0.01-0.5 dB/cm)."
+    },
+    "silicon_strip_mid": {
+      "alpha_db_per_m": 200.0,
+      "note": "Mid illustration for compact silicon strip waveguides (public figures often ~1-3 dB/cm). Dense and short-reach, not a long-run medium."
+    }
+  },
+  "cases": [
+    {
+      "length_m": 0.01,
+      "alpha_db_per_m": 0.0002,
+      "n_couplings": 2,
+      "coupling_db": 0.3,
+      "prop_db": 2.0000000000000003e-06,
+      "coup_db": 0.6,
+      "total_db": 0.6000019999999999,
+      "eta": 0.8709631888626173,
+      "label": "fiber_1cm_two_connectors",
+      "medium": "silica_SMF",
+      "note": "Short fiber jumper with two modest connectors. Propagation is negligible; connectors dominate."
+    },
+    {
+      "length_m": 0.01,
+      "alpha_db_per_m": 10.0,
+      "n_couplings": 0,
+      "coupling_db": 0.0,
+      "prop_db": 0.1,
+      "coup_db": 0.0,
+      "total_db": 0.1,
+      "eta": 0.9772372209558107,
+      "label": "polymer_1cm_monolithic",
+      "medium": "polymer_or_glass_PLC_mid",
+      "note": "1 cm already inside a solid polymer/glass structure; no mid-run fiber connectors."
+    },
+    {
+      "length_m": 0.01,
+      "alpha_db_per_m": 200.0,
+      "n_couplings": 0,
+      "coupling_db": 0.0,
+      "prop_db": 2.0,
+      "coup_db": 0.0,
+      "total_db": 2.0,
+      "eta": 0.6309573444801932,
+      "label": "silicon_1cm_monolithic",
+      "medium": "silicon_strip_mid",
+      "note": "1 cm already inside a Si waveguide; no mid-run fiber connectors. Still pays the dB/cm."
+    },
+    {
+      "length_m": 0.01,
+      "alpha_db_per_m": 0.0002,
+      "n_couplings": 2,
+      "coupling_db": 2.3,
+      "prop_db": 2.0000000000000003e-06,
+      "coup_db": 4.6,
+      "total_db": 4.600002,
+      "eta": 0.3467366907743478,
+      "label": "fiber_1cm_offchip_then_jumper",
+      "medium": "silica_SMF",
+      "note": "If the path must leave a PIC, travel a 1 cm jumper, and re-enter: two chip-to-fiber couplings plus connectors (illustrated as 2.3 dB per end)."
+    },
+    {
+      "length_m": 0.01,
+      "alpha_db_per_m": 200.0,
+      "n_couplings": 0,
+      "coupling_db": 0.0,
+      "prop_db": 2.0,
+      "coup_db": 0.0,
+      "total_db": 2.0,
+      "eta": 0.6309573444801932,
+      "label": "silicon_1cm_stays_on_package",
+      "medium": "silicon_strip_mid",
+      "note": "Same 1 cm stays in the solid on-package path, avoiding those chip-to-fiber hops."
+    },
+    {
+      "length_m": 0.1,
+      "alpha_db_per_m": 0.0002,
+      "n_couplings": 2,
+      "coupling_db": 0.3,
+      "prop_db": 2e-05,
+      "coup_db": 0.6,
+      "total_db": 0.60002,
+      "eta": 0.8709595790297586,
+      "label": "fiber_10cm_two_connectors",
+      "medium": "silica_SMF",
+      "note": "10 cm fiber jumper, two connectors."
+    },
+    {
+      "length_m": 0.1,
+      "alpha_db_per_m": 10.0,
+      "n_couplings": 0,
+      "coupling_db": 0.0,
+      "prop_db": 1.0,
+      "coup_db": 0.0,
+      "total_db": 1.0,
+      "eta": 0.7943282347242815,
+      "label": "polymer_10cm_monolithic",
+      "medium": "polymer_or_glass_PLC_mid",
+      "note": "10 cm solid polymer/glass, no mid connectors."
+    },
+    {
+      "length_m": 0.1,
+      "alpha_db_per_m": 200.0,
+      "n_couplings": 0,
+      "coupling_db": 0.0,
+      "prop_db": 20.0,
+      "coup_db": 0.0,
+      "total_db": 20.0,
+      "eta": 0.01,
+      "label": "silicon_10cm_monolithic",
+      "medium": "silicon_strip_mid",
+      "note": "10 cm Si strip \u2014 dB/cm starts to hurt."
+    },
+    {
+      "length_m": 10.0,
+      "alpha_db_per_m": 0.0002,
+      "n_couplings": 2,
+      "coupling_db": 0.3,
+      "prop_db": 0.002,
+      "coup_db": 0.6,
+      "total_db": 0.602,
+      "eta": 0.8705625887413547,
+      "label": "fiber_10m_two_connectors",
+      "medium": "silica_SMF",
+      "note": "10 m silica fiber, two connectors. Propagation still tiny."
+    },
+    {
+      "length_m": 10.0,
+      "alpha_db_per_m": 10.0,
+      "n_couplings": 0,
+      "coupling_db": 0.0,
+      "prop_db": 100.0,
+      "coup_db": 0.0,
+      "total_db": 100.0,
+      "eta": 0.0,
+      "label": "polymer_10m_monolithic",
+      "medium": "polymer_or_glass_PLC_mid",
+      "note": "10 m of mid polymer/glass \u2014 length loss dominates badly."
+    },
+    {
+      "length_m": 10.0,
+      "alpha_db_per_m": 200.0,
+      "n_couplings": 0,
+      "coupling_db": 0.0,
+      "prop_db": 2000.0,
+      "coup_db": 0.0,
+      "total_db": 2000.0,
+      "eta": 0.0,
+      "label": "silicon_10m_monolithic",
+      "medium": "silicon_strip_mid",
+      "note": "10 m of Si strip \u2014 not a usable long-run medium in this band."
+    }
+  ],
+  "monitor_rows": [
+    {
+      "label": "tap_on_fiber_1cm",
+      "tap_fraction": 0.05,
+      "eta_before_tap": 0.8709631888626173,
+      "eta_main_after_tap": 0.8274150294194863,
+      "payload_tax": 0.04354815944313095,
+      "note": "A monitor tap always takes some already-supplied path power. Useful for alignment/health/Syldrun; it does not add bits or watts."
+    },
+    {
+      "label": "tap_on_polymer_1cm",
+      "tap_fraction": 0.05,
+      "eta_before_tap": 0.9772372209558107,
+      "eta_main_after_tap": 0.9283753599080201,
+      "payload_tax": 0.048861861047790556,
+      "note": "A monitor tap always takes some already-supplied path power. Useful for alignment/health/Syldrun; it does not add bits or watts."
+    }
+  ],
+  "rate_rows": [
+    {
+      "name": "one_telecom_PD_illustration",
+      "channels": 1,
+      "rate_rel": 1000.0,
+      "throughput_rel": 1000.0,
+      "note": "Dedicated high-speed detector as a rate reference (relative units)."
+    },
+    {
+      "name": "camera_16_pixels_illustration",
+      "channels": 16,
+      "rate_rel": 1.0,
+      "throughput_rel": 16.0,
+      "note": "16-pixel parallel read at a much lower per-channel rate. Parallelism helps many moderate-rate channels or a monitor, not a max-rate single link."
+    },
+    {
+      "name": "camera_256_pixels_illustration",
+      "channels": 256,
+      "rate_rel": 1.0,
+      "throughput_rel": 256.0,
+      "note": "More spatial channels raise aggregate only if each pixel is actually carrying useful traffic at that rate. Collection, fill-factor, noise, and readout energy still count."
+    }
+  ],
+  "honesty_solid": {
+    "path_cap_1_167": "STILL OPEN. This compare does not move or close the adopted unique-worst leftover path cap of 1.167.",
+    "direction": "A solid structure here means an integrated or planar waveguide, or a free-space-in-solid light path, versus a flexible optical-fiber cable. Solid can work better on short, dense, on-package or dock runs when it avoids repeated fiber connectors and chip-to-fiber couplings, or when a lower-loss solid (polymer or glass PLC class) over a short length beats the connector stack a jumper would pay. It does not automatically beat a short fiber jumper: a mid silicon-strip centimeter can still lose to a two-connector fiber jumper, because dB/cm adds up even over 1 cm. Fiber still wins for long low-loss runs. Silica SMF at ~0.2 dB/km is orders of magnitude lower per unit length than typical integrated or board waveguides, so at meters to kilometers the cable is the type-correct medium. Per-unit-length loss and coupling depend on material and fab and need_measurement. Always under 100%. Keep tiers and hard/easy supply notes: silica fiber is the mature long-reach option; polymer/glass PLC is a mid board-scale option; Si/SiN PICs are denser and fab-heavier for short reach. This POINTS A DIRECTION only.",
+    "when_solid_beats_fiber": "Short, dense, on-package or dock paths that stay in the solid and avoid chip-to-fiber hops, or short board paths in a lower-loss solid whose length loss is less than the fiber connector/coupling stack.",
+    "when_fiber_wins": "Any long run (meters+), and also short jumpers when the solid's dB/cm over that length exceeds two modest connectors \u2014 typical of mid silicon-strip centimeters versus a simple fiber jumper.",
+    "does_it_touch_1_167": "No. Layout and medium choice can cut coupling or length loss on paper, but this does not change the on-record leftover 1.167 and must not be reported as a headline move.",
+    "needs_measurement": [
+      "the insertion and coupling loss for solid waveguides or free-space-in-solid versus fiber cables at the working length and wavelength, including every hop.",
+      "Which sections of the path are short-reach docks versus long cable runs."
+    ]
+  },
+  "honesty_camera": {
+    "role": "Camera or pixel-sensor , is a sensing and read-out option, not a way to make new bits or watts. As a MONITOR or tap, it can watch alignment, health, and many channels at once, including free-space detection without a fiber connector, and can feed Syldrun. A tap always takes some already-supplied path power (main path keeps 1 minus the tap). As an actual DATA-LINK detector, a pixel array can read many spatial channels in parallel at short reach, with or without fiber. That parallelism is real, but public camera and CMOS-sensor rates are typically much slower than dedicated telecom photodiodes, so it is usually not a faster replacement for a max-rate single link. Readout energy, fill-factor, noise, and collection efficiency count. Always under 100%. ",
+    "direction": "Direction: useful as a monitor / alignment / health layer, and as a possible short-reach parallel detector, with or without cables. It does not manufacture bits or watts, and a tap taxes the main path. This POINTS A DIRECTION only and does not move 1.167.",
+    "does_it_touch_1_167": "No. Monitoring or a slower parallel detector does not close or move the adopted leftover path cap of 1.167.",
+    "needs_measurement": [
+      "the tap fraction, main-path penalty, and the actual alignment or health benefit to Syldrun.",
+      "the per-channel rate, aggregate throughput, energy per useful bit, and SNR of a path-side pixel/camera array versus dedicated detectors, with and without cable."
+    ]
+  },
+  "self_tests": {
+    "fiber_1cm_db_is_about_0.6": true,
+    "polymer_1cm_db_is_0.1": true,
+    "silicon_1cm_db_is_2.0": true,
+    "short_polymer_beats_simple_fiber_jumper": true,
+    "short_si_loses_to_simple_fiber_jumper": true,
+    "on_package_si_beats_offchip_fiber_stack": true,
+    "long_fiber_beats_long_polymer_and_si": true,
+    "long_si_is_unusable_in_this_band": true,
+    "all_eta_under_1": true,
+    "tap_taxes_main_path": true,
+    "16px_aggregate_still_below_one_fast_PD_in_this_illustration": true,
+    "headlines_not_moved": true,
+    "path_cap_still_1_167_open": true
+  },
+  "self_tests_passed": [
+    "fiber_1cm_db_is_about_0.6",
+    "polymer_1cm_db_is_0.1",
+    "silicon_1cm_db_is_2.0",
+    "short_polymer_beats_simple_fiber_jumper",
+    "short_si_loses_to_simple_fiber_jumper",
+    "on_package_si_beats_offchip_fiber_stack",
+    "long_fiber_beats_long_polymer_and_si",
+    "long_si_is_unusable_in_this_band",
+    "all_eta_under_1",
+    "tap_taxes_main_path",
+    "16px_aggregate_still_below_one_fast_PD_in_this_illustration",
+    "headlines_not_moved",
+    "path_cap_still_1_167_open"
+  ],
+  "self_tests_failed": [],
+  "overall_verdict": "PASS"
+}

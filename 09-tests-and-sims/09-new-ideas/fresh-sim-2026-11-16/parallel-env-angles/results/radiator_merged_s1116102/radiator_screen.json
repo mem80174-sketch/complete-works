@@ -1,0 +1,138 @@
+{
+ "flux_W_m2": {
+  "15 C, e 0.8": 475,
+  "15 C, e 0.9": 554,
+  "15 C, e 0.95": 593,
+  "25 C, e 0.8": 567,
+  "25 C, e 0.9": 656,
+  "25 C, e 0.95": 701,
+  "45 C, e 0.8": 779,
+  "45 C, e 0.9": 896,
+  "45 C, e 0.95": 954,
+  "60 C, e 0.8": 968,
+  "60 C, e 0.9": 1107,
+  "60 C, e 0.95": 1177,
+  "80 C, e 0.8": 1261,
+  "80 C, e 0.9": 1437,
+  "80 C, e 0.95": 1526,
+  "100 C, e 0.8": 1609,
+  "100 C, e 0.9": 1829,
+  "100 C, e 0.95": 1939
+ },
+ "area_m2": {
+  "Gen-2 ceiling package, S3 gated (72.6 kW wall)": {
+   "radiator 25 C": 115.5,
+   "radiator 45 C": 84.6,
+   "radiator 60 C": 68.5,
+   "radiator 80 C": 52.7
+  },
+  "Gen-2 Value T4 package (12 kW cap)": {
+   "radiator 25 C": 18.3,
+   "radiator 45 C": 13.4,
+   "radiator 60 C": 10.8,
+   "radiator 80 C": 8.3
+  },
+  "Gen-1 T2 workstation package (2 kW cap)": {
+   "radiator 25 C": 3.0,
+   "radiator 45 C": 2.2,
+   "radiator 60 C": 1.8,
+   "radiator 80 C": 1.4
+  },
+  "1 MW rack": {
+   "radiator 25 C": 1523.3,
+   "radiator 45 C": 1116.5,
+   "radiator 60 C": 903.2,
+   "radiator 80 C": 695.7
+  }
+ },
+ "predicted_store": {
+  "by_workload": {
+   "training (synchronised)": {
+    "mean_of_peak": 0.767,
+    "radiator_cut_pct": 18.8,
+    "peak_of_full": 0.945,
+    "store_MJ_per_MW_rack": 4.0,
+    "pcm_kg_per_MW_rack": 20.0
+   },
+   "mixed inference": {
+    "mean_of_peak": 0.721,
+    "radiator_cut_pct": 14.1,
+    "peak_of_full": 0.839,
+    "store_MJ_per_MW_rack": 3.8,
+    "pcm_kg_per_MW_rack": 19.0
+   }
+  },
+  "note": "Radiator sized for mean instead of peak; the latch activity signal pre-charges / pre-drains the store ahead of each burst. Store sized over a 600 s trace (A). Long idle-to-full swings longer than the trace need more store."
+ },
+ "variable_emissivity": {
+  "turndown_needed": 2.86,
+  "eps_range_needed": [
+   0.32,
+   0.9
+  ],
+  "public_ranges": {
+   "electrochromic EclipseVED (LWIR band)": "delta e ~0.8 in 7-12 um",
+   "ESA/CNES ECH / VO2": "delta e 0.3 / 0.4",
+   "VO2 tiles": "0.38-0.76"
+  },
+  "verdict": "Idle is 35% of full heat, so a fixed panel sized for full load over-cools at idle by 2.9x. A 0.32-0.9 emissivity range (delta ~0.6) holds the loop temperature with no heater; electrochromic devices reach delta 0.3-0.8, so 1-2 stages or a louvre/deployable section is needed. Switching AHEAD of load from the latch signal avoids a cold-coolant overshoot at the start of a burst."
+ },
+ "hotter_radiator": {
+  "heat_pump": [
+   {
+    "T_rad_C": 25,
+    "COP": null,
+    "extra_power_pct": 0.0,
+    "m2_per_MW": 1523
+   },
+   {
+    "T_rad_C": 45,
+    "COP": 7.95,
+    "extra_power_pct": 12.6,
+    "m2_per_MW": 1257
+   },
+   {
+    "T_rad_C": 60,
+    "COP": 4.76,
+    "extra_power_pct": 21.0,
+    "m2_per_MW": 1093
+   },
+   {
+    "T_rad_C": 80,
+    "COP": 3.21,
+    "extra_power_pct": 31.1,
+    "m2_per_MW": 912
+   },
+   {
+    "T_rad_C": 100,
+    "COP": 2.49,
+    "extra_power_pct": 40.2,
+    "m2_per_MW": 767
+   }
+  ],
+  "no_pump_if_towers_run_hotter": {
+   "25 C": 1523,
+   "45 C": 1117,
+   "60 C": 903,
+   "80 C": 696
+  },
+  "verdict": "A heat pump shrinks the radiator (1,523 -> 767 m2 per MW at 100 C) but adds 13-40 % power that the solar array must make; at A 2.45 m2 of array per kW (1,361 W/m2 x 30 %) the radiator+extra-array total is never smaller than the plain 25 C radiator (e.g. 60 C: 1.09 + 0.51 = 1.60 vs 1.52 m2 per kW). Running the loop hotter WITHOUT a pump is the big lever: 25 -> 60 C radiator cuts area ~40 %, 25 -> 80 C ~55 %. That needs the memory towers to tolerate ~95-105 C instead of 85 C."
+ },
+ "shapes_coatings": {
+  "two_sided_flat_fin": "best per projected area and mass; a fin sees only space",
+  "V_groove_or_honeycomb": "raises effective e of a LOW-e surface (cavity effect) but never above a black flat panel of the same projected area; useful only on bare metal",
+  "body_mounted_cylinder_or_box": "views itself and the Earth; ~30-50 % less flux per m2 than a free fin (A)",
+  "coatings": {
+   "white ceramic (Z-93 type, A)": "e ~0.9, solar absorptance ~0.15-0.2",
+   "OSR / silvered quartz": "e ~0.8, absorptance ~0.08",
+   "SiC / AlN ceramic panel": "e ~0.85-0.9 (A), rigid, atomic-oxygen and UV tolerant"
+  },
+  "end_of_life": "IEEE Spectrum: ~+40 % area after 5 years from emissivity loss; a stable ceramic surface cuts that margin (A: to ~10-15 %)"
+ },
+ "earth_vacuum_case": {
+  "W_m2_case_60C_room_25C": 225,
+  "m2_for_126kW_tray": 561,
+  "m2_for_2kW_workstation": 8.9,
+  "verdict": "Radiation alone from a 60 C case sheds ~225 W/m2: a 126.5 kW tray would need ~560 m2. An evacuated case on Earth must still pipe liquid through the wall to a normal cooler; radiators only fit space."
+ }
+}

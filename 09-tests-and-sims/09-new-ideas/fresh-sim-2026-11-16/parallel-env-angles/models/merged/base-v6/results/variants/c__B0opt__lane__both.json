@@ -1,0 +1,1276 @@
+{
+ "variant": "c__B0opt__lane__both",
+ "config": {
+  "base": "B0opt",
+  "tp": "lane",
+  "latch": "both"
+ },
+ "base_label": "CoWoS-L + light bridges (A: edge-band tiles only, 15 % I/O area; organic substrate, no base microchannels; 1 dB bridge routing)",
+ "sources": {
+  "cowos": "TSMC 3dfabric.tsmc.com CoWoS page: CoWoS-S up to 3.3x reticle (~2,700 mm2); CoWoS-L 3.5x in volume since 2024; LSI bridges, eDTC. Tom's Hardware (TSMC NA Symposium 2026): 5.5x reticle in mass production, up to 12 HBM3E/HBM4, yields >98 % (TSMC claim); 9.5x in 2027 needs 120x150 mm substrate; >14x with 24 HBM5E by 2029. TSMC AI IVR: 5x vertical power density vs board PMIC (EE Times 2025).",
+  "ucie": "UCIe-A spec targets 165-1,317 GB/s/mm shoreline, 0.25-0.3 pJ/b, ~2 mm reach; UCIe-S 25 mm, 0.5 pJ/b (SNIA SDC 2024, HOTI 2025 slides). Measured: 0.29 pJ/b 5.27 Tb/s/mm on CoWoS (ISSCC 2025 / JSSC 2026). HBM IO ~0.9 pJ/b (HBM3 measured, HOTI 2025 slides).",
+  "lightmatter": "Lightmatter Passage M1000: 4,000 mm2 photonic interposer, 114.6 Tb/s, 2.3 pJ/b incl. laser, 256 fibres, >1.5 kW delivery, 1.47 W/mm2 thermal test, >2.5 A/mm2 through TSVs (lightmatter.com, Tom's Hardware). Passage link 4.6 pJ/b wall incl. SerDes.",
+  "celestial": "Celestial AI (Marvell, Feb 2026) Photonic Fabric: photonics in 2.5D CoWoS interposer (OMIB bridge), EAMs, laser 0.7 pJ/b + electronics 2.4 pJ/b (Hot Chips 2025).",
+  "glass": "Intel glass core: ~10x via density (100 um TGV vs 325 um organic PTH), ~50 % less pattern distortion (company claims); ECTC 2026: 510x515 mm panel with EMIB bridges and optical waveguides. OSAT measured 30-40 % lower warpage. Glass CTE tunable ~3-10 ppm/K vs Si 2.6. Absolics Covington GA 12,000 m2/yr, mass-production samples Q1 2026, final qualification; industry yield view 75-85 % (Tom's Hardware, silicontosoftware.com, digitaltoday 2026).",
+  "glass_wg": "Corning Ag ion-exchange glass waveguides 0.034 dB/cm, stable 5 yr at 85 C (ECTC 2024); glass CPO coupling ~0.5-0.65 dB (JSTQE 2023).",
+  "cooling": "TSMC IMC-Si (ECTC 2024): 2 kW at 3.2 W/mm2, hotspots 14.6 W/mm2; TSMC direct-to-silicon cooler on CoWoS (2025) >2.6 kW.",
+  "cpo": "NVIDIA: 1.6T pluggable ~30 W (~19 pJ/b) vs CPO ~9 W (~5.6 pJ/b), 3.5x (NVIDIA tech blog, LightCounting 2025).",
+  "rack": "NVIDIA Vera Rubin NVL72 datasheet (Oct 2026): 72 GPUs, 1,400 TB/s HBM4, 216 TB/s NVLink, 227 kW MaxP, 45 C inlet; Rubin GPU 19.2 TB/s, NVLink 3 TB/s (datasheet; blog says 3.6 TB/s bidirectional). 800 VDC: +5 % end-to-end efficiency, 64:1 LLC 800->12 V next to the GPU, 26 % less area, Kyber 576 GPUs / 18 blades per chassis (NVIDIA blogs).",
+  "oam": "OCP OAM v2.0: 170x102 mm, 48/54 V, ~1 kW TDP; OAM v1.0 700 W at 48 V (opencompute.org)."
+ },
+ "link": {
+  "today": {
+   "tx": 0.05,
+   "latch": 0.01,
+   "clk": 0.03,
+   "tune": 0.05,
+   "laser": 0.177,
+   "loss_dB": 9.8,
+   "tile_extra": 0.02,
+   "total": 0.273,
+   "total_ungated": 0.337
+  },
+  "near": {
+   "tx": 0.05,
+   "latch": 0.01,
+   "clk": 0.02,
+   "tune": 0.03,
+   "laser": 0.177,
+   "loss_dB": 9.8,
+   "tile_extra": 0.02,
+   "total": 0.243,
+   "total_ungated": 0.307
+  },
+  "ceiling": {
+   "tx": 0.05,
+   "latch": 0.01,
+   "clk": 0.01,
+   "tune": 0.01,
+   "laser": 0.177,
+   "loss_dB": 9.8,
+   "tile_extra": 0.02,
+   "total": 0.213,
+   "total_ungated": 0.277
+  }
+ },
+ "base_options": {
+  "B0 standard CoWoS-L (Si LSI bridges + RDL + organic substrate)": {
+   "reach_mm": 2,
+   "pJ": 1.2,
+   "site_TBs": 14.487,
+   "cte": 15,
+   "warp_rel": 1.0,
+   "yield_note": "TSMC claims >98 % (5.5x, 2026)",
+   "fibre_attach_dB": null
+  },
+  "B1 one large silicon photonic interposer (Passage-class)": {
+   "reach_mm": 100,
+   "pJ": 2.3,
+   "site_TBs": null,
+   "cte": 2.6,
+   "warp_rel": 0.9,
+   "yield_model": 0.1353352832366127,
+   "yield_note": "A: D0 0.05/cm2 on 4,000 mm2 active Si, before redundancy/stitch repair",
+   "fibre_attach_dB": 1.5
+  },
+  "B2 glass core + small Si photonic endpoint tiles + ion-exchange glass waveguides (hybrid)": {
+   "reach_mm": 150,
+   "pJ": null,
+   "site_TBs": null,
+   "cte": 3.5,
+   "warp_rel": 0.65,
+   "yield_model": 0.8,
+   "yield_note": "glass panel 75-85 % (industry view) x KGD-tested tiles (A: 97.5 % each, screened before attach)",
+   "fibre_attach_dB": 0.6
+  }
+ },
+ "cells": {
+  "Gen-1|Value|T1 Edge": {
+   "horizon": "today",
+   "cap_kW": 0.6,
+   "gpu_W": 96,
+   "v5": {
+    "P": 16.1,
+    "M": 13.1,
+    "C": 10.2
+   },
+   "v5_recheck": {
+    "C": 10.2,
+    "M": 13.1,
+    "P": 16.1
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 0.39,
+    "M": 0.46,
+    "P": 0.55
+   },
+   "std_base_same_towers": {
+    "C": 10.2,
+    "M": 13.1,
+    "P": 14.5
+   },
+   "v6": {
+    "C": {
+     "bits": 2560,
+     "rate": 16,
+     "n": 2,
+     "TBs": 10.2,
+     "per_tower": 5.12,
+     "pkg_kW": 0.39,
+     "wall_kW": 0.39,
+     "margin": 69.0,
+     "around_TBs": 10.2,
+     "endpoint_cap_TBs": 30.0,
+     "endpoint_W": 9,
+     "endpoint_W_mm2": 0.3,
+     "delivered_TBs": 10.2,
+     "pkg_kW_with_base": 0.4,
+     "base_laser_kW": 0.009
+    },
+    "M": {
+     "bits": 3072,
+     "rate": 17,
+     "n": 2,
+     "TBs": 13.1,
+     "per_tower": 6.53,
+     "pkg_kW": 0.46,
+     "wall_kW": 0.46,
+     "margin": 56.5,
+     "around_TBs": 13.1,
+     "endpoint_cap_TBs": 35.9,
+     "endpoint_W": 11,
+     "endpoint_W_mm2": 0.38,
+     "delivered_TBs": 13.1,
+     "pkg_kW_with_base": 0.47,
+     "base_laser_kW": 0.012
+    },
+    "P": {
+     "bits": 3584,
+     "rate": 18,
+     "n": 2,
+     "TBs": 16.1,
+     "per_tower": 8.06,
+     "pkg_kW": 0.55,
+     "wall_kW": 0.55,
+     "margin": 51.2,
+     "around_TBs": 16.1,
+     "endpoint_cap_TBs": 42.2,
+     "endpoint_W": 14,
+     "endpoint_W_mm2": 0.47,
+     "delivered_TBs": 16.1,
+     "pkg_kW_with_base": 0.56,
+     "base_laser_kW": 0.015
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.15,
+    "around": 2,
+    "topP": 0,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 10.2,
+    "M": 13.1,
+    "P": 14.5
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     16.1
+    ]
+   ]
+  },
+  "Gen-1|Value|T2 Workstation": {
+   "horizon": "today",
+   "cap_kW": 2.0,
+   "gpu_W": 445,
+   "v5": {
+    "P": 55.3,
+    "M": 47.9,
+    "C": 41.0
+   },
+   "v5_recheck": {
+    "C": 41.0,
+    "M": 47.9,
+    "P": 55.3
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 1.62,
+    "M": 1.81,
+    "P": 2.0
+   },
+   "std_base_same_towers": {
+    "C": 41.0,
+    "M": 44.4,
+    "P": 46.1
+   },
+   "v6": {
+    "C": {
+     "bits": 4608,
+     "rate": 16,
+     "n": 4,
+     "TBs": 36.9,
+     "per_tower": 9.22,
+     "pkg_kW": 1.5,
+     "wall_kW": 1.5,
+     "margin": 44.2,
+     "around_TBs": 36.9,
+     "endpoint_cap_TBs": 112.5,
+     "endpoint_W": 32,
+     "endpoint_W_mm2": 0.29,
+     "delivered_TBs": 36.9,
+     "pkg_kW_with_base": 1.53,
+     "base_laser_kW": 0.033
+    },
+    "M": {
+     "bits": 5120,
+     "rate": 17,
+     "n": 4,
+     "TBs": 43.5,
+     "per_tower": 10.88,
+     "pkg_kW": 1.69,
+     "wall_kW": 1.69,
+     "margin": 27.5,
+     "around_TBs": 43.5,
+     "endpoint_cap_TBs": 134.5,
+     "endpoint_W": 38,
+     "endpoint_W_mm2": 0.34,
+     "delivered_TBs": 43.5,
+     "pkg_kW_with_base": 1.73,
+     "base_laser_kW": 0.039
+    },
+    "P": {
+     "bits": 5632,
+     "rate": 18,
+     "n": 4,
+     "TBs": 50.7,
+     "per_tower": 12.67,
+     "pkg_kW": 1.87,
+     "wall_kW": 1.87,
+     "margin": 23.3,
+     "around_TBs": 50.7,
+     "endpoint_cap_TBs": 158.2,
+     "endpoint_W": 45,
+     "endpoint_W_mm2": 0.4,
+     "delivered_TBs": 50.7,
+     "pkg_kW_with_base": 1.91,
+     "base_laser_kW": 0.046
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.15,
+    "around": 4,
+    "topP": 0,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 36.9,
+    "M": 43.4,
+    "P": 45.4
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     50.7
+    ]
+   ]
+  },
+  "Gen-1|Value|T3 Datacentre": {
+   "horizon": "today",
+   "cap_kW": 8.0,
+   "gpu_W": 890,
+   "v5": {
+    "P": 304.1,
+    "M": 217.6,
+    "C": 147.5
+   },
+   "v5_recheck": {
+    "C": 147.5,
+    "M": 217.6,
+    "P": 304.1
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 4.24,
+    "M": 5.83,
+    "P": 7.79
+   },
+   "std_base_same_towers": {
+    "C": 147.5,
+    "M": 217.6,
+    "P": 273.8
+   },
+   "v6": {
+    "C": {
+     "bits": 4608,
+     "rate": 16,
+     "n": 16,
+     "TBs": 147.5,
+     "per_tower": 9.22,
+     "pkg_kW": 4.24,
+     "wall_kW": 5.1,
+     "margin": 43.9,
+     "around_TBs": 110.6,
+     "endpoint_cap_TBs": 240.0,
+     "endpoint_W": 97,
+     "endpoint_W_mm2": 0.41,
+     "delivered_TBs": 147.5,
+     "pkg_kW_with_base": 4.34,
+     "base_laser_kW": 0.1
+    },
+    "M": {
+     "bits": 5120,
+     "rate": 17,
+     "n": 20,
+     "TBs": 217.6,
+     "per_tower": 10.88,
+     "pkg_kW": 5.83,
+     "wall_kW": 7.02,
+     "margin": 27.2,
+     "around_TBs": 130.6,
+     "endpoint_cap_TBs": 286.9,
+     "endpoint_W": 115,
+     "endpoint_W_mm2": 0.48,
+     "delivered_TBs": 217.6,
+     "pkg_kW_with_base": 5.94,
+     "base_laser_kW": 0.118
+    },
+    "P": {
+     "bits": 5632,
+     "rate": 18,
+     "n": 24,
+     "TBs": 304.1,
+     "per_tower": 12.67,
+     "pkg_kW": 7.79,
+     "wall_kW": 9.32,
+     "margin": 23.0,
+     "around_TBs": 152.0,
+     "endpoint_cap_TBs": 337.5,
+     "endpoint_W": 134,
+     "endpoint_W_mm2": 0.56,
+     "delivered_TBs": 304.1,
+     "pkg_kW_with_base": 7.92,
+     "base_laser_kW": 0.138
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 12,
+    "topP": 12,
+    "intercept": 6.0,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 147.5,
+    "M": 217.6,
+    "P": 273.8
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     304.1
+    ]
+   ]
+  },
+  "Gen-1|Value|T4 Hyperscale": {
+   "horizon": "today",
+   "cap_kW": 12.0,
+   "gpu_W": 1335,
+   "v5": {
+    "P": 331.8,
+    "M": 239.4,
+    "C": 163.8
+   },
+   "v5_recheck": {
+    "C": 163.8,
+    "M": 239.4,
+    "P": 331.8
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 5.06,
+    "M": 6.77,
+    "P": 8.86
+   },
+   "std_base_same_towers": {
+    "C": 163.8,
+    "M": 239.4,
+    "P": 331.7
+   },
+   "v6": {
+    "C": {
+     "bits": 5120,
+     "rate": 16,
+     "n": 20,
+     "TBs": 204.8,
+     "per_tower": 10.24,
+     "pkg_kW": 5.99,
+     "wall_kW": 7.16,
+     "margin": 37.6,
+     "around_TBs": 163.8,
+     "endpoint_cap_TBs": 480.0,
+     "endpoint_W": 144,
+     "endpoint_W_mm2": 0.3,
+     "delivered_TBs": 204.8,
+     "pkg_kW_with_base": 6.13,
+     "base_laser_kW": 0.149
+    },
+    "M": {
+     "bits": 5632,
+     "rate": 17,
+     "n": 24,
+     "TBs": 287.2,
+     "per_tower": 11.97,
+     "pkg_kW": 7.85,
+     "wall_kW": 9.4,
+     "margin": 19.9,
+     "around_TBs": 191.5,
+     "endpoint_cap_TBs": 573.8,
+     "endpoint_W": 169,
+     "endpoint_W_mm2": 0.35,
+     "delivered_TBs": 287.2,
+     "pkg_kW_with_base": 8.02,
+     "base_laser_kW": 0.174
+    },
+    "P": {
+     "bits": 6144,
+     "rate": 18,
+     "n": 28,
+     "TBs": 387.1,
+     "per_tower": 13.82,
+     "pkg_kW": 10.11,
+     "wall_kW": 12.06,
+     "margin": 16.0,
+     "around_TBs": 221.1,
+     "endpoint_cap_TBs": 675.0,
+     "endpoint_W": 195,
+     "endpoint_W_mm2": 0.41,
+     "delivered_TBs": 387.1,
+     "pkg_kW_with_base": 10.3,
+     "base_laser_kW": 0.201
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 16,
+    "topP": 12,
+    "intercept": 6.0,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 163.8,
+    "M": 239.4,
+    "P": 331.7
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     331.8
+    ],
+    [
+     "optical reach: 16 sites around | endpoints 40um, 15 % area",
+     387.1
+    ]
+   ]
+  },
+  "Gen-1|Middle|T4 Hyperscale": {
+   "horizon": "near",
+   "cap_kW": 25.0,
+   "gpu_W": 1335,
+   "v5": {
+    "P": 1036.8,
+    "M": 765.4,
+    "C": 563.2
+   },
+   "v5_recheck": {
+    "C": 563.2,
+    "M": 765.4,
+    "P": 1036.8
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 14.06,
+    "M": 18.61,
+    "P": 24.73
+   },
+   "std_base_same_towers": {
+    "C": 314.6,
+    "M": 480.0,
+    "P": 666.1
+   },
+   "v6": {
+    "C": {
+     "bits": 10752,
+     "rate": 22,
+     "n": 20,
+     "TBs": 591.4,
+     "per_tower": 29.57,
+     "pkg_kW": 14.69,
+     "wall_kW": 16.78,
+     "margin": 60.0,
+     "around_TBs": 473.1,
+     "endpoint_cap_TBs": 660.0,
+     "endpoint_W": 303,
+     "endpoint_W_mm2": 0.63,
+     "delivered_TBs": 591.4,
+     "pkg_kW_with_base": 14.99,
+     "base_laser_kW": 0.429
+    },
+    "M": {
+     "bits": 11264,
+     "rate": 23,
+     "n": 24,
+     "TBs": 777.2,
+     "per_tower": 32.38,
+     "pkg_kW": 18.87,
+     "wall_kW": 21.31,
+     "margin": 51.9,
+     "around_TBs": 518.1,
+     "endpoint_cap_TBs": 776.2,
+     "endpoint_W": 332,
+     "endpoint_W_mm2": 0.69,
+     "delivered_TBs": 777.2,
+     "pkg_kW_with_base": 19.2,
+     "base_laser_kW": 0.47
+    },
+    "P": {
+     "bits": 11776,
+     "rate": 25,
+     "n": 28,
+     "TBs": 1030.4,
+     "per_tower": 36.8,
+     "pkg_kW": 24.59,
+     "wall_kW": 27.91,
+     "margin": 50.3,
+     "around_TBs": 588.8,
+     "endpoint_cap_TBs": 937.5,
+     "endpoint_W": 377,
+     "endpoint_W_mm2": 0.79,
+     "delivered_TBs": 1030.4,
+     "pkg_kW_with_base": 24.97,
+     "base_laser_kW": 0.534
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 16,
+    "topP": 12,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 292.1,
+    "M": 432.9,
+    "P": 595.4
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     998.4
+    ],
+    [
+     "optical reach: 16 sites around | endpoints 40um, 15 % area",
+     1030.4
+    ]
+   ]
+  },
+  "Gen-1|Best|T4 Hyperscale": {
+   "horizon": "ceiling",
+   "cap_kW": null,
+   "gpu_W": 1335,
+   "v5": {
+    "P": 3244.0,
+    "M": 2496.0,
+    "C": 1900.5
+   },
+   "v5_recheck": {
+    "C": 1900.5,
+    "M": 2496.0,
+    "P": 3244.0
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 44.2,
+    "M": 57.62,
+    "P": 74.44
+   },
+   "std_base_same_towers": {
+    "C": 649.0,
+    "M": 1172.2,
+    "P": 1795.9
+   },
+   "v6": {
+    "C": {
+     "bits": 32768,
+     "rate": 29,
+     "n": 16,
+     "TBs": 1900.5,
+     "per_tower": 118.78,
+     "pkg_kW": 44.2,
+     "wall_kW": 49.89,
+     "margin": 26.8,
+     "around_TBs": 1425.4,
+     "endpoint_cap_TBs": 870.0,
+     "endpoint_W": 348,
+     "endpoint_W_mm2": 0.72,
+     "delivered_TBs": 1345.1,
+     "pkg_kW_with_base": 44.55,
+     "base_laser_kW": 0.789
+    },
+    "M": {
+     "bits": 33280,
+     "rate": 30,
+     "n": 20,
+     "TBs": 2496.0,
+     "per_tower": 124.8,
+     "pkg_kW": 57.62,
+     "wall_kW": 65.02,
+     "margin": 15.4,
+     "around_TBs": 1497.6,
+     "endpoint_cap_TBs": 1012.5,
+     "endpoint_W": 405,
+     "endpoint_W_mm2": 0.84,
+     "delivered_TBs": 2010.9,
+     "pkg_kW_with_base": 58.02,
+     "base_laser_kW": 0.918
+    },
+    "P": {
+     "bits": 33792,
+     "rate": 32,
+     "n": 24,
+     "TBs": 3244.0,
+     "per_tower": 135.17,
+     "pkg_kW": 74.44,
+     "wall_kW": 83.25,
+     "margin": 16.9,
+     "around_TBs": 1622.0,
+     "endpoint_cap_TBs": 1200.0,
+     "endpoint_W": 480,
+     "endpoint_W_mm2": 1.0,
+     "delivered_TBs": 2822.0,
+     "pkg_kW_with_base": 74.92,
+     "base_laser_kW": 1.089
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 12,
+    "topP": 12,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 649.0,
+    "M": 1172.2,
+    "P": 1795.9
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     2822.0
+    ]
+   ]
+  },
+  "Gen-2|Value|T1 Edge": {
+   "horizon": "near",
+   "cap_kW": 0.6,
+   "gpu_W": 96,
+   "v5": {
+    "P": 59.9,
+    "M": 54.4,
+    "C": 49.2
+   },
+   "v5_recheck": {
+    "C": 49.2,
+    "M": 54.4,
+    "P": 59.9
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 0.52,
+    "M": 0.56,
+    "P": 0.6
+   },
+   "std_base_same_towers": {
+    "C": 23.9,
+    "M": 22.6,
+    "P": 21.5
+   },
+   "v6": {
+    "C": {
+     "bits": 11264,
+     "rate": 16,
+     "n": 2,
+     "TBs": 45.1,
+     "per_tower": 22.53,
+     "pkg_kW": 0.49,
+     "wall_kW": 0.49,
+     "margin": 82.4,
+     "around_TBs": 45.1,
+     "endpoint_cap_TBs": 30.0,
+     "endpoint_W": 19,
+     "endpoint_W_mm2": 0.64,
+     "delivered_TBs": 30.0,
+     "pkg_kW_with_base": 0.51,
+     "base_laser_kW": 0.027
+    },
+    "M": {
+     "bits": 11776,
+     "rate": 17,
+     "n": 2,
+     "TBs": 50.0,
+     "per_tower": 25.02,
+     "pkg_kW": 0.52,
+     "wall_kW": 0.52,
+     "margin": 78.6,
+     "around_TBs": 50.0,
+     "endpoint_cap_TBs": 35.9,
+     "endpoint_W": 23,
+     "endpoint_W_mm2": 0.77,
+     "delivered_TBs": 35.8,
+     "pkg_kW_with_base": 0.54,
+     "base_laser_kW": 0.033
+    },
+    "P": {
+     "bits": 12288,
+     "rate": 18,
+     "n": 2,
+     "TBs": 55.3,
+     "per_tower": 27.65,
+     "pkg_kW": 0.55,
+     "wall_kW": 0.55,
+     "margin": 78.6,
+     "around_TBs": 55.3,
+     "endpoint_cap_TBs": 42.2,
+     "endpoint_W": 27,
+     "endpoint_W_mm2": 0.9,
+     "delivered_TBs": 42.2,
+     "pkg_kW_with_base": 0.58,
+     "base_laser_kW": 0.038
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 2,
+    "topP": 0,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 24.9,
+    "M": 23.9,
+    "P": 22.9
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     42.2
+    ]
+   ]
+  },
+  "Gen-2|Value|T2 Workstation": {
+   "horizon": "near",
+   "cap_kW": 2.0,
+   "gpu_W": 445,
+   "v5": {
+    "P": 179.7,
+    "M": 165.4,
+    "C": 151.6
+   },
+   "v5_recheck": {
+    "C": 159.7,
+    "M": 174.1,
+    "P": 188.9
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 1.85,
+    "M": 1.94,
+    "P": 2.01
+   },
+   "std_base_same_towers": {
+    "C": 51.1,
+    "M": 49.2,
+    "P": 47.7
+   },
+   "v6": {
+    "C": {
+     "bits": 17920,
+     "rate": 16,
+     "n": 4,
+     "TBs": 143.4,
+     "per_tower": 35.84,
+     "pkg_kW": 1.69,
+     "wall_kW": 1.69,
+     "margin": 72.1,
+     "around_TBs": 143.4,
+     "endpoint_cap_TBs": 112.5,
+     "endpoint_W": 72,
+     "endpoint_W_mm2": 0.64,
+     "delivered_TBs": 112.5,
+     "pkg_kW_with_base": 1.76,
+     "base_laser_kW": 0.102
+    },
+    "M": {
+     "bits": 18432,
+     "rate": 17,
+     "n": 4,
+     "TBs": 156.7,
+     "per_tower": 39.17,
+     "pkg_kW": 1.79,
+     "wall_kW": 1.79,
+     "margin": 66.5,
+     "around_TBs": 156.7,
+     "endpoint_cap_TBs": 134.5,
+     "endpoint_W": 86,
+     "endpoint_W_mm2": 0.77,
+     "delivered_TBs": 134.5,
+     "pkg_kW_with_base": 1.88,
+     "base_laser_kW": 0.122
+    },
+    "P": {
+     "bits": 18944,
+     "rate": 18,
+     "n": 4,
+     "TBs": 170.5,
+     "per_tower": 42.62,
+     "pkg_kW": 1.86,
+     "wall_kW": 1.86,
+     "margin": 66.9,
+     "around_TBs": 170.5,
+     "endpoint_cap_TBs": 158.2,
+     "endpoint_W": 101,
+     "endpoint_W_mm2": 0.9,
+     "delivered_TBs": 158.2,
+     "pkg_kW_with_base": 1.96,
+     "base_laser_kW": 0.144
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 4,
+    "topP": 0,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 55.0,
+    "M": 52.5,
+    "P": 50.9
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     158.2
+    ]
+   ]
+  },
+  "Gen-2|Value|T3 Datacentre": {
+   "horizon": "near",
+   "cap_kW": 8.0,
+   "gpu_W": 890,
+   "v5": {
+    "P": 1244.2,
+    "M": 1162.0,
+    "C": 1081.3
+   },
+   "v5_recheck": {
+    "C": 1081.3,
+    "M": 1162.0,
+    "P": 1244.2
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 6.72,
+    "M": 7.16,
+    "P": 7.59
+   },
+   "std_base_same_towers": {
+    "C": 173.8,
+    "M": 165.3,
+    "P": 157.3
+   },
+   "v6": {
+    "C": {
+     "bits": 45056,
+     "rate": 16,
+     "n": 12,
+     "TBs": 1081.3,
+     "per_tower": 90.11,
+     "pkg_kW": 6.72,
+     "wall_kW": 10.93,
+     "margin": 28.7,
+     "around_TBs": 1081.3,
+     "endpoint_cap_TBs": 240.0,
+     "endpoint_W": 154,
+     "endpoint_W_mm2": 0.64,
+     "delivered_TBs": 240.0,
+     "pkg_kW_with_base": 6.87,
+     "base_laser_kW": 0.218
+    },
+    "M": {
+     "bits": 45568,
+     "rate": 17,
+     "n": 12,
+     "TBs": 1162.0,
+     "per_tower": 96.83,
+     "pkg_kW": 7.16,
+     "wall_kW": 11.62,
+     "margin": 15.7,
+     "around_TBs": 1162.0,
+     "endpoint_cap_TBs": 286.9,
+     "endpoint_W": 184,
+     "endpoint_W_mm2": 0.77,
+     "delivered_TBs": 286.9,
+     "pkg_kW_with_base": 7.34,
+     "base_laser_kW": 0.26
+    },
+    "P": {
+     "bits": 46080,
+     "rate": 18,
+     "n": 12,
+     "TBs": 1244.2,
+     "per_tower": 103.68,
+     "pkg_kW": 7.59,
+     "wall_kW": 12.22,
+     "margin": 18.1,
+     "around_TBs": 1244.2,
+     "endpoint_cap_TBs": 337.5,
+     "endpoint_W": 216,
+     "endpoint_W_mm2": 0.9,
+     "delivered_TBs": 337.5,
+     "pkg_kW_with_base": 7.81,
+     "base_laser_kW": 0.306
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 12,
+    "topP": 0,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 173.8,
+    "M": 165.3,
+    "P": 157.3
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     337.5
+    ]
+   ]
+  },
+  "Gen-2|Value|T4 Hyperscale": {
+   "horizon": "near",
+   "cap_kW": 12.0,
+   "gpu_W": 1335,
+   "v5": {
+    "P": 1963.0,
+    "M": 1523.2,
+    "C": 1130.5
+   },
+   "v5_recheck": {
+    "C": 1130.5,
+    "M": 1523.2,
+    "P": 1963.0
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 7.44,
+    "M": 9.54,
+    "P": 11.89
+   },
+   "std_base_same_towers": {
+    "C": 456.5,
+    "M": 783.1,
+    "P": 1055.0
+   },
+   "v6": {
+    "C": {
+     "bits": 33792,
+     "rate": 16,
+     "n": 16,
+     "TBs": 1081.3,
+     "per_tower": 67.58,
+     "pkg_kW": 7.18,
+     "wall_kW": 11.61,
+     "margin": 46.3,
+     "around_TBs": 811.0,
+     "endpoint_cap_TBs": 480.0,
+     "endpoint_W": 307,
+     "endpoint_W_mm2": 0.64,
+     "delivered_TBs": 750.3,
+     "pkg_kW_with_base": 7.49,
+     "base_laser_kW": 0.435
+    },
+    "M": {
+     "bits": 34304,
+     "rate": 17,
+     "n": 20,
+     "TBs": 1457.9,
+     "per_tower": 72.9,
+     "pkg_kW": 9.2,
+     "wall_kW": 14.93,
+     "margin": 36.5,
+     "around_TBs": 874.8,
+     "endpoint_cap_TBs": 573.8,
+     "endpoint_W": 367,
+     "endpoint_W_mm2": 0.77,
+     "delivered_TBs": 1156.8,
+     "pkg_kW_with_base": 9.57,
+     "base_laser_kW": 0.52
+    },
+    "P": {
+     "bits": 34816,
+     "rate": 18,
+     "n": 24,
+     "TBs": 1880.1,
+     "per_tower": 78.34,
+     "pkg_kW": 11.44,
+     "wall_kW": 18.13,
+     "margin": 38.3,
+     "around_TBs": 940.1,
+     "endpoint_cap_TBs": 675.0,
+     "endpoint_W": 432,
+     "endpoint_W_mm2": 0.9,
+     "delivered_TBs": 1615.0,
+     "pkg_kW_with_base": 11.87,
+     "base_laser_kW": 0.612
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 12,
+    "topP": 12,
+    "intercept": 6.0,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 444.2,
+    "M": 757.0,
+    "P": 1053.2
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     1615.0
+    ]
+   ]
+  },
+  "Gen-2|Middle|T4 Hyperscale": {
+   "horizon": "near",
+   "cap_kW": 25.0,
+   "gpu_W": 1335,
+   "v5": {
+    "P": 4416.0,
+    "M": 3356.2,
+    "C": 2545.7
+   },
+   "v5_recheck": {
+    "C": 2545.7,
+    "M": 3356.2,
+    "P": 4416.0
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 15.0,
+    "M": 19.32,
+    "P": 24.94
+   },
+   "std_base_same_towers": {
+    "C": 810.2,
+    "M": 1516.3,
+    "P": 2273.5
+   },
+   "v6": {
+    "C": {
+     "bits": 56320,
+     "rate": 22,
+     "n": 16,
+     "TBs": 2478.1,
+     "per_tower": 154.88,
+     "pkg_kW": 14.66,
+     "wall_kW": 23.45,
+     "margin": 53.0,
+     "around_TBs": 1858.6,
+     "endpoint_cap_TBs": 660.0,
+     "endpoint_W": 422,
+     "endpoint_W_mm2": 0.88,
+     "delivered_TBs": 1279.5,
+     "pkg_kW_with_base": 15.08,
+     "base_laser_kW": 0.599
+    },
+    "M": {
+     "bits": 56832,
+     "rate": 23,
+     "n": 20,
+     "TBs": 3267.8,
+     "per_tower": 163.39,
+     "pkg_kW": 18.85,
+     "wall_kW": 29.65,
+     "margin": 45.7,
+     "around_TBs": 1960.7,
+     "endpoint_cap_TBs": 776.2,
+     "endpoint_W": 497,
+     "endpoint_W_mm2": 1.03,
+     "delivered_TBs": 1307.1,
+     "pkg_kW_with_base": 19.35,
+     "base_laser_kW": 0.704
+    },
+    "P": {
+     "bits": 57344,
+     "rate": 25,
+     "n": 24,
+     "TBs": 4300.8,
+     "per_tower": 179.2,
+     "pkg_kW": 24.33,
+     "wall_kW": 37.59,
+     "margin": 46.2,
+     "around_TBs": 2150.4,
+     "endpoint_cap_TBs": 937.5,
+     "endpoint_W": 600,
+     "endpoint_W_mm2": 1.25,
+     "delivered_TBs": 2150.4,
+     "pkg_kW_with_base": 24.93,
+     "base_laser_kW": 0.85
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 12,
+    "topP": 12,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 793.4,
+    "M": 1481.0,
+    "P": 2271.4
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     2150.4
+    ]
+   ]
+  },
+  "Gen-2|Best|T4 Hyperscale": {
+   "horizon": "ceiling",
+   "cap_kW": null,
+   "gpu_W": 1335,
+   "v5": {
+    "P": 14549.0,
+    "M": 11328.0,
+    "C": 8730.6
+   },
+   "v5_recheck": {
+    "C": 8730.6,
+    "M": 11328.0,
+    "P": 14549.0
+   },
+   "v5_recheck_pkg_kW": {
+    "C": 47.74,
+    "M": 61.36,
+    "P": 78.32
+   },
+   "std_base_same_towers": {
+    "C": 2356.5,
+    "M": 4705.0,
+    "P": 7448.4
+   },
+   "v6": {
+    "C": {
+     "bits": 150528,
+     "rate": 29,
+     "n": 16,
+     "TBs": 8730.6,
+     "per_tower": 545.66,
+     "pkg_kW": 47.74,
+     "wall_kW": 70.03,
+     "margin": 25.1,
+     "around_TBs": 6547.9,
+     "endpoint_cap_TBs": 870.0,
+     "endpoint_W": 348,
+     "endpoint_W_mm2": 0.72,
+     "delivered_TBs": 3052.7,
+     "pkg_kW_with_base": 48.09,
+     "base_laser_kW": 0.789
+    },
+    "M": {
+     "bits": 151040,
+     "rate": 30,
+     "n": 20,
+     "TBs": 11328.0,
+     "per_tower": 566.4,
+     "pkg_kW": 61.36,
+     "wall_kW": 87.15,
+     "margin": 15.3,
+     "around_TBs": 6796.8,
+     "endpoint_cap_TBs": 1012.5,
+     "endpoint_W": 405,
+     "endpoint_W_mm2": 0.84,
+     "delivered_TBs": 5543.7,
+     "pkg_kW_with_base": 61.77,
+     "base_laser_kW": 0.918
+    },
+    "P": {
+     "bits": 151552,
+     "rate": 32,
+     "n": 24,
+     "TBs": 14549.0,
+     "per_tower": 606.21,
+     "pkg_kW": 78.32,
+     "wall_kW": 109.47,
+     "margin": 18.0,
+     "around_TBs": 7274.5,
+     "endpoint_cap_TBs": 1200.0,
+     "endpoint_W": 480,
+     "endpoint_W_mm2": 1.0,
+     "delivered_TBs": 8474.5,
+     "pkg_kW_with_base": 78.8,
+     "base_laser_kW": 1.089
+    },
+    "order_ok": true
+   },
+   "v6_knobs": {
+    "inlet": 30,
+    "margin": 0.1,
+    "around": 12,
+    "topP": 12,
+    "endpoint_pitch_um": 40,
+    "io_area_frac": 0.15
+   },
+   "std_base_v6_towers": {
+    "C": 2356.5,
+    "M": 4705.0,
+    "P": 7448.4
+   },
+   "steps": [
+    [
+     "start (v5 knobs, 40um, 15 % I/O area, base watts inside cap)",
+     8474.5
+    ]
+   ]
+  }
+ }
+}

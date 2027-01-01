@@ -1,0 +1,128 @@
+{
+ "S286a_equal_length": {
+  "leaves": 1024,
+  "max_minus_min_path": 0.0,
+  "test": "PASS"
+ },
+ "S286b_pooling": {
+  "worst": {
+   "rho": 1.0,
+   "N=4": 1.0,
+   "N=16": 1.0,
+   "N=64": 1.0,
+   "N=256": 1.0
+  },
+  "mid": {
+   "rho": 0.5,
+   "N=4": 0.7906,
+   "N=16": 0.7289,
+   "N=64": 0.7126,
+   "N=256": 0.7085
+  },
+  "best": {
+   "rho": 0.0,
+   "N=4": 0.5,
+   "N=16": 0.25,
+   "N=64": 0.125,
+   "N=256": 0.0625
+  },
+  "note": "Reserve headroom needed when units share spare power/cooling, as a fraction of separate reserves. rho = load correlation (sweep, OPEN for real loads). Worst (fully correlated) = no gain; counter: the reroute rule () + stores time-shift peaks; sectional opt-out keeps any branch at its own reserve."
+ },
+ "S286c_redundancy": {
+  "worst": {
+   "p": 0.1,
+   "k=1": 0.1,
+   "k=2": 0.010000000000000002,
+   "k=3": 0.0010000000000000002
+  },
+  "mid": {
+   "p": 0.01,
+   "k=1": 0.01,
+   "k=2": 0.0001,
+   "k=3": 1.0000000000000002e-06
+  },
+  "best": {
+   "p": 0.001,
+   "k=1": 0.001,
+   "k=2": 1e-06,
+   "k=3": 1e-09
+  },
+  "note": "Probability a node loses all paths = p^k only if outages are independent; common-cause (attack on shared trunk, shared heat) breaks this -> counter: physically separated branches, the bait layer, sectional isolation. p is a sweep, OPEN."
+ },
+ "S287a_ledger": {
+  "rule": "E_meas = H0_baseline + dE_load + E_loss; recapture <= E_loss",
+  "test": "PASS (identity enforced in control layer; numbers OPEN)"
+ },
+ "S287b_molar": {
+  "water_vap_kJ_per_mol": 40.65,
+  "water_vap_MJ_per_kg": 2.256,
+  "water_fus_kJ_per_mol": 6.01,
+  "water_fus_MJ_per_kg": 0.3336,
+  "use": "H-tilde (J/mol) x moles = heat each substance absorbs/releases; applied to all mats (design rule: mats = all substances). Per-substance values from public tables; the sealed mats = sealed/OPEN."
+ },
+ "S287c_photon": {
+  "405nm_eV": 3.0613,
+  "532nm_eV": 2.3305,
+  "650nm_eV": 1.9074,
+  "850nm_eV": 1.4586,
+  "1310nm_eV": 0.9464,
+  "1550nm_eV": 0.7999,
+  "note": "E = h c / lambda: minimum energy per photon in the light lanes; sets detector threshold floor and lower bound on energy per optical bit (per-photon). hbar = h/2pi used for quantum steps/spin in crystal/time-crystal test cores."
+ },
+ "S287d_Hfield": {
+  "B_per_H0": "B = mu0*H in vacuum",
+  "H_for_1mT_A_per_m": 795.8,
+  "use": "H0 limit per coil/link from exposure and saturation; values OPEN per design"
+ },
+ "S288a_heat_bound": {
+  "worst": {
+   "Th_K": 318.15,
+   "Tc_K": 298.15,
+   "carnot_max": 0.0629
+  },
+  "mid": {
+   "Th_K": 353.15,
+   "Tc_K": 298.15,
+   "carnot_max": 0.1557
+  },
+  "best": {
+   "Th_K": 473.15,
+   "Tc_K": 298.15,
+   "carnot_max": 0.3699
+  },
+  "note": "Upper bound on work from waste heat. Real converters reach a fraction of Carnot (OPEN, needs_sim per converter). Counters: raise Th by collecting heat at the hottest point first (follower stage right at the source), lower Tc with the cold stores; else use the heat directly (no conversion) for preheat/dry/defrost."
+ },
+ "S288b_ledger_test": {
+  "test": "PASS",
+  "check": "recaptured <= released for all sweeps",
+  "sweeps": 9
+ },
+ "S289a_gravity_bend": {
+  "mass_for_1g_at_1m_kg": 146931513417.1374,
+  "result": "DID NOT HOLD UP for bending/manipulating gravity (needs ~1.5e11 kg at 1 m for 1 g; no known field lever). Sealed exploration lane only."
+ },
+ "S289b_time_crystal": {
+  "result": "Time crystals (discrete, periodically driven, demonstrated in labs 2016-2021) repeat in time without net work; equilibrium time crystals are ruled out by a no-go theorem (Watanabe-Oshikawa 2015). No power source, no time travel/seeing through time. HOLDS UP only as clock/memory/sensor research device in test cores (performance OPEN)."
+ },
+ "S289c_crystal_cores": {
+  "quartz_resonators": "public, mature (timing)",
+  "optical/photonic_crystals": "public (filters, light lanes)",
+  "piezo": "public (sensing, vibration harvest -> S288)",
+  "result": "HOLDS UP as test-core options; per-crystal performance OPEN/needs_sim"
+ },
+ "S289d_gravity_sensing": {
+  "result": "HOLDS UP: gravimeters/gradiometers are public tech; use for navigation backup, mapping, finding dense materials; the combo (control layer + sensors + superlink) needs_sim"
+ },
+ "S289e_virtual_cores": {
+  "result": "Virtual/digital/hybrid test cores = simulation instances scheduled by control layer; count limited by real compute (no endless compute). Spawns as many as budget allows; numbers OPEN."
+ },
+ "combine": {
+  "new_x_new_two_way": 12,
+  "new_x_tracks_two_way": 136,
+  "total_pairs": 148,
+  "skipped": 0,
+  "low_ranked": [
+   "289 gravity-bending/time-travel lane (physics bound, sealed)"
+  ]
+ }
+}

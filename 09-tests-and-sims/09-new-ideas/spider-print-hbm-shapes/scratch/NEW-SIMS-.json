@@ -1,0 +1,410 @@
+{
+  "spider_print_plausible_322": {
+    "worst": 25.0,
+    "mid": 45.0,
+    "best": 60.0,
+    "unit": "% of building mass realistically printable by a spider swarm (rest poured or bought)",
+    "verdict": "PASS for factory SHELLS, custom machine bases, racks (#153), ducts, tanks and jigs. PARTIAL for structural steel (buy standard frames; WAAM only custom nodes \u2014 printing all 600 t of steel at mid WAAM rates is slower than buying). FAIL as a way to print precision machine tools or a semiconductor process line. Cleanroom: printed shell can host ISO 7-8; ISO 5 needs bought fit-out; ISO 3-4 process tools are not printable.",
+    "note": "PUBLIC comparators: construction printers (ICON/COBOD class), WAAM/DED, swarm/mobile print research. The pieces: #301/#305 hive+split spiders, #324 carrier, #116 dispenser, #153 container-as-rack, #285 inspection. Speed-first () is in spider_print_speedfirst_322.",
+    "tool_printable_pct_wmb": [
+      0.0,
+      3.0,
+      8.0
+    ],
+    "cleanroom": [
+      "ISO 8 (printed shell only)",
+      "ISO 7 with bought HVAC/filters",
+      "ISO 5 with full bought fit-out; ISO 3-4 FAIL"
+    ],
+    "buy_or_pour": [
+      "standard steel frames",
+      "simple slabs (pour is faster than print)",
+      "motors, bearings, spindles, gearboxes, PLCs, sensors, optics",
+      "certified vacuum/process tools",
+      "EUV/lithography and CMP tools"
+    ],
+    "print_well": [
+      "walls and complex forms (less formwork)",
+      "custom machine bases and odd joints",
+      "racks, mezzanines, ducts, tanks, guards, jigs",
+      "remote-site work where a gantry will not fit"
+    ]
+  },
+  "spider_print_speedfirst_322": {
+    "worst": 10.0,
+    "mid": 6.5,
+    "best": 4.5,
+    "unit": "months to building-ready, speed-first M plan (hive+swarm+pour slab+bought steel); conventional mid 18",
+    "verdict": "PASS as a speed plan IF there is already (or is standing up) a spider fleet, and IF simple slabs are poured and standard steel is bought. A print-everything plan FAILS speed (mid ~28 mo vs conventional 18): WAAM of ~600 t of steel at mid rates is many months slower than a bought frame. First production is often limited by bought-tool lead time (mid ~8 mo), not by the shell. First site may cost MORE because of printer capex; later sites can be cheaper if the fleet is reused. : the owner needs a building, a company and money first.",
+    "note": "Deposition and cost bands are public-order estimates (construction printers hundreds of kg/h; WAAM typically ~2-10 kg/h/head). Site, weather, inspection and real bids can move these. Permits can sit on the critical path in the worst case.",
+    "by_plan": {
+      "conventional": {
+        "build_mo_wmb": [
+          24.0,
+          18.0,
+          12.0
+        ],
+        "first_prod_mo_wmb": [
+          26.0,
+          19.5,
+          13.0
+        ],
+        "bldg_cost_USDm_wmb": [
+          40.0,
+          27.0,
+          18.0
+        ]
+      },
+      "print_everything_FAIL_speed": {
+        "build_mo_wmb": [
+          36.0,
+          28.0,
+          20.0
+        ],
+        "note": "print the slab + WAAM all steel"
+      },
+      "C_speedfirst": {
+        "build_mo_wmb": [
+          15.0,
+          11.0,
+          8.0
+        ],
+        "first_prod_mo_wmb": [
+          17.0,
+          12.5,
+          9.0
+        ],
+        "bldg_cost_USDm_wmb": [
+          38.0,
+          26.0,
+          16.5
+        ]
+      },
+      "M_speedfirst": {
+        "build_mo_wmb": [
+          10.0,
+          6.5,
+          4.5
+        ],
+        "first_prod_mo_wmb": [
+          14.0,
+          8.0,
+          5.5
+        ],
+        "bldg_cost_USDm_first": [
+          48.0,
+          34.0,
+          22.0
+        ],
+        "bldg_cost_USDm_later": [
+          36.0,
+          24.0,
+          15.0
+        ]
+      },
+      "P_first_site": {
+        "build_mo_wmb": [
+          8.0,
+          5.0,
+          3.5
+        ],
+        "first_prod_mo_wmb": [
+          14.0,
+          8.0,
+          5.0
+        ],
+        "bldg_cost_USDm_wmb": [
+          60.0,
+          42.0,
+          28.0
+        ]
+      },
+      "P_later_site": {
+        "build_mo_wmb": [
+          6.0,
+          3.5,
+          2.5
+        ],
+        "first_prod_mo_wmb": [
+          14.0,
+          8.0,
+          5.0
+        ],
+        "bldg_cost_USDm_wmb": [
+          34.0,
+          22.0,
+          14.0
+        ]
+      }
+    },
+    "rule": "pour or prefab simple high-volume work when that is faster; print complex/custom; WAAM custom metal only; always buy precision tools; reuse the fleet so later sites get cheaper"
+  },
+  "spider_print_parts_split_322": {
+    "worst": 1109.9,
+    "mid": 573.9,
+    "best": 218.5,
+    "unit": "hours to place 1,000 t of on-site printable work, speed-first M swarm (one gantry mid ~1,389 h)",
+    "verdict": "PASS vs a single gantry on irregular or already-standing sites (climbers need no fixed frame). On a flat open slab a large gantry can still match or beat a small swarm. Hive resupply keeps mid uptime ~99% (motherload_hive_88).",
+    "note": "Head rates are public-order; adhesion/weather can halt climbers (small_climber_88).",
+    "hours_C_wmb": [
+      2500.0,
+      1315.8,
+      918.3
+    ],
+    "hours_M_wmb": [
+      1109.9,
+      573.9,
+      218.5
+    ],
+    "hours_P_wmb": [
+      524.1,
+      233.3,
+      96.3
+    ],
+    "t_per_h_M_wmb": [
+      0.9,
+      1.74,
+      4.58
+    ],
+    "one_gantry_h_wmb": [
+      2500.0,
+      1388.9,
+      701.8
+    ]
+  },
+  "hbm_shape_compare_322": {
+    "worst": 0.7,
+    "mid": 0.45,
+    "best": 0.28,
+    "unit": "thermal rise vs flat stack (=1.0), interleaved cooling channels (the largest real win)",
+    "verdict": "PASS: cooling channels cut mid thermal rise to ~0.45 of a solid flat stack, at some packing and yield cost. Hex footprints of STILL-FLAT dies are a modest interconnect/packing win and fit the #72 honeycomb racks. Stepped pyramids help heat (more base area) but cut top bandwidth and packing. Faceted capsules are P-only and only if the thinning methods work: wafers are flat; curved dies need thinning and non-standard bonding. Spheres/balls FAIL: a sphere has the least surface per volume (worst cooling), packs at most ~74%, and TSVs/bonding have no practical path.",
+    "note": "Bend radius for thinned Si is first-order (stress ~ E t / 2R); centimetre-scale capsules are the optimistic case, not tight millimetre balls. TSV pitch and wafer-to-wafer bonding are built for planar wafers (PUBLIC). The making/thinning recipes stay named only (trade secret).",
+    "by_shape": {
+      "flat_rect (today, PUBLIC)": {
+        "interconnect_wmb": [
+          1.15,
+          1.0,
+          0.95
+        ],
+        "thermal_rise_wmb": [
+          1.25,
+          1.0,
+          0.85
+        ],
+        "packing_wmb": [
+          0.95,
+          1.0,
+          1.0
+        ],
+        "yield_mfg_wmb": [
+          0.9,
+          1.0,
+          1.0
+        ],
+        "still_planar": true
+      },
+      "hex_prism_footprint (still flat dies)": {
+        "interconnect_wmb": [
+          1.05,
+          0.9,
+          0.85
+        ],
+        "thermal_rise_wmb": [
+          1.2,
+          0.97,
+          0.82
+        ],
+        "packing_wmb": [
+          0.95,
+          1.05,
+          1.12
+        ],
+        "yield_mfg_wmb": [
+          0.55,
+          0.78,
+          0.9
+        ],
+        "still_planar": true
+      },
+      "stepped_pyramid": {
+        "interconnect_wmb": [
+          1.1,
+          0.95,
+          0.88
+        ],
+        "thermal_rise_wmb": [
+          1.05,
+          0.82,
+          0.7
+        ],
+        "packing_wmb": [
+          0.45,
+          0.62,
+          0.75
+        ],
+        "yield_mfg_wmb": [
+          0.5,
+          0.75,
+          0.88
+        ],
+        "still_planar": true
+      },
+      "interleaved_cooling_channels (flat or hex)": {
+        "interconnect_wmb": [
+          1.2,
+          1.05,
+          1.0
+        ],
+        "thermal_rise_wmb": [
+          0.7,
+          0.45,
+          0.28
+        ],
+        "packing_wmb": [
+          0.85,
+          0.93,
+          0.97
+        ],
+        "yield_mfg_wmb": [
+          0.4,
+          0.68,
+          0.85
+        ],
+        "still_planar": true
+      },
+      "faceted_capsule (thinned planar dies on a curved carrier; P only if thinning works)": {
+        "interconnect_wmb": [
+          1.3,
+          0.92,
+          0.75
+        ],
+        "thermal_rise_wmb": [
+          0.95,
+          0.7,
+          0.5
+        ],
+        "packing_wmb": [
+          0.7,
+          0.85,
+          0.91
+        ],
+        "yield_mfg_wmb": [
+          0.05,
+          0.22,
+          0.45
+        ],
+        "still_planar": false
+      },
+      "cylinder_wrap": {
+        "interconnect_wmb": [
+          1.4,
+          1.05,
+          0.8
+        ],
+        "thermal_rise_wmb": [
+          1.0,
+          0.75,
+          0.55
+        ],
+        "packing_wmb": [
+          0.65,
+          0.8,
+          0.88
+        ],
+        "yield_mfg_wmb": [
+          0.03,
+          0.15,
+          0.35
+        ],
+        "still_planar": false
+      },
+      "sphere_or_ball": {
+        "interconnect_wmb": [
+          1.8,
+          1.4,
+          1.1
+        ],
+        "thermal_rise_wmb": [
+          1.6,
+          1.35,
+          1.15
+        ],
+        "packing_wmb": [
+          0.6,
+          0.74,
+          0.74
+        ],
+        "yield_mfg_wmb": [
+          0.005,
+          0.03,
+          0.1
+        ],
+        "still_planar": false
+      }
+    },
+    "best_per_tier": {
+      "C": "flat rectangular stack + edge/base cooling; optional later hex footprint if dicing cost is acceptable. Do not use balls.",
+      "M": "flat or hex footprint + interleaved cooling channels (biggest win). Optional modest step/pyramid for heat, accepting lower top bandwidth.",
+      "P": "if thinning works: faceted capsule or curved-carrier of thinned PLANAR dies + dense internal channels, packed as hex modules in #72 racks. Not spheres."
+    }
+  },
+  "switchoff_analog_route_322": {
+    "worst": 0.0,
+    "mid": 2.0,
+    "best": 15.0,
+    "unit": "% trip success of Switchoff when electronics/network/software have failed, TODAY (analog route not yet built)",
+    "verdict": "PASS as a plan, not as something the owner can build this week. Existing Switchoff (: owner-only, any screen device, unlock-plus-digit path, dead-man, sandbox test) is strong while electronics are up (mid ~99% if kept tested). It does not cover a hard electronics/power/software fail \u2014 the earlier design note already flags power-cut and alternate-boot as residual paths. The analog key/gear route (), using the #33 keys/locks/gears, is the independent last layer. : it is build-later, once on record a building, a company and money. : it is a physical route of Switchoff, not a second name. In-house build matters so the mechanism is not only a bought e-stop. Mechanical routes can seize if untested; proof-test interval drives the numbers. No codes are recorded here.",
+    "note": "C/M/P bands follow public safety-channel practice (ISO 13849 / IEC 61508 order of magnitude), not a certified SIL calculation. Physical test and a scheduled confirm (already the sandbox rule) are required before any live claim.",
+    "electronics_up_existing_Switchoff_pct_wmb": [
+      90.0,
+      99.0,
+      99.9
+    ],
+    "electronics_dead_today_pct_wmb": [
+      0.0,
+      2.0,
+      15.0
+    ],
+    "electronics_dead_after_analog_C_pct_wmb": [
+      85.0,
+      95.0,
+      99.0
+    ],
+    "electronics_dead_after_analog_M_pct_wmb": [
+      97.0,
+      99.5,
+      99.9
+    ],
+    "electronics_dead_after_analog_P_pct_wmb": [
+      99.5,
+      99.95,
+      99.99
+    ],
+    "unsafe_h_per_1000h_dead_today_wmb": [
+      1000.0,
+      980.0,
+      850.0
+    ],
+    "unsafe_h_per_1000h_dead_C_wmb": [
+      150.0,
+      50.0,
+      10.0
+    ],
+    "unsafe_h_per_1000h_dead_M_wmb": [
+      30.0,
+      5.0,
+      1.0
+    ],
+    "unsafe_h_per_1000h_dead_P_wmb": [
+      5.0,
+      0.5,
+      0.1
+    ],
+    "tag": "Switchoff physical route (build later); not a new product name",
+    "layers": [
+      "existing Switchoff software/owner path (first)",
+      "existing dead-man timer",
+      "build-later in-house analog key/gear independent trip of power, motion and feedstock (last resort)"
+    ]
+  }
+}

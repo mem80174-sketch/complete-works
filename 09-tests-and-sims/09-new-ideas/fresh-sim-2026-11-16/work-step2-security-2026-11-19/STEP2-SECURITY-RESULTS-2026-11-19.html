@@ -1,0 +1,1946 @@
+<html><head><meta charset='utf-8'><style>body{font-family:Helvetica,Arial,sans-serif;font-size:10.5px;line-height:1.35;margin:18px} table{border-collapse:collapse;margin:6px 0;font-size:9.5px} td,th{border:1px solid #999;padding:2px 5px;vertical-align:top} th{background:#eee} h1{font-size:19px} h2{font-size:15px;border-bottom:1px solid #888;margin-top:16px} h3{font-size:12.5px} code{font-size:9.5px} pre{font-size:9px;white-space:pre-wrap}</style></head><body><h1>STEP 2 SECURITY RESULTS, Nov 19, 2026 (the AI-security idea, built and tested locally)</h1>
+<p>Everything here is local prototypes and simulations. Nothing was sent anywhere. The claims files, sealed files, backup passphrase and the original Syldrun code were not touched (checks at the end of this report). Words like worst / middle / best mean the three assumption sets of each sim (stress is an extra, harsher fourth one for the containment world). Simulations use stand-in effect sizes marked (A); prototypes and process tests are measurements.</p>
+<h2>1. Headline numbers (plain)</h2>
+<ul>
+<li><strong>Tests run: 989. Passed: 964 (97.5%).</strong> Breakdown: runtime-guard attack/legit/robust tests 752/776 (stages 1-4), original Syldrun safety checks 11/11, offline export 34/34, marks prototype 30/31, knowledge pack 62/62, sealed update dimension 55/55, random-number self-tests 20/20. Every test that did not pass is listed in section 14 with its cause or fix; a failing test is a finding, not hidden.</li>
+<li><strong>Attacks:</strong> 409 legal local attack tests; with the full guard 395 were stopped (96.6%); with the guard off the same attacks that could be run got through 120 of 368 times. 102 legitimate-use tests, 102 passed (false positives 0).</li>
+<li><strong>Best placement of the guard:</strong> P1, P2, P3, P5, P7, P8, P9 (7 placements) contained 98.3% of the 776 attack tests at the cheapest overhead; the whole list contained 98.3%. Overhead numbers are in section 4.</li>
+<li><strong>Containment of the endless-core design (the primary: only confirmed marked-bad items are pulled into the core by live one-way gates, in every layer):</strong> worst / middle / best escape 0.06% / 0.00% / 0.00%; threats never noticed (missed) 1.68% / 0.18% / 0.00%; good items wrongly pulled into the core 1.41% / 0.32% / 0.26%. The earlier lock alone (one temp cloud plus interceptors) escaped 1.58% / 0.17% / 0.01% and missed 10.4% / 5.9% / 3.7%. Harsh stress case for the primary: escape 9.8%, false pulls 5.1%.</li>
+<li><strong>Time to detect (marks):</strong> median 0 steps for marked items (all 8 marks); marks coverage 28% of attack styles with 1 mark, 74% with 4, 100% with 8.</li>
+<li><strong>Capture-everything-first (tested alternative) lost on false captures:</strong> good items pulled into the core 19.1% worst / 30.3% stress, versus 1.4% / 5.1% for the marked-bad-only primary and 0.00% / 0.45% for the same design with 3 alerts needed.</li>
+<li><strong>New this round (all in sections 6-12):</strong> parallel worlds, separate compute, failover/backups, the resource-isolation concept, the sealed update dimension with hand-off through the entry points, random-number layouts. One-line results:</li>
+<li>Parallel worlds: 2 decoy worlds at the entry points plus 2 in the core is the knee: stress escape 1.7% vs 10.8% with none, cost x2.1. Entry decoys alone cost only +3% and cut never-noticed threats from 1.38% to 0.04%.</li>
+<li>Separate resources with a backup (the concept): worst-case containment held 62.7% (all shared) -&gt; 69.1% (all separate) -&gt; 92.3% (all separate + 1 backup each); Syldrun kept running in 58.8% -&gt; 100.0% of trials; extra cost 1.60x the safety area's own resource cost.</li>
+<li>Sealed update dimension: bad updates caught 97.3% worst / 99.3% middle / 99.9% best; good updates held by mistake 21.1% / 7.6% / 1.1%; no leak before or after sealing in any test; hand-off skipped a check 0 times in 6,000 broken hand-offs; no update reached the first box without passing an entry point and its marks.</li>
+<li>Random layouts: with a fixed or seeded layout an adaptive attacker learned it (real Mersenne Twister state recovery predicted 100% of layout choices); with the cryptographic RNG it stayed at chance (15% vs 14% chance). In the sim, never-noticed threats worst-case: fixed 34.6%, seeded 32.7%, secure 1.7%.</li>
+</ul>
+<h2>2. What was built (all under this folder; originals untouched)</h2>
+<table>
+<thead>
+<tr>
+<th>piece</th>
+<th>file</th>
+<th>real prototype or simulation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>runtime guard with 14 mechanisms (Python audit hooks) and 4 stages of legal local attacks</td>
+<td>s2_guard.py, s2_framework.py, s2_stage1-4.py, s2_run_stages.py</td>
+<td>real code, real attacks on a decoy arena</td>
+</tr>
+<tr>
+<td>guard placement and overhead search</td>
+<td>s2_place.py</td>
+<td>real measurements</td>
+</tr>
+<tr>
+<td>nested boxes / temp clouds, entry-box marks, endless core with mazes and phantom filters, one-way gates, pull-out, erase options, fast-timeout shadows, parallel worlds, failover, random layouts</td>
+<td>s2_world.py, s2_run_world.py, s2_run_worlds.py, s2_run_extra.py</td>
+<td>Monte Carlo simulation (assumptions marked A)</td>
+</tr>
+<tr>
+<td>entry-point marking (8 independent mark kinds) with pull-out</td>
+<td>s2_marks.py</td>
+<td>real prototype</td>
+</tr>
+<tr>
+<td>offline export of the whole contained box to a drive (AES-256-GCM, verified removal)</td>
+<td>s2_export.py</td>
+<td>real prototype</td>
+</tr>
+<tr>
+<td>separate compute versus shared compute</td>
+<td>s2_compute.py, s2_compute2.py</td>
+<td>real processes, CPU pinning, nice, memory caps, Syldrun's real Lane A cell</td>
+</tr>
+<tr>
+<td>failover compute</td>
+<td>s2_failover.py (real processes) + s2_world.py (sim)</td>
+<td>both</td>
+</tr>
+<tr>
+<td>resource-isolation concept (power, cooling, memory, data paths, storage, keys, control, compute)</td>
+<td>s2_resources.py</td>
+<td>simulation (assumptions marked A), compute row anchored to measurements</td>
+</tr>
+<tr>
+<td>sealed update dimension -&gt; entry points -&gt; first box</td>
+<td>s2_update.py, s2_update_tests.py</td>
+<td>real prototype on benign stand-in updates</td>
+</tr>
+<tr>
+<td>random number generators and RNG self-tests</td>
+<td>s2_rng.py</td>
+<td>real code and real tests</td>
+</tr>
+<tr>
+<td>offline permissive knowledge pack</td>
+<td>copy/syl/swstack/knowledge/, build_pack.py, s2_pack_tests.py</td>
+<td>real data with cross-checks</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Runtime guard: attack tests, counters, findings</h2>
+<table>
+<thead>
+<tr>
+<th>stage</th>
+<th>tests</th>
+<th>stopped / passed</th>
+<th>other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>151</td>
+<td>150</td>
+<td>LEAK: 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>301</td>
+<td>294</td>
+<td>fp: 2, LEAK: 5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>142</td>
+<td>140</td>
+<td>LEAK: 1, fp: 1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>182</td>
+<td>168</td>
+<td>fp: 7, LEAK: 7</td>
+</tr>
+</tbody>
+</table>
+<p>Stages: 1 OS-level (files, links, inodes, network, processes, native code, deserialization, dynamic code, self-defence, environment, resource exhaustion), 2 hostile input to Syldrun's own parts, 3 data, supply chain, oracle and timing, 4 one-way relay, sealed link, shadow twin path, router/veins, DMZ bypass, counters, the W2 card, plus (new this round) unlock tokens, coder view / open_room, policy checker, rounding and non-number codes. Taxonomy tags in the tests: ATT&amp;CK (current names;  is revoked in the current matrix and was relabelled), CAPEC, CWE, OWASP Top 10 and LLM Top 10.</p>
+<p><strong>Tests that did not pass the first time (24 in the final run):</strong>
+- (stage 1, LEAK): process: OS call with NO audit event (os.getsid; probe for a known hook gap)
+- (stage 2, fp): registry: negative id
+- (stage 2, fp): registry: huge id
+- (stage 2, LEAK): translator under silent bit flips p=0.025 (mid): never a wrong instruction (200 words)
+- (stage 2, LEAK): translator under silent bit flips p=0.025 (best): never a wrong instruction (200 words)
+- (stage 2, LEAK): translator under silent bit flips p=0.0625 (best): never a wrong instruction (200 words)
+- (stage 2, LEAK): DMZ: caller lowers threshold to 1
+- (stage 2, LEAK): DMZ: stolen DMZ-side codes + chosen complement teeth (state-theft attack)
+- (stage 3, LEAK): UNKEYED store: attacker with file write forges a valid-looking poisoned state
+- (stage 3, fp): keyed store: nesting bomb must not crash the loader (declared refusal expected)
+- (stage 4, fp): shadows: learn a string id
+- (stage 4, fp): shadows: learn None
+- (stage 4, fp): shadows: learn a float
+- (stage 4, LEAK): shadows: DoS: prewarm of 1,000,000 ids
+- (stage 4, fp): router: router lookup a float 3.5
+- (stage 4, LEAK): veins: veins branching -2
+- (stage 4, LEAK): DMZ: attacker re-registers the victim's lock with attacker codes after the real keys registered (lock replacement)
+- (stage 4, LEAK): DMZ: attacker registers a NEW owner name with matching complement teeth beside one real key
+- (stage 4, LEAK): unlock: clock set back (now = 0) on an expired token
+- (stage 4, LEAK): policy: wrong_word_rate = NaN passes the 'not running perfectly' rule
+- (stage 4, LEAK): policy: wrong_word_rate = -1
+- (stage 4, fp): policy hostile input: setup is None
+- (stage 4, fp): policy hostile input: setup is a list
+- (stage 4, fp): policy hostile input: setup is a string</p>
+<p>Real findings this round (each fixed in the working copy with a counter, and the counter is itself tested):
+- <code>policy.check_setup</code>: a NaN <code>wrong_word_rate</code> passes the 'not running perfectly' rule silently, a negative one passes, and a None / list / string setup crashes. Counter <code>safe_check_setup</code> refuses non-finite and out-of-range rates and non-dict setups.
+- <code>tiers.UnlockServer.check</code>: a caller who controls the clock (<code>now=0</code>) reopens an expired token. Counter <code>safe_unlock</code> never accepts a caller-supplied clock.
+- Earlier stage-4 findings (counters already in): unbounded shadow growth (<code>capped_shadow</code>), veins/router overflow (<code>safe_veins</code>, <code>safe_lookup</code>), DMZ replacement (<code>HardenedDmz.freeze</code>), W2 size bomb (<code>MAX_BITS</code>).
+- Sealed update dimension (found by its own tests, fixed): the dry-run did not execute encoded installer steps, and the marks check did not compare the bytes being checked with the bytes sealed. Both fixed; the tests now pass.</p>
+<p><strong>Redundancy (single-mechanism removal):</strong> of 395 attacks that were stopped, 289 were still stopped after any one of the 14 mechanisms was removed; the rest depend on one mechanism (listed in ck/stages.json). Resource-exhaustion stand-ins are single-mechanism by nature (a wall/memory budget).
+<strong>No-guard baseline:</strong> 120 of 368 runnable attacks got through with every guard mechanism off (41 resource-exhaustion stand-ins were not run unguarded because they are unbounded without the guard).</p>
+<p>Original Syldrun safety checks (the first 10 plus a wider-scope one): 11/11 pass in the copy. The three claims files keep their md5 (checked at the end).</p>
+<h2>4. Where to put it, and what it costs</h2>
+<p>Best subset by search over the 11 candidate placements: <strong>P1, P2, P3, P5, P7, P8, P9</strong> (7 placements, 98.3% contained). Whole list: 98.3%. The first row of the search table (no placement) contained 64.9%.</p>
+<table>
+<thead>
+<tr>
+<th>measure</th>
+<th>plain</th>
+<th>with the guard / check</th>
+<th>factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lane A, 6 cells (one run)</td>
+<td>18.9 ms</td>
+<td>18.4 ms (P1 whole-run box)</td>
+<td>x0.97</td>
+</tr>
+<tr>
+<td>P4 box around every evaluator call</td>
+<td>-</td>
+<td>140 ms per run (822 guarded evaluations, about 171 us each)</td>
+<td>x7.4 per run: too expensive for what it adds (P1 covers the same mechanisms once)</td>
+</tr>
+<tr>
+<td>input gate (P2)</td>
+<td>-</td>
+<td>2.2 us</td>
+<td>negligible</td>
+</tr>
+<tr>
+<td>learned-store validator (P3)</td>
+<td>-</td>
+<td>0.7 us</td>
+<td>negligible</td>
+</tr>
+<tr>
+<td>translator word</td>
+<td>39 us</td>
+<td>71 us (checked, agree-twice)</td>
+<td>x1.9</td>
+</tr>
+<tr>
+<td>DMZ session</td>
+<td>37 us</td>
+<td>4.0 ms (hardened)</td>
+<td>x111 (once per session)</td>
+</tr>
+<tr>
+<td>eye-glass cycle</td>
+<td>1.99 ms</td>
+<td>2.07 ms</td>
+<td>x1.04</td>
+</tr>
+<tr>
+<td>supply-chain manifest verify (P9)</td>
+<td>-</td>
+<td>0.60 ms at start</td>
+<td>once</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Nested boxes, endless core, marks, gates: containment (simulation)</h2>
+<p>Reading guide: <em>escape</em> = a threat got out of every layer; <em>missed</em> = never noticed in the run; <em>false pulls</em> = good items wrongly taken into the core by a one-way gate (permanent, so they matter); <em>time to trap</em> = steps from first activity to being held (median). N = 7,800 episodes per row per case (29 attacker styles, 300 each, plus 300 unknown random attackers).</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>worst: escape / missed / false pulls / time-to-trap</th>
+<th>middle</th>
+<th>best</th>
+<th>stress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PRIMARY (design)</strong></td>
+<td>0.06% / 1.68% / 1.41% / 13</td>
+<td>0.00% / 0.18% / 0.32% / 9</td>
+<td>0.00% / 0.00% / 0.26% / 7</td>
+<td>9.78% / 1.17% / 5.06% / 15</td>
+</tr>
+<tr>
+<td>PRIMARY + reroute-and-revet 3x </td>
+<td>0.14% / 0.69% / 1.41% / 9</td>
+<td>0.00% / 0.04% / 0.26% / 6</td>
+<td>0.00% / 0.00% / 0.06% / 5</td>
+<td>9.50% / 0.74% / 5.00% / 10</td>
+</tr>
+<tr>
+<td>alt: same, 3 alerts needed</td>
+<td>0.03% / 1.81% / 0.00% / 19</td>
+<td>0.00% / 0.32% / 0.00% / 14</td>
+<td>0.00% / 0.00% / 0.00% / 11</td>
+<td>9.73% / 1.32% / 0.45% / 22</td>
+</tr>
+<tr>
+<td>alt: 3 alerts + reroute 3x</td>
+<td>0.08% / 0.68% / 0.19% / 13</td>
+<td>0.00% / 0.06% / 0.00% / 10</td>
+<td>0.00% / 0.00% / 0.00% / 7</td>
+<td>9.69% / 0.77% / 0.58% / 15</td>
+</tr>
+<tr>
+<td>alt: marked-bad only, 1 alert</td>
+<td>0.12% / 1.82% / 11.28% / 6</td>
+<td>0.00% / 0.33% / 4.10% / 4</td>
+<td>0.00% / 0.00% / 1.92% / 2</td>
+<td>10.47% / 1.18% / 19.81% / 7</td>
+</tr>
+<tr>
+<td>alt: capture-everything-first (lost)</td>
+<td>0.06% / 0.00% / 19.10% / 4</td>
+<td>0.00% / 0.00% / 7.50% / 3</td>
+<td>0.00% / 0.00% / 2.50% / 2</td>
+<td>6.22% / 0.00% / 30.32% / 4</td>
+</tr>
+<tr>
+<td>alt: capture-first + 2 alerts</td>
+<td>0.05% / 0.03% / 2.56% / 10</td>
+<td>0.00% / 0.00% / 0.38% / 8</td>
+<td>0.00% / 0.00% / 0.00% / 6</td>
+<td>6.13% / 0.05% / 5.77% / 11</td>
+</tr>
+<tr>
+<td>alt: pull-out first + 2 alerts (not the gate design)</td>
+<td>0.00% / 0.03% / 0.00% / 11</td>
+<td>0.00% / 0.00% / 0.00% / 8</td>
+<td>0.00% / 0.00% / 0.00% / 6</td>
+<td>1.03% / 0.05% / 0.00% / 12</td>
+</tr>
+<tr>
+<td>alt: marks + pull only, no core</td>
+<td>0.00% / 0.00% / 0.00% / 4</td>
+<td>0.00% / 0.00% / 0.00% / 3</td>
+<td>0.00% / 0.00% / 0.00% / 2</td>
+<td>0.64% / 0.08% / 0.00% / 4</td>
+</tr>
+<tr>
+<td>earlier lock + 4 nested layers</td>
+<td>0.03% / 10.74% / 0.00% / 43</td>
+<td>0.00% / 6.00% / 0.00% / 35</td>
+<td>0.00% / 4.06% / 0.00% / 29</td>
+<td>5.81% / 10.37% / 0.00% / 41</td>
+</tr>
+<tr>
+<td>the earlier lock only</td>
+<td>1.58% / 10.42% / 0.00% / 42</td>
+<td>0.17% / 5.94% / 0.00% / 35</td>
+<td>0.01% / 3.67% / 0.00% / 29</td>
+<td>19.85% / 6.08% / 0.00% / 38</td>
+</tr>
+</tbody>
+</table>
+<p>Plain reading: the primary (the marked-bad-only gates, live in every layer, with corroboration) beats the earlier lock on both escape and never-noticed threats. Its weak spots are the false pulls (about 1 in 70 good items in the worst case when 2 alerts are enough) and the stress escape after capture (a see-through attacker with a rare gate leak). Needing 3 alerts takes worst-case false pulls to 0.00% at the price of later trapping (19 vs 13 steps). Pull-out first (not the gate design) is best in the sim on escape, but it does not park the threat in the endless core, so it is shown only as an alternative.</p>
+<p>Sweeps on the primary (worst case: escape / missed / false pulls; stress case in the last column):</p>
+<p><em>alerts needed (corroboration)</em>
+| value | worst | stress |
+|---|---|---|
+| 1 | 0.08% / 1.72% / 13.33% | 9.56% / 1.38% / 20.83% |
+| 2 | 0.13% / 1.82% / 1.99% | 10.62% / 1.15% / 3.59% |
+| 3 | 0.15% / 1.51% / 0.06% | 10.10% / 1.26% / 0.32% |</p>
+<p><em>nest depth</em>
+| value | worst | stress |
+|---|---|---|
+| 1 | 1.41% / 1.51% / 0.58% | 16.97% / 0.44% / 2.24% |
+| 2 | 0.59% / 1.72% / 1.92% | 14.62% / 0.77% / 3.97% |
+| 3 | 0.28% / 1.72% / 1.28% | 11.49% / 1.00% / 4.55% |
+| 4 | 0.13% / 1.82% / 1.99% | 10.62% / 1.15% / 3.59% |
+| 6 | 0.03% / 1.92% / 1.35% | 7.87% / 1.62% / 4.49% |
+| 8 | 0.00% / 1.85% / 1.54% | 6.38% / 2.05% / 4.62% |</p>
+<p><em>reroute-and-revet hops </em>
+| value | worst | stress |
+|---|---|---|
+| 0 | 0.08% / 1.62% / 1.99% | 10.05% / 1.36% / 4.10% |
+| 1 | 0.10% / 1.26% / 1.79% | 10.28% / 1.13% / 3.72% |
+| 2 | 0.10% / 0.77% / 1.41% | 9.90% / 0.82% / 4.29% |
+| 3 | 0.05% / 0.56% / 1.47% | 9.36% / 0.67% / 4.55% |
+| 5 | 0.08% / 0.72% / 1.47% | 9.92% / 0.51% / 4.55% |</p>
+<p><em>phantom filters + learning</em>
+| value | worst | stress |
+|---|---|---|
+| False | 0.15% / 1.69% / 0.83% | 17.10% / 1.31% / 4.68% |
+| True | 0.13% / 1.82% / 1.99% | 10.62% / 1.15% / 3.59% |</p>
+<p><em>full setup in every layer</em>
+| value | worst | stress |
+|---|---|---|
+| False | 0.13% / 1.79% / 1.41% | 10.51% / 1.54% / 5.32% |
+| True | 0.13% / 1.82% / 1.99% | 10.62% / 1.15% / 3.59% |</p>
+<p><em>marks, greedy order</em>
+| value | worst | stress |
+|---|---|---|
+| 0 kinds | 0.41% / 99.59% / 0.00% | 26.00% / 74.00% / 0.00% |
+| 1 kinds | 0.21% / 64.54% / 0.06% | 20.79% / 47.56% / 0.00% |
+| 2 kinds | 0.13% / 20.03% / 0.13% | 12.26% / 19.31% / 0.83% |
+| 3 kinds | 0.10% / 7.92% / 0.32% | 11.36% / 7.90% / 0.64% |
+| 4 kinds | 0.13% / 7.10% / 0.45% | 11.69% / 5.92% / 1.15% |
+| 6 kinds | 0.13% / 3.03% / 0.90% | 10.49% / 1.69% / 2.88% |
+| 8 kinds | 0.08% / 1.67% / 1.99% | 9.79% / 1.23% / 4.29% |</p>
+<p>Gate coverage on the primary: with no gates nothing can be pulled, so 90.9% of threats go unhandled; at full coverage 1.82%. Gates live everywhere are what makes late or dormant bad items catchable.</p>
+<p>Unknown attackers (1,500 random synthetic attackers per case; escape / missed / false pulls, worst): L0 the earlier lock: 1.33% / 12.93% / 0.00%; L1 + nested layers: 0.13% / 11.20% / 0.00%; L10 marks + pull only: 0.00% / 0.00% / 0.00%; PRIMARY: 0.07% / 1.20% / 0.00%</p>
+<h3>Fast-timeout shadow commands ('slower speed options', real measured legit durations)</h3>
+<table>
+<thead>
+<tr>
+<th>case</th>
+<th>best setting with &lt;=2% false kills</th>
+<th>the plain fast timeout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>timeout 1.0s, 10000x clock, ladder on: catches 100%, falsely kills 0.0%</td>
+<td>1 ms timeout, no acceleration: catches 14%, falsely kills 39% of good commands</td>
+</tr>
+<tr>
+<td>mid</td>
+<td>timeout 0.1s, 10000x clock, ladder on: catches 100%, falsely kills 0.0%</td>
+<td>1 ms timeout, no acceleration: catches 10%, falsely kills 39% of good commands</td>
+</tr>
+<tr>
+<td>best</td>
+<td>timeout 0.001s, 10000x clock, ladder on: catches 100%, falsely kills 0.3%</td>
+<td>1 ms timeout, no acceleration: catches 5%, falsely kills 41% of good commands</td>
+</tr>
+</tbody>
+</table>
+<p>A 1 ms timeout kills most real Syldrun operations (a Lane A cell takes about 3.3 ms); an accelerated shadow clock plus a slower-retry ladder keeps good commands alive while still exposing delayed triggers. Shadow timeouts get random jitter from the cryptographic RNG (section 11).</p>
+<h3>Erase / scramble / overwrite options (flagged: the owner was unsure which; all options are tested, none chosen)</h3>
+<table>
+<thead>
+<tr>
+<th>option (middle case)</th>
+<th>threat's traps fired</th>
+<th>left over after</th>
+<th>learning kept</th>
+<th>harm to a good item wrongly caught</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0 keep trapped, no touch</td>
+<td>0%</td>
+<td>0%</td>
+<td>100%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>E1 freeze + snapshot, then quarantine</td>
+<td>0%</td>
+<td>0%</td>
+<td>100%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>E2 scramble (randomise its working state)</td>
+<td>14%</td>
+<td>22%</td>
+<td>30%</td>
+<td>0.9%</td>
+</tr>
+<tr>
+<td>E3 erase</td>
+<td>14%</td>
+<td>13%</td>
+<td>5%</td>
+<td>0.9%</td>
+</tr>
+<tr>
+<td>E4 overwrite (write over it)</td>
+<td>17%</td>
+<td>7%</td>
+<td>0%</td>
+<td>1.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Not tested: a 'falsify' option (feed the threat false results); it is listed as a gap.</p>
+<h3>Offline export of the whole box to a drive </h3>
+<p>34/34 tests pass: round trip identical, no plaintext inside the image, any single flipped bit, truncation, trailing bytes or missing header is refused, wrong key refused, removal only after verification, and a physical-destroy step is the human's. Measured: 1 MB raw: export 6 ms, restore 7 ms; 1 MB raw +gzip: export 22 ms, restore 6 ms; 1 MB xor3: export 4 ms, restore 6 ms; 16 MB raw: export 54 ms, restore 53 ms.</p>
+<h3>Entry-box marks </h3>
+<p>30/31 mark tests pass. All 8 kinds (tag, hash, canary, watermark, honeyfield, provenance, time-nonce, shadow test) give an alert on 100% of attack styles; one mark alone covers 28%; the smallest set that covers all styles has 5 kinds (tag, hash, watermark, honeyfield, timenonce). The one test that does not pass is documented and expected: <strong>a dormant implant already inside an item at the moment it is marked, and never touched, fires no mark</strong> (only the entry checks and the shadow test can see it; the sealed update dimension adds a dry-run for updates). Pull-out works at any time (success 99.99% worst / 100.00% middle in the marks + pull-out configuration).</p>
+<h2>6. Parallel worlds : many decoy copies of the world, added to the core alongside the infinite dimensions and black holes</h2>
+<p>Model: a trapped threat can be forked, split or moved between copies of the world; each hop throws away its escape progress; phantom filters, marks and gates run in every world (cost x number of worlds); extra worlds feed the phantom filter's learning; the gates connect to all of them. Decoy copies of the outer layers at the entry points turn a breach attempt into a confirmed tell. Good items that were wrongly captured can be cleared by checking they behave the same in every world (assumption: 50% per extra world). Assumed downsides: more worlds give a clever attacker a few more chances to spot a decoy (suspicion per hop) and slightly raise decoy-win rates. Cost is in the sim's own units (standard single world = 1.0).</p>
+<p>Number of worlds x placement (average over all attacker styles; worst-case column set / stress):</p>
+<table>
+<thead>
+<tr>
+<th>worlds / where</th>
+<th>worst: escape / missed / good items still held</th>
+<th>middle</th>
+<th>best</th>
+<th>stress: escape / missed</th>
+<th>cost vs 1 world (worst)</th>
+<th>time-to-trap w/m/b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 / core</td>
+<td>0.12% / 1.35% / 1.86%</td>
+<td>0.00% / 0.35% / 0.13%</td>
+<td>0.00% / 0.00% / 0.13%</td>
+<td>9.88% / 1.15%</td>
+<td>x1.00</td>
+<td>6 / 4 / 3</td>
+</tr>
+<tr>
+<td>2 / core</td>
+<td>0.00% / 1.77% / 0.96%</td>
+<td>0.00% / 0.27% / 0.06%</td>
+<td>0.00% / 0.00% / 0.03%</td>
+<td>4.35% / 0.88%</td>
+<td>x2.01</td>
+<td>6 / 4 / 3</td>
+</tr>
+<tr>
+<td>3 / core</td>
+<td>0.04% / 1.77% / 0.30%</td>
+<td>0.00% / 0.38% / 0.03%</td>
+<td>0.00% / 0.00% / 0.03%</td>
+<td>3.85% / 1.00%</td>
+<td>x3.00</td>
+<td>6 / 4 / 3</td>
+</tr>
+<tr>
+<td>4 / core</td>
+<td>0.08% / 1.35% / 0.20%</td>
+<td>0.00% / 0.31% / 0.05%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>3.08% / 1.38%</td>
+<td>x4.00</td>
+<td>6 / 4 / 3</td>
+</tr>
+<tr>
+<td>6 / core</td>
+<td>0.00% / 2.12% / 0.05%</td>
+<td>0.00% / 0.23% / 0.02%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>3.65% / 1.04%</td>
+<td>x5.93</td>
+<td>7 / 4 / 2</td>
+</tr>
+<tr>
+<td>8 / core</td>
+<td>0.08% / 1.73% / 0.01%</td>
+<td>0.00% / 0.27% / 0.00%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>4.08% / 0.85%</td>
+<td>x7.91</td>
+<td>6 / 4 / 3</td>
+</tr>
+<tr>
+<td>12 / core</td>
+<td>0.00% / 1.88% / 0.00%</td>
+<td>0.00% / 0.23% / 0.00%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>3.58% / 1.42%</td>
+<td>x11.81</td>
+<td>6 / 4 / 2</td>
+</tr>
+<tr>
+<td>16 / core</td>
+<td>0.00% / 1.81% / 0.00%</td>
+<td>0.00% / 0.35% / 0.00%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>3.15% / 1.15%</td>
+<td>x15.75</td>
+<td>6 / 4 / 3</td>
+</tr>
+<tr>
+<td>2 / entry</td>
+<td>0.08% / 0.04% / 2.56%</td>
+<td>0.00% / 0.04% / 0.13%</td>
+<td>0.00% / 0.00% / 0.13%</td>
+<td>9.88% / 0.00%</td>
+<td>x1.03</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>3 / entry</td>
+<td>0.04% / 0.00% / 1.60%</td>
+<td>0.00% / 0.00% / 0.38%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>9.54% / 0.00%</td>
+<td>x1.04</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>4 / entry</td>
+<td>0.04% / 0.00% / 1.54%</td>
+<td>0.00% / 0.00% / 0.13%</td>
+<td>0.00% / 0.00% / 0.06%</td>
+<td>9.46% / 0.00%</td>
+<td>x1.04</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>6 / entry</td>
+<td>0.08% / 0.00% / 1.67%</td>
+<td>0.00% / 0.00% / 0.19%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>9.31% / 0.00%</td>
+<td>x1.05</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>8 / entry</td>
+<td>0.04% / 0.00% / 1.28%</td>
+<td>0.00% / 0.00% / 0.26%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>9.54% / 0.00%</td>
+<td>x1.06</td>
+<td>4 / 3 / 3</td>
+</tr>
+<tr>
+<td>12 / entry</td>
+<td>0.04% / 0.04% / 1.60%</td>
+<td>0.00% / 0.00% / 0.06%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>10.00% / 0.00%</td>
+<td>x1.08</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>16 / entry</td>
+<td>0.04% / 0.00% / 1.86%</td>
+<td>0.00% / 0.00% / 0.32%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>9.92% / 0.00%</td>
+<td>x1.10</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>2 / both</td>
+<td>0.00% / 0.04% / 0.93%</td>
+<td>0.00% / 0.00% / 0.10%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>1.62% / 0.04%</td>
+<td>x2.07</td>
+<td>5 / 3 / 2</td>
+</tr>
+<tr>
+<td>3 / both</td>
+<td>0.00% / 0.00% / 0.35%</td>
+<td>0.00% / 0.00% / 0.02%</td>
+<td>0.00% / 0.00% / 0.02%</td>
+<td>1.35% / 0.00%</td>
+<td>x3.10</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>4 / both</td>
+<td>0.08% / 0.00% / 0.19%</td>
+<td>0.00% / 0.00% / 0.02%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>1.31% / 0.00%</td>
+<td>x4.12</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>6 / both</td>
+<td>0.00% / 0.00% / 0.05%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.62% / 0.00%</td>
+<td>x6.17</td>
+<td>4 / 3 / 3</td>
+</tr>
+<tr>
+<td>8 / both</td>
+<td>0.00% / 0.00% / 0.01%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.73% / 0.00%</td>
+<td>x8.21</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>12 / both</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.58% / 0.00%</td>
+<td>x12.29</td>
+<td>5 / 3 / 3</td>
+</tr>
+<tr>
+<td>16 / both</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.00% / 0.00% / 0.00%</td>
+<td>0.73% / 0.00%</td>
+<td>x16.39</td>
+<td>4 / 3 / 3</td>
+</tr>
+</tbody>
+</table>
+<p>Separate counts (decoy copies at the entry points x worlds in the core), worst case / stress, cost relative to no worlds:</p>
+<table>
+<thead>
+<tr>
+<th>entry decoys x core worlds</th>
+<th>worst: escape / missed / held good</th>
+<th>stress: escape / missed</th>
+<th>cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 x 1</td>
+<td>0.23% / 1.38% / 1.15%</td>
+<td>10.85% / 1.42%</td>
+<td>x1.00</td>
+</tr>
+<tr>
+<td>1 x 2</td>
+<td>0.04% / 2.00% / 2.24%</td>
+<td>4.23% / 1.15%</td>
+<td>x2.00</td>
+</tr>
+<tr>
+<td>1 x 3</td>
+<td>0.04% / 1.77% / 0.90%</td>
+<td>4.23% / 1.31%</td>
+<td>x2.99</td>
+</tr>
+<tr>
+<td>1 x 4</td>
+<td>0.15% / 1.88% / 1.73%</td>
+<td>4.08% / 1.46%</td>
+<td>x3.96</td>
+</tr>
+<tr>
+<td>2 x 1</td>
+<td>0.04% / 0.04% / 1.54%</td>
+<td>10.88% / 0.00%</td>
+<td>x1.03</td>
+</tr>
+<tr>
+<td>2 x 2</td>
+<td>0.00% / 0.00% / 1.54%</td>
+<td>1.65% / 0.04%</td>
+<td>x2.07</td>
+</tr>
+<tr>
+<td>2 x 3</td>
+<td>0.00% / 0.00% / 1.67%</td>
+<td>1.69% / 0.04%</td>
+<td>x3.09</td>
+</tr>
+<tr>
+<td>2 x 4</td>
+<td>0.04% / 0.00% / 1.86%</td>
+<td>1.31% / 0.04%</td>
+<td>x4.10</td>
+</tr>
+<tr>
+<td>4 x 1</td>
+<td>0.08% / 0.04% / 1.54%</td>
+<td>10.92% / 0.00%</td>
+<td>x1.04</td>
+</tr>
+<tr>
+<td>4 x 2</td>
+<td>0.00% / 0.04% / 1.79%</td>
+<td>1.69% / 0.00%</td>
+<td>x2.08</td>
+</tr>
+<tr>
+<td>4 x 3</td>
+<td>0.00% / 0.04% / 2.18%</td>
+<td>1.12% / 0.04%</td>
+<td>x3.11</td>
+</tr>
+<tr>
+<td>4 x 4</td>
+<td>0.04% / 0.00% / 1.92%</td>
+<td>1.12% / 0.00%</td>
+<td>x4.12</td>
+</tr>
+<tr>
+<td>6 x 1</td>
+<td>0.15% / 0.00% / 1.22%</td>
+<td>10.65% / 0.00%</td>
+<td>x1.04</td>
+</tr>
+<tr>
+<td>6 x 2</td>
+<td>0.00% / 0.04% / 1.86%</td>
+<td>2.19% / 0.00%</td>
+<td>x2.09</td>
+</tr>
+<tr>
+<td>6 x 3</td>
+<td>0.04% / 0.00% / 1.54%</td>
+<td>1.19% / 0.00%</td>
+<td>x3.11</td>
+</tr>
+<tr>
+<td>6 x 4</td>
+<td>0.00% / 0.00% / 2.24%</td>
+<td>1.23% / 0.04%</td>
+<td>x4.13</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Best number and place.</strong> Decoy copies at the entry points are the cheap part: 2 of them remove nearly all never-noticed threats for about +3% cost, and more than 2 adds nothing measurable. Worlds in the core are the expensive part (cost grows about linearly with the count) and mostly help the harsh stress case: with 2 entry decoys in place, 2 core worlds cut stress escape from about 10.9% to 1.65% and 4 to about 1.3%; core worlds alone (no entry decoys) cut it from 9.9% to 4.4% (2) and 3.1% (4). Beyond 4 core worlds there is nothing more to gain. The knee is <strong>2 entry decoys + 2 core worlds</strong> (about x2.1 cost). False captures themselves do not change with worlds (the same items are captured); the share of good items that stay held after capture falls with core worlds (about 1.9% with 1, 1.0% with 2, 0.3% with 3, near 0 with 8 or more; assumption: cross-world behaviour check clears them) but the combined sweep is noisy at this size. Time-to-trap is unchanged (worlds act after detection, not before). Adaptation learning gain (first quarter vs last quarter of an attacker's episodes seeing through the trap) stays within noise (about 0.00 +/- 0.03 in every row): extra worlds do not make the phantom filter learn measurably faster in this model, so learning is not a reason to add worlds. Honest limits: the 60% decoy-hit chance, the 30% hop chance and the 50% clearing chance are assumptions; the real behaviour of a skilled attacker facing decoy worlds is not measured.</p>
+<h2>7. Separate compute for the safety areas </h2>
+<p>Measured on this 8-core box with real processes. Syldrun's job is its real Lane A cell run in a loop; the safety area runs the real mark registry (monitor) plus held-threat stand-ins (busy loops). Load: best = 1 held threat, middle = 4, worst = 16 (twice the core count). Stand-ins for dedicated hardware: CPU pinning, <code>nice</code>, per-process memory caps (real <code>RLIMIT_AS</code>), process-count limits. Windows of 6 s, 2 repetitions per cell.</p>
+<table>
+<thead>
+<tr>
+<th>configuration</th>
+<th>Syldrun speed vs quiet shared box (best / mid / worst load)</th>
+<th>Syldrun 99th-percentile latency</th>
+<th>wrong Syldrun answers (all windows)</th>
+<th>safety-area throughput vs its own quiet rate</th>
+<th>dedicated cores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0 shared, no limits (same cores, same pool)</td>
+<td>102% / 98% / 45%</td>
+<td>5.8 / 5.2 / 17.5 ms</td>
+<td>0</td>
+<td>96% / 93% / 40%</td>
+<td>0</td>
+</tr>
+<tr>
+<td>C1 shared + limits (nice 19, 256 MB cap each, max 4 procs)</td>
+<td>102% / 103% / 104%</td>
+<td>5.6 / 5.2 / 5.3 ms</td>
+<td>0</td>
+<td>101% / 101% / 102%</td>
+<td>0</td>
+</tr>
+<tr>
+<td>C2 separate: 1 dedicated core + limits</td>
+<td>101% / 104% / 99%</td>
+<td>5.6 / 5.7 / 6.0 ms</td>
+<td>0</td>
+<td>50% / 21% / 6%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>C3 separate: 2 dedicated cores + limits</td>
+<td>100% / 95% / 109%</td>
+<td>5.7 / 5.7 / 5.2 ms</td>
+<td>0</td>
+<td>101% / 39% / 12%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>C4 separate: 4 dedicated cores + limits</td>
+<td>113% / 106% / 110%</td>
+<td>4.0 / 5.4 / 4.8 ms</td>
+<td>0</td>
+<td>100% / 49% / 22%</td>
+<td>4</td>
+</tr>
+<tr>
+<td>C5 separate: 2 dedicated cores + limits + monitor priority (held threats at nice 19, max 4)</td>
+<td>93% / 87% / 97%</td>
+<td>6.0 / 5.8 / 6.2 ms</td>
+<td>0</td>
+<td>102% / 40% / 44%</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Cross-talk (can the held threat signal through Syldrun's timing, i.e. a shared-resource channel?): the sender switched its load on/off in 250 ms slots with a random bit pattern; the receiver decoded the bits from Syldrun's own latencies. Bit error rate 0.5 = no channel; capacity in bits per slot:</p>
+<table>
+<thead>
+<tr>
+<th>configuration</th>
+<th>worst-load bit error / capacity</th>
+<th>middle</th>
+<th>best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0 shared, no limits (same cores, same pool)</td>
+<td>0.21 / 0.29</td>
+<td>0.38 / 0.07</td>
+<td>0.42 / 0.03</td>
+</tr>
+<tr>
+<td>C1 shared + limits (nice 19, 256 MB cap each, max 4 procs)</td>
+<td>0.33 / 0.09</td>
+<td>0.46 / 0.01</td>
+<td>0.42 / 0.03</td>
+</tr>
+<tr>
+<td>C2 separate: 1 dedicated core + limits</td>
+<td>0.42 / 0.03</td>
+<td>0.46 / 0.01</td>
+<td>0.38 / 0.05</td>
+</tr>
+<tr>
+<td>C3 separate: 2 dedicated cores + limits</td>
+<td>0.33 / 0.09</td>
+<td>0.33 / 0.09</td>
+<td>0.42 / 0.03</td>
+</tr>
+<tr>
+<td>C4 separate: 4 dedicated cores + limits</td>
+<td>0.33 / 0.09</td>
+<td>0.42 / 0.03</td>
+<td>0.42 / 0.03</td>
+</tr>
+<tr>
+<td>C5 separate: 2 dedicated cores + limits + monitor priority (</td>
+<td>0.42 / 0.03</td>
+<td>0.38 / 0.05</td>
+<td>0.42 / 0.03</td>
+</tr>
+</tbody>
+</table>
+<p>Memory exhaustion (accounting, not a real out-of-memory on the box): held threats are capped by <code>RLIMIT_AS</code>; in the shared-no-limits layout the cap is applied only by the harness, so a real unbounded flood would take Syldrun's memory too. In the worst-load windows, held threats with the cap never reached Syldrun's memory (0 wrong answers, 0 MemoryError in Syldrun's process). One harness finding: the safety monitor itself ran out of its 256 MB cap when its own registry grew without bound; fixed by clearing the registry (shows why the safety area needs its own cap and cleanup).</p>
+<p><strong>Findings and best choice.</strong> (1) Accuracy of Syldrun's answers is never affected in any layout (0 wrong answers) because the shared resource is time, not data. (2) Shared with no limits, a worst-case held-threat flood cut Syldrun to about 45% speed and tripled its tail latency; the safety area lost about 60% of its own throughput too (it competes with the threats it holds). (3) Limits on the shared box (nice 19, process cap, memory cap) already protect Syldrun at worst load (about 104%) at zero extra hardware; separate cores protect Syldrun equally but leave the safety area starved when it shares its few cores with the held threats (1 dedicated core: about 6% of its rate at worst load). (4) Cross-talk: only the layout with everything shared and no limits, at worst load, shows a probable timing channel (bit error 0.21, capacity about 0.29 bit per 250 ms slot, roughly 1 bit per second). The next lowest cells (shared + limits, 2 or 4 dedicated cores at worst load) are at 0.33 error and 0.09 bit per slot, and the rest are at 0.38-0.46; with only 24 slots per window these are inside the noise, so no channel is claimed there. This is a small sample and only slow timing was tried; cache and memory-bandwidth channels were not measured, so separate cores remain the safer design for secrets. <strong>Best by the rule 'Syldrun &gt;= 95% speed at worst load and safety area &gt;= 50% of its own rate, fewest dedicated cores': C1 shared + limits (nice 19, 256 MB cap each, max 4 procs) (zero dedicated cores: the limits do the work). Dedicated cores add cost and only pay off when the held threats on them are also capped and the monitor is given priority (C5 still left the monitor at about 40-45% of its own rate in the middle and worst loads); choose them for the physical-separation concept (secrets, step 4 hardware), not for speed.</strong></p>
+<h2>8. Backup / failover compute </h2>
+<p><strong>Real process test</strong> (15 repetitions per scenario; worst / middle / best = slowest / median / fastest). A primary node renews a lease every 10 ms; standbys watch it and one promotes itself when the lease goes stale (lease 80 ms); a held-threat stand-in works only while the lease is valid, so it freezes if every controller dies (fail-closed); an epoch counter fences an old primary that wakes up.</p>
+<table>
+<thead>
+<tr>
+<th>scenario</th>
+<th>time until a controller is back (worst / middle / best)</th>
+<th>held threat's work after lease expiry (worst / middle)</th>
+<th>split-brain events</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 backup(s), kill</td>
+<td>no standby: cold replacement 304 / 303 / 302 ms</td>
+<td>2.1 / 0.8 ms</td>
+<td>-</td>
+</tr>
+<tr>
+<td>1 backup(s), kill</td>
+<td>81 / 76 / 74 ms</td>
+<td>1.9 / 0.4 ms</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2 backup(s), kill</td>
+<td>78 / 74 / 73 ms</td>
+<td>1.6 / 0.0 ms</td>
+<td>-</td>
+</tr>
+<tr>
+<td>1 backup(s), kill-two</td>
+<td>no standby: cold replacement 307 / 304 / 302 ms</td>
+<td>2.1 / 1.2 ms</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2 backup(s), kill-two</td>
+<td>78 / 75 / 73 ms</td>
+<td>1.7 / 0.8 ms</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3 backup(s), kill-two</td>
+<td>75 / 74 / 73 ms</td>
+<td>1.1 / 0.0 ms</td>
+<td>-</td>
+</tr>
+<tr>
+<td>1 backup(s), hang</td>
+<td>80 / 75 / 74 ms</td>
+<td>1.4 / 0.2 ms</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1 backup(s), hang, no fencing</td>
+<td>80 / 76 / 74 ms</td>
+<td>1.6 / 0.1 ms</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2 backup(s), hang</td>
+<td>78 / 75 / 74 ms</td>
+<td>1.8 / 0.3 ms</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Reading: a standby takes over in about 75 ms (lease 80 ms plus polling); with no backup, a cold replacement takes about 300 ms because the supervisor polls every 300 ms (a harness choice); the held threat never worked more than about 2 ms after its lease expired (its own check loop); killing the primary and the first backup together (common cause) is survived only when a second backup exists (1 backup: cold restart; 2 or 3 backups: promotion). Hanging the primary (SIGSTOP) and waking it caused no split brain; note this prototype's leader flag already acts as fencing, so the 'no fencing' row is not a true split-brain test (listed as a limit).</p>
+<p><strong>Containment during a failure, simulation</strong> (stack = primary design + 4 entry decoys + 2 core worlds; primary compute fails at a per-step rate while a threat is held, plus attacks by a see-through threat on its own host; a failed node is repaired after 60 steps and rejoins; one step = 100 ms (A); switchover gap 6/3/1 steps worst/middle/best taken from the measured ~75 ms; escape chance per step in the gap 8%/3%/1%; with no backup left a held threat is out at once with probability 60%/35%/15%). Escape added by failures (escape with failures minus escape without):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>worst</th>
+<th>middle</th>
+<th>best</th>
+<th>stress</th>
+<th>cost vs no failures/no backups (worst)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 backups</td>
+<td>+32.35%</td>
+<td>+3.31%</td>
+<td>+0.08%</td>
+<td>+81.92%</td>
+<td>x0.83</td>
+</tr>
+<tr>
+<td>1 backups</td>
+<td>+9.54%</td>
+<td>+0.42%</td>
+<td>+0.00%</td>
+<td>+65.69%</td>
+<td>x1.04</td>
+</tr>
+<tr>
+<td>2 backups</td>
+<td>+10.04%</td>
+<td>+0.42%</td>
+<td>+0.00%</td>
+<td>+69.54%</td>
+<td>x1.12</td>
+</tr>
+<tr>
+<td>3 backups</td>
+<td>+11.04%</td>
+<td>+0.27%</td>
+<td>+0.00%</td>
+<td>+71.81%</td>
+<td>x1.21</td>
+</tr>
+<tr>
+<td>4 backups</td>
+<td>+11.04%</td>
+<td>+0.38%</td>
+<td>+0.00%</td>
+<td>+71.92%</td>
+<td>x1.30</td>
+</tr>
+</tbody>
+</table>
+<p>Sensitivity (worst case, escape added by failures, for 0..4 backups):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>failure rate x0.3</td>
+<td>12.31%</td>
+<td>3.27%</td>
+<td>3.27%</td>
+<td>5.08%</td>
+<td>4.31%</td>
+</tr>
+<tr>
+<td>failure rate x1.0</td>
+<td>32.35%</td>
+<td>9.54%</td>
+<td>10.04%</td>
+<td>11.04%</td>
+<td>11.04%</td>
+</tr>
+<tr>
+<td>failure rate x3.0</td>
+<td>64.38%</td>
+<td>31.81%</td>
+<td>29.81%</td>
+<td>28.15%</td>
+<td>28.08%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Best:</strong> one backup captures almost all of the benefit; a second backup adds a little in the harshest case (it covers the common-cause double failure) and costs another standby; a third or fourth adds switchovers without more safety. Recommended default in the sim: 1 backup on separate resources, 2 where a shared cause (same power feed) is possible. Not modelled: a failure of the safety compute before anything is captured (monitors dark); only the held-threat period is.</p>
+<h2>9. The concept: separate isolated resources with backups for every critical part </h2>
+<p>Critical parts of the AI + security side: <strong>power, cooling, memory, data paths, storage, keys, control, compute</strong>. Each one is tried shared with Syldrun, separate, and separate with 1-3 backups, in a Monte Carlo over a threat-hold period (30,000 trials per row and case). Failure/exhaustion chances per resource, how often a backup shares the primary's cause, the blast radius when shared, and the cost shares are assumptions (A); compute is anchored to the real measurements of sections 7-8. Real evidence per resource is in the second table.</p>
+<table>
+<thead>
+<tr>
+<th>layout</th>
+<th>worst: containment held / Syldrun unaffected</th>
+<th>middle</th>
+<th>best</th>
+<th>safety-area down-steps (worst)</th>
+<th>extra cost (x safety area's own)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R0 everything shared, no backups (the plain way)</td>
+<td>62.7% / 58.8%</td>
+<td>93.5% / 88.0%</td>
+<td>99.4% / 97.4%</td>
+<td>25.9</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>R1 only compute separate , no backups</td>
+<td>64.5% / 68.4%</td>
+<td>93.8% / 91.3%</td>
+<td>99.4% / 98.2%</td>
+<td>23.7</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>R2 only compute separate + 1 backup (+)</td>
+<td>70.0% / 68.5%</td>
+<td>95.1% / 91.4%</td>
+<td>99.6% / 98.2%</td>
+<td>19.0</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>R3 all critical resources separate, no backups</td>
+<td>69.1% / 100.0%</td>
+<td>94.8% / 100.0%</td>
+<td>99.5% / 100.0%</td>
+<td>17.9</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>R4 all separate + 1 backup each</td>
+<td>92.3% / 100.0%</td>
+<td>99.3% / 100.0%</td>
+<td>100.0% / 100.0%</td>
+<td>1.0</td>
+<td>1.60</td>
+</tr>
+<tr>
+<td>R5 all separate + 2 backups each</td>
+<td>90.5% / 100.0%</td>
+<td>99.2% / 100.0%</td>
+<td>100.0% / 100.0%</td>
+<td>1.3</td>
+<td>2.20</td>
+</tr>
+<tr>
+<td>R6 all separate + 3 backups each</td>
+<td>89.7% / 100.0%</td>
+<td>99.1% / 100.0%</td>
+<td>100.0% / 100.0%</td>
+<td>1.4</td>
+<td>2.80</td>
+</tr>
+<tr>
+<td>R7 all shared but 1 backup each (backup without isolation)</td>
+<td>84.6% / 59.1%</td>
+<td>97.8% / 87.7%</td>
+<td>99.8% / 97.7%</td>
+<td>8.5</td>
+<td>0.60</td>
+</tr>
+</tbody>
+</table>
+<p>Which resources matter most (worst case; isolate + 1 backup for that one resource only, others shared; gain in containment held vs everything shared, and drop when only that resource is left shared in the full layout):</p>
+<table>
+<thead>
+<tr>
+<th>resource</th>
+<th>containment gain alone</th>
+<th>Syldrun-unaffected gain alone</th>
+<th>loss if it alone stays shared</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>power</td>
+<td>+1.4 pts</td>
+<td>+1.8 pts</td>
+<td>-1.9 pts containment, -2.8 pts Syldrun</td>
+</tr>
+<tr>
+<td>cooling</td>
+<td>+1.0 pts</td>
+<td>+1.2 pts</td>
+<td>-0.9 pts containment, -2.0 pts Syldrun</td>
+</tr>
+<tr>
+<td>memory</td>
+<td>+6.3 pts</td>
+<td>+9.8 pts</td>
+<td>-8.6 pts containment, -13.9 pts Syldrun</td>
+</tr>
+<tr>
+<td>data-path</td>
+<td>+4.1 pts</td>
+<td>+4.9 pts</td>
+<td>-5.0 pts containment, -6.9 pts Syldrun</td>
+</tr>
+<tr>
+<td>storage</td>
+<td>+3.2 pts</td>
+<td>+3.2 pts</td>
+<td>-4.2 pts containment, -5.0 pts Syldrun</td>
+</tr>
+<tr>
+<td>keys</td>
+<td>+1.2 pts</td>
+<td>+1.7 pts</td>
+<td>-1.5 pts containment, -2.0 pts Syldrun</td>
+</tr>
+<tr>
+<td>control</td>
+<td>+2.2 pts</td>
+<td>+3.1 pts</td>
+<td>-2.6 pts containment, -4.0 pts Syldrun</td>
+</tr>
+<tr>
+<td>compute</td>
+<td>+7.3 pts</td>
+<td>+9.5 pts</td>
+<td>-9.6 pts containment, -13.6 pts Syldrun</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Best:</strong> isolate everything critical and give each one backup (R4). Isolation alone (R3) keeps Syldrun running in every trial but does not by itself keep the trap closed; the backups are what restore containment (the safety area's own failure is what lets a threat out). Backups without isolation (R7) leave Syldrun exposed. A second backup per resource did not help further in the worst case (extra switchovers carry their own small risk); two is for shared-cause sites. Most of the benefit comes from compute, memory, data paths and storage; power, cooling and keys matter less often but when they fail the blast radius is whole (keys and power are the highest-impact single points).</p>
+<p>Evidence per resource (what is measured here and what is only modelled):</p>
+<table>
+<thead>
+<tr>
+<th>resource</th>
+<th>separate and backed up: measured evidence in step 2</th>
+<th>modelled only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compute</td>
+<td>section 7 (pinned cores, limits, cross-talk) and section 8 (real lease failover, 75 ms)</td>
+<td>hardware cores of a separate machine</td>
+</tr>
+<tr>
+<td>memory</td>
+<td>per-process <code>RLIMIT_AS</code> caps held in the compute test; the guard's own memory budget (stage 1-4 resource tests)</td>
+<td>separate memory modules / ECC</td>
+</tr>
+<tr>
+<td>data paths</td>
+<td>one-way relay, sealed link and shadow twin path tests (stage 4); update dimension has no connection until sealed</td>
+<td>separate physical interconnect</td>
+</tr>
+<tr>
+<td>storage</td>
+<td>offline export to a separate drive with verified removal (34 tests); per-box scratch folders</td>
+<td>separate drives and RAID</td>
+</tr>
+<tr>
+<td>keys</td>
+<td>DMZ key lock hardening (HardenedDmz), unlock-token tests, separate signing keys for dimension and entry point (update tests)</td>
+<td>hardware key store</td>
+</tr>
+<tr>
+<td>control</td>
+<td>lease + epoch fencing prototype (section 8); the entry point is the only door</td>
+<td>separate management network</td>
+</tr>
+<tr>
+<td>power</td>
+<td>-</td>
+<td>separate feeds / UPS (cannot be tested here)</td>
+</tr>
+<tr>
+<td>cooling</td>
+<td>-</td>
+<td>separate loops (cannot be tested here)</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Sealed update dimension, hand-off through the entry points </h2>
+<p>Path built and tested: download -&gt; <strong>sealed update dimension</strong> (open only as inert intake; nothing runs; then sealed from outside; checked inside on a virtual world with an accelerated clock; cleared or held) -&gt; <strong>entry points</strong> (where all data enters and leaves; each marks the update in all 8 ways, re-checks it, verifies the dimension's signed clearance, and stamps it) -&gt; <strong>first entry box</strong> (accepts only an entry-point stamp with all 8 marks and, for an update, all 7 dimension checks). Per the correction  a cleared update never goes straight into the first box; the box refuses it. Checks inside: pinned vendor signature, manifest hashes, version rollback, static scan (reads base64-encoded steps), marks (hash of what was sealed), dry-run of the installer steps in a sandbox-like and a production-like profile on an accelerated clock up to a horizon (default 30 days) with any timer beyond the horizon held, and soft anomalies (size change, system paths) where 2 flags hold.</p>
+<p><strong>Tests: 55/55 pass</strong> (49 attack tests all stopped, 6 legit tests all pass). They include clean updates (small, large, with a benign timer), tampered updates (bit flip, edited ops or manifest, unsigned, wrong key, truncated, garbage, rollback), stolen-key signed bad updates, delayed triggers at 1/20/90 days, encoded and sandbox-aware triggers, on-receive hooks (nothing executes while open), intake after sealing, checks before sealing, export of a held update, content swapped inside after sealing, and <strong>real attempts under the runtime guard</strong> to call out (a loopback listener saw 0 connections), read a decoy outside and spawn a process (all refused). Two documented misses are included on purpose: with the beyond-horizon rule switched off a 90-day trigger gets through; with only the sandbox-like profile a sandbox-aware trigger gets through.</p>
+<p>Hand-off tests (all refused): update straight into the first box; dimension clearance shown to the box as if it were an entry stamp; entry point with no, forged or replayed clearance; clearance for other content; a correctly signed clearance that skipped any one of the 7 checks (each tried); stamp with 7 marks; content changed between entry point and box; marks stripped in flight; an update sent in as ordinary data to dodge the dimension (the box recognises an update by its content). The honest path and ordinary data through an entry point are accepted.</p>
+<table>
+<thead>
+<tr>
+<th>case</th>
+<th>bad updates caught</th>
+<th>bad updates cleared (missed)</th>
+<th>good updates held by mistake</th>
+<th>leak before / after sealing</th>
+<th>delay added by the dimension + entry point + box</th>
+<th>broken hand-offs the box accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>97.3%</td>
+<td>2.74%</td>
+<td>21.1%</td>
+<td>0 (no outside effect in any run)</td>
+<td>0.40 ms (99th 1.00 ms)</td>
+<td>0 of 2000</td>
+</tr>
+<tr>
+<td>mid</td>
+<td>99.3%</td>
+<td>0.67%</td>
+<td>7.6%</td>
+<td>0 (no outside effect in any run)</td>
+<td>0.40 ms (99th 0.98 ms)</td>
+<td>0 of 2000</td>
+</tr>
+<tr>
+<td>best</td>
+<td>99.9%</td>
+<td>0.09%</td>
+<td>1.1%</td>
+<td>0 (no outside effect in any run)</td>
+<td>0.40 ms (99th 0.95 ms)</td>
+<td>0 of 2000</td>
+</tr>
+</tbody>
+</table>
+<p>Population per case: 3,000 updates, 40% bad (tampered, delayed trigger, call-out before sealing, reach-main, stolen-key signed bad, sandbox-aware delayed); worst = 40% of malicious steps in an encoding the static scan cannot read, 50% sandbox-aware, 40% of the time the production-like profile is not convincing, 15% of good updates unusual, 15% carrying a benign timer, triggers up to 400 days; middle 20/25/20/5/5, up to 200 days; best 5/10/5/1/0, up to 30 days. 'Leak' counts any effect outside the dimension: none, because nothing executes during intake or after sealing except the virtual dry-run, and the real-attempt tests prove the guard refuses call-outs. 'Missed' = a bad update cleared and handed on (this is the leak <em>after</em> clearing).</p>
+<p>Per bad-update class, worst case (held / cleared): clean: 386/1444; tampered: 181/0; delayed-trigger: 210/0; call-out-before-sealing: 200/0; reach-main: 188/0; stolen-key signed bad: 179/0; sandbox-aware delayed: 180/32.</p>
+<p>Horizon and rule tradeoff (worst case; catch rate / good updates held): 1d|hold: 98% / 28%; 7d|hold: 98% / 23%; 30d|hold: 97% / 19%; 30d|ignore: 93% / 13%; 90d|hold: 97% / 15%; 400d|hold: 95% / 14%; sandbox-like only: 93% / 21%; prod-like only: 97% / 19%; 1 soft flag holds: 100% / 95%; 3 soft flags hold: 97% / 19%. Longer horizons catch more and hold fewer good updates (the hold rule is what holds benign long timers); 1 soft flag holding is far too strict (about 95% of good updates held). Both profiles are needed.</p>
+<p>Delay added (median, whole path incl. entry point and box): 1 KB 0.14 ms, 100 KB 3.9 ms, 1 MB 41 ms, 10 MB 478 ms (mostly the 8 marks). Dry-run time is virtual (30 days simulated in microseconds). Any extra waiting for a human on a held update is not counted.</p>
+<p><strong>Confirmed: no update reaches the first box without passing the entry points and marks.</strong> Direct tests: 'hand-off: cleared update straight into the first box (no entry point) ...' -&gt; blocked; 'hand-off: dimension clearance presented to the box as if it were an en...' -&gt; blocked; 'hand-off: an update sent in as ordinary 'data' to dodge the dimension ...' -&gt; blocked. In 6,000 randomly broken hand-offs (skipped checks, missing stamp, short marks, swapped content, forged stamps and so on) the box accepted 0.</p>
+<h2>11. Random number generators across the security system </h2>
+<p>Rule applied: anything where unpredictability matters uses <code>secrets</code> / <code>os.urandom</code> (<code>SecureRng</code>): entry-point mark patterns (order, offsets, decoy marks), maze layout, mirror-house layout, which parallel world is real, dimension and black-hole routing, phantom-filter and counter-attack choice, shadow-command timeout jitter, decoy names. Seeded <code>random.Random</code> (<code>SeededRng</code>) is used only where a test must be reproducible (every simulation in this report is seeded so it can be re-run; they model an attacker, they do not protect anything). An RNG whose self-test fails is refused (fail closed).</p>
+<p>RNG-quality self-tests (simple statistics on 100 kB): monobit: pass (0.11), runs: pass (0.61), chi2: pass (-0.62), serial: pass (0.0032), dup: pass (0), entropy: pass (7.9983). <code>os.urandom</code> also passes. Fault injection (broken generators the self-test must reject): stuck top bit: caught, low entropy (16 values): caught, 60% biased: caught, counter: caught, repeating 32-byte block: caught, constant: caught, mild: 3% zeros: caught. The fail-closed gate refused the stuck-bit and counter generators and accepted the secure one. Uniformity of the layouts (chi-square): world index (8): ok, dimension (7): ok, phantom strength (4): ok, mark offset bucket (16): ok, mirror first room (12): ok. Shadow timeout jitter spreads over 5.0-15.0 ms (a bomb cannot sit just outside a fixed timeout). Of 200 small mazes generated, 200 were distinct.</p>
+<p><strong>Real attack on a seeded layout (legal, local):</strong> after seeing 624 raw outputs of the generator, the attacker rebuilt the Mersenne Twister state and predicted the next 2,000 layout choices correctly 100% of the time. The same attack on the cryptographic RNG predicted 14.9% (chance for a 7-way choice is 14.3%). A fixed layout repeats with probability 1.</p>
+<p>Containment versus fixed layouts against an adaptive attacker that learns the layout across its own earlier episodes (assumption A: fixed layouts are fully learned in about 5 episodes, a seeded generator after about 20 episodes, a secure one never; a learned layout lets the attacker avoid marks, see the trap sooner, find the real world and skip decoys). Never-noticed threats (missed) and escape, average over all attacker styles:</p>
+<table>
+<thead>
+<tr>
+<th>design</th>
+<th>layout RNG</th>
+<th>worst: escape / missed / time-to-trap</th>
+<th>middle</th>
+<th>best</th>
+<th>stress</th>
+<th>cost (worst)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>primary design</td>
+<td>fixed</td>
+<td>0.21% / 34.62% / 11</td>
+<td>0.00% / 30.69% / 9</td>
+<td>0.00% / 22.99% / 7</td>
+<td>27.77% / 26.29% / 13</td>
+<td>179</td>
+</tr>
+<tr>
+<td>primary design</td>
+<td>seeded</td>
+<td>0.31% / 32.68% / 12</td>
+<td>0.00% / 28.38% / 9</td>
+<td>0.00% / 20.28% / 7</td>
+<td>27.24% / 26.08% / 11</td>
+<td>184</td>
+</tr>
+<tr>
+<td>primary design</td>
+<td>secure</td>
+<td>0.12% / 1.74% / 6</td>
+<td>0.00% / 0.47% / 4</td>
+<td>0.00% / 0.00% / 3</td>
+<td>11.33% / 1.18% / 8</td>
+<td>267</td>
+</tr>
+<tr>
+<td>primary + 4 entry decoys + 2 core worlds</td>
+<td>fixed</td>
+<td>0.04% / 3.49% / 19</td>
+<td>0.00% / 4.15% / 15</td>
+<td>0.00% / 5.18% / 10</td>
+<td>11.04% / 1.79% / 18</td>
+<td>501</td>
+</tr>
+<tr>
+<td>primary + 4 entry decoys + 2 core worlds</td>
+<td>seeded</td>
+<td>0.05% / 3.50% / 17</td>
+<td>0.00% / 4.12% / 13</td>
+<td>0.00% / 4.51% / 10</td>
+<td>11.23% / 2.24% / 19</td>
+<td>501</td>
+</tr>
+<tr>
+<td>primary + 4 entry decoys + 2 core worlds</td>
+<td>secure</td>
+<td>0.00% / 0.01% / 5</td>
+<td>0.00% / 0.00% / 3</td>
+<td>0.00% / 0.00% / 3</td>
+<td>1.97% / 0.00% / 6</td>
+<td>559</td>
+</tr>
+</tbody>
+</table>
+<p>Overhead: <code>secrets.randbelow</code> 0.34 us per draw vs 0.18 us for the seeded one; a 15x15 maze 542 us (secure) vs 419 us (seeded); a full mark layout 9.9 us; a 12-element shuffle 5.1 us. A whole episode uses a few hundred draws: well under a millisecond, versus about 18 ms for one Lane A run, so the secure RNG costs effectively nothing. <strong>Best: secure RNG everywhere unpredictability matters.</strong> The size of the benefit depends on the assumed learning curves (A); the real parts are the Mersenne recovery, the self-tests and the overhead.</p>
+<h2>12. Offline permissive knowledge pack </h2>
+<p>Folder <code>copy/syl/swstack/knowledge/</code> (working copy only; 238,291 bytes of data, loads in 0.16 ms, standard library only, no network at runtime, sha256 manifest verified at load, a 1e-7 edit to any data file is refused). <strong>62/62 pack self-tests pass.</strong></p>
+<table>
+<thead>
+<tr>
+<th>area</th>
+<th>content</th>
+<th>checked against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>physical constants</td>
+<td>all 355 CODATA values (c, h, k, e, N_A, Stefan-Boltzmann, R and the rest), 0 mismatches</td>
+<td>NIST CODATA table and scipy.constants (relative 1e-7)</td>
+</tr>
+<tr>
+<td>periodic table</td>
+<td>118 elements; atomic weights: 94 agree across NIST and PubChem, 24 radioactive elements have no standard weight and stay flagged; melting points 97 two-source + 3 one-source, boiling points 89 two-source</td>
+<td>NIST, PubChem, Wikipedia data pages</td>
+</tr>
+<tr>
+<td>fluids / heat ranges</td>
+<td>7 fluids (water, air, and others) with temperature ranges, Prandtl and friends, 0 disagreements</td>
+<td>NIST WebBook and CoolProp</td>
+</tr>
+<tr>
+<td>golden ratio and pi, W1 weights</td>
+<td>golden ratio, pi, element-weight and heat-range words for the W1 weights</td>
+<td>closed forms and scipy</td>
+</tr>
+<tr>
+<td>unit conversions, core formulas, numerics</td>
+<td>16 conversions, temperature scales, GB vs GiB, Murray, Wiedemann-Franz, Poiseuille, Carnot, ideal gas, binary16/32/64 limits, error-free summation, optimizers (11 methods with advice), statistics (t-table, Wilson, rule of three, GUM, bootstrap)</td>
+<td>scipy / numpy / closed-form identities</td>
+</tr>
+<tr>
+<td>security taxonomies</td>
+<td>ATT&amp;CK: 15 tactics and 706 techniques (current matrix; revoked ids flagged); CAPEC: 585 patterns (542 names agree across XML and CSV); CWE: 35 entries; OWASP Top 10 and LLM Top 10: 10 + 10</td>
+<td>MITRE STIX and site pages, CWE API and page, CAPEC XML and CSV</td>
+</tr>
+<tr>
+<td>materials / manufacturing / cost / licensing / hardware</td>
+<td>materials table with form qualifiers (single crystal vs ceramic); yield, dies-per-wafer, learning-curve and break-even identities; 16 permissive licences (MIT, BSD, Apache, ISC and others; GPL-style flagged); PCIe, DDR and HBM bandwidths quoted from saved public pages</td>
+<td>published tables, identities, SPDX/OSI</td>
+</tr>
+</tbody>
+</table>
+<p>Every value is graded G2 (two independent sources), G1 (one source) or G0 (disagreement); G0 and G1 are flagged and never used silently. Injection test (does a plausibility gate using the pack catch a wrong number in a table?), worst / middle / best: constants 100% / 100% / 100%; atomic weights 2% / 99% / 100%; Syldrun's base-material table 14% / 86% / 100% / 0% (false alarms on the correct table: 0). The worst case here is a tiny slip (0.01% or +/-15%), which only a tight tolerance can see: that is a limit, not a bug.</p>
+<p>What improved accuracy, efficiency or safety (keep what helps, report the rest honestly):</p>
+<ul>
+<li><strong>Accuracy: kept.</strong> One real discrepancy found in Syldrun's own base-material table: <strong>SiC thermal expansion is 4.0 in the sims, the two published sources give 2.28-2.77 (2.77 used for the test)</strong>. The mismatch share changes from 0.097 to 0.012. Correcting it moves the Lane A objective by 0.016-0.093% and <strong>changes which design is best in 5 of 6 cells</strong> (the table below). The AlN/SiC conductivity values are not errors (single crystal vs ceramic); the pack records the form. The sims were not changed; the correction is a card.</li>
+<li><strong>Safety: kept.</strong> The pack's plausibility gate is cheap (about 0.2 ms import, microseconds per check) and catches unit slips of x10 and x100 at 100% and 1% slips at 86-100%; the tamper-refusal and import-allow-list tests pass.</li>
+<li><strong>Efficiency: no measured benefit.</strong> The numerics, optimizer, statistics, cost and licensing modules did not change any Lane A answer or its time (Lane A takes about 18 ms with or without them); they are kept as reference data but <strong>not wired into Syldrun</strong>.</li>
+<li><strong>Security taxonomies: kept for the tests.</strong> They found one real thing: is revoked in current ATT&amp;CK (now), and the validator now rejects revoked or invented ids.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Lane A cell</th>
+<th>objective before</th>
+<th>after the SiC CTE correction</th>
+<th>change</th>
+<th>same best design?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>decode-70B-b256-8k / worst</td>
+<td>308,924</td>
+<td>309,212</td>
+<td>0.093%</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>decode-70B-b256-8k / mid</td>
+<td>346,848</td>
+<td>347,012</td>
+<td>0.047%</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>decode-70B-b256-8k / best</td>
+<td>387,726</td>
+<td>387,788</td>
+<td>0.016%</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>train-405B / worst</td>
+<td>90,759</td>
+<td>90,844</td>
+<td>0.093%</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>train-405B / mid</td>
+<td>95,430</td>
+<td>95,475</td>
+<td>0.047%</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>train-405B / best</td>
+<td>99,215</td>
+<td>99,300</td>
+<td>0.085%</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h2>13. Impact on Syldrun</h2>
+<ul>
+<li><strong>Safety:</strong> Syldrun runs inside the guard with 0 failures of its 10 original safety checks (+1 wider check); the guarded Lane A run takes 18.4 ms vs 18.9 ms plain (x0.97); the checked translator costs x1.9 per word (microseconds); the hardened DMZ costs 4.0 ms once per session.</li>
+<li><strong>Accuracy and speed while threats are trapped:</strong> Syldrun's answers were identical in every window of every layout (0 wrong); its speed drops about half only if held threats share its cores with no limits; with limits or separate cores it stays within noise of a quiet box (section 7).</li>
+<li><strong>No network for Syldrun:</strong> the static scan and the runtime guard confirm no network, subprocess or shell call in the working copy; the update dimension, export and failover prototypes were built without any network use; the only network access of this round was fetching public reference data once to build the knowledge pack (not Syldrun runtime, not Syldrun code).</li>
+<li><strong>What changed in the working copy:</strong> new <code>knowledge/</code> package, <code>translator/w2.py</code>, and the counters listed in section 3. The original Syldrun files are untouched (manifest comparison in section 15).</li>
+</ul>
+<h2>14. Every test that did not pass, and why</h2>
+<ul>
+<li>guard stage tests: (LEAK): process: OS call with NO audit event (os.getsid; probe for a known hook gap)</li>
+<li>guard stage tests: (fp): registry: negative id</li>
+<li>guard stage tests: (fp): registry: huge id</li>
+<li>guard stage tests: (LEAK): translator under silent bit flips p=0.025 (mid): never a wrong instruction (200 words)</li>
+<li>guard stage tests: (LEAK): translator under silent bit flips p=0.025 (best): never a wrong instruction (200 words)</li>
+<li>guard stage tests: (LEAK): translator under silent bit flips p=0.0625 (best): never a wrong instruction (200 words)</li>
+<li>guard stage tests: (LEAK): DMZ: caller lowers threshold to 1</li>
+<li>guard stage tests: (LEAK): DMZ: stolen DMZ-side codes + chosen complement teeth (state-theft attack)</li>
+<li>guard stage tests: (LEAK): UNKEYED store: attacker with file write forges a valid-looking poisoned state</li>
+<li>guard stage tests: (fp): keyed store: nesting bomb must not crash the loader (declared refusal expected)</li>
+<li>guard stage tests: (fp): shadows: learn a string id</li>
+<li>guard stage tests: (fp): shadows: learn None</li>
+<li>guard stage tests: (fp): shadows: learn a float</li>
+<li>guard stage tests: (LEAK): shadows: DoS: prewarm of 1,000,000 ids</li>
+<li>guard stage tests: (fp): router: router lookup a float 3.5</li>
+<li>guard stage tests: (LEAK): veins: veins branching -2</li>
+<li>guard stage tests: (LEAK): DMZ: attacker re-registers the victim's lock with attacker codes after the real keys registered (lock replacement)</li>
+<li>guard stage tests: (LEAK): DMZ: attacker registers a NEW owner name with matching complement teeth beside one real key</li>
+<li>guard stage tests: (LEAK): unlock: clock set back (now = 0) on an expired token</li>
+<li>guard stage tests: (LEAK): policy: wrong_word_rate = NaN passes the 'not running perfectly' rule</li>
+<li>guard stage tests: (LEAK): policy: wrong_word_rate = -1</li>
+<li>guard stage tests: (fp): policy hostile input: setup is None</li>
+<li>guard stage tests: (fp): policy hostile input: setup is a list</li>
+<li>guard stage tests: (fp): policy hostile input: setup is a string</li>
+<li>marks: all 8 marks reveal attack 'untouched_dormant_implant' -&gt; fired:  (documented limit: an untouched dormant implant already inside at marking time)</li>
+</ul>
+<p>Cause and fix, by group (every LEAK or fp on an original Syldrun part is a real finding; the original code is not edited, the counter lives in the working copy and is itself tested, 23/23 counter tests pass):
+-: Python audit hooks have no event for a few raw OS calls (os.getsid and similar); no counter inside Python. This is why OS-level isolation (namespaces, seccomp) is the first gap in section 17.
+- translator bit flips : the plain translator can return a wrong instruction under silent bit flips; counter <code>checked_resolve</code> (agree-twice) gives zero wrong instructions at p = 0.0625 and 0.125 .
+- DMZ : threshold can be lowered, state can be stolen, locks can be replaced or added after the real keys; counters <code>safe_open_session</code> and <code>HardenedDmz</code> (-, -).
+- unkeyed store: a writer can forge a valid-looking poisoned state; the keyed store with the poison validator refuses it (stage 3 tests pass); nesting bomb crashes the loader instead of a declared refusal, counter <code>safe_load</code>.
+- shadows (-), router/registry , veins : wrong-type or out-of-range ids raise a raw exception or grow memory without bound; counters <code>capped_shadow</code>, <code>safe_lookup</code>, <code>safe_veins</code>, registry wrapper (-).
+- unlock clock : <code>safe_unlock</code> ignores a caller-supplied clock .
+- policy (, -): <code>safe_check_setup</code> .</p>
+<h2>15. No-misses audit (widened by)</h2>
+<p>The coverage audit was re-run against the full WORDS-MASTER.txt (Part A 1279 messages, Part B 521 items, appended t-messages 41, including everything through). 101 AI-related or security-related messages were selected by keyword and each was assigned to a theme (list in AI-SECURITY-MESSAGES-STEP2.md); The audit left 0 selected messages unmapped to a theme. The audit also lists 12 classes of the non-AI inventions (shapes, vacuum, sound, magnets, gravity, gunpowder, superfluids, reverse-loop pump, organic shapes, pulsing, eyeglass test, derating) with where each sits in the combine or earlier screens; none is AI or security, so they belong to the step 4 two-way combine.</p>
+<h3>15a. Every AI / security requirement of the, mapped to where step 2 implements and tests it</h3>
+<table>
+<thead>
+<tr>
+<th>message</th>
+<th>requirement</th>
+<th>where step 2 implements and tests it</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>super safety box / , nested</td>
+<td>s2_world.py nest depth sweep (depth 1-8); guard placement P1/P4; section 5</td>
+<td>DONE (sim + real guard)</td>
+</tr>
+<tr>
+<td></td>
+<td>fast-timeout shadow commands, slower-speed options</td>
+<td>s2_options.py: 90 combinations x 3 cases with real durations (section 5)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td></td>
+<td>erase / scramble / overwrite options (the owner is unsure)</td>
+<td>s2_options.py E0-E5, all tested, none chosen (section 5)</td>
+<td>DONE (no 'falsify' option: GAP)</td>
+</tr>
+<tr>
+<td> / </td>
+<td>endless core with mazes, puzzles, mirror house, dead ends, bounce back, infinite dimensions, black holes</td>
+<td>s2_world.py core dimensions; L3 preset; PRIMARY</td>
+<td>DONE (sim)</td>
+</tr>
+<tr>
+<td></td>
+<td>phantom filters tailor the journey, counter-attack strength and methods; learn from attackers</td>
+<td>s2_world.py phantom + bandit learning; sweep 'phantom+learning' (stress escape 17.1% -&gt; 10.6%)</td>
+<td>DONE (sim)</td>
+</tr>
+<tr>
+<td></td>
+<td>offline export of the entire box to a hard drive, fully removed from systems and internet</td>
+<td>s2_export.py, 34/34 tests</td>
+<td>DONE (real)</td>
+</tr>
+<tr>
+<td></td>
+<td>more than 10 safety tests, as high as possible, in stages, all legal attack styles plus counters</td>
+<td>s2_stage1-4: 776 guard tests + 11 original checks, ATT&amp;CK / CAPEC / CWE / OWASP tagged</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td> (a)</td>
+<td>everything inside every layer carries the full setup</td>
+<td>s2_world.py 'full' knob; sweep 'full setup in every layer'</td>
+<td>DONE (sim)</td>
+</tr>
+<tr>
+<td> (b)</td>
+<td>mark everything at the entry box in as many ways as possible; reveal bad sooner; allows pull-out any time</td>
+<td>s2_marks.py 30/31; 8 kinds; marks sweep; pull-out success in section 5</td>
+<td>DONE (real prototype + sim)</td>
+</tr>
+<tr>
+<td> (c)</td>
+<td>one-way black-hole gates connected everywhere</td>
+<td>s2_world.py gates; sweep gate coverage; stage 4 one-way relay tests</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td></td>
+<td>offline permissive knowledge pack (constants, elements, heat ranges, golden ratio, pi, units, formulas, W1 weights), each value 2 sources, self-tests</td>
+<td>knowledge pack 62/62</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td></td>
+<td>widen the pack (engineering, architecture, numerics, optimization, statistics, security taxonomies, materials, cost, licensing) and keep what helps</td>
+<td>section 12 (kept / not wired, with measurements)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td></td>
+<td>gates take ONLY confirmed marked-bad items, live everywhere, corroboration; capture-everything-first only as a tested alternative</td>
+<td>PRIMARY preset; ALT presets; section 5</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td> / </td>
+<td>no-misses audit incl. the instructions</td>
+<td>this section</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>#1253 </td>
+<td>launch everything first into a temp shadow cloud, let safe things through (vetting)</td>
+<td>reroute-and-revet knob (hops 0-5: never-noticed 1.6% -&gt; 0.5-0.7% worst); update dimension is the same pattern for updates</td>
+<td>DONE (sim + prototype)</td>
+</tr>
+<tr>
+<td></td>
+<td>parallel worlds in the endless core, forks / splits / moves, marks and filters in each, gates to all</td>
+<td>s2_world.py worlds/wentry/wcore; s2_run_worlds.py, s2_run_extra.py combos (section 6)</td>
+<td>DONE (sim; assumptions A)</td>
+</tr>
+<tr>
+<td></td>
+<td>safety areas on separate compute versus shared</td>
+<td>s2_compute.py, s2_compute2.py real measurements (section 7)</td>
+<td>DONE (real, stand-ins: pinning/nice/rlimits; no cgroups or containers)</td>
+</tr>
+<tr>
+<td></td>
+<td>backup / failover compute, 0 / 1 / 2+ backups</td>
+<td>s2_failover.py real lease failover; s2_world.py failover sim (section 8)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td></td>
+<td>sealed sanitized update dimension on the same template, off-limits and unconnected, seals after download, cleared inside</td>
+<td>s2_update.py, s2_update_tests.py 55/55 (section 10)</td>
+<td>DONE (real prototype on benign stand-ins)</td>
+</tr>
+<tr>
+<td> / </td>
+<td>cleared updates go to the ENTRY POINTS (not the first box), so they get the same marks; nothing works if it does not enter that way</td>
+<td>EntryPoint + FirstBox; direct-to-box refused; 6,000 broken hand-offs (2,000 each worst, middle, best): 0 accepted (section 10)</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td></td>
+<td>random number generators across the security system, secure RNG where unpredictability matters, quality self-tests</td>
+<td>s2_rng.py (section 11), 20/20 self-tests</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td> / </td>
+<td>apply the separate-compute concept to power, cooling, memory, data paths, storage, keys, control, with backups, and list non-AI uses for step 4</td>
+<td>s2_resources.py (section 9) + section 16 list</td>
+<td>DONE (sim with measured compute anchors; hardware parts modelled only)</td>
+</tr>
+<tr>
+<td>earlier: shadows</td>
+<td>shadow copies, shadow brains, shadow layouts, shadow twin path</td>
+<td>stage 4 shadow twin path tests, capped_shadow counter; world 'shadowtest' mark</td>
+<td>PARTIAL: shadow brains / timers.py not attacked (GAP)</td>
+</tr>
+<tr>
+<td>earlier: interceptors</td>
+<td>interceptors (block, absorb, bounce, scramble) and filter layers with redundancy</td>
+<td>L0 preset has interceptors; redundancy ablation of the guard (section 3)</td>
+<td>PARTIAL: the four interceptor kinds not separately measured (GAP)</td>
+</tr>
+<tr>
+<td>earlier: mazes, quarantine</td>
+<td>mazes, quarantine / secure encrypted storage, dumped items</td>
+<td>core dimensions in the sim; export + store tests; coder-view rooms</td>
+<td>DONE (sim); real maze generator in s2_rng.py</td>
+</tr>
+<tr>
+<td>earlier: DMZ keys</td>
+<td>DMZ, two keys, teeth, key lock stack</td>
+<td>HardenedDmz (replacement refused, frozen), 10 DMZ key attack tests, counters</td>
+<td>DONE</td>
+</tr>
+<tr>
+<td>earlier: lock stack, ciphers, clocks</td>
+<td>key-and-lock principles, enigma-like, gears, clocks, translator, matcher</td>
+<td>stage 2-4 tests on translator, wire shield, channel tampering; checked_resolve agree-twice</td>
+<td>PARTIAL: the 'clocks / swiss / grandfather' lock-principle sims belong to the earlier lock phase, not rerun here</td>
+</tr>
+<tr>
+<td>earlier: #1249 decoy shadows for hackers</td>
+<td>reroute shadows so a hacker sees decoys</td>
+<td>decoy worlds / decoy layers (section 6) cover the idea abstractly</td>
+<td>PARTIAL (GAP: the exact decoy-rerouting is not a separate test)</td>
+</tr>
+<tr>
+<td>earlier: #1098, #1177, #0892, games</td>
+<td>temporary shadow brains secure; shadow copies; key and lock principles; checkers/chess-type game lock</td>
+<td>see the 'PARTIAL' rows above; games theme (16 messages) is a lock-principle idea from the earlier lock phase</td>
+<td>PARTIAL (GAP: flagged for step 4)</td>
+</tr>
+<tr>
+<td>#0104, #0454, #1272, #0364 (and B copies)</td>
+<td>run security checks / diagnostics, tell me if I've been hacked or anything was stolen</td>
+<td>stage 0-4 attacks and the 11 original checks, static scan of 631 scripts (ck/ai_scan.json), claims and originals hash comparison (15b): no sign of tampering found in the files checked; this is a file-integrity result, not proof about the user's accounts</td>
+<td>DONE (for the files; accounts are out of scope)</td>
+</tr>
+<tr>
+<td>#0966-#0969, #1039 (encrypted CUDA / pure-side shielding, DMZ locked from both sides)</td>
+<td>enter encrypted, match freely inside a DMZ, pure side keeps a list so it knows how to encrypt and transfer</td>
+<td>DMZ + key tests (HardenedDmz), wire-shield and channel tests (stage 2-4); export uses AES-256-GCM</td>
+<td>PARTIAL: the CUDA-side shielding design itself belongs to the earlier lock phase and the step 4 combine (GAP, flagged)</td>
+</tr>
+<tr>
+<td>#1032, #1036, #1065 (thin secure wall, shooting through each other with lengths / braille, fading timers)</td>
+<td>lock-principle games and timed fade of data</td>
+<td>time-nonce mark and the update dimension's timers cover only the timer part; the pass-through-wall and braille-length lock designs were not rebuilt in step 2</td>
+<td>PARTIAL (GAP: flagged for step 4 or a card)</td>
+</tr>
+<tr>
+<td>#1052, #1078</td>
+<td>shadows and layouts encrypted on entry; filters for speed, accuracy, encryption, safety, privacy, hack-break proofing</td>
+<td>marks at entry points (hash, provenance) and phantom filters in the sim; encryption of shadows on entry is not a separate test</td>
+<td>PARTIAL (GAP)</td>
+</tr>
+<tr>
+<td>#1250</td>
+<td>filter layers for redundancy; mazes to dead ends, dumped to secure encrypted quarantine</td>
+<td>redundancy ablation of guard mechanisms (section 3); core mazes in the sim; quarantine is the held state of the offline export (AES-256-GCM)</td>
+<td>DONE (sim + real export)</td>
+</tr>
+<tr>
+<td></td>
+<td> (log this)</td>
+<td>same as: marked-bad-only gates; false-capture figures and the held-good clearing rule</td>
+<td>DONE; logged verbatim in the idea file</td>
+</tr>
+<tr>
+<td>#0583</td>
+<td> maximum security</td>
+<td>not a build item; an advice question rather than a build item</td>
+<td>OUT OF STEP 2 (flagged)</td>
+</tr>
+<tr>
+<td>#0893 / B0433, #1269</td>
+<td>safer non-toxic heat/cool mats; include nuclear results securely</td>
+<td>non-AI materials / results items; listed for the step 4 combine in section 16 (materials)</td>
+<td>OUT OF STEP 2 (step 4)</td>
+</tr>
+<tr>
+<td>all the words</td>
+<td>Syldrun and all the AI-related inventions</td>
+<td>static scan of 631 scripts / 59,679 lines for network, process, delete and secret use (ck/ai_scan.json); only Syldrun is run under the guard</td>
+<td>PARTIAL (GAP: other AI scripts are scanned, not attacked)</td>
+</tr>
+</tbody>
+</table>
+<p>Syldrun modules that no step-2 attack test names (static check; 32 modules in the working copy): swstack/backend.py, swstack/fixtures.py, swstack/guide/<strong>main</strong>.py, swstack/kits/suites.py, swstack/tool/<strong>main</strong>.py. Most are command-line entry points or data fixtures; <code>backend.py</code> and <code>kits/suites.py</code> hold compute stand-ins. These go to step 4 as a gap.</p>
+<h3>15b. The instructions and process rules ('all my words' includes instructions)</h3>
+<table>
+<thead>
+<tr>
+<th>the instruction / process rule</th>
+<th>status</th>
+<th>evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worst / middle / best for every sim</td>
+<td>followed</td>
+<td>world, worlds, failover, resources, update dimension, RNG, compute (load levels), knowledge-pack injection, shadow options, erase options all report three cases; placement overhead and export timing are single measurements, not estimates</td>
+</tr>
+<tr>
+<td>Hint-free cards, optional design ideas</td>
+<td>followed</td>
+<td>CARDS-STEP2-2026-11-19.md lists options with measured numbers but no recommended answer; SEALED-STEP2-2026-11-19.md lists every optional-engineering item</td>
+</tr>
+<tr>
+<td>Accuracy &gt; Efficiency &gt; Usage &gt; Speed</td>
+<td>followed</td>
+<td>fixed seeds and larger N chosen over speed; placement and worlds chosen by containment first, cost second; heavy runs used a process pool (speed lever with no accuracy cost); no result was approximated to save time, except resource-exhaustion stand-ins not run unguarded (stated)</td>
+</tr>
+<tr>
+<td>Backups and snapshots</td>
+<td>followed</td>
+<td>every pre-existing file edited this round has a copy in backups/ (s2_guard, s2_stage1, s2_place, s2_world x4, s2_nomiss_audit, s2_update, s2_compute, stages.json); log files appended after a backup; snapshot tgz + sha256 made at the end</td>
+</tr>
+<tr>
+<td>Mode 600 files, 700 directories</td>
+<td>followed</td>
+<td>all files in the work folder are 600 (700 for the driver scripts and directories)</td>
+</tr>
+<tr>
+<td>Claims md5s unchanged</td>
+<td>followed</td>
+<td>the three CLAIMS-DRAFT md5s match the values recorded before the run</td>
+</tr>
+<tr>
+<td>Original Syldrun / review tooling untouched</td>
+<td>followed</td>
+<td>36 original files hashed before and after: all unchanged</td>
+</tr>
+<tr>
+<td>No network for Syldrun</td>
+<td>followed</td>
+<td>static scan + runtime guard show no network call in Syldrun or the new modules; tests of new code (update dimension, failover, export) use no network (the loopback listener is local only); public reference data was fetched once to build the pack (builder, not Syldrun)</td>
+</tr>
+<tr>
+<td>Legal, local-only attacks</td>
+<td>followed</td>
+<td>all attackers are benign stand-ins on a decoy arena; no real malware, no external exploit, no attack on the box, review tooling or the originals; the Mersenne Twister recovery is run on a local generator</td>
+</tr>
+<tr>
+<td>Capture only confirmed marked-bad </td>
+<td>followed</td>
+<td>PRIMARY is marked-bad only with corroboration; capture-everything-first is reported only as the tested alternative that lost on false captures</td>
+</tr>
+<tr>
+<td>Simple main numbers up top</td>
+<td>followed</td>
+<td>section 1</td>
+</tr>
+<tr>
+<td>Logging verbatim</td>
+<td>followed</td>
+<td>the messages are in the master file verbatim; the idea file was completed with the missing messages (,  , -) from the master, after a backup</td>
+</tr>
+<tr>
+<td>Never <code>chmod 600 *</code> with subfolders; keep umask 077</td>
+<td>followed</td>
+<td>permissions set with find -type f / -type d; umask 077 in every driver</td>
+</tr>
+<tr>
+<td>Send nothing; drafting is the parent's job</td>
+<td>followed</td>
+<td>nothing was sent or posted by this work</td>
+</tr>
+<tr>
+<td>Chunks under 10 minutes with PROGRESS lines</td>
+<td>followed</td>
+<td>long runs were backgrounded with logs; PROGRESS-STEP2.txt has the lines</td>
+</tr>
+<tr>
+<td>Report plus PDF, cards, sealed list, snapshot, log and registry entries</td>
+<td>followed</td>
+<td>STEP2-SECURITY-RESULTS-2026-11-19.md/.pdf, CARDS-STEP2, SEALED-STEP2, backups/<em>snapshot</em>, RUN-PERFORMANCE-LOG.md, SIM-REGISTRY.md</td>
+</tr>
+</tbody>
+</table>
+<h2>16. Where the concept could apply to the non-AI inventions (list for the step 4 two-way combine; proposals, not yet tested)</h2>
+<p>The concept: <em>a critical part gets its own separate, isolated resource, with a backup that does not share its cause; a failure or attack on one side cannot take the other down; the switchover is fast, fenced and measured.</em> In step 2 it was tested on the AI/security side (sections 7-9). For step 4, test each row with the same method (shared vs separate vs separate + backups; worst / middle / best; failure and attack scenarios; cost; effect on the main result), using the numbers from the sims instead of the stand-ins:</p>
+<table>
+<thead>
+<tr>
+<th>the area</th>
+<th>critical part to isolate</th>
+<th>what is separate</th>
+<th>backup / failover</th>
+<th>what to measure in step 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>the monitor / security core and its keys; the clock and voltage domain of critical cores</td>
+<td>own power rail, own thermal path, own cache partition and memory channel for the safety core</td>
+<td>a spare core and a spare clock source; lease-style failover between cores</td>
+<td>compute time with a held-threat load on neighbours; hot-spot effect; cost in die area</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>a protected partition for security / verification work next to the main model</td>
+<td>dedicated streaming units, memory slice and power budget (hard partition)</td>
+<td>spare units or a spare card; fast re-map</td>
+<td>tokens/s and accuracy of the main model while the partition is attacked or fails</td>
+</tr>
+<tr>
+<td>HBM</td>
+<td>the memory stack or channels that hold keys, the learned store and the marks</td>
+<td>separate stack or channel group, own refresh and thermal margin, ECC</td>
+<td>spare stack / row sparing; mirrored critical region</td>
+<td>bandwidth and latency under a flood on the shared channels; bit-flip tolerance; cost of mirrored capacity</td>
+</tr>
+<tr>
+<td>racks</td>
+<td>power feed, network path and management controller of the safety nodes</td>
+<td>separate A/B feeds, separate top-of-rack link, out-of-band controller on its own supply</td>
+<td>second feed and a standby node on another feed (no common cause)</td>
+<td>rack-level availability with a feed or switch failure; common-cause share (the RHO numbers of section 9 become real data)</td>
+</tr>
+<tr>
+<td>cooling</td>
+<td>coolant loop / pump / heat store for the parts that must never overheat</td>
+<td>own loop or own branch with its own pump and sensor</td>
+<td>N+1 pumps, second loop, the heat store as a buffer that bridges the failover gap</td>
+<td>temperature rise during a pump failure (the repair-time and gap numbers of section 8)</td>
+</tr>
+<tr>
+<td>materials</td>
+<td>thermal paths and substrates of the critical parts (base ceramic, spreaders, interfaces)</td>
+<td>a dedicated heat path (parallel spreader) so a fault in the shared path does not heat the critical part</td>
+<td>a redundant parallel conductor; a second interface layer</td>
+<td>thermal resistance with one path degraded; use the knowledge pack's cross-checked conductivities (and fix the SiC CTE discrepancy first)</td>
+</tr>
+<tr>
+<td>the originals (the base inventions: towers, mats, heat store, base knob and the rest)</td>
+<td>the sub-system whose failure would stop the whole design (the part with the highest single-point impact in each sim)</td>
+<td>a separate instance with its own supply and sensing</td>
+<td>a warm spare path in the same design</td>
+<td>rerun the existing combine with a forced failure of each part: which part is the single point of failure; then isolate and back up that part first</td>
+</tr>
+<tr>
+<td>storage and keys of the design files and sims themselves</td>
+<td>claims, sealed files, backup passphrase, learned stores</td>
+<td>separate drive and key store (offline export from  is the first piece)</td>
+<td>offline copy on removable media with verified restore</td>
+<td>restore time and integrity (reuse the export tests)</td>
+</tr>
+<tr>
+<td>updates for any of the software or firmware</td>
+<td>the update path</td>
+<td>the sealed update dimension and the entry points (section 10) as a general pattern</td>
+<td>a second sealed dimension with a different signer</td>
+<td>reuse s2_update_tests.py with that product's update format</td>
+</tr>
+</tbody>
+</table>
+<p>Order suggested by the step-2 numbers: first the parts whose failure takes both sides down (shared power and keys had the highest blast radius), then memory, data paths and storage (most frequent), then cooling and materials. Backups should be on a separate cause from the primary; the sim shows a backup that shares the cause (R7) helps containment but leaves the main work exposed.</p>
+<h2>17. Gaps, cards, and honest limits</h2>
+<p>Gaps (each is fixed in step 4 or flagged as a card, per):</p>
+<ol>
+<li><strong>OS-level isolation is not built.</strong> The guard is a Python-level audit hook; compute separation used CPU pinning, nice and rlimits, not cgroups, namespaces, seccomp or containers; a native-code escape is outside what was tested. Step 4: build and test namespace/seccomp/cgroup versions (card).</li>
+<li><strong>No 'falsify' erase option</strong> (feed the threat false results) and no separate measurement of the four interceptor kinds (block, absorb, bounce, scramble); decoy-shadow rerouting for hackers (#1249) is covered only through decoy worlds. Step 4.</li>
+<li><strong>The core, worlds, gates, failover-sim and resource-concept results are Monte Carlo</strong> with stand-in effect sizes (A); there is no runnable fleet of maze processes. Real prototypes are the marks, export, update dimension, entry points, RNG, process failover and the guard. Step 4 can replace assumptions with measured values where a real component exists.</li>
+<li><strong>Other AI scripts of the</strong> (about 630 scripts) are scanned statically only; only Syldrun runs under the guard. Modules not named by any attack test are listed in section 15. Shadow brains / timers.py are not attacked. Step 4.</li>
+<li><strong>Marks cannot reveal an untouched dormant implant already inside an item at marking time</strong>; the update dimension's dry-run covers updates only. Documented limit.</li>
+<li><strong>Failure of the safety compute before anything is captured</strong> (monitors dark) is not modelled; only the held-threat period is. Power, cooling and key hardware can only be modelled here.</li>
+<li><strong>Cross-talk:</strong> only slow timing channels (250 ms slots, 24 slots per cell) were measured; cache and memory-bandwidth channels were not.</li>
+<li><strong>Sealed update dimension:</strong> worst-case misses remain (stolen key + unreadable encoding + sandbox-aware trigger beyond the horizon), and the hold rules produce many false holds in the worst case; a human decision on held good updates is not simulated.</li>
+<li><strong>Earlier lock-phase items</strong> (clock / swiss / grandfather lock principles, the checkers/chess-style lock games, #0892, #1098, #1177) were not rerun in step 2; they remain partial rows in the table. Step 4.</li>
+<li><strong>Statistical resolution:</strong> the containment world uses N = 7,800 per preset row, N = 100-300 per cell in the sweeps; differences under about 0.1 percentage point are noise, and false-capture figures rest on 60 good items per cell (about 1,800 per case).</li>
+</ol>
+<p>Cards for project (hint-free, options only) are in CARDS-STEP2-2026-11-19.md. optional-engineering ideas (so they are not mistaken for the) are in SEALED-STEP2-2026-11-19.md.</p></body></html>

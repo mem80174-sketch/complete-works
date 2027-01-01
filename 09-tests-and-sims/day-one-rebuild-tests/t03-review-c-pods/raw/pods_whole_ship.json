@@ -1,0 +1,148 @@
+{
+  "starship_baselines": {
+    "leo_t": 100.0,
+    "mars_t": 154.5,
+    "moon_t": 100.4
+  },
+  "results": [
+    {
+      "section": "Pod Job 1: Habitat & Load-Out",
+      "version": "Sealed 9 m multi-room mission load-out sections (kitchen, living, play, robots, medical)",
+      "message_ids": ";;;;61.txt",
+      "outcome": "wins",
+      "key_result": "9 m x 6 m sealed pod gives 382 m3 pressurized volume at 27.0 t outfitted (14.1 m3/t), nearly 2x ISS Destiny/Axiom 4.4 m modules (7.3 m3/t) and 6.5x whole-ISS (2.18 m3/t), with swappable ground-loaded interiors. Trade-off vs welded Starship bay is +1.81 t for two push-and-twist rings + reentry seam purge.",
+      "baseline": "NASA ISS Destiny/Harmony & Axiom 4.4 m modules (7.3 m3/t module-only, 2.18 m3/t whole ISS; NASA ISS Fact Sheet) and welded Starship 1,000 m3 bay",
+      "break_even": "Beats 4.4 m ISS/Axiom modules on volume per tonne by ~1.9x due to D^2 volume scaling; costs 1.81 t vs welded Starship bay in exchange for modular swaps",
+      "limits": "Assumes 304L pressure-vessel wall thickness sized for 1 atm differential + launch loads",
+      "data": {
+        "vol_m3": 381.7,
+        "vpt_pod": 14.14,
+        "vpt_iss_destiny": 7.31
+      }
+    },
+    {
+      "section": "Pod Job 2: Launch Abort & Escape",
+      "version": "Escape pods that shoot out and deploy (launch abort + orbital/Mars quick escape)",
+      "message_ids": ";;;;61.txt",
+      "outcome": "mixed",
+      "key_result": "Full-ascent launch abort for a 25 t crew pod adds 5.8 t (3.3 t prop + 2.5 t thrusters/chutes). Beats Starship on crew survival (Starship has NO launch abort system) and beats Dragon (12.5 t for 4 to 7 crew) / Orion LAS (7.3 t tower for 4 crew) on abort mass per person when carrying >=15 crew; loses on payload mass (-5.8 t) if Starship flies uncrewed. On-orbit/Mars shoot-out needs only ~0.1 t pushers.",
+      "baseline": "SpaceX Crew Dragon SuperDraco (4.3 g, 12.5 t, 4 to 7 crew; SpaceX), NASA Orion LAS (11.5 g, 7.3 t tower, 4 crew; NASA), and Starship (no abort)",
+      "break_even": "Wins on crew safety vs Starship (which has no abort) and wins on abort mass per astronaut vs Dragon/Orion for >=15 crew; loses on uncrewed cargo flights",
+      "limits": "First-order 6 g / 5 s abort rocket equation; pad-abort aero stability of 9 m blunt cylinder needs wind-tunnel test",
+      "data": {
+        "abort_mass_t": 5.83,
+        "abort_prop_t": 3.33
+      }
+    },
+    {
+      "section": "Pod Job 3: Self-Assembling Catcher",
+      "version": "Leg-pad pods joining into Catcher V2 with Starlink + self-driving precision guidance",
+      "message_ids": ";;;;53.txt",
+      "outcome": "mixed",
+      "key_result": "Six 3 t leg-pad pods (18 t on Trip 1) using optical/Starlink FSD terminal guidance (<15 m CEP) crawl/lock into Catcher V2 with screw-jack lowering. Breaks even vs 4.5 t/ship Starship landing legs at Flight 4 and saves +27 t over 10 flights while raising nozzles off raw regolith. Loses for 1 to 3 one-off landings.",
+      "baseline": "Starship deployable landing legs (4.5 t/ship on raw dirt) and conventional sintered/concrete pad construction (>50 t heavy equipment)",
+      "break_even": "Breaks even at 4.0 flights at one base; beats legs for any permanent Mars/Moon base (>=5 flights) and beats heavy concrete pad builders on Trip-1 mass",
+      "limits": "Requires Mars Starlink relay (or optical terrain-relative navigation like Perseverance TRN) and autonomous auger anchoring",
+      "data": {
+        "catcher_t": 18.0,
+        "legs_t": 4.5,
+        "breakeven_flights": 4.0
+      }
+    },
+    {
+      "section": "Pod Job 4: Gas vs Cryo Fuel Pods",
+      "version": "Fuel-hold pods storing propellant as 300 bar gas and liquefying in orbit ()",
+      "message_ids": "",
+      "outcome": "loses",
+      "key_result": "Gas storage loses heavily on tank mass and power. Storing 100 t O2/CH4 at 300 bar needs 61.7 t of COPV tanks + 10.5 t of 400 kW liquefaction hardware = 72.2 t dead mass, vs 6.2 t for liquid cryo tanks + 15 kW ZBO boil-off cooler (+66.0 t penalty per 100 t prop, 11.6x heavier). Use CRYOGENIC LIQUID fuel-hold pods instead.",
+      "baseline": "Starship cryogenic liquid orbital refilling + NASA ZBO active boil-off cryocooler (~6.2 t tank+cooler per 100 t prop; NASA CFM)",
+      "break_even": "Cannot break even for bulk propellant: even at 2x stronger carbon fiber (PV/W 50 km), gas tanks + liquefaction still weigh >5x more than cryo liquid tanks",
+      "limits": "Uses real 300 bar O2/CH4 densities (410 and 215 kg/m3) and aerospace Type-IV/V COPV PV/W = 25 km",
+      "data": {
+        "gas_system_t_per_100t": 72.2,
+        "cryo_system_t_per_100t": 6.2,
+        "penalty_t": 66.0
+      }
+    },
+    {
+      "section": "Pod Job 5: Layout, Flip & Staging",
+      "version": "Battery pod at bottom (engine warmed), cargo middle, liquid fuel top, jettison empty pods (180 flip & back)",
+      "message_ids": "",
+      "outcome": "mixed",
+      "key_result": "Jettisoning a 20 t empty liquid fuel-hold pod mid-mission boosts Mars cargo from 154.5 t to 171.4 t (+16.9 t, classic drop-tank staging win), at the cost of expending or parking the empty pod instead of full ship reuse. A 180-degree flip and back costs ~1.5 t RCS prop in coast (forward spring separation costs 0.1 t and skips the flip). Engine-warmed bottom battery pod is net -35 kg (shielding vs heaters) but helps aft reentry CG.",
+      "baseline": "Starship fully reusable single-stage ship (154.5 t Mars) and conventional drop-tank / Centaur staging",
+      "break_even": "Wins +25 t payload whenever expending or orbit-parking empty fuel pods is acceptable; loses on hardware reuse cost vs fully reusable Starship unless parked pods become orbital depots",
+      "limits": "Rocket equation staging with 20 t jettisoned top-pod dry mass; assumes liquid cryo pods (not gas)",
+      "data": {
+        "mars_base_t": 154.5,
+        "mars_staged_t": 171.4,
+        "staging_gain_t": 16.9
+      }
+    },
+    {
+      "section": "Pod Job 6: Arms Tossing Pods",
+      "version": "Ship/Spider robotic arms tossing pods for deployment ()",
+      "message_ids": "",
+      "outcome": "mixed",
+      "key_result": "In microgravity, tossing a 25 t pod at 0.5 m/s needs only 3.1 kJ and imparts 0.1 m/s recoil to a 125 t ship. Dedicated tossing arms (~1.5 t) lose heavily on mass vs standard spring/pneumatic pushers (~0.05 t) for simple separation, but win when construction arms are already carried for Catcher assembly and avoid thruster plume impingement near the hull.",
+      "baseline": "Standard spring/pneumatic Payload Attach Fitting (PAF, ~50 kg) and Canadarm2/3 robotic berthing (~1.8 t; NASA/MDA)",
+      "break_even": "About even / useful bonus if construction arms are already aboard; loses by ~1.45 t if added solely for pod ejection",
+      "limits": "Rigid-body momentum conservation; flexible-arm structural dynamics not modeled",
+      "data": {}
+    },
+    {
+      "section": "Whole Ship (Max Payload)",
+      "version": "Whole Ship Config 1: Fully reusable modular ship (hull nozzle + twist rings + Catcher V2, liquid cryo)",
+      "message_ids": ";;;61.txt;53.txt",
+      "outcome": "mixed",
+      "key_result": "LEO reusable: 106.6 t vs 100.0 t Starship Block 3 (+6.6 t). Mars Trip-2+ (leg-free Catcher V2): 164.4 t vs 154.5 t (+9.9 t). Moon Trip-2+: 108.3 t vs 100.4 t (+7.9 t). Wins across all three destinations IF the closed-overlap lampshade reentry skirt seal survives Mach 25 and delivers +6 s vac Isp.",
+      "baseline": "SpaceX Starship Block 3 calibrated baseline (100.0 t LEO, 154.5 t Mars, 100.4 t Moon; SpaceX public specs)",
+      "break_even": "Beats Starship fully reusable ONLY if closed-overlap hull nozzle hits >= +4 s net vac Isp and skirt/ring seals survive Mach 25 reentry",
+      "limits": "Depends on unverified Mach 25 arc-jet seal life for slide-down skirt and twist-lock ring seams",
+      "data": {
+        "leo_t": 106.6,
+        "mars_t": 164.4,
+        "moon_t": 108.3
+      }
+    },
+    {
+      "section": "Whole Ship (Max Payload)",
+      "version": "Whole Ship Config 2: Max-payload staged modular ship (hull nozzle + jettisoned 20 t liquid fuel pod + Catcher V2)",
+      "message_ids": ";;;61.txt;53.txt",
+      "outcome": "wins",
+      "key_result": "LEO: 124.6 t vs 100.0 t (+24.6 t). Mars: 181.3 t vs 154.5 t (+26.8 t). Moon: 125.1 t vs 100.4 t (+24.7 t). Delivers +24 to +33 t more payload than Starship Block 3 by combining hull-nozzle Isp, Catcher V2 leg removal, and drop-pod staging (trade-off: dropped fuel pod is expended or parked in orbit rather than landed intact).",
+      "baseline": "SpaceX Starship Block 3 fully reusable baseline (100.0 t LEO, 154.5 t Mars, 100.4 t Moon)",
+      "break_even": "Wins decisively on single-mission payload tonnage; trades full-ship reusability for +25 to +33 t extra cargo per launch",
+      "limits": "Assumes liquid cryo fuel pods (not gas) and verified closed-overlap hull nozzle",
+      "data": {
+        "leo_t": 124.6,
+        "mars_t": 181.3,
+        "moon_t": 125.1
+      }
+    },
+    {
+      "section": "Whole Ship (Max Payload)",
+      "version": "Whole Ship Config 3: Modular ship using 300 bar gas propellant storage ()",
+      "message_ids": "",
+      "outcome": "loses",
+      "key_result": "Loses severely. Storing even 20% (240 t) of Mars propellant as 300 bar gas adds 158.4 t of COPV tanks and liquefaction gear, collapsing Mars payload to -3.9 t (negative / impossible) vs 154.5 t Starship.",
+      "baseline": "SpaceX Starship cryogenic liquid propellant tanks (154.5 t Mars)",
+      "break_even": "Cannot reach positive payload with bulk high-pressure gas storage",
+      "limits": "Real 300 bar gas density and PV/W = 25 km COPV physics",
+      "data": {
+        "mars_20pct_gas_t": -3.9
+      }
+    },
+    {
+      "section": "Whole Ship (Max Payload)",
+      "version": "Whole Ship Config 4: Modular ship with the unmeasured lighter hull/heat-shield materials (Bundle 09 / new mats)",
+      "message_ids": ";;61.txt",
+      "outcome": "depends on an unmeasured property",
+      "key_result": "Not scored. Every 10 t of ship dry-mass reduction adds ~+10 t to LEO, Mars, and Moon payload. Requires measured cryogenic + 1,400 K coupon strength and arc-jet testing.",
+      "baseline": "Cold-worked 304L stainless steel + silica heat-shield tiles (Starship Block 3)",
+      "break_even": "Break-even: must beat 304L stainless strength-to-weight from 90 K to 1,400 K at equal or lower reuse cost",
+      "limits": "Zero win or loss assigned until bench material data exists",
+      "data": {}
+    }
+  ]
+}

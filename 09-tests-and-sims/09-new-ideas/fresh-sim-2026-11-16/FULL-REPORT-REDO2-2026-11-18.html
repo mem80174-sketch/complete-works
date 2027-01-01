@@ -1,0 +1,1678 @@
+<html><head><meta charset='utf-8'><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;margin:14mm;line-height:1.35}table{border-collapse:collapse;font-size:7.5pt;margin:6px 0}td,th{border:1px solid #999;padding:2px 4px;vertical-align:top}th{background:#eee}img{max-width:100%}blockquote{background:#f3f7ee;border-left:4px solid #3a7d5c;margin:8px 0;padding:4px 10px}h1{font-size:16pt}h2{font-size:13pt;margin-top:16px}code{font-size:8.5pt}</style></head><body><h1>REDO 2: every invention, every tier, worst / normal / best, with the counters (18 Nov 2026) (PRIVATE)</h1>
+<blockquote>
+<p><strong>Simple version</strong>
+project asked (8:22 AM) for a full redo of everything down to the smallest parts, and (8:23 to 8:41 AM) to add every fix from the pool, superfluids, supersolids, supergases, ionization, electrolysis and the other effects, then a final push toward the ceiling. This report shows <strong>the-only results first</strong> and, for everything that came from the analysis, only <strong>open problems</strong> (goal, limits, what has to be beaten). the optional own best designs and conclusions are sealed in an internal file (the 8:46 AM rule).</p>
+<p><strong>Are all your tiers still vastly superior on paper?</strong> On paper (your saved numbers, against the NVIDIA Vera Rubin NVL72 datasheet of 6.17 TB/s per kW): <strong>12 of 13 tier cells are 3x or more; the exception is Gen-1 cheapest Edge at 1.4x.</strong> After realistic losses (normal case): <strong>10 of 13</strong> are still 3x or more. In the worst case: <strong>7 of 13</strong>. Where you apply your own counters to the worst case, <strong>10 of 13</strong>. 'Vastly' is my test (3x or more), not a legal term, and it is yours to change (Q86).</p>
+<p><strong>Worse off, better, or same?</strong> Against the paper numbers: <strong>worse</strong>, because real parts lose some of them (normal about 74% of paper at build-today Gen-1, worst 47%). Against today's commercial parts: <strong>still ahead in every tier on the normal case</strong>; in the worst case behind in 1 cell: Gen-1 cheapest Edge at 0.9x. Against the derating study from this morning: <strong>the same numbers</strong> (the redo reproduces them); what is new is your own counters (they win back about half of the worst-case loss), the gap to the model ceiling, the new tier labels in one view, and the market and export notes. Nothing you filed is affected.</p>
+<p><strong>Gap to the model ceiling</strong> (the best any combination the model allows, an upper limit and not a design): the normal case with your counters reaches 77% to 85% of the ceiling across the tiers (Section 4).</p>
+<p><strong>Gen-1 can be sold or rented to restricted places?</strong> Not freely: exports, re-exports, remote access and rentals to China and other restricted destinations fall under US export controls (the EAR advanced-computing rules, including a new remote-access rule in force from 19 Nov 2026). <strong>Counsel must review; classification comes first.</strong> Allies and US competitors are listed as planning paths (Section 9). Nothing was contacted.</p>
+</blockquote>
+<h2>Questions that must be answered before filing (top of the list)</h2>
+<p><strong>F1. Core and qubits.</strong> File the provisional now without the core and qubits, or keep inventing them first? (Nothing was filed; this has been open since the pool pass.)</p>
+<p><strong>F2. Q53, new-media picks.</strong> Of the six candidates (TS-M03, TS-M08, TS-M02, TS-M04, TS-M01, TS-M06) which do you want in your drafts, which stay trade secret and which do you drop? None is picked; none is used in any headline here.</p>
+<p><strong>F3. Q74, headline case.</strong> Which of worst, normal or best do you want a buyer to see first, and which do you plan on?</p>
+<p><strong>F4. Build-today changes.</strong> Goal: keep your build-today Gen-1 package at or above the datasheet in the worst case. Limit: it keeps 47% of paper now (the other losses are in Section 3). To beat: the worst case today, 0.9x at the Edge cell. Which of your own counters (spare lanes, known-good tile sort, laser gating, hold-until-change latch, low-loss connector, anything else of yours) go into the first build?</p>
+<p><strong>F5. Export classification before any outreach.</strong> Do you want counsel to classify Gen-1 and Gen-2 (memory feed, links, packages) under the EAR before anyone outside is contacted?</p>
+<h2>1. The words, logged verbatim, with dates</h2>
+<ul>
+<li><strong>:</strong> "?"</li>
+<li><strong>:</strong> </li>
+<li><strong>:</strong> "."</li>
+<li><strong>:</strong> "."</li>
+<li><strong>:</strong> </li>
+<li><strong>:</strong> </li>
+<li><strong>:</strong> "Do supersolids and supergases too"</li>
+<li><strong>:</strong> </li>
+<li><strong>:</strong> "."</li>
+<li><strong> (guardrail):</strong> anything optional-derived stays sealed; the owner gets only open problems (goal, limits, what has to be beaten); the-only results are the headline.</li>
+</ul>
+<p>Standing rules in force: every result shows worst, normal and best beside the paper number; the baseline is always the-only builds; nuclear stays separate; military stays generic and held for counsel; nothing sent, filed, paid or shared; no claims or drawings touched; no catalog until all things are complete.</p>
+<h2>2. Method in plain words</h2>
+<p>Every tier cell is the saved paper number times the survival of the nearest saved package run (a transfer, not a re-climb). Package runs use the same saved model as the headline (it reproduces the saved TB/s within 0.6%) with the saved cooling classes only. <strong>Worst</strong> = every loss at its bad end at once. <strong>Normal</strong> = realistic expected loss. <strong>Best</strong> = over-capped. <strong>With the counters</strong> = the counters from the pool applied: low-loss connector (0.35 dB), normal contact values, 40 C inlet, pump at paper, 3% hot-spot margin, timing guard-band 0.95, post-bond repair 0.98 (spare lanes plus known-good tile sort), DRAM energy x1.10 (hold-until-change latch), laser efficiency 0.92 (gating). The counter-improved normal also takes connector 0.30 dB, DRAM energy x1.00, repair 1.00 and laser 0.95 (assumptions (A)). Public comparison: NVL72 datasheet 1,400 TB/s per 227 kW = 6.17 TB/s per kW; strongest reading 6.96; weakest 5.24 (Section 3 of the derating study lists the sources). Caveat: this compares the memory TB/s per package kW with the whole-rack power of a commercial rack, so the datasheet 'x' is a fair rule-of-thumb and not a lab-grade equivalence.</p>
+<h2>3. Tiers: paper, worst, normal, best, with the counters (the-only)</h2>
+<p>'x' means TB/s per kW divided by the NVL72 datasheet 6.17. Counter columns show the counters applied to the worst corner and to the normal case. Ceiling = the model's upper limit (best any combination the model allows), shown only as a limit.</p>
+<table>
+<thead>
+<tr>
+<th>Build (the saved cell)</th>
+<th>Paper x</th>
+<th>Worst x</th>
+<th>Normal x</th>
+<th>Best x</th>
+<th>The counters on worst x</th>
+<th>The counters on normal x</th>
+<th>Model ceiling x</th>
+<th>Worst vs 3x test</th>
+<th>Counters on worst vs 3x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 cheapest T1 Edge</td>
+<td>1.4</td>
+<td>0.9</td>
+<td>1.17</td>
+<td>1.52</td>
+<td>1.18</td>
+<td>1.31</td>
+<td>1.54</td>
+<td>behind the datasheet</td>
+<td>modest</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest T3 Datacentre</td>
+<td>3.2</td>
+<td>2.05</td>
+<td>2.68</td>
+<td>3.48</td>
+<td>2.69</td>
+<td>3.00</td>
+<td>3.53</td>
+<td>clear (2 to 3x)</td>
+<td>clear</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest Value T4</td>
+<td>3.4</td>
+<td>2.09</td>
+<td>2.84</td>
+<td>3.7</td>
+<td>2.84</td>
+<td>3.17</td>
+<td>3.79</td>
+<td>clear (2 to 3x)</td>
+<td>clear</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest Best T4</td>
+<td>3.6</td>
+<td>2.21</td>
+<td>3.01</td>
+<td>3.91</td>
+<td>3.01</td>
+<td>3.35</td>
+<td>4.01</td>
+<td>clear (2 to 3x)</td>
+<td>vast</td>
+</tr>
+<tr>
+<td>Gen-1 best-in-slot T3 Datacentre</td>
+<td>4.1</td>
+<td>2.62</td>
+<td>3.44</td>
+<td>4.46</td>
+<td>3.45</td>
+<td>3.85</td>
+<td>4.52</td>
+<td>clear (2 to 3x)</td>
+<td>vast</td>
+</tr>
+<tr>
+<td>Gen-1 best-in-slot Best T4</td>
+<td>5.0</td>
+<td>3.07</td>
+<td>4.18</td>
+<td>5.44</td>
+<td>4.18</td>
+<td>4.66</td>
+<td>5.57</td>
+<td>vast (3x or more)</td>
+<td>vast</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest T3 Datacentre</td>
+<td>4.8</td>
+<td>2.79</td>
+<td>4.01</td>
+<td>5.32</td>
+<td>4.03</td>
+<td>4.36</td>
+<td>5.47</td>
+<td>clear (2 to 3x)</td>
+<td>vast</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest Value T4</td>
+<td>7.8</td>
+<td>4.54</td>
+<td>6.3</td>
+<td>8.56</td>
+<td>6.42</td>
+<td>6.98</td>
+<td>9.02</td>
+<td>vast (3x or more)</td>
+<td>vast</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest Best T4</td>
+<td>8.7</td>
+<td>5.07</td>
+<td>7.03</td>
+<td>9.55</td>
+<td>7.16</td>
+<td>7.78</td>
+<td>10.06</td>
+<td>vast (3x or more)</td>
+<td>vast</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot T1 Edge</td>
+<td>4.9</td>
+<td>3.03</td>
+<td>4.13</td>
+<td>5.32</td>
+<td>4.11</td>
+<td>4.56</td>
+<td>5.39</td>
+<td>vast (3x or more)</td>
+<td>vast</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot T3 Datacentre</td>
+<td>13.4</td>
+<td>8.27</td>
+<td>11.3</td>
+<td>14.55</td>
+<td>11.24</td>
+<td>12.48</td>
+<td>14.74</td>
+<td>vast (3x or more)</td>
+<td>vast</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot Value T4</td>
+<td>14.0</td>
+<td>8.58</td>
+<td>11.63</td>
+<td>15.22</td>
+<td>11.76</td>
+<td>12.92</td>
+<td>15.40</td>
+<td>vast (3x or more)</td>
+<td>vast</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot Best T4</td>
+<td>16.8</td>
+<td>10.3</td>
+<td>13.95</td>
+<td>18.26</td>
+<td>14.11</td>
+<td>15.51</td>
+<td>18.48</td>
+<td>vast (3x or more)</td>
+<td>vast</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Chart R1" src="work-redo2-2026-11-18/charts/r1_tiers.png" /></p>
+<p><strong>Plain words per tier (worst / normal / best, with the counters on the worst case):</strong></p>
+<ul>
+<li><strong>T1 Edge:</strong> paper 1.4x to 4.9x; worst 0.9x to 3.03x; normal 1.17x to 4.13x; best 1.52x to 5.32x; with the counters on the worst case 1.18x to 4.11x.</li>
+<li><strong>T3 Datacentre:</strong> paper 3.2x to 13.4x; worst 2.05x to 8.27x; normal 2.68x to 11.3x; best 3.48x to 14.55x; with the counters on the worst case 2.69x to 11.24x.</li>
+<li><strong>Value T4:</strong> paper 3.4x to 14.0x; worst 2.09x to 8.58x; normal 2.84x to 11.63x; best 3.7x to 15.22x; with the counters on the worst case 2.84x to 11.76x.</li>
+<li><strong>Best T4:</strong> paper 3.6x to 16.8x; worst 2.21x to 10.3x; normal 3.01x to 13.95x; best 3.91x to 18.26x; with the counters on the worst case 3.01x to 14.11x.</li>
+<li><strong>T2 Workstation:</strong> no saved cell (0 packages at its power class), so there is nothing to derate.</li>
+</ul>
+<h3>3a. C / M / P lines by generation (TB/s per kW, package level)</h3>
+<table>
+<thead>
+<tr>
+<th>Set (the saved class)</th>
+<th>Line</th>
+<th>Paper</th>
+<th>Worst</th>
+<th>Normal</th>
+<th>Best</th>
+<th>The counters on worst</th>
+<th>The counters on normal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 today</td>
+<td>Commercial</td>
+<td>24.4</td>
+<td>8.2</td>
+<td>16.5</td>
+<td>27.7</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-1 today</td>
+<td>Military (generic)</td>
+<td>25.7</td>
+<td>10.7</td>
+<td>18.3</td>
+<td>28.9</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-1 today</td>
+<td>Private</td>
+<td>26.9</td>
+<td>12.7</td>
+<td>19.8</td>
+<td>30.1</td>
+<td>20.0</td>
+<td>22.4</td>
+</tr>
+<tr>
+<td>Gen-1 near</td>
+<td>Commercial</td>
+<td>37.6</td>
+<td>22.3</td>
+<td>30.9</td>
+<td>40.9</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-1 near</td>
+<td>Military (generic)</td>
+<td>38.3</td>
+<td>23.3</td>
+<td>31.5</td>
+<td>41.7</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-1 near</td>
+<td>Private</td>
+<td>38.7</td>
+<td>23.8</td>
+<td>32.4</td>
+<td>42.1</td>
+<td>32.3</td>
+<td>36.1</td>
+</tr>
+<tr>
+<td>Gen-1 ceiling</td>
+<td>Commercial</td>
+<td>39.7</td>
+<td>24.8</td>
+<td>33.1</td>
+<td>43.2</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-1 ceiling</td>
+<td>Military (generic)</td>
+<td>40.1</td>
+<td>25.2</td>
+<td>33.5</td>
+<td>43.6</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-1 ceiling</td>
+<td>Private</td>
+<td>40.5</td>
+<td>25.6</td>
+<td>33.9</td>
+<td>43.9</td>
+<td>33.8</td>
+<td>37.9</td>
+</tr>
+<tr>
+<td>Gen-2 near</td>
+<td>Commercial</td>
+<td>118</td>
+<td>66.4</td>
+<td>97.0</td>
+<td>129</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-2 near</td>
+<td>Military (generic)</td>
+<td>120</td>
+<td>69.7</td>
+<td>99.0</td>
+<td>133</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-2 near</td>
+<td>Private</td>
+<td>125</td>
+<td>72.8</td>
+<td>101</td>
+<td>137</td>
+<td>103</td>
+<td>112</td>
+</tr>
+<tr>
+<td>Gen-2 ceiling</td>
+<td>Commercial</td>
+<td>140</td>
+<td>85.1</td>
+<td>117</td>
+<td>154</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-2 ceiling</td>
+<td>Military (generic)</td>
+<td>143</td>
+<td>86.9</td>
+<td>120</td>
+<td>158</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-2 ceiling</td>
+<td>Private</td>
+<td>146</td>
+<td>89.3</td>
+<td>121</td>
+<td>158</td>
+<td>122</td>
+<td>135</td>
+</tr>
+<tr>
+<td>Gen-2.5 (A)</td>
+<td>Commercial</td>
+<td>147</td>
+<td>90.8</td>
+<td>123</td>
+<td>161</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-2.5 (A)</td>
+<td>Military (generic)</td>
+<td>150</td>
+<td>92.8</td>
+<td>125</td>
+<td>164</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-2.5 (A)</td>
+<td>Private</td>
+<td>152</td>
+<td>93.7</td>
+<td>128</td>
+<td>165</td>
+<td>127</td>
+<td>141</td>
+</tr>
+<tr>
+<td>Gen-3 low (A)</td>
+<td>Commercial</td>
+<td>182</td>
+<td>112</td>
+<td>151</td>
+<td>199</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-3 low (A)</td>
+<td>Military (generic)</td>
+<td>183</td>
+<td>113</td>
+<td>154</td>
+<td>200</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-3 low (A)</td>
+<td>Private</td>
+<td>186</td>
+<td>116</td>
+<td>156</td>
+<td>200</td>
+<td>156</td>
+<td>173</td>
+</tr>
+<tr>
+<td>Gen-3 mid (A)</td>
+<td>Commercial</td>
+<td>206</td>
+<td>128</td>
+<td>172</td>
+<td>222</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-3 mid (A)</td>
+<td>Military (generic)</td>
+<td>206</td>
+<td>129</td>
+<td>174</td>
+<td>225</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-3 mid (A)</td>
+<td>Private</td>
+<td>212</td>
+<td>132</td>
+<td>176</td>
+<td>228</td>
+<td>177</td>
+<td>194</td>
+</tr>
+<tr>
+<td>Gen-3 high (A)</td>
+<td>Commercial</td>
+<td>233</td>
+<td>147</td>
+<td>197</td>
+<td>252</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-3 high (A)</td>
+<td>Military (generic)</td>
+<td>234</td>
+<td>148</td>
+<td>197</td>
+<td>256</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-3 high (A)</td>
+<td>Private</td>
+<td>238</td>
+<td>150</td>
+<td>201</td>
+<td>258</td>
+<td>199</td>
+<td>218</td>
+</tr>
+<tr>
+<td>Gen-4 low (A)</td>
+<td>Commercial</td>
+<td>264</td>
+<td>166</td>
+<td>222</td>
+<td>285</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-4 low (A)</td>
+<td>Military (generic)</td>
+<td>264</td>
+<td>168</td>
+<td>223</td>
+<td>289</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-4 low (A)</td>
+<td>Private</td>
+<td>268</td>
+<td>169</td>
+<td>228</td>
+<td>290</td>
+<td>226</td>
+<td>248</td>
+</tr>
+<tr>
+<td>Gen-4 high (A)</td>
+<td>Commercial</td>
+<td>307</td>
+<td>191</td>
+<td>256</td>
+<td>330</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-4 high (A)</td>
+<td>Military (generic)</td>
+<td>307</td>
+<td>195</td>
+<td>258</td>
+<td>331</td>
+<td>not run</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Gen-4 high (A)</td>
+<td>Private</td>
+<td>309</td>
+<td>197</td>
+<td>261</td>
+<td>334</td>
+<td>262</td>
+<td>286</td>
+</tr>
+</tbody>
+</table>
+<p>The M and C lines are lower than P by design (design rule), and their counters follow the same percentages as P.</p>
+<h3>3b. Where the loss comes from (the saved designs)</h3>
+<p>DRAM energy per bit, the timing and voltage guard-band, post-bond failures and laser or optical loss take 5% to 18% each; heat-path losses matter mainly at build-today Gen-1 (coolant inlet 11%). the counters together win back about half of the worst-case loss. The full table of single-loss effects is in the derating study (Section 6).</p>
+<h2>4. Gap to the model ceiling (open problems, no designs)</h2>
+<p>The ceiling is the highest TB/s per kW the model reaches when every knob the saved ranges allow is searched (the saved knob ranges and cooling classes only; structured search that combines the best single moves, up to four rounds, five objectives per set, plus 200 random full-range samples at each Gen-1 set) with every parameter at its best value. The full search covers Gen-1 and Gen-2 (the saved tier cells). Gen-2.5, Gen-3 low and Gen-3 mid (assumption sets, marked (A)) had a shorter single-objective search (normal case with counters, two rounds); Gen-3 high and both Gen-4 sets had the re-pick pass only because their search was stopped for time (they are not tier cells, so no tier number depends on them). It is an <strong>upper limit</strong>, not a build. The designs behind it are sealed.</p>
+<table>
+<thead>
+<tr>
+<th>Tier cell</th>
+<th>Normal x</th>
+<th>Normal with the counters x</th>
+<th>Model ceiling x</th>
+<th>The counters as % of ceiling</th>
+<th>Gap: ceiling / normal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 cheapest T1 Edge</td>
+<td>1.17</td>
+<td>1.31</td>
+<td>1.54</td>
+<td>85%</td>
+<td>1.32</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest T3 Datacentre</td>
+<td>2.68</td>
+<td>3.00</td>
+<td>3.53</td>
+<td>85%</td>
+<td>1.32</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest Value T4</td>
+<td>2.84</td>
+<td>3.17</td>
+<td>3.79</td>
+<td>84%</td>
+<td>1.33</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest Best T4</td>
+<td>3.01</td>
+<td>3.35</td>
+<td>4.01</td>
+<td>84%</td>
+<td>1.33</td>
+</tr>
+<tr>
+<td>Gen-1 best-in-slot T3 Datacentre</td>
+<td>3.44</td>
+<td>3.85</td>
+<td>4.52</td>
+<td>85%</td>
+<td>1.31</td>
+</tr>
+<tr>
+<td>Gen-1 best-in-slot Best T4</td>
+<td>4.18</td>
+<td>4.66</td>
+<td>5.57</td>
+<td>84%</td>
+<td>1.33</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest T3 Datacentre</td>
+<td>4.01</td>
+<td>4.36</td>
+<td>5.47</td>
+<td>80%</td>
+<td>1.36</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest Value T4</td>
+<td>6.3</td>
+<td>6.98</td>
+<td>9.02</td>
+<td>77%</td>
+<td>1.43</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest Best T4</td>
+<td>7.03</td>
+<td>7.78</td>
+<td>10.06</td>
+<td>77%</td>
+<td>1.43</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot T1 Edge</td>
+<td>4.13</td>
+<td>4.56</td>
+<td>5.39</td>
+<td>85%</td>
+<td>1.31</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot T3 Datacentre</td>
+<td>11.3</td>
+<td>12.48</td>
+<td>14.74</td>
+<td>85%</td>
+<td>1.30</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot Value T4</td>
+<td>11.63</td>
+<td>12.92</td>
+<td>15.40</td>
+<td>84%</td>
+<td>1.32</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot Best T4</td>
+<td>13.95</td>
+<td>15.51</td>
+<td>18.48</td>
+<td>84%</td>
+<td>1.32</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Chart R2" src="work-redo2-2026-11-18/charts/r2_gap.png" /></p>
+<p><strong>Problem G1 (goal, limits, to beat).</strong> <em>Goal:</em> close as much of the gap as the pool can. <em>Limits:</em> DRAM energy per bit, lane timing margin, optical link loss, laser efficiency, the 1.0 W/mm2 heat rule, pitch floor, pad count. <em>To beat:</em> the normal-with-counters column above. No route is suggested here.</p>
+<h2>5. Best at every level: the-only baseline and open problems</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>The-only baseline (saved)</th>
+<th>Open problem (goal / limit / to beat)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Part (latch cell, path pair, prism, laser, detector, colour)</td>
+<td>HoldGate cell 0.005 pJ/b; TwinPath pair; 8.54 dB loss budget; 32 to 128 colours</td>
+<td>Goal: lower loss per mated lane. Limit: 0.1 dB typical / 0.35 dB max public connector figures. To beat: 8.54 dB budget; worst case adds 1.0 dB (laser power x1.26).</td>
+</tr>
+<tr>
+<td>1 Lane (path pair plus latch)</td>
+<td>1 latch per lane, spare lanes 5% (the pick A6)</td>
+<td>Goal: keep the tower whole after post-bond failures. Limit: failure rate (assumed 4% / 1% / 0.1%). To beat: 5% spares repair about 96% in the worst case.</td>
+</tr>
+<tr>
+<td>2 Tile (endpoint, hub)</td>
+<td>1.0 W/mm2 rule; 40 / 30 / 20 um pitch today / near / ceiling</td>
+<td>Goal: more lanes per tile. Limit: pitch floor and heat rule. To beat: the saved lanes per tile.</td>
+</tr>
+<tr>
+<td>3 Column (tower)</td>
+<td>16 layers, 121 mm2 column, hollow core, saved shapes</td>
+<td>Goal: higher TB/s per tower at the same heat. Limit: hot-spot flux and bond-gap resistance. To beat: saved tower TB/s per set.</td>
+</tr>
+<tr>
+<td>4 Package</td>
+<td>the saved sets Gen-1 today to Gen-4 (Section 3a)</td>
+<td>Goal: raise normal toward the ceiling (Section 4). Limit: Section 4 list. To beat: normal with the counters.</td>
+</tr>
+<tr>
+<td>5 Cooling, power, heat loop</td>
+<td>the classes C1 to C7; reverse mode; heat store; radiator</td>
+<td>Goal: hold the heat limit when the inlet or the pump is worse. Limit: pump efficiency, channel tolerance, inlet 45 C (public commercial). To beat: saved class per set.</td>
+</tr>
+<tr>
+<td>6 Tray, rack, campus</td>
+<td>saved rack x per kW with vents; 7 packages per MW</td>
+<td>Goal: rack TB/s per kW closer to package TB/s per kW. Limit: fibre count, vents, loop. To beat: rack column in Section 3.</td>
+</tr>
+<tr>
+<td>7 Enclosure and place</td>
+<td>18 places, saved loop picks and speed changes (Section 8)</td>
+<td>Goal: keep the edge in the harshest place. Limit: inlet, radiator area, dust, salt, vacuum. To beat: place table.</td>
+</tr>
+</tbody>
+</table>
+<p>The-only versus the un-picked choices: the numbered choices C-1 to C-4 (thicker graphite wrap, optional media classes, off-package laser) stay separate with their deltas in the derating study (Section 2); none is picked. the analysis-derived options from the pool are in OPTIONS-AS-PROBLEMS as open problems.</p>
+<h2>6. Superfluids, supersolids, supergases: facts and open problems</h2>
+<p>Superfluid helium, Bose-Einstein condensates, supersolids and supercritical fluids are known science (prior art). Only a new use joined to the parts could be the. This section gives public facts, the limits and what has to be beaten. It does not say which use to pick.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Real lab science or speculative</th>
+<th>Temperature limit</th>
+<th>Maturity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>He-4 superfluid (He II)</td>
+<td>real, established</td>
+<td>below 2.17 K</td>
+<td>industrial (accelerator magnets, satellites); demonstrated with a superconducting qubit by immersion (Nat. Commun. 2023)</td>
+</tr>
+<tr>
+<td>He-3 liquid and superfluid He-3</td>
+<td>real</td>
+<td>superfluid below about 1 mK; dilution refrigerators reach about 10 mK</td>
+<td>industrial but scarce</td>
+</tr>
+<tr>
+<td>Bose-Einstein condensate, Fermi condensate</td>
+<td>real</td>
+<td>nanokelvin to microkelvin</td>
+<td>lab only</td>
+</tr>
+<tr>
+<td>Dipolar supersolid gas (dysprosium), 1D and 2D</td>
+<td>real, lab</td>
+<td>nanokelvin</td>
+<td>lab only</td>
+</tr>
+<tr>
+<td>Supersolid helium (Kim and Chan)</td>
+<td>debated; not confirmed in solid helium</td>
+<td>below 1 K</td>
+<td>not established</td>
+</tr>
+<tr>
+<td>Light-based supersolid (polariton condensate, Nature 2025)</td>
+<td>real, lab demonstration</td>
+<td>cryogenic in the sources I opened (A)</td>
+<td>lab only</td>
+</tr>
+<tr>
+<td>Exciton-polariton condensate at room temperature</td>
+<td>real in inorganic perovskites (CsPbCl3, CsPbBr3); not in 2D hybrid perovskites</td>
+<td>about 300 K, optically pumped; short lifetimes; relaxation bottleneck</td>
+<td>lab only</td>
+</tr>
+<tr>
+<td>Supercritical CO2 and other supercritical fluids</td>
+<td>real, industrial</td>
+<td>CO2 above 31.0 C and 7.38 MPa; ethane 32 C 4.87 MPa; N2O 36.4 C 7.24 MPa; xenon 16.6 C 5.84 MPa</td>
+<td>power cycles and refrigeration in use</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Public numbers for the problems (opened 18 Nov 2026):</strong></p>
+<table>
+<thead>
+<tr>
+<th>He II heat transport</th>
+<th>Worst</th>
+<th>Normal</th>
+<th>Best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heat flux limit per cm2 of tube cross-section (NIST TN 675, +-30%)</td>
+<td>0.7 W/cm2</td>
+<td>1.0 W/cm2</td>
+<td>1.3 W/cm2</td>
+</tr>
+<tr>
+<td>Counterflow flux over 1 m, 1.9 to 1.8 K (CERN: 1.2 W/cm2, 'three orders above copper')</td>
+<td>0.84 W/cm2</td>
+<td>1.2 W/cm2</td>
+<td>1.56 W/cm2</td>
+</tr>
+<tr>
+<td>Copper bar of the same size (A)</td>
+<td>0.004 W/cm2</td>
+<td>0.002 W/cm2</td>
+<td>0.001 W/cm2</td>
+</tr>
+<tr>
+<td>Boundary (Kapitza) temperature drop at 0.1 W/cm2 (A)</td>
+<td>0.2 K</td>
+<td>0.1 K</td>
+<td>0.067 K</td>
+</tr>
+<tr>
+<td>Electrical watts per cold watt at 1.8 K (Carnot x efficiency 0.10 / 0.18 / 0.30, A)</td>
+<td>1657</td>
+<td>920</td>
+<td>552</td>
+</tr>
+<tr>
+<td>Film creep rate per cm of rim (Daunt-Mendelssohn 7.5e-5 near 1.4 K; zero-head 5e-5)</td>
+<td>5e-5 cm3/s</td>
+<td>7.5e-5 cm3/s</td>
+<td>1.0e-4 cm3/s</td>
+</tr>
+<tr>
+<td>Fountain pressure per mK at 1.8 K (public: 2 mm head per mK at 1.2 K to 47 mm at 2.0 K; s in A)</td>
+<td>43.6 Pa</td>
+<td>49.5 Pa</td>
+<td>55.3 Pa</td>
+</tr>
+<tr>
+<td>He-3 price (public: about $2,500 per liter STP, about $20M per kg; US output about 1 kg per year = 7,429 L)</td>
+<td>$3,500 per L</td>
+<td>$2,700 per L</td>
+<td>$2,500 per L</td>
+</tr>
+<tr>
+<td>He-3 charge and cost per dilution unit (charge 50 / 30 / 10 L STP, A)</td>
+<td>$175,000</td>
+<td>$81,000</td>
+<td>$25,000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supercritical fluid properties at the coolant temperatures (30 to 45 C, CoolProp 8.0), the baseline water at 3 atm:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fluid and condition</th>
+<th>Volumetric heat capacity MJ/m3K</th>
+<th>Lowest thermal conductivity W/mK</th>
+<th>Mean viscosity Pa s</th>
+<th>Pressure needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>water (the baseline loop and cavity fluid)</td>
+<td>4.15</td>
+<td>0.615</td>
+<td>6.9e-04</td>
+<td>0.30 MPa</td>
+</tr>
+<tr>
+<td>CO2, 28 to 43 C</td>
+<td>3.80</td>
+<td>0.035</td>
+<td>3.1e-05</td>
+<td>7.60 MPa</td>
+</tr>
+<tr>
+<td>CO2, 30 to 45 C</td>
+<td>3.73</td>
+<td>0.037</td>
+<td>3.1e-05</td>
+<td>8.00 MPa</td>
+</tr>
+<tr>
+<td>CO2, 35 to 50 C</td>
+<td>2.57</td>
+<td>0.067</td>
+<td>5.5e-05</td>
+<td>12.00 MPa</td>
+</tr>
+<tr>
+<td>ethane, 30 to 45 C</td>
+<td>2.73</td>
+<td>0.044</td>
+<td>2.6e-05</td>
+<td>5.50 MPa</td>
+</tr>
+<tr>
+<td>nitrous oxide, 30 to 45 C</td>
+<td>4.83</td>
+<td>n/a (no public model)</td>
+<td>n/a</td>
+<td>8.00 MPa</td>
+</tr>
+<tr>
+<td>xenon, 30 to 45 C</td>
+<td>0.37</td>
+<td>n/a (no public model)</td>
+<td>n/a</td>
+<td>6.50 MPa</td>
+</tr>
+</tbody>
+</table>
+<p><em>Hazards (public):</em> ethane is flammable; nitrous oxide decomposes exothermically and supports combustion; xenon is expensive; 7 to 12 MPa is about 70 to 120 times atmospheric pressure, applied inside a 150 um cavity between thin dies (the hazard-review rule applies).</p>
+<p><strong>Problem S1 (He-II / He-3 and the cold stage, open Q).</strong> <em>Goal:</em> a cold stage or qubit fridge piece that is the. <em>Limits:</em> He II works only below 2.17 K and is flux-limited (about 1 W/cm2); the boundary resistance dominates below 2 K; helium-4 conducts poorly below about 10 mK; He-3 costs about $2,500 per liter and the US makes about 1 kg a year; dilution refrigerators and He-3 are export-controlled (Section 9). <em>To beat:</em> the saved cold-stage status: still open. No route is suggested.</p>
+<p><strong>Problem S2 (heat transport with a liquid that has no viscosity).</strong> <em>Goal:</em> move heat in any of the parts with very high effective conductivity. <em>Limits:</em> film creep (about 7.5e-5 cm3/s per cm of rim) leaks out of any non-closed container and evaporates at warm ends; the fountain effect needs a heater and a porous plug (about 40 Pa per mK at 1.8 K). <em>To beat:</em> the saved pump and cavity classes at 30 to 45 C.</p>
+<p><strong>Problem S3 (supercritical fluids as coolant or in reverse mode).</strong> <em>Goal:</em> a fluid for the cavities or the reverse-mode loop that uses a 31 to 80 C window. <em>Limits:</em> table above (pressure, hazards, the narrow heat-capacity peak); a low-temperature power cycle is limited by Carnot (about 16% at 80 C against 25 C, real cycles a fraction of that). <em>To beat:</em> water in the cavity (4.15 MJ/m3K) and the heat store.</p>
+<p><strong>Problem S4 (supersolids, condensates).</strong> <em>Goal:</em> any joined use with the light-path parts (prism, colour per layer, latch). <em>Limits:</em> nanokelvin to cryogenic for atomic and helium systems; polariton condensates are optically pumped with picosecond lifetimes at room temperature; no demonstrated wall-plug efficiency. <em>To beat:</em> the saved laser or LED source efficiency (0.20 to 0.30).</p>
+<h2>7. Ionization, electrolysis, dissociation, thermochemical and field effects: facts and open problems</h2>
+<p>All of these are known science; only new uses joined to the parts could be the. Numbers are public unless marked (A); no pick is made here.</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>What it does</th>
+<th>Public figure (worst / normal / best)</th>
+<th>Hazard</th>
+<th>Maturity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ionic wind / EHD (corona)</td>
+<td>moves air with no moving parts</td>
+<td>local heat-transfer gain 1.3x / 2.0x / 4.2x over natural convection (public range 30 to 320%)</td>
+<td>high voltage, ozone about 10 ppm, breakdown</td>
+<td>lab to niche</td>
+</tr>
+<tr>
+<td>Electrolysis plus fuel cell</td>
+<td>stores energy as hydrogen</td>
+<td>round trip 27% / 37% / 55% (Li-ion 75 to 90%)</td>
+<td>hydrogen flammable 4 to 75% in air</td>
+<td>industrial</td>
+</tr>
+<tr>
+<td>Hot-filament / catalytic dissociation (diamond films)</td>
+<td>atomic hydrogen for film growth</td>
+<td>film conductivity 300 / 1000 / 1800 W/mK (A) against copper 400</td>
+<td>filament about 2,000 C, hydrogen</td>
+<td>industrial for tools; the ceiling class already lists a diamond-like bond fill</td>
+</tr>
+<tr>
+<td>Thermochemical store: the sodium acetate</td>
+<td>latent heat at 58 C</td>
+<td>0.23 / 0.31 / 0.38 GJ/m3</td>
+<td>none</td>
+<td>in the drafts</td>
+</tr>
+<tr>
+<td>Salt hydrate (MgSO4 7H2O, A)</td>
+<td>stores heat as bound water</td>
+<td>1.12 / 1.5 / 1.87 GJ/m3 at 150 C charge</td>
+<td>slow kinetics</td>
+<td>lab to pilot</td>
+</tr>
+<tr>
+<td>Zeolite 13X plus water (A)</td>
+<td>adsorption heat store</td>
+<td>0.35 / 0.47 / 0.58 GJ/m3 at 180 C</td>
+<td>vacuum loop</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td>Metal hydride LaNi5 / MgH2</td>
+<td>stores heat as hydrogen</td>
+<td>0.83 / 1.11 / 1.39 GJ/m3 (20 to 80 C) / 2.46 / 3.28 / 4.1 GJ/m3 (450 C, 40 to 100 bar)</td>
+<td>hydrogen flammable</td>
+<td>pilot</td>
+</tr>
+<tr>
+<td>Ammonia cracking / synthesis (A)</td>
+<td>stores heat as chemical energy</td>
+<td>1.1 / 1.47 / 1.84 GJ/m3 at 400 to 500 C</td>
+<td>toxic, 150 to 300 bar</td>
+<td>industrial</td>
+</tr>
+<tr>
+<td>Elastocaloric (NiTi)</td>
+<td>cooling by stress cycling</td>
+<td>19.2 W/cm3 (dT 12 K, 1.0 Hz) / 64.0 W/cm3 (dT 20 K, 2.0 Hz) / 168.0 W/cm3 (dT 30 K, 3.5 Hz); public device COP 1.4 to 1.8, kW-scale device 1,284 W (Nature 2025)</td>
+<td>fatigue, 10^5 to 10^7 cycles</td>
+<td>lab to pilot</td>
+</tr>
+<tr>
+<td>Magnetocaloric (Gd, A)</td>
+<td>cooling by field cycling</td>
+<td>2.4 W/cm3 (dT 2 K, 1.0 Hz) / 30.0 W/cm3 (dT 5 K, 5.0 Hz)</td>
+<td>rare earth, magnets</td>
+<td>niche</td>
+</tr>
+<tr>
+<td>Electrocaloric (A)</td>
+<td>cooling by field on a film</td>
+<td>1.2 W/cm3 (dT 1 K, 1.0 Hz) / 100.0 W/cm3 (dT 8 K, 10.0 Hz)</td>
+<td>high field</td>
+<td>lab</td>
+</tr>
+<tr>
+<td>Thermoelectric cooling and power</td>
+<td>Peltier and Seebeck</td>
+<td>cooling COP at 20 K lift 1.36 / 2.66 / 4.43 (ZT 0.5 / 1 / 2); generation efficiency 70 vs 30 C 1% / 2% / 3%</td>
+<td>none</td>
+<td>industrial niche</td>
+</tr>
+<tr>
+<td>Photochemical splitting</td>
+<td>sunlight to hydrogen</td>
+<td>solar-to-hydrogen 0.4% / 1% / 9.2%</td>
+<td>hydrogen</td>
+<td>lab to pilot</td>
+</tr>
+</tbody>
+</table>
+<p>the reference numbers for these problems: one Gen-1 tower dissipates about 512 W through a 1.21 cm2 column (424 W/cm2 at the top; the heat rule 1.0 W/mm2 = 100 W/cm2); the liquid cold plate class is about 11,000 W/m2K; the reverse-mode store is 45 to 120 C; the latch cell uses 0.005 pJ/bit.</p>
+<p><strong>Problem X1 (field or chemistry effects for cooling).</strong> <em>Goal:</em> take heat off a 512 W tower through 1.21 cm2 without exceeding the heat rule. <em>Limits:</em> flux per effect and the table above, plus COP and Carnot at the lift needed. <em>To beat:</em> the saved cavity classes C4 to C7.</p>
+<p><strong>Problem X2 (power from heat or storage).</strong> <em>Goal:</em> return power from the reverse-mode heat at 45 to 120 C, or store energy for a burst or a cold start. <em>Limits:</em> Carnot, the efficiencies above, hydrogen safety. <em>To beat:</em> the heat store (no conversion) and a battery buffer (75 to 90% round trip).</p>
+<p><strong>Problem X3 (speed, bits, light).</strong> <em>Goal:</em> any effect that raises lane rate, lowers energy per bit or improves the light source. <em>Limits:</em> ion-based memory and plasma bonding are public art. <em>To beat:</em> the lane rate, 0.005 pJ/bit latch, laser efficiency 0.20 to 0.30.</p>
+<h2>8. Places (the saved loop picks), three cases</h2>
+<p>Place speed and efficiency come from the saved place study (saved class per set), times the set's survival (transfer). 'x' = per kW against the datasheet 6.17. Gen-1 today and Gen-2 ceiling shown; the other sets are in the saved place files.</p>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Gen-1 today paper x</th>
+<th>worst x</th>
+<th>normal x</th>
+<th>best x</th>
+<th>Gen-2 ceiling paper x</th>
+<th>worst x</th>
+<th>normal x</th>
+<th>best x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E01 Baseline data centre (temperate, chiller to 30 C)</td>
+<td>4.2</td>
+<td>2.0</td>
+<td>3.1</td>
+<td>4.8</td>
+<td>23.1</td>
+<td>14.1</td>
+<td>19.2</td>
+<td>25.1</td>
+</tr>
+<tr>
+<td>E02 Hot desert (dry, little water)</td>
+<td>3.5</td>
+<td>1.7</td>
+<td>2.6</td>
+<td>3.9</td>
+<td>22.6</td>
+<td>13.9</td>
+<td>18.8</td>
+<td>24.6</td>
+</tr>
+<tr>
+<td>E03 Hot desert with evaporative water</td>
+<td>4.2</td>
+<td>2.0</td>
+<td>3.1</td>
+<td>4.7</td>
+<td>22.9</td>
+<td>14.1</td>
+<td>19.1</td>
+<td>24.9</td>
+</tr>
+<tr>
+<td>E04 Hot humid / tropical</td>
+<td>3.8</td>
+<td>1.8</td>
+<td>2.8</td>
+<td>4.2</td>
+<td>22.7</td>
+<td>13.9</td>
+<td>18.9</td>
+<td>24.7</td>
+</tr>
+<tr>
+<td>E05 Temperate</td>
+<td>4.0</td>
+<td>1.9</td>
+<td>2.9</td>
+<td>4.4</td>
+<td>22.9</td>
+<td>14.1</td>
+<td>19.0</td>
+<td>24.9</td>
+</tr>
+<tr>
+<td>E06 Cold / arctic</td>
+<td>4.3</td>
+<td>2.0</td>
+<td>3.2</td>
+<td>4.8</td>
+<td>23.2</td>
+<td>14.2</td>
+<td>19.2</td>
+<td>25.2</td>
+</tr>
+<tr>
+<td>E07 High altitude 3,000 m</td>
+<td>4.0</td>
+<td>1.9</td>
+<td>2.9</td>
+<td>4.5</td>
+<td>22.5</td>
+<td>13.8</td>
+<td>18.7</td>
+<td>24.4</td>
+</tr>
+<tr>
+<td>E08 Underground, dry rock</td>
+<td>3.9</td>
+<td>1.9</td>
+<td>2.9</td>
+<td>4.4</td>
+<td>22.8</td>
+<td>14.0</td>
+<td>18.9</td>
+<td>24.8</td>
+</tr>
+<tr>
+<td>E09 Underground with fjord or aquifer water</td>
+<td>4.5</td>
+<td>2.1</td>
+<td>3.3</td>
+<td>5.1</td>
+<td>23.3</td>
+<td>14.3</td>
+<td>19.3</td>
+<td>25.3</td>
+</tr>
+<tr>
+<td>E10 Underwater, seawater subsea module</td>
+<td>4.6</td>
+<td>2.2</td>
+<td>3.4</td>
+<td>5.1</td>
+<td>23.4</td>
+<td>14.3</td>
+<td>19.4</td>
+<td>25.4</td>
+</tr>
+<tr>
+<td>E11 Underwater, deep lake</td>
+<td>4.6</td>
+<td>2.2</td>
+<td>3.4</td>
+<td>5.1</td>
+<td>23.4</td>
+<td>14.3</td>
+<td>19.4</td>
+<td>25.4</td>
+</tr>
+<tr>
+<td>E12 Space / orbit (radiator only, vacuum)</td>
+<td>3.9</td>
+<td>1.8</td>
+<td>2.8</td>
+<td>4.3</td>
+<td>23.2</td>
+<td>14.2</td>
+<td>19.2</td>
+<td>25.2</td>
+</tr>
+<tr>
+<td>E13 Vacuum enclosure on Earth</td>
+<td>4.0</td>
+<td>1.9</td>
+<td>2.9</td>
+<td>4.4</td>
+<td>22.9</td>
+<td>14.1</td>
+<td>19.0</td>
+<td>24.9</td>
+</tr>
+<tr>
+<td>E14 Pools, lakes, rivers (open water, non-subsea)</td>
+<td>4.5</td>
+<td>2.1</td>
+<td>3.3</td>
+<td>5.0</td>
+<td>23.5</td>
+<td>14.4</td>
+<td>19.5</td>
+<td>25.5</td>
+</tr>
+<tr>
+<td>P01 Moon surface, equator (day and night, about 29.5 Earth days)</td>
+<td>3.9</td>
+<td>1.8</td>
+<td>2.8</td>
+<td>4.3</td>
+<td>23.2</td>
+<td>14.2</td>
+<td>19.2</td>
+<td>25.2</td>
+</tr>
+<tr>
+<td>P02 Moon pole, sunlit ridge and permanently shadowed crater</td>
+<td>3.9</td>
+<td>1.8</td>
+<td>2.8</td>
+<td>4.3</td>
+<td>23.2</td>
+<td>14.2</td>
+<td>19.2</td>
+<td>25.2</td>
+</tr>
+<tr>
+<td>P03 Mars surface (thin carbon-dioxide air, dust storms)</td>
+<td>3.9</td>
+<td>1.8</td>
+<td>2.8</td>
+<td>4.3</td>
+<td>23.2</td>
+<td>14.2</td>
+<td>19.2</td>
+<td>25.2</td>
+</tr>
+<tr>
+<td>P04 Venus surface (737 K, 92 bar) - stated honestly, not a target</td>
+<td>not a target</td>
+<td>not a target</td>
+<td>not a target</td>
+<td>not a target</td>
+<td>not a target</td>
+<td>not a target</td>
+<td>not a target</td>
+<td>not a target</td>
+</tr>
+</tbody>
+</table>
+<p>Places with a not-a-target flag (Venus surface) are stated honestly and not derated.</p>
+<h2>9. Gen-1 market paths (planning only; counsel decides)</h2>
+<p><strong>Plain facts from public sources (opened 18 Nov 2026):</strong></p>
+<ul>
+<li>Exports, re-exports and in-country transfers of advanced computing items (ECCN 3A090, 4A090 and related) to entities headquartered in China, Macau or other Country Group D:5 destinations need a BIS license, even when the entity sits outside those countries (BIS guidance 31 May 2026; FAQ 17 Jun 2026). https://www.bis.gov/media/documents/bis-guidance-may-31-2026.pdf</li>
+<li>High-bandwidth memory is controlled as ECCN 3A090.c (Dec 2024 rule); a narrow License Exception HBM exists for qualifying US and allied exporters below 3.3 GB/s per mm2, with strict conditions, and does not cover distributors. https://www.bis.gov/regulations/ear/part-740/section-740.25/license-exception-high-bandwidth-memory-hbm</li>
+<li><strong>Renting is covered too.</strong> A BIS interim final rule (announced 15-16 Nov 2026, effective on Federal Register publication 19 Nov 2026, comments to 19 Jan 2027) requires a license when a supplier knows chips will go to a data center giving more than 12,000,000 aggregate TPP of remote compute to or for D:5 or Macau-headquartered companies; it also adds licensing for Indonesia, Malaysia, Singapore, Thailand and Brazil (US-headquartered end users excepted with reporting) and for D:1, D:4, D:5 and the UAE; it formally rescinds the AI Diffusion Rule. https://www.fenwick.com/insights/publications/bis-announces-new-export-controls-remote-access-ai-chips ; https://www.wilmerhale.com/en/insights/client-alerts/20261117-us-government-restricts-remote-access-to-advanced-ai-chips-and-formally-rescinds-the-ai-diffusion-rule</li>
+<li>Cryogenic items are also controlled: ECCN 3A904 (dilution refrigerators, 600 uW at 0.1 K or less), 3A901 (cryo-CMOS), 4A906 (quantum computers) and ECCN 1C232 (helium-3 and products containing it; reasons NP and AT). https://shelton.law/ccl/e/3A904 ; https://eccnfinder.com/eccn/1c232/</li>
+<li>Technology and software are controlled separately; licensing or sharing drawings with a foreign person can itself be an export (deemed export). Counsel to confirm.</li>
+<li>Whether the Gen-1 package or its memory feed falls under 3A090 at all is <strong>not known</strong>; classification (a BIS classification request or counsel's self-classification) is the first step. A weaker Gen-1 is not exempt just because it is weaker: classification follows the performance thresholds.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Who</th>
+<th>Status for planning</th>
+<th>What it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>US data centers and hyperscalers (sale, lease, rent)</td>
+<td>planning path; no export license for a domestic sale</td>
+<td>NDA, filed patents first, field-of-use limits</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>US competitors (chip or memory makers): licence or sale</td>
+<td>planning path; domestic</td>
+<td>NDA; counsel on deemed-export rules for foreign staff; filed patents first</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Allies (Country Group A:5 and A:6 destinations)</td>
+<td>planning path; license exceptions may exist; not assumed</td>
+<td>classification first; counsel on exceptions</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Rental or cloud service run in the US</td>
+<td>planning path; remote-access rule applies if D:5 end users exceed 12,000,000 TPP or the buyer is D:5-headquartered</td>
+<td>customer due diligence; license check</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>China, Macau and other D:5 destinations (sale, rental, licence)</td>
+<td>HELD: license required; case-by-case review; may not be granted</td>
+<td>counsel review first; no contact</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Diversion-risk third countries (Indonesia, Malaysia, Singapore, Thailand, Brazil, UAE, D:1/D:4)</td>
+<td>licensed for advanced chips from 19 Nov 2026</td>
+<td>license; reporting</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers behind 'is Gen-1 attractive': on the saved designs Gen-1 is 1.4x to 5.0x on paper and 0.9x to 3.2x in the worst case against the datasheet (Section 3), so every Gen-1 cell should be treated as potentially controlled until counsel classifies it. Nothing was contacted; no outreach was made.</p>
+<h2>10. Three new tier axes (internal labels; catalog on hold)</h2>
+<p>36 saved builds: manufacturability {'Easiest': 12, 'Middle': 20, 'Hardest': 4}; time to build {'Fastest': 12, 'Middle': 12, 'Slowest': 12}; cost {'Cheapest': 13, 'Middle': 12, 'Most costly': 11}. The rubric is the optional (A) and the to change (Q83 to Q85 of the derating study). The full table with worst / normal / best months and package dollars is in DERATING-2026-11-18 Section 1c. The existing axes (size tiers, gens, C/M/P, US / allies / global, places) are unchanged. Sourcing (saved, FRESH-SIM section 18.4): US-only adds about 1% to 46% cost and about 10 months; global saves about 3% with high export risk; headline build $102 to $107 per TB/s (allies), $108 to $143 (US-only), $99 to $106 (global). <strong>No catalog was built</strong> (the 8:10 AM hold); the labels wait for it.</p>
+<table>
+<thead>
+<tr>
+<th>Tier cell</th>
+<th>Make</th>
+<th>Time</th>
+<th>Cost tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 cheapest T1 Edge</td>
+<td>Easiest</td>
+<td>Fastest (18 months)</td>
+<td>Cheapest</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest T3 Datacentre</td>
+<td>Easiest</td>
+<td>Fastest (18 months)</td>
+<td>Middle</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest Value T4</td>
+<td>Easiest</td>
+<td>Fastest (18 months)</td>
+<td>Most costly</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest Best T4</td>
+<td>Middle</td>
+<td>Fastest (18 months)</td>
+<td>Most costly</td>
+</tr>
+<tr>
+<td>Gen-1 best-in-slot T3 Datacentre</td>
+<td>Middle</td>
+<td>Slowest (30 months)</td>
+<td>Cheapest</td>
+</tr>
+<tr>
+<td>Gen-1 best-in-slot Best T4</td>
+<td>Hardest</td>
+<td>Slowest (30 months)</td>
+<td>Most costly</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest T3 Datacentre</td>
+<td>Easiest</td>
+<td>Fastest (18 months)</td>
+<td>Middle</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest Value T4</td>
+<td>Easiest</td>
+<td>Fastest (18 months)</td>
+<td>Middle</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest Best T4</td>
+<td>Middle</td>
+<td>Fastest (18 months)</td>
+<td>Most costly</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot T1 Edge</td>
+<td>Middle</td>
+<td>Slowest (30 months)</td>
+<td>Cheapest</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot T3 Datacentre</td>
+<td>Middle</td>
+<td>Slowest (30 months)</td>
+<td>Middle</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot Value T4</td>
+<td>Middle</td>
+<td>Slowest (30 months)</td>
+<td>Middle</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot Best T4</td>
+<td>Hardest</td>
+<td>Slowest (30 months)</td>
+<td>Most costly</td>
+</tr>
+</tbody>
+</table>
+<h2>11. What changed versus the derating study</h2>
+<ul>
+<li>Reproduced: paper and the three cases match the derating study (within 0.6% of saved paper numbers).</li>
+<li>Added: the counters applied (worst and normal), the model ceiling and gap per tier, place table with three cases, market paths and export flags, facts and open problems for superfluids, supersolids, supergases, ionization, electrolysis and the other effects.</li>
+<li>Not changed: the saved designs, the claims, the drawings, the words. Optional-derived designs and conclusions are sealed.</li>
+</ul>
+<h2>12. Checks, corrections, snapshot</h2>
+<p>Automated checks: <strong>27 of 27 pass</strong> (physics reference values, case ordering, combo search never below its start, random cross-check, claims files unchanged by checksum, no catalog or drawing file touched, report rules, the words logged).</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What it tests</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>every set x 6 cases all feasible</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>worst &lt;= counters-on-worst; normal &lt;= counter-improved normal; worst &lt;= normal &lt;= best</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>survival values are between 0 and 1.2 of paper</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>combo search result never below its own start</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>fixed-class searches stayed in the saved cooling class</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>random full-range sample did not beat the search by more than 5%</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>tier list has 13 saved cells</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>per cell worst &lt;= normal &lt;= best &lt;= 1.2 x paper</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>the counters never lower the worst case</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>model ceiling &gt;= normal in every cell that has one</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>verdict counts add to 13</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>tower flux 512 W / 1.21 cm2 = 423 to 424 W/cm2</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>He-3 L per kg about 7430 (gas 0.1346 kg/m3 at STP)</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>CO2 critical point 304.13 K, 7.377 MPa</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>He-4 critical 5.2 K</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>He II counterflow ratio vs copper &gt; 100x at 1.9 K (known: He II 1e3 to 1e4 x copper)</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R17</td>
+<td>claims md5 unchanged (77 files)</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R18</td>
+<td>no catalog or drawing file touched since start</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R19</td>
+<td>all 70 options-as-problems in the report</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R20</td>
+<td>no optional design tokens in the project-facing report</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R21</td>
+<td>report has MUST-ANSWER and OPTIONAL lists</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R22</td>
+<td>report has worst, normal and best for tiers</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R23</td>
+<td>no model or provider names in report</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R24</td>
+<td>no em dashes in report</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R25</td>
+<td>no unreplaced placeholder</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R26</td>
+<td>sealed file exists and is marked internal</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>R27</td>
+<td>idea log has all 8 verbatim entries</td>
+<td>pass</td>
+</tr>
+</tbody>
+</table>
+<p>Corrections found in this pass are logged as row 50 of CORRECTIONS-LOG.md (backup of the log from before this pass: backups/CORRECTIONS-LOG.md.pre-redo2-20261118-082335). Claims v9 to v11: checksum list from before the pass, all 77 files unchanged. Nothing was filed, sent, paid, published or shared; no drawings or claims were refreshed; no catalog was built.</p>
+<p>Snapshot: <code>/workspace/legal/backups/REDO2-pass-20261118-101331.tar.gz</code> (SHA-256 in the file beside it).</p>
+<h2>13. Question lists</h2>
+<h3>A. MUST-ANSWER before filing (open problems; the-only)</h3>
+<p><strong>F1. Core and qubits.</strong> File the provisional now without the core and qubits, or keep inventing them first?</p>
+<p><strong>F2. Q53, new-media picks.</strong> Of the six candidates (TS-M03, TS-M08, TS-M02, TS-M04, TS-M01, TS-M06) which do you want in your drafts, which stay trade secret and which do you drop? None is picked.</p>
+<p><strong>F3. Q74, headline case.</strong> Which of worst, normal or best does a buyer see first, and which do you plan on?</p>
+<p><strong>F4. Build-today changes.</strong> Goal: build-today Gen-1 at or above the datasheet in the worst case. Limit: it keeps 47% of paper now. To beat: 0.9x at the Edge cell. Which of your own counters go into the first build?</p>
+<p><strong>F5. Export classification before any outreach.</strong> Do you want counsel to classify Gen-1 and Gen-2 under the EAR before anyone outside is contacted?</p>
+<h3>B. OPTIONAL / DO LATER</h3>
+<p><strong>B1. New open problems from this redo (Q86 onward).</strong></p>
+<p><strong>86. Vastly.</strong> What multiple counts as 'vastly superior' to you (3x, 5x, 10x), and against which comparator: the datasheet, the strongest public reading, or the weakest?</p>
+<p><strong>87. Edge worst case.</strong> Goal: Gen-1 cheapest Edge at or above the datasheet in the worst case. Limit: the worst case today is 0.9x. To beat: that number. Do you want that cell sold as is, improved by your own counters, or left out of a buyer's view?</p>
+<p><strong>88. Gap to ceiling.</strong> Goal: raise normal toward the ceiling in Section 4. Limits: DRAM energy per bit, lane timing margin, link loss, laser efficiency, the heat rule. To beat: normal with your counters. Which tier do you want attacked first?</p>
+<p><strong>89. Counters to fund.</strong> Your own counters together win back about half of the worst-case loss. Which are worth their parts and test time for the first build, and in what order?</p>
+<p><strong>90. Cold stage.</strong> Goal: a cold stage or qubit-fridge piece that is yours. Limits: superfluid helium works only below 2.17 K and carries about 1 W/cm2; helium-3 costs about $2,500 per liter and is export-controlled. To beat: the open status. What would you want it to do first?</p>
+<p><strong>91. Superfluid film and fountain.</strong> Goal: a joined use of film creep or the fountain effect with one of your parts. Limits: creep escapes any open container; the fountain needs a heater and a porous plug. To beat: your saved pump and cavity classes. Worth a lab test?</p>
+<p><strong>92. Supercritical fluids.</strong> Goal: a fluid for your cavities or reverse mode in the 31 to 80 C window. Limits: 7 to 12 MPa inside a 150 um cavity, narrow heat-capacity peak, hazards. To beat: water in your cavity and your heat store. Studied or dropped?</p>
+<p><strong>93. Condensates and supersolids.</strong> Goal: a joined use with your light-path parts. Limits: nanokelvin to cryogenic, or optically pumped with picosecond life at room temperature. To beat: your laser or LED efficiency. Keep, test or drop?</p>
+<p><strong>94. Ionization and plasma.</strong> Goal: any use for cooling, bonding or speed. Limits: ozone about 10 ppm, high voltage, local gain only. To beat: your cold plate and your pitch rule. Which job, if any?</p>
+<p><strong>95. Electrolysis and hydrogen.</strong> Goal: storage or power for a burst, a cold start or a place with no grid. Limits: round trip 27 to 45% against a battery's 75 to 90%; hydrogen is flammable. To beat: your battery buffer and heat store. Kept for places only?</p>
+<p><strong>96. Thermochemical stores and pumps.</strong> Goal: more heat per liter in the 45 to 120 C band. Limits: 0.2 to 2 GJ/m3 across candidates, slow kinetics, gas loops. To beat: 0.3 GJ/m3 for your sodium acetate store. Is a denser store worth a gas loop?</p>
+<p><strong>97. Caloric and thermoelectric.</strong> Goal: remove 512 W from a 1.21 cm2 column or return power from 45 to 120 C. Limits: W/cm3, COP, ZT, Carnot (Section 7). To beat: your cavity classes and your heat store. Any job for these?</p>
+<p><strong>98. Gen-1 first market path.</strong> Which first: sale, licence or rental, and to whom among P1 to P4? China and other restricted destinations stay held for counsel.</p>
+<p><strong>99. Rental model.</strong> Do you want a US-only rental (remote access) as a first path, given the 19 Nov 2026 rule?</p>
+<p><strong>100. Places to lead with.</strong> Which two or three of the 18 places do you want promoted first?</p>
+<p><strong>101. Sealed file.</strong> Do you want the optional sealed conclusions opened to counsel only, to you after you have answered, or never?</p>
+<p><strong>B2. The 70 options as open problems (P-001 to P-070; each is yours to solve, no answers given).</strong></p>
+<h4>A. Sizes, steps and build rules</h4>
+<p><strong>P-001.</strong> The jump in speed between the workstation tier and the datacentre tier is far bigger than any other step on your ladder. What would you do about the empty space between them?</p>
+<p><strong>P-002.</strong> Your smallest named product is still much bigger than a single light lane on one tower. What should exist below it, and what would it be allowed to use for cooling?</p>
+<p><strong>P-003.</strong> The best way to cool and run the stack is different in a cold place, a hot place, space, under the sea and underground. How would you let each place have its own best setting instead of one setting for all?</p>
+<p><strong>P-004.</strong> Above your best build there is a gap where only the strongest cooling reaches the widest builds. What, if anything, belongs on the step above 'best', and what would it need that does not exist yet?</p>
+<p><strong>P-005.</strong> Your projections for the later generations come in low, middle and high versions with no names. Should those steps be named, and what should a buyer be told each one means?</p>
+<p><strong>P-006.</strong> Today the three lines (commercial, military, private) share one endpoint area, sized for the best line. The slower lines may carry area they do not need. How would you size the endpoint area for each line?</p>
+<p><strong>P-007.</strong> Tiles come in one size. Small builds waste a large share of their tile area on round-up. How would you size tiles so small builds waste less, and what does that do to how tiles are tested?</p>
+<p><strong>P-008.</strong> The hollow core in the tower can be sized in many ways, and the slot it must fit is fixed. How would you choose the core size so nothing in the slot is left empty?</p>
+<p><strong>P-009.</strong> There are several places a latch can sit, and each costs a different amount of speed, heat and ruggedness. How would you lay out the latch levels so a buyer can pick one?</p>
+<p><strong>P-010.</strong> A laser gate per lane is the simplest, but it is the most parts. How many lanes should share one gate, and what would you measure to find out?</p>
+<p><strong>P-011.</strong> The area for spare lanes is not charged anywhere in the saved builds, and some builds would need more area if it were. How should spare lanes be counted, and how many of them should each line carry?</p>
+<p><strong>P-012.</strong> Towers along a die edge are all turned the same way, and the leftover edge length goes unused. How would you turn the towers along an edge to use more of it?</p>
+<h4>B. Media, places and heat-path materials</h4>
+<p><strong>P-013.</strong> The cooling classes in the saved builds are assumed numbers, not numbers built from named materials. How would you want each class to be defined, and by what?</p>
+<p><strong>P-014.</strong> You mentioned plant and animal materials. Which of them, if any, should be a named family of pastes, waxes, fats and fibres, and what would one family have to do for your tower?</p>
+<p><strong>P-015.</strong> The coolant in the cavity has to be safe for your parts and for people. Is there a plant-derived liquid that could do the job, and how would you know?</p>
+<p><strong>P-016.</strong> A moving liquid metal could carry heat out of the cavity if something moved it with no moving parts. What would move it, and what would stop it from harming the stack?</p>
+<p><strong>P-017.</strong> When the stack gates off and on, heat comes in bursts. What could soak up a burst and give it back later, and how big would it have to be?</p>
+<p><strong>P-018.</strong> A module on the Moon has no air to carry heat away. What, in or around it, could help hold or move heat there?</p>
+<p><strong>P-019.</strong> A shock or an earthquake hits the stack in all directions. What could soften it without adding heat or touching the light path?</p>
+<p><strong>P-020.</strong> In places that corrode things, one leak or a bit of moisture ends a part. What rule would you set for sealing and drying a case?</p>
+<p><strong>P-021.</strong> At the bottom of the sea the case is crushed from outside. How would you balance pressure without letting water near the optics?</p>
+<p><strong>P-022.</strong> Starting cold needs heat before the stack can run. Where would that heat come from, and how little could be stored to do it?</p>
+<p><strong>P-023.</strong> Each place has its own medium and role for cooling. How would you want each place described so the same part works in all of them?</p>
+<p><strong>P-024.</strong> Ten hard places (Moon, Mars, corrosion, dust, deep sea, radiation, shock, cold start and more) each have a unique problem. What should be written down first for each?</p>
+<h4>C. Rotating parts, keys, locks and clocks</h4>
+<p><strong>P-025.</strong> Two spinning parts can overlap in plan without touching, if they sit at different heights. What could such an overlap carry that a fixed part cannot?</p>
+<p><strong>P-026.</strong> The space freed when the fan is removed has nothing in it. What could turn in that space to move heat from the hot side to a cooler side?</p>
+<p><strong>P-027.</strong> A pump for the coolant could use several turning parts at once. What would drive it, and how would you keep the flow steady when the drive is not?</p>
+<p><strong>P-028.</strong> Shutters and cyclers need a gate that opens at set times. What would set the opening and what would hold it between steps?</p>
+<p><strong>P-029.</strong> Slow parts like pumps and shutters need a time reference slower than the core. What could be that reference, and how steady must it be?</p>
+<p><strong>P-030.</strong> Pump and shutter timing could follow a fixed schedule. How would you write the schedule down, and how would it change with load?</p>
+<p><strong>P-031.</strong> Turning parts push back on their mount. In space or under shock that push can matter. What would you do about it?</p>
+<p><strong>P-032.</strong> Two turning parts could pass motion without touching. What would let them do that, and how much could they pass?</p>
+<p><strong>P-033.</strong> Anything that turns for years wears out where it touches. What would carry the turning part with nothing touching?</p>
+<p><strong>P-034.</strong> The set of turning parts could itself be carried and turned. Does that help any job, and which?</p>
+<p><strong>P-035.</strong> Space has no air and a radiator that has to turn. What would join a turning radiator to the loop, and what would move heat between loops there?</p>
+<p><strong>P-036.</strong> Some variants need to be locked, tamper-evident or accessible only to some people. How many levels of access should exist, and who holds each?</p>
+<h4>D. New-material families (the new-media step)</h4>
+<p><strong>P-037.</strong> Your magnets and your organic materials could meet inside a paste or gel on the tower top. What would you want that mixture to do, and how would you tell it did?</p>
+<p><strong>P-038.</strong> A layer can be a good conductor of heat and clear to light at once only with great care. What would you put in the same layer to do both?</p>
+<p><strong>P-039.</strong> The same liquid could carry coolant and light through the hollow core. What would that liquid be, and how would you keep the light path clean?</p>
+<p><strong>P-040.</strong> A gate and a rotor joint could both be closed by a magnet acting on the material between them. What material, and what would it close against?</p>
+<p><strong>P-041.</strong> A heat store could sit inside a scaffold of another material. What goes in the store, what holds it, and what has to be true after a thousand cycles?</p>
+<p><strong>P-042.</strong> Fibres in ice or in a wax store could change how it behaves. Which fibre, which fill, and what would you want it to do under load?</p>
+<p><strong>P-043.</strong> Covers and fills could be made of natural fill in an aerogel or foam. What would you want from the combination that neither has alone?</p>
+<p><strong>P-044.</strong> A paste could act like a switch if its state changed with something you control. What would change it, and what would it switch?</p>
+<p><strong>P-045.</strong> Mixed gases could fill a sealed space. What would you want a gas mix to do there?</p>
+<p><strong>P-046.</strong> A powder could damp a vibration. Which powder, in what cell, and how would you test that it did?</p>
+<h4>E. Heat-path and cooling-medium options from the media pass</h4>
+<p><strong>P-047.</strong> The side of the tower holds heat in. How would you get more of it out, and how much room does the side give you?</p>
+<p><strong>P-048.</strong> The film between the tower top and the lid limits how much heat leaves. What would you want in that film to lower its resistance without raising its cost?</p>
+<p><strong>P-049.</strong> A paste could be made to conduct better along one direction. What would you use to line it up, and how would you know it stayed lined up?</p>
+<p><strong>P-050.</strong> The coolant in the cavity may boil for a big gain, but today the fluids that work best are toxic or flammable. What would you want from a boiling coolant that is safe?</p>
+<p><strong>P-051.</strong> A single-phase liquid in the cavity is safe but weaker. What would you do with a plain liquid to make up the difference?</p>
+<p><strong>P-052.</strong> A store that soaks up heat should be small, cheap and reusable. What would it be made of, and how would it be held?</p>
+<p><strong>P-053.</strong> Cold start and reverse mode need heat on demand. What would make that heat, and how would you keep it from leaking while it waits?</p>
+<p><strong>P-054.</strong> The wrap around the tower carries heat to the plate, but the metals that conduct best are costly or heavy. What could carry heat cheaply and lightly?</p>
+<h4>F. Ideas taken from nature (trees, roots, plants, helices)</h4>
+<p><strong>P-055.</strong> The coolant has to reach many places from one pipe. How would you split the flow so the pump works less and no place starves?</p>
+<p><strong>P-056.</strong> If one column or one channel fails, the rest should keep running. How would you lay out channels so a break does not starve the others, without using much more length?</p>
+<p><strong>P-057.</strong> Openings or emitters laid out on a regular grid make unwanted copies of the beam. How would you place them to avoid that?</p>
+<p><strong>P-058.</strong> The slow path in TwinPath needs a lot of path length in a little area. How would you fit that length in, and what would it do to the loss?</p>
+<p><strong>P-059.</strong> A pressure wall made of wound fibre can be thin if wound the right way. How would you wind a pipe or hose wall under pressure?</p>
+<p><strong>P-060.</strong> Reverse mode and the flood gate need something that triggers with no power. What would trigger them by temperature alone?</p>
+<p><strong>P-061.</strong> Power to the tower loses heat in the lines. How would you shape the lines so the same copper loses less?</p>
+<p><strong>P-062.</strong> Coolant hoses in the freed fan space must not collapse when bent or squeezed. How would you build one that does not?</p>
+<p><strong>P-063.</strong> A tether between moving parts has to flex without breaking and without taking much force. How would you build one?</p>
+<p><strong>P-064.</strong> A solid heat carrier has to be moved in a tight space. What would move it, and at what angle or pitch?</p>
+<p><strong>P-065.</strong> A layer could pick out one colour of light and pass the rest. What kind of layer could do that in your stack?</p>
+<p><strong>P-066.</strong> Covers and shells could be grown or shaped from living or natural material. What would you want from one that other covers do not give?</p>
+<h4>G. Options raised while testing losses (derating study)</h4>
+<p><strong>P-067.</strong> The first cooling measures work in the paper numbers but lose most of their gain in the worst case. What would you change in the heat path to keep it?</p>
+<p><strong>P-068.</strong> The cavity coolant may not flow as well as the paper numbers assume. What would you do to protect heat removal when the pump or channel is worse than planned?</p>
+<p><strong>P-069.</strong> The light source sits on the package and adds heat there. What would you do to keep it from heating the stack, and what would you lose?</p>
+<p><strong>P-070.</strong> Some losses show up only in the worst corner. Which of them would you design out, which would you test for, and which would you accept?</p>
+<p><strong>B3. Earlier lists still open.</strong> Q1 to Q73 (pool pass and before) and Q74 to Q85 (derating study) remain open unless answered; they are in the earlier reports and are not repeated here.</p>
+<p>Private; not a filing; not legal advice. Public figures cited above were opened 18 Nov 2026. Files: <code>work-redo2-2026-11-18/</code> (scripts, results, charts).</p></body></html>

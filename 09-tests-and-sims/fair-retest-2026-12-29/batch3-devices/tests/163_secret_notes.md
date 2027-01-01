@@ -1,0 +1,1 @@
+Reviewed the private making, growth and reserved-material records in both trade-secret folders. The chamber model uses assumed option factors and a unit-free score. The reserved semiconductor, superconductor and conductor records are pointers with no composition. The better-boron record is a reservation only.

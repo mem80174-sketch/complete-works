@@ -1,0 +1,17 @@
+# Sources for baseline figures
+- HBM4: https://www.jedec.org/news/pressreleases/jedec%C2%AE-and-industry-leaders-collaborate-release-jesd270-4-hbm4-standard-advancing
+- HBM interface 0.29 pJ/bit: http://ui.adsabs.harvard.edu/abs/2024IJSSC..59..231C/abstract
+- HBM3 PHY 0.5 pJ/bit: https://www.computer.org/csdl/proceedings-article/vlsid/2025/224400a487/24HGOzpxKvu
+- UCIe: https://ieeexplore.ieee.org/document/11392685
+- Co-packaged optics: https://www.fibermall.com/blog/cpo-power-consumption.htm and http://ui.adsabs.harvard.edu/abs/2025OExpr..3346726L/abstract
+- Silicon photonic link budget: http://dx.doi.org/10.1364/PRJ.520203 and https://bpb-us-e1.wpmucdn.com/sites.dartmouth.edu/dist/c/2572/files/2025/01/Ultra-low_power_consumption_silicon_photonic_link_design_analysis_in_the_AIM_PDK.pdf
+- Optical receiver: https://www.researchgate.net/publication/386396613_A_-116_dBm_OMA_Sensitivity_055_pJbit_40_Gbs_Optical_Receiver_Designed_Using_a_2-Port-Parameter_Based_Design_Methodology
+- Edge coupler: https://www.mdpi.com/2304-6732/9/6/413
+- Silicon nitride loss: http://dx.doi.org/10.1364/cleo_at.2023.am4m.7
+- GB200 NVL72: https://www.hpe.com/psnow/downloadDoc/NVIDIA%20GB200%20NVL72%20by%20HPE%20QuickSpecs-a50009224enw.pdf?id=a50009224enw.pdf
+- OCP power shelf and BBU: https://www.opencompute.org/documents/open-rack-v3-bbu-module-spec-1-4-pdf/ and https://www.embedded.com/design-of-a-ocp-orv3-smart-battery-backup-unit/
+- 800 V DC: https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/
+- Cryocooling: https://www.osti.gov/servlets/purl/17429479
+- Immersion fluid: https://msdspds.castrol.com/bpglis/FusionPDS.nsf/Files/7EF1114CF782E9DE80258EA00030B069/$File/WEPP-DJZFJQ.pdf
+- Immersion tank: https://www.gigabyte.com/Enterprise/Accessory/A1O3-CC0-rev-200
+- Data bus inversion: https://dl.acm.org/doi/10.1109/TCSII.2009.2015395

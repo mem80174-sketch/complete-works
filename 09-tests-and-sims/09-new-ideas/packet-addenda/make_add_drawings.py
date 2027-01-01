@@ -1,0 +1,136 @@
+import sys,os
+sys.path.insert(0,'/workspace/legal/09-new-ideas/translator-provisional-')
+import make_drawings as M
+M.OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'svg')
+class S2(M.S):
+    def __init__(s,lab): super().__init__(0); s.lab=lab
+    def save(s,fig):
+        body='\n'.join(s.e)
+        svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 816 1056" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="black"/></marker></defs>
+<rect width="816" height="1056" fill="white"/><text x="408" y="60" font-size="16" text-anchor="middle">{s.lab}</text>
+{body}<text x="408" y="1000" font-size="26" font-weight="bold" text-anchor="middle">FIG. {fig}</text></svg>'''
+        p=os.path.join(M.OUT,f'FIG-{fig}.svg'); open(p,'w').write(svg); os.chmod(p,0o600)
+# 71
+s=S2('Suppl. 1/2')
+s.box(110,120,600,50,'Path')
+s.box(250,240,320,90,'Congestion point\n(e.g. endpoint electronics)')
+s.box(110,240,120,90,'Holding\nelement')
+s.raw('<polygon points="150,320 190,320 170,290" fill="white" stroke="black" stroke-width="2"/>'); s.text(170,355,'prism inside',fs=13)
+s.box(110,420,220,70,'Value-assignment /\nsimple conversion')
+s.line(170,170,170,238); s.line(230,285,248,285); s.line(170,330,200,418,dash=True)
+s.text(420,380,'store; release when path is free',fs=14,it=True)
+s.circ(560,700,160,''); s.circ(560,700,80,'inner core\n(sphere/egg;\nfluid or gel)')
+s.text(560,530,'outer core: glass / prism / diamond',fs=14)
+s.text(250,700,'Nested conversion core',fs=16); s.text(250,725,'(sample, measure, convert)',fs=13)
+s.save(71)
+# 72
+s=S2('Suppl. 2/2')
+s.raw('<ellipse cx="230" cy="170" rx="120" ry="55" fill="white" stroke="black" stroke-width="2" stroke-dasharray="7,5"/>')
+for i in range(4): s.circ(180+i*33,170,12,'')
+s.text(230,250,'fade layer around inner bits',fs=14)
+for i in range(4):
+    x=450+i*70; s.raw(f'<path d="M{x},200 Q{x+20},120 {x+40},200" fill="none" stroke="black" stroke-width="2"/>')
+s.text(560,250,'spacing: spread does not overlap next',fs=13)
+s.box(110,330,600,40,'Light path'); s.box(110,390,600,40,'Slower energy path',dash=True)
+s.box(560,460,150,60,'Endpoint\n(in sync)'); s.line(650,430,640,458)
+s.raw('<polygon points="200,600 280,560 280,640" fill="white" stroke="black" stroke-width="2"/>'); s.text(240,680,'reverse prism refocus',fs=13)
+s.raw('<path d="M520,560 A80,80 0 1,0 520,720" fill="none" stroke="black" stroke-width="10"/>')
+for a in range(0,7): 
+    import math; t=math.pi/2+a*math.pi/6; x=520+80*math.cos(t); y=640-80*math.sin(t)
+    s.raw(f'<polygon points="{x-7},{y-7} {x+7},{y} {x-7},{y+7}" fill="black"/>')
+s.text(470,760,'C-shaped in/out, no moving parts, lined with diodes',fs=13)
+s.save(72)
+# 73
+s=S2('Suppl. 1/1')
+for i in range(6): s.line(110,130+i*40,330,130+i*40)
+s.text(220,115,'straight feeder paths',fs=13)
+s.box(330,110,80,240,'open\nside')
+s.box(450,170,180,120,'Inner-door\nregulator /\npush-button\nfuse box')
+s.line(410,230,448,230)
+s.box(450,360,180,60,'Converter / meter')
+s.line(540,290,540,358)
+for i,t in enumerate(['bit','wave','other']):
+    s.box(180+i*160,520,130,70,f'{t}-only\nentry spot')
+s.box(250,660,320,60,'Not admitted → converted')
+s.line(410,590,410,658)
+s.save(73)
+# 74
+s=S2('Suppl. 1/3')
+s.raw('<path d="M110,140 L180,120 L250,160 L320,120 L390,160 L460,120 L530,140" fill="none" stroke="black" stroke-width="2"/>')
+s.raw('<path d="M110,180 L180,200 L250,170 L320,200 L390,170 L460,200 L530,180" fill="none" stroke="black" stroke-width="2"/>')
+s.box(560,135,150,50,'squeeze actuator'); s.text(320,230,'squeezable spring / V-shaped channel',fs=13)
+s.box(110,300,600,60,'Road (big and small lanes)')
+s.raw('<path d="M300,300 L360,250 L420,300" fill="none" stroke="black" stroke-width="2"/>'); s.text(410,425,'ramp (above road): hop / lob past jam',fs=13)
+s.box(110,362,600,26,'shoulder lane (widens only in jams)',dash=True,fs=12)
+s.circ(200,450,35,'side\ncircle'); s.circ(620,450,35,'side\ncircle')
+s.raw('<path d="M500,300 Q560,200 620,300" fill="none" stroke="black" stroke-width="2" stroke-dasharray="6,4"/>')
+s.text(640,250,'emergency loop lane',fs=12,anchor='start')
+s.raw('<path d="M250,620 Q250,760 410,760 Q570,760 570,620" fill="none" stroke="black" stroke-width="3"/>')
+s.circ(300,700,12,''); s.text(410,800,'half-pipe lane cross-section (slight decline)',fs=13)
+s.save(74)
+# 75
+s=S2('Suppl. 2/3')
+s.box(110,110,280,40,'+ lane'); s.box(110,160,280,40,'− lane'); s.text(250,230,'marks charge neutral carriers',fs=13)
+for i in range(3): s.raw(f'<rect x="{150+i*80}" y="205" width="20" height="8" fill="black"/>')
+s.box(430,110,280,90,'Bundling lane:\ngroup → later break down')
+s.raw('<rect x="110" y="300" width="280" height="50" rx="25" fill="white" stroke="black" stroke-width="2"/>'); s.line(120,325,380,325,arrow=False,dash=True); s.text(250,375,'clear / hollow pipe: laser or wires',fs=13)
+s.raw('<rect x="430" y="290" width="280" height="70" fill="white" stroke="black" stroke-width="2"/><rect x="440" y="300" width="260" height="50" fill="white" stroke="black" stroke-width="1" stroke-dasharray="3,3"/>')
+for i in range(6): s.raw(f'<polygon points="{460+i*40},335 {470+i*40},315 {480+i*40},335" fill="white" stroke="black" stroke-width="1.5"/>')
+s.text(570,385,'rifling-like prism shapes; coating + insulation',fs=12)
+s.box(110,460,150,70,'Plug\n(snap / screw)'); s.box(330,460,150,70,'Port'); s.circ(295,440,14,''); s.text(295,420,'primer',fs=12)
+s.line(260,495,328,495)
+s.box(540,450,170,90,'360° pin-\nperiscope probe\n(measure loss)')
+s.box(110,640,240,70,'Branch trunk'); s.box(470,640,240,70,'Rack node')
+s.poly([(350,675),(410,630),(410,720),(468,675)],dash=True); s.text(410,750,'wireless / free-space / through-material link',fs=13)
+s.save(75)
+# 76
+s=S2('Suppl. 1/1')
+s.box(110,140,600,60,'Main path')
+s.box(300,260,220,70,'Jam detector')
+s.line(410,200,410,258)
+for i,t in enumerate(['Recycle','Dump','Divert']): s.box(150+i*190,420,140,60,t); s.line(410,330,220+i*190,418)
+s.box(110,600,260,80,'Recovered heat\n(≤ unused remainder)'); s.box(450,600,260,80,'Conversion stage')
+s.line(370,640,448,640)
+s.save(76)
+# 77
+s=S2('Suppl. 1/1')
+s.raw('<rect x="110" y="120" width="320" height="220" fill="white" stroke="black" stroke-width="2"/><rect x="110" y="120" width="320" height="30" fill="white" stroke="black" stroke-width="2" stroke-dasharray="6,4"/>')
+s.text(270,140,'openable lid',fs=12); s.box(170,190,200,90,'Solid-state endpoint\nelectronics\n(no moving parts)')
+s.text(270,320,'non-stick fluid / gel / paste',fs=12,it=True)
+L=[('Ionizing semiconductor core'),('Noise-dampening material + shielding'),('Heat-to-conversion element'),('Radio element (optional)')]
+for i,t in enumerate(L): s.box(110,420+i*80,380,60,t)
+s.box(560,420,150,300,'Rack')
+s.line(490,450,558,450); s.text(525,440,'solid straight-through',fs=11)
+s.save(77)
+# 78
+s=S2('Suppl. 1/1')
+s.box(260,110,300,70,'Control layer')
+T=[('Priority preemption:\ncleared path'),('Lane shifting:\nopen a lane'),('Order / reorder stage\n(register type) at SerDes'),('Converter codes,\nresolution, jitter')]
+for i,t in enumerate(T):
+    x=110+(i%2)*330; y=280+(i//2)*170
+    s.box(x,y,270,100,t); s.line(410,180,x+135,y-2)
+s.save(78)
+# 79
+s=S2('Suppl. 1/1')
+s.box(110,140,600,500,'',dash=False); s.text(410,170,'Enclosure',fs=16)
+s.box(450,230,200,360,'Rack structure')
+s.line(40,400,448,400); s.text(230,385,'path straight through to rack',fs=13)
+s.save(79)
+print('ok')
+# 80 (FS-C, - capsule directional movements)
+s=S2('Suppl. 3/3')
+s.box(110,120,600,70,'Path (jam ahead)')
+s.raw('<ellipse cx="200" cy="320" rx="60" ry="35" fill="white" stroke="black" stroke-width="2"/><ellipse cx="200" cy="320" rx="80" ry="52" fill="none" stroke="black" stroke-width="2" stroke-dasharray="6,4"/>')
+s.text(200,325,'carrier',fs=13); s.text(200,395,'degradable capsule',fs=13)
+for (x2,y2,t) in [(200,215,'jump / hop'),(380,320,'forward boost'),(40,320,'backward'),(330,230,'diagonal'),(200,430,'side')]:
+    s.line(200 if x2==200 else (260 if x2>200 else 140),320 if x2!=200 else (268 if y2<320 else 372),x2,y2)
+    s.text(x2,y2-8 if y2<320 else y2+18,t,fs=12)
+s.raw('<path d="M430,520 Q430,720 560,720 Q690,720 690,520" fill="none" stroke="black" stroke-width="3"/>')
+s.raw('<ellipse cx="445" cy="600" rx="14" ry="26" fill="white" stroke="black" stroke-width="2"/>')
+s.text(560,770,'half-pipe lane: carrier pulls over and temporarily pins to a side wall',fs=12)
+s.text(560,790,'(or to a ceiling if present)',fs=12)
+s.box(110,560,230,80,'Control layer\n(helps time / trigger)')
+s.line(340,600,428,600,dash=True)
+s.text(408,880,'energy from the capsule only; losses counted',fs=13,it=True)
+s.save(80)

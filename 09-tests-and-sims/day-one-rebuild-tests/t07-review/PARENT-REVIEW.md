@@ -1,0 +1,1 @@
+Parent review: acceptable. Shared percentages and robust findings. Held back absolute MJ (model low), capital, byproduct dollars, retrofit dollars, storage and Syldrun figures (assumed inputs), and reverse-feed (reading uncertain).

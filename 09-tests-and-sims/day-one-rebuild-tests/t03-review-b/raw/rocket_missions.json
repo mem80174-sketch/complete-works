@@ -1,0 +1,88 @@
+{
+  "dv_leo_calibrated": 9839.8,
+  "results": [
+    {
+      "version": "Full rocket: hull-integrated cluster nozzle and lampshade skirt (closed overlap vs open gap)",
+      "message_ids": ";;61.txt:185-234",
+      "outcome": "mixed",
+      "key_result": "Calibrated Block 3 baseline: 100.0 t LEO (Block 2 published: 35 t). Closed-overlap hull nozzle (+2.0 t dry, +6 s vac Isp, -20 m/s drag): 108.4 t (+8.4 t); best (+12 s): 117.3 t (+17.3 t). Open-gap worst (+9.0 t dry, +0.5 s): 92.5 t (-7.5 t, loses).",
+      "baseline": "SpaceX Starship Block 3 (100 t reusable LEO, 3 SL + 3 Vac Raptor 3) and Block 2 (35 t)",
+      "break_even": "Wins on LEO payload only if closed-overlap lip keeps dry-mass penalty <= +3 t AND achieves >= +3 s net vac Isp over Raptor 3 Vac bells without thermal-seal failure",
+      "limits": "No wind-tunnel or hot-fire test of slide-down skirt seal in Mach 25 reentry plasma; SL Isp is lower (-6 to -14 s) so booster stage cannot use it",
+      "data": {
+        "baseline_t": 100.0,
+        "mid_closed_t": 108.4,
+        "best_closed_t": 117.3,
+        "open_worst_t": 92.5,
+        "dv_cal": 9839.8
+      }
+    },
+    {
+      "version": "Modular splittable ship with push-and-twist interlock ring and seam purge",
+      "message_ids": ";61.txt:490-610",
+      "outcome": "mixed",
+      "key_result": "Lighter than a bolted flange (-38 to -133 kg per ring), but vs Starship welded 304L steel barrel, two 9 m rings + mid-gap reentry purge add 1.81 t dry mass (LEO payload 98.2 t vs 100.0 t, -1.8 t). Value is on-orbit pod separation and modular swaps, not mass savings.",
+      "baseline": "Starship continuous welded 304L stainless-steel hull (0 kg flange/seam purge)",
+      "break_even": "Worth the 1.81 t mass penalty only when mission needs in-orbit separation of crew, cargo, or escape pods",
+      "limits": "Reentry plasma leak through 0.4 mm ring seam is modeled by 1D slot flow; needs arc-jet seal test",
+      "data": {
+        "extra_dry_t": 1.81,
+        "leo_payload_t": 98.2
+      }
+    },
+    {
+      "version": "Self-landing Mars drop pods (bare 9 m vs 13 m flared lampshade decelerator)",
+      "message_ids": ";61.txt:885-940",
+      "outcome": "mixed",
+      "key_result": "Bare 9 m pod loses (fails Mars EDL: 1,524 m/s at 4 km). Flared 13 m pod (25 t entry) uses 5.6 t SRP propellant + 4.2 t hardware to land 15.2 t cargo (60.7% mass efficiency). Delivers less single-site bulk tonnage than landing whole Starship (45.5 t across 3 pods vs 100 t single-site), but reaches multiple sites and keeps main ship safe in orbit.",
+      "baseline": "SpaceX Starship whole-ship Mars EDL (100 to 150 t to one site, landing 120 t dry ship on raw regolith)",
+      "break_even": "Wins for Trip-1 pre-positioning (catcher parts, robots, scout gear) and multi-site drops; loses on bulk single-site tonnage once a catcher or pad exists",
+      "limits": "Uses 61.txt 6-DOF terminal velocity (688 m/s) with independent rocket-equation SRP check; Mars SRP plume-shock interaction needs flight test",
+      "data": {
+        "m_pod_prop_t": 5.63,
+        "m_pod_cargo_t": 15.17
+      }
+    },
+    {
+      "version": "Catcher V2 with screw-jack lowering vs Starship landing legs (Mars and Moon)",
+      "message_ids": "-;53.txt:19-78",
+      "outcome": "mixed",
+      "key_result": "Trip 1 spends 18 t cargo to deliver the 6-pod catcher + 1.5 t screw-jack kit. Breaks even vs 4.5 t/ship landing legs at Flight 4, and saves +27 t across 10 landings while raising nozzles well above raw regolith.",
+      "baseline": "Starship deployable landing legs (3.5 to 6.0 t per ship, mid 4.5 t, landing directly on raw regolith)",
+      "break_even": "Breaks even at 4.0 landings at one base; loses for 1 to 3 one-off exploration landings, beats legs for any permanent Mars or Moon base (>=5 flights)",
+      "limits": "Assumes autonomous builder robots install helical augers and assemble 6 pods before Ship 2 arrives; Mars/Moon regolith bearing strength varies by site",
+      "data": {
+        "catcher_t": 18.0,
+        "legs_t": 4.5,
+        "breakeven_flights": 4.0,
+        "net_10_flights_t": 27.0
+      }
+    },
+    {
+      "version": "Mars and Moon mission plans: depot + catcher + drop pods vs Earth-orbit tow vs Starship baseline",
+      "message_ids": "-;;",
+      "outcome": "mixed",
+      "key_result": "Calibrated Mars cargo (1,200 t usable LEO prop, 6.1 km/s fast transit + EDL): Starship baseline 154.5 t (matches SpaceX 100 to 150 t target); project Trip-2+ leg-free via Catcher V2 159.0 t (+4.5 t/ship after 4-flight catcher payback); Earth-orbit tow of mini-ships 129.5 t (-25.0 t, loses due to extra hull dry mass). Moon one-way (900 t usable prop, 5.9 km/s): Starship 100.4 t vs project leg-free Catcher V2 104.9 t (+4.5 t/ship).",
+      "baseline": "SpaceX Starship orbital-refueling Mars (100 to 150 t) and Artemis HLS Moon (~100 t) architecture",
+      "break_even": "Catcher V2 + Trip-1 drop pods beat baseline on multi-flight base buildup (>=5 flights) and plume safety; towing mini-ships loses on payload efficiency unless staged drop-off is required",
+      "limits": "Calibrated single-stage rocket equation with usable LEO propellant after boil-off; does not model tanker launch cadence cost or Mars ISRU Sabatier plant mass",
+      "data": {
+        "mars_ss_t": 154.5,
+        "mars_j_t2_t": 159.0,
+        "mars_j_tow_t": 129.5,
+        "moon_ss_t": 100.4,
+        "moon_j_t": 104.9
+      }
+    },
+    {
+      "version": "Unmeasured-material rocket and pod variants (Bundle 09 ceramic/slag-basalt, new mats, GEM, HyperIDs)",
+      "message_ids": ";;61.txt:1234-1275",
+      "outcome": "depends on an unmeasured property",
+      "key_result": "Not scored. Every 10 t of ship dry-mass reduction from lighter unmeasured hull/heat-shield materials adds ~+10 t to LEO reusable payload and ~+10 t to Mars/Moon surface cargo. Requires measured coupon strength, thermal-shock, and radiation-shielding data.",
+      "baseline": "Cold-worked 304L stainless steel + silica heat-shield tiles (SpaceX Starship published)",
+      "break_even": "Break-even: material must beat 304L steel strength-to-weight at cryogenic (90 K) AND reentry (1,400 K) temperatures while matching or beating tile cost/reuse",
+      "limits": "Bench material characterization and arc-jet testing required; zero win or loss assigned",
+      "data": {}
+    }
+  ]
+}

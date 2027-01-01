@@ -1,0 +1,745 @@
+{
+ "atoms": {
+  "his_dated_log_entries": 56,
+  "mapped": 56,
+  "unmapped": 0,
+  "words_in_chat_extracts": 7666,
+  "words_in_idea_log": 22531,
+  "chip_components": 32,
+  "cpu_package_pieces": 9,
+  "ppa_parts": {
+   "PPA-1": 5,
+   "PPA-2": 6,
+   "PPA-3": 6,
+   "PPA-4": 6,
+   "PPA-5": 5,
+   "PPA-6": 5
+  },
+  "structures_for_media": 16,
+  "rotor_sets": 10,
+  "materials": 341,
+  "material_categories": 18,
+  "places": 18,
+  "tiers": 3,
+  "gens": "Gen-1, 2, 2.5 (C/M/P)"
+ },
+ "join_verdicts": {
+  "cond": 25535,
+  "ok": 34536
+ },
+ "joins": {
+  "generated": 98208,
+  "passes rules": 60071,
+  "tested (a saved sweep or sim covers the slot)": 60071,
+  "blocked: material screen": 22896,
+  "blocked: melts or degrades in the place or slot": 870,
+  "blocked: not vacuum-safe": 419,
+  "blocked: freezes or embrittles in the place": 13952,
+  "x3_tiers_C_M_P": 294624
+ },
+ "slots": {
+  "TOP-TIM (paste or gel)": {
+   "old": null,
+   "new": 3.229,
+   "unit": "mm2K/W",
+   "verdict": "no change: the contact floor (about 3.2) is the limit; tungsten-filled liquid metal reaches 3.30 at one-sixtieth the cost",
+   "extra": {
+    "cheapest_equal": {
+     "matrix": "[REDACTED media A]",
+     "filler": "w",
+     "shape": "bimodal sphere",
+     "d_um": 3,
+     "phi": 0.6,
+     "k": 54.262,
+     "R": 3.299,
+     "mat": "near",
+     "cost": 95.493,
+     "safety": 3,
+     "verdict": "cond",
+     "new_matrix": false,
+     "new_fill": true,
+     "cond": "N"
+    }
+   }
+  },
+  "SIDE-WRAP": {
+   "old": "pyrolytic graphite 100 um, g=6.0",
+   "new": "Pyrolytic graphite sheet (in-plane) g=6.0; best new-only Copper-tungsten (heat-spreader alloy) g=0.82",
+   "verdict": "no change: graphite sheet still wins; new metals reach about 14 percent of it",
+   "unit": "W/K"
+  },
+  "LOOP / CAVITY: single-phase": {
+   "old": "water 1,123 W per tower",
+   "new": "Water 1123.2 W",
+   "verdict": "no change: water stays best non-boiling; a dielectric (R245fa class, 538 W) costs half",
+   "unit": "W/tower"
+  },
+  "LOOP / CAVITY: boiling (the 'safer than ammonia or propane' ask)": {
+   "old": "ammonia 4207.4 W (toxic), propane 3161.5 W (flammable)",
+   "new": "R134a refrigerant 3161.5 W (A1 non-flammable, non-toxic; GWP and PFAS flags are for counsel)",
+   "verdict": "a safe fluid exists: R134a-class gives 75 percent of ammonia and 100 percent of propane; R1234yf 2945.9 W is mildly flammable (A2L)",
+   "unit": "W/tower"
+  },
+  "STORE": {
+   "old": "sodium acetate 506 J/cm3",
+   "new": "Sodium acetate trihydrate 506.0 J/cm3 (store table)",
+   "verdict": "no change in the best salt; paraffin, waxes and fats are the cheap new ones",
+   "unit": "J/cm3"
+  },
+  "COVER": {
+   "old": "Silica aerogel blanket 16.0 W/m2 in air",
+   "new": "Multilayer insulation (aluminised film, vacuum) 0.3 W/m2",
+   "verdict": "no change: space foil layers (MLI) win in vacuum, aerogel in air; down, kapok and wool are cheap natural fills but burn",
+   "unit": "W/m2"
+  },
+  "BOND-FILL": {
+   "old": "saved hybrid-bond layer",
+   "new": "sapphire film f=0.307",
+   "verdict": "tiny: bond interface is a 7 percent lever at most (tornado)",
+   "unit": ""
+  }
+ },
+ "newmedia_possible_by_family": {
+  "TS-M06": {
+   "n": 20,
+   "best": {
+    "id": "NM-G437",
+    "name": "carbon pitch fibre 5 vol% aligned in naac",
+    "scores": {
+     "heat": 1.0,
+     "cooling": 1.0,
+     "speed": 0.99,
+     "power": null,
+     "bits": null,
+     "light": null
+    },
+    "known_art": "fibre-filled ice (pykrete) is old; carbon-fibre and graphite PCM composites are published; fibre-ice as a heat spreader in PPA-2 and fibre-PCM for the stores is the structure, not mapped",
+    "joins": 3,
+    "flags": {
+     "organic_fibre": false
+    }
+   }
+  },
+  "TS-M08": {
+   "n": 3,
+   "best": {
+    "id": "NM-I728",
+    "name": "Fusible-alloy drops (Bi-Sn 138 C) 30 vol% in soyester: cold insulating, hot conducting",
+    "scores": {
+     "heat": 0.9,
+     "cooling": 0.9,
+     "speed": null,
+     "power": 0.82,
+     "bits": null,
+     "light": null
+    },
+    "known_art": "low-melt alloy thermal interface materials are known; a switch tied to the tower's own activity heat and the reverse mode is the idea space",
+    "joins": 2,
+    "flags": {
+     "switch": true
+    }
+   }
+  },
+  "TS-M04": {
+   "n": 18,
+   "best": {
+    "id": "NM-D289",
+    "name": "MR fluid (iron in oil), 0.5 T: slot valve gap 50 um, length 1 mm, as the flood gate plug (no moving gate)",
+    "scores": {
+     "heat": null,
+     "cooling": null,
+     "speed": 0.5,
+     "power": 1.0,
+     "bits": null,
+     "light": null
+    },
+    "known_art": "MR and ferrofluid valves and seals are known art; as the tower flood gate with the shielding is not mapped",
+    "joins": 3,
+    "flags": {
+     "holds_loop": true
+    }
+   }
+  },
+  "TS-M03": {
+   "n": 33,
+   "best": {
+    "id": "NM-C257",
+    "name": "water as coolant AND light guide in the hollow core, nanoporous silica film wall",
+    "scores": {
+     "heat": 0.5,
+     "cooling": 0.5,
+     "speed": 0.5,
+     "power": null,
+     "bits": 0.73,
+     "light": 0.64
+    },
+    "known_art": "liquid-core waveguides (Teflon AF with water) are known art; sharing the memory-tower hollow core between coolant and the data light is not mapped",
+    "joins": 3,
+    "flags": {
+     "two_jobs_one_channel": true,
+     "light_ok": true,
+     "removes_tradeoff": true
+    }
+   }
+  },
+  "TS-M01": {
+   "n": 63,
+   "best": {
+    "id": "NM-A002",
+    "name": "Aligned bn flakes in paraffin, field-aligned (eta 0.2, d 10 um, phi 0.5)",
+    "scores": {
+     "heat": 0.55,
+     "cooling": null,
+     "speed": 0.5,
+     "power": null,
+     "bits": 0.5,
+     "light": null
+    },
+    "known_art": "aligned BN or graphite flake composites are published art; the application to the tower top path with the magnets and organic matrices is not mapped",
+    "joins": 3,
+    "flags": {
+     "dielectric": true,
+     "beats_liquid_metal": true,
+     "metal_free": true
+    }
+   }
+  },
+  "TS-M02": {
+   "n": 15,
+   "best": {
+    "id": "NM-B241",
+    "name": "mgf2 0.5 um spacer behind a silicon prism face (45 deg TIR kept), then conductive paste",
+    "scores": {
+     "heat": 0.39,
+     "cooling": null,
+     "speed": 0.5,
+     "power": null,
+     "bits": 0.5,
+     "light": 0.5
+    },
+    "known_art": "low-index fluoride coatings and frustrated-TIR gaps are known optics; a heat path that stays TIR-safe is mapped in no file of the",
+    "joins": 2,
+    "flags": {
+     "tir_ok_45": true,
+     "removes_tradeoff": true
+    }
+   }
+  }
+ },
+ "newmedia_counts": {
+  "total": 771,
+  "possible": 152,
+  "trade_secret": 619
+ },
+ "ladder_n": 41,
+ "ladder": [
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K01",
+   "name": "HoldGate latch cell",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K02",
+   "name": "TwinPath path pair (short path for the common value, long path for the other)",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K03",
+   "name": "Path selector / switch",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K04",
+   "name": "Modulator and receiver pair",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K05",
+   "name": "Light source",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K06",
+   "name": "Laser gate (change-only light)",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K07",
+   "name": "Shutters and the cycling element (eye-test machine)",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K08",
+   "name": "Waveguide",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K09",
+   "name": "Prism and angles",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 0,
+   "kind": "chip",
+   "id": "K10",
+   "name": "Colour (wavelength) per layer",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 3,
+   "kind": "chip",
+   "id": "K11",
+   "name": "Tower height (layers)",
+   "slots": [
+    "TOP-TIM",
+    "SIDE-WRAP",
+    "BOND-FILL",
+    "CAVITY"
+   ],
+   "best": {
+    "TOP-TIM": "tungsten-filled liquid-metal paste (3.30) or the saved best (3.23): floor-limited",
+    "SIDE-WRAP": "pyrolytic graphite sheet (g 6.0), copper-tungsten as a cheap metal",
+    "BOND-FILL": "saved hybrid bond (7 percent lever)",
+    "CAVITY": "water (1,123 W) near-term; R134a-class boiling (3,161 W) ceiling"
+   }
+  },
+  {
+   "tier": 3,
+   "kind": "chip",
+   "id": "K12",
+   "name": "Tower column footprint and width",
+   "slots": [
+    "SIDE-WRAP",
+    "CAVITY"
+   ],
+   "best": {
+    "SIDE-WRAP": "pyrolytic graphite sheet (g 6.0), copper-tungsten as a cheap metal",
+    "CAVITY": "water (1,123 W) near-term; R134a-class boiling (3,161 W) ceiling"
+   }
+  },
+  {
+   "tier": 3,
+   "kind": "chip",
+   "id": "K13",
+   "name": "Hollow core",
+   "slots": [
+    "CAVITY"
+   ],
+   "best": {
+    "CAVITY": "water (1,123 W) near-term; R134a-class boiling (3,161 W) ceiling"
+   }
+  },
+  {
+   "tier": 3,
+   "kind": "chip",
+   "id": "K14",
+   "name": "Heat parts inside the tower",
+   "slots": [
+    "TOP-TIM",
+    "SIDE-WRAP",
+    "BOND-FILL",
+    "CAVITY"
+   ],
+   "best": {
+    "TOP-TIM": "tungsten-filled liquid-metal paste (3.30) or the saved best (3.23): floor-limited",
+    "SIDE-WRAP": "pyrolytic graphite sheet (g 6.0), copper-tungsten as a cheap metal",
+    "BOND-FILL": "saved hybrid bond (7 percent lever)",
+    "CAVITY": "water (1,123 W) near-term; R134a-class boiling (3,161 W) ceiling"
+   }
+  },
+  {
+   "tier": 2,
+   "kind": "chip",
+   "id": "K15",
+   "name": "Endpoint tile",
+   "slots": [
+    "BOND-FILL",
+    "TOP-TIM"
+   ],
+   "best": {
+    "BOND-FILL": "saved hybrid bond (7 percent lever)",
+    "TOP-TIM": "tungsten-filled liquid-metal paste (3.30) or the saved best (3.23): floor-limited"
+   }
+  },
+  {
+   "tier": 2,
+   "kind": "chip",
+   "id": "K16",
+   "name": "Hub tile (activity signal)",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 4,
+   "kind": "chip",
+   "id": "K17",
+   "name": "Base core",
+   "slots": [
+    "BOND-FILL",
+    "TOP-TIM"
+   ],
+   "best": {
+    "BOND-FILL": "saved hybrid bond (7 percent lever)",
+    "TOP-TIM": "tungsten-filled liquid-metal paste (3.30) or the saved best (3.23): floor-limited"
+   }
+  },
+  {
+   "tier": 4,
+   "kind": "chip",
+   "id": "K18",
+   "name": "Package: towers around / on top / sites",
+   "slots": [
+    "TOP-TIM",
+    "SIDE-WRAP"
+   ],
+   "best": {
+    "TOP-TIM": "tungsten-filled liquid-metal paste (3.30) or the saved best (3.23): floor-limited",
+    "SIDE-WRAP": "pyrolytic graphite sheet (g 6.0), copper-tungsten as a cheap metal"
+   }
+  },
+  {
+   "tier": 5,
+   "kind": "chip",
+   "id": "K19",
+   "name": "Pump (heat plus electric hybrid)",
+   "slots": [
+    "LOOP",
+    "MOVE"
+   ],
+   "best": {
+    "LOOP": "water loop today; R134a-class boiling ceiling; ammonia (4,207) only with counsel hazard review",
+    "MOVE": "gear pump at 20 mm and up (meets 43 mL/s), magnetic coupling for sealed cases"
+   }
+  },
+  {
+   "tier": 5,
+   "kind": "chip",
+   "id": "K20",
+   "name": "Flood gate (gravity valve; gas, liquid, solid, powder)",
+   "slots": [
+    "LOOP"
+   ],
+   "best": {
+    "LOOP": "water loop today; R134a-class boiling ceiling; ammonia (4,207) only with counsel hazard review"
+   }
+  },
+  {
+   "tier": 5,
+   "kind": "chip",
+   "id": "K21",
+   "name": "Coolant path, cold plate, manifold",
+   "slots": [
+    "LOOP",
+    "MOVE"
+   ],
+   "best": {
+    "LOOP": "water loop today; R134a-class boiling ceiling; ammonia (4,207) only with counsel hazard review",
+    "MOVE": "gear pump at 20 mm and up (meets 43 mL/s), magnetic coupling for sealed cases"
+   }
+  },
+  {
+   "tier": 5,
+   "kind": "chip",
+   "id": "K22",
+   "name": "Heat store, battery, heat reuse",
+   "slots": [
+    "STORE",
+    "HEATER"
+   ],
+   "best": {
+    "STORE": "sodium acetate in foam (506 J/cm3); waxes for cheap",
+    "HEATER": "resistive pack, no new medium"
+   }
+  },
+  {
+   "tier": 5,
+   "kind": "chip",
+   "id": "K23",
+   "name": "Magnets, shielding, spinning parts",
+   "slots": [
+    "COVER"
+   ],
+   "best": {
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure"
+   }
+  },
+  {
+   "tier": 5,
+   "kind": "chip",
+   "id": "K24",
+   "name": "Sound and vibration helpers",
+   "slots": [
+    "COVER"
+   ],
+   "best": {
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure"
+   }
+  },
+  {
+   "tier": 5,
+   "kind": "chip",
+   "id": "K25",
+   "name": "Covers, insulation, foil, powders",
+   "slots": [
+    "COVER",
+    "SURFACE"
+   ],
+   "best": {
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure",
+    "SURFACE": "radiator face: aluminium or graphite; cuni 90/10 sheet where fouling matters"
+   }
+  },
+  {
+   "tier": 5,
+   "kind": "chip",
+   "id": "K26",
+   "name": "Power parts (IVR, bus, outlets)",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 5,
+   "kind": "chip",
+   "id": "K27",
+   "name": "Fan and the freed space",
+   "slots": [
+    "COVER",
+    "STORE"
+   ],
+   "best": {
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure",
+    "STORE": "sodium acetate in foam (506 J/cm3); waxes for cheap"
+   }
+  },
+  {
+   "tier": 6,
+   "kind": "chip",
+   "id": "K28",
+   "name": "Tray, rack, campus",
+   "slots": [
+    "LOOP"
+   ],
+   "best": {
+    "LOOP": "water loop today; R134a-class boiling ceiling; ammonia (4,207) only with counsel hazard review"
+   }
+  },
+  {
+   "tier": 7,
+   "kind": "chip",
+   "id": "K29",
+   "name": "Radiator and vacuum parts",
+   "slots": [
+    "SURFACE",
+    "MOVE",
+    "COVER"
+   ],
+   "best": {
+    "SURFACE": "radiator face: aluminium or graphite; cuni 90/10 sheet where fouling matters",
+    "MOVE": "gear pump at 20 mm and up (meets 43 mL/s), magnetic coupling for sealed cases",
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure"
+   }
+  },
+  {
+   "tier": 7,
+   "kind": "chip",
+   "id": "K30",
+   "name": "Enclosure",
+   "slots": [
+    "COVER",
+    "SHELL"
+   ],
+   "best": {
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure",
+    "SHELL": "foam-glass cell, fibre-ice, geopolymer (no change)"
+   }
+  },
+  {
+   "tier": 1,
+   "kind": "chip",
+   "id": "K31",
+   "name": "Spare lanes and reroute",
+   "slots": [
+    "TOP-TIM"
+   ],
+   "best": {
+    "TOP-TIM": "tungsten-filled liquid-metal paste (3.30) or the saved best (3.23): floor-limited"
+   }
+  },
+  {
+   "tier": 1,
+   "kind": "chip",
+   "id": "K32",
+   "name": "Special variants (cryo, rad-hard, tamper)",
+   "slots": [
+    "COVER",
+    "STORE"
+   ],
+   "best": {
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure",
+    "STORE": "sodium acetate in foam (506 J/cm3); waxes for cheap"
+   }
+  },
+  {
+   "tier": 100,
+   "kind": "cpu package",
+   "id": "CPU0",
+   "name": "Single storage element on one optical lane",
+   "slots": [],
+   "best": {}
+  },
+  {
+   "tier": 101,
+   "kind": "cpu package",
+   "id": "CPU1",
+   "name": "Tested and sorted single tile before bonding",
+   "slots": [
+    "TOP-TIM"
+   ],
+   "best": {
+    "TOP-TIM": "tungsten-filled liquid-metal paste (3.30) or the saved best (3.23): floor-limited"
+   }
+  },
+  {
+   "tier": 102,
+   "kind": "cpu package",
+   "id": "CPU2",
+   "name": "Handheld or wearable package, 1 tower",
+   "slots": [
+    "COVER",
+    "STORE"
+   ],
+   "best": {
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure",
+    "STORE": "sodium acetate in foam (506 J/cm3); waxes for cheap"
+   }
+  },
+  {
+   "tier": 103,
+   "kind": "cpu package",
+   "id": "CPU3",
+   "name": "Laptop, workstation or edge package, 1/2/4 towers",
+   "slots": [
+    "TOP-TIM",
+    "SIDE-WRAP",
+    "COVER",
+    "HEATER"
+   ],
+   "best": {
+    "TOP-TIM": "tungsten-filled liquid-metal paste (3.30) or the saved best (3.23): floor-limited",
+    "SIDE-WRAP": "pyrolytic graphite sheet (g 6.0), copper-tungsten as a cheap metal",
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure",
+    "HEATER": "resistive pack, no new medium"
+   }
+  },
+  {
+   "tier": 104,
+   "kind": "cpu package",
+   "id": "CPU4",
+   "name": "CPU package v2: processor plus towers with the later pieces (one-window-early gate, 1,080/",
+   "slots": [
+    "LOOP",
+    "MOVE",
+    "STORE",
+    "COVER"
+   ],
+   "best": {
+    "LOOP": "water loop today; R134a-class boiling ceiling; ammonia (4,207) only with counsel hazard review",
+    "MOVE": "gear pump at 20 mm and up (meets 43 mL/s), magnetic coupling for sealed cases",
+    "STORE": "sodium acetate in foam (506 J/cm3); waxes for cheap",
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure"
+   }
+  },
+  {
+   "tier": 105,
+   "kind": "cpu package",
+   "id": "CPU5",
+   "name": "Fanless all-techniques package: freed fan volume used for pump, heat-to-energy, shutter, c",
+   "slots": [
+    "COVER",
+    "STORE",
+    "MOVE",
+    "HEATER"
+   ],
+   "best": {
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure",
+    "STORE": "sodium acetate in foam (506 J/cm3); waxes for cheap",
+    "MOVE": "gear pump at 20 mm and up (meets 43 mL/s), magnetic coupling for sealed cases",
+    "HEATER": "resistive pack, no new medium"
+   }
+  },
+  {
+   "tier": 106,
+   "kind": "cpu package",
+   "id": "CPU6",
+   "name": "Tray or rack package, 12 to 24 sites",
+   "slots": [
+    "LOOP",
+    "MOVE"
+   ],
+   "best": {
+    "LOOP": "water loop today; R134a-class boiling ceiling; ammonia (4,207) only with counsel hazard review",
+    "MOVE": "gear pump at 20 mm and up (meets 43 mL/s), magnetic coupling for sealed cases"
+   }
+  },
+  {
+   "tier": 107,
+   "kind": "cpu package",
+   "id": "CPU7",
+   "name": "Campus package and vacuum or orbital enclosure",
+   "slots": [
+    "LOOP",
+    "SURFACE",
+    "COVER",
+    "STORE"
+   ],
+   "best": {
+    "LOOP": "water loop today; R134a-class boiling ceiling; ammonia (4,207) only with counsel hazard review",
+    "SURFACE": "radiator face: aluminium or graphite; cuni 90/10 sheet where fouling matters",
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure",
+    "STORE": "sodium acetate in foam (506 J/cm3); waxes for cheap"
+   }
+  },
+  {
+   "tier": 108,
+   "kind": "cpu package",
+   "id": "CPU8",
+   "name": "Quantum-rack control build (classical or optical side only; no qubit, no error correction,",
+   "slots": [
+    "COVER",
+    "STORE"
+   ],
+   "best": {
+    "COVER": "aerogel (air), MLI foil (vacuum); down, kapok, wool only below fire exposure",
+    "STORE": "sodium acetate in foam (506 J/cm3); waxes for cheap"
+   }
+  }
+ ]
+}

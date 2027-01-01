@@ -1,0 +1,673 @@
+{
+ "G1_arrangement": {
+  "note": "121 mm2 towers, 1 mm gaps, 3 mm border, 1 mm GPU keep-out; GPU modelled as one square die of 1600 (T3) / 3200 (T4) mm2 (A). The tower model fixes 12 towers around (+12 on top), so extra SITES only matter for bigger builds; FIRST-RING sites and distance matter for base-hop loss.",
+  "rows": {
+   "T3 Datacentre|square grid": {
+    "sites": 79,
+    "first_ring": 0,
+    "mean_dist_12_nearest_mm": 10.2
+   },
+   "T3 Datacentre|hex honeycomb": {
+    "sites": 76,
+    "first_ring": 3,
+    "mean_dist_12_nearest_mm": 9.8
+   },
+   "T3 Datacentre|round on hex lattice": {
+    "sites": 80,
+    "first_ring": 4,
+    "mean_dist_12_nearest_mm": 8.5
+   },
+   "T3 Datacentre|rect 2:1 brick": {
+    "sites": 75,
+    "first_ring": 3,
+    "mean_dist_12_nearest_mm": 10.5
+   },
+   "T3 Datacentre|rect 4:1 brick": {
+    "sites": 68,
+    "first_ring": 0,
+    "mean_dist_12_nearest_mm": 11.4
+   },
+   "T3 Datacentre|rect 4:1 sunburst": {
+    "sites": 84,
+    "first_ring": 24,
+    "mean_dist_12_nearest_mm": 12.0,
+    "note": "24 radial 4:1 towers touching the GPU + 60 square towers further out"
+   },
+   "T3 Datacentre|rect 8:1 sunburst": {
+    "sites": 80,
+    "first_ring": 32,
+    "mean_dist_12_nearest_mm": 16.6,
+    "note": "32 radial 8:1 towers touching the GPU + 48 square towers further out"
+   },
+   "T3 Datacentre|rect 3:1 sunburst": {
+    "sites": 80,
+    "first_ring": 20,
+    "mean_dist_12_nearest_mm": 10.5,
+    "note": "20 radial 3:1 towers touching the GPU + 60 square towers further out"
+   },
+   "T4 Hyperscale|square grid": {
+    "sites": 118,
+    "first_ring": 0,
+    "mean_dist_12_nearest_mm": 11.2
+   },
+   "T4 Hyperscale|hex honeycomb": {
+    "sites": 120,
+    "first_ring": 4,
+    "mean_dist_12_nearest_mm": 10.8
+   },
+   "T4 Hyperscale|round on hex lattice": {
+    "sites": 107,
+    "first_ring": 6,
+    "mean_dist_12_nearest_mm": 9.3
+   },
+   "T4 Hyperscale|rect 2:1 brick": {
+    "sites": 121,
+    "first_ring": 5,
+    "mean_dist_12_nearest_mm": 7.0
+   },
+   "T4 Hyperscale|rect 4:1 brick": {
+    "sites": 108,
+    "first_ring": 4,
+    "mean_dist_12_nearest_mm": 9.2
+   },
+   "T4 Hyperscale|rect 4:1 sunburst": {
+    "sites": 120,
+    "first_ring": 36,
+    "mean_dist_12_nearest_mm": 12.0,
+    "note": "36 radial 4:1 towers touching the GPU + 84 square towers further out"
+   },
+   "T4 Hyperscale|rect 8:1 sunburst": {
+    "sites": 114,
+    "first_ring": 48,
+    "mean_dist_12_nearest_mm": 16.6,
+    "note": "48 radial 8:1 towers touching the GPU + 66 square towers further out"
+   },
+   "T4 Hyperscale|rect 3:1 sunburst": {
+    "sites": 122,
+    "first_ring": 32,
+    "mean_dist_12_nearest_mm": 10.5,
+    "note": "32 radial 3:1 towers touching the GPU + 90 square towers further out"
+   }
+  },
+  "second_method_bounds": {
+   "T3 Datacentre": {
+    "area_bound_square": 100,
+    "sunburst_ring_bound_4to1": 25,
+    "sunburst_ring_bound_8to1": 34,
+    "square_ring_bound": 18
+   },
+   "T4 Hyperscale": {
+    "area_bound_square": 148,
+    "sunburst_ring_bound_4to1": 36,
+    "sunburst_ring_bound_8to1": 47,
+    "square_ring_bound": 23
+   }
+  }
+ },
+ "G2_gpu_outline": {
+  "note": "perimeter = room for towers touching the GPU (beachfront). Check: rect r:1 perimeter = 2(1+r)/(2 sqrt r) x square (analytic, same numbers)",
+  "rows": {
+   "800 mm2|square": {
+    "perimeter_mm": 113.1,
+    "rel": 1.0,
+    "radial_4to1_first_ring": 17
+   },
+   "800 mm2|rect 1.27:1 (26x33 reticle shape)": {
+    "perimeter_mm": 113.9,
+    "rel": 1.007,
+    "radial_4to1_first_ring": 17
+   },
+   "800 mm2|rect 2:1": {
+    "perimeter_mm": 120.0,
+    "rel": 1.061,
+    "radial_4to1_first_ring": 18
+   },
+   "800 mm2|rect 3:1": {
+    "perimeter_mm": 130.6,
+    "rel": 1.155,
+    "radial_4to1_first_ring": 20
+   },
+   "800 mm2|two square dies side by side (1 mm gap)": {
+    "perimeter_mm": 122.0,
+    "rel": 1.078
+   },
+   "1600 mm2|square": {
+    "perimeter_mm": 160.0,
+    "rel": 1.0,
+    "radial_4to1_first_ring": 24
+   },
+   "1600 mm2|rect 1.27:1 (26x33 reticle shape)": {
+    "perimeter_mm": 161.1,
+    "rel": 1.007,
+    "radial_4to1_first_ring": 24
+   },
+   "1600 mm2|rect 2:1": {
+    "perimeter_mm": 169.7,
+    "rel": 1.061,
+    "radial_4to1_first_ring": 26
+   },
+   "1600 mm2|rect 3:1": {
+    "perimeter_mm": 184.8,
+    "rel": 1.155,
+    "radial_4to1_first_ring": 28
+   },
+   "1600 mm2|two square dies side by side (1 mm gap)": {
+    "perimeter_mm": 171.7,
+    "rel": 1.073
+   },
+   "3200 mm2|square": {
+    "perimeter_mm": 226.3,
+    "rel": 1.0,
+    "radial_4to1_first_ring": 34
+   },
+   "3200 mm2|rect 1.27:1 (26x33 reticle shape)": {
+    "perimeter_mm": 227.9,
+    "rel": 1.007,
+    "radial_4to1_first_ring": 35
+   },
+   "3200 mm2|rect 2:1": {
+    "perimeter_mm": 240.0,
+    "rel": 1.061,
+    "radial_4to1_first_ring": 36
+   },
+   "3200 mm2|rect 3:1": {
+    "perimeter_mm": 261.3,
+    "rel": 1.155,
+    "radial_4to1_first_ring": 40
+   },
+   "3200 mm2|two square dies side by side (1 mm gap)": {
+    "perimeter_mm": 242.0,
+    "rel": 1.069
+   }
+  }
+ },
+ "G3_dies_per_wafer": {
+  "note": "300 mm wafer, 3 mm edge exclusion (147 mm usable radius), 0.1 mm scribe (A). Formula = standard pi R^2/A - pi d/sqrt(2A) (second method, square only). Hex/curved outlines need plasma or laser dicing (A). Same area -> same defect yield (Poisson) for all shapes; long thin dies have higher warp/handling risk (A).",
+  "rows": {
+   "rect 1:1, 50 mm2": {
+    "count": 1246,
+    "formula": 1265
+   },
+   "rect 2:1, 50 mm2": {
+    "count": 1240,
+    "formula": 1265
+   },
+   "rect 4:1, 50 mm2": {
+    "count": 1221,
+    "formula": 1265
+   },
+   "rect 8:1, 50 mm2": {
+    "count": 1186,
+    "formula": 1265
+   },
+   "hexagon, 50 mm2": {
+    "count": 1257,
+    "formula": null
+   },
+   "rect 1:1, 121 mm2": {
+    "count": 506,
+    "formula": 502
+   },
+   "rect 2:1, 121 mm2": {
+    "count": 502,
+    "formula": 502
+   },
+   "rect 4:1, 121 mm2": {
+    "count": 490,
+    "formula": 502
+   },
+   "rect 8:1, 121 mm2": {
+    "count": 473,
+    "formula": 502
+   },
+   "hexagon, 121 mm2": {
+    "count": 507,
+    "formula": null
+   }
+  }
+ },
+ "G4_shaft_beams": {
+  "note": "beams at fixed minimum pitch (crosstalk set by pitch, A). Analytic infinite-lattice gain 2/sqrt3-1 = 15.5 % (second method).",
+  "rows": {
+   "round shaft 0.5 mm, 20 um beam pitch": {
+    "square_lattice": 448,
+    "hex_lattice": 524,
+    "gain_pct": 17.0
+   },
+   "round shaft 1.0 mm, 20 um beam pitch": {
+    "square_lattice": 1885,
+    "hex_lattice": 2174,
+    "gain_pct": 15.3
+   },
+   "round shaft 2.0 mm, 20 um beam pitch": {
+    "square_lattice": 7705,
+    "hex_lattice": 8887,
+    "gain_pct": 15.3
+   },
+   "square shaft 0.5 mm, 20 um beam pitch": {
+    "square_lattice": 576,
+    "hex_lattice": 686,
+    "gain_pct": 19.1
+   },
+   "square shaft 1.0 mm, 20 um beam pitch": {
+    "square_lattice": 2401,
+    "hex_lattice": 2793,
+    "gain_pct": 16.3
+   },
+   "square shaft 2.0 mm, 20 um beam pitch": {
+    "square_lattice": 9801,
+    "hex_lattice": 11286,
+    "gain_pct": 15.2
+   }
+  },
+  "analytic_gain_pct": 15.5
+ },
+ "G5_latch_detector_shape": {
+  "note": "Detector capacitance scales with area (A). Model latch: rate x capacitance ~ constant (5 fF->18, 3.6->25, 2.8->32 Gb/s). If the detector is half of the latch capacitance (A), a detector X % smaller gives about X/2 % more lane rate head-room.",
+  "rows": {
+   "round": {
+    "area_95pct_w0sq": 4.698,
+    "repeat_seed3402": 4.71,
+    "area_95pct_with_quarter_spot_offset": 5.261,
+    "rel_area_vs_round": 1.0
+   },
+   "octagon": {
+    "area_95pct_w0sq": 4.718,
+    "repeat_seed3402": 4.722,
+    "area_95pct_with_quarter_spot_offset": 5.276,
+    "rel_area_vs_round": 1.004
+   },
+   "hexagon": {
+    "area_95pct_w0sq": 4.744,
+    "repeat_seed3402": 4.762,
+    "area_95pct_with_quarter_spot_offset": 5.326,
+    "rel_area_vs_round": 1.01
+   },
+   "square": {
+    "area_95pct_w0sq": 4.989,
+    "repeat_seed3402": 5.011,
+    "area_95pct_with_quarter_spot_offset": 5.613,
+    "rel_area_vs_round": 1.062
+   }
+  },
+  "second_method_round_analytic_w0sq": 4.706
+ },
+ "G6_prism_geometry": {
+  "note": "TIR = total internal reflection: free, lossless turn if the facet angle exceeds the critical angle. Angular coupling loss for a 5 um mode-field radius at 1310 nm in glass (A); second method: same formula in silicon (n 3.5) gives 2.4x larger loss per degree (beam angle inside the material).",
+  "tir": {
+   "fused silica / glass (1310 nm)|air / vacuum": {
+    "45.0 deg facet": "TIR, angle margin 1.3 deg",
+    "54.74 deg facet": "TIR, angle margin 11.0 deg"
+   },
+   "fused silica / glass (1310 nm)|water-glycol coolant": {
+    "45.0 deg facet": "no TIR (needs mirror coating)",
+    "54.74 deg facet": "no TIR (needs mirror coating)"
+   },
+   "fused silica / glass (1310 nm)|polymer underfill": {
+    "45.0 deg facet": "no TIR (needs mirror coating)",
+    "54.74 deg facet": "no TIR (needs mirror coating)"
+   },
+   "fused silica / glass (1310 nm)|oxide cladding": {
+    "45.0 deg facet": "no TIR (needs mirror coating)",
+    "54.74 deg facet": "no TIR (needs mirror coating)"
+   },
+   "silicon (1310 nm)|air / vacuum": {
+    "45.0 deg facet": "TIR, angle margin 28.4 deg",
+    "54.74 deg facet": "TIR, angle margin 38.2 deg"
+   },
+   "silicon (1310 nm)|water-glycol coolant": {
+    "45.0 deg facet": "TIR, angle margin 22.7 deg",
+    "54.74 deg facet": "TIR, angle margin 32.4 deg"
+   },
+   "silicon (1310 nm)|polymer underfill": {
+    "45.0 deg facet": "TIR, angle margin 19.7 deg",
+    "54.74 deg facet": "TIR, angle margin 29.4 deg"
+   },
+   "silicon (1310 nm)|oxide cladding": {
+    "45.0 deg facet": "TIR, angle margin 20.6 deg",
+    "54.74 deg facet": "TIR, angle margin 30.3 deg"
+   },
+   "lithium niobate (ne, 1310 nm)|air / vacuum": {
+    "45.0 deg facet": "TIR, angle margin 17.2 deg",
+    "54.74 deg facet": "TIR, angle margin 27.0 deg"
+   },
+   "lithium niobate (ne, 1310 nm)|water-glycol coolant": {
+    "45.0 deg facet": "TIR, angle margin 6.7 deg",
+    "54.74 deg facet": "TIR, angle margin 16.4 deg"
+   },
+   "lithium niobate (ne, 1310 nm)|polymer underfill": {
+    "45.0 deg facet": "TIR, angle margin 0.7 deg",
+    "54.74 deg facet": "TIR, angle margin 10.4 deg"
+   },
+   "lithium niobate (ne, 1310 nm)|oxide cladding": {
+    "45.0 deg facet": "TIR, angle margin 2.6 deg",
+    "54.74 deg facet": "TIR, angle margin 12.3 deg"
+   },
+   "sapphire (1310 nm)|air / vacuum": {
+    "45.0 deg facet": "TIR, angle margin 10.2 deg",
+    "54.74 deg facet": "TIR, angle margin 19.9 deg"
+   },
+   "sapphire (1310 nm)|water-glycol coolant": {
+    "45.0 deg facet": "no TIR (needs mirror coating)",
+    "54.74 deg facet": "TIR, angle margin 5.3 deg"
+   },
+   "sapphire (1310 nm)|polymer underfill": {
+    "45.0 deg facet": "no TIR (needs mirror coating)",
+    "54.74 deg facet": "no TIR (needs mirror coating)"
+   },
+   "sapphire (1310 nm)|oxide cladding": {
+    "45.0 deg facet": "no TIR (needs mirror coating)",
+    "54.74 deg facet": "no TIR (needs mirror coating)"
+   },
+   "silicon nitride (1310 nm)|air / vacuum": {
+    "45.0 deg facet": "TIR, angle margin 14.9 deg",
+    "54.74 deg facet": "TIR, angle margin 24.7 deg"
+   },
+   "silicon nitride (1310 nm)|water-glycol coolant": {
+    "45.0 deg facet": "TIR, angle margin 3.2 deg",
+    "54.74 deg facet": "TIR, angle margin 12.9 deg"
+   },
+   "silicon nitride (1310 nm)|polymer underfill": {
+    "45.0 deg facet": "no TIR (needs mirror coating)",
+    "54.74 deg facet": "TIR, angle margin 6.0 deg"
+   },
+   "silicon nitride (1310 nm)|oxide cladding": {
+    "45.0 deg facet": "no TIR (needs mirror coating)",
+    "54.74 deg facet": "TIR, angle margin 8.2 deg"
+   }
+  },
+  "tilt_tolerance": {
+   "prism tilt 0.25 deg": {
+    "single_45deg_mirror_beam_error_deg": 0.5,
+    "loss_dB_single": 0.1,
+    "pentaprism_beam_error_deg": 0.0,
+    "loss_dB_pentaprism": "~0 (deviation fixed at 90 deg by two faces; only displacement)",
+    "roof_or_corner_cube": "retro-reflect, angle-invariant (180 deg)"
+   },
+   "prism tilt 0.5 deg": {
+    "single_45deg_mirror_beam_error_deg": 1.0,
+    "loss_dB_single": 0.4,
+    "pentaprism_beam_error_deg": 0.0,
+    "loss_dB_pentaprism": "~0 (deviation fixed at 90 deg by two faces; only displacement)",
+    "roof_or_corner_cube": "retro-reflect, angle-invariant (180 deg)"
+   },
+   "prism tilt 1.0 deg": {
+    "single_45deg_mirror_beam_error_deg": 2.0,
+    "loss_dB_single": 1.59,
+    "pentaprism_beam_error_deg": 0.0,
+    "loss_dB_pentaprism": "~0 (deviation fixed at 90 deg by two faces; only displacement)",
+    "roof_or_corner_cube": "retro-reflect, angle-invariant (180 deg)"
+   }
+  },
+  "check_silicon_1deg_loss_dB": 2.34
+ },
+ "G7_delay_geometry": {
+  "note": "Area is tiny next to a 121 mm2 die in every case; shape choice here is about loss and tolerance, not area. Path difference = 1 bit time (A; the TwinPath short/long paths with the HoldGate latch re-timing). Check: L = c / (rate x n_g), e.g. 32 Gb/s in Si (n_g 4.2) = 2.23 mm.",
+  "rows": {
+   "silicon waveguide|18 Gb/s": {
+    "extra_path_um": 3966,
+    "straight area um2": 7931,
+    "serpentine area um2": 15706,
+    "spiral (double, Archimedean) area um2": 8642
+   },
+   "silicon waveguide|32 Gb/s": {
+    "extra_path_um": 2231,
+    "straight area um2": 4461,
+    "serpentine area um2": 8820,
+    "spiral (double, Archimedean) area um2": 4998
+   },
+   "silicon waveguide|64 Gb/s": {
+    "extra_path_um": 1115,
+    "straight area um2": 2231,
+    "serpentine area um2": 4390,
+    "spiral (double, Archimedean) area um2": 2656
+   },
+   "silicon nitride waveguide|18 Gb/s": {
+    "extra_path_um": 8328,
+    "straight area um2": 33310,
+    "serpentine area um2": 194317,
+    "spiral (double, Archimedean) area um2": 66392
+   },
+   "silicon nitride waveguide|32 Gb/s": {
+    "extra_path_um": 4684,
+    "straight area um2": 18737,
+    "serpentine area um2": 109058,
+    "spiral (double, Archimedean) area um2": 51090
+   },
+   "silicon nitride waveguide|64 Gb/s": {
+    "extra_path_um": 2342,
+    "straight area um2": 9369,
+    "serpentine area um2": 52565,
+    "spiral (double, Archimedean) area um2": 41253
+   },
+   "glass free-space bounce|18 Gb/s": {
+    "extra_path_um": 11486,
+    "zig-zag 30 deg, lateral length um": 5743,
+    "zig-zag 45 deg, lateral length um": 8122,
+    "zig-zag 60 deg, lateral length um": 9947
+   },
+   "glass free-space bounce|32 Gb/s": {
+    "extra_path_um": 6461,
+    "zig-zag 30 deg, lateral length um": 3231,
+    "zig-zag 45 deg, lateral length um": 4569,
+    "zig-zag 60 deg, lateral length um": 5595
+   },
+   "glass free-space bounce|64 Gb/s": {
+    "extra_path_um": 3231,
+    "zig-zag 30 deg, lateral length um": 1615,
+    "zig-zag 45 deg, lateral length um": 2284,
+    "zig-zag 60 deg, lateral length um": 2798
+   }
+  }
+ },
+ "G8_channel_shapes": {
+  "note": "Laminar, fully developed, H1 boundary (Shah & London 1978 values, A). 0.5 mm layer, 50 um walls, fin efficiency 1 (optimistic for thin tall fins in silicon OK, k 150). Second method: Shah & London rectangular-duct polynomial reproduces the table to <0.5 %.",
+  "rows": {
+   "circle": {
+    "Nu_table": 4.364,
+    "fRe_table": 64.0,
+    "Nu_polynomial": null,
+    "fRe_polynomial": null,
+    "Dh_um": 450,
+    "G_footprint_W_m2K": 16452,
+    "flow_ml_s_per_cm_at_equal_pump": 4.487
+   },
+   "square": {
+    "Nu_table": 3.608,
+    "fRe_table": 56.91,
+    "Nu_polynomial": 3.61,
+    "fRe_polynomial": 56.92,
+    "Dh_um": 450,
+    "G_footprint_W_m2K": 17318,
+    "flow_ml_s_per_cm_at_equal_pump": 5.369
+   },
+   "hexagon": {
+    "Nu_table": 4.002,
+    "fRe_table": 60.22,
+    "Nu_polynomial": null,
+    "fRe_polynomial": null,
+    "Dh_um": 450,
+    "G_footprint_W_m2K": 14603,
+    "flow_ml_s_per_cm_at_equal_pump": 4.55
+   },
+   "equilateral triangle": {
+    "Nu_table": 3.111,
+    "fRe_table": 53.33,
+    "Nu_polynomial": null,
+    "fRe_polynomial": null,
+    "Dh_um": 300,
+    "G_footprint_W_m2K": 31307,
+    "flow_ml_s_per_cm_at_equal_pump": 3.569
+   },
+   "rect 2:1": {
+    "Nu_table": 4.123,
+    "fRe_table": 62.19,
+    "Nu_polynomial": 4.126,
+    "fRe_polynomial": 62.23,
+    "Dh_um": 300,
+    "G_footprint_W_m2K": 40480,
+    "flow_ml_s_per_cm_at_equal_pump": 3.264
+   },
+   "rect 4:1": {
+    "Nu_table": 5.331,
+    "fRe_table": 72.93,
+    "Nu_polynomial": 5.333,
+    "fRe_polynomial": 72.94,
+    "Dh_um": 180,
+    "G_footprint_W_m2K": 123023,
+    "flow_ml_s_per_cm_at_equal_pump": 1.664
+   },
+   "rect 8:1": {
+    "Nu_table": 6.49,
+    "fRe_table": 82.34,
+    "Nu_polynomial": 6.492,
+    "fRe_polynomial": 82.36,
+    "Dh_um": 100,
+    "G_footprint_W_m2K": 371075,
+    "flow_ml_s_per_cm_at_equal_pump": 0.761
+   }
+  }
+ },
+ "G9_manifold_layout": {
+  "note": "Flow imbalance between parallel cold plates / trays. 1.00 = perfect. Main rows: one header segment carrying the full flow loses 0.3 x a branch's loss (A). Check rows: 0.1 (generous headers) and 1.0 (tight headers).",
+  "rows": {
+   "N=8|header ratio 0.3|U-type (in/out same end)": {
+    "max_over_min": 1.587
+   },
+   "N=8|header ratio 0.3|Z-type / reverse-return": {
+    "max_over_min": 1.229
+   },
+   "N=8|header ratio 0.3|centre-fed (T)": {
+    "max_over_min": 1.064,
+    "note": "inlet and outlet both at the middle: two half-length U-type headers (A)"
+   },
+   "N=8|header ratio 0.3|H-tree / fractal (equal paths)": {
+    "max_over_min": 1.0,
+    "note": "every branch has the same path length and fittings -> equal split by symmetry (exact for identical branches)"
+   },
+   "N=16|header ratio 0.3|U-type (in/out same end)": {
+    "max_over_min": 2.229
+   },
+   "N=16|header ratio 0.3|Z-type / reverse-return": {
+    "max_over_min": 1.548
+   },
+   "N=16|header ratio 0.3|centre-fed (T)": {
+    "max_over_min": 1.158,
+    "note": "inlet and outlet both at the middle: two half-length U-type headers (A)"
+   },
+   "N=16|header ratio 0.3|H-tree / fractal (equal paths)": {
+    "max_over_min": 1.0,
+    "note": "every branch has the same path length and fittings -> equal split by symmetry (exact for identical branches)"
+   }
+  },
+  "check": {
+   "N=8|header ratio 0.1|U-type (in/out same end)": {
+    "max_over_min": 1.208
+   },
+   "N=8|header ratio 0.1|Z-type / reverse-return": {
+    "max_over_min": 1.075
+   },
+   "N=8|header ratio 0.1|centre-fed (T)": {
+    "max_over_min": 1.022,
+    "note": "inlet and outlet both at the middle: two half-length U-type headers (A)"
+   },
+   "N=8|header ratio 0.1|H-tree / fractal (equal paths)": {
+    "max_over_min": 1.0,
+    "note": "every branch has the same path length and fittings -> equal split by symmetry (exact for identical branches)"
+   },
+   "N=8|header ratio 1.0|U-type (in/out same end)": {
+    "max_over_min": 2.779
+   },
+   "N=8|header ratio 1.0|Z-type / reverse-return": {
+    "max_over_min": 1.811
+   },
+   "N=8|header ratio 1.0|centre-fed (T)": {
+    "max_over_min": 1.207,
+    "note": "inlet and outlet both at the middle: two half-length U-type headers (A)"
+   },
+   "N=8|header ratio 1.0|H-tree / fractal (equal paths)": {
+    "max_over_min": 1.0,
+    "note": "every branch has the same path length and fittings -> equal split by symmetry (exact for identical branches)"
+   },
+   "N=16|header ratio 0.1|U-type (in/out same end)": {
+    "max_over_min": 1.444
+   },
+   "N=16|header ratio 0.1|Z-type / reverse-return": {
+    "max_over_min": 1.177
+   },
+   "N=16|header ratio 0.1|centre-fed (T)": {
+    "max_over_min": 1.054,
+    "note": "inlet and outlet both at the middle: two half-length U-type headers (A)"
+   },
+   "N=16|header ratio 0.1|H-tree / fractal (equal paths)": {
+    "max_over_min": 1.0,
+    "note": "every branch has the same path length and fittings -> equal split by symmetry (exact for identical branches)"
+   },
+   "N=16|header ratio 1.0|U-type (in/out same end)": {
+    "max_over_min": 4.756
+   },
+   "N=16|header ratio 1.0|Z-type / reverse-return": {
+    "max_over_min": 2.555
+   },
+   "N=16|header ratio 1.0|centre-fed (T)": {
+    "max_over_min": 1.496,
+    "note": "inlet and outlet both at the middle: two half-length U-type headers (A)"
+   },
+   "N=16|header ratio 1.0|H-tree / fractal (equal paths)": {
+    "max_over_min": 1.0,
+    "note": "every branch has the same path length and fittings -> equal split by symmetry (exact for identical branches)"
+   }
+  }
+ },
+ "G10_vents": {
+  "note": "Air face velocity 2 m/s (A). Two loss formulas side by side. Max open area for round holes: hex-staggered 90.7 %, square pattern 78.5 % (geometry, exact). Chevron adds ~1.2 per 90 deg turn (A). EMI: waveguide-below-cutoff ~27.3 dB per (depth/width) (A, rule of thumb).",
+  "rows": {
+   "round holes, hex-staggered, 50 % open": {
+    "K_idelchik": 4.37,
+    "K_borda_as_main_job": 4.31,
+    "dP_Pa_2ms": 10.5,
+    "EMI_waveguide_dB": null
+   },
+   "round holes, square pattern, 40 % open (max 78 % in theory)": {
+    "K_idelchik": 8.76,
+    "K_borda_as_main_job": 8.1,
+    "dP_Pa_2ms": 21.0,
+    "EMI_waveguide_dB": null
+   },
+   "slots / louvres, 60 % open": {
+    "K_idelchik": 2.26,
+    "K_borda_as_main_job": 2.45,
+    "dP_Pa_2ms": 5.4,
+    "EMI_waveguide_dB": null
+   },
+   "square wire mesh, 75 % open": {
+    "K_idelchik": 0.8,
+    "K_borda_as_main_job": 1.11,
+    "dP_Pa_2ms": 1.9,
+    "EMI_waveguide_dB": null
+   },
+   "hex honeycomb 3.2 mm cell, 12.7 deep, 95 %": {
+    "K_idelchik": 0.71,
+    "K_borda_as_main_job": 0.63,
+    "dP_Pa_2ms": 1.7,
+    "EMI_waveguide_dB": 108
+   },
+   "hex honeycomb 6.4 mm cell, 12.7 deep, 97 %": {
+    "K_idelchik": 0.2,
+    "K_borda_as_main_job": 0.16,
+    "dP_Pa_2ms": 0.5,
+    "EMI_waveguide_dB": 54
+   },
+   "chevron (light-tight) louvre, 50 % open, 2 turns": {
+    "K_idelchik": 6.77,
+    "K_borda_as_main_job": 6.71,
+    "dP_Pa_2ms": 16.2,
+    "EMI_waveguide_dB": null
+   }
+  },
+  "max_open_round_holes": {
+   "hex_staggered": 0.907,
+   "square": 0.785
+  }
+ }
+}

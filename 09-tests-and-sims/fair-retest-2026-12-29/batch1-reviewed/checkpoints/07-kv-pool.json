@@ -1,0 +1,20 @@
+{
+ "name": "Four-mode computing and shared memory pool",
+ "verdict": "No better",
+ "code": [
+  "07-kv-pool/kv2.py",
+  "07-kv-pool/kv3.py",
+  "07-kv-pool/exact.py",
+  "07-kv-pool/modeD_variants.py",
+  "07-kv-pool/arb3.py"
+ ],
+ "summary": [
+  "What it claims: an extra shared pool of saved conversation memory that many hosts read, with a heat score from access count, age and number of sharers, priority queues with per-host credits, and a power-limited compute mode.",
+  "Baseline: a Mooncake or CXL style shared pool of the same size with standard eviction, standard priority queues, and a standard power-capping controller.",
+  "Result for the pool: on 16 hosts replaying public Mooncake traffic with 20,000 pooled blocks, time to first token was 0.761 seconds for the heat score against 0.764 for standard least-recently-used eviction and 0.754 for a known frequency-and-age score on conversation traffic. On tool-agent traffic it was 0.362 against 0.363 and 0.359. A softer mix of the same three inputs reached 0.756 and 0.358. Without any pool it was 0.987 and 0.476. That large gain comes from pooling itself, which is a known technique.",
+  "Result for the queues: with the same weights, the per-host credits matched a standard weighted fair queue at 67 microseconds for the slowest 1 percent of urgent reads. When one host sent half the traffic, the credits made that 84 against 70 microseconds.",
+  "Result for the compute mode: the filing allows other units to run at low clock. Using measured data, capping all units gives 11 to 18 percent more work than running only some at full power. A standard power-capping controller does the same thing.",
+  "Not tested: switching between modes, the hold-until-change optical tier and the tamper key handling.",
+  "Changed from the first pass: Worse became No better. The first pass took away the hosts' own memory and reread the pool on every step, which is not how the design works, and its power test ignored the low-clock option."
+ ]
+}

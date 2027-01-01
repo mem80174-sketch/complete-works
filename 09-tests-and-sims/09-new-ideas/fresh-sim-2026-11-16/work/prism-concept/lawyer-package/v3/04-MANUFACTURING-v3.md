@@ -1,0 +1,20 @@
+# v3 — Manufacturing guide updates (adds to ../06-MANUFACTURING-GUIDE.md, which is not edited)
+- **New parts:**
+  - **QD comb laser chips** (64 colours needs about 3–4 combs per channel group, from 2026 demos of 16–23 lines).
+  - **AWG / flat-top demux** on the SiN layer.
+  - **Sealed glass optical pillars** with AR coatings in the cooling die.
+  - **Graded pin-fin cooling die** (dense fins over the GPU hotspot map).
+  - **Interlayer cavities every 2 dies** (Best only).
+- **Process changes:**
+  - Hybrid bonding at ≤150 °C wherever TFLN is present (TFLN on the thick base die only).
+  - Two-row edge coupler layout.
+  - Optional backside power on the base die.
+- **Laser count (v3):**
+  - Lower loss (−1.5 / −3 dB) and 20–25 % WPE cut laser power per TB/s by about 46–75 % against §23.19 (computed, lineup_v3 vs prism_lineup).
+  - Gen-2 Best capped draws 12.1 kW at 1,382 TB/s, against §23.19's 12.2 kW at 940 TB/s.
+- **Suppliers:** unchanged from v1 (Applied/Besi, TSMC, SK hynix/Samsung/Micron, HyperLight/UMC, Lumentum/Coherent), plus QD comb laser makers. QD comb vendors are named in research only (the papers above), so check commercial availability before any contact. None have been contacted.
+- **Timeline (ESTIMATE):**
+  - Value is buildable with partners in about 3–5 years.
+  - Middle needs combs and 25 Gb/s latches: about 5–7 years.
+  - Best needs C3+ and graded dies: about 7–10 years.
+  - A bench demo of the prism split is the first milestone (2–4 months, about $5–20k of parts, ESTIMATE).

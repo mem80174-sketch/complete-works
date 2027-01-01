@@ -1,0 +1,170 @@
+{
+  "title": " public-property illustrations: endpoint-electronics card answers, combined from the rows and words only",
+  "inventorship": "100% the project. review is not a co-inventor.",
+  "honesty": {
+    "illustration_only": true,
+    "official_ev": false,
+    "headline_moved": false,
+    "cards_remain_open": true,
+    "new_serdes_dac_adc_mechanism_invented": false,
+    "u_at_most_1": true,
+    "each_pass_under_100_percent": true,
+    "recapture_at_most_unused_leftover": true,
+    "no_free_capacity": true,
+    "leftovers_unchanged": {
+      "path_cap": 1.167,
+      "store_feed": "1.198 / generous 1.258",
+      "CARD1_mid": "4.888 vs 5.000",
+      "CARD1_best": "18.476 vs 21.238",
+      "energy_door": "1.875 vs 2.8"
+    }
+  },
+  "isi_timing_guard": {
+    "sources": [
+      " Q2 words",
+      "#185 HTIMGRD1",
+      "HSYLTIM1 / HSYLCTL1 control layer only",
+      "#180 HPULCTRL1"
+    ],
+    "unguarded_rate": 1.0,
+    "unguarded_useful_mild_overlap_ser_0_25": 0.75,
+    "unguarded_useful_severe_overlap_ser_0_40": 0.6,
+    "guarded_rate": 0.714286,
+    "guarded_ser": 0.02,
+    "guarded_useful": 0.7,
+    "guard_helps_vs_mild_overlap": false,
+    "guard_helps_vs_severe_overlap": true,
+    "invents_capacity": false,
+    "note": "If done correctly, the spread does not overlap the following pulse. The useful rate is then limited by pulse width plus spread time. A control layer can time the launches; it invents no capacity. u at most 1."
+  },
+  "light_plus_slower_sync": {
+    "sources": [
+      " Q3 words",
+      "#187 HLTSYNC1",
+      "related #180 HPULCTRL1",
+      "related #176 HCONVMTR1",
+      "related #8 TwinPath"
+    ],
+    "light_rate": 80.0,
+    "electronics_rate": 32.0,
+    "slower_companion_rate": 40.0,
+    "useful_light_only_unsynced_limited_by_electronics": 32.0,
+    "useful_with_slower_sync": 32.0,
+    "raises_electronics_ceiling": false,
+    "note": "A slightly slower companion path can improve sync when light is faster than the endpoint, but useful throughput stays limited by the endpoint electronics or by the slower path. u at most 1. No free capacity."
+  },
+  "holdgates_at_clog_points": {
+    "sources": [
+      " Q3 words",
+      "#188 HHGCLG1",
+      "#9 HoldGate / H3",
+      "HIMPHG1",
+      "HINNERHG1"
+    ],
+    "burst_no_buffer": {
+      "useful_per_slot": 0.78,
+      "spilled": 12.0,
+      "end_buf": 0.0,
+      "released_from_buf": 0.0
+    },
+    "burst_holdgate_buf8": {
+      "useful_per_slot": 0.82,
+      "spilled": 4.0,
+      "end_buf": 0.0,
+      "released_from_buf": 8.0
+    },
+    "holdgate_helps_burst": true,
+    "steady_overload_no_buffer": {
+      "useful_per_slot": 1.0,
+      "spilled": 36.0,
+      "end_buf": 0.0,
+      "released_from_buf": 0.0
+    },
+    "steady_overload_holdgate": {
+      "useful_per_slot": 1.0,
+      "spilled": 28.0,
+      "end_buf": 8.0,
+      "released_from_buf": 0.0
+    },
+    "raises_ceiling": false,
+    "note": "A clog-point HoldGate is a quick store-then-release buffer. It can absorb a burst and adds latency. u at most 1. It does not raise the endpoint-electronics bandwidth ceiling. Things arriving too fast still jam if the mean exceeds cap."
+  },
+  "reorder_cost": {
+    "sources": [
+      " Q3 words: arriving out of order",
+      "related #179 HTETRIS1",
+      "related #185 HTIMGRD1"
+    ],
+    "in_order_useful": 0.95,
+    "out_of_order_after_tax": 0.874,
+    "reorder_tax": 0.08,
+    "note": "Arriving out of order causes time, energy, and heat waste. A reorder or reassembly cost is a tax, not a capacity gain."
+  },
+  "no_moving_parts_and_thermal": {
+    "sources": [
+      " Q4/Q5/Q6 words",
+      "#189 HNOMOVE1 / HNSFLUID1",
+      "#16 vacuum",
+      "#12 / #13 cooling",
+      "#30 gels/pastes/fluids (the new media)",
+      "#110 coolant tunnels",
+      "#154 immersion housings",
+      "related #184 HNOISDP1"
+    ],
+    "snr_hot": 15.0,
+    "snr_cooler_signal_unchanged": 16.666667,
+    "shannon_hot": 4.0,
+    "shannon_cooler": 4.142958,
+    "ser_hot": 0.04,
+    "ser_cooler": 0.025,
+    "invents_serdes_dac_adc": false,
+    "invented_lifetime_number": false,
+    "note": "No-moving-parts can reduce wear from physical movement. Heat, use, spikes, hiccups, and messed-up bits also cause wear. The mats, non-stick fluids, an encasing that opens for access, and gel or paste around the casing can help heat and maybe conductivity, which can lower noise and help SNR. No invented lifetime number. This does not invent a new SerDes, DAC, or ADC."
+  },
+  "best_combine_from_his_rows": {
+    "sources": [
+      "#185 HTIMGRD1",
+      "#187 HLTSYNC1",
+      "#188 HHGCLG1",
+      "#189 HNOMOVE1 / HNSFLUID1",
+      "#184 HNOISDP1",
+      "#176 HCONVMTR1",
+      "#179 HPATTRN1",
+      "#180 HPULCTRL1",
+      "HSYLTIM1 / HSYLCTL1 control only",
+      "#119 recapture",
+      "#9 / HIMPHG1 / HINNERHG1",
+      "#16",
+      "#30",
+      "#154",
+      " words"
+    ],
+    "isi_guard_helps_vs_severe_overlap": true,
+    "holdgate_helps_burst": true,
+    "sync_raises_electronics_ceiling": false,
+    "cooler_shannon": 4.142958,
+    "recapture_of_unused_heat_or_energy": 0.05,
+    "syldrun_invents_capacity": false,
+    "new_serdes_dac_adc_mechanism": false,
+    "closes_CARD1_or_store_feed": false,
+    "note": "Best combine from the already-logged rows and words: Syldrun-timed pulse-spread guard, modified HoldGates at clog points, light plus a slightly slower sync path, noise dampener, recapture of unused leftover, and no-moving-parts plus the mats, non-stick fluids, encasing, gel or paste for heat and maybe conductivity. All stay bounded. None invents a new SerDes, DAC, or ADC. Official leftovers are unmoved."
+  },
+  "": {
+    "question_he_asked": "",
+    "already_on_record_that_address_parts": [
+      "HoldGates (#9 H3, HIMPHG1, HINNERHG1) and new #188 placement at clog points: store then release, not a SerDes",
+      "HSYLTIM1 / HSYLCTL1: timing and coordination as a control layer only",
+      "#185 timing guard so spreads do not overlap: ISI management, not a new ADC",
+      "#179 / #180 better pattern and pulse control, bounded by Shannon and noise",
+      "#176 / #178 converters and O-E, with real tax, not a SerDes",
+      "#184 noise dampener: raises SNR, adds no signal",
+      "#12, #13, #16, #30, #110, #154 and new #189: cooling, vacuum, gels, pastes, fluids, immersion, no-moving-parts packaging",
+      "#181 direction to combine the stuff to improve electronics"
+    ],
+    "does_not_already_invent": "A new or better SerDes, CAD/DAC, or ADC mechanism, or a new combo piece that is that mechanism, is not present as a traced invented device on the already-logged rows.",
+    "residual_gap": "Q1 as labeled remains a residual need on the existing endpoint-electronics card. No follow-up card is issued in this wrap because that card already holds the residual, and the other answers are now on the record so they are not re-asked.",
+    "new_mechanism_added_this_wrap": false
+  },
+  "any_combo_closes_CARD1_or_store_feed_on_paper": false,
+  "all_still_need_bench_measurement": true
+}

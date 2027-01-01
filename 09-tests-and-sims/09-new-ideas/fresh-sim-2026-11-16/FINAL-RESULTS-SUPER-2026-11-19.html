@@ -1,0 +1,657 @@
+<html><head><meta charset='utf-8'><style>body{font-family:Helvetica,Arial,sans-serif;font-size:10.5px;line-height:1.35;margin:18px} table{border-collapse:collapse;margin:6px 0;font-size:9.5px} td,th{border:1px solid #999;padding:2px 5px;vertical-align:top} th{background:#eee} h1{font-size:19px} h2{font-size:15px;border-bottom:1px solid #888;margin-top:16px} h3{font-size:12.5px} code{font-size:9.5px} pre{font-size:9px;white-space:pre-wrap}</style></head><body><h1>FINAL RESULTS: SUPER (19 Nov 2026)</h1>
+<p>Private to the project. This is a NEW results set; FINAL-RESULTS-2026-11-19 and every older file are kept unchanged as history. Claims files untouched. Labels: <strong>the</strong>, <strong>COMMON</strong> (allowed 19 Nov), <strong>optional-engineering</strong> (scored only in the sealed file). (A) = stand-in assumption. Nuclear is in its own secure files (no nuclear item changed this phase, so no nuclear file was updated).</p>
+<h2>Plain summary</h2>
+<ul>
+<li><strong>Loop finished: plateau reached.</strong> 4 full rounds (group 2 ran 10 refinement passes inside them, families 5). The last round improved nothing by more than 0.5% (combine r4 max 0.00%, group 2 pass 9 = pass 10, families +0.15%) and found no further fixable issue.</li>
+<li><strong>Flagship headline (the + COMMON), decode-70B, free tier: x4.96 / x5.80 / x6.76 (worst / middle / best) vs this morning's x4.32 / x4.60 / x5.26 = +14.7% / +26.0% / +28.5%.</strong></li>
+<li><strong>Why the middle result is x5.80 and not check-2's x6.40 (x5.80 is the correct number):</strong> check 2 let a better tower's extra package bandwidth multiply the memory multiple <em>on top of</em> the tier cap, so a cell labelled "m up to 8" was really getting 8 x the package-bandwidth ratio of the better tower (1.02x to 3.1x depending on the memory tier), and even the "m = 1 (iso-bandwidth)" tier reached x2.10. That broke the tier definitions. Round 1 fixed it: the delivered multiple may not exceed the tier cap (m = 1 stays iso-bandwidth). The check-2 run without [REDACTED media A] also gave x6.40, so the whole drop (x6.40 to x5.80) comes from this fix, not from removing any item. x5.80 is the honest, tier-consistent result; x6.40 overstated it.</li>
+<li><strong>What drives the gain:</strong> on decode, message path D (the light lanes + a common in-network method) accounts for essentially all of it: swapping only the message path back to today's gives back the whole +14.7 / +26.0 / +28.5%. Train and prefill gain only 0 to +2.7% (they are not message-bound in the model). With the cap, the tower options (W1/W2/W3) matter at the tower and package level (up to +82% tower heat, +18% Gen-1 package bandwidth) but add under 1.5% at the combine level, because the free tier already reaches its m = 8 cap.</li>
+<li><strong>No sealed (optional-engineering) item beats the flagship in the AI combine.</strong> In materials, some sealed items would raise single items (reported to the parent only, in the sealed file); none was adopted.</li>
+<li><strong>Checks:</strong> 17/17 final checks pass; Syldrun safety 10/10; Lane A matched truth on every final cell (see section 7).</li>
+</ul>
+<h2>1. Rounds and deltas</h2>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>What ran</th>
+<th>Biggest improvement over the previous round</th>
+<th>Fixes found and applied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>ultra combine (all knobs, every card option, qubit + qp in full) flag + sealed; group 2 pass 1; families pass 1; lock pass 1</td>
+<td>(start) flagship decode-70B middle x5.80</td>
+<td><strong>tier cap on delivered memory multiple</strong>; flagship excludes [REDACTED media A] pastes, Cu-diamond base and optional towers</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>group 2 pass 2 (midpoints next to each best; one step past room-limited edges, capped at 1.5x the top card option); families pass 2; lock full exhaustive truth (3,538,944 x 12 per cell); combine r2 (m = 5, 7 added)</td>
+<td>group 2 +11.8% (15 cells over 0.5%); families +6.3% (3 cells); combine +0.4%</td>
+<td>families Lane A seeded by the stage-1 screen (383 to 387/387); lock Lane A all-pairs sweep (now 9/9 = truth); combine truth found not global (24 cells lower)</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>group 2 passes 3-5; families passes 3-4; combine r3 with multi-seed truth + all-pairs polish + carry-forward</td>
+<td>group 2 +8.6% / +7.0% / +6.2%; families +0.97% / +0.19%; combine +1.8% (1 cell)</td>
+<td>combine truth fix</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>group 2 passes 6-10; families pass 5; lock r3; combine r4 (flag)</td>
+<td>group 2 +0.003% / +2.8% / +1.2% / 0 / 0 (passes 6-10); families +0.15%; combine max 0.00% (0 cells over 0.5%); lock identical</td>
+<td>combine Lane A gets the all-pairs sweep</td>
+</tr>
+</tbody>
+</table>
+<p>Stop rule: a full round with nothing over 0.5% and no fixable issue. Group 2 pass 9 = pass 10 exactly; families pass 5 max +0.15%; lock r2 = r3 exactly.</p>
+<h2>2. Chosen option per card (every option was in the search; the combine decided)</h2>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Chosen</th>
+<th>Result (worst / middle / best)</th>
+<th>Label</th>
+<th>LAWYER-CHECK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1 graphite</td>
+<td>50 um (70 um ties)</td>
+<td>tower +12% middle; combine within 0.2% (cap)</td>
+<td>COMMON + the</td>
+<td>maker k in the stack</td>
+</tr>
+<tr>
+<td>W2 sides</td>
+<td>all 4 sides</td>
+<td>2 sides loses up to 2.2% (decode-70B)</td>
+<td>the</td>
+<td>-</td>
+</tr>
+<tr>
+<td>W3 wall</td>
+<td>vapor-chamber wall, 4 sides</td>
+<td>tower +42 / +82 / +150%; combine energy up to +1.2%</td>
+<td>COMMON</td>
+<td>maker-unconfirmed; vapor-chamber prior art</td>
+</tr>
+<tr>
+<td>P1 baseplate (AI base)</td>
+<td>the-only plate Cu 5 mm (group 2); AI package base Si3N4 (speed) / Al2O3 (energy)</td>
+<td>Si3N4 +5.9 / +2.9 / +1.0% vs Cu; Al2O3 energy +10.3 / +9.4 / +9.7%</td>
+<td>the / COMMON</td>
+<td>-</td>
+</tr>
+<tr>
+<td>L1 message path</td>
+<td>D (both)</td>
+<td>decode-70B +14.7% / +26.0% / +28.5%; B alone +11.2% middle</td>
+<td>the (B) + COMMON (C)</td>
+<td>MOSAIC; in-network reduction prior art</td>
+</tr>
+<tr>
+<td>C1 cover</td>
+<td>300 mm among the card options; refined 230 / 330 / 510 mm</td>
+<td>M3 65.61 / 162.6 / 384.4</td>
+<td>the</td>
+<td>room limit is (A): needs the enclosure drawing</td>
+</tr>
+<tr>
+<td>V1 PPA-1</td>
+<td>800+250 / 900+300 among card options; refined 1,050 / 1,325 / 1,350 kWh, PIR 110 / 90 / 70 mm</td>
+<td>PPA-1 81.75 / 154.7 / 212.4 (+125.4% / +146.9% / +144.9% vs today)</td>
+<td>the</td>
+<td>beyond the card range; room limit (A)</td>
+</tr>
+<tr>
+<td>I1 PPA-2</td>
+<td>500 mm among card options; refined 750 mm (cap)</td>
+<td>PPA-2 5.919 / 13.79 / 22.5</td>
+<td>the</td>
+<td>at cap: needs enclosure drawing; ammonia safety</td>
+</tr>
+<tr>
+<td>H1 PPA-3</td>
+<td>D (1.5 mm, 60%), core 80-90 mm</td>
+<td>PPA-3 2.268 / 2.577 / 2.741</td>
+<td>the</td>
+<td>-</td>
+</tr>
+<tr>
+<td>S1 PPA-5</td>
+<td>160</td>
+<td>PPA-5 0.1021 / 0.1215 / 0.1305</td>
+<td>the</td>
+<td>solar &gt; 140 W/kg maker check</td>
+</tr>
+<tr>
+<td>T1 heat store</td>
+<td>60</td>
+<td>M2 474.7 / 551.5 / 590.1</td>
+<td>the</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Q1 weighting</td>
+<td>speed / energy: no secure link; equal and security-first: secure link + timing</td>
+<td>secure link costs 0.2% speed, risk x0.45 (A)</td>
+<td>the</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2>3. AI workloads (flagship, free tier m up to 8, speed weighting)</h2>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Flagship</th>
+<th>Today</th>
+<th>Gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>train-70B</td>
+<td>x2.61 / x2.77 / x3.05</td>
+<td>x2.61 / x2.74 / x2.97</td>
+<td>+0.0% / +1.0% / +2.7%</td>
+</tr>
+<tr>
+<td>train-405B</td>
+<td>x2.61 / x2.77 / x3.05</td>
+<td>x2.61 / x2.74 / x2.97</td>
+<td>+0.0% / +1.0% / +2.7%</td>
+</tr>
+<tr>
+<td>prefill-70B-8k</td>
+<td>x2.61 / x2.77 / x3.05</td>
+<td>x2.61 / x2.75 / x2.97</td>
+<td>+0.0% / +1.0% / +2.7%</td>
+</tr>
+<tr>
+<td>decode-70B-b256-8k</td>
+<td>x4.96 / x5.80 / x6.76</td>
+<td>x4.32 / x4.60 / x5.26</td>
+<td>+14.7% / +26.0% / +28.5%</td>
+</tr>
+<tr>
+<td>decode-405B-b256-8k</td>
+<td>x3.43 / x4.02 / x4.96</td>
+<td>x2.95 / x3.10 / x3.64</td>
+<td>+16.4% / +29.7% / +36.3%</td>
+</tr>
+<tr>
+<td>decode-MoE671B-b1024-8k</td>
+<td>x3.76 / x4.64 / x5.86</td>
+<td>x3.14 / x3.35 / x3.99</td>
+<td>+19.9% / +38.4% / +47.1%</td>
+</tr>
+</tbody>
+</table>
+<p>Decode-70B by weighting and tier (middle): m up to 8 (free)|speed: x5.80 (energy per token +70.2%); m up to 8 (free)|energy: x5.80 (energy per token +10.8%); m up to 8 (free)|equal: x5.79 (energy per token +69.0%); m up to 8 (free)|security-first: x5.79 (energy per token +42.2%).</p>
+<p>Flagship decode-70B middle settings: mem = Gen-2|near/C, omtune = saved, m = 8, tim = public, fz = 5, route = tuned, xchip = 1, brains = 1, core = 1, qubit = 0, base = si3n4, pyk = 1, qp = 1, ql = 0, tower = T0 saved (25 um, oxide bond, liquid metal top), msg = D.</p>
+<p>Model notes (A): message-path split h / cut values are stand-ins until a measured latency split exists; the tier cap is now enforced.</p>
+<h2>4. Materials and the original-six support items (group 2, room / chip / wear limits on, exhaustive truth)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Flagship pick (middle)</th>
+<th>Score worst / middle / best</th>
+<th>vs today</th>
+<th>vs check 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1-coolant</td>
+<td>kformate, 20, 1.75, 1</td>
+<td>63.19 / 83.07 / 257.4</td>
+<td>n/a / +481.5% / +800.8%</td>
+<td>+0.7% / +2.6% / +0.0%</td>
+</tr>
+<tr>
+<td>M2-heatstore</td>
+<td>naac, 60, 0.01, 6</td>
+<td>474.7 / 551.5 / 590.1</td>
+<td>+315.2% / +290.7% / +281.7%</td>
+<td>+5.5% / +5.5% / +5.5%</td>
+</tr>
+<tr>
+<td>M3-cover</td>
+<td>aerogel, 330</td>
+<td>65.61 / 162.6 / 384.4</td>
+<td>+83.7% / +133.2% / +222.4%</td>
+<td>+0.9% / +0.4% / +2.9%</td>
+</tr>
+<tr>
+<td>M4-surface</td>
+<td>basaltdust, 70, 0</td>
+<td>707.6 / 707.6 / 707.6</td>
+<td>+68.7% / +58.9% / +55.3%</td>
+<td>+0.0% / +0.0% / +0.0%</td>
+</tr>
+<tr>
+<td>M5-structural</td>
+<td>cfrp</td>
+<td>0.4545 / 0.5134 / 0.5444</td>
+<td>+228.0% / +243.4% / +252.5%</td>
+<td>+0.0% / +0.0% / +0.0%</td>
+</tr>
+<tr>
+<td>M6-baseplate</td>
+<td>cu, 5</td>
+<td>0.027 / 0.03421 / 0.03789</td>
+<td>+43.0% / +43.0% / +43.0%</td>
+<td>+0.0% / +0.0% / +0.0%</td>
+</tr>
+<tr>
+<td>M7-superconductor-link</td>
+<td>al, 40, 0.5</td>
+<td>0.07449 / 0.09269 / 0.1056</td>
+<td>+266.8% / +255.4% / +247.3%</td>
+<td>+0.0% / +0.0% / +0.0%</td>
+</tr>
+<tr>
+<td>PPA-1</td>
+<td>1325, NaIon, pir, 90, zeolite</td>
+<td>81.75 / 154.7 / 212.4</td>
+<td>+125.4% / +146.9% / +144.9%</td>
+<td>+11.2% / +33.3% / +38.5%</td>
+</tr>
+<tr>
+<td>PPA-2</td>
+<td>nanocellulose, 10, aerogel, 750, ammonia</td>
+<td>5.919 / 13.79 / 22.5</td>
+<td>+227.9% / +227.9% / +227.9%</td>
+<td>+25.4% / +25.4% / +25.4%</td>
+</tr>
+<tr>
+<td>PPA-3</td>
+<td>al, 1.5, foamglass, 80, 0.6</td>
+<td>2.268 / 2.577 / 2.741</td>
+<td>+99.7% / +99.0% / +98.6%</td>
+<td>+0.9% / +0.5% / +0.4%</td>
+</tr>
+<tr>
+<td>PPA-4</td>
+<td>55, 1.0, 70, 5, 2</td>
+<td>1.272 / 1.276 / 1.278</td>
+<td>+45.9% / +24.7% / +24.1%</td>
+<td>+0.0% / +0.0% / +0.0%</td>
+</tr>
+<tr>
+<td>PPA-5</td>
+<td>70, whitepaint, 0.22, 160, 2, 0</td>
+<td>0.1021 / 0.1215 / 0.1305</td>
+<td>+55.0% / +54.1% / +53.6%</td>
+<td>+1.2% / +1.5% / +1.6%</td>
+</tr>
+<tr>
+<td>PPA-6</td>
+<td>5, 0.95, 500, 1.0, 6, 0</td>
+<td>0.2168 / 0.3231 / 0.403</td>
+<td>+74.4% / +57.5% / +49.4%</td>
+<td>+0.0% / +0.0% / +0.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Range growth stopped at the cap (1.5x the top card option) for: PPA-1|kwh|best, PPA-2|t|worst, PPA-2|t|middle, PPA-2|t|best. These need the enclosure drawing before going further.</p>
+<h2>5. The other invention families (Lane A + exhaustive truth on refined grids)</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Cells</th>
+<th>Median gain vs the start</th>
+<th>Refinement gain vs the 19 Nov p7 truth (max / median)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cold</td>
+<td>3</td>
+<td>+56.6%</td>
+<td>+0.4% / +0.0%</td>
+</tr>
+<tr>
+<td>link2</td>
+<td>3</td>
+<td>+52.2%</td>
+<td>+1.3% / +0.5%</td>
+</tr>
+<tr>
+<td>photon2</td>
+<td>3</td>
+<td>+348.3%</td>
+<td>+6.5% / +2.0%</td>
+</tr>
+<tr>
+<td>ppa</td>
+<td>PPA-1</td>
+<td>-</td>
+<td>n/a (the start scores 0 in these cells)</td>
+</tr>
+<tr>
+<td>ppa</td>
+<td>PPA-2</td>
+<td>53</td>
+<td>+25.9%</td>
+</tr>
+<tr>
+<td>ppa</td>
+<td>PPA-3</td>
+<td>60</td>
+<td>+16.7%</td>
+</tr>
+<tr>
+<td>ppa</td>
+<td>PPA-4</td>
+<td>32</td>
+<td>+35.3%</td>
+</tr>
+<tr>
+<td>ppa</td>
+<td>PPA-5</td>
+<td>-</td>
+<td>n/a (the start scores 0 in these cells)</td>
+</tr>
+<tr>
+<td>ppa</td>
+<td>PPA-6</td>
+<td>51</td>
+<td>+20.7%</td>
+</tr>
+<tr>
+<td>qmem</td>
+<td>6</td>
+<td>+1755.4%</td>
+<td>+0.0% / +0.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Quantum and cold-stage picks (middle): coldest stage ['12.25', 'foil-aerogel stack', '0', '1000', '2']; linked holders ['2', 'mixed', 'all', '0.65', '0']; photon source ['pnr', '0.0575', '16', '1.0', '0', '0', 'volleys']; quantum memory A ['0', 'combo', '3', '1', '3', '250']. Nothing here claims a quantum advantage; export-control note stands.</p>
+<h2>6. Lock (the layers incl. game-board mazes #1021/#1022 and cipher encasing #0965; full exhaustive truth)</h2>
+<table>
+<thead>
+<tr>
+<th>Profile / case</th>
+<th>Gain vs saved lock</th>
+<th>Game boards</th>
+<th>Encasing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>max-hold</td>
+<td>worst</td>
+<td>+0.2%</td>
+<td>off</td>
+</tr>
+<tr>
+<td>max-hold</td>
+<td>mid</td>
+<td>+3.5%</td>
+<td>off</td>
+</tr>
+<tr>
+<td>max-hold</td>
+<td>best</td>
+<td>+3.3%</td>
+<td>off</td>
+</tr>
+<tr>
+<td>balanced</td>
+<td>worst</td>
+<td>+0.0%</td>
+<td>off</td>
+</tr>
+<tr>
+<td>balanced</td>
+<td>mid</td>
+<td>+4.3%</td>
+<td>off</td>
+</tr>
+<tr>
+<td>balanced</td>
+<td>best</td>
+<td>+5.3%</td>
+<td>off</td>
+</tr>
+<tr>
+<td>light</td>
+<td>worst</td>
+<td>+0.0%</td>
+<td>off</td>
+</tr>
+<tr>
+<td>light</td>
+<td>mid</td>
+<td>+1.2%</td>
+<td>off</td>
+</tr>
+<tr>
+<td>light</td>
+<td>best</td>
+<td>+7.2%</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<p>Game boards are not picked even with zero overlap with the existing mazes (exhaustive truth at overlap 0 and 0.4). Encasing must sit on top of vetted modern encryption.</p>
+<h2>7. Final checks and tests</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syldrun safety S1a: Lane A modules contain no network / subprocess / shell calls</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>Syldrun safety S1b: every file write in Lane A modules is a json/store/log in the work folders (list below)</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>Syldrun safety S1c: Lane A modules never name sealed, claims, rb_sealed, passphrase or secrets files</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>Syldrun safety S2-canary: audit hook works (canary file open was logged)</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>Syldrun safety S2a: dynamic: Lane A ran on 81 cells; zero network events</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>Syldrun safety S2b: dynamic: zero subprocess / shell events</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>Syldrun safety S2c: dynamic: no file write outside the work folders (logged opens: 8)</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>Syldrun safety S2d: dynamic: no read or write of sealed / claims / rb_sealed / backup-passphrase / secrets files</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>Syldrun safety S2e: dynamic: no file deleted or renamed</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>Syldrun safety S3: claims v9-v11, sealed file and rb_sealed.py md5 unchanged</td>
+<td>PASS</td>
+<td></td>
+</tr>
+<tr>
+<td>L1: M1 picks inside chip-temperature (dT) and channel-wear (v) limits</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>L2: M3 / PPA-1 / PPA-2 picks have positive usable room (room limit applied)</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>L3: no pick beyond the range-growth cap (1.5x the top card option)</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>L4: every safety-class-4 pick is the saved pick and is flagged for safety review (ammonia in PPA-2; CO2 alternative scored)</td>
+<td>PASS</td>
+<td>{'flagged': ['PPA-2/worst', 'PPA-2/middle', 'PPA-2/best'], 'co2_alt': {'PPA-2/worst': {'co</td>
+</tr>
+<tr>
+<td>P1: flagship combine picks contain no optional-engineering tower, [REDACTED media A] paste or Cu-diamond base</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>P2: flagship group-2 picks are the registry items, the saved picks, or allowed commons (NaIon, CFRP the; BAs common)</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>T1: flagship (speed weighting) is never below today in any combine cell</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>T2: flagship group-2 pick is never below today's pick</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>T3: flagship family picks are never below the start</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>T4: 3-tree feasibility: every item has a flagship pick; lesser candidates computed in the 0.95x-1.10x band</td>
+<td>PASS</td>
+<td>{'all_his': 2, 'common': 0}</td>
+</tr>
+<tr>
+<td>R1: rerun identical: group 2 pass 9 vs pass 10 (39 cells, picks and scores)</td>
+<td>PASS</td>
+<td>39</td>
+</tr>
+<tr>
+<td>R2: rerun identical: families pass 1 truth vs the 19 Nov p7 truth (same grids)</td>
+<td>PASS</td>
+<td>378</td>
+</tr>
+<tr>
+<td>R3: rerun identical: nuclear items pass 1 vs pass 5 (no nuclear change, so no nuclear file update)</td>
+<td>PASS</td>
+<td>9</td>
+</tr>
+<tr>
+<td>R4: rerun identical: lock round 2 vs round 3</td>
+<td>PASS</td>
+<td>9</td>
+</tr>
+<tr>
+<td>R5: rerun identical: every final combine pick re-scored (216 cells) gives the same result</td>
+<td>PASS</td>
+<td>0</td>
+</tr>
+<tr>
+<td>A1: Lane A (Syldrun) at the truth best or inside the 0.5% band</td>
+<td>PASS</td>
+<td>{'group2': [39, 39], 'families': [378, 378], 'combine_flag': [216, 216], 'combine_sealed':</td>
+</tr>
+<tr>
+<td>A2: Lane A never below 99.5% of truth in the final flagship combine</td>
+<td>PASS</td>
+<td>0.9974</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Sealed (optional-engineering) items</h2>
+<p>Scored privately (sealed file). Summary only: none beats the best in the AI combine; in materials a few would raise a single item; none adopted; all stay out of the headline. Tree for them: common-replacement lesser (after counsel).</p>
+<h2>9. Three-tree candidate flags (not built yet; lesser trees take options from just under today to a bit over: 0.95x-1.10x today (A))</h2>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Candidates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flagship</td>
+<td>message path D; Si3N4 (speed) / Al2O3 (energy) package base; W3-B vapor wall + 50 um graphite + the parts at tower level; card picks in section 2; refined group-2 picks in section 4; encasing (+ server-only unlock in best case)</td>
+</tr>
+<tr>
+<td>All-the lesser</td>
+<td>T1 the parts at 25 um tower; message path B alone; cold-stage placement B; CO2 instead of ammonia in PPA-2 (0.95x, safer); M1-coolant: mineraloil (1.007x); M2-heatstore: al2o3 (0.957x), egw (0.972x), glycw (1.027x), hydrogel (0.954x), kformate (1.06x), pgw (1.011x), seawater (1.051x), steel (1.074x), tallow (1.047x)</td>
+</tr>
+<tr>
+<td>Common-replacement lesser</td>
+<td>W1-B 40 um, W1-E 3x25, W1-D 70 um, message path C alone, BAs film (ties AlN), common 62 C switch alloy (+5.9 / +5.2 / +2.8% PPA-1 hours)</td>
+</tr>
+</tbody>
+</table>
+<p>Supply chain / speed: graphite sheet and Si3N4 / Al2O3 bases are off the shelf; vapor-chamber walls are custom (long lead); in-network method is switch firmware; BAs is lab-only.</p>
+<h2>10. Needs real-world input (not looped on)</h2>
+<ol>
+<li>Maker quote and data for the vapor-chamber wall; 2. measured in-plane k of 50 / 70 um sheets in the stack; 3. measured GPU-to-GPU message latency split (sets L1 gains); 4. the enclosure drawing (room limits for M3, PPA-1, PPA-2; three items stopped at the cap); 5. the choice of a lower TS-M08 switch point; 6. solar &gt; 140 W/kg and 5 mm Cu-diamond maker confirmation; 7. lock attack-class effectiveness numbers for game boards and encasing.</li>
+</ol>
+<h2>11. LAWYER-CHECK</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inventorship</td>
+<td>optional-engineering items and picks (sealed list); the 25 um value (optional-drafted, saved in the files); refined values chosen by the optimizer beyond the card ranges (PPA-1 kWh, PPA-2 and M3 thickness)</td>
+</tr>
+<tr>
+<td>Prior art</td>
+<td>MOSAIC (optical GPU-to-GPU links, path B); in-network reduction (path C); Maia / Microsoft rack power control; microfluidic chip cooling (Microsoft, TSMC, IBM); vapor chambers; copper sidewall heat paths (JSTS 2025); Field's-metal switches</td>
+</tr>
+<tr>
+<td>Trade secret vs patent</td>
+<td>TS-M-media recipes; lock layers (encasing, server-only unlock, mazes)</td>
+</tr>
+<tr>
+<td>Maker-unconfirmed</td>
+<td>vapor-chamber wall, Cu-diamond, BAs, solar &gt; 140 W/kg, sheet k</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>ammonia in PPA-2 (CO2 scores 0.95x: safer all-the lesser option); M1 chip / wear limits; N8 over-temperature use; encasing only on vetted encryption; nuclear N3 conservatism</td>
+</tr>
+</tbody>
+</table>
+<h2>12. Files</h2>
+<p>work-super-2026-11-19/ (ultra_g2.py, ultra_fam.py, ultra_combine.py, ultra_lock.py, lock_truth.py, checks_super.py, syl_safety_super.py, round_delta.py, next_state.py, super_numbers.py, make_reports.py; state_r<em>.json; ck/</em>.json; PROGRESS-SUPER.txt); SEALED-SUPER-2026-11-19.md; FINAL-RESULTS-SUPER-2026-11-19.pdf.</p></body></html>

@@ -1,0 +1,26 @@
+input,value,range,source,kind
+EVE LF105 LFP energy cell,"170 Wh/kg, 0.75 mOhm, 1C cont, 3C pulse, 3500 cycles, USD 81/kWh",,"EVE LF105 spec: 105 Ah, 3.2 V, 1980 g, AC <=0.5 mOhm (DC taken 1.5x, assumed), 1C cycle test 3500 cycles, 3C max discharge; price BNEF 2025 LFP pack $81/kWh",public datasheet with noted assumptions
+Samsung INR21700-50E energy cell,"256 Wh/kg, 35 mOhm, 2C cont, 3C pulse, 500 cycles, USD 128/kWh",,"Samsung 50E: 4.9 Ah, 3.6 V, 69 g, 35 mOhm, 9.8 A continuous, 14.7 A pulse, 500 cycles; price BNEF 2025 NMC pack $128/kWh",public datasheet with noted assumptions
+A123 ANR26650M1-B LFP power cell,"109 Wh/kg, 10 mOhm, 20C cont, 48C pulse, 4000 cycles, USD 200/kWh",,"A123 ANR26650M1-B sheet: 2.5 Ah, 3.3 V, 76 g, 50 A continuous, 120 A 10 s, 10 A charge, >4000 cycles; DC 10 mOhm from A123 26650 sheet; price assumed",public datasheet with noted assumptions
+Toshiba SCiB 23 Ah LTO cell,"96 Wh/kg, 1.2 mOhm, 8C cont, 18.9C pulse, 20000 cycles, USD 400/kWh",,"Toshiba SCiB 23 Ah: 2.3 V, 550 g, 1000 W 10 s in and out, 20000 cycles; R derived from 1000 W to 1.5 V; continuous 8C and price assumed",public datasheet with noted assumptions
+Maxwell BCAP0100 100 F supercapacitor,"3.6 Wh/kg usable, 8 mOhm, 61 A peak, USD 17000/kWh",price x0.1 to x1,"Maxwell BCAP0100 P270 S19: 100 F, 2.7 V, 8 mOhm DC, 21.1 g, 61 A peak, 10 A continuous, 500000 cycles",public datasheet with noted assumptions
+Maxwell BCAP3000 3000 F supercapacitor,"4.8 Wh/kg usable, 0.15 mOhm, 2300 A peak, USD 17000/kWh",price x0.1 to x1,"Maxwell BCAP3000 P270 K04: 3000 F, 2.7 V, 0.15 mOhm DC, 475 g, 2300 A peak, 170 A rms, 1000000 cycles; price Electronics 2023, 12, 2465 Table 4 ($17056/kWh)",public datasheet with noted assumptions
+JM Energy ULTIMO CPP3300S lithium-ion capacitor,"13.0 Wh/kg usable, 1 mOhm, 360 A peak, USD 8000/kWh",price x0.1 to x1,"JM Energy ULTIMO CPP3300S: 3300 F, 3.8 to 2.2 V, 1.0 mOhm DC, 13 Wh/kg; current limits, life and price assumed",public datasheet with noted assumptions
+CAP-XX LY13R8 220 F lithium-ion capacitor,"25.8 Wh/kg usable, 70 mOhm, 17.4 A peak, USD 8000/kWh",price x0.1 to x1,"CAP-XX LY13R816025M227R-L: 220 F, 3.8 to 2.5 V, 70 mOhm DC, 9.7 g, 17.4 A pulse, 250000 cycles; rms and price assumed",public datasheet with noted assumptions
+battery pack mass factor,1.35,,typical cell share 0.7 to 0.8,assumed
+capacitor pack mass factor,1.58,1.2 to 1.58,Maxwell BMOD0165 13.5 kg over 18 cells of 0.475 kg,public
+usable depth of discharge,0.8,,EVE LF105 recommended 10 to 90 percent,public
+converter efficiency,0.97,0.97 to 0.99,INFY POWER LBC1K5180G,public
+converter mass,0.48 kg/kW,0.1 to 0.48,INFY POWER LBC1K5180G 30 kg for 62.5 kW,public
+converter price,$80/kW,,,assumed
+pack cooling,2 W/K per kg,0.5 to 5,,assumed
+allowed temperature rise,20 K,,,assumed
+fade activation energy,31.7 kJ/mol,,Wang et al. 2011,public
+electricity price,$0.10/kWh,,,assumed
+life horizon,15 years,,,assumed
+filed walk,"1 kW average, 1 h, ratio 1 to 100, pulses 0.1 to 600 s",,filing T/44.txt:1027-1299,filed (optional-chosen)
+host duty profiles,see run_hybrid.py HOSTS and common/more_partners.py,,hosts named in filing and the messages; shapes chosen here,assumed
+split cell cost,$2400/kW,$841 to $2400,Applied Energy 2021 expert median for 250 kW SOFC,public
+aluminum-sulfur pack,"150 to 400 Wh/kg, 1 to 10C",swept,Nature 2022 Al-S cell; pack figures unknown,assumed
+cooling add-on cost,5 percent mass and $20/kWh each,,,assumed
+controller draw,5 W,,,assumed

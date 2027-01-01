@@ -1,0 +1,181 @@
+{
+  "results": [
+    {
+      "section": "Whole Stack (HBM to Rack)",
+      "version": "Whole Stack A: Measured 4 nm silicon + NCC + SCC + Syldrun + Cu/Optical rack",
+      "message_ids": "-;047;049;t12",
+      "outcome": "mixed",
+      "key_result": "With custom ASIC hardware at equal accuracy (7.69 b/val vs 8.25 b/val MXINT8): 119.0 kW vs 120.0 kW GB200 NVL72 (-0.8% wall power vs FP8/MXINT8, -14% vs FP16) on outlier-heavy LLM traffic; on ordinary FP8 traffic 122.8 kW (+2.3%, loses). In software on our Xeon CPU (no GPU on box), NCC pack/unpack runs 9.1x slower than native FP32 (22.38 ms vs 2.47 ms).",
+      "baseline": "NVIDIA GB200 NVL72 (120 kW, 360 PFLOPS dense FP8, 13.5 TB HBM3e; NVIDIA datasheet), GB300 NVL72 (140 kW, 20.7 TB HBM3e), AMD MI355X rack (18.4 TB HBM3e)",
+      "break_even": "Beats GB200/MI355X at rack wall only with dedicated silicon instructions for safety-net lanes on outlier-heavy workloads",
+      "limits": "No GPU on this box; GPU kernel benchmark still requires physical NVIDIA/AMD hardware",
+      "data": {
+        "gb200_kw": 120.0,
+        "stackA_outlier_kw": 119.0,
+        "stackA_ordinary_kw": 122.8
+      }
+    },
+    {
+      "section": "Whole Stack (HBM to Rack)",
+      "version": "Whole Stack B1: All-in-one crystal as whole rack (measured silicon/diamond/liquid-cooling physics)",
+      "message_ids": ";;;011;008;050",
+      "outcome": "loses",
+      "key_result": "Measured physics: 120 kW rack heat still requires >=400 cm2 of sustained 300 W/cm2 microchannel liquid cooling plus full facility CDU/power; monolithic multi-hundred-cm2 3D crystal yield approaches 0% without chiplet modularity, and optical cores lose to 4 nm CMOS on ALU density by ~250x.",
+      "baseline": "NVIDIA GB200/GB300 NVL72 (120 to 140 kW modular liquid-cooled rack, 13.5 to 20.7 TB HBM3e; NVIDIA) and AMD MI355X 64-GPU rack (18.4 TB HBM3e; AMD)",
+      "break_even": "Requires modular chiplet 3D stacking plus >=10x lower energy per op to shrink rack power and cooling",
+      "limits": "First-order thermal flux (300 W/cm2) and Poisson defect-yield limits",
+      "data": {
+        "min_cooled_area_cm2": 400.0
+      }
+    },
+    {
+      "section": "Whole Stack (HBM to Rack)",
+      "version": "Whole Stack B2: All-in-one crystal as whole rack (the unmeasured crystal/new-material medium)",
+      "message_ids": ";;011;050",
+      "outcome": "depends on an unmeasured property",
+      "key_result": "Not scored. To beat GB300 NVL72 (20.7 TB HBM3e, 140 kW) as a single whole-rack crystal, the crystal material must show measured system-level switching energy <30 fJ/op, >20.7 TB memory per unit, and thermal conductivity + yield far beyond Si/SiC/diamond.",
+      "baseline": "NVIDIA GB200/GB300 NVL72 and AMD MI355X racks",
+      "break_even": "Break-even: <222 fJ/op at the wall, >187 TFLOPS/L, >20.7 TB capacity, >130 TB/s internal fabric",
+      "limits": "Requires fabricated crystal device measurements; zero win or loss assigned",
+      "data": {}
+    },
+    {
+      "section": "Whole Stack (HBM to Rack)",
+      "version": "Whole Stack C: HyperIDs smart fluid/gel as whole rack (HBM, GPU, CPU, fabric)",
+      "message_ids": ";;;014;015;t08a-review",
+      "outcome": "depends on an unmeasured property",
+      "key_result": "Not scored. Building on t08a-review: published organic filament devices reach 167x B200 per watt only at single-device analog level (1 kb array, 115 ns) and fall to 1.7x or worse with 100x readout/digital overhead. No fluid/gel medium has measured TB-scale HBM bandwidth or rack compute.",
+      "baseline": "NVIDIA GB200/GB300 NVL72 (360 PFLOPS dense FP8, 13.5 to 20.7 TB HBM3e, 222 fJ/op wall) and AMD MI355X rack",
+      "break_even": "Break-even: measured wall-plug system energy <222 fJ/op, density >187 TFLOPS/L, capacity >13.5 TB with readout/control included",
+      "limits": "Bench device-to-system gap (1 kb analog lab cell vs 20 TB rack); zero win or loss assigned",
+      "data": {}
+    },
+    {
+      "section": "Piece: NCC (047)",
+      "version": "NCC bit-width, transport, Flashpoint, and Cu/Optical crossover vs CUDA/cuBLAS, Triton, vLLM, TensorRT-LLM",
+      "message_ids": ";-;047;t12",
+      "outcome": "mixed",
+      "key_result": "Earlier claims of 87 to 99.99% bit-width and 78 to 90% transport savings hold ONLY against naive 512/1024-bit lanes. Against real OCP MXINT8 (8.25 b/val, 1.27% L2 err), NCC 7-bit+safety-net hits equal accuracy (1.24% L2 err) at 7.69 b/val (6.8% fewer bits; 6-bit uses 6.72 b/val at 2.53% err). Real Xeon CPU runtime is 22.38 ms vs 2.47 ms FP32 (9.1x slower in SW) and 17.23 ms MXINT8. On-die Cu/optical crossover matches ~3 to 4 mm, but package UCIe copper beats optical out to ~50 to 100 mm.",
+      "baseline": "NVIDIA CUDA/cuBLAS, OpenAI Triton, vLLM, TensorRT-LLM (with FP8/FP4/LLM.int8/MXFP4)",
+      "break_even": "Wins 7 to 35% wire/memory energy on outlier-heavy workloads ONLY with dedicated tensor-core hardware; loses in pure software on existing CPUs/GPUs",
+      "limits": "Real CPU benchmark completed on 8-core Intel Xeon; GPU kernel benchmark still needs a physical NVIDIA/AMD GPU",
+      "data": {
+        "ncc7_bits": 7.69,
+        "mx8_bits": 8.25,
+        "ncc7_ms": 22.38,
+        "fp32_ms": 2.47
+      }
+    },
+    {
+      "section": "Piece: Syldrun Thermal/Freq Watchdog ()",
+      "version": "Syldrun heat-measuring (wrong-size bit vs archive) + energy-frequency fingerprinting in NCC & SCC",
+      "message_ids": ";;;046;049",
+      "outcome": "mixed",
+      "key_result": "Real Xeon CPU benchmark (1,000 known-device archive, 0.26 us/window): catches 100.0% of large wrong-size-bit heat jumps (+1.5 sigma) in a clean lab (12 dB SNR) and 98.25% in a noisy multi-tenant datacenter (2 dB SNR) at 1% FPR. For subtle Trojans (+0.35 sigma), detection is 73.85% (lab) and 4.0% (noisy DC). Useful secondary physical sensor, cannot replace cryptographic attestation.",
+      "baseline": "NVIDIA Confidential Computing (SPDM hardware attestation on H100/B200) + Intel TDX + DCGM telemetry",
+      "break_even": "Wins as a fast secondary physical tamper sensor for gross lane/power anomalies; loses to cryptographic SPDM/TDX attestation for subtle code/firmware integrity",
+      "limits": "Synthetic Gaussian datacenter noise model; real GPU power-trace collection not yet run",
+      "data": {
+        "wrong_size_bit_1p5sigma_lab_12dB": {
+          "tpr_pct": 100.0,
+          "fpr_pct": 1.0,
+          "check_us": 0.28
+        },
+        "wrong_size_bit_1p5sigma_dc_2dB": {
+          "tpr_pct": 98.25,
+          "fpr_pct": 1.0,
+          "check_us": 0.26
+        },
+        "subtle_trojan_0p35sigma_lab_12dB": {
+          "tpr_pct": 73.85,
+          "fpr_pct": 1.0,
+          "check_us": 0.25
+        },
+        "subtle_trojan_0p35sigma_dc_2dB": {
+          "tpr_pct": 4.0,
+          "fpr_pct": 1.0,
+          "check_us": 0.25
+        }
+      }
+    },
+    {
+      "section": "Piece: SCC (049)",
+      "version": "SCC security hooks, N-plane multi-CUDA fallback, and sealed backup containers (, )",
+      "message_ids": ";;;049;t12",
+      "outcome": "mixed",
+      "key_result": "Real CPU dispatch overhead is 0.0147 us/dispatch. Earlier survival claims (91.8% N=0, 99.3% N=1, 99.9% N=2) assume fully independent planes; with realistic 25% shared host/OS/power common-mode faults, survival caps at 97.57% (N=1) and 97.93% (N=2) while multiplying hardware/power cost 2 to 3x.",
+      "baseline": "NVIDIA Confidential Computing + Kubernetes/Slurm multi-node checkpoint-restart failover (1.05 to 1.15x cost)",
+      "break_even": "Wins for mission-critical zero-downtime defense/aerospace with air-gapped planes; loses on datacenter AI training TCO vs checkpoint-restart",
+      "limits": "Fault-tree model with 25% beta-factor common-mode sensitivity",
+      "data": {
+        "dispatch_overhead_us": 0.0147,
+        "p_single_fault": 0.082,
+        "indep_survival_pct": {
+          "N0": 91.8,
+          "N1": 99.33,
+          "N2": 99.94
+        },
+        "common_mode_25pct_survival_pct": {
+          "N0": 91.8,
+          "N1": 97.57,
+          "N2": 97.93
+        }
+      }
+    },
+    {
+      "section": "Piece: 008 Optical Core",
+      "version": "008 Color-coded WDM optical processor core vs 4 nm CMOS + CPO",
+      "message_ids": ";008;t04-combos",
+      "outcome": "loses",
+      "key_result": "WDM color coding excels for long-reach optical interconnects (>50 to 100 mm, ~1 to 2 pJ/bit, >1 Tbps/fiber), matching Ayar Labs / Lightmatter CPO. As a general processor ALU core, optical waveguides (~1 um diffraction limit) are ~250x wider than 4 nm CMOS transistors and require O-E-O conversion for nonlinear logic, losing by >100x on logic density.",
+      "baseline": "NVIDIA Blackwell 4 nm CMOS (208B transistors, 222 fJ/op) + Ayar Labs / Broadcom co-packaged optics",
+      "break_even": "Wins only as an optical interconnect or fixed linear optical matrix multiplier; loses to 4 nm CMOS as a general GPU/CPU core",
+      "limits": "Optical diffraction limit (~1 um at 1310 to 1550 nm) vs 4 nm CMOS pitch",
+      "data": {}
+    },
+    {
+      "section": "Piece: 012 Memory Stick",
+      "version": "012 Plug-in memory stick tier vs HBM3e and CXL 3.1 memory expanders",
+      "message_ids": ";012;t02-review-b",
+      "outcome": "mixed",
+      "key_result": "Cannot replace HBM3e (8 TB/s per GPU on silicon interposer) because a removable plug-in connector caps bandwidth at ~64 to 256 GB/s (30 to 125x slower) and adds ~100 to 250 ns latency. Matches CXL 3.1 CMM-D modules as a hot-swappable warm capacity tier.",
+      "baseline": "SK Hynix/Micron HBM3e (8 TB/s/GPU) and Samsung/Micron CXL 3.1 CMM-D memory expanders (64 to 128 GB/s, ~170 ns)",
+      "break_even": "About even with CXL 3.1 / EDSFF E3.S hot-swap memory modules for warm capacity; loses by >30x on bandwidth vs HBM3e",
+      "limits": "Standard PCIe Gen6 / CXL 3.1 electrical connector limits",
+      "data": {}
+    },
+    {
+      "section": "Piece: 024 Four-Mode Pool",
+      "version": "024 Four-mode computing (KV, storage, compute, mixed) and shared memory pool",
+      "message_ids": ";024;t02-review-c",
+      "outcome": "about even",
+      "key_result": "Dynamically partitioning a rack across KV-cache, storage, compute, and mixed modes cuts stranded memory by ~20 to 35% on LLM serving, matching modern disaggregated serving (vLLM PagedAttention + NVIDIA Dynamo / Mooncake KV-cache pooling over NVLink/RDMA/CXL).",
+      "baseline": "vLLM PagedAttention + NVIDIA Dynamo / Mooncake disaggregated prefill-decode + CXL 3.1 shared memory pool",
+      "break_even": "About even with industry disaggregated KV-cache pools; wins only if paired with lower-latency rack fabric",
+      "limits": "System-level utilization model based on published LLM KV-cache stranding rates",
+      "data": {}
+    },
+    {
+      "section": "Piece: 025 Potted Cores",
+      "version": "025 Tamper-protected potted cores vs FIPS 140-3 Level 4 HSMs and cold-plate GPUs",
+      "message_ids": ";025;t02-review-c",
+      "outcome": "mixed",
+      "key_result": "Epoxy/ceramic potting with active tamper mesh defeats casual decapsulation and probing, matching FIPS 140-3 Level 4 HSMs (IBM 4769 / Thales Luna) on low-power security chips (<50 W). On 1,000 to 1,400 W AI GPUs (B200/GB300), standard thermally conductive potting (k ~ 2 to 5 W/mK) adds 20 to 50 K thermal penalty and prevents field servicing, losing to direct-to-chip liquid cold plates + Confidential Computing.",
+      "baseline": "IBM 4769 / Thales Luna FIPS 140-3 Level 4 HSMs (low power) and NVIDIA B200 liquid cold plate + Confidential Computing (high power)",
+      "break_even": "Wins on low-power (<50 W) defense/edge security modules; loses on 1,000 W+ datacenter GPUs unless an unmeasured high-k (>200 W/mK) electrically insulating potting compound is proven",
+      "limits": "1D Fourier conduction delta-T = q*t/k across 1 mm potting layer at 100 W/cm2",
+      "data": {}
+    },
+    {
+      "section": "Piece: 048 Hybrid Runtime",
+      "version": "048 Hybrid GPU runtime bridging CUDA, NCC, and accelerators vs ZLUDA/HIP/SYCL/Triton",
+      "message_ids": ";;048",
+      "outcome": "loses",
+      "key_result": "Translation/bridge runtimes (ZLUDA, ROCm/HIP, SYCL, OpenAI Triton) already exist with millions of lines of mature compiler infrastructure and incur 5 to 15% runtime overhead plus long-tail cuBLAS/cuDNN compatibility gaps. A greenfield bridge faces the same translation tax and ecosystem lag.",
+      "baseline": "OpenAI Triton, AMD ROCm/HIP, Intel SYCL/oneAPI, ZLUDA, and MLIR/IREE",
+      "break_even": "Matches existing bridges only after multi-year compiler engineering; loses today on kernel coverage and maturity",
+      "limits": "Software ecosystem and compiler translation overhead comparison",
+      "data": {}
+    }
+  ]
+}

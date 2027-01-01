@@ -1,0 +1,22 @@
+# Prior-art check — PN-9B (JX-PPA-038)
+
+ (America/Los_Angeles). A real search on public patent and paper databases (Google Patents, Justia / patent-review sites, exa.ai legal index; generic topic words only (no claim text was used in any search).). This is not a legal opinion or a full search. counsel should run the formal search.
+
+| # | Reference | Link | What it shows | Overlap with PN-9B | What stays the |
+|---|---|---|---|---|---|
+| 1 | US 10,928,585 B2 (Micron, granted 2021-02-23) | https://patents.google.com/patent/US10928585B2/en | a DIMM whose board has an optical routing layer; memories optically coupled to an optical connector, powered through the board | optical memory on a DIMM (claims 1, 2, 4) | towers sized to the slot link ceiling; hold-until-change towers of the filed PPA-FS-A; three-path buyer family with and without the control layer |
+| 2 | US 9,697,883 (optical links to memory modules) | https://cmosedu.com/jbaker/patents/US9697883.pdf | memory modules on optical links that keep standard DIMM connectors for power and low-speed signals | claims 1-2 | same as row 1 |
+| 3 | US 2015/0026397 A1 | https://patents.google.com/patent/US20150026397A1/en | a module in DIMM-socket form with photonic transmitter / receiver bypassing the socket connectors | claims 1-2 | the module keeps the slot link and sizes towers to it |
+| 4 | US 2009/0304389 A1 | https://patents.google.com/patent/US20090304389A1/en | optical connection between memory controller and module through an optical-electrical module in the socket | claim 2 | same as row 3 |
+| 5 | US 12,664,087 (CXL memory device with HBM) | https://thepatentplace.com/iplibrary/patent-grant/12664087/ | stacked HBM-type core dies on a CXL base die, as a CXL memory device / system in package | path B (claim 3) — closest | the towers; tower count and height sized to the x8 / x16 link; offered as one tier in a three-path family |
+| 6 | US 2025/0252074 A1 | https://www.patents-review.com/a/20250252074-memory-module-computing-system-including.html | a CXL memory module that adds memory-cluster packages, each with its own controller, to add channels and bandwidth | the sizing step of claims 1 and 9 (bandwidth by number of packages) | matching tower count and height to the slot link ceiling and stopping there; height limit (claim 6) |
+| 7 | US 12,602,341 (Samsung) | https://patents.google.com/patent/US12602341B2/en | CXL memory expander with separately powered sub-modules (gating for fault isolation) | claim 5 (partial) | idle gating plus reroute of idle / extra energy, selectable on or off, sold both ways |
+| 8 | US 11,748,249 B2 | https://patents.google.com/patent/US11748249B2/en | fine-grain memory power control: per-bank power-down by sleep counters and wake handshake | claim 5 (idle gating) | with / without selector and both-way tiers (claims 5, 8, 10) |
+| 9 | US 7,840,748 B2 | https://patents.google.com/patent/US7840748 | buffered memory module with several memory data interface ports | claim 2 (bridge on a stick) | the towers and the link sizing |
+| 10 | Micron CZ120 CXL memory module (public product, launched Aug 7, 2023: E3.S 2T, PCIe 5.0 x8; 27 W typical 128 GB / 31 W 256 GB per vendor page) | https://investors.micron.com/news/press-release/2023/Micron-Launches-Memory-Expansion-Module-Portfolio-to-Accelerate-CXL-2-0-Adoption-08-07-2023/default.aspx ; https://qscompute.com/products/dram/micron-cz120-cxl-memory-module/ | own-protocol memory module in drive form, on sale | path B form factor (claim 3) | the towers, sizing and family |
+
+**Internal check against the filed packets:** Internal check against all 32 filed packets (text corpus): "memory stick", "plug-in memory", "DIMM", "E3.S / EDSFF" and "smaller stacks" appear in none. "CXL" appears once in PPA-4 (64/204,991) in a general list. #378 is new matter against the filed work. The towers themselves are filed (PPA-FS-A and others) and are incorporated, not re-claimed.
+
+**Strength (first look):** Claims 2 and 3 alone read on public practice (memory bridge on a stick; CXL module in E3.S). Claim 1 sizing is crowded by row 6. The strongest parts are claim 4 (the filed hold-until-change towers in a stick), claim 6 (height-limited tower stack in a stick outline) and the family / both-way claims 7, 8 and 10 as combinations. Overall novelty is modest: this packet mainly gives the filed memory a buyer-tier stick form. counsel should run the formal search.
+
+**Disclosure check:** nothing about this item was posted. No claim text was put into any search.

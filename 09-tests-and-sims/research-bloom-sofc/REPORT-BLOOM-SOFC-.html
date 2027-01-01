@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Bloom Energy converts fuel to electricity — briefing for the project </title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #444;
+    --line: #d8d4cc;
+    --paper: #fbfaf6;
+    --card: #f3efe6;
+    --accent: #1f4d3a;
+    --warn: #6b3a12;
+    --warnbg: #f6eadc;
+    --okbg: #e7f0ea;
+  }
+  * { box-sizing: border-box; }
+  @page { size: letter; margin: 0.55in 0.58in 0.6in 0.58in; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  header.top {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.15;
+    margin: 0 0 8px;
+    font-weight: 750;
+  }
+  .sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  h2 {
+    font-size: 18.5px;
+    margin: 22px 0 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    color: var(--accent);
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 16px;
+    margin: 14px 0 6px;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 10px; orphans: 3; widows: 3; }
+  ul, ol { margin: 0 0 12px; padding-left: 1.2em; }
+  li { margin: 0 0 5px; page-break-inside: avoid; }
+  tr, .quote, .caution, .figbox { page-break-inside: avoid; }
+  .fname { white-space: nowrap; }
+  .banner {
+    background: var(--warnbg);
+    border-left: 5px solid var(--warn);
+    padding: 10px 12px;
+    margin: 12px 0 16px;
+    font-size: 14.5px;
+  }
+  .summary {
+    background: var(--okbg);
+    border-left: 5px solid var(--accent);
+    padding: 12px 14px;
+    margin: 0 0 16px;
+  }
+  .summary p:last-child { margin-bottom: 0; }
+  .figbox {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 8px 8px;
+    margin: 10px 0 14px;
+    page-break-inside: avoid;
+  }
+  .figbox figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: center;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.4px;
+    margin: 0 0 12px;
+    page-break-inside: auto;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--card);
+    font-weight: 700;
+  }
+  .src {
+    font-size: 12.8px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .quote {
+    background: var(--paper);
+    border-left: 4px solid #888;
+    padding: 8px 12px;
+    margin: 0 0 8px;
+    font-style: italic;
+  }
+  .tag {
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: block;
+    margin-top: 4px;
+  }
+  .caution {
+    background: var(--warnbg);
+    border: 1px solid #e0c8a8;
+    padding: 12px 14px;
+    margin: 8px 0 14px;
+    page-break-inside: avoid;
+  }
+  .small { font-size: 13px; color: var(--muted); }
+  a { color: #1a3d73; text-decoration: none; }
+  footer {
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <p class="kicker">Private briefing · research only · </p>
+  <h1>How Bloom Energy converts fuel to electricity</h1>
+  <p class="sub">A plain-language look at the Energy Server’s solid-oxide fuel cell, written so you can check it out before trying anything.<br>
+  For the project. Tuesday, December 1, 2026, America/Los_Angeles. Nothing in this briefing was tried, filed, paid or contacted.</p>
+</header>
+
+<div class="banner">
+  <strong>Hold rule.</strong> You asked to look this over before trying anything. This is a public-source explainer only. Bloom’s patent portfolio is a prior-art and freedom-to-operate matter for counsel (December 7). Outreach to Bloom (#15) stays on hold until today’s filing receipts, per your rule: “.”
+</div>
+
+<div class="summary">
+  <p><strong>In short.</strong> A Bloom Energy Server does not burn fuel. It is a solid-oxide fuel cell: a hot ceramic plate lets oxygen ions through, those ions meet the fuel on the other side, and electrons are forced through a wire as DC power, which an inverter turns into AC. Bloom’s current 325&nbsp;kW Energy Server 6.5 is rated at 65–53% net AC electrical efficiency (LHV) over its life, 54% average lifetime electrical efficiency, and more than 90% total efficiency if exhaust heat above 350&nbsp;°C is captured — though a 2026 packaged hot-water heat-capture datasheet gives a more specific 82.5% total at stated conditions. It can run on natural gas, biogas or hydrogen, reforms fuel inside the unit with recycled steam, and uses no water in normal operation. The same ceramic platform can be run backwards as an electrolyzer (Bloom publishes 37.5&nbsp;kWh per kg of hydrogen) or with a carbon-capture hookup, because the dried fuel-side exhaust is a concentrated CO<sub>2</sub> stream (Bloom has said 95% purity once dried). The known limits are the high operating temperature (above 800&nbsp;°C), scheduled module replacement as efficiency fades, significant upfront cost, and a design meant to run around the clock rather than as a quick-start backup. Bloom held 380 active U.S. utility patents and 252 active international patents as of December 31, 2025. The core cell is public technology. Your own related items sit around that core (fuel choice, heat reuse, garbage-to-fuel, on-site and data-center power), not as a replacement for the cell itself.</p>
+</div>
+
+<h2>1. How the cell works (no flame)</h2>
+<p>Every fuel cell has three layers: a negative electrode (anode), a positive electrode (cathode), and an electrolyte between them. In a solid-oxide fuel cell the electrolyte is a solid ceramic, not a liquid or an acid. Bloom says the anode and cathode are proprietary inks coated onto that ceramic, and that the cells do not need precious metals, corrosive acids or molten materials.</p>
+<p>The unit runs very hot — Bloom’s 2025 Energy Server brochure says the platform “operates at a core temperature above 800&nbsp;°C.” At that temperature, this is what happens:</p>
+<ol>
+  <li>Ambient air is fed to the cathode side. Oxygen from the air takes up electrons and becomes oxygen ions (O<sup>2−</sup>).</li>
+  <li>Those ions travel through the ceramic electrolyte to the anode. The ceramic conducts ions, not electrons, so the electrons are forced to go the long way, through an external circuit. That current is the electricity.</li>
+  <li>On the anode side, steam is mixed with the fuel (natural gas or biogas) to reform it into a hydrogen-rich gas inside the unit. The oxygen ions then react with that reformed fuel and produce electricity, steam and, if the fuel contains carbon, carbon dioxide.</li>
+  <li>The steam from the reaction is recycled to reform more fuel, which is why Bloom says the Energy Server uses no water during normal operation. A Water Distribution Module supplies water only at start-up.</li>
+  <li>The same reaction makes the heat that keeps the cell hot and drives reforming, so once it is up to temperature it can keep going as long as fuel and air are supplied.</li>
+</ol>
+<p>The DC power from the cells is regulated in the power modules and converted to AC in a separate inverter module, then sent to the building or the grid.</p>
+
+<div class="figbox">
+  <svg viewBox="0 0 740 420" role="img" aria-label="Diagram of a solid-oxide fuel cell: air on the cathode, ceramic electrolyte in the middle, fuel and steam on the anode, electrons flowing through an external circuit as DC power.">
+    <rect x="0" y="0" width="740" height="420" fill="#fbfaf6"/>
+    <!-- cathode -->
+    <rect x="70" y="120" width="150" height="180" fill="#d9e6ef" stroke="#2a4a5e" stroke-width="2"/>
+    <text x="145" y="155" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a1a">Cathode</text>
+    <text x="145" y="178" text-anchor="middle" font-size="13" fill="#333">air side</text>
+    <!-- electrolyte -->
+    <rect x="220" y="110" width="70" height="200" fill="#efe3c4" stroke="#6a5420" stroke-width="2"/>
+    <text x="255" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">Ceramic</text>
+    <text x="255" y="218" text-anchor="middle" font-size="13" fill="#333">electrolyte</text>
+    <text x="255" y="236" text-anchor="middle" font-size="11" fill="#333">(O²⁻ ions</text>
+    <text x="255" y="250" text-anchor="middle" font-size="11" fill="#333">pass through)</text>
+    <!-- anode -->
+    <rect x="290" y="120" width="150" height="180" fill="#efe0d4" stroke="#6a3d22" stroke-width="2"/>
+    <text x="365" y="155" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a1a">Anode</text>
+    <text x="365" y="178" text-anchor="middle" font-size="13" fill="#333">fuel side</text>
+    <!-- air in -->
+    <text x="145" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1a1a">Ambient air</text>
+    <text x="145" y="60" text-anchor="middle" font-size="12" fill="#333">O₂ + N₂</text>
+    <line x1="145" y1="68" x2="145" y2="120" stroke="#2a4a5e" stroke-width="2" marker-end="url(#arr)"/>
+    <!-- fuel in -->
+    <text x="365" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1a1a">Fuel + steam</text>
+    <text x="365" y="60" text-anchor="middle" font-size="12" fill="#333">natural gas, biogas, or H₂</text>
+    <line x1="365" y1="68" x2="365" y2="120" stroke="#6a3d22" stroke-width="2"/>
+    <!-- cathode exhaust -->
+    <line x1="145" y1="300" x2="145" y2="348" stroke="#2a4a5e" stroke-width="2"/>
+    <text x="145" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">Hot exhaust</text>
+    <text x="145" y="386" text-anchor="middle" font-size="12" fill="#333">heat available &gt; 350 °C</text>
+    <!-- anode exhaust -->
+    <line x1="365" y1="300" x2="365" y2="348" stroke="#6a3d22" stroke-width="2"/>
+    <text x="365" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">Anode exhaust</text>
+    <text x="365" y="386" text-anchor="middle" font-size="12" fill="#333">steam (recycled) + CO₂</text>
+    <!-- external circuit -->
+    <path d="M365 120 C365 78, 145 78, 145 120" fill="none" stroke="#1f4d3a" stroke-width="2.5"/>
+    <polygon points="150,112 145,120 140,112" fill="#1f4d3a"/>
+    <text x="168" y="68" font-size="13" fill="#1f4d3a" font-weight="700">e⁻</text>
+    <rect x="200" y="70" width="150" height="28" rx="4" fill="#1f4d3a"/>
+    <text x="275" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">DC power out</text>
+    <!-- ion arrow -->
+    <line x1="210" y1="270" x2="300" y2="270" stroke="#6a5420" stroke-width="2"/>
+    <polygon points="300,266 310,270 300,274" fill="#6a5420"/>
+    <text x="255" y="292" text-anchor="middle" font-size="12" fill="#333">oxygen ions →</text>
+    <!-- electrons label -->
+    <text x="530" y="100" font-size="13" fill="#1f4d3a" font-weight="700">Electrons travel</text>
+    <text x="530" y="116" font-size="13" fill="#1f4d3a">the long way around</text>
+    <text x="530" y="132" font-size="13" fill="#1f4d3a">(the wire), not through</text>
+    <text x="530" y="148" font-size="13" fill="#1f4d3a">the ceramic.</text>
+    <text x="530" y="190" font-size="13" fill="#1a1a1a">No combustion.</text>
+    <text x="530" y="206" font-size="13" fill="#1a1a1a">The cell is electrochemical.</text>
+    <text x="530" y="238" font-size="13" fill="#1a1a1a">Core temperature</text>
+    <text x="530" y="254" font-size="13" fill="#1a1a1a">above 800 °C.</text>
+    <defs>
+      <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+        <polygon points="0,0 8,4 0,8" fill="#2a4a5e"/>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>Figure 1. One solid-oxide cell, simplified from Bloom’s and DOE/NETL public descriptions. Many cells are stacked, then boxed into power modules, then combined into one Energy Server.</figcaption>
+</div>
+<p class="src">Sources: Bloom, “Everything You Need to Know About Solid Oxide Fuel Cells,” updated Aug 9, 2024, <a href="https://www.bloomenergy.com/blog/everything-you-need-to-know-about-solid-oxide-fuel-cells/">bloomenergy.com/blog/…</a>. Bloom Energy Server brochure, 2025, <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-brochure-2025.pdf">brochure PDF</a>. U.S. DOE NETL, “SOFC Operating Principle,” <a href="https://www.netl.doe.gov/carbon-management/sofc/operating-principle">netl.doe.gov/…</a>.</p>
+
+<h2>2. Fuels and internal reforming</h2>
+<p>Bloom’s current datasheets list the Energy Server as fuel-flexible: natural gas, blended hydrogen, biogas or hydrogen. The standard published specification is written around natural gas at 12–18 psig (15 psig nominal). For biogas, blended hydrogen or hydrogen, Bloom says to contact them; it is not a “pour any gas in” product.</p>
+<p>Internal reforming is the important part for your work. Because the cell is so hot, steam can be mixed with methane on the anode side and the fuel is converted inside the unit, rather than in a large external reformer. Bloom says the steam made by the reaction is recycled, so no water is needed once the unit is running.</p>
+<p>Biogas is allowed only after cleanup. Bloom’s published biogas specification (post-cleanup) requires methane of at least 50 mol percent, very tight limits on other hydrocarbons, gas pressure of 14–18 psig, and strict sulfur limits (for example total sulfurs averaging 1,500 ppbV and max 2,000 ppbV, with hydrogen sulfide averaging 1,000 ppbV and max 2,000 ppbV). Moisture, siloxanes and sulfur cleanup, and wastewater handling, are called out as not in Bloom’s scope. In plain terms: landfill or digester gas cannot be fed in raw.</p>
+<p class="src">Sources: Energy Server 6.5 datasheet, Feb 2026, doc 1016932-20260204, <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-datasheet-feb-2026.pdf">datasheet PDF</a>. Bloom Energy Server Biogas Specification, <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-biogas-specification.pdf">biogas PDF</a>. SOFC blog, as above.</p>
+
+<h2>3. Published electrical efficiency and heat figures</h2>
+<p>These are Bloom’s published numbers. They are not all from the same document or the same configuration, so they are listed separately rather than blended into one figure.</p>
+<table>
+  <thead>
+    <tr><th>What</th><th>Published figure</th><th>Source</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Nameplate output</td>
+      <td class="num">325 kW net AC; 3-phase 480 / 415 / 400 V; 50/60 Hz</td>
+      <td>Energy Server 6.5 datasheet, Feb 2026</td>
+    </tr>
+    <tr>
+      <td>Cumulative electrical efficiency</td>
+      <td class="num">65–53% (LHV, net AC)</td>
+      <td>Same datasheet. This range is the published life band (higher when new, lower later).</td>
+    </tr>
+    <tr>
+      <td>Average lifetime electrical efficiency</td>
+      <td class="num">54%</td>
+      <td>2025 Energy Server brochure</td>
+    </tr>
+    <tr>
+      <td>Heat rate</td>
+      <td class="num">5,811–7,127 Btu/kWh (HHV), or 6,131–7,519 kJ/kWh</td>
+      <td>6.5 datasheet and 2025 brochure</td>
+    </tr>
+    <tr>
+      <td>Available exhaust heat, and total with heat capture</td>
+      <td>Cumulative thermal efficiency &gt;36% with exhaust heat available at &gt;350 °C; total efficiency &gt;90%</td>
+      <td>6.5 datasheet, Feb 2026. The 2025 brochure also says average lifetime combined electrical and thermal efficiency &gt;90% with CHP.</td>
+    </tr>
+    <tr>
+      <td>Packaged integrated heat-capture unit (hot water)</td>
+      <td>Average thermal efficiency 28.5% (exhaust heat available at &gt;350 °C); total efficiency 82.5%. Both marked as ISO conditions (15 °C, 0 m) and average project-life performance. Hot water 2,777 kg/h per 325 kWe, 50 °C in / 100 °C out.</td>
+      <td>Energy Server SOFC System with integrated Heat Capture datasheet, 2026, doc 1018868</td>
+    </tr>
+    <tr>
+      <td>Earlier CHP statement</td>
+      <td>In 2024 Bloom said it had improved combined CHP efficiency to 85%, with a goal of reaching 90%.</td>
+      <td>Bloom FY2024 Form 10-K</td>
+    </tr>
+    <tr>
+      <td>CCHP (power + cooling)</td>
+      <td>Bloom says a combined cooling, heat and power setup with absorption chillers “drive PUE gains of 10–20%.” That is a company claim on a product datasheet, not an independent test cited here.</td>
+      <td>Energy Server with Heat Capture / CCHP datasheet, Sept 29, 2025</td>
+    </tr>
+    <tr>
+      <td>CO<sub>2</sub> on natural gas, at stated efficiency</td>
+      <td class="num">679–833 lb/MWh (308–378 kg/MWh)</td>
+      <td>6.5 datasheet</td>
+    </tr>
+    <tr>
+      <td>Criteria pollutants</td>
+      <td class="num">NOx 0.003 lb/MWh; CO 0.013 lb/MWh; VOC 0.01 lb/MWh; SOx negligible</td>
+      <td>6.5 datasheet (CARB DG certification DG-058 is cited)</td>
+    </tr>
+    <tr>
+      <td>Water, noise, size</td>
+      <td>No water in normal operation. Noise &lt;65 dBA at 10 ft (3 m). Skid 29 ft 5 in × 4 ft 4 in × 8 ft 2 in, 28,745 lb (13 t). Outdoor, −20 °C to 45 °C.</td>
+      <td>6.5 datasheet</td>
+    </tr>
+  </tbody>
+</table>
+<p>How to read the 90% vs 82.5% split: the 6.5 datasheet’s “&gt;90% total” is tied to heat <em>available</em> at more than 350 °C (thermal &gt;36%). The 82.5% figure is for a specific factory-packaged hot-water exchanger at stated conditions. They are not the same claim, and this briefing does not pick a winner or invent a midpoint.</p>
+<p class="src">Datasheet: <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-datasheet-feb-2026.pdf">bloom-energy-server-datasheet-feb-2026.pdf</a>. Brochure: <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-brochure-2025.pdf">bloom-energy-server-brochure-2025.pdf</a>. Integrated heat capture: <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-chp-power-and-steam-datasheet-2026.pdf">bloom-energy-chp-power-and-steam-datasheet-2026.pdf</a>. CCHP: <a href="https://www.bloomenergy.com/wp-content/uploads/EnergyServer-CCHP_Datasheet_9.29.25.pdf">EnergyServer-CCHP_Datasheet_9.29.25.pdf</a>. Waste-heat page: <a href="https://www.bloomenergy.com/waste-heat-recovery-for-chp/">bloomenergy.com/waste-heat-recovery-for-chp/</a>. FY2024 10-K: <a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828025008747/be-20241231.htm">sec.gov/…/be-20241231.htm</a>.</p>
+
+<h2>4. Stack and module structure</h2>
+<p>Bloom builds the Energy Server in repeating boxes, not one giant cell:</p>
+<ul>
+  <li><strong>Cell.</strong> Anode, ceramic electrolyte, cathode. A 2019 Bloom technical note said one cell produced about 25 W. That note described the product generation then on the market and should not be treated as a 2026 rating.</li>
+  <li><strong>Stack.</strong> Cells and metal interconnects layered in series. The interconnects carry current and route fuel and air.</li>
+  <li><strong>Power Module (PM).</strong> Several stacks in one box, plus DC/DC converters that regulate the DC voltage. The same 2019 note said a PM produced 50 kW at the beginning of life for that generation. The current 325 kW server is drawn with six power modules, plus a fuel-processing module and an inverter module, so later modules are larger; Bloom has not published a 2026 per-module wattage on the 6.5 datasheet.</li>
+  <li><strong>Fuel Processing module (FP).</strong> Incoming fuel is cleaned of impurities and distributed to the power modules.</li>
+  <li><strong>Inverter module (AC).</strong> Converts DC from the power modules to usable AC for the site or the utility.</li>
+  <li><strong>Auxiliary boxes.</strong> A Water Distribution Module (start-up water only), a Telemetry Cabinet for remote monitoring, and a Power Distribution Switchboard.</li>
+</ul>
+<p>The usual published building block is this 325 kW skid. Bloom says units can be lined up, placed back-to-back, or stacked vertically as a “Power Tower,” and that there is no technical limit on how many can be grouped for primary power. An older 2019/2024 Bloom blog still describes “four to six modules” making a 200–300 kW server; that is superseded as a product size by the current 325 kW 6.5 datasheet.</p>
+<p>Because the design is modular, Bloom says one power module can be taken offline for replacement while the rest of the server keeps running.</p>
+<p class="src">Sources: 2025 brochure (module roles and 325 kW layout). SOFC blog (older 200–300 kW description). Bloom, “A Primer to Understanding Fuel Cell Power Module Life,” 2019, <a href="https://bloomenergy.m3iworks.com/wp-content/uploads/bloom-energy-a-primer-to-understanding-fuel-cell-power-module-life.pdf">primer PDF</a>.</p>
+
+<h2>5. Electrolyzer (reverse) mode</h2>
+<p>The same solid-oxide ceramic platform can be run backwards. Instead of fuel-in, electricity-out, the Bloom Electrolyzer uses DC electricity to split steam into hydrogen and oxygen. Because the cells are already hot, some of the energy to split water can come as heat rather than as electricity, which is why high-temperature electrolysis uses less electric energy per kilogram than low-temperature (PEM or alkaline) electrolyzers.</p>
+<ul>
+  <li>Bloom’s December 2023 electrolyzer datasheet publishes <strong>37.5 kWh/kg system efficiency</strong> (the footnote says this includes Bloom Electrolyzer system loads and losses). The base block is 1.2 MW, with a hydrogen output of 32 kg/h, or 770 kg/day. Warm start-up time is published as about 10 minutes. Steam is required at 4.5–5.5 bar(g) and 150–200 °C. Output hydrogen leaves at 25 mbar(g), 100–180 °C, as 85% H<sub>2</sub> / 15% H<sub>2</sub>O (mole). Ambient range is −20 to +45 °C.</li>
+  <li>Bloom’s FY2025 Form 10-K says the electrolyzer reaction runs at <strong>700–900 °C</strong>, and that feeding steam already near that temperature cuts the electricity needed.</li>
+  <li>An independent Idaho National Laboratory test of a Bloom 100 kW solid-oxide electrolysis system (paper dated August 2025) reported DC specific energy as low as <strong>36.7 kWh per kg of hydrogen</strong>, with average specific DC consumption of about 37 kWh/kg, more than 7,100 cumulative test hours, and system degradation of less than 0.2% per 1,000 hours. That paper’s figures are DC, at the 100 kW test scale, and do not include AC-to-DC or steam-generation losses of a commercial plant.</li>
+</ul>
+<p>This is a different product from the Energy Server, even though it uses the same class of cell. It needs a steam supply, and it is not a mode you switch on a running Energy Server.</p>
+<p class="src">Sources: Bloom Electrolyzer datasheet, Dec 2023, <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-electrolyzer-datasheet-december-2023.pdf">electrolyzer PDF</a>. Bloom FY2025 Form 10-K, year ended Dec 31, 2025, <a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026006516/be-20251231.htm">sec.gov/…/be-20251231.htm</a>. INL / OSTI paper, Aug 2025, <a href="https://www.osti.gov/servlets/purl/2584164">osti.gov/servlets/purl/2584164</a>.</p>
+
+<h2>6. Carbon-capture variants</h2>
+<p>When the Energy Server runs on natural gas or biogas, the fuel-side (anode) exhaust is mostly carbon dioxide and steam, not a dilute combustion plume. Nitrogen from the air stays on the cathode side because the ceramic electrolyte only passes oxygen ions.</p>
+<ul>
+  <li>Bloom’s FY2024 Form 10-K says: “Bloom’s anode exhaust, once dried, has 95% purity of CO<sub>2</sub>,” and that this “relatively pure stream” is “comparatively simple and inexpensive to capture.” In normal operation without capture equipment, that CO<sub>2</sub> is vented. With capture equipment, Bloom says the server can be configured to output CO<sub>2</sub> for consolidation, compression, and use or storage, typically by a third-party industrial-gas company.</li>
+  <li>In a February 13, 2025 partnership announcement with Chart Industries, Bloom compared this stream with ordinary natural-gas combustion exhaust of about 5% CO<sub>2</sub>, and said its non-combustion exhaust has “15 times lower mass flow and ten times the CO<sub>2</sub> concentration.” Chart is to process that stream for utilization or sequestration. The announcement is a partnership, not a published capture-rate or cost for a finished plant.</li>
+  <li>On November 2, 2026, California Resources Corporation and its Carbon TerraVault unit announced a non-binding memorandum of understanding with Bloom to evaluate 1 GW or more of solid-oxide generation paired with carbon capture and storage in California. An MOU is not a contract or a permit.</li>
+</ul>
+<p class="src">Sources: FY2024 10-K (95% figure), as above. Chart partnership, Feb 13, 2025, <a href="https://www.bloomenergy.com/news/bloom-energy-and-chart-industries-announce-groundbreaking-carbon-capture-partnership/">bloomenergy.com/news/…</a>. CRC release, Nov 2, 2026, <a href="https://www.crc.com/news-releases/news-release-details/california-resources-corporation-announces-strategic">crc.com/news-releases/…</a>.</p>
+
+<h2>7. Known limits</h2>
+<ul>
+  <li><strong>High temperature.</strong> The stacks run at a core temperature above 800 °C. That is what makes internal reforming and high electrical efficiency possible. It also means materials, seals and thermal cycling are hard, and the unit has to be heated before it can make power.</li>
+  <li><strong>Start-up is not like a diesel generator.</strong> The Energy Server 6.5 datasheet and the 2025 brochure do <em>not</em> publish a cold-start time, so this briefing does not invent one. What they do say: water is used at start-up (the Water Distribution Module) and not during normal operation, and the product is designed for 24×7 on-site power, grid-parallel or microgrid, not as a seconds-fast standby engine. The electrolyzer (a different product) does publish a warm start-up of about 10 minutes. Your earlier fuel-and-power run already flagged SOFCs as slow to change load and in need of a battery buffer. That remains a practical limit, not a measured Bloom start time.</li>
+  <li><strong>Degradation and stack life.</strong> Electrical efficiency is published as a life band, 65% down to 53% (LHV net AC), with a 54% lifetime average. That fade is the published degradation signal. Bloom’s 2019 power-module life primer said modules are replaced on a schedule, not after sudden failure, and defined median time to replacement as 1.9 years for the 2011 vintage and 4.7 years for the 2015 vintage, with 2018 and later vintages then expected to have a median of at least 5 years. The FY2025 10-K still lists “periodic fuel cell replacements” as part of standard operations-and-maintenance agreements. The 6.5 datasheet does not republish a 2026 median replacement age, so no newer official number is used here. The server as a whole is offered with service or power-purchase terms of 5–20 years (brochure).</li>
+  <li><strong>Cost.</strong> Bloom does not publish a list price or a dollars-per-kW figure on the 6.5 datasheet. The FY2024 10-K says the products have “significant upfront costs,” and that some customers need third-party financing (power-purchase, capacity or lease agreements). The 2025 brochure says the server can be bought as capex with a maintenance agreement, as a 5–20 year power-purchase agreement, or as a 6-year managed service. Third-party 2026 analyst estimates already logged in the earlier file put installed capital around $3,100–4,000/kW; those are estimates, not Bloom’s price, and other planning figures in the trade press vary widely. Periodic module replacement is part of the service cost. This briefing does not invent an LCOE.</li>
+  <li><strong>Fuel quality.</strong> Biogas and hydrogen are listed, but biogas needs heavy cleanup, and non-standard fuels are “contact Bloom,” not a published drop-in.</li>
+  <li><strong>It is a shipping product, not a blank slate.</strong> The conversion method is public, but Bloom’s specific stacks, inks, manifolds, controls and heat-capture hardware sit inside a large patent portfolio (next section).</li>
+</ul>
+
+<h2>8. Where this could connect to your items</h2>
+<p>This section only maps public Bloom facts to items you already have, using your words and dates. It is not a plan to try or file anything. Optional implementation ideas of mine are kept in a separate sealed file and are not mixed into your items.</p>
+
+<h3>Connection 1 — Same public converter, your fuel and routing choices around it</h3>
+<p>Bloom’s core is a solid-oxide fuel cell with internal reforming. That is the same public building block already named in your #319 fuel-and-power work, and marked public there. You later picked the SOFC-related choices from that run.</p>
+<div class="quote">“.”
+  <span class="tag">#319, new fuel and best fuel/power combos for all the platforms —, (America/Los_Angeles)</span>
+</div>
+<div class="quote">“Yes to all, #73–#84”
+  <span class="tag">Card,. These are new-fuel pick numbers, not the same as master rows #73–#84. The picks include #73 (better-engine SOFC or SOFC-gas-turbine section), #74 (dense e-fuel with that converter), #75 (SOFC heat pays the release heat of a hydrogen carrier), and #82 (fuel-choice router).</span>
+</div>
+<div class="quote">“.”
+  <span class="tag">#340, —, </span>
+</div>
+<p>#340 has no figures yet. The earlier model used a 0.05–0.3 kW/kg assumption for SOFC converters; Bloom’s published 325 kW / 13 t skid is about 0.025 kW/kg as a stationary system (derived in the file). Those are different classes until a public mobile SOFC datasheet is used. On electrical efficiency, a Bloom-class SOFC and your #73 mid-case model sit in the same band because they are the same public technology, not because a new cell was shown. Your distinctive pieces are the router, the carrier choices, and the heat-paid hydrogen release — all still models, and the fuel cell itself should not be claimed.</p>
+
+<h3>Connection 2 — Garbage and on-site fuel, with a cleanup step</h3>
+<p>Bloom can run on biogas, but only after the cleanup in its published specification. That lines up with work you have already answered on making fuel at a site, bringing fuel in, and turning garbage into energy.</p>
+<div class="quote">“.”
+  <span class="tag">#305 spider garbage loop —, </span>
+</div>
+<div class="quote">“.”
+  <span class="tag">, Fri Nov 27, 2026, afternoon PT</span>
+</div>
+<div class="quote">“.”
+  <span class="tag">#305, </span>
+</div>
+<div class="quote">“.”
+  <span class="tag">On-site supply and flown resupply —,; you confirmed this the same day (“Yes 17”). On Nov 29 you also said these on-site-fuel and garbage-to-energy answers were already given.</span>
+</div>
+<p>A possible fit, still untried, is: cleaned digester or waste methane into a SOFC-class converter, with brought-in or flown fuel as the other mode you already chose. Bloom’s biogas spec is a reminder that raw garbage gas is not a drop-in fuel. Your earlier garbage-loop sims also found that waste methane is a small fuel source compared with materials recovered from the same waste, so this is a complement, not a main power plant by itself.</p>
+
+<h3>Connection 3 — Waste-heat reuse, cooling, and data-center power</h3>
+<p>Bloom’s published exhaust is high-grade heat, available above 350 °C, and Bloom already sells heat capture, hot-water CHP, and a CCHP path into absorption chillers. That maps to your standing recapture rule and to the data-center power build you described.</p>
+<div class="quote">“”
+  <span class="tag">#106 waste-heat harvest, store and reuse —, with the #26 heat/power cross-feed loop and the rule that recovery is always under 100%</span>
+</div>
+<div class="quote">“.”
+  <span class="tag">#353, battery-to-grid tied to the power supply and DC unit —, </span>
+</div>
+<p>Bloom is already in on-site data-center power (for example NTT DATA’s November 2026 announcement of an agreement with Bloom for 900 MW of on-site generation across multiple data-center projects). Its heat-capture and CCHP products already occupy that heat-and-cooling space. Your #353, #348 (grid-tapped double-connected backup) and #267 (own power unit plus plug-in) still sit in a different layer: storage, backup wiring and per-unit power, which the Energy Server datasheet does not itself provide. Any efficiency add-on you would put on Bloom’s exhaust is modeled only; Bloom is already shipping heat capture. Filing coverage of those add-on figures remains open for counsel.</p>
+
+<h2>9. Prior-art and freedom-to-operate caution for counsel</h2>
+<div class="caution">
+  <p><strong>Hold this for counsel's December 7 list.</strong> Solid-oxide fuel cells, internal steam reforming, high-temperature electrolysis, heat capture from cathode exhaust, and capture of a concentrated anode-exhaust CO<sub>2</sub> stream are public. Bloom Energy’s FY2025 Form 10-K states that as of December 31, 2025 it had <strong>380 active U.S. utility patents</strong> and <strong>183 U.S. applications pending</strong>, plus an international portfolio of <strong>252 active patents</strong> and <strong>416 applications pending</strong>. U.S. patents in that filing are expected to expire between 2026 and 2044. The FY2024 10-K had earlier reported 358 active U.S. patents as of December 31, 2024.</p>
+  <p>Do not claim a solid-oxide fuel cell, an internally reforming gas-to-power box, or Bloom’s stack, ink, manifold or heat-capture hardware. If any claim is later written on #319 / picks #73–#75 / #82, #340, the garbage-to-fuel path, or heat reuse around a SOFC, it can only sit on project’s combination, and only after counsel screens prior art and freedom to operate. Licensing or buying a public stack is a different path from building one. This briefing searched only public product and SEC sources. No claim text was put into any public search. Nothing was filed, tried or contacted.</p>
+</div>
+
+<h2>10. Sources</h2>
+<ol class="src">
+  <li>Bloom Energy, “Everything You Need to Know About Solid Oxide Fuel Cells,” published Mar 13, 2019, updated Aug 9, 2024. <a href="https://www.bloomenergy.com/blog/everything-you-need-to-know-about-solid-oxide-fuel-cells/">https://www.bloomenergy.com/blog/everything-you-need-to-know-about-solid-oxide-fuel-cells/</a></li>
+  <li>Bloom Energy, Energy Server 6.5 datasheet, Feb 2026, doc 1016932-20260204. <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-datasheet-feb-2026.pdf">https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-datasheet-feb-2026.pdf</a></li>
+  <li>Bloom Energy, Energy Server brochure, 2025. <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-brochure-2025.pdf">https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-brochure-2025.pdf</a></li>
+  <li>Bloom Energy, Energy Server SOFC System with integrated Heat Capture datasheet, 2026, doc 1018868. <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-chp-power-and-steam-datasheet-2026.pdf">https://www.bloomenergy.com/wp-content/uploads/bloom-energy-chp-power-and-steam-datasheet-2026.pdf</a></li>
+  <li>Bloom Energy, Energy Server with Heat Capture / CCHP datasheet, Sept 29, 2025. <a href="https://www.bloomenergy.com/wp-content/uploads/EnergyServer-CCHP_Datasheet_9.29.25.pdf">https://www.bloomenergy.com/wp-content/uploads/EnergyServer-CCHP_Datasheet_9.29.25.pdf</a></li>
+  <li>Bloom Energy, Waste Heat Recovery for Combined Heat and Power. <a href="https://www.bloomenergy.com/waste-heat-recovery-for-chp/">https://www.bloomenergy.com/waste-heat-recovery-for-chp/</a></li>
+  <li>Bloom Energy, Energy Server Biogas Specification. <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-biogas-specification.pdf">https://www.bloomenergy.com/wp-content/uploads/bloom-energy-biogas-specification.pdf</a></li>
+  <li>Bloom Energy, Bloom Electrolyzer datasheet, Dec 2023, doc 1016755-1123. <a href="https://www.bloomenergy.com/wp-content/uploads/bloom-energy-electrolyzer-datasheet-december-2023.pdf">https://www.bloomenergy.com/wp-content/uploads/bloom-energy-electrolyzer-datasheet-december-2023.pdf</a></li>
+  <li>Bloom Energy, “A Primer to Understanding Fuel Cell Power Module Life,” 2019. <a href="https://bloomenergy.m3iworks.com/wp-content/uploads/bloom-energy-a-primer-to-understanding-fuel-cell-power-module-life.pdf">https://bloomenergy.m3iworks.com/wp-content/uploads/bloom-energy-a-primer-to-understanding-fuel-cell-power-module-life.pdf</a></li>
+  <li>U.S. DOE / NETL, “SOFC Operating Principle.” <a href="https://www.netl.doe.gov/carbon-management/sofc/operating-principle">https://www.netl.doe.gov/carbon-management/sofc/operating-principle</a></li>
+  <li>Bloom Energy Corporation, Form 10-K for the year ended Dec 31, 2024. <a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828025008747/be-20241231.htm">https://www.sec.gov/Archives/edgar/data/1664703/000162828025008747/be-20241231.htm</a></li>
+  <li>Bloom Energy Corporation, Form 10-K for the year ended Dec 31, 2025. <a href="https://www.sec.gov/Archives/edgar/data/1664703/000162828026006516/be-20251231.htm">https://www.sec.gov/Archives/edgar/data/1664703/000162828026006516/be-20251231.htm</a></li>
+  <li>Idaho National Laboratory (OSTI), “Ultra-high efficiency hydrogen production using a large-scale solid oxide electrolysis cell system,” Aug 2025. <a href="https://www.osti.gov/servlets/purl/2584164">https://www.osti.gov/servlets/purl/2584164</a></li>
+  <li>Bloom Energy and Chart Industries, carbon-capture partnership, Feb 13, 2025. <a href="https://www.bloomenergy.com/news/bloom-energy-and-chart-industries-announce-groundbreaking-carbon-capture-partnership/">https://www.bloomenergy.com/news/bloom-energy-and-chart-industries-announce-groundbreaking-carbon-capture-partnership/</a></li>
+  <li>California Resources Corporation, MOU with Bloom Energy, Nov 2, 2026. <a href="https://www.crc.com/news-releases/news-release-details/california-resources-corporation-announces-strategic">https://www.crc.com/news-releases/news-release-details/california-resources-corporation-announces-strategic</a></li>
+  <li>NTT DATA, “NTT DATA Announces Agreement with Bloom Energy for 900 MW of Onsite Power Generation Across Multiple Data Center Projects,” Nov 2026. <a href="https://www.bloomenergy.com/news/ntt-data-announces-agreement-with-bloom-energy-for-900-mw-of-onsite-power-generation-across-multiple-data-center-projects/">https://www.bloomenergy.com/news/ntt-data-announces-agreement-with-bloom-energy-for-900-mw-of-onsite-power-generation-across-multiple-data-center-projects/</a></li>
+</ol>
+<p class="small">Reuse note: public Bloom figures from this morning’s comparison were checked against the primary datasheets and SEC filings and reused only where they still match. Older 200–300 kW blog sizing and the 2019 25 W / 50 kW cell and module figures are labeled as older-generation. This briefing uses public sources only. Optional implementation ideas are in <span class="fname">OPTIONAL-IMPLEMENTATIONS-.md</span> only.</p>
+
+<footer>
+  Private. the project, sole inventor. Prepared Dec 1, 2026, America/Los_Angeles, in response to. Research only.
+</footer>
+</body>
+</html>

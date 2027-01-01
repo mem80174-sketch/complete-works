@@ -1,0 +1,21 @@
+{
+ "name": "AI vision",
+ "verdict": "No better",
+ "code": [
+  "09-vision/detect.py",
+  "09-vision/eval.py",
+  "09-vision/detect2.py",
+  "09-vision/eval2.py",
+  "09-vision/tiles.py",
+  "09-vision/ablate.py",
+  "09-vision/logcheck.py"
+ ],
+ "summary": [
+  "What it claims: the AI looks again only when the scene changes, with a refresh timer, a slow-change lane and a log of recent scenes.",
+  "Baseline: simplified versions of the published Reducto and Glimpse methods, cumulative motion sampling, and fixed sampling with motion tracking.",
+  "Result on 7 labeled pedestrian videos with a real detector: running the detector on every frame scored 0.686. Using 20 percent of frames, hold-until-change scored 0.585 and the version with the slow-change lane and scene log 0.594. Fixed sampling scored 0.620, Reducto 0.577, cumulative sampling 0.620, Glimpse 0.648 and fixed sampling with motion tracking 0.675. At 10 percent it was 0.485 for both of the versions against 0.651 for the best baseline. Triggering on the most changed tile scored 0.594, and a shorter refresh timer 0.613.",
+  "Result on 7 other public clips with pauses and cuts, scored against the detector's own full-rate output: at 20 percent the versions scored 0.738 and 0.749, against 0.706 fixed and 0.755 cumulative. At 10 percent they scored 0.578 and 0.595, against 0.555 fixed and 0.602 for the best baseline. Adding motion tracking to hold-until-change gave 0.623 at 10 percent, and that tracking is a known technique.",
+  "Not tested: processing only changed regions, the multi-eye shell and the safeguards.",
+  "Changed from the first pass: Beats the standard became No better. The first pass compared only with fixed sampling and scored the same picture difference the trigger uses. Change detection is a known technique, and the filing cites public adaptive sampling."
+ ]
+}

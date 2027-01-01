@@ -1,0 +1,1 @@
+Parent review: shared per-feature findings. Omitted combined lanes (only a 25 mm link with compression on both sides) and whole-rack +9.1% (includes superconducting takeoff). Those two combined cases need a fuller redo. 219 combos owed.

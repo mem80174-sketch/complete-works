@@ -1,0 +1,293 @@
+{
+  "baselines": {
+    "raptor3": {
+      "isp_sl": 330.07,
+      "isp_vac": 349.23,
+      "mass_kg": 1525.0,
+      "q_MW_m2": 159.9,
+      "Q_cool_MW": 240.6,
+      "dv": 3503.3,
+      "L_m": 2.23
+    },
+    "rs25": {
+      "isp_sl": 372.29,
+      "isp_vac": 452.73,
+      "mass_kg": 3527.0,
+      "q_MW_m2": 131.0,
+      "dv_core": 7411.0
+    }
+  },
+  "shape_comparison_7shafts": {
+    "round": {
+      "area_mult": 1.183,
+      "Q_MW": 284.6
+    },
+    "hex": {
+      "area_mult": 1.197,
+      "Q_MW": 288.2
+    },
+    "capsule": {
+      "area_mult": 1.208,
+      "Q_MW": 290.6
+    },
+    "triangle": {
+      "area_mult": 1.267,
+      "Q_MW": 304.8
+    }
+  },
+  "results": [
+    {
+      "version": "Drawn hex-shaft engine, burning shafts (2 shafts)",
+      "message_ids": "-",
+      "outcome": "loses",
+      "key_result": "SL Isp 330.05 s, Vac 349.22 s, mass 1537 kg, cooling heat 253.6 MW (vs 240.6 MW), booster dv 3502.6 m/s (vs 3503.3 m/s)",
+      "baseline": "Raptor 3 class (330.0 s SL, 1525 kg)",
+      "break_even": "Gas-side heat transfer must drop 5.1% to offset extra shaft wall area",
+      "limits": "1D Bartz cooling and wetted-area scaling; no 3D CFD of shaft-merge neck",
+      "data": {
+        "n_shafts": 2,
+        "isp_sl": 330.05,
+        "isp_vac": 349.22,
+        "mass_kg": 1537.4,
+        "Q_MW": 253.6,
+        "dv_m_s": 3502.6
+      }
+    },
+    {
+      "version": "Drawn hex-shaft engine, burning shafts (7 shafts)",
+      "message_ids": "-",
+      "outcome": "loses",
+      "key_result": "SL Isp 330.02 s, Vac 349.18 s, mass 1594 kg, cooling heat 288.2 MW (vs 240.6 MW), booster dv 3500.0 m/s (vs 3503.3 m/s)",
+      "baseline": "Raptor 3 class (330.0 s SL, 1525 kg)",
+      "break_even": "Gas-side heat transfer must drop 16.5% to offset extra shaft wall area",
+      "limits": "1D Bartz cooling and wetted-area scaling; no 3D CFD of shaft-merge neck",
+      "data": {
+        "n_shafts": 7,
+        "isp_sl": 330.02,
+        "isp_vac": 349.18,
+        "mass_kg": 1593.9,
+        "Q_MW": 288.2,
+        "dv_m_s": 3500.0
+      }
+    },
+    {
+      "version": "Drawn hex-shaft engine, burning shafts (19 shafts)",
+      "message_ids": "-",
+      "outcome": "loses",
+      "key_result": "SL Isp 329.97 s, Vac 349.13 s, mass 1723 kg, cooling heat 336.2 MW (vs 240.6 MW), booster dv 3494.4 m/s (vs 3503.3 m/s)",
+      "baseline": "Raptor 3 class (330.0 s SL, 1525 kg)",
+      "break_even": "Gas-side heat transfer must drop 28.4% to offset extra shaft wall area",
+      "limits": "1D Bartz cooling and wetted-area scaling; no 3D CFD of shaft-merge neck",
+      "data": {
+        "n_shafts": 19,
+        "isp_sl": 329.97,
+        "isp_vac": 349.13,
+        "mass_kg": 1722.9,
+        "Q_MW": 336.2,
+        "dv_m_s": 3494.4
+      }
+    },
+    {
+      "version": "Drawn hex-shaft engine, cold feed shafts (50% burn zone)",
+      "message_ids": "",
+      "outcome": "loses",
+      "key_result": "Combustion 94.0%, SL Isp 310.3 s, mass 1573 kg, booster dv 3291.3 m/s (vs 3503.3 m/s)",
+      "baseline": "Raptor 3 class (full L* chamber)",
+      "break_even": "Needs full-length burn zone (100% L*) plus zero shaft manifold mass penalty",
+      "limits": "Residence-time completeness model; no spray-atomization CFD",
+      "data": {
+        "burn_frac": 0.5,
+        "isp_sl": 310.26,
+        "mass_kg": 1573.0,
+        "dv_m_s": 3291.3
+      }
+    },
+    {
+      "version": "Drawn hex-shaft engine, cold feed shafts (75% burn zone)",
+      "message_ids": "",
+      "outcome": "loses",
+      "key_result": "Combustion 97.9%, SL Isp 323.1 s, mass 1573 kg, booster dv 3427.1 m/s (vs 3503.3 m/s)",
+      "baseline": "Raptor 3 class (full L* chamber)",
+      "break_even": "Needs full-length burn zone (100% L*) plus zero shaft manifold mass penalty",
+      "limits": "Residence-time completeness model; no spray-atomization CFD",
+      "data": {
+        "burn_frac": 0.75,
+        "isp_sl": 323.06,
+        "mass_kg": 1573.0,
+        "dv_m_s": 3427.1
+      }
+    },
+    {
+      "version": "Drawn hex-shaft engine, cold feed shafts (100% burn zone)",
+      "message_ids": "",
+      "outcome": "loses",
+      "key_result": "Combustion 100.0%, SL Isp 330.1 s, mass 1573 kg, booster dv 3501.4 m/s (vs 3503.3 m/s)",
+      "baseline": "Raptor 3 class (full L* chamber)",
+      "break_even": "Needs full-length burn zone (100% L*) plus zero shaft manifold mass penalty",
+      "limits": "Residence-time completeness model; no spray-atomization CFD",
+      "data": {
+        "burn_frac": 1.0,
+        "isp_sl": 330.07,
+        "mass_kg": 1573.0,
+        "dv_m_s": 3501.4
+      }
+    },
+    {
+      "version": "Compartmented shafts (passive and active 400 bar)",
+      "message_ids": "-",
+      "outcome": "loses",
+      "key_result": "Passive loses Pc to 336 bar (SL Isp 329.20 s, dv 3494.6 m/s). Active 400 bar reaches 332.17 s and dv 3510.6 m/s, behind plain 400 bar chamber (3519.0 m/s)",
+      "baseline": "Plain chamber at same 400 bar pressure",
+      "break_even": "Passive compartments cannot raise steady-flow stagnation pressure (2nd law); active staged pumping helps plain chamber more",
+      "limits": "Steady-flow thermodynamics; pulsed detonation not claimed here",
+      "data": {
+        "dv_pass": 3494.6,
+        "dv_400_base": 3519.0,
+        "dv_400_7sh": 3510.6
+      }
+    },
+    {
+      "version": "Flow-boosted electric shafts (and propane comparison)",
+      "message_ids": "-",
+      "outcome": "loses",
+      "key_result": "1% electric heat (92.0 MW/engine) adds 1.43 s Isp but LTO battery adds 23.0 t/engine (dv drops to 2803 m/s). Propane gives 325.0 s SL Isp (-5.1 s vs methane) with denser tanks",
+      "baseline": "Raptor 3 class methalox",
+      "break_even": "Break-even power density for electric boost is ~1,300 kW/kg (300x beyond real batteries/capacitors)",
+      "limits": "Assumes 100% electrical-to-gas heating efficiency; still far below break-even",
+      "data": {
+        "P_elec_MW": 92.0,
+        "m_batt_t": 23.01,
+        "dv_boost": 2803.3,
+        "isp_propane": 325.01
+      }
+    },
+    {
+      "version": "Tripod split nozzle (0 deg tilt, single chamber)",
+      "message_ids": "-",
+      "outcome": "mixed",
+      "key_result": "Length 1.44 m (vs 2.23 m, saves ~675 kg skirt), SL Isp 329.27 s, Vac 348.43 s, booster dv 3495.0 m/s (vs 3503.3 m/s)",
+      "baseline": "Raptor 3 single bell (330.0 s SL, 2.1 m class)",
+      "break_even": "At 0 deg tilt, within ~5 m/s of baseline while cutting engine length by ~34% (useful where height is tight); any tilt >=5 deg loses cleanly",
+      "limits": "Nozzle wall and skirt mass estimated from 9 m booster aft ring; 3-plume interaction not modeled in 3D",
+      "data": {
+        "tilt": 0,
+        "L_m": 1.44,
+        "skirt_saved_kg": 675.0,
+        "isp_sl": 329.27,
+        "dv_m_s": 3495.0
+      }
+    },
+    {
+      "version": "Tripod split nozzle (5 deg tilt, single chamber)",
+      "message_ids": "-",
+      "outcome": "loses",
+      "key_result": "Length 1.44 m (vs 2.23 m, saves ~675 kg skirt), SL Isp 328.01 s, Vac 347.10 s, booster dv 3481.7 m/s (vs 3503.3 m/s)",
+      "baseline": "Raptor 3 single bell (330.0 s SL, 2.1 m class)",
+      "break_even": "At 0 deg tilt, within ~5 m/s of baseline while cutting engine length by ~34% (useful where height is tight); any tilt >=5 deg loses cleanly",
+      "limits": "Nozzle wall and skirt mass estimated from 9 m booster aft ring; 3-plume interaction not modeled in 3D",
+      "data": {
+        "tilt": 5,
+        "L_m": 1.44,
+        "skirt_saved_kg": 675.0,
+        "isp_sl": 328.01,
+        "dv_m_s": 3481.7
+      }
+    },
+    {
+      "version": "Tripod split nozzle (10 deg tilt, single chamber)",
+      "message_ids": "-",
+      "outcome": "loses",
+      "key_result": "Length 1.44 m (vs 2.23 m, saves ~675 kg skirt), SL Isp 324.26 s, Vac 343.14 s, booster dv 3441.9 m/s (vs 3503.3 m/s)",
+      "baseline": "Raptor 3 single bell (330.0 s SL, 2.1 m class)",
+      "break_even": "At 0 deg tilt, within ~5 m/s of baseline while cutting engine length by ~34% (useful where height is tight); any tilt >=5 deg loses cleanly",
+      "limits": "Nozzle wall and skirt mass estimated from 9 m booster aft ring; 3-plume interaction not modeled in 3D",
+      "data": {
+        "tilt": 10,
+        "L_m": 1.44,
+        "skirt_saved_kg": 675.0,
+        "isp_sl": 324.26,
+        "dv_m_s": 3441.9
+      }
+    },
+    {
+      "version": "Three-size cluster layout (68 engines on 9 m vs 11 m base)",
+      "message_ids": "-",
+      "outcome": "loses",
+      "key_result": "On 9 m base, exit area caps eps at ~18 (SL Isp 325.6 s, Vac 335.5 s, dv 3419.5 m/s). On 11 m base (full eps=35), dv 3493.4 m/s (vs 3503.3 m/s) with 2x engine count and plumbing",
+      "baseline": "33-engine Raptor 3 cluster on 9 m base",
+      "break_even": "Needs >=11 m booster diameter just to match expansion ratio, and still carries extra manifold mass",
+      "limits": "Base packing geometry; does not credit engine-out redundancy beyond 33 engines",
+      "data": {
+        "dv_9m": 3419.5,
+        "dv_11m": 3493.4
+      }
+    },
+    {
+      "version": "Spinning nozzle and moving engine mounts",
+      "message_ids": ";-",
+      "outcome": "loses",
+      "key_result": "Rotary 350 bar cryogenic seal + bearings add ~140 kg/engine (dv 3495.6 m/s vs 3503.3 m/s); translating mounts add actuator mass vs standard gimbal",
+      "baseline": "Standard TVC gimbaled Raptor 3",
+      "break_even": "Only pays off if asymmetric injector hot-streaks exceed 15% of wall life AND a leak-free 350 bar rotary cryogenic seal exists (unproven at this scale)",
+      "limits": "Bearing drag and seal leak rate are first-order estimates; dynamic gyroscopic precession during gimbal not modeled",
+      "data": {
+        "mass_kg": 1665.0,
+        "dv_m_s": 3495.6
+      }
+    },
+    {
+      "version": "Nov 20 options: rifled throat, shedding jacket, suction, self-welding sheets, magnetic exhaust",
+      "message_ids": "-",
+      "outcome": "loses",
+      "key_result": "Rifled 15-deg swirl throat loses 11.2 s SL Isp (dv 3382.9 m/s) and raises throat heat ~18%. Shedding jacket adds ~55 kg and hurts rapid reuse (dv 3501.1 m/s). Magnetic force on unseeded methalox exhaust (conductivity <0.01 S/m) is negligible (<0.1 N at 5 T)",
+      "baseline": "Smooth regen-cooled Raptor 3",
+      "break_even": "Magnetic exhaust control needs >=100 S/m plasma conductivity (requires alkali seeding + >4500 K); suction bleed costs more mass flow than it saves in boundary-layer drag",
+      "limits": "Self-welding outer leak sheets could act as a passive safety backup (~15 kg penalty), not a performance gain",
+      "data": {
+        "dv_rifled": 3382.9,
+        "dv_shed": 3501.1
+      }
+    },
+    {
+      "version": "Filed high-intake engine with inner/outer (dual-bell) nozzle profiles",
+      "message_ids": "49.txt:1994-2030",
+      "outcome": "mixed",
+      "key_result": "SL Isp 327.4 s (eps=32), high-altitude Vac Isp 359.5 s (eps=75), mass 1635 kg, booster dv 3518.1 m/s (vs 3503.3 m/s, +14.8 m/s)",
+      "baseline": "Raptor 3 fixed-bell (330.0 s SL / 350.1 s vac)",
+      "break_even": "Dual-bell altitude compensation is a known rocket concept (NASA/DLR); wins on high-altitude booster burn if transition side-loads stay within +110 kg mass budget",
+      "limits": "Transition side-loads and outer-bell film cooling loss (~1-2% Isp) are first-order; needs hot-fire altitude-chamber test",
+      "data": {
+        "isp_sl": 327.38,
+        "isp_vac": 359.48,
+        "mass_kg": 1635.0,
+        "dv_m_s": 3518.1
+      }
+    },
+    {
+      "version": "Unmeasured-material engine variants (new boron, BAs, diamond-replacement, GEM wall liner)",
+      "message_ids": ";;",
+      "outcome": "depends on an unmeasured property",
+      "key_result": "Not scored. If a liner holds k >= 500 W/mK at >= 1,200 K without cracking or oxidizing in 350-450 bar hot oxygen/methane, chamber pressure could rise to 450 bar (+3-5 s Isp, ~15% lower cooling pump power). GEM gel cannot line a 3,700 K combustion wall directly.",
+      "baseline": "GRCop-42 copper-alloy liner (k~320 W/mK, Tmax~950 K, NASA published)",
+      "break_even": "Requires measured hot-fire coupon survival at >= 160 MW/m2 heat flux, >= 1,200 K wall temp, k >= 500 W/mK, oxidation-resistant",
+      "limits": "Bench coupon and hot-fire test required; zero win or loss assigned",
+      "data": {}
+    },
+    {
+      "version": "Combined best physical project engine vs RS-25 (hydrolox)",
+      "message_ids": ";;49.txt",
+      "outcome": "mixed",
+      "key_result": "Thrust-to-weight: project dual-bell 171 (vs RS-25 66, Raptor 3 184). Equal propellant mass: RS-25 wins (7411 vs 5981 m/s) due to H2 Isp (452.3 vs 359.5 s). Equal tank volume: methalox wins (8137 vs 7411 m/s) due to 2.3x higher bulk density",
+      "baseline": "Aerojet Rocketdyne RS-25 (NASA SLS: 452.3 s vac, 2279 kN, 3527 kg, 206.4 bar)",
+      "break_even": "Methalox beats hydrolox on booster/volume-limited stages and T/W; hydrolox beats methalox on mass-limited upper stages",
+      "limits": "Same physics holds for Raptor 3 vs RS-25; the dual-bell adds +16 m/s over fixed-bell Raptor 3 if side-loads are controlled",
+      "data": {
+        "twr_db": 171.3,
+        "twr_rs": 65.9,
+        "dv_rs_core": 7411.0,
+        "dv_j_eq_mass": 5980.8,
+        "dv_j_eq_vol": 8136.8
+      }
+    }
+  ]
+}

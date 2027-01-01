@@ -1,0 +1,508 @@
+{
+ "inputs": {},
+ "aluminium_stoich": {
+  "h2_per_kg_al": 0.1120712339936623,
+  "water_per_kg_al": 2.0030724755851232,
+  "h2_kwh_per_kg_al": 3.7353342290087643,
+  "oxidation_kwh_per_kg_al": 8.625766214299098
+ },
+ "loads": {
+  "craft_61km": {
+   "km": 61,
+   "kwh_per_km": 0.2,
+   "E_kwh": 12.200000000000001
+  },
+  "carrier_1200km": {
+   "km": 1200,
+   "kwh_per_km": 3.0,
+   "E_kwh": 3600.0
+  },
+  "island_100kW_24h": {
+   "E_kwh": 2400.0,
+   "power_kw": 100.0
+  },
+  "island_100kW_7d": {
+   "E_kwh": 16800.0,
+   "power_kw": 100.0
+  }
+ },
+ "craft_61km": {
+  "baseline_diesel_genset": {
+   "mass_kg": 402.8098827470687,
+   "vol_L": 1336.6372782074045,
+   "fuel_kg": 2.5544388609715245,
+   "waste_heat_kwh": 18.3,
+   "fuel_cost": 3.0500000000000003,
+   "usable_kWh_per_kg": 0.03028724101007371,
+   "mass_ratio_to_diesel": 1.0,
+   "mass_ratio_to_LFP": 4.457322473020842,
+   "waste_heat_per_kWh": 1.5
+  },
+  "baseline_LFP_battery": {
+   "mass_kg": 90.37037037037038,
+   "vol_L": 54.22222222222223,
+   "waste_heat_kwh": 0.9759999999999996,
+   "charge_kwh": 13.260869565217392,
+   "usable_kWh_per_kg": 0.135,
+   "mass_ratio_to_diesel": 0.22434993340795342,
+   "mass_ratio_to_LFP": 1.0,
+   "waste_heat_per_kWh": 0.07999999999999996
+  },
+  "short_range_electric_NMC": {
+   "mass_kg": 67.77777777777779,
+   "vol_L": 38.730158730158735,
+   "waste_heat_kwh": 0.9759999999999996,
+   "charge_kwh": 13.260869565217392,
+   "usable_kWh_per_kg": 0.18,
+   "mass_ratio_to_diesel": 0.16826245005596505,
+   "mass_ratio_to_LFP": 0.75,
+   "waste_heat_per_kWh": 0.07999999999999996
+  },
+  "long_range_sofc_efuel_plus_battery_buffer": {
+   "mass_kg": 216.85836590359202,
+   "vol_L": 802.5079945180448,
+   "fuel_kg": 1.8577737170701996,
+   "waste_heat_kwh": 9.98181818181818,
+   "fuel_cost": 6.654545454545455,
+   "usable_kWh_per_kg": 0.056257917231672366,
+   "mass_ratio_to_diesel": 0.5383640650141673,
+   "mass_ratio_to_LFP": 2.3996622456545014,
+   "waste_heat_per_kWh": 0.818181818181818
+  },
+  "long_range_sofc_gt_hybrid_efuel": {
+   "mass_kg": 216.54397342839553,
+   "vol_L": 802.1221492075764,
+   "fuel_kg": 1.5719623759824766,
+   "waste_heat_kwh": 6.56923076923077,
+   "fuel_cost": 5.630769230769231,
+   "usable_kWh_per_kg": 0.05633959609609809,
+   "mass_ratio_to_diesel": 0.5375835665987551,
+   "mass_ratio_to_LFP": 2.3961833125273273,
+   "waste_heat_per_kWh": 0.5384615384615384
+  },
+  "sofc_on_diesel_for_reference": {
+   "mass_kg": 202.0435510887772,
+   "vol_L": 802.4028689993244,
+   "fuel_kg": 1.8577737170701996,
+   "waste_heat_kwh": 9.98181818181818,
+   "fuel_cost": 2.2181818181818183,
+   "usable_kWh_per_kg": 0.06038302105786769,
+   "mass_ratio_to_diesel": 0.5015853874063062,
+   "mass_ratio_to_LFP": 2.2357278194249934,
+   "waste_heat_per_kWh": 0.818181818181818
+  },
+  "liquid_hydrogen_pemfc": {
+   "mass_kg": 36.86984083023687,
+   "vol_L": 120.86593274712087,
+   "fuel_kg": 0.7320732073207322,
+   "waste_heat_kwh": 12.200000000000001,
+   "usable_kWh_per_kg": 0.3308937528690064,
+   "mass_ratio_to_diesel": 0.09153161928101967,
+   "mass_ratio_to_LFP": 0.4079859436132768,
+   "waste_heat_per_kWh": 1.0
+  },
+  "aluminium_seawater_h2_water_from_sea": {
+   "mass_kg": 138.2812760855735,
+   "fuel_kg": 6.532213318558904,
+   "waste_heat_kwh": 44.14534494781998,
+   "al_cost": 16.33053329639726,
+   "usable_kWh_per_kg": 0.08822597205749097,
+   "mass_ratio_to_diesel": 0.3432916668839595,
+   "mass_ratio_to_LFP": 1.5301616616026574,
+   "waste_heat_per_kWh": 3.618470897362293
+  },
+  "aluminium_water_h2_water_carried": {
+   "mass_kg": 151.36577278862939,
+   "fuel_kg": 6.532213318558904,
+   "waste_heat_kwh": 44.14534494781998,
+   "al_cost": 16.33053329639726,
+   "usable_kWh_per_kg": 0.08059946297791086,
+   "mass_ratio_to_diesel": 0.3757747246823996,
+   "mass_ratio_to_LFP": 1.674949125120079,
+   "waste_heat_per_kWh": 3.618470897362293
+  },
+  "aluminium_air_swap_pack_400Whkg": {
+   "mass_kg": 30.500000000000004,
+   "fuel_kg": 9.15,
+   "waste_heat_kwh": 6.1000000000000005,
+   "usable_kWh_per_kg": 0.39999999999999997,
+   "mass_ratio_to_diesel": 0.07571810252518428,
+   "mass_ratio_to_LFP": 0.3375,
+   "waste_heat_per_kWh": 0.5
+  }
+ },
+ "carrier_1200km": {
+  "baseline_diesel_genset": {
+   "mass_kg": 36829.14572864322,
+   "vol_L": 120974.93455300454,
+   "fuel_kg": 753.7688442211056,
+   "waste_heat_kwh": 5400.0,
+   "fuel_cost": 900.0,
+   "usable_kWh_per_kg": 0.09774866966844044,
+   "mass_ratio_to_diesel": 1.0,
+   "mass_ratio_to_LFP": 1.3810929648241206,
+   "waste_heat_per_kWh": 1.5
+  },
+  "baseline_LFP_battery": {
+   "mass_kg": 26666.666666666668,
+   "vol_L": 16000.0,
+   "waste_heat_kwh": 287.99999999999983,
+   "charge_kwh": 3913.0434782608695,
+   "usable_kWh_per_kg": 0.13499999999999998,
+   "mass_ratio_to_diesel": 0.7240642197662255,
+   "mass_ratio_to_LFP": 1.0,
+   "waste_heat_per_kWh": 0.07999999999999995
+  },
+  "short_range_electric_NMC": {
+   "mass_kg": 20000.0,
+   "vol_L": 11428.57142857143,
+   "waste_heat_kwh": 287.99999999999983,
+   "charge_kwh": 3913.0434782608695,
+   "usable_kWh_per_kg": 0.18,
+   "mass_ratio_to_diesel": 0.5430481648246691,
+   "mass_ratio_to_LFP": 0.75,
+   "waste_heat_per_kWh": 0.07999999999999995
+  },
+  "long_range_sofc_efuel_plus_battery_buffer": {
+   "mass_kg": 19936.348408710215,
+   "vol_L": 72740.06395614435,
+   "fuel_kg": 548.1955230698949,
+   "waste_heat_kwh": 2945.4545454545446,
+   "fuel_cost": 1963.636363636363,
+   "usable_kWh_per_kg": 0.18057469332885231,
+   "mass_ratio_to_diesel": 0.5413198708327647,
+   "mass_ratio_to_LFP": 0.7476130653266331,
+   "waste_heat_per_kWh": 0.8181818181818179
+  },
+  "long_range_sofc_gt_hybrid_efuel": {
+   "mass_kg": 19843.576858652235,
+   "vol_L": 72626.20796289138,
+   "fuel_kg": 463.8577502899111,
+   "waste_heat_kwh": 1938.4615384615383,
+   "fuel_cost": 1661.5384615384614,
+   "usable_kWh_per_kg": 0.18141890575691857,
+   "mass_ratio_to_diesel": 0.5388008998324184,
+   "mass_ratio_to_LFP": 0.7441341321994588,
+   "waste_heat_per_kWh": 0.5384615384615384
+  },
+  "sofc_on_diesel_for_reference": {
+   "mass_kg": 18603.015075376883,
+   "vol_L": 72709.04331127604,
+   "fuel_kg": 548.1955230698949,
+   "waste_heat_kwh": 2945.4545454545446,
+   "fuel_cost": 654.5454545454545,
+   "usable_kWh_per_kg": 0.193517017828201,
+   "mass_ratio_to_diesel": 0.5051166598444534,
+   "mass_ratio_to_LFP": 0.697613065326633,
+   "waste_heat_per_kWh": 0.8181818181818179
+  },
+  "liquid_hydrogen_pemfc": {
+   "mass_kg": 4569.410787232569,
+   "vol_L": 14631.30928477463,
+   "fuel_kg": 216.02160216021602,
+   "waste_heat_kwh": 3600.0,
+   "usable_kWh_per_kg": 0.7878477483483848,
+   "mass_ratio_to_diesel": 0.12407050711683466,
+   "mass_ratio_to_LFP": 0.17135290452122134,
+   "waste_heat_per_kWh": 1.0
+  },
+  "aluminium_seawater_h2_water_from_sea": {
+   "mass_kg": 13985.89987897125,
+   "fuel_kg": 1927.5383562960697,
+   "waste_heat_kwh": 13026.495230504253,
+   "al_cost": 4818.845890740175,
+   "usable_kWh_per_kg": 0.2574021000545588,
+   "mass_ratio_to_diesel": 0.3797508631348449,
+   "mass_ratio_to_LFP": 0.5244712454614219,
+   "waste_heat_per_kWh": 3.6184708973622928
+  },
+  "aluminium_water_h2_water_carried": {
+   "mass_kg": 17846.898906102495,
+   "fuel_kg": 1927.5383562960697,
+   "waste_heat_kwh": 13026.495230504253,
+   "al_cost": 4818.845890740175,
+   "usable_kWh_per_kg": 0.20171571649173353,
+   "mass_ratio_to_diesel": 0.4845862849385177,
+   "mass_ratio_to_LFP": 0.6692587089788435,
+   "waste_heat_per_kWh": 3.6184708973622928
+  },
+  "aluminium_air_swap_pack_400Whkg": {
+   "mass_kg": 9000.0,
+   "fuel_kg": 2700.0,
+   "waste_heat_kwh": 1800.0,
+   "usable_kWh_per_kg": 0.4,
+   "mass_ratio_to_diesel": 0.2443716741711011,
+   "mass_ratio_to_LFP": 0.33749999999999997,
+   "waste_heat_per_kWh": 0.5
+  }
+ },
+ "island_100kW_24h": {
+  "baseline_diesel_genset": {
+   "mass_kg": 2552.7638190954776,
+   "vol_L": 7316.623035336363,
+   "fuel_kg": 502.51256281407035,
+   "waste_heat_kwh": 3600.0,
+   "fuel_cost": 600.0,
+   "usable_kWh_per_kg": 0.9401574803149605,
+   "mass_ratio_to_diesel": 1.0,
+   "mass_ratio_to_LFP": 0.14359296482412062,
+   "waste_heat_per_kWh": 1.5
+  },
+  "baseline_LFP_battery": {
+   "mass_kg": 17777.777777777777,
+   "vol_L": 10666.666666666666,
+   "waste_heat_kwh": 191.99999999999991,
+   "charge_kwh": 2608.695652173913,
+   "usable_kWh_per_kg": 0.135,
+   "mass_ratio_to_diesel": 6.9641294838145225,
+   "mass_ratio_to_LFP": 1.0,
+   "waste_heat_per_kWh": 0.07999999999999996
+  },
+  "short_range_electric_NMC": {
+   "mass_kg": 13333.333333333334,
+   "vol_L": 7619.047619047619,
+   "waste_heat_kwh": 191.99999999999991,
+   "charge_kwh": 2608.695652173913,
+   "usable_kWh_per_kg": 0.18,
+   "mass_ratio_to_diesel": 5.223097112860892,
+   "mass_ratio_to_LFP": 0.75,
+   "waste_heat_per_kWh": 0.07999999999999996
+  },
+  "long_range_sofc_efuel_plus_battery_buffer": {
+   "mass_kg": 1476.0841243253305,
+   "vol_L": 4493.375970762905,
+   "fuel_kg": 365.4636820465966,
+   "waste_heat_kwh": 1963.6363636363635,
+   "fuel_cost": 1309.0909090909088,
+   "usable_kWh_per_kg": 1.6259235909721343,
+   "mass_ratio_to_diesel": 0.5782298046077574,
+   "mass_ratio_to_LFP": 0.08302973199329984,
+   "waste_heat_per_kWh": 0.8181818181818181
+  },
+  "long_range_sofc_gt_hybrid_efuel": {
+   "mass_kg": 1414.2364242866756,
+   "vol_L": 4417.47197526092,
+   "fuel_kg": 309.23850019327404,
+   "waste_heat_kwh": 1292.3076923076922,
+   "fuel_cost": 1107.6923076923076,
+   "usable_kWh_per_kg": 1.697028840994908,
+   "mass_ratio_to_diesel": 0.5540020638445835,
+   "mass_ratio_to_LFP": 0.07955079886612551,
+   "waste_heat_per_kWh": 0.5384615384615384
+  },
+  "sofc_on_diesel_for_reference": {
+   "mass_kg": 1402.0100502512564,
+   "vol_L": 4472.695540850688,
+   "fuel_kg": 365.4636820465966,
+   "waste_heat_kwh": 1963.6363636363635,
+   "fuel_cost": 436.3636363636363,
+   "usable_kWh_per_kg": 1.7118279569892472,
+   "mass_ratio_to_diesel": 0.5492125984251969,
+   "mass_ratio_to_LFP": 0.07886306532663317,
+   "waste_heat_per_kWh": 0.8181818181818181
+  },
+  "liquid_hydrogen_pemfc": {
+   "mass_kg": 1353.966165847354,
+   "vol_L": 4113.180548824113,
+   "fuel_kg": 144.014401440144,
+   "waste_heat_kwh": 2400.0,
+   "usable_kWh_per_kg": 1.7725701428425322,
+   "mass_ratio_to_diesel": 0.5303922578811484,
+   "mass_ratio_to_LFP": 0.07616059682891366,
+   "waste_heat_per_kWh": 1.0
+  },
+  "aluminium_seawater_h2_water_from_sea": {
+   "mass_kg": 2131.625560339807,
+   "fuel_kg": 1285.0255708640464,
+   "waste_heat_kwh": 8684.330153669502,
+   "al_cost": 3212.563927160116,
+   "usable_kWh_per_kg": 1.125901304925904,
+   "mass_ratio_to_diesel": 0.8350265482433495,
+   "mass_ratio_to_LFP": 0.11990393776911416,
+   "waste_heat_per_kWh": 3.6184708973622923
+  },
+  "aluminium_water_h2_water_carried": {
+   "mass_kg": 4705.624911760639,
+   "fuel_kg": 1285.0255708640464,
+   "waste_heat_kwh": 8684.330153669502,
+   "al_cost": 3212.563927160116,
+   "usable_kWh_per_kg": 0.5100279017143389,
+   "mass_ratio_to_diesel": 1.8433451918117463,
+   "mass_ratio_to_LFP": 0.26469140128653595,
+   "waste_heat_per_kWh": 3.6184708973622923
+  },
+  "aluminium_air_swap_pack_400Whkg": {
+   "mass_kg": 6000.0,
+   "fuel_kg": 1800.0,
+   "waste_heat_kwh": 1200.0,
+   "usable_kWh_per_kg": 0.4,
+   "mass_ratio_to_diesel": 2.3503937007874014,
+   "mass_ratio_to_LFP": 0.3375,
+   "waste_heat_per_kWh": 0.5
+  }
+ },
+ "island_100kW_7d": {
+  "baseline_diesel_genset": {
+   "mass_kg": 5869.346733668342,
+   "vol_L": 11216.361247354538,
+   "fuel_kg": 3517.5879396984924,
+   "waste_heat_kwh": 25200.0,
+   "fuel_cost": 4200.0,
+   "usable_kWh_per_kg": 2.8623287671232878,
+   "mass_ratio_to_diesel": 1.0,
+   "mass_ratio_to_LFP": 0.047164393395549176,
+   "waste_heat_per_kWh": 1.5
+  },
+  "baseline_LFP_battery": {
+   "mass_kg": 124444.44444444444,
+   "vol_L": 74666.66666666667,
+   "waste_heat_kwh": 1343.9999999999993,
+   "charge_kwh": 18260.869565217392,
+   "usable_kWh_per_kg": 0.135,
+   "mass_ratio_to_diesel": 21.202435312024352,
+   "mass_ratio_to_LFP": 1.0,
+   "waste_heat_per_kWh": 0.07999999999999996
+  },
+  "short_range_electric_NMC": {
+   "mass_kg": 93333.33333333333,
+   "vol_L": 53333.333333333336,
+   "waste_heat_kwh": 1343.9999999999993,
+   "charge_kwh": 18260.869565217392,
+   "usable_kWh_per_kg": 0.18000000000000002,
+   "mass_ratio_to_diesel": 15.901826484018263,
+   "mass_ratio_to_LFP": 0.75,
+   "waste_heat_per_kWh": 0.07999999999999996
+  },
+  "long_range_sofc_efuel_plus_battery_buffer": {
+   "mass_kg": 3888.144425832868,
+   "vol_L": 7453.631795340338,
+   "fuel_kg": 2558.245774326176,
+   "waste_heat_kwh": 13745.454545454542,
+   "fuel_cost": 9163.636363636362,
+   "usable_kWh_per_kg": 4.3208271504475615,
+   "mass_ratio_to_diesel": 0.6624492643328259,
+   "mass_ratio_to_LFP": 0.031244017707585548,
+   "waste_heat_per_kWh": 0.818181818181818
+  },
+  "long_range_sofc_gt_hybrid_efuel": {
+   "mass_kg": 3455.210525562284,
+   "vol_L": 6922.303826826439,
+   "fuel_kg": 2164.6695013529184,
+   "waste_heat_kwh": 9046.153846153846,
+   "fuel_cost": 7753.846153846152,
+   "usable_kWh_per_kg": 4.862221817081913,
+   "mass_ratio_to_diesel": 0.5886874097490535,
+   "mass_ratio_to_LFP": 0.027765084580411215,
+   "waste_heat_per_kWh": 0.5384615384615384
+  },
+  "sofc_on_diesel_for_reference": {
+   "mass_kg": 3814.070351758794,
+   "vol_L": 7308.868785954815,
+   "fuel_kg": 2558.245774326176,
+   "waste_heat_kwh": 13745.454545454542,
+   "fuel_cost": 3054.545454545454,
+   "usable_kWh_per_kg": 4.404743083003953,
+   "mass_ratio_to_diesel": 0.6498287671232877,
+   "mass_ratio_to_LFP": 0.030648779612347455,
+   "waste_heat_per_kWh": 0.818181818181818
+  },
+  "liquid_hydrogen_pemfc": {
+   "mass_kg": 8554.686237854556,
+   "vol_L": 25715.340764845714,
+   "fuel_kg": 1008.1008100810081,
+   "waste_heat_kwh": 16800.0,
+   "usable_kWh_per_kg": 1.963835906179687,
+   "mass_ratio_to_diesel": 1.4575193162098088,
+   "mass_ratio_to_LFP": 0.06874301441133125,
+   "waste_heat_per_kWh": 1.0
+  },
+  "aluminium_seawater_h2_water_from_sea": {
+   "mass_kg": 10998.30199930173,
+   "fuel_kg": 8995.178996048326,
+   "waste_heat_kwh": 60790.31107568652,
+   "al_cost": 22487.947490120816,
+   "usable_kWh_per_kg": 1.527508519139283,
+   "mass_ratio_to_diesel": 1.8738545358399352,
+   "mass_ratio_to_LFP": 0.0883792124943889,
+   "waste_heat_per_kWh": 3.6184708973622928
+  },
+  "aluminium_water_h2_water_carried": {
+   "mass_kg": 29016.297459247548,
+   "fuel_kg": 8995.178996048326,
+   "waste_heat_kwh": 60790.31107568652,
+   "al_cost": 22487.947490120816,
+   "usable_kWh_per_kg": 0.5789849660727754,
+   "mass_ratio_to_diesel": 4.943701365060156,
+   "mass_ratio_to_LFP": 0.23316667601181065,
+   "waste_heat_per_kWh": 3.6184708973622928
+  },
+  "aluminium_air_swap_pack_400Whkg": {
+   "mass_kg": 42000.0,
+   "fuel_kg": 12600.0,
+   "waste_heat_kwh": 8400.0,
+   "usable_kWh_per_kg": 0.4,
+   "mass_ratio_to_diesel": 7.155821917808219,
+   "mass_ratio_to_LFP": 0.3375,
+   "waste_heat_per_kWh": 0.5
+  }
+ },
+ "electricity_kwh_per_delivered_kwh": {
+  "0.35": {
+   "sofc_55": 5.194805194805195,
+   "sofc_gt_65": 4.395604395604396,
+   "diesel_engine_40": 7.142857142857143
+  },
+  "0.4": {
+   "sofc_55": 4.545454545454545,
+   "sofc_gt_65": 3.846153846153846,
+   "diesel_engine_40": 6.249999999999999
+  },
+  "0.45": {
+   "sofc_55": 4.04040404040404,
+   "sofc_gt_65": 3.418803418803418,
+   "diesel_engine_40": 5.5555555555555545
+  },
+  "0.5": {
+   "sofc_55": 3.6363636363636362,
+   "sofc_gt_65": 3.0769230769230766,
+   "diesel_engine_40": 5.0
+  },
+  "battery_electric": 1.2712941774726672
+ },
+ "denser_packs": {
+  "0.03": {
+   "hex_fill": 0.8796930000000001,
+   "square_fill": 0.761838,
+   "gain_vs_square": 0.15469824293353707
+  },
+  "0.06": {
+   "hex_fill": 0.852486,
+   "square_fill": 0.7382759999999999,
+   "gain_vs_square": 0.15469824293353707
+  },
+  "0.1": {
+   "hex_fill": 0.8162100000000001,
+   "square_fill": 0.70686,
+   "gain_vs_square": 0.15469824293353707
+  },
+  "prismatic_reference_fill": 0.92,
+  "hex_cylindrical_vs_prismatic": -0.07338478260869574
+ },
+ "chaos_mixing_note": "yield gain unmeasured; net gain = yield gain minus extra mixing energy share",
+ "super_battery_cascade_like_sofc": {
+  "craft_61km": {
+   "mass_kg": 206.5620696072957,
+   "vol_L": 802.5079945180448,
+   "fuel_kg": 1.8577737170701996,
+   "waste_heat_kwh": 9.98181818181818,
+   "fuel_cost": 6.654545454545455
+  },
+  "carrier_1200km": {
+   "mass_kg": 4936.348408710218,
+   "vol_L": 12740.063956144359,
+   "fuel_kg": 548.1955230698949,
+   "waste_heat_kwh": 2945.4545454545446,
+   "fuel_cost": 1963.636363636363
+  }
+ }
+}

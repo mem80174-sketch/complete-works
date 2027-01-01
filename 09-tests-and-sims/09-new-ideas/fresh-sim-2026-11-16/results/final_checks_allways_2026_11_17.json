@@ -1,0 +1,190 @@
+{
+  "n_pass": 23,
+  "n_flag": 0,
+  "n_fail": 0,
+  "n_info": 3,
+  "checks": [
+    {
+      "group": "yardstick",
+      "name": "Vera Rubin NVL72 TB/s per kW",
+      "status": "PASS",
+      "detail": "1,400 TB/s \u00f7 227 kW = 6.167401, reported as 6.17 (rounded). Difference 0.002599.",
+      "source": "cmp_perkw_tables.json / report yardstick; 1,400 and 227 are the saved NVL72 figures"
+    },
+    {
+      "group": "rack_x",
+      "name": "All published_P_x match flags",
+      "status": "PASS",
+      "detail": "0 published mismatches of 36 rows.",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "rack_x",
+      "name": "headline Gen-2 Best T4 Private",
+      "status": "PASS",
+      "detail": "pkgs=7 \u00d7 14597.7 TB/s / 1000 kW \u00d7 (1+0.0133) \u00f7 (1400/227) = 16.8 (via 1-decimal intermediates 16.8); JSON 16.8; prose 16.8.",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "rack_x",
+      "name": "headline Gen-2 Best T4 Military",
+      "status": "PASS",
+      "detail": "pkgs=9 \u00d7 10617.5 TB/s / 1000 kW \u00d7 (1+0.0133) \u00f7 (1400/227) = 15.7 (via 1-decimal intermediates 15.7); JSON 15.7; prose 15.7.",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "rack_x",
+      "name": "headline Gen-2 Best T4 Commercial",
+      "status": "PASS",
+      "detail": "pkgs=11 \u00d7 7312.4 TB/s / 1000 kW \u00d7 (1+0.0133) \u00f7 (1400/227) = 13.2 (via 1-decimal intermediates 13.2); JSON 13.2; prose 13.2.",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "rack_x",
+      "name": "Gen-2 cheapest T4 P (ladder bottom)",
+      "status": "PASS",
+      "detail": "pkgs=6 \u00d7 8887.2 TB/s / 1000 kW \u00d7 (1+0.01) \u00f7 (1400/227) = 8.7 (via 1-decimal intermediates 8.7); JSON 8.7; prose 8.7.",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "rack_x",
+      "name": "Gen-2 Best T1 Edge Private",
+      "status": "PASS",
+      "detail": "pkgs=1 \u00d7 53.6 TB/s / 1.8 kW \u00d7 (1+0.0133) \u00f7 (1400/227) = 4.9 (via 1-decimal intermediates 4.9); JSON 4.9; prose 4.9.",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "rack_x",
+      "name": "Gen-2 Best T3 P published",
+      "status": "PASS",
+      "detail": "pkgs=15 \u00d7 1233.6 TB/s / 227 kW \u00d7 (1+0.0133) \u00f7 (1400/227) = 13.4 (via 1-decimal intermediates 13.4); JSON 13.4; prose 13.4.",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "rack_x",
+      "name": "Gen-2 T2 at cited 2.2 kW fits 0 packages",
+      "status": "PASS",
+      "detail": "P min_enclosure_kW_1pkg=3.28; pkgs C/M/P=[0, 0, 0].",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "rack_x",
+      "name": "Package TB/s order C \u2264 M \u2264 P",
+      "status": "PASS",
+      "detail": "All modelled rows keep pkg_TBs C \u2264 M \u2264 P (the line order). Some *rack* \u00d7 invert because more lower-line packages fit the same enclosure; that is packing, not a prose typo. See notes.",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "rack_x",
+      "name": "Rack-\u00d7 packing inversions (info)",
+      "status": "INFO",
+      "detail": "3 row(s) where rack \u00d7 is not C < M < P because package counts differ: Gen-1|Value|T1 Edge In-between: rack \u00d7 C/M/P=1.8/1.2/1.4 (pkg TB/s 9.9/12.7/15.6; pkgs 2/1/1); Gen-1|Value|T1 Edge Best-in-slot: rack \u00d7 C/M/P=1.8/1.2/1.4 (pkg TB/s 9.9/12.7/15.6; pkgs 2/1/1); Gen-2|Value|T1 Edge Cheapest/fastest: rack \u00d7 C/M/P=2.7/0.0/0.0 (pkg TB/s 29.1/34.7/40.9; pkgs 1/0/0)",
+      "source": "results/cmp_rack_x.json"
+    },
+    {
+      "group": "catalogue",
+      "name": "Sell/license count 164",
+      "status": "PASS",
+      "detail": "4+15+3+9+108+3+7+7+8 = 164. Commercial 2\u00d73\u00d76\u00d73=108 confirmed.",
+      "source": "PRODUCT-LADDER.md \u00a712"
+    },
+    {
+      "group": "sizes",
+      "name": "T3 120 \u00d7 150 mm = 18,000 mm\u00b2",
+      "status": "PASS",
+      "detail": "18000 mm\u00b2. Fits announced EMIB-T 120\u00d7180 (21,600 mm\u00b2): 120\u2264120 and 150\u2264180.",
+      "source": "physics_recheck_8.md check 9"
+    },
+    {
+      "group": "sizes",
+      "name": "T4 150 \u00d7 180 mm = 27,000 mm\u00b2 exceeds EMIB-T 21,600",
+      "status": "PASS",
+      "detail": "T4 27000; EMIB-T max used 21600. Rotating does not help (150>120).",
+      "source": "physics_recheck_8.md check 9"
+    },
+    {
+      "group": "sizes",
+      "name": "Glass panel 300 \u00d7 400 mm = 120,000 mm\u00b2 holds T4",
+      "status": "PASS",
+      "detail": "120000 mm\u00b2. Both T4 sides fit (180\u2264400, 150\u2264300).",
+      "source": "report \u00a716 / \u00a726; drawings FIG. 4"
+    },
+    {
+      "group": "optics",
+      "name": "In-prism waist 5.00 \u00b5m from Rayleigh range",
+      "status": "PASS",
+      "detail": "w0 = sqrt(zR\u00b7\u03bb/(\u03c0\u00b7n)) with zR=87 \u00b5m, \u03bb=1.31 \u00b5m, n=1.45 \u2192 5.002 \u00b5m. Coupling 2.6 \u00b5m is a different interface (not re-derived here; taken from the saved 0.5 dB offset check).",
+      "source": "physics_recheck_8.md check 31"
+    },
+    {
+      "group": "thermal",
+      "name": "Coolant flow ~160 L/min at 111.36 kW, \u0394T 10 K",
+      "status": "PASS",
+      "detail": "m = Q/(cp\u00b7\u0394T) = 2.664 kg/s \u2248 159.8 L/min (cp 4,180). With cp 4,184: 159.7 L/min.",
+      "source": "physics_recheck_8.md check 7"
+    },
+    {
+      "group": "drawings",
+      "name": "Key EXAMPLE / RANGE strings in CONSISTENCY-CHECK.md",
+      "status": "PASS",
+      "detail": "Checked: ['120 \u00d7 150', '150 \u00d7 180', '300 \u00d7 400', '5.0 \u00b5m', '2.6 \u00b5m', '55 mm', '20\u201340 \u00b5m', '12\u201324']. Missing from consistency file: none. Consistency status file: {\n  \"status\": \"PASS\",\n  \"issues\": [],\n  \"n_dims\": 43,\n  \"n_figs\": 30\n}",
+      "source": "drawings/CONSISTENCY-CHECK.md"
+    },
+    {
+      "group": "drawings",
+      "name": "No headlines, recipes, or nuclear on sheet SVGs",
+      "status": "PASS",
+      "detail": "Clean.",
+      "source": "drawings/FIG01\u201330.svg"
+    },
+    {
+      "group": "nuclear",
+      "name": "Nuclear content only as pointers outside reactor-and-portfolio/",
+      "status": "PASS",
+      "detail": "Report, ladder, drawings index and VISUAL-QA mention nuclear only as 'not in this set' / 'not drawn', or (audit) as a pointer to reactor-and-portfolio/NUCLEAR-POWER-HEAT-SCREEN.md. No reactor design in the chip drawings or ladder catalogue.",
+      "source": "scan of fresh-sim-2026-11-16 md + drawings SVG"
+    },
+    {
+      "group": "projections",
+      "name": "Gen-2.5 P square 15,814.7 TB/s / 21.4\u00d7 present in JSON",
+      "status": "PASS",
+      "detail": "Hits in gen25_projection.json: [('.rows.Gen-2.5 (A)|square|pin1.0.P.pkg_TBs', 15814.7), ('.rows.Gen-2.5 (A)|square|pin1.0.rack_x_VR_est', 21.4), ('.rows.Gen-2.5 (A)|hollow_rect4_c30|pin1.0.rack_x_VR_est', 21.4)]",
+      "source": "results/gen25_projection.json"
+    },
+    {
+      "group": "yardstick",
+      "name": "cmp_perkw_tables.json yardstick field",
+      "status": "INFO",
+      "detail": "{'VR_TBs': 1400, 'VR_kW': 227, 'VR_per_kW': 6.167400881057269, 'rack_ratio_A': 0.868}",
+      "source": "results/cmp_perkw_tables.json"
+    },
+    {
+      "group": "attribution",
+      "name": "Open product choices still unpicked in VISUAL-QA",
+      "status": "PASS",
+      "detail": "VISUAL-QA residual paragraph still lists named GPU, fabric keep/shrink/drop, <2,048-bit width, and 1,440 W-cap 1-tower SKU as unpicked.",
+      "source": "drawings/VISUAL-QA.md"
+    },
+    {
+      "group": "prose",
+      "name": "Report still carries 16.8\u00d7 (28 times as \u00d7)",
+      "status": "PASS",
+      "detail": "FRESH-SIM-REPORT.md contains '16.8\u00d7' 28 times (same as pre-visual-qa backup count 28, plus any new mentions). This check is a count, not a new derivation.",
+      "source": "FRESH-SIM-REPORT.md"
+    },
+    {
+      "group": "log",
+      "name": "2:42 AM set order and 4:06/4:07 directions in the decisions log",
+      "status": "PASS",
+      "detail": "Present in IDEA-PRISM-OPTICAL-STACK.md? 2:42=True, 4:06=True, 4:07=True. The 4:38 AM task cited these as already logged; they were not found in the log file. Verbatim quotes were not in the file, so they are flagged rather than invented.",
+      "source": "IDEA-PRISM-OPTICAL-STACK.md"
+    },
+    {
+      "group": "log",
+      "name": "Audit row 67 still says T1/T2 unmodelled (dated snapshot)",
+      "status": "INFO",
+      "detail": "Row 67 (2:32/2:35 AM) says T1/T2 were still unmodelled for lack of RACK_KW. Later rows 68+ and cmp_rack_x.json do model T1 (1.8 kW) and T2 (2.2 kW). That row is a historical snapshot, not a current error. Do not silently rewrite it.",
+      "source": "BULLETPROOF-AUDIT.md row 67; results/cmp_rack_x.json"
+    }
+  ]
+}

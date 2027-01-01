@@ -1,0 +1,368 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:#111; line-height:1.42; font-size:10.5pt; margin:0; padding:0; }
+h1 { font-size:17pt; color:#0b2545; border-bottom:2px solid #0b2545; padding-bottom:6px; }
+h2 { font-size:13pt; color:#134074; margin-top:16px; page-break-after:avoid; }
+h3 { font-size:11pt; color:#1d3557; margin-top:10px; page-break-after:avoid; }
+table { border-collapse:collapse; width:100%; margin:8px 0; font-size:8.8pt; page-break-inside:avoid; }
+th, td { border:1px solid #cbd5e1; padding:4px 6px; text-align:left; vertical-align:top; }
+th { background:#eef2f7; font-weight:700; }
+tr:nth-child(even) { background:#f8fafc; }
+img { max-width:100%; max-height:8.6in; width:auto; height:auto; display:block; margin:10px auto; border:1px solid #cbd5e1; page-break-inside:avoid; }
+code { background:#f1f5f9; padding:1px 3px; border-radius:3px; font-size:8.5pt; }
+@page { size: letter; margin: 0.5in; }
+</style></head><body><h1>Invention #453 v2 — Tiered Graphite-Free Steel Furnace (Full Step 4 "Against ALL" Run)</h1>
+<p><strong>Owner:</strong> the project<br />
+<strong>Date:</strong> Wednesday, December 23, 2026 (America/Los_Angeles)<br />
+<strong>Status:</strong> Private unfiled concept dossier — DO NOT file at USPTO or share externally without explicit approval &amp; NDA<br />
+<strong>Scope:</strong> Full Step 4 "Against ALL" cross-combination of <strong>#453</strong> against <strong>all 453 rows</strong> in <code>INVENTIONS-MASTER.md</code>, <strong>all 3,150 items</strong> (<strong>9,919,350 directed pairs</strong>, <strong>0 skipped for volume</strong>), and <strong>all 31 Dec 23 messages (<code></code>–<code></code>)</strong>, including the live v2 additions: double-tilted lock-and-pour (<code></code>), ship-shell nested crucible &amp; bearings (<code></code>–<code></code>), full portfolio sweep (<code></code>), chaos/golden-ratio/Fibonacci/Mobius &amp; optimal shape study (<code></code>), flipped orientation + rocket down-draft recirculation &amp; gravity-clean wide gaps (<code></code>–<code></code>), diamond-oriented cube pour/radiant geometry (<code></code>), hexagonal bicone / double-sided hex funnel (<code></code>), and top-down preheated inert-gas push-assist (<code></code>).<br />
+<strong>Syldrun Policy (<code></code>):</strong> Strictly <strong>ZERO</strong> Syldrun commercial savings included in any table or build tier. Syldrun (<code>HSYLCTL1</code>, 112 rows) is tracked solely as an unbuilt future control knob (<code>needs_sim</code>).</p>
+<hr />
+<h2>1. Executive Summary &amp; Side-by-Side Benchmark (Baseline AC EAF vs #453 v1 vs #453 v2)</h2>
+<p>All numbers below obey strict first-order energy conservation (<strong>theoretical thermodynamic floor = 381.2 kWh/t liquid steel</strong> at 1,600 °C + slag) and Carnot-bounded waste-heat recovery (10–20% net electrical efficiency). <strong>Zero over-unity claims; pointer simulation only, not proof.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric (per tonne liquid steel; worst / mid / best)</th>
+<th style="text-align: right;">Baseline AC EAF</th>
+<th style="text-align: right;">#453 v1 (Original)</th>
+<th style="text-align: right;">#453 v2 (Full Step 4)</th>
+<th>Notes / Physics Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grid Electricity (kWh/t, net of WHR)</strong></td>
+<td style="text-align: right;">520 / 450 / 400</td>
+<td style="text-align: right;">264.0 / 220.1 / 243.4</td>
+<td style="text-align: right;"><strong>250.8 / 208.0 / 225.2</strong></td>
+<td><strong>43.7–53.8% less grid electricity</strong> than AC EAF</td>
+</tr>
+<tr>
+<td><strong>Supplemental Fuel (kWh/t)</strong></td>
+<td style="text-align: right;">30–60 (chem)</td>
+<td style="text-align: right;">314.5 / 279.0 / 220.4</td>
+<td style="text-align: right;"><strong>302.2 / 268.8 / 214.7</strong></td>
+<td>Pre-heat + top slag burner; reduced by #392 spherical shell &amp; #240 foil</td>
+</tr>
+<tr>
+<td><strong>Net Primary Energy (kWh/t)</strong></td>
+<td style="text-align: right;">520 / 450 / 400+</td>
+<td style="text-align: right;">578.5 / 499.1 / 463.8</td>
+<td style="text-align: right;"><strong>552.9 / 476.8 / 439.8</strong></td>
+<td>Strictly &gt;= 381.2 kWh/t floor in all cases</td>
+</tr>
+<tr>
+<td><strong>WHR Engine Elec Recovery (kWh/t)</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.1 / 4.4 / 7.2</td>
+<td style="text-align: right;"><strong>3.4 / 7.7 / 13.3</strong></td>
+<td>Carnot-bounded ORC + TEG (#319/#398/#106/#379) on exhaust + slag heat</td>
+</tr>
+<tr>
+<td><strong>v2 Parasitic Loads (kWh/t)</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>5.5 / 3.8 / 2.5</strong></td>
+<td>Hydrostatic/EM bearings, hot-gas blower, lock-and-pour actuators</td>
+</tr>
+<tr>
+<td><strong>Grid Peak Reduction vs EAF Peak (%)</strong></td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">67.1 / 65.7 / 53.9%</td>
+<td style="text-align: right;"><strong>69.3 / 68.6 / 59.0%</strong></td>
+<td>Induction smoothness + #383 hybrid battery/capacitor peak shaving</td>
+</tr>
+<tr>
+<td><strong>Graphite Electrodes Avoided (t/yr @ 1M t/yr)</strong></td>
+<td style="text-align: right;">0 (1.4–2.9 kg/t)</td>
+<td style="text-align: right;">1,400 / 1,700 / 2,900</td>
+<td style="text-align: right;"><strong>1,400 / 1,700 / 2,900</strong></td>
+<td><strong>100% graphite-electrode free</strong> ($5.6M–$20.3M/yr avoided)</td>
+</tr>
+<tr>
+<td><strong>Gross Benefit Before CapEx ($/t)</strong></td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$25.13 / 61.00 / 122.47</td>
+<td style="text-align: right;"><strong>$31.25 / 72.23 / 136.29</strong></td>
+<td>Elec + graphite + Al/Cu/Zn + slag-to-cement + demand-charge savings</td>
+</tr>
+<tr>
+<td><strong>Conservative Gross Benefit (Zn tolled) ($/t)</strong></td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$21.67 / $51.79 / $102.83</td>
+<td style="text-align: right;"><strong>$27.71 / 62.81 / 116.44</strong></td>
+<td>Leaves baghouse zinc value with toll processor</td>
+</tr>
+<tr>
+<td><strong>Gross Benefit @ 1M t/yr Mini-Mill ($M/yr)</strong></td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$25.1 / $61.0 / $122.5M</td>
+<td style="text-align: right;"><strong>$31.3 / 72.2 / 136.3M/yr</strong></td>
+<td>Before CapEx, refractory O&amp;M, and site civil works</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="#453 v2 Engineering Cutaway Diagram" src="file:///workspace/legal/09-new-ideas/tiered-graphite-free-steel-furnace-453/tiered_steel_furnace_v2_diagram.png" /></p>
+<hr />
+<h2>2. Physics Audits of the V2 Live Additions (<code></code>–<code></code>)</h2>
+<h3>2.1 Two-Sided Double-Tilted Lock-and-Pour Thermal Window (<code></code>)</h3>
+<p>the concept: mount the slag chamber (and copper chamber) on  naturally tilt-spins as the cradle rocks, locking into place within ~1 minute to pour floating slag/copper out the opposite downward float-angle side before the steel moves.
+- <strong>Slag Decant (1,580 °C -&gt; viscosity lock ~1,270–1,350 °C):</strong>
+  - <strong>Open cold air:</strong> <strong>FAILS</strong> — radiative + convective loss crusts the slag surface in <strong>&lt;15 seconds</strong>.
+  - <strong>Inside the heated gas-tight <code>#392</code> outer shell:</strong> <strong>PASSES</strong> — cooling rate is <strong>108.4 / 49.6 / 25.3 °C/min</strong> (worst / mid / best), yielding <strong>127 / 327 / 734 seconds</strong> before viscosity lock vs. <strong>75 / 50 / 35 seconds</strong> modular 25 t pour time.
+- <strong>Copper Decant (Tier 3, 1,180 °C -&gt; 1,085 °C freeze):</strong> <strong>PASSES easily</strong> — low molten-Cu emissivity (~0.15–0.35) inside the heated Tier 3 shell gives <strong>13.5 / 5.3 / 1.8 °C/min</strong> cooling (<strong>422 / 1,077 / 3,254 seconds</strong> before freezing).</p>
+<h3>2.2 Ship-Shell (<code>#392</code>) Nested Crucible &amp; Levitation / Bearing Physics (<code></code>–<code></code>)</h3>
+<p>Loaded 100 t steel vessel + spherical refractory crucible = <strong>150 tonnes</strong> (<strong>1.472 MN</strong> downward load):
+- <strong>Passive Diamagnetic Levitation:</strong> <strong>FAILS at 150 t scale.</strong> Even pyrolytic graphite in a 10 T field yields only <strong>17.9 kPa</strong> magnetic pressure, requiring <strong>82.1 m²</strong> of 10 T superconducting magnets — and diamagnetic/PM materials fail thermally near 1,600 °C. Pure EM levitation melting is kept <strong>only</strong> as a Tier P gram–kg specialty alloy option (cf. <code>US11370020B2</code>, PMC11943898).
+- <strong>Hydrostatic Fluid Tilt Bearings (outside thermal shield, &lt;80 °C, 15 MPa):</strong> <strong>BEST COMMERCIAL/INDUSTRIAL CHOICE (Tier C/M).</strong> Needs only <strong>0.098 m²</strong> bearing pad area and <strong>8–18 kW</strong> hydraulic pump power; proven on heavy metallurgical converters (cf. <code>US3746328A</code>, <code>GB1400060A</code>), paired with a hard mechanical fail-safe catcher lock.
+- <strong>Active EM / Maglev External Bearings (outside thermal shield, &lt;80 °C, 1.2 T):</strong> <strong>FEASIBLE (Tier P).</strong> Needs <strong>2.57 m²</strong> pad area and <strong>15–35 kW</strong>, paired with closed-loop control and a hard mechanical fail-safe catcher lock.
+- <strong>Key <code>#392</code> Advantage:</strong> Keeping the <strong>gas-tight outer shell stationary</strong> with fixed induction coils and Mobius busbars eliminates flexing heavy water-cooled high-current leads while the spherical inner crucible tilts freely on constant-air-gap bearings!</p>
+<h3>2.3 Orientation Head-to-Head: Normal vs. the Flipped + Rocket Down-Draft vs. Stepped-Lateral (<code></code>–<code></code>)</h3>
+<p>Per <code></code> and <code></code>, we modeled <strong>the exact flipped orientation</strong> (Al/Cu liquation at the <strong>bottom</strong>, steel &amp; slag on <strong>top</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Orientation (Mid Case)</th>
+<th style="text-align: right;">Net Elec (kWh/t)</th>
+<th style="text-align: right;">Fuel (kWh/t)</th>
+<th style="text-align: right;">Total Net (kWh/t)</th>
+<th>Gravity Cu Contamination Risk</th>
+<th>Gas Pressure Drop</th>
+<th>Honest Verdict &amp; Engineering Tradeoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Normal</strong> (1,600 °C steel bottom -&gt; Cu -&gt; Al top)</td>
+<td style="text-align: right;">206.9</td>
+<td style="text-align: right;">268.8</td>
+<td style="text-align: right;">475.7</td>
+<td><strong>HIGH</strong> (stray Al/Cu drops fall downward into steel; forces tight narrow baffles)</td>
+<td>1.00x (baseline)</td>
+<td>Simple natural rising draft, but narrow baffles increase dP and Cu contamination risk.</td>
+</tr>
+<tr>
+<td><strong>Flipped PASSIVE</strong> (Al/Cu bottom, steel top, NO forced down-draft)</td>
+<td style="text-align: right;">207.0</td>
+<td style="text-align: right;">343.8</td>
+<td style="text-align: right;">550.8</td>
+<td><strong>ZERO</strong></td>
+<td>0.58x</td>
+<td><strong>FAILS energy goal (2nd Law):</strong> 750–1,180 °C rising gas cannot heat 1,600 °C steel, and top 1,600 °C exhaust escapes unused (+75 kWh/t penalty).</td>
+</tr>
+<tr>
+<td><strong>the Flipped + Rocket Forced Down-Draft (<code></code>–<code></code>)</strong></td>
+<td style="text-align: right;">209.0</td>
+<td style="text-align: right;">262.8</td>
+<td style="text-align: right;"><strong>471.8</strong></td>
+<td><strong>ZERO</strong> (Al &amp; Cu drip downward away from steel into wide-open catch pans!)</td>
+<td><strong>0.58x (-42% dP!)</strong></td>
+<td><strong>BEATS Normal by ~4 kWh/t mid + ZERO Cu drip contamination!</strong> Mechanical hoist to lift 1.1 t hot solid steel 15 m = only <strong>0.09 kWh/t</strong>; blower = 3.2 kWh/t. Tradeoff: needs insulated hot down-draft blower/eductor + 1,150 °C refractory skip hoist/ram.</td>
+</tr>
+<tr>
+<td><strong>Stepped-Lateral / Terraced Hybrid</strong></td>
+<td style="text-align: right;">207.2</td>
+<td style="text-align: right;">271.8</td>
+<td style="text-align: right;">479.1</td>
+<td><strong>ZERO</strong> (lateral offset prevents vertical drip into steel)</td>
+<td>0.75x</td>
+<td><strong>Strong practical Tier C/M compromise:</strong> zero Cu drip contamination + low fan power + no overhead vertical hot-steel crane.</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 Top-Down Preheated Inert-Gas Push-Assist (<code></code>)</h3>
+<ul>
+<li><strong>Raw cold ambient air:</strong> <strong>FAILS</strong> on direct melt contact — oxidizes molten steel/copper (FeO/Cu₂O slag loss) and chills the slag crust (&lt;15 s freeze).</li>
+<li><strong>Preheated recycled inert gas (N₂/Ar or recuperated low-O₂ off-gas at 700–1,100 °C):</strong> <strong>PASSES</strong> — delivers gentle downward aerodynamic shear/pressure assist (2–8 kPa) that helps thin molten Al/Cu films detach and pool downward (and nudges floating slag toward the locked pour lip) for only <strong>1.0 / 1.8 / 3.0 kWh/t</strong> fan power and <strong>&lt;2–4 °C</strong> chilling penalty.</li>
+</ul>
+<h3>2.5 Optimal Shape Study &amp; Chaos / Golden-Ratio / Mobius Knobs (<code></code>, <code></code>, <code></code>)</h3>
+<p>Evaluated at equal internal volume <strong>V = 15 m³</strong> (~105 t liquid steel):</p>
+<table>
+<thead>
+<tr>
+<th>Shape Geometry</th>
+<th style="text-align: right;">Surface Area (m²)</th>
+<th>Relative Heat Loss vs Sphere</th>
+<th>Tilt Magnetic Air-Gap</th>
+<th>Pour / Flow &amp; Structural Physics</th>
+<th>Best Role in #453 v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sphere (nested inner crucible)</strong></td>
+<td style="text-align: right;"><strong>29.41</strong></td>
+<td><strong>1.000x (min)</strong></td>
+<td><strong>EXCELLENT</strong> (constant on 2-axis tilt)</td>
+<td>Lowest hoop stress; castable / <code>#72</code> hex-tile lining</td>
+<td><strong>BEST for Main 1,600 °C Steel Holding Crucible (<code>#392</code>)</strong></td>
+</tr>
+<tr>
+<td><strong>Golden-Ratio Prolate Ovoid (H/D = phi)</strong></td>
+<td style="text-align: right;">30.54</td>
+<td>1.038x (+3.8%)</td>
+<td>GOOD (axial coils)</td>
+<td>Natural thermal chimney gradient</td>
+<td><strong>BEST for Pre-Heat / Mold Tower Shells</strong></td>
+</tr>
+<tr>
+<td><strong>Golden-Ratio Oblate Spheroid (D/H = phi)</strong></td>
+<td style="text-align: right;">30.72</td>
+<td>1.044x (+4.4%)</td>
+<td>VERY GOOD</td>
+<td>Wide slag skimming surface, low CG</td>
+<td><strong>BEST for Slag Skim Basin</strong></td>
+</tr>
+<tr>
+<td><strong>Tapered Conical / Teardrop</strong></td>
+<td style="text-align: right;">31.15</td>
+<td>1.059x (+5.9%)</td>
+<td>FAIR</td>
+<td>Steep self-draining wall</td>
+<td><strong>BEST for Tier 2/3 Al &amp; Cu Drip Catch Pans</strong></td>
+</tr>
+<tr>
+<td><strong>Filleted Diamond-Cube / Rhombic Polyhedron (<code></code>)</strong></td>
+<td style="text-align: right;"><strong>32.50</strong></td>
+<td><strong>1.105x (+10.5%; beats cyl!)</strong></td>
+<td>GOOD (faceted tilt)</td>
+<td><strong>45° (edge) / 54.7° (vertex) V-trough pour stream</strong> + angled facet radiant focusing; filleted vertices eliminate corner thermal shock</td>
+<td><strong>EXCELLENT for Slag/Cu Lock-and-Pour Spout Chambers &amp; Radiant Focusing Hoods</strong></td>
+</tr>
+<tr>
+<td><strong>Hexagonal Bicone / Double-Sided Hex Funnel (<code></code>)</strong></td>
+<td style="text-align: right;"><strong>33.47</strong> (sharp) / <strong>~32.2</strong> (filleted)</td>
+<td><strong>1.138x</strong> (sharp) / <strong>~1.095x</strong> (filleted)</td>
+<td>GOOD at mid-belly (concentrates induction heat in center)</td>
+<td><strong>High hex hoop strength + <code>#72</code> modular hex-tile fit + DUAL-SIDE FUNNEL POUR</strong> (pairs directly with <code></code> two-sided lock-and-pour!)</td>
+<td><strong>TOP-TIER for Dual-Side Slag/Cu Lock-and-Pour Chambers &amp; Mid-Belly Focused Modular Melters</strong></td>
+</tr>
+<tr>
+<td><strong>Standard Cylinder (H = D)</strong></td>
+<td style="text-align: right;">33.67</td>
+<td>1.145x (+14.5%)</td>
+<td>POOR on tilt</td>
+<td>Flat-bottom corner dead zones &amp; thermal stress</td>
+<td>Conventional baseline</td>
+</tr>
+<tr>
+<td><strong>Diamond-Oriented Cube (Sharp 90°, <code></code>)</strong></td>
+<td style="text-align: right;">36.49</td>
+<td>1.241x (+24.1%)</td>
+<td>POOR (EM edge heating)</td>
+<td>Crisp 45°/54.7° V-trough pour, <strong>BUT</strong> sharp 90° corners suffer thermal shock &amp; EM overheating</td>
+<td><strong>Must use filleted/chamfered vertices in refractories</strong></td>
+</tr>
+<tr>
+<td><strong>Toroidal / Mobius-Channel</strong></td>
+<td style="text-align: right;">44.62</td>
+<td>1.517x (+51.7%)</td>
+<td>N/A</td>
+<td>Massive heat loss if holding bulk steel; equalizes AC skin-effect &amp; thermal wear in conductors/HX</td>
+<td><strong>BAD for bulk steel crucible; GOOD for Mobius Busbars, Cooling Jackets &amp; HX Coils</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Fibonacci / Golden-Ratio Coil &amp; Baffle Spacing (<code>#21</code>, <code>#410</code>–<code>#437</code>):</strong> Non-commensurate turn spacing (1:1.618 / 137.5°) prevents EM/acoustic standing-wave hot spots; aperiodic chaotic EM stirring sweeps inclusions to the slag blanket (exact uniformity &amp; wear gain flagged <code>needs_sim</code> for 3D MHD CFD).</li>
+</ul>
+<hr />
+<h2>3. Full Step 4 "Against ALL" Portfolio Cross-Combinations (<code></code>)</h2>
+<p><strong>Programmatic Coverage Proof (<code>STEP4-COMBINE-453-V2.json</code>):</strong><br />
+- <strong>Master rows mapped:</strong> <strong>453 / 453</strong> (<strong>0 unmapped</strong>) | <strong>Total items:</strong> <strong>3,150</strong> | <strong>Directed pairs evaluated:</strong> <strong>9,919,350</strong> (<strong>0 skipped for volume</strong>)<br />
+- <strong>Hub-bias check:</strong> New Top-10 concentration = <strong>0.1433</strong> (down from 0.3493 old scorer); max hub share = <strong>0.2410</strong> (<code>INV317</code>); <strong>0 hubs &gt; 40%</strong>.<br />
+- <strong>Row verdicts:</strong> <strong>37 WIN</strong>, <strong>40 SUPPORT</strong>, <strong>115 NEEDS_SIM</strong> (112 Syldrun non-commercial + <code>#340</code>, <code>#381</code>, <code>#393</code>), <strong>134 LOW</strong>, <strong>107 NO_LINK</strong>, <strong>19 PRIVATE_SEPARATE</strong>, <strong>1 ANCHOR (<code>#453</code>)</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Portfolio Track</th>
+<th>WIN Rows Carried Into #453 v2</th>
+<th>SUPPORT / NEEDS_SIM Rows</th>
+<th>How Carried Into #453 v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ship-Shell / Gyro</strong></td>
+<td><code>#392</code>, <code>#390</code>, <code>#161</code>, <code>#23</code></td>
+<td><code>#394</code> (S)</td>
+<td>Nested spherical inner crucible inside stationary gas-tight outer shell; external hydrostatic/EM tilt bearings + fail-safe lock; gimbaled gyro-stabilized pour</td>
+</tr>
+<tr>
+<td><strong>Engines / Power Recovery</strong></td>
+<td><code>#398</code>, <code>#319</code>, <code>#379</code>, <code>#288</code></td>
+<td><code>#58</code> (S), <code>#396</code> (S)</td>
+<td>Carnot-bounded ORC + TEG waste-heat recovery on exhaust &amp; slag sensible heat (+3.4 / 7.7 / 13.3 kWh/t)</td>
+</tr>
+<tr>
+<td><strong>Battery / Storage</strong></td>
+<td><code>#3</code>, <code>#383</code>, <code>#353</code>, <code>#103</code></td>
+<td><code>#26</code>, <code>#56</code>, <code>#85</code>, <code>#86</code>, <code>#269</code> (S); <code>#340</code> (N)</td>
+<td><code>#383</code> hybrid battery+capacitor peak shaving (cuts grid peak 59–69%); <code>#3</code> Wellspring thermal/absorption storage</td>
+</tr>
+<tr>
+<td><strong>Fuel / Energy Gen</strong></td>
+<td>—</td>
+<td><code>#32</code>, <code>#322</code>, <code>#331</code>, <code>#369</code> (S); <code>#393</code> (N)</td>
+<td>Off-peak H₂/O₂ oxy-fuel top slag burner (<code>#32</code>) + syngas/biogas option for zero-coal burner heat</td>
+</tr>
+<tr>
+<td><strong>Reuse / Recapture / #451</strong></td>
+<td><code>#451</code>, <code>#119</code>, <code>#106</code>, <code>#321</code></td>
+<td><code>#22</code>, <code>#406</code>, <code>#407</code> (S)</td>
+<td>Baghouse Zn/Fe capture, stack CO₂ slag mineralization to cement/blocks (<code>#406</code>/<code>#407</code>), ZLD closed-loop water (<code>#321</code>), fail-open bypass damper</td>
+</tr>
+<tr>
+<td><strong>Self-Healing / Repair</strong></td>
+<td><code>#122</code>, <code>#123</code>, <code>#145</code>, <code>#151</code>, <code>#239</code>, <code>#240</code></td>
+<td><code>#146</code>, <code>#281</code>, <code>#452</code> (S)</td>
+<td>Thermal-breathing lining (<code>#123</code>), aqueduct self-heal glaze (<code>#151</code>), thin non-wetting coat (<code>#239</code>), multi-layer reflective foil (<code>#240</code>, -30–60% soak loss)</td>
+</tr>
+<tr>
+<td><strong>Chaos / Fib / Mobius / Shape</strong></td>
+<td><code>#21</code>, <code>#72</code>, <code>#152</code>, <code>#273</code>, <code>#395</code>, <code>#410</code>, <code>#411</code>, <code>#417</code>, <code>#422</code>, <code>#424</code>, <code>#426</code>, <code>#430</code></td>
+<td><code>#38</code>, <code>#154</code>, <code>#238</code>, <code>#279</code>, <code>#412</code>, <code>#414</code>–<code>#416</code>, <code>#418</code>–<code>#421</code>, <code>#423</code>, <code>#425</code>, <code>#435</code>, <code>#437</code> (S)</td>
+<td><code>#72</code> modular hex-tile inner lining, spherical/diamond-cube/hex-bicone chambers, Fibonacci coil spacing, chaotic EM stir, Mobius busbar/HX</td>
+</tr>
+<tr>
+<td><strong>Cooling / Dataplex / Sorting</strong></td>
+<td><code>#244</code>, <code>#246</code>, <code>#293</code></td>
+<td><code>#15</code>, <code>#104</code>, <code>#153</code>, <code>#301</code>, <code>#305</code>, <code>#384</code> (S); <code>#381</code> (N); Dataplex (<code></code>/<code></code>)</td>
+<td>Pulsed-EM (<code>#244</code>) + ultrasonic (<code>#293</code>) Cu de-wetting, magnetic pre-sort (<code>#246</code>), waste heat driving Dataplex absorption chillers (16–36 kWh_th/t)</td>
+</tr>
+<tr>
+<td><strong>Syldrun (Non-Commercial)</strong></td>
+<td>—</td>
+<td>112 rows + <code>HSYLCTL1</code> (score 1.788, <code>needs_sim</code>)</td>
+<td><strong>Zero commercial savings.</strong> Tracked strictly as unbuilt future supervisory control knob per <code></code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Three Build Tiers (Multiple Options Per Tier; Zero Syldrun Commercial Savings)</h2>
+<h3>Tier C — Commercial (Fastest Bankable Deployment)</h3>
+<ul>
+<li><strong>Option C1 (Brownfield EAF Retrofit):</strong> Keep existing EAF, bolt on <code>#451</code> stack-to-cement/Zn refinery + <code>#383</code> battery/cap peak-shaving buffer + pre-melt scrap shredding/sorting (<code>#246</code>).</li>
+<li><strong>Option C2 (Modular 25–50 t/h Graphite-Free Induction Mini-Mill):</strong> Multi-module induction melter with hydrostatic tilt bearings (<code>US3746328A</code>), top oxy-fuel slag heater, and Tier 2/3 Al/Cu pre-melt separation.</li>
+<li><strong>Option C3 (Stepped-Lateral Hybrid + Co-Located Dataplex Park):</strong> Offset terraced Al/Cu liquation (zero vertical Cu drip, no overhead hot-steel hoist) + waste-heat absorption cooling sold to adjacent Dataplex (<code>#3</code> / <code></code>).</li>
+</ul>
+<h3>Tier M — Middle / Heavy Industrial (High-Throughput Closed-Loop)</h3>
+<ul>
+<li><strong>Option M1 (Multi-Module <code>#392</code> Nested Spherical Crucible Line):</strong> Stationary gas-tight outer shell with fixed induction coils + nested spherical inner crucible (-14.5% heat loss vs cylinder, constant coil air gap).</li>
+<li><strong>Option M2 (Hydrostatic Double-Tilted Lock-and-Pour + Hex-Bicone / Filleted Diamond-Cube Slag &amp; Cu Chambers):</strong> Two-sided tilt-spin lock-and-pour inside heated outer shell (127–734 s slag window, 422–3,254 s Cu window) with dual-side hex-bicone funnels (<code></code>) or filleted diamond-cube 45°/54.7° V-trough spouts (<code></code>) + preheated inert-gas push-assist (<code></code>).</li>
+<li><strong>Option M3 (Full <code>#451</code> Refinery + ORC/TEG Engine Loop + Self-Healing Refractory Stack):</strong> Combines ORC+TEG WHR (<code>#319</code>/<code>#398</code>), <code>#406</code>/<code>#407</code> CO₂-mineralized slag blocks, ZLD water (<code>#321</code>), and <code>#72</code>/<code>#123</code>/<code>#151</code>/<code>#239</code>/<code>#240</code> self-healing thermal-breathing hex-tile linings.</li>
+</ul>
+<h3>Tier P — Private / Top-End Best (Maximum Physics Performance)</h3>
+<ul>
+<li><strong>Option P1 (the Flipped Tower + Rocket Forced Down-Draft Recirculation):</strong> Al/Cu liquation at bottom with wide-open catch pans (<strong>zero Cu gravity contamination, -42% gas dP</strong>), insulated rocket-style annular down-draft duct recycling 1,600 °C exhaust downward, and 1,150 °C refractory skip hoist/ram (<strong>0.09 kWh/t</strong> lift energy), beating Normal by ~4 kWh/t mid.</li>
+<li><strong>Option P2 (Active EM Maglev External Bearings + Pulsed-EM / Ultrasonic De-Wetting):</strong> Cooled (&lt;80 °C) active EM bearings + mechanical fail-safe catcher lock, paired with <code>#244</code> pulsed-EM + <code>#293</code> ultrasonic + <code></code> preheated inert-gas Cu film knock-off.</li>
+<li><strong>Option P3 (Chaos/Fibonacci Coil Array + Mobius Busbars/HX + Specialty g–kg EM Levitation Cell):</strong> Golden-ratio coil spacing + aperiodic MHD stirring (<code>#410</code>–<code>#437</code>), Mobius-twisted AC busbars/HX coils, plus a separate gram–kg pure EM levitation melting cell (<code>US11370020B2</code>) for ultra-pure specialty alloys.</li>
+</ul>
+<hr />
+<h2>5. Honest Open Risks &amp; Next Physical Validation Steps (<code>needs_sim</code> / Lab Trials)</h2>
+<ol>
+<li><strong>Copper de-wetting physics:</strong> Molten Cu wets solid steel at 1,150 °C; bench trials needed to measure exact residual Cu% (&lt;0.10% target) under combined pulsed-EM (<code>#244</code>) + ultrasonic (<code>#293</code>) + preheated inert-gas shear (<code></code>).</li>
+<li><strong>Hot-steel hoist &amp; hot down-draft blower wear (Option P1):</strong> Mechanical lift energy is tiny (0.09 kWh/t), but 1,150 °C refractory-lined skip hoists and hot-gas eductors need cycle-life testing.</li>
+<li><strong>Refractory self-healing &amp; filleted hex-bicone / diamond-cube thermal shock:</strong> Hot slag-line trials needed to confirm <code>#151</code>/<code>#239</code> glaze life and exact $/t refractory savings.</li>
+<li><strong>3D MHD CFD for Fibonacci/chaotic EM stirring:</strong> Needed to quantify exact inclusion-flotation speedup and temperature uniformity gain before finalizing coil geometry.</li>
+</ol></body></html>

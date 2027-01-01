@@ -1,0 +1,17 @@
+{
+ "name": "Color-coded optical processor core",
+ "verdict": "Competitive in a niche",
+ "code": [
+  "05-optical-core/core2.py",
+  "05-optical-core/reg2.py"
+ ],
+ "summary": [
+  "What it claims: instructions named by lighting k of M colors, fetched and broadcast by light, with frequent instructions on a shorter path and hold-until-change registers.",
+  "Baseline: binary with a check bit, binary with bus inversion, error-correcting codes, Berger codes and ordinary copper wiring.",
+  "Result for the color code: 2 of 16 colors carries 6.9 bits and lights 0.29 colors per bit, against 0.47 for inverted binary with a check bit. That saves light only where unlit colors cost nothing. Where every color has a laser that stays on, it needs 2.32 channels per bit against 1.14. For catching dropped lights, a Berger code carries 12 bits on the same 16 channels. Lighting a fixed number of channels is the known constant-weight code.",
+  "Result for broadcast: with today's light links, light only uses less energy than copper beyond 15.5 mm for 1 receiver, 62 mm for 16 and 283 mm for 256. With optimistic future links those distances fall to 1.2, 2.8 and 12 mm.",
+  "Result for registers: the hold-until-change register switched more than a plain register at every change rate, 2.34 against 2.30 toggles per cycle when values change 1 percent of the time and 32.5 against 28.7 at 94 percent.",
+  "Fetch path: putting frequent instructions on a short path is the same idea as a standard instruction cache, so I did not model it separately.",
+  "Changed from the first pass: the verdict stays for the color code where unlit colors are free. I replaced the uncited wire energy with a published figure and tested the register at low change rates."
+ ]
+}

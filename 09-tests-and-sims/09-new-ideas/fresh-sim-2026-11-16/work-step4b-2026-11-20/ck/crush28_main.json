@@ -1,0 +1,91 @@
+{
+ "res": {
+  "cases": {
+   "worst": {
+    "target_TBps": 3.08,
+    "read_Tbps": 30.7,
+    "write_Tbps": 15.3,
+    "lane_rate_Gbps": 32,
+    "wdm_lambdas": 8,
+    "total_lambda_lanes": 1438,
+    "read_lanes": 959,
+    "waveguides_or_fibres": 180,
+    "shoreline_mm_read": 34.1,
+    "link_loss_dB": 16.0,
+    "rx_dBm": -6.0,
+    "sens_dBm": -10.0,
+    "link_closes": true,
+    "margin_dB": 4.0,
+    "pJ_per_bit": 5.0,
+    "ring_tuning_W": 7.19,
+    "power_W": 237.2,
+    "hbm4_edge_mm_ref": "~10-12 mm per die edge (PUBLIC-class HBM die size)"
+   },
+   "mid": {
+    "target_TBps": 3.5,
+    "read_Tbps": 31.8,
+    "write_Tbps": 15.9,
+    "lane_rate_Gbps": 64,
+    "wdm_lambdas": 16,
+    "total_lambda_lanes": 747,
+    "read_lanes": 498,
+    "waveguides_or_fibres": 47,
+    "shoreline_mm_read": 21.2,
+    "link_loss_dB": 12.5,
+    "rx_dBm": -2.5,
+    "sens_dBm": -9.0,
+    "link_closes": true,
+    "margin_dB": 6.5,
+    "pJ_per_bit": 2.0,
+    "ring_tuning_W": 1.49,
+    "power_W": 97.0,
+    "hbm4_edge_mm_ref": "~10-12 mm per die edge (PUBLIC-class HBM die size)"
+   },
+   "best": {
+    "target_TBps": 5.6,
+    "read_Tbps": 48.5,
+    "write_Tbps": 24.2,
+    "lane_rate_Gbps": 128,
+    "wdm_lambdas": 32,
+    "total_lambda_lanes": 568,
+    "read_lanes": 379,
+    "waveguides_or_fibres": 18,
+    "shoreline_mm_read": 16.2,
+    "link_loss_dB": 9.0,
+    "rx_dBm": 1.0,
+    "sens_dBm": -7.0,
+    "link_closes": true,
+    "margin_dB": 8.0,
+    "pJ_per_bit": 0.6,
+    "ring_tuning_W": 0.57,
+    "power_W": 44.2,
+    "hbm4_edge_mm_ref": "~10-12 mm per die edge (PUBLIC-class HBM die size)"
+   }
+  },
+  "ref": {
+   "PUBLIC_HBM4": "2.8 TB/s = 22.4 Tb/s per stack, 2048 pins x >11 Gb/s (Micron)",
+   "PUBLIC_Intel_OCI_gen1": "8 fibre pairs x 8 lambdas x 32 Gb/s NRZ = 2 Tb/s per direction, ~5 pJ/b (2024)",
+   "PUBLIC_Ayar_TeraPHY_gen3": "8 ports x 16 lambdas x 32 Gb/s = 4 Tb/s per direction (OFC / Hot Chips 2025)",
+   "PUBLIC_Intel_roadmap": "8 fibres x 16 lambdas x 128 Gb/s, ~1.5 Tb/s/mm/direction, 3 pJ/b target",
+   "PUBLIC_silicon_ring_drift": "~0.07-0.1 nm/K resonance drift -> active heater tuning per ring"
+  }
+ },
+ "tests": [
+  [
+   "every case target exceeds 2.8 TB/s",
+   true
+  ],
+  [
+   "lanes x rate covers read+write",
+   true
+  ],
+  [
+   "worst/mid/best present",
+   true
+  ],
+  [
+   "mid power above 50 W flagged (honest)",
+   true
+  ]
+ ]
+}

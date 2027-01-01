@@ -1,0 +1,2403 @@
+<html><head><meta charset='utf-8'><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;margin:14mm;line-height:1.35}table{border-collapse:collapse;font-size:7.4pt;margin:6px 0;width:100%}td,th{border:1px solid #999;padding:2px 4px;vertical-align:top}th{background:#eee}img{max-width:100%}blockquote{background:#f3f7f3;border-left:4px solid #3a7d5c;margin:8px 0;padding:4px 10px}h1{font-size:16pt}h2{font-size:13pt;border-bottom:1px solid #ccc}h3{font-size:11pt}code{font-size:8pt}</style></head><body><h1>DERATING AND CORNER STUDY: paper vs worst vs normal vs best (18 Nov 2026) — PRIVATE</h1>
+<blockquote>
+<p><strong>Simple version</strong>
+project asked (7:46 AM): run handicapped (worst) and over-capped (best) sims to see the possible loss and whether there is a counter. The owner then made it a standing rule (7:47 AM): every result shows three cases, <strong>worst, normal/middle and best</strong>, next to the paper number. And (7:52 AM): the baseline is <strong>always the-only builds</strong>; optional-derived options appear only as separate numbered choices.</p>
+<p><strong>Build-today first (Gen-1 today, the saved class C1):</strong> paper 110.6 TB/s at 4.1 kW. Worst case keeps <strong>47%</strong> of the paper TB/s per kW, normal keeps <strong>74%</strong>, best gives <strong>112%</strong>. In plain words: on the saved numbers a realistic part delivers about 74% of the paper efficiency, and in the worst corner about 47% of it. Against today's commercial rack (NVIDIA Vera Rubin NVL72, 1,400 TB/s at 227 kW) the build-today package is still ahead in every case at package level (see table below).</p>
+<p><strong>Biggest tier headline (Gen-2 best-in-slot, Best T4):</strong> paper 16.8x NVL72 per kW. Worst 10.3x, normal 13.95x, best 18.26x. Against the strongest public commercial reading (about 1.13x the datasheet figure) the worst case still leaves 9.1x. Across the 13 saved tier cells the worst case keeps 58% to 61% of the paper edge and the normal case about 81% to 84%. <strong>The edge does not survive in every tier:</strong> in the worst case these cells fall below the strongest commercial reading: Gen-1 cheapest T1 Edge.</p>
+<p><strong>What costs most (honest finding):</strong> not heat. At the saved designs the cooling has headroom, so the heat-path losses (contact, channel, bond gap, pump efficiency, hot spots, inlet) barely move the numbers except for build-today Gen-1 (coolant inlet 11%). The big losses are DRAM energy per bit, the timing and voltage guard-band, post-bond failures and laser/optical loss: each takes 5% to 18%. Counters from the pool win back about half of the worst-case loss together (Section 8). Nothing here was filed, sent, paid or shared; claims were not touched; no catalog was built (the 8:10 AM hold).</p>
+<p><strong>New tier axes (the 8:07 AM ask), internal labels only:</strong> manufacturability (easiest / middle / hardest, with reason), time to build (fastest / middle / slowest), cost (cheapest / middle / most costly, with worst / normal / best ranges), for the 36 saved builds, 28 parts and 4 coolant-layout variants (Section 1c). The catalog itself waits until after drawings and filing.</p>
+</blockquote>
+<p><strong>How to read the three cases.</strong> <em>Worst</em> = every loss at its bad end at once (a corner, not a forecast). <em>Normal / middle</em> = every loss at its realistic expected value. <em>Best (over-capped)</em> = every parameter better than paper. <em>Paper</em> = the saved value as drafted. A Monte Carlo (random draws between the three) shows how likely each outcome is. Tags: <strong>the</strong> = the saved value or draft; <strong>A</strong> = assumption; <strong>PUB</strong> = public figure (cited in Section 3); <strong>SIM</strong> = from the saved sims.</p>
+<h2>Standing rules recorded (project, verbatim, logged with dates)</h2>
+<ul>
+<li><strong>:</strong> "?"</li>
+<li><strong>:</strong>  → every result reports three cases beside the paper number.</li>
+<li><strong>:</strong> "." → baseline = the-only builds (the saved classes C1 to C7, the drafted 25 um graphite sheet). Optional-derived options appear only as numbered choices with their delta, never in headline numbers.</li>
+</ul>
+<h2>1. Headline: how much of the edge survives, by tier (build-today first)</h2>
+<p>Package level, the saved classes, Private line. Build-today row first. 'Edge' = package TB/s per kW divided by the NVIDIA Vera Rubin NVL72 datasheet figure 1,400 TB/s / 227 kW = 6.17 TB/s per kW (public). The strongest commercial reading is 6.96 TB/s per kW (HBM at 93% of peak, 187 kW MaxQ); the weakest is 5.24 (85% of peak, 227 kW MaxP). Both are public (Section 3).</p>
+<table>
+<thead>
+<tr>
+<th>Build (the saved class)</th>
+<th>Paper TB/s</th>
+<th>Paper kW</th>
+<th>Paper edge x</th>
+<th>Worst edge x</th>
+<th>Normal edge x</th>
+<th>Best edge x</th>
+<th>Worst vs strongest commercial</th>
+<th>Share of paper edge kept (worst / normal / best)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 today</td>
+<td>110.6</td>
+<td>4.12</td>
+<td>4.35</td>
+<td>2.06</td>
+<td>3.22</td>
+<td>4.87</td>
+<td>ahead (1.83x)</td>
+<td>47% / 74% / 112%</td>
+</tr>
+<tr>
+<td>Gen-1 near</td>
+<td>1,536.0</td>
+<td>39.65</td>
+<td>6.28</td>
+<td>3.86</td>
+<td>5.26</td>
+<td>6.83</td>
+<td>ahead (3.42x)</td>
+<td>61% / 84% / 109%</td>
+</tr>
+<tr>
+<td>Gen-1 ceiling</td>
+<td>3,293.2</td>
+<td>81.37</td>
+<td>6.56</td>
+<td>4.15</td>
+<td>5.50</td>
+<td>7.11</td>
+<td>ahead (3.67x)</td>
+<td>63% / 84% / 108%</td>
+</tr>
+<tr>
+<td>Gen-2 near</td>
+<td>6,835.2</td>
+<td>54.70</td>
+<td>20.26</td>
+<td>11.80</td>
+<td>16.38</td>
+<td>22.24</td>
+<td>ahead (10.45x)</td>
+<td>58% / 81% / 110%</td>
+</tr>
+<tr>
+<td>Gen-2 ceiling</td>
+<td>14,942.2</td>
+<td>102.51</td>
+<td>23.63</td>
+<td>14.49</td>
+<td>19.63</td>
+<td>25.69</td>
+<td>ahead (12.83x)</td>
+<td>61% / 83% / 109%</td>
+</tr>
+<tr>
+<td>Gen-2.5 (projection)</td>
+<td>16,413.7</td>
+<td>107.89</td>
+<td>24.67</td>
+<td>15.19</td>
+<td>20.71</td>
+<td>26.72</td>
+<td>ahead (13.46x)</td>
+<td>62% / 84% / 108%</td>
+</tr>
+<tr>
+<td>Gen-3 low (projection)</td>
+<td>25,948.2</td>
+<td>139.67</td>
+<td>30.12</td>
+<td>18.79</td>
+<td>25.30</td>
+<td>32.46</td>
+<td>ahead (16.65x)</td>
+<td>62% / 84% / 108%</td>
+</tr>
+<tr>
+<td>Gen-3 mid (projection)</td>
+<td>42,497.3</td>
+<td>200.75</td>
+<td>34.33</td>
+<td>21.45</td>
+<td>28.59</td>
+<td>36.97</td>
+<td>ahead (19.00x)</td>
+<td>62% / 83% / 108%</td>
+</tr>
+<tr>
+<td>Gen-3 high (projection)</td>
+<td>57,344.0</td>
+<td>241.05</td>
+<td>38.57</td>
+<td>24.30</td>
+<td>32.60</td>
+<td>41.84</td>
+<td>ahead (21.52x)</td>
+<td>63% / 85% / 108%</td>
+</tr>
+<tr>
+<td>Gen-4 low (projection)</td>
+<td>91,621.4</td>
+<td>341.63</td>
+<td>43.48</td>
+<td>27.37</td>
+<td>36.95</td>
+<td>46.95</td>
+<td>ahead (24.24x)</td>
+<td>63% / 85% / 108%</td>
+</tr>
+<tr>
+<td>Gen-4 high (projection)</td>
+<td>118,554.6</td>
+<td>383.95</td>
+<td>50.07</td>
+<td>31.92</td>
+<td>42.26</td>
+<td>54.16</td>
+<td>ahead (28.27x)</td>
+<td>64% / 84% / 108%</td>
+</tr>
+</tbody>
+</table>
+<p>Package TB/s per package kW is not the same as the rack figures in the product ladder (those include rack accounting and vents). Rack-level tier cells follow in Section 1b.</p>
+<h3>1b. Tier cells (rack x NVL72 per kW with vents, the saved cells)</h3>
+<p>The saved cells are scaled by the survival of the nearest package run (heat-limited cells use the full derate; power-capped T1 to T3 cells use the non-thermal losses only). This is a transfer, not a full re-climb (A). T2 Workstation fits 0 packages at 2.2 kW in the saved table, so it has no cell.</p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Tier</th>
+<th>Paper x</th>
+<th>Worst x</th>
+<th>Normal x</th>
+<th>Best x</th>
+<th>Worst vs strongest commercial (1.13x)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 cheapest</td>
+<td>T1 Edge</td>
+<td>1.4</td>
+<td>0.9</td>
+<td>1.17</td>
+<td>1.52</td>
+<td>behind (0.80x)</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest</td>
+<td>T3 Datacentre</td>
+<td>3.2</td>
+<td>2.05</td>
+<td>2.68</td>
+<td>3.48</td>
+<td>ahead (1.82x)</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest</td>
+<td>Value T4</td>
+<td>3.4</td>
+<td>2.09</td>
+<td>2.84</td>
+<td>3.7</td>
+<td>ahead (1.85x)</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest</td>
+<td>Best T4</td>
+<td>3.6</td>
+<td>2.21</td>
+<td>3.01</td>
+<td>3.91</td>
+<td>ahead (1.96x)</td>
+</tr>
+<tr>
+<td>Gen-1 best-in-slot</td>
+<td>T3 Datacentre</td>
+<td>4.1</td>
+<td>2.62</td>
+<td>3.44</td>
+<td>4.46</td>
+<td>ahead (2.32x)</td>
+</tr>
+<tr>
+<td>Gen-1 best-in-slot</td>
+<td>Best T4</td>
+<td>5.0</td>
+<td>3.07</td>
+<td>4.18</td>
+<td>5.44</td>
+<td>ahead (2.72x)</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest</td>
+<td>T3 Datacentre</td>
+<td>4.8</td>
+<td>2.79</td>
+<td>4.01</td>
+<td>5.32</td>
+<td>ahead (2.47x)</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest</td>
+<td>Value T4</td>
+<td>7.8</td>
+<td>4.54</td>
+<td>6.3</td>
+<td>8.56</td>
+<td>ahead (4.02x)</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest</td>
+<td>Best T4</td>
+<td>8.7</td>
+<td>5.07</td>
+<td>7.03</td>
+<td>9.55</td>
+<td>ahead (4.49x)</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot</td>
+<td>T1 Edge</td>
+<td>4.9</td>
+<td>3.03</td>
+<td>4.13</td>
+<td>5.32</td>
+<td>ahead (2.68x)</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot</td>
+<td>T3 Datacentre</td>
+<td>13.4</td>
+<td>8.27</td>
+<td>11.3</td>
+<td>14.55</td>
+<td>ahead (7.33x)</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot</td>
+<td>Value T4</td>
+<td>14.0</td>
+<td>8.58</td>
+<td>11.63</td>
+<td>15.22</td>
+<td>ahead (7.60x)</td>
+</tr>
+<tr>
+<td>Gen-2 best-in-slot</td>
+<td>Best T4</td>
+<td>16.8</td>
+<td>10.3</td>
+<td>13.95</td>
+<td>18.26</td>
+<td>ahead (9.12x)</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="tiers" src="work-derate-2026-11-18/charts/d4_tiers.png" /></p>
+<p><img alt="survival" src="work-derate-2026-11-18/charts/d1_survival.png" /></p>
+<p><strong>Plain words per tier (worst case):</strong> </p>
+<ul>
+<li><strong>T1 Edge:</strong> paper 1.4x to 4.9x, worst 0.9x to 3.03x, normal 1.17x to 4.13x, best 1.52x to 5.32x (across the builds listed).</li>
+<li><strong>T3 Datacentre:</strong> paper 3.2x to 13.4x, worst 2.05x to 8.27x, normal 2.68x to 11.3x, best 3.48x to 14.55x (across the builds listed).</li>
+<li><strong>Value T4:</strong> paper 3.4x to 14.0x, worst 2.09x to 8.58x, normal 2.84x to 11.63x, best 3.7x to 15.22x (across the builds listed).</li>
+<li><strong>Best T4:</strong> paper 3.6x to 16.8x, worst 2.21x to 10.3x, normal 3.01x to 13.95x, best 3.91x to 18.26x (across the builds listed).</li>
+<li><strong>T2 Workstation:</strong> no saved cell (0 packages at its power class), so no edge to derate.</li>
+</ul>
+<h3>1c. Three new tier axes: manufacturability, time to build, cost (internal labels only)</h3>
+<p>These are labels, not designs. The saved tier table is the baseline (the-only). The easiest / middle / hardest rubric is the optional (A) and is the to change: base core (bridge 1, glass core 3), tray lasers + hub + gated fibre (+2), optics (Gen-1 1, Gen-2 2), cooling (Gen-1 1, Gen-2 2 to 3), package size (0 to 3), hollow core (+2); 6 or less Easiest, 7 to 10 Middle, 11 or more Hardest. Military line adds +1 (ceramic, hermetic, two-way latch). <strong>Time to build</strong> uses the saved months to first unit (18 Fastest, 21 Middle, 30 Slowest); worst / normal / best add 18 / 6 / 0 months (a public example: Samsung's 12-high HBM3E needed about 18 months in Nvidia qualification, per SemiHub/KED Global). <strong>Cost</strong> is the saved cost per TB/s ($, A) times package TB/s = package cost in dollars (saved package cost in dollars, A; terciles of cost) with the worst / normal / best range from the yield cost multiplier in Section 7; US-only adds about 1% to 46% (saved range) and about 10 months; global saves about 3%.</p>
+<table>
+<thead>
+<tr>
+<th>Build (the saved cell)</th>
+<th>Make</th>
+<th>Main reasons</th>
+<th>Time</th>
+<th>Months W / N / B</th>
+<th>Cost tier</th>
+<th>Package cost $ W / N / B</th>
+<th>$ per TB/s tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 Cheapest Value T1</td>
+<td>Easiest (3)</td>
+<td>all parts basic</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Cheapest</td>
+<td>2,301 / 1,938 / 1,794 (paper 1,841)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 Cheapest Value T2</td>
+<td>Easiest (3)</td>
+<td>all parts basic</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Cheapest</td>
+<td>7,103 / 5,982 / 5,517 (paper 5,683)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 Cheapest Value T3</td>
+<td>Easiest (4)</td>
+<td>all parts basic</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Middle</td>
+<td>27,140 / 22,854 / 21,081 (paper 21,712)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 Cheapest Value T4</td>
+<td>Easiest (6)</td>
+<td>hollow core (2)</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Most costly</td>
+<td>42,570 / 35,849 / 33,067 (paper 34,058)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 Cheapest Middle T4</td>
+<td>Easiest (5)</td>
+<td>big package (2)</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Middle</td>
+<td>41,737 / 35,149 / 32,414 (paper 33,389)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G1 Cheapest Best T4</td>
+<td>Middle (8)</td>
+<td>big package (3); hollow core (2)</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Most costly</td>
+<td>43,238 / 36,426 / 33,585 (paper 34,605)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G1 In-between Value T1</td>
+<td>Easiest (5)</td>
+<td>tray lasers + hub + gated fibre (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Cheapest</td>
+<td>2,356 / 1,984 / 1,830 (paper 1,884)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 In-between Value T2</td>
+<td>Easiest (5)</td>
+<td>tray lasers + hub + gated fibre (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Cheapest</td>
+<td>7,183 / 6,049 / 5,579 (paper 5,747)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 In-between Value T3</td>
+<td>Easiest (6)</td>
+<td>tray lasers + hub + gated fibre (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Middle</td>
+<td>27,878 / 23,476 / 21,653 (paper 22,302)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 In-between Value T4</td>
+<td>Middle (8)</td>
+<td>tray lasers + hub + gated fibre (2); hollow core (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Most costly</td>
+<td>43,697 / 36,799 / 33,941 (paper 34,959)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 In-between Middle T4</td>
+<td>Middle (7)</td>
+<td>tray lasers + hub + gated fibre (2); big package (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Most costly</td>
+<td>42,742 / 35,994 / 33,198 (paper 34,194)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G1 In-between Best T4</td>
+<td>Middle (10)</td>
+<td>tray lasers + hub + gated fibre (2); big package (3); hollow core (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Most costly</td>
+<td>44,622 / 37,592 / 34,641 (paper 35,697)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G1 Best slot Value T1</td>
+<td>Middle (7)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Cheapest</td>
+<td>2,083 / 1,754 / 1,618 (paper 1,666)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 Best slot Value T2</td>
+<td>Middle (7)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Cheapest</td>
+<td>6,291 / 5,298 / 4,887 (paper 5,033)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 Best slot Value T3</td>
+<td>Middle (8)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Cheapest</td>
+<td>24,225 / 20,402 / 18,818 (paper 19,382)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G1 Best slot Value T4</td>
+<td>Middle (8)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Middle</td>
+<td>40,046 / 33,723 / 31,103 (paper 32,037)</td>
+<td>Most costly per TB/s</td>
+</tr>
+<tr>
+<td>G1 Best slot Middle T4</td>
+<td>Middle (9)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2); big package (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Middle</td>
+<td>37,090 / 31,227 / 28,803 (paper 29,668)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G1 Best slot Best T4</td>
+<td>Hardest (12)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2); big package (3); hollow core (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Most costly</td>
+<td>42,551 / 35,798 / 33,005 (paper 34,021)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 Cheapest Value T1</td>
+<td>Easiest (5)</td>
+<td>64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Cheapest</td>
+<td>2,301 / 1,937 / 1,794 (paper 1,840)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G2 Cheapest Value T2</td>
+<td>Easiest (5)</td>
+<td>64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Cheapest</td>
+<td>7,099 / 5,979 / 5,514 (paper 5,680)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G2 Cheapest Value T3</td>
+<td>Easiest (6)</td>
+<td>64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Middle</td>
+<td>27,382 / 23,057 / 21,263 (paper 21,905)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G2 Cheapest Value T4</td>
+<td>Easiest (6)</td>
+<td>64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Middle</td>
+<td>41,945 / 35,325 / 32,571 (paper 33,556)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 Cheapest Middle T4</td>
+<td>Middle (8)</td>
+<td>64 to 128 colour optics (2); coolant cavities (3); big package (2)</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Middle</td>
+<td>42,195 / 35,534 / 32,761 (paper 33,756)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 Cheapest Best T4</td>
+<td>Middle (9)</td>
+<td>64 to 128 colour optics (2); coolant cavities (3); big package (3)</td>
+<td>Fastest</td>
+<td>36 / 24 / 18</td>
+<td>Most costly</td>
+<td>43,370 / 36,526 / 33,682 (paper 34,660)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 In-between Value T1</td>
+<td>Middle (7)</td>
+<td>tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Cheapest</td>
+<td>2,357 / 1,985 / 1,831 (paper 1,885)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G2 In-between Value T2</td>
+<td>Middle (7)</td>
+<td>tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Cheapest</td>
+<td>7,176 / 6,043 / 5,574 (paper 5,741)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G2 In-between Value T3</td>
+<td>Middle (8)</td>
+<td>tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Middle</td>
+<td>28,090 / 23,652 / 21,820 (paper 22,472)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G2 In-between Value T4</td>
+<td>Middle (8)</td>
+<td>tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Most costly</td>
+<td>43,076 / 36,273 / 33,465 (paper 34,468)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 In-between Middle T4</td>
+<td>Middle (10)</td>
+<td>tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (3); big package (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Most costly</td>
+<td>43,340 / 36,498 / 33,665 (paper 34,660)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 In-between Best T4</td>
+<td>Hardest (13)</td>
+<td>tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (3); big package (3); hollow core (2)</td>
+<td>Middle</td>
+<td>39 / 27 / 21</td>
+<td>Most costly</td>
+<td>44,533 / 37,506 / 34,586 (paper 35,590)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 Best slot Value T1</td>
+<td>Middle (9)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Cheapest</td>
+<td>2,083 / 1,755 / 1,618 (paper 1,667)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G2 Best slot Value T2</td>
+<td>Middle (9)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Cheapest</td>
+<td>6,283 / 5,291 / 4,880 (paper 5,026)</td>
+<td>Middle per TB/s</td>
+</tr>
+<tr>
+<td>G2 Best slot Value T3</td>
+<td>Middle (10)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Middle</td>
+<td>24,980 / 21,033 / 19,405 (paper 19,984)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 Best slot Value T4</td>
+<td>Middle (10)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Middle</td>
+<td>37,232 / 31,366 / 28,923 (paper 29,793)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 Best slot Middle T4</td>
+<td>Hardest (12)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (3); big package (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Middle</td>
+<td>40,849 / 34,399 / 31,712 (paper 32,663)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+<tr>
+<td>G2 Best slot Best T4</td>
+<td>Hardest (15)</td>
+<td>glass-core base (3); tray lasers + hub + gated fibre (2); 64 to 128 colour optics (2); coolant cavities (3); big package (3); hollow core (2)</td>
+<td>Slowest</td>
+<td>48 / 36 / 30</td>
+<td>Most costly</td>
+<td>43,793 / 36,932 / 34,013 (paper 35,034)</td>
+<td>Cheapest per TB/s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parts and levels (rubric labels; no dollar figure unless it was saved):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Make</th>
+<th>Why</th>
+<th>Time</th>
+<th>Why</th>
+<th>Cost tier</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Core optical-memory IP (TwinPath, HoldGate, prism, colour, latch-gated light)</td>
+<td>Easiest</td>
+<td>no hardware; a licence</td>
+<td>Fastest</td>
+<td>can be licensed after filing</td>
+<td>Cheapest</td>
+<td>no part cost; legal cost only</td>
+</tr>
+<tr>
+<td>0b Latch-BIST / known-good-tile sort</td>
+<td>Middle</td>
+<td>needs a test line and tile handling</td>
+<td>Middle</td>
+<td>test line must be built</td>
+<td>Middle</td>
+<td>tester capital; saved effect: yield 60-68% to 66-78%, cost -8 to -12% (A)</td>
+</tr>
+<tr>
+<td>0c Latch-timed controller / firmware</td>
+<td>Easiest</td>
+<td>standard electronics and code</td>
+<td>Fastest</td>
+<td>known parts</td>
+<td>Cheapest</td>
+<td>low parts count</td>
+</tr>
+<tr>
+<td>1 Latch cell / IP block (HoldGate cell, two-way latch)</td>
+<td>Middle</td>
+<td>silicon cell in a standard process; two-way version adds area</td>
+<td>Fastest</td>
+<td>standard CMOS flow</td>
+<td>Cheapest</td>
+<td>tiny silicon area</td>
+</tr>
+<tr>
+<td>2 Prism / turning element</td>
+<td>Middle</td>
+<td>45 degree faces to tight angle tolerance</td>
+<td>Middle</td>
+<td>needs a precision optics line</td>
+<td>Middle</td>
+<td>precision optics</td>
+</tr>
+<tr>
+<td>3 Light-shaft module (shaft-to-edge path)</td>
+<td>Hardest</td>
+<td>glass or silicon-nitride waveguides aligned through the stack</td>
+<td>Slowest</td>
+<td>needs lab proof</td>
+<td>Most costly</td>
+<td>precision alignment</td>
+</tr>
+<tr>
+<td>4 Laser / LED source module</td>
+<td>Easiest</td>
+<td>existing comb and LED parts</td>
+<td>Fastest</td>
+<td>buyable</td>
+<td>Middle</td>
+<td>III-V parts; LED cheaper but loses 18 to 85%</td>
+</tr>
+<tr>
+<td>5 Detector</td>
+<td>Easiest</td>
+<td>standard photodiode and latch</td>
+<td>Fastest</td>
+<td>buyable</td>
+<td>Cheapest</td>
+<td>cost not modelled</td>
+</tr>
+<tr>
+<td>6 Ceramic / LTCC / AlN base</td>
+<td>Middle</td>
+<td>known ceramic processes; large sheets are the limit</td>
+<td>Middle</td>
+<td>sheet-size limit</td>
+<td>Middle</td>
+<td>ceramic tooling</td>
+</tr>
+<tr>
+<td>7 Heat spreader</td>
+<td>Easiest</td>
+<td>copper plus indium, known</td>
+<td>Fastest</td>
+<td>buyable</td>
+<td>Cheapest</td>
+<td>commodity metals</td>
+</tr>
+<tr>
+<td>8 Oval-pin cold plate</td>
+<td>Middle</td>
+<td>machined or etched pins; needs 3-D CFD first</td>
+<td>Middle</td>
+<td>design proof first</td>
+<td>Middle</td>
+<td>machining</td>
+</tr>
+<tr>
+<td>9 Vented case</td>
+<td>Easiest</td>
+<td>sheet and moulding</td>
+<td>Fastest</td>
+<td>buyable</td>
+<td>Cheapest</td>
+<td>commodity</td>
+</tr>
+<tr>
+<td>10 MHD / magnetic-bearing pump</td>
+<td>Hardest</td>
+<td>liquid metal, magnets, sealed loop</td>
+<td>Slowest</td>
+<td>space and rugged niche</td>
+<td>Most costly</td>
+<td>gallium supply risk, cost not modelled</td>
+</tr>
+<tr>
+<td>11 Latch-timed controller (hardware)</td>
+<td>Easiest</td>
+<td>standard electronics</td>
+<td>Fastest</td>
+<td>buyable</td>
+<td>Cheapest</td>
+<td>low parts count</td>
+</tr>
+<tr>
+<td>12 Radiator panel with sunshade / OSR</td>
+<td>Middle</td>
+<td>coated panel and shade; space qualification</td>
+<td>Middle</td>
+<td>space qualification</td>
+<td>Middle</td>
+<td>space-grade coatings</td>
+</tr>
+<tr>
+<td>13 Heat-store module</td>
+<td>Easiest</td>
+<td>sealed wax or salt pack</td>
+<td>Fastest</td>
+<td>known</td>
+<td>Cheapest</td>
+<td>commodity wax</td>
+</tr>
+<tr>
+<td>14 Electrical buffer (tray / rack)</td>
+<td>Easiest</td>
+<td>capacitor or battery pack</td>
+<td>Fastest</td>
+<td>buyable</td>
+<td>Cheapest</td>
+<td>commodity</td>
+</tr>
+<tr>
+<td>15 Single memory tower</td>
+<td>Hardest</td>
+<td>16 dies with hollow core, cavities and 3-D bonding</td>
+<td>Slowest</td>
+<td>18 months or more for first unit</td>
+<td>Most costly</td>
+<td>hollow core needs invention</td>
+</tr>
+<tr>
+<td>16 Tower array / base (12 sites)</td>
+<td>Hardest</td>
+<td>many towers on a glass or bridge base</td>
+<td>Slowest</td>
+<td>18 to 30 months</td>
+<td>Most costly</td>
+<td>glass-core base is the yield risk</td>
+</tr>
+<tr>
+<td>17 Small device (150 W / 300 W)</td>
+<td>Middle</td>
+<td>few towers, air or conduction cooling</td>
+<td>Middle</td>
+<td>18 months class</td>
+<td>Middle</td>
+<td>small package</td>
+</tr>
+<tr>
+<td>18 Edge card</td>
+<td>Middle</td>
+<td>1 to 2 towers on a card</td>
+<td>Middle</td>
+<td>18 months class</td>
+<td>Middle</td>
+<td>small package</td>
+</tr>
+<tr>
+<td>19 Optical CPU package</td>
+<td>Hardest</td>
+<td>processor plus towers on a bridge base</td>
+<td>Middle</td>
+<td>first unit 18 months (saved)</td>
+<td>Middle</td>
+<td>+$470 to +$1,410 on a bridge base (A, saved)</td>
+</tr>
+<tr>
+<td>25 Board</td>
+<td>Middle</td>
+<td>fibre count is the wall at T3/T4</td>
+<td>Middle</td>
+<td>after packages</td>
+<td>Middle</td>
+<td>fibre and connectors</td>
+</tr>
+<tr>
+<td>26 Tray / node</td>
+<td>Middle</td>
+<td>4 packages and 2 CPUs per tray at T3</td>
+<td>Middle</td>
+<td>after packages</td>
+<td>Middle</td>
+<td>tray lasers and manifold</td>
+</tr>
+<tr>
+<td>27 Rack, 12-site (preferred)</td>
+<td>Hardest</td>
+<td>7 packages per 1 MW with loop and power</td>
+<td>Slowest</td>
+<td>after packages and trays</td>
+<td>Most costly</td>
+<td>rack COGS $10.5 to 11.0 M (saved, A)</td>
+</tr>
+<tr>
+<td>29 Pod / data-centre module</td>
+<td>Hardest</td>
+<td>a hall of racks plus plant</td>
+<td>Slowest</td>
+<td>not modelled</td>
+<td>Most costly</td>
+<td>not modelled</td>
+</tr>
+<tr>
+<td>31 Full turnkey equipment</td>
+<td>Hardest</td>
+<td>site, racks, 800 V, plant</td>
+<td>Slowest</td>
+<td>not modelled</td>
+<td>Most costly</td>
+<td>site extras not modelled</td>
+</tr>
+<tr>
+<td>36 to 38 Gen-2.5, Gen-3, Gen-4 packages (projections)</td>
+<td>Hardest</td>
+<td>cooling past C5 and lab proofs</td>
+<td>Slowest</td>
+<td>about 2030, 2031-35, 2036+</td>
+<td>Most costly</td>
+<td>not modelled; projections (A)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coolant-path layout (tree and veins):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Make</th>
+<th>Why</th>
+<th>Time</th>
+<th>Cost tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coolant path: straight / H-tree manifold</td>
+<td>Middle</td>
+<td>machined or etched channels in a tree of equal splits</td>
+<td>Middle</td>
+<td>Middle</td>
+</tr>
+<tr>
+<td>Coolant path: nautilus (the shape)</td>
+<td>Middle</td>
+<td>curved channel, milled or etched</td>
+<td>Middle</td>
+<td>Middle</td>
+</tr>
+<tr>
+<td>Coolant path: leaf-vein manifold (the words 'leaf veins'; pumping 0.744 vs H-tree)</td>
+<td>Hardest</td>
+<td>nested, variable-width channels need etching, 3-D printing or layered plates</td>
+<td>Slowest</td>
+<td>Most costly</td>
+</tr>
+<tr>
+<td>Coolant path: Murray tree manifold (optional choice, not in baseline)</td>
+<td>Hardest</td>
+<td>same as leaf-vein; needs 3-D printing or deep etching of graded channels</td>
+<td>Slowest</td>
+<td>Most costly</td>
+</tr>
+</tbody>
+</table>
+<p>The Murray tree manifold is an optional-found choice (not the-only), listed here only to show where it would sit: hardest to make because graded channels need etching or 3-D printing. The leaf-vein layout is from the words. <strong>No catalog document was built</strong> (the 8:10 AM hold); these labels will go into it after drawings and filing are complete. C / M / P, US / allies / global and place classes stay as the existing axes.</p>
+<h2>2. The-only results vs with the un-picked choices (always-mine table)</h2>
+<p>Headline numbers everywhere else use the-only. The choices below are separate and numbered; none is adopted. 'Delta' = choice TB/s per kW minus the-only, in percent. C1 to C3 are optional-derived; C4 is the un-picked placement (light source off the package).</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Build</th>
+<th>Case</th>
+<th>The-only TB/s per kW</th>
+<th>With choice TB/s per kW</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-1 thicker graphite side wrap and named media (optional-derived)</td>
+<td>Gen-1 today</td>
+<td>paper</td>
+<td>26.86</td>
+<td>28.89</td>
+<td>+8%</td>
+</tr>
+<tr>
+<td>C-1 thicker graphite side wrap and named media (optional-derived)</td>
+<td>Gen-1 today</td>
+<td>worst</td>
+<td>12.73</td>
+<td>14.73</td>
+<td>+16%</td>
+</tr>
+<tr>
+<td>C-1 thicker graphite side wrap and named media (optional-derived)</td>
+<td>Gen-1 today</td>
+<td>normal</td>
+<td>19.84</td>
+<td>22.12</td>
+<td>+11%</td>
+</tr>
+<tr>
+<td>C-1 thicker graphite side wrap and named media (optional-derived)</td>
+<td>Gen-1 today</td>
+<td>best</td>
+<td>30.07</td>
+<td>32.11</td>
+<td>+7%</td>
+</tr>
+<tr>
+<td>C-2 water in the cavity and thicker wrap (optional-derived)</td>
+<td>Gen-1 near</td>
+<td>paper</td>
+<td>38.74</td>
+<td>38.94</td>
+<td>+1%</td>
+</tr>
+<tr>
+<td>C-2 water in the cavity and thicker wrap (optional-derived)</td>
+<td>Gen-1 near</td>
+<td>worst</td>
+<td>23.80</td>
+<td>23.98</td>
+<td>+1%</td>
+</tr>
+<tr>
+<td>C-2 water in the cavity and thicker wrap (optional-derived)</td>
+<td>Gen-1 near</td>
+<td>normal</td>
+<td>32.42</td>
+<td>32.20</td>
+<td>-1%</td>
+</tr>
+<tr>
+<td>C-2 water in the cavity and thicker wrap (optional-derived)</td>
+<td>Gen-1 near</td>
+<td>best</td>
+<td>42.12</td>
+<td>42.16</td>
+<td>+0%</td>
+</tr>
+<tr>
+<td>C-2 water in the cavity and thicker wrap (optional-derived)</td>
+<td>Gen-2 near</td>
+<td>paper</td>
+<td>124.97</td>
+<td>124.01</td>
+<td>-1%</td>
+</tr>
+<tr>
+<td>C-2 water in the cavity and thicker wrap (optional-derived)</td>
+<td>Gen-2 near</td>
+<td>worst</td>
+<td>72.77</td>
+<td>72.81</td>
+<td>+0%</td>
+</tr>
+<tr>
+<td>C-2 water in the cavity and thicker wrap (optional-derived)</td>
+<td>Gen-2 near</td>
+<td>normal</td>
+<td>101.01</td>
+<td>101.78</td>
+<td>+1%</td>
+</tr>
+<tr>
+<td>C-2 water in the cavity and thicker wrap (optional-derived)</td>
+<td>Gen-2 near</td>
+<td>best</td>
+<td>137.18</td>
+<td>138.87</td>
+<td>+1%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-1 today</td>
+<td>paper</td>
+<td>26.86</td>
+<td>24.93</td>
+<td>-7%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-1 today</td>
+<td>worst</td>
+<td>12.73</td>
+<td>12.01</td>
+<td>-6%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-1 today</td>
+<td>normal</td>
+<td>19.84</td>
+<td>18.91</td>
+<td>-5%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-1 today</td>
+<td>best</td>
+<td>30.07</td>
+<td>28.49</td>
+<td>-5%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-1 near</td>
+<td>paper</td>
+<td>38.74</td>
+<td>37.14</td>
+<td>-4%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-1 near</td>
+<td>worst</td>
+<td>23.80</td>
+<td>22.73</td>
+<td>-5%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-1 near</td>
+<td>normal</td>
+<td>32.42</td>
+<td>30.91</td>
+<td>-5%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-1 near</td>
+<td>best</td>
+<td>42.12</td>
+<td>40.23</td>
+<td>-4%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-2 near</td>
+<td>paper</td>
+<td>124.97</td>
+<td>107.99</td>
+<td>-14%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-2 near</td>
+<td>worst</td>
+<td>72.77</td>
+<td>62.79</td>
+<td>-14%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-2 near</td>
+<td>normal</td>
+<td>101.01</td>
+<td>88.17</td>
+<td>-13%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-2 near</td>
+<td>best</td>
+<td>137.18</td>
+<td>122.10</td>
+<td>-11%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-2 ceiling</td>
+<td>paper</td>
+<td>145.76</td>
+<td>133.06</td>
+<td>-9%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-2 ceiling</td>
+<td>worst</td>
+<td>89.34</td>
+<td>78.83</td>
+<td>-12%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-2 ceiling</td>
+<td>normal</td>
+<td>121.08</td>
+<td>111.64</td>
+<td>-8%</td>
+</tr>
+<tr>
+<td>C-4 light source off the package (the un-picked placement K05)</td>
+<td>Gen-2 ceiling</td>
+<td>best</td>
+<td>158.44</td>
+<td>144.26</td>
+<td>-9%</td>
+</tr>
+</tbody>
+</table>
+<p>C-3 (ammonia or propane boiling) is hazard-reviewed and not derated here; its paper delta is +48% to +51% on the saved ceiling builds (media pass), as a choice only.</p>
+<p><em>Reading:</em> a choice that looks big on paper can lose some or all of its advantage in the worst case; the per-case deltas above show that directly.</p>
+<h2>3. Method, parameters and public figures</h2>
+<p>Real re-runs of the saved package model (the same model that gives the saved headline: Gen-1 today 110.6 TB/s, Gen-2 ceiling 14,942 TB/s, and so on), with the saved cooling class for each set (C1, C4, C5, C6a, C6b, C7; the C4 to C7 cavity values are assumed numbers (A), not built from named materials, and are the saved ones). Each loss is applied to the model's own knobs: optical loss reduces the saved loss cut, laser efficiency and DRAM energy are scaled, thermal contact, channel and bond resistances are scaled in the cooling class, hot spots add to the thermal margin, coolant inlet is changed, the pitch floor is widened, and timing margin and post-bond loss scale delivered TB/s (power held at paper, which is pessimistic).</p>
+<table>
+<thead>
+<tr>
+<th>Loss</th>
+<th>Worst</th>
+<th>Normal</th>
+<th>Best</th>
+<th>Unit</th>
+<th>Tag</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optical loss added (connector, alignment, aging)</td>
+<td>1.0</td>
+<td>0.4</td>
+<td>-0.3</td>
+<td>dB</td>
+<td>PUB</td>
+<td>TIA-568 max 0.75 dB per mated pair, typical field 0.3 dB, low-loss MPO 0.1 dB typical / 0.35 max; +0.25 dB for aging/misalignment (A)</td>
+</tr>
+<tr>
+<td>Laser wall-plug efficiency</td>
+<td>0.75</td>
+<td>0.92</td>
+<td>1.08</td>
+<td>x</td>
+<td>PUB/A</td>
+<td>External CPO lasers about 0.30 with cooler (Springer 2022); life falls 1.9-4.5x per +20 K (Photonica); 0.75 = end-of-life drift (A)</td>
+</tr>
+<tr>
+<td>Top contact / TIM resistance (pump-out, aging, voids)</td>
+<td>1.5</td>
+<td>1.15</td>
+<td>0.9</td>
+<td>x</td>
+<td>A</td>
+<td>No public figure cited; paste/liquid-metal drift range is an assumption (A)</td>
+</tr>
+<tr>
+<td>Side-wrap contact conductance</td>
+<td>0.7</td>
+<td>0.9</td>
+<td>1.05</td>
+<td>x</td>
+<td>A</td>
+<td>Graphite-sheet contact scatter and delamination (A)</td>
+</tr>
+<tr>
+<td>Bond-gap / interface resistance (voids, thickness spread)</td>
+<td>1.3</td>
+<td>1.1</td>
+<td>1.0</td>
+<td>x</td>
+<td>A</td>
+<td>Bond-line thickness and void spread (A)</td>
+</tr>
+<tr>
+<td>Channel resistance (manufacturing tolerance, fouling)</td>
+<td>1.3</td>
+<td>1.1</td>
+<td>0.95</td>
+<td>x</td>
+<td>A</td>
+<td>Channel width tolerance on a 150 um cavity: R scales steeply with gap (A)</td>
+</tr>
+<tr>
+<td>Pump efficiency loss (heat class drop)</td>
+<td>0.18</td>
+<td>0.06</td>
+<td>0.0</td>
+<td>fraction</td>
+<td>SIM</td>
+<td>The saved pump sweep: water class drops 15-18% at pump efficiency 0.25 (keys/gears pass)</td>
+</tr>
+<tr>
+<td>Hot-spot margin (local flux above average)</td>
+<td>0.08</td>
+<td>0.03</td>
+<td>-0.02</td>
+<td>margin</td>
+<td>A</td>
+<td>Adds to the model's own thermal margin knob (A)</td>
+</tr>
+<tr>
+<td>Coolant inlet temperature</td>
+<td>45.0</td>
+<td>40.0</td>
+<td>25.0</td>
+<td>C</td>
+<td>PUB</td>
+<td>NVIDIA Vera Rubin NVL72 lists 45 C inlet; ASHRAE warm-water classes W32-W45; paper uses 30 C</td>
+</tr>
+<tr>
+<td>DRAM energy per bit (hot refresh, real vs spec)</td>
+<td>1.25</td>
+<td>1.1</td>
+<td>0.95</td>
+<td>x</td>
+<td>A</td>
+<td>Real parts run above datasheet typical at temperature (A)</td>
+</tr>
+<tr>
+<td>Lane rate (timing and voltage guard-band)</td>
+<td>0.88</td>
+<td>0.95</td>
+<td>1.02</td>
+<td>x</td>
+<td>A</td>
+<td>Guard-band for skew, jitter and supply droop; typical design margin 5-12% (A)</td>
+</tr>
+<tr>
+<td>Delivered fraction after post-bond failures (after repair)</td>
+<td>0.93</td>
+<td>0.98</td>
+<td>1.0</td>
+<td>x</td>
+<td>A/PUB</td>
+<td>12-high HBM3E stack yields reported about 70% (Micron) to 80% (SK hynix); the tile known-good sort and spare lanes repair most (A)</td>
+</tr>
+<tr>
+<td>Lane-pitch floor tolerance (MIN_PITCH multiplier)</td>
+<td>1.1</td>
+<td>1.04</td>
+<td>1.0</td>
+<td>x</td>
+<td>A</td>
+<td>Alignment and process tolerance on the pitch rule (A)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Public figures used (all opened 18 Nov 2026):</strong></p>
+<ul>
+<li>NVIDIA Vera Rubin NVL72 datasheet: 1,400 TB/s HBM4 bandwidth, 19.2 TB/s per GPU, 45 C inlet (nvidia.com/en-us/data-center/vera-rubin-nvl72); rack power 227 kW MaxP, 187 kW MaxQ, 156 kW MaxLPS, up to 240 kW per Gigabyte (QuantaCloud; TechTimes 18 Nov 2026 citing Lenovo). NVIDIA's blog says up to 22 TB/s per GPU peak.</li>
+<li>Sustained HBM bandwidth: STREAM Triad on H200 4.10 to 4.23 TB/s of 4.92 peak (85 to 86%); H100 93% of 3.35 TB/s (Kempner Institute); H100 3.4 of 4 TB/s (HPCwire, July 2024). So commercial parts also run below their datasheets; the strict comparison here leaves the commercial figure at its datasheet (the harder test for the edge), and the commercial range 5.24 to 6.96 TB/s per kW shows the fair band.</li>
+<li>HBM stack yield: 12-high HBM3E about 70% (Micron) and about 80% (SK hynix) (TrendForce, Business Post, SemiHub); reported hybrid-bonded 16-high HBM4 prototype about 10% (Samsung, per SemiHub, unconfirmed). Compounding: 99% per die gives 88.6% for 12 dies; 95% gives 54% (Data Gravity).</li>
+<li>Optical connectors: TIA-568 maximum 0.75 dB per mated pair, typical field 0.3 dB (0.2 to 0.5); MTP Elite 0.1 dB typical, 0.35 dB maximum (FS.com, Sumitomo, Nordix).</li>
+<li>Lasers: external CPO lasers about 0.30 wall-plug efficiency with cooler (Springer, Frontiers of Optoelectronics 2022); life falls 1.9 to 4.5x per +20 K, derate to 50 to 80% of rated current (Photonica); 85 C vs 25 C can fail ten times sooner (Stanford JLT paper).</li>
+<li>Microsoft microfluidics (in the Ignite comparison already on file): up to 3x better than a cold plate. Pump efficiency 0.25: the saved sweep (water class drops 15 to 18%).</li>
+<li>No public number is cited for contact-resistance drift, channel tolerance, hot-spot margin, DRAM energy drift or timing guard-band; those are assumptions (A) and are the first lab tests (Section 10).</li>
+</ul>
+<h2>4. Package results, set by set (the saved classes), three cases for every result</h2>
+<h3>4a. Private (best line) line</h3>
+<table>
+<thead>
+<tr>
+<th>Set (the class)</th>
+<th>Towers</th>
+<th>Paper TB/s</th>
+<th>Worst TB/s</th>
+<th>Normal TB/s</th>
+<th>Best TB/s</th>
+<th>Paper kW</th>
+<th>Worst kW</th>
+<th>Normal kW</th>
+<th>Best kW</th>
+<th>TB/s per kW kept (worst / normal / best)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 today</td>
+<td>8</td>
+<td>110.6</td>
+<td>30.2</td>
+<td>60.1</td>
+<td>131.6</td>
+<td>4.12</td>
+<td>2.37</td>
+<td>3.03</td>
+<td>4.38</td>
+<td>47% / 74% / 112%</td>
+</tr>
+<tr>
+<td>Gen-1 near</td>
+<td>24</td>
+<td>1,536.0</td>
+<td>440.0</td>
+<td>893.8</td>
+<td>1,919.2</td>
+<td>39.65</td>
+<td>18.48</td>
+<td>27.57</td>
+<td>45.57</td>
+<td>61% / 84% / 109%</td>
+</tr>
+<tr>
+<td>Gen-1 ceiling</td>
+<td>24</td>
+<td>3,293.2</td>
+<td>925.2</td>
+<td>1,876.2</td>
+<td>4,161.2</td>
+<td>81.37</td>
+<td>36.16</td>
+<td>55.30</td>
+<td>94.86</td>
+<td>63% / 84% / 108%</td>
+</tr>
+<tr>
+<td>Gen-2 near</td>
+<td>24</td>
+<td>6,835.2</td>
+<td>1,979.9</td>
+<td>3,968.3</td>
+<td>8,617.0</td>
+<td>54.70</td>
+<td>27.21</td>
+<td>39.29</td>
+<td>62.82</td>
+<td>58% / 81% / 110%</td>
+</tr>
+<tr>
+<td>Gen-2 ceiling</td>
+<td>24</td>
+<td>14,942.2</td>
+<td>4,223.7</td>
+<td>8,603.0</td>
+<td>18,850.8</td>
+<td>102.51</td>
+<td>47.28</td>
+<td>71.06</td>
+<td>118.98</td>
+<td>61% / 83% / 109%</td>
+</tr>
+<tr>
+<td>Gen-2.5 (projection)</td>
+<td>26</td>
+<td>16,413.7</td>
+<td>4,706.4</td>
+<td>9,425.2</td>
+<td>20,774.7</td>
+<td>107.89</td>
+<td>50.23</td>
+<td>73.78</td>
+<td>126.06</td>
+<td>62% / 84% / 108%</td>
+</tr>
+<tr>
+<td>Gen-3 low (projection)</td>
+<td>28</td>
+<td>25,948.2</td>
+<td>7,332.9</td>
+<td>14,881.7</td>
+<td>32,754.9</td>
+<td>139.67</td>
+<td>63.27</td>
+<td>95.38</td>
+<td>163.59</td>
+<td>62% / 84% / 108%</td>
+</tr>
+<tr>
+<td>Gen-3 mid (projection)</td>
+<td>34</td>
+<td>42,497.3</td>
+<td>12,100.8</td>
+<td>24,340.7</td>
+<td>53,634.7</td>
+<td>200.75</td>
+<td>91.47</td>
+<td>138.02</td>
+<td>235.24</td>
+<td>62% / 83% / 108%</td>
+</tr>
+<tr>
+<td>Gen-3 high (projection)</td>
+<td>40</td>
+<td>57,344.0</td>
+<td>16,341.8</td>
+<td>33,009.5</td>
+<td>72,330.2</td>
+<td>241.05</td>
+<td>109.06</td>
+<td>164.20</td>
+<td>280.27</td>
+<td>63% / 85% / 108%</td>
+</tr>
+<tr>
+<td>Gen-4 low (projection)</td>
+<td>44</td>
+<td>91,621.4</td>
+<td>26,069.8</td>
+<td>52,706.6</td>
+<td>115,811.9</td>
+<td>341.63</td>
+<td>154.46</td>
+<td>231.32</td>
+<td>399.98</td>
+<td>63% / 85% / 108%</td>
+</tr>
+<tr>
+<td>Gen-4 high (projection)</td>
+<td>48</td>
+<td>118,554.6</td>
+<td>33,628.9</td>
+<td>67,908.6</td>
+<td>149,201.9</td>
+<td>383.95</td>
+<td>170.82</td>
+<td>260.55</td>
+<td>446.71</td>
+<td>64% / 84% / 108%</td>
+</tr>
+</tbody>
+</table>
+<h3>4b. Military (generic) line</h3>
+<table>
+<thead>
+<tr>
+<th>Set (the class)</th>
+<th>Towers</th>
+<th>Paper TB/s</th>
+<th>Worst TB/s</th>
+<th>Normal TB/s</th>
+<th>Best TB/s</th>
+<th>Paper kW</th>
+<th>Worst kW</th>
+<th>Normal kW</th>
+<th>Best kW</th>
+<th>TB/s per kW kept (worst / normal / best)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 today</td>
+<td>8</td>
+<td>95.7</td>
+<td>21.4</td>
+<td>48.6</td>
+<td>115.4</td>
+<td>3.73</td>
+<td>2.00</td>
+<td>2.66</td>
+<td>4.00</td>
+<td>42% / 71% / 112%</td>
+</tr>
+<tr>
+<td>Gen-1 near</td>
+<td>20</td>
+<td>1,148.2</td>
+<td>313.2</td>
+<td>657.8</td>
+<td>1,441.4</td>
+<td>30.00</td>
+<td>13.47</td>
+<td>20.91</td>
+<td>34.58</td>
+<td>61% / 82% / 109%</td>
+</tr>
+<tr>
+<td>Gen-1 ceiling</td>
+<td>20</td>
+<td>2,534.4</td>
+<td>691.4</td>
+<td>1,430.0</td>
+<td>3,211.8</td>
+<td>63.17</td>
+<td>27.43</td>
+<td>42.63</td>
+<td>73.64</td>
+<td>63% / 84% / 109%</td>
+</tr>
+<tr>
+<td>Gen-2 near</td>
+<td>20</td>
+<td>5,210.9</td>
+<td>1,493.8</td>
+<td>3,014.9</td>
+<td>6,576.3</td>
+<td>43.52</td>
+<td>21.42</td>
+<td>30.47</td>
+<td>49.52</td>
+<td>58% / 83% / 111%</td>
+</tr>
+<tr>
+<td>Gen-2 ceiling</td>
+<td>20</td>
+<td>11,635.2</td>
+<td>3,268.4</td>
+<td>6,685.3</td>
+<td>14,688.0</td>
+<td>81.51</td>
+<td>37.62</td>
+<td>55.67</td>
+<td>92.83</td>
+<td>61% / 84% / 111%</td>
+</tr>
+<tr>
+<td>Gen-2.5 (projection)</td>
+<td>22</td>
+<td>13,069.1</td>
+<td>3,721.9</td>
+<td>7,487.6</td>
+<td>16,553.2</td>
+<td>87.41</td>
+<td>40.09</td>
+<td>59.99</td>
+<td>100.72</td>
+<td>62% / 83% / 110%</td>
+</tr>
+<tr>
+<td>Gen-3 low (projection)</td>
+<td>24</td>
+<td>21,070.8</td>
+<td>5,923.3</td>
+<td>12,063.6</td>
+<td>26,612.3</td>
+<td>114.89</td>
+<td>52.40</td>
+<td>78.47</td>
+<td>132.78</td>
+<td>62% / 84% / 109%</td>
+</tr>
+<tr>
+<td>Gen-3 mid (projection)</td>
+<td>29</td>
+<td>34,556.9</td>
+<td>9,797.2</td>
+<td>19,764.1</td>
+<td>43,632.6</td>
+<td>167.40</td>
+<td>75.87</td>
+<td>113.63</td>
+<td>194.21</td>
+<td>63% / 84% / 109%</td>
+</tr>
+<tr>
+<td>Gen-3 high (projection)</td>
+<td>35</td>
+<td>48,061.4</td>
+<td>13,639.1</td>
+<td>27,627.9</td>
+<td>60,647.7</td>
+<td>205.52</td>
+<td>91.98</td>
+<td>140.04</td>
+<td>237.27</td>
+<td>63% / 84% / 109%</td>
+</tr>
+<tr>
+<td>Gen-4 low (projection)</td>
+<td>37</td>
+<td>74,165.8</td>
+<td>21,034.7</td>
+<td>42,619.5</td>
+<td>93,778.8</td>
+<td>280.58</td>
+<td>125.20</td>
+<td>190.87</td>
+<td>324.69</td>
+<td>64% / 84% / 109%</td>
+</tr>
+<tr>
+<td>Gen-4 high (projection)</td>
+<td>40</td>
+<td>95,549.4</td>
+<td>27,018.5</td>
+<td>54,674.3</td>
+<td>120,287.5</td>
+<td>311.23</td>
+<td>138.50</td>
+<td>212.32</td>
+<td>363.53</td>
+<td>64% / 84% / 108%</td>
+</tr>
+</tbody>
+</table>
+<h3>4c. Commercial line</h3>
+<table>
+<thead>
+<tr>
+<th>Set (the class)</th>
+<th>Towers</th>
+<th>Paper TB/s</th>
+<th>Worst TB/s</th>
+<th>Normal TB/s</th>
+<th>Best TB/s</th>
+<th>Paper kW</th>
+<th>Worst kW</th>
+<th>Normal kW</th>
+<th>Best kW</th>
+<th>TB/s per kW kept (worst / normal / best)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 today</td>
+<td>8</td>
+<td>81.9</td>
+<td>13.4</td>
+<td>38.1</td>
+<td>100.3</td>
+<td>3.36</td>
+<td>1.63</td>
+<td>2.31</td>
+<td>3.62</td>
+<td>34% / 68% / 114%</td>
+</tr>
+<tr>
+<td>Gen-1 near</td>
+<td>16</td>
+<td>856.1</td>
+<td>221.2</td>
+<td>482.4</td>
+<td>1,080.0</td>
+<td>22.75</td>
+<td>9.91</td>
+<td>15.62</td>
+<td>26.41</td>
+<td>59% / 82% / 109%</td>
+</tr>
+<tr>
+<td>Gen-1 ceiling</td>
+<td>16</td>
+<td>1,930.2</td>
+<td>510.4</td>
+<td>1,078.2</td>
+<td>2,453.5</td>
+<td>48.56</td>
+<td>20.61</td>
+<td>32.54</td>
+<td>56.73</td>
+<td>62% / 83% / 109%</td>
+</tr>
+<tr>
+<td>Gen-2 near</td>
+<td>16</td>
+<td>3,964.9</td>
+<td>1,124.7</td>
+<td>2,286.1</td>
+<td>5,009.3</td>
+<td>33.68</td>
+<td>16.95</td>
+<td>23.57</td>
+<td>38.69</td>
+<td>56% / 82% / 110%</td>
+</tr>
+<tr>
+<td>Gen-2 ceiling</td>
+<td>16</td>
+<td>8,968.2</td>
+<td>2,503.2</td>
+<td>5,142.3</td>
+<td>11,328.4</td>
+<td>63.95</td>
+<td>29.41</td>
+<td>43.80</td>
+<td>73.42</td>
+<td>61% / 84% / 110%</td>
+</tr>
+<tr>
+<td>Gen-2.5 (projection)</td>
+<td>18</td>
+<td>10,340.4</td>
+<td>2,924.6</td>
+<td>5,910.6</td>
+<td>13,106.4</td>
+<td>70.17</td>
+<td>32.21</td>
+<td>48.15</td>
+<td>81.22</td>
+<td>62% / 83% / 109%</td>
+</tr>
+<tr>
+<td>Gen-3 low (projection)</td>
+<td>20</td>
+<td>17,049.6</td>
+<td>4,767.4</td>
+<td>9,744.4</td>
+<td>21,545.0</td>
+<td>93.80</td>
+<td>42.63</td>
+<td>64.46</td>
+<td>108.47</td>
+<td>62% / 83% / 109%</td>
+</tr>
+<tr>
+<td>Gen-3 mid (projection)</td>
+<td>25</td>
+<td>29,030.4</td>
+<td>8,194.5</td>
+<td>16,579.2</td>
+<td>36,671.0</td>
+<td>141.02</td>
+<td>64.02</td>
+<td>96.19</td>
+<td>165.53</td>
+<td>62% / 84% / 108%</td>
+</tr>
+<tr>
+<td>Gen-3 high (projection)</td>
+<td>29</td>
+<td>38,905.5</td>
+<td>10,994.2</td>
+<td>22,333.6</td>
+<td>49,115.1</td>
+<td>167.11</td>
+<td>74.95</td>
+<td>113.09</td>
+<td>195.01</td>
+<td>63% / 85% / 108%</td>
+</tr>
+<tr>
+<td>Gen-4 low (projection)</td>
+<td>31</td>
+<td>60,883.0</td>
+<td>17,211.3</td>
+<td>34,949.1</td>
+<td>77,009.1</td>
+<td>230.79</td>
+<td>103.63</td>
+<td>157.41</td>
+<td>269.79</td>
+<td>63% / 84% / 108%</td>
+</tr>
+<tr>
+<td>Gen-4 high (projection)</td>
+<td>32</td>
+<td>75,081.7</td>
+<td>21,163.9</td>
+<td>42,917.6</td>
+<td>94,550.5</td>
+<td>244.55</td>
+<td>110.89</td>
+<td>167.72</td>
+<td>286.78</td>
+<td>62% / 83% / 107%</td>
+</tr>
+</tbody>
+</table>
+<p>Reading: where a build is heat-bound, the worst case also narrows the width the stack can run (the model drops the bit width until it fits), so TB/s falls faster than power. The best case is over-capped and may exceed paper where paper left margin.</p>
+<h2>5. Monte Carlo spread (random draws between worst, normal and best for every loss)</h2>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Draws</th>
+<th>5th / median / 95th percentile, TB/s per kW</th>
+<th>Paper TB/s per kW</th>
+<th>Chance still ahead of the NVL72 datasheet</th>
+<th>Chance ahead of the strongest commercial reading</th>
+<th>Chance infeasible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-1 today</td>
+<td>60</td>
+<td>18.48 / 20.37 / 22.78</td>
+<td>26.858</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-1 near</td>
+<td>60</td>
+<td>29.06 / 32.34 / 34.89</td>
+<td>38.741</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-1 ceiling</td>
+<td>60</td>
+<td>30.77 / 33.57 / 36.89</td>
+<td>40.472</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-2 near</td>
+<td>24</td>
+<td>93.24 / 101.71 / 108.01</td>
+<td>124.969</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-2 ceiling</td>
+<td>24</td>
+<td>111.8 / 122.75 / 128.29</td>
+<td>145.76</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-2.5 (projection)</td>
+<td>24</td>
+<td>117.24 / 128.16 / 137.75</td>
+<td>152.129</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-3 low (projection)</td>
+<td>24</td>
+<td>135.59 / 149.88 / 168.02</td>
+<td>185.784</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-3 mid (projection)</td>
+<td>24</td>
+<td>161.2 / 172.98 / 184.97</td>
+<td>211.698</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-3 high (projection)</td>
+<td>24</td>
+<td>185.6 / 201.9 / 218.66</td>
+<td>237.891</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-4 low (projection)</td>
+<td>24</td>
+<td>205.62 / 225.95 / 245.84</td>
+<td>268.186</td>
+<td>100%</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Gen-4 high (projection)</td>
+<td>24</td>
+<td>224.13 / 258.54 / 283.0</td>
+<td>308.778</td>
+<td>96%</td>
+<td>96%</td>
+<td>4%</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="mc" src="work-derate-2026-11-18/charts/d3_mc.png" /></p>
+<h2>6. Which loss costs the most (one loss at a time, worst value, everything else at paper)</h2>
+<table>
+<thead>
+<tr>
+<th>Loss</th>
+<th>Gen-1 today</th>
+<th>Gen-1 near</th>
+<th>Gen-2 ceiling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRAM energy</td>
+<td>82% kept</td>
+<td>83% kept</td>
+<td>86% kept</td>
+</tr>
+<tr>
+<td>Timing margin</td>
+<td>88% kept</td>
+<td>88% kept</td>
+<td>88% kept</td>
+</tr>
+<tr>
+<td>Post-bond loss</td>
+<td>93% kept</td>
+<td>93% kept</td>
+<td>93% kept</td>
+</tr>
+<tr>
+<td>Laser efficiency</td>
+<td>95% kept</td>
+<td>97% kept</td>
+<td>93% kept</td>
+</tr>
+<tr>
+<td>Optical loss</td>
+<td>95% kept</td>
+<td>98% kept</td>
+<td>94% kept</td>
+</tr>
+<tr>
+<td>Coolant inlet 45 C</td>
+<td>89% kept</td>
+<td>99% kept</td>
+<td>99% kept</td>
+</tr>
+<tr>
+<td>Hot spot</td>
+<td>96% kept</td>
+<td>100% kept</td>
+<td>100% kept</td>
+</tr>
+<tr>
+<td>Side wrap contact</td>
+<td>96% kept</td>
+<td>100% kept</td>
+<td>100% kept</td>
+</tr>
+<tr>
+<td>Top contact</td>
+<td>96% kept</td>
+<td>101% kept</td>
+<td>100% kept</td>
+</tr>
+<tr>
+<td>Bond gap</td>
+<td>98% kept</td>
+<td>101% kept</td>
+<td>100% kept</td>
+</tr>
+<tr>
+<td>Pump efficiency</td>
+<td>100% kept</td>
+<td>100% kept</td>
+<td>100% kept</td>
+</tr>
+<tr>
+<td>Pitch tolerance</td>
+<td>100% kept</td>
+<td>100% kept</td>
+<td>100% kept</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>100% kept</td>
+<td>100% kept</td>
+<td>100% kept</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="tornado" src="work-derate-2026-11-18/charts/d2_tornado.png" /></p>
+<h2>7. Component rows with a saved paper number</h2>
+<p><strong>Radiator (K29 / PPA-5, the radiator stack):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Area m2 per MW at 45 C loop</th>
+<th>Versus paper (960)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paper (saved)</td>
+<td>956</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Worst</td>
+<td>1,498</td>
+<td>156%</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>1,177</td>
+<td>123%</td>
+</tr>
+<tr>
+<td>Best</td>
+<td>935</td>
+<td>97%</td>
+</tr>
+</tbody>
+</table>
+<p>Saved plain panel is 1,605 m2 per MW; the stack's edge over a plain panel (40% less area on paper) falls to 40% only if the plain panel degrades the same way (ratio method); in the worst case the stack needs 1,498 m2 per MW, still below the plain panel's saved paper area 1,605. Saved 960 m2/MW matches eps 0.9 two-sided, 0 K sink (formula gives 956). Aging (UV, contamination) raises absorptivity and lowers emissivity; end-of-life emissivity 0.8 is an assumption (A). The plain-panel comparison is scaled by the same factors for emissivity and temperature only; sun load on the unshaded panel is not re-modelled.</p>
+<p><strong>Spare lanes and repair (K31, the pick A6):</strong> probability a 1,080-lane tower is fully repaired (per-lane defect probability after test: worst 4%, normal 1%, best 0.1%, A):</p>
+<table>
+<thead>
+<tr>
+<th>Spare lanes</th>
+<th>Worst</th>
+<th>Normal</th>
+<th>Best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>33.9%</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>95.7%</td>
+<td>100.0%</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>100.0%</td>
+<td>100.0%</td>
+<td>100.0%</td>
+</tr>
+</tbody>
+</table>
+<p>With no spares the tower is lost or binned down in every case except the best. This is the strongest single counter in the pool for yield.</p>
+<p><strong>Optical loss to laser power:</strong> worst +1.0 dB = laser power x1.26, normal +0.4 dB = x1.10, best -0.3 dB = x0.93 (at fixed received power).</p>
+<p><strong>Yield and cost per good TB/s (saved yields are assumptions (A); public stack yields 70 to 80%):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Paper yield</th>
+<th>Worst yield / cost x</th>
+<th>Normal yield / cost x</th>
+<th>Best yield / cost x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gen-2 Best T4 best-in-slot</td>
+<td>63.8%</td>
+<td>51.0% / 1.25x</td>
+<td>60.6% / 1.05x</td>
+<td>65.7% / 0.97x</td>
+</tr>
+<tr>
+<td>Gen-2 cheapest T4</td>
+<td>87.8%</td>
+<td>70.2% / 1.25x</td>
+<td>83.4% / 1.05x</td>
+<td>90.4% / 0.97x</td>
+</tr>
+<tr>
+<td>Gen-1 cheapest T1</td>
+<td>96.5%</td>
+<td>77.2% / 1.25x</td>
+<td>91.7% / 1.05x</td>
+<td>99.0% / 0.97x</td>
+</tr>
+</tbody>
+</table>
+<p>Saved yields are assumptions (A) from the tier table. Public: 12-high HBM3E stacks about 70% (Micron) to 80% (SK hynix); a reported hybrid-bonded 16-high HBM4 prototype about 10% (Samsung). Case factors on the saved yields are assumptions (A). Cost per good TB/s rises as 1/yield; the per-kW edge is unaffected.</p>
+<p><strong>Pump:</strong> at a 10 W electrical cap the hydraulic power is 2.5 W at efficiency 0.25, 4 W at 0.4, 6 W at 0.6 (the saved sweep: water class drops 15 to 18% at 0.25). A manifold with 12x lower pressure drop (nature sim B1, optional-found) shrinks the hydraulic power need by the manifold's share of the total: to 77% / 62% / 47% of before if the manifold is 30% / 50% / 70% of the pressure drop (share not measured, A).</p>
+<p><img alt="components" src="work-derate-2026-11-18/charts/d6_components.png" /></p>
+<h2>8. Counters: the possible options for each loss (framed as options and questions)</h2>
+<p>Every counter below is an open question, not a recommendation. Counters from the pool are tagged <strong>the</strong>; any optional-found counter is tagged <strong>optional (choice)</strong> and is not in any headline.</p>
+<table>
+<thead>
+<tr>
+<th>Loss</th>
+<th>What it costs (worst, share of paper kept alone)</th>
+<th>The options from the pool (the words, parts)</th>
+<th>Counter run alone on the worst case (share of lost TB/s per kW won back)</th>
+<th>an open question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRAM energy per bit</td>
+<td>82% / 83% / 86% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>hold-until-change latch cuts switching (0.005 pJ/bit, the draft); latch-activity gating of the whole comb</td>
+<td>Gen-1 today 14%; Gen-2 near 8%; Gen-2 ceiling 13%</td>
+<td>Do you want the energy per bit measured on a real part at temperature before it is used in a headline?</td>
+</tr>
+<tr>
+<td>Coolant inlet 45 C instead of 30 C</td>
+<td>89% / 99% / 99% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>reverse mode: run hot and store the heat in a heat store (K22, the words 16 Nov); places with cold water: sea, lake, fjord sites (the 'places' words; saved +30% package speed); hot-water-tolerant parts: in-stack cooling class (K14)</td>
+<td>Gen-1 today 8%; Gen-2 near -1%; Gen-2 ceiling 0%</td>
+<td>Which inlet do you want a buyer to run on: 30 C chilled, 40 C, or 45 C warm water like the commercial rack?</td>
+</tr>
+<tr>
+<td>Heat-path contact (top contact, side wrap, bond gap, channel)</td>
+<td>96% / 101% / 100% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>liquid-metal TIM and graphite foil as drafted (K14: the 25 um sheet; liquid metal TIM); filled bond between dies and pillars (K14, saved L3 0.5x); leaf-vein channels and oval pins (K21, the words 'leaf veins'); known-good tile test before bonding (claim 96, the)</td>
+<td>Gen-1 today 8%; Gen-2 near -2%; Gen-2 ceiling 1%</td>
+<td>Which contact would you test first on a bench: the top film, the side foil, or the bond gap?</td>
+</tr>
+<tr>
+<td>Channel tolerance and fouling</td>
+<td>100% / 100% / 100% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>gravity flood gate (K20, the 11:52 AM 17 Nov words); cross-loops so one blocked channel is bypassed (K21); optional choice: reticulate leaf-vein layout and Murray manifold</td>
+<td>not run alone (inside 'contact')</td>
+<td>If one channel blocks or runs narrow, how should the loop route around it?</td>
+</tr>
+<tr>
+<td>Pump efficiency</td>
+<td>100% / 100% / 100% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>hybrid pump from heat plus electric power (K19, the 12:13 PM 17 Nov words); nautilus-shaped coolant path to lower pressure drop (K19/K21, the shapes list); optional choice: Murray manifold lowers the pressure the pump must make</td>
+<td>Gen-1 today 0%; Gen-2 near -1%; Gen-2 ceiling -1%</td>
+<td>Do you want to set a pump efficiency for the near-term numbers (0.25, 0.4 or 0.6), or add a way to need less pump?</td>
+</tr>
+<tr>
+<td>Hot spots</td>
+<td>96% / 100% / 100% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>activity signal from the hub tile to power and cooling (K16, the words); hold-until-change latches (HoldGate) so idle lanes stay quiet (K01, the); latch-timed controller and rack signal levels L1 to L3; heat store as a burst buffer (K22, the reverse mode)</td>
+<td>Gen-1 today 8%; Gen-2 near -2%; Gen-2 ceiling -1%</td>
+<td>Which of your own signals would you trust to cut power where a hot spot forms?</td>
+</tr>
+<tr>
+<td>Optical loss</td>
+<td>95% / 98% / 94% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>laser per lane with a booster (SOA) so loss is made up in power (K05, the); laser at the base edge by fibre instead of at the stack (K05 placement, the); spare lanes and reroute for a bad path (K31, the); prism angles and shaft-to-edge turn tuned per place (K09, the hunch 11:08 PM 16 Nov)</td>
+<td>Gen-1 today 2%; Gen-2 near 8%; Gen-2 ceiling 6%</td>
+<td>Where would you spend a dB of margin: a better connector, a bigger source, or a spare path?</td>
+</tr>
+<tr>
+<td>Laser efficiency and aging</td>
+<td>95% / 97% / 93% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>LED base instead of a laser (K05; saved cost -18% Gen-1, -85% Gen-2 near); gate the light off when the stack is idle (K06, the laser gate) so it runs cooler and ages slower; shared comb per tray with a rack backup laser (K05, K28)</td>
+<td>Gen-1 today 2%; Gen-2 near 11%; Gen-2 ceiling 8%</td>
+<td>Is a laser that is gated off most of the time acceptable for a life of years?</td>
+</tr>
+<tr>
+<td>Timing and voltage margin</td>
+<td>88% / 88% / 88% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>one-window-early gate (claim 21, design rule); re-timing latches inside taller towers (the s31 item 9); TwinPath path pair: short path for the common value, long path for the other; optional choice: spiral delay line for the long path</td>
+<td>Gen-1 today 7%; Gen-2 near 11%; Gen-2 ceiling 13%</td>
+<td>How much timing margin would you want to carry before a lane is called good?</td>
+</tr>
+<tr>
+<td>Post-bond loss and yield</td>
+<td>93% / 93% / 93% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>spare lanes 5% or 20% (K31, the pick A6: partly failed tower as a lower tier); known-good tile sort (claim 96, the); Commercial / Military / Private lines as bins (the, 13 Nov to 17 Nov)</td>
+<td>Gen-1 today 5%; Gen-2 near 7%; Gen-2 ceiling 9%</td>
+<td>If a tower fails after bonding, do you want it sold as a lower line, repaired with spares, or discarded?</td>
+</tr>
+<tr>
+<td>Pitch tolerance</td>
+<td>100% / 100% / 100% (columns: Gen-1 today / Gen-1 near / Gen-2 ceiling)</td>
+<td>lane pitch rules 40 / 30 / 20 um by horizon (K04, the draft); bounce and flip path variants that absorb misalignment (K02, the)</td>
+<td>not run alone</td>
+<td>How much alignment error should the pitch rule tolerate?</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="counters" src="work-derate-2026-11-18/charts/d5_counters.png" /></p>
+<p>Counters applied alone to the worst case (low-loss connector 0.35 dB, normal contact values, 40 C inlet, pump at paper, 3% hot-spot margin, timing 0.95, post-bond 0.98, DRAM energy x1.10, laser efficiency 0.92). <strong>All counters together</strong> win back: Gen-1 today 52%; Gen-2 near 55%; Gen-2 ceiling 59% of the lost TB/s per kW (this is the 'normal' case reached from the worst). A small negative number is rounding noise from the model's 512-bit width steps, not a real loss. Where a loss is not heat-limited at the saved design (contact, channel, pump, hot spot, inlet), its counter shows about 0% because that loss did not bind in the first place.</p>
+<p><strong>Is there a counter?</strong> Yes, but only a partial one: no single counter wins back more than about 14% of the worst-case loss; all of them together win back about half to 60%. The counters that do the most are the timing guard-band, DRAM energy, post-bond repair (spare lanes, known-good tiles) and optical loss, because those are the losses that bind. Heat-path counters matter only at build-today Gen-1 and for any build that is pushed to the thermal limit. Whether a counter is worth its parts is the call.</p>
+<h2>9. Coverage: every invention and every tier</h2>
+<p>Quantitative = derated by a re-run or a closed form from a saved paper number. Qualitative = no saved paper edge number exists, so only a loss list and counters are given (no number invented).</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>How it is covered here</th>
+<th>Worst-case result (normal and best cases are in the section cited)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K01 to K10 optics, latches, gates, prism, colour</td>
+<td>Quantitative through the package runs (optical loss, laser efficiency, timing, pitch)</td>
+<td>Light-path losses cost about 5% of build-today TB/s per kW alone</td>
+</tr>
+<tr>
+<td>K11 to K14 tower, footprint, hollow core, heat parts</td>
+<td>Quantitative through the package thermal parameters</td>
+<td>see Section 6</td>
+</tr>
+<tr>
+<td>K15 to K16 endpoint tile, hub tile</td>
+<td>Qualitative (1.0 W/mm2 rule is a limit, not an edge number); hot-spot parameter covers it</td>
+<td>limit rule unchanged</td>
+</tr>
+<tr>
+<td>K17 to K18 base core, package</td>
+<td>Quantitative (package runs); yield and cost row</td>
+<td>yield and cost x in Section 7</td>
+</tr>
+<tr>
+<td>K19 to K21 pump, flood gate, coolant path</td>
+<td>Quantitative (pump efficiency, channel); counters in Section 8</td>
+<td>see Section 6</td>
+</tr>
+<tr>
+<td>K22 heat store, K23 magnets, K24 sound, K25 covers, K26 power, K27 fan space, K30 enclosure, K32 variants</td>
+<td>Qualitative: no saved paper edge number</td>
+<td>no number; losses are store cycling, magnet stray field, cover aging, IVR efficiency, seal leaks</td>
+</tr>
+<tr>
+<td>K28 tray, rack, campus</td>
+<td>Quantitative through the tier cells</td>
+<td>Section 1b</td>
+</tr>
+<tr>
+<td>K29 radiator and vacuum parts</td>
+<td>Quantitative closed form</td>
+<td>worst 1,498 m2 per MW vs paper 960</td>
+</tr>
+<tr>
+<td>K31 spare lanes and reroute</td>
+<td>Quantitative closed form (binomial)</td>
+<td>5% spares repair about 96% of towers in the worst case</td>
+</tr>
+<tr>
+<td>K33 to K40 rotating, key, lock and clock parts (optional design choices)</td>
+<td>Not in the baseline; appear only as problems (OPTIONS-AS-PROBLEMS)</td>
+<td>not derated</td>
+</tr>
+<tr>
+<td>CPU package pieces 0 to 8</td>
+<td>Pieces 3 to 4 quantitative through the package runs; 5 to 8 qualitative (no saved edge number)</td>
+<td>pieces 5 to 8: no number</td>
+</tr>
+<tr>
+<td>PPA-1 Starhitch / Lifehaven</td>
+<td>Qualitative: draft only, no saved quantitative edge</td>
+<td>no number; main losses: battery fade, seal wear</td>
+</tr>
+<tr>
+<td>PPA-2 Cold-Core / Warmcrete</td>
+<td>Qualitative: draft only</td>
+<td>no number; main losses: insulation aging, thermosyphon dry-out</td>
+</tr>
+<tr>
+<td>PPA-3 lightweight hull</td>
+<td>Qualitative: draft only</td>
+<td>no number; main losses: weld defects, foam water uptake</td>
+</tr>
+<tr>
+<td>PPA-4 Wellspring</td>
+<td>Qualitative: draft only</td>
+<td>no number; main losses: heat-pump lift, skid efficiency</td>
+</tr>
+<tr>
+<td>PPA-5 Sunreach</td>
+<td>Radiator row is the only quantitative number</td>
+<td>see radiator</td>
+</tr>
+<tr>
+<td>PPA-6 Swiftforge</td>
+<td>Qualitative: draft only</td>
+<td>no number</td>
+</tr>
+</tbody>
+</table>
+<p>Tiers: T1 Edge, T3 Datacentre, Value T4, Best T4 quantitative (Section 1b); T2 Workstation has no saved cell; Gen-3 and Gen-4 are projections (A) and are marked so everywhere.</p>
+<h2>10. What the worst case says to test first (lab, not done)</h2>
+<p>In the order the numbers say they matter: 1. DRAM energy per bit at temperature on a real part. 2. Timing and voltage guard-band on a real lane. 3. Post-bond failure rate and what spares repair. 4. Optical loss per mated lane with real alignment, and laser output after a 1,000-hour hot soak. 5. Then, only if a build is pushed to its heat limit: top and side contact resistance after 1,000 thermal cycles, pump flow at the real efficiency, bond-gap voids by acoustic scan. These replace the (A) assumptions that move the numbers most.</p>
+<h2>11. Checks</h2>
+<p><strong>27 of 27 checks pass.</strong> E01 Paper re-run reproduces the saved package TB/s for every set (within 0.6%); E02 Worst &lt;= normal &lt;= best on TB/s per kW for every set and line; E03 Every headline run uses the saved class (C1, C4 to C7); no optional media class; E04 optional media classes (MA, MB) appear only in numbered choices C-1 and C-2; E05 Monte Carlo median lies between the worst and best corners; E06 Every parameter is ordered worst, normal, best in the right direction; E07 NVL72 datasheet yardstick 1,400 TB/s / 227 kW = 6.17 TB/s per kW; E08 Tier-cell paper values equal the saved tier table (FRESH-SIM-REPORT 18.1); E09 All survival ratios between 0 and 1.6; E10 Radiator formula reproduces the saved 960 m2 per MW within 1%; E11 More spare lanes never lowers the repaired fraction; E12 Counter recovery fractions are between 0 and 160%; E13 No single worst-value loss improves on paper; E14 Claims, nonprovisional and provisional text files unchanged (md5); E15 Idea log, decisions round and corrections log edits are pure appends; E16 All six charts exist; E17 The three standing-rule quotes appear verbatim; E18 Every table that shows a worst case also shows normal and best; E19 Section 1 headline contains no optional-derived class names; E20 No secrets or credentials in the document; E21 Questions numbered from Q74; E22 'always mine' table (Section 2) present with delta column; E24 36 saved builds carry manufacturability, time and cost labels; E25 Time and cost ranges are ordered best &lt;= normal &lt;= worst for every build; E26 No catalog document exists (the 8:10 AM hold); E27 Hardest builds are all T4 and never the cheapest version; easiest are never the best-in-slot version; E23 No drawing files created or changed.</p>
+<p>Claims and spec files: md5 of every claims draft, nonprovisional and provisional text file compared before and after: <strong>77 files unchanged</strong>.</p>
+<h2>12. Corrections made during this pass</h2>
+<ul>
+<li>The first reading of the 7:52 AM rule: the headline uses the saved classes (C1, C4, C5, C6a, C6b, C7), not the optional media classes (MA, MB, MC); the earlier 'best without toxic or flammable' numbers (for example 147.5 TB/s at Gen-1 today) are now Choice C-1 only.</li>
+<li>Spare-lane defect rates were first set too low to show any effect; they were raised to 4% / 1% / 0.1% (A).</li>
+<li>Radiator best case first came out worse than paper (fin factor); best now uses fin efficiency 1.0.</li>
+<li>The tier cells are scaled by package runs (transfer), not re-climbed; this is stated, not hidden.</li>
+<li>The first draft text said heat losses were the biggest and that the edge survives in every tier. The data say otherwise (DRAM energy, timing guard-band, post-bond loss and laser loss dominate; Gen-1 cheapest T1 falls below the strongest commercial reading in the worst case). The text was rewritten from the data.</li>
+<li>The first draft said a realistic part delivers about half the paper efficiency; the normal case is about 74% (worst 47%). Corrected.</li>
+<li>Tier-label tables: the saved cost-per-TB/s index is in dollars per TB/s, so the label table shows package cost in dollars; tables whose cells contained a pipe character did not render and were fixed.</li>
+</ul>
+<h2>13. New questions (from Q74), written as problems</h2>
+<p><strong>74. Which case is the headline.</strong> You now have worst, normal and best beside every paper number. Which one do you want a buyer to see first, and which one do you want to plan on?</p>
+<p><strong>75. The big losses are not heat.</strong> DRAM energy per bit, the timing guard-band, post-bond failures and laser loss take the most. Which of these would you attack first with your own parts?</p>
+<p><strong>76. Coolant inlet.</strong> Your paper numbers use 30 C coolant; the public commercial rack runs 45 C. It matters most for build-today. Which inlet do you want your first product built for?</p>
+<p><strong>77. Timing guard-band.</strong> A 12 percent guard-band costs 12 percent of speed. How would you shrink the margin you need on a lane without losing the bit?</p>
+<p><strong>78. Yield rule.</strong> A tower that fails after bonding could be repaired with spares, sold as a lower line, or discarded. Which rule do you want?</p>
+<p><strong>79. Comparator.</strong> The strict test leaves the commercial rack at its datasheet; the fair test also derates it. Which comparison do you want in your files?</p>
+<p><strong>80. First lab test.</strong> Which measurement do you want to replace first: DRAM energy at temperature, lane timing margin, post-bond failure rate, optical loss per lane, or laser aging?</p>
+<p><strong>81. Radiator.</strong> In the worst case the radiator needs about 1.6x the paper area. What would you do about the area, the surface, or the temperature?</p>
+<p><strong>82. Three-case rule.</strong> Do you want the three-case table (worst, normal, best) to appear in every future report by default, including reports with no sim?</p>
+<p><strong>83. Tier labels.</strong> The rubric for easiest, middle and hardest is the optional. Which features do you consider hard to make: the glass core, the hollow core, the in-tower cavities, the tree or leaf-vein coolant layout, or something else?</p>
+<p><strong>84. Time labels.</strong> Do you want 'time to build' to count from your decision, from filing, or from the first funded build?</p>
+<p><strong>85. Cost labels.</strong> Do you want the cost tier to be price per unit, price per TB/s, or both, and should US-only, US-and-allies and global each get their own label?</p>
+<p>Private; not a filing; not legal advice. Public figures cited above were opened 18 Nov 2026. Files: <code>work-derate-2026-11-18/</code> (scripts, results, charts).</p></body></html>

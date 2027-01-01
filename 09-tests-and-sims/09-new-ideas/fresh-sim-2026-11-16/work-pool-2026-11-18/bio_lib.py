@@ -1,0 +1,116 @@
+# -*- coding: utf-8 -*-
+"""BIOMIMETIC LIBRARIES (the 7:35 AM words: 'all known trees and plants ... and their roots ... ').
+Public knowledge only; numbers are public-typical ranges (tag A). 'All known' cannot be listed species by species (hundreds of thousands of plant species), so entries are architecture classes
+with representative species; one more species is one more line. Nature is prior art: nothing here is claimable by itself. Maps: app codes STR structure, FLU fluid, BIT bits, LIG light, PWR power, HC heating and cooling.
+Sim ids point to bio_sim.py (S = simulated, M = mapped only, physics reasoning, no sim)."""
+P=[]   # plants, fungi, roots
+def p(i,name,group,ex,facts,maps): P.append(dict(id=i,name=name,group=group,examples=ex,facts=facts,maps=maps))
+# ---- roots
+p("R1","Taproot","root","carrot, dandelion, oak seedling, mesquite (roots to 50 m or more)","one deep main axis; anchors and reaches deep water","[('HC','deep borehole ground sink for a campus or hull module','B5'),('STR','single deep pile anchor for a pontoon or mast','M')]")
+p("R2","Fibrous root mat","root","grasses, wheat, rye (one rye plant: about 600 km of root, public study)","shallow, wide, very high length per volume; binds soil","[('HC','shallow wide ground mat or spokes as a heat sink','B5'),('STR','mat anchor and erosion control under a pad or berm','M')]")
+p("R3","Buttress root","root","kapok (Ceiba), tropical figs, Moreton Bay fig","flared plank-like base spreads wind load into soil","[('STR','flared fillet at mast and tower bases; lowers peak stress','B6'),('FLU','flared manifold throat lowers entry loss','M')]")
+p("R4","Prop and stilt root","root","mangrove (Rhizophora), screwpine (Pandanus), maize brace roots","arching roots lift the trunk above water and mud, damp waves","[('STR','stilts for flood standoff; porous leg bank damps waves','M'),('HC','air gap under a module for natural convection','M')]")
+p("R5","Aerial breathing roots (pneumatophores)","root","black mangrove (Avicennia), bald cypress knees","vertical snorkels bring air to root in mud","[('FLU','vent snorkels on sealed cases above flood line (pressure equalising with a membrane)','M')]")
+p("R6","Banyan and strangler aerial prop trunks","root","Ficus benghalensis (Great Banyan: 3,000+ trunks), strangler figs","branches drop roots that become new columns; load shared over many supports","[('STR','distributed drop columns shorten spans (span cubed in bending)','B6'),('PWR','many-footed grounding grid, good for lightning','M')]")
+p("R7","Adventitious and runner roots","root","ivy, strawberry runners, willow cuttings, mangrove cuttings","roots sprout from stems; network re-roots after damage","[('STR','self-reattaching tie points','M')]")
+p("R8","Rhizome network","root","bamboo, ginger, reed (Phragmites), ferns","underground horizontal runner stores energy and spreads","[('HC','buried horizontal runner loop as a ground heat sink','B5'),('STR','bamboo-type linked mat','M')]")
+p("R9","Haustorial parasite roots","root","dodder (Cuscuta), mistletoe, Striga","pegs that pierce and conform to host tissue; low-resistance join","[('HC','conformal pin or barb interface into rough surfaces (thermal contact is the biggest lever in the tornado)','M')]")
+p("R10","Mycorrhizal network","root","about 90 percent of land plants; Douglas fir","fungal threads extend the root 100x and trade water and nutrients","[('FLU','fine-thread wick network to extend a cold plate into a bed','M'),('STR','see mycelium (F1)','M')]")
+p("R11","Cluster (proteoid) roots","root","Proteaceae, white lupin","dense short rootlets in a burst patch; high surface in a small volume","[('HC','dense pin-fin patch under a hot spot','M')]")
+p("R12","Contractile roots","root","lilies, crocus, dandelion","root shortens and pulls the plant down to depth","[('STR','self-seating anchor (helical twisting contracting root)','M')]")
+p("R13","Velamen aerial roots","root","orchids, epiphytes","spongy multi-layer skin soaks and holds water","[('HC','wick skin for evaporative cooling surface','M')]")
+# ---- branches and crowns
+p("T1","Monopodial crown (excurrent)","branch","spruce, fir, Christmas-tree form","one trunk, whorled side branches shorten upward","[('STR','mast with tiered arms, load falls toward the tip','M')]")
+p("T2","Sympodial crown (decurrent)","branch","elm, oak, maple","trunk forks again and again; broad crown","[('FLU','repeated bifurcation manifold (see Murray)','B1')]")
+p("T3","Architectural models (Halle and Oldeman, 23 models)","branch","Rauh, Leeuwenberg, Troll and others","each model is a rule for where branches start and stop","[('STR','rule set for growth-style generators of layouts','M')]")
+p("T4","Dichotomous branching","branch","Selaginella, club mosses, Hyphaene palm, Ginkgo veins","every tip splits into two equal tips","[('FLU','equal-split tree (H-tree) with equal path lengths','B1'),('LIG','1 to N Y-splitter tree','B2')]")
+p("T5","Self-pruning and shedding","branch","eucalyptus, poplar (branch abscission)","tree drops branches that fail or shade","[('STR','sacrificial break points that seal on loss (A)','M')]")
+p("T6","Reaction wood (tension and compression wood)","branch","hardwoods (tension), conifers (compression)","cells grow in a tilt to push or pull a leaning limb back","[('STR','self-correcting preload; microfibril angle sets it','B7')]")
+p("T7","Spiral grain","branch","Pinus, many conifers","grain winds round the trunk","[('STR','torsion and wind load share; water paths wind round','B7')]")
+p("T8","Wood density gradient","branch","bamboo (dense outside, light inside), balsa, ironwood","stiff skin, light core","[('STR','graded shell: foam-glass core and dense skin like your hull','M')]")
+# ---- grasses, vines, succulents, moss
+p("G1","Hollow culm with nodes","grass","bamboo, giant reed, wheat straw","tube with solid diaphragms every node; stops buckling","[('STR','hollow core with internal bulkheads (your hollow core, pillar sites)','M'),('FLU','tube with check bulkheads','M')]")
+p("G2","Tillering","grass","wheat, rice, turf grasses","many shoots from one base","[('STR','replicated parallel stems share load','M')]")
+p("V1","Twining vine","vine","Wisteria, morning glory, hop","stem winds round a support; fixed handedness","[('STR','helical lashing (see helices H-tendril)','M')]")
+p("V2","Tendril climber","vine","grape (Vitis), Passiflora, cucumber","coiled spring tendril with a reversal (perversion)","[('STR','tendril spring as shock mount','B11')]")
+p("V3","Adhesive-pad climber","vine","Boston ivy (Parthenocissus)","tiny pads stick to a flat wall","[('HC','adhesive conformal pads for contact','M')]")
+p("S1","Ribbed succulent","succulent","saguaro, barrel cactus","accordion pleats swell and shrink with water; spines shade and shed heat","[('STR','pleated shell that expands with stored coolant or ice (your fibre-ice swells)','M'),('HC','ribs add area and self-shade','M')]")
+p("S2","Water-store trunk","succulent","baboab (large trunk water store, tens of thousands of litres, public)","trunk is a tank","[('HC','thermal mass tank as trunk','M')]")
+p("M1","Sphagnum and mosses","moss","Sphagnum (holds many times its dry mass in water), Physcomitrium","hollow capillary cells wick; thin boundary layer cushion","[('HC','passive wick cooling layer','M'),('STR','cushion mat damping','M')]")
+p("M2","Ferns (fiddlehead)","moss","bracken, tree ferns","logarithmic coil unrolls as it grows","[('STR','coil to line (see spiral)','H-spiral')]")
+p("M3","Kelp holdfast and bladders","moss","giant kelp (Macrocystis)","claw anchor plus gas bladders for float","[('STR','anchor plus float pair for a floating module','M')]")
+# ---- trees with special features
+p("W1","Giant sequoia bark","tree","Sequoiadendron (bark up to 0.6 m thick, public), coast redwood","thick fibrous low-conductivity bark survives fire","[('HC','fire wall: fibrous bark layer test','B8')]")
+p("W2","Cork oak cork","tree","Quercus suber","closed-cell cork, k about 0.04 W/mK, sheds fire and moisture","[('HC','closed-cell cover insulation (in your registry as cork)','B8')]")
+p("W3","Tall tree water lift","tree","coast redwood (about 115 m), Eucalyptus regnans","water in xylem under tension to minus a few MPa; height limit about 120 to 130 m","[('FLU','tension (cohesion) pumping: wick lift without a pump','B9')]")
+p("W4","Bordered pit valves","tree","conifer tracheids (torus-margo)","passive check valve: a torus plugs the pit when one side loses pressure","[('FLU','passive check valve that seals a failed branch','B9')]")
+# ---- transport
+p("X1","Xylem vessels and tracheids","transport","hardwood vessels 20 to 500 um, conifer tracheids 10 to 50 um","Hagen-Poiseuille tubes with pits between them; redundancy via lateral pits","[('FLU','parallel microchannels with cross-links (your cavities with bypass)','B3'),('HC','sap flow as a cooling model','M')]")
+p("X2","Phloem sieve tubes","transport","sieve tubes 20 to 50 um, flow about 0.25 to 1 m/h, pressure about 1 to 2 MPa","Munch pressure flow: osmotic source and sink drive flow","[('FLU','osmotic or thermal source-sink pump with no moving part (A)','M')]")
+p("X3","Leaf venation: reticulate loops","transport","oak, maple, most dicots; vein density 1 to 25 mm/mm2 (public range)","hierarchical veins with many loops; survives cuts","[('FLU','loop channels route round a clog or a failed column (your reroute claim idea)','B3'),('HC','loops equalise temperature','B3')]")
+p("X4","Leaf venation: parallel","transport","grasses, lilies, palms","long parallel veins with fine cross-veins","[('FLU','comb manifold; cheap, weak to a cut','B3')]")
+p("X5","Leaf venation: open dichotomous","transport","Ginkgo, ferns","no loops: a cut starves the tip","[('FLU','tree with no redundancy (baseline)','B3')]")
+p("X6","Stomata guard-cell valves","transport","most land plants","pressure-driven variable aperture valve responding to humidity and light","[('FLU','passive humidity or temperature valve (bimetal cousin)','B10')]")
+p("X7","Transpirational cooling","transport","broadleaf trees: latent heat about 100 to 400 W per m2 of leaf (public range)","leaf stays several K below air by evaporating water","[('HC','wet-wick evaporative panel for sites with water','M')]")
+p("X8","Lotus and wax cuticle","transport","lotus, many leaves","micro-texture sheds water and dust","[('HC','self-cleaning radiator or optical window (dust)','M'),('LIG','dust-shedding optical covers','M')]")
+# ---- patterns and laws
+p("L1","Murray's law branching","law","blood vessels, trees, lungs; plant exponent near 2 to 2.5, animal vessels near 3","parent diameter^n equals sum of daughter diameters^n; n=3 minimises laminar pumping plus volume","[('FLU','coolant distribution trees at every size tier','B1'),('PWR','current tree: constant current density (exponent 2 in diameter)','B2'),('LIG','1 to N light distribution','B2')]")
+p("L2","Phyllotaxis, golden angle 137.5 degrees","law","sunflower (34 and 55 spirals), pine cone (8 and 13), pineapple, Romanesco","each new element placed at 137.5 degrees: no two lines line up; even filling","[('STR','even placement of pillars, vias, sites in a disk','B4'),('LIG','aperiodic emitter or aperture array kills grating lobes','B4')]")
+p("L3","Pipe-model and WBE scaling","law","trees and animals; metabolic scaling about mass^(3/4)","space-filling self-similar network; total cross-section conserved","[('FLU','sizing rule for whole networks','B1')]")
+p("L4","Constructal and fractal trees","law","river deltas, lungs, tree crowns","branching that minimises flow resistance over an area","[('HC','tree cold plate','B1')]")
+# ---- fungi and others
+p("F1","Mycelium network","fungus","Armillaria (one individual about 9.6 km2, public), mycorrhizae, oyster mushroom, Ganoderma","self-healing branching network; grows into a solid foam","[('STR','mycelium composite as grown cover or core (k about 0.04 W/mK, public)','B5'),('HC','insulating filler that grows to fit','B5')]")
+p("F2","Physarum slime mould network","fungus","Physarum polycephalum (not a fungus; lab networks matched a rail map, public)","tubes thicken with flow and wither without: grows an efficient and robust net","[('FLU','self-optimising channel layout rule (flow-reinforced diameter) as a design algorithm','B3')]")
+p("F3","Mushroom gills","fungus","Agaricus, Pleurotus","many thin plates under a cap: high area, narrow gap","[('HC','louvre fin stack with a roof','M')]")
+p("F4","Lichen and biofilm crusts","fungus","lichens, algal crusts","crust that holds water and self-repairs","[('STR','coating that heals (A)','M')]")
+LIB_PLANTS=P
+H=[]    # helices
+def h(i,name,group,ex,facts,maps): H.append(dict(id=i,name=name,group=group,examples=ex,facts=facts,maps=maps))
+# ---- molecules
+h("H1","DNA double helix (B-form)","molecule","all cellular life; rise 0.34 nm, 10.5 base pairs per turn, right-handed","about 2 bits per base: archival storage","[('BIT','archival store: about 4.5e20 bytes per gram (theory); slow read and write, not a memory tower','B12')]")
+h("H2","A-DNA, Z-DNA, RNA A-helix","molecule","dsRNA, rRNA; Z left-handed","other handedness and pitch","[('STR','chirality as a built-in key (left or right hand)','M')]")
+h("H3","Triple and quadruple DNA (H-DNA, G-quadruplex)","molecule","telomeres","3 or 4 strands","[('STR','self-assembling nano rope (DNA origami art)','M')]")
+h("H4","Alpha-helix protein","molecule","most proteins; 3.6 residues per turn, 0.54 nm pitch","spring-like, hydrogen-bonded","[('STR','coiled spring element at the nano scale; explains elasticity of hair and wool','H-keratin')]")
+h("H5","Collagen triple helix","molecule","skin, tendon, bone, cornea; rope about 300 nm long","three chains twisted; tendon strength tens to over 100 MPa (public)","[('STR','hierarchical rope: strand, bundle, cable','B7'),('PWR','tether rope','B13')]")
+h("H6","Keratin coiled coil","molecule","hair, wool, nails, horn, feathers","helix pairs twisted into fibres; wool crimp","[('HC','crimped fibre fill (down, wool, hair in your registry) traps air','M'),('STR','horn or hair fibre composite','B7')]")
+h("H7","Cellulose microfibril helix (microfibril angle)","molecule","wood S2 layer 5 to 40 degrees, cotton, hemp, bamboo","fibre angle tunes stiffness vs stretch; crystal E about 130 GPa (public)","[('STR','fibre angle design for fibre-ice and scaffolds','B7'),('HC','fibre angle sets heat along vs across','B7')]")
+h("H8","Chitin helicoidal (Bouligand) plywood","molecule","lobster, crab, mantis-shrimp club, beetle cuticle, fish scales","layers each turned a small angle: crack twists and stops; tough","[('STR','twisted-ply layered panel (impact, hull plate)','M'),('LIG','cholesteric stack reflects circular polarisation','B14')]")
+h("H9","Cholesteric structural colour","molecule","jewel beetle Chrysina gloriosa, Pollia fruit","helical stack reflects one circular polarisation and a band of colour","[('LIG','circular-polarised mirror or filter; band centre = index x pitch','B14')]")
+h("H10","Gyroid photonic crystal","molecule","butterfly wing scales (Callophrys rubi, Parides sesostris)","triply periodic network with a photonic gap, grown at room temperature","[('LIG','3D photonic layer; wavelength per layer (your colour-per-layer words)','M')]")
+h("H11","Spider silk (dragline and capture)","molecule","orb weavers (Nephila): strength about 1 GPa, strain 30 percent (public); capture silk 200 percent","tough fibre; capture silk coils as a spring","[('STR','tough fibre option beside aramid; sense line in a web','B7'),('BIT','web as vibration sensor network','M')]")
+h("H12","Actin, myosin, titin, microtubule helices","molecule","muscle, cells; microtubule 13 protofilaments, 25 nm","helical lattices that slide, push and pull","[('PWR','molecular linear motors as scale reference (A)','M')]")
+h("H13","Nucleosome and chromatin solenoid","molecule","all eukaryotes","DNA wound 1.65 turns round a core; then wound again","[('STR','supercoil: pack a long line in a small volume (see spiral delay)','B15')]")
+h("H14","Viral helical capsid and phage tail","molecule","tobacco mosaic virus (18 nm by 300 nm), T4 tail sheath","identical subunits in a helix; sheath contracts and drives a needle","[('STR','contracting helical sleeve as a tiny actuator (A)','M')]")
+# ---- microbes
+h("H15","Bacterial flagellum","microbe","E. coli: left-handed filament about 20 nm, rotor about 100 to 300 Hz","rotary motor drives a rigid helix: propeller at low Reynolds number","[('FLU','helical stirrer or screw in paste, gel or oil (no inertia)','B16')]")
+h("H16","Spirochete corkscrew","microbe","Borrelia, Treponema, Leptospira","whole body flexes as a corkscrew; moves in gels and mucus","[('FLU','corkscrew that bores through viscous gel and paste','B16')]")
+h("H17","Helical cyanobacteria and Helicobacter","microbe","Spirulina, Helicobacter pylori","helical cell shape helps it burrow into gel","[('FLU','corkscrew moves through the paste layer (A)','B16')]")
+h("H18","Sperm tail and cilia waves","microbe","all animals; cilia metachronal waves","travelling bend waves; cilia fields move fluid","[('FLU','surface with travelling wave pushers: a pump with no pump housing (known art: cilia arrays)','M')]")
+# ---- plants
+h("H19","Plant tendril coil and perversion","plant","cucumber, Passiflora, grape; Darwin 1865","coil with a reversal point so ends can turn freely; spring stiffens","[('STR','shock mount spring, stretches to many times its length','B11')]")
+h("H20","Twining stems","plant","Wisteria, bindweed","winds one handedness to a support","[('STR','self-lashing','M')]")
+h("H21","Hygroscopic twisting seed pods and awns","plant","Bauhinia pods, wild wheat awn, Erodium (stork's bill) screws into soil, pine cone scales","bilayer of fibres at an angle bends or twists as it dries: zero-power actuator","[('STR','zero-power passive gate or louvre (temperature version: bimetal)','B10')]")
+h("H22","Samara and helical seed flight","plant","maple, Alsomitra","spinning wing (leading-edge vortex) slows fall","[('FLU','spinning leaf vane (A)','M')]")
+h("H23","Spiral phyllotactic pine cone and fern coil","plant","pine, tree fern fiddlehead","log spiral coil","[('STR','see spiral (H-spiral)','B15')]")
+# ---- shells, horns
+h("H24","Nautilus and ammonite log spiral shell","shell","Nautilus pompilius: radius grows about 3x per turn (public)","chambered log spiral: each chamber a buoyancy cell and a growth step","[('FLU','nautilus coolant path (your words 17 Nov 11:52 AM): spiral channel, chambers as buoyancy cells','B15'),('STR','chambered float','M')]")
+h("H25","Gastropod helicospiral shell","shell","snails, Turritella, cone shells","conical helix; strong thin shell, apex axis","[('STR','helical shell for strength and compact volume','M')]")
+h("H26","Narwhal tusk","shell","Monodon monoceros: left-handed spiral tooth up to about 3 m (public)","single spiral tooth: torsion-stiff, sensing nerves","[('STR','spiral ribbed tapered rod resists torsion','M')]")
+h("H27","Horn spiral","shell","ram, kudu, markhor, ibex; keratin sheath on a bone core","tapered spiral absorbs head-on impact","[('STR','tapered helical energy absorber (impact mount)','M')]")
+# ---- insects and animals
+h("H28","Insect tracheal taenidia","animal","all insects; helical cuticle ridges, pitch about 1 to 5 um","spiral rib keeps a thin air tube open while it bends","[('FLU','anti-collapse flexible hose: spiral rib in a thin tube','B10')]")
+h("H29","Insect silk cocoon spiral and spider web","animal","silkworm, orb weaver (Archimedean capture spiral)","single thread laid in spiral; radial lines plus spiral","[('STR','spiral lay plus radial ties (web) as a light net','B15')]")
+h("H30","Cross-helical muscular hydrostat","animal","octopus arms, squid, elephant trunk, worms","fibres wound both ways around a fluid core; bend, twist, extend","[('STR','McKibben braid actuator (known art): neutral angle 54.7 degrees','B6')]")
+h("H31","Earthworm and nematode helical fibres","animal","Annelida, nematodes","crossed fibres at about the magic angle keep volume constant","[('FLU','hose that holds volume while it bends','B6')]")
+h("H32","Twisted gut spiral valve","animal","shark and ray intestine, Tesla-valve-like","spiral fold lengthens path in a short gut and may help one-way flow","[('FLU','passive one-way channel (Tesla valve)','B14b')]")
+# ---- humans
+h("H33","Cochlea","human","human: 2.75 turns, about 35 mm uncoiled, 20 Hz to 20 kHz","log-coiled tapered tube: place on the duct = frequency (Greenwood map)","[('BIT','position-to-frequency demultiplexer: graded taper separates colours (your colour-per-layer)','B15'),('LIG','tapered coil analyser','M')]")
+h("H34","Heart helical muscle band","human","ventricular myocardium (Torrent-Guasp band, debated but widely discussed)","fibres run in a helix: squeeze plus wring gives about 60 percent ejection with small fibre shortening","[('FLU','wringing pump: large stroke from small strain, long life','B6')]")
+h("H35","Umbilical cord","human","two arteries wound round one vein, Wharton's jelly, about 11 coils","helical triple line in a jelly: resists kink and squeeze","[('PWR','tether: supply, return and data lines wound round each other in a gel jacket','B13'),('FLU','kink-free multi-line hose','B13')]")
+h("H36","Spiral arterial flow and helical vessels","human","aorta, grafts (spiral flow measured)","swirl flow cuts wall dead zones and turbulence","[('FLU','swirl insert in a channel: mixing and fewer dead zones','B10')]")
+h("H37","Intestinal folds (plicae)","human","small intestine: circular folds and villi, area many times a smooth tube","folds multiply area in short length","[('HC','folded surface area multiplier','M')]")
+h("H38","Hair fibre and curl","human","straight to tightly coiled hair; cortex made of twisted macrofibrils","spring fibre; coil makes loft","[('HC','coiled fibre insulation (in registry as hair, fur)','M')]")
+h("H39","Osteon (bone) twisted plywood","human","long bone lamellae, collagen fibres alternate angle","tough: crack must twist","[('STR','twisted-ply layered panel','M')]")
+h("H40","Fingerprint ridges","human","arch, loop, whorl","ridge pattern for friction and sweat channels","[('STR','non-slip texture (low priority)','M')]")
+h("H41","DNA length packing (genome)","human","human genome about 3.1e9 base pairs, about 1 m long per haploid set","packed in 6 um nucleus","[('STR','compact packing of a very long line: scale proof for spiral delay','B12')]")
+LIB_HELIX=H

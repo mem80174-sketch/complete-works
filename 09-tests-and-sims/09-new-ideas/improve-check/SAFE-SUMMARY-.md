@@ -1,0 +1,2 @@
+# SAFE SUMMARY (open, no secrets)
+Improvement sweep over the catalog, runs, sim library, skill, loaders and counsel list; added the sun ring (HelioMesh far-future top tier), gecko/lizard feet for all spidey sizes, and a giant spider carrier; full step 4 and a second carrier pass. Sealed lines S-M (sun ring) and S-N (carrier) are named only in sealed files. Nuclear: counts only, in nuclear-private. Nothing filed, sent or paid.

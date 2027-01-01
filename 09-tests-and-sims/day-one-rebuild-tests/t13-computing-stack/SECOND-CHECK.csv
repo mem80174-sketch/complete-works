@@ -1,0 +1,10 @@
+item,metric,unit,primary_value,second_check_value,diff,pct_diff,status,second_method
+NCC (047),NCC 7-bit + safety-net bits per value,bits/val,7.69,7.6875,-0.0025,0.03,agrees,Direct closed-form bit accounting: (31*7 payload + 16 outlier + 5 index + 8 scale) / 32
+NCC (047),Bit-width reduction vs OCP MXINT8,percent,6.7879,6.8182,0.0303,0.45,agrees,Exact ratio (8.25 - 7.6875) / 8.25 * 100
+CPU Bench,Host 8-core Xeon FP32 1024x1024 GEMM throughput,GFLOPS,869.5,869.4266,-0.0734,0.01,agrees,Direct FLOP count 2*N^3 divided by measured wall-clock ms
+SCC (049),N=2 independent fallback survival probability,percent,99.94,99.9449,0.0049,0.0,agrees,Exact binomial parallel-redundancy formula 1 - p^3
+SCC (049),N=2 survival with 25% common-mode faults,percent,97.93,97.9267,-0.0033,0.0,agrees,Standard beta-factor reliability model 1 - (beta*p + ((1-beta)*p)^3)
+Whole Stack,GB200 NVL72 rack wall energy per dense FP8 op,fJ/op,333.33,333.3333,0.0033,0.0,agrees,Direct rack power (120 kW) divided by dense FP8 throughput (360 PFLOPS)
+Whole Stack,Whole Stack A outlier-heavy rack power,kW,119.0,119.008,0.008,0.01,agrees,Independent component sum (compute + HBM + interconnect + CDU + overhead)
+Whole Stack B1,Minimum cooled area for 120 kW at 300 W/cm2,cm2,400.0,400.0,0.0,0.0,agrees,"Direct Fourier/convection area Q / q_max = 120,000 W / 300 W/cm2"
+025 Potted,Thermal penalty across 1 mm k=3 W/mK potting at 15 W/cm2 avg,K,50.0,50.0,0.0,0.0,agrees,1D Fourier conduction law delta-T = q * t / k

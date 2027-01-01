@@ -1,0 +1,602 @@
+{
+ "water": {
+  "reserve_m3": {
+   "value": 1000,
+   "range": [
+    100,
+    10000
+   ],
+   "source": "Assumed site reserve; project gave no size",
+   "kind": "assumed"
+  },
+  "people_L_day": {
+   "value": 3.785,
+   "range": [
+    3.785,
+    15
+   ],
+   "source": "CDC 1 gallon per person per day; Sphere 15 L",
+   "kind": "public"
+  },
+  "days_supply": {
+   "value": 14,
+   "range": [
+    3,
+    30
+   ],
+   "source": "CDC 2-week supply",
+   "kind": "public"
+  },
+  "tank_cost_usd_m3": {
+   "value": 560,
+   "range": [
+    300,
+    1200
+   ],
+   "source": "Public steel tank cost tables (about $2/gal at 500,000 gal)",
+   "kind": "public"
+  },
+  "steel_usd_kg": {
+   "value": 6,
+   "range": [
+    4,
+    12
+   ],
+   "source": "Fabricated stainless vessel cost, assumed",
+   "kind": "assumed"
+  },
+  "E_steel_GPa": {
+   "value": 193,
+   "range": [
+    190,
+    200
+   ],
+   "source": "Stainless 316L modulus",
+   "kind": "public"
+  },
+  "yield_MPa": {
+   "value": 170,
+   "range": [
+    170,
+    250
+   ],
+   "source": "316L yield",
+   "kind": "public"
+  },
+  "vacuum_kPa_abs": {
+   "value": 5,
+   "range": [
+    3,
+    50
+   ],
+   "source": "Assumed vacuum level; project gave none",
+   "kind": "assumed"
+  },
+  "leak_Pa_m3_s": {
+   "value": 0.0001,
+   "range": [
+    0.000001,
+    0.01
+   ],
+   "source": "Assumed jacket leak rate",
+   "kind": "assumed"
+  },
+  "o2_sat_mg_L": {
+   "value": 9.1,
+   "range": [
+    8,
+    10
+   ],
+   "source": "Dissolved oxygen saturation at 20 C",
+   "kind": "public"
+  },
+  "decay_aerobic_per_day": {
+   "value": 0.11,
+   "range": [
+    0.11,
+    0.35
+   ],
+   "source": "Roslev et al. 2004, J Appl Microbiol 96:938, E. coli aerobic",
+   "kind": "public"
+  },
+  "decay_anaerobic_per_day": {
+   "value": 0.02,
+   "range": [
+    0.01,
+    0.05
+   ],
+   "source": "Same study, anaerobic",
+   "kind": "public"
+  },
+  "chlorine_decay_per_day": {
+   "value": 0.5,
+   "range": [
+    0.14,
+    2
+   ],
+   "source": "Bulk chlorine decay range in published studies",
+   "kind": "public"
+  },
+  "chlorine_start_mg_L": {
+   "value": 1,
+   "range": [
+    0.5,
+    2
+   ],
+   "source": "Typical free chlorine residual",
+   "kind": "public"
+  },
+  "chlorine_min_mg_L": {
+   "value": 0.2,
+   "range": [
+    0.1,
+    0.2
+   ],
+   "source": "Common minimum residual",
+   "kind": "public"
+  },
+  "vent_ingress_cfu_L_day": {
+   "value": 1,
+   "range": [
+    0.01,
+    100
+   ],
+   "source": "Assumed airborne ingress into a vented tank",
+   "kind": "assumed"
+  },
+  "cfu_limit_per_L": {
+   "value": 1000,
+   "range": [
+    100,
+    10000
+   ],
+   "source": "Assumed action level for the model",
+   "kind": "assumed"
+  },
+  "lining_kill_per_day": {
+   "value": null,
+   "range": [
+    0,
+    5
+   ],
+   "source": "Unmeasured; project named no lining material",
+   "kind": "assumed"
+  },
+  "cuag_log_per_day": {
+   "value": 3,
+   "range": [
+    1,
+    5
+   ],
+   "source": "Copper 0.4 and silver 0.04 ppm, 3 log in 24 h",
+   "kind": "public"
+  },
+  "iso_tank_m3": {
+   "value": 24,
+   "range": [
+    20,
+    26
+   ],
+   "source": "20 ft ISO potable tank listing, tare 4350 kg",
+   "kind": "public"
+  },
+  "iso_tank_tare_kg": {
+   "value": 4350,
+   "range": [
+    3500,
+    6000
+   ],
+   "source": "Same listing",
+   "kind": "public"
+  },
+  "iso_tank_usd": {
+   "value": 14000,
+   "range": [
+    10000,
+    40000
+   ],
+   "source": "Same listing",
+   "kind": "public"
+  },
+  "truck_usd_mile": {
+   "value": 2.34,
+   "range": [
+    2,
+    3
+   ],
+   "source": "ATRI 2025",
+   "kind": "public"
+  },
+  "ship_miles": {
+   "value": 200,
+   "range": [
+    50,
+    1000
+   ],
+   "source": "Assumed delivery distance",
+   "kind": "assumed"
+  },
+  "genset_usd_kW": {
+   "value": 600,
+   "range": [
+    300,
+    1200
+   ],
+   "source": "Standby diesel set prices",
+   "kind": "public"
+  },
+  "diesel_kWh_per_L": {
+   "value": 3.5,
+   "range": [
+    3,
+    4
+   ],
+   "source": "Typical diesel genset output",
+   "kind": "public"
+  },
+  "desal_kWh_m3": {
+   "value": 3.5,
+   "range": [
+    2.5,
+    4
+   ],
+   "source": "Seawater RO review, Applied Energy 2019",
+   "kind": "public"
+  },
+  "elec_usd_kWh": {
+   "value": 0.085,
+   "range": [
+    0.06,
+    0.14
+   ],
+   "source": "EIA industrial 2025 8.51 c/kWh",
+   "kind": "public"
+  },
+  "outage_h": {
+   "value": 72,
+   "range": [
+    24,
+    168
+   ],
+   "source": "Assumed outage",
+   "kind": "assumed"
+  }
+ },
+ "decon": {
+  "bath_m3": {
+   "value": 0.5,
+   "range": [
+    0.1,
+    2
+   ],
+   "source": "Earlier Nov 29 assumed bath volume",
+   "kind": "assumed"
+  },
+  "bleach_contact_min": {
+   "value": 60,
+   "range": [
+    10,
+    60
+   ],
+   "source": "EPA bleach decontamination 60 min contact",
+   "kind": "public"
+  },
+  "enzyme_log": {
+   "value": 1.3,
+   "range": [
+    0.5,
+    4
+   ],
+   "source": "Enzymatic cleaner 95% biofilm removal, PMC4879406",
+   "kind": "public"
+  },
+  "ew_log_5min": {
+   "value": 4,
+   "range": [
+    2,
+    5
+   ],
+   "source": "Electrolyzed water about 4 log in 5 min",
+   "kind": "public"
+  }
+ },
+ "wellspring": {
+  "it_MW": {
+   "value": 1000,
+   "range": [
+    100,
+    1000
+   ],
+   "source": "Filed example",
+   "kind": "filed"
+  },
+  "firm_base_MW": {
+   "value": 1000,
+   "range": [
+    1000,
+    1000
+   ],
+   "source": "Filed W1-Base",
+   "kind": "filed"
+  },
+  "firm_n1_MW": {
+   "value": 1250,
+   "range": [
+    1250,
+    1250
+   ],
+   "source": "Filed W1-N+1",
+   "kind": "filed"
+  },
+  "solar_MW": {
+   "value": 1500,
+   "range": [
+    0,
+    6000
+   ],
+   "source": "Filed example",
+   "kind": "filed"
+  },
+  "batt_MWh": {
+   "value": 4000,
+   "range": [
+    0,
+    20000
+   ],
+   "source": "Filed example",
+   "kind": "filed"
+  },
+  "batt_MW": {
+   "value": 2000,
+   "range": [
+    1000,
+    2000
+   ],
+   "source": "Filed example",
+   "kind": "filed"
+  },
+  "export_MW": {
+   "value": 300,
+   "range": [
+    0,
+    300
+   ],
+   "source": "Filed example",
+   "kind": "filed"
+  },
+  "supply_C": {
+   "value": 42,
+   "range": [
+    35,
+    45
+   ],
+   "source": "Filed 40 to 45 C",
+   "kind": "filed"
+  },
+  "return_C": {
+   "value": 52,
+   "range": [
+    50,
+    55
+   ],
+   "source": "Filed 50 to 55 C",
+   "kind": "filed"
+  },
+  "heat_C": {
+   "value": 86,
+   "range": [
+    70,
+    90
+   ],
+   "source": "Filed",
+   "kind": "filed"
+  },
+  "grid_usd_MWh": {
+   "value": 85.1,
+   "range": [
+    60,
+    140
+   ],
+   "source": "EIA industrial 2025",
+   "kind": "public"
+  },
+  "gas_capex_usd_kW": {
+   "value": 2450,
+   "range": [
+    1550,
+    3000
+   ],
+   "source": "Hyper Tech 2026: $1,450-1,650/kW with balance of plant plus about $900/kW to installed",
+   "kind": "public"
+  },
+  "gas_heat_rate_MMBtu_MWh": {
+   "value": 8.5,
+   "range": [
+    6.5,
+    10
+   ],
+   "source": "Recip and aero engines; CCGT about 6.5",
+   "kind": "public"
+  },
+  "gas_usd_MMBtu": {
+   "value": 3.45,
+   "range": [
+    2.5,
+    6
+   ],
+   "source": "Lazard 2025",
+   "kind": "public"
+  },
+  "gas_vom_usd_MWh": {
+   "value": 8,
+   "range": [
+    4,
+    15
+   ],
+   "source": "Assumed variable O&M",
+   "kind": "assumed"
+  },
+  "gas_fom_usd_kWyr": {
+   "value": 20,
+   "range": [
+    10,
+    35
+   ],
+   "source": "Assumed fixed O&M",
+   "kind": "assumed"
+  },
+  "solar_capex_usd_kW": {
+   "value": 1700,
+   "range": [
+    1200,
+    2000
+   ],
+   "source": "LBNL Utility-Scale Solar 2026, $1.7/Wac",
+   "kind": "public"
+  },
+  "solar_fom_usd_kWyr": {
+   "value": 20,
+   "range": [
+    15,
+    25
+   ],
+   "source": "Assumed",
+   "kind": "assumed"
+  },
+  "batt_usd_kWh": {
+   "value": 250,
+   "range": [
+    150,
+    334
+   ],
+   "source": "NREL 4-hour $334/kWh 2024, falling",
+   "kind": "public"
+  },
+  "batt_rte": {
+   "value": 0.88,
+   "range": [
+    0.85,
+    0.92
+   ],
+   "source": "LFP round trip",
+   "kind": "public"
+  },
+  "naion_usd_kWh": {
+   "value": 220,
+   "range": [
+    150,
+    300
+   ],
+   "source": "Assumed sodium-ion system cost",
+   "kind": "assumed"
+  },
+  "ironair_usd_kWh": {
+   "value": 20,
+   "range": [
+    15,
+    40
+   ],
+   "source": "Iron-air $15-20/kWh installed, 100 h",
+   "kind": "public"
+  },
+  "ironair_rte": {
+   "value": 0.42,
+   "range": [
+    0.35,
+    0.45
+   ],
+   "source": "Iron-air 40-45%",
+   "kind": "public"
+  },
+  "crf": {
+   "value": 0.1,
+   "range": [
+    0.08,
+    0.12
+   ],
+   "source": "About 7.5% over 20 years",
+   "kind": "assumed"
+  },
+  "dc_gain": {
+   "value": 0.02,
+   "range": [
+    0.01,
+    0.05
+   ],
+   "source": "NVIDIA up to 5%; about 2 points in independent estimate",
+   "kind": "public"
+  },
+  "export_usd_MWh": {
+   "value": 40,
+   "range": [
+    20,
+    80
+   ],
+   "source": "Assumed wholesale export price",
+   "kind": "assumed"
+  },
+  "stress_h_yr": {
+   "value": 100,
+   "range": [
+    20,
+    300
+   ],
+   "source": "Assumed grid-stress hours",
+   "kind": "assumed"
+  },
+  "stress_usd_MWh": {
+   "value": 500,
+   "range": [
+    100,
+    2000
+   ],
+   "source": "Assumed scarcity price",
+   "kind": "assumed"
+  },
+  "heat_value_usd_MWhth": {
+   "value": 15,
+   "range": [
+    5,
+    30
+   ],
+   "source": "Gas at $3.45/MMBtu and 85% boiler is about $14",
+   "kind": "public"
+  },
+  "greenhouse_kWh_m2_yr": {
+   "value": 300,
+   "range": [
+    100,
+    430
+   ],
+   "source": "Greenhouse heating 250-430 kWh/m2/yr at 40-50 N",
+   "kind": "public"
+  },
+  "grid_months": {
+   "value": 61,
+   "range": [
+    61,
+    84
+   ],
+   "source": "Hyper Tech 2026 grid connection",
+   "kind": "public"
+  },
+  "btm_months": {
+   "value": 30,
+   "range": [
+    16,
+    72
+   ],
+   "source": "Hyper Tech 2026",
+   "kind": "public"
+  },
+  "rent_usd_kW_month": {
+   "value": 195,
+   "range": [
+    150,
+    250
+   ],
+   "source": "Data center rent, assumed from market reports",
+   "kind": "assumed"
+  }
+ }
+}

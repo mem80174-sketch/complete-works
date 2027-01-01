@@ -1,0 +1,4538 @@
+{
+ "assumptions": {
+  "dt": 0.1,
+  "T": 600.0,
+  "seed": 20261116,
+  "DT_budget": 45.0,
+  "split": {
+   "cond": 0.5,
+   "conv": 0.3,
+   "fluid": 0.2
+  },
+  "conv_exp": 0.8,
+  "idle": 0.35,
+  "f_min": 0.25,
+  "tau_pkg": {
+   "liquid": 1.0,
+   "air": 8.0
+  },
+  "tau_sense": 1.0,
+  "tau_valve": {
+   "package": 0.2,
+   "board": 0.5,
+   "tray": 1.0,
+   "rack": 3.0
+  },
+  "tau_pump": {
+   "liquid": 2.0,
+   "air": 3.0
+  },
+  "valve_dp": 0.05,
+  "sched_lead": 1.0,
+  "lead_try": [
+   0.1,
+   0.2,
+   0.5,
+   1.0
+  ],
+  "margin_current": 0.1,
+  "margin_floor": 0.05,
+  "actuator_W": 2.0,
+  "Ea": 0.7,
+  "kB": 8.617e-05,
+  "cm_exp": 2.0,
+  "mtbf_valve_h": [
+   200000,
+   1000000
+  ],
+  "usd_kWh": 0.08,
+  "years": 4
+ },
+ "systems": {
+  "Gen-2 Best T4 (liquid, 7 pkgs/rack)": {
+   "h": [
+    4,
+    1,
+    1,
+    7,
+    4
+   ],
+   "cool": "liquid",
+   "share": 0.025,
+   "pkg_kW": 83.15,
+   "pkgs_rack": 7,
+   "rack_kW": 1000
+  },
+  "Gen-2 Value T4 (liquid, 46 pkgs/rack)": {
+   "h": [
+    4,
+    2,
+    1,
+    23,
+    4
+   ],
+   "cool": "liquid",
+   "share": 0.025,
+   "pkg_kW": 11.97,
+   "pkgs_rack": 46,
+   "rack_kW": 1000
+  },
+  "Gen-2 Value T2 workstation (air, 1 pkg)": {
+   "h": [
+    4,
+    1,
+    1,
+    1,
+    1
+   ],
+   "cool": "air",
+   "share": 0.04,
+   "pkg_kW": 2.0,
+   "pkgs_rack": 1,
+   "rack_kW": 2.0
+  }
+ },
+ "workloads": {
+  "training (synchronised)": [
+   0.8,
+   0.05,
+   0.05,
+   0.1
+  ],
+  "mixed inference": [
+   0.4,
+   0.2,
+   0.2,
+   0.2
+  ]
+ },
+ "cost_usd_per_point": {
+  "package": [
+   20,
+   80
+  ],
+  "board": [
+   30,
+   100
+  ],
+  "tray": [
+   50,
+   200
+  ],
+  "rack": [
+   500,
+   3000
+  ]
+ },
+ "enclosure_usd": [
+  2000,
+  10000
+ ],
+ "results": {
+  "Gen-2 Best T4 (liquid, 7 pkgs/rack)|training (synchronised)": {
+   "current_guard_K": 9.44,
+   "static_margin": 0.0,
+   "rows": [
+    {
+     "label": "industry reactive (no vents, sensor-driven)",
+     "levels": [],
+     "mode": "reactive",
+     "guard_K": 17.09,
+     "margin": 0.181,
+     "T_peak_C": 85.0,
+     "T_mean_C": 66.3,
+     "swing_K": 26.55,
+     "cooling_pct_IT": 12.139,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 9.639,
+     "d_total_power_pct": 9.404,
+     "d_margin_pts": 8.1,
+     "perf_headroom_pct_if_thermal_bound": -9.0,
+     "d_T_mean_K": -4.9,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.406,
+     "cycling_life_x": 0.717,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": -65903,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "CURRENT DESIGN (latch-signal predictive pump, no vents)",
+     "levels": [],
+     "mode": "predictive",
+     "guard_K": 9.44,
+     "margin": 0.1,
+     "T_peak_C": 85.0,
+     "T_mean_C": 71.2,
+     "swing_K": 22.48,
+     "cooling_pct_IT": 2.5,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.0,
+     "d_total_power_pct": 0.0,
+     "d_margin_pts": 0.0,
+     "perf_headroom_pct_if_thermal_bound": 0.0,
+     "d_T_mean_K": 0.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.0,
+     "cycling_life_x": 1.0,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": 0,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents all levels, sensor-driven (prior-art style)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "reactive",
+     "guard_K": 15.6,
+     "margin": 0.165,
+     "T_peak_C": 85.0,
+     "T_mean_C": 69.4,
+     "swing_K": 23.02,
+     "cooling_pct_IT": 7.541,
+     "actuators_pct_IT": 0.0044,
+     "valve_points": 22,
+     "cost_usd": [
+      1200,
+      5660
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 5.045,
+     "d_total_power_pct": 4.922,
+     "d_margin_pts": 6.5,
+     "perf_headroom_pct_if_thermal_bound": -7.22,
+     "d_T_mean_K": -1.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.132,
+     "cycling_life_x": 0.954,
+     "valve_failures_per_rack_yr": [
+      0.193,
+      0.964
+     ],
+     "energy_usd_per_rack_yr": -34493,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package",
+     "levels": [
+      "package"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.0,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 79.4,
+     "swing_K": 8.75,
+     "cooling_pct_IT": 0.769,
+     "actuators_pct_IT": 0.0014,
+     "valve_points": 7,
+     "cost_usd": [
+      140,
+      560
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.73,
+     "d_total_power_pct": -1.688,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 8.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.578,
+     "cycling_life_x": 6.6,
+     "valve_failures_per_rack_yr": [
+      0.061,
+      0.307
+     ],
+     "energy_usd_per_rack_yr": 11830,
+     "payback_yr": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "label": "vents: board",
+     "levels": [
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": 4.4,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.3,
+     "swing_K": 13.14,
+     "cooling_pct_IT": 1.038,
+     "actuators_pct_IT": 0.0014,
+     "valve_points": 7,
+     "cost_usd": [
+      210,
+      700
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.461,
+     "d_total_power_pct": -1.425,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 5.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.709,
+     "cycling_life_x": 2.927,
+     "valve_failures_per_rack_yr": [
+      0.061,
+      0.307
+     ],
+     "energy_usd_per_rack_yr": 9986,
+     "payback_yr": [
+      0.0,
+      0.1
+     ]
+    },
+    {
+     "label": "vents: tray",
+     "levels": [
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 6.95,
+     "margin": 0.074,
+     "T_peak_C": 85.0,
+     "T_mean_C": 73.7,
+     "swing_K": 18.12,
+     "cooling_pct_IT": 1.562,
+     "actuators_pct_IT": 0.0014,
+     "valve_points": 7,
+     "cost_usd": [
+      350,
+      1400
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.937,
+     "d_total_power_pct": -0.914,
+     "d_margin_pts": -2.6,
+     "perf_headroom_pct_if_thermal_bound": 2.89,
+     "d_T_mean_K": 2.5,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.844,
+     "cycling_life_x": 1.539,
+     "valve_failures_per_rack_yr": [
+      0.061,
+      0.307
+     ],
+     "energy_usd_per_rack_yr": 6405,
+     "payback_yr": [
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "label": "vents: rack",
+     "levels": [
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 10.47,
+     "margin": 0.111,
+     "T_peak_C": 85.0,
+     "T_mean_C": 71.4,
+     "swing_K": 22.54,
+     "cooling_pct_IT": 3.044,
+     "actuators_pct_IT": 0.0002,
+     "valve_points": 1,
+     "cost_usd": [
+      500,
+      3000
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.544,
+     "d_total_power_pct": 0.531,
+     "d_margin_pts": 1.1,
+     "perf_headroom_pct_if_thermal_bound": -1.22,
+     "d_T_mean_K": 0.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.986,
+     "cycling_life_x": 0.995,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": -3721,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board",
+     "levels": [
+      "package",
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.0,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 79.4,
+     "swing_K": 8.75,
+     "cooling_pct_IT": 0.806,
+     "actuators_pct_IT": 0.0028,
+     "valve_points": 14,
+     "cost_usd": [
+      350,
+      1260
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.691,
+     "d_total_power_pct": -1.65,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 8.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.578,
+     "cycling_life_x": 6.6,
+     "valve_failures_per_rack_yr": [
+      0.123,
+      0.613
+     ],
+     "energy_usd_per_rack_yr": 11563,
+     "payback_yr": [
+      0.0,
+      0.1
+     ]
+    },
+    {
+     "label": "vents: package+tray",
+     "levels": [
+      "package",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.0,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 79.4,
+     "swing_K": 8.75,
+     "cooling_pct_IT": 0.806,
+     "actuators_pct_IT": 0.0028,
+     "valve_points": 14,
+     "cost_usd": [
+      490,
+      1960
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.691,
+     "d_total_power_pct": -1.65,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 8.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.578,
+     "cycling_life_x": 6.6,
+     "valve_failures_per_rack_yr": [
+      0.123,
+      0.613
+     ],
+     "energy_usd_per_rack_yr": 11563,
+     "payback_yr": [
+      0.0,
+      0.2
+     ]
+    },
+    {
+     "label": "vents: package+rack",
+     "levels": [
+      "package",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.29,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.3,
+     "swing_K": 6.13,
+     "cooling_pct_IT": 0.763,
+     "actuators_pct_IT": 0.0016,
+     "valve_points": 8,
+     "cost_usd": [
+      640,
+      3560
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.735,
+     "d_total_power_pct": -1.693,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.511,
+     "cycling_life_x": 13.448,
+     "valve_failures_per_rack_yr": [
+      0.07,
+      0.35
+     ],
+     "energy_usd_per_rack_yr": 11865,
+     "payback_yr": [
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "label": "vents: board+tray",
+     "levels": [
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 4.4,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.3,
+     "swing_K": 13.14,
+     "cooling_pct_IT": 1.087,
+     "actuators_pct_IT": 0.0028,
+     "valve_points": 14,
+     "cost_usd": [
+      560,
+      2100
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.41,
+     "d_total_power_pct": -1.376,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 5.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.709,
+     "cycling_life_x": 2.927,
+     "valve_failures_per_rack_yr": [
+      0.123,
+      0.613
+     ],
+     "energy_usd_per_rack_yr": 9643,
+     "payback_yr": [
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "label": "vents: board+rack",
+     "levels": [
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 5.05,
+     "margin": 0.053,
+     "T_peak_C": 85.0,
+     "T_mean_C": 77.0,
+     "swing_K": 12.92,
+     "cooling_pct_IT": 1.127,
+     "actuators_pct_IT": 0.0016,
+     "valve_points": 8,
+     "cost_usd": [
+      710,
+      3700
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.371,
+     "d_total_power_pct": -1.338,
+     "d_margin_pts": -4.7,
+     "perf_headroom_pct_if_thermal_bound": 5.22,
+     "d_T_mean_K": 5.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.677,
+     "cycling_life_x": 3.027,
+     "valve_failures_per_rack_yr": [
+      0.07,
+      0.35
+     ],
+     "energy_usd_per_rack_yr": 9377,
+     "payback_yr": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "label": "vents: tray+rack",
+     "levels": [
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 7.83,
+     "margin": 0.083,
+     "T_peak_C": 85.0,
+     "T_mean_C": 74.1,
+     "swing_K": 17.95,
+     "cooling_pct_IT": 1.796,
+     "actuators_pct_IT": 0.0016,
+     "valve_points": 8,
+     "cost_usd": [
+      850,
+      4400
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.702,
+     "d_total_power_pct": -0.685,
+     "d_margin_pts": -1.7,
+     "perf_headroom_pct_if_thermal_bound": 1.89,
+     "d_T_mean_K": 2.9,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.821,
+     "cycling_life_x": 1.568,
+     "valve_failures_per_rack_yr": [
+      0.07,
+      0.35
+     ],
+     "energy_usd_per_rack_yr": 4800,
+     "payback_yr": [
+      0.2,
+      0.9
+     ]
+    },
+    {
+     "label": "vents: package+board+tray",
+     "levels": [
+      "package",
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.0,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 79.4,
+     "swing_K": 8.75,
+     "cooling_pct_IT": 0.843,
+     "actuators_pct_IT": 0.0042,
+     "valve_points": 21,
+     "cost_usd": [
+      700,
+      2660
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.653,
+     "d_total_power_pct": -1.613,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 8.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.578,
+     "cycling_life_x": 6.6,
+     "valve_failures_per_rack_yr": [
+      0.184,
+      0.92
+     ],
+     "energy_usd_per_rack_yr": 11304,
+     "payback_yr": [
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "label": "vents: package+board+rack",
+     "levels": [
+      "package",
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.29,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.3,
+     "swing_K": 6.13,
+     "cooling_pct_IT": 0.798,
+     "actuators_pct_IT": 0.003,
+     "valve_points": 15,
+     "cost_usd": [
+      850,
+      4260
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.699,
+     "d_total_power_pct": -1.658,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.511,
+     "cycling_life_x": 13.448,
+     "valve_failures_per_rack_yr": [
+      0.131,
+      0.657
+     ],
+     "energy_usd_per_rack_yr": 11619,
+     "payback_yr": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "label": "vents: package+tray+rack",
+     "levels": [
+      "package",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.29,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.3,
+     "swing_K": 6.13,
+     "cooling_pct_IT": 0.798,
+     "actuators_pct_IT": 0.003,
+     "valve_points": 15,
+     "cost_usd": [
+      990,
+      4960
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.699,
+     "d_total_power_pct": -1.658,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.511,
+     "cycling_life_x": 13.448,
+     "valve_failures_per_rack_yr": [
+      0.131,
+      0.657
+     ],
+     "energy_usd_per_rack_yr": 11619,
+     "payback_yr": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "label": "vents: board+tray+rack",
+     "levels": [
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 5.05,
+     "margin": 0.053,
+     "T_peak_C": 85.0,
+     "T_mean_C": 77.0,
+     "swing_K": 12.92,
+     "cooling_pct_IT": 1.178,
+     "actuators_pct_IT": 0.003,
+     "valve_points": 15,
+     "cost_usd": [
+      1060,
+      5100
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.319,
+     "d_total_power_pct": -1.287,
+     "d_margin_pts": -4.7,
+     "perf_headroom_pct_if_thermal_bound": 5.22,
+     "d_T_mean_K": 5.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.677,
+     "cycling_life_x": 3.027,
+     "valve_failures_per_rack_yr": [
+      0.131,
+      0.657
+     ],
+     "energy_usd_per_rack_yr": 9019,
+     "payback_yr": [
+      0.1,
+      0.6
+     ]
+    },
+    {
+     "label": "vents: package+board+tray+rack",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.29,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.3,
+     "swing_K": 6.13,
+     "cooling_pct_IT": 0.833,
+     "actuators_pct_IT": 0.0044,
+     "valve_points": 22,
+     "cost_usd": [
+      1200,
+      5660
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.663,
+     "d_total_power_pct": -1.622,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.511,
+     "cycling_life_x": 13.448,
+     "valve_failures_per_rack_yr": [
+      0.193,
+      0.964
+     ],
+     "energy_usd_per_rack_yr": 11367,
+     "payback_yr": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "label": "WHOLE SYSTEM ENCLOSED (all levels, one controller, 0.2 s look-ahead)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.01,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.4,
+     "swing_K": 7.93,
+     "cooling_pct_IT": 0.662,
+     "actuators_pct_IT": 0.0044,
+     "valve_points": 22,
+     "cost_usd": [
+      3200,
+      15660
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.834,
+     "d_total_power_pct": -1.789,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.507,
+     "cycling_life_x": 8.036,
+     "valve_failures_per_rack_yr": [
+      0.193,
+      0.964
+     ],
+     "energy_usd_per_rack_yr": 12537,
+     "payback_yr": [
+      0.3,
+      1.2
+     ]
+    }
+   ]
+  },
+  "Gen-2 Best T4 (liquid, 7 pkgs/rack)|mixed inference": {
+   "current_guard_K": 5.25,
+   "static_margin": 0.0,
+   "rows": [
+    {
+     "label": "industry reactive (no vents, sensor-driven)",
+     "levels": [],
+     "mode": "reactive",
+     "guard_K": 9.91,
+     "margin": 0.189,
+     "T_peak_C": 85.0,
+     "T_mean_C": 69.7,
+     "swing_K": 19.11,
+     "cooling_pct_IT": 4.94,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 2.44,
+     "d_total_power_pct": 2.38,
+     "d_margin_pts": 8.9,
+     "perf_headroom_pct_if_thermal_bound": -9.89,
+     "d_T_mean_K": -2.9,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.22,
+     "cycling_life_x": 0.9,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": -16679,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "CURRENT DESIGN (latch-signal predictive pump, no vents)",
+     "levels": [],
+     "mode": "predictive",
+     "guard_K": 5.25,
+     "margin": 0.1,
+     "T_peak_C": 85.0,
+     "T_mean_C": 72.6,
+     "swing_K": 18.13,
+     "cooling_pct_IT": 2.5,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.0,
+     "d_total_power_pct": 0.0,
+     "d_margin_pts": 0.0,
+     "perf_headroom_pct_if_thermal_bound": 0.0,
+     "d_T_mean_K": 0.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.0,
+     "cycling_life_x": 1.0,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": 0,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents all levels, sensor-driven (prior-art style)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "reactive",
+     "guard_K": 11.93,
+     "margin": 0.227,
+     "T_peak_C": 85.0,
+     "T_mean_C": 73.1,
+     "swing_K": 14.73,
+     "cooling_pct_IT": 6.443,
+     "actuators_pct_IT": 0.0044,
+     "valve_points": 22,
+     "cost_usd": [
+      1200,
+      5660
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 3.947,
+     "d_total_power_pct": 3.851,
+     "d_margin_pts": 12.7,
+     "perf_headroom_pct_if_thermal_bound": -14.11,
+     "d_T_mean_K": 0.5,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.967,
+     "cycling_life_x": 1.515,
+     "valve_failures_per_rack_yr": [
+      0.193,
+      0.964
+     ],
+     "energy_usd_per_rack_yr": -26988,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package",
+     "levels": [
+      "package"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.15,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 77.2,
+     "swing_K": 15.95,
+     "cooling_pct_IT": 1.408,
+     "actuators_pct_IT": 0.0014,
+     "valve_points": 7,
+     "cost_usd": [
+      140,
+      560
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.091,
+     "d_total_power_pct": -1.064,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 4.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.735,
+     "cycling_life_x": 1.292,
+     "valve_failures_per_rack_yr": [
+      0.061,
+      0.307
+     ],
+     "energy_usd_per_rack_yr": 7457,
+     "payback_yr": [
+      0.0,
+      0.1
+     ]
+    },
+    {
+     "label": "vents: board",
+     "levels": [
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.35,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 75.1,
+     "swing_K": 16.66,
+     "cooling_pct_IT": 1.697,
+     "actuators_pct_IT": 0.0014,
+     "valve_points": 7,
+     "cost_usd": [
+      210,
+      700
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.802,
+     "d_total_power_pct": -0.782,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.5,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.845,
+     "cycling_life_x": 1.184,
+     "valve_failures_per_rack_yr": [
+      0.061,
+      0.307
+     ],
+     "energy_usd_per_rack_yr": 5480,
+     "payback_yr": [
+      0.0,
+      0.1
+     ]
+    },
+    {
+     "label": "vents: tray",
+     "levels": [
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 3.73,
+     "margin": 0.071,
+     "T_peak_C": 85.0,
+     "T_mean_C": 73.9,
+     "swing_K": 17.32,
+     "cooling_pct_IT": 2.053,
+     "actuators_pct_IT": 0.0014,
+     "valve_points": 7,
+     "cost_usd": [
+      350,
+      1400
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.446,
+     "d_total_power_pct": -0.435,
+     "d_margin_pts": -2.9,
+     "perf_headroom_pct_if_thermal_bound": 3.22,
+     "d_T_mean_K": 1.3,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.916,
+     "cycling_life_x": 1.096,
+     "valve_failures_per_rack_yr": [
+      0.061,
+      0.307
+     ],
+     "energy_usd_per_rack_yr": 3048,
+     "payback_yr": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "label": "vents: rack",
+     "levels": [
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 8.65,
+     "margin": 0.165,
+     "T_peak_C": 85.0,
+     "T_mean_C": 73.8,
+     "swing_K": 15.38,
+     "cooling_pct_IT": 3.648,
+     "actuators_pct_IT": 0.0002,
+     "valve_points": 1,
+     "cost_usd": [
+      500,
+      3000
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 1.148,
+     "d_total_power_pct": 1.12,
+     "d_margin_pts": 6.5,
+     "perf_headroom_pct_if_thermal_bound": -7.22,
+     "d_T_mean_K": 1.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.922,
+     "cycling_life_x": 1.39,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": -7849,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board",
+     "levels": [
+      "package",
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.15,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 77.2,
+     "swing_K": 15.95,
+     "cooling_pct_IT": 1.475,
+     "actuators_pct_IT": 0.0028,
+     "valve_points": 14,
+     "cost_usd": [
+      350,
+      1260
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.022,
+     "d_total_power_pct": -0.997,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 4.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.735,
+     "cycling_life_x": 1.292,
+     "valve_failures_per_rack_yr": [
+      0.123,
+      0.613
+     ],
+     "energy_usd_per_rack_yr": 6987,
+     "payback_yr": [
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "label": "vents: package+tray",
+     "levels": [
+      "package",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.15,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 77.2,
+     "swing_K": 15.95,
+     "cooling_pct_IT": 1.475,
+     "actuators_pct_IT": 0.0028,
+     "valve_points": 14,
+     "cost_usd": [
+      490,
+      1960
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.022,
+     "d_total_power_pct": -0.997,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 4.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.735,
+     "cycling_life_x": 1.292,
+     "valve_failures_per_rack_yr": [
+      0.123,
+      0.613
+     ],
+     "energy_usd_per_rack_yr": 6987,
+     "payback_yr": [
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "label": "vents: package+rack",
+     "levels": [
+      "package",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.97,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.7,
+     "swing_K": 3.93,
+     "cooling_pct_IT": 1.244,
+     "actuators_pct_IT": 0.0016,
+     "valve_points": 8,
+     "cost_usd": [
+      640,
+      3560
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.254,
+     "d_total_power_pct": -1.223,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.513,
+     "cycling_life_x": 21.282,
+     "valve_failures_per_rack_yr": [
+      0.07,
+      0.35
+     ],
+     "energy_usd_per_rack_yr": 8571,
+     "payback_yr": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "label": "vents: board+tray",
+     "levels": [
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.35,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 75.1,
+     "swing_K": 16.66,
+     "cooling_pct_IT": 1.778,
+     "actuators_pct_IT": 0.0028,
+     "valve_points": 14,
+     "cost_usd": [
+      560,
+      2100
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.719,
+     "d_total_power_pct": -0.701,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.5,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.845,
+     "cycling_life_x": 1.184,
+     "valve_failures_per_rack_yr": [
+      0.123,
+      0.613
+     ],
+     "energy_usd_per_rack_yr": 4913,
+     "payback_yr": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "label": "vents: board+rack",
+     "levels": [
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 3.99,
+     "margin": 0.076,
+     "T_peak_C": 85.0,
+     "T_mean_C": 78.4,
+     "swing_K": 10.91,
+     "cooling_pct_IT": 1.764,
+     "actuators_pct_IT": 0.0016,
+     "valve_points": 8,
+     "cost_usd": [
+      710,
+      3700
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.734,
+     "d_total_power_pct": -0.716,
+     "d_margin_pts": -2.4,
+     "perf_headroom_pct_if_thermal_bound": 2.67,
+     "d_T_mean_K": 5.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.679,
+     "cycling_life_x": 2.762,
+     "valve_failures_per_rack_yr": [
+      0.07,
+      0.35
+     ],
+     "energy_usd_per_rack_yr": 5018,
+     "payback_yr": [
+      0.1,
+      0.7
+     ]
+    },
+    {
+     "label": "vents: tray+rack",
+     "levels": [
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 6.37,
+     "margin": 0.121,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.0,
+     "swing_K": 13.16,
+     "cooling_pct_IT": 2.542,
+     "actuators_pct_IT": 0.0016,
+     "valve_points": 8,
+     "cost_usd": [
+      850,
+      4400
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.044,
+     "d_total_power_pct": 0.043,
+     "d_margin_pts": 2.1,
+     "perf_headroom_pct_if_thermal_bound": -2.33,
+     "d_T_mean_K": 3.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.795,
+     "cycling_life_x": 1.898,
+     "valve_failures_per_rack_yr": [
+      0.07,
+      0.35
+     ],
+     "energy_usd_per_rack_yr": -301,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board+tray",
+     "levels": [
+      "package",
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.15,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 77.2,
+     "swing_K": 15.95,
+     "cooling_pct_IT": 1.542,
+     "actuators_pct_IT": 0.0042,
+     "valve_points": 21,
+     "cost_usd": [
+      700,
+      2660
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.954,
+     "d_total_power_pct": -0.931,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 4.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.735,
+     "cycling_life_x": 1.292,
+     "valve_failures_per_rack_yr": [
+      0.184,
+      0.92
+     ],
+     "energy_usd_per_rack_yr": 6524,
+     "payback_yr": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "label": "vents: package+board+rack",
+     "levels": [
+      "package",
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.97,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.7,
+     "swing_K": 3.93,
+     "cooling_pct_IT": 1.3,
+     "actuators_pct_IT": 0.003,
+     "valve_points": 15,
+     "cost_usd": [
+      850,
+      4260
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.197,
+     "d_total_power_pct": -1.168,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.513,
+     "cycling_life_x": 21.282,
+     "valve_failures_per_rack_yr": [
+      0.131,
+      0.657
+     ],
+     "energy_usd_per_rack_yr": 8185,
+     "payback_yr": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "label": "vents: package+tray+rack",
+     "levels": [
+      "package",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.97,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.7,
+     "swing_K": 3.93,
+     "cooling_pct_IT": 1.3,
+     "actuators_pct_IT": 0.003,
+     "valve_points": 15,
+     "cost_usd": [
+      990,
+      4960
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.197,
+     "d_total_power_pct": -1.168,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.513,
+     "cycling_life_x": 21.282,
+     "valve_failures_per_rack_yr": [
+      0.131,
+      0.657
+     ],
+     "energy_usd_per_rack_yr": 8185,
+     "payback_yr": [
+      0.1,
+      0.6
+     ]
+    },
+    {
+     "label": "vents: board+tray+rack",
+     "levels": [
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 3.99,
+     "margin": 0.076,
+     "T_peak_C": 85.0,
+     "T_mean_C": 78.4,
+     "swing_K": 10.91,
+     "cooling_pct_IT": 1.844,
+     "actuators_pct_IT": 0.003,
+     "valve_points": 15,
+     "cost_usd": [
+      1060,
+      5100
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.653,
+     "d_total_power_pct": -0.637,
+     "d_margin_pts": -2.4,
+     "perf_headroom_pct_if_thermal_bound": 2.67,
+     "d_T_mean_K": 5.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.679,
+     "cycling_life_x": 2.762,
+     "valve_failures_per_rack_yr": [
+      0.131,
+      0.657
+     ],
+     "energy_usd_per_rack_yr": 4464,
+     "payback_yr": [
+      0.2,
+      1.1
+     ]
+    },
+    {
+     "label": "vents: package+board+tray+rack",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.97,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.7,
+     "swing_K": 3.93,
+     "cooling_pct_IT": 1.357,
+     "actuators_pct_IT": 0.0044,
+     "valve_points": 22,
+     "cost_usd": [
+      1200,
+      5660
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.139,
+     "d_total_power_pct": -1.111,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.513,
+     "cycling_life_x": 21.282,
+     "valve_failures_per_rack_yr": [
+      0.193,
+      0.964
+     ],
+     "energy_usd_per_rack_yr": 7786,
+     "payback_yr": [
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "label": "WHOLE SYSTEM ENCLOSED (all levels, one controller, 0.2 s look-ahead)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.01,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 4.83,
+     "cooling_pct_IT": 1.13,
+     "actuators_pct_IT": 0.0044,
+     "valve_points": 22,
+     "cost_usd": [
+      3200,
+      15660
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.366,
+     "d_total_power_pct": -1.333,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.491,
+     "cycling_life_x": 14.09,
+     "valve_failures_per_rack_yr": [
+      0.193,
+      0.964
+     ],
+     "energy_usd_per_rack_yr": 9342,
+     "payback_yr": [
+      0.3,
+      1.7
+     ]
+    }
+   ]
+  },
+  "Gen-2 Value T4 (liquid, 46 pkgs/rack)|training (synchronised)": {
+   "current_guard_K": 9.36,
+   "static_margin": 0.0,
+   "rows": [
+    {
+     "label": "industry reactive (no vents, sensor-driven)",
+     "levels": [],
+     "mode": "reactive",
+     "guard_K": 16.88,
+     "margin": 0.18,
+     "T_peak_C": 85.0,
+     "T_mean_C": 66.2,
+     "swing_K": 25.99,
+     "cooling_pct_IT": 11.921,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 9.421,
+     "d_total_power_pct": 9.191,
+     "d_margin_pts": 8.0,
+     "perf_headroom_pct_if_thermal_bound": -8.89,
+     "d_T_mean_K": -4.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.396,
+     "cycling_life_x": 0.719,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": -64411,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "CURRENT DESIGN (latch-signal predictive pump, no vents)",
+     "levels": [],
+     "mode": "predictive",
+     "guard_K": 9.36,
+     "margin": 0.1,
+     "T_peak_C": 85.0,
+     "T_mean_C": 71.0,
+     "swing_K": 22.04,
+     "cooling_pct_IT": 2.5,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.0,
+     "d_total_power_pct": 0.0,
+     "d_margin_pts": 0.0,
+     "perf_headroom_pct_if_thermal_bound": 0.0,
+     "d_T_mean_K": 0.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.0,
+     "cycling_life_x": 1.0,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": 0,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents all levels, sensor-driven (prior-art style)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "reactive",
+     "guard_K": 15.65,
+     "margin": 0.167,
+     "T_peak_C": 85.0,
+     "T_mean_C": 69.4,
+     "swing_K": 22.87,
+     "cooling_pct_IT": 7.847,
+     "actuators_pct_IT": 0.0186,
+     "valve_points": 93,
+     "cost_usd": [
+      3260,
+      13580
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 5.366,
+     "d_total_power_pct": 5.235,
+     "d_margin_pts": 6.7,
+     "perf_headroom_pct_if_thermal_bound": -7.44,
+     "d_T_mean_K": -1.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.117,
+     "cycling_life_x": 0.929,
+     "valve_failures_per_rack_yr": [
+      0.815,
+      4.073
+     ],
+     "energy_usd_per_rack_yr": -36687,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package",
+     "levels": [
+      "package"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.94,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 78.9,
+     "swing_K": 8.75,
+     "cooling_pct_IT": 0.773,
+     "actuators_pct_IT": 0.0092,
+     "valve_points": 46,
+     "cost_usd": [
+      920,
+      3680
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.718,
+     "d_total_power_pct": -1.676,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 7.9,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.589,
+     "cycling_life_x": 6.345,
+     "valve_failures_per_rack_yr": [
+      0.403,
+      2.015
+     ],
+     "energy_usd_per_rack_yr": 11745,
+     "payback_yr": [
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "label": "vents: board",
+     "levels": [
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": 4.49,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.0,
+     "swing_K": 12.8,
+     "cooling_pct_IT": 1.058,
+     "actuators_pct_IT": 0.0046,
+     "valve_points": 23,
+     "cost_usd": [
+      690,
+      2300
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.437,
+     "d_total_power_pct": -1.402,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 5.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.713,
+     "cycling_life_x": 2.965,
+     "valve_failures_per_rack_yr": [
+      0.201,
+      1.007
+     ],
+     "energy_usd_per_rack_yr": 9825,
+     "payback_yr": [
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "label": "vents: tray",
+     "levels": [
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 6.89,
+     "margin": 0.074,
+     "T_peak_C": 85.0,
+     "T_mean_C": 73.5,
+     "swing_K": 17.72,
+     "cooling_pct_IT": 1.566,
+     "actuators_pct_IT": 0.0046,
+     "valve_points": 23,
+     "cost_usd": [
+      1150,
+      4600
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.929,
+     "d_total_power_pct": -0.906,
+     "d_margin_pts": -2.6,
+     "perf_headroom_pct_if_thermal_bound": 2.89,
+     "d_T_mean_K": 2.5,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.843,
+     "cycling_life_x": 1.547,
+     "valve_failures_per_rack_yr": [
+      0.201,
+      1.007
+     ],
+     "energy_usd_per_rack_yr": 6349,
+     "payback_yr": [
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "label": "vents: rack",
+     "levels": [
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 10.29,
+     "margin": 0.11,
+     "T_peak_C": 85.0,
+     "T_mean_C": 71.2,
+     "swing_K": 22.48,
+     "cooling_pct_IT": 2.997,
+     "actuators_pct_IT": 0.0002,
+     "valve_points": 1,
+     "cost_usd": [
+      500,
+      3000
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.497,
+     "d_total_power_pct": 0.485,
+     "d_margin_pts": 1.0,
+     "perf_headroom_pct_if_thermal_bound": -1.11,
+     "d_T_mean_K": 0.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.986,
+     "cycling_life_x": 0.961,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": -3399,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board",
+     "levels": [
+      "package",
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.0,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 79.0,
+     "swing_K": 8.77,
+     "cooling_pct_IT": 0.811,
+     "actuators_pct_IT": 0.0138,
+     "valve_points": 69,
+     "cost_usd": [
+      1610,
+      5980
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.675,
+     "d_total_power_pct": -1.634,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 8.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.585,
+     "cycling_life_x": 6.316,
+     "valve_failures_per_rack_yr": [
+      0.604,
+      3.022
+     ],
+     "energy_usd_per_rack_yr": 11451,
+     "payback_yr": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "label": "vents: package+tray",
+     "levels": [
+      "package",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.94,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 78.9,
+     "swing_K": 8.75,
+     "cooling_pct_IT": 0.809,
+     "actuators_pct_IT": 0.0138,
+     "valve_points": 69,
+     "cost_usd": [
+      2070,
+      8280
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.677,
+     "d_total_power_pct": -1.636,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 7.9,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.589,
+     "cycling_life_x": 6.345,
+     "valve_failures_per_rack_yr": [
+      0.604,
+      3.022
+     ],
+     "energy_usd_per_rack_yr": 11465,
+     "payback_yr": [
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "label": "vents: package+rack",
+     "levels": [
+      "package",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.29,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 80.7,
+     "swing_K": 8.32,
+     "cooling_pct_IT": 0.776,
+     "actuators_pct_IT": 0.0094,
+     "valve_points": 47,
+     "cost_usd": [
+      1420,
+      6680
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.715,
+     "d_total_power_pct": -1.673,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 9.7,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.524,
+     "cycling_life_x": 7.017,
+     "valve_failures_per_rack_yr": [
+      0.412,
+      2.059
+     ],
+     "energy_usd_per_rack_yr": 11724,
+     "payback_yr": [
+      0.1,
+      0.6
+     ]
+    },
+    {
+     "label": "vents: board+tray",
+     "levels": [
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 4.49,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.0,
+     "swing_K": 12.8,
+     "cooling_pct_IT": 1.109,
+     "actuators_pct_IT": 0.0092,
+     "valve_points": 46,
+     "cost_usd": [
+      1840,
+      6900
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.382,
+     "d_total_power_pct": -1.348,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 5.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.713,
+     "cycling_life_x": 2.965,
+     "valve_failures_per_rack_yr": [
+      0.403,
+      2.015
+     ],
+     "energy_usd_per_rack_yr": 9447,
+     "payback_yr": [
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "label": "vents: board+rack",
+     "levels": [
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 5.17,
+     "margin": 0.055,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.9,
+     "swing_K": 12.87,
+     "cooling_pct_IT": 1.143,
+     "actuators_pct_IT": 0.0048,
+     "valve_points": 24,
+     "cost_usd": [
+      1190,
+      5300
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.352,
+     "d_total_power_pct": -1.319,
+     "d_margin_pts": -4.5,
+     "perf_headroom_pct_if_thermal_bound": 5.0,
+     "d_T_mean_K": 5.9,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.672,
+     "cycling_life_x": 2.933,
+     "valve_failures_per_rack_yr": [
+      0.21,
+      1.051
+     ],
+     "energy_usd_per_rack_yr": 9244,
+     "payback_yr": [
+      0.1,
+      0.6
+     ]
+    },
+    {
+     "label": "vents: tray+rack",
+     "levels": [
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 7.66,
+     "margin": 0.082,
+     "T_peak_C": 85.0,
+     "T_mean_C": 74.0,
+     "swing_K": 17.98,
+     "cooling_pct_IT": 1.764,
+     "actuators_pct_IT": 0.0048,
+     "valve_points": 24,
+     "cost_usd": [
+      1650,
+      7600
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.731,
+     "d_total_power_pct": -0.713,
+     "d_margin_pts": -1.8,
+     "perf_headroom_pct_if_thermal_bound": 2.0,
+     "d_T_mean_K": 3.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.815,
+     "cycling_life_x": 1.503,
+     "valve_failures_per_rack_yr": [
+      0.21,
+      1.051
+     ],
+     "energy_usd_per_rack_yr": 4997,
+     "payback_yr": [
+      0.3,
+      1.5
+     ]
+    },
+    {
+     "label": "vents: package+board+tray",
+     "levels": [
+      "package",
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.0,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 79.0,
+     "swing_K": 8.77,
+     "cooling_pct_IT": 0.848,
+     "actuators_pct_IT": 0.0184,
+     "valve_points": 92,
+     "cost_usd": [
+      2760,
+      10580
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.634,
+     "d_total_power_pct": -1.594,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 8.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.585,
+     "cycling_life_x": 6.316,
+     "valve_failures_per_rack_yr": [
+      0.806,
+      4.03
+     ],
+     "energy_usd_per_rack_yr": 11171,
+     "payback_yr": [
+      0.2,
+      0.9
+     ]
+    },
+    {
+     "label": "vents: package+board+rack",
+     "levels": [
+      "package",
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.32,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.2,
+     "swing_K": 6.14,
+     "cooling_pct_IT": 0.792,
+     "actuators_pct_IT": 0.014,
+     "valve_points": 70,
+     "cost_usd": [
+      2110,
+      8980
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.694,
+     "d_total_power_pct": -1.653,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.507,
+     "cycling_life_x": 12.885,
+     "valve_failures_per_rack_yr": [
+      0.613,
+      3.066
+     ],
+     "energy_usd_per_rack_yr": 11584,
+     "payback_yr": [
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "label": "vents: package+tray+rack",
+     "levels": [
+      "package",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.29,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 80.7,
+     "swing_K": 8.32,
+     "cooling_pct_IT": 0.811,
+     "actuators_pct_IT": 0.014,
+     "valve_points": 70,
+     "cost_usd": [
+      2570,
+      11280
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.675,
+     "d_total_power_pct": -1.634,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 9.7,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.524,
+     "cycling_life_x": 7.017,
+     "valve_failures_per_rack_yr": [
+      0.613,
+      3.066
+     ],
+     "energy_usd_per_rack_yr": 11451,
+     "payback_yr": [
+      0.2,
+      1.0
+     ]
+    },
+    {
+     "label": "vents: board+tray+rack",
+     "levels": [
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 5.17,
+     "margin": 0.055,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.9,
+     "swing_K": 12.87,
+     "cooling_pct_IT": 1.195,
+     "actuators_pct_IT": 0.0094,
+     "valve_points": 47,
+     "cost_usd": [
+      2340,
+      9900
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.296,
+     "d_total_power_pct": -1.264,
+     "d_margin_pts": -4.5,
+     "perf_headroom_pct_if_thermal_bound": 5.0,
+     "d_T_mean_K": 5.9,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.672,
+     "cycling_life_x": 2.933,
+     "valve_failures_per_rack_yr": [
+      0.412,
+      2.059
+     ],
+     "energy_usd_per_rack_yr": 8858,
+     "payback_yr": [
+      0.3,
+      1.1
+     ]
+    },
+    {
+     "label": "vents: package+board+tray+rack",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.32,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.2,
+     "swing_K": 6.14,
+     "cooling_pct_IT": 0.827,
+     "actuators_pct_IT": 0.0186,
+     "valve_points": 93,
+     "cost_usd": [
+      3260,
+      13580
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.654,
+     "d_total_power_pct": -1.614,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.507,
+     "cycling_life_x": 12.885,
+     "valve_failures_per_rack_yr": [
+      0.815,
+      4.073
+     ],
+     "energy_usd_per_rack_yr": 11311,
+     "payback_yr": [
+      0.3,
+      1.2
+     ]
+    },
+    {
+     "label": "WHOLE SYSTEM ENCLOSED (all levels, one controller, 0.2 s look-ahead)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.01,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.4,
+     "swing_K": 7.92,
+     "cooling_pct_IT": 0.652,
+     "actuators_pct_IT": 0.0186,
+     "valve_points": 93,
+     "cost_usd": [
+      5260,
+      23580
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.829,
+     "d_total_power_pct": -1.784,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.5,
+     "cycling_life_x": 7.744,
+     "valve_failures_per_rack_yr": [
+      0.815,
+      4.073
+     ],
+     "energy_usd_per_rack_yr": 12502,
+     "payback_yr": [
+      0.4,
+      1.9
+     ]
+    }
+   ]
+  },
+  "Gen-2 Value T4 (liquid, 46 pkgs/rack)|mixed inference": {
+   "current_guard_K": 5.02,
+   "static_margin": 0.0,
+   "rows": [
+    {
+     "label": "industry reactive (no vents, sensor-driven)",
+     "levels": [],
+     "mode": "reactive",
+     "guard_K": 9.09,
+     "margin": 0.181,
+     "T_peak_C": 85.0,
+     "T_mean_C": 69.5,
+     "swing_K": 18.28,
+     "cooling_pct_IT": 4.493,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 1.993,
+     "d_total_power_pct": 1.944,
+     "d_margin_pts": 8.1,
+     "perf_headroom_pct_if_thermal_bound": -9.0,
+     "d_T_mean_K": -2.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.179,
+     "cycling_life_x": 0.915,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": -13624,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "CURRENT DESIGN (latch-signal predictive pump, no vents)",
+     "levels": [],
+     "mode": "predictive",
+     "guard_K": 5.02,
+     "margin": 0.1,
+     "T_peak_C": 85.0,
+     "T_mean_C": 71.9,
+     "swing_K": 17.49,
+     "cooling_pct_IT": 2.5,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.0,
+     "d_total_power_pct": 0.0,
+     "d_margin_pts": 0.0,
+     "perf_headroom_pct_if_thermal_bound": 0.0,
+     "d_T_mean_K": 0.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.0,
+     "cycling_life_x": 1.0,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": 0,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents all levels, sensor-driven (prior-art style)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "reactive",
+     "guard_K": 12.52,
+     "margin": 0.249,
+     "T_peak_C": 85.0,
+     "T_mean_C": 72.5,
+     "swing_K": 14.24,
+     "cooling_pct_IT": 7.701,
+     "actuators_pct_IT": 0.0186,
+     "valve_points": 93,
+     "cost_usd": [
+      3260,
+      13580
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 5.22,
+     "d_total_power_pct": 5.093,
+     "d_margin_pts": 14.9,
+     "perf_headroom_pct_if_thermal_bound": -16.56,
+     "d_T_mean_K": 0.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.96,
+     "cycling_life_x": 1.509,
+     "valve_failures_per_rack_yr": [
+      0.815,
+      4.073
+     ],
+     "energy_usd_per_rack_yr": -35692,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package",
+     "levels": [
+      "package"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.09,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 75.8,
+     "swing_K": 16.24,
+     "cooling_pct_IT": 1.462,
+     "actuators_pct_IT": 0.0092,
+     "valve_points": 46,
+     "cost_usd": [
+      920,
+      3680
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.029,
+     "d_total_power_pct": -1.004,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.9,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.769,
+     "cycling_life_x": 1.16,
+     "valve_failures_per_rack_yr": [
+      0.403,
+      2.015
+     ],
+     "energy_usd_per_rack_yr": 7036,
+     "payback_yr": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "label": "vents: board",
+     "levels": [
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.41,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 74.4,
+     "swing_K": 16.56,
+     "cooling_pct_IT": 1.729,
+     "actuators_pct_IT": 0.0046,
+     "valve_points": 23,
+     "cost_usd": [
+      690,
+      2300
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.766,
+     "d_total_power_pct": -0.747,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.5,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.844,
+     "cycling_life_x": 1.115,
+     "valve_failures_per_rack_yr": [
+      0.201,
+      1.007
+     ],
+     "energy_usd_per_rack_yr": 5235,
+     "payback_yr": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "label": "vents: tray",
+     "levels": [
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 3.61,
+     "margin": 0.072,
+     "T_peak_C": 85.0,
+     "T_mean_C": 73.1,
+     "swing_K": 16.92,
+     "cooling_pct_IT": 2.083,
+     "actuators_pct_IT": 0.0046,
+     "valve_points": 23,
+     "cost_usd": [
+      1150,
+      4600
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.412,
+     "d_total_power_pct": -0.402,
+     "d_margin_pts": -2.8,
+     "perf_headroom_pct_if_thermal_bound": 3.11,
+     "d_T_mean_K": 1.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.922,
+     "cycling_life_x": 1.069,
+     "valve_failures_per_rack_yr": [
+      0.201,
+      1.007
+     ],
+     "energy_usd_per_rack_yr": 2817,
+     "payback_yr": [
+      0.4,
+      1.6
+     ]
+    },
+    {
+     "label": "vents: rack",
+     "levels": [
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 7.66,
+     "margin": 0.153,
+     "T_peak_C": 85.0,
+     "T_mean_C": 73.7,
+     "swing_K": 16.56,
+     "cooling_pct_IT": 3.191,
+     "actuators_pct_IT": 0.0002,
+     "valve_points": 1,
+     "cost_usd": [
+      500,
+      3000
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.691,
+     "d_total_power_pct": 0.674,
+     "d_margin_pts": 5.3,
+     "perf_headroom_pct_if_thermal_bound": -5.89,
+     "d_T_mean_K": 1.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.885,
+     "cycling_life_x": 1.115,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": -4723,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board",
+     "levels": [
+      "package",
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.18,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.1,
+     "swing_K": 16.26,
+     "cooling_pct_IT": 1.519,
+     "actuators_pct_IT": 0.0138,
+     "valve_points": 69,
+     "cost_usd": [
+      1610,
+      5980
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.967,
+     "d_total_power_pct": -0.943,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 4.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.753,
+     "cycling_life_x": 1.157,
+     "valve_failures_per_rack_yr": [
+      0.604,
+      3.022
+     ],
+     "energy_usd_per_rack_yr": 6609,
+     "payback_yr": [
+      0.2,
+      0.9
+     ]
+    },
+    {
+     "label": "vents: package+tray",
+     "levels": [
+      "package",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.09,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 75.8,
+     "swing_K": 16.24,
+     "cooling_pct_IT": 1.532,
+     "actuators_pct_IT": 0.0138,
+     "valve_points": 69,
+     "cost_usd": [
+      2070,
+      8280
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.954,
+     "d_total_power_pct": -0.931,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.9,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.769,
+     "cycling_life_x": 1.16,
+     "valve_failures_per_rack_yr": [
+      0.604,
+      3.022
+     ],
+     "energy_usd_per_rack_yr": 6524,
+     "payback_yr": [
+      0.3,
+      1.3
+     ]
+    },
+    {
+     "label": "vents: package+rack",
+     "levels": [
+      "package",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.88,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.1,
+     "swing_K": 11.46,
+     "cooling_pct_IT": 1.283,
+     "actuators_pct_IT": 0.0094,
+     "valve_points": 47,
+     "cost_usd": [
+      1420,
+      6680
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.208,
+     "d_total_power_pct": -1.179,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 9.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.543,
+     "cycling_life_x": 2.329,
+     "valve_failures_per_rack_yr": [
+      0.412,
+      2.059
+     ],
+     "energy_usd_per_rack_yr": 8262,
+     "payback_yr": [
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "label": "vents: board+tray",
+     "levels": [
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.41,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 74.4,
+     "swing_K": 16.56,
+     "cooling_pct_IT": 1.811,
+     "actuators_pct_IT": 0.0092,
+     "valve_points": 46,
+     "cost_usd": [
+      1840,
+      6900
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.68,
+     "d_total_power_pct": -0.663,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.5,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.844,
+     "cycling_life_x": 1.115,
+     "valve_failures_per_rack_yr": [
+      0.403,
+      2.015
+     ],
+     "energy_usd_per_rack_yr": 4646,
+     "payback_yr": [
+      0.4,
+      1.5
+     ]
+    },
+    {
+     "label": "vents: board+rack",
+     "levels": [
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 4.26,
+     "margin": 0.085,
+     "T_peak_C": 85.0,
+     "T_mean_C": 78.1,
+     "swing_K": 10.82,
+     "cooling_pct_IT": 1.805,
+     "actuators_pct_IT": 0.0048,
+     "valve_points": 24,
+     "cost_usd": [
+      1190,
+      5300
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.69,
+     "d_total_power_pct": -0.673,
+     "d_margin_pts": -1.5,
+     "perf_headroom_pct_if_thermal_bound": 1.67,
+     "d_T_mean_K": 6.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.66,
+     "cycling_life_x": 2.613,
+     "valve_failures_per_rack_yr": [
+      0.21,
+      1.051
+     ],
+     "energy_usd_per_rack_yr": 4716,
+     "payback_yr": [
+      0.3,
+      1.1
+     ]
+    },
+    {
+     "label": "vents: tray+rack",
+     "levels": [
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 5.58,
+     "margin": 0.111,
+     "T_peak_C": 85.0,
+     "T_mean_C": 75.7,
+     "swing_K": 15.0,
+     "cooling_pct_IT": 2.323,
+     "actuators_pct_IT": 0.0048,
+     "valve_points": 24,
+     "cost_usd": [
+      1650,
+      7600
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.172,
+     "d_total_power_pct": -0.168,
+     "d_margin_pts": 1.1,
+     "perf_headroom_pct_if_thermal_bound": -1.22,
+     "d_T_mean_K": 3.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.774,
+     "cycling_life_x": 1.36,
+     "valve_failures_per_rack_yr": [
+      0.21,
+      1.051
+     ],
+     "energy_usd_per_rack_yr": 1177,
+     "payback_yr": [
+      1.4,
+      6.5
+     ]
+    },
+    {
+     "label": "vents: package+board+tray",
+     "levels": [
+      "package",
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.18,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.1,
+     "swing_K": 16.26,
+     "cooling_pct_IT": 1.588,
+     "actuators_pct_IT": 0.0184,
+     "valve_points": 92,
+     "cost_usd": [
+      2760,
+      10580
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.894,
+     "d_total_power_pct": -0.872,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 4.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.753,
+     "cycling_life_x": 1.157,
+     "valve_failures_per_rack_yr": [
+      0.806,
+      4.03
+     ],
+     "energy_usd_per_rack_yr": 6111,
+     "payback_yr": [
+      0.5,
+      1.7
+     ]
+    },
+    {
+     "label": "vents: package+board+rack",
+     "levels": [
+      "package",
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.09,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.5,
+     "swing_K": 3.83,
+     "cooling_pct_IT": 1.287,
+     "actuators_pct_IT": 0.014,
+     "valve_points": 70,
+     "cost_usd": [
+      2110,
+      8980
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.199,
+     "d_total_power_pct": -1.17,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.496,
+     "cycling_life_x": 20.854,
+     "valve_failures_per_rack_yr": [
+      0.613,
+      3.066
+     ],
+     "energy_usd_per_rack_yr": 8199,
+     "payback_yr": [
+      0.3,
+      1.1
+     ]
+    },
+    {
+     "label": "vents: package+tray+rack",
+     "levels": [
+      "package",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.88,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.1,
+     "swing_K": 11.46,
+     "cooling_pct_IT": 1.341,
+     "actuators_pct_IT": 0.014,
+     "valve_points": 70,
+     "cost_usd": [
+      2570,
+      11280
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.145,
+     "d_total_power_pct": -1.117,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 9.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.543,
+     "cycling_life_x": 2.329,
+     "valve_failures_per_rack_yr": [
+      0.613,
+      3.066
+     ],
+     "energy_usd_per_rack_yr": 7828,
+     "payback_yr": [
+      0.3,
+      1.4
+     ]
+    },
+    {
+     "label": "vents: board+tray+rack",
+     "levels": [
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 4.26,
+     "margin": 0.085,
+     "T_peak_C": 85.0,
+     "T_mean_C": 78.1,
+     "swing_K": 10.82,
+     "cooling_pct_IT": 1.887,
+     "actuators_pct_IT": 0.0094,
+     "valve_points": 47,
+     "cost_usd": [
+      2340,
+      9900
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.604,
+     "d_total_power_pct": -0.589,
+     "d_margin_pts": -1.5,
+     "perf_headroom_pct_if_thermal_bound": 1.67,
+     "d_T_mean_K": 6.2,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.66,
+     "cycling_life_x": 2.613,
+     "valve_failures_per_rack_yr": [
+      0.412,
+      2.059
+     ],
+     "energy_usd_per_rack_yr": 4128,
+     "payback_yr": [
+      0.6,
+      2.4
+     ]
+    },
+    {
+     "label": "vents: package+board+tray+rack",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 2.09,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.5,
+     "swing_K": 3.83,
+     "cooling_pct_IT": 1.343,
+     "actuators_pct_IT": 0.0186,
+     "valve_points": 93,
+     "cost_usd": [
+      3260,
+      13580
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.138,
+     "d_total_power_pct": -1.11,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 10.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.496,
+     "cycling_life_x": 20.854,
+     "valve_failures_per_rack_yr": [
+      0.815,
+      4.073
+     ],
+     "energy_usd_per_rack_yr": 7779,
+     "payback_yr": [
+      0.4,
+      1.7
+     ]
+    },
+    {
+     "label": "WHOLE SYSTEM ENCLOSED (all levels, one controller, 0.2 s look-ahead)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.01,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 4.8,
+     "cooling_pct_IT": 1.091,
+     "actuators_pct_IT": 0.0186,
+     "valve_points": 93,
+     "cost_usd": [
+      5260,
+      23580
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -1.39,
+     "d_total_power_pct": -1.356,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 11.5,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.468,
+     "cycling_life_x": 13.277,
+     "valve_failures_per_rack_yr": [
+      0.815,
+      4.073
+     ],
+     "energy_usd_per_rack_yr": 9503,
+     "payback_yr": [
+      0.6,
+      2.5
+     ]
+    }
+   ]
+  },
+  "Gen-2 Value T2 workstation (air, 1 pkg)|training (synchronised)": {
+   "current_guard_K": 0.83,
+   "static_margin": 0.0,
+   "rows": [
+    {
+     "label": "industry reactive (no vents, sensor-driven)",
+     "levels": [],
+     "mode": "reactive",
+     "guard_K": 10.03,
+     "margin": 1.208,
+     "T_peak_C": 85.0,
+     "T_mean_C": 74.7,
+     "swing_K": 18.48,
+     "cooling_pct_IT": 11.494,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 7.494,
+     "d_total_power_pct": 7.206,
+     "d_margin_pts": 110.8,
+     "perf_headroom_pct_if_thermal_bound": -123.11,
+     "d_T_mean_K": -6.1,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.496,
+     "cycling_life_x": 0.254,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": -101,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "CURRENT DESIGN (latch-signal predictive pump, no vents)",
+     "levels": [],
+     "mode": "predictive",
+     "guard_K": 0.83,
+     "margin": 0.1,
+     "T_peak_C": 85.0,
+     "T_mean_C": 80.8,
+     "swing_K": 9.31,
+     "cooling_pct_IT": 4.0,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.0,
+     "d_total_power_pct": 0.0,
+     "d_margin_pts": 0.0,
+     "perf_headroom_pct_if_thermal_bound": 0.0,
+     "d_T_mean_K": 0.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.0,
+     "cycling_life_x": 1.0,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": 0,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents all levels, sensor-driven (prior-art style)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "reactive",
+     "guard_K": 9.03,
+     "margin": 1.088,
+     "T_peak_C": 85.0,
+     "T_mean_C": 76.2,
+     "swing_K": 16.13,
+     "cooling_pct_IT": 11.046,
+     "actuators_pct_IT": 0.4,
+     "valve_points": 4,
+     "cost_usd": [
+      600,
+      3380
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 7.446,
+     "d_total_power_pct": 7.16,
+     "d_margin_pts": 98.8,
+     "perf_headroom_pct_if_thermal_bound": -109.78,
+     "d_T_mean_K": -4.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.353,
+     "cycling_life_x": 0.333,
+     "valve_failures_per_rack_yr": [
+      0.035,
+      0.175
+     ],
+     "energy_usd_per_rack_yr": -100,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package",
+     "levels": [
+      "package"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.11,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 3.49,
+     "cooling_pct_IT": 4.523,
+     "actuators_pct_IT": 0.1,
+     "valve_points": 1,
+     "cost_usd": [
+      20,
+      80
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.623,
+     "d_total_power_pct": 0.599,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.846,
+     "cycling_life_x": 7.116,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": -8,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: board",
+     "levels": [
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.46,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.2,
+     "swing_K": 4.61,
+     "cooling_pct_IT": 3.991,
+     "actuators_pct_IT": 0.1,
+     "valve_points": 1,
+     "cost_usd": [
+      30,
+      100
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.091,
+     "d_total_power_pct": 0.088,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.914,
+     "cycling_life_x": 4.078,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": -1,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: tray",
+     "levels": [
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.3,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.4,
+     "swing_K": 5.85,
+     "cooling_pct_IT": 4.104,
+     "actuators_pct_IT": 0.1,
+     "valve_points": 1,
+     "cost_usd": [
+      50,
+      200
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.204,
+     "d_total_power_pct": 0.196,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 0.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.962,
+     "cycling_life_x": 2.533,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": -3,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: rack",
+     "levels": [
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.83,
+     "margin": 0.1,
+     "T_peak_C": 85.0,
+     "T_mean_C": 80.8,
+     "swing_K": 9.31,
+     "cooling_pct_IT": 4.2,
+     "actuators_pct_IT": 0.1,
+     "valve_points": 1,
+     "cost_usd": [
+      500,
+      3000
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.3,
+     "d_total_power_pct": 0.288,
+     "d_margin_pts": 0.0,
+     "perf_headroom_pct_if_thermal_bound": 0.0,
+     "d_T_mean_K": 0.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.0,
+     "cycling_life_x": 1.0,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": -4,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board",
+     "levels": [
+      "package",
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.11,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 3.49,
+     "cooling_pct_IT": 4.738,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      50,
+      180
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.938,
+     "d_total_power_pct": 0.902,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.846,
+     "cycling_life_x": 7.116,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": -13,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+tray",
+     "levels": [
+      "package",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.11,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 3.49,
+     "cooling_pct_IT": 4.738,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      70,
+      280
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.938,
+     "d_total_power_pct": 0.902,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.846,
+     "cycling_life_x": 7.116,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": -13,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+rack",
+     "levels": [
+      "package",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.11,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 3.49,
+     "cooling_pct_IT": 4.738,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      520,
+      3080
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.938,
+     "d_total_power_pct": 0.902,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.846,
+     "cycling_life_x": 7.116,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": -13,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: board+tray",
+     "levels": [
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.46,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.2,
+     "swing_K": 4.61,
+     "cooling_pct_IT": 4.181,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      80,
+      300
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.381,
+     "d_total_power_pct": 0.366,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.914,
+     "cycling_life_x": 4.078,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": -5,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: board+rack",
+     "levels": [
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.46,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.2,
+     "swing_K": 4.61,
+     "cooling_pct_IT": 4.181,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      530,
+      3100
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.381,
+     "d_total_power_pct": 0.366,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.914,
+     "cycling_life_x": 4.078,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": -5,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: tray+rack",
+     "levels": [
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.3,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.4,
+     "swing_K": 5.85,
+     "cooling_pct_IT": 4.299,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      550,
+      3200
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.499,
+     "d_total_power_pct": 0.48,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 0.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.962,
+     "cycling_life_x": 2.533,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": -7,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board+tray",
+     "levels": [
+      "package",
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.11,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 3.49,
+     "cooling_pct_IT": 4.954,
+     "actuators_pct_IT": 0.3,
+     "valve_points": 3,
+     "cost_usd": [
+      100,
+      380
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 1.254,
+     "d_total_power_pct": 1.206,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.846,
+     "cycling_life_x": 7.116,
+     "valve_failures_per_rack_yr": [
+      0.026,
+      0.131
+     ],
+     "energy_usd_per_rack_yr": -17,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board+rack",
+     "levels": [
+      "package",
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.11,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 3.49,
+     "cooling_pct_IT": 4.954,
+     "actuators_pct_IT": 0.3,
+     "valve_points": 3,
+     "cost_usd": [
+      550,
+      3180
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 1.254,
+     "d_total_power_pct": 1.206,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.846,
+     "cycling_life_x": 7.116,
+     "valve_failures_per_rack_yr": [
+      0.026,
+      0.131
+     ],
+     "energy_usd_per_rack_yr": -17,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+tray+rack",
+     "levels": [
+      "package",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.11,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 3.49,
+     "cooling_pct_IT": 4.954,
+     "actuators_pct_IT": 0.3,
+     "valve_points": 3,
+     "cost_usd": [
+      570,
+      3280
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 1.254,
+     "d_total_power_pct": 1.206,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.846,
+     "cycling_life_x": 7.116,
+     "valve_failures_per_rack_yr": [
+      0.026,
+      0.131
+     ],
+     "energy_usd_per_rack_yr": -17,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: board+tray+rack",
+     "levels": [
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.46,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.2,
+     "swing_K": 4.61,
+     "cooling_pct_IT": 4.371,
+     "actuators_pct_IT": 0.3,
+     "valve_points": 3,
+     "cost_usd": [
+      580,
+      3300
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.671,
+     "d_total_power_pct": 0.645,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.914,
+     "cycling_life_x": 4.078,
+     "valve_failures_per_rack_yr": [
+      0.026,
+      0.131
+     ],
+     "energy_usd_per_rack_yr": -9,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board+tray+rack",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.11,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 83.4,
+     "swing_K": 3.49,
+     "cooling_pct_IT": 5.169,
+     "actuators_pct_IT": 0.4,
+     "valve_points": 4,
+     "cost_usd": [
+      600,
+      3380
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 1.569,
+     "d_total_power_pct": 1.509,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 2.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.846,
+     "cycling_life_x": 7.116,
+     "valve_failures_per_rack_yr": [
+      0.035,
+      0.175
+     ],
+     "energy_usd_per_rack_yr": -21,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "WHOLE SYSTEM ENCLOSED (all levels, one controller, 1.0 s look-ahead)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -2.07,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 80.2,
+     "swing_K": 6.58,
+     "cooling_pct_IT": 6.085,
+     "actuators_pct_IT": 0.4,
+     "valve_points": 4,
+     "cost_usd": [
+      2600,
+      13380
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 2.485,
+     "d_total_power_pct": 2.389,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": -0.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.04,
+     "cycling_life_x": 2.002,
+     "valve_failures_per_rack_yr": [
+      0.035,
+      0.175
+     ],
+     "energy_usd_per_rack_yr": -33,
+     "payback_yr": [
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  "Gen-2 Value T2 workstation (air, 1 pkg)|mixed inference": {
+   "current_guard_K": 1.27,
+   "static_margin": 0.0,
+   "rows": [
+    {
+     "label": "industry reactive (no vents, sensor-driven)",
+     "levels": [],
+     "mode": "reactive",
+     "guard_K": 5.87,
+     "margin": 0.462,
+     "T_peak_C": 85.0,
+     "T_mean_C": 77.9,
+     "swing_K": 14.85,
+     "cooling_pct_IT": 5.979,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 1.979,
+     "d_total_power_pct": 1.903,
+     "d_margin_pts": 36.2,
+     "perf_headroom_pct_if_thermal_bound": -40.22,
+     "d_T_mean_K": -2.7,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.193,
+     "cycling_life_x": 0.306,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": -27,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "CURRENT DESIGN (latch-signal predictive pump, no vents)",
+     "levels": [],
+     "mode": "predictive",
+     "guard_K": 1.27,
+     "margin": 0.1,
+     "T_peak_C": 85.0,
+     "T_mean_C": 80.6,
+     "swing_K": 8.22,
+     "cooling_pct_IT": 4.0,
+     "actuators_pct_IT": 0.0,
+     "valve_points": 0,
+     "cost_usd": [
+      0,
+      0
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.0,
+     "d_total_power_pct": 0.0,
+     "d_margin_pts": 0.0,
+     "perf_headroom_pct_if_thermal_bound": 0.0,
+     "d_T_mean_K": 0.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.0,
+     "cycling_life_x": 1.0,
+     "valve_failures_per_rack_yr": [
+      0.0,
+      0.0
+     ],
+     "energy_usd_per_rack_yr": 0,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents all levels, sensor-driven (prior-art style)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "reactive",
+     "guard_K": 6.1,
+     "margin": 0.481,
+     "T_peak_C": 85.0,
+     "T_mean_C": 79.0,
+     "swing_K": 12.48,
+     "cooling_pct_IT": 6.994,
+     "actuators_pct_IT": 0.4,
+     "valve_points": 4,
+     "cost_usd": [
+      600,
+      3380
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 3.394,
+     "d_total_power_pct": 3.263,
+     "d_margin_pts": 38.1,
+     "perf_headroom_pct_if_thermal_bound": -42.33,
+     "d_T_mean_K": -1.6,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.11,
+     "cycling_life_x": 0.434,
+     "valve_failures_per_rack_yr": [
+      0.035,
+      0.175
+     ],
+     "energy_usd_per_rack_yr": -46,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package",
+     "levels": [
+      "package"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.16,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 84.4,
+     "swing_K": 2.22,
+     "cooling_pct_IT": 3.648,
+     "actuators_pct_IT": 0.1,
+     "valve_points": 1,
+     "cost_usd": [
+      20,
+      80
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.252,
+     "d_total_power_pct": -0.242,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.783,
+     "cycling_life_x": 13.71,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": 3,
+     "payback_yr": [
+      6.7,
+      26.7
+     ]
+    },
+    {
+     "label": "vents: board",
+     "levels": [
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.05,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.0,
+     "swing_K": 6.33,
+     "cooling_pct_IT": 3.73,
+     "actuators_pct_IT": 0.1,
+     "valve_points": 1,
+     "cost_usd": [
+      30,
+      100
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.17,
+     "d_total_power_pct": -0.163,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.913,
+     "cycling_life_x": 1.686,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": 2,
+     "payback_yr": [
+      15.0,
+      50.0
+     ]
+    },
+    {
+     "label": "vents: tray",
+     "levels": [
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.3,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.6,
+     "swing_K": 6.5,
+     "cooling_pct_IT": 3.789,
+     "actuators_pct_IT": 0.1,
+     "valve_points": 1,
+     "cost_usd": [
+      50,
+      200
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": -0.111,
+     "d_total_power_pct": -0.107,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.937,
+     "cycling_life_x": 1.599,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": 1,
+     "payback_yr": [
+      50.0,
+      200.0
+     ]
+    },
+    {
+     "label": "vents: rack",
+     "levels": [
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 1.27,
+     "margin": 0.1,
+     "T_peak_C": 85.0,
+     "T_mean_C": 80.6,
+     "swing_K": 8.22,
+     "cooling_pct_IT": 4.2,
+     "actuators_pct_IT": 0.1,
+     "valve_points": 1,
+     "cost_usd": [
+      500,
+      3000
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.3,
+     "d_total_power_pct": 0.288,
+     "d_margin_pts": 0.0,
+     "perf_headroom_pct_if_thermal_bound": 0.0,
+     "d_T_mean_K": 0.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 1.0,
+     "cycling_life_x": 1.0,
+     "valve_failures_per_rack_yr": [
+      0.009,
+      0.044
+     ],
+     "energy_usd_per_rack_yr": -4,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board",
+     "levels": [
+      "package",
+      "board"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.16,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 84.4,
+     "swing_K": 2.22,
+     "cooling_pct_IT": 3.822,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      50,
+      180
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.022,
+     "d_total_power_pct": 0.021,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.783,
+     "cycling_life_x": 13.71,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": 0,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+tray",
+     "levels": [
+      "package",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.16,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 84.4,
+     "swing_K": 2.22,
+     "cooling_pct_IT": 3.822,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      70,
+      280
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.022,
+     "d_total_power_pct": 0.021,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.783,
+     "cycling_life_x": 13.71,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": 0,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+rack",
+     "levels": [
+      "package",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.16,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 84.4,
+     "swing_K": 2.22,
+     "cooling_pct_IT": 3.822,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      520,
+      3080
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.022,
+     "d_total_power_pct": 0.021,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.783,
+     "cycling_life_x": 13.71,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": 0,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: board+tray",
+     "levels": [
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.05,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.0,
+     "swing_K": 6.33,
+     "cooling_pct_IT": 3.907,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      80,
+      300
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.107,
+     "d_total_power_pct": 0.103,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.913,
+     "cycling_life_x": 1.686,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": -1,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: board+rack",
+     "levels": [
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.05,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.0,
+     "swing_K": 6.33,
+     "cooling_pct_IT": 3.907,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      530,
+      3100
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.107,
+     "d_total_power_pct": 0.103,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.913,
+     "cycling_life_x": 1.686,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": -1,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: tray+rack",
+     "levels": [
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.3,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 81.6,
+     "swing_K": 6.5,
+     "cooling_pct_IT": 3.969,
+     "actuators_pct_IT": 0.2,
+     "valve_points": 2,
+     "cost_usd": [
+      550,
+      3200
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.169,
+     "d_total_power_pct": 0.162,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.0,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.937,
+     "cycling_life_x": 1.599,
+     "valve_failures_per_rack_yr": [
+      0.018,
+      0.088
+     ],
+     "energy_usd_per_rack_yr": -2,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board+tray",
+     "levels": [
+      "package",
+      "board",
+      "tray"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.16,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 84.4,
+     "swing_K": 2.22,
+     "cooling_pct_IT": 3.995,
+     "actuators_pct_IT": 0.3,
+     "valve_points": 3,
+     "cost_usd": [
+      100,
+      380
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.295,
+     "d_total_power_pct": 0.284,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.783,
+     "cycling_life_x": 13.71,
+     "valve_failures_per_rack_yr": [
+      0.026,
+      0.131
+     ],
+     "energy_usd_per_rack_yr": -4,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board+rack",
+     "levels": [
+      "package",
+      "board",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.16,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 84.4,
+     "swing_K": 2.22,
+     "cooling_pct_IT": 3.995,
+     "actuators_pct_IT": 0.3,
+     "valve_points": 3,
+     "cost_usd": [
+      550,
+      3180
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.295,
+     "d_total_power_pct": 0.284,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.783,
+     "cycling_life_x": 13.71,
+     "valve_failures_per_rack_yr": [
+      0.026,
+      0.131
+     ],
+     "energy_usd_per_rack_yr": -4,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+tray+rack",
+     "levels": [
+      "package",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.16,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 84.4,
+     "swing_K": 2.22,
+     "cooling_pct_IT": 3.995,
+     "actuators_pct_IT": 0.3,
+     "valve_points": 3,
+     "cost_usd": [
+      570,
+      3280
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.295,
+     "d_total_power_pct": 0.284,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.783,
+     "cycling_life_x": 13.71,
+     "valve_failures_per_rack_yr": [
+      0.026,
+      0.131
+     ],
+     "energy_usd_per_rack_yr": -4,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: board+tray+rack",
+     "levels": [
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -0.05,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.0,
+     "swing_K": 6.33,
+     "cooling_pct_IT": 4.085,
+     "actuators_pct_IT": 0.3,
+     "valve_points": 3,
+     "cost_usd": [
+      580,
+      3300
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.385,
+     "d_total_power_pct": 0.37,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.913,
+     "cycling_life_x": 1.686,
+     "valve_failures_per_rack_yr": [
+      0.026,
+      0.131
+     ],
+     "energy_usd_per_rack_yr": -5,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "vents: package+board+tray+rack",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": 0.16,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 84.4,
+     "swing_K": 2.22,
+     "cooling_pct_IT": 4.169,
+     "actuators_pct_IT": 0.4,
+     "valve_points": 4,
+     "cost_usd": [
+      600,
+      3380
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 0.569,
+     "d_total_power_pct": 0.547,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 3.8,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.783,
+     "cycling_life_x": 13.71,
+     "valve_failures_per_rack_yr": [
+      0.035,
+      0.175
+     ],
+     "energy_usd_per_rack_yr": -8,
+     "payback_yr": [
+      null,
+      null
+     ]
+    },
+    {
+     "label": "WHOLE SYSTEM ENCLOSED (all levels, one controller, 1.0 s look-ahead)",
+     "levels": [
+      "package",
+      "board",
+      "tray",
+      "rack"
+     ],
+     "mode": "predictive",
+     "guard_K": -1.1,
+     "margin": 0.05,
+     "T_peak_C": 85.0,
+     "T_mean_C": 82.0,
+     "swing_K": 4.62,
+     "cooling_pct_IT": 4.969,
+     "actuators_pct_IT": 0.4,
+     "valve_points": 4,
+     "cost_usd": [
+      2600,
+      13380
+     ],
+     "iters": 10,
+     "d_cooling_pct_IT": 1.369,
+     "d_total_power_pct": 1.316,
+     "d_margin_pts": -5.0,
+     "perf_headroom_pct_if_thermal_bound": 5.56,
+     "d_T_mean_K": 1.4,
+     "d_T_peak_K": 0.0,
+     "wearout_life_x": 0.913,
+     "cycling_life_x": 3.166,
+     "valve_failures_per_rack_yr": [
+      0.035,
+      0.175
+     ],
+     "energy_usd_per_rack_yr": -18,
+     "payback_yr": [
+      null,
+      null
+     ]
+    }
+   ]
+  }
+ },
+ "second_method": {
+  "Gen-2 Best T4 (liquid, 7 pkgs/rack)|training (synchronised)": {
+   "package": 0.082,
+   "rack": -0.049,
+   "package+board+tray+rack": 0.183
+  },
+  "Gen-2 Best T4 (liquid, 7 pkgs/rack)|mixed inference": {
+   "package": -0.002,
+   "rack": -0.436,
+   "package+board+tray+rack": -0.341
+  },
+  "Gen-2 Value T4 (liquid, 46 pkgs/rack)|training (synchronised)": {
+   "package": 0.103,
+   "rack": -0.045,
+   "package+board+tray+rack": 0.139
+  },
+  "Gen-2 Value T4 (liquid, 46 pkgs/rack)|mixed inference": {
+   "package": 0.056,
+   "rack": -0.425,
+   "package+board+tray+rack": -0.45
+  },
+  "Gen-2 Value T2 workstation (air, 1 pkg)|training (synchronised)": {
+   "package": 0.005,
+   "rack": 0.2,
+   "package+board+tray+rack": 0.577
+  },
+  "Gen-2 Value T2 workstation (air, 1 pkg)|mixed inference": {
+   "package": -0.187,
+   "rack": 0.2,
+   "package+board+tray+rack": 0.358
+  },
+  "step_overshoot_K_first_order": {
+   "pump only (2 s)": 4.88,
+   "package valve (0.2 s)": 1.22,
+   "reactive (sensor 1 s + pkg 1 s + pump 2 s)": 5.85
+  }
+ }
+}

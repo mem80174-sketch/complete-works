@@ -1,0 +1,13 @@
+{
+ "name": "Cuda replacement and Hybrid GPU runtime",
+ "verdict": "Can't be known without a lab",
+ "code": [
+  "08-gpu-bridge/gb2.py"
+ ],
+ "summary": [
+  "What it claims: a sealed zone that matches program instructions between a vendor platform and the native platform, and a runtime with encrypted staging.",
+  "Baseline: hardware-encrypted GPU computing, which published tests put below 7 percent overhead for most typical language-model queries.",
+  "Result: encrypting and decrypting a 1 MB program once took 1.5 milliseconds here. If staging runs on hardware like today's confidential GPUs, the native platform would need to be about 7 percent faster to come out ahead. There is no native platform to measure.",
+  "Changed from the first pass: the verdict stays. The first pass encrypted whole data matrices for every calculation, which overstated the cost of translating instructions."
+ ]
+}

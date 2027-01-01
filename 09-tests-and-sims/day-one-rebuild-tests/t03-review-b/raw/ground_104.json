@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "version": "Ground power generator (rocket-derived turbine)",
+      "message_ids": ";",
+      "outcome": "loses",
+      "key_result": "Air-breathing rocket-derived turbine: 44% LHV eff, LCOE ~USD 0.088/kWh (oxy-fuel ~USD 0.097/kWh with O2 plant) vs GE 7HA.03 combined cycle at 64.0% LHV and ~USD 0.041/kWh",
+      "baseline": "GE Vernova 7HA.03 combined-cycle gas turbine (64.0% LHV, 25,000 hr overhaul, GE Fact Sheet)",
+      "break_even": "Needs >=60% LHV efficiency AND >=15,000 hr hot-section overhaul life to match CCGT; only competitive as ultra-compact emergency peaker (<50 hr/yr)",
+      "limits": "First-order LCOE at USD 4/MMBtu natural gas, 80% capacity factor; CO2 capture value not credited",
+      "data": {
+        "lcoe_7ha": 0.0412,
+        "lcoe_rocket_air": 0.0879,
+        "lcoe_rocket_oxy": 0.0972
+      }
+    },
+    {
+      "version": "High-head industrial pump (rocket turbopump derivative)",
+      "message_ids": ";",
+      "outcome": "loses",
+      "key_result": "Continuous 1 MW duty: 75% eff costs USD 853k/yr in power + short bearing life (~500 hr) vs Sulzer/Flowserve multistage centrifugal at 86% eff (USD 744k/yr, 40,000 hr life)",
+      "baseline": "Sulzer / Flowserve multistage industrial centrifugal pump (86% hydraulic eff, 40,000 hr life)",
+      "break_even": "Loses on continuous industrial duty; wins only where extreme power-to-weight matters (portable disaster dewatering or firefighting <50 hr/yr)",
+      "limits": "Cavitation and NPSH margins favor slower industrial pumps on water",
+      "data": {
+        "cost_sulzer_k": 744.2,
+        "cost_tpump_k": 853.3
+      }
+    },
+    {
+      "version": "High-flux industrial process heater and furnace burner",
+      "message_ids": ";;",
+      "outcome": "loses",
+      "key_result": "Compressing gas/O2 to rocket pressure wastes ~12% parasitic power before expanding into an atmospheric furnace; thermal eff ~78% net vs 90% for industrial recuperated oxy-fuel burner at ~5x higher capex",
+      "baseline": "Industrial recuperated natural-gas / oxy-fuel burner (Linde / Air Liquide class, 88-92% thermal eff, ~USD 80/kWth)",
+      "break_even": "Atmospheric burners already reach adiabatic flame temp without high-pressure vessel cost; only wins for niche supersonic thermal-spray coating",
+      "limits": "Does not credit unmeasured liner materials",
+      "data": {
+        "eff_rocket_net": 0.78,
+        "eff_industrial": 0.9
+      }
+    },
+    {
+      "version": "Compact high-flux heat exchanger and chiller loop from engine channels",
+      "message_ids": ";",
+      "outcome": "mixed",
+      "key_result": "Matches published printed-circuit heat exchangers (Heatric class) on extreme heat flux (>1 MW/m2), but loses on cost (~3-5x per m2) and pressure drop against standard brazed plate-fin exchangers and COP 5.5 chillers on ordinary industrial cooling",
+      "baseline": "Alfa Laval brazed plate-fin HX and industrial two-stage vapor-compression chiller (COP 5.5)",
+      "break_even": "Wins only where heat flux exceeds ~1 MW/m2 or footprint is severely constrained",
+      "limits": "First-order cost and COP comparison",
+      "data": {
+        "cop_baseline": 5.5
+      }
+    },
+    {
+      "version": "Safe engine parts mixed into other ground inventions (steel furnace, oil refinery, Dataplex)",
+      "message_ids": ";",
+      "outcome": "mixed",
+      "key_result": "Low-pressure nozzle/down-draft geometry and compact cooling channels transfer usefully to the steel furnace and refinery off-gas turbine (~47% eff, matching standard gas turbine in t07-review); high-pressure rocket combustors lose on cost and life against commercial turbines/boilers",
+      "baseline": "Commercial gas turbine (47% simple / 64% CCGT) and industrial furnace burners",
+      "break_even": "Keep low-pressure flow-shaping and cooling geometry; drop 350-bar rocket combustors for continuous ground duty",
+      "limits": "Consistent with tests/t07-review/RESULT.md",
+      "data": {
+        "refinery_offgas_eff": 0.47
+      }
+    }
+  ]
+}

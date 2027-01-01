@@ -1,0 +1,34 @@
+import csv, os
+from common import load, I
+H=os.path.dirname(os.path.abspath(__file__))
+D=load('display'); O=load('holo'); P=load('partners')
+V=O['versions']; C=D['chimney']; S=D['stack']; Pl=D['place']
+f0=lambda x:f'{x:,.0f}'; f1=lambda x:f'{x:.1f}'
+HB='Voxon VX2 (8 million voxels), FlexiVol (about 8 million color voxels), Looking Glass 16 in (83,000 pixels per view); Blaise VAST has no published specs'
+HL='acoustic trap force and scan speed assumed; 25 capsules per 512 emitters; the trapping method is a trade secret and was not modeled'
+BE=f"{f0(O['breakeven']['caps_voxon'])} capsules to match Voxon; {f0(O['breakeven']['caps_100k'])} for 100,000 voxels"
+DB='LG OLED evo C5 55 in (14.1 kg, 133 W), ASUS ROG Strix OLED XG32 (4.4 kg), iMac 24, and a monitor plus gaming PC'
+DL='lumped thermal model; panel efficacy and mass assumed; radiator and fan airflow assumed'
+rows=[
+('128','Interactive holo','projected 3D holoscreen','mixed',f"419 nits and 2.07 million pixels, but a flat floating image with no true depth",HB,'needs a volumetric layer for depth','retroreflector efficiency 42% assumed','tests/t09/holo.py'),
+('128','Interactive holo','single trap shell with retroreflectors and laser filler','loses',f"{f0(V['v2_single']['voxels'])} voxels at {f0(V['v2_single']['W'])} W",HB,BE,HL,'tests/t09/holo.py'),
+('128','Interactive holo','3 to 7 prism spheres around a central hub','loses',f"{f0(V['v3_cluster3']['voxels'])} to {f0(V['v3_cluster7']['voxels'])} voxels at {f0(V['v3_cluster3']['W'])} to {f0(V['v3_cluster7']['W'])} W; {f0(V['v3_cluster7']['per_view'])} per view for 360 degrees",HB,BE,HL,'tests/t09/holo.py'),
+('128','Interactive holo','static-field screen','depends on an unmeasured property',f"one cell steers {V['v4_static4']['indep']} particles ({f0(V['v4_static4']['voxels'])} voxels) at 25 kV; 16 cells steer {V['v4_static_cells']['indep']} ({f0(V['v4_static_cells']['voxels'])} voxels)",HB,'needs about 14 independently steered particles per cell and a current-limited supply','particle charge assumed; bench test of a multi-electrode cell needed','tests/t09/holo.py'),
+('128','Interactive holo','filed sealed housing','mixed',f"{f0(V['v5_filed_40']['voxels'])} to {f0(V['v5_filed_120']['voxels'])} voxels at {f0(V['v5_filed_80']['W'])} W plus a 2.07 million pixel background; laser filler is {f0(O['laser']['0.1']['x_class1'])}x Class 1 so it must stay sealed",HB,BE,HL,'tests/t09/holo.py'),
+('128','Interactive holo','combined latest design','mixed',f"{f0(V['v6_combined']['voxels'])} voxels at {f0(V['v6_combined']['W'])} W with static assist adding {f0((V['v6_combined']['force_gain']-1)*100)}% trap force",HB,BE,HL,'tests/t09/holo.py'),
+('128','Interactive holo','best combination','mixed',f"7 zones at 120 kHz with static assist and no laser: {f0(O['search_top'][0]['voxels'])} voxels at {f0(O['search_top'][0]['W'])} W",HB,BE,HL,'tests/t09/holo.py'),
+('040','All-in-one display','crystal monitor concept','about even',f"crystal core {P['040']['011']['rel']:.2f}x a standard chip package; needs active cooling",DB,'passive chin holds only '+f0(D['place_passive']['chin']['cap'])+' W',DL,'tests/t09/display.py'),
+('040','All-in-one display','four compute placements','mixed',f"32 in: chin {f0(Pl['32_chin']['cap'])} W, ring {f0(Pl['32_ring']['cap'])} W, spine {f0(Pl['32_spine']['cap'])} W, core {f0(Pl['32_core']['cap'])} W, combined {f0(Pl['32_spine+chin+ring']['cap'])} W",DB,'chin needs about 8 volume changes of air per second',DL,'tests/t09/display.py'),
+('040','All-in-one display','mirror stack','mixed',f"32 in: {f0(S['32_mirror_N1']['cap'])} W capacity, panel {f1(S['32_mirror_N1']['Tp'])} C, {f1(S['32_mirror_N1']['kg'])} kg",DB,'radiator of 25 W/K needed',DL,'tests/t09/display.py'),
+('040','All-in-one display','center-cooled stack','mixed',f"32 in: {f0(S['32_center_N1']['cap'])} W capacity, panel {f1(S['32_center_N1']['Tp'])} C, {f1(S['32_center_N1']['kg'])} kg",DB,'half the radiator drops capacity to '+f0(D['ua_sweep']['12.5'])+' W',DL,'tests/t09/display.py'),
+('040','All-in-one display','two-sided console screen','about even',f"32 in two-sided {f1(C['32_40_0_0']['kg'])} kg, {f1(C['32_40_0_0']['T'])} C",'two ASUS XG32 panels back to back (8.8 kg)','thinner glass closes the weight gap',DL,'tests/t09/display.py'),
+('040','All-in-one display','mirrored double-concave with wedge projection','mixed',f"solo off-axis {f1(D['curve']['55_1.5']['solo']['max_off'])} degrees vs {f1(D['curve']['55_0']['solo']['max_off'])} flat; wedge is {f0(D['wedge']['55']['edge_mm'])} mm deep and projects {f0(D['wedge']['55']['nits'])} nits",'flat LG C5','moving diffuser keeps the solo picture','viewing geometry only; wedge fill mass not counted','tests/t09/display.py'),
+('040','All-in-one display','spread-layer chimney screen','about even',f"55 in two-sided {f1(C['55_40_0_0']['kg'])} kg ({f1(C['55_40_0_0']['kg_face'])} per face), {f1(C['55_40_0_0']['T'])} C vs {f1(C['55_closed']['T'])} C closed",DB,'0.5 mm glass gives '+f1(C['55_light']['kg'])+' kg',DL,'tests/t09/display.py'),
+('040','All-in-one display','split and fold dual screen','mixed',f"32 in half {f1(D['split']['32']['half_kg'])} kg; side fold needs {f0(D['split']['32']['side_moment'])} N m; top deflector saves {f1(D['split']['32']['top_T_no_deflector']-D['split']['32']['top_T_deflector'])} C",DB,'counterweight equal to the half','hinge friction not modeled','tests/t09/display.py'),
+('040','All-in-one display','gas, liquid and paste media','mixed',f"gas alone {f0(D['media']['gas']['Tj'])} C; gas with graphite, circulated liquid and paste about {f1(D['media']['paste']['Tj'])} C",'solid board core','graphite skeleton needed for gas',DL,'tests/t09/display.py'),
+('040','All-in-one display','combined latest design','about even',f"55 in: {f1(D['combined']['55_2.0']['kg'])} kg, {f1(D['combined']['55_2.0']['T'])} C, {f0(D['combined']['55_2.0']['gfx']['raster'])} raster and {f0(D['combined']['55_2.0']['gfx']['rt'])} ray tracing fps; 32 in: {f1(D['combined']['32_2.0']['kg'])} kg and {f0(D['combined']['32_2.0']['gfx']['raster'])} fps",f"two 32 in panels plus a gaming PC ({f1(D['baseline_pc']['kg32'])} kg, {f0(D['baseline_pc']['gfx']['raster'])} fps)",'120 fps needs about 8% more graphics speed',DL,'tests/t09/display.py'),
+('040','All-in-one display','best combination','about even',f"chimney with 0.5 mm glass, holes and strip: 32 in with spine, chin and ring compute {f1(D['combined_all_places']['kg'])} kg; 55 in with chin compute {f1(D['combined']['55_0.5']['kg'])} kg; both {f0(D['combined']['55_0.5']['gfx']['raster'])} fps",DB,'lightest screen alone '+f1(D['search'][0]['kg'])+' kg at 10 mm gap',DL,'tests/t09/display.py'),
+]
+with open(H+'/SUMMARY.csv','w',newline='') as f:
+    w=csv.writer(f); w.writerow(['n','name','version','outcome','key_result','baseline','break_even','limits','path']); w.writerows(rows)
+print(len(rows))

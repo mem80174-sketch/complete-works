@@ -1,0 +1,217 @@
+{
+  "combo_hex_channel_pack_328": {
+    "worst": 0.7,
+    "mid": 0.44,
+    "best": 0.27,
+    "unit": "thermal rise vs todays flat racked stack (=1.0), M combo: #170 hex + #171 channels in #72/#153",
+    "verdict": "PASS: the M combo (hex footprint + interleaved channels, packed in the #72 honeycomb and #153 container-as-rack) is the best open/manufacturable win \u2014 mid thermal rise 0.44, packing about 1.17x, yield mid 0.53. C is hex-in-#72 only (thermal almost unchanged, packing ~1.05x, better yield 0.78). P adds #173 capsule+channels only if the thinning methods work: mid thermal 0.35, but yield drops to ~0.15 and bonding stays hard. #172 pyramid+channels can beat M slightly on heat (mid 0.38) but packing falls to ~0.72, so it is an option, not the default. Spheres stay out.",
+    "note": "Multipliers are first-order from hbm_shape_compare_322 plus a conservative #153 volumetric reclaim (aisle/discrete-rack dead space). Hex dicing and channel leak/align yield are the main risks. Thinning recipes named only.",
+    "by_tier": {
+      "C_hex_72_edgecool": {
+        "th": [
+          1.2,
+          0.97,
+          0.82
+        ],
+        "pk": [
+          0.95,
+          1.05,
+          1.12
+        ],
+        "yld": [
+          0.55,
+          0.78,
+          0.9
+        ],
+        "ic": [
+          1.05,
+          0.9,
+          0.85
+        ]
+      },
+      "M_hex_channels_72_153": {
+        "th": [
+          0.7,
+          0.44,
+          0.27
+        ],
+        "pk": [
+          1.0,
+          1.17,
+          1.32
+        ],
+        "yld": [
+          0.35,
+          0.53,
+          0.7
+        ],
+        "ic": [
+          1.1,
+          0.95,
+          0.85
+        ]
+      },
+      "P_capsule_channels_if_thinning": {
+        "th": [
+          0.55,
+          0.35,
+          0.22
+        ],
+        "pk": [
+          0.85,
+          1.02,
+          1.18
+        ],
+        "yld": [
+          0.08,
+          0.15,
+          0.28
+        ],
+        "ic": [
+          1.2,
+          0.9,
+          0.72
+        ]
+      },
+      "optional_172_pyramid_plus_channels": {
+        "th": [
+          0.6,
+          0.38,
+          0.22
+        ],
+        "pk": [
+          0.55,
+          0.72,
+          0.88
+        ],
+        "yld": [
+          0.3,
+          0.5,
+          0.68
+        ]
+      }
+    },
+    "best_per_tier": {
+      "C": "#170 hex modules in #72 racks, edge/base cooling",
+      "M": "#170+#171 hex + channels in #72 and #153",
+      "P": "#173+#171 capsule + channels, only if thinning works; never spheres"
+    }
+  },
+  "combo_speedfirst_rackbay_328": {
+    "worst": 9.7,
+    "mid": 5.85,
+    "best": 3.4,
+    "unit": "months to building-ready, speed-first M + #116/#153/rack-cassette (plain M mid 6.5)",
+    "verdict": "PASS on building time: pre-staged cassettes in the #116 dispenser and #153/rack-bay cut on-site material waits. M mid 6.5 -> 5.85 months; later P sites 3.5 -> 2.64. First production at mid is still about 8 months because bought-tool lead time does not move. Worst case (permits or tools dominate) the shell win is small. Fleet reuse still drives later-site cost, as in spider_print_speedfirst_322.",
+    "note": "Wait-share and cut fractions are assumptions from public construction logistics, not a bid. Site data would tighten them.",
+    "by_tier": {
+      "C": {
+        "build_mo_wmb": [
+          14.55,
+          9.9,
+          6.04
+        ],
+        "first_prod_mo_wmb": [
+          16.55,
+          11.4,
+          7.04
+        ],
+        "plain_build_mo_wmb": [
+          15.0,
+          11.0,
+          8.0
+        ]
+      },
+      "M": {
+        "build_mo_wmb": [
+          9.7,
+          5.85,
+          3.4
+        ],
+        "first_prod_mo_wmb": [
+          14.0,
+          8.0,
+          5.0
+        ],
+        "plain_build_mo_wmb": [
+          10.0,
+          6.5,
+          4.5
+        ]
+      },
+      "P_first": {
+        "build_mo_wmb": [
+          7.76,
+          4.5,
+          2.64
+        ],
+        "first_prod_mo_wmb": [
+          14.0,
+          8.0,
+          5.0
+        ],
+        "plain_build_mo_wmb": [
+          8.0,
+          5.0,
+          3.5
+        ]
+      },
+      "P_later": {
+        "build_mo_wmb": [
+          5.82,
+          3.15,
+          1.89
+        ],
+        "first_prod_mo_wmb": [
+          7.82,
+          4.65,
+          2.89
+        ],
+        "plain_build_mo_wmb": [
+          6.0,
+          3.5,
+          2.5
+        ],
+        "note": "later site assumes process tools already in hand, so first production follows the shell"
+      }
+    }
+  },
+  "combo_switchoff_fleet_328": {
+    "worst": 97.0,
+    "mid": 99.5,
+    "best": 99.9,
+    "unit": "% trip success, electronics already dead, after #175+#176 are fitted on the printer fleet (M); today mid 2%",
+    "verdict": "PASS as a fleet fit: stored-energy (#175, the #65 C3 pre-stage as a spring or counterweight, no electricity needed) plus dual channels (#176: power and feedstock/motion) raise electronics-dead trip success from today 0/2/15% to C 85/95/99, M 97/99.5/99.9, P 99.5/99.95/99.99. Added time to the first site is about 0.05-0.20 months because the analog gear is built with the printers (: when on record a building, company and money). Proof-test still required. No codes in this model.",
+    "note": "Same public safety-channel order of magnitude as switchoff_analog_route_322; not a certified SIL figure.",
+    "today_dead_pct_wmb": [
+      0.0,
+      2.0,
+      15.0
+    ],
+    "after_C_pct_wmb": [
+      85.0,
+      95.0,
+      99.0
+    ],
+    "after_M_pct_wmb": [
+      97.0,
+      99.5,
+      99.9
+    ],
+    "after_P_pct_wmb": [
+      99.5,
+      99.95,
+      99.99
+    ],
+    "added_months_wmb": [
+      0.2,
+      0.1,
+      0.05
+    ],
+    "M_build_mo_with_fit_wmb": [
+      6.7,
+      6.6,
+      6.55
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+ "energy_45nm_pJ": {
+  "int8_add": 0.03,
+  "int32_add": 0.1,
+  "int8_mul": 0.2,
+  "int32_mul": 3.1,
+  "fp16_add": 0.4,
+  "fp16_mul": 1.1,
+  "fp32_add": 0.9,
+  "fp32_mul": 3.7,
+  "sram8k_64b": 10,
+  "source": "Horowitz, ISSCC 2014, Computing's energy problem (45 nm)",
+  "kind": "public"
+ },
+ "wire": {
+  "C_pF_mm": 0.2,
+  "V": 0.7,
+  "activity": 0.5,
+  "ps_per_mm": 100,
+  "via_ps": 2,
+  "source": "typical on-chip wire 0.2 pF/mm; repeated wire about 100 ps/mm",
+  "kind": "public/assumed"
+ },
+ "optical": {
+  "cpo_fJ_bit": 6250,
+  "his_filed_fJ_bit": 400,
+  "sweep_fJ_bit": [
+   100,
+   400,
+   1000,
+   3000,
+   6250
+  ],
+  "source": "NVIDIA co-packaged optics about 6.25 pJ/bit; 400 fJ is the analysis-chosen filed value, the link is unmeasured",
+  "kind": "public/assumed"
+ },
+ "wireless": {
+  "fJ_bit": 2000,
+  "source": "published 60 GHz on-chip wireless about 1.2 pJ/bit transmitter plus receiver",
+  "kind": "public/assumed"
+ },
+ "ucie_fJ_bit": {
+  "value": 250,
+  "source": "UCIe die-to-die 0.25 pJ/bit",
+  "kind": "public"
+ },
+ "gate_ps": {
+  "value": 10,
+  "source": "assumed FO4-like gate delay at 45 nm",
+  "kind": "assumed"
+ },
+ "static_share": {
+  "value": 0.3,
+  "range": [
+   0.1,
+   0.5
+  ],
+  "kind": "assumed"
+ },
+ "workload": {
+  "n": 4096,
+  "block": 32,
+  "chain": 16,
+  "seed": 20261229,
+  "kind": "assumed"
+ },
+ "baselines": {
+  "ieee754": "IEEE 754 floating point",
+  "block": "OCP Microscaling (MX) shared-exponent block format, 32 elements",
+  "error_feedback": "error-feedback quantization (sigma-delta / noise shaping)",
+  "htree": "centered H-tree clock distribution; X Architecture 45-degree routing (2001)",
+  "power_gating": "per-lane idle power gating",
+  "xor_banks": "XOR-permuted memory banking (Rau 1991)",
+  "barrel": "barrel shifter / exponent adder in a floating-point unit",
+  "wdm": "wavelength-division multiplexing with the same number of channels",
+  "ecc": "SECDED ECC",
+  "redundancy": "N-modular redundancy",
+  "sandbox": "transactional sandbox with rollback",
+  "hopping": "keyed pseudorandom hopping (AES-CTR)"
+ }
+}

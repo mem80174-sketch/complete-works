@@ -1,0 +1,3 @@
+Parent review: Shared.
+Share: compact negative-exponent values keep accuracy over 200 multiplies and handle numbers beyond standard 64-bit range; for ordinary numbers about even with standard floating point; for huge numbers about half the link energy of the two-word workaround and about even with shared-exponent block format. 86% figure is against a weak 512-bit baseline, so don't headline it. Stacking crystal in 4 layers halves link energy. GEM about even with a board on heat at design load; warmer at high flux. New materials need a connected skeleton. Gelled fuel and embedded-printing feedstock. GEM can't line the hot engine wall.
+Leave out hybrid store and fuel cell numbers until t05-review lands, and the combined 302 W figure.

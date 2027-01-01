@@ -1,0 +1,614 @@
+<html><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.45;margin:22mm 20mm}table{border-collapse:collapse;font-size:8.6pt;width:100%}td,th{border:1px solid #777;padding:2px 4px;vertical-align:top}th{background:#eee}h1{font-size:15pt}h2{font-size:12.5pt}</style></head><body><h1>RESULTS-: real software bench, 2-bit catch-net and learned recall</h1>
+<p><strong>PRIVATE. the project. for counsel only. NOT A FILING. NOT SENT.</strong>
+Written (America/Los_Angeles).</p>
+<p>These are <strong>REAL measurements</strong> on this box, not models. Setup: CPU only (8 cores, no GPU); Qwen2.5-0.5B-Instruct in HF transformers (fp32 compute; the KV cache is quantized in place). This is a small model on a CPU, so the results are <strong>indicative, not full-scale</strong>. Public methods are marked PUBLIC; the items carry their message id. The exact implementation choices are in <code>sealed/OPTIONAL-IMPLEMENTATIONS-.md</code> (the optional, not the).</p>
+<h2>The words (verbatim)</h2>
+<blockquote>
+<p> 
+ "?"
+ </p>
+</blockquote>
+<h2>1. Plain answers</h2>
+<ul>
+<li><strong>Is fewer bits better? Yes, down to 3 bits. No at 2 bits.</strong><ul>
+<li>3-bit (KV3, 4.0 bits per value including scales, 4× smaller than FP16): perplexity rose only 2.9% (15.52 → 15.96), and GSM8K was 50.0% against 46.9% for FP16, a difference within noise.</li>
+<li>2-bit (KV2, 3.0 bits per value) is a cliff: perplexity +31% (20.34), and GSM8K fell to 26.6% (−20 points; 16 questions lost, 3 gained; sign test p = 0.004).</li>
+</ul>
+</li>
+<li><strong>The catch-net  does not rescue 2-bit on this model.</strong><ul>
+<li>Perplexity: at 2-bit it won back <strong>39% (1% caught, +0.32 bit), 45% (2%, +0.64 bit), 54% (4%, +1.28 bits)</strong> of the lost perplexity. At 3-bit it won back <strong>39% (1%) and 59% (2%)</strong>.</li>
+<li>GSM8K accuracy: at 2-bit it won back 15% (1%) and 38% (4%). Neither is statistically clear at n = 64.</li>
+<li>The RESULTS- paper needed <strong>about 83%</strong> recovery at 3-bit. <strong>Measured: 39–59%. Not met.</strong></li>
+<li>Where it does help: per extra bit, the catch-net is a better upgrade than adding one more K bit. K3V2 + catch 1% (3.82 bits) gave perplexity 16.01. That beats PUBLIC K4V2 (4.0 bits, 16.15) and plain K3V2 (3.5 bits, 16.44). So the catch-net lies on the best memory-vs-quality curve between whole-bit settings, as a fine-grained knob.</li>
+<li>On GSM8K, though, the catch-net versions scored lower than their plain twins in two of three pairs: KV3 32 → 24 correct (p = 0.10) and K4V2 30 → 27 (p = 0.51). n = 64 cannot settle this.</li>
+</ul>
+</li>
+<li><strong>Learned recall (marking bits + wake-ahead, via Syldrun learning):</strong><ul>
+<li>The learned recall caught <strong>more needed tokens</strong> (hit rate) than both PUBLIC baselines in all four settings: <strong>41.0% vs 38.9% (query-aware) vs 17.1% (static)</strong> at budget 128, one step ahead.</li>
+<li>But it won back <strong>less attention mass and gave worse perplexity</strong> than the PUBLIC query-aware recall in all four settings (16.36 vs 15.44 at budget 128, one step ahead).</li>
+<li>Against the paper's assumption (the effectiveness 0.6/0.8/0.95 vs public 0.25/0.5/0.9), the measured effectiveness (hits as a share of the most the 32 slots could hold) is <strong>about 0.81–0.96</strong>, inside the assumed range. But the PUBLIC query-aware method measured <strong>about 0.70–0.93</strong>, not 0.5. The gap the conditional lead relied on is not there.</li>
+</ul>
+</li>
+<li><strong>Does the edge hold?</strong><ul>
+<li>Over TriAttention-style eviction alone, yes: any recall helps.</li>
+<li>Over the best public setup on recall, <strong>no, not on this bench</strong>.</li>
+<li>On packing: the catch-net gives a small per-bit edge on perplexity only.</li>
+<li><strong>The conditional lead (+14–17% speed, +4–13% memory) is not confirmed.</strong> The anchored "level" standing stands.</li>
+</ul>
+</li>
+<li><strong> ("no way to make it better?"):</strong> these software benches are the way to keep improving without hardware. One real finding to use now: on this model, 3-bit for both K and V (KV3) beats PUBLIC K4V2 at the same 4.0 bits on perplexity (15.96 vs 16.15). So the best split depends on the model. That supports the mode D (a selectable default per tier): pick per model.</li>
+</ul>
+<h2>2. Test 1: KV-cache packing (KIVI-style baseline vs the catch-net)</h2>
+<p><strong>Perplexity:</strong></p>
+<ul>
+<li>Data: wikitext-2 test, 16 windows of 1,024 tokens, evenly spaced (deterministic), 15,856 scored tokens.</li>
+<li>The context is fed in 32-token chunks. Every token scored sees a quantized cache, with the newest group kept in FP16 (KIVI residual).</li>
+<li>Runtime about 30 s per config.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th>Bits/value</th>
+<th>Perplexity</th>
+<th>Δ vs FP16</th>
+<th>Next-token acc</th>
+<th>Caught</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP16</td>
+<td>16.00</td>
+<td>15.517</td>
+<td>+0.000</td>
+<td>46.58%</td>
+<td>0.00%</td>
+</tr>
+<tr>
+<td>KV8</td>
+<td>9.00</td>
+<td>15.517</td>
+<td>+0.000</td>
+<td>46.56%</td>
+<td>0.00%</td>
+</tr>
+<tr>
+<td>KV4</td>
+<td>5.00</td>
+<td>15.574</td>
+<td>+0.057</td>
+<td>46.53%</td>
+<td>0.00%</td>
+</tr>
+<tr>
+<td>KV3+catch2%</td>
+<td>4.64</td>
+<td>15.702</td>
+<td>+0.186</td>
+<td>46.46%</td>
+<td>2.00%</td>
+</tr>
+<tr>
+<td>K4V3</td>
+<td>4.50</td>
+<td>15.755</td>
+<td>+0.238</td>
+<td>46.29%</td>
+<td>0.00%</td>
+</tr>
+<tr>
+<td>KV3+catch1%</td>
+<td>4.32</td>
+<td>15.790</td>
+<td>+0.273</td>
+<td>46.30%</td>
+<td>0.98%</td>
+</tr>
+<tr>
+<td>K4V2+catch1%</td>
+<td>4.32</td>
+<td>15.847</td>
+<td>+0.330</td>
+<td>46.34%</td>
+<td>0.98%</td>
+</tr>
+<tr>
+<td>KV2+catch4%</td>
+<td>4.28</td>
+<td>17.752</td>
+<td>+2.235</td>
+<td>44.67%</td>
+<td>4.00%</td>
+</tr>
+<tr>
+<td>KV3</td>
+<td>4.00</td>
+<td>15.964</td>
+<td>+0.448</td>
+<td>46.10%</td>
+<td>0.00%</td>
+</tr>
+<tr>
+<td>K4V2</td>
+<td>4.00</td>
+<td>16.148</td>
+<td>+0.631</td>
+<td>46.25%</td>
+<td>0.00%</td>
+</tr>
+<tr>
+<td>K3V2+catch1%</td>
+<td>3.82</td>
+<td>16.010</td>
+<td>+0.493</td>
+<td>46.29%</td>
+<td>0.98%</td>
+</tr>
+<tr>
+<td>KV2+catch2%</td>
+<td>3.64</td>
+<td>18.161</td>
+<td>+2.644</td>
+<td>44.18%</td>
+<td>2.00%</td>
+</tr>
+<tr>
+<td>K3V2</td>
+<td>3.50</td>
+<td>16.443</td>
+<td>+0.926</td>
+<td>45.96%</td>
+<td>0.00%</td>
+</tr>
+<tr>
+<td>K2V3</td>
+<td>3.50</td>
+<td>19.333</td>
+<td>+3.817</td>
+<td>43.18%</td>
+<td>0.00%</td>
+</tr>
+<tr>
+<td>KV2+catch1%</td>
+<td>3.32</td>
+<td>18.439</td>
+<td>+2.923</td>
+<td>44.07%</td>
+<td>0.98%</td>
+</tr>
+<tr>
+<td>KV2</td>
+<td>3.00</td>
+<td>20.339</td>
+<td>+4.822</td>
+<td>42.94%</td>
+<td>0.00%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GSM8K accuracy:</strong></p>
+<ul>
+<li>64 test questions, random sample with seed 0, zero-shot chat prompt, greedy decoding, up to 320 new tokens, batch of 8 with left padding (padding excluded from all statistics).</li>
+<li>The KV cache is quantized after the prompt and every 32 generated tokens.</li>
+<li>±95% is the binomial interval. At n = 64, differences under about 10 points are not resolvable.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th>Bits/value</th>
+<th>GSM8K acc (n=64, seed 0)</th>
+<th>±95%</th>
+<th>Δ vs FP16 (pts)</th>
+<th>Same as FP16 on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP16</td>
+<td>16.00</td>
+<td>46.9% (30/64)</td>
+<td>12.2</td>
+<td>+0.0</td>
+<td>64/64</td>
+</tr>
+<tr>
+<td>KV4</td>
+<td>5.00</td>
+<td>46.9% (30/64)</td>
+<td>12.2</td>
+<td>+0.0</td>
+<td>58/64</td>
+</tr>
+<tr>
+<td>K4V2+catch1%</td>
+<td>4.32</td>
+<td>42.2% (27/64)</td>
+<td>12.1</td>
+<td>-4.7</td>
+<td>59/64</td>
+</tr>
+<tr>
+<td>KV3+catch1%</td>
+<td>4.32</td>
+<td>37.5% (24/64)</td>
+<td>11.9</td>
+<td>-9.4</td>
+<td>52/64</td>
+</tr>
+<tr>
+<td>KV2+catch4%</td>
+<td>4.28</td>
+<td>34.4% (22/64)</td>
+<td>11.6</td>
+<td>-12.5</td>
+<td>50/64</td>
+</tr>
+<tr>
+<td>KV3</td>
+<td>4.00</td>
+<td>50.0% (32/64)</td>
+<td>12.2</td>
+<td>+3.1</td>
+<td>54/64</td>
+</tr>
+<tr>
+<td>K4V2</td>
+<td>4.00</td>
+<td>46.9% (30/64)</td>
+<td>12.2</td>
+<td>+0.0</td>
+<td>56/64</td>
+</tr>
+<tr>
+<td>K3V2+catch1%</td>
+<td>3.82</td>
+<td>35.9% (23/64)</td>
+<td>11.8</td>
+<td>-10.9</td>
+<td>49/64</td>
+</tr>
+<tr>
+<td>KV2+catch1%</td>
+<td>3.32</td>
+<td>29.7% (19/64)</td>
+<td>11.2</td>
+<td>-17.2</td>
+<td>47/64</td>
+</tr>
+<tr>
+<td>KV2</td>
+<td>3.00</td>
+<td>26.6% (17/64)</td>
+<td>10.8</td>
+<td>-20.3</td>
+<td>45/64</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Catch-net recovery</strong> (share of the loss versus FP16 that it wins back, compared with the same bits without the net):</p>
+<table>
+<thead>
+<tr>
+<th>Catch-net config</th>
+<th>vs plain</th>
+<th>Extra bits</th>
+<th>% of perplexity loss won back</th>
+<th>% of GSM8K accuracy loss won back</th>
+<th>GSM8K questions won back / newly lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KV3+catch1%</td>
+<td>KV3</td>
+<td>+0.32</td>
+<td>39%</td>
+<td>n/a (KV3 lost no GSM8K accuracy)</td>
+<td>5 / 13 (sign test p=0.10)</td>
+</tr>
+<tr>
+<td>KV3+catch2%</td>
+<td>KV3</td>
+<td>+0.64</td>
+<td>59%</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>KV2+catch1%</td>
+<td>KV2</td>
+<td>+0.32</td>
+<td>39%</td>
+<td>15%</td>
+<td>6 / 4 (sign test p=0.75)</td>
+</tr>
+<tr>
+<td>KV2+catch2%</td>
+<td>KV2</td>
+<td>+0.64</td>
+<td>45%</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>KV2+catch4%</td>
+<td>KV2</td>
+<td>+1.28</td>
+<td>54%</td>
+<td>38%</td>
+<td>11 / 6 (sign test p=0.33)</td>
+</tr>
+</tbody>
+</table>
+<p>Bits per value = payload + 1 bit for the FP16 scale and zero per 32 values + caught share × 32 bits (16-bit value + 16-bit index). These are storage-format figures, not measured process RAM. The paper model in charged 0.48 bit for 1%; this implementation costs 0.32 bit.</p>
+<h2>3. Test 2: eviction + recall</h2>
+<p><strong>Setup:</strong></p>
+<ul>
+<li>Each window is 1,024 tokens. The full model's attention is averaged over all 24 layers and 14 heads.</li>
+<li>Eviction: PUBLIC H2O-style, keeping 4 sink tokens + 32 recent tokens + heavy hitters by cumulative attention, with permanent eviction to budget C. Eviction is shared across layers and heads (a simplification). Eviction decisions use the full model's attention.</li>
+<li>A token is <strong>"needed"</strong> at a step if it was evicted but is inside that step's top-C attention.</li>
+<li><strong>Hit rate</strong> = needed tokens that the 32-slot recall buffer already held, picked d steps earlier (wake-ahead d = 1 or 4).</li>
+<li>Perplexity uses the real model with a per-query keep mask (kept + recalled tokens).</li>
+<li>The learned recall was trained on 6 wikitext-2 train windows (seed 0; 1.20M rows at C = 128, 0.88M at C = 256) and tested on 8 held-out test windows (7,168 and 6,144 query steps). Test 2 runtime: 31 min.</li>
+</ul>
+<p><strong>Budget C = 128 of 1,024 tokens</strong> (evicted tokens: 7160; share of evicted tokens needed again later: 99.1%; attention mass lost per step: 20.9%)</p>
+<p>Perplexity: full cache 13.640; eviction only 20.793; eviction with 128+32 slots and no recall 19.805.</p>
+<table>
+<thead>
+<tr>
+<th>Recall policy (R=32)</th>
+<th>Lookahead</th>
+<th>Hit rate</th>
+<th>Lost attention mass recovered</th>
+<th>Perplexity</th>
+<th>Next-token acc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUBLIC static (H2O score)</td>
+<td>1</td>
+<td>17.1%</td>
+<td>14.4%</td>
+<td>18.975</td>
+<td>42.89%</td>
+</tr>
+<tr>
+<td>PUBLIC query-aware lag-d (InfiniGen/Quest-like)</td>
+<td>1</td>
+<td>38.9%</td>
+<td>35.2%</td>
+<td>15.442</td>
+<td>46.87%</td>
+</tr>
+<tr>
+<td>the learned, marks only </td>
+<td>1</td>
+<td>34.5%</td>
+<td>27.3%</td>
+<td>18.291</td>
+<td>44.18%</td>
+</tr>
+<tr>
+<td>the learned, marks + history</td>
+<td>1</td>
+<td>41.0%</td>
+<td>34.5%</td>
+<td>16.358</td>
+<td>45.73%</td>
+</tr>
+<tr>
+<td>PUBLIC static (H2O score)</td>
+<td>4</td>
+<td>16.8%</td>
+<td>14.1%</td>
+<td>19.023</td>
+<td>42.84%</td>
+</tr>
+<tr>
+<td>PUBLIC query-aware lag-d (InfiniGen/Quest-like)</td>
+<td>4</td>
+<td>32.3%</td>
+<td>27.7%</td>
+<td>17.447</td>
+<td>44.48%</td>
+</tr>
+<tr>
+<td>the learned, marks only </td>
+<td>4</td>
+<td>34.4%</td>
+<td>27.2%</td>
+<td>18.389</td>
+<td>43.91%</td>
+</tr>
+<tr>
+<td>the learned, marks + history</td>
+<td>4</td>
+<td>37.7%</td>
+<td>29.5%</td>
+<td>18.125</td>
+<td>44.11%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Budget C = 256 of 1,024 tokens</strong> (evicted tokens: 6136; share of evicted tokens needed again later: 99.6%; attention mass lost per step: 16.3%)</p>
+<p>Perplexity: full cache 12.881; eviction only 17.603; eviction with 256+32 slots and no recall 16.857.</p>
+<table>
+<thead>
+<tr>
+<th>Recall policy (R=32)</th>
+<th>Lookahead</th>
+<th>Hit rate</th>
+<th>Lost attention mass recovered</th>
+<th>Perplexity</th>
+<th>Next-token acc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUBLIC static (H2O score)</td>
+<td>1</td>
+<td>15.9%</td>
+<td>15.4%</td>
+<td>16.417</td>
+<td>45.55%</td>
+</tr>
+<tr>
+<td>PUBLIC query-aware lag-d (InfiniGen/Quest-like)</td>
+<td>1</td>
+<td>24.5%</td>
+<td>37.4%</td>
+<td>14.091</td>
+<td>48.42%</td>
+</tr>
+<tr>
+<td>the learned, marks only </td>
+<td>1</td>
+<td>23.9%</td>
+<td>28.3%</td>
+<td>16.196</td>
+<td>45.68%</td>
+</tr>
+<tr>
+<td>the learned, marks + history</td>
+<td>1</td>
+<td>25.3%</td>
+<td>35.1%</td>
+<td>15.297</td>
+<td>47.00%</td>
+</tr>
+<tr>
+<td>PUBLIC static (H2O score)</td>
+<td>4</td>
+<td>15.8%</td>
+<td>15.0%</td>
+<td>16.461</td>
+<td>45.60%</td>
+</tr>
+<tr>
+<td>PUBLIC query-aware lag-d (InfiniGen/Quest-like)</td>
+<td>4</td>
+<td>22.2%</td>
+<td>29.5%</td>
+<td>15.496</td>
+<td>46.48%</td>
+</tr>
+<tr>
+<td>the learned, marks only </td>
+<td>4</td>
+<td>23.8%</td>
+<td>28.1%</td>
+<td>16.283</td>
+<td>45.83%</td>
+</tr>
+<tr>
+<td>the learned, marks + history</td>
+<td>4</td>
+<td>24.9%</td>
+<td>30.7%</td>
+<td>16.215</td>
+<td>46.09%</td>
+</tr>
+</tbody>
+</table>
+<p>The most a 32-slot buffer can hold, as a share of needed tokens, is about <strong>46%</strong> at C = 128 (about 69 needed tokens per step) and about <strong>26%</strong> at C = 256 (about 121 per step), using mean counts. Effectiveness = hit rate ÷ that ceiling:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>the marks + history</th>
+<th>PUBLIC query-aware</th>
+<th>PUBLIC static</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C=128, d=1</td>
+<td>0.88</td>
+<td>0.84</td>
+<td>0.37</td>
+</tr>
+<tr>
+<td>C=128, d=4</td>
+<td>0.81</td>
+<td>0.70</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>C=256, d=1</td>
+<td>0.96</td>
+<td>0.93</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>C=256, d=4</td>
+<td>0.94</td>
+<td>0.84</td>
+<td>0.60</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading:</strong></p>
+<ul>
+<li>The learned recall ranks which tokens will be needed slightly better, and its edge <strong>grows when it has to wake earlier</strong> (d = 4).</li>
+<li>The public query-aware method still recovers more of the attention that actually matters, so perplexity favours it in all four settings.</li>
+<li>The predictor was trained to pick tokens that enter the top set, not to maximise recovered attention; that choice was the optional (sealed OPT-B-9).</li>
+<li>The marks-only version needs no computation on evicted keys (cheaper). It beats PUBLIC static recall on hit rate and perplexity everywhere. At d = 4 it beats query-aware on hit rate (34.4% vs 32.3%) but not on perplexity.</li>
+</ul>
+<h2>4. Against the RESULTS- assumptions</h2>
+<table>
+<thead>
+<tr>
+<th>Paper assumption </th>
+<th>Measured here (real, small model)</th>
+<th>Holds?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3-bit catch-net needs ≈83% loss recovery</td>
+<td>39% (1%), 59% (2%) on perplexity; plain 3-bit already lost no GSM8K accuracy (50.0% vs 46.9%)</td>
+<td><strong>No</strong> (and 3-bit plain was fine here)</td>
+</tr>
+<tr>
+<td>2-bit + catch-net within ~1 pt (would give ~49–67× memory)</td>
+<td>2-bit + catch: perplexity +14–19%, GSM8K −12.5 to −17 pts</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>Learned recall effectiveness 0.6/0.8/0.95 vs public 0.25/0.5/0.9</td>
+<td>the 0.81–0.96; public query-aware 0.70–0.93; public static 0.36–0.60</td>
+<td>the range yes; the public gap <strong>no</strong></td>
+</tr>
+<tr>
+<td>Conditional lead +14–17% speed, +4–13% memory</td>
+<td>not supported by these measurements</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>Anchored standing: level with best public</td>
+<td>consistent</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Limits (honest)</h2>
+<ul>
+<li>One small model (0.5B) on a CPU. Larger models are usually more tolerant of low bits, and the results may differ.</li>
+<li>GSM8K uses n = 64 with one seed (greedy). Perplexity (15,856 tokens) is the precise metric.</li>
+<li>Recall eviction is shared per token across layers and heads, and is driven by the full model's attention.</li>
+<li>Speed was not measured (fake quantization on a CPU says nothing about GPU kernels).</li>
+<li>Sample sizes were kept small to fit the time. Total compute was about 1 h 25 min, a little over the 1.5-hour wall-clock target because the GSM8K runs shared the CPU.</li>
+<li>Seeds: GSM8K question sample seed 0. Recall training windows seed 0. Classifier random_state 0. Wikitext test windows evenly spaced.</li>
+</ul>
+<h2>6. Files</h2>
+<ul>
+<li>step4/kvq.py (quantizer + catch-net; test_kvq.py passes), step4/bench1_quant.py, step4/attn_ctl.py, step4/bench2_recall.py, step4/tables_.py, step4/docs_.py</li>
+<li>data/RESULTS-T1-PPL.json, RESULTS-T1-GSM.json + RESULTS-T1-GSM-B.json (per-question results), RESULTS-T2-RECALL.json</li>
+<li>logs/ (raw run logs), sealed/OPTIONAL-IMPLEMENTATIONS-.md</li>
+<li>Environment: venv /workspace/kvbench-venv (torch CPU, transformers, datasets, scikit-learn); model and data cache /workspace/kvbench-hf.</li>
+</ul>
+<h2>Honesty</h2>
+<p>All numbers are measured in this run. Nothing was invented. Nothing was filed, sent or paid. CUDA was ON HOLD per; made it priority in. Hardware benches remain outstanding.</p></body></html>

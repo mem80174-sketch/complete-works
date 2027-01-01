@@ -1,0 +1,87 @@
+{
+  "as_of": ", America/Los_Angeles",
+  "what_this_is": "On-record loss-map for  store placement. Not a new ev(). Not a measured close. Not a headline move.",
+  "inventorship": "100% the project. review is not a co-inventor.",
+  "question": "If storage round trip loss is the the store ? ",
+  "clarification": {
+    "2nd_tightest_leftover_node": "store-feed at 1.198 (after path 1.167)",
+    "store_round_trip_headroom": "ETA_RT already on record: 70/85/92% returned (30/15/8% lost). That is a smaller reuse-headroom slice than HHARV1 or HPEND1 on their own leftover slices.",
+    "not_the_same_gap": true
+  },
+  "leftover_nodes_tightest_first": [
+    {
+      "rank_tightest": 1,
+      "node": "path",
+      "on_record_figure": 1.167,
+      "note": "Tightest leftover node. Overall tough-case result is path-capped here."
+    },
+    {
+      "rank_tightest": 2,
+      "node": "store_feed",
+      "on_record_figure": 1.198,
+      "generous_figure": 1.258,
+      "note": "2nd tightest leftover NODE. Not the same thing as store round-trip eta."
+    },
+    {
+      "rank_tightest": 3,
+      "node": "energy_inner_door",
+      "on_record_figure": 1.875,
+      "pass_bar": 2.8,
+      "note": "Not the binding overall cap."
+    }
+  ],
+  "reuse_headroom_slices_on_record": [
+    {
+      "knob": "HHARV1",
+      "on_record_captured": "typically single-digit percent of waste heat (public TEG class)",
+      "unused_fraction_on_its_slice": "most of the waste heat (well above 50%)",
+      "rank_vs_other_reuse_slices": "largest unused fraction on its own leftover slice"
+    },
+    {
+      "knob": "HPEND1",
+      "on_record_captured": {
+        "worst": 0.05,
+        "mid": 0.2,
+        "best": 0.4
+      },
+      "unused_fraction_on_its_slice": {
+        "worst": 0.95,
+        "mid": 0.8,
+        "best": 0.6
+      },
+      "rank_vs_other_reuse_slices": "large unused fraction of e_tune only; not all unused system energy"
+    },
+    {
+      "knob": "HSTORE1_family_ETA_RT",
+      "on_record_captured": {
+        "worst": 0.7,
+        "mid": 0.85,
+        "best": 0.92
+      },
+      "unused_fraction_on_its_slice": {
+        "worst": 0.3,
+        "mid": 0.15,
+        "best": 0.08
+      },
+      "rank_vs_other_reuse_slices": "smaller unused fraction (8-30%) than HHARV1 or HPEND1 on their slices; not the 2nd largest reuse headroom"
+    }
+  ],
+  "placement_effect": {
+    "transport_loss_to_or_from_store": "Can decrease if the store is closer to the middle or to the math-chosen node. Direction only. No invented magnitude. Amount needs_measurement.",
+    "intrinsic_round_trip_floor": {
+      "worst": 0.7,
+      "mid": 0.85,
+      "best": 0.92
+    },
+    "floor_raised_by_placement": false,
+    "even_if_transport_loss_went_to_zero": "Returned energy is still <= eta_rt * energy stored. Placement cannot beat the already-logged floor.",
+    "math_chosen_node_on_record": "Tightest overall node remains the path at 1.167. Putting the store at mid-path or at that tight node is placement on the binding path, and still does not raise path cap or store-feed on paper."
+  },
+  "official_figures_moved": false,
+  "moved": {
+    "path_cap_1.167": false,
+    "store_feed_1.198_or_1.258": false,
+    "energy_door_1.875_vs_2.8": false
+  },
+  "verdict": "Direction only. Placement can cut transport loss to or from storage, but the ETA_RT floor still applies. No leftover is closed. No invented ev(). No over-unity. Recapture <= unused leftover. needs_measurement."
+}

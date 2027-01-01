@@ -1,0 +1,83 @@
+{
+  "hardware": "Intel(R) Xeon(R) Processor, 8 cores, 15 GiB RAM, AVX-512, NO GPU (nvidia-smi not found)",
+  "gemm_1024_outlier1pct": [
+    {
+      "format": "Standard FP32 (NumPy BLAS)",
+      "bits_per_val": 32.0,
+      "ms": 2.47,
+      "gflops": 869.5,
+      "rel_l2_err_pct": 0.0
+    },
+    {
+      "format": "Standard IEEE FP16 (SW cast)",
+      "bits_per_val": 16.0,
+      "ms": 10.69,
+      "gflops": 201.0,
+      "rel_l2_err_pct": 0.0292
+    },
+    {
+      "format": "Plain per-tensor INT8",
+      "bits_per_val": 8.0,
+      "ms": 7.38,
+      "gflops": 290.9,
+      "rel_l2_err_pct": 8.8719
+    },
+    {
+      "format": "OCP MXINT8 / block-32 INT8",
+      "bits_per_val": 8.25,
+      "ms": 17.23,
+      "gflops": 124.7,
+      "rel_l2_err_pct": 1.2705
+    },
+    {
+      "format": "project NCC 6-bit + safety-net + Flashpoint",
+      "bits_per_val": 6.72,
+      "ms": 30.79,
+      "gflops": 69.7,
+      "rel_l2_err_pct": 2.532
+    },
+    {
+      "format": "project NCC 7-bit + safety-net + Flashpoint (equal-err)",
+      "bits_per_val": 7.69,
+      "ms": 22.38,
+      "gflops": 96.0,
+      "rel_l2_err_pct": 1.2448
+    }
+  ],
+  "fallback_nplane": {
+    "dispatch_overhead_us": 0.0147,
+    "p_single_fault": 0.082,
+    "indep_survival_pct": {
+      "N0": 91.8,
+      "N1": 99.33,
+      "N2": 99.94
+    },
+    "common_mode_25pct_survival_pct": {
+      "N0": 91.8,
+      "N1": 97.57,
+      "N2": 97.93
+    }
+  },
+  "syldrun_thermal_freq_fingerprint": {
+    "wrong_size_bit_1p5sigma_lab_12dB": {
+      "tpr_pct": 100.0,
+      "fpr_pct": 1.0,
+      "check_us": 0.28
+    },
+    "wrong_size_bit_1p5sigma_dc_2dB": {
+      "tpr_pct": 98.25,
+      "fpr_pct": 1.0,
+      "check_us": 0.26
+    },
+    "subtle_trojan_0p35sigma_lab_12dB": {
+      "tpr_pct": 73.85,
+      "fpr_pct": 1.0,
+      "check_us": 0.25
+    },
+    "subtle_trojan_0p35sigma_dc_2dB": {
+      "tpr_pct": 4.0,
+      "fpr_pct": 1.0,
+      "check_us": 0.25
+    }
+  }
+}

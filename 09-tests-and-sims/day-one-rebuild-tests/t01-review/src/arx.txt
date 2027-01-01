@@ -1,0 +1,1927 @@
+                                                   Developed and Quasi-Developed Macro-Scale Flow in Micro- and Mini-Channels
+                                                   with Arrays of Offset Strip Fins
+
+                                                           A. Vangeffelen,1, 2, 3, a) G. Buckinx,1, 2, 3 C. De Servi,2, 3 M. R. Vetrano,1, 3 and M.
+                                                           Baelmans1, 3
+                                                           1) Department of Mechanical Engineering, KU Leuven, Celestijnenlaan 300A,
+arXiv:2304.08970v2 [physics.flu-dyn] 31 Jul 2023
+
+
+
+
+                                                           3001 Leuven, Belgium
+                                                           2) VITO, Boeretang 200, 2400 Mol, Belgium
+
+                                                           3) EnergyVille, Thor Park, 3600 Genk, Belgium
+
+
+                                                           (Dated: 1 August 2023)
+
+                                                           We investigate to what degree the steady laminar flow in typical micro- and mini-channels
+                                                           with offset strip fin arrays can be described as developed on a macro-scale level, in the
+                                                           presence of channel entrance and side-wall effects. Hereto, the extent of the developed
+                                                           and quasi-developed flow regions in such channels is determined through large-scale
+                                                           numerical flow simulations. It is observed that the onset point of developed flow increases
+                                                           linearly with the Reynolds number and channel width, but remains small relative to the
+                                                           total channel length. Further, we find that the local macro-scale pressure gradient and
+                                                           closure force for the (double) volume-averaged Navier-Stokes equations are adequately
+                                                           modeled by a developed friction factor correlation, as typical discrepancies are below 15%
+                                                           in both the developed and developing flow region. We show that these findings can be
+                                                           attributed to the eigenvalues and mode amplitudes which characterize the quasi-developed
+                                                           flow in the entrance region of the channel. Finally, we discuss the influence of the
+                                                           channel side walls on the flow periodicity, the mass flow rate, as well as the macro-scale
+                                                           velocity profile, which we capture by a displacement factor and slip length coefficient.
+                                                           Our findings are supported by extensive numerical data for fin height-to-length ratios up
+                                                           to 1, fin pitch-to-length ratios up to 0.5, and channel aspect ratios between 1/5 and 1/17,
+                                                           covering Reynolds numbers from 28 to 1224.
+
+
+                                                              Key words: Micro-and Mini-Channels, Offset Strip Fin Array, Macro-Scale Modeling,
+                                                           Quasi-Developed Flow, Closure
+
+
+                                                   a) Electronic mail: arthur.vangeffelen@kuleuven.be.
+
+
+
+
+                                                                                                         1
+
+I. INTRODUCTION
+
+
+   Micro- and mini-channels with arrays of periodic fins have been increasingly applied in highly
+compact heat transfer devices over the last twenty years (Refs. 1–4). In particular, micro- and
+mini-channels with arrays of offset strip fins are frequently employed in high-power-density heat
+transfer devices. Their applications are the cooling of microelectronics (Refs. 5–7), heat recuper-
+ation in compact gas turbines (Refs. 8 and 9), refrigeration and liquefaction in cryogenic systems
+(Refs. 10 and 11), and air heating in solar collectors (Refs. 12 and 13).
+   Micro- and mini-channels are defined by their smallest dimensions, which lie between 10 µ m
+to 200 µ m, and 200 µ m to 3 mm, respectively (Ref. 1). Furthermore, in micro- and mini-channels
+with offset strip fin arrays, the fin height is commonly smaller than the fin length (Refs. 5–14). Due
+to these small channel and fin dimensions, the flow inside offset strip fin micro- and mini-channels
+typically remains in a laminar and steady regime. This laminar steady regime is characterized by
+a low to moderate Reynolds number between 10 and 500 (Refs. 5–15), as we underlined in our
+previous work (Refs. 16 and 17).
+   To assess the hydraulic performance of micro- and mini-channels with fin arrays, the relation-
+ship between the pressure drop over the channel and the flow rate through the channel is often
+correlated by means of numerical flow simulations (Refs. 18 and 19). For such flow simulations,
+only a single unit cell of the fin array is usually considered (Refs. 20 and 21). This significantly
+reduces the required computational resources, in contrast to Direct Numerical Simulation (DNS)
+of the detailed flow throughout the entire channel (Ref. 22). In general, two different approaches,
+or theoretical frameworks, can be distinguished to characterize the flow through a unit-cell simu-
+lation.
+   In the first approach, it is assumed that the flow is periodically developed, and thus similar in
+every unit cell of the fin array. As such, the pressure drop over the unit cell for a given flow rate is
+determined by solving the periodically developed flow equations (Ref. 23). The latter govern the
+periodic components of the velocity and pressure fields on the unit cell (Refs. 22, 24, and 25).
+   In the second approach, the fin array is treated as a porous medium, so that one can rely on
+the volume-averaging technique (VAT) for porous media (Refs. 26 and 27) to obtain the volume-
+averaged or macro-scale pressure gradient in the channel for a given flow rate. Then, the rela-
+tionship between the macro-scale pressure gradient and the flow rate is expressed by an (apparent)
+permeability tensor. This permeability tensor is the solution of a so-called closure problem, which
+
+                                                 2
+
+governs the (non-averaged) deviation components of the velocity and pressure fields on the unit
+cell (Refs. 28 and 29). As the most commonly adopted closure problem (Refs. 26 and 27) has
+the same mathematical form as the periodically developed flow equations (Ref. 23), a distinction
+between both approaches is in practice not always made (Refs. 30 and 31).
+   Nevertheless, from a theoretical viewpoint, both approaches are only consistent and equivalent
+when a specific type of volume-averaging technique is used. As Buckinx and Baelmans (Refs. 32–
+34) have shown, an exact macro-scale description of periodically developed flow requires that
+the macro-scale velocity and pressure are defined through a double volume-averaging operation,
+which was originally introduced by Quintard and Whitaker (Refs. 27, 35–39). With this double
+volume-averaging technique, also a physically meaningful macro-scale description is achieved.
+First, it results in a spatially constant macro-scale pressure gradient in the developed regime, which
+agrees with the actual pressure drop over each fin unit. Secondly, it leads to a spatially constant
+macro-scale velocity, which corresponds to the actual flow rate through the unit cell. Moreover,
+it allows us to represent the developed macro-scale pressure gradient, as well as the closure force
+exerted by the solid fins on the flow, by means of a spatially constant permeability tensor. Notably,
+the same double volume-averaging technique is also required to construct an exact and physically
+meaningful macro-scale description of the periodically developed heat transfer regimes (Refs. 17,
+33, and 34).
+   In our previous works (Refs. 16 and 17), we have analyzed the periodically developed flow
+and heat transfer regime in micro- and mini-channels with offset strip fin arrays. In particular,
+in (Ref. 16), we have correlated the developed macro-scale pressure gradient in the form of a
+dimensionless friction factor, as a function of the Reynolds number and the geometrical parameters
+of the offset strip fin array. However, it is still unknown after which distance from the channel inlet
+the flow can be regarded as periodically developed in such channels. Therefore, it is unclear to
+what extent the latter macro-scale description is valid for common applications of micro- and
+mini-channels with arrays of offset strip fins. More precisely, it still needs to be investigated
+how accurately the developed friction factor correlation from (Ref. 16) can represent the macro-
+scale pressure gradient (or closure force) in the entrance region, where the flow is developing, and
+therefore model the pressure drop over the entire offset strip fin array.
+   In the literature, flow development has almost exclusively been studied in channels of a con-
+stant cross section, hence without solid fins, and mainly for two-dimensional laminar channel
+flows (Refs. 40–50). Hereto, various approaches have been explored to describe developing flow.
+
+                                                 3
+
+A first approach is the integral method, according to which the channel flow is divided into two
+regions. In the region near the channel wall, the flow is assumed to form a developing boundary
+layer, whereas, in the channel center, the flow is considered inviscid (Refs. 40 and 41). In partic-
+ular, Chen et al. (Ref. 41) used the integral method to determine the flow development length in
+circular pipes and parallel-plate channels. Their theoretical analysis predicted a linear scaling of
+the dimensionless flow development length with the Reynolds number in the laminar regime, for
+Reynolds numbers below fifty.
+   A second approach relies on the linearization of the inertial terms in the Navier-Stokes equa-
+tions (Refs. 42 and 43). The linearized flow equations give rise to a type of problem that can
+be solved by means of Bessel functions. That way, the flow development length and the incre-
+mental pressure drop in the channel entrance region can be approximated. The application of the
+linearization approach is restricted to simple channel geometries such as parallel-plate channels
+and circular pipes, in which the transversal flow has a negligible influence on the overall velocity
+distribution.
+   As a third approach, the developing flow can be described through matched asymptotic expan-
+sions (Refs. 44 and 45). This means that first an asymptotic approximation for the flow field near
+the channel inlet is obtained, by solving the perturbed boundary-layer flow equations. This approx-
+imation is then matched to a second asymptotic approximation for the flow further downstream of
+the inlet, which is obtained as a perturbation from the fully-developed flow equations. Notably, the
+asymptotic velocity modes which characterize the quasi-developed flow further downstream of the
+inlet have also been analyzed on their own, at least for laminar flows in parallel-plate channels at
+Reynolds numbers up to 2200 (Refs. 46–48). These modes satisfy an eigenvalue problem similar
+to the Orr-Sommerfeld differential equation (Ref. 51), which is typically solved using an initial
+type method or a spectral method (Refs. 52–54).
+   Finally, numerical approaches have been adopted to solve the developing flow by direct numer-
+ical simulations of the complete Navier-Stokes equations (Ref. 55). As a matter of fact, for three-
+dimensional flows in channels without solid structures, such numerical approaches (Refs. 49, 50,
+and 56) are still the only means to obtain the flow development length and the incremental pressure
+drop, for both the laminar and turbulent regime.
+   Up to the present, only a few studies have been conducted on the flow development in channels
+with arrays of periodic fins (Ref. 57–61) or other solid structures such as baffles (Ref. 62) and
+tube bundles (Ref. 63). However, such studies mainly investigate transient flow conditions where
+
+                                                4
+
+vortex shedding takes place in the wakes of the solid structures.
+   A first theoretical and numerical study of laminar flow development in channels with arrays
+of in-line square cylinders has recently been presented by Buckinx (Ref. 64). This recent work
+introduces a macro-scale description of the developing flow upstream of the periodically devel-
+oped flow region. In this region of so-called quasi-periodically developed flow, the flow velocity is
+determined by a single mode that decays exponentially in the streamwise direction, with a stream-
+wise periodic amplitude. As such, it was shown possible to derive a local closure problem for the
+apparent permeability tensor which is exact for most of the developing flow region.
+   Although no prior work has considered the flow development in micro- and mini-channels
+with offset strip fins, some experimental data for conventional channels with offset strip fins has
+been provided by Dong et al. (Ref. 65). Dong et al. measured the pressure profile in 16 offset
+strip fin channel geometries, each having a total channel length between 5 and 14 fin lengths.
+From their experimental data, the influence of flow development on the total pressure drop over
+the channel was captured by a friction factor correlation which includes the total channel length.
+Nevertheless, due to the relatively large height of conventional channels, their data applies only
+to the transitional flow regime. In the transitional flow regime, the flow exhibits an onset point to
+vortex shedding in the wakes of the most downstream fins, which travels upstream in the channel
+as the Reynolds number is increased (Refs. 59–61). Consequently, the observations of Dong et
+al. have limited relevance for micro- and mini-channel applications in which steady laminar flow
+prevails.
+
+
+   In this work, we aim to investigate to what degree the flow in typical micro- and mini-channels
+with offset strip fins can be described as developed on a macro-scale level. To that end, we will
+quantify the onset point of developed macro-scale flow in such offset strip fin channels. In ad-
+dition, we will quantify the extent of the region of quasi-developed macro-scale flow, and assess
+the accuracy of the macro-scale description of (Ref. 33) in this region. More specifically, we will
+determine the actual macro-scale closure force and actual macro-scale pressure gradient over the
+entire fin array to verify the accuracy of the developed friction factor correlation from our preced-
+ing work (Ref. 16). Lastly, we aim to investigate the influence of the channel side walls on the
+mass flow rate, the macro-scale velocity profile, as well as the macro-scale closure force in the de-
+veloped flow region, as this influence has not been taken into account in the former friction factor
+correlation. For these purposes, we rely on DNS of the flow in several micro- and mini-channel
+
+                                                5
+
+geometries with Reynolds numbers ranging from 28 to 1224. From these DNS results, the macro-
+scale variables are directly obtained by explicit spatial averaging (or filtering) with a discretized
+double volume-averaging operator.
+   The remainder of this work is structured as follows. In Section II the channel geometry and
+flow equations for DNS are discussed, together with the numerical procedure. The onset of the
+developed macro-scale flow regime and the accuracy of the developed friction factor correlation
+are discussed in Section III. In Section IV, the onset of the quasi-developed macro-scale flow and
+its modes are determined. Finally, in Section V, we examine the influence of the side-wall region
+in offset strip fin micro- and mini-channels.
+
+
+
+
+                                                6
+
+II. CHANNEL GEOMETRY AND GOVERNING EQUATIONS
+
+
+A. Geometry
+
+
+   A schematic of the three-dimensional channel domain and its fin array used for the direct nu-
+merical flow simulations is shown in Figure 1. The geometrical parameters of a single unit cell
+of the fin array are the fin length l, the fin height h, the lateral fin pitch s and the fin thickness t.
+The porosity of the unit cell equals ε f = hs/ [(h + t)(s + t)]. With respect to the normalized Carte-
+sian vector basis {e j } j=1,2,3 in Figure 1, the unit cell Ωunit is spanned by the three lattice vectors
+l1 = l1 e1 = 2le1 , l2 = l2 e2 = 2(s + t)e2 and l3 = l3 e3 = (h + t)e3. The offset strip fin array in the
+channel consists of N1 unit cells along the main flow direction and N2 unit cells along the lateral
+direction. For all the cases considered in this work, the values N1 = 20 and N2 = {5, 10, 13, 15, 17}
+have been selected. As will be discussed in more detail in Sections III and V, this ensures that a
+periodically developed flow region is established in the channel core, so that the onset of the de-
+veloped macro-scale flow can be effectively determined. Moreover, given the selected values of
+N1 and N2 , the developed flow in the channel core will not only be spatially periodic along the
+main flow direction but also along the transversal direction.
+
+   In front and after the fin array, an inlet and outlet region without fins are provided with a length
+of s0 and sN , respectively. For the outlet region, a length sN = 2.5l1 has been chosen, based on our
+observation that for sN ∈ (2.5l1, 10l1) the flow velocity fields inside the fin array remain practically
+identical so that the onset of periodically developed flow is not affected by the value of sN . On
+the other hand, the selected value of the inlet length s0 = l1 does affect the flow development. In
+summary, the entire channel domain has a total length of L1 = (s0 + N1 l1 + sN ), while the total
+width and height equal L2 = N2 l2 and L3 = l3 , respectively. We remark that with the fin length l as
+the reference length, the channel geometry is fully specified by the non-dimensional geometrical
+parameters h/l, s/l, t/l, s0 , sN , N1 , and N2 .
+
+   The channel domain Ω is subdivided in a fluid domain Ω f and a solid domain Ωs , which are
+separated by a fluid-solid interface Γ f s . The exterior boundary of the channel domain Γ = ∂ Ω has
+a unit normal vector n which points outward of the channel domain Ω. This boundary Γ consists
+of six planes, which represent the inlet Γin , the outlet Γout , the top wall Γt , the bottom wall Γb , and
+the side walls Γsides of the channel.
+
+                                                    7
+
+                           FIG. 1. Offset strip fin channel and unit cell domain
+
+
+B.    Steady channel flow equations
+
+     The (steady) velocity field u f and pressure field p f inside the offset strip fin channel are the
+numerical solution of the steady Navier-Stokes equations for an incompressible Newtonian fluid
+if the gravitational force or any other body forces are absent,
+
+                                       ∇·uf = 0                    in Ω f ,
+                                                                                                    (1)
+                              ρ f ∇ · u f u f = −∇p f + µ f ∇2 u f in Ω f ,
+                                             
+
+
+where
+                              u f (x) = uin (x) in Γin ,
+                              p f (x) = 0         in Γout ,                                         (2)
+
+                              u f (x) = 0         in Γ f s ∪ Γt ∪ Γb ∪ Γsides .
+Here, the fluid density ρ f and dynamic viscosity µ f are assumed to be constants. At the inlet
+Γin , a parabolic velocity profile uin = 36ub x2 (L2 − x2 ) x3 (L3 − x3 ) / L22 L23 e1 has been imposed,
+                                                                                   
+
+such that the bulk average velocity is given by ub = − Γin n · uin dΓ/ (L2 L3 ). At the outlet Γout ,
+                                                              R
+
+the pressure is set to a constant reference pressure equal to zero. Additionally, a no-slip boundary
+
+                                                   8
+
+condition is imposed at the fluid-solid interface Γ f s , the top boundary Γt , the bottom boundary Γb
+and the side-wall boundaries Γsides .
+
+
+   The macro-scale velocity field huim and macro-scale pressure field hpim are obtained by ap-
+plying a double volume-averaging operator h im on the velocity distribution u and pressure distri-
+bution p. The latter operator expresses a convolution product in R3 with a weighting function m
+such that hφ im = m ∗ φ and (Refs. 32 and 36)
+                                          2
+                                   1              l j − 2|y j |
+                                                                      
+                                          y3                          yj
+                          m (y) = rect
+                                   l3         ∏
+                                           l3 j=1      lj
+                                                                rect
+                                                                      2l j
+                                                                           .                         (3)
+
+Here, rect denotes a normalized rectangle function as defined in (Refs. 66). This filter operator
+has a filter window equal to the local unit cell Ω2×2
+                                                  unit (x), as defined in (Ref. 64) and illustrated
+in Figure 1. When the flow in the channel is steady, the macro-scale flow variables satisfy the
+following macro-scale flow equations (Refs. 36, 64, and 67):
+                                      ∇ · huim = 0,
+                                                                                                   (4)
+                     ρ f ∇ · ε f m huim huim = −∇hpim + µ f ∇2 huim + fclosure ,
+                               −1
+
+
+where, the total macro-scale closure force fclosure can be written as
+
+                                        fclosure = −ρ f ∇ · M + b.                                   (5)
+
+The first contribution in (5) originates from the macro-scale momentum dispersion tensor M ,
+huuim − ε −1
+          f m huim huim . Here, the weighted porosity is defined as ε f m , hγ f im , while the fluid in-
+dicator function is defined by γ f (x) = 1 ↔ x ∈ Ω f , γ f (x) = 0 ↔ x ∈ Ωs . The second contribution
+is the macro-scale closure force,
+
+                                    b , hn f s · −p f I + τ f δ f s im ,
+                                                             
+                                                                                                     (6)
+
+which results from the no-slip boundary condition on the fluid-solid interface Γ f s . Here, I is
+                                            
+                                           T
+the identity tensor and τ f = µ f ∇u f + ∇u f the viscous stress tensor. Further, n f s denotes the
+normal vector pointing from Ω f to Ωs and δ f s is the Dirac surface indicator of Γ f s . We remark
+that, in order to determine huim and hpim on the entire channel domain Ω, the variables u and
+p are defined as extended distributions based on u f and p f , respectively. More specifically, the
+extended velocity field u is defined as: u = u f in Ω f , u = 0 in Ωs and u = ue in R3 \ Ω. Similarly,
+the extended pressure field p is defined as: p = p f in Ω f , p = 0 in Ωs and p = pe in R3 \ Ω. The
+extensions ue and pe in this work are chosen identical to those in (Ref. 64), in order to ensure the
+validity of the macro-scale flow equations (4).
+
+                                                   9
+
+C. Numerical procedure
+
+   The channel flow equations (1)-(2) have been solved numerically by means of the software
+package FEniCSLab developed by G. Buckinx in the finite-elements-based open-source comput-
+ing platform FEniCS (Ref. 68). In this package, the parallel fractional-step solver of Oasis for the
+unsteady incompressible Navier-Stokes equations, developed by Mortensen and Valen-Sendstad
+(Ref. 69), was re-implemented using an object-oriented approach. The offset strip fin channel
+domain has been spatially discretized on a structured mesh containing between 26,530,560 and
+193,294,080 grid cells, depending on the geometrical parameters of the channel. On this mesh,
+the velocity and pressure fields have been discretized by continuous Galerkin tetrahedral elements
+of the second and first order, respectively. To obtain the numerical flow solution for a single ge-
+ometry and Reynolds number, a computational time of up to 12 hours was required on 10 nodes of
+each 36 processors (Xeon Gold 6140 2.3GHz with 192GB of RAM), such that after a total num-
+ber of 2000 discrete time steps from a zero initial velocity field, a steady state was observed. The
+time-stepping stability was ensured by constricting the local Courant–Friedrichs–Lewy number in
+each mesh cell to a value below 0.9. According to our mesh-independence study, the discretiza-
+tion errors on the velocity profiles are below 3% for all the cases presented in this work. For the
+double volume-averaging operations, an explicit finite-element integral operator, implemented in
+FEniCSLab by G. Buckinx (Ref. 64), has been employed. Approximately 6 hours on 10 nodes of
+36 processors (Xeon Gold 6140 2.3GHz with 192GB of RAM) were needed to filter each scalar
+flow variable with the double volume-averaging operator.
+   In Figure 2, the simulated velocity field in an offset strip fin channel is shown as an example, in
+this case for a Reynolds number Reb , ρ f ub (2L3 )/µ f = ρ f ub 2(h +t)/µ f = 192 while h/l = 0.12,
+s/l = 0.24, t/l = 0.04, s0 = l1 , sN = 2.5l1 , N1 = 20, and N2 = 10. In this figure, the detailed flow
+patterns in the mid-plane of the channel, spanned by e1 and e2 , are visualized by means of Line
+Integral Convolution (Ref. 70). Only half the region near the inlet of the channel is illustrated for
+the sake of clarity, although the array geometry and thus the velocity field is not symmetric with
+respect to the plane x2 = L2 /2. It can be seen that, in this fin array, the flow patterns around the
+offset strip fins become qualitatively similar after a short distance (at x1 ≃ 2l1 ) from the start of
+the fin array.
+
+
+
+
+                                                10
+
+FIG. 2. Example of flow pattern visualization by Line Integral Convolution (Ref. 70) in half of the cross-
+section mid-plane spanned by e1 and e2 , when Reb = 192, h/l = 0.12, s/l = 0.24, t/l = 0.04, s0 = l1 ,
+sN = 2.5l1 , N1 = 20, and N2 = 10
+
+
+
+
+                                                  11
+
+III. ONSET OF DEVELOPED MACRO-SCALE FLOW
+
+
+   According to the macro-scale description of Buckinx and Baelmans (Ref. 32), which is based
+on the filter (3), developed macro-scale flow is established once the flow has become periodically
+developed in the main flow direction e1 . As a consequence, the onset of developed macro-scale
+flow in channels with offset strip fin arrays can be specified by the onset of streamwise periodically
+developed flow in these channels.
+
+
+
+A. Onset of streamwise periodically developed flow
+
+
+   Based on the flow fields obtained via DNS, we have determined the onset of streamwise peri-
+odically developed flow for a wide range of Reynolds numbers and geometrical parameters of the
+channel. The onset point xperiodic is computed as the coordinate x1 after which the velocity field
+agrees with the streamwise periodically developed solution within an accuracy of 1%, such that
+for x1 ⩾ xperiodic : u (x + l1 ) ≃ u (x).
+   Figure 3 shows the dependence of the onset point xperiodic on the Reynolds number Reb for
+two different fin thickness-to-length ratios t/l and two different channel aspect ratios L3 /L2 =
+l3 /(N2 l2 ). In this figure, also the numerical uncertainty due to discretization errors is indicated
+by means of error bars. All the shown data points are captured by a linear relationship with a
+maximum error below 3%. We have (xperiodic − s0 )/l1 ≃ 0.0266Reb + 8.04 when {N2 = 15,t/l =
+0.02}, (xperiodic − s0 )/l1 ≃ 0.0351Reb + 3.94 when {N2 = 10,t/l = 0.02}, and (xperiodic − s0 )/l1 ≃
+0.0304Reb + 3.58 when {N2 = 10,t/l = 0.04}. A similar linear scaling of the dimensionless flow
+development length xperiodic /l1 with the Reynolds number has been observed for flows in micro-
+and mini-channels without solid structures, though at Reynolds numbers above fifty (Refs. 41,
+48, 71–74). Furthermore, a linear scaling between xperiodic /l1 and Reb over the same range Reb ∈
+(50, 300) has also been reported for micro- and mini-channels containing arrays of square cylinders
+in the study of Buckinx (Ref. 64).
+   The linear form of the previous correlations, xperiodic /l1 ≃ AReb + B, indicates that the onset
+point xperiodic becomes asymptotically independent of the bulk velocity in the limit of Reb → 0,
+i.e. when viscous diffusion becomes dominant over advection (or flow inertia). This can be under-
+stood from the notion that, in that limit, the flow development will mainly occur through viscous
+diffusion along the main flow direction. As such, the development will take place over a finite
+
+                                                12
+
+length scale which is solely determined by the rate of viscous diffusion, and therefore indepen-
+dent of the bulk velocity (Refs. 71, 73, and 75). On the other hand, for larger Reynolds numbers,
+the linear form indicates that the onset point will increase almost proportionally to the Reynolds
+number: xperiodic /l1 ∼ AReb . In that case, the flow development is primarily driven by viscous
+diffusion in the directions perpendicular to the main flow. As such, the flow development takes
+place over a length scale which is determined by the ratio of transversal diffusion to streamwise
+advection by the bulk velocity, as expressed by Reb . We remark that this asymptotic scaling law
+xperiodic /l1 ≃ AReb for higher Reynolds numbers is also observed for flow development in external
+boundary-layer flows (Ref. 72).
+   Figure 3 further suggests that the dependence of xperiodic on the thickness-to-length ratio t/l
+of the offset strip fin is not significant for micro- and mini-channel applications. However, it can
+be expected that the onset of streamwise periodically developed flow will move upstream if t/l
+increases, as can still be recognized from the data in this figure. This can be explained by the
+fact that for larger values of t/l, the porosity decreases and the fins block a larger cross-sectional
+area in the flow. Due to this blockage effect, the diffusive transport perpendicular to the main flow
+direction becomes more significant than it is in fin arrays of a higher porosity.
+   In Figure 4, it can be observed that the onset point xperiodic becomes larger as the number of unit
+cells in the lateral direction N2 increases, and thus the channel aspect ratio decreases. More specif-
+ically, the relation between xperiodic and the aspect ratio in the former figure can be predicted by a
+linear fit within a relative error of 3%. Similar linear correlations between the flow development
+length and aspect ratio have been proposed for rectangular micro- and mini-channels without fins
+(Refs. 50 and 76), when one converts the definitions of the flow development length and Reynolds
+number which they rely on, to those used in this work. The linear relationship between xperiodic
+and N2 can be attributed to the fact that the length scale for lateral viscous diffusion is proportional
+to N2 l2 so that it takes a longer distance for the flow to develop when N2 is larger.
+   On the other hand, the relationship between xperiodic and the dimensionless fin height h/l (or fin
+height-to-length ratio) approximately satisfies an inversely linear form, as it can be seen in Figure
+5. At least, the form xperiodic /l1 ≃ A(h/l)−1 + B holds when the bulk velocity ub and fin length l
+are kept constant, as we have chosen Reb l/(2L3 ) = ρ f ub l/µ f = 600 in Figure 5, which implies
+that Reb ∈ (168, 1224) for h/l ∈ (0.12, 1). The inversely linear form results in a maximum relative
+error of 4% for the onset point data in the former figure. It clearly reflects that the onset point
+moves upstream in the channel when h/l decreases. This can be attributed to the fact that for
+
+                                                 13
+
+relatively lower fin heights, the porosity decreases, so that lateral viscous diffusion becomes again
+more significant due to flow blockage along the main flow direction. On top of that, the form
+indicates that the onset point becomes independent of h/l once the fin height-to-length ratio is
+sufficiently large (h/l > 0.8). In that case, the flow has become rather two-dimensional (Ref. 16),
+such that the development length is no longer affected by the presence of the top and bottom walls,
+nor the distance h/l between them.
+   As we have illustrated in Figure 6, also the scaling of xperiodic with the fin pitch-to-length
+ratio s/l is found to be linear, within a numerical uncertainty of 10%. Furthermore, when the
+dimensionless fin pitch s/l increases, the onset point of streamwise periodically developed flow
+moves more downstream. The fin pitch-to-length ratio s/l thus has a similar influence on the flow
+development as the number of unit cells in the lateral direction N2 . This observation may not
+come as a surprise, since both affect the length scale for lateral viscous diffusion in the same way
+as described before. Besides, when the ratio s/l increases, also the porosity of the array increases,
+so that advection in the main flow direction outbalances lateral viscous diffusion.
+   As a consequence of the previous observations, it can be generally stated that the onset of
+streamwise periodically developed flow moves further downstream as the porosity ε f of the fin
+array increases, for all flow conditions and geometrical parameters considered in this work. In
+addition, the previously observed trends characterizing the influence of the geometrical parameters
+are in agreement with those for arrays of square cylinders (Ref. 64). In particular, for arrays of
+square cylinders, the influence of the channel aspect ratio can also be accurately captured by a
+linear relationship between xperiodic and N2 . Moreover, in (Ref. 64), it is shown that the onset
+of periodically developed flow moves downstream when the channel height h/l1 increases, and
+becomes independent of h/l1 for sufficiently large channel heights (h/l1 > 1). Overall, it can be
+concluded that the flow development length (xperiodic − s0 ) for offset strip fin arrays in micro- and
+mini-channels remains rather small in comparison to fin arrays of a higher porosity, like arrays of
+square cylinders (Ref. 64), when we consider similar ranges of the channel height, channel aspect
+ratio and Reynolds number. After all, the flow development lengths from this work range from
+1 to 12 unit cell lengths for an array porosity between 0.56 and 0.84, while those from (Ref. 64)
+range from 10 to 60 unit cell lengths for an array porosity between 0.75 and 0.94.
+   As we will show in Section IV, the previously observed trends for the onset point of periodically
+developed flow can be explained mainly by the scaling laws for the eigenvalues of the quasi-
+developed flow in the entrance region of the offset strip fin channel.
+
+                                                14
+
+                                                                                                                          12
+                                                                                                                                   0.744N2 − 2.64
+                             12.5
+                                                                                                                          10
+(xperiodic −s0 )/l1
+
+
+
+
+                                                                                                    (xperiodic −s0 )/l1
+                             10.0
+                                                                                                                           8
+
+                                 7.5
+                                                                                                                           6
+
+                                 5.0                                                                                       4
+                                                                       N2 = 15, t/l = 0.02
+                                                                       N2 = 10, t/l = 0.02
+                                 2.5                                                                                       2
+                                                                       N2 = 10, t/l = 0.04
+                                                                       AReb + B
+                                 0.0                                                                                       0
+                                             50         100             150              200                                   5    7         9       11    13     15   17
+                                                          Reb                                                                                         N2
+
+
+
+FIG. 3. Influence of the Reynolds number on the                                                   FIG. 4. Influence of the channel aspect ratio on the
+onset of streamwise periodically developed flow,                                                  onset of streamwise periodically developed flow,
+when h/l = 0.12, s/l = 0.48                                                                       when Reb = 28, h/l = 0.12, s/l = 0.48, t/l = 0.02
+
+
+
+
+                                                                                                                          12
+                                                                                                                                   25.2(s/l) − 2.53
+                                 6
+                                                                                                                          10
+           (xperiodic −s0 )/l1
+
+
+
+
+                                                                                                    (xperiodic −s0 )/l1
+
+
+
+
+                                                                                                                           8
+                                 4
+                                                                                                                           6
+
+                                                                                                                           4
+                                 2
+
+                                                                                                                           2
+                                                                    −0.567(h/l)−1 + 5.92
+                                 0                                                                                         0
+                                       0.2        0.4         0.6         0.8          1.0                                              0.2           0.3        0.4
+                                                          h/l                                                                                         s/l
+
+
+
+FIG. 5. Influence of the fin height-to-length ratio                                               FIG. 6. Influence of the fin pitch-to-length ratio
+on the onset of streamwise periodically developed                                                 on the onset of streamwise periodically developed
+flow, when Reb l/(2L3 ) = ρ f ub l/µ f = 600, N2 =                                                flow, when Reb = 192, N2 = 10, h/l = 0.12, t/l =
+10, s/l = 0.12, t/l = 0.02                                                                        0.04
+
+
+
+
+                                                                                             15
+
+     Next to the onset point, we have also determined the end point of streamwise periodically de-
+veloped flow in the offset strip fin array. This end point xend has been determined as the coordinate
+x1 after which the relative difference between the local velocity and the streamwise periodically
+developed solution again becomes larger than 1%. For all the cases considered in this study, the
+end point practically coincides with the end of the offset strip fin array such that xend ≃ L1 − sN .
+This suggests that the streamwise periodicity of the flow is not significantly affected by the outlet
+region (and outlet boundary conditions) for the micro- and mini-channels considered here. The
+same observation has been made for channels with an array of square cylinders in the work of
+Buckinx (Ref. 64).
+
+
+
+B.    Region of developed macro-scale flow
+
+
+     Strictly speaking, the macro-scale velocity becomes independent of the coordinate x1 , and thus
+truly developed, only at a distance l1 after the onset of streamwise periodically developed flow,
+since l1 is the radius of the chosen filter window Ω2×2
+                                                    unit . So, the region of developed macro-scale
+flow Ωdev , in the strict sense, is given by x1 ∈ (xdev , xend − l1 ), with xdev = xperiodic + l1 . The extent
+of this region Ωdev is illustrated in Figure 7(a), together with the streamwise profiles of the macro-
+scale velocity components hu1im and hu2 im . As the former figure shows, the macro-scale velocity
+profile can be written as huim (x) = Udev (x2 ) e1 in the region Ωdev . From a practical point of
+view, the approximation huim (x) ≃ Udev (x2 ) e1 actually holds quite well over the entire fin array,
+except the first and last fin rows, according to our DNS results.
+     For all the Reynolds numbers and geometries considered in this work, we observe that the
+largest deviations from the developed profile khuim − Udev k/kUdev k are below 8% if we do not
+consider the first and last rows of the array, where streamwise porosity gradients occur. As such,
+the region of developed macro-scale flow practically coincides with the region where the weighted
+porosity ε f m of the fin array does not vary with the streamwise coordinate x1 , which corresponds to
+x1 ∈ (xin , xout ) with xin = s0 + l1 and xout = L1 − (sN + l1 ). This is especially true for larger values
+of the channel aspect ratio L3 /L2 , as it can be seen in Figure 7(b). In particular, for all our data, the
+deviations khuim −Udev k/kUdev k remain below 5% for x1 ∈ (xin , xout ) when N2 ⩽ 10. The small
+deviations are also reflected by the fact that the transversal component of the macro-scale velocity
+component hu2 im remains virtually zero throughout the entire offset strip fin array, as visible in
+Figure 7(a). Consequently, the flow angle of attack α , arctan (hu2 im /hu1 im ) does not exceed 1◦
+
+                                                    16
+
+for x1 ∈ (xin , xout ). The same conclusion can be drawn for all the other flow conditions and channel
+geometries examined in this study.
+   Despite the fact that the macro-scale flow in the fin array can be treated as fully developed from
+a practical perspective, flow development is still clearly distinguishable at the macro-scale level,
+especially for small channel aspect ratios. In Figure 7, the region of developing macro-scale flow
+Ωpredev has been identified by x1 ∈ (xin , xdev ), as we exclude the inlet region (0, xin ) before the fin
+array.
+
+
+
+
+FIG. 7. Streamwise and lateral macro-scale velocity components outside (black) and inside (grey) the
+side-wall region, when Reb = 168, h/l = 0.12, s/l = 0.48, t/l = 0.02, s0 = l1 , sN = 2.5l1 , N1 = 20, and
+N2 = 10 (a), and streamwise macro-scale velocity component along the channel centerline (x2 = L2 /2),
+when Reb = 28, h/l = 0.12, s/l = 0.48, t/l = 0.02, s0 = l1 , sN = 2.5l1 , and N1 = 20 (b)
+
+
+
+
+                                                   17
+
+C. Accuracy of the developed friction factor correlation
+
+   In order to assess the accuracy of the developed friction factor correlation from (Ref. 16) for
+micro- and mini-channels with offset strip fins, we have compared it with the actual closure force
+in the channel, as obtained via DNS. The results of this comparison are given in Figure 8 for a
+single channel geometry and four Reynolds numbers. In this figure, the closure force predicted by
+the developed friction factor funit is given by
+                                                       2
+                               b ≃ bunit , −ε f m funit ρ f khuim k2 es ,                      (7)
+                                                       l
+with
+                                         funit = c0 Re−1
+                                                      l + c1 ,
+
+and
+                         c0 = [23.5(s/l − t/l)−0.83 + 14.9](t/l)0.84(h/l)−2
+                                 + 13.0(s/l − t/l)−1.69 + 6.0(h/l)−2,
+                                                                                               (8)
+                         c1 = 56.5(s/l − t/l)−1.34 (t/l)2.94(h/l)−1.08
+                                 + 0.0355(s/l − t/l)−0.83,
+whose maximal relative error is below 8% (Ref. 16). Here, funit is evaluated based on the lo-
+cal Reynolds number Rel (x) , ρ f khuim kl/µ f , which depends on the local macro-scale veloc-
+ity huim (x) and its local direction, es , huim /khuim k. The former relationship (7) relies on
+the assumption that the local closure force is balanced by the macro-scale pressure gradient, i.e.
+b = ∇hpim , in a similar way as if the flow were periodically developed. Under that assumption,
+we can indeed use the friction factor funit , k∇Pkl/(2ρ f U 2 ), because the developed macro-scale
+closure force effectively agrees with the spatially constant developed pressure gradient ∇P, while
+the the developed macro-scale velocity effectively equals the constant volume-averaged velocity
+hui, (Ref. 32):
+
+                                        huim = hui = U e1 ,                                    (9)
+                                  fclosure = b = ε f ∇hpimf = ε f ∇P.                        (10)
+
+In principle though, the relationship (7) is only exact over the part of the developed flow region
+                                                                                 
+where the flow exhibits both streamwise and transversal periodicity: u x + l j = u (x) for j =
+{1, 2}. This subregion of Ωdev , which we denote as Ωuniform in this work, is located at a certain
+distance lsides ≃ l1 from the channel side walls Γsides (Ref. 64). The influence of the side-wall
+
+                                                  18
+
+region on the macro-scale flow and the exact extent of Ωuniform will be discussed in detail in
+Section V.
+   According to our DNS results in Figure 8, the developed correlation (8) is able to capture the
+actual macro-scale closure force b in Ωuniform with a maximum relative error below 5%, which falls
+within the correlation accuracy. This observation also holds for all the other Reynolds numbers
+and channel geometries considered in this work.
+   More interesting is our observation that also in the region of developing flow, Ωpredev , the
+discrepancies between the actual macro-scale closure force and its prediction based on (7) kb −
+bunit k/kbk are very modest. As shown in Figure 8, the discrepancies are virtually negligible, if
+we look at the component of the closure force along the main flow direction, b1 = b · e1 . More
+generally, we have found that for all Reynolds numbers and geometrical parameters considered in
+this work, the friction factor correlation (8) predicts the actual closure force b1 in Ωpredev with a
+mean and a maximum error of 2% and 15%, respectively.
+   The relatively small discrepancies between the actual closure force b and the predicted closure
+force bunit in Ωpredev originate mainly from the assumption of locally periodic flow, but not the
+presumed balance between the macro-scale closure force and macro-scale pressure gradient itself.
+The reason is that both the macro-scale inertia term ∇ · (ε f m huim huim ) and momentum dispersion
+source ρ f ∇ · M are insignificant in Ωpredev , according to our DNS results, so that the macro-scale
+momentum equation effectively reduces to b ≃ ∇hpim in Ωpredev . This observation is supported
+by the length-scale arguments given in the work of Whitaker (Ref. 26). Besides, our empirical
+evidence is in line with the results from (Ref. 64), which also indicated that for low to moderate
+Reynolds numbers (Reb & 1), the macro-scale momentum dispersion tensor has an insignificant
+contribution to the total macro-scale closure force (kbk ≫ ρ f k∇ · M k), such that fclosure ≃ b.
+   Besides these small discrepancies, we remark that the overall spatial variations of b in Ωpredev
+remain limited, as they have the same order of magnitude as the variations in the developing
+macro-scale velocity, which we discussed in Section III B. Therefore, it can be concluded that the
+macro-scale closure force, with which the pressure drop over the entire array can be modeled, can
+be accurately predicted by the developed friction factor correlation in offset strip fin micro- and
+mini-channels.
+   As we will show in the next section, the small discrepancies are completely caused by the onset
+and thus physics of quasi-periodically developed flow, and hence the eigenvalues and modes that
+characterize the developing flow in Ωpredev . The onset point from which this exponential mode is
+
+                                               19
+
+predominant will be discussed in the next section.
+
+
+
+              b1 l1 /(2ρu2b )                                                                                               Reb =28
+
+                                     −10.0
+
+                                     −10.5
+
+                                     −11.0
+                                                              xdev /l1
+
+
+                                             2        4       6          8         10            12          14   16       18     20
+                                                                                        x1 /l1
+
+                                                                                                                            Reb =56
+
+                                     −5.0
+                   b1 l1 /(2ρu2b )
+
+
+
+
+                                     −5.2
+
+                                     −5.4
+
+                                     −5.6
+                                                                    xdev /l1
+
+
+                                             2        4       6          8         10            12          14   16       18     20
+                                                                                        x1 /l1
+
+                                                                                                                           Reb =112
+                   b1 l1 /(2ρu2b )
+
+
+
+
+                                     −2.6
+
+
+
+                                     −2.8
+                                                                                 xdev /l1
+
+
+                                             2        4       6          8         10            12          14   16       18     20
+                                                                                        x1 /l1
+
+                                                                                                                           Reb =168
+                                     −1.7
+                   b1 l1 /(2ρu2b )
+
+
+
+
+                                     −1.8
+
+
+                                     −1.9
+                                                                                            xdev /l1
+
+
+                                             2        4       6          8         10            12          14   16       18     20
+                                                                                        x1 /l1
+                                                 x2 /l2 = 5         x2 /l2 = 4                  x2 /l2 = 3         x2 /l2 = 2
+
+
+
+FIG. 8. Macro-scale closure force b (full) and its prediction bunit (dashed) by the developed correlation from
+(Ref. 16), when h/l = 0.12, s/l = 0.48, t/l = 0.02, s0 = l1 , sN = 2.5l1 , N1 = 20, and N2 = 10
+
+
+
+
+                                                                               20
+
+IV. ONSET OF QUASI-DEVELOPED MACRO-SCALE FLOW
+
+   The fact that the flow development length, as well as the deviations from the developed macro-
+scale velocity and macro-scale pressure gradient, are observed to remain small in offset strip
+fin micro- and mini-channels, can be explained from the inherent characteristics of the quasi-
+periodically developed flow regime. As we will demonstrate next, this regime is the main mech-
+anism behind the flow development according to our DNS results, as it prevails over almost the
+entire region of developing macro-scale flow Ωpredev .
+
+
+A. Onset of quasi-periodically developed flow
+
+   In the quasi-periodically developed flow regime, the velocity field u converges asymptotically
+to the periodically developed velocity field u∗ along the main flow direction, through a single
+exponential mode:
+                                       u ≃ u∗ + U exp (−λ x1 ) .                                     (11)
+
+The eigenvalue λ of this mode is spatially constant, whereas the amplitude U is periodic along the
+main flow direction: U (x + l1 ) = U (x). Both λ and U are the solution of the eigenvalue problem
+presented in (Ref. 77).
+   The extent of the quasi-periodically developed flow region, x1 ∈ (xquasi-periodic , xperiodic ), is de-
+termined by the onset point of the quasi-periodically developed flow regime, xquasi-periodic . Similar
+to how we defined the onset point of streamwise periodically developed flow, the onset point
+xquasi-periodic has been determined as the coordinate x1 after which the actual velocity field agrees
+with expression (11) within an accuracy of 1%. It can be observed in Figure 9 that the onset
+point xquasi-periodic scales linearly with the Reynolds number Reb . In particular, for the data in this
+figure, we found that (xquasi-periodic − s0 )/l1 ≃ 0.00664Reb + 0.164 when {N2 = 15,t/l = 0.02},
+(xquasi-periodic − s0 )/l1 ≃ 0.00611Reb + 0.199 when {N2 = 10,t/l = 0.02}, and (xquasi-periodic −
+s0 )/l1 ≃ 0.00969Reb + 0.0597 when {N2 = 10,t/l = 0.04}. The relative uncertainty of these
+correlations for xquasi-periodic is below 5%. It should be added that the former correlations for
+xquasi-periodic are only valid for Reb > 48, since for Reb ⩽ 48, the onset point xquasi-periodic converges
+towards the first fin row in the array, as illustrated in Figure 9: xquasi-periodic ≃ s0 + 0.5l1 . In that
+case, the flow can be considered to be quasi-periodically developed from the first fin row of the
+array.
+
+                                                  21
+
+   Further, the limited data from Figure 9 indicates that the onset point xquasi-periodic slightly in-
+creases when the fin thickness t/l increases. Since this trend is opposite to that of the onset point
+xperiodic , this means that the entire extent of the quasi-periodically developed flow region will be-
+come smaller in the fin array as t/l increases, although only marginally.
+   In Figure 10, the variation of the onset point of quasi-periodically developed flow with the
+channel aspect ratio is depicted. This figure shows that, because of the low Reynolds number
+selected, the onset of quasi-periodically developed flow coincides virtually with the first fin row in
+the array for all aspect ratios in the range N2 ∈ (5, 17): xquasi-periodic ≃ s0 + 0.5l1 .
+   In contrast, from the data shown in Figure 11 we found that xquasi-periodic exhibits a linear re-
+lationship with the inverse of the relative fin height h/l, just like the onset point of periodically
+developed flow, xperiodic (see Figure 5). For the data in Figure 11, the following correlation was
+fitted with a maximum error of 8%: (xquasi-periodic − s0 )/l1 ≃ −0.244(h/l)−1 + 1.40. We remark,
+however, that this correlation for xquasi-periodic is only valid for h/l > 0.28, since for h/l ⩽ 0.28,
+the onset point xquasi-periodic becomes constant and equal to s0 + 0.5l1 . It is clear that xquasi-periodic ,
+just like xperiodic becomes independent of the relative height h/l when h/l increases.
+   Lastly, the onset point xquasi-periodic was found to scale linearly with the fin pitch-to-length
+ratio s/l, as depicted in Figure 12. Again, this scaling is similar to the dependence of xperiodic
+on s/l (see Figure 6). For instance, within a relative error of 6%, we obtained the correlation
+(xquasi-periodic − s0 )/l1 ≃ 3.14(s/l) + 0.542 for Reb = 192, N2 = 10, h/l = 0.12, t/l = 0.04 and
+s/l ∈ (0.12, 0.48).
+   According to all our DNS results, the onset point of quasi-periodically developed flow xquasi-periodic
+does not exceed the length of two unit cells 2l1 from the start of the fin array. Therefore, it can
+be concluded that, in offset strip fin micro- and mini-channels, the flow can be considered quasi-
+periodically developed almost immediately after the start of the fin array (xquasi-periodic ≃ xin ). In
+comparison, the onset of quasi-periodically developed flow in fin arrays of a higher porosity such
+as arrays of square cylinders lies further downstream (xquasi-periodic ≃ 5-15) (Ref. 64). A similar
+conclusion was already drawn for the onset of periodically developed flow xperiodic in Section
+III A.
+
+
+
+
+                                                   22
+
+                                                                                                                          1.0
+                                      N2 = 15, t/l = 0.02                                                                                                                      0.5
+                                      N2 = 10, t/l = 0.02
+                              2.0
+                                      N2 = 10, t/l = 0.04
+                                                                                                                          0.8
+  (xquasi-periodic −s0 )/l1
+
+
+
+
+                                                                                             (xquasi-periodic −s0 )/l1
+                                      AReb + B
+
+
+                              1.5                                                                                         0.6
+
+
+                                                                                                                          0.4
+                              1.0
+
+                                                                                                                          0.2
+
+                              0.5
+                                                                                                                          0.0
+                                      50              100           150     200                                                 5     7        9         11    13         15   17
+                                                            Reb                                                                                          N2
+
+
+
+FIG. 9. Influence of the Reynolds number on the                                   FIG. 10. Influence of the channel aspect ratio on
+onset of the quasi-developed flow, when N1 = 20,                                  the onset of the quasi-developed flow, when Reb =
+h/l = 0.12, s/l = 0.48                                                            28, N1 = 20, h/l = 0.12, s/l = 0.48, t/l = 0.02
+
+
+
+                              1.4
+                                      −0.244(h/l)−1 + 1.40                                                                           3.14(s/l) + 0.542
+
+                              1.2                                                                                        2.00
+  (xquasi-periodic −s0 )/l1
+
+
+
+
+                                                                                   (xquasi-periodic −s0 )/l1
+
+
+
+
+                              1.0                                                                                        1.75
+
+
+                              0.8                                                                                        1.50
+
+
+                              0.6                                                                                        1.25
+
+                              0.4                                                                                        1.00
+
+                                    0.2        0.4            0.6    0.8   1.0                                                      0.2            0.3              0.4
+                                                            h/l                                                                                          s/l
+
+
+
+FIG. 11. Influence of the fin height-to-length ra-                                FIG. 12. Influence of the fin pitch-to-length ra-
+tio on the onset of the quasi-developed flow, when                                tio on the onset of the quasi-developed flow, when
+Reb l/(2L3 ) = ρ f ub l/µ f = 600, N1 = 20, N2 = 10,                              Reb = 192, N1 = 20, N2 = 10, h/l = 0.12, t/l =
+s/l = 0.12, t/l = 0.02                                                            0.04
+
+
+
+
+                                                                             23
+
+B.    Eigenvalues and perturbations for quasi-periodically developed flow
+
+     As the flow can be treated as quasi-periodically developed almost directly after the start of the
+fin array, the onset of periodically developed flow, as well as the onset of developed macro-scale
+flow, are in the first place determined by the eigenvalue λ of the dominant exponential mode from
+(11). In the second place, the onset point xperiodic will also be affected by the magnitude kUk of
+the dominant mode, and thus the specific inlet conditions of the channel flow. This follows from
+the relation between the onset point xperiodic and the eigenvalue λ , which can be written as
+                                                   1  ε0 
+                                       xperiodic ≃ ln        ,                                       (12)
+                                                   λ      ε
+according to equation (11) (Ref. 64 and 77). Here, we have ε = 0.01, as ε is the criterion used
+to define the onset of periodically developed flow: ku f − u∗f k/ku∗f k ⩽ ε for x1 ⩾ xperiodic . On
+the other hand, ε0 characterizes the magnitude of the mode amplitude, also called the pertur-
+                                                                        
+bation size, which results from the inlet conditions: ε0 = max kUk/ku∗f k with S , {x| x1 =
+                                                                 x∈S
+xquasi-periodic }. Hence, ε0 determines the peak velocity at the onset point of quasi-periodically de-
+veloped flow: ku f − u∗f k/ku∗f k ⩽ ε0 exp −λ xquasi-periodic for x1 ⩾ xquasi-periodic . Relation (12)
+                                                               
+
+shows that when xquasi-periodic ≃ xin , the onset point of periodically developed flow will scale in
+accordance with the eigenvalue λ , i.e. xperiodic ∼ 1/λ , as long as the perturbation size, and thus
+the specific inlet conditions, have a rather modest influence on the logarithmic perturbation size
+ln (ε0 /ε ). Furthermore, the eigenvalue λ is more generally of interest than the mode magnitude
+kUk or ε0 , as it is unaffected by the inlet conditions.
+     According to our DNS results, the logarithmic perturbation size ln (ε0 /ε ) is a constant to a first-
+order approximation when the Reynolds number Reb , and thus the mass flow rate, is varied for a
+fixed channel and array geometry. Therefore, our prediction that xperiodic ∼ 1/λ ∼ AReb + B, with
+A and B some constants, is indeed justified for explaining the influence of the Reynolds number
+Reb on the onset point xperiodic . To support this finding, we have illustrated the dependence of the
+eigenvalue λ on Reb in Figure 13. Again, the numerical uncertainties on the eigenvalues obtained
+via DNS are indicated by uncertainty bars. It can be seen that the dimensionless eigenvalue λ l1
+clearly scales inversely linearly with the Reynolds number Reb , which explains the linear scaling of
+the onset point xperiodic with the Reynolds number, as discussed in Section III A. All the calculated
+eigenvalues in Figure 13 are captured by an inverse linear relationship with Reb within a maximum
+relative error of 3%. In particular, for the three channel geometries considered in Figure 13, we
+found for Reb ∈ (28, 192) that λ l1 ≃ 1/ (0.0213Reb + 2.94) when {N2 = 15,t/l = 0.02}, λ l1 ≃
+
+                                                   24
+
+1/ (0.0159Reb + 1.84) when {N2 = 10,t/l = 0.02}, and λ l1 ≃ 1/ (0.0173Reb + 2.03) when {N2 =
+10,t/l = 0.04}. For these three geometries, we have found respectively that ε0 ≃ 0.17, ε0 ≃ 0.16
+and ε0 ≃ 0.092 with a relative error below 8% over the considered range of Reb .
+   A similar inversely linear relationship between λ and Reb has also been recognized for chan-
+nels with arrays of square cylinders (Ref. 64). Nevertheless, for arrays of square cylinders, the
+coefficient of proportionality A in 1/λ ∼ AReb + B is up to a factor of three larger such that the
+eigenvalues are up to two times smaller than for offset strip fin arrays, when Reb ∈ (28, 192). This
+explains further the significantly smaller flow development lengths we observed in Section III A,
+in comparison to square cylinder arrays (Ref. 64). For quasi-developed Poisseuille flow in plate
+channels without solid structures, previous works have found a reciprocal relationship between the
+first real eigenvalue and the Reynolds number: 1/λ ∼ AReb , at least for Reynolds number above
+fifty (Refs. 47 and 48). The additional constant B in the previous scaling law 1/λ ∼ AReb + B,
+which determines the asymptotic behavior of the eigenvalue λ and onset point xperiodic towards
+the Stokes flow regime (Reb → 0), seems therefore only a property of channel flows confined by a
+solid whose cross-sectional area varies periodically along the main flow direction.
+   Our observation that the logarithmic perturbation size ln (ε0 /ε ) in (12) can be considered con-
+stant over a wide range of Reynolds numbers for each channel geometry, is a consequence of our
+assumption that the shape of the velocity profile uin /ub at the channel inlet (see Section II B) is
+not affected by the Reynolds number, or the mass flow rate. The implication of this assumption is
+that also the envelope of the dimensionless velocity field u/ub and the dimensionless peak veloc-
+ity amplitude max(kUk/ku⋆ k) in the entrance region are barely affected by the Reynolds number.
+              x∈S
+This can be understood from Figure 17, which shows that the dimensionless mode amplitude (or
+perturbation size) U1 /ub decreases just very slightly when the Reynolds number Reb is increased,
+while also u⋆ ∼ ub . Given that ln (ε0 /ε ) is a logarithmic function of the dimensionless mode
+amplitude kUk/ub , its dependence on the Reynolds number is thus very weak.
+   Further, the limited data considered in Figure 13 indicates that the scaling of the onset point
+xperiodic with the fin thickness t/l is even predominantly determined by the magnitude of the mode
+amplitude, and only secondarily affected by the mode eigenvalue. After all, one would expect from
+the eigenvalues in Figure 13, which decrease with increasing t/l, that also the onset point xperiodic
+would move further downstream in the fin array for larger t/l values. Nevertheless, as Figure 17
+shows, the mode magnitude decreases more strongly with increasing t/l, so that it overcomes the
+trend imposed by the eigenvalue, and causes the onset point xperiodic to move upstream in the fin
+
+                                               25
+
+array, as shown earlier in Figure 3.
+   The logarithmic perturbation size is only marginally affected by the channel aspect ratio ac-
+cording to our DNS results. Therefore, the eigenvalue λ is again responsible for the observed
+linear scaling of the onset point xperiodic with N2 , which was shown in Figure 4. Figure 14 shows
+that the reciprocal eigenvalue 1/λ indeed increases linearly with the transversal number of unit
+cells N2 of the channel, in such a manner that the product λ xperiodic is approximately constant. For
+example, the correlation λ l1 ≃ 1/(0.244N2 −0.154) matches the data from this work for Reb = 28,
+h/l = 0.12, s/l = 0.48, t/l = 0.02 and N2 ∈ (5, 17) with an accuracy of 3%. Additionally, for this
+data, we found that ε0 ≃ 0.00213N2 + 0.158 within an error of 1%, such that the factor ln (ε0 /ε )
+only varies up to 2% with N2 .
+   In contrast, the scaling of the onset point xperiodic with the relative fin height h/l cannot be
+explained solely on the grounds of the eigenvalue λ . Our DNS results from Figure 15 indicate that
+1/λ is only weakly influenced by h/l through a linear relation with (h/l)−2, whereas xperiodic is
+strongly dependent on h/l through a linear relation with (h/l)−1. The reason is that the magnitude
+of the mode amplitude greatly increases for increasing values of the fin height-to-length ratio h/l.
+For the conditions illustrated in Figure 15, that is for h/l ∈ (0.12, 1), the following correlations
+were fitted with a maximum error of 6% and 10% respectively: λ l1 ≃ 1/(0.00692(h/l)−2 + 3.04)
+and ε0 ≃ 0.626(h/l)/ ((h/l) + 2.56) + 0.00144. So, the logarithmic perturbation size ln (ε0 /ε )
+exhibits a variation of more than 40% for h/l ∈ (0.12, 1). These correlations further indicate that
+λ and ε0 , and hence xperiodic become independent of the height h/l when h/l increases.
+   Finally, also the fin pitch-to-length ratio s/l has a significant influence on the magnitude of
+the mode amplitude in the quasi-periodically developed flow regime, such that the scaling of the
+onset point xperiodic is not solely determined by the relation between s/l and the eigenvalue λ .
+More specifically, the inverse of the eigenvalue 1/λ scales linearly with the fin pitch-to-length
+ratio s/l, just as the onset point xperiodic . In particular, within a relative error of 6%, we have
+λ l1 ≃ 1/(5.00(s/l) + 2.81) for Reb = 192, N2 = 10, h/l = 0.12, t/l = 0.04 and s/l ∈ (0.12, 0.48),
+as shown in Figure 16. Still, the perturbation size ε0 varies nearly quadratically with fin pitch-
+to-length ratio s/l: ε0 ≃ 0.427(s/l)2, within an error of 10%. Therefore, also ln (ε0 /ε ) increases
+as much as with a factor of ten over the range s/l ∈ (0.12, 0.48). Hence, both the behavior of the
+eigenvalue and perturbation size contribute to the fact that the onset point of periodically developed
+flow moves significantly further downstream when s/l increases, as we showed in Section III A.
+   To summarize, the previous observations show that, in essence, the relatively small flow de-
+
+                                                26
+
+velopment lengths in micro- and mini-channels with arrays of offset strip fins can be attributed to
+the large eigenvalues and small perturbation sizes characterizing the quasi-periodically developed
+flow, in the region of developing flow.
+
+
+
+
+                                              27
+
+             7
+                    N2 = 15, t/l = 0.02                                                      4        0.244N2 − 0.154
+                    N2 = 10, t/l = 0.02
+                    N2 = 10, t/l = 0.04
+             6
+                    AReb + B
+
+                                                                                             3
+             5
+
+
+
+
+                                                                                  1/(λl1 )
+  1/(λl1 )
+
+
+
+
+             4
+                                                                                             2
+
+             3
+
+                                                                                             1
+             2
+                    50                 100             150           200                         5     7        9          11   13         15   17
+                                          Reb                                                                            N2
+
+
+
+FIG. 13. Influence of the Reynolds number on                               FIG. 14. Influence of the channel aspect ratio on
+the eigenvalue of the quasi-developed flow, when                           the eigenvalue of the quasi-developed flow, when
+N1 = 20, h/l = 0.12, s/l = 0.48                                            Reb = 28, N1 = 20, h/l = 0.12, s/l = 0.48, t/l =
+                                                                           0.02
+
+
+
+
+             3.50                                                                        6.0
+                                                                                                      5.00(s/l) + 2.81
+
+             3.25                                                                        5.5
+
+             3.00                                                                        5.0
+  1/(λl1 )
+
+
+
+
+                                                                             1/(λl1 )
+
+
+
+
+             2.75                                                                        4.5
+
+             2.50                                                                        4.0
+
+             2.25                                                                        3.5
+                                                 −0.00692(h/l)−2 + 3.04
+             2.00                                                                        3.0
+                    0.2          0.4            0.6       0.8       1.0                              0.2             0.3             0.4
+                                             h/l                                                                         s/l
+
+
+
+FIG. 15. Influence of the fin height-to-length ra-                         FIG. 16. Influence of the fin pitch-to-length ra-
+tio on the eigenvalue of the quasi-developed flow,                         tio on the eigenvalue of the quasi-developed flow,
+when Reb l/(2L3 ) = ρ f ub l/µ f = 600, N1 = 20,                           when Reb = 192, N1 = 20, N2 = 10, h/l = 0.12,
+N2 = 10, s/l = 0.12, t/l = 0.02                                            t/l = 0.04
+
+
+
+
+                                                                      28
+
+                                     0.35
+                                                Reb = 28          Reb = 32
+                                                Reb = 42          Reb = 48
+                                                Reb = 56          Reb = 64
+                                     0.30
+
+
+                                     0.25
+
+
+
+
+                            U1 /ub
+                                                                                 t/l = 0.02
+
+
+
+                                     0.20
+
+
+                                     0.15
+                                                                                 t/l = 0.04
+
+                                     0.10
+                                            4       5             6          7                8
+                                                                x1 /l1
+
+
+
+FIG. 17. Mode amplitude along the channel centerline (x2 = L2 /2, x3 = L3 /2), when h/l = 0.12, s/l = 0.48,
+s0 = l1 , sN = 2.5l1 , N1 = 20, and N2 = 10
+
+
+C. Region of quasi-developed macro-scale flow
+
+   Due to the fact that the flow can be treated as quasi-periodically developed very shortly after the
+start of the fin array, the macro-scale velocity field in the channel is nearly completely described
+by two terms:
+                                        huim ≃ Udev + hUim exp (−λ x1 ) .                             (13)
+
+The first term is the developed velocity profile Udev in Ωdev , while the second term contains the
+macro-scale velocity mode hUim . Both depend only on the transversal coordinate x2 , but not the
+streamwise coordinate x1 . Strictly speaking, the decomposition (13) is only valid one unit cell
+after the onset of quasi-periodically developed flow, so that the onset point of quasi-developed
+macro-scale flow is given by xquasi-dev = xquasi-periodic + l1 .
+   The macro-scale velocity modes which occur in micro- and mini-channels with offset strip fin
+arrays are illustrated for one single channel geometry in Figures 18 and 19. Although the shape
+of the macro-scale mode components hU1 im and hU2 im is only universal for a given Reynolds
+number and array geometry, it can be seen that the influence of the Reynolds number on their
+shape is very small. In addition, also their absolute magnitude changes insignificantly with the
+Reynolds number. The limited dependence of the preceding modes on the Reynolds number is of
+course inherited from the original modes U1 and U2 , and hence the perturbation size ε0 , before
+spatial averaging. Therefore, we can represent all the macro-scale velocity modes for a single
+
+                                                           29
+
+geometry by a single reference mode Uref . For the geometry selected in Figures 18 and 19, we
+have for instance
+                                                2π
+                                                              
+                                  Uref , ub sin    (x2 − L2 /4) ,                               (14)
+                                                L2
+in Ωpredev \ Ωsides . Based on this reference mode, the modes for all Reynolds numbers in the same
+figures can be correlated with a maximum error of 3% as follows: hU1 im /Uref ≃ 0.49Re−1
+                                                                                      b +0.103
+when {N2 = 15,t/l = 0.02}, hU1 im /Uref ≃ 0.0254Re−1
+                                                  b + 0.0855 when {N2 = 10,t/l = 0.02},
+and hU1 im /Uref ≃ 0.0562Re−1
+                           b + 0.0531 when {N2 = 10,t/l = 0.04}. The transversal macro-
+scale velocity mode hU2 im can be computed through integration of hU1 im over x2 , given that
+∇ · U = λ U1 , as derived in (Ref. 64).
+   The former mode correlations as a function of Reb are in agreement with those found for quasi-
+developed Poisseuille flow in channels without fins at Reynolds numbers below 500 (Ref. 55),
+as well as those found for quasi-developed flow in channels with arrays of square cylinders at
+Reynolds numbers between 25 and 200 (Ref. 64). Nevertheless, the magnitude of the macro-scale
+velocity modes observed here for offset strip fin arrays is approximately one order of magnitude
+smaller than for square cylinder arrays. In addition, our DNS data reveals that the previous macro-
+scale modes hU1 im /Uref (x2 ) do not vary more than 5% with the Reynolds number for Reb ∈
+(28, 192), whereas for arrays of square cylinders, these modes vary around 20% with Reb for the
+same boundary conditions.
+   The small magnitudes of the macro-scale modes could have already been observed from the
+developing macro-scale velocity profiles illustrated earlier in Figure 7. Yet, the macro-scale veloc-
+ity modes give a more general and concise picture of the developing flow. Moreover, their small
+magnitude explains directly why the deviations from the developed macro-scale closure force re-
+main limited even when the flow is still developing so that we can rely on the developed friction
+factor funit to model the closure force over nearly the entire channel, as shown in Figure 8. The
+reason is that the true friction factor f which governs the closure force in the quasi-developed flow
+region is given by
+
+                                                l
+                        f ≃ funit +                      µ f K−1 · ζ · es exp(−λ x1 ) ,         (15)
+                                      2ρ f ε f m khuim k
+
+in Ωpredev \ Ωsides , as deduced by (Ref. 64). Here, ζ denotes the transformation tensor mapping
+U e1 onto hUim and K the permeability tensor representing the additional resistance resulting from
+the macro-scale velocity mode hUim (Ref. 64). As such, the true friction factor f virtually equals
+
+                                                    30
+
+funit for small (tensorial) velocity perturbations ζ , while the additional permeability tensor K only
+affects the shape of the resulting closure force modes.
+
+                0.15
+                                                                                Rel = 28
+                                                                     0.04       Rel = 56
+                0.10                                                            Rel = 112
+                                                                                Rel = 168
+                                                                     0.02
+                0.05
+  hU1 im /ub
+
+
+
+
+                                                       hU2 im /ub
+                0.00                                                 0.00
+
+               −0.05
+                                                                    −0.02
+                                 Rel = 28
+                                 Rel = 56
+               −0.10             Rel = 112
+                                 Rel = 168                          −0.04
+               −0.15
+                       0   5             10    15                           0           5            10   15
+                               x2 /l2                                                       x2 /l2
+
+
+
+FIG. 18. Influence of the Reynolds number on the     FIG. 19. Influence of the Reynolds number on the
+streamwise macro-scale velocity mode for quasi-      transversal macro-scale velocity mode for quasi-
+developed flow, when N2 = 15, h/l = 0.12, s/l =      developed flow, when N2 = 15, h/l = 0.12, s/l =
+0.48, t/l = 0.02                                     0.48, t/l = 0.02
+
+
+
+
+                                                31
+
+V. INFLUENCE OF THE SIDE-WALL REGION ON THE MACRO-SCALE FLOW
+
+
+   In accordance with (13), a complete specification of the macro-scale velocity field in the devel-
+oped and quasi-developed regions, requires full knowledge of the developed macro-scale velocity
+profile Udev , next to the previously discussed modes. Although it has been common in the litera-
+ture to assume that this profile is uniform and equal to the bulk velocity, Udev ≃ ub e1 (Refs. 18 and
+78), this will not be exactly the case, due to the presence of a side-wall region, as we illustrated
+already in Figure 7(a). In the side-wall region, the flow is no longer periodic along the lateral
+direction e2 , as it is in the core of the developed flow region Ωdev , due to the no-slip boundary
+condition at the side walls of the channel. On a macro-scale level, the viscous stresses near the
+side walls Γsides will cause the macro-scale velocity to decrease towards the side walls. In addition,
+there occurs a porosity gradient in the side-wall region, along the lateral direction e2 . Therefore,
+we will now characterize the influence of this side-wall region on the macro-scale flow.
+
+
+
+A. Macro-scale velocity profile in the side-wall region
+
+
+   Our first observation is that the side-wall region practically extends over the width of a single
+unit cell in the lateral direction l2 , i.e. the distance over which the lateral porosity gradient occurs.
+The side-wall region Ωsides therefore practically corresponds to x2 ∈ (0, l2) ∪ (L2 − l2 , L2 ). The
+reason is that the distance from the side walls lsides over which the flow in Ωdev loses its transversal
+periodicity, is actually even smaller than the unit-cell width l2 . At least, we found that lsides < l2 for
+all the micro- and mini-channels with offset strip fins investigated in this work. This is supported
+by the evidence in the study of channels with arrays of in-line square cylinders (Ref. 64). As a
+result, the region where the macro-scale velocity Udev is uniform, coincides with the region of
+constant porosity and is given by Ωuniform = {x ∈ Ω|x1 ∈ (xdev , xout ), x2 ∈ (l2 , L2 − l2 )}.
+   Our second observation is that the macro-scale velocity profile in the side-wall region is
+quadratic in good approximation. This can be seen from Figure 20, which illustrates the shape
+of the macro-scale velocity profile ξ for three offset strip fin channel geometries. This profile is
+                      ′ (x ) /U ′ , such that it maps the local macro-scale velocity in the side-wall
+defined as ξ (x2 ) = Udev 2
+        ′ (x ) , ε −1U                                                ′    −1
+region Udev 2      f m dev (x2 ) to the uniform macro-scale velocity U , ε f U . Note that ε f m is
+a function of the coordinate x2 , whereas ε f is the spatially constant porosity in Ωuniform . Based
+on all our DNS results, the following quadratic approximation of the macro-scale velocity profile
+
+                                                  32
+
+holds within a relative error of 4%:
+                                              2 
+                       1            lslip
+               
+               
+                 1+2(lslip /l2 ) 2 l2     + 2 xl22 − xl22                 for x2 ∈ (0, l2 ),
+               
+               
+               
+      ξ (x2 ) ≃ 1                                                          for x2 ∈ (l2 , L2 − l2 ),   (16)
+               
+                                                                       2
+                                 ′                                   
+                                     lslip
+                                                                  
+                       1                          L2 −x2       L2 −x2
+                                  2           2                            for x2 ∈ (L2 − l2 , L2 ).
+               
+               
+                      ′
+                  1+2(l /l )          l 2
+                                           +        l 2
+                                                           −     l 2
+                        slip   2
+
+
+
+This approximation for the velocity profile ξ is fully determined by the so-called slip lengths lslip
+     ′ on each side of the channel (Ref. 64). The latter can be taken equal, i.e. l
+and lslip                                                                                   ′
+                                                                                    slip ≃ lslip , as their
+
+relative difference is smaller than their numerical uncertainty of 6%, even though the flow, as well
+as the geometry of the offset strip array, are not symmetric with respect to the plane x2 = L2 /2 of
+the channel.
+
+                                       1.00
+
+
+
+
+                                       0.95
+                                   ξ
+
+
+
+
+                                       0.90
+
+                                                                   N2 = 15, t/l = 0.02
+                                                                   N2 = 10, t/l = 0.02
+                                                                   N2 = 10, t/l = 0.04
+                                       0.85
+                                              0            1                             2
+                                                         x2 /l2
+
+
+
+FIG. 20. Macro-scale velocity profile in the side-wall region, when Reb l/(2L3 ) = ρ f ub l/µ f = 600, h/l =
+0.12, s/l = 0.48
+
+
+   From our DNS results in Figure 21, we learn that the macro-scale velocity profile, and thus
+both the slip lengths are just slightly affected by the Reynolds number. This observation points
+towards a similarity with developed (Poiseuille) flow in channels without fins, which is character-
+ized by a Reynolds-number independent velocity profile. The limited influence of the Reynolds
+number on the slip length in the side-wall region can be accurately predicted by a linear rela-
+tionship based on our DNS data. Specifically, for an offset strip fin channel with h/l = 0.12,
+s/l = 0.48 and Reb ∈ (28, 192), the following correlations can be fitted through the slip length data,
+with discrepancies less than 1%: lslip /l2 ≃ −0.000811Reb + 4.78 when {N2 = 15,t/l = 0.02},
+
+                                                    33
+
+lslip /l2 ≃ −0.00247Reb + 4.71 when {N2 = 10,t/l = 0.02}, and lslip /l2 ≃ −0.00252Reb + 3.83
+when {N2 = 10,t/l = 0.04}. These correlations show that the relative variations of lslip with Reb
+remain below 20% for each geometry considered in this work. As such, the dependence of lslip on
+Reb length is still more pronounced than it is for channels with arrays of square cylinders. For the
+latter fin geometry, the slip length lslip is virtually constant for Reb ∈ (25, 300) (Ref. 64).
+   In contrast, these correlations show that the slip length strongly decreases when the fin
+thickness-to-length ratio t/l increases. The explanation is that a larger fin thickness induces a
+larger lateral velocity u2 in the fin array. In order to satisfy the no-slip condition at the channel
+side walls, the lateral periodicity of the flow must thus be interrupted over a larger distance lsides
+near the side walls. This results in a less uniform macro-scale velocity profile and a smaller slip
+length.
+   Further, we can recognize from Figure 22, as well as Figure 20, that the shape of the developed
+macro-scale velocity profile in the side-wall region is nearly independent of the number of unit
+cells in the lateral direction N2 . Therefore, also the slip length barely varies with N2 and the channel
+aspect ratio. For example, for Reb = 28, h/l = 0.12, s/l = 0.48, t/l = 0.02 and N2 ∈ (5, 17), the slip
+length can be approximated by a constant within a relative error of 3%: lslip/l2 ≃ 4.54. This is due
+to the fact that, for all the considered values of N2 , the distance over which the side wall influences
+the flow remains small with respect to the width of a single unit cell lsides < l2 . Consequently,
+the spatially periodic flow patterns in the core of the channel, or more precisely Ωuniform , remain
+approximately the same for N2 ∈ (5, 17), as long as the unit cell geometry remains fixed. In turn,
+also the flow patterns in the side-wall region Ωsides will thus remain similar, as the flow in this
+region is on one side bounded by the flow in Ωuniform , and must respect the no-slip condition at the
+other side.
+   On the contrary, the slip length does depend on the fin height-to-length ratio h/l: we observe
+lslip /l2 to vary linearly with l/h. To illustrate this, we mention that for the data depicted in Figure
+23, the correlation lslip /l2 ≃ 0.0418(h/l)−1 + 1.67 has an accuracy of 1%. The observation that
+lslip increases when the relative fin height h/l decreases, can be explained due to the fact that the
+lateral velocity u1 , and especially the transversal velocity u2 , are dampened when the bottom and
+top plate become closer to each other. As such, the flow in the core of the channel is able to adapt
+itself over a shorter distance Ωsides towards Γsides , in order to satisfy the no-slip condition imposed
+by the side walls. This results in a more uniform macro-scale velocity profile for smaller h/l ratios.
+We note that the proposed correlation between lslip /l2 and l/h is in line with our expectation that
+
+                                                 34
+
+lslip becomes independent of the channel height for relatively high values of h/l, as one finds
+for arrays of square cylinders (Ref. 64). Again, this trend is a consequence of the flow patterns
+becoming more two-dimensional and thus independent of h/l when the fin height increases.
+   As shown in Figure 24, we also observe a strong (linear) dependence of the macro-scale
+velocity profile and slip length on the fin pitch-to-length ratio s/l. Specifically, we found that
+lslip /l2 ≃ 5.61(s/l) + 0.528 for Reb = 192, N2 = 10, h/l = 0.12, t/l = 0.04 and s/l ∈ (0.12, 0.48),
+at least within a relative error below 8%. Hence, lsides decreases when the fin pitch s decreases.
+Because a smaller fin pitch s again induces a stronger lateral velocity u2 , its effect on lsides is
+equivalent to that of a higher fin thickness t/l.
+   From the previous discussion, we conclude that the slip lengths in the side-wall region of micro-
+and mini-channels with offset strip fins are significantly larger than those in high-porosity arrays
+of square cylinders for similar boundary conditions (Ref. 64). This implies that the macro-scale
+velocity profile in micro- and mini-channels with offset strip fins is relatively more uniform. In
+other words, the side walls have a smaller influence on the mass flow rate and macro-scale flow
+distribution in these channels. Finally, we remark that for the same reasons, the common approxi-
+mation Udev ≃ ub e1 is actually quite well justified outside of the side-wall region, according to our
+DNS results. This statement becomes more clear if we inspect the relation between the uniform
+macro-scale velocity U in the core of the channel and the bulk velocity ub , which is given by
+
+                                                   N2
+                                       U=                    ub .                                 (17)
+                                             N2 − 2(1 − χu )
+
+Here, the displacement factor χu is defined as in (Ref. 64), so that it corresponds to the ratio of the
+mass flow rate through the side-wall region Ωsides to the mass flow rate through Ωuniform , multiplied
+with the ratio of the cross-sectional area of Ωuniform to that of Ωsides . As this displacement factor
+χu remains larger than 0.87 for all the Reynolds numbers and channel geometries considered in
+this work, the ratio U /ub does not exceed 1.04.
+
+
+
+
+                                                    35
+
+              5                                                                            6.0
+                                                                                                                                                4.54
+
+                                                                                           5.5
+              4
+                                                                                           5.0
+  lslip /l2
+
+
+
+
+                                                                               lslip /l2
+              3                                                                            4.5
+
+                                                                                           4.0
+              2                                   N2 = 15, t/l = 0.02
+                                                  N2 = 10, t/l = 0.02
+                                                  N2 = 10, t/l = 0.04
+                                                                                           3.5
+                                                  AReb + B
+              1                                                                            3.0
+                     50          100              150               200                          5         7     9         11   13         15    17
+                                   Reb                                                                                     N2
+
+
+
+FIG. 21. Influence of the Reynolds number on the                             FIG. 22. Influence of the channel aspect ratio on
+macro-scale slip length, when N1 = 20, h/l = 0.12,                           the macro-scale slip length, when Reb = 28, N1 =
+s/l = 0.48                                                                   20, h/l = 0.12, s/l = 0.48, t/l = 0.02
+
+
+
+
+              2.50                                                                         4
+                                               0.0418(h/l)−1 + 1.67                                  5.61(s/l) + 0.528
+
+              2.25
+                                                                                           3
+              2.00
+  lslip /l2
+
+
+
+
+                                                                               lslip /l2
+
+
+
+
+              1.75                                                                         2
+
+              1.50
+                                                                                           1
+              1.25
+
+              1.00                                                                         0
+                     0.2   0.4           0.6          0.8          1.0                               0.2             0.3             0.4
+                                       h/l                                                                               s/l
+
+
+
+FIG. 23. Influence of the fin height-to-length ratio                         FIG. 24. Influence of the fin pitch-to-length ratio
+on the macro-scale slip length, when Reb l/(2L3 ) =                          on the macro-scale slip length, when Reb = 192,
+ρ f ub l/µ f = 600, N1 = 20, N2 = 10, s/l = 0.12,                            N1 = 20, N2 = 10, h/l = 0.12, t/l = 0.04
+t/l = 0.02
+
+
+
+
+                                                                        36
+
+B.    Macro-scale closure force in the side-wall region
+
+     Following the work (Ref. 64), the developed macro-scale closure force in the side-wall region
+can be approximated from its developed prediction bunit :
+
+                                             b ≃ ξ −1 bunit (Udev ) ,                          (18)
+
+since fclosure ≃ b in Ωsides ∪ Ωdev . We clarify that bunit can be evaluated through the developed
+friction factor correlation (7) and (8) based on the local macro-scale velocity Udev (x2 ) and the
+constant array porosity ε f . Essentially, the approximation (18) implies a balance between the clo-
+sure force and the spatially constant developed pressure gradient in the side-wall region once the
+macro-scale flow has become developed: b ≃ ∇P ε f m (x2 ). Therefore, we can evaluate the devel-
+oped closure force in the side-wall region directly from the pressure gradient ∇P which belongs to
+the equivalent uniform macro-scale velocity U ′ = ξ −1Udev
+                                                       ′ in Ω
+                                                              sides .
+
+     We note that the former approximation for the macro-scale closure force is based on the as-
+sumption that the contribution of the momentum dispersion tensor is negligible with respect to the
+macro-scale closure force at low to moderate Reynolds numbers (Ref. 64). In addition, we remark
+that the right-hand side of (18) can be interpreted as a rescaling of the apparent permeability ten-
+sor in the side-wall region with the closure variable ξ . Therefore, there is a close connection to
+the works of Valdès-Parada and Lasseux (Refs. 79 and 80). In these works, a macro-scale flow
+model is presented for porous media containing a porosity gradient, which resembles a Darcy-type
+equation with a spatially dependent apparent permeability tensor.
+     As illustrated in Figure 25, the validity of approximation (18) is supported by our DNS re-
+sults. The agreement between the actual closure force (6) and its approximation (18) based on the
+quadratic velocity profile (16) results in a mean and maximum error of 3% and 12% for b1 = b · e1 ,
+respectively, for all cases regarded in this work. Consequently, the preceding knowledge of the slip
+lengths suffices to reconstruct the closure force b1 in the side-wall region (Ref. 64). We remark
+that since the side-wall region of the channel only extends over the width of one unit cell l2 , the
+developed macro-scale velocity profile ξ , and thus the slip length lslip , can be computed on a so-
+called extended unit cell. This extended unit cell consists of two adjacent unit cells of which one
+lies in Ωsides and the other in Ωuniform .
+
+
+
+
+                                                      37
+
+                                               0
+                                                                     Reb = 168
+                                             −2                      Reb = 112
+
+
+
+
+                           b1 l1 /(2ρu2b )
+                                             −4
+                                                                     Reb = 56
+
+
+                                             −6                      Reb = 42
+
+
+                                             −8
+
+                                                                     Reb = 28
+                                             −10
+
+                                             −12
+                                                   0          1                  2
+                                                            x2 /l2
+
+
+
+FIG. 25. Macro-scale closure force (full) and its prediction (dashed) by the developed correlation from
+(Ref. 16), when N2 = 10, h/l = 0.12, s/l = 0.48, t/l = 0.02
+
+
+
+
+                                                       38
+
+VI. CONCLUSIONS
+
+
+   In the present work, the onset of (periodically) developed and quasi-developed flow in offset
+strip fin micro- and mini-channels has been examined. To this end, the complete steady laminar
+flow fields in various channel geometries were obtained by numerically solving the incompressible
+Navier-Stokes equations for Reynolds numbers ranging from 28 to 1224. It was observed that the
+onset point of developed flow increases linearly with the Reynolds number and the number of
+fins along the lateral direction, as well as the fin pitch-to-length ratio. In addition, this onset
+point was found to become independent of the fin height for fin height-to-length ratios above one.
+The onset point of quasi-developed flow appears to obey the same scaling laws, although it is
+almost unaffected by the channel aspect ratio. Nevertheless, for all cases considered in this work,
+the onset point of quasi-developed flow practically coincides with the channel inlet, and the flow
+development length remains rather small relative to the total channel length.
+
+   Furthermore, we have demonstrated that the macro-scale flow in these channels can be treated
+as entirely developed, by numerically computing the macro-scale velocity field and macro-scale
+pressure gradient through a double volume-averaging operation. The developing macro-scale ve-
+locity profile near the channel inlet was found to deviate only modestly from that in the developed
+region, due to the small flow development length. In particular, we found the angle of attack of
+the macro-scale flow to stay below 1◦ over the entire channel. Also the macro-scale pressure gra-
+dient in the developing region was found to remain virtually constant. As a result, its local values
+throughout the entire channel are well captured by the developed friction factor correlation from
+our previous work, which yields a mean and maximum error of 2% and 15% for the illustrated
+cases. Therefore, also the overall pressure drop over the entire channel can be accurately predicted
+by this developed friction factor correlation.
+
+   Moreover, we conclude that the macro-scale flow in the developing flow region is essentially
+quasi-developed, so that its main features are characterized by a single exponential mode. The
+amplitude and shape of this mode seem to be marginally affected by the Reynolds numbers and
+the channel aspect ratio, whereas the mode eigenvalue varies clearly inversely linear with both the
+Reynolds number and channel width. Consequently, the eigenvalues of the quasi-developed flow
+are directly responsible for the observed scaling laws for the onset point of developed flow with
+the former parameters. In general, the mode amplitudes are much smaller than those observed
+in high-porosity arrays of square cylinders, while the corresponding eigenvalues are significantly
+
+                                                 39
+
+larger. This again explains the relatively rapid flow development in micro- and mini-channels with
+offset strip fins.
+   Finally, we conclude that the developed macro-scale velocity profile in the side-wall region of
+the channel has approximately a quadratic shape. This shape is described by a single slip length,
+which varies linearly with the Reynolds number and the fin pitch-to-length ratio. Yet, the shape
+profile is independent of the aspect ratio and barely affected by the channel height. If one re-
+scales the developed friction factor in the developed region with this shape profile, one obtains
+an approximation for the macro-scale pressure gradient in the side-wall region, which results in a
+typical mean and maximum error of less than 5% and 15%, respectively.
+
+
+
+
+                                              40
+
+VII. CONTRIBUTIONS
+
+   The macro-scale model based on the double volume-averaging operation and its computational
+framework were developed and validated by G. Buckinx. All flow simulations, as well as post-
+processing calculations, were carried out by A. Vangeffelen. The interpretation of the results was
+done by A. Vangeffelen, with the input from G. Buckinx regarding the available literature. A.
+Vangeffelen and G. Buckinx wrote the paper with the input from C. De Servi, M. R. Vetrano and
+M. Baelmans.
+
+
+VIII. ACKNOWLEDGEMENTS
+
+   The work presented in this paper was partly funded by the Research Foundation — Flanders
+(FWO) through the post-doctoral project grant 12Y2919N of G. Buckinx, and partly by the Flem-
+ish Institute for Technological Research (VITO) through the Ph.D. grant 1810603 of A. Vangef-
+felen. The VSC (Flemish Supercomputer Center), funded by the Research Foundation - Flanders
+(FWO) and the Flemish Government, provided the resources and services used in this work.
+
+
+
+
+                                              41
+
+REFERENCES
+
+1 S. Kandlikar, S. Garimella, D. Li, S. Colin,    and M. R. King, Heat transfer and fluid flow in
+  minichannels and microchannels (Elsevier, 2005).
+2 W. A. Khan, J. Culham,       and M. Yovanovich, “The role of fin geometry in heat sink perfor-
+  mance,” Journal of Electronic Packaging 128, 324–330 (2006).
+3 T. İzci, M. Koz,   and A. Koşar, “The effect of micro pin-fin shape on thermal and hydraulic
+  performance of micro pin-fin heat sinks,” Heat Transfer Engineering 36, 1447–1457 (2015).
+4 D. Yang, Z. Jin, Y. Wang, G. Ding,     and G. Wang, “Heat removal capacity of laminar coolant
+  flow in a micro channel heat sink with different pin fins,” International Journal of Heat and Mass
+  Transfer 113, 366–372 (2017).
+5 A. V. Bapat and S. G. Kandlikar, “Thermohydraulic performance analysis of offset strip fin
+
+  microchannel heat exchangers,” in International Conference on Nanochannels, Microchannels,
+  and Minichannels, Vol. 47608 (2006) pp. 347–353.
+6 C.-Y. Yang, C.-T. Yeh, W.-C. Liu,    and B.-C. Yang, “Advanced micro-heat exchangers for high
+  heat flux,” Heat transfer engineering 28, 788–794 (2007).
+7 F. Hong and P. Cheng, “Three dimensional numerical analyses and optimization of offset strip-
+
+  fin microchannel heat sinks,” International Communications in Heat and Mass Transfer 36, 651–
+  656 (2009).
+8 K. H. Do, B.-I. Choi, Y.-S. Han,    and T. Kim, “Experimental investigation on the pressure drop
+  and heat transfer characteristics of a recuperator with offset strip fins for a micro gas turbine,”
+  International Journal of Heat and Mass Transfer 103, 457–467 (2016).
+9 T. Nagasaki, R. Tokue, S. Kashima, and Y. Ito, “Conceptual design of recuperator for ultramicro
+
+  gas turbine,” in Proceedings of the International Gas Turbine Congress (Citeseer, 2003) pp. 2–7.
+10 Y. Yang, Y. Li, B. Si,   and J. Zheng, “Heat transfer performances of cryogenic fluids in offset
+  strip fin-channels considering the effect of fin efficiency,” International Journal of Heat and Mass
+  Transfer 114, 1114–1125 (2017).
+11 Q. Jiang, M. Zhuang, Z. Zhu,      and J. Shen, “Thermal hydraulic characteristics of cryogenic
+  offset-strip fin heat exchangers,” Applied Thermal Engineering 150, 88–98 (2019).
+12 M. Yang, X. Yang, X. Li, Z. Wang, and P. Wang, “Design and optimization of a solar air heater
+
+  with offset strip fin absorber plate,” Applied Energy 113, 1349–1362 (2014).
+
+
+
+
+                                                42
+
+13 K. Pottler, C. M. Sippel, A. Beck,   and J. Fricke, “Optimized finned absorber geometries for
+  solar air heating collectors,” Solar Energy 67, 35–52 (1999).
+14 D. B. Tuckerman and R. F. W. Pease, “High-performance heat sinking for vlsi,” IEEE Electron
+
+  device letters 2, 126–129 (1981).
+15 M. Zargartalebi, A. M. Benneker, and J. Azaiez, “The impact of heterogeneous pin based micro-
+
+  structures on flow dynamics and heat transfer in micro-scale heat exchangers,” Physics of Fluids
+  32, 052007 (2020).
+16 A. Vangeffelen, G. Buckinx, M. R. Vetrano, and M. Baelmans, “Friction factor for steady peri-
+
+  odically developed flow in micro-and mini-channels with arrays of offset strip fins,” Physics of
+  Fluids 33, 103610 (2021).
+17 A.   Vangeffelen, G. Buckinx, C. De Servi, M. R. Vetrano,                   and M. Baelmans,
+  “Nusselt number for steady periodically developed heat transfer in micro- and
+  mini-channels with arrays of offset strip fins subject to a uniform heat flux,”
+  International Journal of Heat and Mass Transfer 195, 123145 (2022).
+18 M.-S. Kim, J. Lee, S.-J. Yook, and K.-S. Lee, “Correlations and optimization of a heat exchanger
+
+  with offset-strip fins,” International Journal of Heat and Mass Transfer 54, 2073–2079 (2011).
+19 Y. Yang and Y. Li, “General prediction of the thermal hydraulic performance for plate-fin heat
+
+  exchanger with offset strip fins,” International journal of heat and mass transfer 78, 860–870
+  (2014).
+20 D. Liang, G. He, W. Chen, Y. Chen,      and M. K. Chyu, “Fluid flow and heat transfer perfor-
+  mance for micro-lattice structures fabricated by selective laser melting,” International Journal of
+  Thermal Sciences 172, 107312 (2022).
+21 R. P. Odele, V. Narayanan,   and E. Rasouli, “Performance model of an additively manufactured
+  micro-pin array solar thermal central receiver,” Solar Energy 241, 621–636 (2022).
+22 M.-S. Kim and K.-S. Lee, “The thermoflow characteristics of an oscillatory flow in offset-strip
+
+  fins,” Numerical Heat Transfer, Part A: Applications 58, 835–851 (2010).
+23 S. Patankar, C. Liu,   and E. Sparrow, “Fully developed flow and heat transfer in ducts having
+  streamwise-periodic variations of cross-sectional area,” Journal of Heat Transfer––Transactions
+  of the ASME 99, 180–186 (1977).
+24 S. Krishnan, S. V. Garimella,   and J. Y. Murthy, “Simulation of thermal transport in open-cell
+  metal foams: effect of periodic unit-cell structure,” Journal of Heat Transfer 130 (2008).
+
+
+
+                                               43
+
+25 A. Alshare, P. J. Strykowski,   and T. W. Simon, “Modeling of unsteady and steady fluid flow,
+  heat transfer and dispersion in porous media using unit cell scale,” International Journal of Heat
+  and Mass Transfer 53, 2294–2310 (2010).
+26 S. Whitaker, “The forchheimer equation: a theoretical development,” Transport in Porous media
+
+  25, 27–61 (1996).
+27 M. Quintard, M. Kaviany,   and S. Whitaker, “Two-medium treatment of heat transfer in porous
+  media: numerical results for effective properties,” Advances in water resources 20, 77–94
+  (1997).
+28 M. B. Saito and M. J. S. de Lemos, “A Correlation for Interfacial Heat Transfer Coefficient for
+
+  Turbulent Flow Over an Array of Square Rods,” Journal of Heat Transfer 128, 444–452 (2005).
+29 K.   S. Raju and A. Narasimhan, “Porous Medium Interconnector Effects on the
+  Thermohydraulics of Near-Compact Heat Exchangers Treated as Porous Media,”
+  Journal of Heat Transfer 129, 273–281 (2006).
+30 S. Kim, D. Kim,    and D. Lee, “On the local thermal equilibrium in microchannel heat sinks,”
+  International Journal of Heat and Mass Transfer 43, 1735–1748 (2000).
+31 A. Nakayama, F. Kuwahara, and T. Hayashi, “Numerical modelling for three-dimensional heat
+
+  and fluid flow through a bank of cylinders in yaw,” Journal of Fluid Mechanics 498, 139–159
+  (2004).
+32 G. Buckinx and M. Baelmans, “Multi-scale modelling of flow in periodic solid structures
+
+  through spatial averaging,” Journal of Computational Physics 291, 34–51 (2015).
+33 G. Buckinx and M. Baelmans, “Macro-scale heat transfer in periodically developed flow through
+
+  isothermal solids,” Journal of Fluid Mechanics 780, 274–298 (2015).
+34 G. Buckinx and M. Baelmans, “Macro-scale conjugate heat transfer in periodically developed
+
+  flow through solid structures,” Journal of Fluid Mechanics 804, 298–322 (2016).
+35 M. Quintard and S. Whitaker, “Transport in ordered and disordered porous media i: The cellular
+
+  average and the use of weighting functions,” Transport in porous media 14, 163–177 (1994).
+36 M. Quintard and S. Whitaker, “Transport in ordered and disordered porous media ii: Generalized
+
+  volume averaging,” Transport in porous media 14, 179–206 (1994).
+37 M. Quintard and S. Whitaker, “Transport in ordered and disordered porous media iii: Closure
+
+  and comparison between theory and experiment,” Transport in Porous Media 15, 31–49 (1994).
+38 M. Quintard and S. Whitaker, “Transport in ordered and disordered porous media iv: Computer
+
+  generated porous media for three-dimensional systems,” Transport in porous media 15, 51–70
+
+                                               44
+
+  (1994).
+39 Y. Davit and M. Quintard, “Technical notes on volume averaging in porous media i:          how
+  to choose a spatial averaging operator for periodic and quasiperiodic structures,” Transport in
+  Porous Media 119, 555–584 (2017).
+40 L. Schiller, “Die entwicklung der laminaren geschwindigkeitsverteilung und ihre bedeutung für
+
+  zähigkeitsmessungen.,(mit einem anhang über den druckverlust turbulenter strömung beim ein-
+  tritt in ein rohr.),” ZAMM-Journal of Applied Mathematics and Mechanics/Zeitschrift für Ange-
+  wandte Mathematik und Mechanik 2, 96–106 (1922).
+41 R.-Y.    Chen,   “Flow    in   the    Entrance       Region   at   Low   Reynolds    Numbers,”
+  Journal of Fluids Engineering 95, 153–158 (1973).
+42 H.   L. Langhaar, “Steady Flow in the Transition Length of a Straight Tube,”
+  Journal of Applied Mechanics 9, A55–A58 (2021).
+43 E. Sparrow, S. Lin, and T. Lundgren, “Flow development in the hydrodynamic entrance region
+
+  of tubes and ducts,” The Physics of Fluids 7, 338–347 (1964).
+44 H. Schlichting et al., “Laminar channel entrance flow,” ZAMM 14, 368–373 (1934).
+
+45 A. Kapila, G. Ludford,   and V. Olunloyo, “Entry flow in a channel. part 3. inlet in a uniform
+  stream,” Journal of Fluid Mechanics 57, 769–784 (1973).
+46 A. Brandt and J. Gillis, “Asymptotic approach to hartmann-poiseuille flows,” Journal of Com-
+
+  putational Physics 3, 523–538 (1969).
+47 S. Wilson, “The development of poiseuille flow,” Journal of Fluid Mechanics 38, 793–806
+
+  (1969).
+48 R. Sadri and J. Floryan, “Accurate evaluation of the loss coefficient and the entrance length of
+
+  the inlet region of a channel,” J. Fluids Eng. 124, 685–693 (2002).
+49 S. V. Patankar and D. B. Spalding, “A calculation procedure for heat, mass and momentum
+
+  transfer in three-dimensional parabolic flows,” in Numerical prediction of flow, heat transfer,
+  turbulence and combustion (Elsevier, 1983) pp. 54–73.
+50 G. Ferreira, A. Sucena, L. L. Ferrás, F. T. Pinho,   and A. M. Afonso, “Hydrodynamic entrance
+  length for laminar flow in microchannels with rectangular cross section,” Fluids 6, 240 (2021).
+51 C.-C. Lin, The theory of hydrodynamic stability (Cambridge University Press, 1955).
+
+52 P. R. Nachtsheim, An initial value method for the numerical treatment of the Orr-Sommerfeld
+
+  equation for the case of plane Poiseuille flow (National Aeronautics and Space Administration,
+  1964).
+
+                                               45
+
+53 P. T. Nagy and G. Paál, “Stabilization of the boundary layer by streamwise control,” Physics of
+
+ Fluids 31, 124107 (2019).
+54 C. Canuto, M. Y. Hussaini, A. Quarteroni, A. Thomas Jr, et al., Spectral methods in fluid dy-
+
+ namics (Springer Science & Business Media, 2012).
+55 R. M. Sadri, Channel entrance flow (Ph.D. thesis) (Faculty of Graduate Studies, University of
+
+ Western Ontario, 1997).
+56 F. B. Gessner and A. F. Emery, “The Numerical Prediction of Developing Turbulent Flow in
+
+ Rectangular Ducts,” Journal of Fluids Engineering 103, 445–453 (1981).
+57 A. Abd-Rabbo and D. Weaver, “A flow visualization study of flow development in a staggered
+
+ tube array,” Journal of Sound and Vibration 106, 241–256 (1986).
+58 S. ul Islam, G. Nazeer, and Z. C. Ying, “Numerical investigation of flow past 17-cylinder array
+
+ of square cylinders,” AIP Advances 8, 065004 (2018).
+59 H. M. Joshi and R. L. Webb, “Heat transfer and friction in the offset stripfin heat exchanger,”
+
+ International Journal of Heat and Mass Transfer 30, 69–84 (1987).
+60 S. Mochizuki, Y. Yagi,   and W.-J. Yang, “Flow pattern and turbulence intensity in stacks of
+ interrupted parallel-plate surfaces,” Experimental Thermal and Fluid Science 1, 51–57 (1988).
+61 N. DeJong and A. Jacobi, “An experimental study of flow and heat transfer in parallel-plate
+
+ arrays: local, row-by-row and surface average behavior,” International Journal of Heat and Mass
+ Transfer 40, 1365–1378 (1997).
+62 S. Mousavi and K. Hooman, “Heat and fluid flow in entrance region of a channel with staggered
+
+ baffles,” Energy Conversion and Management 47, 2011–2019 (2006).
+63 G. Morrison, K. Hall, J. Holste, L. Ihfe, C. Gaharan,   and R. DeOtte Jr, “Flow development
+ downstream of a standard tube bundle and three different porous plate flow conditioners,” Flow
+ measurement and instrumentation 8, 61–76 (1997).
+64 G. Buckinx, “A macro-scale description of quasi-periodically developed flow in channels with arrays of in-line
+
+ (2022), arXiv:2202.08245 [physics.flu-dyn].
+65 J. Dong, J. Chen, Z. Chen, and Y. Zhou, “Air-side thermal hydraulic performance of offset strip
+
+ fin aluminum heat exchangers,” Applied Thermal Engineering 27, 306–313 (2007).
+66 E. W. Weisstein, “Rectangle function,” https://mathworld. wolfram. com/ (2002).
+
+67 G. Buckinx, Macro-scale flow and heat transfer in systems with periodic solid structures (Ph.D.
+
+ thesis) (KU Leuven, Belgium, 2017).
+
+
+
+                                              46
+
+68 M.   S. Alnæs, J. Blechta, J. Hake, A. Johansson, B. Kehlet, A. Logg, C. Richard-
+  son, J. Ring, M. E. Rognes,            and G. N. Wells, “The fenics project version 1.5,”
+  Archive of Numerical Software 3 (2015), 10.11588/ans.2015.100.20553.
+69 M. Mortensen and K. Valen-Sendstad, “Oasis:        A high-level/high-performance open source
+  navier–stokes solver,” Computer physics communications 188, 177–188 (2015).
+70 B. Loring, H. Karimabadi,     and V. Rortershteyn, “A screen space gpgpu surface lic algorithm
+  for distributed memory data parallel sort last rendering infrastructures,” Tech. Rep. (Lawrence
+  Berkeley National Lab.(LBNL), Berkeley, CA (United States), 2014).
+71 B. Atkinson, M. Brocklebank, C. Card, and J. Smith, “Low reynolds number developing flows,”
+
+  AIChE Journal 15, 548–553 (1969).
+72 H. Schlichting, Boundary layer theory, 7th ed (McGraw-Hill: New York„ 1997).
+
+73 F. Durst, S. Ray, B. Ünsal,   and O. A. Bayoumi, “The Development Lengths of Laminar Pipe
+  and Channel Flows,” Journal of Fluids Engineering 127, 1154–1160 (2005).
+74 T. Ahmad and I. Hassan, “Experimental analysis of microchannel entrance length characteristics
+
+  using microparticle image velocimetry,” Journal of fluids engineering 132 (2010).
+75 J. Vrentas, J. Duda, and K. Bargeron, “Effect of axial diffusion of vorticity on flow development
+
+  in circular conduits: Part i. numerical solutions,” AIChE Journal 12, 837–844 (1966).
+76 H. Li, Y. Li, B. Huang,   and T. Xu, “Flow characteristics of the entrance region with roughness
+  effect within rectangular microchannels,” Micromachines 11, 30 (2019).
+77 G. Buckinx and A. Vangeffelen, “Quasi-periodically developed flow in channels with arrays of
+
+  in-line square cylinders,” (2023), arXiv:2306.14201 [physics.flu-dyn].
+78 F. Zhou and I. Catton, “Numerical evaluation of flow and heat transfer in plate-pin fin heat sinks
+
+  with various pin cross-sections,” Numerical Heat Transfer, Part A: Applications 60, 107–128
+  (2011).
+79 F. Valdés-Parada and D. Lasseux, “A novel one-domain approach for modeling flow in a fluid-
+
+  porous system including inertia and slip effects,” Physics of Fluids 33, 022106 (2021).
+80 F. Valdés-Parada and D. Lasseux, “Flow near porous media boundaries including inertia and
+
+  slip: A one-domain approach,” Physics of Fluids 33, 073612 (2021).
+
+
+
+
+                                                47

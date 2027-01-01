@@ -1,0 +1,15 @@
+dtl
+Vdd vdd 0 5
+Vin in 0 0
+R1 vdd a 10k
+D1 a in dm
+R2 a b 5k
+Q1 out b 0 qm
+R3 vdd out 10k
+.model dm D(IS=1e-14 N=1)
+.model qm NPN(BF=100)
+.control
+dc Vin 0 5 5
+print v(out)
+.endc
+.end

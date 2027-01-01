@@ -1,0 +1,96 @@
+# Step-4 master super-combine through 
+
+Written: | America/Los_Angeles
+PRIVATE — project only — NOT A FILING. Nothing filed, paid, or sent.
+100% the project. review is not a co-inventor.
+Priority: Accuracy > Efficiency > Usage > Speed. No invented ev numbers. Headlines move only on a real measured close. Claim files were not touched.
+
+## Ingest and coverage
+
+- Official ingest: **PASS / True**. latest_word_tag=****.
+- Invention rows: **184/184** mapped, unmapped **0**.
+- the knobs: **222**. Word tags unique: **570**. New quantified ev sims this run: **0**.
+- Function-map: all fitting on-record functions applied to CARD1, CARD2, SYL-S1, SYL-S2; missing=[].
+- Coverage helper ok=True; unmapped t-tags from inclusion: none. This-pass tags unmapped: none.
+- was never on the words master and was not invented.
+- No-misses vs day-one words: **C=833**. is in c_ids. is not unmapped.
+- Standing sims present: True. This-pass sim files present: True.
+
+## ev honesty
+
+Generic mid-edge ev 1.609 is not leftover path cap 1.167. New knobs stay needs_sim with no numeric ev hook. HSYLCTL1 is a control layer only and invents no capacity.
+- Generic mid-edge ev: **1.609 / 1.609**. All new knobs alone, all new together, each new knob with HSYLCTL1, and the recapture stack plus new knobs leave the mid headline unchanged: **True**.
+- ev honesty: **True**. the knobs: 222. Pairwise new-knob tests: 120. Pairs that moved headline ev: 0. Errors: none.
+- Syldrun (HSYLCTL1) is in every combine as a control layer only. It invents no capacity and does not exceed u=1.
+
+## Softcheck
+
+- Issueable: ['CARD2', 'CARD1', 'SYL-S1', 'SYL-S2']. must_drop: none.
+- CARD2: **adjust_keep**, still open.
+- CARD1: **adjust_keep**, still open.
+- SYL-S1: **adjust_keep**, still open.
+- SYL-S2: **adjust_keep**, still open.
+- Headlines unchanged. CARD1 and CARD2 stay open.
+
+## On-record sims included (all already-run plus new)
+
+Per / /: every already-run public sim set is in this step4, and new sims needed for and were added.
+- canals/traps
+- higher-order public sims
+- jam/imm/recycle/dump/divert
+- - coord/preempt/lane-shift, springs/coils, magnetic/tilt
+- store-feed levers also applied to CARD1
+- - charged lanes/marks, jam shoulders, hold-vs-fade recheck
+- - giant/open door + feeders + fuse, converter or meter
+- - half-pipe kinetic overflow; other ideas to change a neutral, O-E-O break-even
+- - tetris/better-pattern, pulse control, derived electronics combos from the words (cited sources)
+- emergency bridge/off-ramp lanes, side-circle recirculation vs dump, noise dampener (endpoint card not filled)
+
+## Best paper combos (illustrations only; still need bench)
+
+- signed chargeable lanes 0.97 vs mixed 0.88; marked chargeable 0.92; photons/unchargeable neutrals do not respond. Jam-only widened shoulders can reach 1.15 while open; painted-only stays 1.00. Feed+path shoulders 1.1875, still under official store-feed leftover 1.198 / 1.258. Series: widening only one door stays 1.00.
+- don't-use recheck: hold 0.95 better than fade 0.70; stagger+hold better than stagger+fade; does not close leftover path cap 1.167.
+- dual-door: widening both sides can show 1.2000 in a public illustration; widening one door only stays 1.0000. Not an official ev close.
+-: a completely open side with four real straight feeders (0.40 each, 8% split tax) can serve the illustration demand λ=1.20 (useful/slot 1.2000, limited by min(aperture, sum of feeders) minus tax). Aperture-limited giant door 1.10 yields 1.1000. Painted/virtual open side does not help. A regulator holding the old cap adds no throughput; a tight 0.90 cap or a fuse trip (useful 0.9000) can lower useful. This is not a measured close of 1.198 / 1.258.
+-: converter on unused leftover L=0.20 at eta 0.25 recaptures 0.0500 first-order and 0.0300 at eta 0.15 higher-order; recapture stays at or under leftover; each pass under 100%; no over-unity and no free capacity. A meter is instrumentation, not a throughput multiplier: a 2% sensing tax does not raise raw useful vs no meter; metered tighter control can beat an unmetered overshoot tax, still with u at most 1.
+- Open-side plus meter tax still does not close official leftovers. Converter recapture of leftover energy is not an added store-feed door and is not summed into official ev marks.
+
+**No combo on paper closes CARD1 (mid 4.888 vs 5.000, best 18.476 vs 21.238) or store-feed (1.198 / generous 1.258).** Path cap 1.167 and energy door 1.875 vs 2.8 are also unmoved. All still need bench measurement.
+
+- half-pipe (#177 HHPPIPE1): temporary kinetic overflow for charged or massive carriers; what goes up comes back minus loss; no steady-state ceiling raise; photons do not benefit.
+- (#178 HNEUTCV1): electrical already steerable; photons cannot be charged; one-way O-E break-even tax about 0.0928; O-E-O about 0.0475 each pass; converting with no jam hurts.
+- (#179 HTETRIS1 / HPATTRN1): gappy tetris 0.8000 -> 0.8740 after header and reorder; already-packed can hurt. Better pattern at or under Shannon 4.0000 bits/symbol at SNR=15. Compression only helps compressible data.
+- (#180 HPULCTRL1): R=80 stays at 32 when electronics are 32; fast region capped by dispersion 50 in the illustration; use-for-specific beats use-for-all on a slow region.
+- / (#181 direction, no new mechanism knob): derived combos D1-D7 cite source rows and stay the. They do not raise the SerDes/DAC/ADC ceiling. Remaining gap issued as a hint-free solving card.
+
+- #182 HEMERLN1: emergency bridge or off-ramp loop lanes, used only in emergency, are real added parallel capacity only when used, minus detour latency (illustration: Cadd 0.40 with 15% detour serves λ=1.20, useful 1.2000). Painted or virtual lanes do not help. Forcing the detour when there is no jam can hurt. Sources:, #182; related #174, #164.
+- #183 HSIDECRC1: side circles swing jammed bits further up the road instead of dump-and-loss, with detour time and merge cost. Burst illustration: dump useful 0.7800 vs circle delay-8 tax 0.10 useful 0.8209, so the circle wins when jam cost exceeds detour. Steady overload stays at cap 1.0000; no ceiling raise. Sources:, #183; related #168, #108, #177, #119.
+- #184 HNOISDP1: a noise dampener halves noise and leaves the signal unchanged in the illustration (SNR 15 -> 30; Shannon 4.0000 -> 4.9542 bits/symbol). PAM8 useful 2.5500 -> 2.8800, still under the new Shannon. It adds no signal and does not invent a SerDes, DAC, or ADC. It can bear on noise-margin and longevity topics of the endpoint-electronics leftover. The solving card was not filled in.
+- Run included CARD1, CARD2, ALL, and the endpoint-electronics card as a leftover to test against. was never on the words master and was not invented.
+
+## ACIS-6 step4 results
+
+There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through.
+
+- Ingest PASS, latest=, rows 184/184, the 222, word tags 570, ev sims this run 0, no-misses C=833.
+- Unique rows added in this authorized pass through include #173-#181 and #182 HEMERLN1, #183 HSIDECRC1, #184 HNOISDP1. was not invented.
+- and logged typo-accurately, including and or and ideas n methods.
+- Honest derived electronics combos cite source rows, stay bounded, and do not raise the SerDes/DAC/ADC ceiling. Brand-new mechanisms with no trace were not added. A remaining gap is the hint-free endpoint-electronics solving card.
+- Any combo closes CARD1 or store-feed on paper: **no**. Softcheck: all four cards adjust_keep / open. Headlines unchanged. Nothing filed.
+
+## Lawyer-review flags (public-building-block notes only; hint-free)
+
+- Public electrostatic or charged-lane guidance of chargeable carriers (not photons or unchargeable neutrals).
+- Hard-shoulder / outward-widened jam shoulders as real added burst resource, versus painted-only markings that invent no capacity.
+- Wide or completely open apertures, a giant door, and many straight connected feeders: limited by the narrower of aperture and real feeder sum, minus split tax.
+- Public energy or signal converters and transducers, and public meters or measuring instruments, standing alone.
+- An inner regulator or fuse as protection and metering, not a throughput multiplier.
+- Magnetic or Lorentz-style guidance and modest road tilt as public physics already on record; no sealed or claim text is expanded here.
+
+## Claims and skipped combos
+
+- Claim MD5s unchanged: **True** (v9/v10/v11).
+- Skipped appendix: cycled back in=0; kept out for testing badly=none.
+- Recapture stayed on. Small returns were not dropped.
+
+Cards stay open. needs_measurement. Nothing filed.

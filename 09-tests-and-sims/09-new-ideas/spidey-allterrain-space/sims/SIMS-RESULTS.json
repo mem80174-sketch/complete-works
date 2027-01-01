@@ -1,0 +1,758 @@
+{
+ "new": {
+  "arm_reach_78": {
+   "worst": 4.2,
+   "mid": 22.8,
+   "best": 113.1,
+   "unit": "thousand m3 work sphere per grappler arm (reach 10 / 17.6 / 30 m)",
+   "verdict": "PASS: 2 forward grappler arms + 1 trunk arm (pick #13) + legs-as-arms (pick #11) give overlapping work zones; Canadarm2-class 17.6 m / ~1.8 t arm moves ~116 t in microgravity (public)",
+   "note": "arm mass bands public order",
+   "arm_mass_t": [
+    1.2,
+    1.8,
+    3.0
+   ]
+  },
+  "climate_78": {
+   "worst": 16.6,
+   "mid": 8.3,
+   "best": 5.0,
+   "unit": "kW heating at -50 C per section (cooling at +55 C in climates table)",
+   "verdict": "PASS: heating 5.0-16.6 kW and cooling 16.5-64.3 kW thermal (5.5-42.9 kW electric) use about 0.3-1.6% of a 64.5 MWh section per day; batteries need heated boxes below -20 C; diesel ~30% derate at 4,000 m unless turbo/compensated; dust IP6X + filters; salt C5/CX coatings + anodes; humidity dehumidify",
+   "note": "U 0.3-1.0 W/m2K insulated panels; sun 1,000 W/m2 on 60 m2; COP 1.5-3 at 55 C ambient",
+   "cooling_kW_thermal": [
+    64.3,
+    32.2,
+    16.5
+   ],
+   "cooling_kW_electric": [
+    42.9,
+    14.6,
+    5.5
+   ],
+   "heat_MWh_day_mid": 0.2,
+   "cool_MWh_day_mid": 0.35,
+   "air_density_ratio": {
+    "air density 2,000 m": 0.82,
+    "4,000 m": 0.67,
+    "5,000 m": 0.6
+   },
+   "climates": {
+    "arctic -50 C": "heat + insulated, arctic hydraulic oil, heated batteries, block heaters",
+    "desert +55 C / dust": "cooling, IP6X, cyclone pre-filters, white/reflective skin (#97 coatings)",
+    "tropical humidity": "dehumidify, conformal coat, drain/vent",
+    "salt / marine": "C5/CX coatings, stainless/duplex, sacrificial anodes, washdown",
+    "high altitude": "turbo/air-compensated gensets or electric drive (no derate), 1.5x fan flow"
+   }
+  },
+  "dock_78": {
+   "worst": 2,
+   "mid": 6,
+   "best": 8,
+   "unit": "reconnect ports per module (cylinder 2 ends / hex 6 sides / hex 6 sides + 2 ends)",
+   "verdict": "PASS: detach/reconnect like land/sea sections using a public standard androgynous port (IDSS); adapter ~0.35 t each mid; dock time 30 min mid; Syldrun ask-first (#302) on every undock (irreversible motion)",
+   "note": "IDSS is a public interface standard"
+  },
+  "float_kit_78": {
+   "worst": [
+    41.9,
+    3.35,
+    10.8
+   ],
+   "mid": [
+    43.8,
+    1.97,
+    10.8
+   ],
+   "best": [
+    47.7,
+    1.19,
+    15.3
+   ],
+   "unit": "(pontoon m3, pontoon kit t, practical water speed km/h ~0.6x hull speed); best = joined hex ring raft",
+   "verdict": "PASS for rivers, lakes, sheltered coast: single section ~sea state 2 (waves <=0.5 m), joined hex raft (~32 m) ~sea state 3-4 (<=1.25-2.5 m) first order; FAIL for open-ocean transit (ship it on a barge)",
+   "note": "inflatable (#262) 25 kg/m3, rigid Al 80 kg/m3; sea-state limits first order (freeboard/roll), need tank test",
+   "sea_state_limit": {
+    "single section": "SS2 (<=0.5 m)",
+    "2-3 joined": "SS3 (<=1.25 m)",
+    "hex ring raft of 6": "SS3-4 (<=1.25-2.5 m)",
+    "open ocean": "FAIL, use barge/ship"
+   }
+  },
+  "ground_pressure_78": {
+   "worst": 42.3,
+   "mid": 31.0,
+   "best": 23.3,
+   "unit": "kPa ground pressure, track pods (mid soil table in kits)",
+   "verdict": "PASS mud and packed snow with K2/K4/K5 (wide pads, skis, mats) at mid; tyres and rock feet alone FAIL off firm ground; swamp/peat (5-15 kPa) passes only with mats at best or mats + part-float (K5+K8); fresh deep snow (3-10 kPa) FAILS every kit except mats at best (trail-pack first)",
+   "note": "static pressure = weight/contact area; real soil also needs traction and sinkage tests (needs physical test)",
+   "kits": {
+    "K0 road tyres (no kit)": {
+     "kPa": [
+      81.8,
+      62.7,
+      49.0
+     ],
+     "kit_t": [
+      0,
+      0,
+      0
+     ],
+     "attach_min": [
+      0,
+      0,
+      0
+     ],
+     "payload_loss_t_mid": 0,
+     "payload_loss_pct_mid": 0.0,
+     "mid_OK_on": [
+      "dry firm soil/gravel",
+      "stiff clay",
+      "rock"
+     ],
+     "use": "roads, firm yards"
+    },
+    "K1 outrigger pads (std)": {
+     "kPa": [
+      74.3,
+      55.6,
+      42.8
+     ],
+     "kit_t": [
+      0.3,
+      0.25,
+      0.2
+     ],
+     "attach_min": [
+      10,
+      6,
+      3
+     ],
+     "payload_loss_t_mid": 0.25,
+     "payload_loss_pct_mid": 1.3,
+     "mid_OK_on": [
+      "dry firm soil/gravel",
+      "stiff clay",
+      "soft clay / wet soil",
+      "rock"
+     ],
+     "use": "firm ground, lifting"
+    },
+    "K2 wide swamp/mud pads on legs": {
+     "kPa": [
+      25.5,
+      19.0,
+      14.5
+     ],
+     "kit_t": [
+      1.2,
+      0.9,
+      0.6
+     ],
+     "attach_min": [
+      30,
+      20,
+      10
+     ],
+     "payload_loss_t_mid": 0.9,
+     "payload_loss_pct_mid": 4.7,
+     "mid_OK_on": [
+      "dry firm soil/gravel",
+      "stiff clay",
+      "soft clay / wet soil",
+      "mud",
+      "packed snow",
+      "rock"
+     ],
+     "use": "mud, soft clay, swamp edge"
+    },
+    "K3 rubber track pods (quick-coupler)": {
+     "kPa": [
+      42.3,
+      31.0,
+      23.3
+     ],
+     "kit_t": [
+      4.5,
+      3.5,
+      2.5
+     ],
+     "attach_min": [
+      60,
+      40,
+      20
+     ],
+     "payload_loss_t_mid": 3.5,
+     "payload_loss_pct_mid": 18.2,
+     "mid_OK_on": [
+      "dry firm soil/gravel",
+      "stiff clay",
+      "soft clay / wet soil",
+      "packed snow",
+      "rock"
+     ],
+     "use": "mud, sand, rock, slopes"
+    },
+    "K4 snow skis + grouser tracks": {
+     "kPa": [
+      30.9,
+      20.4,
+      14.6
+     ],
+     "kit_t": [
+      1.5,
+      1.0,
+      0.7
+     ],
+     "attach_min": [
+      40,
+      25,
+      15
+     ],
+     "payload_loss_t_mid": 1.0,
+     "payload_loss_pct_mid": 5.2,
+     "mid_OK_on": [
+      "dry firm soil/gravel",
+      "stiff clay",
+      "soft clay / wet soil",
+      "mud",
+      "packed snow",
+      "rock"
+     ],
+     "use": "snow, ice, tundra"
+    },
+    "K5 self-laid mats (arms lay/leapfrog)": {
+     "kPa": [
+      17.2,
+      10.5,
+      7.1
+     ],
+     "kit_t": [
+      5.0,
+      4.0,
+      3.0
+     ],
+     "attach_min": [
+      15,
+      10,
+      5
+     ],
+     "payload_loss_t_mid": 4.0,
+     "payload_loss_pct_mid": 20.8,
+     "mid_OK_on": [
+      "dry firm soil/gravel",
+      "stiff clay",
+      "soft clay / wet soil",
+      "mud",
+      "packed snow",
+      "rock"
+     ],
+     "use": "peat/swamp, sensitive ground"
+    },
+    "K6 rock/mountain feet (spikes, gecko/claw pads, anchors)": {
+     "kPa": [
+      100.7,
+      70.4,
+      51.8
+     ],
+     "kit_t": [
+      0.8,
+      0.6,
+      0.4
+     ],
+     "attach_min": [
+      30,
+      20,
+      10
+     ],
+     "payload_loss_t_mid": 0.6,
+     "payload_loss_pct_mid": 3.1,
+     "mid_OK_on": [
+      "dry firm soil/gravel",
+      "stiff clay",
+      "rock"
+     ],
+     "use": "bad rock, scree, steep"
+    }
+   },
+   "soil_kPa": {
+    "dry firm soil/gravel": [
+     200,
+     300,
+     400
+    ],
+    "stiff clay": [
+     100,
+     150,
+     200
+    ],
+    "soft clay / wet soil": [
+     50,
+     60,
+     75
+    ],
+    "mud": [
+     15,
+     25,
+     35
+    ],
+    "swamp / peat": [
+     5,
+     10,
+     15
+    ],
+    "packed snow": [
+     20,
+     35,
+     50
+    ],
+    "fresh deep snow": [
+     3,
+     6,
+     10
+    ],
+    "rock": [
+     1000,
+     2000,
+     5000
+    ]
+   }
+  },
+  "hybrid_59_61_78": {
+   "worst": 1013,
+   "mid": 1197,
+   "best": 1288,
+   "unit": "km range, #59+#61 hybrid (battery for climb + H2 fuel cell sized for cruise), 2 t light craft, FC system 0.5/1/2 kW/kg",
+   "verdict": "PASS vs battery-only 322 km (~3-4x); vs H2-only with its own peak-sized stack the hybrid gives 1013/1197/1288 vs 781/1185/1386 km: hybrid wins when fuel cells are heavy (worst/mid), ties-to-slightly-loses when they are light (best); the earlier 1,588 km ignored stack mass; 2 independent sources let Syldrun reroute ()",
+   "note": "cruise 81 kW, climb 178 kW; battery 5C buffer; fuel 4,484 km mid (burns) unchanged; #61 skins add load (~240 W/m2 at match) counted in hybrid_skin_load_78",
+   "battery_only_km": 322,
+   "h2_ideal_no_stack_km": 1588,
+   "h2_only_with_stack_km": [
+    781,
+    1185,
+    1386
+   ],
+   "hybrid_km": [
+    1013,
+    1197,
+    1288
+   ],
+   "P_cruise_kW": 80.8,
+   "P_climb_kW": 177.8
+  },
+  "hybrid_skin_load_78": {
+   "worst": 3.0,
+   "mid": 1.2,
+   "best": 0.2,
+   "unit": "% range lost to #61 camera-display skin power (10/4/1 m2 lit)",
+   "verdict": "PASS for small lit areas (1-4 m2 ~0.2-1.2%); a fully skinned craft (10 m2) costs ~3% range",
+   "note": "skin power from adaptive_skin_74"
+  },
+  "landsea_rank_78": {
+   "worst": "triangular prism section (the prism shape)",
+   "mid": "tracked module (PUBLIC)",
+   "best": "box section + curved #316-shape bow/flaps for water",
+   "unit": "land/sea shape (lowest / middle / top)",
+   "verdict": "PASS: the box section with fold-out legs and a curved #316-shape bow (quick-attach) tops; joined hex raft best for water work; legs-only spider and triangle sections rank low",
+   "note": "weighted score; weights are assumptions",
+   "ranked": [
+    [
+     29.6,
+     "box section + curved #316-shape bow/flaps for water"
+    ],
+    [
+     28.8,
+     "box section + fold-out legs/outriggers (the F4, #1/#305)"
+    ],
+    [
+     27.8,
+     "joined hex raft of 6 with pontoons (the #27/#305 + float kit)"
+    ],
+    [
+     27.75,
+     "hex-body section with corner tanks (the #305, pick #29)"
+    ],
+    [
+     26.8,
+     "catamaran twin-pontoon pair of sections (the split #148)"
+    ],
+    [
+     23.0,
+     "tracked module (PUBLIC)"
+    ],
+    [
+     22.5,
+     "legs-only hex spider (the F1)"
+    ],
+    [
+     21.0,
+     "amphibious wheeled hull (PUBLIC)"
+    ],
+    [
+     20.85,
+     "cylinder tank section (PUBLIC)"
+    ],
+    [
+     16.0,
+     "triangular prism section (the prism shape)"
+    ]
+   ]
+  },
+  "mil_sealed_78": {
+   "worst": "named only",
+   "mid": "named only",
+   "best": "named only",
+   "unit": "n/a",
+   "verdict": "SEALED line S-D (military spidey variants) + S-C: specs kept in the sealed file only; S-C3 IR decoy stays concept/name only, not modelled by policy",
+   "note": "/; keep out of filings unless decision open"
+  },
+  "obstacle_78": {
+   "worst": 1.0,
+   "mid": 1.5,
+   "best": 2.0,
+   "unit": "m step height with legs (wheels 0.25-0.5 m, tracks 0.5-0.9 m)",
+   "verdict": "PASS: legs beat wheels for steps; joined sections bridge 4-8 m gaps first order (structure needs_sim/physical test)",
+   "note": "public walking-excavator / tracked-vehicle orders",
+   "by_mode": {
+    "wheels (r 0.5 m)": {
+     "step_m": [
+      0.25,
+      0.35,
+      0.5
+     ],
+     "gap_m": [
+      0.3,
+      0.5,
+      0.7
+     ]
+    },
+    "track pods (K3)": {
+     "step_m": [
+      0.5,
+      0.7,
+      0.9
+     ],
+     "gap_m": [
+      1.5,
+      2.0,
+      2.5
+     ]
+    },
+    "fold-out legs walking (#305 + pick #11)": {
+     "step_m": [
+      1.0,
+      1.5,
+      2.0
+     ],
+     "gap_m": [
+      1.5,
+      2.5,
+      3.5
+     ]
+    },
+    "two joined sections bridging (#148/#305, counterweight pick #12/#26)": {
+     "step_m": [
+      1.0,
+      1.5,
+      2.0
+     ],
+     "gap_m": [
+      4.0,
+      6.0,
+      8.0
+     ]
+    },
+    "trunk/snake arm clears debris (pick #13)": {
+     "step_m": [
+      0,
+      0,
+      0
+     ],
+     "gap_m": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "sec_redundancy_78": {
+   "worst": "3.3e-02",
+   "mid": "1.5e-04",
+   "best": "7.5e-08",
+   "unit": "chance per job the cluster drops below the sections it needs (6 need 5 / 6 need 4 / 12 need 8; per-section fault 5/2/1%)",
+   "verdict": "PASS: detach-and-reconnect sections with Syldrun reroute turn a 1-5% single-unit fault into ~3e-2 (6 need 5, worst) / ~1.5e-4 (6 need 4) / ~8e-8 (12 need 8) job loss; spare sections matter most; common-cause (shared power bus, bad weather) needs_sim",
+   "note": "independent faults assumed",
+   "single_unit": [
+    0.050000000000000044,
+    0.020000000000000018,
+    0.010000000000000009
+   ]
+  },
+  "section_hybrid_78": {
+   "worst": 11.9,
+   "mid": 13.8,
+   "best": 15.3,
+   "unit": "usable MWh per spider section, flameless hybrid (battery + H2 fuel cell, battery mass share 30/20/10%)",
+   "verdict": "PARTIAL: flameless section ~12-15.3 MWh vs diesel/HVO hybrid 64.5-68.5 MWh (~4-5x less); use flameless where quiet/no-exhaust matters (indoor, tunnels, arctic camps, hospitals), burning hybrid for remote heavy work; swap sections (pick #31) close the gap",
+   "note": "from  fuel study numbers, no new fuel data",
+   "diesel_hybrid_MWh": 64.5,
+   "HVO_MWh": 68.5,
+   "H2_MWh": 16.5
+  },
+  "slope_78": {
+   "worst": 24.2,
+   "mid": 33.0,
+   "best": 40.4,
+   "unit": "deg max drivable/walkable grade (lower of tip-over and traction)",
+   "verdict": "PASS ~24-40 deg with outriggers + tracks (no winch); work/lift on a slope only up to the leg-levelling limit (~10-21 deg); steeper needs the winch/anchor kit (K7) and stays needs physical test",
+   "note": "tip = atan((track width/2)/CG height); outriggers widen B from 2.59 m to 7-10 m; traction mu tyre/track on soil/rock; levelling = atan(leg stroke / span)",
+   "tip_over_deg": [
+    32.9,
+    62.8,
+    73.3
+   ],
+   "traction_deg": [
+    24.2,
+    33.0,
+    40.4
+   ],
+   "work_level_deg": [
+    21.1,
+    12.1,
+    11.3
+   ],
+   "tip_no_outriggers_deg": 35.7
+  },
+  "space_dv_78": {
+   "worst": 0.9,
+   "mid": 1.85,
+   "best": 3.45,
+   "unit": "km/s delta-v, storable chemical (worst 30 t dry+10 t prop, mid 25+20, best 20+40)",
+   "verdict": "PASS: chemical gives 0.9-3.4 km/s (fast moves); Hall/ion electric 5-38 km/s but slow (50/100/200 kW gives ~1 km/s in about 135/68/39 days); best combo = electric for cruise + chemical for docking/fast moves; nuclear options named only (sealed track)",
+   "note": "Tsiolkovsky; Hall ~60 mN/kW; solar 100-200 W/kg (public)",
+   "delta_v_km_s": {
+    "storable biprop (Isp 320 s)": [
+     0.9,
+     1.85,
+     3.45
+    ],
+    "LOX/CH4 (Isp 360 s)": [
+     1.02,
+     2.08,
+     3.88
+    ],
+    "LOX/LH2 (Isp 450 s)": [
+     1.27,
+     2.59,
+     4.85
+    ],
+    "Hall electric (Isp 1,800 s)": [
+     5.08,
+     10.38,
+     19.4
+    ],
+    "gridded ion (Isp 3,500 s)": [
+     9.88,
+     20.18,
+     37.72
+    ]
+   },
+   "electric_days_per_km_s": [
+    135.0,
+    68.0,
+    39.0
+   ],
+   "solar_array_t_for_power": [
+    0.5,
+    0.67,
+    1.0
+   ]
+  },
+  "space_rank_78": {
+   "worst": "curved #316 deflector nose as debris bumper",
+   "mid": "triangular prism truss spine (the prism shape)",
+   "best": "hex-prism module cluster + water corner tanks",
+   "unit": "shape (lowest / middle / top ranked)",
+   "verdict": "PASS: top = the hex-prism cluster with water corner tanks, then the space spider and the hex ring; the Outlaw Star-style two-arm layout ranks well as an add-on (arms on the hex cluster) rather than as a whole hull",
+   "note": "weighted score; weights (shield 3, fairing 1, ports 1, arms 2, spin 1, detach 2, maturity 1) are assumptions, not data",
+   "ranked": [
+    [
+     28.5,
+     "hex-prism module cluster + water corner tanks"
+    ],
+    [
+     26.25,
+     "hex ring of 6 modules, spin option"
+    ],
+    [
+     25.57,
+     "space spider: hex body + legs-as-arms + trunk arm + gecko pads"
+    ],
+    [
+     21.74,
+     "open truss + nodes ISS-class (PUBLIC)"
+    ],
+    [
+     21.48,
+     "inflatable/expanding module (the #262/#1; BEAM-class base)"
+    ],
+    [
+     21.11,
+     "long-hull grappler-arm ship (Outlaw Star-style layout, the combo)"
+    ],
+    [
+     20.24,
+     "tug/servicer frame with arms (PUBLIC)"
+    ],
+    [
+     19.19,
+     "triangular prism truss spine (the prism shape)"
+    ],
+    [
+     16.21,
+     "cylinder (PUBLIC)"
+    ],
+    [
+     15.74,
+     "stacked-cup telescoping hull (the #258)"
+    ],
+    [
+     15.02,
+     "clear #317/#58 cupola as window module"
+    ],
+    [
+     14.82,
+     "sphere (PUBLIC)"
+    ],
+    [
+     13.87,
+     "lander with legs (PUBLIC, expired)"
+    ],
+    [
+     12.68,
+     "toroid/Stanford torus (PUBLIC)"
+    ],
+    [
+     12.65,
+     "curved #316 deflector nose as debris bumper"
+    ]
+   ]
+  },
+  "space_shapes_78": {
+   "worst": 3.7,
+   "mid": 7.3,
+   "best": 14.6,
+   "unit": "t shield mass per 100 m3 module in a 7-hex cluster at 5/10/20 g/cm2",
+   "verdict": "PASS: hex cluster exposes 73 m2 vs cylinder 121 m2 / sphere 104 m2 (sphere 5.8 m wide fails a 4.5 m fairing); shared walls + water in hex corners cut shield mass ~39% vs single cylinders",
+   "note": "first order; GCR only partly stopped by any practical shield; 20 g/cm2 is a storm-shelter class value",
+   "area_m2": {
+    "sphere": 104.2,
+    "cylinder": 120.7,
+    "hex prism single": 124.0,
+    "hex prism in 7-cluster (exposed)": 73.2,
+    "cylinder in 7-cluster (exposed)": 102.6
+   },
+   "shield_t": {
+    "sphere": [
+     5.2,
+     10.4,
+     20.8
+    ],
+    "cylinder": [
+     6.0,
+     12.1,
+     24.1
+    ],
+    "hex prism single": [
+     6.2,
+     12.4,
+     24.8
+    ],
+    "hex prism in 7-cluster (exposed)": [
+     3.7,
+     7.3,
+     14.6
+    ],
+    "cylinder in 7-cluster (exposed)": [
+     5.1,
+     10.3,
+     20.5
+    ]
+   },
+   "shapes": [
+    [
+     "hex-prism module cluster (the hexagons /#305; pick #29 corner tanks as water shield)",
+     "the"
+    ],
+    [
+     "hex ring of 6 modules, spin option (the pick #27 hex ring roof / #305 superstructure)",
+     "the"
+    ],
+    [
+     "space spider: hex body + legs that become arms + trunk arm + gecko pads (#305, picks #11 #13 #16)",
+     "the"
+    ],
+    [
+     "inflatable / expanding module (the #262 inflate, #1 expanding sections; public BEAM-class base)",
+     "the + PUBLIC base"
+    ],
+    [
+     "triangular prism truss spine (the prism #7/#82 shapes as truss)",
+     "the shape; truss PUBLIC"
+    ],
+    [
+     "curved deflector nose from the #316 curved rising-barrier shape (as micrometeoroid/debris bumper)",
+     "the shape; Whipple PUBLIC"
+    ],
+    [
+     "clear cupola/windows from the #317 panels (#58)",
+     "the (picked #58)"
+    ],
+    [
+     "nested stacked-cup telescoping hull (#258 stacked cups, #123 stretch)",
+     "the"
+    ],
+    [
+     "long-hull grappler-arm ship (Outlaw Star-style concept as named it; generic two-forward-arm layout only)",
+     "the combination; reference only"
+    ],
+    [
+     "sphere module",
+     "PUBLIC"
+    ],
+    [
+     "cylinder module (fairing-sized)",
+     "PUBLIC"
+    ],
+    [
+     "toroid / Stanford-torus ring",
+     "PUBLIC"
+    ],
+    [
+     "open truss + pressurized nodes (ISS-class)",
+     "PUBLIC"
+    ],
+    [
+     "lander with legs (Apollo/LM-class, expired)",
+     "PUBLIC"
+    ],
+    [
+     "tug / servicer frame with arms (Canadarm-class, public)",
+     "PUBLIC"
+    ]
+   ]
+  },
+  "spin_ring_78": {
+   "worst": 21.2,
+   "mid": 37.8,
+   "best": 223.6,
+   "unit": "m ring radius for spin gravity (0.38 g at 4/3 rpm; 1 g at 2 rpm)",
+   "verdict": "PARTIAL: Mars-g hex ring of 6 modules ~21-39 m radius is buildable from modules; 1 g needs ~224 m (FAIL near term); a hex ring floor sits 13.4% lower at mid-side (gravity varies ~13% along each straight module)",
+   "note": "g = w^2 R; hexagon apothem = 0.866 R",
+   "hex_side_gravity_drop_pct": 13.4
+  }
+ },
+ "all_registered_rerun": 122,
+ "errors": []
+}

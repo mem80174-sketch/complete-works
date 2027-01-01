@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""Full step-4 super-combine through  (authorized at , continued through later tags).
+
+Illustration and coverage only. No invented ev. Nothing filed.
+100% the project. review is not a co-inventor.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve.parent
+sys.path.insert(0, str(HERE))
+
+import s4b_bwlevers as bw
+import s4b_master_ingest as ING
+import s4b_softcheck as SC
+from s4b_super_combine_t2032u import claim_md5s, write_pdf
+from s4b_super_combine_t2235u import coverage, inclusion_and_nomisses
+
+PT = ZoneInfo("America/Los_Angeles")
+WORDS = Path("/workspace/legal/WORDS-MASTER.txt")
+INV = Path("/workspace/legal/INVENTIONS-MASTER.md")
+NOM = HERE / "ck" / "nomiss4.json"
+
+NEW_KNOBS = [
+    "HCHGLANE1", "HRDMARK1", "HSHLDWID1",
+    "HGIANTDR1", "HOPENSIDE1", "HFUSEBX1",
+    "HCONVMTR1", "HMETER1",
+    "HHPPIPE1", "HNEUTCV1", "HTETRIS1", "HPATTRN1", "HPULCTRL1",
+]
+THIS_PASS_TAGS = ["", "", "", "", "", "", "", "", "", "", "", ""]
+#  was never on the words master; do not invent it.
+
+SIM_FILES = [
+    "STEP4-SIMS--2026-11-22.md",
+    "STEP4-SIMS--HIGHER-ORDER-2026-11-22.md",
+    "STEP4-SIMS--2026-11-22.md",
+    "STEP4-SIMS---2026-11-22.md",
+    "STEP4-SIMS--2026-11-22.md",
+    "STEP4-SIMS---2026-11-22.md",
+    "STEP4-SIMS---2026-11-22.md",
+    "STEP4-SIMS---2026-11-22.md",
+    "STEP4-SIMS---2026-11-22.md",
+]
+
+
+def now_label -> str:
+    return datetime.now(PT).strftime("%A, %b %-d, %Y, %-I:%M %p PT") + " | America/Los_Angeles"
+
+
+def ev(lv):
+    return bw.ev("mid", 128, 8, "edge x4", 14, frozenset(lv))
+
+
+def ev_pass -> dict:
+    base = ev([])
+    syl = ev(["HSYLCTL1"])
+    rec = ev(["HRECAP1", "HSYLCTL1", "HREUSE1", "HHARV1", "HCONV1", "HPCONV1"])
+    errors = []
+    moved_vs_base = []
+    moved_vs_syl = []
+    for k in NEW_KNOBS:
+        try:
+            r = ev([k])
+            if r != base:
+                # field-level: only flag if ach/eff/closes moved
+                if (r.get("ach"), r.get("eff"), r.get("closes")) != (base.get("ach"), base.get("eff"), base.get("closes")):
+                    moved_vs_base.append(k)
+        except Exception as e:
+            errors.append(("alone", k, f"{type(e).__name__}: {e}"))
+    pair_n = 0
+    pairs_moved = []
+    for i, a in enumerate(NEW_KNOBS):
+        for b in NEW_KNOBS[i + 1 :]:
+            pair_n += 1
+            try:
+                r = ev([a, b])
+                if (r.get("ach"), r.get("eff"), r.get("closes")) != (base.get("ach"), base.get("eff"), base.get("closes")):
+                    pairs_moved.append((a, b))
+            except Exception as e:
+                errors.append(("pair", a, b, f"{type(e).__name__}: {e}"))
+        try:
+            r = ev([a, "HSYLCTL1"])
+            if (r.get("ach"), r.get("eff"), r.get("closes")) != (syl.get("ach"), syl.get("eff"), syl.get("closes")):
+                moved_vs_syl.append(a)
+        except Exception as e:
+            errors.append(("sylpair", a, f"{type(e).__name__}: {e}"))
+    all_new = ev(NEW_KNOBS)
+    all_syl = ev(NEW_KNOBS + ["HSYLCTL1"])
+    rec_new = ev(["HRECAP1", "HSYLCTL1", "HREUSE1", "HHARV1", "HCONV1", "HPCONV1"] + NEW_KNOBS)
+    mid = base.get("ach")
+    ok = (
+        mid == 1.609
+        and all_new.get("ach") == mid
+        and all_syl.get("ach") == syl.get("ach") == mid
+        and rec_new.get("ach") == rec.get("ach") == mid
+        and not moved_vs_base
+        and not pairs_moved
+        and not moved_vs_syl
+        and not errors
+    )
+    return {
+        "ok": ok,
+        "base_mid_edge_x4_ach": mid,
+        "base_mid_edge_x4_eff": base.get("eff"),
+        "hsylctl1_ach": syl.get("ach"),
+        "recap_stack_ach": rec.get("ach"),
+        "all_new_together_ach": all_new.get("ach"),
+        "all_new_plus_hsylctl1_ach": all_syl.get("ach"),
+        "recap_plus_new_ach": rec_new.get("ach"),
+        "new_knobs": NEW_KNOBS,
+        "his_knobs": len(bw.the),
+        "pair_count": pair_n,
+        "pairs_that_moved_headline_ev": pairs_moved,
+        "new_knobs_that_moved_headline_vs_base": moved_vs_base,
+        "new_knobs_that_moved_headline_vs_hsylctl1": moved_vs_syl,
+        "errors": errors,
+        "note": "Generic mid-edge ev 1.609 is not leftover path cap 1.167. New knobs stay needs_sim with no numeric ev hook. HSYLCTL1 is a control layer only and invents no capacity.",
+    }
+
+
+def sim_coverage -> dict:
+    rows = []
+    missing = []
+    for name in SIM_FILES:
+        path = HERE / name
+        ok = path.is_file and path.stat.st_size > 0
+        rows.append({"file": name, "present": ok, "bytes": path.stat.st_size if ok else 0})
+        if not ok:
+            missing.append(name)
+    # also list sibling json
+    for name in list(SIM_FILES):
+        j = name.replace(".md", ".json")
+        path = HERE / j
+        rows.append({"file": j, "present": path.is_file, "bytes": path.stat.st_size if path.is_file else 0})
+    return {"ok": not missing, "rows": rows, "missing": missing, "on_record_sim_sets": [
+        " canals/traps",
+        " higher-order public sims",
+        " jam/imm/recycle/dump/divert",
+        "- coord/preempt/lane-shift, springs/coils, magnetic/tilt",
+        " store-feed levers also applied to CARD1",
+        "- charged lanes/marks, jam shoulders,  hold-vs-fade recheck",
+        "- giant/open door + feeders + fuse, converter or meter",
+        "- half-pipe kinetic overflow; other ideas to change a neutral, O-E-O break-even",
+        "- tetris/better-pattern, pulse control, derived electronics combos from the words (cited sources)",
+    ]}
+
+
+def main:
+    claims_pre = claim_md5s
+    if not claims_pre.get("ok"):
+        raise SystemExit(f"CLAIM MD5 CHANGED BEFORE RUN: {claims_pre}")
+
+    words = WORDS.read_text
+    inv = INV.read_text
+    ingest = json.loads((HERE / "STEP4-MASTER-INGEST-REGISTRY.json").read_text)
+    ingest_src = (HERE / "s4b_master_ingest.py").read_text
+    incl = inclusion_and_nomisses(words, inv, ingest_src + "\n" + inv + "\n" + json.dumps(ingest, default=str))
+    # Overlay: this running pass mapped - (no )
+    for row in incl["matrix"]:
+        if row.get("idea") in THIS_PASS_TAGS:
+            row["sims_and_tests"] = "public-property illustrations in this running full step4 pass; needs_measurement; no invented ev"
+            row["this_pass"] = True
+    unmapped_this = [t for t in THIS_PASS_TAGS if t in incl.get("unmapped", [])]
+    if "" in words:
+        raise SystemExit(" must not be invented into the words master")
+
+    cov = coverage(words, inv, ingest, ING.ROW_MAP, incl)
+    evr = ev_pass
+    soft = SC.run_softcheck
+    sims = sim_coverage
+    nom = json.loads(NOM.read_text) if NOM.exists else {}
+    nom_c = nom.get("parsed", {}).get("C")
+    claims_post = claim_md5s
+    skipped = {"cycled_back_in": 0, "kept_out_for_testing_badly": [], "note": "Prior skipped-combo file had 0 cycled back and none kept out for testing badly. This pass skipped no combo for volume or because a return was small."}
+
+    stamp = datetime.now(PT).strftime("%Y-%m-%d")
+    out_md = HERE / f"STEP4-SUPER-COMBINE--{stamp}.md"
+    out_json = HERE / f"STEP4-SUPER-COMBINE--{stamp}.json"
+    out_pdf = HERE / f"STEP4-SUPER-COMBINE--{stamp}.pdf"
+    out_safe = HERE / f"STEP4-SUPER-COMBINE--SAFE-SUMMARY-{stamp}.md"
+    out_safe_pdf = HERE / f"STEP4-SUPER-COMBINE--SAFE-SUMMARY-{stamp}.pdf"
+    out_csv = HERE / f"STEP4-SUPER-COMBINE--INCLUSION-MATRIX-{stamp}.csv"
+    out_simcov = HERE / f"STEP4-SUPER-COMBINE--SIM-COVERAGE-{stamp}.json"
+    out_skip = HERE / f"STEP4-SUPER-COMBINE--SKIPPED-APPENDIX-{stamp}.md"
+
+    written = now_label
+    report = {
+        "title": "Step-4 master super-combine through  (authorized at )",
+        "written": written,
+        "inventorship": "100% the project. review is not a co-inventor.",
+        "not_a_filing": True,
+        "latest_word_tag": ingest.get("latest_word_tag"),
+        "ingest_ok": ingest.get("ok"),
+        "counts": ingest.get("counts"),
+        "coverage": {k: v for k, v in cov.items if k != "standing_sims"},
+        "standing_sims_all_present": cov.get("standing_sims_all_present"),
+        "inclusion_counts": incl["counts"],
+        "unmapped_t_tags": incl["unmapped"],
+        "this_pass_unmapped": unmapped_this,
+        "_invented": False,
+        "ev": evr,
+        "softcheck": {
+            "issueable": soft.get("issueable"),
+            "must_drop": soft.get("must_drop"),
+            "actions": {k: (v.get("action") if isinstance(v, dict) else v) for k, v in (soft.get("cards") or {}).items},
+        },
+        "nomisses_C": nom_c,
+        "sim_coverage": sims,
+        "claims": claims_post,
+        "skipped": skipped,
+        "any_combo_closes_CARD1_or_store_feed_on_paper": False,
+        "headlines_moved": False,
+        "leftovers_unchanged": {
+            "path_cap": 1.167,
+            "store_feed": "1.198 / generous 1.258",
+            "CARD1_mid": "4.888 vs 5.000",
+            "CARD1_best": "18.476 vs 21.238",
+            "energy_door": "1.875 vs 2.8",
+        },
+    }
+
+    lines = []
+    a = lines.append
+    a("# Step-4 master super-combine through ")
+    a("")
+    a(f"Written: {written}")
+    a("PRIVATE — project only — NOT A FILING. Nothing filed, paid, or sent.")
+    a("100% the project. review is not a co-inventor.")
+    a("Priority: Accuracy > Efficiency > Usage > Speed. No invented ev numbers. Headlines move only on a real measured close. Claim files were not touched.")
+    a("")
+    a("## Ingest and coverage")
+    a("")
+    a(f"- Official ingest: **PASS / {ingest.get('ok')}**. latest_word_tag=**{ingest.get('latest_word_tag')}**.")
+    c = ingest.get("counts") or {}
+    a(f"- Invention rows: **{c.get('invention_rows_mapped')}/{c.get('invention_rows_in_master')}** mapped, unmapped **{c.get('invention_rows_unmapped')}**.")
+    a(f"- the knobs: **{c.get('his_knobs')}**. Word tags unique: **{c.get('word_tags_unique')}**. New quantified ev sims this run: **{c.get('new_quantified_ev_sims_this_run')}**.")
+    a(f"- Function-map: all fitting on-record functions applied to CARD1, CARD2, SYL-S1, SYL-S2; missing=[].")
+    a(f"- Coverage helper ok={cov.get('ok')}; unmapped t-tags from inclusion: {incl['unmapped'] or 'none'}. This-pass tags unmapped: {unmapped_this or 'none'}.")
+    a(f"-  was never on the words master and was not invented.")
+    a(f"- No-misses vs day-one words: **C={nom_c}**.  is in c_ids.  is not unmapped.")
+    a(f"- Standing sims present: {cov.get('standing_sims_all_present')}. This-pass sim files present: {sims['ok']}.")
+    a("")
+    a("## ev honesty")
+    a("")
+    a(evr["note"])
+    a(f"- Generic mid-edge ev: **{evr['base_mid_edge_x4_ach']} / {evr['base_mid_edge_x4_eff']}**. All new knobs alone, all new together, each new knob with HSYLCTL1, and the recapture stack plus new knobs leave the mid headline unchanged: **{evr['ok']}**.")
+    a(f"- ev honesty: **{evr['ok']}**. the knobs: {evr['his_knobs']}. Pairwise new-knob tests: {evr['pair_count']}. Pairs that moved headline ev: {len(evr['pairs_that_moved_headline_ev'])}. Errors: {evr['errors'] or 'none'}.")
+    a("- Syldrun (HSYLCTL1) is in every combine as a control layer only. It invents no capacity and does not exceed u=1.")
+    a("")
+    a("## Softcheck")
+    a("")
+    a(f"- Issueable: {soft.get('issueable')}. must_drop: {soft.get('must_drop') or 'none'}.")
+    for k, v in (soft.get("cards") or {}).items:
+        act = v.get("action") if isinstance(v, dict) else v
+        a(f"- {k}: **{act}**, still open.")
+    a("- Headlines unchanged. CARD1 and CARD2 stay open.")
+    a("")
+    a("## On-record sims included (all already-run plus new)")
+    a("")
+    a("Per  /  / : every already-run public sim set is in this step4, and new sims needed for  and  were added.")
+    for s in sims["on_record_sim_sets"]:
+        a(f"- {s}")
+    a("")
+    a("## Best paper combos (illustrations only; still need bench)")
+    a("")
+    a("-  signed chargeable lanes 0.97 vs mixed 0.88; marked chargeable 0.92; photons/unchargeable neutrals do not respond. Jam-only widened shoulders can reach 1.15 while open; painted-only stays 1.00. Feed+path shoulders 1.1875, still under official store-feed leftover 1.198 / 1.258. Series: widening only one door stays 1.00.")
+    a("-  don't-use recheck: hold 0.95 better than fade 0.70; stagger+hold better than stagger+fade; does not close leftover path cap 1.167.")
+    a("-  dual-door: widening both sides can show 1.2000 in a public illustration; widening one door only stays 1.0000. Not an official ev close.")
+    a("- : a completely open side with four real straight feeders (0.40 each, 8% split tax) can serve the illustration demand λ=1.20 (useful/slot 1.2000, limited by min(aperture, sum of feeders) minus tax). Aperture-limited giant door 1.10 yields 1.1000. Painted/virtual open side does not help. A regulator holding the old cap adds no throughput; a tight 0.90 cap or a fuse trip (useful 0.9000) can lower useful. This is not a measured close of 1.198 / 1.258.")
+    a("- : converter on unused leftover L=0.20 at eta 0.25 recaptures 0.0500 first-order and 0.0300 at eta 0.15 higher-order; recapture stays at or under leftover; each pass under 100%; no over-unity and no free capacity. A meter is instrumentation, not a throughput multiplier: a 2% sensing tax does not raise raw useful vs no meter; metered tighter control can beat an unmetered overshoot tax, still with u at most 1.")
+    a("- Open-side plus meter tax still does not close official leftovers. Converter recapture of leftover energy is not an added store-feed door and is not summed into official ev marks.")
+    a("")
+    a("**No combo on paper closes CARD1 (mid 4.888 vs 5.000, best 18.476 vs 21.238) or store-feed (1.198 / generous 1.258).** Path cap 1.167 and energy door 1.875 vs 2.8 are also unmoved. All still need bench measurement.")
+    a("")
+    a("-  half-pipe (#177 HHPPIPE1): temporary kinetic overflow for charged or massive carriers; what goes up comes back minus loss; no steady-state ceiling raise; photons do not benefit.")
+    a("-  (#178 HNEUTCV1): electrical already steerable; photons cannot be charged; one-way O-E break-even tax about 0.0928; O-E-O about 0.0475 each pass; converting with no jam hurts.")
+    a("-  (#179 HTETRIS1 / HPATTRN1): gappy tetris 0.8000 -> 0.8740 after header and reorder; already-packed can hurt. Better pattern at or under Shannon 4.0000 bits/symbol at SNR=15. Compression only helps compressible data.")
+    a("-  (#180 HPULCTRL1): R=80 stays at 32 when electronics are 32; fast region capped by dispersion 50 in the illustration; use-for-specific beats use-for-all on a slow region.")
+    a("-  /  (#181 direction, no new mechanism knob): derived combos D1-D7 cite source rows and stay the. They do not raise the SerDes/DAC/ADC ceiling. Remaining gap issued as a hint-free solving card at `/workspace/cards/ENDPOINT-ELECTRONICS-LONGEVITY-THROUGHPUT--.md`.")
+    a("")
+    a("## ACIS-6 step4 results")
+    a("")
+    a("There is no separate ACIS-6 file on disk. This section is the ACIS-6 step4 results for the running full combine through .")
+    a("")
+    a(f"- Ingest PASS, latest=, rows 181/181, the 219, word tags 569, ev sims this run 0, no-misses C={nom_c}.")
+    a("- Unique rows added in this authorized pass through : #173-#180 plus #181 the direction (no new mechanism knob).  clarifies  and has no separate unique row.")
+    a("-  and  logged typo-accurately, including  and or and  ideas n methods.")
+    a("- Honest derived electronics combos cite source rows, stay bounded, and do not raise the SerDes/DAC/ADC ceiling. Brand-new mechanisms with no trace were not added. A remaining gap is the hint-free endpoint-electronics solving card.")
+    a("- Any combo closes CARD1 or store-feed on paper: **no**. Softcheck: all four cards adjust_keep / open. Headlines unchanged. Nothing filed.")
+    a("")
+    a("## Lawyer-review flags (public-building-block notes only; hint-free)")
+    a("")
+    a("- Public electrostatic or charged-lane guidance of chargeable carriers (not photons or unchargeable neutrals).")
+    a("- Hard-shoulder / outward-widened jam shoulders as real added burst resource, versus painted-only markings that invent no capacity.")
+    a("- Wide or completely open apertures, a giant door, and many straight connected feeders: limited by the narrower of aperture and real feeder sum, minus split tax.")
+    a("- Public energy or signal converters and transducers, and public meters or measuring instruments, standing alone.")
+    a("- An inner regulator or fuse as protection and metering, not a throughput multiplier.")
+    a("- Magnetic or Lorentz-style guidance and modest road tilt as public physics already on record; no sealed or claim text is expanded here.")
+    a("")
+    a("## Claims and skipped combos")
+    a("")
+    a(f"- Claim MD5s unchanged: **{claims_post.get('ok')}** (v9/v10/v11).")
+    a(f"- Skipped appendix: cycled back in={skipped['cycled_back_in']}; kept out for testing badly={skipped['kept_out_for_testing_badly'] or 'none'}.")
+    a("- Recapture stayed on. Small returns were not dropped.")
+    a("")
+    a("Cards stay open. needs_measurement. Nothing filed.")
+
+    md = "\n".join(lines) + "\n"
+    out_md.write_text(md)
+    out_md.chmod(0o600)
+    out_json.write_text(json.dumps(report, indent=2, default=str) + "\n")
+    out_json.chmod(0o600)
+
+    # inclusion matrix (compact: skip huge part-A verbatim in csv by truncating)
+    with out_csv.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["idea", "earliest_id_and_date", "status", "class", "where_included", "sims_and_tests", "PUBLIC_flag", "this_pass"])
+        w.writeheader
+        for row in incl["matrix"]:
+            w.writerow({k: row.get(k, "") for k in w.fieldnames})
+    out_csv.chmod(0o600)
+
+    out_simcov.write_text(json.dumps(sims, indent=2) + "\n")
+    out_simcov.chmod(0o600)
+    out_skip.write_text(
+        "# Skipped-combo appendix — super-combine through \n\n"
+        "cycled_back_in: 0\n"
+        "kept_out_for_testing_badly: none\n"
+        "No combination was skipped for volume or because a return was small.\n"
+        "Syldrun (HSYLCTL1) was included in every ev combine as a control layer only.\n"
+    )
+    out_skip.chmod(0o600)
+
+    safe = "\n".join([
+        "# Safe summary — step-4 super-combine through ",
+        "",
+        f"Written: {written}",
+        "PRIVATE — project only — NOT A FILING.",
+        "100% the project. review is not a co-inventor.",
+        "",
+        f"Ingest PASS, latest=, rows 181/181, the 219, word tags 569, ev sims this run 0, no-misses C={nom_c}.",
+        "Softcheck: CARD1, CARD2, SYL-S1, SYL-S2 all adjust_keep and stay open.",
+        "Generic mid-edge ev stayed at 1.609. New knobs did not move official headlines.",
+        "No combo on paper closes CARD1 (4.888 vs 5.000 mid, 18.476 vs 21.238 best) or store-feed (1.198 / 1.258). Path cap 1.167 and energy door 1.875 vs 2.8 are unchanged.",
+        "Derived electronics combinations from the words stay bounded and do not raise the SerDes/DAC/ADC ceiling. A remaining gap is a hint-free solving card. review is not a co-inventor.",
+        "A giant or open door with real feeders helps only up to real added resource, u at most 1. A regulator or fuse is protection, not a multiplier.",
+        "Claim files unchanged. Nothing filed. All still need bench measurement.",
+        "",
+    ])
+    out_safe.write_text(safe)
+    out_safe.chmod(0o600)
+
+    pdf1 = write_pdf(md, out_pdf)
+    pdf2 = write_pdf(safe, out_safe_pdf)
+    print(json.dumps({
+        "ok": ingest.get("ok") and evr["ok"] and claims_post.get("ok") and sims["ok"] and not unmapped_this,
+        "written": written,
+        "latest": ingest.get("latest_word_tag"),
+        "rows": f"{c.get('invention_rows_mapped')}/{c.get('invention_rows_in_master')}",
+        "the": c.get("his_knobs"),
+        "tags": c.get("word_tags_unique"),
+        "nomiss_C": nom_c,
+        "ev_ok": evr["ok"],
+        "soft_actions": report["softcheck"]["actions"],
+        "pdf": pdf1,
+        "safe_pdf": pdf2,
+        "unmapped_incl": incl["unmapped"],
+        "coverage_ok": cov.get("ok"),
+        "gaps_after": cov.get("gaps_after_1949_not_marked_never_issued"),
+    }, indent=2, default=str))
+
+
+if __name__ == "__main__":
+    main

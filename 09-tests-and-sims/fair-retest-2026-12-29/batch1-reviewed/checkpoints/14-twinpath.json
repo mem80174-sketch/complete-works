@@ -1,0 +1,15 @@
+{
+ "name": "HoldGate and TwinPath",
+ "verdict": "No better",
+ "code": [
+  "14-twinpath/tp2.py",
+  "14-twinpath/fnw.py"
+ ],
+ "summary": [
+  "What it claims: a stored value is rewritten only when it changes, and the more common value travels the shorter of two paths.",
+  "Baseline: data-comparison write and Flip-N-Write, both known memory techniques, and random or all-short routing on the same paths.",
+  "Result for HoldGate: it rewrote 37.9 percent of bits, the same as known data-comparison write. Flip-N-Write rewrote 18.6 percent.",
+  "Result for TwinPath: if two unequal paths already exist, sending the common value the short way saved 5.3, 8.9 and 16 percent of average path length against random assignment when the long path was 1.5, 2 and 4 times as long. Sending everything on the short path was always better.",
+  "Changed from the first pass: the verdict stays. I compared each cell with its own previous value and gave TwinPath the case where unequal paths already exist."
+ ]
+}

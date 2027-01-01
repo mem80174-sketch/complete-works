@@ -1,0 +1,57 @@
+# SAFE SUMMARY (19 Nov 2026)
+
+Model estimates, middle case. Compared with today's best (or the plain standard option where there is no best).
+
+- AI speed 1: 1.26x better than today's best
+- AI speed 2: 1.30x better than today's best
+- AI speed 3: 1.39x better than today's best
+- AI speed 4: 1.01x better than today's best
+- AI energy 1: 1.11x better than today's best
+- AI energy 2: 1.01x better than today's best
+- Materials 1: 5.81x better than today's best
+- Materials 2: 3.91x better than today's best
+- Materials 3: 5.10x better than today's best
+- Materials 4: 1.60x better than today's best
+- Materials 5: 3.43x better than today's best
+- Materials 6: 4.79x better than today's best
+- Materials 7: 8.14x better than today's best
+- Materials 8: 2.47x better than today's best
+- Materials 9: 6.18x better than today's best
+- Materials 10: 1.99x better than today's best
+- Materials 11: 1.25x better than today's best
+- Materials 12: 1.56x better than today's best
+- Materials 13: 1.58x better than today's best
+- Materials 14: 1.57x better than today's best
+- Materials 15: 18.55x better than today's best
+- Materials 16: 1.52x better than today's best
+- Materials 17: 4.48x better than today's best
+- Security 1: 1.04x better than today's best
+- Design idea 1: 2.29x better than today's best
+- Design idea 2: equal to today's best
+- Design idea 3: 80.00x worse than today's best
+- Design idea 4: 1.02x better than today's best
+- Design idea 5: 3.06x worse than today's best
+- Design idea 6: not comparable (no standard to compare with)
+- Design idea 7: not comparable (new capability)
+- Design idea 8: 2.20x worse than today's best
+- Design idea 9: not comparable (no standard to compare with)
+- Design idea 10: 181.00x worse than today's best
+- Design idea 11: 1.79x worse than today's best
+- Design idea 12: 1.45x worse than today's best
+- Design idea 13: 1.07x better than today's best
+- Design idea 14: 1.33x better than today's best
+- Design idea 15: 1.26x better than today's best
+- Design idea 16: equal to today's best
+- Design idea 17: 1.57x worse than today's best
+- Design idea 18: 1.52x worse than today's best
+- Design idea 19: 1.08x better than today's best
+- Design idea 20: 16.70x better than today's best
+- Design idea 21: 1.41x better than today's best
+- Design idea 22: 1.42x better than today's best
+- Design idea 23: equal to today's best
+- Software 1: 1.09x better than today's best
+- Software 2: equal to today's best
+- Software 3: 3323.10x better than today's best
+- Method 1: equal result with 200x fewer tests
+- Method 2: worse (finds the best 81% of the time with noise)
+- Some items are kept in separate secure files.

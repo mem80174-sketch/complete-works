@@ -1,0 +1,94 @@
+{
+"area_m2": {
+"Gen-2 ceiling package, S3 gated (72.6 kW wall)": {
+"radiator 25 C": 110.6,
+"radiator 45 C": 81.1,
+"radiator 60 C": 65.6,
+"radiator 80 C": 50.5
+},
+"Gen-2 Value T4 package (12 kW cap)": {
+"radiator 25 C": 18.3,
+"radiator 45 C": 13.4,
+"radiator 60 C": 10.8,
+"radiator 80 C": 8.3
+},
+"Gen-1 T2 workstation package (2 kW cap)": {
+"radiator 25 C": 3.0,
+"radiator 45 C": 2.2,
+"radiator 60 C": 1.8,
+"radiator 80 C": 1.4
+},
+"1 MW rack": {
+"radiator 25 C": 1523.3,
+"radiator 45 C": 1116.5,
+"radiator 60 C": 903.2,
+"radiator 80 C": 695.7
+}
+},
+"predicted_store": {
+"by_workload": {
+"training (synchronised)": {
+"mean_of_peak": 0.767,
+"radiator_cut_pct": 18.7,
+"peak_of_full": 0.943,
+"store_MJ_per_MW_rack": 3.8,
+"pcm_kg_per_MW_rack": 19.0
+},
+"mixed inference": {
+"mean_of_peak": 0.719,
+"radiator_cut_pct": 13.6,
+"peak_of_full": 0.833,
+"store_MJ_per_MW_rack": 2.6,
+"pcm_kg_per_MW_rack": 13.0
+}
+},
+"note": "Radiator sized for mean instead of peak; the latch activity signal pre-charges / pre-drains the store ahead of each burst. Store sized over a 600 s trace (A). Long idle-to-full swings longer than the trace need more store."
+},
+"hotter_radiator": {
+"heat_pump": [
+{
+"T_rad_C": 25,
+"COP": null,
+"extra_power_pct": 0.0,
+"m2_per_MW": 1523
+},
+{
+"T_rad_C": 45,
+"COP": 7.95,
+"extra_power_pct": 12.6,
+"m2_per_MW": 1257
+},
+{
+"T_rad_C": 60,
+"COP": 4.76,
+"extra_power_pct": 21.0,
+"m2_per_MW": 1093
+},
+{
+"T_rad_C": 80,
+"COP": 3.21,
+"extra_power_pct": 31.1,
+"m2_per_MW": 912
+},
+{
+"T_rad_C": 100,
+"COP": 2.49,
+"extra_power_pct": 40.2,
+"m2_per_MW": 767
+}
+],
+"no_pump_if_towers_run_hotter": {
+"25 C": 1523,
+"45 C": 1117,
+"60 C": 903,
+"80 C": 696
+},
+"verdict": "A heat pump shrinks the radiator (1,523 -> 767 m2 per MW at 100 C) but adds 13-40 % power that the solar array must make; at A 2.45 m2 of array per kW (1,361 W/m2 x 30 %) the radiator+extra-array total is never smaller than the plain 25 C radiator (e.g. 60 C: 1.09 + 0.51 = 1.60 vs 1.52 m2 per kW). Running the loop hotter WITHOUT a pump is the big lever: 25 -> 60 C radiator cuts area ~40 %, 25 -> 80 C ~55 %. That needs the memory towers to tolerate ~95-105 C instead of 85 C."
+},
+"earth_vacuum_case": {
+"W_m2_case_60C_room_25C": 225,
+"m2_for_126kW_tray": 561,
+"m2_for_2kW_workstation": 8.9,
+"verdict": "Radiation alone from a 60 C case sheds ~225 W/m2: a 126.5 kW tray would need ~560 m2. An evacuated case on Earth must still pipe liquid through the wall to a normal cooler; radiators only fit space."
+}
+}

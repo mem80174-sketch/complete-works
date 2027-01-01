@@ -1,0 +1,134 @@
+# Rack-edge storage and Material regions and rack frame
+
+Shared model of one 132 kW rack. Code: model.py,.py,.py, combos.py, best_combos.py. Inputs: inputs.json. Raw output: raw/.
+
+## Rack-edge storage
+
+### Edge-length store as data storage: mixed
+- Result: With the same drives and packing, a full rack holds about 187 to 206 PB either way. Packing 45 percent of the space with drives would reach 332 PB and draw 68 kW. Two 25 mm side strips beside a compute rack add 56 PB and 11.4 kW. Store links use 18 W against 35 to 40 W from a central store.
+- Baseline: Supermicro ASG-4116S-NU160R, 40 drives per rack unit
+- Break-even: Wins on capacity only if packing beats 25 percent of the chassis volume
+- Left out: Service access and cooling of the side strips
+
+### Edge-length store as energy storage: about even
+- Result: Spreading the store along the edge cuts delivery loss from 54 W to 26 W. The converter itself loses about 2,000 W. A real backup shelf density needs 343 L for 8.8 kWh.
+- Baseline: OCP ORv3 backup shelves at top and bottom
+- Break-even: Segment converters may lose at most 0.02 percentage points more
+- Left out: Cell balancing
+
+### Front buffer: mixed
+- Result: A 6 L supercapacitor carries the 60 kW peak for up to a second. Standard power shelves already carry capacitors for about 78 ms. A buffer at the load holds droop to 0.24 V against 2.4 V at the door.
+- Baseline: GB300 NVL72 power shelf capacitors
+- Break-even: Wins when peaks last longer than the shelf capacitors cover
+- Left out: Buffer lifetime
+
+### Focal point feed and interceptors: mixed
+- Result: Three focal points cut total wiring from 10.8 m to 6.4 m but lengthen each trip from 0.6 m to 0.8 m. Interceptors save distance only when traffic is redirected nearby.
+- Baseline: Direct feeds
+- Break-even: Depends on whether wiring or delay matters more
+- Left out: Exact layout
+
+### Store feed with feeders, pre-waking and cache: mixed
+- Result: Two feeders cut delay from 322 to 19 ticks against one. Pre-waking trims delay at light load from 6.6 to 5.6 ticks. A cache cuts 17.6 to 6.6 ticks, and standard stores use caches too.
+- Baseline: Shared store with a cache
+- Break-even: Pre-waking pays when arrivals are predictable
+- Left out: Synthetic traffic
+
+### Local recycle: mixed
+- Result: Thermoelectric recovery from 55 C coolant returns about 1.4 kW, 1 percent, with a payback near 7 years. Placed in series with the chips it adds more leakage than it returns. Unused light returns about 3 W. A solid-state tap switches far faster than a spinning wheel.
+- Baseline: No recovery, or direct reuse of warm water
+- Break-even: Pays back in about 7 years at 5 dollars per watt
+- Left out: Heat exchanger size
+
+### Jam relief and heat-assisted conversion: about even
+- Result: Recycling into a depot drops 6.8 percent of traffic against 6.1 percent for an equally large buffer. Dumping drops more. Heating a converter raises its loss.
+- Baseline: Larger buffer of the same total size
+- Break-even: Even with a larger buffer
+- Left out: Synthetic traffic
+
+### Combined latest design: mixed
+- Result: One side strip holds 28 PB of data at 5.7 kW and the other holds 1 to 12 kWh. Links save 22 W, delivery 29 W, feed delay is 6.9 against 7.3 ticks, and heat recovery returns 1.4 kW.
+- Baseline: Central store with cache and top and bottom backup shelves
+- Break-even: Heat recovery payback near 7 years
+- Left out: Side strip space is assumed
+
+## Material regions and rack frame
+
+### Function-placed materials: mixed
+- Result: Chosen by math, aluminum sized for equal loss is cheapest inside the rack. A superconductor inside the rack costs 5.8 kW of cooling. On a 10 MW, 800 V outside feeder of 200 m it loses 36 kW against 129 kW for copper. Better switches at conversion points save 0.7 to 3.5 kW, though GaN is already used in industry.
+- Baseline: Copper busbar fed from top and bottom, GaN converters
+- Break-even: Superconductor wins beyond about 45 m on a 10 MW low-voltage feeder; at 13.8 kV copper wins
+- Left out: Superconductor capital cost
+
+### Sectioned unit: beats
+- Result: Splitting each tray in two adds 15 W and saves about 24,000 to 240,000 dollars a year in replacements, depending on how many failures scrap a whole tray.
+- Baseline: One-piece compute tray
+- Break-even: Wins if more than about 0.1 percent of failures would scrap the tray
+- Left out: Repair practice
+
+### Functional rack frame: mixed
+- Result: Moving busbar, manifolds and cables into the rails frees about 30 L. Shortcuts between neighboring trays save about 160 to 970 W. A cooled busbar is already standard.
+- Baseline: OCP rack with busbar, manifolds and central switches
+- Break-even: Shortcut savings scale with neighbor traffic
+- Left out: Leak risk in structural rails
+
+### Two-way power and dual supply: about even
+- Result: A 70/30 split loses 42 W against 114 W from one end and 29 W from equal top and bottom feeds. Two-way flow lets the store carry the 60 kW peak.
+- Baseline: Top and bottom power shelves
+- Break-even: Best at an even split
+- Left out: Second supply cost
+
+### Encased endpoint electronics: mixed
+- Result: Immersion needs 17 cm2 of cooling area for a 5 W part against 83 cm2 in fan air and 1.7 cm2 on a cold plate. Potting adds heat resistance.
+- Baseline: Cold plate or immersion
+- Break-even: Wins where no cold plate is fitted
+- Left out: Fluid choice
+
+### Ionizing core stack: depends on an unmeasured property
+- Result: As an avalanche detector, 6 dB of gain could cut laser power by 75 percent. Noise shielding and radio links behave as standard parts.
+- Baseline: Standard PIN detector
+- Break-even: Needs a measured device
+- Left out: No device specified
+
+### Light through the rack: about even
+- Result: Over 2 m, fused silica loses 0.62 dB against 0.60 dB for fiber. Polymer loses 8.6 dB. An open beam arrives 3 ns sooner and tolerates 10 um of shift when widened.
+- Baseline: Fiber cabling
+- Break-even: Even with fiber
+- Left out: Vibration
+
+### Hex and container-as-rack: mixed
+- Result: Removing aisles about doubles floor use. Hexagons save 7 percent of wall length. A gravity loop yields under 1 W.
+- Baseline: Rows of racks with aisles
+- Break-even: Needs remote service
+- Left out: Cooling of a packed room
+
+### Combined latest design: mixed
+- Result: Math-chosen conductors, two-section trays and frame shortcuts save about 310 W and free about 30 L. A new semiconductor 1.5 points better than GaN would add about 2 kW.
+- Baseline: OCP-style rack with GaN converters
+- Break-even: New semiconductor needs a bench measurement
+- Left out: Assumed traffic mix
+
+## Best combination
+An 18-segment edge store, frame shortcuts and coolant heat recovery give a net of -1677 W against 54 W for the baseline bus. Most of that is the heat recovery.
+
+## Changes from the first pass
+- Added the data storage reading, which project raised when asking about petabytes.
+- Baseline power now comes from top and bottom shelves instead of one end.
+- Backup volume now uses the real OCP shelf density.
+- Material placement now follows the instruction to choose by math, with the superconductor also tested on the outside feeder.
+- Added store feed, jam relief, encased endpoints, the ionizing core, the optical rack and container packing.
+- Combined cases now run the working features together.
+
+## Combinations
+79 combinations modeled and 162 owed. HyperIDs were tested as the edge store medium: they would need about 1,170 TB per liter to match flash, which needs a bench measurement. GEM was tested as a heat carrier in the frame.
+3026 messages and 98 earlier tests were reviewed.
+
+## Sources
+- https://www.storagereview.com/news/supermicro-petascale-4u-160-nvme-ssd-20pb-asg-4116s-nu160r
+- https://www.solidigm.com/content/dam/solidigm/en/site/products/technology/p5336-product-brief/documents/solidigm-d5-p5336-product-brief.pdf
+- https://www.opencompute.org/documents/open-rack-v3-bbu-shelf-spec-rev1-1-pdf-1
+- https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai
+- https://www.vesc-superbar.de/wp-content/uploads/2026/05/Whitepaper_SLDC_NC.pdf
+- https://www.osti.gov/servlets/purl/17429479
+- https://thirdnine.ai/guides/gpu-failure-rates/
+- https://www.powerelectronicsnews.com/gan-vs-si-at-48-v-an-update-from-the-front-lines/

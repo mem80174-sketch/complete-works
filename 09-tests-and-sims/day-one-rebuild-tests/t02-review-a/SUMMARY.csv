@@ -1,0 +1,34 @@
+n,name,version,outcome,key_result,baseline,break_even,limits,path
+1,HoldGate and TwinPath,"HoldGate, fire only on change",about even,0.68 pJ/bit on real AI data,standard on-off light link 0.69; bus inversion 0.63,latch under 5.8 fJ,one AI model family; latch cost assumed,raw/001.json
+1,HoldGate and TwinPath,HoldGate with flip or per-lane choice,mixed,"per-lane 0.67, flip 0.67 pJ/bit",on-off 0.69; bus inversion 0.63,"beats on-off slightly, loses to bus inversion",per-lane choice set from the same data,raw/001.json
+1,HoldGate and TwinPath,HoldGate with photodiode-driven latch,depends on an unmeasured property,0.37 pJ/bit at 32 Gb/s; 0.31 at 8 Gb/s,HBM4 interface 0.29; same latch with on-off 0.31,detector under 53 fF to beat a standard receiver,2 fF detector and 0.2 V latch not built,raw/001.json
+1,HoldGate and TwinPath,Burst gating,matches standard practice,0.76 pJ/bit at half use,gated on-off link 0.76,none,idle power assumed 10 percent,raw/001.json
+1,HoldGate and TwinPath,"TwinPath, default light for the common value",about even,0.68 pJ/bit,on-off 0.69,none,common value is 59 percent of bits,raw/001.json
+1,HoldGate and TwinPath,"TwinPath, two physical paths",loses,"1.35 pJ/bit, 1.10 with low-idle receivers",one path 0.69,none found in the sweep,second receiver and tuning dominate,raw/001.json
+1,HoldGate and TwinPath,TwinPath on routes that are already unequal,mixed,6 percent shorter average route at 2 to 1,random assignment,any traffic skew,helps only where unequal routes already exist; length-aware routing is also used in networks,raw/001.json
+1,HoldGate and TwinPath,Four to eight paths,loses,"6 paths 0.74 low idle, 1.21 full",one path 0.69,none,2 to 2.7 times the area,raw/001.json
+1,HoldGate and TwinPath,Optical memory tower inside the package,loses,"0.67 pJ/bit, 90 W per package","HBM4 0.29 pJ/bit, 38 W",electronics under 0.22 pJ/bit; best published parts reach 0.27 at 8 Gb/s,best parts are lab figures,raw/001.json
+1,HoldGate and TwinPath,Optical tower to memory farther away,mixed,0.69 pJ/bit at 100 mm,copper 0.86,beyond 61 mm,beats copper; about even with a standard light link built from the same parts,raw/001.json
+1,HoldGate and TwinPath,Color per layer and shaft-to-edge routing,mixed,3.0 dB against 3.6 dB; 3.3 colors match UCIe edge density,central shaft; UCIe edge,3.3 colors,in-stack light costs 612 fJ against 24 fJ for vias,raw/001.json
+1,HoldGate and TwinPath,Combined latest HoldGate and TwinPath,loses,"1.07 pJ/bit, 0.83 low idle",HBM4 0.29; one light path 0.69,none,two receivers,raw/001.json
+1,HoldGate and TwinPath,Best combination found,about even,"per-lane choice, 8 Gb/s, photodiode latch 0.305 pJ/bit",same latch with on-off 0.308; HBM4 0.29,latch under about 6 fJ,four times the lanes of a 32 Gb/s link,raw/system.json
+2,Cone intake,Power cone,loses,4 to 1 cone 8.6 W with 2.3 times the copper,bar with the same copper 7.3 W,none for the conductor itself,a wider contact face can still cut contact loss,raw/002.json
+2,Cone intake,Optical cone on a detector,matches standard practice,0.37 pJ/bit,bare detector 0.42; a microlens does the same,none,single-mode input stays limited by etendue,raw/002.json
+2,Cone intake,Feed door into a store,matches standard practice,throughput stops at the path limit,any widened inlet,door wider than the path adds nothing,simple chain,raw/002.json
+2,Cone intake,Revolver release,matches standard practice,4 chambers drop 0.1 percent,1 chamber 7.3 percent; same as an equal buffer,electronic release needed for data,mechanical release too slow for data,raw/002.json
+2,Cone intake,Open side with spread feeds,about even,8 feeds 121 W,NVL72 shelf layout 131 W,needs the added contact area,power shelf loses about 4 kW,raw/002.json
+2,Cone intake,Superconducting takeoff,loses,4663 W cooling to save 86 W,copper,about 34 m run,room-temperature leads,raw/002.json
+2,Cone intake,Combined latest intake,about even,105 W,NVL72 131 W; same contact area 114 W,none,small next to shelf loss,raw/002.json
+3,Multi-lane signal paths,Lane shapes,mixed,tall 148 fJ 3.4 ps; spaced 89 fJ,standard 107 fJ 5.0 ps,"trade of energy, delay and density",Sakurai-Tamaru wire model,raw/003.json
+3,Multi-lane signal paths,Reversed lane widths,about even,0.65 pJ/bit either order,slow both sides 0.62,none,order does not matter,raw/003.json
+3,Multi-lane signal paths,Loss map with store and conductor at greatest loss,mixed,82 W; store at tightest node loses 21.5 percent,uniform 114 W; store elsewhere 24.3 percent,uneven current along the path,tapering conductors to current is standard busbar sizing; silver saves 3.9 W for $8820,raw/003.json
+3,Multi-lane signal paths,Branching fabric,mixed,optical tree 0.71 pJ/bit with 2605 mm of route,direct links 0.70 pJ/bit with 4160 mm,switched tree loses,64 nodes,raw/003.json
+3,Multi-lane signal paths,Second store then short path,mixed,at 500 mm pays after 1.8 reuses,direct link,22 reuses at 100 mm; never at 25 mm,store energy assumed 0.5 pJ/bit,raw/003.json
+3,Multi-lane signal paths,Shoulder lanes,mixed,"0.04 ticks delay, energy 1.78","low-power idle 0.17 ticks, energy 1.43",wins more when wake-up is slow,synthetic bursts,raw/003.json
+3,Multi-lane signal paths,"Side circles, ramps and half pipe",mixed,ramp 0.22 ticks; half pipe 0.01 ticks,low-power idle 0.17 ticks,none,circles act as a buffer,raw/003.json
+3,Multi-lane signal paths,Media by distance,matches standard practice,0.496 pJ/bit across a mix of lengths,same parts without HoldGate 0.501; copper 0.81,light beyond 60 mm,co-packaged optics cross at 580 mm,raw/system.json
+3,Multi-lane signal paths,Capsule carriers,about even,hybrid 4+1 0.65 pJ/bit,four-level signaling 0.63,none,physical capsules are far slower than light,raw/003.json
+3,Multi-lane signal paths,Cup packing and straight light path,mixed,close packing 74 percent; 1 mm beam keeps 85 percent at 1 m,simple packing 52 percent,wide beam needed,carrier speed unspecified,raw/003.json
+3,Multi-lane signal paths,Combined latest signal paths,about even,0.456 pJ/bit at 25 mm with compression,copper with the same compression 0.456,none,compression is available to both,raw/system.json
+0,Whole rack,Combined latest design of all three,loses,+9.1 percent rack power,NVL72-class rack 136 kW,link under 0.29 pJ/bit,includes superconducting takeoff,raw/system.json
+0,Whole rack,Best kept combination,mixed,+0.1 percent with photodiode latch; +2.7 percent with standard receivers,NVL72-class rack,link under 0.29 pJ/bit,photodiode latch unproven,raw/system.json

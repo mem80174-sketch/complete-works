@@ -1,0 +1,1275 @@
+<html><head><meta charset='utf-8'><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;margin:14mm;line-height:1.35}table{border-collapse:collapse;font-size:7.4pt;margin:6px 0;width:100%}td,th{border:1px solid #999;padding:2px 4px;vertical-align:top}th{background:#eee}img{max-width:100%}blockquote{background:#f3f7f3;border-left:4px solid #3a7d5c;margin:8px 0;padding:4px 10px}h1{font-size:16pt}h2{font-size:13pt;border-bottom:1px solid #ccc}h3{font-size:11pt}code{font-size:8pt}</style></head><body><h1>Nature's libraries: trees, plants, roots, fungi and helices from all life, mapped to your parts and simmed (18 Nov 2026)</h1>
+<blockquote>
+<p><strong>Simple version (main point first)</strong>
+<strong>Your words (18 Nov 2026, verbatim):</strong> ""
+1. <strong>Built:</strong> a plants-roots-fungi library (51 entries: 13 root types, branch and crown types, grasses, vines, succulents, mosses, ferns, special trees, transport networks, scaling laws, fungi) and a helix library (41 entries: molecules, microbes, plants, shells and horns, insects and animals, people). "All known" can't be listed species by species (hundreds of thousands of plant species), so each entry is an architecture class with representative species; another species is one more line.
+2. <strong>Tested:</strong> 16 sims, each against a plain baseline, at five size tiers (cell 1 mm, tower 10 mm, tray 0.1 m, rack 1 m, campus 30 m). 24 of 24 checks pass.
+3. <strong>Best six</strong>, in order: (1) <strong>Murray's-law tree manifold</strong>: 12 to 42x lower pressure drop than a uniform tree, 8 to 28x lower than straight parallel channels, same channel volume; (2) <strong>leaf-vein loops</strong>: +22 percent channel length keeps 99 percent of terminals served at 5 percent random failures (a plain tree: 55 percent), which is your "reroute around a failed column"; (3) <strong>golden-angle (phyllotaxis) placement</strong>: no grating lobes (peak sidelobe 0.24 to 0.38 against about 1.0 for square and hex grids) for emitter and aperture arrays, but <strong>no packing gain</strong>; (4) <strong>spiral delay line</strong> for TwinPath: 1 bit at 64 Gb/s is 3.2 mm of waveguide, 0.03 mm2; (5) <strong>54.7-degree winding</strong>: wound pressure walls are thinnest there (up to 5.7x thicker at 20 degrees); (6) <strong>helical bimetal gate</strong>: a zero-power switch (26 degrees per 40 K) for your reverse mode or a louvre.
+4. <strong>Honest limit: nature's designs are prior art, and so is most of the engineering built on them</strong> (bio-inspired heat sinks, Murray's-law networks, spiral delay lines, bimetal coils, filament winding are all published). Nothing here is claimable as nature, or as a plain copy. What can be yours are <strong>new applications joined to your own parts</strong> (for example the tree manifold with your flood gate and reroute; the spiral delay as your TwinPath long path; an aperiodic aperture stack in your optical layers; the bimetal helix as a passive reverse-mode trigger). Those go to counsel as candidates; none is filed, and no recipe or ratio is written in any draft.
+5. <strong>Negative results (just as useful):</strong> golden-angle packing doesn't cover a disk better than a grid; coiled channels and Tesla valves do nothing at micro scale (Reynolds number about 50); mycelium, bark and cork don't beat aerogel for fire or insulation; DNA stores 4.6e20 bytes per gram but is about a billion times too slow for a memory tower; bearings and rotating joints still carry no heat.</p>
+</blockquote>
+<p>Public knowledge only. Values are public-typical ranges (A), spot-checkable; none is a lab measurement of yours. Nothing was filed, sent or shared. Tags: <strong>the</strong> = your words; <strong>A</strong> = assumption; sim ids B1 to B16 are in <code>bio_sim.py</code>.</p>
+<h2>1. Plants, roots, branches and fungi library (51 entries)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Entry</th>
+<th>Representative species or examples</th>
+<th>Key facts (public, A)</th>
+<th>Mapped to your applications [test]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Taproot</td>
+<td>carrot, dandelion, oak seedling, mesquite (roots to 50 m or more)</td>
+<td>one deep main axis; anchors and reaches deep water</td>
+<td><strong>heat and cooling</strong>: deep borehole ground sink for a campus or hull module [B5 ground roots and mycelium]; <strong>structure</strong>: single deep pile anchor for a pontoon or mast [mapped]</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Fibrous root mat</td>
+<td>grasses, wheat, rye (one rye plant: about 600 km of root, public study)</td>
+<td>shallow, wide, very high length per volume; binds soil</td>
+<td><strong>heat and cooling</strong>: shallow wide ground mat or spokes as a heat sink [B5 ground roots and mycelium]; <strong>structure</strong>: mat anchor and erosion control under a pad or berm [mapped]</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Buttress root</td>
+<td>kapok (Ceiba), tropical figs, Moreton Bay fig</td>
+<td>flared plank-like base spreads wind load into soil</td>
+<td><strong>structure</strong>: flared fillet at mast and tower bases; lowers peak stress [B6 magic angle, fillet, banyan]; <strong>fluid</strong>: flared manifold throat lowers entry loss [mapped]</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Prop and stilt root</td>
+<td>mangrove (Rhizophora), screwpine (Pandanus), maize brace roots</td>
+<td>arching roots lift the trunk above water and mud, damp waves</td>
+<td><strong>structure</strong>: stilts for flood standoff; porous leg bank damps waves [mapped]; <strong>heat and cooling</strong>: air gap under a module for natural convection [mapped]</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Aerial breathing roots (pneumatophores)</td>
+<td>black mangrove (Avicennia), bald cypress knees</td>
+<td>vertical snorkels bring air to root in mud</td>
+<td><strong>fluid</strong>: vent snorkels on sealed cases above flood line (pressure equalising with a membrane) [mapped]</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Banyan and strangler aerial prop trunks</td>
+<td>Ficus benghalensis (Great Banyan: 3,000+ trunks), strangler figs</td>
+<td>branches drop roots that become new columns; load shared over many supports</td>
+<td><strong>structure</strong>: distributed drop columns shorten spans (span cubed in bending) [B6 magic angle, fillet, banyan]; <strong>power</strong>: many-footed grounding grid, good for lightning [mapped]</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Adventitious and runner roots</td>
+<td>ivy, strawberry runners, willow cuttings, mangrove cuttings</td>
+<td>roots sprout from stems; network re-roots after damage</td>
+<td><strong>structure</strong>: self-reattaching tie points [mapped]</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Rhizome network</td>
+<td>bamboo, ginger, reed (Phragmites), ferns</td>
+<td>underground horizontal runner stores energy and spreads</td>
+<td><strong>heat and cooling</strong>: buried horizontal runner loop as a ground heat sink [B5 ground roots and mycelium]; <strong>structure</strong>: bamboo-type linked mat [mapped]</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Haustorial parasite roots</td>
+<td>dodder (Cuscuta), mistletoe, Striga</td>
+<td>pegs that pierce and conform to host tissue; low-resistance join</td>
+<td><strong>heat and cooling</strong>: conformal pin or barb interface into rough surfaces (thermal contact is the biggest lever in the tornado) [mapped]</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Mycorrhizal network</td>
+<td>about 90 percent of land plants; Douglas fir</td>
+<td>fungal threads extend the root 100x and trade water and nutrients</td>
+<td><strong>fluid</strong>: fine-thread wick network to extend a cold plate into a bed [mapped]; <strong>structure</strong>: see mycelium (F1) [mapped]</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Cluster (proteoid) roots</td>
+<td>Proteaceae, white lupin</td>
+<td>dense short rootlets in a burst patch; high surface in a small volume</td>
+<td><strong>heat and cooling</strong>: dense pin-fin patch under a hot spot [mapped]</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Contractile roots</td>
+<td>lilies, crocus, dandelion</td>
+<td>root shortens and pulls the plant down to depth</td>
+<td><strong>structure</strong>: self-seating anchor (helical twisting contracting root) [mapped]</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>Velamen aerial roots</td>
+<td>orchids, epiphytes</td>
+<td>spongy multi-layer skin soaks and holds water</td>
+<td><strong>heat and cooling</strong>: wick skin for evaporative cooling surface [mapped]</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>Monopodial crown (excurrent)</td>
+<td>spruce, fir, Christmas-tree form</td>
+<td>one trunk, whorled side branches shorten upward</td>
+<td><strong>structure</strong>: mast with tiered arms, load falls toward the tip [mapped]</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Sympodial crown (decurrent)</td>
+<td>elm, oak, maple</td>
+<td>trunk forks again and again; broad crown</td>
+<td><strong>fluid</strong>: repeated bifurcation manifold (see Murray) [B1 Murray tree]</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Architectural models (Halle and Oldeman, 23 models)</td>
+<td>Rauh, Leeuwenberg, Troll and others</td>
+<td>each model is a rule for where branches start and stop</td>
+<td><strong>structure</strong>: rule set for growth-style generators of layouts [mapped]</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Dichotomous branching</td>
+<td>Selaginella, club mosses, Hyphaene palm, Ginkgo veins</td>
+<td>every tip splits into two equal tips</td>
+<td><strong>fluid</strong>: equal-split tree (H-tree) with equal path lengths [B1 Murray tree]; <strong>light</strong>: 1 to N Y-splitter tree [B2 power and light tree]</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Self-pruning and shedding</td>
+<td>eucalyptus, poplar (branch abscission)</td>
+<td>tree drops branches that fail or shade</td>
+<td><strong>structure</strong>: sacrificial break points that seal on loss (A) [mapped]</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Reaction wood (tension and compression wood)</td>
+<td>hardwoods (tension), conifers (compression)</td>
+<td>cells grow in a tilt to push or pull a leaning limb back</td>
+<td><strong>structure</strong>: self-correcting preload; microfibril angle sets it [B7 fibre angle and rope]</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Spiral grain</td>
+<td>Pinus, many conifers</td>
+<td>grain winds round the trunk</td>
+<td><strong>structure</strong>: torsion and wind load share; water paths wind round [B7 fibre angle and rope]</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Wood density gradient</td>
+<td>bamboo (dense outside, light inside), balsa, ironwood</td>
+<td>stiff skin, light core</td>
+<td><strong>structure</strong>: graded shell: foam-glass core and dense skin like your hull [mapped]</td>
+</tr>
+<tr>
+<td>G1</td>
+<td>Hollow culm with nodes</td>
+<td>bamboo, giant reed, wheat straw</td>
+<td>tube with solid diaphragms every node; stops buckling</td>
+<td><strong>structure</strong>: hollow core with internal bulkheads (your hollow core, pillar sites) [mapped]; <strong>fluid</strong>: tube with check bulkheads [mapped]</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Tillering</td>
+<td>wheat, rice, turf grasses</td>
+<td>many shoots from one base</td>
+<td><strong>structure</strong>: replicated parallel stems share load [mapped]</td>
+</tr>
+<tr>
+<td>V1</td>
+<td>Twining vine</td>
+<td>Wisteria, morning glory, hop</td>
+<td>stem winds round a support; fixed handedness</td>
+<td><strong>structure</strong>: helical lashing (see helices H-tendril) [mapped]</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>Tendril climber</td>
+<td>grape (Vitis), Passiflora, cucumber</td>
+<td>coiled spring tendril with a reversal (perversion)</td>
+<td><strong>structure</strong>: tendril spring as shock mount [B11 spring]</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Adhesive-pad climber</td>
+<td>Boston ivy (Parthenocissus)</td>
+<td>tiny pads stick to a flat wall</td>
+<td><strong>heat and cooling</strong>: adhesive conformal pads for contact [mapped]</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Ribbed succulent</td>
+<td>saguaro, barrel cactus</td>
+<td>accordion pleats swell and shrink with water; spines shade and shed heat</td>
+<td><strong>structure</strong>: pleated shell that expands with stored coolant or ice (your fibre-ice swells) [mapped]; <strong>heat and cooling</strong>: ribs add area and self-shade [mapped]</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Water-store trunk</td>
+<td>baboab (large trunk water store, tens of thousands of litres, public)</td>
+<td>trunk is a tank</td>
+<td><strong>heat and cooling</strong>: thermal mass tank as trunk [mapped]</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Sphagnum and mosses</td>
+<td>Sphagnum (holds many times its dry mass in water), Physcomitrium</td>
+<td>hollow capillary cells wick; thin boundary layer cushion</td>
+<td><strong>heat and cooling</strong>: passive wick cooling layer [mapped]; <strong>structure</strong>: cushion mat damping [mapped]</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Ferns (fiddlehead)</td>
+<td>bracken, tree ferns</td>
+<td>logarithmic coil unrolls as it grows</td>
+<td><strong>structure</strong>: coil to line (see spiral) [B15 spiral delay, log spiral, cochlea]</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Kelp holdfast and bladders</td>
+<td>giant kelp (Macrocystis)</td>
+<td>claw anchor plus gas bladders for float</td>
+<td><strong>structure</strong>: anchor plus float pair for a floating module [mapped]</td>
+</tr>
+<tr>
+<td>W1</td>
+<td>Giant sequoia bark</td>
+<td>Sequoiadendron (bark up to 0.6 m thick, public), coast redwood</td>
+<td>thick fibrous low-conductivity bark survives fire</td>
+<td><strong>heat and cooling</strong>: fire wall: fibrous bark layer test [B8 fire wall]</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>Cork oak cork</td>
+<td>Quercus suber</td>
+<td>closed-cell cork, k about 0.04 W/mK, sheds fire and moisture</td>
+<td><strong>heat and cooling</strong>: closed-cell cover insulation (in your registry as cork) [B8 fire wall]</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Tall tree water lift</td>
+<td>coast redwood (about 115 m), Eucalyptus regnans</td>
+<td>water in xylem under tension to minus a few MPa; height limit about 120 to 130 m</td>
+<td><strong>fluid</strong>: tension (cohesion) pumping: wick lift without a pump [B9 wick and valve]</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>Bordered pit valves</td>
+<td>conifer tracheids (torus-margo)</td>
+<td>passive check valve: a torus plugs the pit when one side loses pressure</td>
+<td><strong>fluid</strong>: passive check valve that seals a failed branch [B9 wick and valve]</td>
+</tr>
+<tr>
+<td>X1</td>
+<td>Xylem vessels and tracheids</td>
+<td>hardwood vessels 20 to 500 um, conifer tracheids 10 to 50 um</td>
+<td>Hagen-Poiseuille tubes with pits between them; redundancy via lateral pits</td>
+<td><strong>fluid</strong>: parallel microchannels with cross-links (your cavities with bypass) [B3 vein loops]; <strong>heat and cooling</strong>: sap flow as a cooling model [mapped]</td>
+</tr>
+<tr>
+<td>X2</td>
+<td>Phloem sieve tubes</td>
+<td>sieve tubes 20 to 50 um, flow about 0.25 to 1 m/h, pressure about 1 to 2 MPa</td>
+<td>Munch pressure flow: osmotic source and sink drive flow</td>
+<td><strong>fluid</strong>: osmotic or thermal source-sink pump with no moving part (A) [mapped]</td>
+</tr>
+<tr>
+<td>X3</td>
+<td>Leaf venation: reticulate loops</td>
+<td>oak, maple, most dicots; vein density 1 to 25 mm/mm2 (public range)</td>
+<td>hierarchical veins with many loops; survives cuts</td>
+<td><strong>fluid</strong>: loop channels route round a clog or a failed column (your reroute claim idea) [B3 vein loops]; <strong>heat and cooling</strong>: loops equalise temperature [B3 vein loops]</td>
+</tr>
+<tr>
+<td>X4</td>
+<td>Leaf venation: parallel</td>
+<td>grasses, lilies, palms</td>
+<td>long parallel veins with fine cross-veins</td>
+<td><strong>fluid</strong>: comb manifold; cheap, weak to a cut [B3 vein loops]</td>
+</tr>
+<tr>
+<td>X5</td>
+<td>Leaf venation: open dichotomous</td>
+<td>Ginkgo, ferns</td>
+<td>no loops: a cut starves the tip</td>
+<td><strong>fluid</strong>: tree with no redundancy (baseline) [B3 vein loops]</td>
+</tr>
+<tr>
+<td>X6</td>
+<td>Stomata guard-cell valves</td>
+<td>most land plants</td>
+<td>pressure-driven variable aperture valve responding to humidity and light</td>
+<td><strong>fluid</strong>: passive humidity or temperature valve (bimetal cousin) [B10 bimetal, hose, swirl]</td>
+</tr>
+<tr>
+<td>X7</td>
+<td>Transpirational cooling</td>
+<td>broadleaf trees: latent heat about 100 to 400 W per m2 of leaf (public range)</td>
+<td>leaf stays several K below air by evaporating water</td>
+<td><strong>heat and cooling</strong>: wet-wick evaporative panel for sites with water [mapped]</td>
+</tr>
+<tr>
+<td>X8</td>
+<td>Lotus and wax cuticle</td>
+<td>lotus, many leaves</td>
+<td>micro-texture sheds water and dust</td>
+<td><strong>heat and cooling</strong>: self-cleaning radiator or optical window (dust) [mapped]; <strong>light</strong>: dust-shedding optical covers [mapped]</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Murray's law branching</td>
+<td>blood vessels, trees, lungs; plant exponent near 2 to 2.5, animal vessels near 3</td>
+<td>parent diameter^n equals sum of daughter diameters^n; n=3 minimises laminar pumping plus volume</td>
+<td><strong>fluid</strong>: coolant distribution trees at every size tier [B1 Murray tree]; <strong>power</strong>: current tree: constant current density (exponent 2 in diameter) [B2 power and light tree]; <strong>light</strong>: 1 to N light distribution [B2 power and light tree]</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Phyllotaxis, golden angle 137.5 degrees</td>
+<td>sunflower (34 and 55 spirals), pine cone (8 and 13), pineapple, Romanesco</td>
+<td>each new element placed at 137.5 degrees: no two lines line up; even filling</td>
+<td><strong>structure</strong>: even placement of pillars, vias, sites in a disk [B4 phyllotaxis]; <strong>light</strong>: aperiodic emitter or aperture array kills grating lobes [B4 phyllotaxis]</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Pipe-model and WBE scaling</td>
+<td>trees and animals; metabolic scaling about mass^(3/4)</td>
+<td>space-filling self-similar network; total cross-section conserved</td>
+<td><strong>fluid</strong>: sizing rule for whole networks [B1 Murray tree]</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Constructal and fractal trees</td>
+<td>river deltas, lungs, tree crowns</td>
+<td>branching that minimises flow resistance over an area</td>
+<td><strong>heat and cooling</strong>: tree cold plate [B1 Murray tree]</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Mycelium network</td>
+<td>Armillaria (one individual about 9.6 km2, public), mycorrhizae, oyster mushroom, Ganoderma</td>
+<td>self-healing branching network; grows into a solid foam</td>
+<td><strong>structure</strong>: mycelium composite as grown cover or core (k about 0.04 W/mK, public) [B5 ground roots and mycelium]; <strong>heat and cooling</strong>: insulating filler that grows to fit [B5 ground roots and mycelium]</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Physarum slime mould network</td>
+<td>Physarum polycephalum (not a fungus; lab networks matched a rail map, public)</td>
+<td>tubes thicken with flow and wither without: grows an efficient and robust net</td>
+<td><strong>fluid</strong>: self-optimising channel layout rule (flow-reinforced diameter) as a design algorithm [B3 vein loops]</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Mushroom gills</td>
+<td>Agaricus, Pleurotus</td>
+<td>many thin plates under a cap: high area, narrow gap</td>
+<td><strong>heat and cooling</strong>: louvre fin stack with a roof [mapped]</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Lichen and biofilm crusts</td>
+<td>lichens, algal crusts</td>
+<td>crust that holds water and self-repairs</td>
+<td><strong>structure</strong>: coating that heals (A) [mapped]</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Helices across all life (41 entries)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Entry</th>
+<th>Representative species or examples</th>
+<th>Key facts (public, A)</th>
+<th>Mapped to your applications [test]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>DNA double helix (B-form)</td>
+<td>all cellular life; rise 0.34 nm, 10.5 base pairs per turn, right-handed</td>
+<td>about 2 bits per base: archival storage</td>
+<td><strong>bits</strong>: archival store: about 4.5e20 bytes per gram (theory); slow read and write, not a memory tower [B12 DNA numbers]</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>A-DNA, Z-DNA, RNA A-helix</td>
+<td>dsRNA, rRNA; Z left-handed</td>
+<td>other handedness and pitch</td>
+<td><strong>structure</strong>: chirality as a built-in key (left or right hand) [mapped]</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Triple and quadruple DNA (H-DNA, G-quadruplex)</td>
+<td>telomeres</td>
+<td>3 or 4 strands</td>
+<td><strong>structure</strong>: self-assembling nano rope (DNA origami art) [mapped]</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>Alpha-helix protein</td>
+<td>most proteins; 3.6 residues per turn, 0.54 nm pitch</td>
+<td>spring-like, hydrogen-bonded</td>
+<td><strong>structure</strong>: coiled spring element at the nano scale; explains elasticity of hair and wool [mapped only]</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>Collagen triple helix</td>
+<td>skin, tendon, bone, cornea; rope about 300 nm long</td>
+<td>three chains twisted; tendon strength tens to over 100 MPa (public)</td>
+<td><strong>structure</strong>: hierarchical rope: strand, bundle, cable [B7 fibre angle and rope]; <strong>power</strong>: tether rope [B13 cable and tether]</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>Keratin coiled coil</td>
+<td>hair, wool, nails, horn, feathers</td>
+<td>helix pairs twisted into fibres; wool crimp</td>
+<td><strong>heat and cooling</strong>: crimped fibre fill (down, wool, hair in your registry) traps air [mapped]; <strong>structure</strong>: horn or hair fibre composite [B7 fibre angle and rope]</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>Cellulose microfibril helix (microfibril angle)</td>
+<td>wood S2 layer 5 to 40 degrees, cotton, hemp, bamboo</td>
+<td>fibre angle tunes stiffness vs stretch; crystal E about 130 GPa (public)</td>
+<td><strong>structure</strong>: fibre angle design for fibre-ice and scaffolds [B7 fibre angle and rope]; <strong>heat and cooling</strong>: fibre angle sets heat along vs across [B7 fibre angle and rope]</td>
+</tr>
+<tr>
+<td>H8</td>
+<td>Chitin helicoidal (Bouligand) plywood</td>
+<td>lobster, crab, mantis-shrimp club, beetle cuticle, fish scales</td>
+<td>layers each turned a small angle: crack twists and stops; tough</td>
+<td><strong>structure</strong>: twisted-ply layered panel (impact, hull plate) [mapped]; <strong>light</strong>: cholesteric stack reflects circular polarisation [B14 helix mirror, Dean, Tesla]</td>
+</tr>
+<tr>
+<td>H9</td>
+<td>Cholesteric structural colour</td>
+<td>jewel beetle Chrysina gloriosa, Pollia fruit</td>
+<td>helical stack reflects one circular polarisation and a band of colour</td>
+<td><strong>light</strong>: circular-polarised mirror or filter; band centre = index x pitch [B14 helix mirror, Dean, Tesla]</td>
+</tr>
+<tr>
+<td>H10</td>
+<td>Gyroid photonic crystal</td>
+<td>butterfly wing scales (Callophrys rubi, Parides sesostris)</td>
+<td>triply periodic network with a photonic gap, grown at room temperature</td>
+<td><strong>light</strong>: 3D photonic layer; wavelength per layer (your colour-per-layer words) [mapped]</td>
+</tr>
+<tr>
+<td>H11</td>
+<td>Spider silk (dragline and capture)</td>
+<td>orb weavers (Nephila): strength about 1 GPa, strain 30 percent (public); capture silk 200 percent</td>
+<td>tough fibre; capture silk coils as a spring</td>
+<td><strong>structure</strong>: tough fibre option beside aramid; sense line in a web [B7 fibre angle and rope]; <strong>bits</strong>: web as vibration sensor network [mapped]</td>
+</tr>
+<tr>
+<td>H12</td>
+<td>Actin, myosin, titin, microtubule helices</td>
+<td>muscle, cells; microtubule 13 protofilaments, 25 nm</td>
+<td>helical lattices that slide, push and pull</td>
+<td><strong>power</strong>: molecular linear motors as scale reference (A) [mapped]</td>
+</tr>
+<tr>
+<td>H13</td>
+<td>Nucleosome and chromatin solenoid</td>
+<td>all eukaryotes</td>
+<td>DNA wound 1.65 turns round a core; then wound again</td>
+<td><strong>structure</strong>: supercoil: pack a long line in a small volume (see spiral delay) [B15 spiral delay, log spiral, cochlea]</td>
+</tr>
+<tr>
+<td>H14</td>
+<td>Viral helical capsid and phage tail</td>
+<td>tobacco mosaic virus (18 nm by 300 nm), T4 tail sheath</td>
+<td>identical subunits in a helix; sheath contracts and drives a needle</td>
+<td><strong>structure</strong>: contracting helical sleeve as a tiny actuator (A) [mapped]</td>
+</tr>
+<tr>
+<td>H15</td>
+<td>Bacterial flagellum</td>
+<td>E. coli: left-handed filament about 20 nm, rotor about 100 to 300 Hz</td>
+<td>rotary motor drives a rigid helix: propeller at low Reynolds number</td>
+<td><strong>fluid</strong>: helical stirrer or screw in paste, gel or oil (no inertia) [B16 helical swim and screw]</td>
+</tr>
+<tr>
+<td>H16</td>
+<td>Spirochete corkscrew</td>
+<td>Borrelia, Treponema, Leptospira</td>
+<td>whole body flexes as a corkscrew; moves in gels and mucus</td>
+<td><strong>fluid</strong>: corkscrew that bores through viscous gel and paste [B16 helical swim and screw]</td>
+</tr>
+<tr>
+<td>H17</td>
+<td>Helical cyanobacteria and Helicobacter</td>
+<td>Spirulina, Helicobacter pylori</td>
+<td>helical cell shape helps it burrow into gel</td>
+<td><strong>fluid</strong>: corkscrew moves through the paste layer (A) [B16 helical swim and screw]</td>
+</tr>
+<tr>
+<td>H18</td>
+<td>Sperm tail and cilia waves</td>
+<td>all animals; cilia metachronal waves</td>
+<td>travelling bend waves; cilia fields move fluid</td>
+<td><strong>fluid</strong>: surface with travelling wave pushers: a pump with no pump housing (known art: cilia arrays) [mapped]</td>
+</tr>
+<tr>
+<td>H19</td>
+<td>Plant tendril coil and perversion</td>
+<td>cucumber, Passiflora, grape; Darwin 1865</td>
+<td>coil with a reversal point so ends can turn freely; spring stiffens</td>
+<td><strong>structure</strong>: shock mount spring, stretches to many times its length [B11 spring]</td>
+</tr>
+<tr>
+<td>H20</td>
+<td>Twining stems</td>
+<td>Wisteria, bindweed</td>
+<td>winds one handedness to a support</td>
+<td><strong>structure</strong>: self-lashing [mapped]</td>
+</tr>
+<tr>
+<td>H21</td>
+<td>Hygroscopic twisting seed pods and awns</td>
+<td>Bauhinia pods, wild wheat awn, Erodium (stork's bill) screws into soil, pine cone scales</td>
+<td>bilayer of fibres at an angle bends or twists as it dries: zero-power actuator</td>
+<td><strong>structure</strong>: zero-power passive gate or louvre (temperature version: bimetal) [B10 bimetal, hose, swirl]</td>
+</tr>
+<tr>
+<td>H22</td>
+<td>Samara and helical seed flight</td>
+<td>maple, Alsomitra</td>
+<td>spinning wing (leading-edge vortex) slows fall</td>
+<td><strong>fluid</strong>: spinning leaf vane (A) [mapped]</td>
+</tr>
+<tr>
+<td>H23</td>
+<td>Spiral phyllotactic pine cone and fern coil</td>
+<td>pine, tree fern fiddlehead</td>
+<td>log spiral coil</td>
+<td><strong>structure</strong>: see spiral (H-spiral) [B15 spiral delay, log spiral, cochlea]</td>
+</tr>
+<tr>
+<td>H24</td>
+<td>Nautilus and ammonite log spiral shell</td>
+<td>Nautilus pompilius: radius grows about 3x per turn (public)</td>
+<td>chambered log spiral: each chamber a buoyancy cell and a growth step</td>
+<td><strong>fluid</strong>: nautilus coolant path (your words 17 Nov 11:52 AM): spiral channel, chambers as buoyancy cells [B15 spiral delay, log spiral, cochlea]; <strong>structure</strong>: chambered float [mapped]</td>
+</tr>
+<tr>
+<td>H25</td>
+<td>Gastropod helicospiral shell</td>
+<td>snails, Turritella, cone shells</td>
+<td>conical helix; strong thin shell, apex axis</td>
+<td><strong>structure</strong>: helical shell for strength and compact volume [mapped]</td>
+</tr>
+<tr>
+<td>H26</td>
+<td>Narwhal tusk</td>
+<td>Monodon monoceros: left-handed spiral tooth up to about 3 m (public)</td>
+<td>single spiral tooth: torsion-stiff, sensing nerves</td>
+<td><strong>structure</strong>: spiral ribbed tapered rod resists torsion [mapped]</td>
+</tr>
+<tr>
+<td>H27</td>
+<td>Horn spiral</td>
+<td>ram, kudu, markhor, ibex; keratin sheath on a bone core</td>
+<td>tapered spiral absorbs head-on impact</td>
+<td><strong>structure</strong>: tapered helical energy absorber (impact mount) [mapped]</td>
+</tr>
+<tr>
+<td>H28</td>
+<td>Insect tracheal taenidia</td>
+<td>all insects; helical cuticle ridges, pitch about 1 to 5 um</td>
+<td>spiral rib keeps a thin air tube open while it bends</td>
+<td><strong>fluid</strong>: anti-collapse flexible hose: spiral rib in a thin tube [B10 bimetal, hose, swirl]</td>
+</tr>
+<tr>
+<td>H29</td>
+<td>Insect silk cocoon spiral and spider web</td>
+<td>silkworm, orb weaver (Archimedean capture spiral)</td>
+<td>single thread laid in spiral; radial lines plus spiral</td>
+<td><strong>structure</strong>: spiral lay plus radial ties (web) as a light net [B15 spiral delay, log spiral, cochlea]</td>
+</tr>
+<tr>
+<td>H30</td>
+<td>Cross-helical muscular hydrostat</td>
+<td>octopus arms, squid, elephant trunk, worms</td>
+<td>fibres wound both ways around a fluid core; bend, twist, extend</td>
+<td><strong>structure</strong>: McKibben braid actuator (known art): neutral angle 54.7 degrees [B6 magic angle, fillet, banyan]</td>
+</tr>
+<tr>
+<td>H31</td>
+<td>Earthworm and nematode helical fibres</td>
+<td>Annelida, nematodes</td>
+<td>crossed fibres at about the magic angle keep volume constant</td>
+<td><strong>fluid</strong>: hose that holds volume while it bends [B6 magic angle, fillet, banyan]</td>
+</tr>
+<tr>
+<td>H32</td>
+<td>Twisted gut spiral valve</td>
+<td>shark and ray intestine, Tesla-valve-like</td>
+<td>spiral fold lengthens path in a short gut and may help one-way flow</td>
+<td><strong>fluid</strong>: passive one-way channel (Tesla valve) [B14 helix mirror, Dean, Tesla]</td>
+</tr>
+<tr>
+<td>H33</td>
+<td>Cochlea</td>
+<td>human: 2.75 turns, about 35 mm uncoiled, 20 Hz to 20 kHz</td>
+<td>log-coiled tapered tube: place on the duct = frequency (Greenwood map)</td>
+<td><strong>bits</strong>: position-to-frequency demultiplexer: graded taper separates colours (your colour-per-layer) [B15 spiral delay, log spiral, cochlea]; <strong>light</strong>: tapered coil analyser [mapped]</td>
+</tr>
+<tr>
+<td>H34</td>
+<td>Heart helical muscle band</td>
+<td>ventricular myocardium (Torrent-Guasp band, debated but widely discussed)</td>
+<td>fibres run in a helix: squeeze plus wring gives about 60 percent ejection with small fibre shortening</td>
+<td><strong>fluid</strong>: wringing pump: large stroke from small strain, long life [B6 magic angle, fillet, banyan]</td>
+</tr>
+<tr>
+<td>H35</td>
+<td>Umbilical cord</td>
+<td>two arteries wound round one vein, Wharton's jelly, about 11 coils</td>
+<td>helical triple line in a jelly: resists kink and squeeze</td>
+<td><strong>power</strong>: tether: supply, return and data lines wound round each other in a gel jacket [B13 cable and tether]; <strong>fluid</strong>: kink-free multi-line hose [B13 cable and tether]</td>
+</tr>
+<tr>
+<td>H36</td>
+<td>Spiral arterial flow and helical vessels</td>
+<td>aorta, grafts (spiral flow measured)</td>
+<td>swirl flow cuts wall dead zones and turbulence</td>
+<td><strong>fluid</strong>: swirl insert in a channel: mixing and fewer dead zones [B10 bimetal, hose, swirl]</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>Intestinal folds (plicae)</td>
+<td>small intestine: circular folds and villi, area many times a smooth tube</td>
+<td>folds multiply area in short length</td>
+<td><strong>heat and cooling</strong>: folded surface area multiplier [mapped]</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>Hair fibre and curl</td>
+<td>straight to tightly coiled hair; cortex made of twisted macrofibrils</td>
+<td>spring fibre; coil makes loft</td>
+<td><strong>heat and cooling</strong>: coiled fibre insulation (in registry as hair, fur) [mapped]</td>
+</tr>
+<tr>
+<td>H39</td>
+<td>Osteon (bone) twisted plywood</td>
+<td>long bone lamellae, collagen fibres alternate angle</td>
+<td>tough: crack must twist</td>
+<td><strong>structure</strong>: twisted-ply layered panel [mapped]</td>
+</tr>
+<tr>
+<td>H40</td>
+<td>Fingerprint ridges</td>
+<td>arch, loop, whorl</td>
+<td>ridge pattern for friction and sweat channels</td>
+<td><strong>structure</strong>: non-slip texture (low priority) [mapped]</td>
+</tr>
+<tr>
+<td>H41</td>
+<td>DNA length packing (genome)</td>
+<td>human genome about 3.1e9 base pairs, about 1 m long per haploid set</td>
+<td>packed in 6 um nucleus</td>
+<td><strong>structure</strong>: compact packing of a very long line: scale proof for spiral delay [B12 DNA numbers]</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Sims by size tier</h2>
+<p>Tiers: <strong>T0 cell</strong> 1 mm, <strong>T1 tower</strong> 10 mm, <strong>T2 tray</strong> 0.1 m, <strong>T3 rack</strong> 1 m, <strong>T4 campus</strong> 30 m. Baselines are plain engineering choices, not straw men.</p>
+<h3>B1. Murray's law branching (fluid): H-tree manifold, 256 end channels, same total channel volume, 100 W/cm2, 10 K coolant rise, water</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Heat, W</th>
+<th>Flow, mL/s</th>
+<th>Tree n=3, Pa</th>
+<th>n=2, Pa</th>
+<th>Uniform tree, Pa</th>
+<th>Straight parallel, Pa</th>
+<th>Best n</th>
+<th>Gain vs uniform</th>
+<th>Gain vs parallel</th>
+<th>Pump power / heat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0 cell</td>
+<td>1</td>
+<td>0.02</td>
+<td>21,000</td>
+<td>46,072</td>
+<td>252,674</td>
+<td>596,423</td>
+<td>3.0</td>
+<td>12x</td>
+<td>28x</td>
+<td>5.0e-04</td>
+</tr>
+<tr>
+<td>T1 tower</td>
+<td>100</td>
+<td>2.40</td>
+<td>2,100</td>
+<td>4,607</td>
+<td>59,704</td>
+<td>59,642</td>
+<td>3.0</td>
+<td>28x</td>
+<td>28x</td>
+<td>5.0e-05</td>
+</tr>
+<tr>
+<td>T2 tray</td>
+<td>10,000</td>
+<td>239.95</td>
+<td>781</td>
+<td>860</td>
+<td>33,270</td>
+<td>5,964</td>
+<td>2.33</td>
+<td>43x</td>
+<td>8x</td>
+<td>1.9e-05</td>
+</tr>
+<tr>
+<td>T3 rack</td>
+<td>1,000,000</td>
+<td>23,995.43</td>
+<td>442</td>
+<td>507</td>
+<td>18,710</td>
+<td>3,647</td>
+<td>2.5</td>
+<td>42x</td>
+<td>8x</td>
+<td>1.1e-05</td>
+</tr>
+<tr>
+<td>T4 campus</td>
+<td>900,000,000</td>
+<td>21,595,888.14</td>
+<td>189</td>
+<td>216</td>
+<td>7,994</td>
+<td>1,558</td>
+<td>2.5</td>
+<td>42x</td>
+<td>8x</td>
+<td>4.5e-06</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="murray" src="work-pool-2026-11-18/charts/b1_murray.png" /></p>
+<p><strong>Result:</strong> Murray's law holds in the sim: with the same channel volume, a tree with branch diameters set by exponent 3 (laminar) gives the lowest pressure drop at the small tiers, 2.3 to 2.5 once the flow is turbulent (tray and up). It beats a uniform-diameter tree 12 to 42x and straight parallel channels 8 to 28x. <strong>Limit:</strong> this is the <em>distribution</em> manifold only (the end channels are the last level; the 50 by 150 um cavity heat transfer is modelled separately in the tower model). Pump power is under 0.1 percent of the heat at every tier, so the gain is pressure (thinner walls, smaller pump, less leakage), not watts. Plants sit near n=2 to 2.5 because their pipes also carry load. <strong>Prior art:</strong> Murray's law and bio-inspired tree heat sinks are well published.</p>
+<h3>B2. Power tree and light splitter</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Joule loss, constant-current-density tree, W (1,000 A)</th>
+<th>Same copper, one size for all branches, W</th>
+<th>Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0 cell</td>
+<td>0.048</td>
+<td>0.262</td>
+<td>5.48x</td>
+</tr>
+<tr>
+<td>T1 tower</td>
+<td>0.478</td>
+<td>2.622</td>
+<td>5.48x</td>
+</tr>
+<tr>
+<td>T2 tray</td>
+<td>4.781</td>
+<td>26.222</td>
+<td>5.48x</td>
+</tr>
+<tr>
+<td>T3 rack</td>
+<td>47.813</td>
+<td>262.222</td>
+<td>5.48x</td>
+</tr>
+<tr>
+<td>T4 campus</td>
+<td>1434.375</td>
+<td>7866.65</td>
+<td>5.48x</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Ways</th>
+<th>Ideal loss, dB</th>
+<th>With 0.1 dB per Y, dB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>6.02</td>
+<td>6.22</td>
+</tr>
+<tr>
+<td>16</td>
+<td>12.04</td>
+<td>12.44</td>
+</tr>
+<tr>
+<td>64</td>
+<td>18.06</td>
+<td>18.66</td>
+</tr>
+<tr>
+<td>256</td>
+<td>24.08</td>
+<td>24.88</td>
+</tr>
+<tr>
+<td>1024</td>
+<td>30.1</td>
+<td>31.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> for power, a tree whose branch area follows the current (constant current density, area-preserving) cuts Joule loss 5.5x at the same copper (known as a tapered busbar). For light, a Y-splitter tree equals the ideal 10 log N plus 0.1 dB per level: no gain over a star coupler, but equal path lengths (the H-tree) give zero skew by symmetry, which is useful for bit distribution.</p>
+<h3>B3. Leaf venation: loops against random channel failure (17 by 17 lattice, 300 trials per point)</h3>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Length vs tree</th>
+<th>Served at 1%</th>
+<th>2%</th>
+<th>5%</th>
+<th>10% failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>comb tree (open, ginkgo/fern type)</td>
+<td>x1.0</td>
+<td>89%</td>
+<td>80%</td>
+<td>55%</td>
+<td>32%</td>
+</tr>
+<tr>
+<td>comb + marginal loops</td>
+<td>x1.06</td>
+<td>98%</td>
+<td>94%</td>
+<td>69%</td>
+<td>43%</td>
+</tr>
+<tr>
+<td>comb + cross-veins every 4th column (reticulate)</td>
+<td>x1.22</td>
+<td>100%</td>
+<td>100%</td>
+<td>99%</td>
+<td>97%</td>
+</tr>
+<tr>
+<td>full grid</td>
+<td>x1.89</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="veins" src="work-pool-2026-11-18/charts/b2_veins.png" /></p>
+<p><strong>Result:</strong> an open tree (ginkgo, fern type) loses a branch of its terminals at every cut: 55 percent served at 5 percent failures. Adding loops costs: marginal loops +6 percent length for 69 percent; <strong>cross-veins every fourth column (reticulate, as in oak and maple) +22 percent length for 99.4 percent</strong>. A full grid costs +89 percent for 100 percent. This is the cheapest redundancy found and is exactly your reroute-around-a-failed-column idea (claims 94, 96 area) in a leaf's form; it also covers clog and biofouling in channels. <strong>Prior art:</strong> redundant meshes are standard; leaf-inspired channel networks are published.</p>
+<h3>B4. Phyllotaxis (golden angle 137.5 degrees): placement and far field</h3>
+<table>
+<thead>
+<tr>
+<th>N points</th>
+<th>Pattern</th>
+<th>Covering radius / ideal</th>
+<th>Min spacing / ideal</th>
+<th>Peak sidelobe (1 = grating lobe)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>sunflower (137.5 deg)</td>
+<td>0.977</td>
+<td>0.872</td>
+<td>0.382</td>
+</tr>
+<tr>
+<td>50</td>
+<td>square grid</td>
+<td>0.817</td>
+<td>1.017</td>
+<td>0.996</td>
+</tr>
+<tr>
+<td>50</td>
+<td>hex grid</td>
+<td>0.813</td>
+<td>1.127</td>
+<td>0.999</td>
+</tr>
+<tr>
+<td>200</td>
+<td>sunflower (137.5 deg)</td>
+<td>0.96</td>
+<td>0.872</td>
+<td>0.244</td>
+</tr>
+<tr>
+<td>200</td>
+<td>square grid</td>
+<td>0.832</td>
+<td>1.017</td>
+<td>0.984</td>
+</tr>
+<tr>
+<td>200</td>
+<td>hex grid</td>
+<td>0.933</td>
+<td>1.072</td>
+<td>0.985</td>
+</tr>
+<tr>
+<td>800</td>
+<td>sunflower (137.5 deg)</td>
+<td>0.912</td>
+<td>0.872</td>
+<td>nan</td>
+</tr>
+<tr>
+<td>800</td>
+<td>square grid</td>
+<td>0.837</td>
+<td>1.005</td>
+<td>nan</td>
+</tr>
+<tr>
+<td>800</td>
+<td>hex grid</td>
+<td>0.962</td>
+<td>1.078</td>
+<td>nan</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="phyllo" src="work-pool-2026-11-18/charts/b3_phyllo.png" /></p>
+<p><strong>Result (one positive, one negative):</strong> an aperiodic golden-angle array has no grating lobes (peak sidelobe 0.24 to 0.38; square and hex grids reach 0.98 to 1.0 at this spacing), so it is a good layout for emitter, aperture or via arrays where repeated spacing would diffract. <strong>It does not pack or cover a disk better than a hex grid</strong> (covering radius 0.91 to 0.98 of ideal against 0.81 to 0.96, min spacing 0.87 vs 1.0 to 1.1). Use it for optics, not for density. N=800 far field was not computed. <strong>Prior art:</strong> Vogel and sunflower arrays are known in antennas and photonics.</p>
+<h3>B5. Roots as ground sinks, and mycelium</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Root length, m</th>
+<th>One deep line (taproot), W</th>
+<th>4 spokes, W</th>
+<th>10 spokes, W</th>
+<th>40 spokes, W</th>
+<th>Best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T2 tray</td>
+<td>1.0</td>
+<td>63</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>taproot single line</td>
+</tr>
+<tr>
+<td>T3 rack</td>
+<td>10.0</td>
+<td>356</td>
+<td>262</td>
+<td>629</td>
+<td>0</td>
+<td>fibrous 10 lines</td>
+</tr>
+<tr>
+<td>T4 hull or campus</td>
+<td>100.0</td>
+<td>2,480</td>
+<td>1,982</td>
+<td>1,241</td>
+<td>403</td>
+<td>taproot single line</td>
+</tr>
+<tr>
+<td>T4+ large campus</td>
+<td>1000.0</td>
+<td>19,033</td>
+<td>15,957</td>
+<td>10,778</td>
+<td>3,842</td>
+<td>taproot single line</td>
+</tr>
+</tbody>
+</table>
+<p>Soil k = 2 W/mK, 15 K rise, line radius 5 cm, steady state (A). Many short lines beat one long line only until they crowd each other; at large totals one long taproot-like borehole wins per metre, spokes win per footprint. Zeros mean the model is invalid (line shorter than 10 radii). Mycelium board: 0.03 to 0.06 (public range for grown mycelium board); a grown insulating core in the cover range, not better than aerogel; its value is growing to shape and healing (A).</p>
+<h3>B6. Magic angle, buttress fillet, banyan span</h3>
+<table>
+<thead>
+<tr>
+<th>Winding angle, deg</th>
+<th>Wall thickness vs best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>5.698</td>
+</tr>
+<tr>
+<td>30</td>
+<td>2.666</td>
+</tr>
+<tr>
+<td>40</td>
+<td>1.613</td>
+</tr>
+<tr>
+<td>45</td>
+<td>1.333</td>
+</tr>
+<tr>
+<td>54.74</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>60</td>
+<td>1.333</td>
+</tr>
+<tr>
+<td>70</td>
+<td>2.849</td>
+</tr>
+<tr>
+<td>80</td>
+<td>11.052</td>
+</tr>
+</tbody>
+</table>
+<p>Heart and muscle: with a fibre of fixed length wound as a helix the enclosed volume is greatest at 54.7 degrees; the same angle balances hoop and axial stress in a wound pipe (netting analysis). Worm and McKibben braid use it too. Buttress fillet (simple Kt, A): r/d 0.02 gives Kt 4.16, 0.5 gives 1.63. Banyan drop columns: span 30 m over 1, 3, 8 supports gives uniform-load beam deflection of 1, 1/81 and 1/4096 (deflection goes as span to the fourth power).</p>
+<p><img alt="angles" src="work-pool-2026-11-18/charts/b4_helix_angles.png" /></p>
+<h3>B7 to B16 in short</h3>
+<table>
+<thead>
+<tr>
+<th>Sim</th>
+<th>Tested</th>
+<th>Result (A)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B7 fibre angle</td>
+<td>cellulose and carbon ply stiffness and heat vs angle</td>
+<td>stiffness falls 100 to 16 GPa (cellulose) from 0 to 20 degrees; axial heat in fibre-ice falls with cos2. 20 to 35 degrees if heat matters, 54.7 if pressure matters; collagen-type stranded rope keeps 97 percent strength at 10 degrees lay</td>
+</tr>
+<tr>
+<td>B8 fire wall</td>
+<td>depth to stay under 85 C after 30 min at 800 C (conduction only)</td>
+<td>sequoia bark fibre 35 mm, cork 41 mm, mycelium board 49 mm, foam glass (the hull) 67 mm, kapok or down (burns) 120 mm, aerogel blanket 34 mm. No natural advantage over aerogel; combustibles fail in practice</td>
+</tr>
+<tr>
+<td>B9 wick and valve</td>
+<td>capillary lift by pore size</td>
+<td>0.1 um pores: 147 m; 1 um: 14.7 m; a pit-membrane check valve isolates a failed branch (passive flood-gate cousin)</td>
+</tr>
+<tr>
+<td>B10 bimetal helix</td>
+<td>passive rotation, 40 K</td>
+<td>25.78 degrees at length/thickness 500 at every tier (51.6 at 1000); zero power</td>
+</tr>
+<tr>
+<td>B10 taenidia hose</td>
+<td>spiral rib vs smooth thin tube (same wall)</td>
+<td>collapse pressure 2.8x (scale-free)</td>
+</tr>
+<tr>
+<td>B11 tendril spring</td>
+<td>stiffness and resonance by tier</td>
+<td>T0 cell: k 2.0 N/m, 7117.6 Hz, T1 tower: k 50.0 N/m, 355.9 Hz, T2 tray: k 1000.0 N/m, 15.9 Hz, T3 rack: k 8000.0 N/m, 2.0 Hz</td>
+</tr>
+<tr>
+<td>B12 DNA</td>
+<td>bits per gram</td>
+<td>456.2 EB per gram theory; archival only</td>
+</tr>
+<tr>
+<td>B13 stranded tether</td>
+<td>bending stiffness of 7 wires vs one wire of the same copper</td>
+<td>8.6 percent; each wire sees 1/3 the bending strain; lay angle 10 degrees keeps 97 percent strength</td>
+</tr>
+<tr>
+<td>B14 helix mirror, Dean, Tesla</td>
+<td>cholesteric pitch; coil friction; one-way flow</td>
+<td>pitch 873 nm reflects 1,310 nm (one circular polarisation); coil friction 1.0 at 50 um, 1.4x at 0.5 mm, 4.5x at 5 mm; Tesla diodicity 1.0 at Re 50, 1.5 at 0.5 mm, about 2 above Re 2,000 (class values, A)</td>
+</tr>
+<tr>
+<td>B15 spiral delay</td>
+<td>delay per area, bit times</td>
+<td>5 um pitch: 967 ps per mm2, 10 um pitch: 484 ps per mm2, 20 um pitch: 242 ps per mm2, 50 um pitch: 97 ps per mm2; 1 bit at 64 Gb/s = 3.23 mm, loss 0.162 dB at 0.5 dB/cm. Cochlea map: 10.0 octaves in 35 mm (3.49 mm per octave)</td>
+</tr>
+<tr>
+<td>B16 helical swim and screw</td>
+<td>resistive-force theory; screw conveyor</td>
+<td>best pitch angle 35 degrees; screw flow ml/s by tier: T0 cell 0.003, T1 tower 2.639, T2 tray 329.867, T3 rack 71251.321</td>
+</tr>
+</tbody>
+</table>
+<h2>4. The best ones, with prior art and what could be yours</h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Idea (nature source)</th>
+<th>Evidence (A)</th>
+<th>Prior art</th>
+<th>Your parts it joins</th>
+<th>Could be yours?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Murray tree manifold (trees, vessels, lungs: L1, T2, T4, X1)</td>
+<td>12 to 42x lower manifold pressure drop than uniform; 8 to 28x than parallel (B1)</td>
+<td>high: Murray's law, bio-inspired heat sinks</td>
+<td>hollow core, flood gate, tray manifold, your reroute</td>
+<td>only the specific joint (tree + flood gate + reroute at tower or tray); ratios as trade secret</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Reticulate loop veins (X3)</td>
+<td>+22 percent length: 99 percent served at 5 percent failures vs 55 (B3)</td>
+<td>medium: redundant meshes, leaf-inspired channels</td>
+<td>your reroute around a failed column (claims 94, 96 area)</td>
+<td>already in your drafts as reroute; the leaf-loop layout adds a cheap form</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Golden-angle aperiodic arrays (L2)</td>
+<td>no grating lobes (0.24 to 0.38 vs 1.0); no packing gain (B4)</td>
+<td>high: Vogel arrays in antennas and photonics</td>
+<td>aperture stack, prism layers, via and pillar sites, emitters</td>
+<td>only as an aperiodic aperture stack in your optical layers</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Spiral delay line (H13, H24, H29, H33)</td>
+<td>3.2 mm and 0.03 mm2 per bit time at 64 Gb/s (B15)</td>
+<td>high: spiral waveguide delay lines</td>
+<td>TwinPath long path (unequal-delay paths)</td>
+<td>the tie to bit encoding is yours; the spiral is not</td>
+</tr>
+<tr>
+<td>5</td>
+<td>54.7-degree winding (H30, H31, H34)</td>
+<td>thinnest wall at the angle; 5.7x at 20 degrees (B6)</td>
+<td>high: filament winding, McKibben muscles</td>
+<td>fibre-ice pipe wall, cavity hoses, wringing pump</td>
+<td>as a fibre-ice pressure wall or a wringing flexure pump, a candidate</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Helical bimetal passive gate (H21)</td>
+<td>26 degrees per 40 K, zero power (B10)</td>
+<td>high: bimetal coils</td>
+<td>your reverse mode, flood gate, louvres</td>
+<td>passive trigger for reverse mode is a candidate</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Constant-current-density power tree (L1)</td>
+<td>5.5x less loss at same copper (B2)</td>
+<td>high: tapered busbars</td>
+<td>tower power lines</td>
+<td>low</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Spiral-rib hose (H28)</td>
+<td>2.8x collapse pressure for the same wall (B10)</td>
+<td>high: spiral-wound hose</td>
+<td>coolant hoses in the freed fan volume</td>
+<td>low</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Stranded or umbilical tether (H5, H35)</td>
+<td>8.6 percent bending stiffness (B13)</td>
+<td>high: stranded cable, umbilicals</td>
+<td>space radiator joints, tray tethers</td>
+<td>low</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Helical screw conveyor and corkscrew (H15, H16)</td>
+<td>35-degree pitch best in gel; screw flow by tier (B16)</td>
+<td>high: Archimedes screws, helical micro-swimmers</td>
+<td>your powder, paste and solid heat-carrier pockets</td>
+<td>a screw that moves a solid heat carrier in your freed volume is a candidate</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Cholesteric helical mirror (H9)</td>
+<td>1,310 nm needs about 873 nm pitch (B14)</td>
+<td>high: cholesteric filters</td>
+<td>optical layers, colour per layer</td>
+<td>as one of your layers, a candidate</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Mycelium, bark, cork covers (F1, W1, W2)</td>
+<td>fire depth 35 to 67 mm; k 0.03 to 0.06; no gain over aerogel (B5, B8)</td>
+<td>medium</td>
+<td>covers, shells</td>
+<td>grown, shaped, bio-based cover: trade secret recipes only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest negatives:</strong> golden-angle packing is not denser than a hex grid; helical channels and Tesla valves don't act at micro Reynolds numbers; DNA is a cold archive (about a billion times slower than your tower); the heat path through a bearing or gear mesh is still weak (earlier pass); bark, cork and mycelium don't beat aerogel; the Archimedes screw only moves a few millilitres per second at 10 mm; nature gives no free heat. Tree-based water lift (tension in xylem) is limited to about 120 to 130 m, so a pump-free wick lift is real only at small heads.</p>
+<h2>5. What is yours and what is not</h2>
+<ul>
+<li><strong>Not yours and not claimable:</strong> any natural structure, any species, any helix, Murray's law, the golden angle, the 54.7-degree angle, cochlear and DNA numbers.</li>
+<li><strong>Not yours:</strong> the engineering uses that are already published (bio-inspired heat sinks, spiral delay lines, filament winding, bimetal coils, spiral hoses, Archimedes screws, cholesteric filters).</li>
+<li><strong>Possibly yours:</strong> new joins to your own parts (see the table). Counsel decides; the optional contributions (the sims and the pairings) raise the same inventorship question as the graphite wrap.</li>
+<li><strong>Your nature words already in the pool:</strong> your nautilus coolant path (17 Nov 11:52 AM), fibre-ice (fibre in ice), foam-glass hull, organic and animal materials (down, fats, skins, crustacean shells), reverse mode, hollow core. These are the hosts the joins attach to.</li>
+</ul>
+<h2>6. Checks</h2>
+<p><strong>24 of 24 pass:</strong> library sizes and ids; Murray exponent 3 from an independent two-level derivation; magic angle analytic vs numeric (54.74 degrees); golden angle 137.508 degrees; Fibonacci ratio; DNA length and bit ceiling; Greenwood 10 octaves; resistive-force optimum by a second grid; spiral delay arithmetic; splitter loss; vein monotonicity; phyllotaxis sidelobe and the honest coverage negative; stiffness fall with angle; capillary lift; stranded stiffness; tapered power tree. <strong>Not checked:</strong> all handbook-class values (A). <strong>Corrected during the pass:</strong> (1) the current-tree comparison was unfair (different copper) and was redone at equal copper; (2) root-array lines shorter than 10 radii gave negative power and are now marked invalid; (3) the helical-swim note said 40 to 50 degrees but the sim gives 30 to 40 (35); (4) the fire note was reworded to say depth follows diffusivity; (5) coil friction above Dean 2,000 is marked outside the model range.</p>
+<h2>7. New questions (problems for you), from Q67</h2>
+<p><strong>67. Which nature sources do you want pooled first?</strong> Roots, branches, veins, helices in animals, or helices in plants? (They are all in; this sets the order for the next pass.)
+<strong>68. Tree manifold.</strong> Where should a tree-shaped coolant manifold go in your stack: tower, tray, or both, and should it join your flood gate and reroute?
+<strong>69. Vein loops.</strong> How much extra channel length (22 percent gives 99 percent served) are you willing to spend for redundancy against clogs or failed columns?
+<strong>70. Aperiodic arrays.</strong> Would your aperture stack or emitter array be better as a golden-angle layout, to kill repeated spacing?
+<strong>71. Spiral delay.</strong> For TwinPath, do you want the long path as a spiral, and what extra delay (in bit times) should it add?
+<strong>72. Passive reverse mode.</strong> Could a bimetal or humidity-bending helix trigger your reverse mode with no power? What temperature should it switch at?
+<strong>73. Which animal or plant helices did we miss?</strong> Add any species or structure you know in one line; each becomes a library entry and is mapped and tested.</p>
+<p>Private; not a filing; not legal advice. Files: <code>work-pool-2026-11-18/bio_lib.py</code>, <code>bio_sim.py</code>, <code>bio_checks.py</code>, <code>charts_bio.py</code>, <code>doc_bio.py</code>. Written 18 Nov 2026.</p></body></html>

@@ -1,0 +1,135 @@
+{
+  "written": " | America/Los_Angeles",
+  "private": true,
+  "filing": false,
+  "source": " warehouse-baseline capacity for #152 / #153",
+  "label": "geometry / packing estimate, capped by cooling, power, and serviceability; not a full-system measured ev; headlines unchanged",
+  "warehouse": {
+    "name": "Representative mid-size US Class A distribution warehouse",
+    "why": "Public mid-size distribution product is commonly 100,000\u2013250,000 sq ft with 32\u201336 ft clear height. This run uses 150,000 sq ft and 36 ft clear as a concrete midpoint / modern clear-height example.",
+    "plan_ft": {
+      "length": 500.0,
+      "width": 300.0,
+      "area_sq_ft": 150000.0
+    },
+    "clear_height_ft": 36.0,
+    "plan_m": {
+      "length": 152.4,
+      "width": 91.44,
+      "area_m2": 13935.456
+    },
+    "clear_height_m": 10.972800000000001,
+    "gross_volume_m3": 152910.97159680002,
+    "deductions": {
+      "dock_office_mep_ft": {
+        "length": 50.0,
+        "width": 300.0,
+        "area_sq_ft": 15000.0,
+        "fraction_of_floor": 0.1
+      },
+      "remaining_rack_floor_ft": {
+        "length": 450.0,
+        "width": 300.0,
+        "area_sq_ft": 135000.0
+      },
+      "perimeter_fire_aisle_ft": 10.0,
+      "roof_sprinkler_structure_clearance_ft": 3.0
+    },
+    "usable_rack_floor_m2": 11185.526015999998,
+    "usable_clear_height_m": 10.0584,
+    "usable_volume_m3": 112508.4948793344
+  },
+  "standard_rack_unit": {
+    "what": "Public EIA/IEC 19-inch 42U cabinet (same unit as the earlier #153 cabinet sim)",
+    "external_m": {
+      "W": 0.6,
+      "D": 1.07,
+      "H": 2.0,
+      "footprint_m2": 0.642,
+      "volume_m3": 1.284
+    },
+    "usable_equipment_box_m": {
+      "W": 0.4826,
+      "D": 0.8,
+      "H": 1.8669000000000002,
+      "volume_m3": 0.720772752
+    },
+    "typical_component_fill_of_usable_box": 0.6,
+    "component_volume_per_typical_rack_m3": 0.4324636512,
+    "conventional_aisle_m_shared_by_two_rows": 1.2,
+    "allocated_floor_per_cabinet_m2": 1.002
+  },
+  "hex_cell_vs_standard_rack": {
+    "rule": "Regular hexagon with floor area equal to one standard rack footprint, so one hex cell is one rack-equivalent unit in plan",
+    "area_m2": 0.642,
+    "flat_to_flat_m": 0.8609981101253821,
+    "side_m": 0.4970974906526484,
+    "vertex_to_vertex_m": 0.9941949813052968,
+    "cell_height_m": 2.0,
+    "horizontal_center_pitch_m": 0.9941949813052968,
+    "row_pitch_m": 0.7456462359789725,
+    "note": "Equal-area hex tiles and equal-area rectangles both tessellate at 100% in plan. The plan gain vs the public baseline is therefore from aisle overhead and from using more of the warehouse height (#153), not from a 15.47% tile-vs-tile bonus. The 15.47% hex/square figure applies to packing equal circular footprints, and is used here only as a cylinder-packing volume ceiling."
+  },
+  "baseline": {
+    "layout": "Conventional single-height 42U cabinets, 1.20 m aisle shared by two rows, on the usable rack floor. This is a standard data-hall cabinet layout placed inside the warehouse. It does not fill the 36 ft clear height.",
+    "units": 11163,
+    "component_volume_m3": 4827.5917383456,
+    "height_of_cabinet_m": 2.0,
+    "clear_height_m": 10.972800000000001,
+    "fraction_of_clear_height_used": 0.1822688830562846
+  },
+  "his_design": {
+    "geometry_max": {
+      "what": "Tessellated equal-area hex cells (#152) stacked to the maximum number of 2.00 m levels under the 33 ft usable clear (#153), with no service aisles",
+      "levels": 5,
+      "units": 87110,
+      "component_volume_m3_at_typical_fill": 37671.908656032,
+      "alternate_equal_cylinder_component_ceiling_m3": 102033.91824154273,
+      "alternate_equal_cylinder_equivalent_units": 235936,
+      "hex_packing_fraction": 0.9068996821171089
+    },
+    "realistic_derate": {
+      "what": "Hex plan with the same 1.20 m aisles retained, and only 2 serviceable vertical levels (cooling, power delivery, and access). A volumetric check uses 55% of the usable volume after also reserving 25% of floor for corridors.",
+      "aisles_retained_m": 1.2,
+      "serviceable_levels": 2,
+      "units": 16720,
+      "component_volume_m3": 7230.792248064,
+      "volumetric_check_pack_fraction": 0.55,
+      "volumetric_check_floor_kept": 0.75,
+      "volumetric_check_component_m3": 46409.75413772544,
+      "volumetric_check_equivalent_units": 107314
+    }
+  },
+  "headline_line": {
+    "text": "11163 units baseline \u2192 87110 units the design (geometry max), ~16720 realistic after cooling/power/serviceability derate",
+    "baseline_units": 11163,
+    "geometry_max_units": 87110,
+    "realistic_units": 16720,
+    "ratios_his_over_baseline": {
+      "geom_max_units_over_baseline": 7.803457851831944,
+      "realistic_units_over_baseline": 1.4978052494849055,
+      "geom_max_comp_over_baseline": 7.803457851831945,
+      "realistic_comp_over_baseline": 1.4978052494849055,
+      "cyl_ceiling_comp_over_baseline": 21.135573132890777
+    }
+  },
+  "honesty": {
+    "kind": "geometry / packing estimate",
+    "not": "a full-system measured ev or a cooling/power/service sim of a live warehouse",
+    "headlines_moved": false,
+    "needs_sim_remaining": [
+      "A real cooling and power-delivery model for this warehouse (heat per m\u00b3, busway, CRAH/CRAH-equivalent, liquid-loop capacity) is still needs_sim; the derate is an explicit access/cooling allowance, not a measured thermal close.",
+      "Mixed component sizes (true bin-packing inside #153) are still needs_sim without a specified size mix.",
+      " verbatim was not on file; this warehouse comparison is the requested tangible baseline."
+    ]
+  },
+  "headlines_unchanged": {
+    "leftover": 1.167,
+    "store_feed": 1.198,
+    "generous": 1.258,
+    "energy": 1.875,
+    "energy_bar": 2.8,
+    "card1_mid": 4.888,
+    "card1_best": 18.476
+  }
+}

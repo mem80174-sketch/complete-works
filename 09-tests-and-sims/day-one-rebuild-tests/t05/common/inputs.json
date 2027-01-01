@@ -1,0 +1,414 @@
+{
+  "note": "Inputs for t05. origin: project = the words, filed = filing text, draft = unfiled full draft, public = published source, assumed = model assumption (swept).",
+  "split_cells": {
+    "cell_pair": {
+      "value": "Fe/FeO with H2-H2O shuttle, sealed",
+      "note": "draft 6.3: metal and its oxide with hydrogen and steam",
+      "data_status": "draft"
+    },
+    "asr_ref_800C_ohm_cm2": {
+      "value": 0.3,
+      "range": [
+        0.2,
+        0.5
+      ],
+      "note": "typical planar solid oxide cell area specific resistance at 800 C",
+      "data_status": "public"
+    },
+    "asr_activation_eV": {
+      "value": 0.8,
+      "range": [
+        0.6,
+        1
+      ],
+      "data_status": "assumed"
+    },
+    "proton_cell_asr_vs_oxide": {
+      "value": 1.5,
+      "range": [
+        1,
+        3
+      ],
+      "note": "proton ceramic cells at 500 to 600 C usually show higher resistance; swept",
+      "data_status": "assumed"
+    },
+    "current_density_Acm2": {
+      "value": 0.1,
+      "range": [
+        0.05,
+        0.5
+      ],
+      "note": "storage duty at about 0.2 C runs at low current density; swept",
+      "data_status": "assumed"
+    },
+    "discharge_h": {
+      "value": 4,
+      "range": [
+        1,
+        10
+      ],
+      "data_status": "assumed"
+    },
+    "charge_h": {
+      "value": 8,
+      "range": [
+        4,
+        12
+      ],
+      "data_status": "assumed"
+    },
+    "converter_eff": {
+      "value": 0.97,
+      "data_status": "assumed"
+    },
+    "aux_frac": {
+      "value": 0.03,
+      "range": [
+        0.01,
+        0.05
+      ],
+      "note": "controls, blowers for open-side air, balance of plant",
+      "data_status": "assumed"
+    },
+    "stack_Wh_per_L": {
+      "value": 300,
+      "range": [
+        150,
+        600
+      ],
+      "note": "sealed stack including iron bed, interconnects and chambers",
+      "data_status": "assumed"
+    },
+    "stack_kg_per_L": {
+      "value": 2.5,
+      "range": [
+        1.5,
+        3.5
+      ],
+      "data_status": "assumed"
+    },
+    "insulation_m": {
+      "value": 0.1,
+      "range": [
+        0.05,
+        0.2
+      ],
+      "data_status": "assumed"
+    },
+    "insulation_k_WmK": {
+      "value": 0.035,
+      "range": [
+        0.025,
+        0.05
+      ],
+      "note": "microporous insulation at high temperature, about 0.03 to 0.04",
+      "data_status": "public"
+    },
+    "jacket_UA_share_of_loss": {
+      "value": 1,
+      "note": "heat reaches the stack through the jacket contact plate",
+      "data_status": "assumed"
+    },
+    "exhaust_effectiveness": {
+      "value": 0.6,
+      "range": [
+        0.4,
+        0.8
+      ],
+      "note": "share of exhaust heat above the zone minimum that the jacket can pass to the stack",
+      "data_status": "assumed"
+    },
+    "heat_store": {
+      "medium": "NaCl latent, 801 C melt, 482 kJ/kg",
+      "note": "draft 6.17 uses a sodium chloride latent store",
+      "data_status": "draft"
+    },
+    "published_check": {
+      "value": "solid oxide iron-air battery at 550 C, 50 percent Fe use, 0.2 C: 601.9 Wh/kg-Fe, RTE 82.9 percent; at 500 C RTE 61.8 percent",
+      "source": "Adv Sci 2022, doi 10.1002/advs.202203768",
+      "data_status": "public"
+    },
+    "proton_cell_asr_550C_ohm_cm2": {
+      "value": 1.0,
+      "range": [
+        0.5,
+        2.0
+      ],
+      "note": "set so the cell model gives about 83 percent RTE at 550 C and 0.1 A/cm2, matching the published 82.9 percent at 550 C, 0.2 C (Adv Sci 2022); activation 0.6 eV assumed",
+      "data_status": "public/assumed"
+    }
+  },
+  "hosts": {
+    "gas_engine_genset_100kW": {
+      "exhaust_C": 480,
+      "exhaust_kg_s": 0.15,
+      "note": "reciprocating engine exhaust 382 to 538 C (draft 6.11, S2)",
+      "data_status": "public/assumed"
+    },
+    "gas_turbine_1MW": {
+      "exhaust_C": 500,
+      "exhaust_kg_s": 4,
+      "note": "gas turbine exhaust 427 to 593 C (draft 6.11)",
+      "data_status": "public/assumed"
+    },
+    "gasoline_car": {
+      "exhaust_C": 700,
+      "exhaust_kg_s": 0.03,
+      "note": "manifold 700 to 800 C (draft 6.11, S3)",
+      "data_status": "draft"
+    },
+    "furnace_or_incinerator": {
+      "exhaust_C": 900,
+      "exhaust_kg_s": 2,
+      "note": "draft 6.11 furnaces 650 to 1090 C",
+      "data_status": "draft"
+    },
+    "chip_or_rack": {
+      "coolant_C": 60,
+      "range": [
+        40,
+        85
+      ],
+      "note": "liquid cooled chip or rack heat",
+      "data_status": "assumed"
+    }
+  },
+  "baselines": {
+    "lfp_rte": {
+      "value": 0.92,
+      "range": [
+        0.88,
+        0.95
+      ],
+      "note": "lithium iron phosphate AC round trip about 90 to 95 percent",
+      "data_status": "public"
+    },
+    "lfp_pack_Whkg": {
+      "value": 160,
+      "range": [
+        120,
+        200
+      ],
+      "data_status": "public"
+    },
+    "li_ion_pack_Whkg": {
+      "value": 180,
+      "range": [
+        150,
+        260
+      ],
+      "data_status": "public"
+    },
+    "pack_usd_per_kWh": {
+      "value": 115,
+      "range": [
+        100,
+        150
+      ],
+      "note": "pack price 100 to 150 USD/kWh (review, 2026)",
+      "data_status": "public"
+    },
+    "teg_ZT": {
+      "value": 1,
+      "range": [
+        0.8,
+        1.5
+      ],
+      "data_status": "public"
+    },
+    "orc_second_law_eff": {
+      "value": 0.5,
+      "range": [
+        0.4,
+        0.6
+      ],
+      "note": "ORC converts about 40 to 60 percent of the available work",
+      "data_status": "public"
+    },
+    "electricity_usd_per_kWh": {
+      "value": 0.12,
+      "range": [
+        0.06,
+        0.3
+      ],
+      "data_status": "assumed"
+    }
+  },
+  "hybrid": {
+    "lfp_power_cell": {
+      "name": "A123 ANR26650M1-B",
+      "mass_kg": 0.076,
+      "Ah": 2.5,
+      "V": 3.3,
+      "R_ohm": 0.006,
+      "I_cont_A": 50,
+      "I_pulse_A": 120,
+      "note": "filed real-cell update",
+      "data_status": "filed"
+    },
+    "lfp_energy_cell": {
+      "mass_kg": 0.33,
+      "Ah": 15,
+      "V": 3.2,
+      "R_ohm": 0.003,
+      "I_cont_A": 45,
+      "note": "typical 15 Ah LFP prismatic energy cell",
+      "data_status": "public/assumed"
+    },
+    "supercap_cell": {
+      "C_F": 3000,
+      "V": 2.7,
+      "ESR_ohm": 0.00029,
+      "mass_kg": 0.51,
+      "note": "typical 3000 F 2.7 V cell, about 5.9 Wh/kg",
+      "data_status": "public"
+    },
+    "li_ion_cap_Whkg": {
+      "value": 12,
+      "range": [
+        8,
+        15
+      ],
+      "data_status": "public"
+    },
+    "converter_eff": {
+      "value": 0.97,
+      "range": [
+        0.95,
+        0.98
+      ],
+      "data_status": "assumed"
+    },
+    "converter_kg_per_kW": {
+      "value": 0.5,
+      "range": [
+        0.3,
+        1
+      ],
+      "data_status": "assumed"
+    },
+    "cell_cp_JkgK": {
+      "value": 1000,
+      "data_status": "assumed"
+    },
+    "cell_hA_W_per_K_power_cell": {
+      "value": 0.25,
+      "range": [
+        0.15,
+        0.4
+      ],
+      "note": "26650 cell to coolant, natural to forced",
+      "data_status": "assumed"
+    },
+    "fade_factor_per_10K": {
+      "value": 1.5,
+      "range": [
+        1.4,
+        2
+      ],
+      "note": "filed cites Wang 2011: 10 K warmer fades 1.51 times faster",
+      "data_status": "filed/public"
+    }
+  },
+  "super_battery": {
+    "als_cell_Whkg": {
+      "value": 200,
+      "range": [
+        120,
+        350
+      ],
+      "note": "no published pack figure; lab molten salt Al-S cells; swept, break-even reported",
+      "data_status": "assumed"
+    },
+    "als_rte": {
+      "value": 0.85,
+      "range": [
+        0.75,
+        0.92
+      ],
+      "data_status": "assumed"
+    },
+    "als_T_C": {
+      "value": 105,
+      "data_status": "filed"
+    },
+    "alair_system_Whkg": {
+      "value": 400,
+      "range": [
+        300,
+        600
+      ],
+      "note": "aluminum-air system level; theoretical Al about 8.1 kWh/kg",
+      "data_status": "public/assumed"
+    },
+    "alair_discharge_V": {
+      "value": 1.3,
+      "range": [
+        1.1,
+        1.5
+      ],
+      "data_status": "public"
+    },
+    "al_recycle_kWh_per_kg": {
+      "value": 15,
+      "range": [
+        13,
+        17
+      ],
+      "note": "Hall-Heroult smelting about 13 to 15 kWh/kg plus hydroxide to alumina calcination",
+      "data_status": "public"
+    },
+    "alair_rte_published": {
+      "value": [
+        0.29,
+        0.35
+      ],
+      "note": "LCA of primary Al-air system, doi 10.1002/cssc.202502714",
+      "data_status": "public"
+    },
+    "sofc_eff_LHV": {
+      "value": 0.55,
+      "range": [
+        0.45,
+        0.6
+      ],
+      "data_status": "public"
+    },
+    "sofc_kg_per_kW": {
+      "value": 8,
+      "range": [
+        3,
+        20
+      ],
+      "note": "stack plus balance of plant for a vehicle-size unit",
+      "data_status": "assumed"
+    },
+    "ethanol_LHV_MJkg": {
+      "value": 26.8,
+      "data_status": "public"
+    },
+    "ammonia_LHV_MJkg": {
+      "value": 18.6,
+      "data_status": "public"
+    },
+    "hydrogen_LHV_MJkg": {
+      "value": 120,
+      "data_status": "public"
+    },
+    "tank_factor": {
+      "ethanol": 0.15,
+      "ammonia": 0.6,
+      "hydrogen": 15,
+      "note": "tank kg per kg fuel",
+      "data_status": "assumed"
+    },
+    "ev_kWh_per_km": {
+      "value": 0.18,
+      "range": [
+        0.14,
+        0.25
+      ],
+      "data_status": "public"
+    }
+  }
+}

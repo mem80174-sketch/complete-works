@@ -1,0 +1,1082 @@
+{
+  "G1": {
+    "name": "Self-propelled service / care vehicle (Starhitch / Lifehaven)",
+    "metric": "usable energy per kg carried, as a share of diesel (1.0 = same range per kg as diesel)",
+    "before": {
+      "worst": 0.025,
+      "mid": 0.027,
+      "best": 0.029,
+      "src": "noil_powertrain_compare_344, sodium-ion row"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Li-S pack (the #269 'batteries, every type', )",
+        "worst": 0.076,
+        "mid": 0.084,
+        "best": 0.092
+      },
+      {
+        "tier": "M",
+        "name": "Hybrid: half battery, half e-fuel by mass (, : ''); 50/50 split ASSUMED",
+        "worst": 0.512,
+        "mid": 0.513,
+        "best": 0.514
+      },
+      {
+        "tier": "P",
+        "name": "E-fuel from the plant in the same drive (the #319 new-fuel sweep  + plant PICK183); SOFC-GT form (#319) shown as upper mode",
+        "worst": 1.0,
+        "mid": 1.0,
+        "best": 1.0,
+        "upper_mode": {
+          "worst": 1.681,
+          "mid": 1.612,
+          "best": 1.54
+        }
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "worst": 1.0,
+      "mid": 1.0,
+      "best": 1.0
+    },
+    "method": "derived from public energy densities already in the library (EIA/DOE LHVs; maker/review figures); no new inputs except the 50/50 hybrid split (ASSUMED)",
+    "physics_bound": "Batteries alone: YES (energy per kg is chemistry-bound, ~1/12-1/40 of diesel). With the e-fuel mode: range per kg matches diesel; SOFC-GT up to ~1.6x but bulky stack.",
+    "new_matter": "Likely NO for the e-fuel/hybrid modes as such (e-fuel in PN-8BC/PN-8E1/E2; Li-S, sodium-ion in PPA-17); YES for tying them to the PPA-1 vehicle (PPA-1 filed Nov 23, before  words)",
+    "cost_note": "e-fuel costs ~2.1x fossil diesel at mid (efuel_his_plant_341: $1.54/L vs ~$0.75/L)",
+    "rows": [
+      1
+    ]
+  },
+  "G2": {
+    "name": "Prism / periscope light routing (optical stack #7, coatings #81/#97, multiple prisms #82)",
+    "metric": "full field of view passed around the blind spot (degrees), with light passed (share)",
+    "before": {
+      "field_deg": 7.6,
+      "light": {
+        "worst": 0.582,
+        "mid": 0.782,
+        "best": 0.953
+      },
+      "src": "prism_route_74 + geometric acceptance of a mirror tube (L 0.30 m, D 0.04 m ASSUMED)"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Mirror tube with the per-surface coatings only (#81,  )",
+        "field_deg": 7.6,
+        "light": [
+          0.582,
+          0.782,
+          0.953
+        ]
+      },
+      {
+        "tier": "M",
+        "name": "Add the lens stack / magnifying glass as relay lenses, f/2 ('', #57  ; 'Include magnify glass n concepts',  )",
+        "field_deg": 28.1,
+        "relay_stages": 1,
+        "light": [
+          0.559,
+          0.766,
+          0.945
+        ]
+      },
+      {
+        "tier": "P",
+        "name": "f/2 lens stack + the multiple prisms side by side as a compound array (#82 'checking multiple prisms in anything', ; #285 compound arrays 'wide view, no moving parts', ), 3 channels",
+        "field_deg": 84.2,
+        "relay_stages": 1,
+        "light": [
+          0.559,
+          0.766,
+          0.945
+        ]
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "field_deg": 84.2,
+      "light": {
+        "worst": 0.559,
+        "mid": 0.766,
+        "best": 0.945
+      }
+    },
+    "gain": {
+      "field_x": 11.0,
+      "field_abs_deg": 76.6,
+      "light_mid_pts": -1.6
+    },
+    "method": "first-order geometric optics: field from lens f-number (atan 1/2F); relay count = L/(4f); coated-surface loss as in the library; seams between the 3 channels not modelled (needs ray-trace + bench)",
+    "physics_bound": "Partly: brightness (etendue) rule means field x aperture cannot grow for free; each relay costs ~2-4% light; wide field needs more channels (seams).",
+    "new_matter": "Mostly NO: lens stacks (#57), magnifying glass, multiple prisms, reflective coatings and compound arrays are each in filed text (PN-8A, PN-8D, PPA-17). The combination on the blind-spot route and the sized field figures are new detail.",
+    "rows": [
+      7,
+      81,
+      82,
+      97
+    ]
+  },
+  "G3": {
+    "name": "Two-store power pack funded by the stores / heat loop (#8 split paths row, #26 cross-feed, #86 stores, #106 heat harvest)",
+    "metric": "two-store pack cost / (LFP + diesel backup) cost per kW-year of firm power (1.0 = equal; below 1 = cheaper)",
+    "before": {
+      "worst": 1.255,
+      "mid": 1.193,
+      "best": 1.181,
+      "src": "two_store_pack_341"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "More of the heat recapture into the heat store (#106 '',  ; #26 'one feeds heat one power', ): capture 40/60/80% ASSUMED (<= loss heat)",
+        "worst": 1.2,
+        "mid": 1.14,
+        "best": 1.147
+      },
+      {
+        "tier": "M",
+        "name": "Syldrun flex: the control layer shifts 30% of the lull load in time (Syldrun routing per hour, HSYLCTL1; 'Syldrun flex across all the plants'); applied to BOTH packs for a fair test; 30% ASSUMED",
+        "worst": 1.187,
+        "mid": 1.122,
+        "best": 1.066
+      },
+      {
+        "tier": "P",
+        "name": "Both together (flex 30% + heat 40/60/80%)",
+        "worst": 1.145,
+        "mid": 1.083,
+        "best": 1.042
+      }
+    ],
+    "flex_sweep": {
+      "0.1": [
+        1.234,
+        1.17,
+        1.143
+      ],
+      "0.2": [
+        1.211,
+        1.146,
+        1.105
+      ],
+      "0.3": [
+        1.187,
+        1.122,
+        1.066
+      ],
+      "0.4": [
+        1.162,
+        1.096,
+        1.026
+      ],
+      "0.5": [
+        1.135,
+        1.069,
+        0.985
+      ]
+    },
+    "breakeven_flex_share": {
+      "worst": 0.92,
+      "mid": 0.74,
+      "best": 0.47
+    },
+    "best_key": "P",
+    "after": {
+      "worst": 1.145,
+      "mid": 1.083,
+      "best": 1.042
+    },
+    "method": "same cost model as two_store_pack_341 (public capex bands); only the lull energy (flex share) and heat-capture share changed; flex share and capture are ASSUMED (no measured load data)",
+    "physics_bound": "No, it is a cost gap. Heat credit is small by physics (low-grade heat); the real lever is how much of the multi-day lull load can wait.",
+    "new_matter": "NO for the levers (Syldrun routing, stores, heat store are filed); the break-even flex share is a new number only.",
+    "rows": [
+      8,
+      26,
+      86,
+      106
+    ]
+  },
+  "G4": {
+    "name": "Pulsed / change-only light source with the latch",
+    "metric": "% laser energy saved vs always-on (best burst size)",
+    "before": {
+      "worst": 42.2,
+      "mid": 76.9,
+      "best": 94.2,
+      "src": "latch_pulse_tower_ (bursts up to 64 bits)"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Bursts of 64 (current)",
+        "worst": 42.2,
+        "mid": 76.9,
+        "best": 94.2
+      },
+      {
+        "tier": "M",
+        "name": "Longer latch-held bursts, 256 bits (the 'pulsed the laser ... ', ) ",
+        "worst": 48.0,
+        "mid": 79.2,
+        "best": 94.8
+      },
+      {
+        "tier": "P",
+        "name": "Bursts of 1,024 bits (holding delay ~102 ns at 10 Gb/s)",
+        "worst": 49.5,
+        "mid": 79.8,
+        "best": 95.0
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "worst": 49.5,
+      "mid": 79.8,
+      "best": 95.0
+    },
+    "ceiling": {
+      "worst": 50.0,
+      "mid": 80.0,
+      "best": 95.0
+    },
+    "method": "library formula, burst size extended; turn-on 1 ns (public), 10 Gb/s slot ASSUMED",
+    "physics_bound": "YES, nearly: saving can never exceed the share of bits that do not change (50/80/95%). 1,024-bit bursts reach 49.0/79.8/95.0 of that.",
+    "new_matter": "NO (burst grouping by the latch is in the filed text); new detail is only the burst-size sweep and its delay cost.",
+    "rows": [
+      10
+    ]
+  },
+  "G5": {
+    "name": "C2 pocket-trigger storing mode (flag came from the ocean-cleanup fleet sim)",
+    "metric": "years to clear the Pacific garbage patch macro mass",
+    "before": {
+      "worst": 172.0,
+      "mid": 8.8,
+      "best": 0.8,
+      "src": "gpgp_fleet_92"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Current fleet (30/100/300 rafts)",
+        "worst": 172.0,
+        "mid": 8.8,
+        "best": 0.8
+      },
+      {
+        "tier": "M",
+        "name": "3x the rafts built by the self-building factory (#301, ; the goal  : 'Can clean the great pacific garbage dump')",
+        "worst": 57.3,
+        "mid": 2.9,
+        "best": 0.3
+      }
+    ],
+    "best_key": "M",
+    "after": {
+      "worst": 57.3,
+      "mid": 2.9,
+      "best": 0.3
+    },
+    "method": "library model; years scale 1/fleet size; catch rate per raft unchanged (the big unknown, needs a sea trial)",
+    "physics_bound": "No, but it is a scale/cost lever, not a better design: 3x rafts = 3x cost. The real unknown is catch per raft in dilute water.",
+    "mismatch": "YES: the flagged sim is the cleanup fleet (\"#305/#64\" in the sim tag); row #64 itself is the pocket-trigger storing mode, which this sim does not test. Re-tag #64 as WAITING ON REAL TESTING.",
+    "new_matter": "NO (cleanup fleet and self-building factory are filed in PN-8E1 / PN-8A family).",
+    "rows": [
+      64
+    ]
+  },
+  "G6": {
+    "name": "Ocean-wave concepts (flag came from the space-watering check)",
+    "metric": "energy per tonne of water delivered: lift to orbit vs desalinate on Earth (ratio)",
+    "before": {
+      "value": 2657,
+      "note": "space watering needs ~2,657x more energy per tonne than desalting",
+      "src": "space_watering_92"
+    },
+    "modes": [
+      {
+        "tier": "P",
+        "name": "Drop the space-water mode; use the wave/island plant on Earth (#79 'Add ocean waves concepts',  ; island desal / e-fuel)",
+        "value": "~2,657x less energy per tonne than any space-water route"
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "value": 1.0,
+      "note": "Earth desalting = 1x (baseline)"
+    },
+    "method": "library energy figures: LEO ideal 9.3 kWh/kg vs desal 3-4 kWh/m3",
+    "physics_bound": "YES for space watering (orbital energy). Nothing to improve there; the Earth-side route already wins.",
+    "new_matter": "NO (desalination with the plants is in PN-8A / PN-8BC / PN-8E filed text).",
+    "rows": [
+      79
+    ]
+  },
+  "G7": {
+    "name": "Camera + pixel skins that match the background (cameras #111, pixels+prisms #112, spread/combined pixels #113)",
+    "metric": "brightness match to a bright sky (1 = matches) and share of viewing directions served",
+    "before": {
+      "match": {
+        "worst": 0.15,
+        "mid": 1.0,
+        "best": 1.0
+      },
+      "view_share": {
+        "worst": 0.0019,
+        "mid": 0.017,
+        "best": 0.067
+      },
+      "src": "adaptive_skin_74"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Reflective under-layer that adds reflected daylight to the panel (the #97 'reflective '; #81 coatings), side in shade (10,000 lux) ",
+        "match": [
+          0.44,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "tier": "M",
+        "name": "Same, sunlit side (100,000 lux)",
+        "match": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "tier": "P",
+        "name": "The prisms over the pixels sending 9 different views (#112 'pixels anywhere ... using the prism tech',  ; #113 spreading / combining pixels, ) - each view gets 1/9 of the pixels",
+        "view_share": [
+          0.017,
+          0.153,
+          0.603
+        ]
+      }
+    ],
+    "best_key": "C+P",
+    "after": {
+      "match": {
+        "worst": 0.44,
+        "mid": 1.0,
+        "best": 1.0
+      },
+      "view_share": {
+        "worst": 0.017,
+        "mid": 0.153,
+        "best": 0.603
+      }
+    },
+    "method": "Lambertian reflection L = rho*E/pi (rho 0.90 ASSUMED; daylight illuminance from public tables); multi-view share = 9 x single view, resolution /9",
+    "physics_bound": "Partly: a reflector cannot copy the sky colour/pattern by itself (panel still needed); multi-view trades resolution 1:1 for view count.",
+    "new_matter": "NO for the parts (reflective coatings, pixels + prisms filed in PN-8A/PN-8D); the sized match and view figures are new detail.",
+    "rows": [
+      111,
+      112,
+      113
+    ]
+  },
+  "G8": {
+    "name": "Card 2 store redesign: store works like the prism memory, using light, pixels and colours",
+    "metric": "layers needed to match DRAM density (~500 bits/um2) at 405 nm",
+    "before": {
+      "value": 83,
+      "note": "1 bit per lambda^2 per layer, single colour",
+      "src": "optical_store_density"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "2 colours per spot (the #126 'using light and pixels only, and colors')",
+        "value": 42
+      },
+      {
+        "tier": "M",
+        "name": "4 colours per spot",
+        "value": 21
+      },
+      {
+        "tier": "P",
+        "name": "4 colours x 2 brightness levels per colour (the #112 pixels modified via colours; levels ASSUMED readable)",
+        "value": 11
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "value": 11
+    },
+    "gain": {
+      "layers_fewer": 72,
+      "pct": -86.7
+    },
+    "method": "same density rule as the library; colours and levels multiply bits per spot (ASSUMED separable; crosstalk not modelled). Public anchor: a 100-layer optical disk has been shown (Zhao et al., Nature 626, 772, 2024)",
+    "physics_bound": "Partly: spot size is diffraction-bound (~lambda); gains come only from layers x colours x levels, each with crosstalk cost.",
+    "new_matter": "NO for colours/pixels (in #126/#112 filed text, PN-8A); the layer-count sizing is new detail.",
+    "rows": [
+      126
+    ]
+  },
+  "G9": {
+    "name": "Path throttle-check: split into smaller faster forms, then rejoin",
+    "metric": "flagged sim: step height / gap a split-and-rejoin spider can cross",
+    "before": {
+      "value": "PASS: legs 1.5 m step mid; joined sections bridge 4-8 m",
+      "src": "obstacle_78"
+    },
+    "modes": [],
+    "best_key": null,
+    "after": null,
+    "method": "no sim fix possible: the only open point is the frame strength of joined sections, which needs a structural model with real dimensions and a physical test",
+    "physics_bound": "n/a (the sim already passes)",
+    "mismatch": "Flag came from the \"needs_sim / physical test\" note, not a shortfall. Re-tag #148 as WAITING ON REAL TESTING.",
+    "new_matter": "n/a",
+    "rows": [
+      148
+    ]
+  },
+  "G10": {
+    "name": "Magnetic charge-pull / road-tilt sliding of path carriers",
+    "metric": "flagged sim: magnetic push on storm air",
+    "before": {
+      "value": 3.9e-12,
+      "note": "magnetic force / pressure force on neutral storm air at 1 T (FAIL)",
+      "src": "magnetic_90"
+    },
+    "modes": [],
+    "best_key": null,
+    "after": null,
+    "method": "no fix: the FAIL is about storm air, which barely conducts. Row #172 moves path carriers, which this sim does not test.",
+    "physics_bound": "YES for storm air (physics). Not applicable to #172.",
+    "mismatch": "YES: the sim tag lists #172 among magnet rows; its FAIL is the storm use. Re-tag #172 as WAITING ON REAL TESTING.",
+    "new_matter": "n/a",
+    "rows": [
+      172
+    ]
+  },
+  "G11": {
+    "name": "Larger endpoints let more in: wider cable that narrows less",
+    "metric": "share of light from a wide end that can pass into a narrower core (incoherent light, brightness rule)",
+    "before": {
+      "value": "step-index wide core ~20 MHz km; single-mode >100 GHz km",
+      "src": "wide_core_bw"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "200 um wide end -> 50 um core (the \"narrows less\")",
+        "value": 0.052
+      },
+      {
+        "tier": "M",
+        "name": "200 um wide end -> single-mode 9 um core",
+        "value": 0.000254
+      },
+      {
+        "tier": "P",
+        "name": "No narrowing at all (the \"narrows less\" taken to the limit): passes 100%, but bandwidth-distance stays at the wide-core level",
+        "value": 1.0
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "value": "100% pass only if the cable never narrows; then bandwidth stays at the wide-core level"
+    },
+    "method": "mode counts M ~ V^2/2 (V = 2 pi a NA / lambda): wide 13223 modes, 50 um 683, single-mode 1; max pass = M_narrow / M_wide",
+    "physics_bound": "YES (brightness / etendue rule): wide-in and narrow-fast cannot both be had in one passive cable. the honesty note already says the narrowest section sets throughput.",
+    "new_matter": "NO.",
+    "rows": [
+      200
+    ]
+  },
+  "G12": {
+    "name": "Fiber using the prism / angle-bounce ideas along the cable",
+    "metric": "fiber loss, dB per km (lower is better); km per 20 dB loss budget",
+    "before": {
+      "value": 0.14,
+      "span_km": 143,
+      "src": "fiber_floor (glass near its Rayleigh floor)"
+    },
+    "modes": [
+      {
+        "tier": "P",
+        "name": "Guide light in air by angle-bounce off thin glass walls (the #201 'prism, diffraction, and angle-bounce ideas ... along the cable', ). Public record: 0.091 dB/km hollow-core (Petrovich et al., Nature Photonics 2025, doi 10.1038/s41566-025-01747-5)",
+        "value": 0.091,
+        "span_km": 220
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "value": 0.091,
+      "span_km": 220
+    },
+    "gain": {
+      "abs": -0.049,
+      "pct": -35.0,
+      "span_pct": 53.8
+    },
+    "method": "published measured value (not a sim); also ~45% lower delay (same paper)",
+    "physics_bound": "YES for solid glass (Rayleigh floor). The gain exists only in the hollow-core route, which is PUBLIC prior art.",
+    "new_matter": "NO in a useful sense: hollow-core fiber is public (Southampton / Microsoft). Hollow-core is also already named in PPA-17, PPA-20A/B and PN-8BC.",
+    "rows": [
+      201
+    ]
+  },
+  "G13": {
+    "name": "Replacing / removing the analog front end of an ADC or DAC",
+    "metric": "effective bits at 10 GHz, limited by sampling timing jitter",
+    "before": {
+      "value": 7.0,
+      "note": "electronic sampling ~100 fs jitter; and the wording fails as written (input is analog until sampled)",
+      "src": "MANUAL row note + jitter formula"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Reword to 'minimal analog' (the #222, : 'using less analog might be possible and should make things better')",
+        "value": "wording fix (no number)"
+      },
+      {
+        "tier": "P",
+        "name": "Plus the prism / optics converter as the sampler (#216, ) at ~10 fs optical-sampling jitter",
+        "value": 10.3
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "value": 10.3
+    },
+    "gain": {
+      "abs": 3.3,
+      "pct": 47.3
+    },
+    "method": "standard jitter limit ENOB = (-20 log10(2 pi f sigma) - 1.76)/6.02; 10 fs / 100 fs are the library figures",
+    "physics_bound": "YES: some analog boundary always stays (the world is analog); only how little analog is left can change.",
+    "new_matter": "NO: 'minimal analog' (#222) and the optics converter (#216) are the filed rows; it is a wording change at conversion.",
+    "rows": [
+      212
+    ]
+  },
+  "G14": {
+    "name": "Capsule marks / dots / fade layers (pill capsule #224, bits-per-step #253, inbound marking #254, no-fade fuel capsules #259)",
+    "metric": "% of the link spent on capsule marks",
+    "before": {
+      "worst": 11.11,
+      "mid": 3.03,
+      "best": 0.78,
+      "src": "overhead_marks (512-bit payload)"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Marks sized by distance: short hops get thin marks (the #224 ' is going',  ); 80/20 short/long mix ASSUMED",
+        "worst": 3.03,
+        "mid": 1.23,
+        "best": 0.78
+      },
+      {
+        "tier": "M",
+        "name": "One capsule around a bigger group of bits, 4,096 bits (the #224 'a capsule ... protecting tiny bits inside')",
+        "worst": 1.54,
+        "mid": 0.39,
+        "best": 0.1
+      },
+      {
+        "tier": "P",
+        "name": "Both together",
+        "worst": 0.39,
+        "mid": 0.16,
+        "best": 0.1
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "worst": 0.39,
+      "mid": 0.16,
+      "best": 0.1
+    },
+    "method": "framing arithmetic (mark / (mark + payload)); payload 4,096 bits and the 80/20 mix are ASSUMED; bigger capsules add holding delay and more to resend on an error",
+    "physics_bound": "No, it is arithmetic; the trade-off is delay and resend size.",
+    "new_matter": "NO (capsule wrapping and distance-timed fades are in filed text); only the sizing is new.",
+    "rows": [
+      224,
+      253,
+      254,
+      259
+    ]
+  },
+  "G15": {
+    "name": "C-shape lined with diodes",
+    "metric": "% of a 1 V signal lost per diode",
+    "before": {
+      "worst": 70.0,
+      "mid": 30.0,
+      "best": 10.0,
+      "src": "diode_line (diode in the main path)"
+    },
+    "modes": [
+      {
+        "tier": "P",
+        "name": "Diodes as a lining along the sides of the C-shape, not across the path (the #225 '.', ); one 0.13 pF guard diode (TI TPD1E0B04 datasheet: 0.13 pF typ, 10 nA max leakage)",
+        "pct_lost_at_GHz": {
+          "1": 0.0,
+          "10": 2.0,
+          "30": 14.7
+        },
+        "dB": {
+          "1": -0.002,
+          "10": -0.177,
+          "30": -1.384
+        }
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "worst": 14.7,
+      "mid": 2.0,
+      "best": 0.0
+    },
+    "method": "shunt-capacitor insertion loss on a 50-ohm line, |S21| = 2/sqrt(4+(wCZ0)^2); DC loss ~0 (10 nA leakage)",
+    "physics_bound": "No for guards; a diode IN the path always drops ~0.1-0.7 V (physics).",
+    "new_matter": "NO: the 'lined with diodes' words are filed (PPA-FS-A, PN-8D); the electrical hookup choice is an implementation option (sealed file).",
+    "rows": [
+      225
+    ]
+  },
+  "G16": {
+    "name": "Tiny switches like house wall switches",
+    "metric": "switch time vs CMOS logic (~10 ps)",
+    "before": {
+      "value": "1 us / 100 ns / 10 ns (1,000-100,000x slower)",
+      "src": "nems_switch"
+    },
+    "modes": [],
+    "best_key": null,
+    "after": null,
+    "method": "no fix: switch speed of a moving part is mechanics-bound. the words (turn a light on and off) are power on/off use, which the sim already passes (zero leakage when off).",
+    "physics_bound": "YES for logic speed. The on/off (power gating) use already passes.",
+    "mismatch": "The shortfall is about using it as logic, which the owner did not ask for. Re-tag #226 as AT LIMIT.",
+    "new_matter": "n/a",
+    "rows": [
+      226
+    ]
+  },
+  "G17": {
+    "name": "Exhaust-heat recovery lane on large engine/exhaust items (store-feed #260, List-B bonds #330, cleanup to biodiesel #331, grid backup #348)",
+    "metric": "share of exhaust heat put back to use (electric only, then electric + heat)",
+    "before": {
+      "worst": 5.261,
+      "mid": 12.375,
+      "best": 19.893,
+      "src": "#379 heat split cell model (sims_.py, net of fixed overhead on a 40 kW heat load)"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Better thermoelectric material, ZT 1.0/1.5/2.0 (public lab range; e.g. SnSe ZT ~2.6 at 923 K, Zhao et al., Nature 508, 373, 2014)",
+        "worst": 8.85,
+        "mid": 15.94,
+        "best": 23.24,
+        "unit": "% electric"
+      },
+      {
+        "tier": "M",
+        "name": "Cascade: keep the cell's cold side at 80 C and use the leftover heat as heat (the #106 '',  ; #26 'one feeds heat one power', ); heat-use share 50/70/85% ASSUMED ",
+        "worst": 51.8,
+        "mid": 73.0,
+        "best": 87.6,
+        "unit": "% of heat put to use (electric + heat)"
+      },
+      {
+        "tier": "P",
+        "name": "Same cascade counted fairly as work-equivalent (80 C heat is worth only ~16% of work)",
+        "worst": 11.21,
+        "mid": 19.9,
+        "best": 28.35,
+        "unit": "% work-equivalent"
+      }
+    ],
+    "best_key": "M",
+    "after": {
+      "worst": 51.8,
+      "mid": 73.0,
+      "best": 87.6
+    },
+    "fair_after": {
+      "worst": 11.21,
+      "mid": 19.9,
+      "best": 28.35
+    },
+    "method": "TE efficiency formula and Carnot (same as the full-run #379 model); fixed overhead 50/20/5 W on a 40 kW heat load (ASSUMED, as in the full run); heat-use share ASSUMED",
+    "physics_bound": "YES for electricity: Carnot ceiling 55.7% at mid and real cells reach only ~12-17%. The big jump is only in total heat USE (heat used as heat), not in electricity.",
+    "new_matter": "YES for applying #379 (unfiled) to these rows; the heat-reuse cascade itself uses the filed #106/#26 words. Goes with #379, which is already on counsel's list.",
+    "rows": [
+      260,
+      330,
+      331,
+      348
+    ]
+  },
+  "G18": {
+    "name": "Batteries, every type (flag came from battery-plane range)",
+    "metric": "km range, light electric aircraft (first order, before reserves)",
+    "before": {
+      "worst": 180,
+      "mid": 322,
+      "best": 547,
+      "src": "electric_range_74 (Li-ion)"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Solid-state pack (the #269 'every type', )",
+        "worst": 225,
+        "mid": 441,
+        "best": 713
+      },
+      {
+        "tier": "M",
+        "name": "Li-S pack (the #269; Li-S buffer #83/#69)",
+        "worst": 303,
+        "mid": 610,
+        "best": 1094
+      },
+      {
+        "tier": "P",
+        "name": "Hydrogen + fuel cell, no flame (the #319 new-fuel sweep includes solid-state hydrogen, )",
+        "worst": 802,
+        "mid": 1588,
+        "best": 2831
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "worst": 802,
+      "mid": 1588,
+      "best": 2831
+    },
+    "method": "same Breguet-type first-order model as the library; Li-S pack energy from the library powertrain table",
+    "physics_bound": "YES for batteries (chemistry-bound energy per kg). Best battery (Li-S) ~1.5-1.9x Li-ion; the big gain needs a fuel.",
+    "new_matter": "NO (battery types, Li-S, hydrogen in PPA-17 / PPA-19 / PN-8E filed text).",
+    "rows": [
+      269
+    ]
+  },
+  "G19": {
+    "name": "New structures from the pieces (flag came from the see-through airframe check)",
+    "metric": "stiffness-matched panel mass vs aluminium (lower is lighter); toughness vs aluminium",
+    "before": {
+      "value": 1.33,
+      "toughness_vs_Al": 0.12,
+      "src": "transparent_airframe_74 (whole clear airframe FAILS on toughness)"
+    },
+    "modes": [],
+    "best_key": null,
+    "after": null,
+    "method": "no the-sourced fix closes the toughness gap: every clear material in the table is 0.03-0.12x aluminium toughness; see-through PANELS already pass",
+    "physics_bound": "YES for a whole see-through primary airframe today (fracture toughness of clear solids).",
+    "sealed_option": {
+      "name": "CFRP frame with 30% clear polycarbonate panels (implementation option)",
+      "mass_vs_Al": 0.791
+    },
+    "new_matter": "n/a; a frame-plus-clear-panel layout is in the sealed options file only.",
+    "rows": [
+      274
+    ]
+  },
+  "G20": {
+    "name": "Eye-like sensing (flag came from the space capture-and-return check)",
+    "metric": "of 5 object classes retrievable at the worst case (1 km/s plane change)",
+    "before": {
+      "worst": 0,
+      "mid": 5,
+      "best": 5,
+      "src": "space_retrieve_ (worst uses chemical Isp 300 s)"
+    },
+    "modes": [],
+    "sealed_option": {
+      "name": "higher-Isp electric push for the worst case (implementation option, sealed file)",
+      "worst": 5,
+      "units": {
+        "debris fragment 1 kg": [
+          1,
+          1,
+          1
+        ],
+        "dead cubesat 10 kg": [
+          1,
+          1,
+          1
+        ],
+        "dead smallsat 200 kg": [
+          1,
+          1,
+          1
+        ],
+        "large dead satellite 2 t": [
+          3,
+          1,
+          1
+        ],
+        "spent rocket body 4 t": [
+          5,
+          2,
+          1
+        ]
+      }
+    },
+    "best_key": null,
+    "after": null,
+    "method": "library Tsiolkovsky model; only Isp (worst) and swarm cap changed. Docking / grab success still not modelled. Electric thrust is slow (months for 1 km/s), so this fits planned clean-up, not short-warning cases.",
+    "physics_bound": "YES for objects on crossing paths at km/s with short warning (cannot be caught).",
+    "mismatch": "Partly: #285 (eye-like sensing) is tagged in this sim for the grab-and-sense step; the shortfall is the propulsion, not the sensing.",
+    "new_matter": "n/a (no the-sourced fix; electric propulsion is public).",
+    "rows": [
+      285
+    ]
+  },
+  "G21": {
+    "name": "Self-building autonomous factory (flag came from the e-fuel plant cost)",
+    "metric": "$ per litre e-diesel from the combo plant vs fossil diesel (~$0.75/L)",
+    "before": {
+      "worst": 2.603,
+      "mid": 1.543,
+      "best": 0.924,
+      "src": "efuel_his_plant_341"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Free power (the most any cheaper power source of the could do)",
+        "worst": 1.344,
+        "mid": 0.954,
+        "best": 0.609
+      }
+    ],
+    "best_key": null,
+    "after": {
+      "worst": 1.344,
+      "mid": 0.954,
+      "best": 0.609
+    },
+    "breakeven_power_usd_kWh": {
+      "worst": -0.0276,
+      "mid": -0.0104,
+      "best": 0.0153
+    },
+    "method": "library cost model with power price set to zero; break-even power price solved for fossil parity",
+    "physics_bound": "Cost-bound: even with free power the mid case is ~1.27x fossil, because plant cost and carbon source dominate. Only cheaper bought equipment (not a sim lever) closes it.",
+    "new_matter": "n/a",
+    "rows": [
+      301
+    ]
+  },
+  "G22": {
+    "name": "Learning security observer, ask-first + all-undoable (flag came from the tsunami barrier timing)",
+    "metric": "share of near-field tsunamis where the barrier is up in time",
+    "before": {
+      "worst": 0.138,
+      "mid": 0.847,
+      "best": 0.995,
+      "src": "rise_vs_warning (worst = 30 min rise)"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "Fast inflate-style rise, 5 min, in every case (the #262 pocket hose 'inflate and deflate ... apply it to the rest',  )",
+        "worst": 0.918,
+        "mid": 0.982,
+        "best": 0.995
+      },
+      {
+        "tier": "M",
+        "name": "Plus automatic rise because the rise is undoable (the #302 'always asks before and or makes all undoable')",
+        "worst": 0.995,
+        "mid": 0.995,
+        "best": 0.995
+      }
+    ],
+    "best_key": "M",
+    "after": {
+      "worst": 0.995,
+      "mid": 0.995,
+      "best": 0.995
+    },
+    "method": "library Monte Carlo (20,000 near-field arrival times, lognormal around 20 min; same seed); only rise and decide times changed (5 min rise ASSUMED reachable)",
+    "physics_bound": "Partly: the earliest near-field waves (a few minutes) are always missed. Note the \"farther from shore\" placement makes this worse for near-field waves (the wave reaches it sooner).",
+    "new_matter": "NO (undoable/auto in PN-8E1; inflatable sections in PPA-16; tsunami device in PN-8D); sizing only.",
+    "rows": [
+      302
+    ]
+  },
+  "G23": {
+    "name": "Tsunami stop / bounce-back + energy device",
+    "metric": "share of tsunami energy that still gets past (lower is better)",
+    "before": {
+      "value": 0.729,
+      "note": "one submerged row (crest at 80% of depth) passes this share; library bore_dissipation adds that a wall/spray only loses 15-37% of a mid wave (does not stop it)",
+      "bore_loss": {
+        "worst": 1.0,
+        "mid": 0.365,
+        "best": 0.1474
+      },
+      "src": "bore_dissipation + long-wave step rule"
+    },
+    "modes": [
+      {
+        "tier": "C",
+        "name": "One submerged row, crest at 80% of depth (current single device)",
+        "value": 0.729
+      },
+      {
+        "tier": "M",
+        "name": "3 rows ( : '') ",
+        "value": 0.388
+      },
+      {
+        "tier": "P",
+        "name": "5 rows, crest at 90% of depth",
+        "value": 0.043
+      }
+    ],
+    "rows_table": {
+      "crest_50pct": {
+        "1": 0.942,
+        "2": 0.887,
+        "3": 0.836,
+        "5": 0.742
+      },
+      "crest_80pct": {
+        "1": 0.729,
+        "2": 0.532,
+        "3": 0.388,
+        "5": 0.207
+      },
+      "crest_90pct": {
+        "1": 0.533,
+        "2": 0.284,
+        "3": 0.151,
+        "5": 0.043
+      }
+    },
+    "best_key": "P",
+    "after": {
+      "value": 0.043
+    },
+    "method": "linear long-wave reflection at depth steps (Lamb); rows treated as independent (no resonance between rows, ASSUMED); no breaking; needs flume / CFD",
+    "physics_bound": "Partly: energy is reflected (the bounce-back), not destroyed; reflected energy goes back out to sea. Harvesting it is limited by device size.",
+    "new_matter": "NO: the 'multiple pillar or rows' words are in filed PN-8E1/PN-8E2; the row-count sizing is new detail.",
+    "rows": [
+      316
+    ]
+  },
+  "G24": {
+    "name": "New fuel + best fuel/power combos",
+    "metric": "$ per diesel-equivalent litre of useful work (the e-fuel cost / how much further it goes)",
+    "before": {
+      "worst": 2.603,
+      "mid": 1.543,
+      "best": 0.924,
+      "note": "in an ordinary engine; fossil ~$0.65/0.75/0.85",
+      "src": "efuel_his_plant_341 + imp_array_efuel_309 verdict"
+    },
+    "modes": [
+      {
+        "tier": "P",
+        "name": "Burn it in the SOFC-GT form (#319 'best fuel/power combos', ) - goes ~1.5-1.7x further per kg",
+        "worst": 1.548,
+        "mid": 0.957,
+        "best": 0.6
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "worst": 1.548,
+      "mid": 0.957,
+      "best": 0.6
+    },
+    "method": "library cost and SOFC-GT range factor; stack cost and bulk not included (it would raise the cost)",
+    "physics_bound": "No; cost gap shrinks from ~2.1x to ~1.3x fossil at mid, beats fossil only in the best case.",
+    "note_hold": "The surplus-power part of this sim uses a held item (counsel first); not used here.",
+    "new_matter": "NO (SOFC / e-fuel in PN-8E1/PN-8E2 filed text).",
+    "rows": [
+      319
+    ]
+  },
+  "G25": {
+    "name": "Giant spider carrier",
+    "metric": "t payload",
+    "before": {
+      "worst": 73.9,
+      "mid": 78.4,
+      "best": 96.0,
+      "src": "carrier_311 (before)"
+    },
+    "modes": [
+      {
+        "tier": "P",
+        "name": "the short-hop mode () already in the row: rotor + lift-jet combo on 100 km hops",
+        "value": "112.8 t mid (row record; not re-run here)"
+      }
+    ],
+    "best_key": null,
+    "after": null,
+    "method": "no new lever: payload is set by rotor disk loading and engine power (momentum theory); the airship and short-hop modes are already logged and filed",
+    "physics_bound": "YES (rotor lift ceiling).",
+    "new_matter": "NO.",
+    "rows": [
+      324
+    ]
+  },
+  "G26": {
+    "name": "Plug-in memory stick (lowest C-tier buyer option)",
+    "metric": "x power cut still needed to fit the slot (1.0 = fits; below 1 = room left)",
+    "before": {
+      "A": 17.0,
+      "B_E3S": 4.0,
+      "B_card": 1.3,
+      "src": "sims_.py Q55 (whole package parts 143 W mid, with Syldrun duty 0.7)"
+    },
+    "modes": [
+      {
+        "tier": "P",
+        "name": "Right-size the towers to the stick's own link speed - 'smaller stacks and or less' (the : '?')",
+        "by_slot": {
+          "A_DDR5_DIMM": {
+            "tower_W": 1.24,
+            "slot_W": 5.9,
+            "cut_needed": 0.21
+          },
+          "B_E3S": {
+            "tower_W": 0.87,
+            "slot_W": 25.0,
+            "cut_needed": 0.03
+          },
+          "B_AIC_x16": {
+            "tower_W": 1.75,
+            "slot_W": 75.0,
+            "cut_needed": 0.02
+          }
+        }
+      }
+    ],
+    "best_key": "P",
+    "after": {
+      "A": 0.21,
+      "B_E3S": 0.03,
+      "B_card": 0.02
+    },
+    "method": "derived: tower energy per bit 3.47 pJ/bit (128 W / 4.61 TB/s, sim) x the slot link ceiling (DDR5-5600 44.8 GB/s; PCIe 5 x8 31.5, x16 63 GB/s, public). Assumes tower power scales with bandwidth (ASSUMED); the stick interface chip power is NOT included (not modelled) and must be added",
+    "physics_bound": "No: the stick is link-limited anyway, so only a small slice of tower power is ever useful.",
+    "new_matter": "YES: #378 is not in any filed packet. Interface choices are in sealed options only.",
+    "rows": [
+      378
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "title": ": SerDes leftover tally and HoldGate-combined converter candidate",
+  "inventorship": "100% the project. review is not a co-inventor.",
+  "honesty": {
+    "illustration_only": true,
+    "official_ev": false,
+    "headline_moved": false,
+    "cards_remain_open": true,
+    "new_serdes_dac_adc_mechanism_invented": false,
+    "syldrun_is_control_only": true,
+    "u_at_most_1": true,
+    "each_pass_under_100_percent": true,
+    "recapture_at_most_unused_leftover": true,
+    "no_free_capacity": true,
+    "hints_on_how_to_fill_missing_serdes_blocks": false,
+    "leftovers_unchanged": {
+      "path_cap": 1.167,
+      "store_feed": "1.198 / generous 1.258",
+      "CARD1_mid": "4.888 vs 5.000",
+      "CARD1_best": "18.476 vs 21.238",
+      "energy_door": "1.875 vs 2.8"
+    }
+  },
+  "serdes_gap_tally": {
+    "public_general_blocks_only": true,
+    "hints_on_how_to_fill_partial_or_missing": false,
+    "blocks": [
+      {
+        "block": "Serializer (parallel-to-serial)",
+        "status": "PARTIAL",
+        "sources": [
+          "#192 HSERCOMB1 slot / vending / register analog for order and serialization",
+          "#179 HTETRIS1 split into pieces",
+          "#76 HPL1 / #194 HVOLSER1 staggered / volley release of already-present items"
+        ],
+        "what_is_on_record": "Sequencing and packing of already-present items into an order.",
+        "what_is_not_shown": "A finished high-speed serializer conversion core that, by itself, raises an electronics ceiling."
+      },
+      {
+        "block": "Deserializer (serial-to-parallel)",
+        "status": "PARTIAL",
+        "sources": [
+          "#192 HSERCOMB1 reorder and deserialization analog",
+          "#179 HTETRIS1 later reassembly",
+          "#188 HHGCLG1 store then release"
+        ],
+        "what_is_on_record": "Reordering, reassembly, and store-and-release buffering.",
+        "what_is_not_shown": "A finished high-speed deserializer conversion core that, by itself, raises an electronics ceiling."
+      },
+      {
+        "block": "Clocking / clock recovery",
+        "status": "PARTIAL",
+        "sources": [
+          "#33 / HCLOCK1 keys, locks, clocks (internal clock)",
+          "HSYLTIM1 / #107 Syldrun timing and control, control layer only",
+          "#185 HTIMGRD1 timing guard so spreads do not overlap"
+        ],
+        "what_is_on_record": "Internal clocks, timing, coordination, and a timing guard.",
+        "what_is_not_shown": "Clock recovery from a serial stream as a finished SerDes clock-recovery block."
+      },
+      {
+        "block": "Equalization",
+        "status": "PARTIAL",
+        "sources": [
+          "#190 HREVPRISM1 prisms, angles, and a reverse prism to refocus optical pulse spread",
+          "#185 HTIMGRD1 spacing so spreads do not overlap"
+        ],
+        "what_is_on_record": "Optical spread refocus and pulse spacing on a path.",
+        "what_is_not_shown": "A finished SerDes equalizer block for the endpoint itself."
+      },
+      {
+        "block": "Framing / alignment",
+        "status": "PARTIAL",
+        "sources": [
+          "#179 HTETRIS1 reassembly",
+          "#192 HSERCOMB1 order / reorder / register analog",
+          "#185 HTIMGRD1 timing so one unit does not overlap the next"
+        ],
+        "what_is_on_record": "Reassembly, ordering, and spacing of pieces or pulses.",
+        "what_is_not_shown": "A finished SerDes framing or word-alignment block."
+      },
+      {
+        "block": "Driver / launch",
+        "status": "PARTIAL",
+        "sources": [
+          "#155 pinhole lasers for send",
+          "#180 HPULCTRL1 pulse control",
+          "#191 HEBITRS1 energy-per-bit launch sizing",
+          "#176 HCONVMTR1 converter or meter"
+        ],
+        "what_is_on_record": "Pulse or energy launch, and energy-per-bit sizing.",
+        "what_is_not_shown": "A finished SerDes line-driver block that, by itself, raises an electronics ceiling."
+      },
+      {
+        "block": "Receiver",
+        "status": "PARTIAL",
+        "sources": [
+          "#155 pinhole lasers for receive",
+          "#184 HNOISDP1 noise dampener",
+          "#190 HREVPRISM1 capture and refocus",
+          "#176 HCONVMTR1 meter / converter",
+          "#195 HADCDIR1 ADC direction only, not a mechanism"
+        ],
+        "what_is_on_record": "Receive, noise reduction, optical capture, and measurement. An ADC direction is on the record and is not a finished receiver or ADC mechanism.",
+        "what_is_not_shown": "A finished SerDes receiver front end, or a finished ADC, that raises an electronics ceiling."
+      },
+      {
+        "block": "Line coding / modulation / pattern",
+        "status": "PARTIAL",
+        "sources": [
+          "#179 HTETRIS1 / HPATTRN1 better pattern",
+          "#180 HPULCTRL1 bits in pulses, including more bits in one pulse where that is the best control"
+        ],
+        "what_is_on_record": "Pattern and pulse-control choices, bounded by Shannon and noise.",
+        "what_is_not_shown": "A finished SerDes codec that, standing alone, raises an electronics ceiling. Public line coding or modulation standing alone is not the."
+      }
+    ],
+    "counts": {
+      "blocks_listed": 8,
+      "COVERED": 0,
+      "PARTIAL": 8,
+      "MISSING": 0
+    },
+    "how_much_is_left_summary": "the owner already has pieces on the record that bear on every standard block listed here, so none of those listed blocks is a blank MISSING with no related row. Every listed block is PARTIAL. None is COVERED as a finished SerDes mechanism that raises an electronics ceiling. What is left is the conversion core itself — a finished serializer, deserializer, clock recovery, equalizer, framing or alignment, driver, and receiver, in the sense that would make a new SerDes invention and move that ceiling — plus the already-open DAC and ADC leftovers for the other two. The surrounding and sequencing pieces already on record (HoldGates, order and reorder, timing, pulse and pattern, noise, energy, launch and receive, proposed Syldrun-plus-order combo) stay the and stay on the record. They do not, standing alone or together as already tested, amount to that finished SerDes invention."
+  },
+  "holdgate_combined_converter": {
+    "sources": [
+      " words: ?",
+      "#197 HHGCONV1",
+      "#9 HoldGate latch (H3)",
+      "HIMPHG1 more or improved HoldGates",
+      "HINNERHG1 inner-door HoldGate",
+      "#188 HHGCLG1 clog-point store then release",
+      "#176 HCONVMTR1 / #92 / #96 / HCONVCG1 converters",
+      "#178 charge-sign conversion",
+      "#185 HTIMGRD1",
+      "#107 / HSYLCTL1 / HSYLTIM1 control layer only",
+      "#179 HTETRIS1 / #180 HPULCTRL1",
+      "#184 HNOISDP1",
+      "#119 recapture",
+      "#191 HEBITRS1",
+      "#194 HVOLSER1",
+      "#187 HLTSYNC1",
+      "#192 HSERCOMB1"
+    ],
+    "electronics_ceiling_unchanged": 32.0,
+    "pulse_side": 80.0,
+    "conversion_pass_eta": 0.85,
+    "conversion_leftover_fraction": 0.15,
+    "recapture_of_that_leftover": 0.0375,
+    "burst_arrive": 40.0,
+    "useful_burst_no_holdgate_window1": 32.0,
+    "spilled_no_holdgate": 8.0,
+    "useful_with_holdgate_window1": 32.0,
+    "useful_with_holdgate_release_window2": 8.0,
+    "useful_avg_two_windows_no_holdgate_if_spill_lost": 16.0,
+    "useful_avg_two_windows_with_holdgate": 20.0,
+    "holdgate_helps_burst_when_spill_would_be_lost": true,
+    "useful_steady_at_ceiling": 32.0,
+    "holdgate_raises_steady_ceiling": false,
+    "snr_without_dampener": 15.0,
+    "snr_with_noise_dampener_signal_unchanged": 30.0,
+    "shannon_without": 4.0,
+    "shannon_with_dampener": 4.954196,
+    "useful_with_best_environment_still_at_ceiling": 32.0,
+    "syldrun_invents_capacity": false,
+    "raises_converter_ceiling": false,
+    "improves_around_a_converter": true,
+    "closes_CARD1_or_store_feed": false,
+    "note": "HoldGate principles store a burst and release when the path is open, with latency. Already-logged converters change form; each pass is under 100%, and leftover can be recaptured at most up to that leftover. Timing, noise dampening, energy-per-bit, pulse or pattern, and volley can improve conditions around the converter. In this illustration the HoldGate saves work that would have been spilled in a burst, and the average useful over two windows rises, but useful stays at or under the unchanged electronics ceiling of 32, including when the pulse side is 80 and when Shannon bits rise with a noise dampener. The combo does not raise the converter ceiling. u at most 1. No free capacity. Syldrun is a control layer only.",
+    "what_remains_missing_hint_free": "What remains is the conversion-rate core itself: the mechanism that would raise how fast the converter can turn bits, waves, or other energy types, not only how they are held, released, timed, cleaned of noise, sized in energy, or changed in form around an unchanged ceiling. That leftover stays on the already-issued SerDes, DAC, and ADC cards. Those questions are not re-asked here, and no hint is added."
+  },
+  "any_combo_closes_CARD1_or_store_feed_on_paper": false,
+  "all_still_need_bench_measurement": true,
+  "new_gap_card_issued": false,
+  "residual_stays_on_existing_serdes_dac_adc_cards": true
+}

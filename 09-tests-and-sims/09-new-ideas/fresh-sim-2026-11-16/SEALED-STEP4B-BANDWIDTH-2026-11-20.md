@@ -1,0 +1,12 @@
+# SEALED - STEP 4b - bandwidth options (optional-engineering), numbered choices (2026-11-20)
+
+Everything below came from the analysis, not from the words. None is decided. Each card is a choice that can be keep, drop or test later in the free sim. No reasoning is given on purpose. Model results are from s4b_bwlevers.py (codes S1-S5).
+
+1. Card S1: Multi-colour parallel read inside the optical store. Model alone worst/mid/best 0.403 / 1.712 / 8.412 TB/s (baseline 0.403 / 1.712 / 4.997). Choices: 1) keep  2) drop  3) test later in the free sim  4) ask counsel first
+2. Card S2: Steering link power between read and write lanes. Model alone worst/mid/best 0.519 / 2.007 / 4.997 TB/s (baseline 0.403 / 1.712 / 4.997). Choices: 1) keep  2) drop  3) test later in the free sim  4) ask counsel first
+3. Card S3: Hollow-core coolant path also used as an in-stack light path. Model alone worst/mid/best 0.403 / 1.712 / 4.997 TB/s (baseline 0.403 / 1.712 / 4.997). Choices: 1) keep  2) drop  3) test later in the free sim  4) ask counsel first
+4. Card S4: Cooling aimed at the ring banks. Model alone worst/mid/best 0.407 / 1.724 / 4.997 TB/s (baseline 0.403 / 1.712 / 4.997). Choices: 1) keep  2) drop  3) test later in the free sim  4) ask counsel first
+5. Card S5: One shared light source spread over the pillars. Model alone worst/mid/best 0.428 / 1.768 / 4.997 TB/s (baseline 0.403 / 1.712 / 4.997). Choices: 1) keep  2) drop  3) test later in the free sim  4) ask counsel first
+6. Card S6: lever combinations that clear 2.8 in the mid case using the parts or the sealed options (13 sets): P6 + P8 + P13 + H3 -> 2.886 TB/s; P6 + P8 + P13 + S1 -> 2.886 TB/s; P8 + P11 + P13 + H3 -> 3.737 TB/s; P8 + P11 + P13 + S1 -> 3.737 TB/s; P8 + P12 + P13 + H7 -> 3.005 TB/s; P8 + P12 + P13 + S2 -> 3.584 TB/s; P8 + P13 + H3 + H7 -> 3.005 TB/s; P8 + P13 + H3 + S2 -> 3.584 TB/s; P8 + P13 + H7 + S1 -> 3.005 TB/s; P8 + P13 + S1 + S2 -> 3.584 TB/s; P11 + P12 + P13 + S2 -> 3.522 TB/s; P11 + P13 + H3 + S2 -> 3.522 TB/s; P11 + P13 + S1 + S2 -> 3.522 TB/s. Choices: 1) keep all  2) keep only the ones with the parts  3) drop  4) ask counsel first
+
+Neutral labels for showing the owner : S1 Optical-memory read option; S2 Link power-sharing option; S3 Hollow-core path option; S4 Ring-cooling option; S5 Light-source option; S6 Lever-combination set. These are non-inventive prompts; the analysis is not an inventor; inventorship is for the patent attorney.

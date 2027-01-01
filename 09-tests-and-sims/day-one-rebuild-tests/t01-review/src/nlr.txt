@@ -1,0 +1,1104 @@
+                                                              Applied Thermal Engineering 262 (2025) 125220
+
+
+                                                                 Contents lists available at ScienceDirect
+
+
+                                                          Applied Thermal Engineering
+                                                          journal homepage: www.elsevier.com/locate/ate
+
+
+Research Paper
+
+Thermal-hydrodynamic modeling and design for microchannel cold plates
+subjected to multiple heat sources
+D.J.G. Kuiphuis a,b ,∗, M.J. Terpstra b , W.W. Wits a,c , W. Rohlfs a
+a
+  University of Twente, Enschede, The Netherlands
+b
+  Thales Nederland, Hengelo, The Netherlands
+c
+  Royal NLR - Netherlands Aerospace Centre, Marknesse, The Netherlands
+
+
+
+ARTICLE               INFO                              ABSTRACT
+
+Dataset link: https://data.mendeley.com/datas           With advancing electronics, effective thermal management is crucial to maintain optimal performance and
+ets/gwnt75p22n/1                                        prevent overheating. Addressing the challenge of efficient cooling solutions has become a crucial area
+                                                        of research in modern thermal management. This paper applies and validates the Thermal-Hydrodynamic
+Keywords:
+Microchannel cooling
+                                                        Model to bridge the knowledge gap on how straight, manifold, and serpentine microchannel configurations
+Electronic packages cooling                             meet industry standards. The model predicts critical parameters, including electronic package temperatures,
+Thermal management                                      temperature differences across packages, thermal resistances, and pressure drops. Findings underscore the
+Electronics cooling                                     effectiveness of the model in accurately estimating thermal resistances and pressure drops within acceptable
+                                                        error margins compared to numerical simulations. Pressure drop estimates for straight channels consistently
+                                                        remain within a 10% error margin. For serpentine microchannels, the error is within 10% when the Dean
+                                                        number is at maximum 40. Manifold configurations, however, do not meet the 10% criterion. For manifold
+                                                        predictions within a 15% error margin, an Inlet Ratio of at most 0.13, a Velocity Ratio of unity, and low
+                                                        Reynolds numbers are necessary. Furthermore, for thermal resistance estimations, a number of grooves of at
+                                                        least 23 is required to maintain 10% validity. Additionally, a case study demonstrates the model’s potential
+                                                        as a practical alternative to simulation-based methods for identifying the optimal cold plate configuration,
+                                                        achieving cooling power requirements at least twice as low as other configurations within the design space.
+
+
+
+1. Introduction                                                                        in 1981 marked a significant milestone, as they conducted the initial
+                                                                                       testing of microchannels in a silicon wafer. At a power density of 790
+    With the advancement of electronics across various industries, the                 W∕cm2 , the substrate temperature rose by 71 ◦ C above the input water
+importance of thermal management has grown exponentially. Control-                     temperature, closely matching theoretical predictions.
+ling the junction temperature is essential for maintaining the func-                       This study was followed by others centering around the enhance-
+tionality of compact electronic devices. Nowadays, advanced, reliable,
+                                                                                       ment of the thermal performance of microchannel heat sinks (MCHS).
+and effective cooling technologies are crucial across a diverse range
+                                                                                       In initial studies, researchers examined how different microchannel
+of industries, including mechanical, chemical, aerospace, automotive,
+energy generation, electronic, and even biological sectors [1–3]. Among                configurations, such as triangular, trapezoidal, and circular cross-
+the various techniques for managing high-flux electronics effectively,                 sections [10–12], impact overall performance. However, the simple
+microchannels with liquid cooling emerge as a superior solution that                   channel structure makes it challenging to adapt for high-flux applica-
+outperforms traditional air cooling technology [4,5] by providing a                    tions. To address this, researchers have proposed alternative channel
+significantly higher heat transfer coefficient (HTC). This technique                   designs oriented along the stream-wise direction [13–15] and the
+emerges as a promising method for achieving efficient and practi-                      incorporation of microstructures [16,17]. However, these modifications
+cal cooling solutions, particularly in scenarios in which packages are                 are associated with substantial increases in pressure drop. For example,
+densely packed [6,7]. Despite its promise, microchannel cooling also                   Al-Neama et al. [18] conducted a study on serpentine MCHSs. The
+poses significant challenges, including fabrication complexities and the
+                                                                                       single-path serpentine configuration improved the average Nusselt
+necessity for high-grade filtering of the working fluid flowing through
+                                                                                       number by 35% and reduced thermal resistance by 19% at a flow rate of
+the channels [8]. The pioneering work of Tuckerman and Pease [9]
+
+
+    ∗ Corresponding author at: University of Twente, Enschede, The Netherlands.
+      E-mail address: d.j.g.kuiphuis@utwente.nl (D.J.G. Kuiphuis).
+
+https://doi.org/10.1016/j.applthermaleng.2024.125220
+Received 27 September 2024; Received in revised form 29 November 2024; Accepted 9 December 2024
+Available online 17 December 2024
+1359-4311/© 2024 The Authors. Published by Elsevier Ltd. This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/).
+
+D.J.G. Kuiphuis et al.                                                                                         Applied Thermal Engineering 262 (2025) 125220
+
+
+     Nomenclature
+     𝐴        area (m2 )                            𝛼           average convection HTC (W∕m2 K )      seg        segment
+     𝐶        constant (–)                          𝛿           thickness (m)                         sp         spreading
+     𝐷        diameter (m)                          𝜂           dynamic viscosity (Pa s)              str        straight
+     𝐻        height (m)                            𝜅           empirical parameter (–)               sub        substrate
+     𝐿        length (m)                            𝜆           thermal conductivity (W∕m K )         th         thermal
+     𝐿∗       dimensionless                         𝜌           density (k g∕m3 )                     un         undeveloped
+              thermal length (–)                                                                      unit       unit cell
+     𝐿+       dimensionless                         Subscript                                         w          wall
+              hydrodynamic length (–)               TIM         thermal interface material            3          three-sided
+     𝑃        pressure (Pa)                         avg         average                               4          four-sided
+     𝑄̇       heat transfer rate (W)                cap         capacitance
+     𝑅        thermal resistance (K∕W)              cell        cold plate unit cell                  Geometric ratio
+     𝑇        temperature (K)                       cond        conduction                            AR         Aspect Ratio
+     𝑊        width (m)                             conv        convection                            CGR        Channel-Groove Ratio
+     𝑎        equivalent source radius (m)          ch          channel                               IR         Inlet Ratio
+     𝑏        equivalent base radius (m)            cl          coolant line                          VR         Velocity Ratio
+     𝑐p       specific heat capacity (J∕k g K )     cp          cold plate                            WR         Width Ratio
+     𝑒        error estimate (–)                    dev         developed
+     𝑓        factor or parameter (–)               f           fluid                                 Dimensionless number
+     𝑘        overall HTC (W∕m2 K )                 fin         fin                                   Bi         Biot number
+     𝑚        fin parameter (1∕m)                   gr          groove                                De         Dean number
+     𝑚̇       mass flow rate (k g∕s)                h           hydraulic                             Nu         average Nusselt number
+     𝑛        number (–)                            in          inlet                                 Pr         Prandtl number
+     𝑝        wetted perimeter (m)                  man         manifold                              Re         Reynolds number
+     𝑞̇ ′′    heat flux (W∕m2 )                     max         maximum                               Re+        modified Reynolds number
+     𝑢        velocity (m∕s)                        min         minimum                               𝑓𝐷         Darcy friction factor
+                                                    mod         module
+     𝛷              dimensionless parameter (–)     ms          microchannel section                  Abbreviation
+     𝛥𝑃             pressure drop (Pa)              p           package                               THM        Thermal-Hydrodynamic Model
+     𝛥𝑇             temperature difference (K)      serp        serpentine                            MPM        MultiPhysics Model
+     𝛥𝑥             finite distance (m)             serie       series                                HTC        Heat Transfer Coefficient
+
+
+
+0.5 l/min compared to straight microchannels. However, this enhance-              Other studies have focused on integrating microchannels into vari-
+ment came with a tenfold increase in pressure drop. To mitigate the           ous components of chipset hardware. Lu et al. [23] proposed embedded
+pressure drop penalty and improve the temperature uniformity across           manifold microchannels within the chiplet architecture, introducing a
+the area, other researchers focused on designs with shorter microchan-        cooling approach where microchannels are directly etched onto chips
+nel segments. Yang and Zuo [19] designed a novel multi-layer manifold         and integrated with 3D-printed manifolds. Under a heat flux of 81
+MCHS to manage the surface temperature of Concentrating Photo-                W/cm2 and a flow rate of 0.8 l/min, the design reduced the average
+voltaic cells to obtain higher net output power and prolong lifetime.         temperature rise to 66.0 ◦ C. The study demonstrated that total thermal
+Their study showed that the surface temperature difference of the cells       resistance decreased with increased flow rates, reaching 0.30 K/W
+was below 6.3 ◦ C. Notably, the multi-layer manifold MCHS had a HTC           at 0.8 l/min. Additionally, higher flow rates improved temperature
+of 8.2 k W∕m2 K and a pressure drop lower than 3 kPa. Shen et al. [20]        uniformity and compensated for height disparity and warpage, ensur-
+proposed a novel MCHS design incorporating multi-circuit nested loops         ing reliability in complex scenarios. Often, in practical applications,
+to enhance the thermal performance of double-layer microchannel heat          multiple heat sources are involved. Bognár et al. [24] focused on
+                                                                              tackling the thermal issues associated with heterogeneously integrated
+sinks (DLMCHS). This design effectively reduced the peak tempera-
+                                                                              packages. Their solution involved a novel cooling approach for 2.5-D
+ture on the substrate, improved temperature uniformity, and has a
+                                                                              heterogeneous packages by integrating microchannels into the silicon
+significant advantage on the overall thermal performance factor, which
+                                                                              interposer. This method, combined with a conventional heat sink and
+balances heat transfer and pressure drop. A subsequent study by Shen
+                                                                              a water flow rate of 100 cm3 /min, reduced CPU temperatures from
+et al. [21] used impingement jet nested arrays in DLMCHS to improve
+                                                                              109 ◦ C to 44 ◦ C. For four-core CPUs with one core under high load,
+thermal performance. The findings showed effective thermal control,
+                                                                              the temperature dropped by 72.7 ◦ C. The study highlighted the im-
+with a reduction in peak substrate temperature. The proposed design
+                                                                              portance of secondary heat flow paths and showed that the proposed
+also achieved a higher average Nusselt number compared to traditional         system can solve thermal issues in 2.5-D heterogeneous devices. Van
+impingement jet straight arrays DLMCHS. Despite a higher pressure             Erp et al. [25] developed a novel energy-efficient cooling method for
+drop, the overall thermal performance factor still favored the nested         power converters by attaching miniaturized straight microchannel cold
+channel design. Moreover, Cao et al. [22] introduced a novel design           plates to transistors. These cold plates were interconnected in parallel
+using jet impingement DLMCHS in combination with vertical truncated           to minimize the high-pressure drop associated with microchannels,
+bifurcations. The study revealed that this design offers substantial          resulting in a pressure drop of only 2 kPa. The system successfully
+improvements over DLMCHS without bifurcations. Specifically, the              cooled 20 transistors, achieving a thermal resistance of 0.2 K/W at a
+results demonstrated significantly higher Nusselt numbers and notable         flow rate of 1.2 ml/s, effectively managing 300 W of power loss. The
+enhancements in both pressure drop and thermal uniformity across              results demonstrated a tenfold increase in power density, with poten-
+the substrate. The findings highlight the design’s potential to improve       tial to reach 30 kW/l. This innovative cooling approach introduces a
+cooling efficiency and reliability for electronic chips under high heat       novel strategy for coengineering cooling and electronics to create more
+flux conditions.                                                              compact and efficient power converters.
+
+                                                                          2
+
+D.J.G. Kuiphuis et al.                                                                                             Applied Thermal Engineering 262 (2025) 125220
+
+
+    In the early stages of microchannel simulation, researchers em-             channel, while manifolds employ a single groove for a double number
+ployed simplified methods to assess heat transfer performance, but              of channels. Lastly, a straight configuration utilizes a single groove for
+some assumptions did not accurately capture real-world conditions.              each channel. The channel size is characterized by two ratios: the first
+To address this, later studies utilized the classical Navier–Stokes and         is the Width Ratio (WR), denoting the ratio between the channel width
+energy equations to simulate thermal-fluid behavior, which were val-            and wall width, and the second is the Aspect Ratio (AR), representing
+idated by experimental data [26–28]. Additionally, some researchers             the ratio between the channel height and width.
+investigated flow and heat transfer in microchannels using the Lattice
+Boltzmann method [29,30], which, despite the high computational
+                                                                                2.1.1. Mesoscale
+cost, did not offer significant advantages over classical simulation
+                                                                                   The unit cell of the cold plate, shown in the middle row of Fig. 1,
+approaches. As a result, numerical methods based on the Navier–
+                                                                                comprises the microchannel section (depicted in gray) and the TIM
+Stokes and energy equations have proven effective for microchannel
+                                                                                (depicted in yellow). The package area is equal to the TIM area and
+applications. Prior research has highlighted that while simulation-based
+                                                                                given by:
+approaches provide valuable insights, their inherently time-consuming
+nature can impede the design process, thereby underscoring the neces-           𝐴 p = 𝑊 p ⋅ 𝐿p ,                                                            (1)
+sity for a novel tool that expedites the initial design phase.
+    While existing studies provide valuable insights into microchannel          where 𝑊p and 𝐿p are the respective width and length of the package.
+cooling, a significant gap remains in understanding how different con-             The cold plate unit cell is assumed to be squared, hence, both the
+figurations align with industry standards, where cold plates are used           width and length of the microchannel section are equal and given by:
+to manage multiple heat sources. This gap is particularly noticeable                         √
+                                                                                𝐿ms = 𝑊ms = 𝐴ms ,                                                 (2)
+when performance is evaluated beyond heat transfer and pressure
+drop. In high-tech industries, design considerations such as cooling            where 𝐴ms is the area of the microchannel section.
+capacity, maximum package temperature, and temperature uniformity                  Finally, the number of parallel microchannels 𝑛ch within the cold
+across packages are critical. Despite their importance, there is limited        plate unit cell follows from the number of grooves 𝑛gr in relation to the
+knowledge regarding the performance differences between straight,               CGR of the design.
+manifold, and serpentine configurations for industry applications, espe-
+cially when also considering the distribution scheme of the cold plate.
+                                                                                2.1.2. Micro-scale
+To address this gap, there is a need for a tool that streamlines the
+                                                                                   The microchannel unit cell that is situated within the microchannel
+initial concept design process and offers insightful evaluations of these
+                                                                                section of the cold plate is illustrated in the bottom left of Fig. 1. The
+configurations. This paper discusses the development of an analytical
+                                                                                channel width is derived from the width of the cold plate unit cell and
+tool that serves as a practical and nearly instantaneous alternative
+                                                                                number of grooves, and is computed as follows:
+to time-consuming simulation-based methods. Additionally, the paper
+                                                                                       𝑊        WR
+demonstrates how the model can be used to identify the optimal cooling          𝑊ch = ms ⋅           .                                                  (3)
+                                                                                        𝑛gr WR + 1
+solution that meets system requirements while minimizing cooling
+power consumption.                                                                  Furthermore, both the wall width and channel height are coupled
+                                                                                to the channel width by WR and AR, respectively.
+2. Thermal-hydrodynamic model                                                       For the straight design (configurations where CGR = 1), the channel
+                                                                                length is equal to the mesoscale unit cell length:
+    An analytical Thermal-Hydrodynamic Model (THM) is established
+to examine how the cold plate geometry affects performance by ex-               𝐿ch,st r = 𝐿ms .                                                            (4)
+ploring the geometric features categorized into: macro-scale (distri-
+                                                                                    For the manifold design (configurations where CGR > 1), the
+bution scheme), mesoscale (microchannel configurations), and micro-
+                                                                                influence of the inlets and outlets on the pressure drop is disregarded.
+scale (substrate dimensions, channel size, and wall thickness). This is
+                                                                                The length over which the pressure drop is considered is computed by
+illustrated in Fig. 1. Within a single cold plate module (macro-scale
+                                                                                using the CGR:
+model), there are 𝑛p cold plate unit cells (mesoscale model), each
+comprising 𝑛ch parallel microchannel unit cells (micro-scale model).                        𝐿ms
+                                                                                𝐿ch,man ≈       .                                                           (5)
+In this model, the term ‘‘package’’ refers to the electronic component                      CGR
+acting as the heterogeneous heat source. The mesoscale microchannel             This influence is negligible for configurations in which the Inlet Ratio
+design is attached to the electronic package with a Thermal Interface           (IR) is small, the Velocity Ratio (VR) between the inlet port and channel
+Material (TIM) positioned between them.                                         section is fixed at unity, and the Reynolds number is small. These
+                                                                                parameters result from:
+2.1. Model definition                                                                     𝐻ch
+                                                                                IR =               ,                                                        (6)
+                                                                                    𝐿ch,man − 2𝐻ch
+    To better understand the impact of design choices regarding cold
+                                                                                     𝑢
+plate distribution scheme, microchannel configuration, and channel              VR = in ,                                                                   (7)
+                                                                                     𝑢avg
+size, the geometrical features are characterized. First, the number of
+coolant lines 𝑛cl is introduced, which characterizes the corresponding          and
+distribution scheme associated. The top row of Fig. 1 illustrates the                  𝜌f 𝑢avg 𝐷h
+relationship between the number of coolant lines and the corresponding          Re =                ,                                                       (8)
+                                                                                           𝜂f
+distribution scheme, where 𝑛cl = 1 represents serial cooling and 𝑛cl =
+𝑛p parallel cooling. During this study, three different microchannel            where 𝐻ch denotes the channel height; 𝑢𝑖𝑛 is the average velocity
+configurations–manifold, straight, and serpentine–are studied. These            at the manifold inlet; 𝑢avg represents the average velocity within the
+configurations are characterized geometrically by the Channel-Groove            microchannel section; 𝜌f depicts the density of the coolant; 𝐷h means
+Ratio (CGR). This ratio quantifies the number of channels accommo-              the hydraulic diameter; 𝜂f denotes the dynamic viscosity of the fluid.
+dated within a single groove (middle row of Fig. 1). A groove in this               The hydraulic diameter for rectangular channels is given by:
+case refers to the straight machined section where the coolant is flowing               4𝑊ch ⋅ 𝐻ch
+                                                                                𝐷h =               ,                                                        (9)
+through. Serpentine channels utilize multiple grooves within a single                  2𝑊ch + 2𝐻ch
+
+                                                                            3
+
+D.J.G. Kuiphuis et al.                                                                                                               Applied Thermal Engineering 262 (2025) 125220
+
+
+
+
+Fig. 1. Key Attributes of the Thermal-Hydrodynamic Model. The top row shows three distribution schemes across a cold plate (macro-scale). The middle rows shows the manifold,
+straight, and serpentine microchannel configurations and the geometry and thermal resistances within the cold plate unit cell (mesoscale). The bottom row features the microchannel
+unit cell (micro-scale) and three distinct geometric ratios: Channel-Groove Ratio, Width Ratio, and Aspect Ratio.
+
+
+and the average velocity, which is coupled to the macro-scale mass flow                      The number of electronic packages positioned in series within a single
+rate 𝑚̇ mod , is given by:                                                                   coolant line is determined by:
+                     𝑚̇ mod                                                                              𝑛p
+𝑢avg =                   (         ).                              (10)                      𝑛p,ser ie =     ,                                                 (13)
+        𝜌f ⋅ 𝑛cl ⋅ 𝑛ch ⋅ 𝑊ch ⋅ 𝐻ch                                                                       𝑛cl
+    For the serpentine design (configurations where CGR < 1), the                            where 𝑛p represents the number of packages.
+effect of the curvature of the bends on the pressure drop is neglected.
+The bends are approximated as straight sections over which the pres-
+                                                                                             2.2. Thermal model
+sure drop is considered. The total length of the serpentine channel is
+determined by:
+           𝐿      (          )[ (           ) (            )]                                    A one-dimensional thermal resistance network between the max-
+                     1          𝜋
+𝐿ch,ser p ≈ ms +         −1       𝑊ch + 𝑊w − 2𝑊ch + 𝑊w .           (11)                      imum package temperature and the fluid inlet temperature is used
+           CGR      CGR         2
+                                                                                             to describe the heat transfer rate within a cold plate unit cell. The
+Neglecting the effect of secondary flow patterns due to the serpentine
+                                                                                             thermal model is also shown in the middle row of Fig. 1. Heat is
+bends on the calculated pressure drop is justified for configurations
+                                                                                             assumed to transfer unidirectionally from the package through the TIM
+with a small Dean number, typically De ≤ 100 for circular pipes [31].
+                                                                                             before spreading across the microchannel section. The coolant flow
+The Dean number for the rectangular serpentine configuration is ex-
+pressed as:                                                                                  through the channels extracts the heat dissipated by the package. The
+        √                                                                                    effect of superposition between packages is assumed to be negligible.
+              𝐷h                                                                             Assuming a finite number of packages is liquid-cooled according to the
+De = Re              ,                                            (12)
+           𝑊w + 𝑊ch                                                                          distribution of the macroscale model, the maximum temperature at a
+where Re is the Reynolds number and the sum of the wall and channel                          package 𝑖 is computed by:
+width equals the radius of curvature.                                                        𝑇p,𝑖 = 𝑇f,in,𝑖 + 𝑄̇ 𝑖 ⋅ 𝑅cell ,                                                 (14)
+
+2.1.3. Macro-scale                                                                           where 𝑇f,in depicts the coolant inlet temperature at package 𝑖; 𝑄̇ denotes
+    At the macro-scale, the coolant distribution across the electronics                      the dissipated heat by package 𝑖; 𝑅cell is the cold plate unit cell thermal
+packages is described by the number of parallel coolant lines 𝑛cl across                     resistance.
+the cold plate unit cells. Fig. 1 illustrates the three considered coolant                       The cold plate module accommodates a number of packages 𝑛p . All
+distribution schemes: fully serial, symmetric hybrid, and fully in paral-                    accumulated dissipated heat must be transferred away by the coolant.
+lel. The respective number of coolant lines is also given in the figure.                     The temperature increase of the coolant across the entire module is
+
+                                                                                         4
+
+D.J.G. Kuiphuis et al.                                                                                                          Applied Thermal Engineering 262 (2025) 125220
+
+
+governed by the specific heat capacity 𝑐p,f of the coolant and the
+module mass flow rate 𝑚̇ mod and calculated according to:
+           ∑ 𝑛p ̇
+              𝑖=1 𝑖
+                    𝑄
+𝛥𝑇f,mod =               .                                     (15)
+          𝑐p,f ⋅ 𝑚̇ mod
+     The coolant inlet temperature at the microchannel section is de-
+termined by the heat extracted from preceding microchannel sections,
+mass flow across the microchannel section, and specific heat capacity.
+This temperature is calculated as:
+                           ∑
+                      𝑛cl ⋅ 𝑖−1
+                              𝑗=1 𝑄𝑗
+                                    ̇
+𝑇f,in,𝑖 = 𝑇f,in,mod +                 ,                          (16)
+                       𝑐p,f ⋅ 𝑚̇ mod
+where 𝑇f ,in,mod represents the coolant inlet temperature of the module
+     {                       }                                                    Fig. 2. Thermal spreading model assuming heat spreading through the substrate. A
+and 𝑖 ∈ Z ∣ 1 ≤ 𝑖 ≤ 𝑛p,ser ie .
+                                                                                  uniform overall heat transfer coefficient is assumed at the interface with the channels.
+    The total thermal resistance between the package temperature and              Source: Adapted from [32], with modifications for clarity.
+fluid inlet temperature of the cold plate unit cell is computed as:
+                                        1
+𝑅cell = 𝑅TIM + 𝑅ms,cond + 𝑅ms,sp,max +     ⋅ 𝑅ms,unit ,             (17)
+                                       𝑛ch
+                                                                                  is placed. This assumption holds true if local variations in the thermal
+where 𝑅TIM is thermal resistance of the TIM; 𝑅ms,cond represents the con-         resistance of the microchannels are minimal. Heat loss to the sur-
+duction resistance; 𝑅ms,sp,max means the thermal spreading resistance;            roundings is assumed to be negligible, and the total thermal resistance
+𝑅ms,unit depicts the thermal resistance of a single microchannel unit cell.       between the maximum source temperature 𝑇sub,max,𝑖 and the coolant
+    The impact of temperature-dependent variations in the coolant’s               inlet temperature 𝑇f ,in,𝑖 at the cold plate unit cell is approximated by
+thermophysical properties is neglected. This is valid for liquid coolants
+                                                                                  a simple series resistance network, as shown in Fig. 2.
+when the temperature changes along the streamwise direction do not
+                                                                                      By solving Laplace’s equation in a two-dimensional cylindrical co-
+become too large. The average fluid properties used to compute the re-
+                                                                                  ordinate system, using four boundary conditions, the temperature dis-
+sistance of the cold plate unit cell are obtained at the mean temperature
+between the inlet and outlet of the cold plate module:                            tribution can be obtained. For the radial direction, there is symmetry at
+                        𝛥𝑇f ,mod                                                  the center and an adiabatic boundary condition at the outer radius of
+𝑇f,pr op = 𝑇f ,in,mod +          .                                     (18)       the base. For the axial direction, the heat flux at the bottom of the sub-
+                           2
+                                                                                  strate is expressed by the overall HTC, and on the top of the substrate a
+    For this study, it is assumed that all packages dissipate an equivalent
+                                                                                  uniform heat flux and an adiabatic boundary condition are employed,
+amount of heat. Hence, the maximum temperature difference across
+packages is determined by:                                                        depending on the radial position. By using the derived temperature
+                                                                                  distribution, the total thermal resistance between the maximum source
+𝛥𝑇p = 𝑇p,𝑛p,ser ie − 𝑇p,1 ,                                           (19)        temperature and the coolant inlet temperature is obtained.
+where 𝑇p,𝑛p,ser ie and 𝑇p,1 depict the respective temperatures of the last            The thermal spreading resistance is obtained by subtracting the
+and first-cooled package within a single coolant line.                            resistances associated with conduction and the uniform HTC from
+                                                                                  the obtained total thermal resistance. Hence, the thermal spreading
+2.2.1. Thermal resistances                                                        resistance is given by:
+   The assumption is made that heat transfer is unidirectional through                                   (      )
+                                                                                                   1          𝑎
+                                                                                  𝑅ms,sp,max =    √        1−     𝛷,                             (23)
+the TIM before dispersing across the microchannel section. Hence, the                          𝜆cp 𝜋 𝐴p       𝑏
+thermal resistance of the TIM is calculated by:                                                √                    √
+           1                                                                                       𝐴p                   𝐴ms
+𝑅TIM =          ,                                                  (20)           where 𝑎 =        𝜋
+                                                                                                        , and 𝑏 =        𝜋
+                                                                                                                            .
+        𝑘TIM 𝐴p
+                                                                                    The dimensionless parameter 𝛷 yields from [32]:
+                                                                                            (     )
+where 𝑘TIM is the TIM’s overall HTC.                                                          𝛿 𝜅       𝜅
+                                                                                      t anh sub 𝑏
+                                                                                                     + Bi
+    The conduction resistance is expressed as the ratio of the substrate          𝛷=              (       ),                                                           (24)
+thickness 𝛿sub to the product of the cold plate’s thermal conductivity                     𝜅        𝛿 𝜅
+                                                                                     1 + Bi  t anh sub𝑏
+𝜆cp and microchannel section area 𝐴ms [32]:
+              𝛿sub                                                                                1
+                                                                                  where 𝜅 = 𝜋 + 𝑎 √ , and Bi =
+                                                                                                                                𝑘ms 𝑏
+                                                                                                                                      , and 𝑘ms representing the overall
+𝑅ms,cond =           .                                              (21)                                    𝜋                    𝜆cp
+           𝜆cp ⋅ 𝐴ms                                                                                    𝑏
+                                                                                  HTC between the substrate and the microchannels.
+   The bottom row of Fig. 1 shows the one-dimensional thermal resis-                  The impact of spreading resistance is most pronounced in the upper
+tance network of a single microchannel unit cell. The resistance of a             section of the substrate. Hence, the overall HTC is calculated from the
+single microchannel unit cell is determined as follows:                           reciprocal of the product of the microchannel footprint area and the
+            𝑅conv,sub ⋅ 𝑅f in
+𝑅ms,unit =                    + 𝑅cap ,                           (22)             total thermal resistance of the microchannels:
+           2𝑅conv,sub + 𝑅f in                                                                      1
+                                                                                  𝑘ms =       (             ).                                       (25)
+where 𝑅conv,sub represents the convective resistance from the substrate                          1
+                                                                                         𝐴ms ⋅ 𝑛 ⋅ 𝑅ms,unit
+                                                                                                   ch
+to the coolant; 𝑅f in is the thermal fin resistance from the walls, and in
+some cases, the bottom of the microchannel section to the fluid; 𝑅cap                 The convective resistance from the substrate to the fluid, described
+means the capacitance resistance of the coolant flow.                             in Eq. (22), is determined by the inverse of the average convection HTC
+    The spreading model by Lee [32] is employed to determine the                  and the surface area:
+thermal spreading resistance through the substrate. The total thermal                                1
+resistance is determined by considering the problem axisymmetric. The             𝑅conv,sub =     (         ),                                        (26)
+                                                                                              𝛼 ⋅ 𝑊ch ⋅ 𝐿ch
+model assumes a heat source with uniform heat flux distributed over
+a small source area 𝐴p , positioned centrally on a larger substrate area          with 𝛼 representing the average convection HTC at the channel surface
+𝐴ms . At the bottom of the substrate, a heat sink with a uniform HTC 𝑘ms          and 𝐿ch the length of the respective microchannel.
+
+                                                                              5
+
+D.J.G. Kuiphuis et al.                                                                                                              Applied Thermal Engineering 262 (2025) 125220
+
+
+                                                                                                    The conduction resistance for each segment results from the ratio
+                                                                                                of the segment thickness and the product of the thermal conductivity
+                                                                                                and the diffusion area:
+                                                                                                                   𝛥𝑥
+                                                                                                𝑅cond,seg =    (            ).                                   (32)
+                                                                                                            𝜆cp 1∕2𝑊w ⋅ 𝐿ch
+
+                                                                                                    The convective thermal resistance is determined by the reciprocal
+Fig. 3. Discretization of the fin section into 𝑛seg segments assuming four-sided heating.       of the average convection HTC and the convective surface area:
+Region I illustrates the corner section of the base transporting heat into the fluid by                         1
+convection, region II the section of the base diffusing heat from region III to I, and          𝑅conv,seg = (         ).                                         (33)
+                                                                                                           𝛼 𝐿ch ⋅ 𝛥𝑥
+region III the walls transporting heat into both the fluid by convection and region II
+by conduction.                                                                                     Finally, the total fin resistance equals the equivalent thermal resis-
+                                                                                                tance of the last segment 𝑅seg,𝑛seg :
+
+   The capacitance resistance is computed as the reciprocal of the                              𝑅f in,4 = 𝑅seg,𝑛seg ,                                                      (34)
+product of the fluid’s mass flow rate through a microchannel unit cell
+                                                                                                2.2.2. Heat transfer coefficient
+and the specific heat capacity:
+                                                                                                   The average convection HTC used in Eqs. (26), (29), and (33) is
+                    1
+𝑅cap =            (         )       .                            (27)                           determined from the average Nusselt number:
+       𝜌f ⋅ 𝑢avg ⋅ 𝑊ch ⋅ 𝐻ch ⋅ 𝑐p,f
+                                                                                                     Nu ⋅ 𝜆f
+    Based on the design and the assumption of heat transfer from three                          𝛼=           ,                                                             (35)
+                                                                                                      𝐷h
+or four sides, thermal fin resistance is calculated analytically or numer-
+ically. Three-sided heating is considered when the cover plate is highly                        where Nu represents the average Nusselt number, and 𝜆f the coolant
+insulating or significant thermal contact resistance exists between the                         thermal conductivity.
+base and cover plate. In contrast, four-sided heating applies when                                  The average Nusselt number depends on whether the flow regime is
+the cover plate is highly conductive with negligible thermal contact                            laminar or turbulent. Adding more detail to the thermal model, within
+resistance.                                                                                     the laminar regime both the thermal entrance length and channel’s AR
+                                                                                                influence the coefficient’s magnitude.
+Three-sided heating. In three-sided heating scenarios, the fin resistance
+is calculated by solving Laplace’s equation in a one-dimensional Carte-                         Laminar flow. When four-sided heating is assumed, the Nusselt number
+sian coordinate system. This involves a uniform temperature boundary                            is calculated accordingly:
+condition at the interface between the fin wall and substrate, alongside                               ⎧ Nu       ( ∗)
+                                                                                                              un,4 𝐿ch                           𝐿∗ch < 𝐿∗th
+assuming an adiabatic tip condition at the interface between the fin                                   ⎪
+                                                                                                Nu4 = ⎨ 𝐿∗             (   ) 𝐿∗ −𝐿∗                          ,  (36)
+wall and cover plate. This gives:                                                                           th           ∗    ch    th
+                                                                                                                                       ⋅ Nudev,4 𝐿∗ch ≥ 𝐿∗th
+                                                                                                       ⎪ 𝐿∗ ⋅ Nuun,4 𝐿t h + 𝐿∗
+                       2                                                                               ⎩ ch                      ch
+𝑅f in,3 =    (        )       (     ),                               (28)
+          𝜆cp 𝑊w ⋅ 𝐿ch 𝑚 t anh 𝑚𝐻ch                                                             which interpolates the average Nusselt number within the thermally de-
+where the fin parameter 𝑚 is defined as:                                                        veloped regime to avoid discontinuities in the Nusselt correlation. Here
+   √                                                                                            Nuun,4 is the average Nusselt number within the thermally undeveloped
+        2𝛼
+𝑚=           .                                                                     (29)         regime for four-sided heating; Nudev,4 represents the average Nusselt
+      𝜆cp 𝑊w
+                                                                                                number within the thermally developed regime for four-sided heating;
+Four-sided heating. For four-sided heating scenarios, the contribution of                       𝐿∗ch depicts the dimensionless thermal channel length; 𝐿∗th means the
+the base is included. The fin section is divided into three domains, as                         dimensionless thermal entry length.
+illustrated in Fig. 3. The thermal resistance network is approximated                               For three-sided heating, the average Nusselt number is calculated as
+by 𝑛seg discrete segments being connected. In this case, the cross-                             follows:
+sectional area through which heat diffuses within the walls and the                                      Nudev,3
+base is assumed to be identical. By assuming a continuous summation of                          Nu3 =              ⋅ Nu4 ,                                                 (37)
+thermal resistances, the following expression is employed to calculate                                   Nudev,4
+the equivalent thermal resistance of segment 𝑖:                                                 which assumes that the ratio of Nusselt numbers for three- and four-
+         ⎧ 𝑅                                                                                    sided heating are identical to the ratio when the flow is thermally
+                     + 𝑅conv,seg               𝑖=1
+         ⎪ cond,seg                                                                             developed, as demonstrated by Phillips [33]. Here Nudev,3 is the average
+         ⎪             𝑅conv,seg ⋅𝑅seg,𝑖−1          𝑊ch +𝛥𝑥          𝑊ch +𝑊w +𝛥𝑥
+𝑅seg,𝑖 = ⎨ cond,seg + 𝑅
+           𝑅                                   𝑖≤             ∨ 𝑖≥                   ,          Nusselt number within the developed regime for three-sided heating
+                        conv,seg +𝑅seg,𝑖−1           2𝛥𝑥                  2𝛥𝑥
+         ⎪                                     𝑊ch +𝛥𝑥      𝑊 +𝑊 +𝛥𝑥                               The following relationship proposed by Lee and Garimella [34]
+         ⎪ 𝑅cond,seg + 𝑅seg,𝑖−1                        < 𝑖 < ch 2𝛥𝑥w
+         ⎩                                      2𝛥𝑥                                             to calculate the dimensionless thermal entrance length based on the
+                                                                                   (30)         channel’s AR is used:
+                                                                                                𝐿∗th = − 1.275 ⋅ 10−6 AR6 + 4.709 ⋅ 10−5 AR5                               (38)
+where 𝛥𝑥 is the segment thickness, 𝑅cond,seg depicts the segment con-
+duction resistance, 𝑅conv,seg means the segment convection resistance,                                 − 6.902 ⋅ 10−4 AR4 + 5.014 ⋅ 10−3 AR3
+and
+   {                     }                                                                             − 1.769 ⋅ 10−2 AR2 + 1.845 ⋅ 10−2 AR
+     𝑖 ∈ Z ∣ 1 ≤ 𝑖 ≤ 𝑛seg .                                                                            + 5.691 ⋅ 10−2 .
+   As illustrated in Fig. 3, the segment thickness is calculated by
+summing half the wall width (region I in purple), half the channel width                            The dimensionless thermal channel length is introduced as the ratio
+(region II in orange), and the channel height (region III in blue) over                         of the channel length to the product of the Reynolds number, Prandtl
+the number of segments 𝑛seg :                                                                   number, and hydraulic diameter [34]:
+       1 2
+        ∕ 𝑊w + 1∕2𝑊ch + 𝐻ch                                                                              𝐿ch
+𝛥𝑥 =                        .                                                      (31)         𝐿∗ch =          ,                                                  (39)
+               𝑛seg                                                                                    Re Pr 𝐷h
+
+                                                                                            6
+
+D.J.G. Kuiphuis et al.                                                                                                       Applied Thermal Engineering 262 (2025) 125220
+
+
+where the Prandtl number Pr is determined by:                                       Table 1
+     𝜂f ⋅ 𝑐p,f                                                                      Curve-fit constants for Eq. (50) based on friction factor data in the entrance region of
+Pr =           .                                                        (40)        rectangular ducts provided by Phillips [38]. Table taken from [37].
+        𝜆f
+                                                                                     AR          Constants
+   The following correlation for the average Nusselt number for ther-                            𝐶5           𝐶6            𝐶7          𝐶8           𝐶9          𝐶10
+mally undeveloped flow in the case of four-sided heating is pro-
+                                                                                     1.0         141.97       −7.0603       2603        1431.7       14 364      −220.77
+vided [34]:                                                                          2.0         142.05       −5.4166       1481        1067.8       13 177      −108.52
+      ( )            1                                                               5.0         142.1        −7.3374       376.69      800.92       14 010      −33.894
+Nuun,4 𝐿∗ =                    + 𝐶4 ,                            (41)
+             𝐶1 ⋅ (𝐿∗ )𝐶2 + 𝐶3                                                       ≥ 10.0      286.65       25.701        337.81      1091.5       26 415      8.4098
+
+which is valid for 1 ≤ AR ≤ 10. The constants 𝐶1 to 𝐶4 are given
+as: 𝐶1 = −2.757 ⋅ 10−3 AR3 + 3.274 ⋅ 10−2 AR2 − 7.464 ⋅ 10−5 AR1 + 4.476,
+𝐶2 = 6.391 ⋅ 10−1 , 𝐶3 = 1.604 ⋅ 10−4 AR2 − 2.622 ⋅ 10−3 AR1 + 2.568 ⋅ 10−2 ,       Laminar flow. Shah and London [35] provided the following relation-
+                         1            1
+and 𝐶4 = 7.301 − 1.311⋅10  + 1.519⋅10   − 6.094 .                                   ship for the fully developed laminar friction factor based on the AR of
+                     AR1        AR2       AR3
+    When the flow is thermally developed, the following Nusselt corre-              rectangular ducts:
+                                                                                               (                                                 )
+lation is provided for the case of four-sided heating [34]:                               96         1.3553 1.9467 1.7012 0.9564 0.2537
+               (                                                         )          𝑓D =      ⋅ 1−          +       −          +        −          .   (49)
+                                                                                          Re           AR         2        3         4         5
+                     2.0421 3.0853 2 2.4765 3 1.0578 4 0.1861 5                                                AR      AR         AR        AR
+Nudev,4 = 8.235 1 −         +            −         +          −            ,
+                       AR        AR           AR       AR         AR                    Kandlikar et al. [37] recommended the use of Eq. (50) to estimate
+                                                                        (42)        the apparent friction factor across different ARs as a function of the
+                                                                                    dimensionless hydrodynamic length. This function is developed from
+and for the case of three-sided heating [35]:                                       friction factor data in the entrance region of rectangular ducts provided
+               (                                         )
+                     1.883 3.767 2 5.814 3 5.361 4 2.0 5                            by Phillips [38].
+Nudev,3 = 8.235 1 −        +        −         +    −       .            (43)                                      ( )1∕2
+                      AR      AR       AR       AR   AR                                                 𝐶5 + 𝐶7 𝐿+         + 𝐶9 𝐿+
+                                                                                               1                     ch          ch
+Turbulent flow. In the turbulent regime, the influences stemming from               𝑓D,app =            (     )                  ( )3∕2 ,                (50)
+                                                                                              Re 1 + 𝐶 𝐿+      1∕2
+                                                                                                      6    ch
+                                                                                                                   + 𝐶8 𝐿ch + 𝐶10 𝐿+
+                                                                                                                         +
+                                                                                                                                    ch
+the channel’s shape, thermal entrance length, and whether subjected
+to three- or four-sided heating are less pronounced on the average                  where 𝐿+ ch
+                                                                                                is the dimensionless hydrodynamic length. Constants 𝐶5
+convection HTC. Therefore, the average Nusselt number is determined                 to 𝐶10 in Eq. (50) depend on the AR and are listed in Table 1. In
+using the Gnielinksi correlation [36]:                                              cases where the channel AR is not covered by the curve fit, linear
+        ( )
+          𝑓                    [    (     ) ]                                       interpolation is utilized.
+          8
+              (Re − 1000) Pr          𝐷h 2∕3
+Nu =           √ (           )  1 +            ,                  (44)                  The dimensionless hydrodynamic length is determined by [37]:
+                                      𝐿ch
+      1 + 12.7 𝑓8 Pr 2∕3 − 1                                                          +     𝐿ch
+                                                                                    𝐿ch =        .                                                 (51)
+                                                                                          Re 𝐷h
+where factor 𝑓 is calculated from [36]:
+   [                    ]−2
+𝑓 = 1.82 log (Re) − 1.64    .                                           (45)        Turbulent flow. Phillips [38] presented an equation for the Darcy fric-
+                                                                                    tion factor to cover both the undeveloped and developed flow regions:
+Transitional flow. Both laminar and turbulent correlations are applica-                          (    )𝐶
+ble for estimating the Nusselt number at Re equal to 2300. Yet, at this             𝑓D,app = 𝐶11 Re+ 12 ,                                             (52)
+Reynolds number, the turbulent value is roughly two times larger than                                    4.06448⋅𝐷h
+the laminar Nusselt number. This disparity results in a discontinuity               where 𝐶11 = 0.3716 +     𝐿ch
+                                                                                                                    , and
+                                                                                                         0.32930⋅𝐷h
+in the Nusselt number function. In this study, it is assumed that the                   𝐶12 = −0.26800 −            . For rectangular channel geometries in
+                                                                                                             𝐿ch
+regime is fully turbulent for Re ≥ 3500. For the transition regime with             the turbulent regime, Jones Jr. [39] suggested the following modified
+2300Re < 3500, the average Nusselt number is linearly interpolated:                 Reynolds number:
+                  (              )                                                         (                         )
+      Re − 2300                                                                              2     11     2 ⋅ AR − 1
+Nu =             ⋅ Nut ur − Nulam + Nulam ,                        (46)             Re+ =      +        ⋅              ⋅ Re.                        (53)
+         1200                                                                                3 24 ⋅ AR        AR
+where Nulam is the average Nusselt number applicable for laminar flow,              Transitional flow. Similar to the thermal model, within the transitional
+and Nut ur depicts the average Nusselt number for turbulent flow.                   flow regime, the Darcy friction is linearly interpolated using laminar
+                                                                                    and turbulent values:
+2.3. Hydrodynamic model                                                                   Re − 2300 (                  )
+                                                                                    𝑓D =             ⋅ 𝑓D,t ur − 𝑓D,lam + 𝑓D,lam ,                      (54)
+                                                                                             1200
+   The total pressure drop across the cold plate module is calculated               where 𝑓D,lam is the Darcy friction factor applicable for laminar flow,
+according to:                                                                       and 𝑓D,t ur depicts the Darcy friction factor for turbulent flow.
+𝛥𝑃mod = 𝑛p,ser ie ⋅ 𝛥𝑃cell ,                                            (47)
+                                                                                    2.4. Validation and verification
+where the pressure drop across the cold plate unit cell 𝛥𝑃cell is deter-
+mined by:
+                                                                                       The THM performance is verified and validated by assessing both
+         𝑓D 𝜌f 𝑢2avg
+𝛥𝑃cell =             𝐿ch ,                                         (48)             the estimated thermal resistance and pressure drop of the microchannel
+           2𝐷h                                                                      sections. These two parameters form the foundation for the model’s
+where 𝑓D is the Darcy friction factor.                                              other predictions, including the temperature of the electronic packages,
+                                                                                    the temperature difference across the packages, and the pressure drops
+2.3.1. Friction factor                                                              across the cold plate modules. Besides, the relative error estimate for
+    The Darcy friction factor is contingent on whether the flow is                  an entire cold plate module matches that of a single cold plate unit cell.
+assumed to be hydrodynamically developed at the inlet. If not, the                  This occurs because the relative errors accumulate in a linear manner
+pressure drop is also affected by effects arising from the undeveloped              throughout the series, leading to an overall relative error that remains
+region, which is accounted for by the apparent Darcy friction factor                consistent. In the validation and verification study, an error margin of
+𝑓D,app .                                                                            10% compared to numerical simulations was preferred for practical
+
+                                                                                7
+
+D.J.G. Kuiphuis et al.                                                                                                           Applied Thermal Engineering 262 (2025) 125220
+
+                                                                                      Table 2
+                                                                                      Model validation study.
+                                                                                       Parameter                        Experiment [40]     THM                Numerical
+                                                                                       𝑅cell             (K/W)          0.399               0.427 (7.1%)       0.403 (1.6%)
+                                                                                       𝛥𝑃cell            (kPa)          6.2                 6.1 (2.4%)         6.0 (3.3%)
+
+
+
+
+                                                                                         Notably, within the given design space, no manifold configurations
+                                                                                      were identified for CNC machining that could meet the pressure drop
+                                                                                      requirement. Consequently, a third fabrication method is included
+                                                                                      to evaluate different manifold configurations: micro-milling of cop-
+                                                                                      per. This method adheres to the same manufacturing constraints as
+                                                                                      micro-milling of aluminum and operates under the assumption of high
+                                                                                      thermal contact resistance with the cover plate, therefore employing
+                                                                                      the three-sided heating approach.
+
+                                                                                      Model definition. The numerical model of the straight micro-milled alu-
+                                                                                      minum configuration is illustrated in Fig. 5. Similar models are utilized
+Fig. 4. Overview of the experimental setup from Zhang et al. [40]. Adapted with       for the other configurations. Manifold configurations are modeled with
+modifications for clarity.                                                            inlet and outlet ports at the bottom, and their port dimensions are
+                                                                                      adjusted to achieve a VR of unity, see Eq. (7). The thermal conductivity
+                                                                                      of the TIM element is modeled to match the one-dimensional thermal
+use during the initial design process. However, in cases where this                   characteristics of Eq. (20).
+threshold could not be consistently met, an error margin of up to 15%
+                                                                                      Governing equations. A three-dimensional conjugate heat transfer
+was considered acceptable.
+                                                                                      model is employed to simulate both heat transfer and fluid flow
+    The thermal resistance and pressure drop for multiple cases are
+                                                                                      phenomena. The analysis is conducted under steady-state conditions,
+calculated and compared with bespoke numerical MultiPhysics Model
+                                                                                      assuming incompressible laminar flow throughout the model. Turbu-
+(MPM) simulations using COMSOL Multiphysics® 5.6. Moreover, to
+                                                                                      lence models are not utilized because all optimal configurations operate
+validate both the THM and numerical simulations, the experiment con-
+                                                                                      within the laminar flow regime. However, turbulence models are
+ducted by Zhang et al. [40] was modeled and results were compared.
+                                                                                      included in the framework for potential application in cases involving
+    The discrepancies between studies are quantified using the follow-
+ing relative error function:                                                          higher mass flows for example. Additionally, thermal radiation and
+    (         )                                                                       viscous dissipation are disregarded, and a continuum assumption is
+      𝑓2 − 𝑓1
+𝑒=              ⋅ 100%,                                           (55)                applied. The heat transfer within the fluid domain is governed by the
+         𝑓1
+                                                                                      following equation:
+where 𝑓1 and 𝑓2 are the values of parameters for two datasets.
+                                                                                      𝜌f 𝑐p,f 𝑢⃖⃗f ⋅ ∇𝑇f = 𝜆f ∇2 𝑇f ,                                                   (56)
+2.4.1. Experimental database
+                                                                                      where 𝑢⃖⃗f represents the coolant velocity vector, and 𝑇f means the
+    The experimental study by Zhang et al. [40] involved an aluminum
+                                                                                      temperature in the fluid domain.
+heat sink with 21 straight channels. The experimental setup is shown
+                                                                                         The equation describing steady-state heat conduction in the solid
+in Fig. 4. The electronic package dissipated 60 W of heat. To make the
+                                                                                      domains is as follows:
+experiment compatible with both models, some assumptions are made.
+The heat sink conductivity is assumed at 238 W∕m K since copper                       𝜆s ∇2 𝑇s = 0.                                                                     (57)
+was used. Besides, water properties are taken at 20 ◦ C. Moreover,
+hydrodynamically undeveloped flow at the inlet is assumed, given that                 where 𝑇s is the temperature in the solid domain. The continuity equa-
+the coolant constricts when flowing from a reservoir into the channels.               tion and the Navier–Stokes equations for incompressible fluids are used
+Also, three-sided heating is assumed, because an acrylic cover plate is               to solve the governing equations for the fluid domain.
+fastened by four screws and sealed with a Viton O-ring.                                   The material and thermophysical properties are considered to be
+                                                                                      temperature-independent and are taken at the average temperature
+2.4.2. Numerical verification                                                         between the microchannel section inlet and outlet.
+    Multiple models were generated using a brute-force search algo-
+                                                                                      Boundary conditions. The TIM experiences a uniform and constant
+rithm to identify the optimal WR, AR, number of coolant lines 𝑛cl ,
+                                                                                      heat flux from the top. Symmetry conditions are employed wherever
+substrate thickness 𝛿sub , number of grooves 𝑛gr , and footprint area
+                                                                                      feasible to minimize the computational time for manifold and straight
+𝐴ms . The algorithm aimed at minimizing the package temperature of
+                                                                                      configurations. The temperature and heat flux of the fluid at the fluid–
+the last-cooled package 𝑇p,np,ser ie while adhering to the module mass
+                                                                                      solid interface equals those of the solid. The fluid temperature at the
+flow rate requirement, the module pressure drop requirement, and size
+                                                                                      inlet is set to the inlet temperature of the last-cooled package, and the
+constraints. The CGR of both manifold and serpentine configurations
+                                                                                      outflow boundary condition is set at the channel outlet. The remaining
+were iteratively adjusted until the optimal coolant distribution is fully
+                                                                                      outer boundaries are thermally isolated. The fluid velocity is uniformly
+serial (𝑛cl = 1) or fully parallel (𝑛cl = 𝑛p ).
+    The straight and serpentine configuration models are tailored for                 distributed at the inlet of the channels, while the outlet pressure is
+two distinct manufacturing methods: micro-milling of aluminum, with                   maintained at zero. Along the channel walls, a non-slip boundary
+a minimum channel width of 0.2 mm, a minimum wall width of                            condition is set.
+0.3 mm, and a maximum AR of 3, and CNC machining aluminum, with
+a minimum channel width of 2 mm, a minimum wall width of 1.6 mm                       3. Model validity
+and a maximum AR of 4. A negligible thermal contact resistance with
+the cover plate is assumed for both methods, hence employing the                          The findings from the THM and numerical simulation demonstrate
+four-sided heating method.                                                            satisfactory agreement with the experimental outcomes, as highlighted
+
+                                                                                  8
+
+D.J.G. Kuiphuis et al.                                                                                                            Applied Thermal Engineering 262 (2025) 125220
+
+
+
+
+                             Fig. 5. Coolant, cold plate, and TIM subdomains of the numerical model straight micro-milled aluminum configuration.
+
+
+                   Table 3
+                   Comparison of thermal resistance of a cold plate unit cell (𝑅cell ) and pressure drop across the microchannel section (𝛥𝑃cell ) obtained by
+                   Thermal-Hydrodynamic Model and numerical simulations for various manifold, straight, and serpentine configurations.
+                    Configuration                             Optimal model characteristics                Numerical          THM
+                                                              𝑛g r   Re       IR      De                   𝑅cell     𝛥𝑃cell   𝑅cell            𝛥𝑃cell
+                                                              (–)    (–)      (–)     (–)                  (K∕W)     (kPa)    (K∕W)            (kPa)
+                    Micro-milled aluminum        CGR = 4      23      149     0.60    –                    10.99       4.6    1.04 (5.1%)      3.1 (32.7%)
+                    Micro-milled copper          ’’           88       31     0.06    –                     0.70       7.1    0.71 (2.3%)      6.3 (12.2%)
+                    Micro-milled aluminum        CGR = 1∕7    63       40     –       29                    1.46     203.3    1.30 (9.7%)      200.0 (1.6%)
+                    CNC machined aluminum        ’’            7     1185     –       1071                  1.01      13.7    1.19 (17.5%)     6.3 (54.4%)
+                    Micro-milled aluminum        CGR = 1      47       59     –       –                     1.05      26.3    1.12 (6.9%)      25.0 (4.8%)
+                    CNC machined aluminum        ’’            1     2242     –       –                     1.18       2.9    1.50 (27.7%)     3.1 (9.2%)
+
+
+
+in Table 2. The THM estimates a 7.1% higher thermal resistance com-                         (micro-milling of aluminum), the THM exhibits an underestimation
+pared to the experimental results, and the predicted pressure drop de-                      of the pressure drop by 32.7%. Conversely, for the same CGR with
+viates by 2.4%. The numerical simulation estimates a 1.6% higher ther-                      IR = 0.06 (micro-milling of copper), the pressure drop underestimation
+mal resistance compared to the experimental results, and the predicted                      reduces to 12.2%. This is due to the impact of the IR at low Reynolds
+pressure drop deviates by 3.3%.                                                             numbers, in which both IRs result from the fixation of VR = 1.
+    Table 3 highlights three cases with two designs sharing an identical                        The resulting pressure distribution diagrams of the two manifold
+CGR (4, 1∕7, and 1). Note that for each case, the THM is used to find an                    configurations are presented in Fig. 7. The figure illustrates the impact
+optimal configuration after which this configuration was modeled nu-                        of the IR on the pressure drop. For the case with IR = 0.60, the
+merically. The key parameters of these models are listed in Table 3. For                    pressure drop is primarily concentrated at the in- and outlet ports due
+the micro-milled copper manifold, micro-milled aluminum straight, and                       to the fluid turning 90◦ . The THM however neglects this effect and
+micro-milled aluminum serpentine configurations, the THM provides                           only accounts for a pressure drop due to flow in the straight sections.
+comparable thermal resistance and pressure drop results to the nu-                          Conversely, for the case where IR = 0.06, a more gradual pressure
+merical simulations, while for micro-milled aluminum manifold, CNC                          drop is observed along the channel, indicating the more predominant
+machined aluminum straight, and CNC machined aluminum serpentine                            influence of the straight section on pressure drop. Hence, manifold
+configurations, the THM results significantly surpassed the considered                      configurations characterized by a higher IR exhibit a higher error
+10% validity range.                                                                         estimate in pressure drop at small Reynolds numbers.
+    The results show a pronounced impact of manifold in- and outlet                             The verification study revealed that the THM’s pressure drop esti-
+ports on the THM estimates. The impact of the inlet and outlet ports                        mations showed relative discrepancies exceeding 10% for all manifold
+can be correlated to the IR of the design, as defined in Eq. (6). A large                   configurations. As a result, an error margin of up to 15% was consid-
+IR implies that the inlets and outlets occupy and influence a substantial                   ered for estimating the pressure drop of manifold configurations. The
+portion of the straight microchannel section length. Additionally, the                      configuration with an IR of 0.13 (shown in Fig. 6) is the configuration
+error estimate of the THM is affected by the serpentine bends, whose                        with the largest IR for which the relative discrepancy remains below
+impact can be associated with the magnitude of the Dean number, as                          15.0%, with the underestimation in pressure drop being 14.0%. Thus,
+given in Eq. (12). A high Dean number indicates significant secondary                       the validity of the correlations employed by the THM in estimating
+flow effects, which enhance mixing and disrupt the boundary layer,                          the pressure drop across manifold microchannels remains within a 15%
+affecting pressure drop and heat transfer characteristics. Lastly, the                      margin of error when IR ≤ 0.13 and VR = 1 at small Reynolds numbers.
+number of grooves also impacts the error estimate of the THM, as their
+magnitude influences the validity of the assumption of a uniform HTC                        3.2. Impact of serpentine bends on pressure drop
+made for heat spreading across the microchannels. As shown in Fig. 6,
+an increase in the IR and Dean number, and a decrease in the number                            The THM shows the largest relative difference in pressure drop
+of grooves amplify the relative discrepancies between the THM and                           error estimate for the serpentine CGR = 1∕7 configurations, with an
+numerical simulations. The impact of these characteristics is further                       underestimation of 54.4% when De = 1071 (CNC aluminum) and 1.6%
+discussed in the next sections.                                                             when De = 29 (micro-milling of aluminum), as highlighted in Table 3.
+                                                                                               The pressure drop resulting from the serpentine bends is neglected
+3.1. Impact of manifold in- and outlets on pressure drop                                    by the THM. Fig. 8 depicts pressure distributions for these config-
+                                                                                            urations, revealing that the largest pressure drops are observed in
+  Two manifold CGR = 4 configurations with both a low Reynolds                              the bent regions for the case with De = 1071. This is attributed to
+number are highlighted in Table 3. For the configuration with IR = 0.60                     the increased friction caused by the centrifugal force acting on the
+
+                                                                                        9
+
+D.J.G. Kuiphuis et al.                                                                                                          Applied Thermal Engineering 262 (2025) 125220
+
+
+
+
+Fig. 6. Relative discrepancy in pressure drop and thermal resistance estimation between the Thermal-Hydrodynamic Model and numerical simulations due to variations in the IR,
+Dean number, and number of grooves.
+
+
+                                                                                            the cases with a Dean number ranging between 23 and 41, lower
+                                                                                            error estimations of pressure drop up to 2.8% are observed. Hence, for
+                                                                                            serpentine configurations with a Dean number below 40, the pressure
+                                                                                            drop estimate error is observed to stay within a 10% margin.
+
+                                                                                            3.3. Impact of number of grooves on heat spreading
+
+                                                                                                Noteworthy is the overestimation of 27.7% in thermal resistance
+                                                                                            observed for the straight configuration with 𝑛gr = 1 (CNC machining).
+                                                                                            While, the overestimation is less pronounced for the case with 𝑛gr = 47
+                                                                                            (micro-milling of aluminum), with 6.9%, as highlighted in Table 3.
+                                                                                                The number of grooves impacts the assumption regarding the heat-
+                                                                                            spreading capability. Since a uniform overall HTC at the bottom of the
+                                                                                            substrate is assumed, this assumption aligns more closely with cases
+                                                                                            with a high number of grooves. Conversely, in the case of a single
+                                                                                            groove, heat travels a much shorter distance than the THM assumes.
+                                                                                            Hence, a relatively low number of grooves leads to overestimating the
+                                                                                            thermal spreading resistance.
+                                                                                                This claim is supported by Fig. 9, illustrating the heat flux distribu-
+                                                                                            tions for both cases. For the case with 𝑛gr = 1, the heat distribution lines
+                                                                                            curve towards the center line where the single groove is positioned,
+                                                                                            thereby diminishing the heat traveling distance. In contrast, in the case
+                                                                                            with 𝑛gr = 47, the heat flux is more evenly spread across the channels
+                                                                                            and the heat transfer path is better estimated.
+                                                                                                In this study, the smallest number of grooves found to maintain the
+                                                                                            relative discrepancy in thermal resistance estimate below 10% is 23. In
+                                                                                            this case, the thermal resistance is overestimated by 5.1%.
+
+                                                                                            4. Application example
+
+                                                                                               To demonstrate the applicability of the THM for the design of
+                                                                                            cold plates with multiple heat sources, a case study is presented. This
+Fig. 7. Pressure distribution for two manifold CGR = 4 configurations. Results shown        case study integrates the THM with a brute-force search algorithm
+are from the numerical model.                                                               that systematically explores combinations of distribution schemes and
+                                                                                            microchannel configurations. By evaluating these combinations, the
+                                                                                            algorithm identifies the configuration that minimizes cooling power
+fluid when changing direction around the bend, thereby introducing                          consumption while adhering to a predefined set of design constraints.
+so-called Dean vortices.                                                                    While the brute-force search is effective, other strategies such as in-
+    The case with De = 29 shows a more constant pressure gradient                           tegrated design methods [41] with broader optimization variables and
+along the channels, as shown in Fig. 8. Here, the impact of the bends is                    advanced algorithms can also be applied, showcasing the THM’s adapt-
+less due to the predominant effect of the long and straight regions and                     ability and robustness for complex thermal management challenges.
+the small Reynolds number. Therefore, the impact on the pressure drop
+estimation is more pronounced for cases with large Dean numbers due                         4.1. Case definition
+to secondary flow patterns that are becoming more influential.
+    As shown in Fig. 6, for the serpentine configurations with high Dean                       In this case study, the initial design of a cold plate designed to
+numbers between 783 and 893, the THM shows an underestimation                               accommodate 100 electronic packages, each measuring 5 mm in width
+of pressure drop of 24.1% and 53.4% respectively. In contrast, for                          and length and dissipating 20 W of heat, is reviewed. The substrate
+
+                                                                                       10
+
+D.J.G. Kuiphuis et al.                                                                                                              Applied Thermal Engineering 262 (2025) 125220
+
+
+                                                                                                the efficient use of the coolant’s heat capacity and cause significant
+                                                                                                pressure drops, while excessively low flows result in large temperature
+                                                                                                gradients across electrical components, negatively affecting operational
+                                                                                                efficiency. A maximum package temperature was imposed to prevent
+                                                                                                overheating, ensuring effective thermal management, while tempera-
+                                                                                                ture uniformity was prioritized to ensure similar high performance and
+                                                                                                comparable long-term degradation across all electronic packages. Fi-
+                                                                                                nally, microchannel geometry was constrained to optimize heat transfer
+                                                                                                and flow distribution, ensuring manufacturability and system practi-
+                                                                                                cality. The pressure drop across the entire cold plate module must fall
+                                                                                                between a minimum of 0.5 and a maximum of 5 bar. The package tem-
+                                                                                                peratures must not exceed 55 ◦ C, and the temperature difference across
+                                                                                                packages cannot exceed 5 K. Furthermore, the coolant flow rate is
+                                                                                                constricted to 310 l/h. The microchannel sections are characterized by
+                                                                                                a maximum allowable width and length of 42 mm. Moreover, the min-
+                                                                                                imum allowable channel width and wall width are both 0.2 mm, and
+                                                                                                the maximum allowable AR is 3 due to micro-milling manufacturing
+                                                                                                constraints.
+
+                                                                                                4.3. Method
+
+                                                                                                    To maximize the channel heat transfer area, the width and length of
+                                                                                                the microchannel section and the AR are set to their maximum allow-
+                                                                                                able values, while the channel width and wall width are minimized.
+                                                                                                    Various design solutions are explored by the THM, including dis-
+                                                                                                tribution schemes ranging from fully serial (𝑛cl = 1) to fully in
+                                                                                                parallel (𝑛cl = 𝑛p ), with symmetrical hybrid schemes in between.
+                                                                                                Furthermore, manifold (CGR = 2, 4, and 6), straight (CGR = 1), and
+                                                                                                serpentine (CGR = 1∕3, 1∕5, and 1∕7) configurations are assessed. These
+                                                                                                configurations are selected on compatibility with the maximum number
+                                                                                                of grooves of 105, to maximize heat transfer area and reduce pressure
+                                                                                                drops.
+                                                                                                    Finally, the optimal configuration is selected based on minimal
+                                                                                                pressure drop, thereby minimizing the required cooling power of the
+                                                                                                system.
+
+                                                                                                4.4. Results and discussion
+
+                                                                                                    Fig. 10 presents an overview of the three key performance metrics–
+                                                                                                maximum package temperature, temperature uniformity across pack-
+                                                                                                ages, and cold plate module pressure drop–as well as the thermal
+                                                                                                resistances of the last-cooled package.
+                                                                                                    Fig. 10(a) demonstrates that there is no significant correlation be-
+                                                                                                tween the CGR and the maximum package temperature. Transitioning
+                                                                                                from a manifold with a CGR of 6 to a serpentine with CGR of 1∕7
+                                                                                                results in a maximum temperature reduction of 0.4 ◦ C when cooling
+                                                                                                in series (𝑛cl = 1). Although nondiscrimination, the slight reduction
+                                                                                                is attributed to a higher channel mass flow rate for the serpentine
+                                                                                                CGR = 1∕7 configuration, placing the design into the turbulent flow
+                                                                                                regime (with Re equal to 15,400), thereby increasing the convective
+                                                                                                HTC.
+                                                                                                    The choice of the coolant distribution scheme strongly influences
+Fig. 8. Pressure distribution for two serpentine CGR = 1∕7 configurations. Results shown
+are from the numerical model.
+                                                                                                the maximum package temperature. The largest change is observed
+                                                                                                for the serpentine CGR = 1∕7 configuration, reducing the maximum
+                                                                                                package temperature with of 1.7 ◦ C when transitioning from parallel
+                                                                                                (𝑛cl = 𝑛p ) to serial cooling (𝑛cl = 1). This is attributed to a reduction in
+thickness is fixed to 5 mm and assumed to be of aluminum with a
+                                                                                                thermal spreading and convection resistances, as highlighted in blue
+thermal conductivity of 170 W∕m K. Coolant is flown through the
+channels with an inlet temperature of 20 ◦ C. The TIM is assumed to                             and yellow respectively in Fig. 10(b). In this figure, the fluid inlet
+possess an overall HTC of 𝑘TIM = 50 k W∕m2 K, derived from a specific                           temperature is expressed as an equivalent thermal resistance (shown in
+indium-based TIM.                                                                               green) relative to the cold plate inlet temperature, to show the impact
+                                                                                                on the maximum package temperature. Although the figure suggests
+4.2. Constraints                                                                                that the most notable changes are observed in capacitance resistance
+                                                                                                and fluid inlet temperature (shown in purple and green, respectively)
+    To ensure the practicality and reliability of operation, four key                           as a function of the number of coolant lines, they are interrelated and
+parameters were constrained. The pressure drop was limited to ensure                            counterbalance each other. When the capacitance resistance decreases
+proper coolant distribution by the pump. The coolant flow rate mod-                             with more serial-oriented cooling, this positive effect is offset by an
+ule’s coolant flow rate is predefined. Excessively high flow rates hinder                       increase in the fluid inlet temperature of the last-cooled package.
+
+                                                                                           11
+
+D.J.G. Kuiphuis et al.                                                                                                         Applied Thermal Engineering 262 (2025) 125220
+
+
+
+
+                         Fig. 9. Heat flux distribution of the straight configuration for two cases. Results shown are from the numerical model.
+
+
+    Hence, the coolant distribution scheme primarily influences the                     that meet requirements for temperature uniformity, pressure drop, and
+thermal spreading and convection resistances. As the number of coolant                  maximum package temperature.
+lines decreases, channel mass flow increases, leading to enhanced                           This strategy, illustrated in Fig. 11, eliminates the necessity to
+convective HTCs, thereby reducing thermal spreading and convection                      evaluate the entire design space. The initial design starts with the
+resistances.                                                                            manifold configuration having the highest CGR in conjunction with
+    Fig. 10(c) illustrates that maximizing the number of coolant lines                  a fully parallel distribution scheme. This configuration should satisfy
+(𝑛cl → 𝑛p ) results in zero temperature differences across packages. This               the temperature uniformity criterion; otherwise, no solution within the
+is because there are no disparities in coolant inlet temperatures across                design space is present. If the total pressure drop falls outside the
+the packages when cooling is 100% parallel. The parabolic behavior of                   specified limits, the CGR is iteratively reduced until the pressure drop
+the temperature difference across packages as a function of the number                  requirement is met. If the maximum package temperature requirement
+of coolant lines results from the absolute change in local mass flow. This              is also satisfied, this configuration is compared with the current op-
+change is the largest when shifting from fully in parallel to the adjacent              timum configuration. The optimum is selected based on yielding the
+more serial-oriented hybrid scheme, thereby most significantly increas-                 minimum pressure drop. Following this comparison, the CGR is not
+ing the fluid inlet temperature of the last-cooled package. Also illus-                 further reduced; however, the CGR is reset to its minimum, and the
+trated by the figure is the fact that the microchannel configuration does               number of coolant lines is reduced to the next feasible distribution
+not affect the coolant inlet temperature, hence no correlation between                  scheme. This step prevents the evaluation of lower CGRs for the given
+CGR and the maximum difference in package temperature is evident.                       number of coolant lines that invariably result in higher pressure drops
+    Finally, Fig. 10(d) indicates that decreasing both the CGR and                      than previous configurations for the same number of coolant lines. This
+the number of coolant lines increases the total pressure drop across                    method continues until a configuration is found that does not meet
+the module. The channel mass flow increases when CGR is decreased                       the temperature uniformity requirement, indicating either that further
+because fewer channels are present, concentrating the coolant flow to                   exploration of the design space is unnecessary or that the entire design
+the remaining channels. Similarly, reducing the number of coolant lines                 space has been thoroughly explored.
+results in more serial cooling and increases the channel mass flow.                         Using this procedure, the serpentine CGR = 1∕5 configuration with
+Thus, both parameters are critical for controlling the pressure drop.                   𝑛cl = 50 with a module pressure drop of 0.5 bar is identified as optimal.
+                                                                                        To find this optimum only 30 out of the total 63 configurations had to
+4.5. Selection of the optimal configuration                                             be evaluated.
+                                                                                            Analysis of Fig. 10(a) reveals that all configurations maintain a
+   Analysis of the total design space has led to the development of                     maximum package temperature below 55 ◦ C (red surface) due to max-
+an optimization strategy that focuses on identifying configurations                     imized heat transfer area. The orange dots indicate configurations
+
+                                                                                   12
+
+D.J.G. Kuiphuis et al.                                                                                                               Applied Thermal Engineering 262 (2025) 125220
+
+
+
+
+Fig. 10. Performance characteristics of assessed configurations, spanning from serial to parallel distribution schemes, alongside microchannel configurations encompassing manifold
+(CGR = 2, 4, and 6), straight (CGR = 1), and serpentine (CGR = 1∕3, 1∕5, and 1∕7). Results are established using the Thermal-Hydrodynamic Model.
+
+
+                                                                                             that meet this specific requirement. The green dots indicate configura-
+                                                                                             tions meeting all three requirements: maximum package temperature,
+                                                                                             temperature uniformity, and module pressure drop. In the charts de-
+                                                                                             picting temperature uniformity and module pressure drop, the red dots
+                                                                                             represent configurations that did not meet the specific requirement.
+                                                                                             As shown in Fig. 10(c), only configurations with a more parallel-
+                                                                                                                       (             )
+                                                                                             oriented cooling scheme 10 ≤ 𝑛cl ≤ 100 meet the requirement of keep-
+                                                                                             ing the temperature difference across packages below 5 K (red surface).
+                                                                                             Fig. 10(d) shows the module pressure drop for all combinations, with
+                                                                                             the yellow surface depicting the minimum pressure drop requirement
+                                                                                             and the red surface the maximum. It appears that seven other ser-
+                                                                                             pentine configurations would have met all constraints, with respective
+                                                                                             pressure drops ranging from 1.0 to 2.6 bar.
+
+                                                                                             5. Conclusion
+
+                                                                                                 This study presents a novel analytical tool that provides a rapid
+                                                                                             and practical alternative to conventional simulation-based methods for
+                                                                                             evaluating the thermal performance of manifold, straight, and ser-
+                                                                                             pentine microchannel configurations in multi-heat source cold plate
+                                                                                             designs. By streamlining the initial design process, the Thermal Hydro-
+                                                                                             dynamic Model facilitates the rapid identification of optimal cooling
+                                                                                             solutions that satisfy system requirements. The model represents a
+                    Fig. 11. Cooling scheme optimization strategy.                           significant advancement in thermal management system design for
+                                                                                             high-tech industries and serves as a valuable asset for both researchers
+                                                                                             and engineers.
+                                                                                                 The findings underscore the considerable potential of the model
+                                                                                             for assessing the package temperature, temperature uniformity across
+
+                                                                                        13
+
+D.J.G. Kuiphuis et al.                                                                                                    Applied Thermal Engineering 262 (2025) 125220
+
+
+packages, thermal resistances, and pressure drop of the microchannel             Data availability
+cold plate module. The study has assessed the validity of the results,
+with the goal of maintaining an error margin of no more than 10%                    https://data.mendeley.com/datasets/gwnt75p22n/1.
+compared to numerical simulations. Pressure drop estimates for straight
+channels consistently fall within this margin, while for serpentine
+                                                                                 References
+microchannels this accuracy is achieved when the configurations have
+a Dean number of no more than 40. For manifold configurations, the
+                                                                                  [1] D. Jafari, W.W. Wits, The utilization of selective laser melting technology on heat
+error margin of 10% for the pressure drop estimate is not guaranteed,                 transfer devices for thermal energy conversion applications: A review, Renew.
+and the margin was increased to 15%. This threshold is met when                       Sustain. Energy Rev. 91 (2018) 420–442.
+the Inlet Ratio is up to 0.13 and the Velocity Ratio is maintained at             [2] Z. Zhang, X. Wang, Y. Yan, A review of the state-of-the-art in electronic cooling,
+                                                                                      e-Prime - Adv. Electr. Eng. Electron. Energy 1 (2021) 100009.
+unity for low Reynolds numbers. Additionally, for thermal resistance
+                                                                                  [3] S. Sohel Murshed, C. Nieto de Castro, A critical review of traditional and
+estimations, the study finds that designs require no less than 23 grooves             emerging techniques and fluids for electronics cooling, Renew. Sustain. Energy
+to ensure the 10% error margin.                                                       Rev. 78 (2017) 821–833.
+    The utility of the model is demonstrated through a practical exam-            [4] M.M.R. Kiran K. Ambatipudi, Analysis of conjugate heat transfer in microchannel
+                                                                                      heat sinks, Numer. Heat Transfer A 37 (7) (2000) 711–731.
+ple showcasing the ability to rapidly gain insights into microchannel
+                                                                                  [5] R. Beach, W. Benett, B. Freitas, D. Mundinger, B. Comaskey, R. Solarz, M.
+designs. The results demonstrate that the coolant distribution scheme                 Emanuel, Modular microchannel cooled heatsinks for high average power laser
+has a significant impact on the maximum package temperature, with                     diode arrays, IEEE J. Quantum Electron. 28 (4) (1992) 966–976.
+serial cooling reducing the temperature by lowering thermal spreading             [6] M.G. Khan, A. Fartaj, A review on microchannel heat exchangers and potential
+                                                                                      applications, Int. J. Energy Res. 35 (7) (2011) 553–582.
+and convection resistances. No strong correlation is found between the
+                                                                                  [7] A. Mohammed Adham, N. Mohd-Ghazali, R. Ahmad, Thermal and hydrodynamic
+Channel-Groove Ratio and the maximum package temperature, though                      analysis of microchannel heat sinks: A review, Renew. Sustain. Energy Rev. 21
+a slight reduction is observed when transitioning to a more turbulent                 (2013) 614–622.
+flow regime when the Channel-Groove ratio is reduced. Moreover, max-              [8] A. Abidi, A. Ahmadi, M. Enayati, S.M. Sajadi, H. Yarmand, A. Ahmed, G.
+                                                                                      Cheraghian, A review of the methods of modeling multi-phase flows within
+imizing the number of coolant lines eliminates temperature differences
+                                                                                      different microchannels shapes and their applications, Micromachines 12 (9)
+across packages due to the packages receiving the coolant at the same                 (2021) 1113.
+inlet temperature. Additionally, both a lower Channel-Groove Ratio and            [9] D. Tuckerman, R. Pease, High-performance heat sinking for VLSI, IEEE Electron
+fewer coolant lines increase the total pressure drop by concentrating                 Device Lett. 2 (5) (1981) 126–129.
+                                                                                 [10] X. Peng, G. Peterson, Convective heat transfer and flow friction for water flow in
+the coolant flow, highlighting the need for careful selection of these
+                                                                                      microchannel structures, Int. J. Heat Mass Transfer 39 (12) (1996) 2599–2608.
+parameters to balance thermal performance and pressure drop. The                 [11] H. Wu, P. Cheng, An experimental study of convective heat transfer in silicon
+ability to gain these insights almost instantaneously accelerates the                 microchannels with different surface conditions, Int. J. Heat Mass Transfer 46
+initial concept design process, enabling quick, insightful evaluations                (14) (2003) 2547–2556.
+                                                                                 [12] H. Wang, J.W. Rose, Film Condensation in Horizontal Microchannels: Effect of
+compared to time-consuming simulation-based approaches.
+                                                                                      Channel Shape, in: International Conference on Nanochannels, Microchannels,
+    By combining the model with the proposed optimization strategy,                   and Minichannels, 2005, pp. 729–735.
+it is possible to identify the optimal coolant distribution scheme and           [13] A. Sakanova, C.C. Keian, J. Zhao, Performance improvements of microchannel
+microchannel configuration that results in a cooling power reduction                  heat sink using wavy channel and nanofluids, Int. J. Heat Mass Transfer 89
+                                                                                      (2015) 59–74.
+of 2.0 to 5.2 times compared to other configurations within the design           [14] G. Xia, J. Jiang, J. Wang, Y. Zhai, D. Ma, Effects of different geometric structures
+space. Remarkably, this optimization required calculating performance                 on fluid flow and heat transfer performance in microchannel heat sinks, Int. J.
+for less than 50% of all configurations, further highlighting the effi-               Heat Mass Transfer 80 (2015) 439–447.
+ciency of the Thermal Hydrodynamic Model in expediting the initial               [15] R. Vinoth, B. Sachuthananthan, A. Vadivel, S. Balakrishnan, A.G.S. Raj, Heat
+                                                                                      transfer enhancement in oblique finned curved microchannel using hybrid
+concept design phase.                                                                 nanofluid, Int. J. Therm. Sci. 183 (2023) 107848.
+                                                                                 [16] H. Shafeie, O. Abouali, K. Jafarpur, G. Ahmadi, Numerical study of heat transfer
+                                                                                      performance of single-phase heat sinks with micro pin-fin structures, Appl.
+5.1. Future work
+                                                                                      Therm. Eng. 58 (1) (2013) 68–76.
+                                                                                 [17] A. Gönül, A. Okbaz, N. Kayaci, A. Selim Dalkilic, Flow optimization in a
+    The criteria of the Dean number and Inlet ratio not exceeding 40                  microchannel with vortex generators using genetic algorithm, Appl. Therm. Eng.
+and 0.13 respectively, with the number of grooves being at least 23                   201 (2022) 117738.
+                                                                                 [18] A.F. Al-Neama, N. Kapur, J. Summers, H.M. Thompson, An experimental and
+and the Velocity Ratio being unity, offer valuable insights into the                  numerical investigation of the use of liquid flow in serpentine microchannels for
+accuracy of the Thermal Hydrodynamic Model. It is anticipated that                    microelectronics cooling, Appl. Therm. Eng. 116 (2017) 709–723.
+incorporating a larger number of cases could extend the range of                 [19] K. Yang, C. Zuo, A novel multi-layer manifold microchannel cooling system for
+validity to higher Dean numbers and Inlet Ratios, as well as lower                    concentrating photovoltaic cells, Energy Convers. Manage. 89 (2015) 214–221.
+                                                                                 [20] H. Shen, H. Liu, X. Shao, G. Xie, C.-C. Wang, Thermofluids performances on
+numbers of grooves. Hence, future endeavors concerning the model                      innovative design with multi-circuit nested loop applicable for double-layer
+will focus on determining the thresholds at which the thermal and                     microchannel heat sinks, Appl. Therm. Eng. 219 (2023) 119699.
+hydrodynamic performance exceeds the 10% error estimate.                         [21] H. Shen, Z. Zhang, X. Ge, H. Liu, G. Xie, C.-C. Wang, Thermal analysis and
+                                                                                      experimental verification on double-layer microchannel heat sinks with impact
+                                                                                      jet nested arrays, Int. J. Heat Mass Transfer 209 (2023) 124169.
+CRediT authorship contribution statement                                         [22] X. Cao, X. Lan, S. Gao, C.-C. Wang, H. Shen, Thermal-dynamic analysis research
+                                                                                      on the designed impingement-jet double-layer nested microchannel heat sinks
+                                                                                      with vertical truncated bifurcation, Appl. Therm. Eng. 243 (2024) 122585.
+   D.J.G. Kuiphuis: Writing – original draft. M.J. Terpstra: Supervi-            [23] G. Lu, Y. Ye, J. Wang, B. Jiao, Y. Kong, R. Liu, Embedded manifold microchannel
+sion, Writing – review and editing. W.W. Wits: Writing – review and                   cooling for chiplet thermal management, in: 2024 23rd IEEE Intersociety Con-
+editing. W. Rohlfs: Supervision, Writing – review and editing.                        ference on Thermal and Thermomechanical Phenomena in Electronic Systems,
+                                                                                      ITherm, 2024, pp. 1–5.
+                                                                                 [24] G. Bognár, G. Takács, P.G. Szabó, A novel approach for cooling chiplets
+Declaration of competing interest                                                     in heterogeneously integrated 2.5-d packages applying microchannel heatsink
+                                                                                      embedded in the interposer, IEEE Trans. Compon. Packag. Manuf. Technol. 13
+                                                                                      (8) (2023) 1155–1163.
+    The authors declare that they have no known competing finan-                 [25] R. van Erp, G. Kampitsis, E. Matioli, Efficient microchannel cooling of multiple
+cial interests or personal relationships that could have appeared to                  power devices with compact flow distribution for high power-density converters,
+influence the work reported in this paper.                                            IEEE Trans. Power Electron. 35 (7) (2020) 7235–7245.
+
+
+                                                                            14
+
+D.J.G. Kuiphuis et al.                                                                                                                  Applied Thermal Engineering 262 (2025) 125220
+
+
+[26] X. Wei, Y. Joshi, M.K. Patterson, Experimental and numerical study of a stacked            [34] P.-S. Lee, S.V. Garimella, Thermally developing flow and heat transfer in
+     microchannel heat sink for liquid cooling of microelectronic devices, J. Heat                   rectangular microchannels of different aspect ratios, Int. J. Heat Mass Transfer
+     Transfer 129 (10) (2007) 1432–1444.                                                             49 (17) (2006) 3060–3067.
+[27] M.K. Moharana, G. Agarwal, S. Khandekar, Axial conduction in single-phase                  [35] R.K. Shah, A.L. London, Laminar flow forced convection in ducts: A source
+     simultaneously developing flow in a rectangular mini-channel array, Int. J.                     book for compact heat exchanger analytical data, in: Advances in Geophysics,
+     Therm. Sci. 50 (6) (2011) 1001–1012.                                                            Academic Press, 1978.
+[28] G. Wang, L. Hao, P. Cheng, An experimental and numerical study of forced                   [36] V. Gnielinski, New equations for heat and mass transfer in turbulent pipe and
+     convection in a microchannel with negligible axial heat conduction, Int. J. Heat                channel flow, Int. Chem. Eng. 16 (2) (1976) 359–367.
+     Mass Transfer 52 (3) (2009) 1070–1074.                                                     [37] S. Kandlikar, S. Garimella, D. Li, S. Colin, M.R. King, Heat Transfer and Fluid
+[29] Y.-T. Yang, F.-H. Lai, Numerical study of flow and heat transfer characteristics of             Flow in Minichannels and Microchannels, Elsevier, 2005.
+     alumina-water nanofluids in a microchannel using the lattice Boltzmann method,             [38] R.J. Phillips, Forced-convection, liquid-cooled, microchannel heat sinks (Master’s
+     Int. Commun. Heat Mass Transfer 38 (5) (2011) 607–614.                                          thesis), Massachusetts Institute of Technology, 1987.
+[30] Y.-T. Yang, F.-H. Lai, Lattice Boltzmann simulation of heat transfer and fluid             [39] O.C. Jones Jr., An improvement in the calculation of turbulent friction in
+     flow in a microchannel with nanofluids, Heat Mass Transfer 47 (10) (2011)                       rectangular ducts, J. Fluids Eng. 98 (2) (1976) 173–180.
+     1229–1240.                                                                                 [40] H. Zhang, D. Pinjala, T. Wong, K. Toh, Y. Joshi, Single-phase liquid cooled
+[31] K.C. Cheng, F.P. Yuen, Flow visualization studies on secondary flow patterns                    microchannel heat sink for electronic packages, Appl. Therm. Eng. 25 (10) (2005)
+     in straight tubes downstream of a 180 deg bend and in isothermally heated                       1472–1487.
+     horizontal tubes, J. Heat Transfer 109 (1) (1987) 49–54.                                   [41] W.W. Wits, J. Jauregui-Becker, F.E. van Vliet, G. te Riele, Developing an
+[32] S. Lee, Constriction/spreading resistance model for electronics packaging, in:                  integrated design strategy for chip layout optimization, in: Proc. 21st CIRP Des.
+     Proceedings of ASME/JSME Thermal Engineering Conference, Vol. 4, 1995.                          Conf. Korea 2011 Interdiscip. Des, 2011, pp. 55–62.
+[33] R.J. Phillips, Microchannel heat sinks, Adv. Therm. Model. Electron. Compon. 2
+     (3) (1990) 109–184.
+
+
+
+
+                                                                                           15

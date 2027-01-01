@@ -1,0 +1,116 @@
+{
+  "as_of": ", America/Los_Angeles",
+  "what_this_is": "A reuse/recapture headroom audit from on-record honesty and already-logged first-order hooks only. Not a new ev. Not a measured close. Not a headline move.",
+  "inventorship": "100% the project. review is not a co-inventor.",
+  "ceiling_rule": "recapture <= unused leftover (never more than the unused return you started with; never over-unity)",
+  "summary": {
+    "question": "?",
+    "short_answer": "Correct: none of the reuse/recapture methods have been shown, by a real measurement, to have hit the unused-leftover ceiling. Several on-record first-order hooks sit clearly below that ceiling. Remaining paper headroom is not a promised ev bump, is still bounded by recapture <= unused leftover, and needs_measurement. No over-unity. Official leftovers 1.875 vs 2.8, 1.167, and 1.198 / 1.258 are not moved.",
+    "any_shown_maxed_by_measurement": false,
+    "any_at_unused_leftover_ceiling": false,
+    "official_figures_moved": false
+  },
+  "levers": [
+    {
+      "knob": "HRECAP1",
+      "what": "Standing recapture rule (): never drop a small unused return; gather, store, and route unused returns through existing loops and converters.",
+      "ceiling": "recapture <= unused leftover (never more than the unused return you started with; never over-unity)",
+      "on_record_captured": "No measured or first-order captured fraction is on the record. The rule aims to gather unused returns, but conversion and storage losses always count.",
+      "at_ceiling": false,
+      "shown_maxed_by_measurement": false,
+      "paper_headroom": "Unknown numeric amount (needs_measurement). Not shown at the ceiling. Even a perfect effort cannot honestly reach 100% of unused leftover, because conversion and storage losses always count. That remaining gap is not a promised ev bump.",
+      "notes": "Explicitly does not invent an e_st cut or move unique-worst 1.875 toward 2.8."
+    },
+    {
+      "knob": "HHARV1",
+      "what": "Waste-heat harvest + store + reuse loop via thermoelectric (TEG) conversion ().",
+      "ceiling": "Recovered electrical energy <= waste-heat energy carried (a slice of unused heat). Never all of the heat. Remaining heat must still be dumped.",
+      "on_record_captured": "On-record honesty: TEGs recover only a slice; efficiency is typically single-digit percent (public TEG class). Exact eta needs_sim. No invented the-device eta this run.",
+      "at_ceiling": false,
+      "shown_maxed_by_measurement": false,
+      "paper_headroom": "Yes, clearly below the unused-heat ceiling on the on-record description (typical single-digit percent vs up to 100% of the heat carried). Exact remaining headroom needs_measurement. Most leftover heat is still not converted and must still be rejected. This is not a promised ev bump toward 2.8.",
+      "notes": "Does not add sustained bandwidth and does not remove the need to dump the remaining heat."
+    },
+    {
+      "knob": "HPEND1",
+      "what": "Pendulum-style energy exchange: recover a fraction of slow-down / tune energy (already-logged first-order hook).",
+      "ceiling": "Recovered energy <= e_tune (the unused/diverted tune energy). Exchange, not creation.  'boost without adding' is not adopted.",
+      "on_record_captured": {
+        "source": "s4b_his_physics.apply_pendulum (already on the record; not a new ev)",
+        "fraction_of_e_tune": {
+          "worst": 0.05,
+          "mid": 0.2,
+          "best": 0.4
+        },
+        "not_recovered_fraction_of_e_tune": {
+          "worst": 0.95,
+          "mid": 0.8,
+          "best": 0.6
+        }
+      },
+      "at_ceiling": false,
+      "shown_maxed_by_measurement": false,
+      "paper_headroom": "Yes, on the existing hook: worst recovers 5% of e_tune (95% of that slice not recovered), mid 20% (80% not recovered), best 40% (60% not recovered). The hook also forbids erasing the rest of the energy budget. Remaining headroom is not a new leftover ev and needs_measurement to be real.",
+      "notes": "Applies only to e_tune, not to all unused system energy."
+    },
+    {
+      "knob": "HSTORE1 / HPWR1 family (including HD1F / HD1G in the same energy-balance)",
+      "what": "Stores and chargers as loop-funding / peak-shave buffers. A store gives back only what was put in, minus round-trip losses.",
+      "ceiling": "Energy returned <= energy stored (the unused leftover that was put into the store). Sustained cap stays heat-gated.",
+      "on_record_captured": {
+        "source": "s4b_his_physics.ETA_RT and apply_power_and_stores (already on the record; public-class battery/cap bound, not a new ev)",
+        "round_trip_eta": {
+          "worst": 0.7,
+          "mid": 0.85,
+          "best": 0.92
+        },
+        "unreturned_fraction": {
+          "worst": 0.3,
+          "mid": 0.15,
+          "best": 0.08
+        }
+      },
+      "at_ceiling": false,
+      "shown_maxed_by_measurement": false,
+      "paper_headroom": "Round-trip is not 100% of stored energy on the existing hook: worst 70% returned (30% lost), mid 85% (15% lost), best 92% (8% lost). That remaining gap is typical storage loss, not free leftover waiting to be claimed as a new ev. Closing it toward 100% needs_measurement and cannot honestly reach a lossless 100%.",
+      "notes": "Burst/peak funding is already energy-balanced with eta_rt. Delivery recover is only a worst-case PDN slack (0.06) on the existing hook; mid/best are treated as already delivery-matched to thermal."
+    },
+    {
+      "knob": "HREUSE1",
+      "what": "When every bit is needed, unneeded bits are bounced back, diverted, or stored for later use (/).",
+      "ceiling": "Credit only bits later actually used, and only up to that leftover. Cannot recover energy already spent on the fetch. Return-trip / handling energy is a cost.",
+      "on_record_captured": "No invented later-use / hit rate is on the record. Unique-worst one-of-a-kind traffic cannot assume a high later-hit rate. A real test is later-use rate and total energy per useful unique bit.",
+      "at_ceiling": false,
+      "shown_maxed_by_measurement": false,
+      "paper_headroom": "Not shown at the ceiling. Numeric captured-vs-ceiling is not on the record (needs_measurement). Headroom exists only where leftover bits are later actually used; it is not a free e_st cut and is not assumed high in the unique-worst case.",
+      "notes": "Related prefetch / store / harvest knobs are not double-counted."
+    },
+    {
+      "knob": "HDVPOW1",
+      "what": "Energy-door combination: recapture, harvest loops, visual/light harvesting, and digital efficiency (more work per joule) through the hybrids and Syldrun ().",
+      "ceiling": "Same standing ceiling: recapture and conversion both have efficiency below 100%; no free energy; no over-unity.",
+      "on_record_captured": "No invented watts or efficiency number. On-record honesty: this can narrow the energy-door gap (1.875 vs 2.8) but, without a real measured sim, does not close it and does not move the headline.",
+      "at_ceiling": false,
+      "shown_maxed_by_measurement": false,
+      "paper_headroom": "Not shown at the ceiling. Amount needs_sim / needs_measurement. Not a promised numeric bump.",
+      "notes": "Digital or visual power is not a new energy source."
+    },
+    {
+      "knob": "HCONV1 / HPCONV1 (related loops, not harvest)",
+      "what": "Converter / prism-converter pairs around a gate. Related to the recapture loops but these are conversion stages, not unused-return harvest.",
+      "ceiling": "Each converter pass is under 100%. They add insertion loss, energy, heat, and latency; they do not create recapture headroom.",
+      "on_record_captured": "Not a recapture-of-unused-leftover lever. Efficiency below 1 is on the record as a cost, not as unused leftover waiting to be gathered.",
+      "at_ceiling": false,
+      "shown_maxed_by_measurement": false,
+      "paper_headroom": "Not applicable as unused-leftover recapture. These stages cost energy; they are not maxed reuse methods sitting below a harvest ceiling.",
+      "notes": "Listed so they are not mistaken for unused-return harvest."
+    }
+  ],
+  "related_buffers_not_harvest": [
+    {
+      "knob": "HCATCH1 / HFRONTBUF1 / HDEPOT1 / HMINISTO1",
+      "what": "Catch, front buffer, depot, mini-stores: hold-and-forward buffers or routers, not unused-return harvest.",
+      "note": "Each is pass-through <= 100% of what was supplied. They are not scored as recapture of unused leftover and are not 'maxed reuse methods.'"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "title": "- public-property illustrations, including derived electronics combinations",
+  "inventorship": "100% the project. review is not a co-inventor.",
+  "honesty": {
+    "illustration_only": true,
+    "official_ev": false,
+    "headline_moved": false,
+    "cards_remain_open": true,
+    "u_at_most_1": true,
+    "each_pass_under_100_percent": true,
+    "recapture_at_most_unused_leftover": true,
+    "no_free_capacity": true,
+    "no_brand_new_mechanism_without_trace": true,
+    "leftovers_unchanged": {
+      "path_cap": 1.167,
+      "store_feed": "1.198 / generous 1.258",
+      "CARD1_mid": "4.888 vs 5.000",
+      "CARD1_best": "18.476 vs 21.238",
+      "energy_door": "1.875 vs 2.8"
+    }
+  },
+  "item-1444": {
+    "sources": [
+      " words",
+      "#179 HTETRIS1 / HPATTRN1"
+    ],
+    "tetris": {
+      "header_frac": 0.08,
+      "reorder_loss": 0.05,
+      "gappy_base_useful": 0.8,
+      "gappy_tetris_useful": 0.874,
+      "gappy_helps": true,
+      "already_packed_base": 0.95,
+      "already_packed_tetris": 0.92,
+      "already_packed_hurts": true,
+      "note": "Gain only from filling idle slots or gaps after header/tag overhead, reassembly buffer/latency, and reorder cost. u at most 1. No free capacity."
+    },
+    "better_pattern": {
+      "snr_lin": 15.0,
+      "shannon_bits_per_symbol": 4.0,
+      "binary": 1.0,
+      "pam4_useful": 1.96,
+      "pam8_useful": 2.55,
+      "pam16_attempt_useful": 2.2,
+      "exceeds_shannon": false,
+      "compress_mix_gain": 1.25,
+      "incompressible_gain": 1.0,
+      "note": "Line coding / modulation / compression. Gain bounded by Shannon capacity and the noise margin. Compression only helps compressible data. Public techniques standing alone are not the."
+    }
+  },
+  "item-1445": {
+    "sources": [
+      " words",
+      "#180 HPULCTRL1",
+      "#10 pulsed laser",
+      "#155 energy-per-bit",
+      "#179 HPATTRN1"
+    ],
+    "shannon_bits_per_symbol": 4.0,
+    "base_R32_1bit": 32.0,
+    "multilevel_2bit_same_R": 62.72,
+    "shorter_pulses_R80_electronics_32": 32.0,
+    "shorter_pulses_R80_electronics_64_dispersion_50": 50.0,
+    "use_for_all_overdrives_slow_region": 28.8,
+    "use_for_specific_matches_slow_region": 32.0,
+    "electronics_bottleneck_holds": true,
+    "energy_per_bit_index_base": 1.0,
+    "energy_per_bit_index_multilevel": 1.15,
+    "note": "Per-region best pulse control is bounded by Shannon/noise, dispersion/pulse spreading, endpoint SerDes/DAC/ADC as the real bottleneck, and energy per bit. Applying a faster format than a region's electronics can launch or receive does not raise useful throughput."
+  },
+  "__derived_from_existing": {
+    "D1_per_region_pulse": {
+      "sources": [
+        "#180 HPULCTRL1",
+        "#179 HPATTRN1",
+        " words: use for all or specific areas"
+      ],
+      "fast_region_matched": 50.0,
+      "slow_region_matched": 32.0,
+      "slow_region_if_use_for_all": 28.8,
+      "specific_areas_beats_use_for_all_on_slow": true,
+      "raises_electronics_ceiling": false
+    },
+    "D2_tetris_into_multilevel_pulses": {
+      "sources": [
+        "#179 HTETRIS1",
+        "#180 HPULCTRL1",
+        "#166 carpool bundling as related, not a duplicate"
+      ],
+      "gappy_tetris_useful_unit": 0.874,
+      "multilevel_rate": 62.72,
+      "combined_illustration_rate": 54.81728,
+      "exceeds_electronics_or_shannon": false,
+      "helps_gappy_vs_unpacked_binary": true
+    },
+    "D3_converter_steering_with_tax": {
+      "sources": [
+        "#176 HCONVMTR1",
+        "#178 HNEUTCV1",
+        "#173 HCHGLANE1 / HRDMARK1",
+        " words"
+      ],
+      "marks_only": 0.916,
+      "oe_tax_0_10": 0.9118,
+      "helps": false,
+      "photons_cannot_be_charged": true
+    },
+    "D4_recapture_toward_energy_per_bit": {
+      "sources": [
+        "#119 recapture standing rule",
+        "#155 pinhole energy-per-bit",
+        "#176 HCONVMTR1"
+      ],
+      "unused_leftover": 0.2,
+      "eta": 0.25,
+      "recapture": 0.05,
+      "exceeds_leftover": false,
+      "raises_rate_ceiling": false,
+      "note": "Recapture offsets leftover energy only. Each pass under 100%. Does not invent a faster endpoint."
+    },
+    "D5_metered_endpoint_control": {
+      "sources": [
+        "#176 HMETER1",
+        " words"
+      ],
+      "no_meter_overshoot_useful": 0.9,
+      "metered_control_useful": 0.97,
+      "meter_is_throughput_multiplier": false
+    },
+    "D6_fuse_regulator_protection": {
+      "sources": [
+        "#175 HFUSEBX1",
+        " words: inner door regulator or fuse box"
+      ],
+      "useful_during_trip": 0.9,
+      "raises_throughput_ceiling": false,
+      "note": "A fuse or regulator is protection, not a throughput multiplier. It can lower useful while open. No invented lifetime number."
+    },
+    "D7_stack_with_syldrun_control_only": {
+      "sources": [
+        "#180 HPULCTRL1",
+        "#179 HTETRIS1 / HPATTRN1",
+        "#119 recapture",
+        "#176 HCONVMTR1",
+        "HSYLCTL1 control-layer only (: use all my stuff; : words, ideas n methods)"
+      ],
+      "per_region_pulse_still_electronics_or_dispersion_capped": true,
+      "gappy_packing_helps_only_with_gaps_after_overhead": true,
+      "recapture_energy": 0.05,
+      "syldrun_invents_capacity": false,
+      "raises_official_leftovers": false
+    },
+    "remaining_gap": {
+      "gap": "None of the cited source rows invents a new endpoint SerDes, DAC, or ADC, or a new device family that raises that electronics-bandwidth ceiling or that removes fragility by a mechanism with no trace to the words.",
+      "becomes_hint_free_solving_card": true,
+      "derived_combos_are_his": true,
+      "brand_new_mechanism_added": false
+    },
+    "closes_CARD1_or_store_feed": false
+  },
+  "any_combo_closes_CARD1_or_store_feed_on_paper": false,
+  "all_still_need_bench_measurement": true
+}

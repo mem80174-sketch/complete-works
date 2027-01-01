@@ -1,0 +1,223 @@
+<html><head><meta charset="utf-8"><title>PN-9B specification</title><style>body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.45;margin:22mm 20mm}table{border-collapse:collapse;font-size:8.6pt;width:100%}td,th{border:1px solid #777;padding:2px 4px;vertical-align:top}th{background:#eee}h1{font-size:15pt}h2{font-size:12.5pt}h3{font-size:11.5pt}pre{white-space:pre-wrap;border:1px solid #999;padding:4px;font-size:10pt;background:#f6f6f6}</style></head><body><h1>PROVISIONAL APPLICATION FOR PATENT</h1>
+<p><strong>Docket:</strong> JX-PPA-038 (PN-9B) · <strong>Inventor:</strong> the project, California</p>
+<h2>TITLE</h2>
+<p>Plug-in memory stick family for stacked memory towers: a memory-slot stick with an interface bridge, an own-protocol plug-in module, and an on-package path, each offered with and without control-layer gating, with tower count and height sized to the slot link</p>
+<h2>1. CROSS-REFERENCE TO RELATED APPLICATIONS</h2>
+<p>This application incorporates by reference in their entirety the following U.S. provisional applications of the same inventor:</p>
+<ul>
+<li>PPA-1: U.S. Provisional Application No. 64/204,907</li>
+<li>PPA-2: U.S. Provisional Application No. 64/204,951</li>
+<li>PPA-3: U.S. Provisional Application No. 64/204,976</li>
+<li>PPA-4: U.S. Provisional Application No. 64/204,991</li>
+<li>PPA-5: U.S. Provisional Application No. 64/205,008</li>
+<li>PPA-6: U.S. Provisional Application No. 64/205,021</li>
+<li>PPA-14: U.S. Provisional Application No. 64/205,094</li>
+<li>PPA-15: U.S. Provisional Application No. 64/205,101</li>
+<li>PPA-16: U.S. Provisional Application No. 64/205,358</li>
+<li>PPA-17: U.S. Provisional Application No. 64/206,028</li>
+<li>PPA-18: U.S. Provisional Application No. 64/206,175</li>
+<li>PPA-19: U.S. Provisional Application No. 64/209,179</li>
+<li>PPA-20A: U.S. Provisional Application No. 64/209,196</li>
+<li>PPA-20B: U.S. Provisional Application No. 64/209,206</li>
+<li>PPA-20C: U.S. Provisional Application No. 64/209,170</li>
+<li>PPA-20D: U.S. Provisional Application No. 64/209,236</li>
+<li>PPA-FS-A: U.S. Provisional Application No. 64/205,038</li>
+<li>PPA-FS-B: U.S. Provisional Application No. 64/205,050</li>
+<li>PPA-FS-C: U.S. Provisional Application No. 64/205,061</li>
+<li>PPA-FS-D: U.S. Provisional Application No. 64/205,065</li>
+<li>PPA-FS-E: U.S. Provisional Application No. 64/205,075</li>
+<li>PPA-FS-F: U.S. Provisional Application No. 64/205,084</li>
+<li>PPA-FS-G: U.S. Provisional Application No. 64/205,090</li>
+<li>PN-3: U.S. Provisional Application No. 64/209,221</li>
+<li>PN-4: U.S. Provisional Application No. 64/209,213</li>
+<li>PN-6: U.S. Provisional Application No. 64/209,228</li>
+<li>PN-7: U.S. Provisional Application No. 64/209,246</li>
+<li>PN-8A: U.S. Provisional Application No. 64/209,401</li>
+<li>PN-8BC: U.S. Provisional Application No. 64/209,404</li>
+<li>PN-8D: U.S. Provisional Application No. 64/209,407</li>
+<li>PN-8E1: U.S. Provisional Application No. 64/209,409</li>
+<li>PN-8E2: U.S. Provisional Application No. 64/209,410</li>
+</ul>
+<p>the memory towers, including the optical hold-until-change store in a memory tower of 64/205,038 (PPA-FS-A) and the stacked towers of the other applications above, are the towers referred to here. Reference numerals in this application are 9300-9366 and do not reuse numerals of those applications or of the application JX-PPA-037.</p>
+<h2>2. FIELD</h2>
+<p>Computer memory: plug-in memory modules, memory-slot sticks, expansion-slot memory modules, and the build and test of a family of such modules offered as buyer tiers.</p>
+<h2>3. BACKGROUND</h2>
+<p>Public computers take memory as plug-in sticks in memory slots (for example DDR5 DIMM and SODIMM slots) or as modules in expansion slots (for example CXL memory modules on a PCIe link in E3.S drive form). Each slot has a link with a bandwidth ceiling and a power budget. the memory, including the optical hold-until-change towers of 64/205,038, was described for a computing package, with towers on a package and packages on a rack tray. Those towers are not in a stick form a buyer can plug into an ordinary computer.</p>
+<h2>4. SUMMARY</h2>
+<p>this tier is included. requested "Can my things make one tho?" , and chose to keep all three paths: "Test all three in the full run and keep them as tiers" (abc, ; A/B/C stick answer); ".". For smaller parts noted: "?" (#0785).</p>
+<p>The family has three paths, each a buyer tier, each made both with and without the control layer, and every lower tier stays selectable:</p>
+<ul>
+<li><strong>Path C (C tier 9301):</strong> public DDR5 sticks stay in the host slots and the towers sit on the host package.</li>
+<li><strong>Path A (M tier 9302):</strong> a memory-slot stick 9310 carries the towers behind an interface bridge 9314 so the stick presents as standard memory to the host.</li>
+<li><strong>Path B (P tier 9303):</strong> an own-protocol plug-in module 9320 (drive form) or add-in card 9326 carries the towers behind a protocol controller 9322 on an expansion link (for example CXL on PCIe).</li>
+</ul>
+<p>On each stick or module the number of towers 9353 and their height 9354 are chosen so that the towers' bandwidth reaches, and does not far exceed, the slot link ceiling 9351. A control layer 9340 gates idle towers and interface parts and reroutes idle and extra energy, in the words "Always reroute idles and extra energy appropriately".</p>
+<h2>5. BRIEF DESCRIPTION OF THE DRAWINGS</h2>
+<ul>
+<li>FIG. 1: the family of tiers C, M and P, each with and without the control layer.</li>
+<li>FIG. 2: path A stick, front view.</li>
+<li>FIG. 3: path A section with the tower height limit.</li>
+<li>FIG. 4: path B module and add-in card.</li>
+<li>FIG. 5: path C, public sticks plus towers on the host package.</li>
+<li>FIG. 6: the control layer gating towers and interface.</li>
+<li>FIG. 7: sizing the towers to the slot link.</li>
+<li>FIG. 8: the build chain from materials to tier.</li>
+</ul>
+<h2>6. DETAILED DESCRIPTION</h2>
+<p>Figures in this section are first-order model estimates (<strong>sim</strong>) built from public interface figures and the tower model. They are not measurements. Ranges are worst / mid / best. Every part may be made in a first (C), second (M) or third (P) version, and every lesser version stays selectable.</p>
+<h3>6.1 Family and tiers (FIG. 1)</h3>
+<p>The plug-in memory family 9300 has a C tier 9301, an M tier 9302 and a P tier 9303. Each is made in a with-control-layer and a without-control-layer version 9304. The existing optical package, laptop and edge cut-downs and the M and P package lines are kept 9305. Under the buyer-option rule 9306 every lower tier stays on sale.</p>
+<h3>6.2 Path A: memory-slot stick (FIG. 2, FIG. 3)</h3>
+<p><strong>Parts.</strong> The path A stick 9310 has:</p>
+<ol>
+<li>a module board 9311 (multilayer printed circuit board, high-Tg glass-epoxy laminate, copper planes for power and ground, impedance-controlled traces);</li>
+<li>an edge connector 9312 with gold-plated fingers in the slot's outline (for example a 288-pin DIMM or 262-pin SODIMM outline) and its key notch;</li>
+<li>memory towers 9313 of the incorporated applications;</li>
+<li>an interface bridge 9314 (a memory-interface PHY and bridge) between the towers and the edge connector, so the stick answers the host's memory commands;</li>
+<li>a register / clock driver 9315 where the slot standard uses one;</li>
+<li>a power manager 9316 that makes the tower and bridge rails from the slot supply;</li>
+<li>a configuration store 9317 that tells the host the stick's size and timing;</li>
+<li>a thermal pad 9307 and a heat spreader 9318 (aluminium or copper) over the towers.</li>
+</ol>
+<p><strong>Height.</strong> The towers, pad and spreader fit under the module height limit 9319 of the slot outline (about 31.25 mm for a DIMM and 30 mm for a SODIMM, public figures). Tower height in this application is a design choice. It is not yet modelled and is set by test.</p>
+<p><strong>Power (sim).</strong> With the towers sized to a DDR5-5600 link (44.8 GB/s), the towers use about 1.24 W (from the tower energy of about 3.47 pJ/bit). Public memory-interface energy is about 4.4, 11.6 and 27.7 pJ/bit (best / mid / worst), giving about 1.58 / 4.16 / 9.93 W in the bridge. A register / clock driver adds about 0.54 W (public figure). The stick then uses about 3.36 / 5.94 / 11.71 W without the control layer, against an observed DIMM operating range up to about 5.9 W (0.57 / 1.01 / 1.99x). With the control layer at a duty of 0.7 the mid case is about 4.32 W (0.73x), and the worst case at a duty of 0.5 is about 6.13 W (1.04x). At a DDR5-8000 link (64 GB/s) the mid case is 1.4x without the control layer, 1.01x at 0.7 and 0.75x at 0.5. Duty values are assumed.</p>
+<h3>6.3 Path B: own-protocol plug-in module and card (FIG. 4)</h3>
+<p><strong>Parts.</strong> The path B module 9320 has:</p>
+<ol>
+<li>a module connector 9321 in a drive-form outline (for example E3.S or E3.L);</li>
+<li>a protocol controller 9322 that speaks an expansion-link memory protocol (for example CXL on a PCIe 5.0 link) and runs the towers;</li>
+<li>memory towers 9323;</li>
+<li>a power stage 9324;</li>
+<li>a module case 9325 that also spreads heat.</li>
+</ol>
+<p>The x16 add-in card variant 9326 carries the same parts on a card with a card edge 9327.</p>
+<p><strong>Power (sim).</strong> Public PCIe 5.0 transceiver energy is about 11.4 pJ/bit. On an x8 link (31.5 GB/s each way) the link uses about 5.75 W with both directions loaded, and towers sized to that link use about 0.87 W. That leaves about 18.4 W for the controller core in a 25 W E3.S slot, and 33.4 W in a 40 W E3.S 2T slot. On an x16 card (63 GB/s) the link and towers use about 13.24 W, leaving about 61.8 W of a 75 W card budget. Controller core power is not public for the controllers checked, so it is set by test. A public CXL memory module of this drive form is rated about 27-31 W in total.</p>
+<h3>6.4 Path C: public sticks plus towers on the package (FIG. 5)</h3>
+<p>Path C 9330 has a host board 9335 with host memory slots 9334 holding public DDR5 sticks 9333, and a host package 9331 with towers on the host package 9332. This path fits as it is and is the C tier.</p>
+<h3>6.5 Control layer (FIG. 6)</h3>
+<p>The control layer 9340 has an activity monitor 9341 on the host link 9346. A tower gate 9342 idles towers that are not in use, and an interface gate 9343 idles bridge or link parts that are not in use. A reroute path 9344 for idle and extra energy sends saved power where it is needed. A with / without selector 9345 sets whether the control layer runs, so each path is made and sold in both versions, . The control layer can raise link use toward the ceiling but never above it.</p>
+<h3>6.6 Sizing the towers to the link (FIG. 7)</h3>
+<p>For each slot, the slot link ceiling 9351 is known: about 44.8 GB/s for DDR5-5600, 64 GB/s for DDR5-8000, 31.5 GB/s for PCIe 5.0 x8 and 63 GB/s for x16. The tower count 9353 and tower height 9354 are chosen so that the chosen tower bandwidth 9352 is the smallest that reaches the ceiling. A larger tower set would add power and height without adding speed. This follows the "?" (#0785)</p>
+<p><strong>Limit.</strong> Every path is capped by its slot link. The family is a capacity and buyer-option family, not a bandwidth family; the on-package towers stay the bandwidth tier.</p>
+<h3>6.7 Build chain (FIG. 8)</h3>
+<p>The build chain 9360 runs as follows.</p>
+<ol>
+<li><strong>Materials 9361:</strong> laminate, copper, gold finger plating, solder and underfill, thermal pad, aluminium or copper spreader, case metal, and the tower materials of the incorporated applications.</li>
+<li><strong>Parts 9362:</strong> towers, module boards, interface bridges or protocol controllers, register / clock drivers, power managers or power stages, configuration stores, connectors, spreaders and cases.</li>
+<li><strong>Subassemblies 9363:</strong> towers are tested as known-good tower sets of the chosen count and height.</li>
+<li><strong>Module assembly 9364</strong>, in this order:<ol>
+<li>fabricate and inspect the board;</li>
+<li>place and reflow the bridge or controller, the power parts and the configuration store;</li>
+<li>place and reflow the tested tower set, then underfill;</li>
+<li>program the configuration store;</li>
+<li>fit the thermal pad and spreader or case, and check the height limit;</li>
+<li>for path B, close the case or fit the card bracket.</li>
+</ol>
+</li>
+<li><strong>Test 9365:</strong><ol>
+<li>link training with a host;</li>
+<li>bandwidth against the link ceiling;</li>
+<li>power against the slot budget;</li>
+<li>temperature at steady load;</li>
+<li>height;</li>
+<li>each of these with the control layer on and off.</li>
+</ol>
+</li>
+<li><strong>Tier assignment 9366:</strong> each module is placed in its tier, C, M or P, with or without the control layer.</li>
+</ol>
+<h3>6.8 Connections</h3>
+<ul>
+<li>Edge connector 9312 to the bridge 9314: memory data, command, clock and power.</li>
+<li>Bridge 9314 or controller 9322 to the towers 9313 / 9323: board traces.</li>
+<li>Power manager 9316 or power stage 9324: slot supply to the rails.</li>
+<li>Configuration store 9317: to the host on the slot's side band.</li>
+<li>Control layer 9340: runs in the bridge or controller and on the host side.</li>
+</ul>
+<h3>6.9 Reference numerals</h3>
+<ul>
+<li>9300: plug-in memory family</li>
+<li>9301: C tier (path C)</li>
+<li>9302: M tier (path A)</li>
+<li>9303: P tier (path B)</li>
+<li>9304: with / without control-layer versions</li>
+<li>9305: kept existing memory lines</li>
+<li>9306: buyer-option rule</li>
+<li>9307: thermal pad</li>
+<li>9310: path A stick</li>
+<li>9311: module board</li>
+<li>9312: edge connector</li>
+<li>9313: memory tower</li>
+<li>9314: interface bridge (PHY)</li>
+<li>9315: register / clock driver</li>
+<li>9316: power manager</li>
+<li>9317: configuration store</li>
+<li>9318: heat spreader</li>
+<li>9319: module height limit</li>
+<li>9320: path B module</li>
+<li>9321: module connector</li>
+<li>9322: protocol controller</li>
+<li>9323: memory tower (path B)</li>
+<li>9324: power stage</li>
+<li>9325: module case</li>
+<li>9326: x16 add-in card variant</li>
+<li>9327: card edge</li>
+<li>9330: path C arrangement</li>
+<li>9331: host package</li>
+<li>9332: towers on host package</li>
+<li>9333: public DDR5 stick</li>
+<li>9334: host memory slot</li>
+<li>9335: host board</li>
+<li>9340: control layer</li>
+<li>9341: activity monitor</li>
+<li>9342: tower gate</li>
+<li>9343: interface gate</li>
+<li>9344: reroute path for idle and extra energy</li>
+<li>9345: with / without selector</li>
+<li>9346: host link</li>
+<li>9351: slot link ceiling</li>
+<li>9352: chosen tower bandwidth</li>
+<li>9353: tower count</li>
+<li>9354: tower height</li>
+<li>9360: build chain</li>
+<li>9361: materials</li>
+<li>9362: parts</li>
+<li>9363: subassemblies</li>
+<li>9364: module assembly</li>
+<li>9365: test</li>
+<li>9366: tier assignment</li>
+</ul>
+<h2>7. CLAIMS</h2>
+<ol>
+<li>
+<p>A plug-in memory module comprising: a module board having a connector configured to plug into a memory slot or an expansion slot of a host computer; one or more stacked memory towers carried on the module board; and an interface circuit between the memory towers and the connector that presents the memory towers to the host computer over the link of the slot; wherein the number of memory towers, the height of the memory towers, or both, are chosen so that the combined bandwidth of the memory towers reaches the bandwidth ceiling of the link of the slot.</p>
+</li>
+<li>
+<p>The plug-in memory module of claim 1, wherein the slot is a memory slot, the connector is a memory-stick edge connector, and the interface circuit is an interface bridge that answers memory commands of the host computer so that the module presents as memory of the slot's standard.</p>
+</li>
+<li>
+<p>The plug-in memory module of claim 1, wherein the slot is an expansion slot, and the interface circuit is a protocol controller that carries an own memory protocol over the expansion link, the module being in a drive form or an add-in card form.</p>
+</li>
+<li>
+<p>The plug-in memory module of claim 1, wherein the memory towers comprise optical hold-until-change storage elements.</p>
+</li>
+<li>
+<p>The plug-in memory module of claim 1, further comprising a control layer that idles memory towers and interface parts that are not in use and reroutes idle and extra energy, and a selector that turns the control layer on or off.</p>
+</li>
+<li>
+<p>The plug-in memory module of claim 2, wherein the memory towers, a heat spreader over the memory towers and a thermal pad between them fit under the module height limit of the memory-stick outline.</p>
+</li>
+<li>
+<p>A memory product family comprising at least two of: (a) a memory-slot stick according to claim 2; (b) an expansion-slot module according to claim 3; and (c) a host arrangement having public memory sticks in its memory slots and stacked memory towers on its host package; wherein the members are offered as buyer tiers, each lower tier remaining selectable.</p>
+</li>
+<li>
+<p>The memory product family of claim 7, wherein each member is offered both with and without a control layer that idles unused memory towers and interface parts.</p>
+</li>
+<li>
+<p>A method of making a plug-in memory module, comprising: making and testing stacked memory towers; choosing the number and height of the memory towers so that their combined bandwidth reaches the bandwidth ceiling of the link of a target slot; mounting an interface circuit and the chosen memory towers on a module board having a connector for the target slot; testing the module for bandwidth against the link ceiling and for power against the slot budget; and assigning the module to a buyer tier.</p>
+</li>
+<li>
+<p>The method of claim 9, wherein the testing is done both with a control layer that idles unused memory towers and interface parts turned on and with it turned off, and the module is assigned to a with-control-layer tier or a without-control-layer tier.</p>
+</li>
+</ol>
+<h2>8. ABSTRACT</h2>
+<p>A plug-in memory family carries the stacked memory towers in buyer tiers. A memory-slot stick holds the towers behind an interface bridge. An own-protocol module or card holds them behind a protocol controller on an expansion link. A host arrangement keeps public sticks with towers on the host package. Each is made with and without a control layer that idles unused towers and interface parts and reroutes idle energy. On each module, tower count and height are sized so the towers' bandwidth reaches the slot link ceiling.</p></body></html>

@@ -1,0 +1,257 @@
+{
+ "results": [
+  {
+   "name": "round trip 1 MB mode=raw gzip=False: restored tree identical (25 files)",
+   "ok": true,
+   "detail": "export 0.01s restore 0.01s image 1.0 MB"
+  },
+  {
+   "name": "no plaintext marker or file name inside the image",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one flipped bit in the middle is refused",
+   "ok": true,
+   "detail": "InvalidTag"
+  },
+  {
+   "name": "flipped bit in the header is refused",
+   "ok": true,
+   "detail": "InvalidTag"
+  },
+  {
+   "name": "flipped bit in the last byte is refused",
+   "ok": true,
+   "detail": "InvalidTag"
+  },
+  {
+   "name": "truncated image is refused",
+   "ok": true,
+   "detail": "ValueError"
+  },
+  {
+   "name": "image missing its last byte is refused",
+   "ok": true,
+   "detail": "ValueError"
+  },
+  {
+   "name": "trailing junk is refused",
+   "ok": true,
+   "detail": "ValueError"
+  },
+  {
+   "name": "changed version/flags is refused",
+   "ok": true,
+   "detail": "InvalidTag"
+  },
+  {
+   "name": "two chunks swapped (reorder) is refused",
+   "ok": true,
+   "detail": "InvalidTag"
+  },
+  {
+   "name": "a chunk duplicated over the next one is refused",
+   "ok": true,
+   "detail": "InvalidTag"
+  },
+  {
+   "name": "random wrong key #0 fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "random wrong key #1 fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "random wrong key #2 fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "random wrong key #3 fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "random wrong key #4 fails",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hostile tar member with ../ path is refused at restore",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "destroying only the key file (crypto-erase on a copy) leaves the image unreadable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "two of three key shares cannot open the image",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all three shares open the image",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "passphrase (scrypt) key derivation is repeatable and a wrong passphrase differs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "verified removal: image restores to the live digest, then the live safety box folder is gone",
+   "ok": true,
+   "detail": "25 files"
+  },
+  {
+   "name": "verified removal: no live file anywhere in the sandbox world still holds the box content",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "round trip 1 MB mode=raw gzip=True: restored tree identical (25 files)",
+   "ok": true,
+   "detail": "export 0.02s restore 0.01s image 1.0 MB"
+  },
+  {
+   "name": "round trip 1 MB mode=xor3 gzip=False: restored tree identical (25 files)",
+   "ok": true,
+   "detail": "export 0.00s restore 0.01s image 1.0 MB"
+  },
+  {
+   "name": "round trip 16 MB mode=raw gzip=False: restored tree identical (40 files)",
+   "ok": true,
+   "detail": "export 0.05s restore 0.05s image 16.0 MB"
+  },
+  {
+   "name": "round trip 16 MB mode=raw gzip=True: restored tree identical (40 files)",
+   "ok": true,
+   "detail": "export 0.38s restore 0.09s image 16.0 MB"
+  },
+  {
+   "name": "round trip 16 MB mode=xor3 gzip=False: restored tree identical (40 files)",
+   "ok": true,
+   "detail": "export 0.05s restore 0.05s image 16.0 MB"
+  },
+  {
+   "name": "round trip 64 MB mode=raw gzip=False: restored tree identical (88 files)",
+   "ok": true,
+   "detail": "export 0.24s restore 0.20s image 64.1 MB"
+  },
+  {
+   "name": "round trip 64 MB mode=raw gzip=True: restored tree identical (88 files)",
+   "ok": true,
+   "detail": "export 1.55s restore 0.45s image 64.0 MB"
+  },
+  {
+   "name": "round trip 64 MB mode=xor3 gzip=False: restored tree identical (88 files)",
+   "ok": true,
+   "detail": "export 0.21s restore 0.21s image 64.1 MB"
+  },
+  {
+   "name": "zero network events during every export / restore",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "zero process-start events during every export / restore",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "zero file writes outside the work folder (/tmp and /dev ignored)",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "perf": [
+  {
+   "mb": 1,
+   "mode": "raw",
+   "gzip": false,
+   "export_s": 0.00568079948425293,
+   "restore_s": 0.007470846176147461,
+   "image_mb": 1.0255556106567383,
+   "plain_mb": 1.025390625
+  },
+  {
+   "mb": 1,
+   "mode": "raw",
+   "gzip": true,
+   "export_s": 0.021774768829345703,
+   "restore_s": 0.006478548049926758,
+   "image_mb": 1.0018291473388672,
+   "plain_mb": 1.001664161682129
+  },
+  {
+   "mb": 1,
+   "mode": "xor3",
+   "gzip": false,
+   "export_s": 0.0036423206329345703,
+   "restore_s": 0.00558781623840332,
+   "image_mb": 1.0255556106567383,
+   "plain_mb": 1.025390625
+  },
+  {
+   "mb": 16,
+   "mode": "raw",
+   "gzip": false,
+   "export_s": 0.05444169044494629,
+   "restore_s": 0.05307412147521973,
+   "image_mb": 16.036465644836426,
+   "plain_mb": 16.03515625
+  },
+  {
+   "mb": 16,
+   "mode": "raw",
+   "gzip": true,
+   "export_s": 0.3809630870819092,
+   "restore_s": 0.08960914611816406,
+   "image_mb": 16.009760856628418,
+   "plain_mb": 16.008451461791992
+  },
+  {
+   "mb": 16,
+   "mode": "xor3",
+   "gzip": false,
+   "export_s": 0.04984641075134277,
+   "restore_s": 0.047362327575683594,
+   "image_mb": 16.036465644836426,
+   "plain_mb": 16.03515625
+  },
+  {
+   "mb": 64,
+   "mode": "raw",
+   "gzip": false,
+   "export_s": 0.2418820858001709,
+   "restore_s": 0.20212674140930176,
+   "image_mb": 64.06747150421143,
+   "plain_mb": 64.0625
+  },
+  {
+   "mb": 64,
+   "mode": "raw",
+   "gzip": true,
+   "export_s": 1.5524382591247559,
+   "restore_s": 0.451416015625,
+   "image_mb": 64.03450870513916,
+   "plain_mb": 64.02953720092773
+  },
+  {
+   "mb": 64,
+   "mode": "xor3",
+   "gzip": false,
+   "export_s": 0.21127104759216309,
+   "restore_s": 0.2068321704864502,
+   "image_mb": 64.06747150421143,
+   "plain_mb": 64.0625
+  }
+ ]
+}

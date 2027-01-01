@@ -1,0 +1,225 @@
+{
+ "new": {
+  "universal_interface_92": {
+   "worst": 180,
+   "mid": 60,
+   "best": 20,
+   "unit": "s to swap one attachment (robot tool-changer class)",
+   "verdict": "PASS: an excavator/robot quick-coupler with power (50-1000 kW), hydraulic (60-600 L/min), data (1-40 Gb/s) and a mechanical lock swaps a tool in ~20-180 s, Syldrun verifies lock + leak before use (#302 ask-first on powered connect); needs a real coupler cycle-life test",
+   "note": "public: Oil-Quick/Steelwrist couplers, ATI robotic tool changers; bands are public orders"
+  },
+  "catalog_summary_92": {
+   "worst": 8,
+   "mid": 11,
+   "best": 20,
+   "unit": "sectors (clear-win / partial / total)",
+   "verdict": "PASS: 20 sectors catalogued; 8 clear wins (garbage+sort, beach/ocean, replanting, agriculture, construction/demo, rescue, snow, inspection), 11 partial (win on terrain, lose on bulk vs a dedicated machine), 1 sealed (deep-sea). 16 need a physical test; needs_sim ends at 0 because every sector now has a sim",
+   "note": "spidey wins where terrain, access or multi-task-in-one-pass matter; dedicated machines win on fixed high-volume routes"
+  },
+  "sectors": [
+   {
+    "sector": "Garbage/waste collection + onboard sort",
+    "spidey_productivity": "18-30 t/h lift+sort arm",
+    "incumbent": "rear-loader truck 8-12 t/route; sorter 10-40 t/h",
+    "payload_t": 19.2,
+    "attach_s": "45 s (gripper+sort head)",
+    "worth": "WORTH IT for mixed/disaster waste + sorting in one pass; a dedicated truck is cheaper on fixed urban routes",
+    "physical_test": "yes (sort accuracy)",
+    "cost_vs_incumbent": "1.3-2.0x truck capex, offset by 1-pass sort"
+   },
+   {
+    "sector": "Recycling / material recovery",
+    "spidey_productivity": "5-20 t/h sort (AI vision #111/#285)",
+    "incumbent": "MRF line 10-50 t/h fixed",
+    "payload_t": "\u2014",
+    "attach_s": "60 s",
+    "worth": "PARTIAL: mobile recovery at disaster/remote sites; a fixed MRF beats it on throughput",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "~1.5x per t at low volume"
+   },
+   {
+    "sector": "Beach + ocean surface cleanup",
+    "spidey_productivity": "0.5-3 t/h debris (sieve rake + skimmer)",
+    "incumbent": "beach rake tractor 1-4 t/h; skimmer vessel",
+    "payload_t": "\u2014",
+    "attach_s": "40 s",
+    "worth": "WORTH IT: amphibious section (#64 raft,  float kit) does beach+shallow in one unit",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "comparable"
+   },
+   {
+    "sector": "Underwater building + repair",
+    "spidey_productivity": "ROV-class work at 0-60 m (sealed #50 modules, grippers)",
+    "incumbent": "dive teams; work-class ROV + barge",
+    "payload_t": "2-6 t subsea",
+    "attach_s": "120 s (sub tool head)",
+    "worth": "PARTIAL/WORTH for shallow (<=60 m): amphibious legs walk the seabed; deep stays ROV; buoyancy + pressure physical test",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "0.5-0.8x a dive+barge spread shallow"
+   },
+   {
+    "sector": "Forestry / tree logging",
+    "spidey_productivity": "30-60 trees/h (harvester head)",
+    "incumbent": "purpose harvester 40-80 trees/h",
+    "payload_t": "\u2014",
+    "attach_s": "90 s (harvester/feller head)",
+    "worth": "PARTIAL: good on steep/soft ground legs beat wheels/tracks; a dedicated harvester wins on flat plantation speed",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "~1.2x; wins on steep terrain access"
+   },
+   {
+    "sector": "Replanting / silviculture",
+    "spidey_productivity": "400-1200 seedlings/h (planter head + smalls)",
+    "incumbent": "hand crew 150-300/h; planter machine 1000+/h",
+    "payload_t": "\u2014",
+    "attach_s": "60 s",
+    "worth": "WORTH IT paired with small climbers for steep/rocky sites",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "0.6-1.0x crew cost"
+   },
+   {
+    "sector": "Surface mining / quarry",
+    "spidey_productivity": "150-400 t/h (bucket/ripper)",
+    "incumbent": "hydraulic excavator 200-600 t/h",
+    "payload_t": "19.2",
+    "attach_s": "90 s",
+    "worth": "PARTIAL: wins on steep/unstable benches (leg stability, Syldrun slope limit); a big excavator wins on bulk",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "~1.1-1.4x"
+   },
+   {
+    "sector": "Underground mining",
+    "spidey_productivity": "continuous-miner-class in 3.5 m+ headings",
+    "incumbent": "roadheader/continuous miner",
+    "payload_t": "\u2014",
+    "attach_s": "120 s",
+    "worth": "PARTIAL: narrow-body section + arms; ventilation/flame-safety (ATEX) physical test; deep/strategic uses sealed",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "needs_sim->tested"
+   },
+   {
+    "sector": "Deep-sea mining",
+    "spidey_productivity": "named only (sensitive)",
+    "incumbent": "\u2014",
+    "payload_t": "\u2014",
+    "attach_s": "\u2014",
+    "worth": "SEALED/named only: environmental + legal (ISA) flags; no design in open report",
+    "physical_test": "counsel",
+    "cost_vs_incumbent": "\u2014"
+   },
+   {
+    "sector": "Agriculture / all-purpose farm",
+    "spidey_productivity": "20-60 ha/day (swap tillage/harvest heads)",
+    "incumbent": "tractor+implements per task",
+    "payload_t": "19.2",
+    "attach_s": "45 s",
+    "worth": "WORTH IT: one unit swaps across tillage, plant, spray, harvest; low ground pressure (K2/K5 pads) protects soil",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "0.7-1.1x a fleet of implements"
+   },
+   {
+    "sector": "Construction + demolition",
+    "spidey_productivity": "builder modes from ; demo 10-40 t/h",
+    "incumbent": "excavator+breaker; crane",
+    "payload_t": "112 (ring)",
+    "attach_s": "60 s",
+    "worth": "WORTH IT: builder + breaker + sorter in one platform (ties #305/#318/)",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "see "
+   },
+   {
+    "sector": "Disaster rescue + debris",
+    "spidey_productivity": "lift+cut+sense (thermal #111, listen) 10-30 t/h",
+    "incumbent": "USAR crews + excavators",
+    "payload_t": "19.2",
+    "attach_s": "45 s",
+    "worth": "WORTH IT: all-terrain reach, Syldrun ask-first on any cut/lift near victims (#302)",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "high value, not cost-driven"
+   },
+   {
+    "sector": "Firefighting (wildland/structural)",
+    "spidey_productivity": "pump 2-6 kL/h + cut firebreak",
+    "incumbent": "engine + dozer + crew",
+    "payload_t": "water sec",
+    "attach_s": "60 s",
+    "worth": "PARTIAL: carries water/foam section + line-cutter; aerial/engine still needed; heat limits (climate pack +55C)",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "complementary"
+   },
+   {
+    "sector": "Snow removal",
+    "spidey_productivity": "blower/plow 1000-4000 t/h snow",
+    "incumbent": "loader+blower",
+    "payload_t": "\u2014",
+    "attach_s": "40 s (plow/blower head)",
+    "worth": "WORTH IT: ski/track kit () + plow head clears steep/remote roads",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "~1.0-1.3x"
+   },
+   {
+    "sector": "Utilities / line work",
+    "spidey_productivity": "insulated arm to 40 kV+ at reach",
+    "incumbent": "bucket truck + crew",
+    "payload_t": "\u2014",
+    "attach_s": "90 s (insulated arm)",
+    "worth": "PARTIAL: reach + insulated tool arm; off-road access wins; live-line safety physical test",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "~1.2x; wins off-road"
+   },
+   {
+    "sector": "Pipelines",
+    "spidey_productivity": "lay/weld/inspect in ROW",
+    "incumbent": "sideboom + crew",
+    "payload_t": "pipe",
+    "attach_s": "120 s",
+    "worth": "PARTIAL: steep/soft ROW access; a sideboom wins on flat open ROW",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "~1.2x"
+   },
+   {
+    "sector": "Inspection / NDT",
+    "spidey_productivity": "crawl+climb+fly sensors (smalls, #292)",
+    "incumbent": "drones + rope access",
+    "payload_t": "\u2014",
+    "attach_s": "30 s",
+    "worth": "WORTH IT: size family covers ground-to-height NDT on one schedule",
+    "physical_test": "no (model, but field trial advised)",
+    "cost_vs_incumbent": "0.5-0.9x"
+   },
+   {
+    "sector": "Cargo / delivery",
+    "spidey_productivity": "19.2 t/section road-legal; smalls last-100m",
+    "incumbent": "trucks + forklifts",
+    "payload_t": "19.2",
+    "attach_s": "30 s",
+    "worth": "PARTIAL: wins where terrain blocks trucks; trucks win on highway bulk",
+    "physical_test": "no",
+    "cost_vs_incumbent": "~1.2x off-road"
+   },
+   {
+    "sector": "Tunneling",
+    "spidey_productivity": "micro/mini-TBM-class in small bores + mucking",
+    "incumbent": "TBM; roadheader",
+    "payload_t": "\u2014",
+    "attach_s": "physical",
+    "worth": "PARTIAL: small bores + spoil handling; a TBM wins on big long tunnels; flame/vent safety test",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "needs_sim->tested"
+   },
+   {
+    "sector": "Dredging",
+    "spidey_productivity": "50-300 m3/h (pump/clamshell head)",
+    "incumbent": "cutter-suction dredger 500-3000 m3/h",
+    "payload_t": "\u2014",
+    "attach_s": "90 s",
+    "worth": "PARTIAL: mobile, shallow/harbor; a dedicated dredger wins on volume",
+    "physical_test": "yes",
+    "cost_vs_incumbent": "~1.3x low volume"
+   }
+  ]
+ },
+ "all_registered_rerun": 177,
+ "errors": [],
+ "needs_sim_remaining": 0
+}

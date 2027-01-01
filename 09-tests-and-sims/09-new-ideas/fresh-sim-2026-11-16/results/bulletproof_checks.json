@@ -1,0 +1,282 @@
+[
+ {
+  "check": "3,000-bit base at 8 Gb/s",
+  "method": "bits\u00d7rate/8",
+  "value": "3.00 TB/s",
+  "compare": "decisions log 7:48 PM: ~3 TB/s",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Path skew 19.4 ps at 18 Gb/s",
+  "method": "skew/UI",
+  "value": "0.349 UI",
+  "compare": "claim A8: \u22640.35 UI",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "VR NVL72 TB/s per kW",
+  "method": "1,400 TB/s / 227 kW",
+  "value": "6.167",
+  "compare": "model 6.17",
+  "ok": true,
+  "note": "inputs are NVIDIA yardstick figures cited in rack_v4.py"
+ },
+ {
+  "check": "12-site rack \u00d7VR",
+  "method": "103.8/6.167",
+  "value": "16.8\u00d7",
+  "compare": "report 16.8\u00d7",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Energy per bit, Gen-2 Best T4",
+  "method": "pkg W / (TB/s\u00d78)",
+  "value": "total 0.671 pJ/b; minus GPU and base laser 0.620 pJ/b",
+  "compare": "ceiling knob E 0.569 pJ/b + link energy",
+  "ok": true,
+  "note": "power and bandwidth consistent within ~10 %; no free energy"
+ },
+ {
+  "check": "Tower heat flux (footprint basis)",
+  "method": "(pkg\u2212GPU)/24 / 172.9 mm\u00b2",
+  "value": "3.36 kW/tower; 1.94 kW/cm\u00b2",
+  "compare": "lab embedded two-phase / microfluidic cooling demos reach ~1\u20131.7 kW/cm\u00b2 (Van Erp et al., Nature 2020: 1.7 kW/cm\u00b2)",
+  "ok": null,
+  "note": "Ceiling is at the edge of published lab cooling; heat leaves via side walls + core (larger wetted area), so not impossible, but this is the top physics risk (lab item 63)"
+ },
+ {
+  "check": "Coolant flow per Gen-2 Best package (wall 111.4 kW)",
+  "method": "Q=m\u00b7cp\u00b7\u0394T water, \u0394T 10 K",
+  "value": "2.66 kg/s \u2248 160 L/min",
+  "compare": "rack-scale CDU flows",
+  "ok": null,
+  "note": "Large per package; consistent with a rack-module class part, not a socketed chip"
+ },
+ {
+  "check": "T4 package area fit",
+  "method": "GPU 3,200 + 24\u00d7172.9 mm\u00b2 towers",
+  "value": "7,350 of 27,000 mm\u00b2 (27 %)",
+  "compare": "must be <100 % with room for base tiles/routing",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "T4 package vs Intel EMIB-T max (120\u00d7180 mm)",
+  "method": "area compare",
+  "value": "T4 150\u00d7180 = 27,000 mm\u00b2 vs 21,600 mm\u00b2",
+  "compare": "EMIB-T announced max",
+  "ok": false,
+  "note": "T4 does NOT fit today's EMIB-T max; US-only contract path needs glass panel / larger substrate, or T3 size (120\u00d7150 fits)"
+ },
+ {
+  "check": "Towers around GPU (T4)",
+  "method": "sunburst 4:1 first ring 36 (parallel-shapes-gen3 G1)",
+  "value": "24 used",
+  "compare": "\u226436",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Endpoint flux",
+  "method": "model output",
+  "value": "0.89 W/mm\u00b2",
+  "compare": "EP_FLUX_MAX 1.0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "TIR glass vs air/vacuum",
+  "method": "Snell critical angle",
+  "value": "43.6\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": true,
+  "note": "marginal: <3\u00b0 left for beam half-angle + tolerance"
+ },
+ {
+  "check": "TIR glass vs water",
+  "method": "Snell critical angle",
+  "value": "66.5\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "check": "TIR glass vs underfill 1.5",
+  "method": "Snell critical angle",
+  "value": "90.0\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "check": "TIR glass vs underfill 1.6",
+  "method": "Snell critical angle",
+  "value": "90.0\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "check": "TIR LN (ne\u22482.14 @1.3 \u00b5m, A) vs air/vacuum",
+  "method": "Snell critical angle",
+  "value": "27.9\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "TIR LN (ne\u22482.14 @1.3 \u00b5m, A) vs water",
+  "method": "Snell critical angle",
+  "value": "38.4\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "TIR LN (ne\u22482.14 @1.3 \u00b5m, A) vs underfill 1.5",
+  "method": "Snell critical angle",
+  "value": "44.5\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": true,
+  "note": "marginal: <3\u00b0 left for beam half-angle + tolerance"
+ },
+ {
+  "check": "TIR LN (ne\u22482.14 @1.3 \u00b5m, A) vs underfill 1.6",
+  "method": "Snell critical angle",
+  "value": "48.4\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "check": "TIR Si vs air/vacuum",
+  "method": "Snell critical angle",
+  "value": "16.6\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "TIR Si vs water",
+  "method": "Snell critical angle",
+  "value": "22.3\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "TIR Si vs underfill 1.5",
+  "method": "Snell critical angle",
+  "value": "25.4\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "TIR Si vs underfill 1.6",
+  "method": "Snell critical angle",
+  "value": "27.2\u00b0",
+  "compare": "45\u201347\u00b0 face",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Radiator net flux 45 \u00b0C \u03b50.9",
+  "method": "2\u03b5\u03c3T\u2074\u2212150",
+  "value": "896 W/m\u00b2; 1 MW \u2192 1,116 m\u00b2",
+  "compare": "parallel table 896/1,116 m\u00b2 (45 \u00b0C); 1,437/696 (80 \u00b0C)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Radiator net flux 80 \u00b0C \u03b50.9",
+  "method": "2\u03b5\u03c3T\u2074\u2212150",
+  "value": "1438 W/m\u00b2; 1 MW \u2192 696 m\u00b2",
+  "compare": "parallel table 896/1,116 m\u00b2 (45 \u00b0C); 1,437/696 (80 \u00b0C)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Radiator stack product",
+  "method": "multiply factors",
+  "value": "0.662 (\u221234 %)",
+  "compare": "\u221234 %",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Lateral offset for 0.5 dB",
+  "method": "Gaussian: dB=4.343(d/w)\u00b2",
+  "value": "0.88 \u00b5m",
+  "compare": "0.88 \u00b5m",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Rigid-body motion 0.5 g @ 100 Hz",
+  "method": "a/(2\u03c0f)\u00b2",
+  "value": "12.42 \u00b5m",
+  "compare": "12 / 1.4 / 0.12 \u00b5m",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Rigid-body motion 0.5 g @ 300 Hz",
+  "method": "a/(2\u03c0f)\u00b2",
+  "value": "1.38 \u00b5m",
+  "compare": "12 / 1.4 / 0.12 \u00b5m",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Rigid-body motion 0.5 g @ 1000 Hz",
+  "method": "a/(2\u03c0f)\u00b2",
+  "value": "0.12 \u00b5m",
+  "compare": "12 / 1.4 / 0.12 \u00b5m",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Rayleigh range 87 \u00b5m in glass",
+  "method": "w0=\u221a(zR \u03bb/(\u03c0 n))",
+  "value": "implies w0 \u2248 5.0 \u00b5m at 1.31 \u00b5m",
+  "compare": "offset check (row above) uses a 2.6 \u00b5m mode radius",
+  "ok": null,
+  "note": "Two parallel-job numbers assume different beams (5 \u00b5m waist in glass vs 2.6 \u00b5m mode at coupling); both fine on their own, but drawings must state one beam size per interface"
+ },
+ {
+  "check": "Glass package yield",
+  "method": "0.80\u00d70.995^44",
+  "value": "64.2 %",
+  "compare": "model 63.8 %",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Latch-gating link energy",
+  "method": "1\u22120.22/0.267; 1\u22120.16/0.207",
+  "value": "17.6 % / 22.7 %",
+  "compare": "\u221218\u201323 %",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Land price",
+  "method": "$9.2M/40 acres",
+  "value": "$230,000/acre",
+  "compare": "~$230k",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "check": "Shape: rect4 vs square wall",
+  "method": "perimeter of 121 mm\u00b2 at 4:1 vs 1:1",
+  "value": "55.0 vs 44.0 mm (25 %)",
+  "compare": "+25 % (PEAK-CEILING proposal)",
+  "ok": true,
+  "note": ""
+ }
+]

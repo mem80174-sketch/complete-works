@@ -1,0 +1,3 @@
+# SKIPPED AND LOW-RANKED 
+Skipped pairs: 0 of 2,227,556. Low-ranked queue (bottom 2% of two-way sums, threshold see SUPERMAX json): 22,281 pairs cycled back into the next run. Tag-scored zero (economics knobs with no physical tag overlap, tested by sims instead): HWTCOST1, HWTNATION1, HWTPHASE1, HWTBETTER1.
+Tested badly (kept out of the v2 baseline, listed with scores): space-to-ground watering (space_watering_92 FAIL, ~2,657x desal energy); seawater lift to Albuquerque (~10.2 kWh/m3) and TX High Plains (~5.1) → replaced by inland brackish desal; farm-price sales ($50-300/AF) — cannot pay in v1 or v2.

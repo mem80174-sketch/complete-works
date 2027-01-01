@@ -1,0 +1,834 @@
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+
+      UNIFIED 4 K SOLID-STATE QUANTUM COMPUTING SYSTEM,
+   MULTI-BARREL OPTICAL QEC DECODER, PARITY-SPLIT SPECTRAL
+  ROUTER, AND BOUNCE-MAPPED PHOTON RECAPTURE ARCHITECTURE
+   - Attorney Docket Number: MYSTERIUM-Q4K-001
+   - Application Type: U.S. Provisional Patent Application (Standalone Modular Umbrella Specification - No
+     Claims Included)
+ - 
+   - Customer Number: REDACTED_CUSTOMER_NUMBER
+   - Entity Status: Micro Entity
+ TECHNICAL FIELD
+ [0001] The present disclosure relates generally to solid-state quantum computing systems, cryogenic photonic
+ packaging, single-photon extraction from high-index crystals, optical frequency matching and parity-routed
+ photonic switching, parallel optical quantum error-correction decoding, coherence-shaping noise suppression, and
+ mandatory tamper-protected control hardware.
+ BACKGROUND
+ [0002] Practical fault-tolerant solid-state quantum processors face five coupled physical bottlenecks. First,
+ conventional superconducting and spin-based quantum processors commonly rely on sub-kelvin dilution
+ refrigerators operating near 100 mK, which impose high unit cost, high wall power, large physical footprint, and
+ milliwatt-scale cooling budgets that constrain rack density.
+ [0003] Second, optical color-center emitters hosted inside high-refractive-index crystals such as single-crystal
+ synthetic diamond (refractive index n = 2.417 [PUBLISHED], critical angle theta_c = 24.4397 deg [DERIVED])
+ suffer severe total internal reflection (TIR). A bare planar diamond surface permits only approximately 3.52%
+ [MODELED] single-face escape of isotropic dipole emission, trapping over 91% [MODELED] of emitted
+ photons inside the crystal slab and depressing two-photon remote entanglement rates quadratically.
+ [0004] Third, solid-state emitters exhibit inhomogeneous spectral broadening across fabricated sites. When two
+ photons differ in frequency by more than their transform-limited linewidth, Hong-Ou-Mandel (HOM)
+ interference visibility collapses and remote entanglement fails. Prior single-loop electro-optic frequency shifters
+ suffer compounding round-trip insertion loss, sawtooth flyback dead-time loss, and burst-arrival drop rates under
+ skewed photon streams.
+ [0005] Fourth, quantum error-correction (QEC) decoding for two-dimensional stabilizer codes typically relies on
+ electronic classical processors whose latency and power scale poorly with code distance, while magic-state
+ distillation factories on conventional surface codes consume large physical qubit counts and spacetime volumes.
+ In addition, 4 K solid-state qubits experience spin-bath and acoustic-phonon dephasing that degrades physical
+ gate fidelity.
+ [0006] Fifth, high-value quantum control processors, optical routing tables, cryptographic key registers, and
+ device-identity modules are vulnerable to physical probing, decapsulation, and side-channel extraction unless
+ permanent tamper protection is built into every hardware enclosure as a mandatory architectural element.
+ [0007] Accordingly, there is a need for an integrated, modular 4 K solid-state quantum architecture that resolves
+ photon light-trapping, spectral-matching loop loss, fast optical QEC decoding, 4 K decoherence, and mandatory
+ physical tamper protection in a unified system whose constituent modules can operate together or independently.
+ BRIEF SUMMARY
+ [0008] The present disclosure provides a unified 4 K solid-state quantum computing system (100) organized into
+ five modular, interoperable subsystems (Modules A through E) that may be deployed together as an integrated
+
+
+                                                         1
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+ rack-scale quantum computer or deployed individually as standalone photonic, cryogenic, decoding, or
+ coherence-shaping apparatuses.
+ [0009] In Module A (Unified 4 K Dual-Species Hybrid Core and Hexagonal Cryo Manifold), a closed-cycle 4 K
+ cryocooler cold stage (102) cools a monolithic hexagonal-prism optical manifold (104) housing a dual-species
+ hybrid architecture: a tin-vacancy (SnV-) diamond fast compute core (106) emitting at 619 nm coupled via
+ three-way 120-degree star optical junction couplers (110) and six-way hexagonal star multimode-interference
+ couplers (112) to a complementary metal-oxide-semiconductor silicon T-center telecom optical gateway (108)
+ operating at 1326 nm (0.34 dB/km fiber loss [PUBLISHED]). Three-axis magnetic bias coils (114) tune qubits
+ onto magnetic-field-insensitive clock transitions. Multi-aperture micro-window hexagonal handoff walls (116),
+ hybrid three-pad tapered-cone collar couplers (118) with active optical image stabilization and gyroscopic tip-tilt
+ actuators (120), coefficient-of-thermal-expansion matched silicon-carbide cold clamps (126), open-cell
+ oxygen-free copper foam vibration isolators (122), and twisted braided copper hybrid thermal-damping straps
+ (124) maintain sub-0.001 dB [MODELED] cryo-optical alignment across 300 K to 4 K thermal cycling and 1-2
+ Hz pulse-tube vibration.
+ [0010] In Module B (Diamond Light-Trap Breakout and 24.44-Degree Snell TIR Bounce-Mapped Recapture), a
+ bounce-mapped photon extraction assembly (200) stacks a pre-stressed suspended diamond nanobeam Purcell
+ cavity arch (206), concentric circular bullseye Bragg grating rings (208), a bottom metallic-dielectric reflector
+ mirror (210), and a carved diamond solid immersion lens and inverted cone-horn (212) with bounce-mapped
+ micro-deflector extraction dots (220), anti-TIR high-index dielectric film patches (222), and sidewall active
+ serrodyne and heralding photodiode recapture taps (224) positioned at geometrically mapped Snell TIR bounce
+ zones (214, 216, 218). Modeled single-photon collection increases from 45.00% [MODELED] baseline to
+ 92.11% middle [MODELED] (83.06% worst, 96.03% best), yielding a 4.1901x [DERIVED] two-photon
+ entanglement rate multiplier while adding a 1.97% [MODELED] middle sidewall heralding tap under strict
+ energy conservation. In a later modeled bounce-mapped extraction envelope [MODELED], total usable extraction
+ (combining primary extraction and the side-herald contribution) reaches 85.92% worst, 93.63% middle, and
+ 96.77% best [MODELED], including a side-herald contribution of 1.86% worst, 2.05% middle, and 2.24% best
+ [MODELED].
+ [0011] In Module C (Split-Path Parity Entry Gate, Three-Lane Rounding-First Optical Router, and Cryo Euler
+ Racetrack Serrodyne Loop), a spectral matching subsystem (300) combines a 128-channel wavelength-binning
+ pre-narrowing bank (302), a split-path parity optical entry gate (304) configurable for Setup A (0/2 versus odds)
+ or Setup B (0/1 versus evens), and a three-lane rounding-first lowest-cost filler optical buffer router (306) with
+ dedicated zero (308), odd (310), and even (312) lanes. Pre-matched zero-shift photons traverse a direct zero-pass
+ crystal-gate bypass lane (314), while detuned photons enter a cryogenic Euler-bend racetrack stadium waveguide
+ loop (316) (bend radius R = 80 um, straight electrode L_e = 2.0 mm, 0.04642 dB/pass [MODELED]) driven by a
+ dual-arm quadrature zero-flyback electro-optic serrodyne modulator (318) and pulsed radio-frequency drive
+ controller (320). Modeled router throughput reaches 100.00% [MODELED] with 0.00% drops and 81.99%
+ [DERIVED] switching reduction, lifting two-photon spectral survival from 69.44% baseline to 96.84% middle
+ [MODELED] (95.51% worst, 97.43% best), and in a later modeled low-loss waveguide envelope [MODELED]
+ reaching 98.21% worst, 99.13% middle, and 99.60% best two-photon loop survival at 0.052 / 0.036 / 0.024
+ dB/pass waveguide loss [MODELED].
+ [0012] In Module D (Multi-Barrel 120-Degree Tripod Optical QEC Decoder and Compact Hex Color-Code
+ T-Gate Factory), a parallel optical QEC decoder (400) drives six-barrel (3x2) or nine-barrel (3x3) 120-degree
+ tripod legs (406, 408, 410) from a single master pulsed laser (402) through a biconcave optical fan-out diverger
+ and symmetric splitter (404). The three 120-degree legs map one-to-one onto the Red, Green, and Blue plaquette
+ stabilizer checks of a hexagonal two-dimensional color-code logical qubit array (412), with weight-tiered
+ sub-barrels (w=1, w=2, w=3) per leg feeding a Tier-1 fast optical syndrome pattern matcher (414) in 3.5506 ns
+ [MODELED] flat (100.0000% Tier-1 hit rate at distances d=5 and d=7; 99.9996% at d=9 [MODELED]). A
+ next-cycle miss-light optical energy recapture loop (416) recycles 58% [MODELED] of unused optical pulse
+ energy into the next clock cycle without adding current-round latency, backed by a 68 ns Tier-2 electronic
+
+
+                                                         2
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+ union-find overflow decoder (418) and a compact hexagonal color-code 15-to-1 T-gate magic-state factory (420)
+ requiring 352 physical qubits and 38 cycles [MODELED] (34.69% fewer qubits and 54.88% less spacetime
+ volume than a comparable rotated surface-code factory).
+ [0013] In Module E (Timed Fading-Dot Coherence Shaping, Wave-Interference Bounce-Back, and Mandatory
+ Tamper-Protected Potting Enclosure), a shielded control enclosure (500) integrates timed fading-dot
+ coherence-shaping capsules (502), a short-burst destructive wave-interference pulse synthesizer (504), a
+ phase-matched acoustic and electromagnetic bounce-back reflector (506), and a supervisory cryogenic and optical
+ control processor (508). Modeled 4 K coherence time T2 increases by 6.1285x middle [MODELED] (2.0409x
+ worst, 18.9846x best), reducing d=5 logical error rate by 6.360x middle [MODELED]. Every control, routing, and
+ key-storage enclosure (500) includes mandatory opaque dielectric and thermally conductive potting compound
+ (512), a continuous six-sided active tamper-detection sensor mesh (514), an autonomous hardware-enforced
+ zeroization discharge circuit (516) that erases volatile cryptographic key-storage memory (510) within
+ sub-microsecond latency upon breach, and an owner-authenticated re-keying service port (518). Combined
+ end-to-end inter-module entanglement rate rises from 16,880.66 Hz at 100 mK baseline to 98,639.56 Hz middle
+ [MODELED] (79,105.36 Hz worst, 107,863.22 Hz best) at 4.0 K (a 5.8433x [DERIVED] improvement while
+ eliminating the dilution refrigerator), with a later modeled 4 K operating envelope reaching 80,529.26 Hz worst,
+ 101,993.31 Hz middle, and 113,472.11 Hz best [MODELED].
+ BRIEF DESCRIPTION OF THE DRAWINGS
+ [0014] FIG. 1 is a schematic cross-sectional block diagram of the unified 4 K dual-species hybrid solid-state
+ quantum computing system (100), illustrating the closed-cycle 4 K cryocooler cold stage (102), monolithic
+ hexagonal-prism optical manifold (104), tin-vacancy diamond compute core (106), silicon T-center telecom
+ gateway (108), three-way (110) and six-way (112) star optical couplers, three-axis magnetic bias coils (114),
+ micro-window hexagonal wall (116), tapered-cone collar coupler (118) with active optical image stabilization
+ actuator (120), silicon-carbide cold clamp (126), copper foam vibration isolator (122), twisted braided copper
+ hybrid thermal strap (124), and facility enclosure interface (128).
+ [0015] FIG. 2 is a cross-sectional optical diagram of the bounce-mapped diamond photon extraction and recapture
+ assembly (200), illustrating the single-crystal diamond host slab (202), color-center optical emitter (204),
+ pre-stressed nanobeam Purcell cavity arch (206), concentric bullseye Bragg rings (208), bottom reflector mirror
+ (210), carved diamond solid immersion lens and inverted cone-horn (212), Snell total-internal-reflection bounce
+ zones (214, 216, 218), bounce-mapped micro-deflector dots (220), anti-TIR dielectric film patches (222), sidewall
+ active recapture tap (224), and collimated top-collection output beam (226).
+ [0016] FIG. 3 is a functional block and photonic routing diagram of the spectral matching and parity-routed
+ optical switching subsystem (300), illustrating the 128-channel wavelength-binning pre-narrowing bank (302),
+ split-path parity optical entry gate (304), three-lane rounding-first filler router (306) with zero (308), odd (310),
+ and even (312) buffer lanes, direct zero-pass crystal-gate bypass lane (314), cryogenic Euler-bend racetrack
+ stadium loop (316), dual-arm quadrature zero-flyback serrodyne modulator (318), pulsed radio-frequency
+ quadrature drive controller (320), and Hong-Ou-Mandel frequency-matched output combiner (322).
+ [0017] FIG. 4 is a block architecture diagram of the multi-barrel tripod optical quantum error-correction decoder
+ and compact T-gate factory (400), illustrating the single master pulsed laser (402), biconcave fan-out diverger and
+ 120-degree splitter (404), Red (406), Green (408), and Blue (410) three-barrel weight-tiered tripod legs,
+ hexagonal two-dimensional color-code logical qubit array (412), Tier-1 fast optical syndrome pattern matcher
+ (414), next-cycle 58% miss-light optical energy recycle loop (416), Tier-2 68 ns electronic union-find overflow
+ decoder (418), compact 15-to-1 T-gate magic-state factory (420), and corrected logical output bus (422).
+ [0018] FIG. 5 is a cross-sectional block diagram of the coherence-shaping and mandatory tamper-protected
+ hardware control enclosure (500), illustrating the timed fading-dot coherence capsules (502), short-burst
+ wave-interference pulse synthesizer (504), phase-matched bounce-back reflector (506), supervisory control
+ processor (508), volatile key-storage memory (510), mandatory opaque dielectric potting compound (512),
+ mandatory six-sided active tamper-detection sensor mesh (514), mandatory hardware zeroization discharge circuit
+
+                                                          3
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+ (516), and owner-authenticated service and re-keying port (518).
+ [0019] FIG. 6 is a process flowchart of the end-to-end wafer-stack fabrication, photonic integration, cryogenic
+ assembly, and tamper-potting workflow (600), illustrating Steps 1 through 6 (602, 604, 606, 608, 610, 612).
+ COMPLETE BILL OF PARTS AND REFERENCE NUMERAL TABLE
+ [0020] Table 1 provides the complete bi-directionally matched Bill of Parts corresponding to every reference
+ numeral shown in FIG. 1 through FIG. 6 (numerals 100 through 612).
+Ref. No.   Part Name                          Function                                            Material / Generic Type            Quantity / Placement
+100        Unified 4 K solid-state quantum    Top-level integrated cryogenic quantum              Multi-material modular        1 per rack unit (scalable
+           computing system                   processor, optical routing, decoding, and           cryogenic and photonic system to 1,200 racks per
+                                              tamper-protected control assembly                                                 facility)
+102        Closed-cycle 4 K cryocooler cold Maintains 4.0 K operating temperature without         Closed-cycle pulse-tube or         1 per quantum rack unit
+           stage                            a dilution refrigerator, providing 1.5 W stage        Gifford-McMahon cryocooler
+                                            cooling at 2.2 kW wall power                          with copper cold head
+104        Monolithic hexagonal-prism         Provides six-fold symmetric optical routing,        Single-crystal silicon carbide,    1 primary manifold per
+           optical manifold                   rigid mechanical alignment, and direct thermal      fused silica, or synthetic         compute module
+                                              sinking for quantum chips                           diamond block
+106        Tin-vacancy diamond fast           Hosts high-speed 619 nm solid-state                 Single-crystal                     1 or more compute dies
+           compute core                       spin-photon compute qubits operating at 4.0 K       chemical-vapor-deposition          per manifold
+                                              with 60% zero-phonon-line fraction                  synthetic diamond doped with
+                                                                                                  tin-vacancy centers
+108        Silicon T-center telecom optical   Converts local quantum links to 1326 nm        Complementary                           1 or more gateway dies
+           gateway                            O-band telecom photons (0.34 dB/km fiber loss) metal-oxide-semiconductor               per manifold
+                                              for inter-rack and inter-facility networking   grade isotopically purified
+                                                                                             silicon-on-insulator
+110        Three-way 120-degree star          Splits and combines optical waveguides along        Low-loss silicon nitride or   Multiple per manifold
+           optical junction coupler           120-degree hexagonal axes with 0.18 dB excess       thin-film lithium niobate     plane
+                                              loss and -35.0 dB back-reflection                   photonic integrated waveguide
+112        Six-way hexagonal star             Distributes optical paths across all six            Photonic                           1 or more at central hex
+           multimode-interference coupler     hexagonal manifold directions with 0.28 dB          multimode-interference             nodes
+                                              excess loss and -31.0 dB back-reflection            waveguide slab in silicon
+                                                                                                  nitride or lithium niobate
+114        Three-axis magnetic bias coil      Generates orthogonal static and trim magnetic       Superconducting                    1 three-axis set
+           assembly                           fields to bias solid-state qubits onto              niobium-titanium or cryogenic      surrounding manifold
+                                              magnetic-field-insensitive clock transitions        copper Helmholtz/saddle coil       104
+                                                                                                  set
+116        Multi-aperture micro-window        Replaces a single large cutout with 2 to 12         Silicon carbide,                   Up to 6 walls per
+           hexagonal handoff wall             micro-windows (250 um diameter) for zero            copper-tungsten, or                hexagonal manifold
+                                              clipping and 1.70x-1.73x thermal conductance        matched-expansion
+                                              gain                                                metal-ceramic wall
+118        Hybrid three-pad tapered-cone      Self-tightening kinematic mechanical-optical        Low-expansion silicon carbide 1 per precision X-Y
+           collar coupler                     lock with integrated stray-light baffle achieving   or titanium-alloy collar with hex-to-hex optical port
+                                              0.0007 dB expanded-beam loss                        sapphire kinematic pads
+120        Active optical image stabilization Suppresses 1-2 Hz cryocooler vibration by 30        Cryogenic piezoelectric tip-tilt   1 per inter-module
+           and gyroscopic tip-tilt actuator   dB loop gain from 2.800 um rms down to              stage with inertial gyroscopic     free-space optical link
+                                              0.0885 um rms                                       sensor feedback
+122        Open-cell copper foam vibration    Provides 72.49% vibration amplitude reduction       70%-porosity oxygen-free           1 isolator block between
+           isolator                           at 1.7 Hz while maintaining high cryogenic          high-conductivity copper           cold clamp and strap
+                                              thermal conductivity                                open-cell metal foam
+124        Twisted braided copper hybrid      Combines fast cooldown time constant (1.375 s) Twisted and braided                     1 or more straps
+           thermal-damping strap              with 4.40x improved burst heat-spike damping high-purity oxygen-free                   coupling isolator 122 to
+                                              (45.45 mK for 10 mJ pulse)                     copper multifilament                    cold stage 102
+                                                                                             conductor
+126        Coefficient-of-thermal-expansion Secures diamond and crystal manifold across           Silicon carbide, synthetic         1 primary clamp
+           matched cold clamp               300 K to 4 K cooldown with 12.3 MPa or lower          diamond, or compliant soft         assembly per manifold
+                                            stress (optically safe below 40 MPa)                  indium-padded clamp
+128        External hexagonal-body capsule Couples rack optical fiber trunks, power buses,        Hermetic bulkhead                  1 interface panel per
+           facility enclosure interface    and overhead free-space optical/radio relay            optical-fiber and cryogenic        rack cabinet
+                                           links to a 1,200-rack modular dome                     power feedthrough plate
+
+
+
+
+                                                                           4
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+Ref. No.   Part Name                           Function                                            Material / Generic Type           Quantity / Placement
+200        Bounce-mapped diamond photon Lifts single-photon collection from 45.00%                 Integrated nanophotonic           1 per solid-state emitter
+           extraction and recapture     baseline to 92.11% middle (83.06% worst,                   diamond and dielectric            site
+           assembly                     96.03% best) [MODELED], with later modeled                 thin-film optical stack
+                                        total usable bounce-mapped extraction reaching
+                                        93.63% middle (85.92% worst, 96.77% best,
+                                        including side-herald contribution)
+                                        [MODELED]
+202        Single-crystal synthetic diamond    High-index (n = 2.417 [PUBLISHED], critical         Electronic-grade single-crystal   1 substrate die per
+           host slab                           angle 24.4397 deg [DERIVED]) optical host           synthetic diamond substrate       compute core
+                                               medium containing spin-photon color centers
+204        Solid-state color-center optical    Spin-photon qubit dipole source positioned at  Tin-vacancy (619 nm) or                1 to thousands of sites
+           emitter                             nominal depth z0 = 5.0 um below top extraction high-strain silicon-vacancy            per die
+                                               surface                                        (737 nm) defect center
+206        Pre-stressed suspended diamond      Enhances zero-phonon-line radiative rate and        Undercut single-crystal         1 per emitter site
+           nanobeam Purcell cavity arch        provides static strain pre-narrowing of             diamond nanobeam photonic
+                                               inhomogeneous emitter spread                        crystal cavity on arched bridge
+208        Concentric circular bullseye        Diffracts high-angle emitted light upward into a    Etched concentric diamond or      1 concentric ring set per
+           Bragg grating ring structure        narrow vertical collection cone (78.33%             high-index dielectric annular     emitter
+                                               standalone middle collection)                       Bragg rings
+210        Bottom metallic-dielectric          Reflects downward-emitted photons back              Cryogenic silver, gold, or        1 planar mirror beneath
+           reflector mirror                    through the cavity and upper extraction stack       distributed Bragg reflector       slab 202
+                                               with minimal absorption loss                        multilayer stack
+212        Carved diamond solid immersion Reduces total internal reflection at the                 Focused-ion-beam or               1 aligned coaxial above
+           lens and inverted cone-horn    diamond-vacuum interface and collimates                  plasma-etched diamond             emitter 204
+                                          emerging single photons                                  hemisphere and tapered
+                                                                                                   cone-horn
+214        Zone-1 near-critical                Mapped annular region (24.44 to 45.0 deg,           Geometrically defined annular     1 annular zone per
+           total-internal-reflection bounce    radial distance 2.27 to 5.00 um) intercepting       surface zone on diamond slab      emitter
+           zone                                20.2400% of isotropic dipole emission               202
+216        Zone-2 mid-angle                    Mapped annular region (45.0 to 68.0 deg, radial     Geometrically defined             1 annular zone per
+           total-internal-reflection bounce    distance 5.00 to 12.38 um) intercepting             mid-radius annular surface        emitter
+           zone                                33.0925% of isotropic dipole emission               zone on diamond slab 202
+218        Zone-3 shallow                      Mapped lateral region (angles greater than 68.0     Lateral waveguide-slab          1 peripheral zone per
+           waveguide-trapped sidewall          deg, radius greater than 12.38 um) intercepting     periphery terminating at etched emitter cell
+           bounce zone                         37.7015% of emission toward sidewalls               chip sidewall
+220        Bounce-mapped micro-deflector       Sub-wavelength scattering and prismatic             Etched diamond nanopillars,       Patterned ring array
+           extraction dots                     deflection features positioned exactly at Zone-1    titanium dioxide, or silicon      across zones 214 and
+                                               and Zone-2 Snell bounce coordinates                 nitride micro-dots                216
+222        Anti-total-internal-reflection     Index-matched localized outcoupling patches          Localized titanium dioxide,       Targeted patches on
+           high-index dielectric film patches reducing Fresnel and critical-angle reflection at    tantalum pentoxide, or zinc       zones 214 and 216
+                                              mapped bounce sites                                  sulfide dielectric film
+224        Sidewall active serrodyne and       Captures remaining Zone-3 waveguide-trapped         Edge-coupled cryogenic            1 or more along Zone-3
+           heralding photodiode recapture      photons (+1.97% middle side-herald tap) for         waveguide tap and                 chip sidewalls
+           tap                                 heralding or serrodyne re-injection                 superconducting nanowire or
+                                                                                                   avalanche photodiode
+226        Collimated primary                  Free-space or fiber-coupled single-photon           Collimated single-mode            1 primary output
+           top-collection optical output       stream directed to wavelength-binning and           optical beam at emitter           channel per emitter
+           beam                                parity-routing stages                               zero-phonon-line wavelength
+300        Spectral matching and               Closes residual emitter frequency detuning to Integrated cryogenic                    1 subsystem per
+           parity-routed optical switching     below 10 MHz with 96.84% middle two-photon electro-optic photonic circuit             multi-emitter node
+           subsystem                           survival [MODELED] (later modeled low-loss    and control electronics
+                                               envelope 98.21% worst / 99.13% middle /
+                                               99.60% best [MODELED])
+302        Multi-channel                       Pairs emitters across 128 static color bins after   128-channel arrayed               1 bank at subsystem
+           wavelength-binning optical          arch strain and electrostatic Stark trim to         waveguide grating or              input
+           pre-narrowing bank                  minimize required frequency shift                   microring demultiplexer with
+                                                                                                   pairing switch
+304        Split-path parity optical entry     Separates bursty incoming photon streams into       High-speed cryogenic              1 entry gate per routing
+           gate                                parity groups (Setup A: 0/2 versus odds, or         electro-optic directional         bank
+                                               Setup B: 0/1 versus evens) to prevent drops         coupler or Mach-Zehnder gate
+306        Three-lane rounding-first           Routes zero, odd, and even buckets to               Three-lane integrated optical     1 three-lane router
+           lowest-cost filler optical buffer   lowest-cost lanes with 100.00% throughput,          switch fabric with                downstream of gate 304
+           router                              0.00% drop rate, and 81.99% switching               deterministic rounding-first
+                                               reduction                                           arbiter
+
+
+
+                                                                             5
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+Ref. No.   Part Name                          Function                                             Material / Generic Type           Quantity / Placement
+308        Zero-bucket optical buffer lane    Carries already-matched zero-shift photons           Ultra-low-loss passive silicon    1 lane inside router 306
+           (Lane 0)                           directly toward the zero-pass bypass path            nitride or lithium niobate
+                                              without electro-optic loop entry                     optical waveguide
+310        Odd-bucket optical buffer lane     Buffers odd-pass frequency-shift photons to          Low-loss optical delay            1 lane inside router 306
+           (Lane Odd)                         isolate the heaviest burst traffic from              waveguide and switch port
+                                              zero-bucket photons
+312        Even-bucket optical buffer lane    Buffers even-pass frequency-shift photons for     Low-loss optical delay               1 lane inside router 306
+           (Lane Even)                        balanced lowest-first draining into the serrodyne waveguide and switch port
+                                              modulator bank
+314        Direct zero-pass optical           Routes pre-matched zero-shift photons straight Direct crystalline electro-optic        1 bypass lane parallel to
+           crystal-gate bypass lane           to the output combiner with zero serrodyne loop bypass waveguide and shutter           loop 316
+                                              passes and zero flyback loss                    gate
+316        Cryogenic Euler-bend racetrack     Provides 0.04642 dB/pass round-trip loss             Cryogenic barium titanate or      1 or parallel bank of
+           stadium waveguide loop             [MODELED] (later modeled low-loss envelope           thin-film lithium niobate         loops per router
+                                              0.052 / 0.036 / 0.024 dB/pass [MODELED])             photonic racetrack
+                                              using adiabatic Euler bends (radius 80 um) and
+                                              2.0 mm straight modulation arms
+318        Dual-arm quadrature                Applies continuous single-sideband optical           Push-pull quadrature              1 modulator integrated
+           zero-flyback electro-optic         frequency translation without sawtooth flyback       Mach-Zehnder electro-optic        on straight arms of loop
+           serrodyne modulator                dead-time loss                                       phase modulator on loop 316       316
+320        Pulsed radio-frequency             Supplies pulsed 9.000 V half-wave quadrature         Cryogenic-compatible              1 controller per
+           quadrature drive controller        drive into 50 ohms at 810 mW continuous              low-jitter radio-frequency        modulator bank
+                                              [DERIVED] / 8.10 mW pulsed average RF heat           arbitrary waveform driver
+                                              at 1% duty cycle [MODELED] (0.810 mW at
+                                              0.1% duty cycle [DERIVED]) during photon
+                                              gate windows
+322        Indistinguishable                  Merges bypass and shifted photons into               Balanced 50:50 directional        1 combiner at subsystem
+           frequency-matched photon           Hong-Ou-Mandel interference ports achieving          coupler or beam-splitter          output
+           output combiner                    97.88% visibility at 10 MHz residual detuning        interference network
+400        Multi-barrel tripod optical      Performs 3.5506 ns Tier-1 optical syndrome             Parallel free-space and           1 decoder-factory unit
+           quantum error-correction decoder decoding with 100.0000% hit rate at distances          integrated photonic               per logical block
+           and factory                      d=5 and d=7 plus compact T-gate distillation           syndrome-decoding and
+                                                                                                   distillation unit
+402        Single master pulsed optical laser Supplies phase-coherent optical interrogation        Mode-locked or                    1 master source per
+           source                             pulses shared across all tripod decoder barrels      electro-optically gated           decoder unit
+                                                                                                   cryogenic-compatible
+                                                                                                   solid-state laser
+404        Biconcave optical fan-out          Expands the master laser beam without an             Biconcave fused-silica or        1 fan-out stage
+           diverger and symmetric             internal focus crossing and splits power equally     sapphire diverger lens (f = -2.5 downstream of laser 402
+           120-degree splitter                across three 120-degree tripod legs                  mm) plus three-way prism/star
+                                                                                                   splitter
+406        Red-check 120-degree tripod leg    Interrogates hexagonal color-code Red plaquette Three parallel optical          1 leg (3 sub-barrels) per
+           with three weight-tiered barrels   syndromes in parallel across error weights w=1, correlator sub-barrels arranged 9-barrel decoder
+                                              w=2, and w=3                                    at 0-degree tripod azimuth
+408        Green-check 120-degree tripod      Interrogates hexagonal color-code Green              Three parallel optical          1 leg (3 sub-barrels) per
+           leg with three weight-tiered       plaquette syndromes in parallel across error         correlator sub-barrels arranged 9-barrel decoder
+           barrels                            weights w=1, w=2, and w=3                            at 120-degree tripod azimuth
+410        Blue-check 120-degree tripod leg Interrogates hexagonal color-code Blue                 Three parallel optical          1 leg (3 sub-barrels) per
+           with three weight-tiered barrels plaquette syndromes in parallel across error           correlator sub-barrels arranged 9-barrel decoder
+                                            weights w=1, w=2, and w=3                              at 240-degree tripod azimuth
+412        Hexagonal two-dimensional          Encodes logical qubits on a trivalent hexagonal      2D array of physical diamond      1 or more logical
+           color-code logical qubit array     lattice with three-color (Red, Green, Blue)          spin-photon qubits (19 at d=5,    patches per core
+                                              stabilizer plaquettes                                37 at d=7, 61 at d=9)
+414        Tier-1 fast optical syndrome       Resolves optical correlation peaks from all 9        High-speed threshold              1 matcher coupled to
+           pattern matcher                    barrels into Pauli frame corrections within a flat   photodetector array and           legs 406, 408, 410
+                                              3.5506 ns latency window                             combinatorial
+                                                                                                   optical-electronic lookup latch
+416        Next-cycle miss-light optical      Recaptures 58% of unused optical energy from         Low-loss optical fiber or         1 recycle loop between
+           energy recapture and recycle       non-matching decoder barrels and injects it into     planar waveguide delay loop       matcher 414 and splitter
+           loop                               the next clock cycle with zero latency penalty       with optical combiner             404
+418        Tier-2 sub-100-nanosecond          Resolves rare multi-error overflow syndromes         Application-specific integrated 1 fallback decoder per
+           electronic union-find overflow     (0.0000% at d=5/7, 0.0004% at d=9) within 68         circuit or field-programmable logical block
+           decoder                            ns fallback latency                                  gate array union-find core
+
+
+
+
+                                                                            6
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+Ref. No.   Part Name                          Function                                           Material / Generic Type          Quantity / Placement
+420        Compact hexagonal color-code       Distills high-fidelity logical T-gates using 352   Dedicated logical color-code     1 or more factories per
+           15-to-1 T-gate magic-state         physical qubits over 38 cycles (34.69% fewer       distillation patch driven by     quantum cluster
+           factory                            qubits, 54.88% less spacetime volume than          decoder 400
+                                              surface code)
+422        Corrected logical quantum state    Delivers error-corrected logical qubits and        Optical and classical            1 output bus per
+           and distilled T-gate output bus    distilled magic states to downstream quantum       Pauli-frame control bus          decoder-factory unit
+                                              algorithm execution registers
+500        Coherence-shaping and              Houses coherence-shaping electronics,          Shielded aluminum-alloy or           1 mandatory enclosure
+           mandatory tamper-protected         supervisory processor, and key memory inside a stainless-steel electromagnetic      per control/routing unit
+           control enclosure                  required tamper-protected potted housing       and mechanical enclosure
+502        Timed fading-dot                   Applies soft-edge temporal envelope                Precision arbitrary-envelope     1 array per quantum
+           coherence-shaping capsule array    modulation to suppress high-frequency spectral     microwave and optical            compute module
+                                              overlap with 4 K spin and phonon baths             pulse-shaping capsule array
+504        Short-burst destructive            Generates phase-controlled short-burst             Low-phase-noise microwave        1 synthesizer coupled to
+           wave-interference pulse            cancellation waves synchronized to residual        and acoustic burst synthesizer   capsules 502
+           synthesizer                        noise bands
+506        Phase-matched acoustic and         Reflects and phase-aligns counter-propagating      Micro-machined acoustic          1 reflector assembly
+           electromagnetic bounce-back        cancellation bursts to suppress decoherence        Bragg boundary and               integrated with core
+           reflector                          (6.1285x middle T2 gain [MODELED]; later           impedance-matched                mount
+                                              modeled Q-FADING-NOISE-1 envelope 2.22x            microwave reflector
+                                              / 6.85x / 20.4x T2 gain [MODELED])
+508        Supervisory cryogenic,             Coordinates 4 K cryocooler timing, parity router Hardened embedded                  1 supervisory controller
+           optical-routing, and               scheduling, Para-Shotty bursts, and              microprocessor or                  per rack module
+           safety-interlock processor         tamper/thermal safety interlocks                 field-programmable control
+                                                                                               logic
+510        Volatile cryptographic             Stores operational encryption keys, calibration    Battery-backed or                1 protected key-store
+           key-storage memory and             tables, and hardware identity credentials in       capacitor-backed volatile static inside enclosure 500
+           device-identity register           rapid-erase volatile memory                        random-access memory with
+                                                                                                 clear rail
+512        Mandatory opaque dielectric and    Permanently encapsulates internal control,         Opaque thermally conductive      Full-volume fill inside
+           thermally conductive potting       routing, and key hardware to resist probing,       epoxy or polyurethane            every enclosure 500
+           compound                           decapsulation, and side-channel inspection         dielectric potting resin
+                                                                                                 (required, never optional)
+514        Mandatory continuous active        Detects mechanical drilling, chemical             Multi-layer fine-pitch            Full 6-sided continuous
+           tamper-detection sensor mesh       dissolution, optical exposure, or thermal/voltage serpentine conductive trace,      wrap embedded in
+                                              anomalies across all six faces of enclosure 500   optical-fiber loop, and           potting 512
+                                                                                                temperature/voltage sensor
+                                                                                                mesh
+516        Mandatory hardware-enforced        Immediately crowds and shorts volatile key         Autonomous analog                1 autonomous circuit
+           zeroization discharge circuit      memory 510 to ground within sub-microsecond        comparator and solid-state       wired between mesh 514
+                                              latency upon any tamper trigger from mesh 514      crowbar discharge circuit        and memory 510
+                                                                                                 independent of firmware
+518        Owner-authenticated re-keying      Permits authorized physical owner                  Keyed sealed connector with      1 service port
+           and diagnostic service port        re-provisioning after maintenance while tripping   physical cover-interlock         penetrating enclosure
+                                              tamper interlock if opened without                 switch and cryptographic         500
+                                              authentication                                     challenge
+600        End-to-end fabrication,            Complete six-stage manufacturing and               Clean-room wafer fabrication,    1 standardized
+           cryogenic integration, and         commissioning sequence enabling a skilled          photonic integration, cryo       production workflow
+           tamper-sealed workflow             artisan to build and verify system 100             assembly, and potting process
+602        Step 1: Hexagonal crystal          Forms 100-channel 500 um hexagonal crystal         Wafer-stack lithography and      Stage 1 of workflow 600
+           manifold fabrication               blocks via wafer-stack direct fusion-bonding       direct fusion-bonding or
+                                              (180 s, Ra = 1.5 nm) or pre-perforated stencil     pre-perforated stencil etching
+                                              (1,250 s)
+604        Step 2: Emitter implant, Purcell   Implants SnV- and Si T-center emitters, releases Ion implantation,                  Stage 2 of workflow 600
+           arch, and bounce-mapped dot        pre-stressed arches, etches bullseye/cone-horn, high-temperature annealing,
+           deposition                         and deposits 24.44-deg TIR dots and patches      electron-beam lithography,
+                                                                                               and thin-film deposition
+606        Step 3: Photonic router and cryo   Integrates 128-channel binning bank, parity       Heterogeneous photonic wafer      Stage 3 of workflow 600
+           Euler racetrack integration        entry gate, 3-lane router, 0-pass bypass, and R = bonding and cryogenic
+                                              80 um Euler racetrack serrodyne loop              electrode metallization
+608        Step 4: Nine-barrel tripod         Aligns master laser, biconcave diverger, R/G/B     Precision six-axis optical       Stage 4 of workflow 600
+           decoder and recycle loop           3x3 sub-barrels, 58% miss-light recycle delay      bench alignment and
+           calibration                        line, and 68 ns Tier-2 fallback                    picosecond timing calibration
+
+
+
+
+                                                                            7
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+Ref. No.   Part Name                          Function                                         Material / Generic Type          Quantity / Placement
+610        Step 5: Micro-window walls,        Installs 250 um micro-window walls, 3-pad        Clean-room mechanical            Stage 5 of workflow 600
+           couplers, thermal stack, and 4 K   tapered-cone collars, OIS/gyro, SiC clamp, Cu    assembly, helium leak check,
+           mating                             foam, braided strap, and mates to 4 K cold stage and 4 K thermal cycling test
+612        Step 6: Mandatory tamper mesh,     Wraps active tamper mesh 514, pours opaque       Vacuum-degassed resin            Stage 6 of workflow 600
+           potting, zeroization, and owner    potting 512, verifies sub-microsecond            potting, automated tamper-trip
+           re-key                             zeroization 516, and provisions owner keys via   verification, and owner key
+                                              port 518                                         ceremony
+
+
+ DETAILED DESCRIPTION - OVERVIEW AND STAGED BUILD CHAIN
+ [0021] The following detailed description sets forth specific embodiments of the unified 4 K solid-state quantum
+ computing system (100) and its five modular subsystems (Modules A through E) with sufficient detail to enable a
+ person of ordinary skill in the art to make and use both the complete integrated system and each standalone
+ module. Numerical simulation values presented herein are labeled as [PUBLISHED], [MODELED],
+ [DERIVED], [ASSUMED], or [NOMINAL] to distinguish physical constants and published material properties
+ from first-order physics and Monte Carlo engineering models.
+ [0022] Staged Build Chain (Commercial Baseline to Full Advanced Architecture): The architecture supports three
+ progressive implementation tiers so deployment can begin immediately with commercially available hardware
+ and scale without redesigning the rack envelope. In Stage 1 (Commercial Existing-Equipment Baseline), a
+ single-rack unit uses a commercial closed-cycle 4 K pulse-tube cryocooler cold stage (102), standard single-mode
+ optical fiber pigtails, a commercial single-species solid-state emitter chip, and an electronic union-find decoder
+ (418) housed inside the mandatory tamper-protected potted control enclosure (500). In Stage 2 (Intermediate
+ Photonic-Mechanical Upgrade), the monolithic hexagonal-prism optical manifold (104), micro-window
+ hexagonal handoff walls (116), hybrid three-pad tapered-cone collar couplers (118), open-cell copper foam
+ vibration isolator (122), twisted braided copper thermal strap (124), and Euler-bend racetrack serrodyne loop
+ (316) with parity entry gate (304) are introduced, removing the dilution refrigerator and raising two-photon
+ survival above 95% [MODELED]. In Stage 3 (Full Unified Architecture), all five modules (Modules A through
+ E) operate together, incorporating the dual-species SnV- diamond (106) and silicon T-center (108) core, full
+ 24.44-degree Snell TIR bounce-mapped photon recapture (200), three-lane rounding-first routing (306),
+ nine-barrel 120-degree tripod optical QEC decoding (400) with 58% miss-light recycle (416) and compact
+ color-code T-gate factory (420), and timed fading-dot wave-interference coherence shaping (502, 504, 506).
+ MODULE A - UNIFIED 4 K DUAL-SPECIES HYBRID CORE AND HEXAGONAL CRYO
+ MANIFOLD (FIG. 1)
+ [0023] Referring to FIG. 1, the unified 4 K solid-state quantum computing system (100) replaces a sub-kelvin 100
+ mK dilution refrigerator ($850,000 nominal unit cost, 16.0 kW wall power, 0.0004 W stage cooling capacity
+ [NOMINAL]) with a closed-cycle 4.0 K cryocooler cold stage (102) ($62,000 nominal unit cost, 2.2 kW wall
+ power, 1.5 W cooling capacity [NOMINAL]). Moving from 100 mK to 4.0 K yields a 3,750x [DERIVED]
+ increase in cooling capacity, a 13.71x [DERIVED] reduction in cryostat unit cost, a 7.27x [DERIVED] reduction
+ in wall power, and a 7.65x [DERIVED] reduction in cryostat floor footprint.
+ [0024] Within the cold stage (102), a monolithic hexagonal-prism optical manifold (104) houses a dual-species
+ hybrid quantum core selected via Orbach phonon-dephasing modeling at 4.0 K. A tin-vacancy (SnV-) diamond
+ fast compute core (106) emitting at 619 nm with a 60% zero-phonon-line (ZPL) branching ratio [PUBLISHED]
+ provides local high-speed spin-photon entanglement and gate execution. Under static bias from a three-axis
+ magnetic bias coil assembly (114) tuned to a magnetic-field-insensitive clock transition, the SnV- core achieves a
+ modeled 4.0 K coherence time T2 of 3.138 ms [MODELED] (compared to 2.153 ms without clock tuning and
+ 0.018 ms for high-strain silicon-vacancy centers at 4.0 K [MODELED]), extending to 14.8 ms middle
+ [MODELED] effective coherence when paired with pre-stressed arches and coherence shaping. Because 619 nm
+ light suffers 7.50 dB/km [PUBLISHED] silica fiber attenuation, the SnV- compute core (106) couples inside
+ manifold (104) to a complementary metal-oxide-semiconductor (CMOS) silicon T-center telecom optical
+ gateway (108) operating in the telecom O-band at 1326 nm (23% ZPL, 0.34 dB/km fiber loss [PUBLISHED],
+
+
+                                                                          8
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+ 0.375 ms 4.0 K clock T2 [MODELED]). In an alternative single-species embodiment operating from 4 K to 20 K,
+ silicon-carbide divacancy (SiC VV0) emitters at 1131 nm (0.65 dB/km loss, 10.400 ms clock T2 [MODELED],
+ 8% ZPL [PUBLISHED]) may substitute for the dual-species pair.
+ [0025] Optical routing inside manifold (104) avoids sharp 90-degree T-junctions (0.85 dB excess loss, -16.0 dB
+ back-reflection [MODELED]). Instead, waveguides interconnect through three-way 120-degree star optical
+ junction couplers (110) (0.18 dB excess loss, -35.0 dB back-reflection [MODELED]) and six-way hexagonal star
+ multimode-interference (MMI) couplers (112) (0.28 dB excess loss, -31.0 dB back-reflection [MODELED]),
+ optionally supplemented by adiabatic Y-branches (0.14 dB loss [MODELED]).
+ [0026] Each vertical face of manifold (104) (nominal face dimensions 5.7735 mm by 5.0 mm = 28.8675 mm^2
+ [NOMINAL]) is closed by a multi-aperture micro-window hexagonal handoff wall (116). Rather than cutting a
+ single large 3.5 mm by 3.5 mm aperture (which removes 42.44% of solid wall web), wall (116) defines an array
+ of 2, 4, 6, 8, or 12 precision circular micro-windows of 250 um diameter (4.0x the 31.3 um expanded-beam
+ radius). Retaining 97.96% to 99.66% [DERIVED] solid conductive web yields 1.702x to 1.731x [DERIVED]
+ higher thermal conductance and 2.642x to 2.692x [DERIVED] higher mechanical wall stiffness while introducing
+ negligible optical clipping loss (6.08e-14 dB [MODELED]) and multiplying parallel optical channels up to 12x.
+ [0027] Adjacent hexagonal manifolds mate mechanically and optically through a hybrid three-pad tapered-cone
+ collar coupler (118) incorporating three kinematic contact pads and an integrated stray-light baffle, paired with
+ expanded-beam flat microlens windows (w_exp = 31.3 um [NOMINAL]) and an active optical image
+ stabilization (OIS) and cryogenic gyroscopic tip-tilt actuator (120). With 30 dB feedback loop gain at the 1-2 Hz
+ pulse-tube vibration band, actuator (120) suppresses vibration from 2.800 um rms / 0.150 mrad down to 0.0885
+ um rms / 0.00474 mrad [MODELED], holding coupling insertion loss to 0.0007 dB [MODELED] (versus
+ 69.4871 dB for uncompensated 10 um butt-coupled single-mode shift [MODELED]). Alternative mechanical
+ couplers include kinematic V-groove sapphire-ball mounts (0.0013 dB), stacked-cup Z-nesting collars (0.0032
+ dB) for vertical tier stacking, half-pipe cradles (0.0155 dB), snap-lock flexures (0.0302 dB), and modular
+ rail-and-key racklink couplers (0.0430 dB [MODELED]) for hot-swappable cluster maintenance.
+ [0028] To prevent thermal-contraction birefringence or fracture across 300 K to 4 K cooldown (where rigid
+ aluminum or copper clamps induce 276 to 364 MPa stress on diamond [MODELED]), manifold (104) is secured
+ by a coefficient-of-thermal-expansion (CTE) matched silicon-carbide cold clamp (126) (0.018% contraction,
+ 12.300 MPa stress, safely below the 40 MPa optical-safety threshold [MODELED]; alternatives include synthetic
+ diamond clamps at 0.000 MPa or compliant soft indium pads yield-capped at 4.500 MPa). Beneath clamp (126),
+ an open-cell oxygen-free high-conductivity (OFHC) copper foam vibration isolator (122) (70% porosity, natural
+ frequency 0.65 Hz, damping ratio 0.25 [NOMINAL]) achieves a 1.7 Hz vibration transmissibility of 0.2751
+ (72.49% amplitude reduction [MODELED]) while conducting heat. In a later modeled cryogenic thermal and
+ isolation envelope [MODELED], warm-stage delta-T reduction reaches 36.11% worst, 60.0% middle, and 75.0%
+ best [MODELED], passive vibration damping reaches 86.0% worst, 91.5% middle, and 95.5% best
+ [MODELED], and 4 K parasitic thermal leak is held to 0.28 mW worst, 0.13 mW middle, and 0.055 mW best
+ [MODELED]. Below isolator (122), a twisted braided copper hybrid thermal-damping strap (124) bridges to cold
+ stage (102), combining a fast 1.375 s [MODELED] cooldown time constant (2.73x faster than a heavy solid
+ heatsink) with 45.45 mK [MODELED] peak excursion during a 10 mJ laser burst (4.40x lower spike than a
+ low-mass fast braid alone). An external hexagonal-body capsule facility enclosure interface (128) connects rack
+ fiber trunks and power buses to modular multi-rack facilities capable of housing up to 1,200 4 K cryocooler racks
+ inside a 150 m hexagonal-body capsule enclosure with 637.25 kW peak / 147.57 kW daily-average solar-weave
+ offset [MODELED] and 86.0 Gbps [MODELED] inter-enclosure optical links (later modeled inter-dome
+ backbone envelope 72.0 / 89.5 / 96.5 Gbps [MODELED]).
+ MODULE B - DIAMOND LIGHT-TRAP BREAKOUT AND 24.44-DEGREE SNELL TIR
+ BOUNCE-MAPPED RECAPTURE (FIG. 2)
+ [0029] Referring to FIG. 2, the bounce-mapped diamond photon extraction and recapture assembly (200) breaks
+ the high-index light trap of a single-crystal synthetic diamond host slab (202) (refractive index n = 2.417
+
+
+                                                        9
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+ [PUBLISHED], critical angle theta_c = arcsin(1/n) = 24.4397 deg [DERIVED], normal Fresnel reflection
+ 17.1965% [DERIVED]). A solid-state color-center optical emitter (204) is implanted at a nominal depth z0 = 5.0
+ um [NOMINAL] (operable range 0.2 um to 25 um) beneath the upper extraction surface.
+ [0030] Three-dimensional Monte Carlo ray tracing of 200,000 isotropic dipole rays [MODELED] maps all
+ total-internal-reflection (TIR) incidence coordinates onto three distinct geometric recapture zones: (i) Zone-1
+ near-critical TIR bounce zone (214), spanning polar angles 24.44 to 45.0 deg and radial coordinates r = 2.27 to
+ 5.00 um, intercepting 20.2400% [MODELED] of total emission; (ii) Zone-2 mid-angle TIR bounce zone (216),
+ spanning 45.0 to 68.0 deg and r = 5.00 to 12.38 um, intercepting 33.0925% [MODELED] of emission; and (iii)
+ Zone-3 shallow waveguide-trapped sidewall bounce zone (218), spanning angles greater than 68.0 deg and r
+ greater than 12.38 um, intercepting 37.7015% [MODELED] of emission guided laterally toward the slab
+ sidewalls.
+ [0031] Assembly (200) stacks four cooperative extraction mechanisms around emitter (204): (1) a pre-stressed
+ suspended diamond nanobeam Purcell cavity arch (206) that both channels radiative emission into a guided cavity
+ mode (81.63% standalone middle collection [MODELED]) and applies controlled tensile/compressive strain to
+ pre-narrow inhomogeneous emitter spread; (2) a concentric circular bullseye Bragg grating ring structure (208)
+ paired with a bottom metallic-dielectric reflector mirror (210) (78.33% standalone middle collection
+ [MODELED]); (3) a carved diamond solid immersion lens (SIL) and inverted cone-horn extractor (212) (72.89%
+ standalone middle collection [MODELED]) that eliminates normal-incidence critical-angle trapping; and (4)
+ deterministic bounce-mapped micro-deflector extraction dots (220) and anti-TIR high-index dielectric film
+ patches (222) deposited precisely at the calculated primary and secondary Snell bounce coordinates of Zone-1
+ (214) and Zone-2 (216), coupled with sidewall active serrodyne and heralding photodiode recapture taps (224)
+ along Zone-3 (218).
+ [0032] Under strict energy conservation (collection fraction + side-herald tap + optical loss = 1.0000), stacking all
+ four mechanisms lifts primary collimated top-collection output beam (226) efficiency from 45.00% baseline to
+ 92.11% middle [MODELED] (83.06% worst, 96.03% best), representing a 4.1901x [DERIVED] two-photon
+ entanglement rate multiplier while recovering an additional 1.97% middle [MODELED] heralding signal at
+ sidewall recapture tap (224). In a later modeled bounce-mapped extraction envelope [MODELED], total usable
+ bounce-mapped extraction (combining primary collimated extraction and the side-herald contribution) reaches
+ 85.92% worst, 93.63% middle, and 96.77% best [MODELED], including a side-herald contribution of 1.86%
+ worst, 2.05% middle, and 2.24% best [MODELED] (93.63% middle is total usable extraction including the
+ 2.05% side-herald contribution). Any subset hybrid stack (e.g., Purcell arch plus bounce-mapped recapture at
+ 90.45% middle, bullseye plus bounce-mapped recapture at 87.00% middle, or carved SIL/cone-horn plus
+ bounce-mapped recapture at 85.36% middle [MODELED]) may be fabricated as a standalone optical extraction
+ device.
+ MODULE C - SPLIT-PATH PARITY ENTRY GATE, THREE-LANE ROUTER, AND CRYO
+ EULER RACETRACK (FIG. 3)
+ [0033] Referring to FIG. 3, the spectral matching and parity-routed optical switching subsystem (300) eliminates
+ the 30.56% [MODELED] two-photon survival penalty of conventional single-loop sawtooth serrodyne frequency
+ shifters. Incoming photons from emitter sites first pass through a four-stage static pre-narrowing pipeline
+ culminating in a 128-channel wavelength-binning optical pre-narrowing and emitter-pairing bank (302): raw
+ inhomogeneous emitter spread (~15.0 GHz [NOMINAL]) is narrowed to ~5.0 GHz via pre-stressed arches (206)
+ and passivation, trimmed to ~1.5 GHz via local micro-strain piezo and electrostatic Stark bias, and paired across
+ 128 static color channels to below ~0.22-0.45 GHz [MODELED] median pair detuning so that every photon
+ requires only 0, 1, or 2 quantized frequency-shift passes.
+ [0034] Under bursty photon arrival streams (200,000-arrival Monte Carlo benchmark, burst probability p_burst =
+ 0.72 [MODELED]), a conventional single 0/1 optical toggle drops 9.79% of arriving photons (90.21% throughput
+ [MODELED]). Subsystem (300) solves burst contention using a split-path parity optical entry gate (304) feeding
+ a three-lane rounding-first lowest-cost filler optical buffer router (306). In two-lane Setup A (0/2 versus odds),
+
+
+                                                          10
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+ zero-shift and even-pass photons share one gate branch while odd-pass photons take the opposite branch,
+ achieving 100.00% throughput, 0.00% drops, and 47.61% switching reduction [MODELED] (outperforming
+ reversed Setup B, 0/1 versus evens, at 11.97% switching reduction because 0 and 1 are the two highest-frequency
+ arrival buckets). In the preferred three-lane rounding-first filler embodiment, router (306) separates incoming
+ buckets into a zero-bucket optical buffer lane (Lane 0, 308), an odd-bucket optical buffer lane (Lane Odd, 310),
+ and an even-bucket optical buffer lane (Lane Even, 312), draining the lowest-pass-cost lane first whenever a
+ downstream modulator slot opens. This achieves 100.00% throughput, 0.00% drop rate, and an 81.99%
+ [MODELED] reduction in active optical switching transitions (0.0237 switches/photon versus 0.1313 baseline
+ [MODELED]).
+ [0035] Zero-shift photons exiting Lane 0 (308) bypass the frequency-shifting loop entirely via a direct zero-pass
+ optical crystal-gate bypass lane (314), incurring zero loop insertion loss and zero flyback loss. Photons requiring 1
+ or more shift passes enter a cryogenic Euler-bend racetrack stadium waveguide loop (316) fabricated in cryogenic
+ barium titanate (BTO) or thin-film lithium niobate (TFLN) (propagation loss alpha = 0.030 dB/cm [ASSUMED]).
+ Using adiabatic Euler bends of radius R = 80 um and straight modulation electrodes of length L_e = 2.0 mm
+ (alternative 3.0 mm for 6.000 V V_pi at 0.05242 dB/pass), loop (316) achieves 0.04642 dB/pass [MODELED]
+ round-trip loss, outperforming plain circular rings (R = 300 um, 0.05065 dB, 51.566 V V_pi), hexagonal 6-corner
+ loops (0.04964 dB), and folded spirals (0.06665 dB [MODELED]). In a later modeled low-loss waveguide
+ operating envelope [MODELED], round-trip waveguide loss spans 0.052 dB/pass worst, 0.036 dB/pass middle,
+ and 0.024 dB/pass best [MODELED].
+ [0036] Along the straight arms of loop (316), a dual-arm quadrature zero-flyback electro-optic serrodyne phase
+ modulator (318) driven by a pulsed radio-frequency quadrature drive controller (320) (V_pi = 9.000 V into 50
+ ohms, 810 mW continuous RF drive power [DERIVED] / 8.10 mW pulsed average RF heat at 1% photon-gate
+ duty cycle [MODELED], or 0.810 mW pulsed average RF heat at an alternative 0.1% photon-gate duty cycle
+ [DERIVED]) performs continuous single-sideband frequency shifting without sawtooth flyback dead time.
+ Shifted photons from loop (316) and unshifted photons from bypass lane (314) merge at an indistinguishable
+ frequency-matched photon output combiner (322), achieving residual detuning below 10 MHz, HOM interference
+ visibility of 97.8832% [MODELED] (a 550.80x boost over unmatched 2.2077 GHz separation), and full-stack
+ two-photon survival of 96.84% middle [MODELED] (95.51% worst, 97.43% best, a 1.3946x [DERIVED] gain
+ over the 69.44% baseline). Under the later modeled low-loss waveguide envelope [MODELED], two-photon loop
+ survival rises to 98.21% worst, 99.13% middle, and 99.60% best [MODELED]. Alternative multi-loop topologies
+ include a coarse-plus-fine dual-Euler cascade (96.01% middle) and interconnected Vernier coupled rings (95.84%
+ middle [MODELED]).
+ MODULE D - MULTI-BARREL 120-DEGREE TRIPOD OPTICAL QEC DECODER AND HEX
+ T-GATE FACTORY (FIG. 4)
+ [0037] Referring to FIG. 4, the multi-barrel tripod optical quantum error-correction decoder and magic-state
+ factory (400) provides flat nanosecond-scale optical decoding matched directly to the trivalent symmetry of a
+ hexagonal two-dimensional color-code logical qubit array (412) (19 data qubits at distance d=5, 37 at d=7, 61 at
+ d=9 [PUBLISHED]). A single master pulsed optical laser source (402) feeds a biconcave optical fan-out diverger
+ (focal length f = -2.5 mm, avoiding internal focus-crossing breakdown) and symmetric 120-degree three-way
+ splitter (404).
+ [0038] Splitter (404) distributes coherent optical interrogation energy equally to three 120-degree tripod legs
+ mapped one-to-one to the three plaquette stabilizer colors of array (412): a Red-check tripod leg (406), a
+ Green-check tripod leg (408), and a Blue-check tripod leg (410). Each tripod leg comprises either two
+ weight-tiered optical sub-barrels (6-barrel 3x2 configuration covering error weights w=1 and w=2, 9.45 dB
+ fan-out loss [MODELED]) or, in the preferred embodiment, three weight-tiered optical sub-barrels (9-barrel 3x3
+ configuration covering weights w=1, w=2, and w=3, 10.60 dB fan-out loss [MODELED] - 7.60 dB lower
+ per-barrel fan-out loss than a single wide mega-barrel at 18.20 dB).
+
+
+
+
+                                                          11
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+ [0039] All nine sub-barrels interrogate syndrome correlations simultaneously and feed a Tier-1 fast optical
+ syndrome pattern matcher (414). Across 250,000 Monte Carlo QEC rounds at physical error rate p_phys = 1e-3
+ [MODELED], the nine-barrel (3x3) tripod decoder achieves a 100.0000% Tier-1 hit rate (0.0000% overflow) at
+ both d=5 and d=7 in a flat 3.5506 ns [MODELED] average decode latency, and 99.9996% Tier-1 hit rate (3.5509
+ ns average latency [MODELED]) at d=9 (compared to 99.8172% and 3.6684 ns for a single-barrel baseline).
+ Unused optical energy from non-matching barrels is captured by a next-cycle miss-light optical energy recapture
+ and delay-line recycle loop (416) that returns 58% [MODELED] of miss-light optical power back to splitter (404)
+ synchronized to the subsequent clock cycle, reducing laser wall power without adding any latency to the current
+ decode round. Rare high-weight overflow syndromes are routed to a Tier-2 sub-100-nanosecond electronic
+ union-find overflow decoder (418) operating at 68 ns [MODELED] fallback latency.
+ [0040] The fast optical decoder directly drives a compact hexagonal color-code 15-to-1 T-gate magic-state
+ distillation factory (420) outputting distilled magic states and error-corrected logical qubits onto output bus (422).
+ At code distance d=5, the hexagonal color-code factory (420) requires 352 physical qubits over 38 distillation
+ cycles [MODELED], versus 539 physical qubits over 55 cycles for a rotated surface-code factory - delivering
+ 34.69% [DERIVED] physical qubit savings, 30.91% [DERIVED] cycle-time reduction, and 54.88% [DERIVED]
+ total spacetime volume savings, with distilled output T-gate error rate of 3.50e-8 at baseline p_phys = 1e-3
+ dropping to 5.50e-9 [MODELED] when combined with Module E coherence shaping.
+ MODULE E - TIMED FADING-DOT COHERENCE SHAPING, WAVE-INTERFERENCE
+ BOUNCE-BACK, AND MANDATORY TAMPER-PROTECTED POTTING (FIG. 5)
+ [0041] Referring to FIG. 5, the coherence-shaping and mandatory tamper-protected hardware control enclosure
+ (500) provides both active 4 K decoherence suppression and non-optional physical security for all quantum
+ control, optical routing, and cryptographic key hardware.
+ [0042] To suppress 4 K spin-bath and acoustic-phonon dephasing without continuous high-power driving, a timed
+ fading-dot coherence-shaping capsule array (502) generates soft-edge temporal envelope pulses whose spectral
+ skirts minimize overlap with environmental noise bands (bath correlation time tau = 1 ms [ASSUMED]).
+ Synchronized with capsules (502), a short-burst destructive wave-interference pulse synthesizer (504) injects
+ phase-controlled microwave and acoustic cancellation bursts that reflect off a phase-matched acoustic and
+ electromagnetic bounce-back noise-cancellation reflector (506) to establish localized destructive interference at
+ the qubit sites during idle and gate windows. Filter-function spectral-overlap modeling (retaining a fixed 45%
+ non-coherence gate-error floor [MODELED]) yields a 4 K T2 coherence multiplier of 2.0409x worst, 6.1285x
+ middle, and 18.9846x best [MODELED], lowering physical gate error from 1.000e-3 to 5.397e-4 middle
+ (-46.03% [MODELED]) and suppressing d=5 logical error rate by 6.360x middle [MODELED] (from 1.451e-4
+ down to 2.281e-5; 2.683x worst, 9.101x best). In a later modeled Q-FADING-NOISE-1 coherence-shaping
+ envelope [MODELED], the 4 K T2 coherence multiplier reaches 2.22x worst, 6.85x middle, and 20.4x best
+ [MODELED].
+ [0043] A supervisory cryogenic, optical-routing, and safety-interlock control processor (508) coordinates
+ closed-cycle 4 K cooling loops, parity-router (306) lane arbitration, nine-barrel tripod decoder (400) timing
+ bursts, and facility optical interface (128) health checks. Operational encryption keys, hardware identity
+ credentials, and device calibration keys reside strictly inside a volatile cryptographic key-storage memory and
+ device-identity register (510).
+ [0044] MANDATORY TAMPER PROTECTION (REQUIRED, NEVER OPTIONAL): Every control enclosure
+ (500), optical-routing controller, wavelength-binning identity controller, and cryptographic hardware unit in
+ system (100) incorporates a mandatory three-layer physical defense. First, the entire internal electronics volume is
+ permanently encapsulated in a mandatory opaque dielectric and thermally conductive potting compound (512)
+ (such as alumina-filled opaque epoxy or thermally conductive polyurethane resin) that resists mechanical milling,
+ solvent attack, X-ray inspection, and micro-probing while conducting internal heat to the enclosure walls. Second,
+ a mandatory continuous six-sided active tamper-detection sensor mesh (514) - integrating fine-pitch serpentine
+ conductive traces, an optical-fiber continuity loop, and thermal/voltage-glitch monitors - is embedded directly
+
+
+                                                          12
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+ inside potting compound (512) around all six faces of the protected bay. Third, an autonomous mandatory
+ hardware-enforced zeroization discharge circuit (516), powered by an independent local hold-up capacitor or
+ backup cell and operating entirely in analog hardware independent of processor (508) firmware, monitors mesh
+ (514) continuously. Upon detecting any open circuit, short circuit, light intrusion, out-of-range temperature, or
+ voltage excursion, zeroization circuit (516) immediately fires a solid-state crowbar discharge across volatile
+ key-storage memory (510), erasing all stored cryptographic keys and identity registers within sub-microsecond
+ latency (earlier modeled target < 100 ns [MODELED]; later modeled tamper key-erase latency 185.0 ns worst,
+ 92.0 ns middle, and 48.0 ns best [MODELED]). An owner-authenticated re-keying and diagnostic service port
+ (518) with a physical cover-interlock switch enables authorized owner re-provisioning after service while
+ triggering immediate zeroization if opened without valid owner authentication.
+ BEST MODE FOR CARRYING OUT THE INVENTION
+ [0045] The best mode currently contemplated combines all five modules into a single 4.0 K
+ rack-mountable quantum module: (a) closed-cycle 4.0 K cryocooler cold stage (102) cooling a wafer-stack
+ fusion-bonded monolithic silicon-carbide hexagonal-prism optical manifold (104) with 12-aperture 250 um
+ micro-window walls (116), hybrid three-pad tapered-cone collar couplers (118), OIS/gyro actuators (120), SiC
+ cold clamp (126), 70%-porosity open-cell OFHC copper foam isolator (122), and twisted braided copper hybrid
+ strap (124); (b) dual-species hybrid diamond SnV- compute core (106) and CMOS silicon T-center 1326 nm
+ telecom gateway (108) linked by 3-way (110) and 6-way (112) star couplers under 3-axis clock-transition
+ magnetic bias (114); (c) full-stack diamond extraction assembly (200) combining Purcell arch (206), bullseye
+ rings (208), bottom mirror (210), carved SIL/cone-horn (212), 24.44-degree Snell TIR bounce-mapped deflector
+ dots (220), anti-TIR patches (222), and sidewall tap (224); (d) 128-channel binning bank (302), split-path parity
+ entry gate (304), 3-lane rounding-first router (306), 0-pass bypass lane (314), and R = 80 um / L_e = 2.0 mm
+ cryogenic BTO/TFLN Euler-bend racetrack loop (316) with quadrature zero-flyback modulator (318); (e) 9-barrel
+ (3x3) 120-degree tripod optical QEC decoder (400) with 58% next-cycle miss-light recycle (416), 68 ns Tier-2
+ union-find fallback (418), and 352-qubit hexagonal color-code 15-to-1 T-gate factory (420); and (f) timed
+ fading-dot capsules (502) with short-burst wave-interference bounce-back (504, 506) controlled by processor
+ (508) inside a mandatory opaque-potted (512), active-mesh (514), hardware-zeroizing (516) tamper-protected
+ enclosure (500). Modeled end-to-end inter-module entanglement rate reaches 98,639.56 Hz middle [MODELED]
+ (79,105.36 Hz worst, 107,863.22 Hz best) at 4.0 K, and reaches 80,529.26 Hz worst, 101,993.31 Hz middle, and
+ 113,472.11 Hz best [MODELED] under the later modeled extraction and low-loss waveguide envelope.
+ STEP-BY-STEP ASSEMBLY, FABRICATION, AND INTEGRATION SEQUENCE (FIG. 6)
+ [0046] Referring to FIG. 6, the end-to-end fabrication, cryogenic integration, and tamper-sealed assembly
+ workflow (600) comprises six sequential stages enabling a person of ordinary skill in the art to manufacture,
+ assemble, and commission system (100):
+ [0047] Step 1 (602) - Hexagonal Crystal Manifold Fabrication: Prepare 100-channel 500 um-pitch hexagonal
+ crystal manifold blocks (104) by either (i) wafer-stack lithography and direct fusion-bonding (preferred route: 180
+ s per 100-channel block, 15.56x throughput gain, surface roughness Ra = 1.5 nm [MODELED], requiring no
+ sacrificial cover plate) or (ii) pre-perforated sacrificial stencil etching using pre-formed pilot holes (1,250 s per
+ block, 2.24x speedup, Ra = 28.0 nm [MODELED], avoiding laser drilling through a solid cover plate). Form
+ internal 3-way (110) and 6-way (112) star optical waveguide junctions and lap mating facets to lambda/10
+ flatness.
+ [0048] Step 2 (604) - Emitter Implantation, Purcell Arch Release, and Bounce-Mapped Dot Deposition: Implant
+ tin-vacancy centers into electronic-grade single-crystal diamond host slab (202) to form compute core (106) at
+ nominal depth z0 = 5.0 um and anneal under high-vacuum/high-pressure conditions; fabricate silicon T-center
+ gateway (108) on isotopically purified silicon-on-insulator. Etch suspended pre-stressed nanobeam Purcell cavity
+ arches (206), concentric bullseye Bragg rings (208), and carved SIL/inverted cone-horn extractors (212), bond
+ bottom metallic-dielectric reflector mirror (210), and deposit bounce-mapped micro-deflector dots (220) and
+ anti-TIR dielectric film patches (222) at exact Zone-1 (2.27-5.00 um) and Zone-2 (5.00-12.38 um) Snell TIR
+
+
+                                                          13
+
+Attorney Docket No.: MYSTERIUM-Q4K-001
+
+
+ coordinates, followed by sidewall serrodyne/photodiode recapture tap (224) edge-coupling.
+ [0049] Step 3 (606) - Photonic Router and Cryo Euler Racetrack Integration: Heterogeneously bond cryogenic
+ BTO or TFLN waveguide dies onto silicon-nitride carrier chips to form the 128-channel wavelength-binning bank
+ (302), split-path parity entry gate (304), 3-lane rounding-first router (306) (Lanes 308, 310, 312), direct 0-pass
+ crystal-gate bypass lane (314), and R = 80 um / L_e = 2.0 mm Euler-bend racetrack loop (316) with push-pull
+ quadrature electrodes (318). Wire-bond pulsed RF quadrature drive controller (320) and verify < 0.05 dB/pass
+ loop loss and > 97% HOM visibility at combiner (322).
+ [0050] Step 4 (608) - Nine-Barrel Tripod Decoder and Recycle Loop Calibration: Align single master pulsed laser
+ (402) into biconcave fan-out diverger and 120-degree splitter (404). Mount Red (406), Green (408), and Blue
+ (410) three-barrel weight-tiered tripod legs at 0, 120, and 240 degrees azimuth relative to hexagonal color-code
+ qubit array (412). Calibrate optical path lengths to equalize arrival skew within +/- 5 ps at Tier-1 matcher (414),
+ tune next-cycle miss-light optical delay loop (416) to exactly one QEC clock period (58% optical energy return),
+ and verify 68 ns handoff to Tier-2 electronic union-find overflow decoder (418) and 15-to-1 T-gate factory (420)
+ output bus (422).
+ [0051] Step 5 (610) - Micro-Window Walls, Couplers, Thermal Stack, and 4 K Cold-Stage Mating: Install
+ multi-aperture 250 um micro-window hexagonal walls (116) onto manifold (104), bolt hybrid three-pad
+ tapered-cone collar couplers (118) with expanded-beam microlenses and OIS/gyro tip-tilt actuators (120), and
+ surround manifold (104) with 3-axis magnetic bias coils (114). Clamp manifold (104) into CTE-matched SiC cold
+ clamp (126), bond open-cell 70%-porosity OFHC copper foam vibration isolator (122) below clamp (126), attach
+ twisted braided copper hybrid strap (124) to 4.0 K closed-cycle cryocooler cold stage (102), and connect rack
+ optical/power trunks to facility enclosure interface (128). Perform helium leak check and 300 K to 4.0 K
+ thermal-cycle verification confirming < 0.001 dB optical alignment drift.
+ [0052] Step 6 (612) - Mandatory Tamper Mesh Wrapping, Full Potting, Zeroization Verification, and Owner
+ Re-Keying: Mount timed fading-dot coherence capsules (502), short-burst wave-interference synthesizer (504),
+ bounce-back reflector interface (506), supervisory processor (508), volatile key-storage memory (510), and
+ autonomous hardware zeroization discharge circuit (516) inside enclosure (500). Wrap all six internal faces with
+ continuous active tamper-detection sensor mesh (514) wired directly to zeroization circuit (516) and interlock
+ cover of owner service port (518). Vacuum-degas and pour mandatory opaque dielectric thermally conductive
+ potting compound (512) until the entire internal volume is permanently encapsulated, curing per resin schedule.
+ Execute automated tamper-simulation test confirming sub-microsecond erasure of memory (510), then perform
+ authenticated owner key provisioning via service port (518) and seal the cover interlock for deployment.
+ ABSTRACT
+ [0053] A unified 4.0 K solid-state quantum computing system (100) integrates five modular subsystems: (A) a
+ closed-cycle 4 K hexagonal-prism optical manifold (104) pairing a tin-vacancy diamond compute core (106) and
+ silicon T-center 1326 nm telecom gateway (108) via three-way (110) and six-way (112) star couplers, 3-axis
+ clock-transition bias coils (114), micro-window walls (116), tapered-cone OIS/gyro couplers (118, 120),
+ silicon-carbide cold clamps (126), open-cell copper foam (122), and braided straps (124); (B) a 24.44-degree
+ Snell total-internal-reflection bounce-mapped diamond photon extraction stack (200) combining Purcell arches
+ (206), bullseye rings (208), carved cone-horn (212), deflector dots (220), dielectric patches (222), and sidewall
+ taps (224); (C) a split-path parity entry gate (304) and three-lane rounding-first router (306) feeding a zero-pass
+ bypass (314) and cryogenic Euler-bend racetrack quadrature serrodyne loop (316, 318); (D) a nine-barrel
+ 120-degree tripod optical color-code QEC decoder (400) with 58% next-cycle miss-light recycle (416), 68 ns
+ Tier-2 fallback (418), and compact T-gate factory (420); and (E) timed fading-dot wave-interference coherence
+ shaping (502-506) inside a mandatory opaque-potted (512), active-mesh (514), hardware-zeroizing (516)
+ tamper-protected control enclosure (500).
+
+
+
+
+                                                         14

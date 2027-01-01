@@ -1,0 +1,656 @@
+{
+ "map": [
+  {
+   "component": "Logic dies (GPU/accelerator, CPU)",
+   "used_in": "all tiers, CPU",
+   "suppliers_and_country": "TSMC (Taiwan); TSMC Arizona (US, N4 in volume); Intel Arizona/Oregon (US, Intel 18A / Intel 3); Intel Ireland (foreign); Samsung Taylor TX (US, ramping)",
+   "us_source_today": "YES",
+   "us_status": "TSMC Arizona sold out to late 2027; Intel 18A Arizona in production",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "HBM-class DRAM stacks",
+   "used_in": "all GPU tiers",
+   "suppliers_and_country": "SK hynix, Samsung (Korea); Micron (US company; fabs Japan/Taiwan; HBM packaging Taiwan, Singapore 2027)",
+   "us_source_today": "NO (not before ~2029)",
+   "us_status": "SK hynix Indiana HBM packaging volume Q3 2029; Micron Idaho ID1 DRAM wafers mid-2027, US HBM packaging only after ID2 (late 2028+)",
+   "gap": true,
+   "candidate": "the towers already replace in-stack wires with light; a candidate is a stacking/attach method that lets a US DRAM fab (Idaho) build towers without foreign TSV-stacking lines"
+  },
+  {
+   "component": "DDR5 DIMMs (CPU baseline memory)",
+   "used_in": "CPU",
+   "suppliers_and_country": "Micron (Japan/Taiwan fabs), SK hynix, Samsung (Korea)",
+   "us_source_today": "PARTIAL (2027+)",
+   "us_status": "Micron Manassas VA makes DDR4 only; Idaho DDR5-class wafers mid-2027",
+   "gap": true,
+   "candidate": "On-package towers for the CPU (CPU sim option B) would remove the DIMM dependence"
+  },
+  {
+   "component": "Bridge-based interposer / 2.5D assembly (B0opt)",
+   "used_in": "Cheapest, In-between",
+   "suppliers_and_country": "TSMC CoWoS-L (Taiwan); Intel EMIB (Rio Rancho NM, US; Penang, Malaysia); Amkor Peoria AZ (US, Phase 1 early 2028); TSMC Arizona packaging (before 2029)",
+   "us_source_today": "YES (Intel EMIB now; Amkor 2028)",
+   "us_status": "Intel EMIB in New Mexico is the only US route today",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "Organic package substrate (ABF build-up film)",
+   "used_in": "B0opt tiers, CPU",
+   "suppliers_and_country": "Ajinomoto ABF film (Japan, >95 %); substrates Ibiden, Shinko (Japan), Unimicron, Nan Ya, Kinsus (Taiwan), SEMCO (Korea), AT&S (Austria/China)",
+   "us_source_today": "NO",
+   "us_status": "No US company makes or licenses ABF; no US ABF substrate line",
+   "gap": true,
+   "candidate": "A build-up dielectric not based on ABF (US polymer) on a glass core; or a glass base with direct glass routing that needs fewer build-up layers"
+  },
+  {
+   "component": "Low-expansion glass cloth (T-glass) in organic cores",
+   "used_in": "B0opt tiers, CPU",
+   "suppliers_and_country": "Nittobo (Japan); Taiwan weavers qualifying",
+   "us_source_today": "NO",
+   "us_status": "none found",
+   "gap": true,
+   "candidate": "The glass-core base (B2) removes the woven-glass core"
+  },
+  {
+   "component": "Glass-core base (B2)",
+   "used_in": "Best-in-slot",
+   "suppliers_and_country": "Absolics, Covington GA (US, qualification, mass production target end-2026); Intel Chandler AZ pilot / Rio Rancho NM (~2030); Korean lines 2027-28",
+   "us_source_today": "YES (qualifying)",
+   "us_status": "One US plant, not yet in volume",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "Glass waveguides / ion-exchange glass",
+   "used_in": "B2",
+   "suppliers_and_country": "Corning (US, NY/KY)",
+   "us_source_today": "YES",
+   "us_status": "in production",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "Silicon-photonics light tiles",
+   "used_in": "all tiers, CPU",
+   "suppliers_and_country": "TSMC COUPE (Taiwan); GlobalFoundries Malta NY (US); Intel Rio Rancho NM (US, open to customers); Tower Newport Beach CA (US fab, Israeli owner); AIM Photonics NY (US)",
+   "us_source_today": "YES",
+   "us_status": "US foundries exist; a generation behind Taiwan CPO attach",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "Germanium for photodetectors (Ge-on-Si)",
+   "used_in": "light tiles",
+   "suppliers_and_country": "Ge metal/oxide imports: Belgium, Canada, China, Germany",
+   "us_source_today": "PARTIAL",
+   "us_status": "No US primary refinery output; >50 % import reliant (USGS MCS 2026); GeCl4 made in Quapaw OK from imports",
+   "gap": true,
+   "candidate": "Detectors that do not need germanium (e.g. all-silicon or other US-sourced absorber); or reclaim Ge from scrap"
+  },
+  {
+   "component": "InP laser chips (tray/shelf comb lasers)",
+   "used_in": "all tiers, CPU",
+   "suppliers_and_country": "Coherent Sherman TX (US, 6-inch InP in production) and Sweden; Lumentum Japan/UK, new US fab ~2028; Broadcom; Chinese makers",
+   "us_source_today": "YES",
+   "us_status": "Coherent Texas in production; quadrupling",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "InP substrates (wafers)",
+   "used_in": "lasers",
+   "suppliers_and_country": "AXT (US company, made in Beijing, China); Sumitomo Electric, JX (Japan)",
+   "us_source_today": "NO",
+   "us_status": "No US InP substrate production found; China export licence since Feb 2025",
+   "gap": true,
+   "candidate": "Fewer laser chips per rack (the gating already cuts laser power); lasers grown on US silicon or GaAs; a laser source that avoids InP"
+  },
+  {
+   "component": "Indium (for InP, solders, ITO)",
+   "used_in": "lasers, solder",
+   "suppliers_and_country": "China ~70 %; imports from Korea, Japan, Canada",
+   "us_source_today": "NO",
+   "us_status": "US had no indium recovery from ore in 2025; 100 % import reliant (USGS MCS 2026)",
+   "gap": true,
+   "candidate": "Recycling/recovery process; indium-free solders and laser materials"
+  },
+  {
+   "component": "Gallium (GaN power, GaAs optics)",
+   "used_in": "power stages, some lasers",
+   "suppliers_and_country": "China ~99 % of primary; imports Canada, Japan, Germany",
+   "us_source_today": "NO",
+   "us_status": "No US primary gallium since 1987; 100 % import reliant (USGS MCS 2026); one NY refiner from imports/scrap",
+   "gap": true,
+   "candidate": "Silicon-only power stages at the base (the 800 V chain uses SiC, which is US-made); gallium recovery from scrap"
+  },
+  {
+   "component": "SiC power devices (800 VDC chain)",
+   "used_in": "rack",
+   "suppliers_and_country": "Wolfspeed NC/NY (US); onsemi (US/Czech); Infineon (Germany)",
+   "us_source_today": "YES",
+   "us_status": "in production",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "VRMs / power stages / controllers",
+   "used_in": "board, base IVR",
+   "suppliers_and_country": "TI Dallas/Lehi (US); Infineon, MPS (foundry Asia)",
+   "us_source_today": "YES",
+   "us_status": "TI US fabs",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "Optical fibre, connectors",
+   "used_in": "all tiers",
+   "suppliers_and_country": "Corning NC (US); US Conec NC (US); Fujikura, Sumitomo (Japan)",
+   "us_source_today": "YES",
+   "us_status": "in production",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "Silicon wafers / polysilicon",
+   "used_in": "dies, tiles",
+   "suppliers_and_country": "GlobalWafers Sherman TX (US); Hemlock MI polysilicon (US); Shin-Etsu, SUMCO (Japan); SK Siltron (Korea)",
+   "us_source_today": "YES",
+   "us_status": "US 300 mm wafer plant ramping",
+   "gap": false,
+   "candidate": ""
+  },
+  {
+   "component": "EUV / DUV lithography tools",
+   "used_in": "logic dies",
+   "suppliers_and_country": "ASML (Netherlands); light source Cymer San Diego (US, ASML-owned); Nikon, Canon (Japan)",
+   "us_source_today": "NO",
+   "us_status": "No US maker of EUV scanners",
+   "gap": true,
+   "candidate": "Not in the field; no candidate from this work"
+  },
+  {
+   "component": "Photoresists and wet chemicals",
+   "used_in": "dies, tiles",
+   "suppliers_and_country": "JSR, TOK, Shin-Etsu (Japan); DuPont, Entegris (US)",
+   "us_source_today": "PARTIAL",
+   "us_status": "US plants exist for some grades; EUV resists mostly Japan",
+   "gap": true,
+   "candidate": "Not in the field"
+  },
+  {
+   "component": "Coolant distribution, pumps, cold plates",
+   "used_in": "rack",
+   "suppliers_and_country": "Vertiv (US); CoolIT (Canada); Boyd (US); magnets: China dominant, MP Materials TX (US)",
+   "us_source_today": "YES (magnets partial)",
+   "us_status": "in production",
+   "gap": false,
+   "candidate": ""
+  }
+ ],
+ "deltas": {
+  "logic": [
+   0.05,
+   0.2
+  ],
+  "logic_stress": 1.4,
+  "memory": [
+   0.1,
+   0.3
+  ],
+  "packaging": [
+   0.1,
+   0.4
+  ],
+  "subsystem": [
+   0.05,
+   0.2
+  ]
+ },
+ "split": {
+  "logic": 0.45,
+  "memory": 0.35,
+  "subsystem": 0.2
+ },
+ "yield_delta": [
+  0.0,
+  -0.05
+ ],
+ "us_ready_months": {
+  "HBM": 34,
+  "pkg_B0opt": 0,
+  "glass_B2": 2,
+  "lasers": 0
+ },
+ "cogs_uplift": {
+  "low": 0.108,
+  "high": 0.395,
+  "stress": 0.935
+ },
+ "tiers": [
+  {
+   "gen": "Gen-1",
+   "tier": "Cheapest/fastest",
+   "cell": "Value|T3 Datacentre",
+   "base": "B0opt",
+   "mixed_cogs_rack_M": [
+    2.18,
+    2.29
+   ],
+   "us_cogs_rack_M": [
+    2.41,
+    3.19
+   ],
+   "us_cogs_stress_M": 4.43,
+   "gm_parity_mixed": [
+    72.0,
+    74.0
+   ],
+   "gm_parity_us": [
+    69.0,
+    63.7
+   ],
+   "yield_mixed": 0.9,
+   "yield_us": [
+    0.9,
+    0.85
+   ],
+   "months_mixed": 18,
+   "months_us": 40,
+   "delta_months": 22
+  },
+  {
+   "gen": "Gen-1",
+   "tier": "Cheapest/fastest",
+   "cell": "Best|T4 Hyperscale",
+   "base": "B0opt",
+   "mixed_cogs_rack_M": [
+    9.62,
+    10.08
+   ],
+   "us_cogs_rack_M": [
+    10.65,
+    14.06
+   ],
+   "us_cogs_stress_M": 19.5,
+   "gm_parity_mixed": [
+    72.0,
+    74.0
+   ],
+   "gm_parity_us": [
+    69.0,
+    63.7
+   ],
+   "yield_mixed": 0.86,
+   "yield_us": [
+    0.86,
+    0.81
+   ],
+   "months_mixed": 18,
+   "months_us": 40,
+   "delta_months": 22
+  },
+  {
+   "gen": "Gen-1",
+   "tier": "In-between 1",
+   "cell": "Value|T3 Datacentre",
+   "base": "B0opt",
+   "mixed_cogs_rack_M": [
+    2.32,
+    2.43
+   ],
+   "us_cogs_rack_M": [
+    2.57,
+    3.39
+   ],
+   "us_cogs_stress_M": 4.7,
+   "gm_parity_mixed": [
+    70.3,
+    72.4
+   ],
+   "gm_parity_us": [
+    67.1,
+    61.5
+   ],
+   "yield_mixed": 0.895,
+   "yield_us": [
+    0.895,
+    0.845
+   ],
+   "months_mixed": 21,
+   "months_us": 40,
+   "delta_months": 19
+  },
+  {
+   "gen": "Gen-1",
+   "tier": "In-between 1",
+   "cell": "Best|T4 Hyperscale",
+   "base": "B0opt",
+   "mixed_cogs_rack_M": [
+    10.33,
+    10.82
+   ],
+   "us_cogs_rack_M": [
+    11.44,
+    15.09
+   ],
+   "us_cogs_stress_M": 20.94,
+   "gm_parity_mixed": [
+    70.0,
+    72.1
+   ],
+   "gm_parity_us": [
+    66.7,
+    61.1
+   ],
+   "yield_mixed": 0.856,
+   "yield_us": [
+    0.856,
+    0.806
+   ],
+   "months_mixed": 21,
+   "months_us": 40,
+   "delta_months": 19
+  },
+  {
+   "gen": "Gen-1",
+   "tier": "Best-in-slot",
+   "cell": "Value|T3 Datacentre",
+   "base": "B2",
+   "mixed_cogs_rack_M": [
+    2.24,
+    2.35
+   ],
+   "us_cogs_rack_M": [
+    2.48,
+    3.28
+   ],
+   "us_cogs_stress_M": 4.55,
+   "gm_parity_mixed": [
+    71.3,
+    73.3
+   ],
+   "gm_parity_us": [
+    68.2,
+    62.7
+   ],
+   "yield_mixed": 0.731,
+   "yield_us": [
+    0.731,
+    0.681
+   ],
+   "months_mixed": 30,
+   "months_us": 40,
+   "delta_months": 10
+  },
+  {
+   "gen": "Gen-1",
+   "tier": "Best-in-slot",
+   "cell": "Best|T4 Hyperscale",
+   "base": "B2",
+   "mixed_cogs_rack_M": [
+    9.58,
+    10.04
+   ],
+   "us_cogs_rack_M": [
+    10.61,
+    14.01
+   ],
+   "us_cogs_stress_M": 19.43,
+   "gm_parity_mixed": [
+    72.1,
+    74.1
+   ],
+   "gm_parity_us": [
+    69.1,
+    63.9
+   ],
+   "yield_mixed": 0.651,
+   "yield_us": [
+    0.651,
+    0.601
+   ],
+   "months_mixed": 30,
+   "months_us": 40,
+   "delta_months": 10
+  },
+  {
+   "gen": "Gen-2",
+   "tier": "Cheapest/fastest",
+   "cell": "Value|T3 Datacentre",
+   "base": "B0opt",
+   "mixed_cogs_rack_M": [
+    2.18,
+    2.29
+   ],
+   "us_cogs_rack_M": [
+    2.41,
+    3.19
+   ],
+   "us_cogs_stress_M": 4.43,
+   "gm_parity_mixed": [
+    72.0,
+    74.0
+   ],
+   "gm_parity_us": [
+    69.0,
+    63.7
+   ],
+   "yield_mixed": 0.9,
+   "yield_us": [
+    0.9,
+    0.85
+   ],
+   "months_mixed": 18,
+   "months_us": 40,
+   "delta_months": 22
+  },
+  {
+   "gen": "Gen-2",
+   "tier": "Cheapest/fastest",
+   "cell": "Best|T4 Hyperscale",
+   "base": "B0opt",
+   "mixed_cogs_rack_M": [
+    9.62,
+    10.08
+   ],
+   "us_cogs_rack_M": [
+    10.65,
+    14.06
+   ],
+   "us_cogs_stress_M": 19.5,
+   "gm_parity_mixed": [
+    72.0,
+    74.0
+   ],
+   "gm_parity_us": [
+    69.0,
+    63.7
+   ],
+   "yield_mixed": 0.878,
+   "yield_us": [
+    0.878,
+    0.828
+   ],
+   "months_mixed": 18,
+   "months_us": 40,
+   "delta_months": 22
+  },
+  {
+   "gen": "Gen-2",
+   "tier": "In-between 1",
+   "cell": "Value|T3 Datacentre",
+   "base": "B0opt",
+   "mixed_cogs_rack_M": [
+    2.71,
+    2.84
+   ],
+   "us_cogs_rack_M": [
+    3.0,
+    3.96
+   ],
+   "us_cogs_stress_M": 5.5,
+   "gm_parity_mixed": [
+    65.3,
+    67.8
+   ],
+   "gm_parity_us": [
+    61.5,
+    55.0
+   ],
+   "yield_mixed": 0.895,
+   "yield_us": [
+    0.895,
+    0.845
+   ],
+   "months_mixed": 21,
+   "months_us": 40,
+   "delta_months": 19
+  },
+  {
+   "gen": "Gen-2",
+   "tier": "In-between 1",
+   "cell": "Best|T4 Hyperscale",
+   "base": "B0opt",
+   "mixed_cogs_rack_M": [
+    10.33,
+    10.82
+   ],
+   "us_cogs_rack_M": [
+    11.44,
+    15.09
+   ],
+   "us_cogs_stress_M": 20.94,
+   "gm_parity_mixed": [
+    70.0,
+    72.1
+   ],
+   "gm_parity_us": [
+    66.7,
+    61.1
+   ],
+   "yield_mixed": 0.873,
+   "yield_us": [
+    0.873,
+    0.823
+   ],
+   "months_mixed": 21,
+   "months_us": 40,
+   "delta_months": 19
+  },
+  {
+   "gen": "Gen-2",
+   "tier": "Best-in-slot",
+   "cell": "Value|T3 Datacentre",
+   "base": "B2",
+   "mixed_cogs_rack_M": [
+    2.6,
+    2.72
+   ],
+   "us_cogs_rack_M": [
+    2.88,
+    3.79
+   ],
+   "us_cogs_stress_M": 5.26,
+   "gm_parity_mixed": [
+    66.7,
+    69.0
+   ],
+   "gm_parity_us": [
+    63.1,
+    56.9
+   ],
+   "yield_mixed": 0.72,
+   "yield_us": [
+    0.72,
+    0.67
+   ],
+   "months_mixed": 30,
+   "months_us": 40,
+   "delta_months": 10
+  },
+  {
+   "gen": "Gen-2",
+   "tier": "Best-in-slot",
+   "cell": "Best|T4 Hyperscale",
+   "base": "B2",
+   "mixed_cogs_rack_M": [
+    10.01,
+    10.48
+   ],
+   "us_cogs_rack_M": [
+    11.09,
+    14.62
+   ],
+   "us_cogs_stress_M": 20.28,
+   "gm_parity_mixed": [
+    70.9,
+    73.0
+   ],
+   "gm_parity_us": [
+    67.7,
+    62.3
+   ],
+   "yield_mixed": 0.638,
+   "yield_us": [
+    0.638,
+    0.588
+   ],
+   "months_mixed": 30,
+   "months_us": 40,
+   "delta_months": 10
+  }
+ ],
+ "cpu": {
+  "B0opt": {
+   "mixed_cogs_usd": [
+    6256,
+    8063
+   ],
+   "us_cogs_usd": [
+    6631,
+    9998
+   ],
+   "yield_mixed": 0.904,
+   "yield_us": [
+    0.904,
+    0.854
+   ],
+   "months_mixed": 18,
+   "months_us_ddr5": 18,
+   "months_us_towers": 40
+  },
+  "B2": {
+   "mixed_cogs_usd": [
+    7731,
+    10144
+   ],
+   "us_cogs_usd": [
+    8195,
+    12579
+   ],
+   "yield_mixed": 0.738,
+   "yield_us": [
+    0.738,
+    0.688
+   ],
+   "months_mixed": 30,
+   "months_us_ddr5": 30,
+   "months_us_towers": 40
+  }
+ },
+ "gaps": [
+  "HBM-class DRAM stacks",
+  "DDR5 DIMMs (CPU baseline memory)",
+  "Organic package substrate (ABF build-up film)",
+  "Low-expansion glass cloth (T-glass) in organic cores",
+  "Germanium for photodetectors (Ge-on-Si)",
+  "InP substrates (wafers)",
+  "Indium (for InP, solders, ITO)",
+  "Gallium (GaN power, GaAs optics)",
+  "EUV / DUV lithography tools",
+  "Photoresists and wet chemicals"
+ ]
+}

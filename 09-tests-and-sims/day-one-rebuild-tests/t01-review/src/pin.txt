@@ -1,0 +1,959 @@
+                                                      International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+
+                                                                 Contents lists available at ScienceDirect
+
+
+                                        International Journal of Heat and Mass Transfer
+                                                            journal homepage: www.elsevier.com/locate/hmt
+
+
+
+
+Thermal design and management of micro-pin ﬁn heat sinks for
+energy-eﬃcient three-dimensional stacked integrated circuits
+Daewoong Jung a, Haeun Lee a,b, Daeyoung Kong a,b, Eunho Cho a, Ki Wook Jung c,
+Chirag R. Kharangate d, Madhusudan Iyengar e, Chris Malone e, Mehdi Asheghi c,
+Kenneth E. Goodson c, Hyoungsoon Lee a,b,∗
+a
+  School of Mechanical Engineering, Chung-Ang University, Seoul 06974, Republic of Korea
+b
+  Department of Intelligent Energy and Industry, Chung–Ang University, Seoul, 06974, Republic of Korea
+c
+  Department of Mechanical Engineering, Stanford University, Stanford, CA 94305, USA
+d
+  Mechanical and Aerospace Engineering Department, Case Western Reserve University, Cleveland, OH 44106, USA
+e
+  Google LLC, Mountain View, CA 94043, USA
+
+
+
+
+a r t i c l e             i n f o                          a b s t r a c t
+
+Article history:                                           Three-dimensional stacked electronics have substantially improved the electrical performance of inte-
+Received 31 October 2020                                   grated circuits. However, given the geometrical complexity and high pressure drop they entail, thermal
+Revised 31 January 2021
+                                                           management diﬃculties and energy requirements are exacerbated owing to the inapplicability of thermal
+Accepted 28 February 2021
+                                                           management schemes. In this study, the thermal and hydrodynamic characteristics of various micro-pin
+                                                           ﬁn arrays were investigated to maximize heat dissipation while minimizing the energy consumption.
+Keywords:                                                  Speciﬁcally, a 10 × 10 mm2 micro-pin ﬁn array was fabricated on an eight-inch silicon wafer via mi-
+3D integrated circuit                                      crofabrication. A Pyrex cover was bonded anodically with the top side of the micro-pin ﬁns to prevent
+thermal management                                         leakage, and a titanium/gold thin ﬁlm serpentine heater was used to supply uniform heat ﬂux on the
+micro-pin ﬁn array
+                                                           backside of the micro-pin ﬁn array. Subsequently, the heat transfer and pressure drop in the micro-pin
+heat transfer
+                                                           ﬁn heat sinks were obtained experimentally with various micro-pin ﬁn geometries having pin diameter
+pressure drop
+thermal performance index                                  Df = 38–100 μm, transverse pin spacing ST = 74–301 μm, longitudinal pin spacing SL = 74–301 μm and
+                                                           pin height Hf = 90–207 μm. Thereafter, the geometrical and operational effects on heat transfer and pres-
+                                                           sure drop were investigated based on a consolidated database cumulated from the literature. Altogether,
+                                                           256 data points from 21 geometrical combinations were explored from existing relevant studies to obtain
+                                                           optimized geometric and operating conditions in the micro-pin ﬁn arrays over a wide range of geometri-
+                                                           cal and operating conditions: Reynolds number Re = 35–491.3, heat ﬂux q" = 0–114 W/cm2 , pin diameter
+                                                           Df = 38–559 μm, pin spacing S = 74–800 μm, and pin height Hf = 90–845 μm. Subsequently, new em-
+                                                           pirical correlations based on the consolidated database were formulated to describe the Nusselt number
+                                                           and fanning friction factor in the micro-pin ﬁn arrays. These correlations provide suitable predictions in
+                                                           comparison with those based on extant correlations.
+                                                                                                                            © 2021 Elsevier Ltd. All rights reserved.
+
+
+
+
+1. Introduction                                                                           United States is expected to exceed approximately 73 billion kWh
+                                                                                          in 2020, and the energy demand for datacenters is expected to fur-
+    The number of datacenters worldwide has increased substan-                            ther accelerate owing to the emergence of new technologies, such
+tially over the past two decades to handle the large amount of                            as machine learning, blockchain, 5G, and virtual reality, and video
+information and data available. This has led to a corresponding                           streaming and cloud gaming services [1-3].
+increase in annual electricity consumption. Recent energy statis-                             In a standard datacenter, approximately half of the overall elec-
+tics indicate that the electricity consumption of a datacenter in the                     tricity consumed is used for cooling and supplying power [4,5]. The
+                                                                                          primary components that require cooling are transistors—for which
+                                                                                          the integration technology is approaching its limits [6], thereby
+    ∗
+        Corresponding author.
+                                                                                          transitioning towards three-dimensional (3D) integrated circuit (IC)
+        E-mail address: leeh@cau.ac.kr (H. Lee).                                          stacked chips in datacenters. Speciﬁcally, 3D ICs are stacked verti-
+        URL: http://atsla.cau.ac.kr (H. Lee)                                              cally to integrate multiple memory types and storage devices, mak-
+
+
+https://doi.org/10.1016/j.ijheatmasstransfer.2021.121192
+0017-9310/© 2021 Elsevier Ltd. All rights reserved.
+
+D. Jung, H. Lee, D. Kong et al.                                                            International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+                                                                           tial increase in the thermal dissipation requirements of ICs [11].
+   Nomenclature                                                            Classical single-side indirect cooling methods to extract heat from
+                                                                           the backside of the silicon die using microchannels [12-14], jet
+   Ah           heated area                                                impingement [15], and 3D manifold microchannels [16,17] have
+   Af           surface area of pin ﬁn                                     been proposed. However, their performances are still limited by
+   Amin         minimum transverse area of pin ﬁn array                    the high thermal resistance of thermal interface materials. Conse-
+   Cp           speciﬁc heat                                               quently, several recent studies have focused on embedded cooling,
+   Df           pin ﬁn diameter                                            which involves the direct integration of cooling structures between
+   Dw           transversal diameter of pin ﬁn                             stacked chips [18-22].
+   f            friction factor                                                Traditional rectangular microchannels have also been applied to
+   h            heat transfer coeﬃcient                                    cool 3D ICs [23]. However, implementation of this design proved
+   Hf           pin ﬁn height                                              unsuccessful due to high pressure drops caused by narrow gaps
+   I            current                                                    between the 3D stacks [24]. The micro-pin ﬁn array exhibits po-
+   k            thermal conductivity                                       tential for heat transfer while offering a relatively low pressure
+   Ntot         total number of pin ﬁns                                    drop compared to that of traditional microchannels [25]. Kosar and
+   NL           total number of micro-pin ﬁn rows                          Peles investigated the heat transfer and pressure drop characteris-
+   m            ﬁn constant                                                tics of micro-pin ﬁns fabricated on silicon structures for cooling
+   ṁ           mass ﬂow rate                                              electronics in the early 20 0 0s. In a series of studies, they investi-
+   ƞf           ﬁn eﬃciency                                                gated the heat transfer performance and pressure drop for micro-
+   Nu           Nusselt number                                             pin ﬁns of various shapes with pin diameters Df = 99.5–500 μm,
+   P           pressure drop                                              pin heights Hf = 243–400 μm, and water and R123 as working ﬂu-
+   Pf           cross-section perimeter of pin ﬁn                          ids [25-30]. Moores and Joshi presented Nusselt number and fric-
+   Pr           Prandtl number                                             tion factor correlations for staggered pin ﬁn array using micro-
+   q"           heat ﬂux                                                   pin ﬁn with Df = 3.67–3.84 mm, Hf = 2–4 mm, and water as
+   Q            volumetric ﬂow rate                                        the working ﬂuid [31]. Prasher et al. [32] investigated the thermal
+   Rtot         total thermal resistance                                   and hydraulic performance in staggered micro-pin ﬁn arrays with
+   Re           Reynolds number                                            Df = 55–153 μm and Hf = 155–310 μm using water as the working
+   ST           transverse spacing                                         ﬂuid. Moreover, they presented possible correlations between the
+   Tb           micro-pin ﬁn base temperature                              Nusselt number and friction factor. Qu and Siu-ho experimentally
+   Tf           ﬂuid temperature                                           investigated single-phase and boiling heat transfer using water as
+   TPI          thermal–hydraulic performance index                        a working ﬂuid in a square staggered pin ﬁn array made of copper
+   uin          inlet ﬂuid velocity                                        with Df = 200 μm and Hf = 670 μm [33-37]. Liu et al. [38] pre-
+   umax         maximum ﬂuid velocity                                      sented a Nusselt number and friction factor correlation for a stag-
+   V            voltage                                                    gered pin ﬁn array using a copper-based pin ﬁn with Df = 445–
+                                                                           559 μm, Hf = 3 mm, and water as the working ﬂuid. Experimental
+   Greek symbols
+                                                                           demonstrations of temperature distributions for uniform heating
+   Ɛ        porosity
+                                                                           [39,40] and nonuniform heating [41,42] in circular and airfoil pin
+   ηf       ﬁn eﬃciency
+                                                                           ﬁns using different micro-pin ﬁn geometries have been reported.
+   Ʌ        pumping power
+                                                                           Water and R245fa were used as working ﬂuids to investigate the
+   μ        viscosity
+                                                                           heat transfer and pressure drop characteristics of the pin ﬁn with
+   ρ        density
+                                                                           Df = 30–150 μm and Hf = 150–200 μm. Izci et al. [43] studied the
+           viscosity loss
+                                                                           thermal and hydraulic performances with various shapes using wa-
+   Subscripts                                                              ter as the working ﬂuid. They experimentally measured the Nusselt
+   avg        average                                                      number and pressure drop across seven different micro-pin ﬁn ge-
+   b          base                                                         ometries. Rasouli et al. [44] reported the heat transfer and pressure
+   CFD        computational ﬂuid dynamics                                  drop characteristics with Df = 257–573 μm and Hf = 193–1250 μm
+   Exp        experimental                                                 and a diamond ﬁn shape using PF5060 as the working ﬂuid.
+   eff        effective                                                        While signiﬁcant efforts have been made to comprehend the
+   f          ﬂuid                                                         thermal and hydraulic performances of micro-pin ﬁn heat sinks,
+   h          heater                                                       the effect of geometrical and operational variations on their energy
+   loss       system losses variable                                       eﬃciencies in thermal management (due to high fabrication costs
+   min        minimum                                                      and experimental diﬃculties) have not been investigated. More-
+   max        maximum                                                      over, most studies utilizing micro-pin ﬁns used water as the work-
+   tot        total                                                        ing ﬂuid owing to its wide availability and superior thermophysical
+                                                                           properties; however, water is not suitable in embedded cooling so-
+                                                                           lutions due to its high electrical conductivity (refer Appendix A in
+ing it easier to develop heterogeneous computer architectures [7].         Supplementary Material for a summary of relevant studies).
+In addition, using through-silicon via technology, the length of the           In this study, the thermal and hydraulic performances in differ-
+wires connecting the chips can be reduced, improving power ef-             ent micro-pin ﬁn heat sinks using various working ﬂuids and geo-
+ﬁciency [8–10]. However, stacking makes it diﬃcult to dissipate            metrical and operating conditions were experimentally and com-
+heat using conventional thermal management techniques, resulting           putationally examined. The experimental results were compared
+in excessive thermal management costs and low cooling eﬃciency,            with a consolidated database developed based on previous stud-
+limiting the commercialization of these high-performance 3D ICs.           ies; the database consisted of heat transfer and pressure drop data
+   Over the past few decades, thermal engineers have attempted             obtained using various working ﬂuids and a wide range of oper-
+to minimize the electrical stability and electrical performance is-        ating conditions and geometries. The cooling eﬃciency of each of
+sues in devices caused by overheating resulting from the exponen-          the data points in the consolidated database was compared us-
+
+                                                                       2
+
+D. Jung, H. Lee, D. Kong et al.                                                                        International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+ing the thermal–hydraulic performance index to provide energy-
+eﬃcient micro-pin ﬁn heat sink designs and operating conditions.
+Additionally, a new predictive tool for the Nusselt number and fan-
+ning friction factor in micro-pin ﬁn arrays based on the consol-
+idated database was developed. The results obtained with the re-
+gression model can provide a holistic view for energy management
+in thermal management systems.
+
+
+
+2. Experimental methods
+
+2.1. Experimental apparatus
+
+2.1.1. Microfabrication process of micro-pin ﬁn array
+    The micro-pin ﬁn arrays were fabricated on an eight-inch sili-
+con wafer. Fig. 1 shows the detailed fabrication steps. First, a stag-
+gered micro-pin ﬁn array, with two pressure ports for pressure
+measurement, and an inlet oriﬁce on the silicon wafer using a
+deep reactive ion etching process were fabricated. Then, a silicon
+dioxide (SiO2 ) layer with a thickness of 500 nm was developed
+on the opposite side of the silicon substrate and coated with a ti-
+tanium/gold (10/200 nm) thin-ﬁlm resistive heater. The top side
+                                                                                    Fig. 2. (a) Test sample after the microfabrication process, (b, c) top-view, and (d)
+of the micro-pin ﬁn array was covered with a Pyrex plate to en-
+                                                                                    side-view scanning electron microscopy images of micro-pin ﬁn array.
+close the ﬂuid channel while providing an optical view for ﬂow
+visualization during the experiments. The Pyrex cover and silicon
+wafer were anodically bonded by sequentially applying voltages of                   2.1.2. Test module and ﬂow loop facility
+20 0 and 60 0 V at a temperature of 40 0 °C. Altogether, four differ-                   Figs. 3(a) and (b) demonstrate the test module assembly and
+ent geometric combinations were designed on an eight-inch silicon                   cross-sectional view of the test module, respectively. The microfab-
+wafer. Figs. 2(a) and (b–d) show a photograph and scanning elec-                    ricated test sample was installed on the test module, which con-
+tron microscopy (S-3400N Hitachi, Japan) images of the fabricated                   sisted of polycarbonate (Lexan) and polyether ether ketone (PEEK)
+micro-pin ﬁn sample, respectively.                                                  slabs for easy connection of the ﬁttings and electrical wiring, while
+                                                                                    providing suﬃcient compression strength to avoid bursting during
+                                                                                    high-pressure tests. Two 1/4" Swagelok ﬁttings served as ﬂuid in-
+                                                                                    let and ﬂuid outlet, and two 1/16" and two 1/8" ﬁttings served as
+                                                                                    temperature and pressure measurement ports, respectively.
+                                                                                        Fig. 4 shows a schematic of the experimental ﬂow loop used for
+                                                                                    thermal and hydraulic measurements. The working ﬂuid was circu-
+                                                                                    lated using a magnetically driven gear pump (Micropump GA-T23)
+                                                                                    after passing through a 50-μm ﬁlter (FT-4N). The volumetric ﬂow
+                                                                                    rate was measured at the pump outlet using a ﬂow meter (KIF510).
+                                                                                    The temperature of the working ﬂuid was adjusted using an elec-
+                                                                                    trically powered pre-heater (TECHNE TE-10D) before introducing
+                                                                                    the ﬂuid into the test module. The surface temperature of the ﬁlm
+                                                                                    heater was measured using a thermal-infrared camera (FLIR E75)
+                                                                                    with a resolution of 320 × 240 pixels. A black spray paint (ELE
+                                                                                    EP-10) was applied to the surface of the thin-ﬁlm heater, and the
+                                                                                    surface emissivity was calibrated before the temperature measure-
+                                                                                    ment. The heated ﬂuid was cooled to the ambient temperature us-
+                                                                                    ing a plate heat exchanger connected to a liquid circulation chiller
+                                                                                    (Jeiotech HH20). The temperature changes of the test module were
+                                                                                    measured using two K-type thermocouples located in the inlet and
+                                                                                    outlet plenums. The pressure drop was measured using an absolute
+                                                                                    pressure transducer (TRAFAG EPI8287) at the inlet and a differen-
+                                                                                    tial pressure transducer (Omega PX409) connected to the inlet and
+                                                                                    outlet of the micro-pin ﬁn array.
+
+                                                                                    2.1.3. Test procedure, operating conditions, and uncertainty
+                                                                                        Power was supplied to the thin-ﬁlm resistive heater using a
+                                                                                    DC power supply (Keysight 6030A). The supplied power was mea-
+                                                                                    sured with a voltage divider circuit consisting of two resistors with
+                                                                                    resistances of 47 k ± 0.1% and 3 k ± 0.1% and a 0.05  ±
+                                                                                    0.5% shunt resistor. The experiments were conducted by setting
+                                                                                    the desired ﬂuid ﬂow rate on the pump. The heater power was
+                                                                                    supplied in the thin-ﬁlm heater. The heated surface temperature
+    Fig. 1. Overall microfabrication process of embedded micro-pin ﬁn arrays.       and ﬂuid temperatures and pressures at the inlet and outlet of the
+
+                                                                                3
+
+D. Jung, H. Lee, D. Kong et al.                                                                              International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+
+
+                                  Fig. 3. (a) Photograph of the assembled test module; (b) Schematic of the cross-section of the test module.
+
+
+
+
+                                                                                          2.2. Computational modeling
+
+                                                                                             Computational simulations were performed using ANSYS FLU-
+                                                                                          ENT 19.2 to validate the experimental results. The constitutive
+                                                                                          equations are as follows: continuity equation
+
+                                                                                          ∇ · u = 0,                                                                      (1)
+
+                                                                                          conservation of momentum
+
+                                                                                          ρ (u · ∇ u ) = −∇ P + μ∇ 2 u + ρ g,                                             (2)
+
+                                                                                          conservation of energy
+
+                                                                                          ρCp (u · ∇ T ) = ∇ (k∇ T ) + μ,                                                (3)
+
+                                                                                          where u is the velocity vector, ρ is the density, P is the static pres-
+                                                                                          sure, μ is the dynamic viscosity, and k is the thermal conductiv-
+                                                                                          ity of the working ﬂuid; g is the acceleration due to gravity,  is
+                                                                                          the viscosity loss, Cp is the speciﬁc heat, and T is the tempera-
+                                                                                          ture. Single-phase steady state simulations were conducted using
+                                                                                          the mass-ﬂow inlet and pressure-outlet boundary conditions. The
+                                                                                          pressure and velocity were coupled using semi-implicit method
+                   Fig. 4. Schematic of the experimental ﬂow loop.
+                                                                                          for pressure-linked equations (SIMPLE) algorithm, and the gradi-
+                                                                                          ent was discretized using least squares cell-based method. Pressure
+                                                                                          discretization was set to second-order, while second-order upwind
+                                                                                          was used for momentum and energy discretization. The effects of
+test module were monitored until the steady state was reached.                            turbulence due to the micro-pin ﬁns were considered using the
+Once the steady state was reached (< ±0.3 °C for 5 min), temper-                          shear stress transport k–ω turbulence model. The convergence cri-
+ature and pressure measurements were performed for 60 s. Then,                            teria of the solutions were set to a residual of less than 10−6 for
+the heater input power and ﬂow rate were increased at 20 W/cm2                            continuity, velocities, k, and ω along with a residual of less than
+and 10 mL/min intervals, respectively, and the procedure was                              10−12 for energy. An adiabatic boundary condition was set on the
+repeated.                                                                                 top surface of the Pyrex cover, while a constant heat ﬂux was set
+    NI Compact DAQ and LabVIEW were used to record the ﬂow                                on the heated bottom surface.
+rate, ﬂuid temperatures and pressures, and input power to the                                 Fig. 5 shows a schematic of the computational domain with ap-
+heater. The heated surface temperature was recorded using an                              propriate boundary conditions. Temperature-dependent properties
+IR camera with an accuracy of ±2%. Uncertainties for the mea-                             were adopted for the ﬂuid and solids. Mesh independence was ver-
+surements were calculated using a method proposed by Taylor                               iﬁed using over 7.9 million hexahedral elements, and a case of 4.9
+and Kuyatt [45]. K-type thermocouples with an accuracy of ±0.4%                           million cells was ﬁnally adopted for the results. The detailed re-
+were used to measure the temperatures. The pressure drop along                            sults of the mesh dependency test are provided in Table 2.
+the micro-pin ﬁn array was measured with a differential pressure                              In addition to simulating the two geometrical structures used in
+transducer (Omega PX409) and an absolute pressure transducer                              the experiment, we numerically evaluated three additional micro-
+(Trafag EPI-8287), both with accuracies of ±0.5%. The DC power                            pin ﬁn conﬁgurations with various pin ﬁn spacings to investigate
+supply for the heater had an accuracy of ±0.3 W. Consequently, the                        their effect on both heat transfer and pressure drop in micro-pin
+heat transfer coeﬃcient (HTC) and pressure drop had mean uncer-                           ﬁn heat sinks. The added geometries are as follows: (1) ST = 100
+tainties of 7.1% and 8.6%, respectively.                                                  μm, SL = 300 μm, (2) ST = 300 μm, SL = 200 μm, (3) ST = 300
+    The operating conditions were as follows: ﬂuid inlet pressure                         μm, SL = 100 μm; they all have the same ﬁn diameter and height
+Pin of 161.6–227.7 kPa; ﬂuid inlet temperature Tin of 21.5–25.2 °C;                       as the structures used in the experiment. The operating conditions
+volumetric ﬂow rate Q of 41.2–82.4 mL/min; heat ﬂux q" of 0–55.4                          were analyzed by setting ﬁve ﬂow rates (Q = 40–80 mL/min) and
+W/cm2 . Table 1 summarizes the operating conditions of the exper-                         three heat ﬂuxes (q" = 17–55 W/cm2 ). A total of 36 cases were
+iment and geometrical parameters of the micro-pin ﬁn.                                     analyzed.
+
+                                                                                      4
+
+D. Jung, H. Lee, D. Kong et al.                                                                                                     International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+Table 1
+Operating conditions and micro-pin ﬁn geometrical parameters.
+
+  Case       Df [μm]         Hf [μm]          SL [μm]      ST [μm]         Arrangement      Shape          NRow        NColumn      Tin [°C]        Pin [kPa]         Q[mL/min]        q"[W/cm2 ]
+
+  1          38.1            90.9             301          301             Staggered        Circular       34          34           21.5 – 23.5     164.7 – 208.9     41.2 – 81.1      17.1 – 54.4
+  2          38.1            90.9             302          198             Staggered        Circular       50          34           24.2 – 25.2     161.6 – 227.7     41.9 – 82.4      17.7 – 55.4
+
+
+
+Table 2                                                                                                     heat conduction from the thin-ﬁlm heater through the silicon sub-
+Mesh independency test results.
+                                                                                                            strate considering the temperature-dependent thermal conductiv-
+  Number of                                             Outlet                      Average heater          ity of silicon; Tf is the bulk ﬂuid temperature along the micro-pin
+  elements                       ࢞P [kPa]               temperature [K]             temperature [K]         ﬁn array; Ntot is the total number of pin ﬁns; ƞf is the ﬁn eﬃciency,
+  1,464,008                      29.6                   321.1                       366.9                   which can be determined by
+  2,493,866                      28.3                   321.2                       368.1
+                                                                                                                       tanh(mH f )
+  3,161,592                      27.5                   321.9                       371.0
+                                                                                                            ηf =                                                                                 (8)
+  4,938,930                      27.7                   322.1                       372.0                                 mH f
+  7,944,248                      27.5                   322.1                       371.4
+                                                                                                            where m is the ﬁn constant deﬁned as
+                                                                                                                       
+                                                                                                                           hP f
+2.3. Data reduction                                                                                         m=                                                                                   (9)
+                                                                                                                           ks A f
+    The effective heat ﬂux qe f f of the heater to the micro-pin ﬁn
+array is determined by subtracting heat loss to the surroundings                                               In Eq. (9), h is the convective heat transfer coeﬃcient, ks is the
+from the power input to the thin-ﬁlm heater as follows:                                                     thermal conductivity of the silicon structure, and Pf and Af are the
+                                                                                                            perimeter and cross-sectional area of the ﬁn, respectively. The av-
+qe f f = q − qloss ,                                                                       (5)
+                                                                                                            erage heat transfer coeﬃcient was calculated by solving Eqs. (7)–
+                                                                                                            (9) with the fzero function in MATLAB. Therefore, using the aver-
+q = V · I/Ah ,                                                                                 (6)        age heat transfer coeﬃcient of the ﬂuid in the micro-pin ﬁn array,
+                                                                                                            the Nusselt number Nu can be determined as follows:
+where q" is the total power input to the thin-ﬁlm heater, and qloss
+is the heat loss to the ambient. As represented in Eq. (6), where                                                      hD f
+                                                                                                            Nu =            .                                                                  (10)
+V is the voltage supplied to the heater and I is the current, q" can                                                    kf
+be determined from dividing the power input to the heater by the
+                                                                                                                  The experimentally determined fanning friction factor is deﬁned
+heated area Ah . The heat loss to the ambient was determined by
+                                                                                                            as
+the energy balance between the heater input power and the sensi-
+ble heat increase of the ﬂuid during the single-phase heat transfer                                                   P
+                                                                                                            f=                                                                                 (11)
+experiment. The average heat transfer coeﬃcient is determined as                                                   2ρ u2max NL
+follows:
+                                                                                                               In Eq. (11), ࢞P is the pressure drop along the micro-pin ﬁn ar-
+                                       q e f f Ah                                                         ray, NL is the number of pin ﬁns in the longitudinal direction of
+h =                                                                                        (7)
+                         πDf     2
+                                                                                                            the ﬂuid ﬂow, and umax is the maximum ﬂuid velocity, which can
+           Ah − Ntot         4
+                                       +    π D f H f Ntot η f        (Tb − T f )
+                                                                                                            be determined as follows with the equations below.
+   Here, Df and Hf are the pin ﬁn diameter and pin ﬁn height,                                                                           ST
+respectively; Tb is the average temperature at the base of the                                              Inline : umax =                   uin                                             (12a)
+                                                                                                                                     ST − D f
+ﬂow pin ﬁn array, which was estimated using the one-dimensional
+
+                                                                                                                                                     ST             ST
+                                                                                                            Staggered : umax = max                         uin ,           uin .           (12b)
+                                                                                                                                                  ST − D f      2 SD − D f
+
+                                                                                                                In the above equations, uin is the inlet ﬂuid velocity of the
+                                                                                                            channel.
+                                                                                                                The thermal and hydraulic performances of the micro-pin ﬁn
+                                                                                                            heat sink were compared using the thermal–hydraulic performance
+                                                                                                            index (TPI). The TPI, which was proposed by Gee and Webb, rep-
+                                                                                                            resents the heat transfer performance per unit pressure drop to
+                                                                                                            consider both thermal and hydrodynamic performances. [46] It has
+                                                                                                            been widely used as a measure to compare performances in stud-
+                                                                                                            ies on pin ﬁn conﬁguration [47-50]. It can be calculated as follows:
+
+                                                                                                                        (Nu/Nuo )
+                                                                                                            T PI =                    ,                                                        (13)
+                                                                                                                        ( f / fo )1/3
+                                                                                                            where Nuo and fo are the reference Nusselt number and fanning
+                                                                                                            friction factor, respectively. Here, Nuo = 5.385 is used from the
+                                                                                                            fully developed laminar ﬂow in the microchannel, while fo is de-
+                                                                                                            termined under the same conditions using the following relation
+                                                                                                            [51,52]:
+                                                                                                                       1
+                                                                                                                                0.674Re · Dh
+                                                                                                                                                     
+      Fig. 5. Computational domain of a unit cell of the micro-pin ﬁn channels.                                 fo =      · 24 +              .                                                (14)
+                                                                                                                       Re            4L
+
+                                                                                                       5
+
+D. Jung, H. Lee, D. Kong et al.                                                                            International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+
+
+Fig. 6. Pressure drop results with different geometries: (a) and (b) pressure drop versus heat ﬂux in Cases 1 and 2, respectively; (c) friction factor as a function of the
+Reynolds number.
+
+
+
+   The Reynolds number Re is calculated based on the hydraulic                          cause of the geometrical effect with different spacing between the
+diameter of the micro-pin ﬁn as                                                         pin ﬁns, Case 2 with a high pressure drop under similar operat-
+                                                                                        ing condition has a relatively high f of 34.1% than Case 1. In the
+        m˙ D f
+Re =             ,                                                           (15)       same ﬂow range, the f is slightly decreased with the heat ﬂux ow-
+       μAmin                                                                            ing to the lower viscosity as the ﬂuid temperature increases. Fur-
+wherem˙ is the mass ﬂow rate, and μ is the dynamic viscosity of                         thermore, f decreases as Re increases in all cases. In the small-Re
+the ﬂuid.                                                                               range (Re < 100), f decreases sharply owing to the laminar ﬂow.
+                                                                                        As Re increases because of the increased ﬂow rate, f decreases rel-
+3. Results and discussion                                                               atively slowly owing to the vortex generated behind the micro-pin
+                                                                                        ﬁn and the increased pressure drop.
+3.1. Pressure drop and friction factor
+                                                                                        3.2. Computational modeling results
+    Adiabatic and single-phase hydraulic experiments were con-
+ducted to evaluate the pressure drop and friction factor in the                             Computational modeling was used to validate the thermal and
+micro-pin ﬁn array. The fanning friction factor was calculated us-                      hydraulic performances determined from the experiments, sug-
+ing Eq. (11) for the measured pressure drop data using a dielectric                     gest possible improvements, and determine the optimal design.
+3M Fluorinert FC-72 as the working ﬂuid. Fig. 6 (a) and (b) demon-                      Fig. 7 compares the experimentally obtained pressure drop and
+strate the pressure drop in the micro-pin ﬁn array according to the                     averaged heater and ﬂuid temperatures with those obtained from
+ﬂow rate and heat ﬂux. Two different geometries (Case 1: Df = 38.1                      the simulations. The maximum errors of the total pressure drop
+μm, Hf = 90.9 μm, SL = 301 μm, and ST = 301 μm; Case 2: Df =                            and heater temperature obtained were 3.6% and 1.3%, respectively,
+38.1 μm, Hf = 90.9 μm, SL = 302 μm, and ST = 198 μm) were com-                          which are within the measurement accuracy range of the pressure
+pared at volumetric ﬂow rate Q and heat ﬂux q" ranges of 41.2–                          transducer used in the experiment. Fig. 8 compares the analyti-
+82.4 mL/min and 0–55.4 W/cm2 , respectively.                                            cal and experimental values of f and Nu considering the MAE. The
+    From Fig. 6, it can be observed that the pressure drop increases                    computational results were consistent with the experimental data.
+with the ﬂow rate, and Case 2 shows a higher pressure drop than                         In Cases 1 and 2, the MAE of f was 4.6% and 3.6%, respectively,
+Case 1 owing to the geometric effect under all ﬂow rate condi-                          that of Nu was 3.2% and 3.8%, respectively, and the overall MAE
+tions. The pressure drop in Case 1 is 12.8–30.5 kPa, while that in                      was 3.5%.
+Case 2 is approximately 40% higher (18.4–48.3 kPa) owing to the                             Fig. 9 shows the computational results obtained from all ﬁve
+smaller pin spacing. For both samples, the pressure drop slightly                       micro-pin ﬁn conﬁgurations: two experimental geometries and
+decreases as the heat ﬂux increases because the dynamic viscosity                       three additional conﬁgurations having various pin ﬁn spacings.
+of the ﬂuid decreases with increasing ﬂuid temperature under the                        Fig. 9(a) shows the TPI according to the Re. This ﬁgure clearly indi-
+same ﬂow rate. Fig. 6(c) shows the friction factor f as a function                      cates that a smaller longitudinal spacing (SL ), such as in the case of
+of Re. In Case 1, the range of f is 0.08–0.17 with Re = 84.4–193.1,                     ST = 300 μm and SL = 100 μm and ST = 300 μm and SL = 200 μm,
+and in Case 2, the range of f is 0.12–0.19 with Re = 95.4–210. Be-                      provides a relatively higher TPI compared to the case of ST = 300
+
+
+
+
+Fig. 7. Experimental and simulated (a) pressure drop as a function of the Reynolds number and (b) average heater temperature and ﬂuid inlet temperature as a function of
+the heat ﬂux.
+
+
+                                                                                    6
+
+D. Jung, H. Lee, D. Kong et al.                                                                           International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+
+
+                                             Fig. 8. Simulated and experimental (a) friction factor and (b) Nusselt number.
+
+
+
+
+ Fig. 9. (a) Simulated thermal performance index as a function of Reynolds number, (b) velocity contour of ST = 300 μm, SL = 100 μm and (c) ST = 100 μm, SL = 300 μm.
+
+
+
+μm and SL = 300 μm within the ranges of Q = 40–80 mL/min and
+q" = 17–55 W/cm2 . It is also evident that a smaller transversal
+spacing (ST ) leads to a higher TPI. Fig. 9(b) and (c) show the ve-
+locity contour and normalized vector with the selected two cases
+of ST = 300 μm, SL = 100 μm and ST = 100 μm, SL = 300 μm at a
+mass ﬂow rate of 60 mL/min and heat ﬂux of 36 W/cm2 . As shown
+in Fig. 9(b) and (c), the wake ﬂow behind the pin appears remark-
+ably for ST = 300 μm, SL = 100 μm, and corresponds to an im-
+provement in the thermal performance. In contrast, a lower wake
+ﬂow is observed for a smaller ST , which result in a relatively lower
+amount of heat transfer.
+
+
+3.3. Heat transfer performance
+
+    The Nusselt number Nu and total thermal resistance Rtot were
+determined to investigate the thermal performance of the micro-
+pin ﬁn heat sinks. Fig. 10 shows the temperature distributions of
+the heated surface from the selected case, which were obtained
+from the IR thermal images. The ﬂuid temperature increases as the                      Fig. 10. IR images of temperature distributions on heater surface with increase in
+                                                                                       power input by 20 W/cm2 , operating at a ﬁxed mass ﬂow rate of 120 g/min.
+ﬂuid ﬂows from the left to the right. It appears that the highest
+temperature is in the direction skewed to the right, and not the
+far right because heat spreads to the substrate at the edges. In the
+range of q’’ = 40–100 W/cm2 , as the heat ﬂux value increases by                       trates that in Cases 1 and 2, Nu varies between 3.90 and 5.69 and
+20 W/cm2 , the temperature steadily increases as expected. The de-                     between 5.36 and 7.56, respectively. At the same ﬂow rate, Nu is up
+viation in temperature increases as the heat ﬂux increases. Fig. 11                    to 37.5% higher in Case 2 compared to Case 1 because the denser
+shows the area-averaged Nu obtained by Eq. (10). The ﬁgure illus-                      ﬁn spacing increases the higher maximum ﬂuid velocity umax and
+
+                                                                                   7
+
+D. Jung, H. Lee, D. Kong et al.                                                                                  International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+
+
+                                  Fig. 11. Average Nusselt number as a function of the heat ﬂux in micro-pin ﬁn arrays for (a) Case 1 and (b) Case 2.
+
+
+
+
+  Fig. 12. Experimentally determined thermal resistance at different heat ﬂuxes.
+
+
+
+Re. Nu increases slightly with increasing heat ﬂux at the same ﬂow
+rate because the higher ﬂuid temperature results in lower ﬂuid vis-
+cosity.
+    Fig. 12 shows a plot of Rtot as a function of the heat ﬂux and
+ﬂow rate obtained under different experimental conditions [53,54].
+Here, Rtot is the sum of the conduction thermal resistance Rcond
+through the silicon substrate, convection thermal resistance Rconv
+between the channel base and ﬂuid, and advection thermal resis-
+tance Radv caused by the increase in the sensible heat of the ﬂuid
+along the channel. Mathematically, Rtot can be expressed as fol-                              Fig. 13. Total thermal resistance and portions of different thermal resistance com-
+lows:                                                                                         ponents.
+                                         Th − T f,in
+Rtot = Rcond + Rconv + Radv =                          ,                           (16)
+                                          q e f f Ah
+                                                                                              cases; this is because of the increasing HTC. For the same work-
+where                                                                                         ing ﬂuid, a smaller spacing leads to lower Rtot owing to the higher
+            tsi                                                                               convective heat transfer from denser pin ﬁns. As expected, Rtot de-
+Rcond =          ,                                                                (17a)
+           ks Ah                                                                              creases with increasing ﬂow rate but remains approximately con-
+                                                                                              stant with the applied heat ﬂux because of the characteristics of
+           1                                                                                  single-phase convective heat transfer. Lower Rtot are obtained with
+Rconv =       ,                                                                  (17b)
+          hAh                                                                                 denser pin ﬁns (Cases 2, 4, and 5) than with relatively sparsely
+                                                                                              packed pin ﬁns (Cases 1 and 3). It can be inferred that Rcond and
+          T f − T f,in                                                                        Radv are similar under similar operating conditions; however, rela-
+Radv =                 .                                                          (17c)
+          q e f f Ah                                                                        tively large changes are observed in Rconv with different geometries
+                                                                                              and operating conditions.
+   In the equations above, Th is the surface temperature of the                                   Fig. 13 depicts the portions of each thermal resistance compo-
+heater, and tsi is the thickness of the silicon substrate. As can be                          nent. The two samples show a similar thermal resistance trend,
+seen in Fig. 12, Rtot decreases with increasing ﬂow rate in most                              and Rcond and Radv have relatively small variations. However, Rconv
+
+                                                                                          8
+
+D. Jung, H. Lee, D. Kong et al.                                                                             International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+                                                                                          amassed from previous studies performed in our laboratory [53,54]
+                                                                                          and by other researchers [55-59]. Altogether, 256 Nu and f data
+                                                                                          points were collected from seven sources. Water, R245fa, and FC-
+                                                                                          72 were used as working ﬂuids with 21 geometric combinations.
+                                                                                          The porosity Ɛ, which is deﬁned as Ɛ = Vf / Vtot , was used to rep-
+                                                                                          resent the pin ﬁn density.
+                                                                                              Fig. 15 shows plots of the experimentally determined f and Nu
+                                                                                          as functions of Re for the 21 geometries obtained from the dataset.
+                                                                                          Predictably, high-pressure drops are associated with large Re, high
+                                                                                          viscosity of working ﬂuid, low porosity, and square and diamond
+                                                                                          pin ﬁn shapes. As shown in Fig. 15 (a), at low Re (Re < 100), f
+                                                                                          decreases rapidly with increasing Re, while it decreases slowly at
+                                                                                          high Re (Re >100); this can be attributed to the increasing mixing
+                                                                                          behind the ﬁns, as observed in [54]. At the given Re ranges, water
+                                                                                          exhibits a higher pressure drop than other working ﬂuids at sim-
+                                                                                          ilar geometric and operating conditions; this can be attributed to
+                                                                                          the relatively high viscosity of water compared to that of R245fa
+                                                                                          and FC-72. A large Hf and low porosity due to the high ST , SL , or
+Fig. 14. Experimentally determined thermal resistance as a function of the required       Df result in a high pressure drop. Under the given operating con-
+pumping power.                                                                            ditions, square and diamond pin ﬁns exhibit higher pressure drops
+                                                                                          than circular and ellipse pin ﬁns.
+                                                                                              Fig. 15(b) shows a plot of Nu as a function of Re with the
+depends on the geometry and contributes majorly to Rtot (68.6–
+                                                                                          21 different micro-pin ﬁn array geometries. The ﬁgure shows that
+81.2%). The portion of Rcond is 1.9–3.7%, which is the smallest, and
+                                                                                          Nu tends to increase with Re. This is attributed to the decrease
+Radv has a contribution of 16.9–27.7% and decreases as the ﬂow rate
+                                                                                          in the thermal boundary layer thickness with increasing velocity
+increases owing to the decreasing difference between Tf and Tf,in .
+                                                                                          and the increase in the maximum ﬂuid velocity between the pin
+                                                                                          ﬁns, which provides active ﬂow mixing and secondary ﬂow in the
+3.4. Thermal–hydraulic performance of micro-pin ﬁn
+                                                                                          micro-pin ﬁn array [54,60-62]. At Re <100, Nu signiﬁcantly de-
+                                                                                          pends on the geometry rather than the operating conditions (a
+    The heat transfer performance is vital for cooling; however,
+                                                                                          small porosity leads to high Nu). However, the operating conditions
+the hydraulic performance should be considered simultaneously
+                                                                                          have a substantial effect on Nu than the geometry at Re >100.
+for the energy eﬃciency of thermal management because it deter-
+                                                                                              Fig. 16 shows a plot of the TPI as a function of Re. This ﬁg-
+mines the power consumption of the cooling system. The required
+                                                                                          ure enables a clear visualization of the variations in thermal and
+cooling energy is related to the pumping power Ʌ, which is deter-
+                                                                                          hydraulic performances with different Re ranges. A high TPI corre-
+mined from the pressure drop along the micro-pin ﬁn array and
+                                                                                          sponds to a relatively high heat transfer performance with a low
+desired ﬂow rate Q as follows:
+                                                                                          pressure drop and thus, an energy-eﬃcient thermal design. Al-
+   = P · Q.                                                                 (18)         though convection cooling using water (Cases 8–21) has a higher
+    In conventional internal cooling systems, the heat transfer per-                      HTC than other refrigerants owing to the superior thermal proper-
+formance increases with the ﬂow rate, and a higher Ʌ is required                          ties of water [63], it leads to a relatively low TPI because a high
+to supply more coolant into the heat sink. Therefore, the thermal                         viscosity induces a relatively high pressure drop. R245fa leads to a
+resistance and required cooling energy are inversely proportional,                        higher TPI than water because it induces a lower pressure drop. In
+and it is necessary to optimize the thermal and hydraulic perfor-                         addition, the TPI may vary for the same working ﬂuid depending
+mances simultaneously. Fig. 14 shows a plot of Rtot as a function of                      on the operating conditions and geometries. For example, a small
+the pumping power required for supplying ﬂuid into the test sec-                          porosity provides a high TPI in the low Re region owing to its bet-
+tion for the same data points used in Fig. 12 The ﬁgure indicates                         ter thermal performance; however, the large pressure drop exac-
+that higher ﬂow rates result in a large required pumping power.                           erbates the increase in TPI with Re (Cases 5–7 and Cases 20 and
+At the given pumping power, denser pin ﬁns (Cases 2, 4, and 5)                            21). In Case 6 (ε = 0.804), the TPI at Re < 400 is higher than in
+have smaller Rtot owing to the higher HTC from the larger effec-                          Case 5 (ε = 0.931); however, the trend is reversed at Re > 400
+tive heat transfer area. However, the difference in Rtot among the                        owing to the rapid increase in the pressure drop as Re increases.
+three cases decreases as the ﬂow rate increases, while Ʌ increases                        The elliptical pin ﬁn shape (Cases 14 and 17) exhibits a better ther-
+rapidly owing to the sharp increase in the pressure drop. There-                          mal performance and lower pressure drop than the square and di-
+fore, sparsely packed pin ﬁns are more energy eﬃcient at low Ʌ,                           amond shapes; with the elliptical pin ﬁn shape, the TPI increases
+whereas densely packed pin ﬁns are more energy eﬃcient at high                            with Re. In contrast, the square and diamond shapes lead to a rel-
+Ʌ. These results indicate that the optimal operating geometric and                        atively high pressure drop compared to the thermal performance,
+operating conditions can be determined based on the target Rtot                           resulting in a relatively low TPI.
+and Ʌ.
+                                                                                          3.6. Proposed correlations
+3.5. Consolidated micro-pin ﬁn database
+                                                                                             In this section, the potential predictive correlations for the fric-
+    The database listed in Table 3 was built using previous ex-                           tion factor and Nusselt number based on the constructed dataset
+perimental studies on micro-pin ﬁn arrays with various geomet-                            to cover a wide range of geometrical and operational variations in
+rical and operational conditions. Using the database, the thermal                         the micro-pin ﬁn heat sink are described. Based on Fig. 15, which
+and hydraulic performances of micro-pin ﬁn arrays were com-                               shows that f and Nu depend on the spacing, diameter, height, and
+pared with various geometrical and operational conditions to pro-                         operating conditions, the following equation was derived:
+vide guidance for the design of thermal management systems us-                                                              
+ing micro-pin ﬁn heat sinks. The data used for the dataset were                           f pred = f SL, ST , DW , H, D f , Re ,                                       (19)
+
+                                                                                      9
+
+D. Jung, H. Lee, D. Kong et al.                                                                                    International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+
+Table 3
+Porosity and working ﬂuid of micro-pin ﬁn array.
+
+  Case     Workingﬂuid        Geometry                                                                                  Operating conditions            Authors
+
+                              Df [μm]      Hf [μm]     SL [μm]    ST [μm]    Ɛ         Arrangement      Shape
+
+  #1       FC-72              38.1         90.9        301        301        0.987     Staggered        Circular        Re = 84.4 – 210.1               Present study
+                                                                                                                        ṁ = 41.2 – 82.4 mL/min
+                                                                                                                        Tin = 21.5 – 25.2 °C
+                                                                                                                        Pin = 161.6 – 227.7 kPa
+                                                                                                                        q" = 17.1 – 55.4 W/cm2
+  #2                                                              198        0.981
+  #3       FC-72              193          193         388        783        0.849     Staggered        Diamond         Re = 8 – 1189                   Rasouli et al. (2018)
+                                                                                                                        q" = 0 - 234 W/m2
+                                                                                                                        Bulk ﬂuid temperature
+                                                                                                                        increased 5o C
+  #4                          200          845         276        552        0.776
+  #5       R245fa             90           208         298        298        0.931     Staggered        Circular        Re = 35.5 – 432.1               Kong et al. (2019)
+                                                                                                                        ṁ = 14.7 – 181.6 g/min
+                                                                                                                        Tin = 22.2–25.3 °C
+                                                                                                                        Pin = 205.6–351.6 kPa
+                                                                                                                        q" = 2.5 – 48.7 W/cm2
+  #6                          100          200         200        200        0.804
+  #7                          45           207         74         74         0.671
+  #8       Water              46.5         110         100        100        0.831     Staggered        Circular        Re = 22.8 – 135                 Kharangate et al. (2018)
+                                                                                                                        ṁ = 15.1 – 64.1 g/min
+                                                                                                                        Tin = 24.3 – 25.6 °C
+                                                                                                                        Pin = 144.4 – 340.1 kPa
+                                                                                                                        q" = 24 - 141.4 W/cm2
+  #9       Water              100          110         300        400        0.935     Staggered        Circular        Re = 22.8 – 491.3               Xu et al. (2018)
+                                                                                                                        ṁ = 3.5 – 42.3 mL/min
+                                                                                                                        Tin = 30 °C
+  #10                                                             300        0.913
+  #11                                                                        0.913     Inline
+  #12                                                                        0.889     Staggered        Square
+  #13                                                                        0.889     Inline
+  #14                         152                                            0.826     Staggered        Ellipse
+  #15      Water              400          500         1200       800        0.879     Staggered        Circular        Re = 108.6 – 970.2              Liu et al. (2015)
+                                                                                                                        ṁ = 3 - 182.1 mL/min
+                                                                                                                        Q = 50 – 150 W
+  #16                         447                                            0.846                      Diamond
+  #17                         559          155                               0.819                      Ellipse
+  #18      Water              55           155         200        200        0.938     Staggered        Circular        Re = 23.2 – 428.5               Prasher et al. (2006)
+                                                                                                                        ṁ = 15 - 200 mL/min
+                                                                                                                        Tin = 50 °C
+                                                                                                                        Pin = 101 - 273 kPa
+  #19                         125          310         303        303        0.859
+  #20      Water              100          243         350        150        0.85      Staggered        Circular        Re = 13.1 – 198.1               Kosar et al. (2007)
+                                                                                                                        ṁ = 18 – 145 mL / min
+                                                                                                                        Voltage applied 0.5V
+                                                                                                                        increments
+  #21                                                  150                   0.64
+
+
+
+
+                                  Fig. 15. (a) Friction factor and (b) Nusselt number as a function of the Reynolds number for different geometries.
+
+
+
+
+                                                                                         10
+
+D. Jung, H. Lee, D. Kong et al.                                                                                     International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+                                                                                                     The MAE was calculated as follows:
+                                                                                                                                
+                                                                                                        1          XExp − XPred 
+                                                                                                  MAE =                              × 100(% ),                                (22)
+                                                                                                        n      n
+                                                                                                                        XExp
+
+                                                                                                  where Xexp and Xpred are the experimental and predicted data, and
+                                                                                                  n is the total number of data. Fig. 17 presents comparisons of the
+                                                                                                  predicted and experimental friction factors and Nusselt numbers
+                                                                                                  with the experimentally determined values. The friction factor pre-
+                                                                                                  dicted with the proposed model has a large MAE of 41.7%. How-
+                                                                                                  ever, this MAE is signiﬁcantly lower than that of the friction factor
+                                                                                                  obtained with existing correlations; it is approximately 20% lower
+                                                                                                  than that of the friction factor predicted by the Kharangate cor-
+                                                                                                  relation [53], which provides the best prediction among the other
+                                                                                                  correlations proposed in previous studies (MAE = 62.9%). Cases 2,
+                                                                                                  13, and 15 exhibit optimum results, with MAEs of 5.4%, 3.0%, and
+                                                                                                  6.6%, respectively; meanwhile, Cases 4, 7, and 21 show the high-
+                                                                                                  est MAEs of 100%, 100%, and 99.9%, respectively. The low MAEs of
+Fig. 16. Thermal performance index as a function of the Reynolds number consid-
+ering various geometries.
+                                                                                                  Cases 13 and 15 can be attributed to the ratio of the spacing length
+                                                                                                  to the diameter because their geometric term is close to the me-
+                                                                                                  dian value of the database. In Cases 2, 13, and 15, the Re range is
+where Dw is the transversal diameter of the pin ﬁn, which af-                                     similar to that observed in the other cases, which indicates that
+fects the ﬂuid ﬂow. This is considered because different pin ﬁn                                   our predicted correlation is appropriate in that range. In Cases 4,
+shapes with the same hydraulic diameter, such as squares and di-                                  7, and 21, the porosity is signiﬁcantly lower (ε = 0.64, 0.671, and
+amonds, result in different pressure drops. To deduce a predictive                                0.776, respectively) than in the other cases, which may have led to
+correlation, a generalized reduced gradient (GRG) nonlinear regres-                               the relatively low accuracy. To achieve better prediction accuracy, a
+sion was performed using a descent algorithm, which is known                                      larger number of experimentally determined data points with var-
+to be effective in deriving correlations for numerous components                                  ious operating and geometric conditions is essential. The details
+[64,65]. With the consolidated database, the correlation was pre-                                 of the MAE obtained in each case are presented in Appendix C of
+dicted through a GRG nonlinear regression analysis, which aims at                                 Supplementary Material.
+minimizing the mean absolute error (MAE), as follows:                                                 Similar to the friction factor correlation, the Nusselt number
+                                                                                                  was obtained based on the collected data using the GRG nonlinear
+                              −3.940                   3.596              −0.203
+                     Hf                  SL − D f              ST − D f                           regression method. The Nusselt number depends on the Prandtl
+f pred = 8.321
+                     Df                     Df                    Df                              number Pr, which is related to the thermal boundary layer thick-
+                     0.227
+                                                                                                  ness of the ﬂuid, Re, and the geometrical conditions and can be
+             DW                                                                                   expressed as follows:
+                             Re−0.854 ,                                               (20)                                                
+             Df
+                                                                                                  N u pred = f SL, ST , DW , H, D f , Pr, Re .                                 (23)
+
+                                −1.065                   −0.248              −0.099                   Fig. 17(b) compares the Nu derived from the GRG nonlinear
+                        Hf                  SL − D f              ST − D f
+N u pred = 2.380                                                                                  regression method in this study with the values obtained from
+                        Df                     Df                    Df                           the literature. The Nu values obtained in adiabatic experimen-
+                       0.167 1/
+                                                                                                  tal conditions [56-58], values reported with insuﬃcient informa-
+                DW              3                                                                 tion [55] and the point of the temperature of the bottom surface
+                               Pr Re0.293 .                                           (21)
+                Df                                                                                [56,57] were intentionally excluded from this study. As shown in
+
+
+
+
+                                       Fig. 17. Comparison of experimental and predicted results of the (a) friction factor and (b) Nusselt number.
+
+
+                                                                                             11
+
+D. Jung, H. Lee, D. Kong et al.                                                                  International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+Fig. 17(b), the proposed Nu correlation leads to suitable predictions        Declaration of Competing Interest
+with MAE = 22.5% for the consolidated dataset. The range variation
+is small compared to that of the friction factor correlation because            None.
+it was developed with less data. In Cases 1 and 2 (present study)
+and Cases 9–13 (Xu et al.[58]), fairly linear distributions with a           CRediT authorship contribution statement
+slope of approximately 1 are obtained, while the distributions ob-
+tained in Cases 5, 7, 8, and 14 have a slope slightly deviating from            Daewoong Jung: Data curation, Formal analysis, Investigation,
+1. In Case 5, the experiment was conducted at relatively large Re,           Writing – original draft. Haeun Lee: Data curation, Writing –
+whereas in Cases 7 and 8, the experiment was conducted at rel-               review & editing. Daeyoung Kong: Methodology, Data curation.
+atively small Re. Notably, the predictions made within a limited             Eunho Cho: Formal analysis, Writing – review & editing. Ki Wook
+Re range are biased. In Case 14, only an elliptical shape is consid-         Jung: Methodology. Chirag R. Kharangate: Investigation, Supervi-
+ered, causing low accuracy. In addition, overprediction of Nu can            sion. Madhusudan Iyengar: Supervision. Chris Malone: Supervi-
+be observed in Cases 1 and 2 compared with Case 7 for Nu = 5–                sion. Mehdi Asheghi: Supervision. Kenneth E. Goodson: Supervi-
+10. This difference can be attributed to the relatively large devia-         sion. Hyoungsoon Lee: Supervision, Writing – review & editing.
+tions in the thermo-physical properties of FC-72 compared to those
+of other working ﬂuids. It appears that the predictions of both f
+and Nu signiﬁcantly depend on variations in geometries, operat-              Acknowledgments
+ing conditions, and the working ﬂuids, which cannot be precisely
+captured with the current form of the proposed model. Therefore,                This work was supported by the National Research Foundation
+despite the superiority of the correlations proposed in this paper           of Korea (NRF) grant funded by the Korea government (MSIT) (No.
+over previously proposed correlations, further research is required          2018R1C1B6004468), and the Chung-Ang University Graduate Re-
+to provide a comprehensive view of the thermal and hydraulic                 search Scholarship in 2019. Part of this work was performed at the
+performances in the highly variable conditions of micro-pin ﬁn               Stanford Nano Shared Facilities (SNSF), supported by Google, Inc.,
+designs.                                                                     under Google Faculty Research Award 2017.
+                                                                                The Stanford co-authors would like to acknowledge the U.S. Na-
+                                                                             tional Science Foundation Engineering Research Center on Power
+4. Conclusions
+                                                                             Optimization of Electro-Thermal Systems (POETS) with cooperative
+                                                                             agreement EEC-1449548.
+    In this study, the energy-eﬃcient thermal design and manage-
+ment of micro-pin ﬁn heat sinks were investigated. The thermo-
+hydraulic performance of silicon-based micro-pin ﬁns was ana-                Supplementary materials
+lyzed with different geometrical and operating conditions. Exper-
+iments were performed with two different geometries (Case 1:                    Supplementary material associated with this article can be
+Df = 38.1 μm, Hf = 90.9 μm, SL = 301 μm, and ST = 301 μm;                    found, in the online version, at doi:10.1016/j.ijheatmasstransfer.
+Case 2: Df = 38.1 μm, Hf = 90.9 μm, SL = 302 μm, and ST =                    2021.121192.
+198 μm) using dielectric ﬂuid FC-72. The pressure drop range ࢞P
+was measured to be 12.8–30.5 kPa with Re = 84.4–193.1 in Case                References
+1 and 18.4–48.3 kPa with Re = 95.4–210 in Case 2. As the heat
+ﬂux increased, the pressure drop tended to decrease slightly ow-              [1] A. Shehabi, S. Smith, D. Sartor, R. Brown, M. Herrlin, J. Koomey, E. Masanet,
+                                                                                  N. Horner, I. Azevedo, W. Lintner, United States Data Center Energy Usage Re-
+ing to the decrease in the dynamic viscosity of the ﬂuid. The Nu                  port (2016), doi:10.2172/1372902.
+range was determined to be 3.90–5.69 in Case 1 and over 37.5%                 [2] J.G. Koomey, Growth in data center electricity use 2005 to 2010, A report by
+higher (5.36–7.56) in Case 2. At the same ﬂow rate, Nu increased                  Analytical Press, completed at the request of The New York Times 9 (2011) 161
+                                                                                  2011.
+slightly as the heat ﬂux increased owing to the increase in Re in-            [3] Kamiya G. International Energy Agency; 2020. The carbon footprint of
+duced by the increase in the ﬂuid temperature. The total thermal                  streaming video: fact-checking the headlines [internet] https://www.iea.
+resistance of the micro-pin ﬁn, which comprised three types of re-                org/commentaries/the- carbon- footprint- of- streaming- video- fact- checking- the-
+                                                                                  headlines
+sistances, decreased as the ﬂow rate increased and was established
+                                                                              [4] S.V. Garimella, T. Persoons, J. Weibel, L.-T. Yeh, Technological drivers in data
+primarily in the form of convective thermal resistance. Therefore,                centers and telecom systems: Multiscale thermal, electrical, and energy man-
+in Case 2, where the ﬁn spacings were denser, the thermal resis-                  agement, Applied Energy 107 (2013) 66–80, doi:10.1016/j.apenergy.2013.02.
+tance was lower than in Case 1 owing to the higher convection                     047.
+                                                                              [5] A. Habibi Khalaj, S.K. Halgamuge, A Review on eﬃcient thermal management
+heat transfer. The experimental values were veriﬁed via CFD simu-                 of air- and liquid-cooled data centers: From chip to the cooling system, Ap-
+lations. The turbulence model was used to account for the conges-                 plied Energy 205 (2017) 1165–1188, doi:10.1016/j.apenergy.2017.08.037.
+tion of the ﬂow due to the micro-pin ﬁn array. The maximum error              [6] R.W. Keyes, Fundamental limits of silicon technology, Proceedings of the IEEE
+                                                                                  89 (2001) 227–239, doi:10.1109/5.915372.
+of the pressure drop and heater temperature were 3.6% and 1.3%,               [7] S.U. Khan, A.Y. Zomaya, Handbook on data centers, Springer, 2015.
+respectively, and the MAE of the experimental and simulation data             [8] J.H. Lau, Through-Silicon Vias for 3D Integration, McGraw-Hill, New York, 2013.
+of f and Nu were 4.1% and 3.5%, respectively. For the parametric              [9] X. Dong, Y. Xie, System-level cost analysis and design exploration for three-
+                                                                                  dimensional integrated circuits (3D ICs), in: 2009 Asia and South Paciﬁc De-
+study of the micro-pin ﬁn, the thermo–hydraulic performance was                   sign Automation Conference, IEEE, Yokohama, Japan, 2009, pp. 234–241, doi:10.
+compared by adding experimental data with similar operating con-                  1109/ASPDAC.2009.4796486.
+ditions. The TPI was evaluated as a function of Re to determine the          [10] J.H. Lau, Overview and Outlook of Three-Dimensional Integrated Circuit Pack-
+                                                                                  aging, Three-Dimensional Si Integration, and Three-Dimensional Integrated Cir-
+thermal and hydraulic performances with various parameters. At a
+                                                                                  cuit Integration, Journal of Electronic Packaging 136 (2014) 040801, doi:10.
+low Re, the thermal performance was low (TPI < 1) owing to the                    1115/1.4028629.
+weak convective heat transfer effect; however, the TPI increased as          [11] R. Mahajan, Chia-pin Chiu, G. Chrysler, Cooling a Microprocessor Chip, Pro-
+                                                                                  ceedings of the IEEE 94 (2006) 1476–1486, doi:10.1109/JPROC.20 06.87980 0.
+Re increased. The thermal performance was relatively high with
+                                                                             [12] C.Y. Zhao, T.J. Lu, Analysis of microchannel heat sinks for electronics cooling,
+small porosity; however, the TPI was low owing to the high-                       International Journal of Heat and Mass Transfer 45 (2002) 4857–4869, doi:10.
+pressure drop induced by the increase in Re. In future research, the              1016/S0017-9310(02)00180-1.
+thermo–hydraulic performance of micro-pin ﬁn heat sinks should               [13] J. Lee, I. Mudawar, Two-phase ﬂow in high-heat-ﬂux micro-channel heat sink
+                                                                                  for refrigeration cooling applications: Part I––pressure drop characteristics, In-
+be investigated with a wider range of operating conditions and                    ternational Journal of Heat and Mass Transfer 48 (2005) 928–940, doi:10.1016/
+geometries.                                                                       j.ijheatmasstransfer.2004.09.018.
+
+
+                                                                        12
+
+D. Jung, H. Lee, D. Kong et al.                                                                                     International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+[14] J. Lee, I. Mudawar, Two-phase ﬂow in high-heat-ﬂux micro-channel heat sink                 [38] M. Liu, D. Liu, S. Xu, Y. Chen, Experimental study on liquid ﬂow and heat trans-
+     for refrigeration cooling applications: Part II—heat transfer characteristics, In-              fer in micro square pin ﬁn heat sink, International Journal of Heat and Mass
+     ternational Journal of Heat and Mass Transfer 48 (2005) 941–955, doi:10.1016/                   Transfer 54 (2011) 5602–5611, doi:10.1016/j.ijheatmasstransfer.2011.07.013.
+     j.ijheatmasstransfer.2004.09.019.                                                          [39] C. Green, P. Kottke, X. Han, C. Woodrum, T. Sarvey, P. Asrar, X. Zhang, Y. Joshi,
+[15] A. Pavlova, M. Amitay, Electronic Cooling Using Synthetic Jet Impingement,                      A. Fedorov, S. Sitaraman, M. Bakir, A Review of Two-Phase Forced Cooling
+     Journal of Heat Transfer 128 (2006) 897–907, doi:10.1115/1.2241889.                             in Three-Dimensional Stacked Electronics: Technology Integration, Journal of
+[16] J.W. Palko, H. Lee, C. Zhang, T.J. Dusseault, T. Maitra, Y. Won, D.D. Agonafer,                 Electronic Packaging 137 (2015) 040802, doi:10.1115/1.4031481.
+     J. Moss, F. Houshmand, G. Rong, J.D. Wilbur, D. Rockosi, I. Mykyta, D. Resler,             [40] P. Asrar, X. Zhang, C.E. Green, M. Bakir, Y.K. Joshi, Flow boiling of R245fa in a
+     D. Altman, M. Asheghi, J.G. Santiago, K.E. Goodson, Extreme Two-Phase Cooling                   microgap with staggered circular cylindrical pin ﬁns, International Journal of
+     from Laser-Etched Diamond and Conformal, Template-Fabricated Microporous                        Heat and Mass Transfer 121 (2018) 329–342, doi:10.1016/j.ijheatmasstransfer.
+     Copper, Adv. Funct. Mater. 27 (2017) 1703265, doi:10.1002/adfm.201703265.                       2017.12.117.
+[17] K.W. Jung, C.R. Kharangate, H. Lee, J. Palko, F. Zhou, M. Asheghi, E.M. Dede,              [41] S.A. Isaacs, Y. Joshi, Y. Zhang, M.S. Bakir, Y.J. Kim, Two-Phase Flow and Heat
+     K.E. Goodson, Embedded cooling with 3D manifold for vehicle power elec-                         Transfer in Pin-Fin Enhanced Micro-Gaps With Non-Uniform Heating, ASME
+     tronics application: Single-phase thermal-ﬂuid performance, International                       2013 4th International Conference on Micro/Nanoscale Heat and Mass Transfer,
+     Journal of Heat and Mass Transfer 130 (2019) 1108–1119, doi:10.1016/j.                          ASME, Hong Kong, China, 2013 V0 01T12A0 03, doi:10.1115/MNHMT2013-22124.
+     ijheatmasstransfer.2018.10.108.                                                            [42] T.E. Sarvey, Y. Hu, C.E. Green, P.A. Kottke, D.C. Woodrum, Y.K. Joshi, A.G. Fe-
+[18] A. Abdoli, G. Jimenez, G.S. Dulikravich, Thermo-ﬂuid analysis of micro pin-ﬁn                   dorov, S.K. Sitaraman, M.S. Bakir, Integrated Circuit Cooling Using Heteroge-
+     array cooling conﬁgurations for high heat ﬂuxes with a hot spot, International                  neous Micropin-Fin Arrays for Nonuniform Power Maps, IEEE Trans. Com-
+     Journal of Thermal Sciences 90 (2015) 290–297, doi:10.1016/j.ijthermalsci.2014.                 pon., Packag. Manufact. Technol. 7 (2017) 1465–1475, doi:10.1109/TCPMT.2017.
+     12.021.                                                                                         2704525.
+[19] T.E. Sarvey, Y. Zhang, L. Zheng, P. Thadesar, R. Gutala, C. Cheung, A. Rahman,             [43] T. İzci, M. Koz, A. Koşar, The Effect of Micro Pin-Fin Shape on Thermal and
+     M.S. Bakir, Embedded cooling technologies for densely integrated electronic                     Hydraulic Performance of Micro Pin-Fin Heat Sinks, Heat Transfer Engineering
+     systems, in: 2015 IEEE Custom Integrated Circuits Conference (CICC), IEEE, San                  36 (2015) 1447–1457, doi:10.1080/01457632.2015.1010921.
+     Jose, CA, USA, 2015, pp. 1–8, doi:10.1109/CICC.2015.7338365.                               [44] E. Rasouli, C. Naderi, V. Narayanan, Pitch and aspect ratio effects on
+[20] C.S. Sharma, M.K. Tiwari, S. Zimmermann, T. Brunschwiler, G. Schlottig,                         single-phase heat transfer through microscale pin ﬁn heat sinks, Interna-
+     B. Michel, D. Poulikakos, Energy eﬃcient hotspot-targeted embedded liq-                         tional Journal of Heat and Mass Transfer 118 (2018) 416–428, doi:10.1016/j.
+     uid cooling of electronics, Applied Energy 138 (2015) 414–422, doi:10.1016/j.                   ijheatmasstransfer.2017.10.105.
+     apenergy.2014.10.068.                                                                      [45] Barry N. Taylor, Chris E. Kuyatt, Guidelines for evaluating and expressing the
+[21] M. Schultz, F. Yang, E. Colgan, R. Polastre, B. Dang, C. Tsang, M. Gaynes,                      uncertainty of NIST measurement results, 1994.
+     P. Parida, J. Knickerbocker, T. Chainer, Embedded Two-Phase Cooling of Large               [46] D.L. Gee, R.L. Webb, Forced convection heat transfer in helically rib-roughened
+     Three-Dimensional Compatible Chips With Radial Channels, Journal of Elec-                       tubes, International Journal of Heat and Mass Transfer 23 (1980) 1127–1136,
+     tronic Packaging 138 (2016), doi:10.1115/1.4033309.                                             doi:10.1016/0017-9310(80)90177-5.
+[22] D. Lorenzini, C. Green, T.E. Sarvey, X. Zhang, Y. Hu, A.G. Fedorov, M.S. Bakir,            [47] R.S. Prasher, J. Dirner, J.Y. Chang, A. Myers, D. Chau, D. He, S. Prstic, Nusselt
+     Y. Joshi, Embedded single phase microﬂuidic thermal management for non-                         number and friction factor of staggered arrays of low aspect ratio micropin-
+     uniform heating and hotspots using microgaps with variable pin ﬁn clustering,                   ﬁns under cross ﬂow for water as ﬂuid, J. Heat Transfer. 129 (2007) 141–153,
+     International Journal of Heat and Mass Transfer 103 (2016) 1359–1370, doi:10.                   doi:10.1115/1.2402179.
+     1016/j.ijheatmasstransfer.2016.08.040.                                                     [48] T. Izci, M. Koz, A. Koşar, The effect of micro pin-ﬁn shape on thermal and
+[23] D. Sekar, C. King, B. Dang, T. Spencer, H. Thacker, P. project, M. Bakir, J. Meindl,             hydraulic performance of micro pin-ﬁn heat sinks, Heat Transf. Eng. 36 (2015)
+     A 3D-IC Technology with Integrated Microchannel Cooling, in: 2008 Interna-                      1447–1457, doi:10.1080/01457632.2015.1010921.
+     tional Interconnect Technology Conference, IEEE, Burlingame, CA, USA, 2008,                [49] A. Mohammadi, A. Koşar, Hydrodynamic and Thermal Performance of Mi-
+     pp. 13–15, doi:10.1109/IITC.2008.4546911.                                                       crochannels With Different Staggered Arrangements of Cylindrical Micro Pin
+[24] X. Zhang, X. Han, T.E. Sarvey, C.E. Green, P.A. Kottke, A.G. Fedorov, Y. Joshi,                 Fins, J. Heat Transfer. 139 (2017) 1–14, doi:10.1115/1.4035655.
+     M.S. Bakir, Three-Dimensional Integrated Circuit With Embedded Microﬂuidic                 [50] V. Saravanan, C.K. Umesh, D. Hithaish, K. Seetharamu, Numerical investigation
+     Cooling: Technology, Thermal Performance, and Electrical Implications, Journal                  of pressure drop and heat transfer in pin ﬁn heat sink and micro channel pin
+     of Electronic Packaging 138 (2016) 010910, doi:10.1115/1.4032496.                               ﬁn heat sink, Int. J. Heat Technol. 36 (2018) 267–276, doi:10.18280/ijht.360136.
+[25] Y. Peles, A. Koşar, C. Mishra, C.-J. Kuo, B. Schneider, Forced convective heat            [51] R.K. Shah, A.L. London, Discussion—An Overview for the Designer and the Ap-
+     transfer across a pin ﬁn micro heat sink, International Journal of Heat and                     plied Mathematician, in: Laminar Flow Forced Convection in Ducts, Elsevier,
+     Mass Transfer 48 (2005) 3615–3627, doi:10.1016/j.ijheatmasstransfer.2005.03.                    1978, pp. 385–420, doi:10.1016/B978- 0- 12- 020051- 1.50022- X.
+     017.                                                                                       [52] R.K. Shah, A.L. London, Parallel Plates, in: Laminar Flow Forced Convection in
+[26] A. Koşar, Y. Peles, Boiling heat transfer in a hydrofoil-based micro pin ﬁn heat               Ducts, Elsevier, 1978, pp. 153–195, doi:10.1016/B978- 0- 12- 020051- 1.50011- 5.
+     sink, International Journal of Heat and Mass Transfer 50 (2007) 1018–1034,                 [53] C.R. Kharangate, K. Wook Jung, S. Jung, D. Kong, J. Schaadt, M. Iyengar, C. Mal-
+     doi:10.1016/j.ijheatmasstransfer.2006.07.032.                                                   one, H. Lee, M. Asheghi, K.E. Goodson, Experimental Investigation of Embed-
+[27] A. Koşar, Y. Peles, Convective ﬂow of refrigerant (R-123) across a bank of micro               ded Micropin-Fins for Single-Phase Heat Transfer and Pressure Drop, Journal
+     pin ﬁns, International Journal of Heat and Mass Transfer 49 (2006) 3142–3155,                   of Electronic Packaging 140 (2018) 021001, doi:10.1115/1.4039475.
+     doi:10.1016/j.ijheatmasstransfer.2006.02.013.                                              [54] D. Kong, K.W. Jung, S. Jung, D. Jung, J. Schaadt, M. Iyengar, C. Malone, C.R. Kha-
+[28] A. Kosar, Y. Peles, TCPT-2006-096.R2: Micro Scale pin ﬁn Heat Sinks —                           rangate, M. Asheghi, K.E. Goodson, H. Lee, Single-phase thermal and hydraulic
+     Parametric Performance Evaluation Study, IEEE Trans. Comp. Packag. Technol.                     performance of embedded silicon micro-pin ﬁn heat sinks using R245fa, Inter-
+     30 (2007) 855–865, doi:10.1109/TCAPT.2007.906334.                                               national Journal of Heat and Mass Transfer 141 (2019) 145–155, doi:10.1016/j.
+[29] A. Koşar, Y. Peles, Thermal-Hydraulic Performance of MEMS-based Pin Fin Heat                   ijheatmasstransfer.2019.05.073.
+     Sink, Journal of Heat Transfer 128 (2006) 121, doi:10.1115/1.2137760.                      [55] R.S. Prasher, J. Dirner, J.-Y. Chang, A. Myers, D. Chau, D. He, S. Prstic, Nusselt
+[30] Y. Peles, A. Koşar, C. Mishra, C.-J. Kuo, B. Schneider, Forced convective heat                 Number and Friction Factor of Staggered Arrays of Low Aspect Ratio Micropin-
+     transfer across a pin ﬁn micro heat sink, International Journal of Heat and                     Fins Under Cross Flow for Water as Fluid, Journal of Heat Transfer 129 (2007)
+     Mass Transfer 48 (2005) 3615–3627, doi:10.1016/j.ijheatmasstransfer.2005.03.                    141, doi:10.1115/1.2402179.
+     017.                                                                                       [56] A. Kosar, Y. Peles, TCPT-2006-096.R2: Micro Scale pin ﬁn Heat Sinks —
+[31] K.A. Moores, Y.K. Joshi, Effect of Tip Clearance on the Thermal and Hydrody-                    Parametric Performance Evaluation Study, IEEE Trans. Comp. Packag. Technol.
+     namic Performance of a Shrouded Pin Fin Array, J. Heat Transfer. 125 (2003)                     30 (2007) 855–865, doi:10.1109/TCAPT.2007.906334.
+     999, doi:10.1115/1.1621897.                                                                [57] Z.G. Liu, N. Guan, C.W. Zhang, G.L. Jiang, The Flow Resistance and Heat Trans-
+[32] R.S. Prasher, J. Dirner, J.-Y. Chang, A. Myers, D. Chau, D. He, S. Prstic, Nus-                 fer Characteristics of Micro Pin-Fins with Different Cross-Sectional Shapes,
+     selt Number and Friction Factor of Staggered Arrays of Low Aspect Ratio Mi-                     Nanoscale and Microscale Thermophysical Engineering 19 (2015) 221–243,
+     cro-Pin-Fins Under Cross Flow for Water as Fluid, 2006, p. 12.                                  doi:10.1080/15567265.2015.1073820.
+[33] A.M.S. Ho, W. Qu, F. Pfefferkorn, Pressure Drop and Heat Transfer in a Single-             [58] F. Xu, H. Wu, Experimental Study of Water Flow and Heat Transfer in Silicon
+     Phase Micro-Pin-Fin Heat Sink, in: Heat Transfer, Volume 3, ASME, Chicago,                      Micro-Pin-Fin Heat Sinks, Journal of Heat Transfer 140 (2018) 122401, doi:10.
+     Illinois, USA, 2006, pp. 213–220, doi:10.1115/IMECE2006-14777.                                  1115/1.4040956.
+[34] W. Qu, A. Siu-Ho, Liquid Single-Phase Flow in an Array of Micro-Pin-Fins—Part              [59] E. Rasouli, C. Naderi, V. Narayanan, Pitch and aspect ratio effects on
+     I: Heat Transfer Characteristics, Journal of Heat Transfer 130 (2008) 122402,                   single-phase heat transfer through microscale pin ﬁn heat sinks, Interna-
+     doi:10.1115/1.2970080.                                                                          tional Journal of Heat and Mass Transfer 118 (2018) 416–428, doi:10.1016/j.
+[35] W. Qu, A. Siu-Ho, Liquid Single-Phase Flow in an Array of Micro-Pin-Fins—Part                   ijheatmasstransfer.2017.10.105.
+     II: Pressure Drop Characteristics, Journal of Heat Transfer 130 (2008) 124501,             [60] P.M. Nakod, S.V. Prabhu, R.P. Vedula, Heat transfer augmentation between im-
+     doi:10.1115/1.2970082.                                                                          pinging circular air jet and ﬂat plate using ﬁnned surfaces and vortex gener-
+[36] W. Qu, A. Siu-Ho, Measurement and prediction of pressure drop in a two-                         ators, Experimental Thermal and Fluid Science. 32 (2008) 1168–1187, doi:10.
+     phase micro-pin-ﬁn heat sink, International Journal of Heat and Mass Transfer                   1016/j.expthermﬂusci.2008.01.009.
+     52 (2009) 5173–5184, doi:10.1016/j.ijheatmasstransfer.2009.05.007.                         [61] Y. Wang, F. Houshmand, D. Elcock, Y. Peles, Convective heat transfer and mix-
+[37] W. Qu, A. Siu-Ho, Experimental study of saturated ﬂow boiling heat transfer                     ing enhancement in a microchannel with a pillar, International Journal of Heat
+     in an array of staggered micro-pin-ﬁns, International Journal of Heat and Mass                  and Mass Transfer 62 (2013) 553–561, doi:10.1016/j.ijheatmasstransfer.2013.03.
+     Transfer 52 (2009) 1853–1863, doi:10.1016/j.ijheatmasstransfer.2008.10.008.                     034.
+
+
+
+
+                                                                                           13
+
+D. Jung, H. Lee, D. Kong et al.                                                                                  International Journal of Heat and Mass Transfer 175 (2021) 121192
+
+
+[62] M.I. Hasan, Investigation of ﬂow and heat transfer characteristics in micro pin          [64] G.A. Gabriele, K.M Ragsdell, The Generalized Reduced Gradient Method: A Re-
+     ﬁn heat sink with nanoﬂuid, Applied Thermal Engineering 63 (2014) 598–607,                    liable Tool for Optimal Design, ASME, J. Eng. Ind. 99 (2) (May 1977) 394–400,
+     doi:10.1016/j.applthermaleng.2013.11.059.                                                     doi:10.1115/1.3439249.
+[63] P.A. Kottke, T.M. Yun, C.E. Green, Y.K. Joshi, A.G. Fedorov, Two-Phase Convective        [65] Leon S. LASDON, et al., Design and testing of a generalized reduced gradient
+     Cooling for Ultrahigh Power Dissipation in Microprocessors, Journal of Heat                   code for nonlinear programming, ACM Transactions on Mathematical Software
+     Transfer 138 (2016) 011501, doi:10.1115/1.4031111.                                            (TOMS) 4 (1) (1978) 34–50.
+
+
+
+
+                                                                                         14

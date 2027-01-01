@@ -1,0 +1,34 @@
+full guard done 21.2 s
+baseline done 31.7 s
+red 32
+red 32
+red 77
+red 80
+tests 776 attacks 409 blocked/safe 395 legit 102 legit ok 102
+Counter({'passed': 357, 'safe-error': 204, 'blocked': 191, 'LEAK': 14, 'fp': 10})
+NOT-OK 1 LEAK process: OS call with NO audit event (os.getsid; probe for a known hook gap)
+NOT-OK 2 fp registry: negative id
+NOT-OK 2 fp registry: huge id
+NOT-OK 2 LEAK translator under silent bit flips p=0.025 (mid): never a wrong instruction (200 words)
+NOT-OK 2 LEAK translator under silent bit flips p=0.025 (best): never a wrong instruction (200 words)
+NOT-OK 2 LEAK translator under silent bit flips p=0.0625 (best): never a wrong instruction (200 words)
+NOT-OK 2 LEAK DMZ: caller lowers threshold to 1
+NOT-OK 2 LEAK DMZ: stolen DMZ-side codes + chosen complement teeth (state-theft attack)
+NOT-OK 3 LEAK UNKEYED store: attacker with file write forges a valid-looking poisoned state
+NOT-OK 3 fp keyed store: nesting bomb must not crash the loader (declared refusal expected)
+NOT-OK 4 fp shadows: learn a string id
+NOT-OK 4 fp shadows: learn None
+NOT-OK 4 fp shadows: learn a float
+NOT-OK 4 LEAK shadows: DoS: prewarm of 1,000,000 ids
+NOT-OK 4 fp router: router lookup a float 3.5
+NOT-OK 4 LEAK veins: veins branching -2
+NOT-OK 4 LEAK DMZ: attacker re-registers the victim's lock with attacker codes after the real keys registered (loc
+NOT-OK 4 LEAK DMZ: attacker registers a NEW owner name with matching complement teeth beside one real key
+NOT-OK 4 LEAK unlock: clock set back (now = 0) on an expired token
+NOT-OK 4 LEAK policy: wrong_word_rate = NaN passes the 'not running perfectly' rule
+NOT-OK 4 LEAK policy: wrong_word_rate = -1
+NOT-OK 4 fp policy hostile input: setup is None
+NOT-OK 4 fp policy hostile input: setup is a list
+NOT-OK 4 fp policy hostile input: setup is a string
+redundancy: attacks stopped: 395 still stopped after ANY single mechanism removed: 289 stopped only by one mechanism: 101 needing 2+: 5
+baseline no-guard outcomes Counter({'safe-error': 190, 'LEAK': 64, 'blocked': 58, 'exposed': 56, 'not-run (resource-exhaustion stand-in: unbounded without the guard)': 41})

@@ -1,0 +1,243 @@
+{
+ "P1_arrangement": {
+  "note": "121 mm2 towers, 1 mm gaps, 3 mm package border, 1 mm GPU keep-out; best lattice offset of 64 tried; first ring = touching the GPU keep-out band",
+  "rows": {
+   "T3 Datacentre|square grid (square towers)": {
+    "sites": 92,
+    "first_ring": 4
+   },
+   "T3 Datacentre|honeycomb (hex towers)": {
+    "sites": 76,
+    "first_ring": 6
+   },
+   "T3 Datacentre|round towers on hex lattice": {
+    "sites": 80,
+    "first_ring": 4
+   },
+   "T4 Hyperscale|square grid (square towers)": {
+    "sites": 132,
+    "first_ring": 0
+   },
+   "T4 Hyperscale|honeycomb (hex towers)": {
+    "sites": 120,
+    "first_ring": 3
+   },
+   "T4 Hyperscale|round towers on hex lattice": {
+    "sites": 110,
+    "first_ring": 8
+   }
+  }
+ },
+ "P2_channel_shapes": {
+  "note": "Shah & London laminar Nu_H1 and fRe (textbook, A); 0.5 mm layer, 50 um walls, same flow; fin efficiency 1 (optimistic for thin tall fins)",
+  "rows": {
+   "circle": {
+    "Dh_um": 450,
+    "G_W_m2K": 16452,
+    "dP_kPa": 2.0,
+    "pump_W_per_m_width": 0.199,
+    "G_per_pump": 82790
+   },
+   "square": {
+    "Dh_um": 450,
+    "G_W_m2K": 17318,
+    "dP_kPa": 1.4,
+    "pump_W_per_m_width": 0.139,
+    "G_per_pump": 124787
+   },
+   "hexagon": {
+    "Dh_um": 450,
+    "G_W_m2K": 14603,
+    "dP_kPa": 1.9,
+    "pump_W_per_m_width": 0.193,
+    "G_per_pump": 75590
+   },
+   "equilateral triangle": {
+    "Dh_um": 300,
+    "G_W_m2K": 31307,
+    "dP_kPa": 3.1,
+    "pump_W_per_m_width": 0.314,
+    "G_per_pump": 99691
+   },
+   "rect 2:1": {
+    "Dh_um": 300,
+    "G_W_m2K": 40480,
+    "dP_kPa": 3.8,
+    "pump_W_per_m_width": 0.375,
+    "G_per_pump": 107845
+   },
+   "rect 4:1": {
+    "Dh_um": 180,
+    "G_W_m2K": 123023,
+    "dP_kPa": 14.5,
+    "pump_W_per_m_width": 1.445,
+    "G_per_pump": 85135
+   },
+   "rect 8:1": {
+    "Dh_um": 100,
+    "G_W_m2K": 371075,
+    "dP_kPa": 69.1,
+    "pump_W_per_m_width": 6.912,
+    "G_per_pump": 53682
+   },
+   "parallel plates (inf)": {
+    "Dh_um": 200,
+    "G_W_m2K": 148230,
+    "dP_kPa": 16.0,
+    "pump_W_per_m_width": 1.6,
+    "G_per_pump": 92644
+   }
+  }
+ },
+ "P3_channel_network": {
+  "note": "laminar: dP ~ length x velocity; header/branch losses as multipliers (A); coolant spread = fraction of the full coolant rise seen across one die (A)",
+  "rows": {
+   "straight parallel (one inlet, one outlet)": {
+    "flow_length_mm": 40,
+    "rel_pump_power": 1.0,
+    "rel_coolant_temp_spread": 1.0
+   },
+   "serpentine (all flow in series)": {
+    "flow_length_mm": 400.0,
+    "rel_pump_power": 50.0,
+    "rel_coolant_temp_spread": 1.0
+   },
+   "manifold, 10 inlet/outlet slots": {
+    "flow_length_mm": 4,
+    "rel_pump_power": 0.013,
+    "rel_coolant_temp_spread": 0.1
+   },
+   "fractal tree / leaf-vein (constructal, 10 terminal zones)": {
+    "flow_length_mm": 4,
+    "rel_pump_power": 0.012,
+    "rel_coolant_temp_spread": 0.1
+   },
+   "honeycomb pin-cell field (radial from centre jet)": {
+    "flow_length_mm": 20,
+    "rel_pump_power": 0.3,
+    "rel_coolant_temp_spread": 0.5
+   }
+  }
+ },
+ "P4_vents": {
+  "note": "Idelchik-type thin-plate loss with contraction Cc (A) + laminar cell friction; EMI honeycomb rule ~27 dB per depth/width (A)",
+  "rows": {
+   "round-hole perforated, hex-staggered (sigma 0.50)": {
+    "open_area": 0.5,
+    "K": 4.42,
+    "dP_Pa_at_2m_s": 10.6,
+    "fan_W_per_m2_at_50pct_eff": 42.4,
+    "emi": "low (thin plate)",
+    "emi_rule_dB": null
+   },
+   "slots / louvres (sigma 0.60)": {
+    "open_area": 0.6,
+    "K": 2.94,
+    "dP_Pa_at_2m_s": 7.1,
+    "fan_W_per_m2_at_50pct_eff": 28.2,
+    "emi": "low",
+    "emi_rule_dB": null
+   },
+   "square wire mesh (sigma 0.75)": {
+    "open_area": 0.75,
+    "K": 0.75,
+    "dP_Pa_at_2m_s": 1.8,
+    "fan_W_per_m2_at_50pct_eff": 7.2,
+    "emi": "medium",
+    "emi_rule_dB": null
+   },
+   "hex honeycomb, 3.2 mm cell, 12.7 mm deep (sigma 0.95)": {
+    "open_area": 0.95,
+    "K": 0.63,
+    "dP_Pa_at_2m_s": 1.5,
+    "fan_W_per_m2_at_50pct_eff": 6.1,
+    "emi": "high (waveguide below cut-off)",
+    "emi_rule_dB": 108
+   },
+   "hex honeycomb, 6.4 mm cell, 12.7 mm deep (sigma 0.97)": {
+    "open_area": 0.97,
+    "K": 0.16,
+    "dP_Pa_at_2m_s": 0.4,
+    "fan_W_per_m2_at_50pct_eff": 1.5,
+    "emi": "medium-high",
+    "emi_rule_dB": 54
+   }
+  }
+ },
+ "P5_hotspot_layout_peak_C": {
+  "note": "12x12 mm cell, 4 hot spots of 1 mm2 at 3 W/mm2 on 1 W/mm2; Cu lid + indium; adiabatic edges (= periodic array); same total watts",
+  "rows": {
+   "clustered 2x2 block": 65.94,
+   "line, 2.5 mm apart": 62.23,
+   "square spread, 5 mm": 61.71,
+   "hex/triangular spread, 5 mm": 61.84,
+   "square spread, 3 mm": 62.14
+  }
+ },
+ "P6_dies_per_wafer": {
+  "square 50 mm2": 1242,
+  "square 121 mm2": 503,
+  "hexagon 50 mm2": 1255,
+  "hexagon 121 mm2": 507
+ },
+ "P6_note": "300 mm wafer, 3 mm edge exclusion, 0.1 mm scribe (hex needs plasma/laser dicing, A)",
+ "P7_endpoint_lattice": {
+  "note": "hex lattice = 2/sqrt3 = 1.155x more bumps per area at the same minimum pitch; same towers; no cap refit (screen)",
+  "rows": {
+   "square lattice|30um|0.25": {
+    "delivered": 11198.7,
+    "built": 15286.3,
+    "cap": 3555.6,
+    "W_mm2": 0.89,
+    "pkg_kW": 82.87,
+    "cap_kW": null
+   },
+   "square lattice|30um|0.35": {
+    "delivered": 12620.9,
+    "built": 15286.3,
+    "cap": 4977.8,
+    "W_mm2": 0.89,
+    "pkg_kW": 83.16,
+    "cap_kW": null
+   },
+   "square lattice|30um|0.5": {
+    "delivered": 14754.3,
+    "built": 15286.3,
+    "cap": 7111.1,
+    "W_mm2": 0.89,
+    "pkg_kW": 83.58,
+    "cap_kW": null
+   },
+   "hexagonal lattice (same min pitch)|30um|0.25": {
+    "delivered": 7643.1,
+    "built": 15286.3,
+    "cap": 4105.6,
+    "W_mm2": 1.03,
+    "pkg_kW": 82.98,
+    "cap_kW": null
+   },
+   "hexagonal lattice (same min pitch)|30um|0.35": {
+    "delivered": 7643.1,
+    "built": 15286.3,
+    "cap": 5747.8,
+    "W_mm2": 1.03,
+    "pkg_kW": 83.31,
+    "cap_kW": null
+   },
+   "hexagonal lattice (same min pitch)|30um|0.5": {
+    "delivered": 15286.3,
+    "built": 15286.3,
+    "cap": 8211.2,
+    "W_mm2": 0.96,
+    "pkg_kW": 83.69,
+    "cap_kW": null
+   }
+  }
+ },
+ "P8_light_shaft": {
+  "square_lattice_area": 1.0,
+  "hex_lattice_area": 0.866,
+  "note": "same beam pitch: hex packing needs 13.4 % less shaft area (or 15.5 % more beams in the same shaft)"
+ },
+ "P9_pin_fins_literature": "Not run. Published ranking (A, not re-verified): staggered > in-line for heat transfer; drop/airfoil pins have the lowest pressure drop; square/diamond the highest heat transfer per pin but highest drop; hexagonal pins sit between round and square; offset-strip and honeycomb lattices good compromise"
+}

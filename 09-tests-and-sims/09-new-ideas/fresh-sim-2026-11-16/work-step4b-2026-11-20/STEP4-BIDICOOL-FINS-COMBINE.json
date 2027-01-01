@@ -1,0 +1,347 @@
+{
+  "title": "- public-physics: double-sided cooling, fin geometry, immersion, on-paper door combine",
+  "timestamp_pt": ", America/Los_Angeles",
+  "credit": "100% the project for the ideas and combos. review is not a co-inventor. Public physics stays public. Double-sided cooling as a generic method is public; the specific combo with reuse/recapture/Syldrun is the patentable-candidate angle.",
+  "not_a_filing": true,
+  "no_invented_ev": true,
+  "no_over_unity": true,
+  "headlines_moved": false,
+  "knob": "HBIDICOOL1",
+  "new_unique_row": false,
+  "folded_into": [
+    "#2",
+    "#13",
+    "#22",
+    "#26",
+    "#104",
+    "#106",
+    "#119",
+    "#154",
+    "#107"
+  ],
+  "knob_immersion": "HIMMERS1",
+  "envelope_illustration_not_HIS_drawing": {
+    "base_m": [
+      0.1,
+      0.08
+    ],
+    "fin_height_m": 0.04,
+    "dT_K": 20.0,
+    "k_Al": 237.0,
+    "k_Cu": 401.0,
+    "note": "Envelope used only to compare geometry direction. Not a measured the heatsink and not a filing drawing."
+  },
+  "double_sided": {
+    "direction": "Removing heat from both the top and the bottom (cold plate/coolant below plus fins or a second plate above) adds heat-removal surface and puts two thermal paths in parallel, so package thermal resistance can fall and the part can run denser or faster at the same temperature, or cooler at the same power. Underneath-only can already be strong if it is a liquid cold plate. Both is the more complete option when both faces are usable. Always under 100%. Pumping and extra hardware cost energy. Heat sent into the reuse channels is recapture only, never more than unused return minus losses (), and a heat-engine ceiling is Carnot.",
+    "public_prior": "Double-sided cold plates, lid + back-side cooling, and immersion of both faces already exist publicly. The patentable-candidate angle is the specific combination with the reuse / recapture loops and Syldrun routing of where the heat goes \u2014 not inventing two-sided cooling as such.",
+    "ideal_bound": "If both sides had equal thermal resistance and spreading were perfect, conductance would approach 2x a single equal side. Real packages fall short of 2x. This is a bound, not a the measurement.",
+    "needs_measurement": [
+      "Package thermal resistance (K/W) with top-only, bottom-only, and both, at the actual heat map and TIM.",
+      "Coolant or airflow rate, pressure drop, and pumping power.",
+      "Fin/base temperatures and the fraction of heat actually reaching the reuse / recapture loops."
+    ]
+  },
+  "double_sided_normalized_examples": [
+    {
+      "label": "equal_quality_both_sides",
+      "R_top_K_per_W_normalized": 1.0,
+      "R_bot_K_per_W_normalized": 1.0,
+      "Q_W_at_20K_if_those_R": 40.0,
+      "vs_top_only_if_Rtop_1": 2.0
+    },
+    {
+      "label": "bottom_cold_plate_better_than_top_fins",
+      "R_top_K_per_W_normalized": 1.0,
+      "R_bot_K_per_W_normalized": 0.5,
+      "Q_W_at_20K_if_those_R": 60.0,
+      "vs_top_only_if_Rtop_1": 3.0
+    },
+    {
+      "label": "top_only",
+      "R_top_K_per_W_normalized": 1.0,
+      "R_bot_K_per_W_normalized": null,
+      "Q_W_at_20K_if_those_R": 20.0,
+      "vs_top_only_if_Rtop_1": 1.0
+    },
+    {
+      "label": "bottom_only_strong_cold_plate",
+      "R_top_K_per_W_normalized": null,
+      "R_bot_K_per_W_normalized": 0.4,
+      "Q_W_at_20K_if_those_R": 50.0,
+      "vs_top_only_if_Rtop_1": 2.5
+    }
+  ],
+  "fin_sweep_honesty": {
+    "direction": "In this public-physics model, for natural convection, stretched VERTICAL rectangular plate fins are the better-aligned option (buoyancy can run the channels; the horizontal-natural scenario at a lower h rejects less heat for the same aluminum array). Elongated hex pin-fins can present more surface and a more direction-tolerant array, but packing and pressure drop matter; they are not automatically better. For forced air, align the channels with the intended flow \u2014 vertical vs horizontal depends on that path. Taller fins add area but fin efficiency falls as mH grows (tanh(mH)/(mH)). Copper bases/fins conduct better than aluminum but are heavier and costlier (see - options/tiers). No invented closed winner. needs_measurement to confirm on the part.",
+    "needs_measurement": [
+      "A side-by-side test of stretched vertical rectangular fins vs elongated hex pins, vertical and horizontal, on the same base and the same fan or natural-convection orientation: measure heat rejected, die or base temperature, airflow, and pressure drop."
+    ]
+  },
+  "fin_illustrations": {
+    "natural_Al_h15": {
+      "rect": {
+        "kind": "rectangular_plate_fins",
+        "n_fins": 22,
+        "H_m": 0.04,
+        "t_m": 0.0015,
+        "spacing_m": 0.003,
+        "h": 15.0,
+        "k": 237.0,
+        "eta_fin": 0.9572977742011323,
+        "area_one_m2": 0.006520000000000001,
+        "Q_W": 41.19443781942313,
+        "m_fin": 9.186304243492506,
+        "regime": "natural_convection_air",
+        "material": "aluminum",
+        "dT_K": 20.0,
+        "orientation_note": "geometry only; see orientation rows"
+      },
+      "hex": {
+        "kind": "elongated_hex_pin_fins",
+        "n_pins": 208,
+        "nx": 16,
+        "ny": 13,
+        "H_m": 0.04,
+        "a_m": 0.0012,
+        "stretch": 2.0,
+        "pitch_m": 0.006,
+        "t_eq_m": 0.003117691453623979,
+        "h": 15.0,
+        "k": 237.0,
+        "eta_fin": 0.9788942416786969,
+        "perimeter_m": 0.0096,
+        "Q_W": 23.91292333945006,
+        "m_fin": 6.371913743384969,
+        "regime": "natural_convection_air",
+        "material": "aluminum",
+        "dT_K": 20.0
+      },
+      "Q_hex_over_Q_rect": 0.5804891292429568
+    },
+    "forced_Al_h100": {
+      "rect": {
+        "kind": "rectangular_plate_fins",
+        "n_fins": 22,
+        "H_m": 0.04,
+        "t_m": 0.0015,
+        "spacing_m": 0.003,
+        "h": 100.0,
+        "k": 237.0,
+        "eta_fin": 0.7791454121308403,
+        "area_one_m2": 0.006520000000000001,
+        "Q_W": 223.52123583209547,
+        "m_fin": 23.718935565494004,
+        "regime": "forced_air",
+        "material": "aluminum",
+        "dT_K": 20.0,
+        "orientation_note": "geometry only; see orientation rows"
+      },
+      "hex": {
+        "kind": "elongated_hex_pin_fins",
+        "n_pins": 208,
+        "nx": 16,
+        "ny": 13,
+        "H_m": 0.04,
+        "a_m": 0.0012,
+        "stretch": 2.0,
+        "pitch_m": 0.006,
+        "t_eq_m": 0.003117691453623979,
+        "h": 100.0,
+        "k": 237.0,
+        "eta_fin": 0.8769184205283463,
+        "perimeter_m": 0.0096,
+        "Q_W": 142.81204289638248,
+        "m_fin": 16.452210541066762,
+        "regime": "forced_air",
+        "material": "aluminum",
+        "dT_K": 20.0
+      },
+      "Q_hex_over_Q_rect": 0.6389193508381455
+    },
+    "forced_Cu_h100": {
+      "rect": {
+        "kind": "rectangular_plate_fins",
+        "n_fins": 22,
+        "H_m": 0.04,
+        "t_m": 0.0015,
+        "spacing_m": 0.003,
+        "h": 100.0,
+        "k": 401.0,
+        "eta_fin": 0.8537176040657629,
+        "area_one_m2": 0.006520000000000001,
+        "Q_W": 244.91450625438605,
+        "m_fin": 18.234639512147982,
+        "regime": "forced_air",
+        "material": "copper",
+        "dT_K": 20.0,
+        "orientation_note": "geometry only; see orientation rows"
+      },
+      "hex": {
+        "kind": "elongated_hex_pin_fins",
+        "n_pins": 208,
+        "nx": 16,
+        "ny": 13,
+        "H_m": 0.04,
+        "a_m": 0.0012,
+        "stretch": 2.0,
+        "pitch_m": 0.006,
+        "t_eq_m": 0.003117691453623979,
+        "h": 100.0,
+        "k": 401.0,
+        "eta_fin": 0.9225953777004593,
+        "perimeter_m": 0.0096,
+        "Q_W": 150.25084155123312,
+        "m_fin": 12.648127803456314,
+        "regime": "forced_air",
+        "material": "copper",
+        "dT_K": 20.0
+      },
+      "Q_hex_over_Q_rect": 0.6134828183479326
+    },
+    "orientation": [
+      {
+        "orientation": "vertical_natural_scenario",
+        "h_scenario": 15.0,
+        "rect_Q_W": 41.19443781942313,
+        "hex_Q_W": 23.91292333945006,
+        "eta_rect": 0.9572977742011323,
+        "eta_hex": 0.9788942416786969
+      },
+      {
+        "orientation": "horizontal_natural_scenario",
+        "h_scenario": 8.0,
+        "rect_Q_W": 22.41492319239726,
+        "hex_Q_W": 12.880128543614367,
+        "eta_rect": 0.9766680838851287,
+        "eta_hex": 0.988609026731674
+      }
+    ]
+  },
+  "immersion_": {
+    "direction": "Encasing everything in a compatible cooling gel, mat, dielectric liquid, water (only if protected), or even a gas, can remove heat from every wetted surface at once, not just a finned top or a bottom plate. In this public-physics comparison, mid-band single-phase dielectric immersion and especially two-phase boiling, and liquid WITH submerged fins, reject more heat at the same 20 K rise than the air-cooled rectangular-fin array in the same envelope. A gel or mat can fill gaps and conduct where air would sit, usually more weakly than a flowing or boiling liquid but often more strongly than still air. Gas alone is typically the weakest. Always under 100%. Pumping, filtration, boiling management, and compatible coatings or materials cost energy and work. Heat sent to the reuse loops is recapture only (). Water is not a default on bare electronics \u2014 only with the protection named.",
+    "public_prior": "Single-phase and two-phase immersion, dielectric fluids, gap-filler gels/mats, and conformal coatings already exist publicly. The patentable-candidate angle is the specific combination with the reuse / recapture / Syldrun routing and with components protected or made so the gel, fluid, or gas will not bother them \u2014 not inventing immersion as such. This can be used instead of air fins, or with submerged fins.",
+    "needs_measurement": [
+      "Package K/W (or heat rejected and temperature rise) in gel/mat, single-phase dielectric, two-phase, and water-if-protected, each with and without submerged fins, versus air-fins and versus double-sided cold plate.",
+      "Compatibility / coating integrity, leakage, pumping or circulation power, and the fraction of heat actually reaching reuse / recapture loops."
+    ],
+    "vs_air_fins_in_this_envelope": {
+      "air_rect_natural_h15_Q_W": 41.19443781942313,
+      "air_rect_forced_h100_Q_W": 223.52123583209547
+    }
+  },
+  "immersion_rows": [
+    {
+      "band": "gas_or_air_natural",
+      "h_W_m2K_illustration": 15.0,
+      "area_m2": 0.023200000000000002,
+      "Q_W_at_20K": 6.960000000000001,
+      "note": "Gas or still air around a bare compatible package. Weakest of these bands."
+    },
+    {
+      "band": "thermal_gel_or_mat_conduction_equiv",
+      "h_W_m2K_illustration": 50.0,
+      "area_m2": 0.023200000000000002,
+      "Q_W_at_20K": 23.200000000000003,
+      "note": "Equivalent-h illustration for a gap-filling gel or mat (actually conduction through the fill; equivalent-h is only a comparison device, not a measured k). Public gap-fillers and gel packs exist."
+    },
+    {
+      "band": "single_phase_dielectric_liquid",
+      "h_W_m2K_illustration": 300.0,
+      "area_m2": 0.023200000000000002,
+      "Q_W_at_20K": 139.20000000000002,
+      "note": "Mid-band illustration for single-phase dielectric immersion (real h depends strongly on fluid and flow; public range is wide)."
+    },
+    {
+      "band": "water_if_electrically_isolated",
+      "h_W_m2K_illustration": 1000.0,
+      "area_m2": 0.023200000000000002,
+      "Q_W_at_20K": 464.00000000000006,
+      "note": "Water can cool well but is electrically conductive. Only if components are protected, coated, or made so the fluid will not bother them, as noted. Illustration mid-band, not a the measurement."
+    },
+    {
+      "band": "two_phase_dielectric_boiling",
+      "h_W_m2K_illustration": 3000.0,
+      "area_m2": 0.023200000000000002,
+      "Q_W_at_20K": 1392.0000000000002,
+      "note": "Order-of-magnitude illustration for two-phase / boiling immersion (public; flux and fluid dependent; can be lower or much higher)."
+    },
+    {
+      "band": "single_phase_dielectric_WITH_submerged_fins",
+      "h_W_m2K_illustration": 300.0,
+      "area_m2": 0.16664,
+      "Q_W_at_20K": 999.8400000000001,
+      "note": "Same mid-band liquid h, plus submerged fins (instead-or-with). Fins still add area in the fluid."
+    }
+  ],
+  "combine_on_paper": {
+    "bar_energy_door": "1.875 vs 2.8",
+    "bar_path_cap": "1.167 (still OPEN, not solved)",
+    "store_feed": "1.198 / 1.258 still open",
+    "on_paper_stack": [
+      "Double-sided cooling HBIDICOOL1 +  fin-geometry options +  HIMMERS1 (gel/mat/dielectric/water-if-protected/gas, instead of or with fins): can raise removable heat or lower temperature (density/speed / less throttle). Does not manufacture missing door watts. Recapture of the removed heat stays <100% and under unused-return-minus-losses.",
+      "Optical / pinhole I/O #155: on-record mid model still needs 0.965 pJ/bit to beat 2.8 in THAT model vs an assumed 2.0 (not a the measurement). the pJ/bit needs_measurement. A lossy prism/converter chain makes effective pJ/bit worse unless measured recapture exceeds added loss.",
+      "Recapture / #119 / #150 / #106: leftover heat and unused returns only, always <100%.",
+      "Syldrun #107: schedules cooling, routing, and utilization; controller energy is a cost; cannot exceed the hardware ceiling.",
+      "Virtual cores #139: utilization only, real watts, not a supply lever.",
+      "Semiconductor / Cu-Al / doping options: lower I2R or finer control, under 100%.",
+      "Superconductor buses where chosen: cut DC I2R, cooling work counted, not new energy.",
+      "External / best real source: still the #1 supply lever for the energy door, and it can be a small real feed (a wall circuit, a modest PSU, later a small PPA or solar-plus-storage). A campus-scale data-center supply is not required for the lever to be type-correct. the 'I'm poor / no data-center externals' () does not make efficiency work useless, and it does not make a small real external impossible."
+    ],
+    "model_result": "The adopted leftovers stay OPEN on paper: energy door 1.875 vs 2.8, path cap 1.167, store-feed 1.198/1.258. This wrap does not fabricate a new closed ev or a new door number. Direction: the stacked efficiency, cooling (including both faces and better fin geometry), loss-cuts, recapture, and utilization can help the owner use watts better and recover some leftover heat, and a real external of any honest size is still the supply lever. None of that is a measured close.  is logged: a full step-4 comparison pass should be done on the next full step4 so this kind of stack is known going in.",
+    "how_close": "Not a measured close of 2.8 or of 1.167. Best-in-world public ceilings remain those already cited on the / card (peak datasheet \u2260 sustained; Green500, OCI pJ/bit, PUE, etc.). The concept render is not a performance measurement and the '64 TFLOPS' text on it is placeholder art, not a spec, so it cannot be used to say by how much the owner is better or worse than a public H100/B200 or a Green500 system.",
+    "over_100_percent": "the owner cannot honestly hit or go over 100% efficiency. 100% is a ceiling, not a bar you pass. No over-unity, no free energy. Superconductors and better cooling do not change that.",
+    "headlines_moved": false,
+    "needs_measurement": "Any claim that the door or path cap has narrowed must be a measured close (usable watts after losses; unique-worst path result; the pJ/bit; package K/W). Not this paper pass."
+  },
+  "render_pointer": {
+    "path": "/cursor/stores/user/grok-bot/agents/b567aaf5-ed93-4f3e-8af5-c11023c07b09/assets/1439f8eb821258d9e025583b90454a66df8fdc6c3b3804b4e27639b98e4c7a7c.jpg",
+    "label": "CONCEPT ART, not a photo, not a filing drawing",
+    "placeholder": "The '64 TFLOPS' text on the image is placeholder art, NOT a real spec and not a measurement.",
+    "shows": "double-sided cooling fins, prism/optical-laser ports replacing wires, liquid-cooling veins, central core + Syldrun control"
+  },
+  "self_tests": {
+    "rect_Q_positive": true,
+    "hex_Q_positive": true,
+    "eta_under_one": true,
+    "higher_h_raises_Q": true,
+    "cu_ge_al_same_h": true,
+    "taller_fin_efficiency_drops": true,
+    "taller_can_still_add_Q": true,
+    "equal_sides_approach_2x": true,
+    "bottom_only_not_zero": true,
+    "both_beats_top_only_when_bottom_exists": true,
+    "vertical_nat_scenario_higher_Q_than_horizontal": true,
+    "no_over_unity": true,
+    "headlines_not_moved": true,
+    "door_not_closed": true,
+    "immersion_liquid_beats_air_natural": true,
+    "two_phase_beats_single_phase_same_area": true,
+    "gas_weakest_among_immersion_bands": true,
+    "submerged_fins_add_area": true,
+    "water_only_if_protected": true
+  },
+  "self_tests_passed": [
+    "rect_Q_positive",
+    "hex_Q_positive",
+    "eta_under_one",
+    "higher_h_raises_Q",
+    "cu_ge_al_same_h",
+    "taller_fin_efficiency_drops",
+    "taller_can_still_add_Q",
+    "equal_sides_approach_2x",
+    "bottom_only_not_zero",
+    "both_beats_top_only_when_bottom_exists",
+    "vertical_nat_scenario_higher_Q_than_horizontal",
+    "no_over_unity",
+    "headlines_not_moved",
+    "door_not_closed",
+    "immersion_liquid_beats_air_natural",
+    "two_phase_beats_single_phase_same_area",
+    "gas_weakest_among_immersion_bands",
+    "submerged_fins_add_area",
+    "water_only_if_protected"
+  ],
+  "self_tests_failed": [],
+  "overall_verdict": "PASS",
+  "next_full_step4": " logged: do a full step-4 comparison pass on the next full step4 so the stacked paper design is known going in."
+}

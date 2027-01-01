@@ -1,0 +1,3 @@
+# Safe summary 
+
+Every storm energy form (heat, cooling, pressure, electric, magnetic, kinetic, plus moisture, shear, surge and rotation) was matched to the existing items and simmed with non-explosive carriers only. Honest result: magnets, ionizing, polarity reversal and space kinetic energy are far too small against the storm's engine; the real wins are coastal (surge gates, pile belts, offshore drag arrays), early sensing and getting people out, with seedling-stage ocean cooling left as a physical test. A phased, people-first coastline plan is included. Military items sealed and named only. Nothing filed or sent.

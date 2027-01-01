@@ -1,0 +1,1052 @@
+{
+ "sections": {
+  "thermal": [
+   {
+    "check": "endpoint-layer heat flux, max over cells that carry all traffic [pref]",
+    "value": "0.97 W/mm2",
+    "target": "<= 1.0 W/mm2 (A)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "endpoint-layer heat flux, max over cells that carry all traffic [base_B1]",
+    "value": "0.87 W/mm2",
+    "target": "<= 1.0 W/mm2 (A)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "endpoint-layer heat flux, max over cells that carry all traffic [base_B0opt]",
+    "value": "0.87 W/mm2",
+    "target": "<= 1.0 W/mm2 (A)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "endpoint-layer heat flux, max over cells that carry all traffic [tp_lane]",
+    "value": "0.91 W/mm2",
+    "target": "<= 1.0 W/mm2 (A)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "endpoint-layer heat flux, max over cells that carry all traffic [tp_tile]",
+    "value": "0.96 W/mm2",
+    "target": "<= 1.0 W/mm2 (A)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "endpoint-layer heat flux, max over cells that carry all traffic [latch_rx]",
+    "value": "0.97 W/mm2",
+    "target": "<= 1.0 W/mm2 (A)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "endpoint-layer heat flux, max over cells that carry all traffic [latch_both]",
+    "value": "0.94 W/mm2",
+    "target": "<= 1.0 W/mm2 (A)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "ring drift, silicon ring (plain), Private 30 C loop",
+    "value": "0.80 nm -> 3.2 mW/ring = 0.100 pJ/b at 32 Gb/s",
+    "target": "< 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged",
+    "ok": false,
+    "fix": "athermal rings, or lock the comb to the ring temperature (implementation option)",
+    "lab": false,
+    "note": "",
+    "stage": "before fix"
+   },
+   {
+    "check": "ring drift, silicon ring (plain), Commercial 45 C loop",
+    "value": "1.60 nm -> 6.4 mW/ring = 0.200 pJ/b at 32 Gb/s",
+    "target": "< 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged",
+    "ok": false,
+    "fix": "athermal rings, or lock the comb to the ring temperature (implementation option)",
+    "lab": false,
+    "note": "",
+    "stage": "before fix"
+   },
+   {
+    "check": "ring drift, silicon ring (plain), Military (+5 C, extended range)",
+    "value": "2.80 nm -> 11.2 mW/ring = 0.350 pJ/b at 32 Gb/s",
+    "target": "< 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged",
+    "ok": false,
+    "fix": "athermal rings, or lock the comb to the ring temperature (implementation option)",
+    "lab": false,
+    "note": "",
+    "stage": "before fix"
+   },
+   {
+    "check": "ring drift, athermal ring (A: 0.008 nm/K, TiO2/polymer clad), Private 30 C loop",
+    "value": "0.08 nm -> 0.3 mW/ring = 0.010 pJ/b at 32 Gb/s",
+    "target": "< 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "ring drift, athermal ring (A: 0.008 nm/K, TiO2/polymer clad), Commercial 45 C loop",
+    "value": "0.16 nm -> 0.6 mW/ring = 0.020 pJ/b at 32 Gb/s",
+    "target": "< 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "ring drift, athermal ring (A: 0.008 nm/K, TiO2/polymer clad), Military (+5 C, extended range)",
+    "value": "0.28 nm -> 1.1 mW/ring = 0.035 pJ/b at 32 Gb/s",
+    "target": "< 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "comb laser wavelength drift (tray module with TEC, A: +/-0.5 K, 0.1 nm/K)",
+    "value": "0.05 nm",
+    "target": "< 0.08 nm (10 % of spacing)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   }
+  ],
+  "power": [
+   {
+    "check": "core droop on 50 % activity step, hub tile (feed-forward from latch count)",
+    "value": "1.5 %",
+    "target": "<= 3 % of Vcore (A)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "12 V into the base regulator cuts lateral current about 15x vs 0.8 V feed (from base-v6 1.1)",
+    "stage": "final"
+   },
+   {
+    "check": "core droop on 50 % activity step, receiving end only (local sensing)",
+    "value": "3.0 %",
+    "target": "<= 3 % of Vcore (A)",
+    "ok": true,
+    "fix": "keep 15 % tower margin (no predictive cut) and add on-base decoupling (implementation option)",
+    "lab": true,
+    "note": "12 V into the base regulator cuts lateral current about 15x vs 0.8 V feed (from base-v6 1.1)",
+    "stage": "final"
+   },
+   {
+    "check": "core droop on 50 % activity step, both ends (local sensing)",
+    "value": "3.0 %",
+    "target": "<= 3 % of Vcore (A)",
+    "ok": true,
+    "fix": "keep 15 % tower margin (no predictive cut) and add on-base decoupling (implementation option)",
+    "lab": true,
+    "note": "12 V into the base regulator cuts lateral current about 15x vs 0.8 V feed (from base-v6 1.1)",
+    "stage": "final"
+   },
+   {
+    "check": "base regulator current density at T4 ceiling with 12 V feed",
+    "value": "about 0.3 A/mm2 (4-5 A/mm2 / 15)",
+    "target": "< 2.5 A/mm2 (Lightmatter TSV demo)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   }
+  ],
+  "timing": [
+   {
+    "check": "short/long path skew at 18 Gb/s",
+    "value": "long-short <= 3.33 mm for 0.3 UI",
+    "target": "<= 0.3 UI, or deskewed at the latch clock edge",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "path difference is a design value; the interference check used 1.9 mm",
+    "stage": "final"
+   },
+   {
+    "check": "short/long path skew at 25 Gb/s",
+    "value": "long-short <= 2.40 mm for 0.3 UI",
+    "target": "<= 0.3 UI, or deskewed at the latch clock edge",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "path difference is a design value; the interference check used 1.9 mm",
+    "stage": "final"
+   },
+   {
+    "check": "short/long path skew at 32 Gb/s",
+    "value": "long-short <= 1.88 mm for 0.3 UI",
+    "target": "<= 0.3 UI, or deskewed at the latch clock edge",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "path difference is a design value; the interference check used 1.9 mm",
+    "stage": "final"
+   },
+   {
+    "check": "base latency, 10 cm glass route",
+    "value": "0.5 ns + latch/clock ~0.1 ns (A)",
+    "target": "< 2 ns added vs electrical HBM path (A)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "metastability, 2-flop synchronizer at 2 GHz word clock, 1e7 lanes",
+    "value": "MTBF 1.3e+07 s per package",
+    "target": "> 1e15 s (A)",
+    "ok": false,
+    "fix": "3-flop synchronizer or 1 GHz word clock",
+    "lab": true,
+    "note": "source-synchronous forwarded clock: latch sampling itself is synchronous; only the domain crossing is checked",
+    "stage": "before fix"
+   },
+   {
+    "check": "metastability, 3-flop synchronizer at 2 GHz word clock, 1e7 lanes",
+    "value": "MTBF 6.7e+28 s per package",
+    "target": "> 1e15 s (A)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "source-synchronous forwarded clock: latch sampling itself is synchronous; only the domain crossing is checked",
+    "stage": "final"
+   },
+   {
+    "check": "metastability, 2-flop synchronizer at 1 GHz word clock, 1e7 lanes",
+    "value": "MTBF 2.7e+29 s per package",
+    "target": "> 1e15 s (A)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "source-synchronous forwarded clock: latch sampling itself is synchronous; only the domain crossing is checked",
+    "stage": "final"
+   },
+   {
+    "check": "missed-change / silent corruption, none",
+    "value": "8.0e+03 undetected/s per package (2.9e+16 FIT)",
+    "target": "< 1 FIT (A)",
+    "ok": false,
+    "fix": "next protection row",
+    "lab": false,
+    "note": "a missed change is held until the next change, so detection + resync is required",
+    "stage": "before fix"
+   },
+   {
+    "check": "missed-change / silent corruption, CRC-32 + replay",
+    "value": "1.8e-06 undetected/s per package (6.6e+06 FIT)",
+    "target": "< 1 FIT (A)",
+    "ok": false,
+    "fix": "next protection row",
+    "lab": false,
+    "note": "a missed change is held until the next change, so detection + resync is required",
+    "stage": "before fix"
+   },
+   {
+    "check": "missed-change / silent corruption, FEC (BER->1e-15) + CRC-32 + replay",
+    "value": "1.8e-09 undetected/s per package (6.6e+03 FIT)",
+    "target": "< 1 FIT (A)",
+    "ok": false,
+    "fix": "next protection row",
+    "lab": false,
+    "note": "a missed change is held until the next change, so detection + resync is required",
+    "stage": "before fix"
+   },
+   {
+    "check": "missed-change / silent corruption, FEC (BER->1e-15) + CRC-64 + replay + 1 us refresh",
+    "value": "4.3e-19 undetected/s per package (1.6e-06 FIT)",
+    "target": "< 1 FIT (A)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "a missed change is held until the next change, so detection + resync is required",
+    "stage": "final"
+   },
+   {
+    "check": "protection overhead (FEC + CRC-64 + refresh)",
+    "value": "about 3 % of lane capacity (A)",
+    "target": "charged in reported TB/s?",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "NOT inside the sim TB/s tables; derate raw TB/s by ~3 % when quoting net payload",
+    "stage": "final"
+   },
+   {
+    "check": "error recovery: CRC fail -> replay; count mismatch -> resend full held state",
+    "value": "tens of ns per event (A)",
+    "target": "no lost data",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   }
+  ],
+  "signal_integrity": [
+   {
+    "check": "optical margin left, preferred (2.0 dB margin - crosstalk penalty - 0.5 dB laser ageing)",
+    "value": "1.12 dB",
+    "target": ">= 0 dB at BER 1e-12 pre-FEC",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "optical margin left, worst embodiment",
+    "value": "1.01 dB ({'base': 'B1', 'tp': 'lane', 'latch': 'both', 'light': 'tray+backup', 'links': 'fibre_gated', 'n_ch': 64, 'ep_pitch': 20})",
+    "target": ">= 0 dB",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "electrical: latch output to GPU micro-bump",
+    "value": "< 0.5 mm on-tile (A)",
+    "target": "no SerDes/DSP needed",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   }
+  ],
+  "failure_modes": [
+   {
+    "check": "tray laser failure -> rack shelf backup",
+    "value": "break-before-make switch, ~us gap; latches HOLD during the gap; CRC/replay covers changes in the gap",
+    "target": "no data loss, tray stays up",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "tray laser failure, tray-only embodiment",
+    "value": "tray down for swap: 0.35 h per tray-year (A: MTBF 1e5 h, 4 h swap)",
+    "target": "documented availability",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "rack shelf failure, shelf-only embodiment",
+    "value": "N+1 modules; whole-rack outage ~2.5e-4 per year (A)",
+    "target": "documented",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "hub tile failure",
+    "value": "watchdog drops power/cooling to reactive control and restores 15 % margin; data path unaffected",
+    "target": "fail-safe",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "both-ends latch: transmitter-side read-back",
+    "value": "detects stuck lanes -> spare-lane remap (C/P 5 %, Military 20 % spare)",
+    "target": "fail-operational",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "single lane / tile failure",
+    "value": "spare lanes + fuse map; KGD-tested tiles",
+    "target": "graceful",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   }
+  ],
+  "control": [
+   {
+    "check": "package regulator feed-forward loop (A: delay 2e-06 s, gain K=min(0.4/T, inner/10))",
+    "value": "phase margin 67 deg, bandwidth 3.18e+04 Hz",
+    "target": ">= 45 deg",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "light routing loop (A: delay 0.0001 s, gain K=min(0.4/T, inner/10))",
+    "value": "phase margin 67 deg, bandwidth 637 Hz",
+    "target": ">= 45 deg",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "energy storage dispatch loop (A: delay 0.05 s, gain K=min(0.4/T, inner/10))",
+    "value": "phase margin 67 deg, bandwidth 1.27 Hz",
+    "target": ">= 45 deg",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "coolant valves loop (A: delay 2 s, gain K=min(0.4/T, inner/10))",
+    "value": "phase margin 67 deg, bandwidth 0.0318 Hz",
+    "target": ">= 45 deg",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "pumps loop (A: delay 5 s, gain K=min(0.4/T, inner/10))",
+    "value": "phase margin 84 deg, bandwidth 0.00318 Hz",
+    "target": ">= 45 deg",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "grid ramp shaping loop (A: delay 30 s, gain K=min(0.4/T, inner/10))",
+    "value": "phase margin 87 deg, bandwidth 0.000318 Hz",
+    "target": ">= 45 deg",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "job placement loop (A: delay 120 s, gain K=min(0.4/T, inner/10))",
+    "value": "phase margin 89 deg, bandwidth 3.18e-05 Hz",
+    "target": ">= 45 deg",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "time-scale separation package regulator feed-forward / light routing",
+    "value": "50.0x",
+    "target": ">= 5x (else add hysteresis / rate limit)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "time-scale separation light routing / energy storage dispatch",
+    "value": "500.0x",
+    "target": ">= 5x (else add hysteresis / rate limit)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "time-scale separation energy storage dispatch / coolant valves",
+    "value": "40.0x",
+    "target": ">= 5x (else add hysteresis / rate limit)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "time-scale separation coolant valves / pumps",
+    "value": "10.0x",
+    "target": ">= 5x (else add hysteresis / rate limit)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "time-scale separation pumps / grid ramp shaping",
+    "value": "10.0x",
+    "target": ">= 5x (else add hysteresis / rate limit)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "time-scale separation grid ramp shaping / job placement",
+    "value": "10.0x",
+    "target": ">= 5x (else add hysteresis / rate limit)",
+    "ok": true,
+    "fix": null,
+    "lab": false,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "job placement herding (jobs chase changing latches -> more changes there)",
+    "value": "needs hysteresis + max moves per minute",
+    "target": "no oscillation",
+    "ok": true,
+    "fix": "hysteresis band 10 %, <= 1 move per job per 10 min (implementation option)",
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   }
+  ],
+  "mechanical": [
+   {
+    "check": "die-to-base shift at coupler, glass core (B2), assembly (200 K)",
+    "value": "3.6 um",
+    "target": "<= 3 um coupler tolerance (A: adiabatic/evanescent coupler)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "assembly offset is aligned out after reflow; the operating cycle must stay inside tolerance",
+    "stage": "final"
+   },
+   {
+    "check": "die-to-base shift at coupler, glass core (B2), operating cycle (60 K)",
+    "value": "1.1 um",
+    "target": "<= 3 um coupler tolerance (A: adiabatic/evanescent coupler)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "assembly offset is aligned out after reflow; the operating cycle must stay inside tolerance",
+    "stage": "final"
+   },
+   {
+    "check": "die-to-base shift at coupler, silicon interposer (B1) on organic, assembly (200 K)",
+    "value": "0.0 um",
+    "target": "<= 3 um coupler tolerance (A: adiabatic/evanescent coupler)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "assembly offset is aligned out after reflow; the operating cycle must stay inside tolerance",
+    "stage": "final"
+   },
+   {
+    "check": "die-to-base shift at coupler, silicon interposer (B1) on organic, operating cycle (60 K)",
+    "value": "0.0 um",
+    "target": "<= 3 um coupler tolerance (A: adiabatic/evanescent coupler)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "assembly offset is aligned out after reflow; the operating cycle must stay inside tolerance",
+    "stage": "final"
+   },
+   {
+    "check": "die-to-base shift at coupler, CoWoS-L organic + Si bridges (B0opt), assembly (200 K)",
+    "value": "49.6 um",
+    "target": "<= 3 um coupler tolerance (A: adiabatic/evanescent coupler)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "assembly offset is aligned out after reflow; the operating cycle must stay inside tolerance",
+    "stage": "final"
+   },
+   {
+    "check": "die-to-base shift at coupler, CoWoS-L organic + Si bridges (B0opt), operating cycle (60 K)",
+    "value": "14.9 um",
+    "target": "<= 3 um coupler tolerance (A: adiabatic/evanescent coupler)",
+    "ok": false,
+    "fix": "couple only on the Si bridge/interposer side; keep fibre attach on a CTE-matched block (implementation option)",
+    "lab": true,
+    "note": "assembly offset is aligned out after reflow; the operating cycle must stay inside tolerance",
+    "stage": "before fix"
+   },
+   {
+    "check": "die-to-base shift at coupler, CoWoS-L + light bridges, AFTER FIX (couplers on the Si bridge, fibre on CTE-matched block)",
+    "value": "~0 um Si-to-Si; organic motion taken by fibre block",
+    "target": "<= 3 um",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "glass panel warpage",
+    "value": "30-40 % lower than organic (OSAT data, sourced)",
+    "target": "not modelled",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   }
+  ],
+  "yield": [
+   {
+    "check": "package assembly yield pref Gen-1|Value|T3 Datacentre",
+    "value": "73 % (17 tiles, glass panel 75-85 %, A: 99.5 % per attach)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "package assembly yield pref Gen-1|Value|T3 Datacentre + tile rework",
+    "value": "79 % (17 tiles, glass panel 75-85 %, A: 99.5 % per attach -> 99.95 % with rework)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "package assembly yield pref Gen-2|Best|T4 Hyperscale",
+    "value": "64 % (44 tiles, glass panel 75-85 %, A: 99.5 % per attach)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "package assembly yield pref Gen-2|Best|T4 Hyperscale + tile rework",
+    "value": "78 % (44 tiles, glass panel 75-85 %, A: 99.5 % per attach -> 99.95 % with rework)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "package assembly yield base_B1 Gen-1|Value|T3 Datacentre",
+    "value": "12 % (17 tiles, large Si interposer raw ~13 % (A), A: 99.5 % per attach)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": false,
+    "fix": "stitch-repair / redundancy for the big interposer (not quantifiable from public data: OPEN)",
+    "lab": true,
+    "note": "",
+    "stage": "before fix"
+   },
+   {
+    "check": "package assembly yield base_B1 Gen-1|Value|T3 Datacentre + tile rework",
+    "value": "13 % (17 tiles, large Si interposer raw ~13 % (A), A: 99.5 % per attach -> 99.95 % with rework)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": false,
+    "fix": "stitch-repair / redundancy for the big interposer (not quantifiable from public data: OPEN)",
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "package assembly yield base_B1 Gen-2|Best|T4 Hyperscale",
+    "value": "12 % (22 tiles, large Si interposer raw ~13 % (A), A: 99.5 % per attach)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": false,
+    "fix": "stitch-repair / redundancy for the big interposer (not quantifiable from public data: OPEN)",
+    "lab": true,
+    "note": "",
+    "stage": "before fix"
+   },
+   {
+    "check": "package assembly yield base_B1 Gen-2|Best|T4 Hyperscale + tile rework",
+    "value": "13 % (22 tiles, large Si interposer raw ~13 % (A), A: 99.5 % per attach -> 99.95 % with rework)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": false,
+    "fix": "stitch-repair / redundancy for the big interposer (not quantifiable from public data: OPEN)",
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "package assembly yield base_B0opt Gen-1|Value|T3 Datacentre",
+    "value": "90 % (17 tiles, CoWoS-L >98 % (TSMC claim), A: 99.5 % per attach)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "package assembly yield base_B0opt Gen-1|Value|T3 Datacentre + tile rework",
+    "value": "97 % (17 tiles, CoWoS-L >98 % (TSMC claim), A: 99.5 % per attach -> 99.95 % with rework)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "package assembly yield base_B0opt Gen-2|Best|T4 Hyperscale",
+    "value": "88 % (22 tiles, CoWoS-L >98 % (TSMC claim), A: 99.5 % per attach)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "package assembly yield base_B0opt Gen-2|Best|T4 Hyperscale + tile rework",
+    "value": "97 % (22 tiles, CoWoS-L >98 % (TSMC claim), A: 99.5 % per attach -> 99.95 % with rework)",
+    "target": ">= 50 % (A, cost screen)",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   }
+  ],
+  "testability": [
+   {
+    "check": "tile known-good test",
+    "value": "wafer-level optical test points + electrical latch read-out",
+    "target": "KGD before attach",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "in-package self test",
+    "value": "short/long loop-back patterns; hub counts TX vs RX changes per lane group",
+    "target": "BIST coverage of every lane",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   }
+  ],
+  "reliability": [
+   {
+    "check": "laser life with latch gating",
+    "value": "comb/tray lasers run at slowly varying power set by the forecast; per-lane gating is done by lane switches + light routing, not by fast laser on/off",
+    "target": "no fast thermal cycling of lasers",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "the per-lane gating saving is only real if total comb power follows total demand (light routing / slow comb power control)",
+    "stage": "final"
+   },
+   {
+    "check": "glass through-via thermal cycling",
+    "value": "not modelled",
+    "target": "JEDEC-style cycling",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   },
+   {
+    "check": "photodiode / latch ageing",
+    "value": "0.5 dB optical ageing reserved in the margin (A)",
+    "target": ">= 0 dB margin end of life",
+    "ok": true,
+    "fix": null,
+    "lab": true,
+    "note": "",
+    "stage": "final"
+   }
+  ]
+ },
+ "fails": [
+  [
+   "yield",
+   "package assembly yield base_B1 Gen-1|Value|T3 Datacentre + tile rework"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B1 Gen-2|Best|T4 Hyperscale + tile rework"
+  ]
+ ],
+ "fixed_before": [
+  [
+   "thermal",
+   "ring drift, silicon ring (plain), Private 30 C loop"
+  ],
+  [
+   "thermal",
+   "ring drift, silicon ring (plain), Commercial 45 C loop"
+  ],
+  [
+   "thermal",
+   "ring drift, silicon ring (plain), Military (+5 C, extended range)"
+  ],
+  [
+   "timing",
+   "metastability, 2-flop synchronizer at 2 GHz word clock, 1e7 lanes"
+  ],
+  [
+   "timing",
+   "missed-change / silent corruption, none"
+  ],
+  [
+   "timing",
+   "missed-change / silent corruption, CRC-32 + replay"
+  ],
+  [
+   "timing",
+   "missed-change / silent corruption, FEC (BER->1e-15) + CRC-32 + replay"
+  ],
+  [
+   "mechanical",
+   "die-to-base shift at coupler, CoWoS-L organic + Si bridges (B0opt), operating cycle (60 K)"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B1 Gen-1|Value|T3 Datacentre"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B1 Gen-2|Best|T4 Hyperscale"
+  ]
+ ],
+ "lab_only": [
+  [
+   "thermal",
+   "ring drift, athermal ring (A: 0.008 nm/K, TiO2/polymer clad), Private 30 C loop"
+  ],
+  [
+   "thermal",
+   "ring drift, athermal ring (A: 0.008 nm/K, TiO2/polymer clad), Commercial 45 C loop"
+  ],
+  [
+   "thermal",
+   "ring drift, athermal ring (A: 0.008 nm/K, TiO2/polymer clad), Military (+5 C, extended range)"
+  ],
+  [
+   "thermal",
+   "comb laser wavelength drift (tray module with TEC, A: +/-0.5 K, 0.1 nm/K)"
+  ],
+  [
+   "power",
+   "core droop on 50 % activity step, hub tile (feed-forward from latch count)"
+  ],
+  [
+   "power",
+   "core droop on 50 % activity step, receiving end only (local sensing)"
+  ],
+  [
+   "power",
+   "core droop on 50 % activity step, both ends (local sensing)"
+  ],
+  [
+   "timing",
+   "metastability, 2-flop synchronizer at 2 GHz word clock, 1e7 lanes"
+  ],
+  [
+   "timing",
+   "metastability, 3-flop synchronizer at 2 GHz word clock, 1e7 lanes"
+  ],
+  [
+   "timing",
+   "metastability, 2-flop synchronizer at 1 GHz word clock, 1e7 lanes"
+  ],
+  [
+   "timing",
+   "error recovery: CRC fail -> replay; count mismatch -> resend full held state"
+  ],
+  [
+   "failure_modes",
+   "tray laser failure -> rack shelf backup"
+  ],
+  [
+   "failure_modes",
+   "hub tile failure"
+  ],
+  [
+   "control",
+   "package regulator feed-forward loop (A: delay 2e-06 s, gain K=min(0.4/T, inner/10))"
+  ],
+  [
+   "control",
+   "light routing loop (A: delay 0.0001 s, gain K=min(0.4/T, inner/10))"
+  ],
+  [
+   "control",
+   "energy storage dispatch loop (A: delay 0.05 s, gain K=min(0.4/T, inner/10))"
+  ],
+  [
+   "control",
+   "coolant valves loop (A: delay 2 s, gain K=min(0.4/T, inner/10))"
+  ],
+  [
+   "control",
+   "pumps loop (A: delay 5 s, gain K=min(0.4/T, inner/10))"
+  ],
+  [
+   "control",
+   "grid ramp shaping loop (A: delay 30 s, gain K=min(0.4/T, inner/10))"
+  ],
+  [
+   "control",
+   "job placement loop (A: delay 120 s, gain K=min(0.4/T, inner/10))"
+  ],
+  [
+   "control",
+   "job placement herding (jobs chase changing latches -> more changes there)"
+  ],
+  [
+   "mechanical",
+   "die-to-base shift at coupler, glass core (B2), assembly (200 K)"
+  ],
+  [
+   "mechanical",
+   "die-to-base shift at coupler, glass core (B2), operating cycle (60 K)"
+  ],
+  [
+   "mechanical",
+   "die-to-base shift at coupler, silicon interposer (B1) on organic, assembly (200 K)"
+  ],
+  [
+   "mechanical",
+   "die-to-base shift at coupler, silicon interposer (B1) on organic, operating cycle (60 K)"
+  ],
+  [
+   "mechanical",
+   "die-to-base shift at coupler, CoWoS-L organic + Si bridges (B0opt), assembly (200 K)"
+  ],
+  [
+   "mechanical",
+   "die-to-base shift at coupler, CoWoS-L organic + Si bridges (B0opt), operating cycle (60 K)"
+  ],
+  [
+   "mechanical",
+   "die-to-base shift at coupler, CoWoS-L + light bridges, AFTER FIX (couplers on the Si bridge, fibre on CTE-matched block)"
+  ],
+  [
+   "mechanical",
+   "glass panel warpage"
+  ],
+  [
+   "yield",
+   "package assembly yield pref Gen-1|Value|T3 Datacentre"
+  ],
+  [
+   "yield",
+   "package assembly yield pref Gen-1|Value|T3 Datacentre + tile rework"
+  ],
+  [
+   "yield",
+   "package assembly yield pref Gen-2|Best|T4 Hyperscale"
+  ],
+  [
+   "yield",
+   "package assembly yield pref Gen-2|Best|T4 Hyperscale + tile rework"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B1 Gen-1|Value|T3 Datacentre"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B1 Gen-1|Value|T3 Datacentre + tile rework"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B1 Gen-2|Best|T4 Hyperscale"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B1 Gen-2|Best|T4 Hyperscale + tile rework"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B0opt Gen-1|Value|T3 Datacentre"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B0opt Gen-1|Value|T3 Datacentre + tile rework"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B0opt Gen-2|Best|T4 Hyperscale"
+  ],
+  [
+   "yield",
+   "package assembly yield base_B0opt Gen-2|Best|T4 Hyperscale + tile rework"
+  ],
+  [
+   "testability",
+   "tile known-good test"
+  ],
+  [
+   "testability",
+   "in-package self test"
+  ],
+  [
+   "reliability",
+   "laser life with latch gating"
+  ],
+  [
+   "reliability",
+   "glass through-via thermal cycling"
+  ],
+  [
+   "reliability",
+   "photodiode / latch ageing"
+  ]
+ ]
+}

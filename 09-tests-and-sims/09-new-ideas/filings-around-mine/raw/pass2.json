@@ -1,0 +1,6242 @@
+{
+ "log": [
+  {
+   "key": "PPA-1",
+   "label": "vehicle + lift + deploy/work bay + interlock (AND)",
+   "query": "(((vehicle OR truck) AND (lift OR hoist) AND (deploy$ OR (work ADJ bay)) AND (interlock$ OR inhibit$ OR stabili$ OR outrigger$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PPA-1",
+   "label": "care/medical vehicle expandable",
+   "query": "(((vehicle OR truck OR trailer) AND (expandable OR deployable OR slide-out OR (slide ADJ out)) AND (medical OR care OR clinic OR patient)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 2
+  },
+  {
+   "key": "PPA-2",
+   "label": "ice + fibre/buoyancy floating",
+   "query": "((ice AND (fiber OR fibre OR pulp) AND (float$ OR buoyan$ OR pontoon OR hull)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PPA-2",
+   "label": "thermosyphon + ice",
+   "query": "(((thermosyphon$ OR thermosiphon$) AND (ice OR frozen OR permafrost)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PPA-2",
+   "label": "concrete pontoon / floating module",
+   "query": "(((pontoon$ OR (floating ADJ (module OR platform OR structure))) AND (concrete OR cementitious)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PPA-3",
+   "label": "hull + sandwich panel / foam glass",
+   "query": "(((hull OR ship OR vessel) AND ((sandwich ADJ panel$) OR (foam ADJ glass) OR (cellular ADJ glass))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PPA-4",
+   "label": "data center + microgrid / on-site generation / islanding",
+   "query": "(((datacenter OR (data ADJ center) OR (data ADJ centre) OR (computing ADJ facility)) AND (microgrid OR islanding OR (on-site ADJ generation) OR (onsite ADJ generation) OR (behind-the-meter) OR (grid AND battery))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 5
+  },
+  {
+   "key": "PPA-4",
+   "label": "data center + grid services / demand response",
+   "query": "(((datacenter OR (data ADJ center)) AND (grid) AND (demand ADJ response OR frequency ADJ regulation OR curtail$ OR export$ OR (grid ADJ (stress OR event OR emergency)))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PPA-4",
+   "label": "data center heat reuse heat pump district",
+   "query": "(((datacenter OR (data ADJ center)) AND (waste ADJ heat OR heat ADJ reuse OR district ADJ heating) AND (heat ADJ pump$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PPA-5",
+   "label": "space / orbit + data center / compute",
+   "query": "(((orbit$ OR satellite$ OR spacecraft OR (outer ADJ space) OR space-based) AND ((data ADJ center) OR datacenter OR (machine ADJ learning ADJ training) OR (GPU OR GPUs) OR (computing ADJ (node$ OR resource$)) OR (workload$))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 15
+  },
+  {
+   "key": "PPA-6",
+   "label": "semiconductor fab + modular / prefabricated",
+   "query": "(((semiconductor AND (fab OR fabs OR (fabrication ADJ facility) OR cleanroom OR (clean ADJ room))) AND (modular OR prefabricat$ OR precast OR kit)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PPA-6",
+   "label": "rare gas recovery",
+   "query": "(((neon OR krypton OR xenon) AND (recover$ OR recycl$ OR separat$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 10
+  },
+  {
+   "key": "FS-A",
+   "label": "optical/photonic memory",
+   "query": "((((optical OR photonic OR all-optical) ADJ (memory OR memories OR ram OR latch OR flip-flop OR register OR storage))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 2
+  },
+  {
+   "key": "FS-B",
+   "label": "computing + intake cone/funnel + door",
+   "query": "(((chip OR package OR processor OR rack OR server OR comput$) AND (cone OR funnel) AND (door OR shutter OR gate) AND (intake OR inlet)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "FS-C",
+   "label": "chiplet/interposer + multi-lane / stacked paths",
+   "query": "(((chiplet$ OR interposer OR (multi-chip ADJ module)) AND (lane$) AND (stack$) AND (bridge)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "FS-D",
+   "label": "recycle unused remainder loss node",
+   "query": "(((recycl$ OR recover$) AND (remainder OR residual OR unused) AND (rack OR package OR data ADJ center) AND (return ADJ path OR upstream)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "FS-G",
+   "label": "immersion / flood rack container",
+   "query": "(((immersion OR submerg$ OR flood$) AND (rack$ OR server$) AND (container$ OR tank$ OR enclosure$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 6
+  },
+  {
+   "key": "FS-G",
+   "label": "hexagonal data center / rack",
+   "query": "(((hexagon$) AND ((data ADJ center) OR datacenter OR rack$ OR server$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 5
+  },
+  {
+   "key": "PPA-14",
+   "label": "GPU + translation + CUDA/kernel",
+   "query": "(((GPU OR GPUs OR accelerator$ OR (graphics ADJ processing ADJ unit$)) AND (translat$ OR transpil$ OR emulat$ OR compatib$) AND (CUDA OR kernel$ OR (instruction ADJ set) OR (programming ADJ model) OR binar$ OR PTX)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 5
+  },
+  {
+   "key": "PPA-15",
+   "label": "AI agent + contain/quarantine/sandbox",
+   "query": "((((AI ADJ agent$) OR (autonomous ADJ agent$) OR agentic OR (LLM ADJ agent$) OR (software ADJ agent$) OR (agent ADJ swarm$)) AND (contain$ OR quarantin$ OR sandbox$ OR isolat$ OR (kill ADJ switch) OR deception OR decoy$ OR honeypot$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 71
+  },
+  {
+   "key": "PPA-15",
+   "label": "malware/malicious + decoy/honeypot + containment",
+   "query": "(((malicious OR malware OR adversar$ OR rogue) AND (decoy$ OR honeypot$ OR deception) AND (contain$ OR quarantin$ OR isolat$ OR sandbox$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PPA-15",
+   "label": "data tagging at entry + one-way gate / data diode",
+   "query": "(((one-way ADJ (gate OR gateway OR transfer OR link)) OR (data ADJ diode) OR (unidirectional ADJ gateway)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 7
+  },
+  {
+   "key": "PPA-16",
+   "label": "cable + chambers + optical + power",
+   "query": "(((cable OR conduit) AND (chamber$ OR compartment$ OR lumen$) AND (optical OR (optical ADJ fiber) OR light) AND (power OR energy)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 12
+  },
+  {
+   "key": "PPA-16",
+   "label": "hybrid power/optical/cooling cable for data center",
+   "query": "(((cable OR umbilical OR conduit) AND (optical OR fiber) AND (coolant OR cooling OR liquid) AND (power) AND (rack OR server OR data ADJ center)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PPA-17",
+   "label": "wavelength-encoded instructions / optical processor",
+   "query": "(((wavelength$ OR color$ OR colour$) AND (instruction$ OR opcode$) AND (optical OR photonic) AND (detector$ OR photodetector$ OR photodiode$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 19
+  },
+  {
+   "key": "PPA-17",
+   "label": "optical/photonic processor or computing",
+   "query": "((((photonic OR optical OR optoelectronic) ADJ (processor OR processing ADJ unit OR computing OR compute OR computer OR core OR accelerator OR neural ADJ network))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 27
+  },
+  {
+   "key": "PPA-17",
+   "label": "energy recapture from processor/light",
+   "query": "(((recaptur$ OR harvest$ OR recover$) AND (light OR photon$ OR optical) AND (processor OR chip OR comput$) AND (energy)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 11
+  },
+  {
+   "key": "PPA-18",
+   "label": "equal-length / H-tree distribution",
+   "query": "(((H-tree OR (equal ADJ length ADJ (path$ OR branch$ OR line$)) OR (equal-length) OR (equidistant AND branch$)) AND (power OR energy OR coolant OR distribution OR clock)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PPA-18",
+   "label": "shared spare capacity between racks/units",
+   "query": "(((spare OR surplus OR excess OR stranded OR unused) AND (power OR cooling) AND (shar$ OR lend$ OR borrow$ OR pool$) AND (rack$ OR server$ OR (data ADJ center))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PPA-19",
+   "label": "mobile/containerized factory or robot construction",
+   "query": "(((factory OR (manufacturing ADJ (system OR cell OR plant))) AND (mobile OR self-propelled OR transportable OR containeriz$ OR (shipping ADJ container$) OR relocatable) AND (robot$ OR additive OR 3D)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 5
+  },
+  {
+   "key": "PPA-19",
+   "label": "construction 3D printing robot on site",
+   "query": "(((robot$ OR autonomous) AND ((additive ADJ manufactur$) OR (3D ADJ print$) OR (construction ADJ print$)) AND (building$ OR structure$ OR wall$ OR site)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 11
+  },
+  {
+   "key": "PPA-19",
+   "label": "airship / heavy lift carrying modules",
+   "query": "(((airship$ OR dirigible$ OR blimp$ OR (lighter-than-air)) AND (cargo OR module$ OR robot$ OR container$ OR payload)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 4
+  },
+  {
+   "key": "PPA-19",
+   "label": "modular robot / reconfigurable robots coupling",
+   "query": "(((modular ADJ robot$) OR (self-reconfigurable) OR (robot$ AND coupl$ AND (split OR detach$ OR rejoin$ OR reconnect$) AND (section$ OR module$))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 11
+  },
+  {
+   "key": "PN-3",
+   "label": "cold plate / liquid cooling block with fins + pump",
+   "query": "((((cold ADJ plate$) OR (cooling ADJ block) OR (water ADJ block) OR (liquid ADJ cooling ADJ (block OR plate))) AND (fin$ OR channel$) AND (pump$ OR header$ OR manifold$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 11
+  },
+  {
+   "key": "PN-6",
+   "label": "steam + heat pump building",
+   "query": "(((steam) AND (heat ADJ pump$) AND (building OR radiator$ OR riser$ OR heating)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 3
+  },
+  {
+   "key": "PN-6",
+   "label": "vacuum / sub-atmospheric steam heating",
+   "query": "(((vacuum OR sub-atmospheric OR subatmospheric) AND (steam OR vapor OR vapour) AND (radiator$ OR riser$ OR building ADJ heating)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PN-7",
+   "label": "ice storage + heat pump",
+   "query": "((((ice ADJ (storage OR store OR bank OR tank OR battery)) OR (ice ADJ thermal)) AND (heat ADJ pump$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PN-7",
+   "label": "flooded vault / manhole heat",
+   "query": "(((vault$ OR manhole$ OR (underground ADJ (enclosure OR structure))) AND (flood$ OR water) AND (transformer$ OR (network ADJ protector$) OR electrical)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PN-7",
+   "label": "in-unit water loop heat pump backflow",
+   "query": "(((heat ADJ pump$) AND (backflow OR (back ADJ flow)) AND (loop) AND (apartment$ OR unit$ OR dwelling$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PN-4",
+   "label": "ideal diode two-way / bidirectional power transfer",
+   "query": "(((ideal ADJ diode$) AND (bidirectional OR two-way OR (both ADJ directions))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PN-4",
+   "label": "latch with release inhibit relay",
+   "query": "(((latch$) AND (release) AND (inhibit$) AND (relay)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PN-4",
+   "label": "energy ledger",
+   "query": "(((energy OR power) AND (ledger) AND (rack OR unit$ OR device$ OR (data ADJ center))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 24
+  },
+  {
+   "key": "PN-8A",
+   "label": "rack wrap / rack feet pads",
+   "query": "(((rack OR cabinet) AND (wrap OR (flexible ADJ (cover OR enclosure OR skin))) AND (server$ OR comput$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PN-8A",
+   "label": "vented stacked pipe / pipe with vent strip",
+   "query": "(((pipe$) AND (stack$) AND (vent ADJ (strip OR slot)) ).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PN-8BC",
+   "label": "tenant credit energy",
+   "query": "(((tenant$ OR resident$) AND (credit$) AND (energy OR power OR battery)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PN-8BC",
+   "label": "independent drive per wheel",
+   "query": "(((each ADJ (wheel OR tire OR tyre)) AND (independent$ OR separate OR individual) AND (drive ADJ shaft$ OR motor$ OR drive ADJ unit$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 8
+  },
+  {
+   "key": "PN-8BC",
+   "label": "battery to grid DC unit backup two grid connections",
+   "query": "(((battery OR (energy ADJ storage)) AND (grid) AND ((dual ADJ (feed OR connection$)) OR (two ADJ grid ADJ connection$) OR (double-connected) OR (second ADJ utility ADJ feed))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PN-8BC",
+   "label": "non-conducting dividers apartment walls",
+   "query": "(((apartment$ OR dwelling ADJ unit$) AND (wall$ OR divider$ OR partition$) AND (non-conductive OR non-conducting OR insulat$) AND (fire OR electric$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PN-8D",
+   "label": "magnetic shielding + field storage + data center",
+   "query": "(((magnetic ADJ shield$) AND (rack$ OR server$ OR (data ADJ center) OR processor$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 2
+  },
+  {
+   "key": "PN-8E2",
+   "label": "prism + spacer + interference",
+   "query": "(((prism$) AND (spacer$) AND (interference OR crosstalk OR (stray ADJ light))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PN-9A",
+   "label": "3D stacked die + interlayer cooling",
+   "query": "((((3D OR stacked OR three-dimensional) AND (die$ OR chip$ OR chiplet$) AND (interlayer OR inter-tier OR inter-die OR (between ADJ (dies OR layers OR chips))) AND (cool$ OR fluid OR microchannel$ OR micro-channel$))).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 2
+  },
+  {
+   "key": "PN-9A",
+   "label": "hexagonal chip/package/die",
+   "query": "(((hexagon$) AND (chip$ OR die OR dies OR package OR wafer OR processor$)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 42
+  },
+  {
+   "key": "PN-9A",
+   "label": "processor + memory + optics + coolant in one sealed unit",
+   "query": "(((sealed OR hermetic$) AND (processor OR logic) AND (memory) AND (optical OR photonic) AND (coolant OR liquid ADJ cooling)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 0
+  },
+  {
+   "key": "PN-9A",
+   "label": "altermagnet",
+   "query": "((altermagnet$)) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 1
+  },
+  {
+   "key": "PN-9B",
+   "label": "HBM / stacked memory module CXL DIMM",
+   "query": "(((HBM OR (high ADJ bandwidth ADJ memory) OR (stacked ADJ memory) OR (memory ADJ stack$)) AND (DIMM OR (memory ADJ module) OR CXL OR (compute ADJ express ADJ link) OR (expansion ADJ (card OR slot)) OR PCIe)).ab,ti,clm.) AND @pd>=\"20261109\"<=\"20261203\"",
+   "num": 2
+  }
+ ],
+ "hits": {
+  "US-20260356226-A1": {
+   "guid": "US-20260356226-A1",
+   "title": "UNIVERSAL CHARGER BASE",
+   "pd": "2026-11-12",
+   "fd": "2025-05-06",
+   "app": "19/200056",
+   "applicant": [
+    "Gerhardt; Stephen"
+   ],
+   "assignee": null,
+   "inv": "Gerhardt; Stephen",
+   "type": "US-PGPUB",
+   "cpc": "B60L53/31;B60L53/18",
+   "hits": [
+    "PPA-1:vehicle + lift + deploy/work bay + interlock (AND)"
+   ]
+  },
+  "US-12817944-B2": {
+   "guid": "US-12817944-B2",
+   "title": "System and method for extremely efficient image and pattern recognition and artificial intelligence platform",
+   "pd": "2026-12-01",
+   "fd": "2024-02-26",
+   "app": "18/587343",
+   "applicant": [
+    "Z Advanced Computing, Inc."
+   ],
+   "assignee": [
+    "Z ADVANCED COMPUTING INC."
+   ],
+   "inv": "Zadeh; Lotfi A. et al.",
+   "type": "USPAT",
+   "cpc": "G06F18/2185;G06F16/43;G06F16/953;G06N3/006;G06N3/043",
+   "hits": [
+    "PPA-1:care/medical vehicle expandable"
+   ]
+  },
+  "US-12789723-B2": {
+   "guid": "US-12789723-B2",
+   "title": "<span term=\"vehicle\" class=\"highlight18\">Vehicle</span>-integrated-biodegradable toilet system",
+   "pd": "2026-11-10",
+   "fd": "2026-01-23",
+   "app": "19/457531",
+   "applicant": [
+    "Short; Wendy Lee"
+   ],
+   "assignee": null,
+   "inv": "Short; Wendy Lee",
+   "type": "USPAT",
+   "cpc": "B60R15/04;B60R15/00;E03D7/00;E03D11/00",
+   "hits": [
+    "PPA-1:care/medical vehicle expandable"
+   ]
+  },
+  "US-20260387960-A1": {
+   "guid": "US-20260387960-A1",
+   "title": "MODIFYING COMPUTING SYSTEM OPERATIONS BASED ON COST AND POWER CONDITIONS",
+   "pd": "2026-12-03",
+   "fd": "2026-08-14",
+   "app": "19/776318",
+   "applicant": [
+    "LANCIUM LLC"
+   ],
+   "assignee": null,
+   "inv": "MCNAMARA; Michael T. et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06Q50/06;G06F1/26;G06F1/3203;G06F11/3495;G06Q30/0201",
+   "hits": [
+    "PPA-4:data center + microgrid / on-site generation / islanding"
+   ]
+  },
+  "US-20260379226-A1": {
+   "guid": "US-20260379226-A1",
+   "title": "POWER SUPPLY SYSTEM OF <span term=\"data\" class=\"highlight18\">DATA</span> <span term=\"center\" class=\"highlight18\">CENTER</span> FROM <span term=\"grid\" class=\"highlight18\">GRID</span> TO IT RACKS",
+   "pd": "2026-11-26",
+   "fd": "2025-07-24",
+   "app": "19/279776",
+   "applicant": [
+    "GE Energy Power Conversion Technology Limited"
+   ],
+   "assignee": [
+    "GE Energy Power Conversion Technology Limited"
+   ],
+   "inv": "DATTA; Rajib et al.",
+   "type": "US-PGPUB",
+   "cpc": "H02J4/25;H02J1/102;H02J9/061",
+   "hits": [
+    "PPA-4:data center + microgrid / on-site generation / islanding"
+   ]
+  },
+  "US-20260376144-A1": {
+   "guid": "US-20260376144-A1",
+   "title": "APPARATUS AND SYSTEM FOR MONITORING, TRACKING AND MANAGING SECURITY FOR BORDERS AND PERIMETERS",
+   "pd": "2026-11-26",
+   "fd": "2026-07-29",
+   "app": "19/757892",
+   "applicant": [
+    "Noonan; Mark",
+    "Raza; Ali"
+   ],
+   "assignee": null,
+   "inv": "Noonan; Mark et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01J5/0025;G08B13/19",
+   "hits": [
+    "PPA-4:data center + microgrid / on-site generation / islanding"
+   ]
+  },
+  "US-12811401-B2": {
+   "guid": "US-12811401-B2",
+   "title": "Systems and methods for discretely refuelable energy source in a <span term=\"datacenter\" class=\"highlight18\">datacenter</span>",
+   "pd": "2026-11-24",
+   "fd": "2023-05-30",
+   "app": "18/203491",
+   "applicant": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "assignee": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "inv": "Nasr Azadani; Ehsan et al.",
+   "type": "USPAT",
+   "cpc": "H02J3/17",
+   "hits": [
+    "PPA-4:data center + microgrid / on-site generation / islanding"
+   ]
+  },
+  "US-12809436-B2": {
+   "guid": "US-12809436-B2",
+   "title": "Systems and methods for device or <span term=\"datacenter\" class=\"highlight18\">datacenter</span> management through codeless programming",
+   "pd": "2026-11-24",
+   "fd": "2024-06-11",
+   "app": "18/740305",
+   "applicant": [
+    "LOD Technologies Inc."
+   ],
+   "assignee": [
+    "LOD Technologies Inc."
+   ],
+   "inv": "Naserimojarad; Medi et al.",
+   "type": "USPAT",
+   "cpc": "G06F1/26",
+   "hits": [
+    "PPA-4:data center + microgrid / on-site generation / islanding"
+   ]
+  },
+  "US-12794263-B2": {
+   "guid": "US-12794263-B2",
+   "title": "Systems and methods for performing electrical <span term=\"grid\" class=\"highlight18\">grid</span> primary frequency response via a flexible <span term=\"data\" class=\"highlight18\">data</span> <span term=\"center\" class=\"highlight18\">center</span>",
+   "pd": "2026-11-10",
+   "fd": "2023-12-06",
+   "app": "18/530957",
+   "applicant": [
+    "US Data Mining Group, Inc."
+   ],
+   "assignee": [
+    "US Data Mining Group, Inc."
+   ],
+   "inv": "Palmer; Jake et al.",
+   "type": "USPAT",
+   "cpc": "H02J3/14;H02J13/12;H02J3/32",
+   "hits": [
+    "PPA-4:data center + grid services / demand response"
+   ]
+  },
+  "US-12791217-B2": {
+   "guid": "US-12791217-B2",
+   "title": "Exhaust plenum system and methods for a ventilation system",
+   "pd": "2026-11-10",
+   "fd": "2025-06-25",
+   "app": "19/249949",
+   "applicant": [
+    "Workman; Brian R.",
+    "Olson; Tyler J."
+   ],
+   "assignee": null,
+   "inv": "Workman; Brian R. et al.",
+   "type": "USPAT",
+   "cpc": "F24F12/003;F24F3/001;F24F3/044;F24F7/08",
+   "hits": [
+    "PPA-4:data center heat reuse heat pump district"
+   ]
+  },
+  "US-20260392141-A1": {
+   "guid": "US-20260392141-A1",
+   "title": "PACKAGE SUBSTRATE INCLUDING MULTI-LOBED VIA",
+   "pd": "2026-12-03",
+   "fd": "2025-05-29",
+   "app": "19/222771",
+   "applicant": [
+    "QUALCOMM Incorporated"
+   ],
+   "assignee": null,
+   "inv": "WE; Hong Bok et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10W70/65;H10W70/05;H10W70/095;H10W70/685",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260390744-A1": {
+   "guid": "US-20260390744-A1",
+   "title": "TERRESTRIAL NETWORK COVERAGE ASSISTED BY NON-TERRESTRIAL COVERAGE",
+   "pd": "2026-12-03",
+   "fd": "2026-08-10",
+   "app": "19/771819",
+   "applicant": [
+    "T-Mobile USA, Inc."
+   ],
+   "assignee": null,
+   "inv": "Reeves; Raymond E. et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04W16/18",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260388222-A1": {
+   "guid": "US-20260388222-A1",
+   "title": "EXTENDED REALITY MEDICAL TELEPRESENCE WITH HEAD-MOUNTED-DISPLAY-INTEGRATED VOLUMETRIC CAPTURE",
+   "pd": "2026-12-03",
+   "fd": "2026-08-14",
+   "app": "19/777030",
+   "applicant": [
+    "Veyond Metaverse Inc."
+   ],
+   "assignee": [
+    "Veyond Metaverse Inc."
+   ],
+   "inv": "KIM; Kyeong Baek et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06T19/006;G06F3/014;G06F3/016;G06F3/017;G06F40/58;H04N13/243;H04N13/271",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260386024-A1": {
+   "guid": "US-20260386024-A1",
+   "title": "MEMS MULTISENSOR IMU",
+   "pd": "2026-12-03",
+   "fd": "2026-03-25",
+   "app": "19/578575",
+   "applicant": [
+    "MEI Micro, Inc."
+   ],
+   "assignee": null,
+   "inv": "Boysel; Robert Mark et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01P15/093;B64G1/28;B64U20/80;G01C19/5712;G01P15/125;G01S19/47",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-12819774-B2": {
+   "guid": "US-12819774-B2",
+   "title": "Data security in low earth <span term=\"orbit$\" class=\"highlight18\">orbit</span> <span term=\"data\" class=\"highlight18\">data</span> <span term=\"centers\" class=\"highlight18\">centers</span>",
+   "pd": "2026-12-01",
+   "fd": "2023-03-15",
+   "app": "18/183996",
+   "applicant": [
+    "International Business Machines Corporation"
+   ],
+   "assignee": [
+    "International Business Machines Corporation"
+   ],
+   "inv": "Sivakumar; Gandhi et al.",
+   "type": "USPAT",
+   "cpc": "H04B7/18593;H04B7/18586;H04B7/18589",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260381551-A1": {
+   "guid": "US-20260381551-A1",
+   "title": "CONTACT PAD HAVING MULTIPLE PROTRUSIONS",
+   "pd": "2026-11-26",
+   "fd": "2025-05-23",
+   "app": "19/217089",
+   "applicant": [
+    "QUALCOMM Incorporated"
+   ],
+   "assignee": null,
+   "inv": "DESHPANDE; Abhishek Nitin et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10W90/701;H10W70/65",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260381483-A1": {
+   "guid": "US-20260381483-A1",
+   "title": "MULTI-CORE PACKAGE SUBSTRATE INCLUDING EMBEDDED ELECTRONIC COMPONENT",
+   "pd": "2026-11-26",
+   "fd": "2025-05-22",
+   "app": "19/215842",
+   "applicant": [
+    "QUALCOMM Incorporated"
+   ],
+   "assignee": null,
+   "inv": "CHO; Hyunchul et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10W70/685;H10W20/075;H10W70/635;H10W90/701",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260368822-A1": {
+   "guid": "US-20260368822-A1",
+   "title": "AI-DRIVEN INVESTMENT RECOMMENDATION GENERATION WITH REAL-TIME DATA GROUNDING AND ITERATIVE PERFORMANCE FEEDBACK",
+   "pd": "2026-11-19",
+   "fd": "2026-07-27",
+   "app": "19/755539",
+   "applicant": [
+    "Nowcasting.ai, Inc."
+   ],
+   "assignee": null,
+   "inv": "SCAVO; Dami\u00e0n Ariel",
+   "type": "US-PGPUB",
+   "cpc": "G06Q40/0631;G06N3/0475;G06N3/092",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260370594-A1": {
+   "guid": "US-20260370594-A1",
+   "title": "SYSTEM AND METHOD FOR ANALYTICS BACKED SOFTWARE DEFINED NETWORK FAILURE DETECTION AND SYNCHRONIZATION",
+   "pd": "2026-11-19",
+   "fd": "2024-06-17",
+   "app": "18/744759",
+   "applicant": [
+    "AT&amp;T Intellectual Property I, L.P."
+   ],
+   "assignee": [
+    "AT&amp;T Intellectual Property I, L.P."
+   ],
+   "inv": "Rahman; Moshiur et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04L45/28;H04L41/16;H04L43/0835;H04L45/22",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260367994-A1": {
+   "guid": "US-20260367994-A1",
+   "title": "EDGE DEPLOYMENT OF CLOUD-ORIGINATED MACHINE LEARNING AND ARTIFICIAL INTELLIGENCE <span term=\"workload$\" class=\"highlight18\">WORKLOADS</span>",
+   "pd": "2026-11-19",
+   "fd": "2026-07-24",
+   "app": "19/753140",
+   "applicant": [
+    "Armada Systems Inc."
+   ],
+   "assignee": null,
+   "inv": "Nair; Pradeep et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F9/5083;G06N20/00;G06F8/61;H04B7/18521",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-12801203-B2": {
+   "guid": "US-12801203-B2",
+   "title": "Performing dynamic microarchitectural throttling of processor cores based on Quality-of-Service (QoS) levels in processor devices",
+   "pd": "2026-11-17",
+   "fd": "2023-09-19",
+   "app": "18/469630",
+   "applicant": [
+    "QUALCOMM Incorporated"
+   ],
+   "assignee": [
+    "QUALCOMM Incorporated"
+   ],
+   "inv": "Nemani; Mahadevamurty et al.",
+   "type": "USPAT",
+   "cpc": "G06F1/324;G06F1/3243;G06F1/329;G06F1/3296;G06F9/448",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260359839-A1": {
+   "guid": "US-20260359839-A1",
+   "title": "SYSTEMS, METHODS, AND APPARATUS FOR DISTRIBUTED LEDGER-BASED ARTIFICIAL INTELLIGENCE GOVERNANCE, AUTOMATED LIABILITY AUDIT, AND EMERGENCY TRIBUNAL ARBITRATION WITH HARDWARE-ENFORCED CROSS-JURISDICTIONAL COMPLIANCE (AI SAFETY 3.0)",
+   "pd": "2026-11-12",
+   "fd": "2026-05-23",
+   "app": "19/686639",
+   "applicant": [
+    "HU; CHUANPING"
+   ],
+   "assignee": null,
+   "inv": "HU; CHUANPING",
+   "type": "US-PGPUB",
+   "cpc": "G06Q30/018;G06N20/00",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute",
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260358792-A1": {
+   "guid": "US-20260358792-A1",
+   "title": "SYSTEMS, METHODS, DEVICES, AND PLATFORMS FOR INDUSTRIAL INTERNET OF THINGS",
+   "pd": "2026-11-12",
+   "fd": "2025-07-22",
+   "app": "19/277266",
+   "applicant": [
+    "Strong Force IoT Portfolio 2016, LLC"
+   ],
+   "assignee": null,
+   "inv": "Cella; Charles H. et al.",
+   "type": "US-PGPUB",
+   "cpc": "G05B19/4183;G05B19/41845;G05B19/4184;G05B19/4185;G05B19/41885;G05B23/024;G06N20/00",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260356504-A1": {
+   "guid": "US-20260356504-A1",
+   "title": "ARTIFICIAL INTELLIGENCE <span term=\"satellite$\" class=\"highlight18\">SATELLITE</span> MODULE",
+   "pd": "2026-11-12",
+   "fd": "2025-05-08",
+   "app": "19/202902",
+   "applicant": [
+    "Google LLC"
+   ],
+   "assignee": null,
+   "inv": "Aguera-Arcas; Blaise et al.",
+   "type": "US-PGPUB",
+   "cpc": "B64G1/443;B64G1/506;B64G1/10;B64G1/262;B64G1/503;G06N3/02;G06N3/044;G06N3/045;G06N3/063;G06N3/08;G06N3/084;G06N20/00;H02S40/42",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-12790035-B1": {
+   "guid": "US-12790035-B1",
+   "title": "Artificial intelligence <span term=\"satellite$\" class=\"highlight18\">satellite</span> module",
+   "pd": "2026-11-10",
+   "fd": "2025-05-08",
+   "app": "19/202902",
+   "applicant": [
+    "Google LLC"
+   ],
+   "assignee": [
+    "Google LLC"
+   ],
+   "inv": "Aguera-Arcas; Blaise et al.",
+   "type": "USPAT",
+   "cpc": "B64G1/443;B64G1/506;B64G1/10;B64G1/262;B64G1/503;G06N3/02;G06N3/044;G06N3/045;G06N3/063;G06N3/08;G06N3/084;G06N20/00;H02S40/42",
+   "hits": [
+    "PPA-5:space / orbit + data center / compute"
+   ]
+  },
+  "US-20260391911-A1": {
+   "guid": "US-20260391911-A1",
+   "title": "THERMAL GENERATION OF RADICAL SPECIES FOR SELECTIVE ETCHING OF SILICON GERMANIUM OR SILICON NITRIDE RELATIVE TO SILICON",
+   "pd": "2026-12-03",
+   "fd": "2024-06-14",
+   "app": "19/491867",
+   "applicant": [
+    "LAM RESEARCH CORPORATION"
+   ],
+   "assignee": null,
+   "inv": "GORDON; Madeleine Parker et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10P50/242;H01J37/32449;H10P72/0421;H10P72/0602",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-12819240-B2": {
+   "guid": "US-12819240-B2",
+   "title": "Method for <span term=\"recycl$\" class=\"highlight18\">recycling</span> waste lithium ion battery, method for smart <span term=\"recycl$\" class=\"highlight18\">recycling</span> waste lithium ion battery and system for smart <span term=\"recycl$\" class=\"highlight18\">recycling</span> waste lithium ion battery comprising partial melt <span term=\"separat$\" class=\"highlight18\">separation</span> process for lithium alloy compound formation and graphite <span term=\"separat$\" class=\"highlight18\">separation</span>",
+   "pd": "2026-12-01",
+   "fd": "2024-01-29",
+   "app": "18/425026",
+   "applicant": [
+    "KOREA INSTITUTE OF GEOSCIENCE AND MINERAL RESOURCES"
+   ],
+   "assignee": [
+    "KOREA INSTITUTE OF GEOSCIENCE AND MINERAL RESOURCES"
+   ],
+   "inv": "Kim; Byung-Su et al.",
+   "type": "USPAT",
+   "cpc": "H01M10/54;C22B1/24;C22B7/004;C22B26/12",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-20260380141-A1": {
+   "guid": "US-20260380141-A1",
+   "title": "CAPTURING MULTIPLE ILLUMINATION CONDITIONS ON SUCCESSIVE FRAMES WITH FLICKER-FREE LIGHTING USING PHASE-ALIGNED CADENCE DECOUPLING",
+   "pd": "2026-11-26",
+   "fd": "2026-05-26",
+   "app": "19/688372",
+   "applicant": [
+    "Van de Roer; Carlo",
+    "Rutheford; Stuart"
+   ],
+   "assignee": null,
+   "inv": "Van de Roer; Carlo et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04N23/745;H04N23/56;H04N23/661;H04N23/72;H04N23/74",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-20260376630-A1": {
+   "guid": "US-20260376630-A1",
+   "title": "SPECTRUM AND POLARIZATION PROGRAMMABLE LIGHT SOURCE",
+   "pd": "2026-11-26",
+   "fd": "2023-07-18",
+   "app": "18/997492",
+   "applicant": [
+    "Arizona Board of Regents on Behalf of the University of Arizona"
+   ],
+   "assignee": null,
+   "inv": "PAU; Stanley et al.",
+   "type": "US-PGPUB",
+   "cpc": "G02B26/0833;G02B5/3025",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-12806301-B2": {
+   "guid": "US-12806301-B2",
+   "title": "Ultraviolet-C emitting disinfecting device and method of using the same",
+   "pd": "2026-11-24",
+   "fd": "2021-11-23",
+   "app": "18/257716",
+   "applicant": [
+    "3M INNOVATIVE PROPERTIES COMPANY"
+   ],
+   "assignee": [
+    "3M Innovative Properties Company"
+   ],
+   "inv": "Hebrink; Timothy J. et al.",
+   "type": "USPAT",
+   "cpc": "A61L2/10;G02B1/04;G02B5/0891;G02B5/208;H01J61/025;H01J61/40",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-20260369440-A1": {
+   "guid": "US-20260369440-A1",
+   "title": "SYSTEM AND METHOD FOR PRODUCING RADIOISOTOPES IN NUCLEAR POWER REACTORS",
+   "pd": "2026-11-19",
+   "fd": "2026-05-12",
+   "app": "19/674896",
+   "applicant": [
+    "CANDU ENERGY INC."
+   ],
+   "assignee": null,
+   "inv": "COOPER; William Henry et al.",
+   "type": "US-PGPUB",
+   "cpc": "G21G1/02;G21G1/001",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-20260366499-A1": {
+   "guid": "US-20260366499-A1",
+   "title": "SOFT ORGANIC SALTS FOR BAROCALORIC HEAT TRANSFER AND STORAGE",
+   "pd": "2026-11-19",
+   "fd": "2023-10-12",
+   "app": "19/120282",
+   "applicant": [
+    "President And Fellows of Harvard College"
+   ],
+   "assignee": null,
+   "inv": "MASON; Jarad A. et al.",
+   "type": "US-PGPUB",
+   "cpc": "F03G7/0614",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-12796670-B2": {
+   "guid": "US-12796670-B2",
+   "title": "Fishing hook cover device",
+   "pd": "2026-11-17",
+   "fd": "2024-10-09",
+   "app": "18/910406",
+   "applicant": [
+    "Thompson; Daniel",
+    "Croft; David"
+   ],
+   "assignee": null,
+   "inv": "Thompson; Daniel et al.",
+   "type": "USPAT",
+   "cpc": "A01K97/06;A01K87/009",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-20260363033-A1": {
+   "guid": "US-20260363033-A1",
+   "title": "METHOD OF FORMING PATTERN BY USING BLOCK COPOLYMER",
+   "pd": "2026-11-12",
+   "fd": "2026-04-29",
+   "app": "19/662099",
+   "applicant": [
+    "Samsung Electronics Co., Ltd."
+   ],
+   "assignee": [
+    "Samsung Electronics Co., Ltd."
+   ],
+   "inv": "SHIN; Jinyong et al.",
+   "type": "US-PGPUB",
+   "cpc": "G03F7/0002;H10P76/2041;G03F7/0035;G03F7/40;H10D1/042;H10P50/69;H10P50/71;H10P50/73",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-12791230-B2": {
+   "guid": "US-12791230-B2",
+   "title": "Refrigeration system",
+   "pd": "2026-11-10",
+   "fd": "2023-08-30",
+   "app": "19/114663",
+   "applicant": [
+    "MITSUBISHI HEAVY INDUSTRIES, LTD."
+   ],
+   "assignee": [
+    "MITSUBISHI HEAVY INDUSTRIES, LTD."
+   ],
+   "inv": "Takata; Ryo et al.",
+   "type": "USPAT",
+   "cpc": "F25B9/004;F02C1/04;F04D25/024;F04D25/0606;F04D29/5806;F25B9/06",
+   "hits": [
+    "PPA-6:rare gas recovery"
+   ]
+  },
+  "US-20260388657-A1": {
+   "guid": "US-20260388657-A1",
+   "title": "<span term=\"optical\" class=\"highlight18\">Optical</span> <span term=\"memory\" class=\"highlight18\">Memory</span> Systems and Integrated Photonic Computational Memory Architectures",
+   "pd": "2026-12-03",
+   "fd": "2026-07-14",
+   "app": "19/740652",
+   "applicant": [
+    "Hristov; Martin Valentinov"
+   ],
+   "assignee": null,
+   "inv": "Hristov; Martin Valentinov",
+   "type": "US-PGPUB",
+   "cpc": "G11C13/048;G11C7/1096;G11C13/046",
+   "hits": [
+    "FS-A:optical/photonic memory",
+    "PPA-17:optical/photonic processor or computing",
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-12819867-B2": {
+   "guid": "US-12819867-B2",
+   "title": "System and method for encrypting and securing stored sensitive data based on the quantum echo effect",
+   "pd": "2026-12-01",
+   "fd": "2024-10-23",
+   "app": "18/923885",
+   "applicant": [
+    "Bank of America Corporation"
+   ],
+   "assignee": [
+    "Bank of America Corporation"
+   ],
+   "inv": "King; Adam K. et al.",
+   "type": "USPAT",
+   "cpc": "H04L9/0858;G06F21/602;G06N10/40",
+   "hits": [
+    "FS-A:optical/photonic memory"
+   ]
+  },
+  "US-20260385840-A1": {
+   "guid": "US-20260385840-A1",
+   "title": "BEARING BALL INSPECTION SYSTEM",
+   "pd": "2026-12-03",
+   "fd": "2025-09-24",
+   "app": "19/337980",
+   "applicant": [
+    "Vallum Software, LLC"
+   ],
+   "assignee": [
+    "Vallum Software, LLC"
+   ],
+   "inv": "Edelman; Lance et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01M13/04;B07C5/02;B07C5/3422;F16C43/04",
+   "hits": [
+    "FS-B:computing + intake cone/funnel + door"
+   ]
+  },
+  "US-12815481-B2": {
+   "guid": "US-12815481-B2",
+   "title": "Hoist and hoisting system for <span term=\"immersion\" class=\"highlight18\">immersion</span> cooling <span term=\"tank$\" class=\"highlight18\">tank</span>",
+   "pd": "2026-12-01",
+   "fd": "2024-05-27",
+   "app": "18/674991",
+   "applicant": [
+    "Fulian Precision Electronics (Tianjin) Co., LTD."
+   ],
+   "assignee": [
+    "Fulian Precision Electronics (Tianjin) Co., LTD."
+   ],
+   "inv": "Duan; Ming-Hua et al.",
+   "type": "USPAT",
+   "cpc": "B66C23/24;H05K7/20236",
+   "hits": [
+    "FS-G:immersion / flood rack container"
+   ]
+  },
+  "US-20260362656-A1": {
+   "guid": "US-20260362656-A1",
+   "title": "<span term=\"immersion\" class=\"highlight18\">IMMERSION</span> COOLING SYSTEMS AND RELATED METHODS",
+   "pd": "2026-11-12",
+   "fd": "2026-06-27",
+   "app": "19/722761",
+   "applicant": [
+    "Carte; Casey Jamesen",
+    "Damm; Drew",
+    "Pederson; Bruce Edward",
+    "Pavelek; Brendan T.",
+    "Mcafee; Eric D."
+   ],
+   "assignee": null,
+   "inv": "Carte; Casey Jamesen et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20836;H05K7/20236;H05K7/20272;H05K7/20781",
+   "hits": [
+    "FS-G:immersion / flood rack container"
+   ]
+  },
+  "US-20260362652-A1": {
+   "guid": "US-20260362652-A1",
+   "title": "System for the Reuse of Heat in a Data Center",
+   "pd": "2026-11-12",
+   "fd": "2026-07-21",
+   "app": "19/749200",
+   "applicant": [
+    "Advanced Liquid Cooling Technologies Inc."
+   ],
+   "assignee": null,
+   "inv": "Chen; Nan et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20809;H05K7/20818;H05K5/0211;H05K7/20345;H05K7/20827;H05K7/20836",
+   "hits": [
+    "FS-G:immersion / flood rack container"
+   ]
+  },
+  "US-12795863-B2": {
+   "guid": "US-12795863-B2",
+   "title": "<span term=\"immersion\" class=\"highlight18\">Immersion</span> cooling system",
+   "pd": "2026-11-10",
+   "fd": "2023-05-09",
+   "app": "18/314466",
+   "applicant": [
+    "Delta Electronics, Inc."
+   ],
+   "assignee": [
+    "Delta Electronics, Inc."
+   ],
+   "inv": "Chang; Ren-Chun et al.",
+   "type": "USPAT",
+   "cpc": "H05K7/203;H05K7/208;H05K7/20327;H05K7/20836",
+   "hits": [
+    "FS-G:immersion / flood rack container"
+   ]
+  },
+  "US-12795866-B2": {
+   "guid": "US-12795866-B2",
+   "title": "Vestibule structure for cooling redundancy in data center",
+   "pd": "2026-11-10",
+   "fd": "2023-01-26",
+   "app": "18/160259",
+   "applicant": [
+    "Integra Mission Critical, LLC"
+   ],
+   "assignee": [
+    "Integra Mission Critical, LLC"
+   ],
+   "inv": "Neuman; Thomas et al.",
+   "type": "USPAT",
+   "cpc": "H05K7/20745;H05K7/20836;H05K7/20272;H05K7/2079",
+   "hits": [
+    "FS-G:immersion / flood rack container"
+   ]
+  },
+  "US-12795867-B2": {
+   "guid": "US-12795867-B2",
+   "title": "<span term=\"immersion\" class=\"highlight18\">Immersion</span> cooling <span term=\"server$\" class=\"highlight18\">server</span> system with AI accelerator apparatuses using in-memory compute chiplet devices for transformer workloads",
+   "pd": "2026-11-10",
+   "fd": "2023-11-16",
+   "app": "18/511093",
+   "applicant": [
+    "d-MATRIX CORPORATION"
+   ],
+   "assignee": [
+    "d-MATRIX CORPORATION"
+   ],
+   "inv": "Balachandran; Jayaprakash et al.",
+   "type": "USPAT",
+   "cpc": "G06F1/324;H05K7/20836;G06F1/20;G06F1/206;G06F1/3275;G06F13/1668;G06F13/4291;G06F15/7807;G06F15/7821;G06N3/0455;G06N3/063;H05K7/203;H05K7/20318;H05K7/20809;H05K7/20818",
+   "hits": [
+    "FS-G:immersion / flood rack container"
+   ]
+  },
+  "US-20260383579-A1": {
+   "guid": "US-20260383579-A1",
+   "title": "MULTI-MATERIAL SHEATHING SYSTEM",
+   "pd": "2026-12-03",
+   "fd": "2026-07-29",
+   "app": "19/757855",
+   "applicant": [
+    "Owens Corning Intellectual Capital, LLC"
+   ],
+   "assignee": null,
+   "inv": "Fu; Hai et al.",
+   "type": "US-PGPUB",
+   "cpc": "B32B27/08;B32B21/02;B32B21/08;B32B27/20;B32B27/32;B32B27/365",
+   "hits": [
+    "FS-G:hexagonal data center / rack"
+   ]
+  },
+  "US-20260373532-A1": {
+   "guid": "US-20260373532-A1",
+   "title": "DRIVE DEVICE FOR POWERLIFTING COMPETITION <span term=\"rack$\" class=\"highlight18\">RACK</span> AND THE POWERLIFTING COMPETITION <span term=\"rack$\" class=\"highlight18\">RACK</span>",
+   "pd": "2026-11-26",
+   "fd": "2026-05-26",
+   "app": "19/688424",
+   "applicant": [
+    "Changtai Excellent Fitness Co., Ltd"
+   ],
+   "assignee": null,
+   "inv": "Yan; Jianming et al.",
+   "type": "US-PGPUB",
+   "cpc": "A63B21/078",
+   "hits": [
+    "FS-G:hexagonal data center / rack"
+   ]
+  },
+  "US-20260371535-A1": {
+   "guid": "US-20260371535-A1",
+   "title": "ENERGY STORAGE MODULE",
+   "pd": "2026-11-19",
+   "fd": "2026-03-24",
+   "app": "19/576929",
+   "applicant": [
+    "VERTIV CORPORATION"
+   ],
+   "assignee": null,
+   "inv": "Mullenax; Connor et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20909;H02J1/106;H02J1/16;H02M3/003;H05K7/1432;H05K7/1492",
+   "hits": [
+    "FS-G:hexagonal data center / rack"
+   ]
+  },
+  "US-20260365905-A1": {
+   "guid": "US-20260365905-A1",
+   "title": "HIGH-PERFORMANCE DIELECTRIC NANOFLUID",
+   "pd": "2026-11-19",
+   "fd": "2026-05-15",
+   "app": "19/679582",
+   "applicant": [
+    "Marcuzzo; Brian"
+   ],
+   "assignee": null,
+   "inv": "Marcuzzo; Brian",
+   "type": "US-PGPUB",
+   "cpc": "C09K5/14;G06F1/206;H05K7/20254;H05K7/20272;H05K7/20772",
+   "hits": [
+    "FS-G:hexagonal data center / rack",
+    "PN-3:cold plate / liquid cooling block with fins + pump",
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260358495-A1": {
+   "guid": "US-20260358495-A1",
+   "title": "METHOD FOR DEPLOYING RADAR SYSTEM, AND <span term=\"server$\" class=\"highlight18\">SERVER</span> SYSTEM FOR BUILDING RADAR SYSTEM",
+   "pd": "2026-11-12",
+   "fd": "2024-03-01",
+   "app": "18/592524",
+   "applicant": [
+    "TRON FUTURE TECH INC."
+   ],
+   "assignee": null,
+   "inv": "WANG; YU-JIU et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01S13/89;G06Q30/06333;G06T11/23",
+   "hits": [
+    "FS-G:hexagonal data center / rack",
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260377139-A1": {
+   "guid": "US-20260377139-A1",
+   "title": "SYSTEMS AND METHODS FOR IMPROVED EFFICIENT MULTIPLICATION",
+   "pd": "2026-11-26",
+   "fd": "2026-05-26",
+   "app": "19/688427",
+   "applicant": [
+    "Cassia.AI Inc."
+   ],
+   "assignee": [
+    "Cassia.AI Inc."
+   ],
+   "inv": "Tandon; James et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F7/556",
+   "hits": [
+    "PPA-14:GPU + translation + CUDA/kernel"
+   ]
+  },
+  "US-12801389-B2": {
+   "guid": "US-12801389-B2",
+   "title": "Apparatus, device, method, and computer program for extending instructions supported by a processor",
+   "pd": "2026-11-17",
+   "fd": "2022-09-23",
+   "app": "17/934580",
+   "applicant": [
+    "Intel Corporation"
+   ],
+   "assignee": [
+    "Intel Products IP LLC"
+   ],
+   "inv": "Sun; Mingqiu et al.",
+   "type": "USPAT",
+   "cpc": "G06F9/30181;G06F21/57;G06F9/30145;G06F9/45508",
+   "hits": [
+    "PPA-14:GPU + translation + CUDA/kernel"
+   ]
+  },
+  "US-20260354781-A1": {
+   "guid": "US-20260354781-A1",
+   "title": "SYSTEM AND METHOD FOR THREE-DIMENSIONAL ANATOMICAL RECONSTRUCTION FROM SEQUENTIAL FLUOROSCOPIC VIEWS",
+   "pd": "2026-11-12",
+   "fd": "2026-05-08",
+   "app": "19/672195",
+   "applicant": [
+    "See All AI Inc."
+   ],
+   "assignee": [
+    "See All AI Inc."
+   ],
+   "inv": "GREGERSON; Eugene Alma et al.",
+   "type": "US-PGPUB",
+   "cpc": "A61B6/487;A61B6/035;A61B6/485;A61B6/5241;A61B6/547;A61B6/585;G06T7/0012;G06T7/246;G06T15/08;G06V10/25;G06V10/806",
+   "hits": [
+    "PPA-14:GPU + translation + CUDA/kernel"
+   ]
+  },
+  "US-20260359122-A1": {
+   "guid": "US-20260359122-A1",
+   "title": "PROCESSING OF DATA USING HARDWARE <span term=\"accelerator$\" class=\"highlight18\">ACCELERATOR-BASED</span> SIDECARS",
+   "pd": "2026-11-12",
+   "fd": "2025-05-09",
+   "app": "19/203718",
+   "applicant": [
+    "HEWLETT PACKARD ENTERPRISE DEVELOPMENT LP"
+   ],
+   "assignee": null,
+   "inv": "Soni; Hardik et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F9/5027",
+   "hits": [
+    "PPA-14:GPU + translation + CUDA/kernel"
+   ]
+  },
+  "US-12792560-B2": {
+   "guid": "US-12792560-B2",
+   "title": "Scalar core integration",
+   "pd": "2026-11-10",
+   "fd": "2024-09-03",
+   "app": "18/822815",
+   "applicant": [
+    "Intel Corporation"
+   ],
+   "assignee": [
+    "Intel Corporation"
+   ],
+   "inv": "Ray; Joydeep et al.",
+   "type": "USPAT",
+   "cpc": "G06F9/5044;G06F15/8069;G06F9/30163;G06F9/3877;G06T15/005",
+   "hits": [
+    "PPA-14:GPU + translation + CUDA/kernel"
+   ]
+  },
+  "US-20260387314-A1": {
+   "guid": "US-20260387314-A1",
+   "title": "SECURE CODE BUILDING AND CERTIFICATION ENVIRONMENT",
+   "pd": "2026-12-03",
+   "fd": "2025-05-29",
+   "app": "19/222185",
+   "applicant": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "assignee": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "inv": "KUCUKGOZ; Mehmet et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F21/53;G06F21/577;H04L63/10",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260386774-A1": {
+   "guid": "US-20260386774-A1",
+   "title": "MULTI-MODEL SOFTWARE ENGINEERING <span term=\"ai\" class=\"highlight18\">AI</span> <span term=\"agent\" class=\"highlight18\">AGENT</span>",
+   "pd": "2026-12-03",
+   "fd": "2025-06-03",
+   "app": "19/226510",
+   "applicant": [
+    "MICROSOFT TECHNOLOGY LICENSING, LLC."
+   ],
+   "assignee": null,
+   "inv": "GARG; SPANDAN et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/35",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260386775-A1": {
+   "guid": "US-20260386775-A1",
+   "title": "INPUT AND OUTPUT OF <span term=\"isolat$\" class=\"highlight18\">ISOLATED</span> AUTOMATED SOFTWARE DEVELOPMENT ENVIRONMENT WITH GENERATIVE RESPONSE ENGINE",
+   "pd": "2026-12-03",
+   "fd": "2025-09-12",
+   "app": "19/327817",
+   "applicant": [
+    "OpenAI OpCo, LLC"
+   ],
+   "assignee": [
+    "OpenAI OpCo, LLC"
+   ],
+   "inv": "Mishchenko; Andrey et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/35;G06F9/45558",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260387867-A1": {
+   "guid": "US-20260387867-A1",
+   "title": "SYSTEM AND METHOD FOR MULTI-MODAL COMMERCE INITIATION, AI-ASSISTED TRANSACTION ROUTING, AND PERSISTENT REVENUE-SHARING ATTRIBUTION",
+   "pd": "2026-12-03",
+   "fd": "2025-12-14",
+   "app": "19/419048",
+   "applicant": [
+    "Royal; Stephen"
+   ],
+   "assignee": null,
+   "inv": "Royal; Stephen",
+   "type": "US-PGPUB",
+   "cpc": "G06Q30/0206",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260390220-A1": {
+   "guid": "US-20260390220-A1",
+   "title": "Escalating Compliance Remediation of Streamed Event Changes for Model Context Protocol Servers",
+   "pd": "2026-12-03",
+   "fd": "2026-02-04",
+   "app": "19/530320",
+   "applicant": [
+    "Airia LLC"
+   ],
+   "assignee": null,
+   "inv": "Morgan; Andrew et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04L63/1416;G06F21/53;H04L41/40;H04L63/102;H04L63/105;H04L63/1441;H04L63/20;H04L67/02",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260388733-A1": {
+   "guid": "US-20260388733-A1",
+   "title": "SYSTEM AND METHOD FOR PERSONALIZED INTERACTIVE FEMALE ANATOMICAL DIGITAL TWIN, DIGITAL AVATAR, AND DIGITAL HUMANOID WITH USER FACE COMPOSITING, ORGAN-LEVEL PAIN MAPPING, AND CONDITION-AWARE HEALTH INTELLIGENCE",
+   "pd": "2026-12-03",
+   "fd": "2026-04-03",
+   "app": "19/638562",
+   "applicant": [
+    "Francis; Quanda"
+   ],
+   "assignee": [
+    "Womb WatchAI Corp."
+   ],
+   "inv": "Francis; Quanda",
+   "type": "US-PGPUB",
+   "cpc": "G16H10/60;G06F3/0481;G06F3/04886;G06T11/10;G06T11/60;G16H50/30",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260387362-A1": {
+   "guid": "US-20260387362-A1",
+   "title": "COMPUTER-BASED SYSTEMS CONFIGURED FOR COORDINATED RESOURCE ACCESS CONTROL IN ARTIFICIAL INTELLIGENCE MULTI-AGENT ENVIRONMENTS AND METHODS OF USE THEREOF",
+   "pd": "2026-12-03",
+   "fd": "2026-05-20",
+   "app": "19/683268",
+   "applicant": [
+    "Wand Synthesis AI Inc."
+   ],
+   "assignee": null,
+   "inv": "Alaluf; Rotem et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F21/604;G06F9/44526;G06F21/44",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260386789-A1": {
+   "guid": "US-20260386789-A1",
+   "title": "DOMAIN AWARE NEUROSYMBOLIC AGENT FRAMEWORK WITH DECLARATIVE AND IMPERATIVE PROGRAMMING LANGUAGES AND SECURE EXECUTION <span term=\"sandbox$\" class=\"highlight18\">SANDBOX</span>",
+   "pd": "2026-12-03",
+   "fd": "2026-06-01",
+   "app": "19/694904",
+   "applicant": [
+    "Aitomatic, Inc."
+   ],
+   "assignee": null,
+   "inv": "Nguyen; Christopher et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/41;G06F8/31",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260386515-A1": {
+   "guid": "US-20260386515-A1",
+   "title": "ROBOTIC CONTROLLER",
+   "pd": "2026-12-03",
+   "fd": "2026-05-27",
+   "app": "19/689870",
+   "applicant": [
+    "Nvidia Corporation"
+   ],
+   "assignee": null,
+   "inv": "Zhao; Huihua et al.",
+   "type": "US-PGPUB",
+   "cpc": "G05D1/495;B25J9/163;B62D57/032",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260387495-A1": {
+   "guid": "US-20260387495-A1",
+   "title": "SYSTEM AND METHOD FOR PERSISTENT MEMORY IN ARTIFICIAL INTELLIGENCE THROUGH AUTOMATED CONVERSATION CAPTURE",
+   "pd": "2026-12-03",
+   "fd": "2026-06-01",
+   "app": "19/694398",
+   "applicant": [
+    "Cellich; William Arthur"
+   ],
+   "assignee": null,
+   "inv": "Cellich; William Arthur",
+   "type": "US-PGPUB",
+   "cpc": "G06F40/35;G06F9/4806;G06F40/289",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260386984-A1": {
+   "guid": "US-20260386984-A1",
+   "title": "HIERARCHICAL CASCADE ARCHITECTURE OF LANGUAGE MODELS FOR MULTI-STAGE QUERY CLASSIFICATION AND AGENT ROUTING",
+   "pd": "2026-12-03",
+   "fd": "2026-08-06",
+   "app": "19/767887",
+   "applicant": [
+    "Citibank, N.A."
+   ],
+   "assignee": [
+    "Citibank, N.A."
+   ],
+   "inv": "BHAT; Ganesh Prasad et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F11/3419;G06F9/5055",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260387463-A1": {
+   "guid": "US-20260387463-A1",
+   "title": "Training Data for Training Artificial Intelligence Agents to Automate Multimodal Software Usage",
+   "pd": "2026-12-03",
+   "fd": "2026-02-20",
+   "app": "19/546217",
+   "applicant": [
+    "Anthropic, PBC"
+   ],
+   "assignee": null,
+   "inv": "Tasirlar; Sagnak et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F40/166;G06F3/0481;G06F3/0484;G06F16/951;G06F40/174;G06F40/284;G06N3/0455;G06N3/091;G06N5/04;G06N20/00;G06V10/7715;G06V10/774;G06V10/803;G06V10/82;G06V20/40;G06V30/19147;G06V30/41",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260388834-A1": {
+   "guid": "US-20260388834-A1",
+   "title": "CONTROL PLANE FOR SUBSEA DATA CENTER",
+   "pd": "2026-12-03",
+   "fd": "2026-08-07",
+   "app": "19/769982",
+   "applicant": [
+    "Haase; Jonathan",
+    "Townsend; Zachary",
+    "Backhaus; Roland George"
+   ],
+   "assignee": null,
+   "inv": "Haase; Jonathan et al.",
+   "type": "US-PGPUB",
+   "cpc": "G21D1/00;G21D1/02;G21D3/04",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260390224-A1": {
+   "guid": "US-20260390224-A1",
+   "title": "Policy Enforcement Gateway for Secure Access to Model Context Protocol Servers",
+   "pd": "2026-12-03",
+   "fd": "2026-08-11",
+   "app": "19/772554",
+   "applicant": [
+    "Airia LLC"
+   ],
+   "assignee": null,
+   "inv": "Morgan; Andrew et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04L63/1416;G06F21/53;H04L41/40;H04L63/102;H04L63/105;H04L63/1441;H04L63/20;H04L67/02",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260390225-A1": {
+   "guid": "US-20260390225-A1",
+   "title": "PERSONALIZED FINANCIAL NEWSLETTER GENERATION SYSTEM BASED ON USER DEMOGRAPHIC, INTERESTS, AND PORTFOLIO COMPOSITION",
+   "pd": "2026-12-03",
+   "fd": "2026-08-11",
+   "app": "19/773046",
+   "applicant": [
+    "Nowcasting.ai, Inc."
+   ],
+   "assignee": null,
+   "inv": "SCAVO; Dami\u00e0n",
+   "type": "US-PGPUB",
+   "cpc": "H04L63/1416;H04L63/12",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260387503-A1": {
+   "guid": "US-20260387503-A1",
+   "title": "SYSTEMS AND METHODS FOR ANALYZING AND TESTING CHAT AGENTS USING CONVERSATION-LEVEL ANALYTICS",
+   "pd": "2026-12-03",
+   "fd": "2026-04-10",
+   "app": "19/644834",
+   "applicant": [
+    "Zazzle Inc."
+   ],
+   "assignee": null,
+   "inv": "LI; Jason Ying et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F40/40;G06N3/006",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260387898-A1": {
+   "guid": "US-20260387898-A1",
+   "title": "ONLINE ADVERTISING TECHNOLOGY FOR ARTIFICIAL GENERAL INTELLIGENCE (AGI) AND SUPERINTELLIGENCE (SI)",
+   "pd": "2026-12-03",
+   "fd": "2024-04-16",
+   "app": "19/155356",
+   "applicant": [
+    "iQ Consulting Company Inc."
+   ],
+   "assignee": [
+    "iQ Consulting Company Inc."
+   ],
+   "inv": "Kaplan; Craig",
+   "type": "US-PGPUB",
+   "cpc": "G06Q30/0277;G06N20/00;G06Q30/0275",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260386805-A1": {
+   "guid": "US-20260386805-A1",
+   "title": "SECURITY-GATED CONDITIONAL SKILL ACQUISITION FOR <span term=\"ai\" class=\"highlight18\">AI</span> <span term=\"agent\" class=\"highlight18\">AGENT</span> INSTANCES WITH LIVE-CONTEXT <span term=\"sandbox$\" class=\"highlight18\">SANDBOXED</span> SIMULATION AND ANOMALOUS BEHAVIOR DETECTION",
+   "pd": "2026-12-03",
+   "fd": "2026-05-11",
+   "app": "19/672979",
+   "applicant": [
+    "monday.com Ltd."
+   ],
+   "assignee": [
+    "monday.com Ltd."
+   ],
+   "inv": "LACHMISH; Matan et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/61",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260387609-A1": {
+   "guid": "US-20260387609-A1",
+   "title": "SYSTEM AND METHODS FOR PLANETARY INTELLIGENCE (PI)",
+   "pd": "2026-12-03",
+   "fd": "2024-05-24",
+   "app": "19/482524",
+   "applicant": [
+    "iQ Consulting Company Inc."
+   ],
+   "assignee": [
+    "iQ Consulting Company Inc."
+   ],
+   "inv": "Kaplan; Craig",
+   "type": "US-PGPUB",
+   "cpc": "G06N3/09;G06Q10/46",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260387973-A1": {
+   "guid": "US-20260387973-A1",
+   "title": "Systems and methods for an ai-driven patent factory for systematic generation of civilization 5.0 enterprises, industrial-scale invention generation and company creation, for a patent genesis engine as an upstream source for an AI IPO factory, systematic deterministic generation of high-value intellectual property assets, generating patent portfolios and company candidates for the benefit of human civilization and systematic generation of patentable inventions for the AGI era",
+   "pd": "2026-12-03",
+   "fd": "2026-07-19",
+   "app": "19/746626",
+   "applicant": [
+    "HU; CHUANPING"
+   ],
+   "assignee": null,
+   "inv": "HU; CHUANPING",
+   "type": "US-PGPUB",
+   "cpc": "G06Q50/184;G06F21/6218",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox",
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260386946-A1": {
+   "guid": "US-20260386946-A1",
+   "title": "PRECISION: SYSTEM AND METHOD FOR PIPELINE REPAIR VIA EXECUTION-TRACE COUNTERFACTUAL INTERVENTION AND SPATIAL INSTRUCTION OPTIMIZATION",
+   "pd": "2026-12-03",
+   "fd": "2026-07-21",
+   "app": "19/749155",
+   "applicant": [
+    "OPAIDA, INC"
+   ],
+   "assignee": [
+    "OPAIDA, INC"
+   ],
+   "inv": "WU; TIANHAO",
+   "type": "US-PGPUB",
+   "cpc": "G06F11/0793;G06F11/3636",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260387888-A1": {
+   "guid": "US-20260387888-A1",
+   "title": "SYSTEM AND METHOD FOR SECURE PERSONALIZATION OF COMMUNICATIONS",
+   "pd": "2026-12-03",
+   "fd": "2026-07-28",
+   "app": "19/756433",
+   "applicant": [
+    "Webklipper Technologies Private Limited"
+   ],
+   "assignee": null,
+   "inv": "SESHADRI; Raahul et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06Q30/0251",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12820081-B1": {
+   "guid": "US-12820081-B1",
+   "title": "Systems and methods for network resource access control using <span term=\"agentic\" class=\"highlight18\">agentic</span> artificial intelligence",
+   "pd": "2026-12-01",
+   "fd": "2025-06-05",
+   "app": "19/229373",
+   "applicant": [
+    "BANK OF AMERICA CORPORATION"
+   ],
+   "assignee": [
+    "BANK OF AMERICA CORPORATION"
+   ],
+   "inv": "Faleel; Mohamed Kifayathulla Mohamed et al.",
+   "type": "USPAT",
+   "cpc": "H04L63/1425;H04L63/10",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12818229-B1": {
+   "guid": "US-12818229-B1",
+   "title": "Artificial intelligence agent generation using incubation chambers",
+   "pd": "2026-12-01",
+   "fd": "2025-10-31",
+   "app": "19/376495",
+   "applicant": [
+    "Citibank, N.A."
+   ],
+   "assignee": [
+    "Citibank, N.A."
+   ],
+   "inv": "Bhat; Ganesh Prasad et al.",
+   "type": "USPAT",
+   "cpc": "G06N5/04",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12820101-B1": {
+   "guid": "US-12820101-B1",
+   "title": "Method and system for agentless protection of endpoint devices",
+   "pd": "2026-12-01",
+   "fd": "2025-09-22",
+   "app": "19/335962",
+   "applicant": [
+    "Glow Technology Ltd."
+   ],
+   "assignee": [
+    "Glow Technology Ltd"
+   ],
+   "inv": "Tiger; Roi et al.",
+   "type": "USPAT",
+   "cpc": "H04L63/20;G06F21/54;G06F21/577;H04L43/028",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12818268-B1": {
+   "guid": "US-12818268-B1",
+   "title": "On-device <span term=\"agentic\" class=\"highlight18\">agentic</span> validation via personalized model ensemble",
+   "pd": "2026-12-01",
+   "fd": "2026-01-20",
+   "app": "19/453838",
+   "applicant": [
+    "U.S. Bank National Association"
+   ],
+   "assignee": [
+    "U.S. Bank National Association"
+   ],
+   "inv": "Sharma; Rahul",
+   "type": "USPAT",
+   "cpc": "G06N20/20;G06F16/3329",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12818015-B1": {
+   "guid": "US-12818015-B1",
+   "title": "Method and system for <span term=\"agentic\" class=\"highlight18\">agentic</span> cross-form-factor software entity resolution using heterogenous telemetry signals",
+   "pd": "2026-12-01",
+   "fd": "2026-03-16",
+   "app": "19/568380",
+   "applicant": [
+    "Glow Technology Ltd."
+   ],
+   "assignee": [
+    "Glow Technology Ltd."
+   ],
+   "inv": "Gabbay; Ariel et al.",
+   "type": "USPAT",
+   "cpc": "G06F21/577;G06F11/302;G06F16/2365",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260380248-A1": {
+   "guid": "US-20260380248-A1",
+   "title": "DATA NETWORK QUERIES OVER SHORT MESSAGE SERVICE",
+   "pd": "2026-11-26",
+   "fd": "2025-05-21",
+   "app": "19/215036",
+   "applicant": [
+    "Huawei Technologies Co., Ltd."
+   ],
+   "assignee": null,
+   "inv": "Hosseini; Seyedeh Maryam et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04W4/14;H04L65/1016;H04L65/1104",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260377148-A1": {
+   "guid": "US-20260377148-A1",
+   "title": "<span term=\"agentic\" class=\"highlight18\">AGENTIC</span> APPROACH TO FIXING SOFTWARE PERFORMANCE BUGS",
+   "pd": "2026-11-26",
+   "fd": "2025-08-17",
+   "app": "19/302042",
+   "applicant": [
+    "MICROSOFT TECHNOLOGY LICENSING, LLC."
+   ],
+   "assignee": null,
+   "inv": "GARG; SPANDAN et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/35;G06F11/3428",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260377788-A1": {
+   "guid": "US-20260377788-A1",
+   "title": "SYSTEM AND METHOD FOR ARTIFICIAL INTELLIGENCE-BASED AGENETIC AUTOMATION",
+   "pd": "2026-11-26",
+   "fd": "2026-05-20",
+   "app": "19/683523",
+   "applicant": [
+    "Genios AI Inc."
+   ],
+   "assignee": [
+    "Genios AI Inc."
+   ],
+   "inv": "SINGH; Hiteshwar et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06Q10/06316;G06F9/5038;G06F21/62",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260377154-A1": {
+   "guid": "US-20260377154-A1",
+   "title": "<span term=\"agentic\" class=\"highlight18\">AGENTIC</span> ARTIFICIAL INTELLIGENCE BASED SOFTWARE DEVELOPMENT AND MODERNIZATION",
+   "pd": "2026-11-26",
+   "fd": "2026-07-30",
+   "app": "19/759733",
+   "applicant": [
+    "Presidio, Inc."
+   ],
+   "assignee": null,
+   "inv": "RATHAKRISHNAN; Maharajan",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/35;G06F8/36",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260377504-A1": {
+   "guid": "US-20260377504-A1",
+   "title": "KERNEL-LEVEL RESOURCE UTILIZATION ESTIMATE AND ALLOCATION FOR MULTI-AGENT COMPUTATIONAL SYSTEMS",
+   "pd": "2026-11-26",
+   "fd": "2026-07-28",
+   "app": "19/756537",
+   "applicant": [
+    "Citibank, N.A."
+   ],
+   "assignee": null,
+   "inv": "Bhat; Ganesh Prasad et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F21/31;G06F21/6218;G06F40/20",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260379685-A1": {
+   "guid": "US-20260379685-A1",
+   "title": "HARDWARE-ROOTED KNOW-YOUR-AGENT REGISTRY AND RUNTIME ATTESTATION SYSTEM FOR <span term=\"autonomous\" class=\"highlight18\">AUTONOMOUS</span> <span term=\"agent\" class=\"highlight18\">AGENT</span> IDENTITY VERIFICATION AND TRANSACTION AUTHORIZATION",
+   "pd": "2026-11-26",
+   "fd": "2026-07-11",
+   "app": "19/738375",
+   "applicant": [
+    "Bickerstaff, III; George William"
+   ],
+   "assignee": null,
+   "inv": "Bickerstaff, III; George William",
+   "type": "US-PGPUB",
+   "cpc": "H04L9/3268;G06Q20/40",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12811951-B1": {
+   "guid": "US-12811951-B1",
+   "title": "Artificial-intelligence-assisted retrieval of operational events using grammar-based parse trees and a model context protocol interface",
+   "pd": "2026-11-24",
+   "fd": "2025-11-04",
+   "app": "19/379374",
+   "applicant": [
+    "GRVTY, Inc."
+   ],
+   "assignee": [
+    "GRVTY, INC."
+   ],
+   "inv": "Gray; Spencer et al.",
+   "type": "USPAT",
+   "cpc": "H04L63/105;H04L63/0428;H04L63/20",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12812389-B2": {
+   "guid": "US-12812389-B2",
+   "title": "System, method, and apparatus for providing optimized network resources",
+   "pd": "2026-11-24",
+   "fd": "2026-01-06",
+   "app": "19/441416",
+   "applicant": [
+    "Digital Global Systems, Inc."
+   ],
+   "assignee": [
+    "Digital Global Systems, Inc."
+   ],
+   "inv": "Montalvo; Armando",
+   "type": "USPAT",
+   "cpc": "G06N20/00;H04W16/10;H04B17/27;H04B17/354;H04B17/373;H04B17/3913;H04W16/14;H04W24/02;H04W24/08;H04W28/0925;H04W28/0967;H04W72/0453",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12809858-B2": {
+   "guid": "US-12809858-B2",
+   "title": "Systems and methods for large language model reasoning",
+   "pd": "2026-11-24",
+   "fd": "2024-12-09",
+   "app": "18/974227",
+   "applicant": [
+    "Salesforce, Inc."
+   ],
+   "assignee": [
+    "Salesforce, Inc."
+   ],
+   "inv": "Liang; Zhenwen et al.",
+   "type": "USPAT",
+   "cpc": "G06F16/243;G06N3/0985;G06F16/24578;G06F16/3329;G06N3/045",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12810065-B2": {
+   "guid": "US-12810065-B2",
+   "title": "Computer implemented methods for the automated analysis or use of data, including use of a large language model",
+   "pd": "2026-11-24",
+   "fd": "2025-11-07",
+   "app": "19/383076",
+   "applicant": [
+    "UNLIKELY ARTIFICIAL INTELLIGENCE LIMITED"
+   ],
+   "assignee": [
+    "UNLIKELY ARTIFICIAL INTELLIGENCE LIMITED"
+   ],
+   "inv": "Tunstall-Pedoe; William et al.",
+   "type": "USPAT",
+   "cpc": "G06F16/3344;G06F40/20;G06F40/30;G06F40/56;G06F40/58",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12810066-B2": {
+   "guid": "US-12810066-B2",
+   "title": "Computer implemented methods for the automated analysis or use of data, including use of a large language model",
+   "pd": "2026-11-24",
+   "fd": "2025-11-07",
+   "app": "19/383139",
+   "applicant": [
+    "UNLIKELY ARTIFICIAL INTELLIGENCE LIMITED"
+   ],
+   "assignee": [
+    "UNLIKELY ARTIFICIAL INTELIGENCE LIMITED"
+   ],
+   "inv": "Tunstall-Pedoe; William et al.",
+   "type": "USPAT",
+   "cpc": "G06F16/3344;G06F40/20;G06F40/30;G06F40/56;G06F40/58",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260368077-A1": {
+   "guid": "US-20260368077-A1",
+   "title": "SYSTEM AND METHOD FOR TESTING AN ARTIFICIAL INTELLIGENCE (AI) AND GENERATIVE AI APPLICATION",
+   "pd": "2026-11-19",
+   "fd": "2026-04-15",
+   "app": "19/648033",
+   "applicant": [
+    "TECH MAHINDRA LIMITED"
+   ],
+   "assignee": null,
+   "inv": "PACHAPURI; Imran Nisar Ahmed et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F11/3698;G06F9/547;G06F11/3644",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260367886-A1": {
+   "guid": "US-20260367886-A1",
+   "title": "<span term=\"isolat$\" class=\"highlight18\">ISOLATION</span> OF AUTOMATED SOFTWARE DEVELOPMENT WITH GENERATIVE RESPONSE ENGINES",
+   "pd": "2026-11-19",
+   "fd": "2025-09-10",
+   "app": "19/324967",
+   "applicant": [
+    "OpenAI OpCo, LLC"
+   ],
+   "assignee": null,
+   "inv": "Chantzis; Fotios et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/35;G06F8/33;G06F8/36;G06F8/71;G06F8/77;G06F21/602",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260367888-A1": {
+   "guid": "US-20260367888-A1",
+   "title": "AUTOMATED SOFTWARE DEVELOPMENT ENVIRONMENT WITH GENERATIVE RESPONSE ENGINE",
+   "pd": "2026-11-19",
+   "fd": "2025-10-07",
+   "app": "19/351746",
+   "applicant": [
+    "OpenAI OpCo, LLC"
+   ],
+   "assignee": [
+    "OpenAI OpCo, LLC"
+   ],
+   "inv": "Embiricos; Alexander et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/35;G06F8/33;G06F8/36;G06F8/71;G06F8/77;G06F21/602",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260367891-A1": {
+   "guid": "US-20260367891-A1",
+   "title": "TASK DIFFERENTIATION FOR AUTOMATED SOFTWARE DEVELOPMENT WITH GENERATIVE RESPONSE ENGINE",
+   "pd": "2026-11-19",
+   "fd": "2025-09-12",
+   "app": "19/327864",
+   "applicant": [
+    "OpenAI OpCo, LLC"
+   ],
+   "assignee": [
+    "OpenAI OpCo, LLC"
+   ],
+   "inv": "Johnson; Maxwell et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/35;G06F8/33;G06F8/36;G06F8/71;G06F8/77;G06F21/602",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260368346-A1": {
+   "guid": "US-20260368346-A1",
+   "title": "MONITORING AND CONTROL OF AUTONOMOUS <span term=\"ai\" class=\"highlight18\">AI</span> <span term=\"agent$\" class=\"highlight18\">AGENTS</span>",
+   "pd": "2026-11-19",
+   "fd": "2026-07-14",
+   "app": "19/741916",
+   "applicant": [
+    "Citibank, N.A."
+   ],
+   "assignee": null,
+   "inv": "Cameron; William Franklin et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F21/6218;G06F16/2358",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260368543-A1": {
+   "guid": "US-20260368543-A1",
+   "title": "<span term=\"agentic\" class=\"highlight18\">AGENTIC</span> AI FRAMEWORK USING BIOSIGNALS FOR ADAPTIVE INTERACTION",
+   "pd": "2026-11-19",
+   "fd": "2026-05-12",
+   "app": "19/675008",
+   "applicant": [
+    "Cognixion Corporation"
+   ],
+   "assignee": [
+    "Cognixion Corporation"
+   ],
+   "inv": "Friedson-Trujillo; Daniela et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06N3/092;G06N3/042;G06N3/0895",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260368808-A1": {
+   "guid": "US-20260368808-A1",
+   "title": "SYSTEMS AND METHODS FOR DEBT CONSOLIDATION PLATFORM WITH PARTITION-AWARE CREDIT ACCOUNT DEBT OPTIMIZATION",
+   "pd": "2026-11-19",
+   "fd": "2026-05-20",
+   "app": "19/683473",
+   "applicant": [
+    "PAYPLANR, INC."
+   ],
+   "assignee": null,
+   "inv": "Liszewski; Andrew",
+   "type": "US-PGPUB",
+   "cpc": "G06Q40/034;G06Q40/03055;G06Q40/039",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260368267-A1": {
+   "guid": "US-20260368267-A1",
+   "title": "<span term=\"agentic\" class=\"highlight18\">AGENTIC</span> OPEN SOURCE INTELLIGENCE (OSINT)",
+   "pd": "2026-11-19",
+   "fd": "2025-12-04",
+   "app": "19/409188",
+   "applicant": [
+    "Infoblox Inc."
+   ],
+   "assignee": null,
+   "inv": "Sims; Jeffrey James",
+   "type": "US-PGPUB",
+   "cpc": "G06F16/9532;G06F16/9535",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260368303-A1": {
+   "guid": "US-20260368303-A1",
+   "title": "HARDWARE-BOUND DELEGATION OF GRADED TRUST AUTHORITY TO AUTONOMOUS <span term=\"software\" class=\"highlight18\">SOFTWARE</span> <span term=\"agent$\" class=\"highlight18\">AGENTS</span>",
+   "pd": "2026-11-19",
+   "fd": "2026-07-11",
+   "app": "19/738410",
+   "applicant": [
+    "Bickerstaff, III; George William"
+   ],
+   "assignee": null,
+   "inv": "Bickerstaff, III; George William",
+   "type": "US-PGPUB",
+   "cpc": "G06F21/44;G06F21/64",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260369419-A1": {
+   "guid": "US-20260369419-A1",
+   "title": "<span term=\"agentic\" class=\"highlight18\">AGENTIC</span> APPROACH TO USER RESPONSE CLASSIFICATION",
+   "pd": "2026-11-19",
+   "fd": "2026-05-08",
+   "app": "19/672412",
+   "applicant": [
+    "Thrive AI Health, Inc."
+   ],
+   "assignee": null,
+   "inv": "Love; DeCarlos et al.",
+   "type": "US-PGPUB",
+   "cpc": "G16H50/30;G06Q10/06316",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260368538-A1": {
+   "guid": "US-20260368538-A1",
+   "title": "METHODS AND SYSTEMS FOR AN ELECTRONIC PLATFORM IMPLEMENTING THE SIMULTANEOUS GENERATION OF HARDWARE-BUFFERED EVALUATION OF INDEPENDENT HUMAN AND HIDDEN AI WORKFLOWS",
+   "pd": "2026-11-19",
+   "fd": "2026-01-25",
+   "app": "19/458883",
+   "applicant": [
+    "Shah; Soham Pranav"
+   ],
+   "assignee": [
+    "Ema Unlimited Inc."
+   ],
+   "inv": "Shah; Soham Pranav",
+   "type": "US-PGPUB",
+   "cpc": "G06N3/091;G06N20/00",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260370537-A1": {
+   "guid": "US-20260370537-A1",
+   "title": "USING <span term=\"ai\" class=\"highlight18\">AI</span> <span term=\"agent$\" class=\"highlight18\">AGENTS</span> TO PERFORM ACTIONS IN A COMPUTING NETWORK",
+   "pd": "2026-11-19",
+   "fd": "2026-07-16",
+   "app": "19/744981",
+   "applicant": [
+    "MICROSOFT TECHNOLOGY LICENSING, LLC"
+   ],
+   "assignee": null,
+   "inv": "AGARWAL; Sharad et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04L41/04;H04L41/046;H04L41/0631;H04L41/16",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260368285-A1": {
+   "guid": "US-20260368285-A1",
+   "title": "Anticipatory Authentication for Account-specific Artificial Intelligence Agents",
+   "pd": "2026-11-19",
+   "fd": "2026-02-04",
+   "app": "19/529632",
+   "applicant": [
+    "Airia LLC"
+   ],
+   "assignee": null,
+   "inv": "Chawla; Ravish et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F21/10",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260369427-A1": {
+   "guid": "US-20260369427-A1",
+   "title": "DRUG DISCOVERY ECOSYSTEM WITH ARTIFICIAL INTELLIGENCE AGENT DESIGN INFRASTRUCTURE FOR DYNAMIC TOOL SELECTION AND ORCHESTRATION",
+   "pd": "2026-11-19",
+   "fd": "2026-07-02",
+   "app": "19/730269",
+   "applicant": [
+    "Genentech, Inc.",
+    "F. Hoffmann-La Roche AG",
+    "Hoffmann-La Roche Inc.",
+    "Roche Diagnostics GmbH",
+    "Roche Glycart AG",
+    "Roche Polska Sp. z o.o."
+   ],
+   "assignee": null,
+   "inv": "GOMEZ MU\u00d1OZ; Jorge Oswaldo et al.",
+   "type": "US-PGPUB",
+   "cpc": "G16C20/50;G16C20/70;G16B40/20;G16C20/90;G16H70/40",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260367933-A1": {
+   "guid": "US-20260367933-A1",
+   "title": "SYSTEM AND METHOD FOR INTEGRATING <span term=\"ai\" class=\"highlight18\">AI</span> <span term=\"agent$\" class=\"highlight18\">AGENTS</span> WITH HOST-APPLICATION-SPECIFIC ADD-INS",
+   "pd": "2026-11-19",
+   "fd": "2025-05-16",
+   "app": "19/210315",
+   "applicant": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "assignee": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "inv": "GEIMER; Matthew Steven et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F9/44526;G06F9/453;G06F9/54;G06F9/541;G06F9/542;G06F9/547;G06F16/958;G06F21/629;G06F40/35;G06N3/006;G06N3/047;G06N3/0475;G06N3/08;G06N5/022;G06N20/00;G06Q10/06316;G06Q10/10",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12802009-B2": {
+   "guid": "US-12802009-B2",
+   "title": "Generative <span term=\"ai\" class=\"highlight18\">AI</span> <span term=\"agent$\" class=\"highlight18\">agents</span> for process flow automation",
+   "pd": "2026-11-17",
+   "fd": "2024-10-03",
+   "app": "18/905748",
+   "applicant": [
+    "SAP SE"
+   ],
+   "assignee": [
+    "SAP SE"
+   ],
+   "inv": "Kishan; Gopi et al.",
+   "type": "USPAT",
+   "cpc": "G06Q10/0633",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359895-A1": {
+   "guid": "US-20260359895-A1",
+   "title": "AI Superintelligence Application State Machine",
+   "pd": "2026-11-12",
+   "fd": "2026-06-22",
+   "app": "19/715144",
+   "applicant": [
+    "Arunachalam; Dr. Lakshmi"
+   ],
+   "assignee": [
+    "Dr. Lakshmi Arunachalam"
+   ],
+   "inv": "Arunachalam; Lakshmi",
+   "type": "US-PGPUB",
+   "cpc": "G06Q40/0631;G06F9/4498;G06N3/006;G06N3/044;G06N3/045;G06N3/047;G06N3/049;G06N3/063;G06N3/08;G06N3/084;G06N3/088;G06N5/01;G06N5/02;G06N5/022;G06N5/04;G06N5/043;G06N7/01;G06N20/00;G06N20/10",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260361546-A1": {
+   "guid": "US-20260361546-A1",
+   "title": "CONSTRAINT-ADAPTIVE COMMUNICATION ENVELOPE FOR INTERACTIVE APPLICATIONS WITHIN RESOURCE-CONSTRAINED MESSAGE SURFACES",
+   "pd": "2026-11-12",
+   "fd": "2026-05-06",
+   "app": "19/669705",
+   "applicant": [
+    "Hopwood; Benjamin"
+   ],
+   "assignee": [
+    "Agentic Solutions LLC"
+   ],
+   "inv": "Hopwood; Benjamin",
+   "type": "US-PGPUB",
+   "cpc": "H04L9/3234;G06F21/602;G06F21/6227;H04L9/3236;H04L9/50",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260361547-A1": {
+   "guid": "US-20260361547-A1",
+   "title": "AGENT-ORCHESTRATION BRIDGE FOR RESOURCE-CONSTRAINED ELECTRONIC MESSAGE SURFACES",
+   "pd": "2026-11-12",
+   "fd": "2026-05-06",
+   "app": "19/669709",
+   "applicant": [
+    "Hopwood; Benjamin"
+   ],
+   "assignee": [
+    "Agentic Solutions LLC"
+   ],
+   "inv": "Hopwood; Benjamin",
+   "type": "US-PGPUB",
+   "cpc": "H04L9/3234;G06F21/602;G06F21/6227;H04L9/3236;H04L9/50",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260361636-A1": {
+   "guid": "US-20260361636-A1",
+   "title": "System and method for predicting and remedying network dependency anomalies",
+   "pd": "2026-11-12",
+   "fd": "2025-05-06",
+   "app": "19/199540",
+   "applicant": [
+    "Bank of America Corporation"
+   ],
+   "assignee": null,
+   "inv": "Malaviya; Vishal Bipinchandra et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04L43/50;G06F11/079;H04L43/16",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260361741-A1": {
+   "guid": "US-20260361741-A1",
+   "title": "SYSTEMS AND METHODS OF NETWORK SECURITY PLAYBOOK CREATION AND UTILIZATION",
+   "pd": "2026-11-12",
+   "fd": "2026-05-11",
+   "app": "19/673323",
+   "applicant": [
+    "Quiot Security"
+   ],
+   "assignee": null,
+   "inv": "Kent; Ronald project et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F21/577;H04L9/0891;H04L63/1425;H04L63/1441",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359197-A1": {
+   "guid": "US-20260359197-A1",
+   "title": "DEBUGGING AGENTS USING TRAJECTORIES",
+   "pd": "2026-11-12",
+   "fd": "2026-05-11",
+   "app": "19/673043",
+   "applicant": [
+    "NEC Laboratories America, Inc."
+   ],
+   "assignee": null,
+   "inv": "Cheng; Wei et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F11/3636",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359196-A1": {
+   "guid": "US-20260359196-A1",
+   "title": "GAME TESTING AND ANALYSIS USING AUTONOMOUS AI SYSTEM",
+   "pd": "2026-11-12",
+   "fd": "2025-07-22",
+   "app": "19/276120",
+   "applicant": [
+    "Ullah; A K Affran"
+   ],
+   "assignee": null,
+   "inv": "Ullah; A K Affran",
+   "type": "US-PGPUB",
+   "cpc": "G06F11/362",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359263-A1": {
+   "guid": "US-20260359263-A1",
+   "title": "DISTRIBUTED STORAGE ARCHITECTURE WITH AUTOMATED VIRTUALIZED ENVIRONMENT PROVISIONING AND CONTENT-INDEXED FILE MANAGEMENT",
+   "pd": "2026-11-12",
+   "fd": "2026-05-12",
+   "app": "19/675340",
+   "applicant": [
+    "Retrivika, Inc"
+   ],
+   "assignee": [
+    "Retrivika, Inc"
+   ],
+   "inv": "Fridy, III; Warren Edward",
+   "type": "US-PGPUB",
+   "cpc": "G06F16/13",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359647-A1": {
+   "guid": "US-20260359647-A1",
+   "title": "Artificial Intelligence Agent Builder Based on Event-Driven Architecture",
+   "pd": "2026-11-12",
+   "fd": "2025-05-12",
+   "app": "19/204648",
+   "applicant": [
+    "D8AI Inc."
+   ],
+   "assignee": [
+    "D8AI Inc."
+   ],
+   "inv": "Sheng; Richard Li-Cheng et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06N3/0895",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359032-A1": {
+   "guid": "US-20260359032-A1",
+   "title": "ORCHESTRATING DYNAMIC SOFTWARE UPGRADES USING ON-DEVICE <span term=\"agentic\" class=\"highlight18\">AGENTIC</span> ARTIFICIAL INTELLIGENCE AND CENTRALIZED CONTROLLER",
+   "pd": "2026-11-12",
+   "fd": "2025-05-09",
+   "app": "19/204420",
+   "applicant": [
+    "Cisco Technology, Inc."
+   ],
+   "assignee": null,
+   "inv": "Bandanakanti; Pavankumar et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/65",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359020-A1": {
+   "guid": "US-20260359020-A1",
+   "title": "SYSTEM AND METHOD OF MAINTAINING CONTEXTUAL RELATIONSHIPS AND OPERATIONAL COMPATIBILITY IN CODEBASE FUNCTIONALITY EMPLOYED ACROSS MULTIPLE PLATFORMS",
+   "pd": "2026-11-12",
+   "fd": "2026-04-27",
+   "app": "19/659072",
+   "applicant": [
+    "ZILO TECHNOLOGY LIMITED"
+   ],
+   "assignee": null,
+   "inv": "Foley; Huw Vaughan et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F8/30;G06F8/35;G06F8/36;G06F8/433;G06F8/75;G06N3/006;G06N3/042;G06N3/08;G06N3/092;G06N5/02;G06N5/022;G06N5/04;G06N5/043;G06N7/01;G06N20/00",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359473-A1": {
+   "guid": "US-20260359473-A1",
+   "title": "Management of Connector Services and Connected Artificial Intelligence Agents for Message Senders",
+   "pd": "2026-11-12",
+   "fd": "2026-07-20",
+   "app": "19/746951",
+   "applicant": [
+    "Airia LLC"
+   ],
+   "assignee": null,
+   "inv": "DeWeese; William et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F16/2237;G06F21/6227;G06F16/2465;G06F16/283",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359186-A1": {
+   "guid": "US-20260359186-A1",
+   "title": "SELF-BENCHMARKING AND ARTIFICIAL INTELLIGENCE CENTER ACCESS FOR <span term=\"agentic\" class=\"highlight18\">AGENTIC</span> AUTOMATION",
+   "pd": "2026-11-12",
+   "fd": "2025-05-08",
+   "app": "19/202965",
+   "applicant": [
+    "UiPath, Inc."
+   ],
+   "assignee": [
+    "UiPath, Inc."
+   ],
+   "inv": "OROS; Andrei Robert",
+   "type": "US-PGPUB",
+   "cpc": "G06F11/3428;G06N3/0475;G06F9/5027;G06F9/5077",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359364-A1": {
+   "guid": "US-20260359364-A1",
+   "title": "CENTRALIZED MULTI-AGENT PLATFORM FOR ACCURATE AND LOW-LATENCY HANDLING OF USER REQUESTS",
+   "pd": "2026-11-12",
+   "fd": "2026-04-28",
+   "app": "19/661409",
+   "applicant": [
+    "GOOGLE LLC"
+   ],
+   "assignee": null,
+   "inv": "Azam; Nayyar et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F16/90332;G06F16/9035;G06F16/90335",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12792509-B2": {
+   "guid": "US-12792509-B2",
+   "title": "Garbage collection analysis prompt engineering",
+   "pd": "2026-11-10",
+   "fd": "2024-04-19",
+   "app": "18/640686",
+   "applicant": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "assignee": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "inv": "Sharma; Mukund Raghav et al.",
+   "type": "USPAT",
+   "cpc": "G06F12/0253;G06F11/3037;G06F11/3409;G06F11/3447;G06F11/3452;G06F11/3466;G06F11/3476",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-12792389-B2": {
+   "guid": "US-12792389-B2",
+   "title": "Generating actions in a computing network using an <span term=\"ai\" class=\"highlight18\">AI</span> <span term=\"agent\" class=\"highlight18\">agent</span>",
+   "pd": "2026-11-10",
+   "fd": "2024-07-12",
+   "app": "18/772077",
+   "applicant": [
+    "MICROSOFT TECHNOLOGY LICENSING, LLC"
+   ],
+   "assignee": [
+    "MICROSOFT TECHNOLOGY LICENSING, LLC"
+   ],
+   "inv": "Agarwal; Sharad et al.",
+   "type": "USPAT",
+   "cpc": "G06F9/45558",
+   "hits": [
+    "PPA-15:AI agent + contain/quarantine/sandbox"
+   ]
+  },
+  "US-20260359703-A1": {
+   "guid": "US-20260359703-A1",
+   "title": "System and method for generating dynamic network <span term=\"sandbox$\" class=\"highlight18\">sandboxes</span> utilizing quantum computing",
+   "pd": "2026-11-12",
+   "fd": "2025-05-06",
+   "app": "19/200166",
+   "applicant": [
+    "Bank of America Corporation"
+   ],
+   "assignee": null,
+   "inv": "Kurian; Manu et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06N10/80;G06F21/53;G06N10/60",
+   "hits": [
+    "PPA-15:malware/malicious + decoy/honeypot + containment"
+   ]
+  },
+  "US-20260387361-A1": {
+   "guid": "US-20260387361-A1",
+   "title": "Software Engine for Abstracting Security Controls In <span term=\"one-way\" class=\"highlight18\">One-Way</span> <span term=\"transfer\" class=\"highlight18\">Transfer</span> Systems",
+   "pd": "2026-12-03",
+   "fd": "2026-04-27",
+   "app": "19/659284",
+   "applicant": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "assignee": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "inv": "MARINO; Peter project et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F21/604",
+   "hits": [
+    "PPA-15:data tagging at entry + one-way gate / data diode"
+   ]
+  },
+  "US-20260390192-A1": {
+   "guid": "US-20260390192-A1",
+   "title": "NETWORK MANAGEMENT SERVICE FOR A RESTRICTED REGION",
+   "pd": "2026-12-03",
+   "fd": "2026-08-10",
+   "app": "19/771219",
+   "applicant": [
+    "Oracle International Corporation"
+   ],
+   "assignee": [
+    "Oracle International Corporation"
+   ],
+   "inv": "Pontual; Murillo et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04L63/0807",
+   "hits": [
+    "PPA-15:data tagging at entry + one-way gate / data diode"
+   ]
+  },
+  "US-12801121-B2": {
+   "guid": "US-12801121-B2",
+   "title": "Process configuration and control system for unmanned casting workshop for primary aluminum and aluminum alloy",
+   "pd": "2026-11-17",
+   "fd": "2024-05-30",
+   "app": "18/678967",
+   "applicant": [
+    "Guiyang Aluminum Magnesium Design &amp; Research Institute Co., Ltd."
+   ],
+   "assignee": [
+    "Guiyang Aluminum Magnesium Design &amp; Research Institute Co., Ltd."
+   ],
+   "inv": "Lu; Hui et al.",
+   "type": "USPAT",
+   "cpc": "G05B19/4155",
+   "hits": [
+    "PPA-15:data tagging at entry + one-way gate / data diode"
+   ]
+  },
+  "US-20260359243-A1": {
+   "guid": "US-20260359243-A1",
+   "title": "SECURE COMPUTING SYSTEM WITH UNIDIRECTIONAL DATA FLOW",
+   "pd": "2026-11-12",
+   "fd": "2025-05-08",
+   "app": "19/202744",
+   "applicant": [
+    "Dasher; Charles"
+   ],
+   "assignee": [
+    "RENDEER SYSTEMS LLC"
+   ],
+   "inv": "Dasher; Charles",
+   "type": "US-PGPUB",
+   "cpc": "G06F13/38",
+   "hits": [
+    "PPA-15:data tagging at entry + one-way gate / data diode"
+   ]
+  },
+  "US-12793047-B2": {
+   "guid": "US-12793047-B2",
+   "title": "Cryptocurrency wallet and cryptocurrency account management",
+   "pd": "2026-11-10",
+   "fd": "2019-02-14",
+   "app": "16/966933",
+   "applicant": [
+    "Galaxy Digital Trading LLC"
+   ],
+   "assignee": [
+    "Galaxy Digital Trading LLC"
+   ],
+   "inv": "Lamesh; Lior",
+   "type": "USPAT",
+   "cpc": "G06F21/57;G06Q20/3678;G06F21/645;G06F21/725;G06Q20/0655;G06Q20/3276;G06Q20/3825;G06Q20/3827;G06Q20/3829;G06Q20/389;G06Q20/405;H04L9/0897;H04L9/3239;H04L9/3255;H04L9/50;H04W12/108;H04W12/77",
+   "hits": [
+    "PPA-15:data tagging at entry + one-way gate / data diode"
+   ]
+  },
+  "US-12792751-B2": {
+   "guid": "US-12792751-B2",
+   "title": "Cross-domain solution architecture",
+   "pd": "2026-11-10",
+   "fd": "2023-04-22",
+   "app": "18/138053",
+   "applicant": [
+    "The Regents of the University of Colorado",
+    "GOVERNMENT OF THE UNITED STATES AS REPRESENTED BY THE SECRETARY OF THE AIR FORCE",
+    "Board of Regents, The University of Texas System",
+    "The United States of America as represented by the Secretary of the Navy"
+   ],
+   "assignee": [
+    "The Regents of the University of Colorado",
+    "GOVERNMENT OF THE UNITED STATES AS REPRESENTED BY THE SECRETARY OF THE AIR FORCE",
+    "Board of Regents, The University of Texas System",
+    "The United States of America as represented by the Secretary of the Navy"
+   ],
+   "inv": "Daughety; Nathan et al.",
+   "type": "USPAT",
+   "cpc": "G06F21/604;G06F21/74",
+   "hits": [
+    "PPA-15:data tagging at entry + one-way gate / data diode"
+   ]
+  },
+  "US-12792434-B2": {
+   "guid": "US-12792434-B2",
+   "title": "Bidirectional application programming interface enabling operational action functionality in <span term=\"one-way\" class=\"highlight18\">one-way</span> <span term=\"transfer\" class=\"highlight18\">transfer</span> systems",
+   "pd": "2026-11-10",
+   "fd": "2024-08-20",
+   "app": "18/809420",
+   "applicant": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "assignee": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "inv": "West; Jeffrey Allen et al.",
+   "type": "USPAT",
+   "cpc": "G06F9/547;H04L63/0245;G06F21/6218;H04L63/0209;H04L63/105;H04L63/20",
+   "hits": [
+    "PPA-15:data tagging at entry + one-way gate / data diode"
+   ]
+  },
+  "US-20260385215-A1": {
+   "guid": "US-20260385215-A1",
+   "title": "Perforation Tool Triggered by Enablers and Laser",
+   "pd": "2026-12-03",
+   "fd": "2025-06-02",
+   "app": "19/225078",
+   "applicant": [
+    "Saudi Arabian Oil Company"
+   ],
+   "assignee": null,
+   "inv": "Batarseh; Sameeh Issa",
+   "type": "US-PGPUB",
+   "cpc": "E21B43/119;E21B43/1185",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-20260391185-A1": {
+   "guid": "US-20260391185-A1",
+   "title": "<span term=\"power\" class=\"highlight18\">POWER</span> AND FIBER RACK MOUNT INTERFACE WITH <span term=\"power\" class=\"highlight18\">POWER</span> ADAPTATION",
+   "pd": "2026-12-03",
+   "fd": "2026-07-21",
+   "app": "19/749401",
+   "applicant": [
+    "CommScope Technologies LLC"
+   ],
+   "assignee": null,
+   "inv": "Hopkinson; Wayne et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/186;H01B11/22;H05K7/20136",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-12813485-B2": {
+   "guid": "US-12813485-B2",
+   "title": "Smart and scalable extreme vacuum cooling for food rapid chill and controlled environmental agriculture",
+   "pd": "2026-12-01",
+   "fd": "2022-12-12",
+   "app": "18/079689",
+   "applicant": [
+    "Culinary Sciences, Inc."
+   ],
+   "assignee": [
+    "Culinary Sciences, Inc."
+   ],
+   "inv": "Cheng; George Shu-Xing et al.",
+   "type": "USPAT",
+   "cpc": "A23B2/805;A23B2/001;A23B2/708;A23B7/0425;A23B7/148;F25D21/14;F25D31/00",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-12816589-B2": {
+   "guid": "US-12816589-B2",
+   "title": "Environmental control and air distribution system and method of using the same",
+   "pd": "2026-12-01",
+   "fd": "2024-02-23",
+   "app": "18/585492",
+   "applicant": [
+    "RHEIA, LLC"
+   ],
+   "assignee": [
+    "RHEIA, LLC"
+   ],
+   "inv": "Poerschke; Andrew et al.",
+   "type": "USPAT",
+   "cpc": "F24F3/044;F24F13/10;F24F13/105;F24F13/14",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power",
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-12816280-B2": {
+   "guid": "US-12816280-B2",
+   "title": "Heat engine that captures and uses waste heat for increased thermal efficiency",
+   "pd": "2026-12-01",
+   "fd": "2025-12-03",
+   "app": "19/408134",
+   "applicant": [
+    "Panarella; Emilio"
+   ],
+   "assignee": null,
+   "inv": "Panarella; Emilio",
+   "type": "USPAT",
+   "cpc": "F01K3/26;F01K3/186",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-12818762-B2": {
+   "guid": "US-12818762-B2",
+   "title": "Pressure-sensitive floor mat alarm clock system",
+   "pd": "2026-12-01",
+   "fd": "2024-09-11",
+   "app": "18/830953",
+   "applicant": [
+    "Windustries Limited"
+   ],
+   "assignee": [
+    "Windustries Limited"
+   ],
+   "inv": "Tam; Yu Hong",
+   "type": "USPAT",
+   "cpc": "G08B21/182",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-20260373493-A1": {
+   "guid": "US-20260373493-A1",
+   "title": "UNIVERSAL THIN PROFILE COLLIMATED RED AND NEAR INFRARED PHOTOTHERAPY PANEL",
+   "pd": "2026-11-26",
+   "fd": "2026-05-19",
+   "app": "19/682042",
+   "applicant": [
+    "MRL IP Holdings LLC"
+   ],
+   "assignee": null,
+   "inv": "CHAVERRI; Scott et al.",
+   "type": "US-PGPUB",
+   "cpc": "A61N5/06",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-20260375879-A1": {
+   "guid": "US-20260375879-A1",
+   "title": "UV EMITTER ASSEMBLY AND MATING RECEPTACLE FOR FLUID TREATMENT SYSTEMS",
+   "pd": "2026-11-26",
+   "fd": "2026-05-15",
+   "app": "19/679293",
+   "applicant": [
+    "LUMINOR Environmental Inc."
+   ],
+   "assignee": null,
+   "inv": "SARCHESE; Michael P.",
+   "type": "US-PGPUB",
+   "cpc": "F21S8/031;F21V19/0005;F21V23/003;F21V23/06;F21V25/04",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-20260362562-A1": {
+   "guid": "US-20260362562-A1",
+   "title": "ADJUSTABLE FAN FOR A COOKING APPLIANCE",
+   "pd": "2026-11-12",
+   "fd": "2025-05-07",
+   "app": "19/200793",
+   "applicant": [
+    "Haier US Appliance Solutions, Inc."
+   ],
+   "assignee": null,
+   "inv": "Chellappan; Bagawathkumar",
+   "type": "US-PGPUB",
+   "cpc": "H05B6/6423;H05B6/6414;H05B6/6435;H05B6/68",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-20260355397-A1": {
+   "guid": "US-20260355397-A1",
+   "title": "MODULAR BREAST PUMP SYSTEM AND COMPONENTS AND USES THEREOF",
+   "pd": "2026-11-12",
+   "fd": "2024-08-30",
+   "app": "19/515092",
+   "applicant": [
+    "Nooshee Inc."
+   ],
+   "assignee": [
+    "Nooshee Inc."
+   ],
+   "inv": "Haft; Laura et al.",
+   "type": "US-PGPUB",
+   "cpc": "A61M1/06;A61M1/064",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-12788406-B2": {
+   "guid": "US-12788406-B2",
+   "title": "Manifold integrated handle assembly for intravascular lithotripsy device",
+   "pd": "2026-11-10",
+   "fd": "2023-02-07",
+   "app": "18/106801",
+   "applicant": [
+    "Boston Scientific Scimed, Inc."
+   ],
+   "assignee": [
+    "BOSTON SCIENTIFIC SCIMED, INC."
+   ],
+   "inv": "Schultheis; Eric et al.",
+   "type": "USPAT",
+   "cpc": "A61B17/12136;A61B17/2202;A61B17/12109;A61B18/26",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-12790932-B2": {
+   "guid": "US-12790932-B2",
+   "title": "Well bore to oceanic diversion of a gas entrainment with prevention and restoration about a well blow out",
+   "pd": "2026-11-10",
+   "fd": "2022-11-04",
+   "app": "17/803746",
+   "applicant": [
+    "Paturu; Sumathi"
+   ],
+   "assignee": [
+    "Sumathi; Paturu"
+   ],
+   "inv": "Paturu; Sumathi",
+   "type": "USPAT",
+   "cpc": "E21B43/0122;E21B43/36;E21B33/064",
+   "hits": [
+    "PPA-16:cable + chambers + optical + power"
+   ]
+  },
+  "US-20260358587-A1": {
+   "guid": "US-20260358587-A1",
+   "title": "Ortho-Direct <span term=\"optical\" class=\"highlight18\">Optical</span> Blind-mate Platform",
+   "pd": "2026-11-12",
+   "fd": "2025-05-09",
+   "app": "19/203387",
+   "applicant": [
+    "Ciena Corporation"
+   ],
+   "assignee": [
+    "Ciena Corporation"
+   ],
+   "inv": "Rivaud; Daniel et al.",
+   "type": "US-PGPUB",
+   "cpc": "G02B6/4284;G02B6/44526;G02B6/423;G02B6/4261;G02B6/44528",
+   "hits": [
+    "PPA-16:hybrid power/optical/cooling cable for data center"
+   ]
+  },
+  "US-20260391892-A1": {
+   "guid": "US-20260391892-A1",
+   "title": "GOLDEN-RATIO SPACED SUPERCONDUCTING FLUX-LOGIC DEVICES, RESONATOR STACKS, REVERSIBLE-COMMIT CONTROL, AND <span term=\"optical\" class=\"highlight18\">OPTICAL</span>-COMB TIMING SYSTEMS",
+   "pd": "2026-12-03",
+   "fd": "2026-06-03",
+   "app": "19/697043",
+   "applicant": [
+    "Washburn; Jonathan"
+   ],
+   "assignee": null,
+   "inv": "Washburn; Jonathan",
+   "type": "US-PGPUB",
+   "cpc": "H10N60/805;H04B10/70;H10N60/12;H10N60/85",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260382016-A1": {
+   "guid": "US-20260382016-A1",
+   "title": "SYSTEMS AND METHODS FOR DETECTING OXIMETRY PARAMETERS OF A USER",
+   "pd": "2026-12-03",
+   "fd": "2024-05-30",
+   "app": "19/490681",
+   "applicant": [
+    "NIRSense, Inc."
+   ],
+   "assignee": [
+    "NIRSense, Inc."
+   ],
+   "inv": "ROUMENGOUS DE FESTES; Thibault Pierre Thierry et al.",
+   "type": "US-PGPUB",
+   "cpc": "A61B5/14552;A61B5/0205;A61B5/0261;A61B5/7203;A61B5/7264",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-12813705-B2": {
+   "guid": "US-12813705-B2",
+   "title": "Ophthalmic examination system, and physiological information capture device and ophthalmic examination method thereof",
+   "pd": "2026-12-01",
+   "fd": "2024-04-16",
+   "app": "18/636701",
+   "applicant": [
+    "GIGA-IMAGE Technology Co., Ltd."
+   ],
+   "assignee": [
+    "GIGA-IMAGE Technology Co., Ltd."
+   ],
+   "inv": "Lin; Chih-Ju et al.",
+   "type": "USPAT",
+   "cpc": "A61B3/145;A61B3/103;A61B3/12",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260376474-A1": {
+   "guid": "US-20260376474-A1",
+   "title": "SYNTHETIC LIGHT FIELD GENERATION AND APPLICATIONS",
+   "pd": "2026-11-26",
+   "fd": "2024-05-24",
+   "app": "19/487198",
+   "applicant": [
+    "Arizona Board of Regents on Behalf of the University of Arizona",
+    "Northwestern University"
+   ],
+   "assignee": null,
+   "inv": "Willomitzer; Florian et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01S17/894;H04N23/957",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260373821-A1": {
+   "guid": "US-20260373821-A1",
+   "title": "METHOD FOR MONITORING A LASER PROCESSING PROCESS, AND LASER PROCESSING SYSTEM",
+   "pd": "2026-11-26",
+   "fd": "2024-05-03",
+   "app": "19/487194",
+   "applicant": [
+    "Precitec GmbH &amp; Co. KG"
+   ],
+   "assignee": [
+    "Precitec GmbH &amp; Co. KG"
+   ],
+   "inv": "Schauer; Erich et al.",
+   "type": "US-PGPUB",
+   "cpc": "B23K26/032;B23K26/702;G01J1/44",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260376221-A1": {
+   "guid": "US-20260376221-A1",
+   "title": "SYNTHETIC CANNABINOID DETECTION",
+   "pd": "2026-11-26",
+   "fd": "2023-12-21",
+   "app": "19/141824",
+   "applicant": [
+    "The University of Bath"
+   ],
+   "assignee": null,
+   "inv": "PUDNEY; Christopher et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01N21/6486;G01N21/643",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-12808805-B2": {
+   "guid": "US-12808805-B2",
+   "title": "System for early detection of plant disease",
+   "pd": "2026-11-24",
+   "fd": "2020-01-28",
+   "app": "17/426143",
+   "applicant": [
+    "RENSSELAER POLYTECHNIC INSTITUTE"
+   ],
+   "assignee": [
+    "Rensselaer Polytechnic Institute"
+   ],
+   "inv": "Majumdar; Zigurts Krishna et al.",
+   "type": "USPAT",
+   "cpc": "G01N21/6486;G06T7/0004;G01J3/0224;G01J3/0256;G01J3/0264;G01J3/0275;G01J3/10;G01J3/28;G01J3/4406",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-12806076-B2": {
+   "guid": "US-12806076-B2",
+   "title": "Microbubble detection",
+   "pd": "2026-11-24",
+   "fd": "2024-05-14",
+   "app": "18/664171",
+   "applicant": [
+    "Stroma Medical Corporation"
+   ],
+   "assignee": [
+    "STROMA MEDICAL CORPORATION"
+   ],
+   "inv": "Homer; Gregg",
+   "type": "USPAT",
+   "cpc": "A61F9/00814;A61F9/00825",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260369384-A1": {
+   "guid": "US-20260369384-A1",
+   "title": "DEVICE AND METHOD TO ASSESS RECTAL EFFLUENT",
+   "pd": "2026-11-19",
+   "fd": "2026-07-24",
+   "app": "19/752687",
+   "applicant": [
+    "MANTA MEDTECH LLC"
+   ],
+   "assignee": [
+    "MANTA MEDTECH LLC"
+   ],
+   "inv": "DAVE; Raju S. et al.",
+   "type": "US-PGPUB",
+   "cpc": "G16H20/40;G01N21/359;G01N21/47;G01N21/59;G01N27/028;G01N33/487;G16H15/00",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260366917-A1": {
+   "guid": "US-20260366917-A1",
+   "title": "DETERMINE TEMPERATURE INFORMATION ON LIGHT SOURCE FROM SPECTRUM DEFORMATION",
+   "pd": "2026-11-19",
+   "fd": "2024-02-22",
+   "app": "19/155278",
+   "applicant": [
+    "TRINAMIX GMBH"
+   ],
+   "assignee": null,
+   "inv": "HUANG; Szu-Yu et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01J3/0286;G01J3/10;G01J3/28;G01J3/2803",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260366918-A1": {
+   "guid": "US-20260366918-A1",
+   "title": "FACTORY OR IN-FIELD CALIBRATION OF THERMO-ELECTRIC AND THERMO-<span term=\"optical\" class=\"highlight18\">OPTICAL</span> PROPERTIES",
+   "pd": "2026-11-19",
+   "fd": "2024-02-22",
+   "app": "19/155280",
+   "applicant": [
+    "TRINAMIX GMBH"
+   ],
+   "assignee": null,
+   "inv": "HUANG; Szu-Yu et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01J3/0286;G01J3/0297;G01J3/10;G01J3/28",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-12800469-B2": {
+   "guid": "US-12800469-B2",
+   "title": "Methods and systems for detecting diffusing single particles",
+   "pd": "2026-11-17",
+   "fd": "2023-11-10",
+   "app": "19/127207",
+   "applicant": [
+    "Wisconsin Alumni Research Foundation",
+    "Cambridge Enterprise Limited"
+   ],
+   "assignee": [
+    "Wisconsin Alumni Research Foundation",
+    "Cambridge Enterprise Limited"
+   ],
+   "inv": "Goldsmith; Randall Howard et al.",
+   "type": "USPAT",
+   "cpc": "G01N15/1434;G01N15/1425;G01N15/1456;G01N15/1484",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-12801210-B2": {
+   "guid": "US-12801210-B2",
+   "title": "Systems and methods for measuring delay in representing body motion in a virtual environment",
+   "pd": "2026-11-17",
+   "fd": "2024-09-19",
+   "app": "18/890607",
+   "applicant": [
+    "TRU Simulation + Training"
+   ],
+   "assignee": [
+    "TRU Simulation + Training"
+   ],
+   "inv": "Lawson; Matthew Edward et al.",
+   "type": "USPAT",
+   "cpc": "G06F3/011;G02B27/017;G06F3/017;G06F3/0304;G06F3/0346;G06T11/00",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-12803697-B2": {
+   "guid": "US-12803697-B2",
+   "title": "ASE idler passband protection for terrestrial <span term=\"optical\" class=\"highlight18\">optical</span> network applications",
+   "pd": "2026-11-17",
+   "fd": "2024-09-30",
+   "app": "18/902074",
+   "applicant": [
+    "Infinera Corp."
+   ],
+   "assignee": [
+    "Infinera Corp."
+   ],
+   "inv": "Buset; Jonathan Michael et al.",
+   "type": "USPAT",
+   "cpc": "H04J14/0221;H04J14/0212",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-12803661-B2": {
+   "guid": "US-12803661-B2",
+   "title": "System, method, and computer program product for recovery of transport system faults in <span term=\"optical\" class=\"highlight18\">optical</span> communications networks",
+   "pd": "2026-11-17",
+   "fd": "2023-12-15",
+   "app": "18/540954",
+   "applicant": [
+    "II-VI Delaware, Inc."
+   ],
+   "assignee": [
+    "II-VI Delaware, Inc."
+   ],
+   "inv": "Wang; Yajun et al.",
+   "type": "USPAT",
+   "cpc": "H04B10/03;H04B10/07955",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260358113-A1": {
+   "guid": "US-20260358113-A1",
+   "title": "REFLECTIVE INTERFEROMETER SYSTEMS AND METHODS THEREOF",
+   "pd": "2026-11-12",
+   "fd": "2026-05-05",
+   "app": "19/668421",
+   "applicant": [
+    "Munro Design &amp; Technologies, LLC"
+   ],
+   "assignee": null,
+   "inv": "POWERS; Samuel J. et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01B9/02075;G01B11/14",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260358263-A1": {
+   "guid": "US-20260358263-A1",
+   "title": "Methods and Apparatus for Classifying Gemstones",
+   "pd": "2026-11-12",
+   "fd": "2025-10-21",
+   "app": "19/364605",
+   "applicant": [
+    "Alam; Mehboob",
+    "Montilla; Absalon James"
+   ],
+   "assignee": null,
+   "inv": "Alam; Mehboob et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01N21/87;G01N21/6456",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260354717-A1": {
+   "guid": "US-20260354717-A1",
+   "title": "SYSTEMS AND METHODS FOR MONITORING PATIENT CONDITION",
+   "pd": "2026-11-12",
+   "fd": "2024-05-30",
+   "app": "19/490742",
+   "applicant": [
+    "NIRSense, Inc."
+   ],
+   "assignee": [
+    "NIRSense, Inc."
+   ],
+   "inv": "RODENHAVER; Daniel C. et al.",
+   "type": "US-PGPUB",
+   "cpc": "A61B5/14552;G01N21/359;A61B5/0002;A61B5/0205;A61B5/14551;A61B5/14553;A61B5/7207;A61B5/7264;A61B5/7282",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor",
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-12788253-B2": {
+   "guid": "US-12788253-B2",
+   "title": "Non-contact rapid diagnosis of illness by laser, infra red, terahertz and/or UV spectroscopy and analysis of water mixture envelope",
+   "pd": "2026-11-10",
+   "fd": "2025-01-11",
+   "app": "19/017632",
+   "applicant": [
+    "Michaeli; David",
+    "Michaeli; Menashe",
+    "Tarasenko; Sviatoslav"
+   ],
+   "assignee": null,
+   "inv": "Michaeli; David et al.",
+   "type": "USPAT",
+   "cpc": "A61B5/0075;A61B5/4064;A61B5/0507;A61B5/7264;A61B5/7267",
+   "hits": [
+    "PPA-17:wavelength-encoded instructions / optical processor"
+   ]
+  },
+  "US-20260386198-A1": {
+   "guid": "US-20260386198-A1",
+   "title": "OCTAVE-SPANNING SINGLE MODE WAVEGUIDE FOR NONLINEAR OPTICS",
+   "pd": "2026-12-03",
+   "fd": "2025-05-27",
+   "app": "19/219372",
+   "applicant": [
+    "The Boeing Company"
+   ],
+   "assignee": null,
+   "inv": "MOHAGEG; Makan",
+   "type": "US-PGPUB",
+   "cpc": "G02B6/0286;G02B6/02004",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260387589-A1": {
+   "guid": "US-20260387589-A1",
+   "title": "<span term=\"photonic\" class=\"highlight18\">PHOTONIC</span> <span term=\"neural\" class=\"highlight18\">NEURAL</span> <span term=\"network\" class=\"highlight18\">NETWORK</span>",
+   "pd": "2026-12-03",
+   "fd": "2026-02-18",
+   "app": "19/543146",
+   "applicant": [
+    "Mitsubishi Electric Research Laboratories, Inc.",
+    "Mitsubishi Electric Corporation"
+   ],
+   "assignee": [
+    "Mitsubishi Electric Research Laboratories, Inc.",
+    "Mitsubishi Electric Corporation"
+   ],
+   "inv": "Koike Akino; Toshiaki et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06N3/067;G06N3/08",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260386553-A1": {
+   "guid": "US-20260386553-A1",
+   "title": "PROJECTION OPTICS FOR <span term=\"optical\" class=\"highlight18\">OPTICAL</span> <span term=\"computing\" class=\"highlight18\">COMPUTING</span>",
+   "pd": "2026-12-03",
+   "fd": "2026-01-27",
+   "app": "19/461497",
+   "applicant": [
+    "Microsoft Technology Licensing, LLC"
+   ],
+   "assignee": null,
+   "inv": "CLEGG; James Hilton et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06E1/00;G02B3/08;G02B27/0922",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12817191-B2": {
+   "guid": "US-12817191-B2",
+   "title": "Optical diffraction element and position adjustment method for optical diffraction element",
+   "pd": "2026-12-01",
+   "fd": "2021-12-08",
+   "app": "18/262911",
+   "applicant": [
+    "Fujikura Ltd."
+   ],
+   "assignee": [
+    "Fujikura Ltd."
+   ],
+   "inv": "Kusaka; Hiroyuki et al.",
+   "type": "USPAT",
+   "cpc": "G02B27/4233;G02F3/00;G06E1/00",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12819786-B2": {
+   "guid": "US-12819786-B2",
+   "title": "Optical frequency sensors based on pre-modulated quadrature-self-heterodyne inteferometry",
+   "pd": "2026-12-01",
+   "fd": "2023-12-01",
+   "app": "18/527210",
+   "applicant": [
+    "Technion Research &amp; Development Foundation Limited"
+   ],
+   "assignee": [
+    "Technion Research &amp; Development Foundation Limited"
+   ],
+   "inv": "Nazarathy; Moshe et al.",
+   "type": "USPAT",
+   "cpc": "H04B10/64;H04B10/60;H04B10/613",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12819785-B2": {
+   "guid": "US-12819785-B2",
+   "title": "Photonic processing systems and methods",
+   "pd": "2026-12-01",
+   "fd": "2024-08-29",
+   "app": "18/818966",
+   "applicant": [
+    "Lightmatter, Inc."
+   ],
+   "assignee": [
+    "Lightmatter, Inc."
+   ],
+   "inv": "Bunandar; Darius et al.",
+   "type": "USPAT",
+   "cpc": "H04B10/548;G02F1/21;H04B10/70;H04B10/801;H04J14/02",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260379560-A1": {
+   "guid": "US-20260379560-A1",
+   "title": "RECONFIGURABLE OPTICAL TRANSCEIVER FOR USE WITH MULTIPLE MODULATION TECHNIQUES",
+   "pd": "2026-11-26",
+   "fd": "2026-07-31",
+   "app": "19/762133",
+   "applicant": [
+    "Marvell Asia Pte Ltd"
+   ],
+   "assignee": null,
+   "inv": "NAGARAJAN; Radhakrishnan et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04B10/516;H04B10/503",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260376593-A1": {
+   "guid": "US-20260376593-A1",
+   "title": "LIGHT-EMITTING ASSEMBLY AND OPTICAL MODULE",
+   "pd": "2026-11-26",
+   "fd": "2026-06-16",
+   "app": "19/710118",
+   "applicant": [
+    "InnoLight Technology (Suzhou) Ltd."
+   ],
+   "assignee": null,
+   "inv": "JI; MENG-XI et al.",
+   "type": "US-PGPUB",
+   "cpc": "G02B6/4296;G02B6/12004;G02B6/125;G02B6/4204",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260376864-A1": {
+   "guid": "US-20260376864-A1",
+   "title": "COMPUTER SYSTEM AND METHOD FOR ASSISTED SETUP OF INSTRUMENTED MACHINE TOOL TABLES INCLUDING A <span term=\"photonics\" class=\"highlight18\">PHOTONICS</span> <span term=\"computer\" class=\"highlight18\">COMPUTER</span> SYSTEM",
+   "pd": "2026-11-26",
+   "fd": "2024-09-09",
+   "app": "18/828531",
+   "applicant": [
+    "Beneficial Machine Tools, LLC"
+   ],
+   "assignee": null,
+   "inv": "Benedict; George et al.",
+   "type": "US-PGPUB",
+   "cpc": "G05B19/4097",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12809228-B2": {
+   "guid": "US-12809228-B2",
+   "title": "Spatial light modulator and <span term=\"optical\" class=\"highlight18\">optical</span> <span term=\"computing\" class=\"highlight18\">computing</span> device",
+   "pd": "2026-11-24",
+   "fd": "2022-11-10",
+   "app": "18/838893",
+   "applicant": [
+    "FUJIKURA LTD."
+   ],
+   "assignee": [
+    "Fujikura Ltd."
+   ],
+   "inv": "Kunai; Yuichiro et al.",
+   "type": "USPAT",
+   "cpc": "G02F3/00;H10B63/10;G02F1/09;G02F1/133512",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12809416-B2": {
+   "guid": "US-12809416-B2",
+   "title": "<span term=\"optical\" class=\"highlight18\">Optical</span> <span term=\"computing\" class=\"highlight18\">computing</span> system with disaggregated memory",
+   "pd": "2026-11-24",
+   "fd": "2023-08-03",
+   "app": "18/364983",
+   "applicant": [
+    "Lightmatter, Inc."
+   ],
+   "assignee": [
+    "Lightmatter, Inc."
+   ],
+   "inv": "Turner; Robert et al.",
+   "type": "USPAT",
+   "cpc": "G06E1/00;G11C13/048;G11C5/04;G11C7/1054;G11C7/1081",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12813299-B2": {
+   "guid": "US-12813299-B2",
+   "title": "Package structure",
+   "pd": "2026-11-24",
+   "fd": "2023-03-30",
+   "app": "18/128988",
+   "applicant": [
+    "Advanced Semiconductor Engineering, Inc."
+   ],
+   "assignee": [
+    "Advanced Semiconductor Engineering, Inc."
+   ],
+   "inv": "Wu; Po-I et al.",
+   "type": "USPAT",
+   "cpc": "H10W70/65;G02B6/12004;G02B6/4274;G02B6/428;H10W40/10;H10W72/20;H10W90/00",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260367664-A1": {
+   "guid": "US-20260367664-A1",
+   "title": "OPTICAL VECTOR MATRIX MULTIPLICATION SYSTEMS WITH HIGH-PRECISION BIT ENCODING",
+   "pd": "2026-11-19",
+   "fd": "2026-05-04",
+   "app": "19/667615",
+   "applicant": [
+    "Neurophos Inc."
+   ],
+   "assignee": [
+    "Neurophos Inc."
+   ],
+   "inv": "Traverso; Andrew J. et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06E3/008",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260370341-A1": {
+   "guid": "US-20260370341-A1",
+   "title": "COHERENT <span term=\"optical\" class=\"highlight18\">OPTICAL</span> <span term=\"computing\" class=\"highlight18\">COMPUTING</span> SYSTEM AND METHOD FOR SOLVING ISING PROBLEMS USING ELECTRO-OPTIC COHERENT ISING MACHINE",
+   "pd": "2026-11-19",
+   "fd": "2026-02-26",
+   "app": "19/550348",
+   "applicant": [
+    "Quanfluence Pvt. Ltd."
+   ],
+   "assignee": null,
+   "inv": "Chattopadhyay; Biman et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04B10/616;H04B10/614;H04B10/63",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260367662-A1": {
+   "guid": "US-20260367662-A1",
+   "title": "BALANCED-INTERFERENCE <span term=\"photonic\" class=\"highlight18\">PHOTONIC</span> <span term=\"processor\" class=\"highlight18\">PROCESSOR</span> WITH EIGHT-TICK RECOGNITION LEDGER ENFORCEMENT",
+   "pd": "2026-11-19",
+   "fd": "2026-05-13",
+   "app": "19/676254",
+   "applicant": [
+    "Washburn; Jonathan"
+   ],
+   "assignee": null,
+   "inv": "Washburn; Jonathan",
+   "type": "US-PGPUB",
+   "cpc": "G06E1/00",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260368038-A1": {
+   "guid": "US-20260368038-A1",
+   "title": "SELF-RESETTING HARDWARE ENFORCEMENT CIRCUIT WITH AUTONOMOUS MULTI-PHASE RECOVERY AND ADAPTIVE BACK-OFF",
+   "pd": "2026-11-19",
+   "fd": "2026-05-13",
+   "app": "19/676361",
+   "applicant": [
+    "Washburn; Jonathan"
+   ],
+   "assignee": null,
+   "inv": "Washburn; Jonathan",
+   "type": "US-PGPUB",
+   "cpc": "G06F11/1441;G06F11/142",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260368492-A1": {
+   "guid": "US-20260368492-A1",
+   "title": "SYSTEMS AND METHODS FOR CONVERSON BETWEEN DIGITAL AND ANALOG FOR <span term=\"photonic\" class=\"highlight18\">PHOTONIC</span> <span term=\"neural\" class=\"highlight18\">NEURAL</span> <span term=\"networks\" class=\"highlight18\">NETWORKS</span>",
+   "pd": "2026-11-19",
+   "fd": "2026-07-15",
+   "app": "19/742294",
+   "applicant": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "assignee": null,
+   "inv": "Lu; You-Cheng et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06N3/0464;G02F1/212;G02F1/225;G06N3/067;G06N3/0675",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12800474-B2": {
+   "guid": "US-12800474-B2",
+   "title": "Customized thin film optical element fabrication system and method",
+   "pd": "2026-11-17",
+   "fd": "2023-01-12",
+   "app": "18/096336",
+   "applicant": [
+    "Halliburton Energy Services, Inc."
+   ],
+   "assignee": [
+    "Halliburton Energy Services, Inc."
+   ],
+   "inv": "Jones; Christopher Michael et al.",
+   "type": "USPAT",
+   "cpc": "C23C14/042;G01N21/01;C23C14/081;C23C14/083;C23C14/30;C23C14/34;C23C14/50;G01N21/17",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12800978-B2": {
+   "guid": "US-12800978-B2",
+   "title": "Light diffractive element, light computing device, and method for producing light diffractive element",
+   "pd": "2026-11-17",
+   "fd": "2022-01-27",
+   "app": "18/274554",
+   "applicant": [
+    "Fujikura Ltd."
+   ],
+   "assignee": [
+    "FUJIKURA LTD."
+   ],
+   "inv": "Kunai; Yuichiro",
+   "type": "USPAT",
+   "cpc": "B82Y20/00;G02F1/292;C09K19/3809;G02B5/18;G06E3/00;G06E3/005",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12802430-B2": {
+   "guid": "US-12802430-B2",
+   "title": "Controller for providing a classification of sensor data for a motor vehicle by means of an <span term=\"optical\" class=\"highlight18\">optical</span> <span term=\"neural\" class=\"highlight18\">neural</span> <span term=\"network\" class=\"highlight18\">network</span>, and method for operating the controller",
+   "pd": "2026-11-17",
+   "fd": "2022-12-07",
+   "app": "18/723311",
+   "applicant": [
+    "Volkswagen Aktiengesellschaft"
+   ],
+   "assignee": [
+    "Volkswagen Aktiengesellschaft"
+   ],
+   "inv": "Kurz; Heiko Gustav",
+   "type": "USPAT",
+   "cpc": "G06V10/82;G06V20/56;G06N3/0499;G06N3/0675",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12800955-B2": {
+   "guid": "US-12800955-B2",
+   "title": "Spatial optical phase modulator and <span term=\"optical\" class=\"highlight18\">optical</span> <span term=\"computing\" class=\"highlight18\">computing</span> device",
+   "pd": "2026-11-17",
+   "fd": "2023-02-01",
+   "app": "18/836163",
+   "applicant": [
+    "FUJIKURA LTD."
+   ],
+   "assignee": [
+    "FUJIKURA LTD."
+   ],
+   "inv": "Kunai; Yuichiro et al.",
+   "type": "USPAT",
+   "cpc": "G02F1/09;G06E1/00;H10N50/20",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12800951-B2": {
+   "guid": "US-12800951-B2",
+   "title": "<span term=\"optical\" class=\"highlight18\">Optical</span> <span term=\"computing\" class=\"highlight18\">computing</span> device with optical coordination between corresponding image sensors and optical phase modulators and method for controlling such <span term=\"optical\" class=\"highlight18\">optical</span> <span term=\"computing\" class=\"highlight18\">computing</span> device",
+   "pd": "2026-11-17",
+   "fd": "2023-02-06",
+   "app": "18/839586",
+   "applicant": [
+    "FUJIKURA LTD."
+   ],
+   "assignee": [
+    "Fujikura Ltd."
+   ],
+   "inv": "Otake; Mamoru et al.",
+   "type": "USPAT",
+   "cpc": "G02F1/011;G06N3/0675;G02B27/10;G06E3/00;G06E3/001;G06G7/60;G06N3/04;G06N3/08",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-20260358670-A1": {
+   "guid": "US-20260358670-A1",
+   "title": "<span term=\"optical\" class=\"highlight18\">OPTICAL</span> <span term=\"computing\" class=\"highlight18\">COMPUTING</span> DEVICE, AND ADJUSTMENT METHOD OF MACH-ZEHNDER INTERFEROMETER IN <span term=\"optical\" class=\"highlight18\">OPTICAL</span> <span term=\"computing\" class=\"highlight18\">COMPUTING</span> DEVICE",
+   "pd": "2026-11-12",
+   "fd": "2026-06-23",
+   "app": "19/716583",
+   "applicant": [
+    "Mitsubishi Electric Corporation"
+   ],
+   "assignee": [
+    "Mitsubishi Electric Corporation"
+   ],
+   "inv": "SHIRAO; Mizuki",
+   "type": "US-PGPUB",
+   "cpc": "G02F1/212;G06N3/0675;G02F1/225;G02F7/00;G06E1/045;G06E3/005;G06N10/40",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12791846-B2": {
+   "guid": "US-12791846-B2",
+   "title": "Diffractive all-<span term=\"optical\" class=\"highlight18\">optical</span> <span term=\"computing\" class=\"highlight18\">computing</span> for quantitative phase imaging",
+   "pd": "2026-11-10",
+   "fd": "2023-01-13",
+   "app": "18/721509",
+   "applicant": [
+    "THE REGENTS OF THE UNIVERSITY OF CALIFORNIA"
+   ],
+   "assignee": [
+    "THE REGENTS OF THE UNIVERSITY OF CALIFORNIA"
+   ],
+   "inv": "Ozcan; Aydogan et al.",
+   "type": "USPAT",
+   "cpc": "G02B21/14;G02B27/4272;G02B27/52;G06N3/06;G06N3/084",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12794553-B2": {
+   "guid": "US-12794553-B2",
+   "title": "Optical transmission system for determining whether optical transmission system is functioning proper and method therefor",
+   "pd": "2026-11-10",
+   "fd": "2024-03-25",
+   "app": "18/616059",
+   "applicant": [
+    "NEC Corporation"
+   ],
+   "assignee": [
+    "NEC Corporation"
+   ],
+   "inv": "Matsumoto; Keiichi et al.",
+   "type": "USPAT",
+   "cpc": "H04B10/071;H04B10/29;H04B10/80;H04J14/052",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12792079-B2": {
+   "guid": "US-12792079-B2",
+   "title": "Method of optical modulation for <span term=\"photonic\" class=\"highlight18\">photonic</span> <span term=\"computing\" class=\"highlight18\">computing</span>",
+   "pd": "2026-11-10",
+   "fd": "2024-06-05",
+   "app": "18/734256",
+   "applicant": [
+    "Advanced Micro Devices, Inc."
+   ],
+   "assignee": [
+    "Advanced Micro Devices, Inc."
+   ],
+   "inv": "Nahmias; Mitchell A.",
+   "type": "USPAT",
+   "cpc": "G06E1/02",
+   "hits": [
+    "PPA-17:optical/photonic processor or computing"
+   ]
+  },
+  "US-12820764-B2": {
+   "guid": "US-12820764-B2",
+   "title": "Performance <span term=\"recover$\" class=\"highlight18\">recovery</span> method for EUV <span term=\"light\" class=\"highlight18\">light</span> generation system, EUV <span term=\"light\" class=\"highlight18\">light</span> generation system, and <span term=\"processor\" class=\"highlight18\">processor</span>",
+   "pd": "2026-12-01",
+   "fd": "2024-10-03",
+   "app": "18/905470",
+   "applicant": [
+    "Gigaphoton Inc."
+   ],
+   "assignee": [
+    "Gigaphoton Inc."
+   ],
+   "inv": "Nishimura; Yuichi et al.",
+   "type": "USPAT",
+   "cpc": "H05G2/009",
+   "hits": [
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-20260371058-A1": {
+   "guid": "US-20260371058-A1",
+   "title": "ELECTRONIC TAG (ETAG) POSITIONING AND INDICATION USING BLUETOOTH LOW <span term=\"energy\" class=\"highlight18\">ENERGY</span> (BLE) MESH LIGHTING INFRASTRUCTURE",
+   "pd": "2026-11-19",
+   "fd": "2026-04-07",
+   "app": "19/641203",
+   "applicant": [
+    "QUALCOMM Incorporated"
+   ],
+   "assignee": null,
+   "inv": "REDDY; Varun Amar et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04W8/005;H04B17/318;H04W64/00",
+   "hits": [
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-12800630-B2": {
+   "guid": "US-12800630-B2",
+   "title": "Resistance-based sensing system configured for low-<span term=\"energy\" class=\"highlight18\">energy</span> consumption",
+   "pd": "2026-11-17",
+   "fd": "2024-03-01",
+   "app": "18/592941",
+   "applicant": [
+    "STMicroelectronics International N.V."
+   ],
+   "assignee": [
+    "STMICROELECTRONICS INTERNATIONAL N.V."
+   ],
+   "inv": "La Rosa; Roberto",
+   "type": "USPAT",
+   "cpc": "G01R27/02;G01R17/02",
+   "hits": [
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-20260355445-A1": {
+   "guid": "US-20260355445-A1",
+   "title": "INTEGRATED SYSTEM AND METHOD FOR AUTOMATED OXYGEN THERAPY MANAGEMENT WITH REMOTE MONITORING AND CONTROL",
+   "pd": "2026-11-12",
+   "fd": "2026-06-30",
+   "app": "19/725709",
+   "applicant": [
+    "HOWARTH; Carrie"
+   ],
+   "assignee": null,
+   "inv": "HOWARTH; Carrie",
+   "type": "US-PGPUB",
+   "cpc": "A61M16/024;G16H20/40;A61B5/0004;A61B5/14551;A61B5/14552;A61B5/4839;A61B5/6826;A61B5/742;A61M16/0051;A61M16/0672;A61M16/0677;A61M16/1005;A61M16/101;A61M16/125;A61M16/16;A61M16/20;A61M16/202;A61M16/204;G16H40/00;G16H40/63;G16H40/67",
+   "hits": [
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-20260361130-A1": {
+   "guid": "US-20260361130-A1",
+   "title": "RECOGNITION-GEOMETRY CROSS-DOMAIN <span term=\"energy\" class=\"highlight18\">ENERGY</span>-<span term=\"harvest$\" class=\"highlight18\">HARVESTING</span> PLATFORM",
+   "pd": "2026-11-12",
+   "fd": "2026-05-12",
+   "app": "19/675130",
+   "applicant": [
+    "Washburn; Jonathan"
+   ],
+   "assignee": null,
+   "inv": "Washburn; Jonathan",
+   "type": "US-PGPUB",
+   "cpc": "H02J50/001;H02J50/005;H02N11/002;H03J1/0058",
+   "hits": [
+    "PPA-17:energy recapture from processor/light",
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260361545-A1": {
+   "guid": "US-20260361545-A1",
+   "title": "TRUSTED EXECUTION ENVIRONMENT SYSTEM AND METHOD FOR EPHEMERAL ROOT OF TRUST USING CARDIAC LIVENESS AND QUANTUM ENTROPY FUSION",
+   "pd": "2026-11-12",
+   "fd": "2026-06-28",
+   "app": "19/722855",
+   "applicant": [
+    "CLARKE; MICHAEL LEE"
+   ],
+   "assignee": null,
+   "inv": "CLARKE; MICHAEL LEE",
+   "type": "US-PGPUB",
+   "cpc": "H04L9/3231;A61B5/117;A61B5/346;H04L9/0869",
+   "hits": [
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-20260358701-A1": {
+   "guid": "US-20260358701-A1",
+   "title": "Continuous Roll-to-Roll Fabrication of Chi-Lattice Metamaterial <span term=\"energy\" class=\"highlight18\">Energy</span>-<span term=\"harvest$\" class=\"highlight18\">Harvesting</span> Sheets",
+   "pd": "2026-11-12",
+   "fd": "2026-05-08",
+   "app": "19/672162",
+   "applicant": [
+    "Washburn; Jonathan"
+   ],
+   "assignee": null,
+   "inv": "Washburn; Jonathan",
+   "type": "US-PGPUB",
+   "cpc": "G03F7/0002;G03F7/16;G03F7/20",
+   "hits": [
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-12788214-B2": {
+   "guid": "US-12788214-B2",
+   "title": "Endoscopic vessel <span term=\"harvest$\" class=\"highlight18\">harvesting</span> with thermal management and augmented reality display",
+   "pd": "2026-11-10",
+   "fd": "2024-03-12",
+   "app": "18/602349",
+   "applicant": [
+    "Terumo Cardiovascular Systems Corporation"
+   ],
+   "assignee": [
+    "Terumo Cardiovascular Systems Corporation"
+   ],
+   "inv": "Geric; project Mark et al.",
+   "type": "USPAT",
+   "cpc": "A61B1/0005;A61B1/046;A61B1/000095;A61B1/044;A61B5/0035;A61B5/015;A61B17/00008;A61B18/1445;A61B18/1482;A61B90/361",
+   "hits": [
+    "PPA-17:energy recapture from processor/light"
+   ]
+  },
+  "US-20260357805-A1": {
+   "guid": "US-20260357805-A1",
+   "title": "METHOD FOR CONTROLLING A COMPRESSOR SYSTEM WITH SEVERAL COMPRESSORS",
+   "pd": "2026-11-12",
+   "fd": "2023-11-09",
+   "app": "19/134769",
+   "applicant": [
+    "KAESER KOMPRESSOREN SE"
+   ],
+   "assignee": null,
+   "inv": "WAGNER; Florian et al.",
+   "type": "US-PGPUB",
+   "cpc": "F04C28/02;F04D25/16;F04B41/06;F04B49/065;F04C18/16;F04C28/06;F04C28/28;F04D27/0269;G05B13/048",
+   "hits": [
+    "PPA-18:equal-length / H-tree distribution"
+   ]
+  },
+  "US-12815134-B1": {
+   "guid": "US-12815134-B1",
+   "title": "Automated drive-through vehicle tire maintenance system",
+   "pd": "2026-12-01",
+   "fd": "2026-02-06",
+   "app": "19/532794",
+   "applicant": [
+    "Carter; George"
+   ],
+   "assignee": null,
+   "inv": "Carter; George",
+   "type": "USPAT",
+   "cpc": "B60S5/04;B60C25/007",
+   "hits": [
+    "PPA-19:mobile/containerized factory or robot construction"
+   ]
+  },
+  "US-12814707-B2": {
+   "guid": "US-12814707-B2",
+   "title": "Autonomous <span term=\"mobile\" class=\"highlight18\">mobile</span> <span term=\"robot$\" class=\"highlight18\">robot</span> pace management system",
+   "pd": "2026-12-01",
+   "fd": "2025-04-07",
+   "app": "19/172448",
+   "applicant": [
+    "GM GLOBAL TECHNOLOGY OPERATIONS LLC"
+   ],
+   "assignee": [
+    "GM GLOBAL TECHNOLOGY OPERATIONS LLC"
+   ],
+   "inv": "Salyer; Macey et al.",
+   "type": "USPAT",
+   "cpc": "B25J9/1666;B25J5/007;B25J9/0093;B25J11/008",
+   "hits": [
+    "PPA-19:mobile/containerized factory or robot construction"
+   ]
+  },
+  "US-12806795-B2": {
+   "guid": "US-12806795-B2",
+   "title": "Smart on-demand marketplace and service delivery for <span term=\"robot$\" class=\"highlight18\">robots</span>",
+   "pd": "2026-11-24",
+   "fd": "2022-11-01",
+   "app": "17/978740",
+   "applicant": [
+    "AT&amp;T Intellectual Property I, L.P."
+   ],
+   "assignee": [
+    "AT&amp;T Intellectual Property I, L.P."
+   ],
+   "inv": "Cui; Zhi et al.",
+   "type": "USPAT",
+   "cpc": "B25J11/008;B25J9/0084;B25J9/16;B25J9/1605;B25J9/161;G05B15/02",
+   "hits": [
+    "PPA-19:mobile/containerized factory or robot construction"
+   ]
+  },
+  "US-12798114-B2": {
+   "guid": "US-12798114-B2",
+   "title": "<span term=\"mobile\" class=\"highlight18\">Mobile</span> <span term=\"robot$\" class=\"highlight18\">robot</span> providing reality capture and metrology grade geometric measurement for supporting surveillance and metrology applications",
+   "pd": "2026-11-17",
+   "fd": "2025-06-09",
+   "app": "19/232134",
+   "applicant": [
+    "HEXAGON ROBOTICS GMBH"
+   ],
+   "assignee": [
+    "HEXAGON ROBOTICS GMBH"
+   ],
+   "inv": "Gohl; Pascal et al.",
+   "type": "USPAT",
+   "cpc": "B25J13/084;B25J5/007;B25J9/162;B25J9/1664;B25J9/1697;G06N3/008",
+   "hits": [
+    "PPA-19:mobile/containerized factory or robot construction"
+   ]
+  },
+  "US-12798110-B2": {
+   "guid": "US-12798110-B2",
+   "title": "Multi-station collaborative <span term=\"robot$\" class=\"highlight18\">robot</span> welding and cutting fabrication system and methods",
+   "pd": "2026-11-17",
+   "fd": "2024-09-08",
+   "app": "18/827784",
+   "applicant": [
+    "Vectis Automation, LLC"
+   ],
+   "assignee": [
+    "Vectis Automation, LLC"
+   ],
+   "inv": "Akey; Andrew et al.",
+   "type": "USPAT",
+   "cpc": "B25J11/005;B25J9/163;B25J13/06",
+   "hits": [
+    "PPA-19:mobile/containerized factory or robot construction"
+   ]
+  },
+  "US-20260385099-A1": {
+   "guid": "US-20260385099-A1",
+   "title": "<span term=\"3d\" class=\"highlight18\">3D</span>-<span term=\"print$\" class=\"highlight18\">Printed</span> Earth Formwork For Reinforced Concrete Construction",
+   "pd": "2026-12-03",
+   "fd": "2024-06-11",
+   "app": "19/493017",
+   "applicant": [
+    "Massachusetts Institute of Technology"
+   ],
+   "assignee": null,
+   "inv": "Curth; Alexander McCormick",
+   "type": "US-PGPUB",
+   "cpc": "E04G9/10;B29C64/106;B29C64/209;B33Y10/00;B33Y30/00;B33Y70/10;B33Y80/00",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-12817351-B2": {
+   "guid": "US-12817351-B2",
+   "title": "Printing 3D objects separated by removable material based on optimized arrangement",
+   "pd": "2026-12-01",
+   "fd": "2023-02-14",
+   "app": "18/168604",
+   "applicant": [
+    "International Business Machines Corporation"
+   ],
+   "assignee": [
+    "International Business Machines Corporation"
+   ],
+   "inv": "Chung; Alan et al.",
+   "type": "USPAT",
+   "cpc": "G05B19/4099",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-12814717-B2": {
+   "guid": "US-12814717-B2",
+   "title": "Method for carrying out industrial working operations within a work environment, and related system",
+   "pd": "2026-12-01",
+   "fd": "2023-06-14",
+   "app": "18/876374",
+   "applicant": [
+    "Comau S.p.A.",
+    "Fincantieri S.p.A."
+   ],
+   "assignee": [
+    "Comau S.p.A."
+   ],
+   "inv": "Ciniello; Francesco et al.",
+   "type": "USPAT",
+   "cpc": "B25J9/1687;B25J9/0081;B25J9/162;B25J9/1697",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-12818302-B2": {
+   "guid": "US-12818302-B2",
+   "title": "<span term=\"robot$\" class=\"highlight18\">Robotic</span> fleet resource provisioning",
+   "pd": "2026-12-01",
+   "fd": "2022-12-02",
+   "app": "18/061409",
+   "applicant": [
+    "Strong Force VCN Portfolio 2019, LLC"
+   ],
+   "assignee": [
+    "STRONG FORCE VCN PORTFOLIO 2019, LLC"
+   ],
+   "inv": "Cella; Charles H. et al.",
+   "type": "USPAT",
+   "cpc": "G05B13/0265;B25J9/161;B25J9/163;B25J9/1674;B25J9/1679;G05B23/0281;G05D1/69;G06F9/5055;G06Q10/06316;G06Q10/087",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-20260374003-A1": {
+   "guid": "US-20260374003-A1",
+   "title": "LOCOMOTIVE <span term=\"3d\" class=\"highlight18\">3D</span> <span term=\"print$\" class=\"highlight18\">PRINTING</span> SYSTEM ON HOLLOW <span term=\"structure$\" class=\"highlight18\">STRUCTURE</span>",
+   "pd": "2026-11-26",
+   "fd": "2025-05-22",
+   "app": "19/215830",
+   "applicant": [
+    "International Business Machines Corporation"
+   ],
+   "assignee": null,
+   "inv": "RAKSHIT; Sarbajit Kumar et al.",
+   "type": "US-PGPUB",
+   "cpc": "B29C64/25;B29C64/393",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-20260366933-A1": {
+   "guid": "US-20260366933-A1",
+   "title": "PIEZORESISTIVE TACTILE SENSOR",
+   "pd": "2026-11-19",
+   "fd": "2026-05-14",
+   "app": "19/677914",
+   "applicant": [
+    "Analog Devices, Inc."
+   ],
+   "assignee": null,
+   "inv": "Lu; Wenjie et al.",
+   "type": "US-PGPUB",
+   "cpc": "G01L1/18;G01L5/009",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-20260366954-A1": {
+   "guid": "US-20260366954-A1",
+   "title": "<span term=\"robot$\" class=\"highlight18\">ROBOTIC</span> SHOCK TESTING SYSTEM AND METHOD OF USE",
+   "pd": "2026-11-19",
+   "fd": "2025-05-16",
+   "app": "19/210776",
+   "applicant": [
+    "Raytheon Company"
+   ],
+   "assignee": null,
+   "inv": "Miller; Robin Mihekun",
+   "type": "US-PGPUB",
+   "cpc": "G01M7/08;B25J9/1633;B25J9/1679;B25J13/085;B25J19/0091",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-20260365577-A1": {
+   "guid": "US-20260365577-A1",
+   "title": "<span term=\"3d\" class=\"highlight18\">3D</span> <span term=\"print$\" class=\"highlight18\">PRINTABLE</span> CEMENT BASED MATERIALS WITH GRAPHENE",
+   "pd": "2026-11-19",
+   "fd": "2026-05-14",
+   "app": "19/677321",
+   "applicant": [
+    "HydroGraph Clean Power Inc.",
+    "Arizona Board of Regents on behalf of Arizona State University"
+   ],
+   "assignee": null,
+   "inv": "Divigalpitiya; Ranjith et al.",
+   "type": "US-PGPUB",
+   "cpc": "C04B24/405;B28B1/001;B33Y10/00;B33Y30/00;B33Y70/10;C04B24/283;C04B28/04",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-20260366313-A1": {
+   "guid": "US-20260366313-A1",
+   "title": "Construction <span term=\"3d\" class=\"highlight18\">3D</span> <span term=\"print$\" class=\"highlight18\">Printer</span> for Printing <span term=\"structure$\" class=\"highlight18\">Structures</span> Without Utilizing a Gantry, and System Including the Same",
+   "pd": "2026-11-19",
+   "fd": "2026-04-21",
+   "app": "19/653576",
+   "applicant": [
+    "VeruStruct, P.B.C."
+   ],
+   "assignee": null,
+   "inv": "CALLEGARI; Nicholas Paul et al.",
+   "type": "US-PGPUB",
+   "cpc": "E04G21/04;B33Y10/00;B33Y30/00;B33Y40/20;B33Y50/02;B33Y80/00",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-20260357592-A1": {
+   "guid": "US-20260357592-A1",
+   "title": "Method and System for Operating a <span term=\"building$\" class=\"highlight18\">Building</span> Material System",
+   "pd": "2026-11-12",
+   "fd": "2023-09-22",
+   "app": "19/120892",
+   "applicant": [
+    "Putzmeister Engineering GmbH"
+   ],
+   "assignee": null,
+   "inv": "DUERR; Hans-Bernd et al.",
+   "type": "US-PGPUB",
+   "cpc": "E04G21/0436;E04G21/0463;B28B1/001;B28B17/0081;B29C64/106;B29C64/227;B29C64/393;B33Y10/00;B33Y30/00;B33Y50/02",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-12789455-B2": {
+   "guid": "US-12789455-B2",
+   "title": "Powder fusion three-dimensional <span term=\"additive\" class=\"highlight18\">additive</span> <span term=\"manufactur$\" class=\"highlight18\">manufacturing</span> system configured to dynamically adjust alignment of powder bed position in real time",
+   "pd": "2026-11-10",
+   "fd": "2024-07-01",
+   "app": "18/760147",
+   "applicant": [
+    "International Business Machines Corporation"
+   ],
+   "assignee": [
+    "International Business Machines Corporation"
+   ],
+   "inv": "Rakshit; Sarbajit Kumar et al.",
+   "type": "USPAT",
+   "cpc": "B22F10/28;B29C64/245;B22F10/37;B22F10/40;B22F12/30;B29C64/153;B29C64/25;B29C64/386;B33Y10/00;B33Y30/00;B33Y50/02",
+   "hits": [
+    "PPA-19:construction 3D printing robot on site"
+   ]
+  },
+  "US-20260389662-A1": {
+   "guid": "US-20260389662-A1",
+   "title": "METHOD FOR DETERMINING AT LEAST ONE SYSTEM PARAMETER OF A PHOTOVOLTAIC SYSTEM",
+   "pd": "2026-12-03",
+   "fd": "2023-04-06",
+   "app": "19/120371",
+   "applicant": [
+    "Sauer; Thomas C."
+   ],
+   "assignee": null,
+   "inv": "Sauer; Thomas C.",
+   "type": "US-PGPUB",
+   "cpc": "H02S50/10",
+   "hits": [
+    "PPA-19:airship / heavy lift carrying modules"
+   ]
+  },
+  "US-20260374455-A1": {
+   "guid": "US-20260374455-A1",
+   "title": "<span term=\"payload\" class=\"highlight18\">PAYLOAD</span> COMMUNICATION SYSTEM",
+   "pd": "2026-11-26",
+   "fd": "2026-05-22",
+   "app": "19/686466",
+   "applicant": [
+    "Perennial Autonomy, LLC"
+   ],
+   "assignee": null,
+   "inv": "ROACH; Kevin et al.",
+   "type": "US-PGPUB",
+   "cpc": "B64D5/00;B64B1/40",
+   "hits": [
+    "PPA-19:airship / heavy lift carrying modules"
+   ]
+  },
+  "US-20260379537-A1": {
+   "guid": "US-20260379537-A1",
+   "title": "<span term=\"lighter-than-air\" class=\"highlight18\">LIGHTER-THAN-AIR</span> AIRCRAFT BACKHAUL COMMUNICATION SYSTEM",
+   "pd": "2026-11-26",
+   "fd": "2026-05-22",
+   "app": "19/686475",
+   "applicant": [
+    "Perennial Autonomy, LLC"
+   ],
+   "assignee": null,
+   "inv": "ROACH; Kevin et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04B7/18521;H04B7/18515;H04B7/18526",
+   "hits": [
+    "PPA-19:airship / heavy lift carrying modules"
+   ]
+  },
+  "US-20260374440-A1": {
+   "guid": "US-20260374440-A1",
+   "title": "ALTITUDE CONTROLLER",
+   "pd": "2026-11-26",
+   "fd": "2026-05-22",
+   "app": "19/686468",
+   "applicant": [
+    "Perennial Autonomy, LLC"
+   ],
+   "assignee": null,
+   "inv": "ROACH; Kevin et al.",
+   "type": "US-PGPUB",
+   "cpc": "B64B1/70;B64B1/62;G05D1/48",
+   "hits": [
+    "PPA-19:airship / heavy lift carrying modules"
+   ]
+  },
+  "US-20260383369-A1": {
+   "guid": "US-20260383369-A1",
+   "title": "METHOD FOR ASSEMBLING AND METHOD FOR DISASSEMBLING PARALLEL LINK <span term=\"robot$\" class=\"highlight18\">ROBOT</span>",
+   "pd": "2026-12-03",
+   "fd": "2023-01-23",
+   "app": "19/130385",
+   "applicant": [
+    "FANUC CORPORATION"
+   ],
+   "assignee": [
+    "FANUC CORPORATION"
+   ],
+   "inv": "SUGASAWA; Kounosuke",
+   "type": "US-PGPUB",
+   "cpc": "B23P21/00;B25J9/1065",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-20260383426-A1": {
+   "guid": "US-20260383426-A1",
+   "title": "METHOD FOR ASSEMBLING, METHOD FOR TRANSPORTING, METHOD FOR DISASSEMBLING, AND ASSEMBLY SET FOR PARALLEL LINK <span term=\"robot$\" class=\"highlight18\">ROBOT</span>",
+   "pd": "2026-12-03",
+   "fd": "2023-01-23",
+   "app": "19/130393",
+   "applicant": [
+    "FANUC CORPORATION"
+   ],
+   "assignee": [
+    "FANUC CORPORATION"
+   ],
+   "inv": "SUGASAWA; Kounosuke",
+   "type": "US-PGPUB",
+   "cpc": "B25J9/0051;B25J19/0025;B25J19/007",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-20260372783-A1": {
+   "guid": "US-20260372783-A1",
+   "title": "HANDS FREE SHARPS DEVICE CARTRIDGE LOADER MECHANISM",
+   "pd": "2026-11-26",
+   "fd": "2025-07-14",
+   "app": "19/268788",
+   "applicant": [
+    "Nano Surgical Inc."
+   ],
+   "assignee": null,
+   "inv": "HACKER; Steven",
+   "type": "US-PGPUB",
+   "cpc": "A61B17/3213;A61B17/3215",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-12806729-B2": {
+   "guid": "US-12806729-B2",
+   "title": "Trowel-grinder-polisher machines",
+   "pd": "2026-11-24",
+   "fd": "2018-08-11",
+   "app": "15/998372",
+   "applicant": [
+    "Craft; Curtis",
+    "Kemeny; Zoltan"
+   ],
+   "assignee": [
+    "POWER TROWEL GRINDING INDUSTRY, LLC"
+   ],
+   "inv": "Craft; Curtis et al.",
+   "type": "USPAT",
+   "cpc": "B24B7/186;B24B27/0076;B24B47/12;B24B49/003;B24B49/12;B24B55/052;B24B57/02;B24D7/066;B24D7/10",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-12806303-B2": {
+   "guid": "US-12806303-B2",
+   "title": "Air cleaning and disinfection <span term=\"robot$\" class=\"highlight18\">robot</span> and operating method the same",
+   "pd": "2026-11-24",
+   "fd": "2023-09-29",
+   "app": "18/374949",
+   "applicant": [
+    "HDHyundai Robotics Co., Ltd."
+   ],
+   "assignee": [
+    "HDHYUNDAI ROBOTICS CO., LTD."
+   ],
+   "inv": "Kim; Tae Hyun et al.",
+   "type": "USPAT",
+   "cpc": "A61L9/14;F24F8/108;B25J5/007;B25J11/0085;F24F8/15;F24F8/20;G05D1/0231",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-20260364594-A1": {
+   "guid": "US-20260364594-A1",
+   "title": "LARGE-SCALE CELL CULTURE ROOM HARVEST FLASK",
+   "pd": "2026-11-19",
+   "fd": "2025-05-13",
+   "app": "19/206618",
+   "applicant": [
+    "CellFabs Inc."
+   ],
+   "assignee": [
+    "CellFabs Inc."
+   ],
+   "inv": "Chiou; Yun-Shu et al.",
+   "type": "US-PGPUB",
+   "cpc": "B01L3/5021",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-20260365419-A1": {
+   "guid": "US-20260365419-A1",
+   "title": "MODULAR CONTAINER SYSTEM FOR VEHICLES",
+   "pd": "2026-11-19",
+   "fd": "2026-05-18",
+   "app": "19/680473",
+   "applicant": [
+    "Tesseract Ventures, LLC"
+   ],
+   "assignee": [
+    "Tesseract Ventures, LLC"
+   ],
+   "inv": "Boucard; John",
+   "type": "US-PGPUB",
+   "cpc": "B65D90/0073;B65D85/68;B65D90/02",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-20260364824-A1": {
+   "guid": "US-20260364824-A1",
+   "title": "<span term=\"robot$\" class=\"highlight18\">ROBOT</span>",
+   "pd": "2026-11-19",
+   "fd": "2022-12-08",
+   "app": "19/121034",
+   "applicant": [
+    "LG Electronics Inc."
+   ],
+   "assignee": null,
+   "inv": "CHOI; Dongkyu et al.",
+   "type": "US-PGPUB",
+   "cpc": "B25J17/00;B62D57/028;B25J5/007;B25J9/08;B25J11/008;B25J19/005",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-20260363508-A1": {
+   "guid": "US-20260363508-A1",
+   "title": "<span term=\"robot$\" class=\"highlight18\">ROBOT</span> CLEANER",
+   "pd": "2026-11-19",
+   "fd": "2026-07-24",
+   "app": "19/753499",
+   "applicant": [
+    "SAMSUNG ELECTRONICS CO., LTD."
+   ],
+   "assignee": [
+    "SAMSUNG ELECTRONICS CO., LTD."
+   ],
+   "inv": "CHOI; Hongseok et al.",
+   "type": "US-PGPUB",
+   "cpc": "A47L11/282;A47L13/16;A47L11/16;A47L11/40;A47L11/4036;A47L11/4038",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-20260355932-A1": {
+   "guid": "US-20260355932-A1",
+   "title": "<span term=\"robot$\" class=\"highlight18\">ROBOTS</span> FOR SERVICING METAL EQUIPMENT",
+   "pd": "2026-11-12",
+   "fd": "2026-07-20",
+   "app": "19/747530",
+   "applicant": [
+    "Saudi Arabian Oil Company"
+   ],
+   "assignee": [
+    "Saudi Arabian Oil Company"
+   ],
+   "inv": "Khathami; Tariq A. et al.",
+   "type": "US-PGPUB",
+   "cpc": "B25J5/007;B62D57/024;B25J19/026;B62D57/04",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-12789692-B2": {
+   "guid": "US-12789692-B2",
+   "title": "Delivery <span term=\"robot$\" class=\"highlight18\">robot</span>",
+   "pd": "2026-11-10",
+   "fd": "2024-04-26",
+   "app": "18/647980",
+   "applicant": [
+    "LG ELECTRONICS INC."
+   ],
+   "assignee": [
+    "BEAR ROBOTICS KOREA, INC."
+   ],
+   "inv": "Jang; Changyong et al.",
+   "type": "USPAT",
+   "cpc": "B25J11/008;B25J19/02;B60P3/007;E05F15/75;G06Q10/083",
+   "hits": [
+    "PPA-19:modular robot / reconfigurable robots coupling"
+   ]
+  },
+  "US-20260391201-A1": {
+   "guid": "US-20260391201-A1",
+   "title": "TWO-PHASE <span term=\"cold\" class=\"highlight18\">COLD</span> <span term=\"plate\" class=\"highlight18\">PLATE</span> WITH BOILING ENHANCEMENT SURFACE",
+   "pd": "2026-12-03",
+   "fd": "2026-05-21",
+   "app": "19/684303",
+   "applicant": [
+    "Vertiv Corporation"
+   ],
+   "assignee": null,
+   "inv": "Tipton; Russell C. et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20327;H05K7/20809",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-20260380735-A1": {
+   "guid": "US-20260380735-A1",
+   "title": "<span term=\"cold\" class=\"highlight18\">COLD</span> <span term=\"plate$\" class=\"highlight18\">PLATES</span>",
+   "pd": "2026-11-26",
+   "fd": "2026-03-15",
+   "app": "19/567249",
+   "applicant": [
+    "VERTIV CORPORATION"
+   ],
+   "assignee": [
+    "VERTIV CORPORATION"
+   ],
+   "inv": "PAITHANE; MANOJ J. et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20254;H05K7/20272",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-20260380736-A1": {
+   "guid": "US-20260380736-A1",
+   "title": "HIGH THERMAL CONDUCTIVITY <span term=\"cold\" class=\"highlight18\">COLD</span> <span term=\"plate\" class=\"highlight18\">PLATE</span> WITH <span term=\"fin$\" class=\"highlight18\">FINS</span> FOR A SEMICONDUCTOR, OPTICAL, ELECTRONIC, OR QUANTUM COMPUTING DEVICE",
+   "pd": "2026-11-26",
+   "fd": "2026-05-14",
+   "app": "19/677046",
+   "applicant": [
+    "II-VI Delaware, Inc."
+   ],
+   "assignee": null,
+   "inv": "Murano; Robert et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20254;H05K7/20272",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-20260380737-A1": {
+   "guid": "US-20260380737-A1",
+   "title": "COOLING APPARATUS AND PROJECTOR",
+   "pd": "2026-11-26",
+   "fd": "2026-05-22",
+   "app": "19/685456",
+   "applicant": [
+    "SEIKO EPSON CORPORATION"
+   ],
+   "assignee": null,
+   "inv": "KADOTANI; Masato et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20254;G03B21/16;H05K7/20272",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-20260364779-A1": {
+   "guid": "US-20260364779-A1",
+   "title": "MAGNETIC CONTROL SYSTEM FOR MICROROBOT MANIPULATION",
+   "pd": "2026-11-19",
+   "fd": "2026-05-13",
+   "app": "19/676412",
+   "applicant": [
+    "Applied Research Associates, Inc."
+   ],
+   "assignee": null,
+   "inv": "Rogowski; Louis William et al.",
+   "type": "US-PGPUB",
+   "cpc": "A61B34/30;B25J9/0009;A61B34/73;B25J9/1694;H01F7/06;H01F7/18;H01F7/20;H01F7/206;H01F38/14",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-20260371527-A1": {
+   "guid": "US-20260371527-A1",
+   "title": "COMPUTER COOLING SYSTEM WITH FREE COOLING",
+   "pd": "2026-11-19",
+   "fd": "2026-05-13",
+   "app": "19/676578",
+   "applicant": [
+    "Tyco Fire &amp; Security GmbH"
+   ],
+   "assignee": null,
+   "inv": "Sheaffer; Bryson Lee et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20327;H05K7/20318;H05K7/20354;H05K7/20818",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-12804798-B2": {
+   "guid": "US-12804798-B2",
+   "title": "<span term=\"cold\" class=\"highlight18\">Cold</span> <span term=\"plate\" class=\"highlight18\">plate</span> having opening and related systems",
+   "pd": "2026-11-17",
+   "fd": "2022-08-16",
+   "app": "18/683754",
+   "applicant": [
+    "Tesla, Inc."
+   ],
+   "assignee": [
+    "Tesla, Inc."
+   ],
+   "inv": "Nasr; Mohamed Haitham Helmy et al.",
+   "type": "USPAT",
+   "cpc": "H05K1/0204;H05K7/20254;G06F1/20;H05K1/181",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-20260362658-A1": {
+   "guid": "US-20260362658-A1",
+   "title": "POWER SUPPLY DEVICE AND POWER SUPPLY SYSTEM",
+   "pd": "2026-11-12",
+   "fd": "2025-06-02",
+   "app": "19/225220",
+   "applicant": [
+    "CHICONY POWER TECHNOLOGY CO., LTD."
+   ],
+   "assignee": null,
+   "inv": "HSIAO; Yung Hung et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20927;H05K1/0203;H05K7/20436;H05K7/209",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-20260362635-A1": {
+   "guid": "US-20260362635-A1",
+   "title": "MICRO-<span term=\"channel$\" class=\"highlight18\">CHANNEL</span> <span term=\"cold\" class=\"highlight18\">COLD</span> <span term=\"plate\" class=\"highlight18\">PLATE</span> FOR POWER MODULE COOLING",
+   "pd": "2026-11-12",
+   "fd": "2025-05-09",
+   "app": "19/203950",
+   "applicant": [
+    "FORD GLOBAL TECHNOLOGIES, LLC"
+   ],
+   "assignee": null,
+   "inv": "GUPTA; Man Prakash et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05K7/20254;H05K7/20272;H05K7/2039;H05K7/20927",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-20260356224-A1": {
+   "guid": "US-20260356224-A1",
+   "title": "COOLING SYSTEM OF CHARGING SYSTEM AND CONTROL METHOD FOR COOLING SYSTEM",
+   "pd": "2026-11-12",
+   "fd": "2023-11-28",
+   "app": "19/125293",
+   "applicant": [
+    "GUOCHUANG INNOVATION CENTER OF MOBILE ENERGY (JIANGSU) CO., LTD."
+   ],
+   "assignee": [
+    "GUOCHUANG INNOVATION CENTER OF MOBILE ENERGY (JIANGSU) CO., LTD."
+   ],
+   "inv": "Tsai; Hsien-Yi et al.",
+   "type": "US-PGPUB",
+   "cpc": "B60L53/302;H05K7/20;H05K7/20309;H05K7/20318;H05K7/20327;H05K7/20354;H05K7/20381",
+   "hits": [
+    "PN-3:cold plate / liquid cooling block with fins + pump"
+   ]
+  },
+  "US-20260375993-A1": {
+   "guid": "US-20260375993-A1",
+   "title": "METHOD FOR PRODUCING A BINDER USING THERMAL ENERGY, AND METHOD FOR DRYING PANELS PRODUCED USING A BINDER IN A DRYING DEVICE",
+   "pd": "2026-11-26",
+   "fd": "2023-11-18",
+   "app": "19/131047",
+   "applicant": [
+    "GRENZEBACH BSH GMBH"
+   ],
+   "assignee": [
+    "GRENZEBACH BSH GMBH"
+   ],
+   "inv": "STRAETMANS; Christoph",
+   "type": "US-PGPUB",
+   "cpc": "F26B3/04;F25B30/00;F26B21/55;F27D17/10",
+   "hits": [
+    "PN-6:steam + heat pump building"
+   ]
+  },
+  "US-12808307-B2": {
+   "guid": "US-12808307-B2",
+   "title": "Synergistic <span term=\"heat\" class=\"highlight18\">heat</span> <span term=\"pump$\" class=\"highlight18\">pumped</span> thermal storage and flexible carbon capture system",
+   "pd": "2026-11-24",
+   "fd": "2022-10-25",
+   "app": "18/704419",
+   "applicant": [
+    "Colorado State University Research Foundation",
+    "Bright Generation Holdings LLP"
+   ],
+   "assignee": [
+    "Colorado State University Research Foundation"
+   ],
+   "inv": "Bandhauer; Todd M. et al.",
+   "type": "USPAT",
+   "cpc": "F01K3/12;F01K17/025;F01K23/10;F02C6/04;F02C6/14;F02C6/18",
+   "hits": [
+    "PN-6:steam + heat pump building"
+   ]
+  },
+  "US-20260357722-A1": {
+   "guid": "US-20260357722-A1",
+   "title": "<span term=\"steam\" class=\"highlight18\">STEAM</span> ACCUMULATOR POWER PLANT AND METHOD FOR OPERATING SAME",
+   "pd": "2026-11-12",
+   "fd": "2024-07-19",
+   "app": "19/515481",
+   "applicant": [
+    "Siemens Energy Global GmbH &amp; Co. KG"
+   ],
+   "assignee": [
+    "Siemens Energy Global GmbH &amp; Co. KG"
+   ],
+   "inv": "Friedrich; Thorsten et al.",
+   "type": "US-PGPUB",
+   "cpc": "F01K1/04;F01K3/12;F01K3/008;F01K3/14;F22G1/16;F28D20/0034",
+   "hits": [
+    "PN-6:steam + heat pump building"
+   ]
+  },
+  "US-20260365927-A1": {
+   "guid": "US-20260365927-A1",
+   "title": "REPURPOSING FLUIDIZED CATALYTIC CRACKING (FCC) SYSTEMS TO GENERATE RENEWABLE FUEL INTERMEDIATE COMPOSITIONS",
+   "pd": "2026-11-19",
+   "fd": "2026-07-22",
+   "app": "19/750952",
+   "applicant": [
+    "CHEVRON U.S.A. INC."
+   ],
+   "assignee": [
+    "CHEVRON U.S.A. INC."
+   ],
+   "inv": "HOMMELTOFT; Sven Ivar et al.",
+   "type": "US-PGPUB",
+   "cpc": "C10G3/57;C10G11/182;B01D45/16;B01J8/003;B01J8/0055;B01J8/1863;B01J8/26;B01J8/28;B01J21/04;B01J23/02;B01J23/92;B01J38/02;C10G3/44;C10G3/48;C10G3/62;C10G11/04;C10G51/026",
+   "hits": [
+    "PN-6:vacuum / sub-atmospheric steam heating"
+   ]
+  },
+  "US-20260390750-A1": {
+   "guid": "US-20260390750-A1",
+   "title": "SYSTEMS AND METHODS FOR AI-DRIVEN POLICY ORCHESTRATION: ADAPTIVE AGENTS FOR REAL-TIME AUTONOMOUS 5G/6G NETWORK OPTIMIZATION",
+   "pd": "2026-12-03",
+   "fd": "2025-05-27",
+   "app": "19/219615",
+   "applicant": [
+    "ODINELABS INC"
+   ],
+   "assignee": null,
+   "inv": "KAYTAZ; Umuralp et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04W24/02;H04W24/08",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260390727-A1": {
+   "guid": "US-20260390727-A1",
+   "title": "Ultra-Wide Band Node Path Orchestration with Perishable Token Validation for Secure <span term=\"device$\" class=\"highlight18\">Device-to-Edge</span> Data Transfer",
+   "pd": "2026-12-03",
+   "fd": "2026-08-04",
+   "app": "19/764552",
+   "applicant": [
+    "Bank of America Corporation"
+   ],
+   "assignee": null,
+   "inv": "Sanghvi; Siten et al.",
+   "type": "US-PGPUB",
+   "cpc": "H04W12/106;H04L9/3213;H04L63/123;H04W12/64",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260387822-A1": {
+   "guid": "US-20260387822-A1",
+   "title": "DISTRIBUTED <span term=\"ledger\" class=\"highlight18\">LEDGER</span> SYSTEMS, METHODS AND <span term=\"device$\" class=\"highlight18\">DEVICES</span>",
+   "pd": "2026-12-03",
+   "fd": "2026-08-11",
+   "app": "19/772818",
+   "applicant": [
+    "Higgins; Christopher Lyndon"
+   ],
+   "assignee": null,
+   "inv": "Higgins; Christopher Lyndon et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06Q20/3825;G06Q20/38215;G06Q20/3827;G06Q20/4014",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260386934-A1": {
+   "guid": "US-20260386934-A1",
+   "title": "<span term=\"device$\" class=\"highlight18\">Device</span>, System and Methods for Detection and Correction of Data Retrieval Drift",
+   "pd": "2026-12-03",
+   "fd": "2026-04-02",
+   "app": "19/637714",
+   "applicant": [
+    "Moosman; Elias"
+   ],
+   "assignee": null,
+   "inv": "Moosman; Elias",
+   "type": "US-PGPUB",
+   "cpc": "G06F11/0787;G06F11/073",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-12820438-B2": {
+   "guid": "US-12820438-B2",
+   "title": "Movement verification system and method",
+   "pd": "2026-12-01",
+   "fd": "2024-08-20",
+   "app": "18/809920",
+   "applicant": [
+    "SweatCo Limited"
+   ],
+   "assignee": [
+    "SweatCo Limited"
+   ],
+   "inv": "Fomenko; Oleg et al.",
+   "type": "USPAT",
+   "cpc": "H04W12/033;G01C22/006;H04L9/3213",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-12818062-B2": {
+   "guid": "US-12818062-B2",
+   "title": "Methods, architectures, apparatuses and systems directed to application-aware computing and communication management in a blockchain system",
+   "pd": "2026-12-01",
+   "fd": "2023-11-03",
+   "app": "19/126795",
+   "applicant": [
+    "InterDigital Patent Holdings, Inc."
+   ],
+   "assignee": [
+    "InterDigital Patent Holdings, Inc."
+   ],
+   "inv": "Li; Xu et al.",
+   "type": "USPAT",
+   "cpc": "G06F21/64;G06F21/602",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260380241-A1": {
+   "guid": "US-20260380241-A1",
+   "title": "METHODS FOR IDENTIFYING ITEMS IN CLOSE PROXIMITY TO A MOBILE <span term=\"device$\" class=\"highlight18\">DEVICE</span> OR WITHIN A DIGITAL IMAGE",
+   "pd": "2026-11-26",
+   "fd": "2026-04-23",
+   "app": "19/655796",
+   "applicant": [
+    "Avery Dennison Retail Information Services LLC"
+   ],
+   "assignee": null,
+   "inv": "BLECKMANN; Frederick",
+   "type": "US-PGPUB",
+   "cpc": "H04W4/023;G06K7/10306;H04W4/029",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260378274-A1": {
+   "guid": "US-20260378274-A1",
+   "title": "APPARATUS AND METHODS FOR COLLECTING AND/OR FOR RECAPTURING GASES, MATERIALS, AND/OR SUBSTANCES, AND FOR GENERATING ELECTRICITY AND/OR ELECTRICAL <span term=\"power\" class=\"highlight18\">POWER</span> FROM THE SAME",
+   "pd": "2026-11-26",
+   "fd": "2026-07-30",
+   "app": "19/760061",
+   "applicant": [
+    "JOAO; RAYMOND ANTHONY",
+    "MCCONAUGHEY; STEVEN DUANE",
+    "JOAO; GREGORY THOMAS",
+    "LONDON; ROGER DAVID"
+   ],
+   "assignee": null,
+   "inv": "JOAO; RAYMOND ANTHONY et al.",
+   "type": "US-PGPUB",
+   "cpc": "G07F15/005;B60L53/50;B60L53/64;B60L53/665;G06Q50/06",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260377967-A1": {
+   "guid": "US-20260377967-A1",
+   "title": "SYSTEM AND METHOD FOR SMART-CONTRACT-IMPLEMENTED COMPUTERIZED CONTROL OF <span term=\"energy\" class=\"highlight18\">ENERGY</span>-LINKED EXCHANGES",
+   "pd": "2026-11-26",
+   "fd": "2026-07-24",
+   "app": "19/753751",
+   "applicant": [
+    "Wertheimer Ventures, LLC"
+   ],
+   "assignee": [
+    "Wertheimer Ventures, LLC"
+   ],
+   "inv": "WERTHEIMER; Jeremy",
+   "type": "US-PGPUB",
+   "cpc": "G06Q40/049",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-12809686-B2": {
+   "guid": "US-12809686-B2",
+   "title": "Reducing the environmental impact of distributed computing",
+   "pd": "2026-11-24",
+   "fd": "2022-07-12",
+   "app": "17/863264",
+   "applicant": [
+    "Vapor IO Inc."
+   ],
+   "assignee": [
+    "Vapor IO Inc."
+   ],
+   "inv": "Herb; Daniel et al.",
+   "type": "USPAT",
+   "cpc": "G06F9/505;G06Q30/018;G06F9/5038;G06F9/5072;G06F9/5094;G06F11/3006;G06F11/3058;G06F11/3433;G06F11/3495",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260368573-A1": {
+   "guid": "US-20260368573-A1",
+   "title": "Multi-Dimensional Self-Developing Spatiotemporal <span term=\"energy\" class=\"highlight18\">Energy</span> Relationship Transition Meta-System With Narrative Cryptography Mechanism",
+   "pd": "2026-11-19",
+   "fd": "2026-05-08",
+   "app": "19/672561",
+   "applicant": [
+    "Li; Saiyi"
+   ],
+   "assignee": null,
+   "inv": "Li; Saiyi",
+   "type": "US-PGPUB",
+   "cpc": "H04L9/50;G06N7/01",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260370499-A1": {
+   "guid": "US-20260370499-A1",
+   "title": "Multi-Dimensional Self-Resolution Meta-System With Emotional Entropy Exchange And Temporal Pattern Compliance Mechanism",
+   "pd": "2026-11-19",
+   "fd": "2026-05-09",
+   "app": "19/672621",
+   "applicant": [
+    "Li; Saiyi"
+   ],
+   "assignee": null,
+   "inv": "Li; Saiyi",
+   "type": "US-PGPUB",
+   "cpc": "H04L9/50;G06N7/01",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260368436-A1": {
+   "guid": "US-20260368436-A1",
+   "title": "Bootstrap Differentiation of a Persistent Cognitive Machine from an Initial Empty Cognitive Manifold State",
+   "pd": "2026-11-19",
+   "fd": "2026-03-23",
+   "app": "19/575257",
+   "applicant": [
+    "AtomBeam Technologies Inc."
+   ],
+   "assignee": null,
+   "inv": "Galvin; Brian",
+   "type": "US-PGPUB",
+   "cpc": "G06F40/30;G06F16/3325;G06F16/3329",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260365075-A1": {
+   "guid": "US-20260365075-A1",
+   "title": "Mobile Utility for Logistics and <span term=\"energy\" class=\"highlight18\">Energy</span>",
+   "pd": "2026-11-19",
+   "fd": "2026-04-08",
+   "app": "19/642301",
+   "applicant": [
+    "Allen, III; Laurence E.",
+    "Allen, IV; Laurence E.",
+    "Johnson; Cole Brayton"
+   ],
+   "assignee": null,
+   "inv": "Allen, III; Laurence E. et al.",
+   "type": "US-PGPUB",
+   "cpc": "B60L58/12;B60L1/006;B60L50/60;B60L53/62;B60L55/00;B60L58/14",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260368765-A1": {
+   "guid": "US-20260368765-A1",
+   "title": "revolutionary, disruptive, redefining, and changing modern business rules,modern macroeconomics, modern microeconomics, process of human being civilization and human being civilization\u2019s way or the method and the method or model or the platform created to implement this method",
+   "pd": "2026-11-19",
+   "fd": "2025-05-01",
+   "app": "19/196619",
+   "applicant": [
+    "HU; CHUANPING"
+   ],
+   "assignee": null,
+   "inv": "HU; CHUANPING",
+   "type": "US-PGPUB",
+   "cpc": "G06Q30/02022;G06Q30/02012;G06Q30/0205",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260365420-A1": {
+   "guid": "US-20260365420-A1",
+   "title": "REFUSE BAG ROLL, REFUSE DISPOSAL SYSTEM, METHOD FOR DISPOSING OF REFUSE, AND METHOD FOR PROVIDING A REFUSE BAG ROLL",
+   "pd": "2026-11-19",
+   "fd": "2026-04-28",
+   "app": "19/660825",
+   "applicant": [
+    "Marcus Trojan GmbH"
+   ],
+   "assignee": [
+    "Marcus Trojan GmbH"
+   ],
+   "inv": "TROJAN; Marcus",
+   "type": "US-PGPUB",
+   "cpc": "B65F1/0006;B65F1/0053;G06Q10/30",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260364372-A1": {
+   "guid": "US-20260364372-A1",
+   "title": "COST-BALANCED EIGHT-PULSE PHOTONIC THERAPY FOR RAPID MODULATION OF PROTEIN-FOLDING AND INFLAMMATORY PATHWAYS",
+   "pd": "2026-11-19",
+   "fd": "2026-05-13",
+   "app": "19/676220",
+   "applicant": [
+    "Washburn; Jonathan"
+   ],
+   "assignee": null,
+   "inv": "Washburn; Jonathan",
+   "type": "US-PGPUB",
+   "cpc": "A61N5/0616",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-12803800-B2": {
+   "guid": "US-12803800-B2",
+   "title": "Blockchain-based authentication system and method for authenticating electric vehicles or drones in a smart city",
+   "pd": "2026-11-17",
+   "fd": "2025-03-28",
+   "app": "19/094254",
+   "applicant": [
+    "Aldweesh; Amjad",
+    "Shaqra University"
+   ],
+   "assignee": [
+    "Shaqra University"
+   ],
+   "inv": "Aldweesh; Amjad",
+   "type": "USPAT",
+   "cpc": "H04L9/14;H04L9/3242;H04L9/3247;H04L63/166",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260359687-A1": {
+   "guid": "US-20260359687-A1",
+   "title": "Artificial Intelligence-Enhanced Resource Allocation Systems Using Photonic Quantum Computing for Carbon Efficiency",
+   "pd": "2026-11-12",
+   "fd": "2024-02-26",
+   "app": "18/586897",
+   "applicant": [
+    "Bank of America Corporation"
+   ],
+   "assignee": null,
+   "inv": "S; Shiva Prasad et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06N10/20;G06N10/60",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260359133-A1": {
+   "guid": "US-20260359133-A1",
+   "title": "PRECISE OPERATIONAL CARBON FOOTPRINT CALCULATOR",
+   "pd": "2026-11-12",
+   "fd": "2025-05-11",
+   "app": "19/204577",
+   "applicant": [
+    "Dell Products L.P."
+   ],
+   "assignee": null,
+   "inv": "Crisp; Richard Andrew et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F9/505;G06F9/5038;G06F11/3062;H04L41/145",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-12792762-B1": {
+   "guid": "US-12792762-B1",
+   "title": "System, method, product, and <span term=\"device$\" class=\"highlight18\">device</span> for hardware sequestration and atomic state-modification of discrete-state data objects",
+   "pd": "2026-11-10",
+   "fd": "2026-03-05",
+   "app": "19/558312",
+   "applicant": [
+    "Schneider; Eric"
+   ],
+   "assignee": null,
+   "inv": "Schneider; Eric",
+   "type": "USPAT",
+   "cpc": "G06F21/6218",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-12793111-B2": {
+   "guid": "US-12793111-B2",
+   "title": "Systems and methods for tokenization, recordation, payment, settlement, instruction, retirement, data management, and output of intelligent data related to assets and asset attributes",
+   "pd": "2026-11-10",
+   "fd": "2024-07-08",
+   "app": "18/765842",
+   "applicant": [
+    "JPMORGAN CHASE BANK, N.A."
+   ],
+   "assignee": [
+    "JPMORGAN CHASE BANK, N.A."
+   ],
+   "inv": "Taday; Aditya Mayur et al.",
+   "type": "USPAT",
+   "cpc": "G06Q20/065;G06Q30/0613;G06Q20/223;G06Q20/308;G06Q40/04;G06Q50/06;G07F15/003;H04L9/3239;H04L9/50;H04L67/104",
+   "hits": [
+    "PN-4:energy ledger"
+   ]
+  },
+  "US-20260387965-A1": {
+   "guid": "US-20260387965-A1",
+   "title": "AUTOMATED FOODSTUFF DISTRIBUTION WITHOUT THROWAWAY PACKAGINGS",
+   "pd": "2026-12-03",
+   "fd": "2024-02-03",
+   "app": "19/158467",
+   "applicant": [
+    "LUNGU; Cornelius"
+   ],
+   "assignee": null,
+   "inv": "LUNGU; Cornelius",
+   "type": "US-PGPUB",
+   "cpc": "G06Q50/12;G06Q10/0832;G06Q30/0621",
+   "hits": [
+    "PN-8A:rack wrap / rack feet pads"
+   ]
+  },
+  "US-12810240-B2": {
+   "guid": "US-12810240-B2",
+   "title": "Industrial supply chain modeling",
+   "pd": "2026-11-24",
+   "fd": "2023-05-19",
+   "app": "18/320261",
+   "applicant": [
+    "Rockwell Automation Technologies, Inc."
+   ],
+   "assignee": [
+    "ROCKWELL AUTOMATION TECHNOLOGIES, INC."
+   ],
+   "inv": "Vanbrocklin; Daniel A. et al.",
+   "type": "USPAT",
+   "cpc": "G06Q30/0202;G06Q10/06315;G06Q10/087;G06Q10/0872;G06Q10/08744",
+   "hits": [
+    "PN-8BC:tenant credit energy"
+   ]
+  },
+  "US-20260383718-A1": {
+   "guid": "US-20260383718-A1",
+   "title": "TRAVEL CONTROL DEVICE FOR VEHICLE",
+   "pd": "2026-12-03",
+   "fd": "2023-12-28",
+   "app": "19/140600",
+   "applicant": [
+    "MITSUBISHI JIDOSHA KOGYO KABUSHIKI KAISHA"
+   ],
+   "assignee": [
+    "MITSUBISHI JIDOSHA KOGYO KABUSHIKI KAISHA"
+   ],
+   "inv": "HACHISUKA; Ryo et al.",
+   "type": "US-PGPUB",
+   "cpc": "B60L3/102;B60L15/20",
+   "hits": [
+    "PN-8BC:independent drive per wheel"
+   ]
+  },
+  "US-20260386535-A1": {
+   "guid": "US-20260386535-A1",
+   "title": "DEPLOYMENT MACHINE, WELDING MACHINE, EQUIPMENT AND METHOD FOR THE AUTOMATED INSTALLATION OF GEOMEMBRANES",
+   "pd": "2026-12-03",
+   "fd": "2022-11-11",
+   "app": "19/128664",
+   "applicant": [
+    "ATARFIL, S.L."
+   ],
+   "assignee": [
+    "ATARFIL, S.L."
+   ],
+   "inv": "CARRERAS TORRES; Emilio et al.",
+   "type": "US-PGPUB",
+   "cpc": "G05D1/672;B65H16/106;B65H23/0326;B65H23/1825;B65H23/185;G05B17/02",
+   "hits": [
+    "PN-8BC:independent drive per wheel"
+   ]
+  },
+  "US-12806668-B2": {
+   "guid": "US-12806668-B2",
+   "title": "System and method for cleaning wine and/or a barrel containing wine",
+   "pd": "2026-11-24",
+   "fd": "2022-03-03",
+   "app": "18/278021",
+   "applicant": [
+    "Ariel Scientific Innovations Ltd."
+   ],
+   "assignee": [
+    "Ariel Scientific Innovations Ltd."
+   ],
+   "inv": "Drori; Elyashiv",
+   "type": "USPAT",
+   "cpc": "B08B9/08;B08B9/083;A61L2/10;B08B9/0804;B08B9/0808;B08B9/087;C12G1/005;C12H1/063;C12H1/22;C12L11/00",
+   "hits": [
+    "PN-8BC:independent drive per wheel"
+   ]
+  },
+  "US-12807187-B2": {
+   "guid": "US-12807187-B2",
+   "title": "Autonomous driving system with prioritizing energy-saving considerations",
+   "pd": "2026-11-24",
+   "fd": "2024-05-08",
+   "app": "18/658780",
+   "applicant": [
+    "The Hong Kong Polytechnic University"
+   ],
+   "assignee": [
+    "The Hong Kong Polytechnic University"
+   ],
+   "inv": "Cheng; Ka Wai Eric et al.",
+   "type": "USPAT",
+   "cpc": "B60W50/0097;B60W60/0023;B60W20/11;B60W30/045;B60W30/18145;B60W30/182;B60W50/0098",
+   "hits": [
+    "PN-8BC:independent drive per wheel"
+   ]
+  },
+  "US-12798314-B2": {
+   "guid": "US-12798314-B2",
+   "title": "Intermodal transport vehicles and systems",
+   "pd": "2026-11-17",
+   "fd": "2021-10-08",
+   "app": "18/552307",
+   "applicant": [
+    "Prestia; Paul"
+   ],
+   "assignee": null,
+   "inv": "Prestia; Paul",
+   "type": "USPAT",
+   "cpc": "B60F1/00;B60F1/046;B60B11/02;B60B17/0006;B60B19/02;B60F1/02;B60F1/04;B61D15/00",
+   "hits": [
+    "PN-8BC:independent drive per wheel"
+   ]
+  },
+  "US-20260355973-A1": {
+   "guid": "US-20260355973-A1",
+   "title": "MOBILE ROBOTIC PLATFORM FOR PATIENT ASSISTANCE",
+   "pd": "2026-11-12",
+   "fd": "2026-05-06",
+   "app": "19/669864",
+   "applicant": [
+    "Intuitive Autonomy Inc."
+   ],
+   "assignee": [
+    "Intuitive Autonomy Inc."
+   ],
+   "inv": "WANG; Thomas D.",
+   "type": "US-PGPUB",
+   "cpc": "B25J11/009;B25J9/162;B25J9/1661;B25J9/1664;B25J9/1679;B25J9/1697;B25J13/006;B25J13/084",
+   "hits": [
+    "PN-8BC:independent drive per wheel"
+   ]
+  },
+  "US-12789772-B2": {
+   "guid": "US-12789772-B2",
+   "title": "Controller for estimating <span term=\"individual\" class=\"highlight18\">individual</span> axle weights of a rail vehicle, computer implemented method therefor, computer program and non-volatile data carrier",
+   "pd": "2026-11-10",
+   "fd": "2023-06-13",
+   "app": "18/863837",
+   "applicant": [
+    "DELLNER BUBENZER AB"
+   ],
+   "assignee": [
+    "DELLNER BUBENZER AB"
+   ],
+   "inv": "Prim; Viktor et al.",
+   "type": "USPAT",
+   "cpc": "B60T8/1893;B60T17/228;B60T8/1705;B60T8/172;B60T8/3235;B60T8/3245;B60T8/58;B60T13/665;B60W40/068;B60W40/13;G01G19/045",
+   "hits": [
+    "PN-8BC:independent drive per wheel"
+   ]
+  },
+  "US-12791816-B2": {
+   "guid": "US-12791816-B2",
+   "title": "Apparatus and method for installing cables, such as fiber optic cables including associated sensors, in tubular structures such as a pipelines",
+   "pd": "2026-11-10",
+   "fd": "2022-08-12",
+   "app": "18/568463",
+   "applicant": [
+    "UNIVERSITY OF PITTSBURGH\u2014OF THE COMMONWEALTH SYSTEM OF HIGHER EDUCATION",
+    "BRAINDRIP, LLC"
+   ],
+   "assignee": [
+    "University of Pittsburgh\u2014Of the Commonwealth System of Higher Education",
+    "BrainDrip, LLC"
+   ],
+   "inv": "Ohodnicki; Paul R. et al.",
+   "type": "USPAT",
+   "cpc": "G02B6/502;H02G1/088;B08B9/051;G02B6/4457;G02B6/504;G02B6/54",
+   "hits": [
+    "PN-8BC:independent drive per wheel"
+   ]
+  },
+  "US-20260385950-A1": {
+   "guid": "US-20260385950-A1",
+   "title": "NON-CONTACT BATTERY DEFECT DIAGNOSTICS DEVICE AND METHOD USING ATOM-BASED QUANTUM MAGNETIC FIELD SENSOR",
+   "pd": "2026-12-03",
+   "fd": "2026-05-05",
+   "app": "19/668654",
+   "applicant": [
+    "Pusan National University Industry-University Cooperation Foundation"
+   ],
+   "assignee": null,
+   "inv": "MOON; Han Seb",
+   "type": "US-PGPUB",
+   "cpc": "G01N27/82",
+   "hits": [
+    "PN-8D:magnetic shielding + field storage + data center"
+   ]
+  },
+  "US-12798391-B2": {
+   "guid": "US-12798391-B2",
+   "title": "Maglev with dipole-line magnet track system",
+   "pd": "2026-11-17",
+   "fd": "2023-09-14",
+   "app": "18/466861",
+   "applicant": [
+    "International Business Machines Corporation"
+   ],
+   "assignee": [
+    "International Business Machines Corporation"
+   ],
+   "inv": "Gunawan; Oki et al.",
+   "type": "USPAT",
+   "cpc": "B60L13/04;E01B25/30;B60L13/10;B61B13/08",
+   "hits": [
+    "PN-8D:magnetic shielding + field storage + data center"
+   ]
+  },
+  "US-20260367388-A1": {
+   "guid": "US-20260367388-A1",
+   "title": "A LIGHT MANIPULATING DEVICE",
+   "pd": "2026-11-19",
+   "fd": "2023-12-15",
+   "app": "19/143087",
+   "applicant": [
+    "OPTOFIDELITY OY"
+   ],
+   "assignee": null,
+   "inv": "ALASAARELA; Ilkka et al.",
+   "type": "US-PGPUB",
+   "cpc": "G02B26/0883;G02B26/0816;G02B27/0037",
+   "hits": [
+    "PN-8E2:prism + spacer + interference"
+   ]
+  },
+  "US-20260388720-A1": {
+   "guid": "US-20260388720-A1",
+   "title": "SYSTEM AND METHOD FOR GENERATING, MANAGING AND UTILIZING PHARMACOLOGICAL PARAMETERS FOR MODEL-INFORMED DRUG DEVELOPMENT",
+   "pd": "2026-12-03",
+   "fd": "2026-06-26",
+   "app": "19/722697",
+   "applicant": [
+    "Ghayoor; Ali"
+   ],
+   "assignee": null,
+   "inv": "Ghayoor; Ali",
+   "type": "US-PGPUB",
+   "cpc": "G16C20/30;G01N33/5011;G16C20/50",
+   "hits": [
+    "PN-9A:3D stacked die + interlayer cooling"
+   ]
+  },
+  "US-20260366193-A1": {
+   "guid": "US-20260366193-A1",
+   "title": "DEFECT-ENGINEERED MULTILAYER GRAPHENE INTERFACIAL LAYERS FOR MATERIAL GROWTH AND SUBSTRATE BONDING",
+   "pd": "2026-11-19",
+   "fd": "2026-05-14",
+   "app": "19/678132",
+   "applicant": [
+    "DESTINATION 2D INC."
+   ],
+   "assignee": null,
+   "inv": "BANERJEE; Kaustav et al.",
+   "type": "US-PGPUB",
+   "cpc": "C30B29/02;C30B1/10;H10D88/00;H10P10/126",
+   "hits": [
+    "PN-9A:3D stacked die + interlayer cooling"
+   ]
+  },
+  "US-20260392192-A1": {
+   "guid": "US-20260392192-A1",
+   "title": "WIRE BONDING TECHNIQUE FOR LIMITED SPACES",
+   "pd": "2026-12-03",
+   "fd": "2025-05-30",
+   "app": "19/223610",
+   "applicant": [
+    "TEXAS INSTRUMENTS INCORPORATED"
+   ],
+   "assignee": null,
+   "inv": "CHANG; Yun Hao et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10W90/00",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260392109-A1": {
+   "guid": "US-20260392109-A1",
+   "title": "INTEGRATED CIRCUIT DEVICE INCLUDING <span term=\"chip$\" class=\"highlight18\">CHIPPING</span> DAM SURROUNDING GUARD RING",
+   "pd": "2026-12-03",
+   "fd": "2026-03-30",
+   "app": "19/633391",
+   "applicant": [
+    "Samsung Electronics Co., Ltd."
+   ],
+   "assignee": [
+    "Samsung Electronics Co., Ltd."
+   ],
+   "inv": "PARK; Dongsik et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10W42/121;H10P74/277;H10W20/435;H10W46/301",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260388684-A1": {
+   "guid": "US-20260388684-A1",
+   "title": "ELECTRO-MECHANICALLY CONTROLLED MEMORY AND LOGIC DEVICES",
+   "pd": "2026-12-03",
+   "fd": "2026-04-15",
+   "app": "19/648966",
+   "applicant": [
+    "Kepler Computing Inc."
+   ],
+   "assignee": [
+    "Kepler Computing Inc."
+   ],
+   "inv": "Mathuriya; Amrita et al.",
+   "type": "US-PGPUB",
+   "cpc": "G11C23/00;H10D48/366;H10D48/50",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260383384-A1": {
+   "guid": "US-20260383384-A1",
+   "title": "OPTICAL THICKNESS CONTROL DURING A CHEMICAL MECHANICAL POLISHING PROCESS AND APPARATUS FOR EFFECTING THE SAME",
+   "pd": "2026-12-03",
+   "fd": "2026-07-28",
+   "app": "19/757156",
+   "applicant": [
+    "Taiwan Semiconductor Manufacturing Company Limited"
+   ],
+   "assignee": null,
+   "inv": "Huang; Chun-Hsi",
+   "type": "US-PGPUB",
+   "cpc": "B24B37/013;H10P52/402;H10P74/238",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260392116-A1": {
+   "guid": "US-20260392116-A1",
+   "title": "SEMICONDUCTOR DEVICE AND METHOD OF MANUFACTURING SEMICONDUCTOR DEVICE",
+   "pd": "2026-12-03",
+   "fd": "2026-08-06",
+   "app": "19/768013",
+   "applicant": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "assignee": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "inv": "CHEN; Hong-Shen et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10W42/20;H10W42/00",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260391720-A1": {
+   "guid": "US-20260391720-A1",
+   "title": "PHOTON PLATFORM",
+   "pd": "2026-12-03",
+   "fd": "2026-05-08",
+   "app": "19/671981",
+   "applicant": [
+    "THE REGENTS OF THE UNIVERSITY OF CALIFORNIA"
+   ],
+   "assignee": null,
+   "inv": "Shang; Chen et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10H20/0133;B82Y20/00;H10H20/017;H10H20/812;H10H20/8133;H10H20/821;H10H20/824",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12813934-B1": {
+   "guid": "US-12813934-B1",
+   "title": "System, apparatus and methods for intraoperative registration and tracking",
+   "pd": "2026-12-01",
+   "fd": "2025-06-12",
+   "app": "19/236349",
+   "applicant": [
+    "SpineCraft, LLC"
+   ],
+   "assignee": [
+    "SpineCraft, LLC"
+   ],
+   "inv": "Akallal; Mohammed et al.",
+   "type": "USPAT",
+   "cpc": "A61B90/39;A61B34/20",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12820953-B2": {
+   "guid": "US-12820953-B2",
+   "title": "Electronic module configured for thermal management",
+   "pd": "2026-12-01",
+   "fd": "2023-09-27",
+   "app": "18/476058",
+   "applicant": [
+    "Analog Power Conversion LLC",
+    "Kyosan Electric Manufacturing Co., Ltd."
+   ],
+   "assignee": [
+    "Analog Power Conversion LLC",
+    "Kyosan Electric Manufacturing Co., Ltd."
+   ],
+   "inv": "Gendron-Hansen; Amaury et al.",
+   "type": "USPAT",
+   "cpc": "H10D80/251;H10W40/22;H10W90/00",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12821211-B2": {
+   "guid": "US-12821211-B2",
+   "title": "Semiconductor <span term=\"die\" class=\"highlight18\">die</span> and method for forming the same",
+   "pd": "2026-12-01",
+   "fd": "2024-07-01",
+   "app": "18/760039",
+   "applicant": [
+    "Hon Young Semiconductor Corporation"
+   ],
+   "assignee": [
+    "Hon Young Semiconductor Corporation"
+   ],
+   "inv": "Chiang; Kuang-Hao",
+   "type": "USPAT",
+   "cpc": "H10W20/435;H10D84/82;H10W20/031;H10W40/22;H10W42/121",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12819047-B2": {
+   "guid": "US-12819047-B2",
+   "title": "Coil structure and method of making same",
+   "pd": "2026-12-01",
+   "fd": "2024-05-24",
+   "app": "18/674351",
+   "applicant": [
+    "Taiwan Semiconductor Manufacturing Co., Ltd."
+   ],
+   "assignee": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "inv": "Huang; Tzu-Sung et al.",
+   "type": "USPAT",
+   "cpc": "H01F27/2804;H01F38/14;H01F41/041;H01F41/10;H02J50/10;H02J50/80;H10D1/20",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260373578-A1": {
+   "guid": "US-20260373578-A1",
+   "title": "Token Support Apparatus for Game Play with Integrated Polyhedral <span term=\"die\" class=\"highlight18\">Die</span> Receptacle",
+   "pd": "2026-11-26",
+   "fd": "2025-05-21",
+   "app": "19/214088",
+   "applicant": [
+    "Campbell; James"
+   ],
+   "assignee": null,
+   "inv": "Campbell; James",
+   "type": "US-PGPUB",
+   "cpc": "A63F3/00895;A63F9/0495",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260373321-A1": {
+   "guid": "US-20260373321-A1",
+   "title": "CONTAINER SYSTEM FOR STERILIZING DEVICES",
+   "pd": "2026-11-26",
+   "fd": "2026-05-20",
+   "app": "19/683442",
+   "applicant": [
+    "Noxilizer, Inc."
+   ],
+   "assignee": null,
+   "inv": "OPIE; David",
+   "type": "US-PGPUB",
+   "cpc": "A61L2/20",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260373852-A1": {
+   "guid": "US-20260373852-A1",
+   "title": "POLISHING PAD WITH HEAT DISSIPATION PATTERN",
+   "pd": "2026-11-26",
+   "fd": "2026-07-30",
+   "app": "19/759540",
+   "applicant": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "assignee": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "inv": "Hou; Te-Chien et al.",
+   "type": "US-PGPUB",
+   "cpc": "B24B37/24;B24B37/015",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260381509-A1": {
+   "guid": "US-20260381509-A1",
+   "title": "CONNECTOR HEIGHT UNIFORMITY OVER UNDER BUMP METAL (UBM)",
+   "pd": "2026-11-26",
+   "fd": "2026-07-30",
+   "app": "19/759609",
+   "applicant": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "assignee": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "inv": "Hsin; Bo-Huan et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10W72/90;H10W90/701",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260376557-A1": {
+   "guid": "US-20260376557-A1",
+   "title": "AN OPTICAL UNIT AND METHOD FOR COLLIMATING, FOCUSING OR EXPANDING LIGHT BEAM",
+   "pd": "2026-11-26",
+   "fd": "2023-12-11",
+   "app": "19/138287",
+   "applicant": [
+    "Agency for Science, Technology and Research"
+   ],
+   "assignee": null,
+   "inv": "Zhou; Yanyan et al.",
+   "type": "US-PGPUB",
+   "cpc": "G02B6/262",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260381325-A1": {
+   "guid": "US-20260381325-A1",
+   "title": "METHOD FOR PROCESSING A SEMICONDUCTOR <span term=\"wafer\" class=\"highlight18\">WAFER</span> AND ASSEMBLY TEMPLATE",
+   "pd": "2026-11-26",
+   "fd": "2024-05-06",
+   "app": "19/490649",
+   "applicant": [
+    "Robert Bosch GmbH"
+   ],
+   "assignee": null,
+   "inv": "Schuler; Raphael et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10P72/7418;H10P58/00",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260380674-A1": {
+   "guid": "US-20260380674-A1",
+   "title": "PROJECTION LAMP",
+   "pd": "2026-11-26",
+   "fd": "2026-04-01",
+   "app": "19/636043",
+   "applicant": [
+    "SHENZHEN ANDELIAN TECHNOLOGY CO., LTD.",
+    "ZHONGSHAN YONGQI ELECTRONIC TECHNOLOGY CO., LTD."
+   ],
+   "assignee": null,
+   "inv": "ZHONG; SHAOHUA et al.",
+   "type": "US-PGPUB",
+   "cpc": "H05B47/105;F21V14/006;F21V33/0056;H04R1/028;H04R3/005;H05B45/10;H05B47/16;H05B47/19",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12812753-B1": {
+   "guid": "US-12812753-B1",
+   "title": "Projection lamp",
+   "pd": "2026-11-24",
+   "fd": "2026-04-01",
+   "app": "19/636043",
+   "applicant": [
+    "SHENZHEN ANDELIAN TECHNOLOGY CO., LTD."
+   ],
+   "assignee": [
+    "SHENZHEN ANDELIAN TECHNOLOGY CO., LTD."
+   ],
+   "inv": "Zhong; Shaohua et al.",
+   "type": "USPAT",
+   "cpc": "H05B47/105;F21V14/006;F21V33/0056;H04R1/028;H04R3/005;H05B45/10;H05B47/16;H05B47/19",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12805985-B2": {
+   "guid": "US-12805985-B2",
+   "title": "Intraoral 3D scanning device for projecting a high-density light pattern",
+   "pd": "2026-11-24",
+   "fd": "2023-03-31",
+   "app": "18/851465",
+   "applicant": [
+    "3SHAPE A/S"
+   ],
+   "assignee": [
+    "3SHAPE A/S"
+   ],
+   "inv": "Kj\u00e6r; Rasmus et al.",
+   "type": "USPAT",
+   "cpc": "A61C9/006;G01B11/2513;H04N13/246;H04N13/254",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12805986-B2": {
+   "guid": "US-12805986-B2",
+   "title": "Intraoral 3D scanning device for projecting a high-density light pattern",
+   "pd": "2026-11-24",
+   "fd": "2025-06-24",
+   "app": "19/247189",
+   "applicant": [
+    "3SHAPE A/S"
+   ],
+   "assignee": [
+    "3SHAPE A/S"
+   ],
+   "inv": "Kj\u00e6r; Rasmus et al.",
+   "type": "USPAT",
+   "cpc": "A61C9/006;G01B11/2513;H04N13/246;H04N13/254",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12812927-B2": {
+   "guid": "US-12812927-B2",
+   "title": "Power semiconductor devices having non-rectangular semiconductor <span term=\"die\" class=\"highlight18\">die</span> for enhanced mechanical robustness and reduced stress and electric field concentrations",
+   "pd": "2026-11-24",
+   "fd": "2023-02-09",
+   "app": "18/107537",
+   "applicant": [
+    "Wolfspeed, Inc."
+   ],
+   "assignee": [
+    "Wolfspeed, Inc."
+   ],
+   "inv": "Van Brunt; Edward Robert et al.",
+   "type": "USPAT",
+   "cpc": "H10D62/117;H10P54/00;H10D62/102;H10D62/127;H10D62/405;H10D64/512;H10D64/519",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12811697-B2": {
+   "guid": "US-12811697-B2",
+   "title": "Free space configurable optic links for <span term=\"chip$\" class=\"highlight18\">chip</span> stacking",
+   "pd": "2026-11-24",
+   "fd": "2024-10-28",
+   "app": "18/928518",
+   "applicant": [
+    "International Business Machines Corporation"
+   ],
+   "assignee": [
+    "International Business Machines Corporation"
+   ],
+   "inv": "Cohen; Guy Moshe et al.",
+   "type": "USPAT",
+   "cpc": "H04B10/803;G02B26/0833",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12812770-B2": {
+   "guid": "US-12812770-B2",
+   "title": "Integrated printed circuit board with light guide layer",
+   "pd": "2026-11-24",
+   "fd": "2024-11-07",
+   "app": "18/939677",
+   "applicant": [
+    "Toyota Motor Engineering &amp; Manufacturing North America, Inc."
+   ],
+   "assignee": [
+    "Toyota Motor Engineering &amp; Manufacturing North America, Inc.",
+    "Toyota, Jidosha Kabushiki Kaisha"
+   ],
+   "inv": "Schmalenberg; Paul Donald et al.",
+   "type": "USPAT",
+   "cpc": "H05K1/0274;H05K1/0243;H05K1/145;H05K1/165;H05K1/186;H05K3/368;H05K3/4623;H05K3/4697",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260366658-A1": {
+   "guid": "US-20260366658-A1",
+   "title": "Quick-Release Clamp and Band Cutter System",
+   "pd": "2026-11-19",
+   "fd": "2026-05-12",
+   "app": "19/674269",
+   "applicant": [
+    "Woodley; Michael Allen",
+    "Poor; Quinn Thomas"
+   ],
+   "assignee": null,
+   "inv": "Woodley; Michael Allen et al.",
+   "type": "US-PGPUB",
+   "cpc": "F16L33/08",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260364930-A1": {
+   "guid": "US-20260364930-A1",
+   "title": "EMBOSSED PAPER IN COMBINATION WITH PAPER CUSHIONING FOR SHIPPING ENVELOPES",
+   "pd": "2026-11-19",
+   "fd": "2026-01-26",
+   "app": "19/459229",
+   "applicant": [
+    "HexcelPack, LLC"
+   ],
+   "assignee": [
+    "HexcelPack, LLC"
+   ],
+   "inv": "Goodrich; David Paul",
+   "type": "US-PGPUB",
+   "cpc": "B32B29/005;B65D81/03;B26D1/405;B31B70/00;B31D5/006;B31D5/0065;B31F1/07;B32B3/04;B32B3/12;B32B3/266;B32B3/28;B65D27/005;B65D27/16",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260371646-A1": {
+   "guid": "US-20260371646-A1",
+   "title": "Semiconductor <span term=\"die\" class=\"highlight18\">Die</span> Having an Edge Termination Structure and Method of Manufacturing the Same",
+   "pd": "2026-11-19",
+   "fd": "2026-07-24",
+   "app": "19/752750",
+   "applicant": [
+    "Infineon Technologies Austria AG"
+   ],
+   "assignee": null,
+   "inv": "Ferrara; Alessandro et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10D12/038;H10D30/665;H10D12/481;H10D30/0297;H10D30/668;H10D62/127;H10D62/393;H10D64/117;H10D64/23",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12804976-B2": {
+   "guid": "US-12804976-B2",
+   "title": "Indium-gallium-nitride structures and devices",
+   "pd": "2026-11-17",
+   "fd": "2022-05-17",
+   "app": "17/746431",
+   "applicant": [
+    "OPNOVIX CORP."
+   ],
+   "assignee": [
+    "Opnovix Corp."
+   ],
+   "inv": "Krames; Michael R.",
+   "type": "USPAT",
+   "cpc": "H10D62/824;H10P14/278;H10D62/405;H10D62/8503;H10H20/825;H10P14/274;H10P14/276;H10P14/3216;H10P14/3238;H10P14/3248;H10P14/3251;H10P14/3416",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12799423-B2": {
+   "guid": "US-12799423-B2",
+   "title": "Use of a lubricant composition for lubricating work tool",
+   "pd": "2026-11-17",
+   "fd": "2022-11-09",
+   "app": "18/850583",
+   "applicant": [
+    "Klueber Lubrication Muenchen GmbH &amp; Co. KG"
+   ],
+   "assignee": [
+    "KLUEBER LUBRICATION MUENCHEN GMBH &amp; CO. KG"
+   ],
+   "inv": "H\u00fcttner; Sarah et al.",
+   "type": "USPAT",
+   "cpc": "C10M169/02;C10M169/06;C10M105/32;C10M107/08;C10M111/04;C10M117/04",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12805403-B2": {
+   "guid": "US-12805403-B2",
+   "title": "Three layer system in <span term=\"package\" class=\"highlight18\">package</span> and a method of enabling thereof",
+   "pd": "2026-11-17",
+   "fd": "2023-11-30",
+   "app": "18/525356",
+   "applicant": [
+    "LightSpeed Photonics Pte Ltd"
+   ],
+   "assignee": [
+    "LightSpeed Photonics Pte Ltd"
+   ],
+   "inv": "Pamidighantam; Venkata Ramana et al.",
+   "type": "USPAT",
+   "cpc": "H10B80/00;H10W90/00",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12801231-B2": {
+   "guid": "US-12801231-B2",
+   "title": "Systems for providing inputs for a computing device",
+   "pd": "2026-11-17",
+   "fd": "2022-12-02",
+   "app": "19/115976",
+   "applicant": [
+    "Razer (Asia-Pacific) Pte. Ltd."
+   ],
+   "assignee": [
+    "RAZER (ASIA-PACIFIC) PTE. LTD."
+   ],
+   "inv": "Sim; Alvin et al.",
+   "type": "USPAT",
+   "cpc": "G06F3/038;H04W4/80;H04W4/026",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12796604-B2": {
+   "guid": "US-12796604-B2",
+   "title": "Utilization of telematic and remote sensing data to generate predictive yield maps for operation planning and control",
+   "pd": "2026-11-17",
+   "fd": "2025-05-20",
+   "app": "19/213728",
+   "applicant": [
+    "Deere &amp; Company"
+   ],
+   "assignee": [
+    "Deere &amp; Company"
+   ],
+   "inv": "Deo; Mayur et al.",
+   "type": "USPAT",
+   "cpc": "A01D41/127;G05B13/048;G05D1/6484",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260362767-A1": {
+   "guid": "US-20260362767-A1",
+   "title": "SEMICONDUCTOR DEVICE AND METHOD OF MANUFACTURING THE SAME",
+   "pd": "2026-11-12",
+   "fd": "2025-05-12",
+   "app": "19/204895",
+   "applicant": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "assignee": null,
+   "inv": "Hung; Hsiao-Hua et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10D62/292;H10B12/31;H10D30/025;H10D30/63;H10D62/115;H10D62/151",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260363066-A1": {
+   "guid": "US-20260363066-A1",
+   "title": "COOLING INTERFACE REGION FOR A SEMICONDUCTOR <span term=\"die\" class=\"highlight18\">DIE</span> <span term=\"package\" class=\"highlight18\">PACKAGE</span>",
+   "pd": "2026-11-12",
+   "fd": "2026-07-20",
+   "app": "19/746960",
+   "applicant": [
+    "Taiwan Semiconductor Manufacturing Company, Ltd."
+   ],
+   "assignee": null,
+   "inv": "HSIEH; Cheng-Chieh et al.",
+   "type": "US-PGPUB",
+   "cpc": "H10W40/22;H10W72/015;H10W72/20;H10W74/117;H10W90/00",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260360401-A1": {
+   "guid": "US-20260360401-A1",
+   "title": "NON-LINEAR POLAR MATERIAL BASED MULTI-CAPACITOR BIT-CELL WITH MULTI-WAY SHARING OF GAIN ELEMENT",
+   "pd": "2026-11-12",
+   "fd": "2026-07-17",
+   "app": "19/746295",
+   "applicant": [
+    "Kepler Computing Inc."
+   ],
+   "assignee": [
+    "Kepler Computing Inc."
+   ],
+   "inv": "Dokania; Rajeev Kumar et al.",
+   "type": "US-PGPUB",
+   "cpc": "G11C11/221;G11C11/22;G11C11/2255;G11C11/2257;G11C11/2259;G11C11/2273;G11C11/2275;H10B53/30;H10D1/682",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260360683-A1": {
+   "guid": "US-20260360683-A1",
+   "title": "Survey Mode for Imaging Mass Cytometry",
+   "pd": "2026-11-12",
+   "fd": "2024-05-30",
+   "app": "19/488698",
+   "applicant": [
+    "Standard Bio Tools Canada Inc."
+   ],
+   "assignee": [
+    "Standard Bio Tools Canada Inc."
+   ],
+   "inv": "LOBODA; Alexander",
+   "type": "US-PGPUB",
+   "cpc": "G02B21/367;H01J49/161;H01J49/0004;H01J49/0027",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12788686-B2": {
+   "guid": "US-12788686-B2",
+   "title": "Medicine unit container for use in a medicine unit",
+   "pd": "2026-11-10",
+   "fd": "2022-06-21",
+   "app": "17/845129",
+   "applicant": [
+    "DD Innovations B.V."
+   ],
+   "assignee": [
+    "DD INNOVATIONS B.V."
+   ],
+   "inv": "Bijlsma; Dennis Raymond",
+   "type": "USPAT",
+   "cpc": "A61J7/0076;G07F11/42;B65D21/0212;G07F11/24;G07F11/38;G07F11/50;G07F11/54;G07F11/62;G07F11/64;G07F17/0092",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12789435-B2": {
+   "guid": "US-12789435-B2",
+   "title": "Process for manufacturing a water-soluble sheet",
+   "pd": "2026-11-10",
+   "fd": "2023-03-01",
+   "app": "18/847391",
+   "applicant": [
+    "Reckitt Benckiser Finish B.V."
+   ],
+   "assignee": [
+    "Reckitt Benckiser Finish B.V."
+   ],
+   "inv": "Al-Bayati; Alias Younis et al.",
+   "type": "USPAT",
+   "cpc": "B29C48/002;C08J5/18;B29C33/42;B29C41/24;B29C51/002;B29C51/02;B65D65/46",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12790544-B2": {
+   "guid": "US-12790544-B2",
+   "title": "Phosphor, method for producing same, light emitting element and light emitting device",
+   "pd": "2026-11-10",
+   "fd": "2022-03-30",
+   "app": "18/290264",
+   "applicant": [
+    "National Institute for Materials Science"
+   ],
+   "assignee": [
+    "National Institute for Materials Science"
+   ],
+   "inv": "Nakanishi; Takayuki et al.",
+   "type": "USPAT",
+   "cpc": "C09K11/77348;C09K11/77068;C09K11/77218;C09K11/77498;H10H20/8512;H10H20/8513",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12796348-B2": {
+   "guid": "US-12796348-B2",
+   "title": "Silicon carbide epitaxy",
+   "pd": "2026-11-10",
+   "fd": "2023-08-30",
+   "app": "18/240248",
+   "applicant": [
+    "ThinSiC Inc."
+   ],
+   "assignee": [
+    "ThinSiC Inc."
+   ],
+   "inv": "Ravi; Tirunelveli Subramaniam et al.",
+   "type": "USPAT",
+   "cpc": "H10P14/3408;H10P14/3466;C30B25/04;C30B25/20;C30B29/36;C30B29/66;C30B33/08;H10D8/051;H10D8/60;H10D62/8325;H10P14/20;H10P14/24;H10P14/271;H10P14/272;H10P14/276;H10P14/2904;H10P14/2925;H10P14/2926;H10P14/3456;H10P50/242;H10P52/00;H10P58/00;H10P95/112",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-12790104-B2": {
+   "guid": "US-12790104-B2",
+   "title": "Foldable disc packaging",
+   "pd": "2026-11-10",
+   "fd": "2025-09-08",
+   "app": "19/321437",
+   "applicant": [
+    "Perry; Nathan"
+   ],
+   "assignee": null,
+   "inv": "Perry; Nathan",
+   "type": "USPAT",
+   "cpc": "B65D5/2033;B65D85/54;B65D5/2028;B65D75/02;G11B33/0411",
+   "hits": [
+    "PN-9A:hexagonal chip/package/die"
+   ]
+  },
+  "US-20260356503-A1": {
+   "guid": "US-20260356503-A1",
+   "title": "Quantum Slipstream Propulsion System (High-Resonance Variant)",
+   "pd": "2026-11-12",
+   "fd": "2025-05-09",
+   "app": "19/203224",
+   "applicant": [
+    "Clement; Roman Lavar"
+   ],
+   "assignee": null,
+   "inv": "Clement; Roman Lavar",
+   "type": "US-PGPUB",
+   "cpc": "B64G1/409;B64G1/417",
+   "hits": [
+    "PN-9A:altermagnet"
+   ]
+  },
+  "US-20260359255-A1": {
+   "guid": "US-20260359255-A1",
+   "title": "Scale-up Memory Switch with Integrated Multi-Tier Caching Enabling Low-Latency Communication in Hyperscale Fabrics and AI Interconnects",
+   "pd": "2026-11-12",
+   "fd": "2026-07-20",
+   "app": "19/746852",
+   "applicant": [
+    "UnifabriX Ltd."
+   ],
+   "assignee": [
+    "UnifabriX Ltd."
+   ],
+   "inv": "Hyatt; Ronen Aharon et al.",
+   "type": "US-PGPUB",
+   "cpc": "G06F13/4221",
+   "hits": [
+    "PN-9B:HBM / stacked memory module CXL DIMM"
+   ]
+  },
+  "US-12792530-B2": {
+   "guid": "US-12792530-B2",
+   "title": "System and method for requesting memory access",
+   "pd": "2026-11-10",
+   "fd": "2024-08-06",
+   "app": "18/795843",
+   "applicant": [
+    "At-memory Computing LP"
+   ],
+   "assignee": [
+    "At-memory Computing LP"
+   ],
+   "inv": "Wurjantara; Wisnu et al.",
+   "type": "USPAT",
+   "cpc": "G06F13/1631;G06F13/28;G06F13/4027",
+   "hits": [
+    "PN-9B:HBM / stacked memory module CXL DIMM"
+   ]
+  }
+ }
+}

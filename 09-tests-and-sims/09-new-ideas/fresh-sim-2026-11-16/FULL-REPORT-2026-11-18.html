@@ -1,0 +1,557 @@
+<html><head><meta charset='utf-8'><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;margin:18mm;line-height:1.35}table{border-collapse:collapse;font-size:8pt;margin:6px 0}td,th{border:1px solid #999;padding:2px 5px;vertical-align:top}th{background:#e8efe9}blockquote{background:#eef5ee;border-left:4px solid #3b7a57;margin:8px 0;padding:4px 12px}img{max-width:100%}code{font-size:8.5pt}h1{font-size:17pt}h2{font-size:13pt;margin-top:16px}</style></head><body><h1>FULL REPORT — space, size, climates and recombine pass — 18 Nov 2026  — PRIVATE</h1>
+<blockquote>
+<p><strong>Simple version</strong>
+- I checked every component for how many, how big, what shape, what material and where. The details are in <code>SPACE-AND-RECOMBINE-PASS-2026-11-18.md</code>. This report gives the answers, the charts and the checks.
+- <strong>Best latch count:</strong> one per lane at the receiving end plus a hub tile. More latches in the tower are free in heat but cost energy. Two per lane costs speed.
+- <strong>Space:</strong> the sloppy spots were endpoint area and tile size. Fixing them gains up to 16% in five builds. Heat and spacing clearances must stay empty, so 0% leftover is not possible everywhere.
+- <strong>Climates and space:</strong> all 12 places and all three lines work. Seven places still have no screen. All numbers pass the math and physics checks. Nothing here is quantum.</p>
+</blockquote>
+<p>Everything stays the. Optional-found options are tagged and need the pick. Nothing filed, sent, paid or contacted. No drawings, claims or market work.</p>
+<h2>1. What requested, and how it was done in order</h2>
+<p>Order enforced after the message: <strong>content, then sims, then tests and checks, then rechecks, then this report.</strong> The request checklist is in Part A of the pass file; the short form:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Content</td>
+<td>32 components, all options; 14 places + 7 extra; lines, gens, tiers</td>
+<td><code>work-space-2026-11-18/content.py</code></td>
+</tr>
+<tr>
+<td>2 Sims</td>
+<td>package fill, shapes, hollow core, endpoint area, tile ladder, latch heat room, climates x C/M/P, ladder gaps</td>
+<td><code>sims.py</code>, <code>sims2.py</code>, <code>sims3.py</code>, <code>sims4.py</code>, <code>results/*.json</code></td>
+</tr>
+<tr>
+<td>3 Checks</td>
+<td>math, physics and quantum checks (35)</td>
+<td><code>checks_phys.py</code>, <code>results/checks_phys.json</code></td>
+</tr>
+<tr>
+<td>4 Rechecks</td>
+<td>stringent check and fixes</td>
+<td><code>STRINGENT-CHECK-space-recombine-2026-11-18.md</code></td>
+</tr>
+<tr>
+<td>5 Report</td>
+<td>this file, charts, PDF, questions</td>
+<td><code>FULL-REPORT-2026-11-18.md/.pdf</code>, <code>CPU-OPEN-PROBLEMS-2026-11-18.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2>2. The answers in plain words</h2>
+<ol>
+<li><strong>Latches and HoldGates.</strong> One per lane at the receiving end plus one hub tile per tile group is best. Receiving end only equals it in all 36 saved rows. Two per lane (both ends) never wins and loses up to 20.7% on the Private line. Extra full-width latch sets inside the tower fit the heat margin (at least 10 per tower on the Private line) but each adds 0.005 pJ/b (about 2% of the whole hop). Gates: one per lane is best for bursty traffic; random traffic saves almost nothing.</li>
+<li><strong>Space used perfectly.</strong> The 12.8 x 11 mm tower slot leaves 19.8 mm2 (14.1%) unused by a plain 121 mm2 column; a 14.1% hollow core fills it exactly. The saved endpoint area is 19.2% too big at the median, and 13 builds are too small once spare lanes are charged. Sizing area per line gains 9.4% on average in 5 builds (max 16.0%). Tiles of 6.25 mm2 leave 4.1% round-up extra area; the single 50 mm2 tile leaves 42.3%.</li>
+<li><strong>Honest limits.</strong> Heat spreading (1.0 W/mm2), waveguide spacing (69.4 um) and tower gaps must stay empty. Edge spare pitch is 4.9% to 89.9%. Height (Z) and hotspots were not modelled.</li>
+<li><strong>Shapes and materials.</strong> Best speed: hollow 4:1 core 30% (14,942.2 TB/s). Best per footprint: rect8 8:1. Hollow core best near 50%. Materials come from the saved screens: today liquid-metal TIM + graphite or diamond foil (278 W per tower), near microchannels (425 W), future interlayer cavities (658 W). No new materials sim this pass.</li>
+<li><strong>Climates, space, C / M / P.</strong> All 12 places x 3 lines x 3 horizons are feasible and ordered. Space needs about 1.1 m2 of radiator per kW at 45 C. Gaps: no screen for corrosion, dust, deep pressure, moon surface, radiation dose, shock, winter start-up.</li>
+<li><strong>Recombined ladder.</strong> The biggest jump is T2 to T3 (about 6x). Twelve extra slots, rules and levels are offered as choices N1 to N12. Gen-2.5, 3 and 4 stay projections.</li>
+</ol>
+<h2>3. Charts</h2>
+<p><img alt="Endpoint area left over" src="work-space-2026-11-18/charts/c1_endpoint_waste.png" /></p>
+<p><img alt="Latch placement and per-line area gain" src="work-space-2026-11-18/charts/c2_latch_and_resize.png" /></p>
+<p><img alt="Climates and space" src="work-space-2026-11-18/charts/c3_climates.png" /></p>
+<p><img alt="Tier ladder" src="work-space-2026-11-18/charts/c4_ladder.png" /></p>
+<p><img alt="Gate power" src="work-space-2026-11-18/charts/c5_gating.png" /></p>
+<p><img alt="Shapes" src="work-space-2026-11-18/charts/c6_shapes.png" /></p>
+<p><img alt="Hollow core size" src="work-space-2026-11-18/charts/c7_core.png" /></p>
+<h2>4. Math, physics and quantum checks</h2>
+<p><strong>35 of 35 pass.</strong> Kinds: physics (classical formulas), math (consistency of the sim outputs), quantum (photon counting, cold-stage heat). Lines marked INFO are numbers, not pass/fail.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Result</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PH01</td>
+<td>HoldGate 0.005 pJ/b is above the Landauer limit at 300 K</td>
+<td>PASS</td>
+<td>Landauer 2.871e-21 J/bit; 0.005 pJ = 1.74e+06 x the limit</td>
+</tr>
+<tr>
+<td>PH02</td>
+<td>Whole project hop 0.16-0.22 pJ/b is above Landauer and above latch alone</td>
+<td>PASS</td>
+<td>hop/latch ratio 44x at 0.22 pJ/b</td>
+</tr>
+<tr>
+<td>PH03</td>
+<td>10 cm glass waveguide loss = 0.034 dB/cm x 10 cm = 0.34 dB (as in the budget)</td>
+<td>PASS</td>
+<td>0.34 dB</td>
+</tr>
+<tr>
+<td>PH04</td>
+<td>8.54 dB link budget parts add up</td>
+<td>PASS</td>
+<td>sum 8.54 dB</td>
+</tr>
+<tr>
+<td>PH05</td>
+<td>UI and the 0.349 UI skew budget: 19.4 ps at 18 Gb/s</td>
+<td>PASS</td>
+<td>UI 55.56 ps; 0.349 UI = 19.39 ps</td>
+</tr>
+<tr>
+<td>PH06</td>
+<td>Skew budget as extra glass path length (n=1.5, A)</td>
+<td>PASS</td>
+<td>19.4 ps = 3.88 mm of glass path</td>
+</tr>
+<tr>
+<td>PH07</td>
+<td>Critical angle SiN (2.0) to oxide (1.45) is 46.5 deg</td>
+<td>PASS</td>
+<td>46.47 deg</td>
+</tr>
+<tr>
+<td>PH08</td>
+<td>Radiator flux (two-sided, 150 W/m2 absorbed, A) reproduces saved radiator_screen within 3 W/m2</td>
+<td>PASS</td>
+<td>45 C e0.9: 896 vs saved 896 W/m2</td>
+</tr>
+<tr>
+<td>PH09</td>
+<td>Space radiator area at 45 C, e 0.9: about 1.1 m2 per kW</td>
+<td>PASS</td>
+<td>1.12 m2 per kW; saved 72.6 kW ceiling package needs 81.1 m2 (saved 81.1)</td>
+</tr>
+<tr>
+<td>PH10</td>
+<td>Chiller COP = 0.5 x Carnot reproduces the saved desert options</td>
+<td>PASS</td>
+<td>20 C: 3.5, 25 C: 4.1, 30 C: 4.8, 35 C: 5.8, 40 C: 7.3</td>
+</tr>
+<tr>
+<td>PH11</td>
+<td>Radiation from a chip top at chip temperature is negligible (0.055 W on 141 mm2)</td>
+<td>PASS</td>
+<td>0.055 W</td>
+</tr>
+<tr>
+<td>PH12</td>
+<td>Package kW + endpoint W = package kW with base, all 36 saved configs</td>
+<td>PASS</td>
+<td>0 bad []</td>
+</tr>
+<tr>
+<td>PH13</td>
+<td>Endpoint heat flux stays at or under 1.0 W/mm2 in all 36 saved configs</td>
+<td>PASS</td>
+<td>max 0.97</td>
+</tr>
+<tr>
+<td>QU01</td>
+<td>Receiver light at -10 dBm, 18 Gb/s is far above the shot-noise (quantum) limit</td>
+<td>PASS</td>
+<td>5.56 fJ/bit = 36637 photons/bit at 1310 nm; ideal direct-detection BER 1e-12 needs about 49; margin 28.7 dB. This is classical light; the limit is just photon counting.</td>
+</tr>
+<tr>
+<td>QU02-4K</td>
+<td>Thermal photons in a 5 GHz mode at 4 K</td>
+<td>PASS</td>
+<td>occupation 1.62e+01</td>
+</tr>
+<tr>
+<td>QU02-100mK</td>
+<td>Thermal photons in a 5 GHz mode at 100 mK</td>
+<td>PASS</td>
+<td>occupation 9.98e-02</td>
+</tr>
+<tr>
+<td>QU02-20mK</td>
+<td>Thermal photons in a 5 GHz mode at 20 mK</td>
+<td>PASS</td>
+<td>occupation 6.16e-06</td>
+</tr>
+<tr>
+<td>QU03</td>
+<td>One HoldGate latch set at full rate dissipates about 90 uW</td>
+<td>PASS</td>
+<td>90 uW per lane at 18 Gb/s</td>
+</tr>
+<tr>
+<td>QU04-20mK</td>
+<td>Full-rate latch lanes a 20 mK (14-30 uW, Bluefors public pages) stage could absorb</td>
+<td>PASS</td>
+<td>0.3 lanes cannot host even one full-rate latch lane</td>
+</tr>
+<tr>
+<td>QU04-100mK</td>
+<td>Full-rate latch lanes a 100 mK (350-1000 uW, Bluefors public pages) stage could absorb</td>
+<td>PASS</td>
+<td>11.1 lanes</td>
+</tr>
+<tr>
+<td>QU04-4K</td>
+<td>Full-rate latch lanes a 4 K (1.35-2.35 W at 4.2 K, Bluefors public pages) stage could absorb</td>
+<td>PASS</td>
+<td>26,111.1 lanes</td>
+</tr>
+<tr>
+<td>QU05</td>
+<td>Latch lanes at 20 mK would exceed the cooling power (so they must sit warmer, outside the qubit stage)</td>
+<td>PASS</td>
+<td>public 30 uW (best system) vs 90 uW per lane (any quantum-rack use keeps the latches at 4 K or warmer)</td>
+</tr>
+<tr>
+<td>QU06</td>
+<td>HoldGate is a classical volatile latch: no coherence time, no superposition, no entanglement</td>
+<td>PASS</td>
+<td>states that are 0 or 1; hold time is until the value changes or power is lost; it is not a quantum memory</td>
+</tr>
+<tr>
+<td>QU07</td>
+<td>TwinPath is a classical path choice by bit value: not a time-bin qubit</td>
+<td>PASS</td>
+<td>two unequal delays for two classical values; no superposition of paths; resembles qubit converter art only in layout (K2 flag, counsel)</td>
+</tr>
+<tr>
+<td>QU08</td>
+<td>Error-correction decode time (published FPGA decoders under 1 us) is not a feature of any piece here</td>
+<td>PASS</td>
+<td>no decoder piece exists in the drafts; the combos treat it as an open question</td>
+</tr>
+<tr>
+<td>RC01</td>
+<td>Receiving-end-only equals receiving-end plus hub in every one of 36 saved rows</td>
+<td>PASS</td>
+<td>36 rows</td>
+</tr>
+<tr>
+<td>RC02</td>
+<td>P line: two-ends never beats receiving-end-plus-hub (each at its own best knobs)</td>
+<td>PASS</td>
+<td>worst P -20.7%</td>
+</tr>
+<tr>
+<td>RC03</td>
+<td>Re-sized endpoint area: recompute of the saved delivered TB/s matches all 36 rows</td>
+<td>PASS</td>
+<td>0 mismatches</td>
+</tr>
+<tr>
+<td>RC04</td>
+<td>Re-sized area gives the same TB/s as the saved variant that happened to pick it (Gen-1 Best T4 C: 3585.8)</td>
+<td>PASS</td>
+<td>matches the saved latch_both run at io 0.35</td>
+</tr>
+<tr>
+<td>RC05</td>
+<td>Every edge pitch in the 36 configs is at or above the 69.4 um rule</td>
+<td>PASS</td>
+<td>min slack 4.9%</td>
+</tr>
+<tr>
+<td>RC06</td>
+<td>My hollow-shape builder reproduces the model's own c20 and c30 rows</td>
+<td>PASS</td>
+<td>c20 [151.25, 61.49186938124422, 88.99186938124421] vs [151.2, 61.5, 89.0]; c30 [172.85714285714286, 65.73757351339165, 101.74352540233039] vs [172.9, 65.7, 101.7]</td>
+</tr>
+<tr>
+<td>RC07</td>
+<td>Model run with my shape builder at core 20% matches the model's hollow c20 row (same TB/s)</td>
+<td>PASS</td>
+<td>hc20 14794.8 vs c20 14794.8</td>
+</tr>
+<tr>
+<td>RC08</td>
+<td>Environment ranking from the rerun matches the saved env_screen (Spearman &gt;= 0.9 per horizon; absolute TB/s differ because current merged knobs use the hollow c30 shape, +4% at 30 C)</td>
+<td>PASS</td>
+<td>Spearman {'Gen-1</td>
+</tr>
+<tr>
+<td>RC09</td>
+<td>Every environment x line x horizon is feasible and C &lt;= M &lt;= P</td>
+<td>PASS</td>
+<td>36 of 36; bad []</td>
+</tr>
+<tr>
+<td>RC10</td>
+<td>Random (iid) traffic laser saving stays at or under 2.3% at 10% activity</td>
+<td>PASS</td>
+<td>2.23% (model of CONCEPT 23.15; text says about 0-1.6% in package terms)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stringent recheck (second methods and file checks): 27 of 27 pass.</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Result</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01-egg_2:1</td>
+<td>egg_2:1 perimeter: numeric integration vs the formula used</td>
+<td>PASS</td>
+<td>integral 42.516 mm vs used 42.52 mm</td>
+</tr>
+<tr>
+<td>S01-egg_1.3:1</td>
+<td>egg_1.3:1 perimeter: numeric integration vs the formula used</td>
+<td>PASS</td>
+<td>integral 39.497 mm vs used 39.5 mm</td>
+</tr>
+<tr>
+<td>S02-hex</td>
+<td>Hexagon (121 mm2) perimeter from corner coordinates</td>
+<td>PASS</td>
+<td>40.947 vs 40.95</td>
+</tr>
+<tr>
+<td>S02-circle</td>
+<td>Circle (121 mm2) perimeter from a 20,000-corner polygon</td>
+<td>PASS</td>
+<td>38.994 vs 38.99</td>
+</tr>
+<tr>
+<td>S03-golden_1.618</td>
+<td>golden_1.618 perimeter direct</td>
+<td>PASS</td>
+<td>45.28</td>
+</tr>
+<tr>
+<td>S03-golden_2.618</td>
+<td>golden_2.618 perimeter direct</td>
+<td>PASS</td>
+<td>49.19</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>Slot-fill core: core 19.8 mm2 = 14.1% of 140.8; outer perimeter 47.6; cooled wall = outer + core perimeter</td>
+<td>PASS</td>
+<td>core 19.80 mm2 = 14.06%; wall with a core of the slot aspect 65.45 mm</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>Radiator: second computation with fresh constants, 45 C e 0.9: 1.12 m2 per kW</td>
+<td>PASS</td>
+<td>1.116 m2/kW; 72.5 kW -&gt; 80.9 m2</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>Photons per bit at -10 dBm: counting 36.6 thousand against the ideal limits 28 (Poisson) and 49 (Gaussian Q=7)</td>
+<td>PASS</td>
+<td>36637 photons/bit; Poisson limit 26.9; Gaussian Q^2 49.4</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>Thermal photon occupancy at 1310 nm, 300 K is negligible (no thermal light at the detector)</td>
+<td>PASS</td>
+<td>exp(-hf/kT) = 1.26e-16</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>Endpoint ledger: need = larger of lanes area and heat area; waste = alloc - need; recomputed for all 36 rows</td>
+<td>PASS</td>
+<td>0 mismatches []</td>
+</tr>
+<tr>
+<td>S09-6.25</td>
+<td>Tile ladder 6.25 mm2: second computation of mean round-up waste (extra tile area as percent of the area needed)</td>
+<td>PASS</td>
+<td>my 4.1% vs saved 4.1</td>
+</tr>
+<tr>
+<td>S09-12.5</td>
+<td>Tile ladder 12.5 mm2: second computation of mean round-up waste (extra tile area as percent of the area needed)</td>
+<td>PASS</td>
+<td>my 9.2% vs saved 9.2</td>
+</tr>
+<tr>
+<td>S09-25.0</td>
+<td>Tile ladder 25.0 mm2: second computation of mean round-up waste (extra tile area as percent of the area needed)</td>
+<td>PASS</td>
+<td>my 19.8% vs saved 19.8</td>
+</tr>
+<tr>
+<td>S09-50.0</td>
+<td>Tile ladder 50.0 mm2: second computation of mean round-up waste (extra tile area as percent of the area needed)</td>
+<td>PASS</td>
+<td>my 42.3% vs saved 42.3</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Environment: 36 of 36 feasible and ordered (re-read)</td>
+<td>PASS</td>
+<td>{'n': 36, 'n_all_feasible': 36, 'n_order_ok': 36, 'bad': []}</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Order: content.py was last changed before every sim result file (sims ran on final content)</td>
+<td>PASS</td>
+<td>content 1794992753; older sims: []</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>Four quoted phrases of the (space, place, C/M/P, hollow) are in the word logs</td>
+<td>PASS</td>
+<td>missing: []</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>The 12:58, 12:59, 1:01 and 1:06 messages are logged verbatim in the idea log</td>
+<td>PASS</td>
+<td>missing []</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Claims v9, v10, v11 unchanged (md5)</td>
+<td>PASS</td>
+<td>{'CLAIMS-DRAFT-v9.md': '66a68b41822707b683d1d50b45e4b952', 'CLAIMS-DRAFT-v10.md': '1db53e092f737cdc07fc9c4b201daad5', 'CLAIMS-DRAFT-v11.md': 'bf97ece11552815f8a1fc79c07d5f85e'}</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>New docs do not contain the backup secret name or value</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>Every new doc starts with a Simple version box</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>Pass doc names every component K01-K32, place E01-E12, gap X01-X07 and choice N1-N12</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>All 28 joins listed in the pass doc</td>
+<td>PASS</td>
+<td>28 join rows</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>Biggest ladder step (P line) is Value T2 -&gt; Value T3 in Gen-1 and Gen-2</td>
+<td>PASS</td>
+<td>{'Gen-2': 6.15, 'Gen-1': 6.0}</td>
+</tr>
+<tr>
+<td>S21</td>
+<td>Every clock time with AM or PM in the new docs is labelled PT</td>
+<td>PASS</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>Task 1 combo-pass check (check.py) rerun: all its checks still pass</td>
+<td>PASS</td>
+<td>**25 PASS, 0 FAIL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quantum, in plain words (honest):</strong>
+- HoldGate is a classical latch. It holds a 0 or a 1. It has no superposition, no entanglement and no coherence time. It is not a quantum memory.
+- TwinPath is two classical paths chosen by the bit value. It resembles qubit-converter art only in layout (flag K2, counsel).
+- The receiver check is photon counting: -10 dBm at 18 Gb/s is about 37,000 photons per bit against about 49 needed at the ideal limit. That margin is classical shot noise.
+- Cold-stage heat: one latch lane at full rate dissipates about 90 uW. Guaranteed dilution refrigerator cooling power is 14 to 30 uW at 20 mK, 350 to 1,000 uW at 100 mK, and 1.35 to 2.35 W at the 4.2 K stage (Bluefors public product pages, read 18 Nov 2026; one vendor, so a typical range, not a limit). So latches can sit at the 4 K stage or warmer, never at the qubit stage.
+- Nothing in this pass is error correction, a sensor, a photon source or a key link. Those stay open problems.</p>
+<h2>5. Rechecks, fixes and honest corrections</h2>
+<ul>
+<li><strong>Two re-runs after fixes:</strong> (a) the package-edge table labels and a same-knobs flag in part 1; (b) the environment step: one cooling mode per place applied to all three lines. Before (b), 4 of 36 rows broke C &lt;= M &lt;= P only because each line picked its own mode.</li>
+<li><strong>Correction to a saved statement:</strong> the saved "two latches per lane -21% to -23%" mixes in a different endpoint area chosen by the optimizer. At each cell's own best settings the Private-line loss is up to 20.7%. C and M rows share the P area choice; their swings are the per-line area effect.</li>
+<li><strong>Environment numbers moved +4% at 30 C against the older saved screen</strong>, because the current merged knobs use the hollow c30 tower. The ranking of places is the same (Spearman check).</li>
+<li><strong>Not measured:</strong> all timing and gate-group numbers are math with assumptions. No bench data. No hotspot model. No latch cell area.</li>
+</ul>
+<h2>6. What is still open</h2>
+<p>Seven places without a screen; shutters and cycler, flood gates, magnets and fan space sizes; latch cell area; Gen-2.5 to Gen-4 place study. They are questions in <code>CPU-OPEN-PROBLEMS-2026-11-18.md</code>.</p>
+<h2>7. Request checklist</h2>
+<p><strong>Request checklist (the words, where each was done):</strong></p>
+<table>
+<thead>
+<tr>
+<th>The words</th>
+<th>Where done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12:58 "check every component for optimal amounts"</td>
+<td>Part B (all 32 components), counts column and optimum column.</td>
+</tr>
+<tr>
+<td>"sizes"</td>
+<td>Part B, Part C (endpoint, tile, edge, slot, shaft ledgers).</td>
+</tr>
+<tr>
+<td>"in all shapes and mats"</td>
+<td>Part B; shape sims (12 shapes, hollow core sweep) in Part C; materials from the saved §23.17 and §23.18 screens (no new materials sim).</td>
+</tr>
+<tr>
+<td>"in every position and placement"</td>
+<td>Part B position column; Part D (latch positions); package edge packing in Part C.</td>
+</tr>
+<tr>
+<td>"one or more latches or holdgates etc"</td>
+<td>Part D.</td>
+</tr>
+<tr>
+<td>""</td>
+<td>Part C, with the honest limits.</td>
+</tr>
+<tr>
+<td>""</td>
+<td>Part E.</td>
+</tr>
+<tr>
+<td>""</td>
+<td>Part F (ladder, level 0 to 7).</td>
+</tr>
+<tr>
+<td>""</td>
+<td>Part F (best per tier, Gen-1 and Gen-2 sims, Gen-2.5 to Gen-4 saved projections).</td>
+</tr>
+<tr>
+<td>""</td>
+<td>Part F choices N1 to N12.</td>
+</tr>
+<tr>
+<td>"All and any combos"</td>
+<td>Part G.</td>
+</tr>
+<tr>
+<td>"save my always mine instruction"</td>
+<td>Already saved (memory and every doc). Restated here.</td>
+</tr>
+<tr>
+<td>12:59 "Then ask questions again"</td>
+<td><code>CPU-OPEN-PROBLEMS-2026-11-18.md</code>, rebuilt.</td>
+</tr>
+<tr>
+<td>12:59 ""</td>
+<td>Part H and <code>FULL-REPORT-2026-11-18.md</code> with PDF.</td>
+</tr>
+<tr>
+<td>1:01 "Reread ... restart ... "</td>
+<td>This part A.</td>
+</tr>
+<tr>
+<td>1:06 "When all done ... redo all inventions"</td>
+<td>Logged verbatim. Not started. Waits for the parent's go.</td>
+</tr>
+</tbody>
+</table>
+<p>The redo requested for (the 9 questions with these results, the 28 new joins, all inventions again from smallest to largest) is queued and NOT started in this pass.</p>
+<h2>8. Files, backups and snapshot</h2>
+<p>Snapshot: <code>FRESH-SIM-space-recombine-20261118-013128.tgz</code> in <code>/workspace/legal/backups/</code> (sha256 in the matching <code>.sha256</code> file).</p></body></html>

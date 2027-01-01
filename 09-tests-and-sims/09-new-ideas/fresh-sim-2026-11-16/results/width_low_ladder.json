@@ -1,0 +1,262 @@
+{
+  "method": "interface_TBs = bits * lane_Gbps / 8 / 1000  (audit check 1 method; decimal TB)",
+  "note": "Interface arithmetic only. Not a new full-package climb. Work-copy base_v6.py not edited.",
+  "decision": "project  17 Nov 2026: go all the way down to a single light lane, not just 64. Independent claim 13 stays floorless. Dependent claim 48: at least one optical lane, or 1\u201316,384 bits. Claim 52 keeps 64\u201316,384 as a narrower fallback. 1,080, 800 and 300 stay named.",
+  "his_named_or_example_widths": [
+    1,
+    300,
+    800,
+    1080,
+    2000,
+    2250,
+    2500,
+    2750,
+    3000
+  ],
+  "implementation_option_anchors": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "technically_justified_minimum": "one optical lane (1 bit of parallel width, or one serial lane practicing the method). This is now the logged decision (10:04 AM), not only an implementation suggestion.",
+  "rows": [
+    {
+      "bits": 1,
+      "fit": "Single optical lane: one serial (or one-bit parallel) path practicing HoldGate, TwinPath and a prism/path selector. Retrofit into an existing optical or electrical lane; tiniest IoT or sensor link. The 10:04 AM decision.",
+      "tbs": {
+        "8": 0.001,
+        "18": 0.00225,
+        "25": 0.003125,
+        "32": 0.004
+      }
+    },
+    {
+      "bits": 2,
+      "fit": "Two-lane / 2-bit link: dual-lane retrofit or a 2-bit bus. Implementation-option fill under the single-lane-through-64 direction.",
+      "tbs": {
+        "8": 0.002,
+        "18": 0.0045,
+        "25": 0.00625,
+        "32": 0.008
+      }
+    },
+    {
+      "bits": 4,
+      "fit": "Nibble-wide / 4-lane small MCU or sensor interface. Implementation-option fill.",
+      "tbs": {
+        "8": 0.004,
+        "18": 0.009,
+        "25": 0.0125,
+        "32": 0.016
+      }
+    },
+    {
+      "bits": 8,
+      "fit": "Byte-wide IoT or narrow interface (8 bits or 8 lanes). Implementation-option fill.",
+      "tbs": {
+        "8": 0.008,
+        "18": 0.018,
+        "25": 0.025,
+        "32": 0.032
+      }
+    },
+    {
+      "bits": 16,
+      "fit": "Small MCU / edge-sensor class 16-bit or 16-lane link. Implementation-option fill.",
+      "tbs": {
+        "8": 0.016,
+        "18": 0.036,
+        "25": 0.05,
+        "32": 0.064
+      }
+    },
+    {
+      "bits": 32,
+      "fit": "32-bit-class small processor or edge link. Implementation-option fill.",
+      "tbs": {
+        "8": 0.032,
+        "18": 0.072,
+        "25": 0.1,
+        "32": 0.128
+      }
+    },
+    {
+      "bits": 64,
+      "fit": "Narrow bus or a small retrofit group. Also the start of the narrower 64\u201316,384 fallback (claim 52).",
+      "tbs": {
+        "8": 0.064,
+        "18": 0.144,
+        "25": 0.2,
+        "32": 0.256
+      }
+    },
+    {
+      "bits": 128,
+      "fit": "Small IoT / modest edge link. Implementation-option anchor.",
+      "tbs": {
+        "8": 0.128,
+        "18": 0.288,
+        "25": 0.4,
+        "32": 0.512
+      }
+    },
+    {
+      "bits": 256,
+      "fit": "Small edge / IoT gateway class. Implementation-option anchor.",
+      "tbs": {
+        "8": 0.256,
+        "18": 0.576,
+        "25": 0.8,
+        "32": 1.024
+      }
+    },
+    {
+      "bits": 300,
+      "fit": "The example (9:48 AM: \u201c800, 300 whatever\u201d). Small edge or a modest laptop link.",
+      "tbs": {
+        "8": 0.3,
+        "18": 0.675,
+        "25": 0.9375,
+        "32": 1.2
+      }
+    },
+    {
+      "bits": 512,
+      "fit": "Laptop / reduced-stack edge. Implementation-option anchor. Not previously modelled as a tower width.",
+      "tbs": {
+        "8": 0.512,
+        "18": 1.152,
+        "25": 1.6,
+        "32": 2.048
+      }
+    },
+    {
+      "bits": 800,
+      "fit": "The example (9:48 AM). Laptop / edge class, below the already-modelled 1,024-bit small stacks.",
+      "tbs": {
+        "8": 0.8,
+        "18": 1.8,
+        "25": 2.5,
+        "32": 3.2
+      }
+    },
+    {
+      "bits": 1024,
+      "fit": "Already modelled (Gen-1 2\u00d71,024-bit towers 4.61 TB/s; Gen-2-near 2\u00d71,024 at 6.4 TB/s; 150 W Commercial 4-tower 1,024-bit row). Laptop / small-stack.",
+      "tbs": {
+        "8": 1.024,
+        "18": 2.304,
+        "25": 3.2,
+        "32": 4.096
+      }
+    },
+    {
+      "bits": 1080,
+      "fit": "The named embodiment (9:28 AM, kept named 9:48 AM). Just above the modelled 1,024-bit parts. Interface only; not a new full-package climb.",
+      "tbs": {
+        "8": 1.08,
+        "18": 2.43,
+        "25": 3.375,
+        "32": 4.32
+      }
+    },
+    {
+      "bits": 2000,
+      "fit": "The commercial family (8:19 PM, 16 Nov).",
+      "tbs": {
+        "8": 2.0,
+        "18": 4.5,
+        "25": 6.25,
+        "32": 8.0
+      }
+    },
+    {
+      "bits": 2250,
+      "fit": "The commercial family.",
+      "tbs": {
+        "8": 2.25,
+        "18": 5.0625,
+        "25": 7.03125,
+        "32": 9.0
+      }
+    },
+    {
+      "bits": 2500,
+      "fit": "The commercial family.",
+      "tbs": {
+        "8": 2.5,
+        "18": 5.625,
+        "25": 7.8125,
+        "32": 10.0
+      }
+    },
+    {
+      "bits": 2750,
+      "fit": "The commercial family.",
+      "tbs": {
+        "8": 2.75,
+        "18": 6.1875,
+        "25": 8.59375,
+        "32": 11.0
+      }
+    },
+    {
+      "bits": 3000,
+      "fit": "The base width (audit check 1: 3,000 bits \u00d7 8 Gb/s = 3.00 TB/s).",
+      "tbs": {
+        "8": 3.0,
+        "18": 6.75,
+        "25": 9.375,
+        "32": 12.0
+      }
+    },
+    {
+      "bits": 4096,
+      "fit": "Larger tower family already in the spec / dependents.",
+      "tbs": {
+        "8": 4.096,
+        "18": 9.216,
+        "25": 12.8,
+        "32": 16.384
+      }
+    },
+    {
+      "bits": 8192,
+      "fit": "Larger tower family already in the spec / dependents.",
+      "tbs": {
+        "8": 8.192,
+        "18": 18.432,
+        "25": 25.6,
+        "32": 32.768
+      }
+    },
+    {
+      "bits": 12288,
+      "fit": "Larger tower family already in the spec / dependents.",
+      "tbs": {
+        "8": 12.288,
+        "18": 27.648,
+        "25": 38.4,
+        "32": 49.152
+      }
+    },
+    {
+      "bits": 16384,
+      "fit": "Upper end of the claimed range in the dependents.",
+      "tbs": {
+        "8": 16.384,
+        "18": 36.864,
+        "25": 51.2,
+        "32": 65.536
+      }
+    }
+  ],
+  "single_lane_enablement": "A single optical lane is enabled as a worked embodiment: one light path (one serial lane, or one-bit parallel width) enters a path selector (prism or other turning element). TwinPath directs a first value onto a shorter-delay path and a second value onto a longer-delay path (extra delay may be added by folds or bounces). HoldGate holds the last value and the source is gated so light is emitted or passed only when the bit changes. No additional parallel lanes are required for those methods to be practiced. Interface rate is 1 \u00d7 lane Gb/s (e.g. 8 Gb/s \u2192 1 GB/s = 0.001 TB/s)."
+}

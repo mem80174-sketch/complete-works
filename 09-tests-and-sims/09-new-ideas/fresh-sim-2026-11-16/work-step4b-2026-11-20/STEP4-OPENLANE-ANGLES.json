@@ -1,0 +1,183 @@
+{
+  "title": " public-physics: one wide-open lane vs many narrow lanes, and angles vs prisms when no color-split",
+  "timestamp_pt": ", America/Los_Angeles",
+  "credit": "100% the project. review is not a co-inventor. Public waveguide, lane, and optics physics stay public.",
+  "not_a_filing": true,
+  "no_invented_ev": true,
+  "no_over_unity": true,
+  "headlines_moved": false,
+  "knobs": [
+    "HOPENLANE1",
+    "HANGLE1"
+  ],
+  "new_unique_row": false,
+  "folded_into": {
+    "open_lane": [
+      8,
+      108,
+      148,
+      156
+    ],
+    "angles_default_prism_when_split": [
+      7,
+      10,
+      155
+    ],
+    "also_tied": [
+      "HPATHDRV1"
+    ]
+  },
+  "lane_cases": [
+    {
+      "total_aperture": 1.0,
+      "n_lanes": 8,
+      "wall_frac": 0.2,
+      "dispersion_penalty": 0.05,
+      "usable_aperture": 0.8,
+      "raw": 0.8,
+      "useful": 0.76,
+      "label": "eight_narrow_with_walls_low_dispersion"
+    },
+    {
+      "total_aperture": 1.0,
+      "n_lanes": 1,
+      "wall_frac": 0.0,
+      "dispersion_penalty": 0.3,
+      "usable_aperture": 1.0,
+      "raw": 1.0,
+      "useful": 0.7,
+      "label": "one_open_lane_higher_dispersion"
+    },
+    {
+      "total_aperture": 1.0,
+      "n_lanes": 8,
+      "wall_frac": 0.35,
+      "dispersion_penalty": 0.05,
+      "usable_aperture": 0.65,
+      "raw": 0.65,
+      "useful": 0.6174999999999999,
+      "label": "eight_narrow_heavy_wall_waste"
+    },
+    {
+      "total_aperture": 1.0,
+      "n_lanes": 1,
+      "wall_frac": 0.0,
+      "dispersion_penalty": 0.15,
+      "usable_aperture": 1.0,
+      "raw": 1.0,
+      "useful": 0.85,
+      "label": "one_open_lane_moderate_dispersion"
+    },
+    {
+      "total_aperture": 1.0,
+      "n_lanes": 1,
+      "wall_frac": 0.0,
+      "dispersion_penalty": 0.05,
+      "usable_aperture": 1.0,
+      "raw": 1.0,
+      "useful": 0.95,
+      "label": "one_open_lane_if_dispersion_stays_low"
+    },
+    {
+      "label": "hybrid_open_plus_some_fast",
+      "note": "70% aperture open (disp 0.25) + 25% in thin fast lanes (wall 0.05 of total, disp 0.05)",
+      "total_aperture": 1.0,
+      "n_lanes": "1 open + 4 thin",
+      "wall_frac": 0.05,
+      "dispersion_penalty": "mixed",
+      "usable_aperture": 0.95,
+      "raw": 0.95,
+      "useful": 0.7624999999999998,
+      "open_useful": 0.5249999999999999,
+      "thin_useful": 0.23749999999999996
+    }
+  ],
+  "angle_rows": [
+    {
+      "name": "uncoated_glass_prism_n1.5_two_surfaces",
+      "eta": 0.9216,
+      "role": "prism",
+      "note": "Public Fresnel at normal incidence, n=1.5, two surfaces, no bulk loss. R=0.04 per face."
+    },
+    {
+      "name": "AR_coated_prism_1pct_per_face_illustration",
+      "eta": 0.9801,
+      "role": "prism",
+      "note": "Illustration of a better prism (1% residual per face, two faces). Still two surfaces plus any bulk/scatter not counted here."
+    },
+    {
+      "name": "al_metal_angle_reflector_illustration",
+      "eta": 0.9,
+      "role": "angle",
+      "note": "Order-of-magnitude public bare-aluminum visible reflectance illustration, not a the coating."
+    },
+    {
+      "name": "ag_or_enhanced_metal_angle_reflector_illustration",
+      "eta": 0.97,
+      "role": "angle",
+      "note": "Order-of-magnitude public enhanced silver / protected-metal illustration, not a the coating."
+    },
+    {
+      "name": "dielectric_mirror_or_clean_TIR_facet_illustration",
+      "eta": 0.995,
+      "role": "angle",
+      "note": "Order-of-magnitude public high-reflector or clean TIR facet illustration; scatter and coating still need_measurement."
+    }
+  ],
+  "fresnel": {
+    "n": 1.5,
+    "R_one_face": 0.04000000000000001,
+    "T_two_face_uncoated": 0.9216,
+    "T_AR_1pct_two_face": 0.9801
+  },
+  "honesty_lanes": {
+    "path_cap_1_167": "STILL OPEN. This sim does not move or close the adopted unique-worst leftover path cap of 1.167. It does not fabricate a new path number.",
+    "on_designs_wider_slower_loss_claim": "Wider can give more raw capacity (more usable aperture or more modes / traffic). Thinner isolated lanes can stay closer to low-dispersion, higher bandwidth-distance behavior, which is the honest sense of 'thinner is faster'. But 'lower speed means more energy loss to the next place' is not a general law of a linear guide: attenuation is primarily a function of length and the loss coefficient, not transit time. Where slower can still cost useful energy is modal dispersion / ISI (more energy per useful bit, or a lower useful rate) or time-dependent dwell leakage. Those are needs_measurement, not assumed closes.",
+    "direction": "A single giant open lane can carry more than one thin lane, and it can beat a many-lane array of the same total aperture when divider-wall waste or wall absorption dominates. It can lose to many thin isolated lanes when modal dispersion, mixing, or lack of isolation in the open lane dominates. So this is a real trade, not an automatic win. Adding some fast thin lanes plus a wide open lane is a hybrid that keeps both sides of the trade. HPATHDRV1 angled drive still applies on whatever lane geometry is chosen. Always under 100%. This POINTS A DIRECTION only.",
+    "does_it_touch_1_167": "No. It points a direction for how the road could be laid out (open lane, or open plus some fast lanes). It does not change the on-record leftover 1.167 and must not be reported as a headline move. A measured unique-worst leftover path result would be required before 1.167 could move.",
+    "needs_measurement": [
+      "the useful throughput, delay or dispersion, and energy per useful item for many narrow isolated lanes vs one open lane of the same total aperture, including wall waste.",
+      "A hybrid (open plus some fast thin lanes) on the unique-worst leftover path (still 1.167 on record)."
+    ]
+  },
+  "honesty_angles": {
+    "direction": "When color or wavelength split is not being used, a prism is the wrong default steering tool: a transmissive prism adds at least two surface losses plus bulk and unused dispersion. A plain angled reflector, guide, or TIR facet steers without that extra transmissive path, and in public optics that usually means lower insertion loss. So 'angles default, prism only when splitting' is type-correct. If split is needed, a prism (or grating) is the right tool and that cost is paid for a reason. Putting the laser — and a prism only if splitting — after the angle-steer / at the start of the open lane can avoid sending the beam through unused prism stages on the long run (fewer elements, less insertion loss). That does not cancel wide-lane dispersion: the lane still sets group delay and spreading, so 'because it's already fast ' should not be overclaimed. Adding some fast lanes is the honest complement.",
+    "angles_cut_loss_vs_prism_when_no_split": "Yes, in public optics, for steering-only (no color-split). Uncoated n=1.5 two-surface prism transmission is 0.9216 at this Fresnel illustration; even a mid illustration metal or dielectric angle reflector is higher. the coatings, angle, scatter, and wavelength still need_measurement. This loss cut is a direction only and does not move 1.167.",
+    "needs_measurement": [
+      "the insertion loss of angled guides / reflectors / TIR facets vs the prisms at the working wavelength, with and without color-split.",
+      "Placement: laser (and prism only if splitting) after the steer/open-lane section vs before, including coupling into the open lane and any fast lanes."
+    ]
+  },
+  "self_tests": {
+    "eight_useful_is_0.76": true,
+    "open_high_disp_useful_is_0.70": true,
+    "in_low_wall_case_narrow_array_can_beat_dispersive_open": true,
+    "in_heavy_wall_case_open_can_beat_narrow_array": true,
+    "trade_is_not_automatic": true,
+    "hybrid_useful_positive": true,
+    "fresnel_R_n15_is_0.04": true,
+    "uncoated_prism_T_is_0.9216": true,
+    "angle_illustration_beats_uncoated_prism": true,
+    "all_eta_under_1": true,
+    "all_useful_under_aperture": true,
+    "headlines_not_moved": true,
+    "path_cap_still_1_167_open": true
+  },
+  "self_tests_passed": [
+    "eight_useful_is_0.76",
+    "open_high_disp_useful_is_0.70",
+    "in_low_wall_case_narrow_array_can_beat_dispersive_open",
+    "in_heavy_wall_case_open_can_beat_narrow_array",
+    "trade_is_not_automatic",
+    "hybrid_useful_positive",
+    "fresnel_R_n15_is_0.04",
+    "uncoated_prism_T_is_0.9216",
+    "angle_illustration_beats_uncoated_prism",
+    "all_eta_under_1",
+    "all_useful_under_aperture",
+    "headlines_not_moved",
+    "path_cap_still_1_167_open"
+  ],
+  "self_tests_failed": [],
+  "overall_verdict": "PASS"
+}

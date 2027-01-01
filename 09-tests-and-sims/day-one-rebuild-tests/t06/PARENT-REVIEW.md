@@ -1,0 +1,1 @@
+Parent review: interlock lamellae sized ~1000x over the load and bolts ignore bearing/inserts in a 1 mm face, so the mass comparison is unreliable. Island SOFC mass win rests on assumed 0.1 kW/kg vs 0.05 for diesel; commercial stationary SOFC is usually heavier. Only robust points shared. Needs rework later.

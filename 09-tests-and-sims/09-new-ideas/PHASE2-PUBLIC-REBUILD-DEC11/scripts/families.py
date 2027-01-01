@@ -1,0 +1,252 @@
+# -*- coding: utf-8 -*-
+# Family definitions for the 20 public packets. Uses F() and levers from content.py.
+def FAMILIES():
+    R = []
+    def add(**k): R.append(k)
+    S1 = "Stage 1 - today, off-the-shelf equipment"
+    # ---------------- 039
+    add(id="039", docket="JX-PPA-039", title="Exhaust-heat graded zones with sealed storage cells, duct surface rule and keyed controller admission",
+        field="Waste-heat recovery ducts, graded temperature zones and sealed heat-storage cells kept hot by a host's own exhaust.",
+        background="Riblets reduce turbulent skin friction " + cite("C01","C02","C03") + "; concave dimples raise heat transfer with modest friction " + cite("C22","C23") + "; vortex tubes split compressed air into hot and cold streams " + cite("C18","C19") + "; electrodynamic dust control is known " + cite("C25") + ".",
+        distinction="None of these sources assigns wall textures by duty inside one exhaust-recovery duct (riblets on transport legs, dimples on exchange legs, smooth laminar passages), nor pairs it with a grounded bleed rod and a keyed admission room in front of the zone controller.",
+        ceilings=[
+          "Transport duct leg: rounded-tip riblets at spacing " + F("CG","541.752") + " um (s+ 15) cut fan power by " + F("CG","7.2") + " % at r_tip/s 0.05.",
+          L_riblet_core(), L_surface_heat(),
+          "Vortex-tube water capture on the dryer leg: " + F("VX","0.183514") + " L/kWh, behind a dehumidifier at 2 [ASSUMED] L/kWh; most yield is aftercooler condensate (honest limit).",
+          "Bleed rod in air paths: a grounded 1 Mohm rod drops charge decay time to " + F("SD","5e-06") + " s from long dry-air hold times.",
+          L_tree(), L_keygate()],
+        bom=[("Exhaust duct with graded zone sections","galvanized or stainless sheet duct, insulated"),("Riblet film for transport legs","adhesive polymer riblet film, spacing near 541.752 um, rounded tips"),
+             ("Dimpled exchanger plates","stamped concave dimple plates on heat-exchange legs"),("Sealed storage cells","sealed steel cells with salt or phase-change fill"),
+             ("Grounded bleed rod","stainless rod, 1 Mohm bleed resistor to earth, mounted out of the air stream core"),("Equal-path tree manifold","folded sheet or printed manifold with equal path lengths"),
+             ("Zone controller with keyed admission room","microcontroller, 5 sensor channels with unequal time constants, keyed iris schedule, signed reference input")],
+        assembly=["Fit the graded duct sections in temperature order from the host exhaust outlet.","Apply riblet film to transport legs with grooves aligned to flow; install dimpled plates on exchange legs only.",
+                  "Mount sealed storage cells on the hottest zone with the equal-path tree manifold feeding each cell.","Install the bleed rod at the duct wall and bond it to earth through the 1 Mohm resistor.",
+                  "Wire the five sensor channels through the keyed admission room to the zone controller; load the per-block key and set fault-safe venting."],
+        chain=("Off-the-shelf duct, adhesive riblet film, stamped dimple plates, standard thermostat controller.","Retrofit equal-path manifold, storage cells and keyed admission controller on an existing exhaust line.","Integrated printed duct with molded riblet and dimple zones, built and installed by the automated build units when built."),
+        figs=[("FIG. 4", "400, 402, 404, 406, 420, 422"), ("FIG. 6", "600-634")],
+        claims=["A waste-heat duct in which transport legs carry rounded-tip riblets and exchange legs carry concave dimples, feeding sealed storage cells.","The duct of claim 1 with a grounded bleed rod and a keyed multi-channel admission room ahead of the zone controller."])
+    # ---------------- 040
+    add(id="040", docket="JX-PPA-040", title="Multi-lane flow network with rounded-tip riblet lanes, equal-path tree lanes and self-powered flow sensing",
+        field="Fluid distribution networks with multiple lanes, including water pipes and hydraulic-ram drive pipes.",
+        background="Riblets " + cite("C01","C02","C03") + ", electromagnetic flow measurement " + cite("C10") + " and multi-stage letdown trims " + cite("C15") + " are known individually.",
+        distinction="The combination of lane-shaping with riblet transport lanes, equal-path tree branching, zero-electricity ram drive lanes and a magnet-and-electrode self-powered lane sensor is not shown in these sources.",
+        ceilings=[
+          "0.2 m water pipe: riblet spacing " + F("CG","126.193") + " um; head loss " + F("CG","28433.4") + " to " + F("CG","26386.2") + " Pa; flow gain at equal head " + F("CG","4.18082") + " %.",
+          "0.1 m hydraulic-ram drive pipe: spacing " + F("CG","170.998") + " um; head loss " + F("CG","15485.2") + " to " + F("CG","14370.2") + " Pa.",
+          "Hydraulic ram lanes deliver " + F("VX","1512") + " to " + F("VX","30672") + " L/day with zero electricity where a natural fall exists.",
+          "Jet-pump secondary lanes: planning efficiency " + F("VX","0.363065") + " (no moving parts).",
+          "Vortex-shedding sensor rod in a 040 pipe yields only " + F("SD","1.39548e-08") + " W: a signal, not a power source.",
+          L_riblet_core(), L_tree(), L_keygate()],
+        bom=[("Lane pipes","HDPE or steel pipe, 0.1 to 0.2 m"),("Riblet liner","riblet film or extruded riblet liner, 126.193 um or 170.998 um spacing, rounded tips"),("Equal-path tree manifold","fabricated or molded tree branch"),
+             ("Hydraulic ram","waste valve, check valve, air vessel, drive pipe"),("Flow sensor","permanent magnet pair and stainless electrode pair, or piezo shedding rod"),("Lane controller","keyed admission room, 5 channels")],
+        assembly=["Lay lanes from the equal-path tree manifold.","Insert riblet liner into turbulent lanes; leave laminar or low-velocity branches smooth.","Fit ram lanes where a natural fall exists; size the air vessel.","Install the magnet and electrode flow sensor on each lane and route signals through the keyed admission room."],
+        chain=("Standard pipe with retrofit riblet liner and clamp-on flow meters.","Equal-path tree manifold, ram lanes and self-powered magnet-electrode sensors added.","Integrated extruded riblet pipe with built-in sensor ports, produced by the build units when built."),
+        figs=[("FIG. 4", "402, 416, 418, 420, 422")],
+        claims=["A multi-lane flow network whose turbulent lanes carry rounded-tip riblets and whose branches follow an equal-path tree.","The network of claim 1 with a zero-electricity ram lane and a magnet-electrode lane sensor read through a keyed admission room."])
+    # ---------------- 041
+    add(id="041", docket="JX-PPA-041", title="Battery plus capacitor hybrid store with pulse-and-peak selector and keyed sensor admission",
+        field="Hybrid electrical energy stores that route pulses to capacitors and steady loads to batteries.",
+        background="Challenge-response authentication of active sensors is known " + cite("C24") + ".",
+        distinction="The selector rule is fed only through a keyed, asymmetric multi-channel admission room so a spoofed current or temperature reading cannot force a wrong routing.",
+        ceilings=[L_keygate(), "Honest limit: no Dec 11 run changed the store chemistry figures; this packet adds the admission and safety blocks only."],
+        bom=[("Battery string","off-the-shelf LFP cells"),("Capacitor bank","supercapacitor modules"),("Selector","DC-DC converter and contactor pair"),("Admission controller","5 sensor channels (current, voltage, two temperatures, pressure), keyed iris schedule"),("Fault path","fuse, pre-charge resistor, safe-state contactor")],
+        assembly=["Connect battery and capacitor bank through the selector.","Wire all sensors through the keyed admission room.","Set the safe state: contactors open on any failed admission check."],
+        chain=("Off-the-shelf battery, supercapacitor modules, BMS.","Add the selector rule and keyed admission controller.","Integrated hybrid module built by the build units when built."),
+        figs=[("FIG. 6", "600-634")],
+        claims=["A hybrid store in which the pulse-and-peak selector acts only on readings released by a keyed multi-channel admission room."])
+    # ---------------- 042
+    add(id="042", docket="JX-PPA-042", title="Salt-liquid drying ahead of evaporative cooling with vortex hot-stream regeneration and duct surface rule",
+        field="Liquid-desiccant drying ahead of evaporative cooling.",
+        background="Vortex tubes " + cite("C18","C19") + ", riblets " + cite("C01","C02") + " and dimple heat transfer " + cite("C22","C23") + " are known.",
+        distinction="Routing a vortex-tube hot stream into desiccant regeneration while the transport ducts carry riblets and the exchange walls carry dimples is not shown.",
+        ceilings=["Heat reuse: the vortex hot stream and compressor heat return " + F("VX","0.866726") + " to " + F("VX","0.869299") + " of input as low-grade heat, while a thermoelectric harvester gets only " + F("VX","0.00102155") + " to " + F("VX","0.00162529") + ".",
+          "Transport duct riblets at " + F("CG","541.752") + " um.", L_surface_heat(), L_tree(), L_keygate()],
+        bom=[("Desiccant contactor","LiCl or CaCl2 liquid-desiccant contactor"),("Regenerator","plate regenerator with dimpled walls"),("Vortex tube","commercial vortex tube on plant compressed air"),("Ducts","riblet-lined supply ducts"),("Manifold","equal-path tree distributor"),("Controller","keyed admission controller")],
+        assembly=["Install the contactor ahead of the evaporative cooler.","Pipe the vortex hot stream to the regenerator inlet.","Line supply ducts with riblet film; fit dimpled plates in the regenerator.","Distribute desiccant through the equal-path tree."],
+        chain=("Commercial liquid-desiccant unit and vortex tube where compressed air is free.","Retrofit hot-stream routing, riblet ducts, dimpled regenerator.","Integrated unit by the build units when built."),
+        figs=[("FIG. 4", "400, 402, 404, 406")],
+        claims=["A drying stage ahead of an evaporative cooler whose regenerator is heated by a vortex-tube hot stream and whose exchange walls carry concave dimples."])
+    # ---------------- 043
+    add(id="043", docket="JX-PPA-043", title="Interlocking crossing-lamella layers with local-bending hexcomb panels, hydrostatic pad lift and air-vessel mounts",
+        field="Layered structural panels locked by crossing lamellae, and their support mounts.",
+        background="Steel sandwich panels " + cite("C06","C07","C08") + " and hydrostatic bearings " + cite("C17") + " are known.",
+        distinction="Interlocking lamella layers carried on a hydrostatic pad with mid restrictor plus an air-vessel gas-spring mount, with hexcomb cores used where local bending governs, are not shown together.",
+        ceilings=["Hexcomb sandwich (2 mm faces, 80 mm core) reaches " + F("SD","1.47048") + " times a thick unstiffened plate's stiffness while saving " + F("SD","235.52") + " kg/m2. Honest limit: against stiffened steel the saving is smaller and holds only where local bending governs.",
+          "Hydrostatic pad with mid restrictor floats 100 kg on " + F("VX","1.41281") + " W with horizontal isolation " + F("VX","-71.6648") + " dB (no vertical isolation).",
+          "Air-vessel mount reaches " + F("VX","-73.7432") + " dB at 1 Hz.", L_viblock()],
+        bom=[("Lamella layers","crossing lamellae in three or four sets"),("Hexcomb core","steel or aluminum hexcomb core with bonded or laser-welded faces"),("Hydrostatic pad","pad, mid restrictor, pump"),("Air-vessel mount","gas spring with surge vessel"),("Tuned mass and voice coil","for the skyhook option")],
+        assembly=["Stack lamella sets at crossing angles and lock.","Use hexcomb cores only in panels governed by local bending.","Seat the assembly on hydrostatic pads for horizontal float and air-vessel mounts for vertical."],
+        chain=("Commercial honeycomb panels and air springs.","Add hydrostatic pads and tuned-mass bypass.","Integrated printed lamella-hexcomb panels by the build units when built."),
+        figs=[("FIG. 5", "500, 502, 518, 520, 522"), ("FIG. 2", "216")],
+        claims=["An interlocking lamella panel seated on a hydrostatic pad with a mid restrictor and on an air-vessel gas-spring mount."])
+    # ---------------- 044
+    add(id="044", docket="JX-PPA-044", title="Gel-ring light loops with shared entry tip, optical-diode reject ports and clear-window rib grid",
+        field="Optical loop storage and switching with a shared splitter-switch tip.",
+        background="Faraday isolators " + cite("C11") + " are known.",
+        distinction="Feeding the isolator reject port into a resonance trap with a photodiode catcher at the shared tip, and using an open rib grid only where a conductive skin is needed, is not shown.",
+        ceilings=["Crystal resonance trap at the reject port absorbs " + F("DD","0.999917") + " at normal incidence.", L_grid(), L_keygate()],
+        bom=[("Loop","gel ring or CaF2 loop"),("Shared tip","splitter and switch"),("Isolator","single or dual stage Faraday isolator"),("Trap and catcher","defect-mode absorber with photodiode"),("Rib grid","graphene or metal rib grid around open apertures")],
+        assembly=["Couple loop to shared tip.","Place isolator after the tip; send reject port to trap and photodiode.","Add rib grid only where shielding is required."],
+        chain=("Fiber loop with commercial isolator and photodiode.","Add resonance trap and rib grid.","Integrated gel-ring chip by the build units when built."),
+        figs=[("FIG. 1", "104, 126")], claims=["A light loop whose shared tip feeds an optical isolator whose reject port ends in a resonance trap with a photodiode catcher."])
+    # ---------------- 045
+    add(id="045", docket="JX-PPA-045", title="Waste hubs with mobile conversion units, equal-path feed manifolds and outward heat reuse",
+        field="Waste-to-energy hubs with mobile conversion units and a haul-energy dispatcher.",
+        background="Vortex tubes and heat reuse " + cite("C18") + "; challenge-response sensor checks " + cite("C24") + ".",
+        distinction="Equal-path feed manifolds, mount vibration locks and keyed admission of dispatch sensors applied to mobile hubs are not shown.",
+        ceilings=[L_tree(), L_viblock(), "Low-grade heat reuse " + F("VX","0.866726") + " to " + F("VX","0.869299") + " of input.", L_keygate()],
+        bom=[("Conversion unit","containerized digester or gasifier"),("Feed manifold","equal-path tree"),("Mounts","tuned-mass bypass mounts"),("Dispatcher","keyed admission controller")],
+        assembly=["Site the mobile units; connect feed through the tree manifold.","Mount rotating equipment on vibration-lock mounts.","Route all dispatch sensors through the admission room."],
+        chain=("Containerized units with standard mounts.","Add tree manifolds, mount locks, keyed dispatcher.","Integrated hub by the build units when built."),
+        figs=[("FIG. 5", "504, 506, 510"), ("FIG. 6", "600-634")], claims=["A waste hub whose mobile units are fed through an equal-path tree manifold and whose dispatcher reads only keyed-admitted sensors."])
+    # ---------------- 046
+    add(id="046", docket="JX-PPA-046", title="Internal anode-pin grid that protects and senses water pipes, with magnet-electrode flow and fouling readout",
+        field="Cathodic protection and in-pipe sensing.",
+        background="Electromagnetic flow measurement " + cite("C10") + "; cathodic protection practice (zinc and magnesium anodes) is published.",
+        distinction="Using the same internal pin grid as both sacrificial protection and an electrode set for a magnet-electrode flow and fouling readout is not shown.",
+        ceilings=["Anode drive: zinc " + F("SD","0.23") + " V, magnesium " + F("SD","0.75") + " V.",
+          "Honest limit: plain streaming potential in conductive water is tiny (" + F("SD","0.00237335") + " V) and shorts out in " + F("SD","1.275e-10") + " s; the magnet-electrode reading is the useful signal.",
+          "Pipe riblets as in packet 040: " + F("CG","126.193") + " um spacing.", L_keygate()],
+        bom=[("Anode pins","zinc or magnesium pins through sealed bosses"),("Magnet pair","permanent magnets outside the pipe"),("Electrode readout","pins wired as electrode pairs to a high-impedance amplifier"),("Controller","keyed admission controller")],
+        assembly=["Install pin grid.","Mount magnet pair across one pin pair.","Wire pins to the readout and admission room."],
+        chain=("Clamp-on anodes and commercial magnetic flowmeter.","Pin grid doubling as electrode set.","Integrated pin-sensor pipe by the build units when built."),
+        figs=[("FIG. 2", "224, 226, 230")], claims=["A pipe whose internal anode pins also serve as electrodes of a magnet-electrode flow and fouling sensor."])
+    # ---------------- 047
+    add(id="047", docket="JX-PPA-047", title="Gravity hoppers with rebound harvest, skyhook pod mounts and regenerative dampers",
+        field="Gravity material movers with energy recovery.",
+        background="Skyhook control " + cite("C20") + " and eddy-current damping " + cite("C21") + " are known.",
+        distinction="Pairing rebound harvest with skyhook-locked pod mounts and a regenerative voice-coil damper sized to millimeter strokes is not shown.",
+        ceilings=[L_viblock(), "Regenerative damper: 1 mm to 5 mm stroke at 50 Hz harvests " + F("SD","0.131595") + " to " + F("SD","3.28987") + " W; 1 um micro-vibration only " + F("SD","5.26379e-11") + " to " + F("SD","1.31595e-07") + " W (sensing only).", L_keygate()],
+        bom=[("Hopper","steel hopper and drop line"),("Pod mounts","tuned mass, voice coil, inertial sensor"),("Regenerative damper","voice coil with rectifier and store")],
+        assembly=["Hang pods on tuned-mass mounts.","Fit voice-coil dampers at rebound points.","Route harvest to the store."],
+        chain=("Standard hoppers with elastomer mounts.","Add skyhook mounts and regenerative dampers.","Integrated movers by the build units when built."),
+        figs=[("FIG. 5", "500-526")], claims=["A gravity hopper whose pod mounts carry a tuned mass with a skyhook voice coil and a regenerative damper."])
+    # ---------------- 048
+    add(id="048", docket="JX-PPA-048", title="Gel-carried computing medium with vertical heat channels and three-way coolant surface rule",
+        field="Computing media carried in gel with cooled skins.",
+        background="Dimple heat transfer " + cite("C22","C23") + " and riblets " + cite("C01","C02") + " are known.",
+        distinction="Assigning riblets to turbulent manifolds, smooth walls to laminar cold-plate microchannels and dimples to turbulent heat walls, under edge-on graphite channels and tree manifolds, is not shown.",
+        ceilings=[L_heatch(), "Turbulent supply manifold 40 mm: spacing " + F("CG","155.742") + " um, " + F("CG","4666.85") + " to " + F("CG","4330.84") + " Pa; return 25 mm: " + F("CG","103.112") + " um, " + F("CG","17034.9") + " to " + F("CG","15808.4") + " Pa.",
+          L_surface_lam(), L_surface_heat(), "Vortex spot cooling COP " + F("VX","0.166658") + " versus liquid plus fan " + F("VX","33.6641") + ": liquid wins (honest).", L_tree()],
+        bom=[("Gel medium","holding gel with function-class ballast"),("Heat channels","edge-on graphite radial channels"),("Cold plate","smooth laminar microchannels"),("Manifolds","riblet-lined turbulent supply and return"),("Tree manifold","equal-path distributor")],
+        assembly=["Lay heat channels under the hottest units.","Bond cold plate with smooth microchannels.","Fit riblet-lined manifolds and the equal-path tree."],
+        chain=("Commercial cold plates and manifolds.","Add riblet liners and graphite channels.","Integrated gel module by the build units when built."),
+        figs=[("FIG. 4", "402, 408, 410, 412, 414")], claims=["A cooled gel computing module whose cold-plate microchannels are smooth, whose turbulent manifolds carry rounded-tip riblets and whose heat walls carry concave dimples."])
+    # ---------------- 049
+    add(id="049", docket="JX-PPA-049", title="Computing units on a shell around a light source, with vertical heat channels under emitters and keyed admission",
+        field="Light-clocked and light-powered computing unit arrays.",
+        background="Dimple heat transfer " + cite("C22") + "; sensor challenge-response " + cite("C24") + ".",
+        distinction="Edge-on graphite channels under each emitter plus keyed admission of shell sensors is not shown.",
+        ceilings=[L_heatch(), L_keygate()],
+        bom=[("Shell","unit shell"),("Light source","central source"),("Heat channels","edge-on graphite"),("Controller","keyed admission")],
+        assembly=["Mount units on shell.","Fit heat channels under emitters.","Route sensors via admission room."],
+        chain=("Off-the-shelf emitters on a printed shell.","Add graphite channels.","Integrated shell by the build units when built."),
+        figs=[("FIG. 6", "600-634")], claims=["A shell of computing units around a light source with edge-on graphite channels under each emitter."])
+    # ---------------- 050
+    add(id="050", docket="JX-PPA-050", title="Earth-sheltered data center with condensing earth cover, heat channels, mount locks and coolant surface rule",
+        field="Earth-sheltered data centers.",
+        background="Riblets " + cite("C01") + ", dimples " + cite("C22") + ", skyhook mounts " + cite("C20") + ".",
+        distinction="Combining the condensing earth cover with the three-way coolant surface rule and keyed admission is not shown.",
+        ceilings=[L_heatch(), L_viblock(), L_surface_lam(), "Turbulent supply manifold: " + F("CG","4666.85") + " to " + F("CG","4330.84") + " Pa.", L_keygate()],
+        bom=[("Hall","earth-sheltered hall"),("Cover","cropped earth cover with condensate pool"),("Cooling","cold plates and riblet manifolds"),("Mounts","tuned-mass bypass mounts")],
+        assembly=["Build hall and cover.","Install cooling loops per surface rule.","Mount racks on vibration-lock mounts."],
+        chain=("Standard hall with liquid cooling.","Add earth cover, riblet manifolds, mount locks.","Integrated campus by the build units when built."),
+        figs=[("FIG. 4", "408, 410, 412, 414"), ("FIG. 5", "504, 506")], claims=["An earth-sheltered hall whose coolant loop follows a riblet-dimple-smooth surface rule and whose racks sit on skyhook mounts."])
+    # ---------------- 051
+    add(id="051", docket="JX-PPA-051", title="Watercraft with passive counter-wave splitting, damper-first gyro stack, eddy-current rod and retractable waterline collar",
+        field="Watercraft stabilization and mounts.",
+        background="Skyhook control " + cite("C20") + ", eddy-current damping " + cite("C21") + ", hydrostatic bearings " + cite("C17") + ".",
+        distinction="A damper-first gyro stack with eddy-current rod, shorted coil and skyhook tuned mass, plus a retractable baffled waterline collar, is not shown.",
+        ceilings=["Shorted voice coil lifts damping ratio from 0.02 [ASSUMED] to " + F("SD","0.0624413") + "; eddy-current rod reaches " + F("SD","0.115387") + ".",
+          L_viblock(), "Air-vessel mount " + F("VX","-73.7432") + " dB at 1 Hz.",
+          "Baffled waterline collar damps " + F("SD","94.6672") + " J per roll cycle (plain " + F("SD","63.1115") + ") and " + F("SD","278.219") + " J per heave cycle (plain " + F("SD","185.48") + "); stowed drag share " + F("SD","0.188852") + " versus " + F("SD","3.77705") + " to " + F("SD","4.91016") + " if left submerged."],
+        bom=[("Gyro stack","gyro with damper-first mounting"),("Eddy rod","copper tube and magnet array"),("Voice coil","shorted or regenerative"),("Collar","retractable baffled hexcomb collar with actuator")],
+        assembly=["Mount gyro on damper stack.","Install eddy rod in parallel.","Fit collar at waterline with retraction actuator."],
+        chain=("Commercial gyro stabilizer and dampers.","Add eddy rod, skyhook coil, retractable collar.","Integrated stack by the build units when built."),
+        figs=[("FIG. 5", "500-526"), ("FIG. 2", "212, 214")], claims=["A watercraft stabilizer stack combining an eddy-current rod, a skyhook voice coil on a tuned mass and a retractable baffled waterline collar."])
+    # ---------------- 053
+    add(id="053", docket="JX-PPA-053", title="Chaotic-path fin fields and latch-switched two-setting vibration harvester with chaos-keyed channel gating",
+        field="Heat-sink fin fields and vibration harvesting.",
+        background="Dimples " + cite("C22","C23") + ", sensor challenge-response " + cite("C24") + ".",
+        distinction="Using the same logistic-map chaos that lays out the fins to key per-channel sensor gating is not shown.",
+        ceilings=["Chaos-scaled channel widths with chaos-keyed gating gave the best mean catch " + F("AS","0.9704") + ".", L_surface_heat(), "Harvester honest power: 1 mm at 50 Hz up to " + F("SD","0.131595") + " W; 1 um only up to " + F("SD","1.31595e-07") + " W."],
+        bom=[("Fin field","chaotic-path fins"),("Harvester","latch-switched two-setting beam"),("Gating","keyed chaos schedule generator")],
+        assembly=["Lay fins on chaos path.","Fit harvester.","Key the sensor gating."],
+        chain=("Machined fins.","Dimpled fin walls, harvester.","Printed fin field by the build units when built."),
+        figs=[("FIG. 6", "600-634")], claims=["A fin field and harvester whose sensor channels are gated by a keyed chaotic schedule."])
+    # ---------------- 054
+    add(id="054", docket="JX-PPA-054", title="Anatomy-inspired hearing strips, fringe screen, reversing inlet and ridged finger pads with piezo event sensing",
+        field="Acoustic and tactile sensing.",
+        background="Challenge-response sensing " + cite("C24") + ".",
+        distinction="Piezo rod event detection plus keyed admission of strip channels is not shown.",
+        ceilings=["A piezo rod in flow rises " + F("SD","29.5424") + " dB at incipient and " + F("SD","49.5424") + " dB at developed cavitation (event-detection analog).", L_keygate(), "Honest limit: mount damping must not mask the sensed band (not modeled)."],
+        bom=[("Strips","graded hearing strips"),("Piezo rod","PZT rod"),("Controller","keyed admission")],
+        assembly=["Mount strips.","Add piezo rod.","Route via admission room."],
+        chain=("MEMS microphones.","Graded strips plus piezo rod.","Integrated by the build units when built."),
+        figs=[("FIG. 2", "228"), ("FIG. 6", "600-634")], claims=["A hearing strip array with a piezo event rod read through a keyed admission room."])
+    # ---------------- 055
+    add(id="055", docket="JX-PPA-055", title="Passive prism see-through relay with open clear-window rib grid",
+        field="See-through optical relays.",
+        background="Moth-eye antireflection " + cite("C12") + ".",
+        distinction="Open rib grids sized below one-layer conductance on a prism relay are not shown.",
+        ceilings=[L_grid(), L_keygate()],
+        bom=[("Prism relay","TIR prisms with AR faces"),("Rib grid","conductive ribs around open apertures"),("Emissive layer","transparent emissive top-up")],
+        assembly=["Align prisms.","Apply rib grid.","Laminate emissive layer."],
+        chain=("Commercial prisms and transparent display.","Add rib grid.","Integrated relay by the build units when built."),
+        figs=[("FIG. 1", "102")], claims=["A prism see-through relay carrying a conductive rib grid around open apertures."])
+    # ---------------- 057
+    add(id="057", docket="JX-PPA-057", title="Earth-detector network with vibration-powered nodes and signed-reference keyed admission",
+        field="Distributed ground-vibration detector networks.",
+        background="Challenge-response sensing " + cite("C24") + ".",
+        distinction="Signed upstream references closing the real-input gap in a keyed multi-channel node is not shown.",
+        ceilings=[L_keygate(), "Node harvest honest limit: 1 um vibration only " + F("SD","5.26379e-11") + " to " + F("SD","1.31595e-07") + " W."],
+        bom=[("Node","latch-switched harvester node"),("Timing","dual-branch timing"),("Admission","keyed controller with signed reference")],
+        assembly=["Place nodes.","Link timing.","Load keys and signed references."],
+        chain=("Commercial geophones.","Keyed admission nodes.","Integrated nodes by the build units when built."),
+        figs=[("FIG. 6", "600-634")], claims=["A detector node whose readings pass a keyed admission room that also checks a signed upstream reference."])
+    # ---------------- 062
+    add(id="062", docket="JX-PPA-062", title="AI vision change-gate with keyed five-channel asymmetric chaos gating",
+        field="Vision systems that hold a scene until change.",
+        background="Physical challenge-response authentication " + cite("C24") + ".",
+        distinction="Five channels with unequal time constants, per-block keyed chaos iris schedules and a constrained hold-trend check in front of a vision change-gate are not shown.",
+        ceilings=[L_keygate(), "Slow ramp inside the closed chamber: miss falls to " + F("AS","0.020000000000000018") + "; old-block replay miss " + F("AS","0.010000000000000009") + ".", L_grid(), L_viblock()],
+        bom=[("Camera","standard sensor"),("Admission room","5 gated channels"),("Key store","per-block keys"),("Checks","D1, C2, C3, C4")],
+        assembly=["Split input into 5 channels.","Apply keyed irises.","Run checks before release."],
+        chain=("Standard camera with software gate.","Hardware iris gating.","Integrated by the build units when built."),
+        figs=[("FIG. 6", "600-634")], claims=["A vision change-gate fed by five gated channels with unequal time constants and per-block keyed chaotic iris schedules."])
+    # ---------------- 063
+    add(id="063", docket="JX-PPA-063", title="Air-gapped one-way optical prism gate with canal-lock chambers, optical diodes, Christmascene tree tiles, sunken parabola and ESD bleed rod",
+        field="One-way optical entry for air-gapped computers.",
+        background="Faraday isolators " + cite("C11") + ", moth-eye surfaces " + cite("C12") + ", nonimaging concentrators " + cite("C13") + ", carbon nanotube black coatings " + cite("C14") + ", dust shields " + cite("C25") + ".",
+        distinction="Staged lock chambers with diode gates, stepped hexagonal tree tiles, a black-lined sunken parabola well and a grounded bleed rod in one gate are not shown.",
+        ceilings=["Baseline shared box " + F("W3","77.0774") + " dB; parts sum " + F("W3","181.99") + " dB; one-photon line " + F("AS","158.923") + " dB.",
+          "Build chain: T1 " + F("W3","126.054") + ", T2 " + F("W3","137.258") + ", T2b " + F("W3","178.051") + ", T3 " + F("W3","181.99") + " dB.",
+          "Lock chambers: 1 chamber " + F("W3","134.067") + ", 2 chambers " + F("W3","181.482") + " dB.",
+          "Christmascene CNT tree tiles alone add " + F("W3","64.3453") + " dB (tile return " + F("W3","3.03171e-05") + ").",
+          "Diode-gate chain: " + F("DD","108.072") + ", " + F("DD","149.131") + ", " + F("DD","177.888") + ", " + F("DD","181.586") + " dB.",
+          "Forward-running stray with diodes plus tilt plus Brewster: " + F("AS","149.86373985983113") + " dB, still " + F("AS","9.059260140168874") + " dB under the line (honest).",
+          "Sunken well lined with tree tiles returns " + F("AS","9.096441926537449e-06") + " (CNT-lined " + F("AS","0.00010500093839803712") + "); useful concentration cap " + F("AS","25.675349638629964") + ".",
+          "Diode window on the well cuts stray exiting back to " + F("HB","0.000349592") + ".",
+          "Bleed rod: decay " + F("SD","2e-06") + " s versus " + F("SD","20000") + " s isolated; dust force " + F("SD","8.12588") + " to " + F("SD","203.147") + " times weight.",
+          "Vortex-cooled walls reach " + F("VX","173.373") + " dB but use " + F("VX","1624.13") + " W versus Peltier " + F("VX","16.2589") + " W (honest)."],
+        bom=[("Housing","black anodized enclosure"),("Entrance","graded-index face"),("Diode gates","Faraday isolators"),("Lock chambers","2 or 3 with blade gates"),("Tiles","stepped CNT-black hexagonal tree tiles"),("Well","sunken parabola with absorber and diode window"),("Bleed rod","grounded via 1 Mohm"),("Receiver","single-mode fiber")],
+        assembly=["Fit entrance face.","Install diodes and lock chambers in series.","Line walls with tree tiles.","Set sunken well.","Mount bleed rod out of beam.","Couple to fiber."],
+        chain=("Black paint, 2 isolators, open detector.","CNT black, 3 dual isolators, fiber, 250 K walls.","Tree tiles, 3 chambers, 77 K walls by the build units when built."),
+        figs=[("FIG. 1", "100-128")], claims=["A one-way optical gate with staged lock chambers, diode gates, stepped hexagonal tree tiles, a sunken black-lined parabola well and a grounded bleed rod."])
+    # ---------------- 064
+    add(id="064", docket="JX-PPA-064", title="Mobile underwater barge-road tunnels and cargo hulls: sleek slightly rounded bow, rounded-tip riblets, retractable collar, local-bending hexcomb, staged canal-lock ballast and self-powered sensors",
+        field="Marine hulls, underwater tunnel modules and ballast systems.",
+        background="Riblets " + cite("C01","C02","C03") + ", axe and wave-piercing bows " + cite("C04","C05") + ", sandwich plates " + cite("C06","C07","C08") + ", resistance method " + cite("C09") + ", magnetic flow measurement " + cite("C10") + ", staged letdown " + cite("C15") + ", pressure exchangers " + cite("C16") + ".",
+        distinction="The stack of slightly rounded sleek bow, rounded-tip riblet foul-release film, retractable baffled collar, magnet-electrode and piezo fouling sensor, local-bending hexcomb decks and staggered-tooth staged ballast is not shown together. No net hull-girder steel saving on stiffened cargo hulls is asserted.",
+        ceilings=["Combined stack: 100 m feeder " + F("CG","0.144465") + " resistance saving, " + F("CG","358.54") + " t/yr fuel; 200 m " + F("CG","0.13116") + ", " + F("CG","2142.99") + " t/yr; 300 m " + F("CG","0.107107") + ", " + F("CG","4603.3") + " t/yr (fuel 600 USD/t [ASSUMED]).",
+          "Bow: rounding the stem nose to 0.05 m cuts edge stress " + F("CG","36.0939") + " % and debris contact pressure " + F("CG","66.1246") + " %; head-sea change " + F("CG","-7.83064") + " % (100 m, 18 deg, 16 kt).",
+          "Riblet spacing " + F("CG","62.1463") + " to " + F("CG","107.389") + " um across the ships; riblet total reduction " + F("CG","0.0402597") + " to " + F("CG","0.0506501") + ".",
+          "Honest limit: hexcomb main hull is heavier on the hull-girder basis (" + F("CG","-41.3573") + " t at 100 m, " + F("CG","-290.449") + " t at 200 m); 300 m reaches only " + F("CG","0.798978") + " of stiffness. Hexcomb is used in decks, hatch covers and bulkheads only.",
+          "MHD sensor " + F("SD","0.429583") + " V, " + F("SD","0.00692031") + " W, 1 % speed change at " + F("SD","72.6609") + " dB SNR; fouling " + F("SD","-0.827854") + " to " + F("SD","-7.9588") + " dB.",
+          "Ballast: gauge head " + F("the owner","1.00518e+06") + " Pa, jet " + F("the owner","42.9583") + " m/s; staggered teeth raise sigma from " + F("the owner","0.105331") + " to " + F("the owner","1.26397") + " at 12 teeth; pressure exchanger cuts expel energy to " + F("the owner","287195") + " to " + F("the owner","28719.5") + " J per m3.",
+          "Intake riblets at " + F("CG","10.619") + " um with groove sigma " + F("CG","0.0674716") + ": keep smooth throat and staggered teeth (honest)."],
+        bom=[("Bow section","sleek bow, 0.05 to 0.15 m nose radius"),("Riblet film","foul-release film, rounded tips r_tip/s 0.05"),("Collar","retractable baffled hexcomb collar"),("Hexcomb panels","decks, hatch covers, bulkheads"),("Sensor","magnet, electrode pair, piezo rod"),("Ballast","intake valve, staggered-tooth Venturi, pressure exchanger")],
+        assembly=["Apply riblet film in dry dock.","Fit bow section.","Install collar.","Fit hexcomb decks.","Install sea-chest sensor.","Plumb staged ballast."],
+        chain=("Riblet film and hull sensor on existing hull.","Bow section, collar.","Hexcomb secondary structure and integrated tunnels by the build units when built."),
+        figs=[("FIG. 2", "200-232"), ("FIG. 3", "300-330")], claims=["A cargo hull stack with a slightly rounded sleek bow, rounded-tip riblet film, retractable baffled collar, hexcomb secondary structure and a magnet-electrode fouling sensor."])
+    return R

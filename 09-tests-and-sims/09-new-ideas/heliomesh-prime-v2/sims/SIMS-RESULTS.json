@@ -1,0 +1,1203 @@
+{
+ "new": {
+  "hm2_beats_ground_308": {
+   "worst": 4,
+   "mid": 7,
+   "best": 8,
+   "unit": "niches won (at worst / by mid / by best cost)",
+   "verdict": "PASS in niches: space customers, lunar night, disaster relief, islands/bases win even at worst cost; evening-peak, high-latitude winter and firm 24/7 win at mid; sunny daytime bulk only at best (P). Ground solar stays cheaper for daytime bulk in sunny places",
+   "note": "compare v2 LCOE to niche price bands",
+   "by_niche": {
+    "sunny-grid daytime bulk (PV $0.03-0.06)": "WIN at best",
+    "firm 24/7 renewables ($0.08-0.15)": "WIN at mid",
+    "evening peak / night on solar-farm grid ties ($0.12-0.30)": "WIN at mid",
+    "high-latitude winter grid ($0.15-0.30)": "WIN at mid",
+    "remote islands/bases on diesel ($0.30-0.60; the #79 e-fuel plant ~$0.25-0.45)": "WIN at worst",
+    "disaster relief gensets ($0.50-1.00)": "WIN at worst",
+    "lunar night (batteries/fission, >>$10)": "WIN at worst",
+    "spacecraft/stations in orbit ($6-23)": "WIN at worst"
+   }
+  },
+  "hm2_cost_308": {
+   "worst": 0.164,
+   "mid": 0.037,
+   "best": 0.01,
+   "unit": "$/kWh delivered (v2)",
+   "verdict": "IMPROVED, still assumption-driven: v1 [0.526, 0.08, 0.013] -> v2 [0.164, 0.037, 0.01] $/kWh. Mid needs Starship-class ~$150/kg, SEP tugs and mass-made ~$4/W space hardware (NASA first-of-a-kind was ~$30/W) - a stretch, flagged. Even worst (~$0.17) now ties firm 24/7 ground power ($0.08-0.15) and beats diesel islands ($0.30-0.60)",
+   "note": "NASA OTPS 2024 baseline 0.61/1.59; ground PV 0.03-0.06, PV+4h 0.05-0.10, firm 0.08-0.15",
+   "tiers": [
+    {
+     "capex_usd_kW": 17250,
+     "LCOE_usd_kWh": 0.164
+    },
+    {
+     "capex_usd_kW": 4304,
+     "LCOE_usd_kWh": 0.037
+    },
+    {
+     "capex_usd_kW": 1236,
+     "LCOE_usd_kWh": 0.01
+    }
+   ],
+   "v1": [
+    0.526,
+    0.08,
+    0.013
+   ]
+  },
+  "hm2_disaster_308": {
+   "worst": 2.0,
+   "mid": 10.8,
+   "best": 25.0,
+   "unit": "kW per spidey-carried receiver while a relay is overhead and sky is clear",
+   "verdict": "PASS when clear: [2.0, 10.8, 25.0] kW per unit - enough for a clinic, pumps or comms; pairs with the drag arrays + gates (#320) and Syldrun reroute; clouds right after storms limit it ((0.6, 0.8, 0.9) clear fraction), so units carry batteries/e-fuel (#79) backup",
+   "note": "1550 nm at <=1 sun; LEO pass coverage needs a relay constellation",
+   "kW": [
+    2.0,
+    10.8,
+    25.0
+   ]
+  },
+  "hm2_hops_308": {
+   "worst": 0.164,
+   "mid": 0.2953,
+   "best": 0.4303,
+   "unit": "fraction kept over a 4-hop chain, beam stage only (v2)",
+   "verdict": "PASS (improved): beam stage over 4 hops v1 literal [0.0039, 0.015, 0.041] -> v1 pass-through [0.1823, 0.3001, 0.4235] -> v2 [0.164, 0.2953, 0.4303] (v2 ~ v1 pass-through at the beam stage; the big gain is ~10-40x vs the literal store-convert-resend). End to end, sunlight -> grid: v1 literal ~0.0045 -> v2 microwave bulk [0.112, 0.181, 0.267]. v2: the 'basic satellites' become cheap reflectors that hand SUNLIGHT to the father hub (no conversion; ~85-96% per reflect), the hub converts ONCE (diode laser 50-70% wall-plug or microwave 70-85%), relays are high-reflect mirrors (95-99.5%), receivers are laser-matched (45-65%). Physics cap: sunlight cannot be beamed far (Sun's 9.3 mrad width -> ~9 m spread per km), so reflector hops stay <~1-10 km in formation",
+   "note": "per-stage public lab/commercial ranges",
+   "v1_literal": [
+    0.0039,
+    0.015,
+    0.041
+   ],
+   "v1_passthrough": [
+    0.1823,
+    0.3001,
+    0.4235
+   ],
+   "v2": [
+    0.164,
+    0.2953,
+    0.4303
+   ],
+   "end_to_end_v1_literal": 0.0045,
+   "end_to_end_v2_microwave": [
+    0.112,
+    0.181,
+    0.267
+   ]
+  },
+  "hm2_launch_308": {
+   "worst": 0.493,
+   "mid": 0.351,
+   "best": 0.222,
+   "unit": "kg propellant per kg delivered LEO->GEO (SEP Isp 1500/2000/3000 s)",
+   "verdict": "PASS (big lever): chemical ~2.17 kg propellant per kg (NASA OTPS: ~13 launches per delivery incl. tanker refuels); SEP tugs [0.493, 0.351, 0.222] kg/kg -> launch mass per kg in GEO falls from ~13x to ~1.2-1.5x (~9x fewer launches). Cost: months-long spiral through the radiation belts (panel/electronics dose), tug reuse needed",
+   "note": "rocket equation; NASA OTPS 2024 launch share 71-77%",
+   "chem_prop_per_kg": 2.17,
+   "launches_per_delivery_chem_NASA": 13,
+   "launch_mult_sep": [
+    1.49,
+    1.35,
+    1.22
+   ]
+  },
+  "hm2_mil_sealed_308": {
+   "worst": 0,
+   "mid": 0,
+   "best": 0,
+   "unit": "n/a",
+   "verdict": "SEALED: v2 military aspects named only (continues S-L)",
+   "note": "",
+   "items": "names only - see sealed file"
+  },
+  "hm2_phase_308": {
+   "worst": 68.4,
+   "mid": 10.0,
+   "best": 1.6,
+   "unit": "years to pay back one LEO power node",
+   "verdict": "PARTIAL-PASS (earns first only if orbital power sells near $8+/kWh): one node sells ~$0.88-15.78M/yr of orbital power; payback ~1.6-68.4 yr. Phase 2 (10-100 MW GEO hub -> islands, bases, disaster relief, desal flex load, Moon hub) and Phase 3 (GW hubs -> cities) build on paid hardware",
+   "note": "market price for orbital power is unproven (Star Catcher PPAs undisclosed)",
+   "nodes": [
+    {
+     "node_kW": 50,
+     "rev_musd_yr": 0.88,
+     "node_cost_musd": 60,
+     "payback_yr": 68.4
+    },
+    {
+     "node_kW": 100,
+     "rev_musd_yr": 3.51,
+     "node_cost_musd": 35,
+     "payback_yr": 10.0
+    },
+    {
+     "node_kW": 250,
+     "rev_musd_yr": 15.78,
+     "node_cost_musd": 25,
+     "payback_yr": 1.6
+    }
+   ]
+  },
+  "hm2_pointing_308": {
+   "worst": 28.6,
+   "mid": 2794,
+   "best": 12500,
+   "unit": "nanoradian pointing needed (v1 AU hop / v2 GEO laser / v2 LEO laser)",
+   "verdict": "PASS (improved ~100-1000x easier): v1 needed ~29 nrad (better than Hubble); v2 never beams farther than GEO for Earth, so needs ~2,800-12,500 nrad, within today's laser-crosslink class. Beam forms only on a valid ground/customer beacon (retro-directive lock); the eye-like sensing (#285) tracks; Syldrun cuts power on beacon loss (civil safety)",
+   "note": "spot/range",
+   "needs_nrad": {
+    "v1 0.7 AU laser hop, 3 km spot": 28.6,
+    "v2 GEO->ground laser, 100 m spot (nrad)": 2794,
+    "v2 GEO->ground microwave, 5 km rectenna (nrad)": 139719,
+    "v2 LEO relay->ground laser, 10 m spot (nrad)": 12500
+   }
+  },
+  "hm2_receivers_308": {
+   "worst": 66.7,
+   "mid": 12.5,
+   "best": 2.8,
+   "unit": "km2 per GW (silicon at eye-safe level / microwave dual-use / 1550 nm strips)",
+   "verdict": "FIX + PASS: v1's 'existing solar farm' receiver at ~300 W/m2 is only safe with controlled access; at public eye limits silicon needs ~66.7 km2/GW (weak). v2: 1550 nm strips beside existing farms (~2.8 km2/GW, shares grid tie/inverters, idle at night) and microwave rectennas whose land stays farmable/solar under the mesh (~12.5 km2/GW). Silicon barely absorbs 1550 nm, so the strips are InGaAs",
+   "note": "intensity limits approximate (ANSI Z136.1 / IEC 60825; FCC/ICNIRP); check",
+   "km2_per_GW": {
+    "v1 assumption: near-IR onto existing silicon farm at ~300 W/m2 (OK only with controlled access)": 9.5,
+    "honest: silicon farm at ~1 um kept ~50 W/m2 (public access, eye limit order)": 66.7,
+    "v2: 1550 nm InGaAs strips co-located at solar farms (~800 W/m2)": 2.8,
+    "v2: microwave rectenna, dual-use land under mesh (~100 W/m2 avg)": 12.5
+   }
+  },
+  "hm2_rescue_308": {
+   "worst": 4.2,
+   "mid": 1.0,
+   "best": 0.3,
+   "unit": "$B certification-scale cost (v1 new capsule worst / v2 haven mid / v2 haven best) - assumption",
+   "verdict": "IMPROVED: v2 skips building a new re-entry vehicle - the spider is the haven and the tug; return rides an already human-rated capsule it grapples. Cert scope shrinks to a habitat; water corner tanks are both 45-day supply and a storm-shelter wall. Same-plane ferry kept; cross-plane still FAIL (1.35+ km/s)",
+   "note": "public award values; haven cost is an assumption",
+   "v1": {
+    "new crew-return capsule program (public award scale: SpaceX $2.6B, Boeing $4.2B Commercial Crew)": "$2.6-4.2B, ~5-10 yr"
+   },
+   "v2": {
+    "haven habitat only (no re-entry; ISS visiting-vehicle + NASA-STD-3001 class reqs) - assumption": "~$0.3-1.0B, ~3-5 yr",
+    "return": "grappler arms (#318) dock/carry an already-certified capsule (Dragon/Soyuz-class) to the haven or station",
+    "shield": "consumable water in corner tanks: 7 crew x 45 d x 3 kg = 0.9 t = 0.9 m3 -> ~5 m2 of 20 cm water wall around the sleep/shelter area",
+    "power": "7-10 kW from HelioMesh beam; small array backup"
+   }
+  },
+  "hm2_storage_308": {
+   "worst": 925.9,
+   "mid": 111.1,
+   "best": 20.8,
+   "unit": "t of buffer per GW in space (v2: 10 / 2 / 0.5 min)",
+   "verdict": "PASS (improved ~50x at mid): v1 held an hour (~5556 t/GW at 180 Wh/kg); v2 holds only the hand-off/pointing gap (925.9-20.8 t/GW) because Syldrun schedules beam time and the long store moves to the ground as water (the pick #131: oversized desal runs when the beam is on, ASR/tunnel water is the battery). Storage never adds energy",
+   "note": "Li-ion 180, Li-S/advanced 300-400 Wh/kg (research); flywheel/supercap for seconds",
+   "v1_t_per_GW": 5556
+  },
+  "hm2_thermal_308": {
+   "worst": 2.75,
+   "mid": 3.16,
+   "best": 3.43,
+   "unit": "x power per m2 vs 1 AU at 0.5 AU (bare / +1 radiator / +2 radiators)",
+   "verdict": "PARTIAL (improved per m2, not per kg): radiators lift 0.5 AU from 2.75x to 3.43x per m2, but per kg it is 2.75x -> 0.69x; and the 0.5-1.5 AU hop back to Earth still needs ~3 km receivers and nrad pointing. v2 keeps near-Sun collectors for DEEP-SPACE customers (probes, inner-planet missions) only; Earth power comes from 1 AU hubs",
+   "note": "radiative balance, radiator 2 kg/m2, panel 1 kg/m2",
+   "rows": [
+    {
+     "k_radiator": 0.0,
+     "T_C": 152,
+     "W_m2": 1201,
+     "W_kg": 1201,
+     "gain_vs_1AU_per_m2": 2.75,
+     "gain_vs_1AU_per_kg": 2.75
+    },
+    {
+     "k_radiator": 1.0,
+     "T_C": 111,
+     "W_m2": 1379,
+     "W_kg": 460,
+     "gain_vs_1AU_per_m2": 3.16,
+     "gain_vs_1AU_per_kg": 1.05
+    },
+    {
+     "k_radiator": 2.0,
+     "T_C": 85,
+     "W_m2": 1495,
+     "W_kg": 299,
+     "gain_vs_1AU_per_m2": 3.43,
+     "gain_vs_1AU_per_kg": 0.69
+    }
+   ]
+  },
+  "hm2_v1v2_308": {
+   "worst": 5,
+   "mid": 5,
+   "best": 5,
+   "unit": "rows compared",
+   "verdict": "SUMMARY: v2 improves every v1 weak point; cost remains assumption-driven",
+   "note": "see rows",
+   "rows": {
+    "hop chain kept, 4 hops (beam stage)": [
+     [
+      0.0039,
+      0.015,
+      0.041
+     ],
+     [
+      0.164,
+      0.2953,
+      0.4303
+     ]
+    ],
+    "t buffer per GW in space": [
+     [
+      8333,
+      5556,
+      4000
+     ],
+     [
+      925.9,
+      111.1,
+      20.8
+     ]
+    ],
+    "pointing needed (nrad)": [
+     [
+      29,
+      29,
+      29
+     ],
+     [
+      2794,
+      2794,
+      12500
+     ]
+    ],
+    "laser site availability": [
+     [
+      0.5,
+      0.6,
+      0.7
+     ],
+     [
+      0.5,
+      0.865,
+      0.992
+     ]
+    ],
+    "$/kWh": [
+     [
+      0.526,
+      0.08,
+      0.013
+     ],
+     [
+      0.164,
+      0.037,
+      0.01
+     ]
+    ]
+   }
+  },
+  "hm2_water_308": {
+   "worst": 1699,
+   "mid": 251,
+   "best": 46,
+   "unit": "$ per acre-foot of energy (v2 LCOE x kWh/m3 after #132 recovery)",
+   "verdict": "IMPROVED: v1 energy add-on ~$4,515/AF at NASA baseline -> v2 ~$1,699/$251/$46 per AF (worst/mid/best); mid is below grid-powered CA desal energy (~$700-1,000/AF). the #131 lets plants run on beam windows and store water (ASR), the #132 recovers ~0.5-0.8 kWh/m3 on downhill legs; the drag arrays (#320/#86) stay the cheaper bulk supply at worst",
+   "note": "v2 LCOE from hm2_cost_308; desal+pump 4.5-8.4 kWh/m3 (wt_energy_supply_98)",
+   "kWh_m3_after_recovery": [
+    8.4,
+    5.5,
+    3.7
+   ]
+  },
+  "hm2_weather_308": {
+   "worst": 0.5,
+   "mid": 0.865,
+   "best": 0.992,
+   "unit": "fraction of time a laser site is clear (1 / 3 / 5 routed sites)",
+   "verdict": "PASS (improved): v1 one laser site ~0.5; v2 routes to 3-5 sites (0.865-0.992) and a microwave rectenna (clouds pass) carries bulk power ~99%; desal (#131) absorbs any gap",
+   "note": "correlated-cloud toy model; real site data needed",
+   "rows": [
+    {
+     "sites": 1,
+     "p_cloud_each": 0.5,
+     "corr": 0.5,
+     "laser_available": 0.5,
+     "with_microwave_fallback": 0.99
+    },
+    {
+     "sites": 3,
+     "p_cloud_each": 0.4,
+     "corr": 0.3,
+     "laser_available": 0.865,
+     "with_microwave_fallback": 0.99
+    },
+    {
+     "sites": 5,
+     "p_cloud_each": 0.3,
+     "corr": 0.15,
+     "laser_available": 0.992,
+     "with_microwave_fallback": 0.99
+    }
+   ]
+  },
+  "hm_chain_vs_direct_301 (the, reused)": {
+   "worst": 0.0039,
+   "mid": 0.015,
+   "best": 0.4235,
+   "unit": "end-to-end fraction over 4 hops (worst convert / mid convert / best passive relay)",
+   "verdict": "FAIL as literally described for many hops (store -> convert -> resend each hop): only 0.4-4.1% survives 4 hops (each hop = DC->beam ~50-70% x receive ~45-65%). PASS with change: relays pass the beam on optically (steering mirrors / phase-conjugate relays, ~90-98% per hop) and convert ONCE at the end; then 4 hops keep ~73-94% of the single-hop value; storage stays only at the source and the final hub",
+   "note": "per-hop: laser wall-plug 40-60%, PV on laser line 50-65%; microwave DC-RF 70-85%, rectenna 80-85% (both before diffraction)",
+   "by_hops": {
+    "1 hops": {
+     "convert_each_hop": [
+      0.25,
+      0.35,
+      0.45
+     ],
+     "passive_mirror_relay_then_1_conversion": [
+      0.25,
+      0.35,
+      0.45
+     ]
+    },
+    "2 hops": {
+     "convert_each_hop": [
+      0.0625,
+      0.1225,
+      0.2025
+     ],
+     "passive_mirror_relay_then_1_conversion": [
+      0.225,
+      0.3325,
+      0.441
+     ]
+    },
+    "4 hops": {
+     "convert_each_hop": [
+      0.0039,
+      0.015,
+      0.041
+     ],
+     "passive_mirror_relay_then_1_conversion": [
+      0.1823,
+      0.3001,
+      0.4235
+     ]
+    },
+    "8 hops": {
+     "convert_each_hop": [
+      0.0,
+      0.0002,
+      0.0017
+     ],
+     "passive_mirror_relay_then_1_conversion": [
+      0.1196,
+      0.2444,
+      0.3907
+     ]
+    }
+   }
+  },
+  "hm_store_per_sat_301 (the, reused)": {
+   "worst": 3.53,
+   "mid": 2.16,
+   "best": 1.44,
+   "unit": "hours to fill a 1 t battery on a 100 m2 collector",
+   "verdict": "PARTIAL: store-then-send works as a BUFFER (fill in ~1-4 h, then burst ~6x the collect power), but storage never adds energy: average delivered <= collected x round-trip x link. Holding a city-hour in space is heavy: 1 GWh = ~5556 t of batteries at 180 Wh/kg. Best use: minutes-scale buffer for hand-offs, pointing gaps and eclipse fill; continuous pass-through beats fill-then-dump for bulk power",
+   "note": "space Li-ion pack 120-250 Wh/kg; PV 25-32%; flux 1361/r^2 W/m2",
+   "per_sat": [
+    {
+     "store_kWh": 120,
+     "collect_kW": 34.0,
+     "fill_h": 3.53,
+     "burst_kW_if_emptied_in_10min": 612,
+     "round_trip_eff": 0.85
+    },
+    {
+     "store_kWh": 180,
+     "collect_kW": 83.3,
+     "fill_h": 2.16,
+     "burst_kW_if_emptied_in_10min": 972,
+     "round_trip_eff": 0.9
+    },
+    {
+     "store_kWh": 250,
+     "collect_kW": 174.2,
+     "fill_h": 1.44,
+     "burst_kW_if_emptied_in_10min": 1425,
+     "round_trip_eff": 0.95
+    }
+   ],
+   "t_battery_per_GWh_mid": 5556
+  },
+  "hm_sun_proximity_301 (the, reused)": {
+   "worst": 403,
+   "mid": 1096,
+   "best": 1096,
+   "unit": "W electric per m2 of panel (1 AU / 0.5 AU / best allowed)",
+   "verdict": "PARTIAL: closer is brighter (11x at 0.3 AU) but panels heat up and lose efficiency; a plain panel peaks around ~0.5 AU at ~1096 W/m2 (vs ~403 at 1 AU), so the real gain is ~2.7x, not 11x, unless tilted/cooled (Parker-probe style) at the cost of mass; and getting to 0.3-0.5 AU costs ~5-9 km/s extra or Venus flybys",
+   "note": "flat plate radiative balance, a=0.92 e=0.85 two sides, -0.25%/K; cell limit ~200 C",
+   "by_distance": [
+    {
+     "r_AU": 1.0,
+     "flux_W_m2": 1361,
+     "gain_x": 1.0,
+     "panel_T_C": 33,
+     "pv_eff_hot": 0.296,
+     "W_e_per_m2": 403,
+     "over_T_limit": false
+    },
+    {
+     "r_AU": 0.7,
+     "flux_W_m2": 2778,
+     "gain_x": 2.0,
+     "panel_T_C": 93,
+     "pv_eff_hot": 0.252,
+     "W_e_per_m2": 699,
+     "over_T_limit": false
+    },
+    {
+     "r_AU": 0.5,
+     "flux_W_m2": 5444,
+     "gain_x": 4.0,
+     "panel_T_C": 160,
+     "pv_eff_hot": 0.201,
+     "W_e_per_m2": 1096,
+     "over_T_limit": false
+    },
+    {
+     "r_AU": 0.3,
+     "flux_W_m2": 15122,
+     "gain_x": 11.1,
+     "panel_T_C": 285,
+     "pv_eff_hot": 0.107,
+     "W_e_per_m2": 0,
+     "over_T_limit": true
+    },
+    {
+     "r_AU": 0.1,
+     "flux_W_m2": 136100,
+     "gain_x": 100.0,
+     "panel_T_C": 694,
+     "pv_eff_hot": 0.0,
+     "W_e_per_m2": 0,
+     "over_T_limit": true
+    }
+   ]
+  },
+  "hm_beam_spread_301 (the, reused)": {
+   "worst": 10477.89117,
+   "mid": 3.58061,
+   "best": 0.00024,
+   "unit": "km receiver for 90% capture (microwave from 0.7 AU w/1 km dish / microwave GEO w/1 km / 1550 nm LEO w/10 m)",
+   "verdict": "KEY PHYSICS: microwaves cannot cross AU distances (a 1 km transmitter needs a ~10477 km receiver from 0.7 AU) - FAIL for near-Sun-to-Earth microwave; lasers can (100 m optic -> ~3.1 km receiver) but need ~10-30 nanoradian pointing and clear skies; the SHORT last hop is where the chain wins: from an 800 km relay a 10 m 1550 nm optic lands 90% in a diffraction spot of ~0.24 m (in practice turbulence and pointing jitter set ~1-10 m), vs km-scale rectennas from GEO (microwave GEO with 1 km array -> ~3.6 km)",
+   "note": "Goubau/diffraction tau=sqrt(AtAr)/(lambda L); eta=1-exp(-tau^2)",
+   "table": {
+    "microwave 5.8 GHz | LEO relay -> ground (800 km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 8.0045,
+      "100 m": 0.80045,
+      "1000 m": 0.08005
+     }
+    },
+    "microwave 5.8 GHz | GEO -> ground (35,786 km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 358.06132,
+      "100 m": 35.80613,
+      "1000 m": 3.58061
+     }
+    },
+    "microwave 5.8 GHz | Moon orbit -> Earth (384,000 km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 3846.1625,
+      "100 m": 384.61625,
+      "1000 m": 38.46162
+     }
+    },
+    "microwave 5.8 GHz | Sun-Earth L1 -> Earth (1.5M km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 15008.43846,
+      "100 m": 1500.84385,
+      "1000 m": 150.08438
+     }
+    },
+    "microwave 5.8 GHz | 0.5 AU relay -> Earth (~0.5-1.5 AU, use 0.7 AU)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 1047789.11685,
+      "100 m": 104778.91168,
+      "1000 m": 10477.89117
+     }
+    },
+    "laser 1064 nm | LEO relay -> ground (800 km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 0.00016,
+      "100 m": 2e-05,
+      "1000 m": 0.0
+     }
+    },
+    "laser 1064 nm | GEO -> ground (35,786 km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 0.00737,
+      "100 m": 0.00074,
+      "1000 m": 7e-05
+     }
+    },
+    "laser 1064 nm | Moon orbit -> Earth (384,000 km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 0.07916,
+      "100 m": 0.00792,
+      "1000 m": 0.00079
+     }
+    },
+    "laser 1064 nm | Sun-Earth L1 -> Earth (1.5M km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 0.30888,
+      "100 m": 0.03089,
+      "1000 m": 0.00309
+     }
+    },
+    "laser 1064 nm | 0.5 AU relay -> Earth (~0.5-1.5 AU, use 0.7 AU)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 21.56378,
+      "100 m": 2.15638,
+      "1000 m": 0.21564
+     }
+    },
+    "laser 1550 nm (eye-safer) | LEO relay -> ground (800 km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 0.00024,
+      "100 m": 2e-05,
+      "1000 m": 0.0
+     }
+    },
+    "laser 1550 nm (eye-safer) | GEO -> ground (35,786 km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 0.01073,
+      "100 m": 0.00107,
+      "1000 m": 0.00011
+     }
+    },
+    "laser 1550 nm (eye-safer) | Moon orbit -> Earth (384,000 km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 0.11531,
+      "100 m": 0.01153,
+      "1000 m": 0.00115
+     }
+    },
+    "laser 1550 nm (eye-safer) | Sun-Earth L1 -> Earth (1.5M km)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 0.44996,
+      "100 m": 0.045,
+      "1000 m": 0.0045
+     }
+    },
+    "laser 1550 nm (eye-safer) | 0.5 AU relay -> Earth (~0.5-1.5 AU, use 0.7 AU)": {
+     "Dr_km_needed_for_90pct_by_Dt_m": {
+      "10 m": 31.41341,
+      "100 m": 3.14134,
+      "1000 m": 0.31413
+     }
+    }
+   }
+  },
+  "hm_rectenna_safety_301 (the, reused)": {
+   "worst": 40.0,
+   "mid": 12.5,
+   "best": 2.78,
+   "unit": "km2 of receiver per GW delivered",
+   "verdict": "PASS with limits: kept at or below public/eye limits, 1 GW needs ~2.8 km2 (1550 nm at ~1 sun) to ~40 km2 (1064 nm); microwave rectennas ~12 km2 but pass clouds; lasers need clear sky -> several weather-diverse sites routed by Syldrun; aircraft/bird keep-out and auto-shutoff on beam loss are required; microwave 2-20 GHz spectrum is NOT allocated for power beaming today (ITU/FCC)",
+   "note": "limits approximate: ANSI Z136.1 / IEC 60825 MPE, FCC/ICNIRP RF exposure; check with counsel/engineer",
+   "km2_per_GW": {
+    "microwave SPS-style (center 230 W/m2, edge <10 W/m2 public)": 12.5,
+    "laser 1064 nm (eye MPE ~50 W/m2 long exposure)": 40.0,
+    "laser 1550 nm eye-safer band (MPE ~1000 W/m2 long exposure, ~1 sun)": 2.78,
+    "near-IR wide beam onto existing solar farm (Overview-style, < ~1 sun)": 9.52
+   },
+   "limits_used": {
+    "microwave SPS-style (center 230 W/m2, edge <10 W/m2 public)": [
+     100,
+     0.8
+    ],
+    "laser 1064 nm (eye MPE ~50 W/m2 long exposure)": [
+     50,
+     0.5
+    ],
+    "laser 1550 nm eye-safer band (MPE ~1000 W/m2 long exposure, ~1 sun)": [
+     800,
+     0.45
+    ],
+    "near-IR wide beam onto existing solar farm (Overview-style, < ~1 sun)": [
+     300,
+     0.35
+    ]
+   }
+  },
+  "hm_cost_per_kWh_301 (the, reused)": {
+   "worst": 0.526,
+   "mid": 0.08,
+   "best": 0.013,
+   "unit": "$/kWh delivered (30 yr, 3%, +2%/yr O&M)",
+   "verdict": "FAIL vs ground today, PASS only at P-tier assumptions (mid already assumes far cheaper launch and hardware than today): worst ~$0.53, mid ~$0.08, best ~$0.013 per kWh vs ground solar+storage ~$0.05-0.15; matches NASA OTPS (0.61/1.59 baseline; 0.03-0.08 optimistic). Launch $/kg and kg/kW decide it; near-Sun collectors add delta-v mass and the AU-scale laser hop, so for Earth they rank BELOW GEO/near-Earth collectors",
+   "note": "RD1: 5.9 Mkg / 2 GW = 2.95 kg/kW delivered; RD1 $276B",
+   "tiers": [
+    {
+     "capex_usd_per_kW": 39000,
+     "LCOE_usd_kWh": 0.526
+    },
+    {
+     "capex_usd_per_kW": 8900,
+     "LCOE_usd_kWh": 0.08
+    },
+    {
+     "capex_usd_per_kW": 1530,
+     "LCOE_usd_kWh": 0.013
+    }
+   ],
+   "reference_usd_kWh": {
+    "NASA OTPS 2024 RD1 heliostat swarm (baseline)": 0.61,
+    "NASA OTPS 2024 RD2 planar array (baseline)": 1.59,
+    "NASA OTPS optimistic combined": "0.03-0.08",
+    "utility PV (US)": "0.03-0.06",
+    "PV + 4 h battery": "0.05-0.10",
+    "firm 24/7 renewables (overbuild+storage)": "0.08-0.15"
+   }
+  },
+  "hm_station_power_301 (the, reused)": {
+   "worst": 2.0,
+   "mid": 10.5,
+   "best": 55.0,
+   "unit": "kW delivered to the station bus",
+   "verdict": "PASS (best first market): short space-to-space hops capture ~all the beam with small optics, and on-orbit power is worth ~$6-23/kWh vs ~$0.1 on the ground, so selling power to spacecraft pays long before cities. Limits: standard multi-junction panels convert one laser line poorly (current-matched junctions) -> use a tuned multi-band beam (as Star Catcher does) or a small laser-matched receiver panel; no power-beaming interface standard exists yet (propose one); docking via IDSS. Elon/Starmind sats in dawn-dusk SSO already see near-constant sun, so the pitch there is smaller panels, not night power. Concept only, no contact",
+   "note": "Goubau capture; receiver 20% (std panel, one laser line) / 35% (tuned multi-band) / 55% (laser-matched cells)",
+   "cases": [
+    {
+     "range_km": 100,
+     "tau": 22.1,
+     "capture": 1.0,
+     "beam_kW": 10,
+     "rx_eff": 0.2,
+     "delivered_kW": 2.0
+    },
+    {
+     "range_km": 20,
+     "tau": 369.1,
+     "capture": 1.0,
+     "beam_kW": 30,
+     "rx_eff": 0.35,
+     "delivered_kW": 10.5
+    },
+    {
+     "range_km": 2,
+     "tau": 12917.7,
+     "capture": 1.0,
+     "beam_kW": 100,
+     "rx_eff": 0.55,
+     "delivered_kW": 55.0
+    }
+   ],
+   "iss_note": {
+    "ISS array output (approx, with iROSA)": "~215 kW peak; ~35 of 92 min per orbit in eclipse",
+    "eclipse fill at 30 kW beam (delivered ~)": "cuts battery cycling, adds ~10-15% orbit energy",
+    "note": "ISS retirement ~2030 planned; aging leaks (Zvezda PrK) are a pressure problem, not power - power helps only partly"
+   },
+   "value": {
+    "on-orbit power value $/kWh (new sat capex $500-2000/W over 10 yr)": [
+     5.7,
+     11.4,
+     22.8
+    ],
+    "ground grid $/kWh": 0.1
+   }
+  },
+  "hm_rescue_modes_301 (the, reused)": {
+   "worst": 3.5,
+   "mid": 3.0,
+   "best": 2.4,
+   "unit": "t per seat for a return-capable spider (worst/mid/best)",
+   "verdict": "MIXED: (A) crew-return = PASS technically but it becomes a capsule (~2.4-3.5 t/seat, heat shield, human-rating) - same job Soyuz/Dragon lifeboats do now; (B) safe-haven = PASS and the most novel fit for the spiders: a pre-docked haven module holds 7 crew 21-90 days with ~0.26-3.15 t consumables (open loop 5 kg/person/day to recycled 1.8) + ~10-25 t habitat, powered by HelioMesh; (C) ferry to another station = PASS only for stations in the SAME orbital plane (~30 m/s phasing, 1-3 days); a different-inclination station (e.g. 51.6 -> 41.5 deg) needs ~1.35 km/s even when nodes line up, which happens only every ~323 days - FAIL for small craft. Rescue-only use, any operator, concept only",
+   "note": "v=7.66 km/s; dv=2v sin(di/2); J2 nodal regression",
+   "A_crew_return": {
+    "mass_t_per_seat (Soyuz ~2.4, Crew Dragon ~3.1)": [
+     3.5,
+     3.0,
+     2.4
+    ],
+    "deorbit_dv_m_s": [
+     150,
+     120,
+     100
+    ],
+    "life_support_h": [
+     24,
+     12,
+     6
+    ],
+    "needs": "heat shield, parachutes/landing, human-rating (NASA CCP/FAA) - the hardest mode to certify"
+   },
+   "B_safe_haven": {
+    "wait_days_for_rescue_launch (Soyuz MS-23 replacement took ~2 months in 2023)": [
+     90,
+     45,
+     21
+    ],
+    "crew": 7,
+    "consumables_t": [
+     3.15,
+     0.94,
+     0.26
+    ],
+    "power_kW (life support ~1-1.5 kW/person + comms)": [
+     10.5,
+     8.4,
+     7.0
+    ],
+    "habitat_t": [
+     25,
+     15,
+     10
+    ],
+    "heliomesh": "beamed power lets the haven carry small arrays/batteries; batteries alone for 45 days at ~5 kW = ~5.4 MWh (~27 t) -> needs its own arrays or the beam"
+   },
+   "C_ferry_to_station": {
+    "coplanar_station_phasing_dv_m_s (same plane, 400->450 km)": 28,
+    "phasing_days": [
+     3,
+     2,
+     1
+    ],
+    "plane_change_dv_km_s ISS(51.6)->41.5 deg (nodes aligned)": 1.35,
+    "nodal_drift_deg_day ISS / 41.5-deg station": [
+     -4.96,
+     -6.07
+    ],
+    "wait_for_node_alignment_days_max": 323,
+    "worst_plane_change_dv_km_s (30 deg)": 3.97
+   }
+  },
+  "hm_father_hubs_301 (the, reused)": {
+   "worst": 1,
+   "mid": 2,
+   "best": 3,
+   "unit": "father hubs rated PASS/PARTIAL (count of PASS: worst/mid/best)",
+   "verdict": "PASS for Earth + Moon hubs; Mars later; near-Sun collectors are the weakest link of the chain for Earth power",
+   "note": "first-order",
+   "hubs": {
+    "Earth hub (GEO / high orbit)": {
+     "role": "collects relay beams, beams down to ground sites + LEO relays",
+     "eclipse": "GEO ~<=72 min/day near equinox",
+     "verdict": "PASS (best Earth anchor)"
+    },
+    "Moon hub (lunar orbit, e.g. NRHO / frozen orbit)": {
+     "role": "powers lunar surface through the 14-day night (~354 h dark); polar sites see partial light",
+     "verdict": "PASS - strong niche: lunar night power is a real unsolved need; short hops (~1,000-70,000 km) to the surface"
+    },
+    "Mars hub (areostationary)": {
+     "role": "dust-storm and night power for surface bases",
+     "verdict": "PARTIAL (future, flux 43% of Earth)"
+    },
+    "Near-Sun collectors (0.3-0.7 AU)": {
+     "role": "feed the chain",
+     "verdict": "PARTIAL: ~1.5-2x real panel gain after heat, AU-scale laser hop, high delta-v - P-tier/later"
+    }
+   }
+  },
+  "wt_flex_load_98 (the, reused)": {
+   "worst": 0.109,
+   "mid": 0.095,
+   "best": 0.075,
+   "unit": "$/kWh blended desal power when plants soak up surplus array power",
+   "verdict": "PARTIAL / MARKET TEST: oversizing plants 10-50% and running harder in windy/surplus hours lowers blended power cost ~8-25%; water (ASR/tunnels) acts as the battery. Membranes dislike frequent cycling (physical test). Choice #131",
+   "note": "blended = share x cheap + rest x base",
+   "extra_capex_pct": [
+    10,
+    25,
+    50
+   ]
+  },
+  "wt_energy_recovery_98 (the, reused)": {
+   "worst": "see table",
+   "mid": "see table",
+   "best": "see table",
+   "unit": "kWh/m3 saved by in-line turbines on downhill legs (per corridor)",
+   "verdict": "PASS (PUBLIC: CA Aqueduct/CRA recovery plants): turbines on the downhill side of passes return ~0.8-0.9 of the drop; net cost = lift to the pass x (1/eta_p - eta_t). Choice #132",
+   "note": "never over-unity: recovered <= drop",
+   "saved_kWh_m3": {
+    "A SoCal coast -> Inland Empire": [
+     0.11,
+     0.12,
+     0.12
+    ],
+    "B San Diego -> Phoenix (via Imperial)": [
+     1.87,
+     1.99,
+     2.11
+    ],
+    "C LA -> Las Vegas (via Cajon/Mountain Pass)": [
+     1.83,
+     1.95,
+     2.06
+    ],
+    "D Gulf (Corpus Christi) -> Lubbock / TX High Plains": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "E Gulf -> Albuquerque": [
+     1.48,
+     1.58,
+     1.67
+    ]
+   },
+   "net_lift_penalty_kWh_m3": {
+    "A SoCal coast -> Inland Empire": [
+     0.061,
+     0.055,
+     0.048
+    ],
+    "B San Diego -> Phoenix (via Imperial)": [
+     1.055,
+     0.937,
+     0.82
+    ],
+    "C LA -> Las Vegas (via Cajon/Mountain Pass)": [
+     1.03,
+     0.916,
+     0.801
+    ],
+    "D Gulf (Corpus Christi) -> Lubbock / TX High Plains": [
+     0.012,
+     0.011,
+     0.01
+    ],
+    "E Gulf -> Albuquerque": [
+     0.834,
+     0.741,
+     0.649
+    ]
+   }
+  },
+  "beam_86 (the, reused)": {
+   "worst": 0.1,
+   "mid": 0.3,
+   "best": 0.54,
+   "unit": "end-to-end DC-to-DC efficiency, microwave power beam (54% = Brown 1984 lab record)",
+   "verdict": "PHYSICAL TEST NEEDED for space solar beaming (works in principle; GEO->ground rectenna ~4.5 km wide at 5.8 GHz / ~10.7 km at 2.45 GHz for a 1 km transmitter); laser ~12-25% clear sky and ~0 through hurricane cloud. Beaming STORM energy back up/down: FAIL vs a subsea cable (HVDC loses ~3.5% per 1,000 km) and there is little harvest to beam; beaming energy INTO the storm to steer or break it needs ~1e13-1e14 W: FAIL. Best use: restore power to a storm-hit island/city through a pre-built or mobile rectenna",
+   "note": "diffraction D = 2.44 lambda R / Dt",
+   "rectenna_km": {
+    "2.45": 10.69,
+    "5.8": 4.52
+   },
+   "laser_eff": [
+    0.0,
+    0.12,
+    0.25
+   ]
+  },
+  "space_dv_78 (the, reused)": {
+   "worst": 0.9,
+   "mid": 1.85,
+   "best": 3.45,
+   "unit": "km/s delta-v, storable chemical (worst 30 t dry+10 t prop, mid 25+20, best 20+40)",
+   "verdict": "PASS: chemical gives 0.9-3.4 km/s (fast moves); Hall/ion electric 5-38 km/s but slow (50/100/200 kW gives ~1 km/s in about 135/68/39 days); best combo = electric for cruise + chemical for docking/fast moves; nuclear options named only (sealed track)",
+   "note": "Tsiolkovsky; Hall ~60 mN/kW; solar 100-200 W/kg (public)",
+   "delta_v_km_s": {
+    "storable biprop (Isp 320 s)": [
+     0.9,
+     1.85,
+     3.45
+    ],
+    "LOX/CH4 (Isp 360 s)": [
+     1.02,
+     2.08,
+     3.88
+    ],
+    "LOX/LH2 (Isp 450 s)": [
+     1.27,
+     2.59,
+     4.85
+    ],
+    "Hall electric (Isp 1,800 s)": [
+     5.08,
+     10.38,
+     19.4
+    ],
+    "gridded ion (Isp 3,500 s)": [
+     9.88,
+     20.18,
+     37.72
+    ]
+   },
+   "electric_days_per_km_s": [
+    135.0,
+    68.0,
+    39.0
+   ],
+   "solar_array_t_for_power": [
+    0.5,
+    0.67,
+    1.0
+   ]
+  },
+  "space_power_85 (the, reused)": {
+   "worst": 23.6,
+   "mid": 10.1,
+   "best": 3.5,
+   "unit": "t of regenerative fuel cell for a 354 h lunar night",
+   "verdict": "PASS: in orbit = solar + small battery; on a long night = regenerative H2/O2 fuel cell (~2-3x lighter than batteries), its water drawn from the #65 shield corner tanks (stored gas stays in the corners; physical test needed); nuclear named only",
+   "note": "RFC 0.45/0.7/1.0 kWh/kg system",
+   "detail": [
+    {
+     "night_kWh": 10620,
+     "Li-ion_t": 70.8,
+     "regen_FC_t": 23.6,
+     "water_t_needed": 5.69,
+     "share_of_shield_water": 0.78,
+     "LEO_eclipse_battery_kg": 90
+    },
+    {
+     "night_kWh": 7080,
+     "Li-ion_t": 35.4,
+     "regen_FC_t": 10.1,
+     "water_t_needed": 3.45,
+     "share_of_shield_water": 0.47,
+     "LEO_eclipse_battery_kg": 60
+    },
+    {
+     "night_kWh": 3540,
+     "Li-ion_t": 14.2,
+     "regen_FC_t": 3.5,
+     "water_t_needed": 1.58,
+     "share_of_shield_water": 0.22,
+     "LEO_eclipse_battery_kg": 30
+    }
+   ]
+  },
+  "space_rank_78 (the, reused)": {
+   "worst": "curved #316 deflector nose as debris bumper",
+   "mid": "triangular prism truss spine (the prism shape)",
+   "best": "hex-prism module cluster + water corner tanks",
+   "unit": "shape (lowest / middle / top ranked)",
+   "verdict": "PASS: top = the hex-prism cluster with water corner tanks, then the space spider and the hex ring; the Outlaw Star-style two-arm layout ranks well as an add-on (arms on the hex cluster) rather than as a whole hull",
+   "note": "weighted score; weights (shield 3, fairing 1, ports 1, arms 2, spin 1, detach 2, maturity 1) are assumptions, not data",
+   "ranked": [
+    [
+     28.5,
+     "hex-prism module cluster + water corner tanks"
+    ],
+    [
+     26.25,
+     "hex ring of 6 modules, spin option"
+    ],
+    [
+     25.57,
+     "space spider: hex body + legs-as-arms + trunk arm + gecko pads"
+    ],
+    [
+     21.74,
+     "open truss + nodes ISS-class (PUBLIC)"
+    ],
+    [
+     21.48,
+     "inflatable/expanding module (the #262/#1; BEAM-class base)"
+    ],
+    [
+     21.11,
+     "long-hull grappler-arm ship (Outlaw Star-style layout, the combo)"
+    ],
+    [
+     20.24,
+     "tug/servicer frame with arms (PUBLIC)"
+    ],
+    [
+     19.19,
+     "triangular prism truss spine (the prism shape)"
+    ],
+    [
+     16.21,
+     "cylinder (PUBLIC)"
+    ],
+    [
+     15.74,
+     "stacked-cup telescoping hull (the #258)"
+    ],
+    [
+     15.02,
+     "clear #317/#58 cupola as window module"
+    ],
+    [
+     14.82,
+     "sphere (PUBLIC)"
+    ],
+    [
+     13.87,
+     "lander with legs (PUBLIC, expired)"
+    ],
+    [
+     12.68,
+     "toroid/Stanford torus (PUBLIC)"
+    ],
+    [
+     12.65,
+     "curved #316 deflector nose as debris bumper"
+    ]
+   ]
+  },
+  "space_tether_86 (the, reused)": {
+   "worst": 460000.0,
+   "mid": 130.0,
+   "best": 1.9,
+   "unit": "GEO-tether taper ratio (Zylon / best lab CNT yarn / ideal CNT)",
+   "verdict": "FAIL with known bulk materials: a cable from space to the storm needs a GEO elevator (Zylon taper ~5e5; km-scale ideal CNT does not exist) or a LEO line dragged through air at ~7.7 km/s (dynamic pressure ~1e+07 Pa at 10 km -> burns off). Space spiders (#318) belong in orbit as sensors, relays and solar beaming stations, not as storm harvesters",
+   "note": "taper = exp(dPhi/(sigma/rho)), dPhi ~4.85e7 J/kg ground->GEO",
+   "taper_by_material": {
+    "steel": 8.6e+110,
+    "Kevlar": 270000000.0,
+    "Zylon": 460000.0,
+    "best lab CNT yarn (~10 GPa)": 130.0,
+    "ideal single CNT (~100 GPa)": 1.9
+   }
+  },
+  "island_base_85 (the, reused)": {
+   "worst": 73.5,
+   "mid": 62.5,
+   "best": 52.1,
+   "unit": "MWp solar for a 10 MW island/base (plus storage)",
+   "verdict": "PASS: island/base = solar (+wind) + LFP day store + long store (iron-air or e-methanol/LOHC tanks) + local e-fuel plant; diesel only as last backup",
+   "note": "1 MWp ~0.6 ha",
+   "detail": [
+    {
+     "pv_MWp": 73.5,
+     "pv_ha": 122.5,
+     "battery_MWh": 140,
+     "long_store_MWh": 3360,
+     "iron_powder_t": 6018,
+     "e_methanol_t": 1256,
+     "LOHC_t": 3167
+    },
+    {
+     "pv_MWp": 62.5,
+     "pv_ha": 104.2,
+     "battery_MWh": 120,
+     "long_store_MWh": 2400,
+     "iron_powder_t": 4299,
+     "e_methanol_t": 897,
+     "LOHC_t": 2262
+    },
+    {
+     "pv_MWp": 52.1,
+     "pv_ha": 86.8,
+     "battery_MWh": 100,
+     "long_store_MWh": 1680,
+     "iron_powder_t": 3009,
+     "e_methanol_t": 628,
+     "LOHC_t": 1584
+    }
+   ]
+  },
+  "drag_array_86 (the, reused)": {
+   "worst": -6,
+   "mid": -30,
+   "best": -79,
+   "unit": "% storm surge change at the coast (published model range; mid is our conservative pick)",
+   "verdict": "PASS IN MODEL / PHYSICAL TEST NEEDED: 300+ GW offshore turbine arrays cut peak near-surface winds 25-41 m/s and surge 6-79% (Jacobson et al. 2014; New Orleans 78,000 turbines: -36 to -44 m/s, surge up to -79%); arrays pay for themselves as power plants. Passive piles alone absorb ~3 MW each at 50 m/s -> ~100k-370k piles for the same drag, with no power income, so piles are best as turbine foundations + wave/surge belt (the #316)",
+   "note": "pile drag P = 1/2 rho Cd A v^3; turbine figures from the paper",
+   "pile_MW_at_50ms": 3.02,
+   "piles_to_match_array_W": [
+    99000.0,
+    199000.0,
+    364000.0
+   ],
+   "turbine_survival": "IEC Class I 50 m/s 10-min / 70 m/s gust; Class T (typhoon) 57 m/s; cut-out ~25 m/s"
+  },
+  "wt_energy_supply_98 (the, reused)": {
+   "worst": 33.3,
+   "mid": 22.2,
+   "best": 13.0,
+   "unit": "TWh/yr for desal + inland pumping (6 / 3 / 1.25 MAF scale)",
+   "verdict": "PASS: even 6 MAF/yr needs only ~1-2% of the power the 300-900 GW drag-array program would make (~1,300-3,900 TWh/yr), ~2-6 GW nameplate offshore wind for 1.25 MAF. Honest: offshore wind is NOT cheaper than Texas grid power (~$0.08-0.18 vs ~$0.06-0.09/kWh); it IS a fixed-price, storm-shield-paired supply and cheaper than CA industrial grid at mid/best. Floating Pacific wind is early/expensive (physical/market test)",
+   "note": "NREL 2024 offshore CapEx $3,000-9,187/kW; array TWh from hurricane-v2 coastline_90",
+   "by_scale": [
+    {
+     "MAF_yr": 1.25,
+     "TWh_yr": 13.0,
+     "avg_GW": 1.48,
+     "offshore_wind_GW_nameplate_cf45": 3.28,
+     "share_of_array_output_pct": 0.5,
+     "share_of_US_use_4000TWh_pct": 0.32
+    },
+    {
+     "MAF_yr": 3.0,
+     "TWh_yr": 22.2,
+     "avg_GW": 2.53,
+     "offshore_wind_GW_nameplate_cf45": 5.63,
+     "share_of_array_output_pct": 0.86,
+     "share_of_US_use_4000TWh_pct": 0.56
+    },
+    {
+     "MAF_yr": 6.0,
+     "TWh_yr": 33.3,
+     "avg_GW": 3.8,
+     "offshore_wind_GW_nameplate_cf45": 8.44,
+     "share_of_array_output_pct": 1.29,
+     "share_of_US_use_4000TWh_pct": 0.83
+    }
+   ],
+   "price_bands": {
+    "grid CA industrial $/kWh": [
+     0.2,
+     0.17,
+     0.14
+    ],
+    "grid TX industrial $/kWh": [
+     0.09,
+     0.075,
+     0.06
+    ],
+    "offshore wind PPA (fixed Gulf / floating Pacific) $/kWh": [
+     0.18,
+     0.12,
+     0.08
+    ],
+    "curtailed/surplus array power $/kWh (choice #131, part-time only)": [
+     0.05,
+     0.03,
+     0.01
+    ]
+   }
+  },
+  "motherload_hive_88 (the, reused)": {
+   "worst": 97.4,
+   "mid": 99.2,
+   "best": 99.9,
+   "unit": "% uptime of a resupplied core hive (resupply 50/20/5 km away)",
+   "verdict": "PASS/PARTIAL: a sectioned motherload hive that drives in and is fed keeps ~100-97% uptime vs ~60-70% for a single machine that must leave to refuel; it carries and recharges the small climbers (swarm never goes cold); worth it mainly for big remote jobs; cost per m of height needs a real project estimate (physical/ops test)",
+   "note": "store = sections x 64.5 MWh; resupply by tanker/material trucks; uptime = 1 - moving downtime; cost bands are rough",
+   "uptime_pct_wmb": [
+    97.4,
+    99.2,
+    99.9
+   ],
+   "store_MWh": [
+    387.0,
+    516.0,
+    774.0
+   ],
+   "days_autonomy": [
+    6.5,
+    11.5,
+    25.8
+   ]
+  }
+ },
+ "new_count": 15,
+ "all_registered_rerun": 233,
+ "registered_total": 233,
+ "errors": [],
+ "needs_sim_left": [],
+ "unittest_tail": [
+  "Ran 17 tests in 9.445s",
+  "",
+  "OK"
+ ]
+}

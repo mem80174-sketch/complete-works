@@ -1,0 +1,51 @@
+# Prior-art check, B2 vessel and stabilization family (JX-PPA-051)
+
+Thursday, Dec 10, 2026 (America/Los_Angeles), after. Generic topic words only in searches. U.S. documents were confirmed to exist by a full-text PDF response (HTTP 200, application/pdf) from the USPTO (image-ppubs.uspto.gov); those PDFs are image scans, so content is from search-listing abstracts unless marked READ (page images viewed). Non-U.S. and literature items are from search listings. Not a legal opinion or a full search.
+
+| # | Reference | Link | What it shows | What this packet adds |
+|---|---|---|---|---|
+| 1 | US 4,713,030 (Ingle, granted Dec 15, 1987) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4713030 | spherical outer hull, hemispherical inner hull on universal bearings, a mass biasing the inner hull to a reference position | CLOSEST for the shell. Packet adds the damper-first, recapture, rate-gated gyroscope stack on the inner hull (claim 1), helical non-touching and screw guides (claims 4, 5), the friction-to-righting-arm limit (claim 6), hexagonal inner hull and the hull forms (claims 7, 10-13) |
+| 2 | US 2013/0333608 A1 (ocean rescue craft) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20130333608 | inner cabin gimbaled in a rotating outer shell | same as row 1 |
+| 3 | US 10,716,962 (escape pod); US 11,767,086 (non-capsizing boat) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10716962 ; https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11767086 | gimbaled or shaft-mounted inner body in a turning outer body | same as row 1 |
+| 4 | US 6,973,847 (gyroscopic roll stabilizer for boats, expired 2023) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6973847 | flywheel on a gimbal with precession brake damping roll | public; used only inside the stack |
+| 5 | US 2008/0303363 A1 (energy storage and gyroscopic stabilizing system) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20080303363 | flywheel with motor-generator that stores and returns energy while damping roll | CLOSE for recapture. Packet adds separate dampers that act first, a rate gate for the gyroscope, the enclosure with shock mounts and heat path, and the shell/inner hull |
+| 6 | US 2026/0103268 A1 (gyrostabiliser with active precession control and energy recuperation) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20260103268 | precession-axis energy conversion, generation and braking modes | same as row 5 |
+| 7 | KR 101831157 (gyro stabilizer with power generation and damping device) | search listing | generator and damper on the gimbal shaft | same as row 5 |
+| 8 | US 3,910,057 (submarine cargo terminal); US 12,269,565 (modular submersible cargo vessel, SeaTrain); WO 1997/026180 (cargo submarine); DE 19902115 | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/3910057 ; https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12269565 | cargo carried submerged, surfacing or docking to unload | CLOSE for the hybrid. Packet adds the wave-period depth rule with a 200 m floor (claims 15, 16), hexagonal cells in interlocking layers with water fills (claims 15, 17), and side openings for crane arms (claim 18) |
+| 9 | EP 0559806 B1 (watercraft hull modification); DE 102006031059 A1 | search listing | hexagonal honeycomb between hull skins, free-flooding or cargo-compartment cells | cells as such are public; packet claims them only inside claim 15 |
+| 10 | US 2003/0041791 A1 (W-shaped skimmer hull); US 2003/0089290 A1 (wave-piercing bow); US 9,751,593 (wave-piercing hull) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030041791 ; https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20030089290 ; https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9751593 | W section with an inverted-V tunnel; wave-piercing bows | W as such is public; packet claims a W only as the shell of claim 1 with a straight crotch roof of 30 degrees or more (claim 12) |
+| 11 | DE 102005002228 A1 (magnesium-carbon seawater battery propulsion); CN 104129490 A; US 6,228,527 | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6228527 | seawater as electrolyte for metal-anode cells on craft | public; used only as one route of claim 20 |
+| 12 | Kingsbury et al. 2015 (concentration battery, round trip 21.2 to 34.0 %); van Egmond et al. 2017, J. Power Sources, doi 10.1016/j.jpowsour.2016.11.043 (about 42 % at 40 C) | https://www.ryankingsbury.com/publications/kingsbury-publication-conc-battery-2015.pdf ; https://doi.org/10.1016/j.jpowsour.2016.11.043 | electrodialysis charge, reverse electrodialysis discharge | public figures cited in 6.5 only |
+| 13 | US 2024/0210120 A1 (marine waste-heat phase-change store); CN 119958349 A (ship molten nitrate salt store); EP 3425319 B1 (NaCl thermal store, not marine) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20240210120 | waste heat stored on ships; NaCl as a store medium on land | CLOSE for the heat store. Packet adds the one-time salt harvest from the sea by waste heat and the three-route controller (claims 20, 21) |
+| 14 | Wiegel (1960) power-transmission theory for thin barriers; Wagner (1932) wedge impact | textbook | energy flux below a barrier; slamming pressure | relations used in runs only |
+
+## Strength (honest)
+Each separate piece is public: inner body in a free shell (rows 1-3), gyroscopic stabilizers with energy recovery (rows 4-7), cargo submarines (row 8), honeycomb hull cells (row 9), letter-form hulls (row 10), seawater batteries, concentration batteries and marine heat stores (rows 11-13). What may stay the is the combinations: a free shell whose inner hull carries a damper-first, rate-gated gyroscope stack (claim 1); a submersible hull whose depth is set from the wave period with a 200 m floor and that is compartmented in hexagonal interlocking cells (claim 15); a salt unit that harvests salt once by waste heat and chooses among three stores (claim 20); a multi-row array with draft set from wavelength and energy take-off (claim 24, crowded by breakwater and wave-energy art not searched in depth); and the staged stack on other hosts (claim 27, crowded by rows 5-7). Novelty is modest to moderate; a formal search should read rows 1, 5, 6 and 8 in full.
+
+## Kept out
+Naval and defense hosts, the note on government versions, and field or ion options on the shell (the Dec 2 words) are not in this packet. Rocket and space items are in a separate held folder.
+
+## Dec 11, 2026 sync with the updated specification ((America/Los_Angeles))
+
+This section brings this prior-art file in step with the specification rebuilt on Dec 11, 2026 (same file name). Added to the specification: sections 6.11, 6.12 (Dec 10-11 run results, chaotic-path placements CH1-P08, CH3-P16). Generic topic words only; no claim text was searched; not a legal opinion or a full search. Status labels: OPENED = the document itself was retrieved; INTERNAL = the filed text; LISTING = known only from a search listing or a secondary page.
+
+### Status of every row above
+
+| Row | Reference | Status |
+|---|---|---|
+| 1 | US 4,713,030 (Ingle, granted Dec 15, 1987) | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 2 | US 2013/0333608 A1 (ocean rescue craft) | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 3 | US 10,716,962 (escape pod); US 11,767,086 (non-capsizing boat) | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 4 | US 6,973,847 (gyroscopic roll stabilizer for boats, expired 2023) | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 5 | US 2008/0303363 A1 (energy storage and gyroscopic stabilizing system) | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 6 | US 2026/0103268 A1 (gyrostabiliser with active precession control and energy recuperation) | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 7 | KR 101831157 (gyro stabilizer with power generation and damping device) | LISTING (citation from a search listing or secondary page; not re-opened Dec 11) |
+| 8 | US 3,910,057 (submarine cargo terminal); US 12,269,565 (modular submersible cargo vessel,  | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 9 | EP 0559806 B1 (watercraft hull modification); DE 102006031059 A1 | LISTING (citation from a search listing or secondary page; not re-opened Dec 11) |
+| 10 | US 2003/0041791 A1 (W-shaped skimmer hull); US 2003/0089290 A1 (wave-piercing bow); US 9,7 | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 11 | DE 102005002228 A1 (magnesium-carbon seawater battery propulsion); CN 104129490 A; US 6,22 | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 12 | Kingsbury et al. 2015 (concentration battery, round trip 21.2 to 34.0 %); van Egmond et al | LISTING (citation from a search listing or secondary page; not re-opened Dec 11) |
+| 13 | US 2024/0210120 A1 (marine waste-heat phase-change store); CN 119958349 A (ship molten nit | OPENED (USPTO PDF retrieved Dec 10 and again Dec 11; existence confirmed; content as summarized Dec 10) |
+| 14 | Wiegel (1960) power-transmission theory for thin barriers; Wagner (1932) wedge impact | LISTING (citation from a search listing or secondary page; not re-opened Dec 11) |
+
+Dec 11 additions are run results (numbers about the parts already described) plus chaotic-path placements. No new host subject matter was added, so the rows above still cover the search topics. The chaotic-path placements added are public principles (alternating-section chaotic advection, for example US 5,311,932, PDF retrieved Dec 11; tree-like channel nets; bistable harvesters; meander paths) placed in this host; they are cited as public methods only and the search for the host is unchanged.

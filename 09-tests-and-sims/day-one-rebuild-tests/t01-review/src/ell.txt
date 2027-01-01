@@ -1,0 +1,868 @@
+                                                           International Journal of Heat and Technology
+                                                                            Vol. 44, No. 3, June, 2026, pp. 1227-1240
+                                                                        Journal homepage: http://iieta.org/journals/ijht
+
+
+
+ The Effect of the Ratio Between the Minor and Major Diameters of the Elliptical Pin Fin Heat
+ Sink on Its Hydrothermal Characteristics: A Numerical Study
+
+ Zhala Azeez Mohammed , Furqan Haider Mohammed Ali , Intisar Khalaf , Ehsan Fadhil Abbas*
+
+ The Power Mechanic Technologies Engineering Department, Technical Engineering College, Northern Technical University,
+ Kirkuk 36001, Iraq
+
+ Corresponding Author Email: ehsanfadhil@ntu.edu.iq
+
+ Copyright: ©2026 The authors. This article is published by IIETA and is licensed under the CC BY 4.0 license
+ (http://creativecommons.org/licenses/by/4.0/).
+
+ https://doi.org/10.18280/ijht.440328              ABSTRACT
+
+ Received: 11 October 2025                         This study presents a combined numerical and experimental investigation of the
+ Revised: 21 April 2026                            thermohydraulic behavior of pin-fin heat sinks as the fin geometry transitions from circular
+ Accepted: 4 May 2026                              to elliptical. The isolated effect of fin ellipticity was evaluated by holding fin length and
+ Available online: 30 June 2026                    surface area constant while varying the aspect ratio (R = 0.2–1.0) across different Reynolds
+                                                   numbers and heat fluxes. Numerical simulations using COMSOL Multiphysics were
+                                                   validated with an aluminum pin-fin heat sink. Results show that circular fins produced the
+ Keywords:                                         highest Nusselt numbers due to stronger vortex formation and higher turbulence intensity,
+ heat sink, elliptical pin fin, hydrothermal       thereby enhancing convective heat transfer but also increasing pressure losses and pumping
+ characteristics,    numerical    simulation,      power requirements. In contrast, elliptical fins delayed flow separation and improved
+ circular pin fin, COMSOL Multiphysics,            pressure recovery because of their streamlined geometry, resulting in lower flow resistance
+ thermal performance index                         and enhanced hydrothermal efficiency despite a moderate reduction in local heat-transfer
+                                                   coefficients. Experimental validation showed good agreement with numerical predictions,
+                                                   with deviations not exceeding 6% for the Nusselt number and 2% for the pressure drop.
+                                                   The findings demonstrate that effective heat-sink optimization requires balancing heat-
+                                                   transfer enhancement with hydraulic performance and provide practical design guidance
+                                                   for compact, energy-efficient thermal management systems.
+
+
+
+1. INTRODUCTION                                                                The use of heat sinks for effective heat dissipation from
+                                                                            thermal units has grown increasingly important in modern
+   Over the past two decades, advances in heat sink design                  thermal management systems. This significance has attracted
+have encompassed a range of configurations and fin profiles,                extensive research, leading to numerous experimental,
+driven by demand for effective thermal management across                    theoretical, and numerical investigations aimed at optimizing
+sectors. In industry, heat sinks manage high heat loads in                  heat sink design. These studies have focused on key design
+power electronics, motors, and energy systems, improving                    parameters, including fin shape, arrangement, dimensions,
+stability and lifespan. In service and infrastructure                       material properties, and the cooling fluid's characteristics, to
+applications, compact, lightweight designs are used in heating,             enhance thermal performance and energy efficiency. A review
+ventilation, and air conditioning (HVAC), renewable energy,                 of several recent and significant studies on heat sink
+and light-emitting diode (LED) modules to enable efficient                  development and optimization is presented in this context.
+heat dissipation in confined spaces. In electronics,                        Deshmukh and Warkhedkar [4] evaluated air-side heat sink
+miniaturization and high power density in CPUs, GPUs, and                   performance experimentally and theoretically for elliptical pin
+amplifiers have driven the adoption of advanced fin                         fins under mixed convection in inline and staggered setups.
+geometries, such as conical and micro-pin structures, that                  They varied fin spacing, aspect ratio, void fraction, approach
+enhance airflow and heat transfer. These innovations have                   velocity, and mixed-convection parameter. Results showed
+transformed heat sinks into sophisticated thermal management                that elliptical fins have lower thermal resistance and higher
+systems, enhancing performance, reliability, and energy                     heat transfer than circular fins. They also identified optimal fin
+efficiency [1-3]. A heat sink is typically made from materials              pitch and aspect ratio. Baruah et al. [5] examined the effects of
+with high thermal conductivity, such as copper or aluminum,                 the major-to-minor axis ratio, fin spacing, and the Re number
+to ensure efficient heat dissipation. It consists of a base plate           on the performance of an elliptical pin-fin heat sink through
+and a series of fins that significantly increase the convective             experiments and simulations. They found that increasing the
+heat transfer area. Different fin geometries are used, including            aspect ratio boosts heat transfer and the Nu number by
+plate fins with either constant or variable cross-sectional areas,          improving fluid mixing and surface exposure, but also raises
+as well as pin-fin configurations, depending on the desired                 the pressure drop, illustrating a trade-off between thermal
+thermal and hydraulic performance. Figure 1 illustrates                     efficiency and flow resistance in design. Bahiraei et al. [6]
+examples of commonly used heat sink designs.                                studied the thermal performance of an elliptical pin-fin heat
+
+
+                                                                     1227
+
+sink with silver-water nanofluids using a numerical two-phase              in heat transfer compared with the traditional microchannel
+approach. They varied the nanoparticle concentration, fin                  heat sink; however, a smaller aspect ratio weakened wake
+shape, Re number, and heat flux, and analyzed the Nu number,               shedding and thermal efficiency. The most favorable
+pressure drop, and thermal resistance. Results showed that                 thermohydraulic performance was obtained at the best SEPF
+nanofluids significantly improve heat transfer and reduce                  aspect ratio, where the balance between increased heat transfer
+thermal resistance in the heat sink but also increase pumping              and increased pressure drop was achieved. Chahrour and
+power, necessitating a balance between thermal gains and                   Omran [12] conducted a numerical assessment of twisted
+energy efficiency. Kewalramani et al. [7] investigated the                 elliptical pin-fin heat sinks with varying levels of perforation.
+thermohydraulic behavior of micro heat sinks with short pin                They investigated the effects of flow rate, fin twist angle, and
+fins of different shapes (square and elliptical) and layouts               perforation ratio on thermal resistance, the Nu number,
+(inline and staggered), using deionized water as the coolant               pressure drop, and hydrothermal performance factor. Their
+and combining experiments on etched silicon prototypes with                findings indicate that moderate perforation significantly
+computational fluid dynamics (CFD) validation. The                         enhances heat transfer while maintaining acceptable pressure
+parameters studied included fin shape, fin arrangement,                    penalties. Additionally, they found that twisting the fins
+pressure drop, and temperature. Results showed that fin shape,             improves fluid mixing and overall efficiency. Abdulsahib et
+especially elliptical, has a greater effect on thermal resistance          al. [13] conducted a comprehensive review of the effects of
+than fin layout. Pallikonda et al. [8] analyzed microchannels              various parameters on convective heat transfer in different
+with elliptical fins to enhance heat transfer. They studied the            enclosures and heat sinks. The study assessed how design
+effects of fin angles and flow on thermal–hydraulic metrics,               factors, including fin shapes (rectangular, triangular, circular,
+including the Nusselt number, thermal resistance, and pressure             elliptical, and wavy), cavity geometry, materials, and
+drop. An elliptical fin at 2°was most efficient, increasing the            boundary conditions, influence heat transfer. Through a
+average Nu number by 116% (from 7.68 to 16.64) with                        systematic literature analysis and comparative evaluation, the
+minimal pressure drop. Ateş et al. [9] experimentally                      researchers found that optimizing fin geometry and selecting
+investigated the effects of elliptical pin fins, distributed pin           appropriate materials significantly enhance heat dissipation.
+fins, and tip clearance on flow-boiling performance in heat                Gijoy et al. [14] numerically investigated a 3D asymmetric
+sinks with deionized water at mass fluxes from 125 to 325                  elliptical-cylindrical pin-fin heat sink subjected to turbulent
+kg/m²·s and heat fluxes from 18 to 175 W/cm². The results                  flow based on a validated 3D CFD model. The fin
+revealed that a heat sink with distribution pin fins and without           effectiveness of the optimum geometry (radius to height = 0.9)
+tip clearance is the most performant for heat transfer.                    was obtained as 1.43 with respect to a conventional cylindrical
+Enhanced boiling heat transfer was achieved with streamlined               pin-fin reference. Perforation was an additional factor for
+distributions in the laminar flow, compared to the reference               improvement, and in this case (Re = 3111), the most effective
+plain channel. Yu et al. [10] analyzed a composite elliptical              one was to punch a hole in each fin. It shows a high value of
+pin-fin microchannel heat sink for high-heat-flux cooling,                 the same, with a fin effectiveness of 2.25, while reducing fin
+comparing it with smooth, cylindrical, and elliptical pin-fin              volume, leading to enhanced thermal performance and
+MCHSs. The CEP-MCHS provided better heat transfer and                      material savings. Danışmaz [15] studied the effects of fin
+temperature uniformity, driven by flow disturbances and                    cross-section shape (circular and elliptical) and perforations on
+boundary-layer destruction. At Re of 850, the average Nusselt              heat-si improvement behavior, transforming the data into
+number is about 33, which is 1.5 times higher than other fin               information through CFD simulations with turbulent flow.
+configurations and twice that of inflation designs in serpentine           Elliptical fins with a radius ratio of 0.50 achieved a substantial
+flow, with superior performance, including the lowest thermal              enhancement in heat transfer and performance, up to 90%
+resistance and entropy. Ali et al. [11] numerically studied the            relative to circular fins. Although the pressure drop decreased
+microchannel heat sinks with semi-elliptical pin-fin (SEPF)                with perforated fins, it increased with elliptical designs. Table
+structures at various aspect ratios to predict heat transfer and           1 summarizes the reviewed studies and identifies research
+flow characteristics. Including SEPFs led to a significant                 gaps and areas requiring further investigation.
+increase in convective surface area and a marked improvement
+
+
+
+
+                                             Figure 1. Samples of heat sink geometries
+
+
+                                                                    1228
+
+                                                  Table 1. Summary of previous studies
+
+  Reference            Study Objective             Methodology                Studied Parameters                         Key Findings
+  Deshmukh
+                   Evaluate elliptical pin-fin                                                                  Elliptical fins reduced thermal
+     and                                         Experimental and       Fin spacing, aspect ratio, and
+                    heat sinks under mixed                                                                  resistance; optimal spacing improved
+  Warkhedkar                                     analytical study.               Re number.
+                          convection.                                                                                    performance.
+     [4]
+                    Studied the influence of     Experimental and
+  Baruah et al.                                                         Aspect ratio, fin spacing, and        Higher aspect ratios improved heat
+                    principal/minor axes on         numerical
+      [5]                                                                       Re number.                   transfer but increased pressure drop.
+                   elliptical fin performance.       analysis.
+                                                 Experimental and
+ Kewalramani         Assessed short pin-fin                             Fin shape (square, elliptical,        Elliptical fins yielded a higher Nu
+                                                    numerical
+   et al. [7]      shapes and arrangements.                              triangular), arrangement.                  number and efficiency.
+                                                     analysis.
+                     Enhanced heat transfer
+  Pallikonda et                                     Numerical                                               2°elliptical fin angle increased the Nu
+                       using elliptical fin                               Fin orientation, flow rate.
+      al. [8]                                       simulation.                                                       number by 116%.
+                         microchannels.
+                       Evaluate effects of
+                                                                                                             Optimized fin distribution with zero
+                        elliptical fins, fin                                   Fin geometry, fin
+                                                    Experimental                                            tip clearance maximized heat transfer
+ Ateş et al. [9]      distribution, and tip                               distribution, tip clearance,
+                                                 flow-boiling tests.                                            and boiling stability; excessive
+                   clearance on flow-boiling                               mass flux, and heat flux.
+                                                                                                               clearance degraded performance.
+                     heat sink performance.
+                    Enhanced microchannel                                  Fin geometry, Reynolds           Composite elliptical fins increased Nu
+                                                 3D computational
+                     heat sink performance                                number, Nusselt number,           (~1.5× vs. finned; ~2×vs. smooth) and
+  Yu et al. [10]                                   fluid dynamics
+                   using composite elliptical                            thermal resistance, entropy              reduced thermal resistance and
+                                                 (CFD) simulation.
+                             pin fins.                                           generation.                            entropy generation.
+                   Investigate semi-elliptical                                                                   Semi-elliptical fins significantly
+                                                                         Fin aspect ratio, Reynolds
+                       pin fins for thermal       Numerical CFD                                             enhanced heat transfer; optimal aspect
+ Ali et al. [11]                                                        number, Nusselt number, and
+                         enhancement in             analysis.                                                 ratio balanced thermal enhancement
+                                                                               pressure drop.
+                         microchannels.                                                                                and hydraulic penalty.
+                      Investigated twisted                                                                      Moderate perforation and twisting
+ Chahrour and                                     Numerical CFD         Twist angle, perforation ratio,
+                     elliptical pin fins with                                                                 improved heat transfer with minimal
+  Omran [12]                                        analysis.                  and Re number.
+                   varying perforation levels.                                                                                   loss.
+                   Review convection effects     Literature review                                               Geometry and material selection
+ Abdulsahib et                                                          Fin shape, material, boundary
+                     in enclosures and heat      and comparative                                               critically affect heat dissipation and
+   al. [13]                                                                      conditions.
+                               sinks.                analysis.                                                               efficiency.
+                                                                                                              Elliptical fins significantly enhanced
+                                                                        Fin cross-section (circular vs.
+                                                                                                               heat transfer, achieving up to ~90%
+                    Effects of fin ellipticity                            elliptical), ellipticity ratio,
+                                                   Analyzed the                                              improvement in HTPF compared with
+                    and perforation on the                                 perforation diameter and
+   Danışmaz                                       Numerical CFD                                                 circular fins. Perforations reduced
+                    thermal and hydraulic                                number, Reynolds number,
+     [15]                                        simulation under                                             pressure drop but slightly decreased
+                    performance of pin-fin                                Nusselt number, pressure
+                                                 turbulent airflow.                                            heat transfer, indicating a trade-off
+                          heat sinks.                                          drop, heat transfer
+                                                                                                               between thermal enhancement and
+                                                                         performance factor (HTPF).
+                                                                                                                         hydraulic penalty.
+
+   The reviewed studies show a clear evolution in heat-sink                   while others show that circular or more bluff geometries may
+research from conventional pin-fin geometries toward more                     generate stronger vortices and therefore higher local heat
+streamlined and optimized configurations. Early works                         transfer, but at the cost of higher pressure drop. Similarly,
+primarily examined the effects of elliptical fin spacing, aspect              perforation and twisting were found to improve hydrothermal
+ratio, and Reynolds number, showing that elliptical fins can                  behavior in some cases, whereas other studies reported a
+reduce thermal resistance and improve heat-transfer                           reduction in heat transfer when pressure-drop reduction was
+performance compared with circular fins. Later studies                        prioritized.
+broadened the analysis by introducing nanofluids,                                Although previous studies have demonstrated the potential
+microchannel configurations, fin orientation, semi-elliptical                 of elliptical, modified, and perforated pin fins to improve heat-
+profiles, twisted fins, and perforated fins. This progression                 sink performance, the literature remains fragmented. Most
+indicates a shift from simple geometric comparisons to                        investigations treated each fin geometry as a separate design
+integrated thermo-hydraulic optimization, in which heat-                      case, making it difficult to isolate the direct thermo-hydraulic
+transfer enhancement must be balanced against pressure drop                   effect of changing a circular cross-section to an elliptical one.
+and pumping-power requirements.                                               Moreover, many studies did not preserve key geometric
+   A major similarity among the reviewed studies is that most                 constraints, such as constant fin length and surface area, which
+agree on the importance of fin geometry in controlling                        are essential for a fair comparison. Therefore, the present study
+boundary-layer development, flow separation, vortex                           addresses this gap by systematically transforming circular pin
+formation, and pressure loss. Many studies also confirm that                  fins into elliptical configurations with different aspect ratios
+elliptical or modified pin fins can improve thermal                           while maintaining constant fin length and surface area. This
+performance or reduce flow resistance, depending on the                       enables a clearer evaluation of how ellipticity affects Nu,
+operating conditions. However, the studies differ in their                    pressure drop, and overall hydrothermal performance under
+conclusions regarding the best geometry. Some works report                    forced convection.
+that elliptical fins enhance Nu and reduce thermal resistance,
+
+
+
+
+                                                                       1229
+
+2. PROBLEM STATEMENT                                                      /minor axis (b)) ranging from 0.2 to 0.8, in increments of 0.2,
+                                                                          while maintaining a constant fin length and surface area. The
+   This study numerically investigates the impact of replacing            sketches and corresponding dimensions of the studied samples
+cylindrical pin fins with elliptical pin fins on the                      are provided in Table 2 and Figure 2. The performance of the
+thermohydraulic characteristics of a heat sink installed in a             elliptical pin fin samples was assessed numerically and
+vertical channel. The circular cross-section is transformed into          compared with experimental results from the cylindrical pin
+an elliptical shape with four aspect ratios (major axis (a)               fin heat sink.
+
+                                       Table 2. Detailed dimensions of the heat sink samples
+
+   R        H (mm)         L (mm)        Sn     Sp        b (mm)              a (mm)         l (mm)          P (mm)            As (mm2)
+  0.2         120            100         25     20       7.476413            1.495283          130          31.42857           4085.714
+  0.4         120            100         25     20       6.825658            2.730263          130          31.42857           4085.714
+  0.6         120            100         25     20        6.15347            3.692082          130          31.42857           4085.714
+  0.8         120            100         25     20       5.538448            4.430759          130          31.42857           4085.714
+   1          120            100         25     20           5                   5             130          31.42857           4085.714
+
+                                                                          convection conditions at constant surface temperatures of
+                                                                          28 ℃, 53 ℃, and 83 ℃, with air volumetric flow rates of 20
+                                                                          cm³/min, 60 cm³/min, and 120 cm³/min. Numerical models
+                                                                          were developed based on the specifications presented in Table
+                                                                          1. The cylindrical pin-fin model was validated against the
+                                                                          experimental heat sink to assess mesh independence. A
+                                                                          schematic representation of the numerical models is shown in
+                                                                          Figure 5.
+
+
+
+
+Figure 2. Geometrical specifications of the heat sink sample
+
+
+3. NUMERICAL MODEL
+
+   This section outlines the numerical simulations conducted
+for the study. The simulations aimed to model the key
+parameters and operating conditions related to the research
+objectives, utilizing advanced computational techniques to
+ensure both accuracy and reliability. By exploring various
+scenarios, we evaluated the system's behavior under different
+conditions, which provides a basis for further investigation.
+The simulations were carried out using COMSOL                                           Figure 3. Photo of the test rig used
+Multiphysics software.
+
+3.1 Physical description
+
+   The experimental investigation was conducted on a
+cylindrical pin-fin heat sink, a component of the computerized
+convection heat transfer apparatus manufactured by Edibon
+(Spain). The apparatus is housed in the Heat Transfer
+Laboratory of the Mechanical Power Techniques Engineering
+Department at the Technical Engineering College/Kirkuk, as
+shown in Figure 3. The heat sink was fabricated from pure
+aluminum and consists of a base measuring 100 × 100 × 15
+mm. It is equipped with 17 cylindrical fins, each measuring 10
+mm in diameter and 130 mm in length, arranged in a staggered
+configuration across six rows in a 4 × 3 pattern, with a
+transverse pitch (Xt) of 25 mm and a longitudinal pitch (Xl) of
+20 mm. A photograph of the heat sink is shown in Figure 4.
+The practical experiments were conducted under forced                                 Figure 4. Cylindrical pin fin heat sink
+
+
+
+                                                                   1230
+
+                                                                           Table 3. Boundary conditions for the numerical model
+
+                                                                         Parameters                 Boundary Conditions
+                                                                                        V=w = fully developed at inlet to working space,
+                                                                            Inlet
+                                                                                                       u = v=0, T =Ta,i
+                                                                                           𝜕𝑢 𝜕𝑣 𝜕𝑤              𝜕𝑇
+                                                                            Outlet             =     =      = 0,     = 0, 𝑃 = 𝑃𝑎𝑡𝑚
+                                                                                           𝜕𝑧 𝜕𝑧 𝜕𝑧              𝜕𝑧
+                                                                            Walls                    No slip and adiabatic
+                                                                          Heat sink       Base plate at a constant temperature of Tw
+                                                                            Flow
+                                                                                                             Laminar
+                                                                           regime
+
+                                                                                        Table 4. Working conditions
+
+       Figure 5. Sketch of numerical heat sink models                                Parameters                          Units
+                                                                              Inlet air temperature Ta,i                 20 ℃
+3.2 Governing equations                                                      Air volumetric flow rate 𝑉̇         20, 60, and 120 cm3/s
+                                                                            Temperature of base plate Tw           28, 53, and 83 ℃
+   The steady-state governing equations are presented in Eqs.
+(1)–(4) [16-18]. These include the continuity, momentum, and            3.3 Mesh independence testing
+energy equations, which describe the turbulent, Newtonian,
+and incompressible airflow with heat transfer through the pin-             Mesh independence testing ensures that the number of
+fin heat sink in the COMSOL Multiphysics simulation. Under              nodes or resolution does not affect the results of numerical
+steady-state conditions, the governing equations are given as           simulations. By refining the mesh and comparing the results,
+follows:                                                                this test determines when the solution stabilizes, indicating
+   Continuity equation                                                  that further mesh refinement will not significantly alter the
+                                                                        outcome and ensuring reliable, accurate simulations. In the
+                         ⃗ =0
+                        ∇𝑉                                (1)           present study, the cylindrical numerical model was simulated
+                                                                        with five different mesh densities and compared with the
+  Momentum equation                                                     experimental Nu number to identify the mesh density that best
+                                                                        aligned with the experimental results. The mesh densities are
+                                                                        categorized as coarser, coarse, normal, fine, and finer, with
+                 ⃗ = 𝜌𝑔 − ∇𝑝 + 𝜇∇2 𝑉
+               𝜌∇𝑉                 ⃗                      (2)
+                                                                        corresponding mesh values of 263187, 477708, 1029426,
+                                                                        2501592, and 5438538, respectively. The results indicate that
+  Energy equation for liquid
+                                                                        the fine-type mesh is suitable for all test conditions, as Ta,o
+                                                                        stabilized across all tests, as shown in Figure 7.
+                       ⃗ ⃗∇𝑇 = 𝑘𝑠 ∆𝑇
+                   𝜌𝑐𝑝 𝑉                                  (3)
+
+  Energy equation for a solid
+
+                      𝑘𝑠 ∆𝑇 = 0                           (4)
+
+  The governing Eqs. (1)–(4) are solved by enforcing the
+boundary conditions outlined in Figure 6 and Table 3. The
+numerical models will be simulated according to the operating
+conditions specified in Table 4.
+
+
+
+
+                                                                          Figure 7. Grid independence test based on the outlet air
+                                                                             temperature under different operating conditions
+
+
+                                                                        4. DATA ACQUISITION
+
+                                                                           The sensible heat transfer equation is employed to quantify
+                                                                        the heat dissipation from a heat sink and is expressed as:
+
+                                                                                         𝑄 = 𝑚̇ 𝑐𝑝 (𝑇𝑎,𝑜 − 𝑇𝑎,𝑖 )                        (5)
+
+                                                                        where,
+
+             Figure 6. The boundary conditions                                                 𝑚̇ = 𝜌 × 𝑉̇                               (6)
+
+
+                                                                 1231
+
+   Newton's law of cooling is used to estimate the convective                            𝐴𝑢𝑛𝑓 = 𝐿 × 𝑊 − 𝑁𝑓 𝜋𝑎𝑏                       (14)
+heat transfer coefficient, which characterizes the rate of heat
+transfer between a solid surface and a surrounding fluid due to            Thus,
+temperature differences. This relationship is mathematically
+expressed as [19]:                                                                           𝐴𝑡 = 𝐴𝑓 + 𝐴𝑢𝑛𝑓                          (15)
+                            𝑄                                               For a fin with a circular cross-section, the 𝐴𝑡 is calculated
+               ℎ=
+                            𝑇 + 𝑇𝑎,𝑜                       (7)           as:
+                    𝐴𝑡 (𝑇𝑤 − 𝑎,𝑖     )
+                                 2
+                                                                                               𝐴𝑓 = 𝑁𝑓 𝜋𝑑 𝐿                          (16)
+   It can also be represented in non-dimensional form as the
+Nusselt number (Nu), which characterizes the ratio of                                                          𝜋 2
+convective to conductive heat transfer across a fluid–solid                             𝐴𝑢𝑛𝑓 = 𝐿 × 𝑊 − 𝑁𝑓        𝑑                   (17)
+                                                                                                               4
+interface.
+
+                               ℎ𝑑                                        5. RESULTS AND DISCUSSION
+                       𝑁𝑢 =                                (8)
+                               𝑘𝑓
+                                                                            The present study examines the influence of fin geometry
+  The Re number is calculated using the maximum velocity                 modification, specifically the transformation from a circular
+within the tube bank, defined as the velocity through the                pin-fin heat sink to an elliptical pin-fin configuration, on the
+minimum flow cross-sectional area. This area, which is                   thermohydraulic performance of the system. The elliptical
+determined by the geometric arrangement of the tubes, as                 geometry was characterized by an aspect ratio (R) varying
+shown in Figure 8, is expressed as [20, 21]:                             from 0.2 to 1.0 in increments of 0.2. Numerical simulations
+                                                                         were performed using COMSOL Multiphysics under
+                                𝑆                                        controlled boundary conditions at three constant surface
+                              𝑢∞ 𝑛                                       temperatures (28 ℃, 53 ℃, and 83 ℃). To ensure the
+             𝑢𝑚𝑎𝑥 =              2
+                                       1/2                 (9)           reliability of the numerical solution, we conducted an
+                        𝑆 2
+                      [( 𝑛 ) + 𝑆𝑝 2 ]        −𝑑                          experimental investigation on an actual pin-fin heat sink. We
+                        2
+                                                                         measured parameters, including the surface temperature
+                             𝜌𝑢𝑚𝑎𝑥 𝑑                                     distribution and pressure drop across the heat sink, and
+                      𝑅𝑒 =                                (10)           compared them with the corresponding numerical predictions.
+                               𝜇
+                                                                         The degree of agreement between the experimental and
+                                                                         simulated results was used as a criterion to determine the
+                                                                         appropriate mesh density. As a result, we optimized the
+                                                                         number of mesh elements to achieve mesh-independent results
+                                                                         while maintaining computational efficiency. The discussion
+                                                                         section of the results is organized into the following parts:
+
+                                                                         5.1 Thermohydraulic characteristics
+
+                                                                            Figures 9–11 demonstrate the extent to which the Nusselt
+                                                                         number depends on the Reynolds number at heat fluxes q1–
+                                                                         q3. In all instances, the Nusselt number increased with
+                                                                         Reynolds number: higher airflow velocities enhanced forced
+                                                                         convection, decreased the thermal boundary-layer thickness,
+                                                                         and promoted convective heat transfer from the fin surfaces.
+Figure 8. Schematic diagram of a staggered fin arrangement               In turn, the Nusselt number increased (R = 1) from around 7.39
+                          [22]                                           to 17.19 for the circular pin-fin configuration as the Reynolds
+                                                                         number increased from 198 to 596.5. We find a comparable
+   The total heat exchange area of a heat sink comprises both            trend for q2 and q3, which corresponds to the highest Nusselt
+finned and unfinned surfaces and is calculated as:                       numbers at the greatest Reynolds numbers around 16.51 and
+                                                                         17.20, respectively. The effect of fin aspect ratio on thermal
+                      𝐴𝑓 = 𝑁𝑓 𝑝 𝑙                         (11)           performance was demonstrated clearly. A decrease in the
+                                                                         Nusselt number was observed across all operating conditions
+where, for even greater precision for the ellipse, Ramanujan             at the R = 0.2 and R = 1.0 ratios. At q1 and at the maximal
+also proposed a more refined approximation, given as [23]:               Reynolds number, Nu dropped from about 17.19 for the
+                                                                         circular fin to approximately 12.03 for the elliptical fin at R =
+                                       3𝐶                                0.2; the decrease is approximately 30%. Similarly, at q2 and
+           𝑝 ≈ (𝑎 + 𝑏) [1 +                       ]       (12)
+                               10 + √4 − 3𝐶                              q3, reductions were close to 29% and 30%, respectively. This
+                                                                         behavior mainly results from elliptical fins having streamlined
+and                                                                      geometry in the region, which delays boundary-layer
+                                                                         separation and weakens vortex formation behind the fins.
+                           (𝑎 − 𝑏)2                                      Whereas the circular fins produced relatively stronger wake
+                      𝐶=                                  (13)
+                           (𝑎 + 𝑏)2                                      regions and larger turbulence intensity, improving local
+
+
+                                                                  1232
+
+convective heat transfer, the latter also resulted in increased             The difference between the pressure drop and the Reynolds
+hydraulic losses. At higher aspect ratios, the influence of              number with respect to different fin aspect ratios is given in
+Reynolds number was more significant. This means that, at                Figures 12–14. As anticipated, pressure drop and Reynolds
+lower Reynolds numbers, the thermal boundary layer was still             number values varied with the speed, owing to increased fluid
+quite thick, limiting heat transfer response to geometric                momentum and wall shear stresses inside the fin array. At each
+transitions throughout fin configurations. As Reynolds                   fin configuration with a circular geometry, the pressure drop
+number increased, the stronger inertial effect around the                increased from about 0.014 Pa to 0.041–0.043 Pa as the
+circular fins led to a higher mixing intensity and accelerated           Reynolds number increased from about 180–200 to 530–600.
+thermal transport; thus, significant differences in Nu between           Although the aspect ratio varied with the thermal behaviour,
+circular and elliptical geometries occurred. The numerical               reducing the aspect ratio from R = 1.0 to R = 0.2 consistently
+predictions for the circular pin-fin heat sink were                      decreased the pressure drop. At q1 and the largest Reynolds
+experimentally tested and confirmed to be satisfactory, with             number, the pressure drop reduced from about 0.041 Pa for the
+differences around 6%. The agreement confirmed that the heat             circular fin to approximately 0.0407 Pa for the elliptical fin at
+sinks studied by the numerical model have predicted the                  R = 0.2. Similar decreases were observed for q2 and q3. While
+specific performance with high accuracy%.                                this decrease in size was moderate, the trend suggests that the
+                                                                         elliptical configuration reduced the flow resistance by
+                                                                         reducing the frontal area exposed to external flow and
+                                                                         suppressing large wake formation behind the fins. The
+                                                                         enhanced hydraulic response of elliptical fins results from
+                                                                         their smooth profile, which reduces flow separation and
+                                                                         recirculation zones downstream of the fins. On the other hand,
+                                                                         circular fins serve as bluff bodies, which encourage earlier
+                                                                         separation and even more intense vortex shedding, leading to
+                                                                         an increase in form drag and pressure loss. Therefore, while
+                                                                         the elliptical fins showed a slightly smaller Nusselt number,
+                                                                         they delivered better hydrothermal efficiency; thus, the
+                                                                         decrease in pumping power compensated for the reduction in
+                                                                         thermal performance. Overall, we observe that there is a clear
+                                                                         thermo-hydraulic tradeoff between circular and elliptical fin
+                                                                         geometries. Both circular fins allow better heat transfer
+  Figure 9. Variation of Nu number versus Re number for                  improvements due to stronger turbulence generation, and
+                 different fin shapes at q1                              elliptical fins induce less hydraulic losses and better flow
+                                                                         recovery. Thus, elliptical fins with moderate aspect ratios are
+                                                                         an acceptable compromise between thermal and pressure drop
+                                                                         effects in compact heat-sink applications.
+
+
+
+
+  Figure 10. Variation of Nu number versus Re number for
+                 different fin shapes at q2
+
+
+
+                                                                          Figure 12. Variation of ∆P versus Re number for different
+                                                                                               fin shapes at q1
+
+                                                                         5.2 Description of the numerical simulation
+
+                                                                            These contours are the temperature, velocity, and pressure
+                                                                         profiles of the heat sink under different heat fluxes (q1–q3),
+                                                                         inlet airflow velocities (u1–u3), and fin aspect ratios (R = 0.2–
+                                                                         1.0). The plot analysis indicates that the thermal–hydraulic
+                                                                         conductivity of the heat sink depends significantly on the
+                                                                         Reynolds number and fin geometry. Contrasting the
+                                                                         qualitative interpretation discussed in the previous section,
+  Figure 11. Variation of Nu number versus Re number for                 numerical trends are used in the discussion to explain how fin
+                 different fin shapes at q3                              aspect ratio is related to heat transfer and flow characteristics.
+
+
+                                                                  1233
+
+                                                                            decreased. However, the circular configuration has the most
+                                                                            significant efficiency for heat transfer as the higher wake
+                                                                            interaction improves the exchange of energy between the
+                                                                            heated surface and airflow. For this purpose, increasing the
+                                                                            heat flux from q1 to q3 enhanced the temperature gradients in
+                                                                            the area around the heat sink. However, the increased airflow
+                                                                            velocity mitigated this influence partially by increasing the
+                                                                            removal of heat from the fin surfaces. The contour analysis
+                                                                            also verifies that the fin aspect ratio has a strong influence on
+                                                                            the thermal distribution in the heat sink. Lower aspect ratios
+                                                                            expose less frontal surface to the airflow and weaken the
+                                                                            recirculation regions behind the fins. While this decreases
+                                                                            local heat-transfer coefficients, it reduces the localized hot
+                                                                            spots and generates smoother temperature fields. While
+                                                                            elliptical fins have more thermally stable distributions, circular
+ Figure 13. Variation of ∆P versus Re number for different                  fins have steeper thermal gradients correlated with more
+                      fin shapes at q2                                      turbulence and wake.
+
+                                                                            5.2.2 Velocity contours
+                                                                               The velocity contours in Figure 16 demonstrate that the
+                                                                            acceleration of airflow between neighboring fins increased
+                                                                            appreciably with Reynolds number. There were thick viscous
+                                                                            boundary layers and slow momentum transfer in the flow field
+                                                                            at low inlet speed (u1). Bigger wake regions and more intense
+                                                                            recirculation zones were created by circular fins since their
+                                                                            blunt geometry led to early separation of the flow. Elliptical
+                                                                            fins, in turn, induced a smoother cut in streamlines and smaller
+                                                                            recirculation regions due to their smooth profile.
+                                                                               With an aspect ratio from R = 1.0 to R = 0.2, the flow
+                                                                            separation behind the fins becomes weak, thus improving the
+                                                                            recovery of flow and decreasing aerodynamic drag. This
+                                                                            relationship is also considered to be consistent with the
+                                                                            observed pressure drop behavior, where, in the case of circular
+ Figure 14. Variation of ∆P versus Re number for different                  fins, it ranged from an approximate pressure drop of 0.041–
+                      fin shapes at q3                                      0.043 Pa, and it reduced to nearly 0.040–0.041 Pa for elliptical
+                                                                            fins at the highest Reynolds number. While pressure loss was
+5.2.1 Temperature contours                                                  slightly less and the reduction of stress was minor, a better
+   The temperature contours in Figure 15 show that increasing               overall flow uniformity through the heat sink tubes was shown
+Reynolds number increases the heat removal from the heat                    at the streamlined geometries. At intermediate and high-flow
+sink surface remarkably. Under low airflow velocity (u1),                   velocities (u2 and u3), flow acceleration between the fins
+considerable regions of high temperature formed downstream                  increased, and the hydrodynamic boundary layer was thinner
+of the fins owing to poor convective transport and thick                    as well as local velocity was higher within the minimum value
+thermal boundary layers. In these conditions, the circular fin              flow passages. The circular fins introduced more intense wake
+shape (R = 1) resulted in increased local mixing, which                     turbulence and flow motion that promoted convective thermal
+decreased the thermal wake compared to the strongly elliptical              transfer but induced more flow resistance. By comparison,
+fin shapes. From a quantitative perspective, the Nusselt                    elliptical fins attenuated the amount of flow interference as
+number for the circular fin increased generally between 7.39                well as created more stable profiles throughout the heat sink
+and 17.19 depending on the heat-flux level, while the value for             areas. The numerical findings further reveal more fin geometry
+the elliptical fin (R = 0.2) was close to 5.75 to 12.03. This               impact; the higher Reynolds number seems to be the influence.
+results in an average reduction of the heat-transfer                        Viscous effects in the flow field prevailed at low Reynolds
+performance of around 25–30% when the geometry changes                      numbers, and differences between fin arrangements were
+from a circular shape to a highly elliptical shape. The elliptical          minimized. However, as the Reynolds number increased, there
+fins resulted in greater thermal wakes and larger temperature               was more inertial action that induced more wake interaction
+regions in between the fins at low Reynolds numbers because                 and turbulence around circular fins. This accounts for the
+the reduced vortex strength and fluid mixing were                           significantly higher difference in Nusselt number between
+compromised by the streamlined profile of the fins. Although                circular and elliptical geometries at high flow conditions. In
+lower turbulence intensity reduced the convective heat transfer             contrast, conical fins facilitate a smoother stagnation
+to some extent, the temperature gradients parallel to the fin               distribution, resulting in smaller pressure imbalances and
+surfaces were smoother and more homogeneous with respect                    narrower wakes. Increasing R reduces adverse gradients,
+to the circular fins. By increasing the airflow speed from u1 to            enhances uniformity, and mitigates recirculation. At moderate
+u3, the thermal boundary layer in all the configurations                    velocities, stagnation pressure rises but recovers efficiently,
+became thinner, and a lower surface temperature was obtained                with conical fins exhibiting the smallest downstream deficits.
+with better cooling uniformity. At the largest Reynolds                     At high velocities, strong jetting reduces drag, narrowing
+number, the thermal field was greatly dictated by forced                    geometric differences, although conical fins remain superior.
+convection, and temperature differences between fin shapes
+
+
+                                                                     1234
+
+Heat flux primarily modifies the pressure field at low                     reducing the aspect ratio improves pressure recovery
+velocities, where buoyancy decreases local pressure and                    downstream of the fins. Elliptical fins created narrower low-
+increases asymmetry, particularly for truncated fins, while                pressure wakes and smoother pressure gradients compared to
+conical fins maintain smoother gradients. At higher velocities,            the circular fins. Such behavior is attributed to lag time in flow
+the effect of heat flux is negligible. Overall, the contour                separation and fewer wake-touch interaction rates between
+analyses confirm that higher R factors improve velocity                    neighbouring fins. The elliptical configurations therefore had
+uniformity, temperature distribution, and pressure recovery,               a lower power outflow to ensure a similar rate of airflow across
+with conical fins consistently achieving the best balance                  the heat sink. The pressure gradients increased for all the fin
+between heat transfer enhancement and hydraulic efficiency.                geometries at significantly increased airflow velocity since the
+                                                                           increased flow momentum and inertial forces enhanced the
+5.2.3 Pressure contours                                                    fluid momentum and inertial forces exerted. However, the
+   The pressure distribution around the fin arrays at different            relative differences of the fin configurations did not
+operating conditions is given in Figure 17. The pressure                   significantly change. The highest flow resistance was further
+contour curves ensure that the highest pressures appeared in               maintained for circular fins, and the best hydraulic behaviour
+the front stagnation zones of the fins and were followed by                was achieved by elliptical fins. In general, the fin contour
+lower pressures downstream in the wake sections. With the                  analysis results validate the thermo-hydraulic tradeoff
+bluff geometry leading to more flow blocking and vortex                    between circular and elliptical fin configurations. Circular fins
+shedding, circular fins generated bigger stagnation regions and            have better heat transfer because of strong turbulence
+stronger pressure gradients. The circular fin configuration                generation and wake interaction, which leads to higher Nusselt
+generated the most pressure drop when it was used at the                   numbers. But this has caused more pressure losses and higher
+highest Reynolds number, approximately 0.041–0.043 Pa,                     flow resistance. In fact, elliptical fins minimize wake strength
+according to the heat-flux mode. In contrast, the elliptical fins          and enhance flow recovery, which reduces pressure drop,
+with R = 0.2 reduced the pressure drop to ∼0.040–0.041 Pa,                 increasing hydrothermal efficiency. Consequently, elliptical
+although it seems relatively small in size since form drag and             fin configurations, especially at intermediate aspect ratios, are
+recirculation intensity are reduced through the relatively                 a good compromise between thermal and hydraulic
+streamlined geometry. The pressure contours also show that                 performance optimizations for small heat sink applications.
+
+
+
+
+                                             (a)      Temperature contours at q1 and u1
+
+
+
+
+                                             (b)      Temperature contours at q1 and u2
+
+
+
+
+                                             (c)      Temperature contours at q1 and u3
+
+
+
+
+                                             (d)      Temperature contours at q2 and u1
+
+
+
+
+                                                                    1235
+
+                                         (e)      Temperature contours at q2 and u2
+
+
+
+
+                                         (f)      Temperature contours at q2 and u3
+
+
+
+
+                                         (g)      Temperature contours at q3 and u1
+
+
+
+
+                                         (h)      Temperature contours at q3 and u2
+
+
+
+
+                                         (i)      Temperature contours at q3 and u3
+
+Figure 15. Temperature contours of the heat sink with different fin geometries under varying heat fluxes and airflow velocities
+
+
+
+
+                                           (a)      Velocity contours at q1 and u1
+
+
+
+
+                                           (b)      Velocity contours at q1 and u2
+
+
+
+
+                                                             1236
+
+                                          (c)      Velocity contours at q1 and u3
+
+
+
+
+                                          (d)      Velocity contours at q2 and u1
+
+
+
+
+                                          (e)      Velocity contours at q2 and u2
+
+
+
+
+                                          (f)      Velocity contours at q2 and u3
+
+
+
+
+                                        (g)      Velocity contours at q3 and u1
+
+
+
+
+                                          (h)      Velocity contours at q3 and u2
+
+
+
+
+                                          (g)      Velocity contours at q3 and u3
+
+Figure 16. Velocity contours of the heat sink with different fin geometries under varying heat fluxes and airflow velocities
+
+
+
+
+                                                           1237
+
+(a)   Pressure contours at q1 and u1
+
+
+
+
+(b)   Pressure contours at q1 and u2
+
+
+
+
+(c)   Pressure contours q1 and u3
+
+
+
+
+(d)   Pressure contours at q2 and u1
+
+
+
+
+(e)   Pressure contours at q2 and u2
+
+
+
+
+(f)   Pressure contours at q2 and u3
+
+
+
+
+(g)   Pressure contours at q3 and u1
+
+
+
+
+              1238
+
+                                                 (h)       Pressure contours q3 and u2
+
+
+
+
+                                                 (i)       Pressure contours q3 and u3
+
+   Figure 17. Pressure contours of the heat sink with different fin geometries under varying heat fluxes and airflow velocities
+
+
+6. CONCLUSIONS                                                              ACKNOWLEDGMENT
+
+   Based on this study, it was determined how fin geometry                    We are pleased to express our gratitude to the staff of the
+influences the thermo-hydraulic properties of pin-fin heat                  Heat Transfer Laboratory in the Power Mechanics
+sinks and also concentrated on the phase transition from                    Engineering Department at Kirkuk Technical Engineering
+circular to elliptical profiles during the aspect ratio R = 0.2 to          College for their assistance in completing this study.
+R = 1.0. In simulated numerical studies, validated
+experimentally, we found that interactions among vortex
+generation, boundary layer development, wake formation, and                 REFERENCES
+flow resistance control the heat sink's thermo-hydraulic
+properties. Circular fins yielded the largest Nusselt numbers,              [1] Rahman, M.A., Hasnain, S.M.M., Paramasivam, P.,
+as the bluff-body geometry encouraged early boundary-layer                      Ayanie, A.G. (2024). Advancing thermal management in
+separation, high vortex shedding, and turbulence intensity,                     electronics: A review of innovative heat sink designs and
+which enhanced fluid mixing and local convective heat                           optimization techniques. RSC Advances, 14(43): 31291-
+transfer. However, those mechanisms enhanced aerodynamic                        31319. https://doi.org/10.1039/D4RA05845C
+drag, pressure losses and pumping power. Conversely,                        [2] Li, J.N., Yang, L. (2023). Recent development of heat
+elliptical fins showed delayed separation of the flow, smoother                 sink and related design methods. Energies, 16(20): 7133.
+wake structures and improved pressure recovery owing to their                   https://doi.org/10.3390/en16207133
+streamlined geometry. While turbulence severity was mildly                  [3] Abbas, E.F. (2024). An overview of heat sink
+attenuated in the local heat transfer, a substantial reduction in               technology. International Journal of Applied Mechanics
+flow resistance resulted in an improvement in the overall                       and           Engineering,          29(4):          1-23.
+hydrothermal efficiency, as measured by the higher Nu/ΔP                        https://doi.org/10.59441/ijame/192127
+ratios. Contour analysis also revealed that the effect of fin               [4] Deshmukh, P.A., Warkhedkar, R.M. (2013). Thermal
+geometry expanded at increased Reynolds numbers in the flow                     performance of elliptical pin fin heat sink under
+field, where inertial effects were dominant. At low airflow                     combined natural and forced convection. Experimental
+velocities, thicker thermal boundary layers and buoyancy-                       Thermal       and     Fluid    Science,      50:   61-68.
+induced asymmetry intensified thermal gradients and                             https://doi.org/10.1016/J.EXPTHERMFLUSCI.2013.05
+broadened wake areas. However, higher velocities promoted                       .005
+thinner boundary layers, narrower wakes, and more uniform                   [5] Baruah, M., Borah, M., Das, H.K. (2016). The effect of
+cooling distributions. Results explicitly show that maximizing                  major and minor axis of elliptical shape pin fin on heat
+heat transfer in isolation is not necessary for optimal heatsink                transfer and pressure drop characteristics. IUP Journal of
+design, as increased hydraulic penalties are often associated                   Mechanical          Engineering,        9(2):      20-36.
+with thermal enhancement. Thermal enhancement needs to be                       https://papers.ssrn.com/sol3/papers.cfm?abstract_id=28
+coupled with pressure-drop reduction to perform well. Hence,                    82473.
+elliptical fin arrangements, especially at a moderate aspect                [6] Bahiraei, M., Mazaheri, N., Daneshyar, M.R. (2021).
+ratio, represent a compromise in terms of practical heat                        Employing elliptical pin-fins and nanofluid within a heat
+transfer response and hydraulic efficiency. Such results                        sink for cooling of electronic chips regarding energy
+provide important design direction for the development of                       efficiency perspective. Applied Thermal Engineering,
+small, energy-saving heat sinks suitable for advanced                           183:                                              116159.
+electronics cooling and industrial type of thermal                              https://doi.org/10.1016/J.APPLTHERMALENG.2020.1
+management.                                                                     16159
+                                                                            [7] Kewalramani, G.V., Hedau, G., Saha, K.S., Agrawal, A.
+                                                                                (2020). Effect of short pin fin with different shapes and
+
+
+
+                                                                     1239
+
+     arrangements on thermal resistance of micro heat sink.                      https://doi.org/10.1016/j.ijthermalsci.2022.107832
+     Journal of Enhanced Heat Transfer, 27(6): 491-503.                     [19] Sadi, T., Sijan, S.R., Shifat, F.H.M., Haque, M.R.,
+     https://doi.org/10.1615/JEnhHeatTransf.2020034367                           Harun-Or-Rashid, M. (2024). Numerical investigation of
+[8] Pallikonda, M., Kupireddi, K.K., Balasubramanian, K.,                        the effect of perforated almond, tunnel, and bishop-
+     Chandramohan, V.P., Lee, P.S., Kong, C.C. (2021). Heat                      shaped pin fin heat sinks on the hydrothermal
+     transfer enhancement using elliptical fin microchannel.                     performance enhancement. International Journal of
+     Asia-Pacific Journal of Chemical Engineering, 16(6):                        Thermofluids,                  23:              100727.
+     e2712. https://doi.org/10.1002/apj.2712                                     https://doi.org/10.1016/J.IJFT.2024.100727
+[9] Ateş, A., Benam, B.P., Yağcı, V., Malyemez, M.C.,                       [20] Beale, S.B. (2011). Tube banks, crossflow over. In
+     Parlak, M., Sadaghiani, A.K., Koşar, A. (2022). On the                      Thermopedia.           Begel           House        Inc.
+     effect of elliptical pin Fins, distribution pin Fins, and tip               https://doi.org/10.1615/atoz.t.tube_banks_crossflow_ov
+     clearance on the performance of heat sinks in flow                          er
+     boiling. Applied Thermal Engineering, 212: 118648.                     [21] Žukauskas, A. (1972). Heat transfer from tubes in
+     https://doi.org/10.1016/J.APPLTHERMALENG.2022.1                             crossflow. Advances in Heat Transfer, 8: 93-160.
+     18648                                                                       https://doi.org/10.1016/S0065-2717(08)70038-8
+[10] Yu, T.F., Feng, Z.L., Zhang, Y., Xu, X.F., Xu, M. (2022).              [22] Holman, J.P. (2010) Heat Transfer. 10th Edition.
+     Numerical study on the thermal performance of                               McGraw-Hill,                    New                York.
+     microchannel heat sink with composite elliptical pin fin.                   https://www.scirp.org/reference/referencespapers?refere
+     Heat       Transfer       Research,       53(1):       61-81.               nceid=2841294.
+     https://doi.org/10.1615/HeatTransRes.2021039878                        [23] Abramowitz, M., Stegun, I.A., Miller, D. (1965).
+[11] Ali, N., Srivastava, S., Haque, I., Yadav, J., Alam, T.,                    Handbook of mathematical functions with formulas,
+     Siddiqui, T.U., Siddiqui, M.I.H., Cuce, E. (2024). Heat                     graphs and mathematical tables (National Bureau of
+     dissipation and fluid flow in micro-channel heat sink                       Standards applied mathematics series No. 55). Journal of
+     equipped with semi-elliptical pin-fin structures: A                         Applied           Mechanics,           32(1):       239.
+     numerical study. International Communications in Heat                       https://doi.org/10.1115/1.3625776
+     and        Mass         Transfer,        155:        107492.
+     https://doi.org/10.1016/J.ICHEATMASSTRANSFER.2
+     024.107492                                                             NOMENCLATURE
+[12] Chahrour, K.M., Omran, I.H. (2025). Numerical
+     investigation of twisted elliptical pin-fin heat sinks with            a       minor diameter, m
+     varying perforation levels for enhanced hydrothermal                   Af      Fin area, m2
+     performance. https://doi.org/10.2139/ssrn.5339774                      As      Lateral surface area, m2
+[13] Abdulsahib, A.D., Alkhafaji, D., Albayati, I.M. (2025).                At      Total area, m2
+     A comprehensive review of the influence of various                     Aunf
+     parameters on convection in different enclosures and                   b       Major diameter, m
+     heat sinks. Journal of Thermal Analysis and Calorimetry,               cp      Specific heat, J/kg‧℃
+     150: 3091-3119. https://doi.org/10.1007/s10973-025-                    d       Hydraulic diameter, m
+     14008-y                                                                𝑔⃑      Gravitational acceleration vector, -9.81𝑗̂ m/s2
+[14] Gijoy, S., Gayathri, M.A., Rejin, S., Roy, K.E.R. (2025).              kf      Thermal conductivity of the fluid, W/m‧℃
+     Numerical investigation and optimization of an                         ks      Thermal conductivity of solids, W/m‧℃
+     asymmetric elliptical-cylindrical pin fin heat sink.                   h       Convection heat transfer coefficient, W/m2‧℃
+     International Journal of Thermal Sciences, 209: 109514.                H       Out length of the heat sink, m
+     https://doi.org/10.1016/J.IJTHERMALSCI.2024.10951                      l       Fin length, m
+     4                                                                      Sp      Longitudinal pitch, m
+[15] Danışmaz, M. (2025). Geometric analysis of pin fin heat                T       Temperature, ℃
+     sinks: Effects of ellipticity and perforation for fin on heat          Ta,i    Inlet air temperature, ℃
+     transfer. Case Studies in Thermal Engineering, 74:                     Ta,o Outlet air temperature, ℃
+     106918. https://doi.org/10.1016/J.CSITE.2025.106918                    T       Wall temperature, ℃
+[16] Chin, S.B., Foo, J.J., Lai, Y.L., Yong, T.K.K. (2013).                 u       Velocity in the x-axis coordinate, m/s
+     Forced convective heat transfer enhancement with                       u∞      Free stream velocity, m/s
+     perforated pin fins. Heat and Mass Transfer, 49: 1447-                 v       Velocity in the y-axis coordinate, m/s
+     1458. https://doi.org/10.1007/s00231-013-1186-z                        𝑉̇      Volumetric flow rate, m3/s
+[17] Souida, S., Sahel, D., Ameur, H., Yousfi, A. (2022).                   ⃗⃑
+                                                                            𝑉       Velocity vector, m/s
+     Numerical simulation of heat transfer behaviors in                     w       Velocity in the z-axis coordinate, m/s
+     conical pin fins heat sinks. Acta Mechanica Slovaca,                   x, y, z Cartesian coordinates
+     26(3): 32-41. https://doi.org/10.21496/ams.2023.002                    𝛻       Operator
+[18] Haque, M.R., Hridi, T.J., Haque, M.M. (2022). CFD                      Nu      Nusselt number
+     studies on thermal performance augmentation of heat                    Re      Reynolds number
+     sink using perforated twisted, and grooved pin fins.                   ρ       Density, kg/m3
+     International Journal of Thermal Sciences, 182: 107832.                μ       Dynamic viscosity, kg/m‧s
+
+
+
+
+                                                                     1240

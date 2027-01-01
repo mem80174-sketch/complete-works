@@ -1,0 +1,1 @@
+Reviewed the Dec 10 to Dec 27 private Syldrun notes and stress runs. The stress runs assign detection chances and weights by hand and state that Syldrun has never been red-teamed or bench tested. No implementation exists to run.

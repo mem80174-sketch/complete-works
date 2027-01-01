@@ -1,0 +1,1 @@
+Reviewed the filed HyperID standalone section, the Dec 10 packet notes and the Dec 11 fluid feasibility model. The model checks fluid dielectric and flow limits. No storage cell or logic operation is specified.

@@ -1,0 +1,207 @@
+{
+  "written": " | America/Los_Angeles",
+  "private": true,
+  "filing": false,
+  "source": " shape comparison (hex, spheres, web, forest) on the  warehouse baseline",
+  "inventorship": "100% the project for the novel combo (#154 HSPHERE1 and the open #152 shape menu). Public packing fractions, immersion cooling, spherical vessels, and conductive-medium heat transfer standing alone are not the.",
+  "shapes": {
+    "space_filling_tiles_hex_or_rectangle": {
+      "role": "hex tiles (#152 candidate) and rectangular boxes both tessellate at 100% when cells have equal plan area. Equal-area hex tiles do not beat equal-area rectangles on cell packing.",
+      "solid_fraction": 1.0,
+      "void_fraction": 0.0,
+      "void_can_carry_coolant_inherently": false,
+      "source": "space-filling tessellation, public Euclidean geometry",
+      "packing_status": "computed"
+    },
+    "hex_packed_equal_cylinders": {
+      "role": "circular / cylindrical footprints packed on a hexagonal lattice. This is the public 2-D circle-packing figure often quoted as 'hex takes less space than squares' for equal circles (15.47% more circles in the same area than a square lattice).",
+      "solid_fraction": 0.9068996821171089,
+      "void_fraction": 0.09310031788289108,
+      "void_can_carry_coolant_inherently": true,
+      "source": "public equal-circle hexagonal packing, pi/(2*sqrt(3))",
+      "vs_square_lattice_ratio": 1.1547005383792515,
+      "vs_square_lattice_percent_more": 15.470053837925146,
+      "packing_status": "computed"
+    },
+    "equal_spheres_fcc_hcp": {
+      "role": "equal spheres in FCC / HCP close packing. Named candidate on #154. Sizes in the idea are non-uniform; equal-sphere packing is the grounded public bound used here.",
+      "solid_fraction": 0.7404804896930609,
+      "void_fraction": 0.2595195103069391,
+      "void_can_carry_coolant_inherently": true,
+      "source": "public Kepler / Gauss FCC equal-sphere packing, pi/(3*sqrt(2)) \u2248 0.74048",
+      "packing_status": "computed"
+    },
+    "equal_spheres_simple_cubic": {
+      "role": "looser public equal-sphere packing, shown only as a comparison, not a design choice",
+      "solid_fraction": 0.5235987755982988,
+      "void_fraction": 0.4764012244017012,
+      "void_can_carry_coolant_inherently": true,
+      "source": "public simple-cubic sphere packing, pi/6",
+      "packing_status": "computed"
+    },
+    "nonuniform_spheres": {
+      "role": "the stated sizes: different because some components are smaller or larger. Mixed-size sphere packings can exceed the equal-sphere FCC fraction. No size mix was specified, so no packing number is invented.",
+      "solid_fraction": null,
+      "void_fraction": null,
+      "void_can_carry_coolant_inherently": true,
+      "source": "qualitative public fact only; no mix given",
+      "packing_status": "needs_sim"
+    },
+    "web": {
+      "role": "web / string is a branching or network topology, not a single packing lattice. It has no unique textbook solid fraction without a specified branch volume and connectivity. It can serve as a coolant / power / structural path through any of the other packings.",
+      "solid_fraction": null,
+      "void_fraction": null,
+      "void_can_carry_coolant_inherently": "depends_on_specified_branch_volume",
+      "source": "no unique public packing fraction",
+      "packing_status": "needs_sim"
+    },
+    "forest": {
+      "role": "forest / tree is a branching distribution topology, not a single packing lattice. Same limit as web: no unique textbook solid fraction without a specified branch volume and connectivity. It can serve as a coolant / power / structural path through any of the other packings.",
+      "solid_fraction": null,
+      "void_fraction": null,
+      "void_can_carry_coolant_inherently": "depends_on_specified_branch_volume",
+      "source": "no unique public packing fraction",
+      "packing_status": "needs_sim"
+    }
+  },
+  "cooling_geometry": {
+    "assumption": "Equal external housing volume of one standard rack (1.284 m3). Surface comparison is a geometry fact (Fourier q = -k A grad T; Newton's law of cooling q = h A dT). No heat-transfer coefficient, fluid k, or temperature-rise budget is assumed, so there is no invented cooling 'winner' number.",
+    "isoperimetric": "A sphere has the minimum surface area of any body of a given volume. Fully wetted, a sphere therefore has less housing surface per volume than a box or hex prism of the same volume.",
+    "immersion_void_tradeoff": "Equal-sphere FCC leaves \u224825.95% connected interstitial volume that can carry the cooling fluid \u2014 a real immersion benefit that costs packing density versus space-filling tiles (0% inherent void) or hex-packed cylinders (\u22489.31% inherent void).",
+    "conductive_inter_sphere_transfer": "Inter-housing transfer through the shared fluid is a real public heat-transfer path. Its rate needs a named fluid k and a flow / temperature budget and stays needs_sim.",
+    "surfaces_m2_for_1_284_m3_housing": {
+      "sphere": 5.712955049557904,
+      "rectangular_rack": 7.964,
+      "regular_hex_prism_same_footprint_and_height": 7.24916988783178
+    },
+    "surface_relative_to_sphere": {
+      "sphere": 1.0,
+      "rectangular_rack": 1.394024621393843,
+      "regular_hex_prism_same_footprint_and_height": 1.268900214503308
+    },
+    "sphere_diameter_m": 1.348514023508057,
+    "headline_effect": "no_move",
+    "cooling_winner_declared": false,
+    "reason": "Packing density and inherent immersion void trade off; wetted surface favors non-spheres; a thermal-resistance number needs fluid and flow data. No single best shape is declared."
+  },
+  "warehouse": {
+    "baseline_same_as_": {
+      "warehouse": "Representative mid-size US Class A distribution warehouse: 150,000 sq ft, 36 ft clear (500 ft x 300 ft). Usable rack floor after 10% dock/office/MEP and a 10 ft perimeter fire aisle; usable height after 3 ft roof/sprinkler clearance.",
+      "usable_volume_m3": 112508.4948793344,
+      "units": 11163,
+      "layout": "Conventional single-height 42U cabinets, 1.20 m aisle shared by two rows. Does not fill the 36 ft clear height."
+    },
+    "his_open_shape_menu_space_filling_tiles": {
+      "what": "Equal-area hex tiles or rectangles tessellate at 100%. Geometry max = 5 levels of 2.00 m under 33 ft usable clear, no aisles (same  figure). Realistic = aisles retained, 2 serviceable levels.",
+      "geometry_max_units": 87110,
+      "realistic_derated_units": 16720
+    },
+    "hex_packed_equal_cylinders_rack_equivalent_volume": {
+      "solid_fraction": 0.9068996821171089,
+      "geometry_max_units": 79465,
+      "realistic_derated_units_same_aisles_2_levels": 20247,
+      "looser_25pct_corridor_2_levels_check": 23701
+    },
+    "equal_spheres_fcc_rack_equivalent_volume": {
+      "solid_fraction": 0.7404804896930609,
+      "sphere_diameter_m_for_1_284_m3": 1.348514023508057,
+      "geometry_max_units": 64883,
+      "realistic_derated_units_same_aisles_2_levels": 16531,
+      "looser_25pct_corridor_2_levels_check": 19352,
+      "looser_25pct_corridor_full_usable_height_check": 48662,
+      "note": "Units here are spheres of volume equal to one standard rack envelope, packed at the public FCC fraction. The official realistic comparison uses the same 1.20 m aisle-retained floor as the baseline cabinet layout and 2 serviceable levels, so it is not mixed with a looser 25% corridor check. This is a geometry estimate, not a measured ev."
+    },
+    "sphere_internal_housing_waste": {
+      "what": "If a rectangular component or rack is inscribed in a sphere, a lot of the sphere volume is unused. Packed component fraction = FCC fraction times (box / circumscribed-sphere).",
+      "inscribed_standard_rack": {
+        "box_m": {
+          "W": 0.6,
+          "D": 1.07,
+          "H": 2.0,
+          "volume_m3": 1.284
+        },
+        "circumscribed_sphere_diameter_m": 2.346252330845939,
+        "circumscribed_sphere_volume_m3": 6.762741286969348,
+        "box_volume_over_sphere_volume": 0.18986383561264566
+      },
+      "inscribed_usable_equipment_box": {
+        "box_m": {
+          "W": 0.4826,
+          "D": 0.8,
+          "H": 1.8669000000000002,
+          "volume_m3": 0.720772752
+        },
+        "circumscribed_sphere_diameter_m": 2.08763463517925,
+        "circumscribed_sphere_volume_m3": 4.7638941441449605,
+        "box_volume_over_sphere_volume": 0.15129906966674775
+      },
+      "inscribed_cube_textbook": {
+        "box_m": {
+          "W": 1.0,
+          "D": 1.0,
+          "H": 1.0,
+          "volume_m3": 1.0
+        },
+        "circumscribed_sphere_diameter_m": 1.7320508075688772,
+        "circumscribed_sphere_volume_m3": 2.720699046351326,
+        "box_volume_over_sphere_volume": 0.36755259694786147,
+        "formula": "V_cube / V_sphere = 2 / (pi * sqrt(3)) for a cube inscribed in a sphere"
+      },
+      "packed_component_fraction_inscribed_rack": 0.14059046596945468,
+      "packed_component_fraction_inscribed_box": 0.11203400919693791,
+      "packed_component_fraction_inscribed_cube": 0.2721655269759087,
+      "packed_component_fraction_thin_shell_typical_0_6_fill": 0.4442882938158365,
+      "equivalent_units_if_whole_usable_volume_at_inscribed_rack_fraction": 36575,
+      "equivalent_units_if_whole_usable_volume_at_thin_shell_typical_fill": 115584,
+      "note": "Inscribing a long 42U cabinet in a sphere is a harsh case and is shown for honesty, not as the intended design. Thin-shell housings fitted to each component are closer to the words; mixed sizes stay needs_sim."
+    },
+    "headline_capacity_line": {
+      "text": "11163 units baseline \u2192 87110 units the-design geometry max (space-filling tiles, 5 levels, no aisles) \u2192 ~16720 realistic after cooling / power / serviceability derate (aisles retained, 2 serviceable levels). Equal-sphere FCC rack-equivalent geometry max is 64883 units (~16531 with the same 1.20 m aisle-retained floor and 2 serviceable levels). Hex-packed cylinders geometry max is 79465 units (~20247 with the same aisle and level derate). These are geometry packing estimates, not a measured ev.",
+      "baseline_units": 11163,
+      "his_design_geometry_max_units": 87110,
+      "his_design_realistic_derated_units": 16720,
+      "equal_sphere_fcc_geometry_max_units": 64883,
+      "equal_sphere_fcc_realistic_2_level_units": 16531,
+      "hex_cylinder_geometry_max_units": 79465,
+      "hex_cylinder_realistic_2_level_units": 20247
+    },
+    "label": "geometry / packing estimate, capped by cooling, power, and serviceability; not a full-system measured ev; headlines unchanged"
+  },
+  "winner": {
+    "single_best_shape_declared": false,
+    "why": "project asked for whatever shape is genuinely best, and said hex only popped into the head first. On equal-unit solid packing, space-filling tiles (hex or rectangle) score 1.0, hex-packed cylinders 0.906900, and equal spheres 0.740480. On inherent immersion-coolant void, the order reverses: equal spheres 0.259520, cylinders 0.093100, tiles 0.0 unless channels are added. On wetted surface per equal housing volume, a sphere has the least area. Web and forest have no unique textbook packing fraction and stay needs_sim. Mixed sphere sizes stay needs_sim. So this sim does not declare a single winner; the 'best' shape depends on the objective and on a still-unspecified size mix.",
+    "packing_rank_equal_units_highest_solid_first": [
+      "space_filling_tiles_hex_or_rectangle (1.00000)",
+      "hex_packed_equal_cylinders (0.90690)",
+      "equal_spheres_fcc_hcp (0.74048)",
+      "web / forest: needs_sim",
+      "nonuniform spheres: needs_sim (can exceed equal-sphere FCC, amount not computed)"
+    ],
+    "immersion_void_rank_highest_first": [
+      "equal_spheres_fcc_hcp (0.25952)",
+      "hex_packed_equal_cylinders (0.09310)",
+      "space_filling_tiles (0.00000 inherent; channels must be added and then reduce solid fraction)",
+      "web / forest: needs_sim"
+    ],
+    "headline_effect": "no_move"
+  },
+  "headlines": {
+    "leftover": 1.167,
+    "store_feed": 1.198,
+    "generous": 1.258,
+    "energy": 1.875,
+    "energy_bar": 2.8,
+    "card1_mid": 4.888,
+    "card1_best": 18.476,
+    "unchanged": true,
+    "cards_still_open": [
+      "CARD1",
+      "CARD2",
+      "SYL-S1",
+      "SYL-S2"
+    ],
+    "sealed_energy_door": "project answers it the owner; this sim does not suggest a lever or pre-empt the solution."
+  },
+  "no_over_unity": true,
+  "no_invented_ev": true
+}

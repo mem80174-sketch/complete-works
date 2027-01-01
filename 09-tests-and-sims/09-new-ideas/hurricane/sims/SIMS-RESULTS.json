@@ -1,0 +1,375 @@
+{
+ "new": {
+  "beam_86": {
+   "worst": 0.1,
+   "mid": 0.3,
+   "best": 0.54,
+   "unit": "end-to-end DC-to-DC efficiency, microwave power beam (54% = Brown 1984 lab record)",
+   "verdict": "PHYSICAL TEST NEEDED for space solar beaming (works in principle; GEO->ground rectenna ~4.5 km wide at 5.8 GHz / ~10.7 km at 2.45 GHz for a 1 km transmitter); laser ~12-25% clear sky and ~0 through hurricane cloud. Beaming STORM energy back up/down: FAIL vs a subsea cable (HVDC loses ~3.5% per 1,000 km) and there is little harvest to beam; beaming energy INTO the storm to steer or break it needs ~1e13-1e14 W: FAIL. Best use: restore power to a storm-hit island/city through a pre-built or mobile rectenna",
+   "note": "diffraction D = 2.44 lambda R / Dt",
+   "rectenna_km": {
+    "2.45": 10.69,
+    "5.8": 4.52
+   },
+   "laser_eff": [
+    0.0,
+    0.12,
+    0.25
+   ]
+  },
+  "delivery_86": {
+   "worst": 1900000000.0,
+   "mid": 42000000000.0,
+   "best": 4050000000000.0,
+   "unit": "J per delivery (missile / aircraft load / orbital cluster)",
+   "verdict": "FAIL as stoppers: fastest paths (ICBM-class ~30 min, orbital ~10-90 min, cruise ~1-2 h) carry ~3e-6 to 7e-3 s of the storm's latent heat (each is ~1e5-1e9x short of even one hour of it); speed does not fix that gap; use fast paths only to drop SENSORS (dropsondes, buoys) for better forecasts",
+   "note": "names and public energy orders only; no weapon, warhead, guidance or targeting design",
+   "paths": {
+    "aircraft, large conventional air-dropped load (~10 t TNT-equivalent order)": {
+     "J": 42000000000.0,
+     "s_of_storm_latent": 7e-05,
+     "arrival": "~2-8 h (prep + ~540 km/h)"
+    },
+    "aircraft, 19 t of dry ice dropped (heat it absorbs)": {
+     "J": 12350000000.0,
+     "s_of_storm_latent": 2.1e-05,
+     "arrival": "~2-8 h"
+    },
+    "cruise missile class (Tomahawk-class, ~450 kg conventional warhead order)": {
+     "J": 1900000000.0,
+     "s_of_storm_latent": 3.2e-06,
+     "arrival": "~1-2 h (~880 km/h, ~1,600 km class range)"
+    },
+    "ICBM-class inert re-entry body (~500 kg at ~7 km/s, kinetic only)": {
+     "J": 12250000000.0,
+     "s_of_storm_latent": 2e-05,
+     "arrival": "~30-40 min intercontinental"
+    },
+    "orbital kinetic cluster (impactor_86, 900 t at 3 km/s)": {
+     "J": 4050000000000.0,
+     "s_of_storm_latent": 0.0067,
+     "arrival": "~10-90 min (wait for overflight + fall)"
+    },
+    "ship/barge (pumps, films, piles)": {
+     "J": null,
+     "s_of_storm_latent": null,
+     "arrival": "~1-5 days (barges ~30 km/h)"
+    },
+    "nuclear": {
+     "J": null,
+     "s_of_storm_latent": null,
+     "arrival": "NAMED ONLY (sealed file); not designed, not compared here"
+    }
+   }
+  },
+  "drag_array_86": {
+   "worst": -6,
+   "mid": -30,
+   "best": -79,
+   "unit": "% storm surge change at the coast (published model range; mid is our conservative pick)",
+   "verdict": "PASS IN MODEL / PHYSICAL TEST NEEDED: 300+ GW offshore turbine arrays cut peak near-surface winds 25-41 m/s and surge 6-79% (Jacobson et al. 2014; New Orleans 78,000 turbines: -36 to -44 m/s, surge up to -79%); arrays pay for themselves as power plants. Passive piles alone absorb ~3 MW each at 50 m/s -> ~100k-370k piles for the same drag, with no power income, so piles are best as turbine foundations + wave/surge belt (the #316)",
+   "note": "pile drag P = 1/2 rho Cd A v^3; turbine figures from the paper",
+   "pile_MW_at_50ms": 3.02,
+   "piles_to_match_array_W": [
+    99000.0,
+    199000.0,
+    364000.0
+   ],
+   "turbine_survival": "IEC Class I 50 m/s 10-min / 70 m/s gust; Class T (typhoon) 57 m/s; cut-out ~25 m/s"
+  },
+  "evap_film_86": {
+   "worst": 0,
+   "mid": 0,
+   "best": 0,
+   "unit": "share of film left in hurricane-force wind (>33 m/s)",
+   "verdict": "FAIL in the storm: monolayers break up above ~5-8 m/s and in whitecaps; storm inflow winds are 15-70 m/s. Mass is small (~600-850 t for a 300 km-radius disc) but it blows away; a seedling-stage calm-zone trial is the only physical test left",
+   "note": "cetyl-alcohol-type monolayer ~2-3 mg/m2; public reservoir practice",
+   "film_t_per_application": [
+    848,
+    707,
+    565
+   ],
+   "survival_wind_ms": [
+    5,
+    7,
+    8
+   ],
+   "storm_wind_ms": [
+    33,
+    50,
+    70
+   ]
+  },
+  "harvest_86": {
+   "worst": 0.0067,
+   "mid": 0.067,
+   "best": 0.33,
+   "unit": "% of storm wind-energy generation harvested by 100 / 1,000 / 5,000 ship- or pile-tethered 1 MW kites in outer bands",
+   "verdict": "PHYSICAL TEST NEEDED (small share): power density is huge (~9 kW/m2 at 25 m/s, ~37 at 40, ~197 at 70) but machines must shut down or survive above ~25-35 m/s; kites in the outer bands harvest ~0.007-0.3% of the wind generation. Free-flying drones cannot hold station (drag at 40 m/s ~459 N vs ~245 N weight) so they cannot extract; tether them. Lightning: sparse in hurricanes, ~1e9 J a flash -> FAIL. Fixed coastal turbine arrays (drag_array_86) are the only harvest that matters (~1.1 TW extracted in the Katrina model)",
+   "note": "1/2 rho v^3",
+   "kW_per_m2": {
+    "25": 9.0,
+    "40": 36.8,
+    "70": 197.2
+   },
+   "stores": "harvest -> cable -> batteries / pick #84 gate stores; harvest never exceeds the wind power through the rotor (Betz 59%)"
+  },
+  "hurricane_combo_86": {
+   "worst": "see table",
+   "mid": "see table",
+   "best": "see table",
+   "unit": "n/a",
+   "verdict": "PASS: per-asset C/M/P combos (coastal city, island, ship, offshore platform) assembled from the _86 sims (report table)",
+   "note": "assembled in report"
+  },
+  "impactor_86": {
+   "worst": 4500000000.0,
+   "mid": 4050000000000.0,
+   "best": 28800000000000.0,
+   "unit": "J delivered (1 t rod / 100-rod cluster / cluster upper bound)",
+   "verdict": "FAIL: even a 900 t cluster at 8 km/s (2.9e13 J) = ~0.05 s of the storm latent heat (~0.3 s at 1e14 W), ~19 s of its wind-energy generation; impacts ADD heat and turbulence, they do not remove the engine; ~$1.4-9 B launch cost per cluster",
+   "note": "KE = 1/2 m v^2; public order-of-magnitude only; no design",
+   "cases": {
+    "1 t tungsten rod at ~3 km/s": {
+     "J": 4500000000.0,
+     "s_of_latent_6e14": 7.5e-06,
+     "s_of_latent_1e14": 4.5e-05,
+     "s_of_wind_KE_gen": 0.003,
+     "launch_cost_usd_at_1500_2700_10000_per_kg": [
+      1500000.0,
+      2700000.0,
+      10000000.0
+     ]
+    },
+    "9 t rod at ~3 km/s (public \"rods\" concept size)": {
+     "J": 40500000000.0,
+     "s_of_latent_6e14": 6.75e-05,
+     "s_of_latent_1e14": 0.000405,
+     "s_of_wind_KE_gen": 0.027,
+     "launch_cost_usd_at_1500_2700_10000_per_kg": [
+      14000000.0,
+      24000000.0,
+      90000000.0
+     ]
+    },
+    "cluster 100 x 9 t at ~3 km/s": {
+     "J": 4050000000000.0,
+     "s_of_latent_6e14": 0.00675,
+     "s_of_latent_1e14": 0.0405,
+     "s_of_wind_KE_gen": 2.7,
+     "launch_cost_usd_at_1500_2700_10000_per_kg": [
+      1400000000.0,
+      2400000000.0,
+      9000000000.0
+     ]
+    },
+    "cluster 100 x 9 t at 8 km/s (no drag, upper bound)": {
+     "J": 28800000000000.0,
+     "s_of_latent_6e14": 0.048,
+     "s_of_latent_1e14": 0.288,
+     "s_of_wind_KE_gen": 19.2,
+     "launch_cost_usd_at_1500_2700_10000_per_kg": [
+      1400000000.0,
+      2400000000.0,
+      9000000000.0
+     ]
+    }
+   }
+  },
+  "mil_sealed_86": {
+   "worst": "named only",
+   "mid": "named only",
+   "best": "named only",
+   "unit": "n/a",
+   "verdict": "SEALED line S-F (military storm and fast-delivery pieces): names and outlines only in the sealed folder; no weapon, warhead, guidance, targeting or delivery design; nuclear named only",
+   "note": "; keep out of filings unless decision open"
+  },
+  "seeding_86": {
+   "worst": "no effect",
+   "mid": "unproven",
+   "best": "unproven",
+   "unit": "attributable intensity change",
+   "verdict": "FAIL (track record): Project Stormfury (1962-1983; Esther 1961, Beulah 1963, Debbie 1969, Ginger 1971) found no attributable effect: hurricanes hold little supercooled water and natural eyewall cycles mimic \"success\". Aerosol / sea-salt-spray ideas are model-only -> physical test needed, and legal flags (15 CFR 908, ENMOD)",
+   "note": "Willoughby et al. 1985 BAMS; Hlywiak & Nolan 2022 intro",
+   "seeded_storms": [
+    "Esther 1961",
+    "Beulah 1963",
+    "Debbie 1969",
+    "Ginger 1971"
+   ]
+  },
+  "seedling_86": {
+   "worst": 163600000000000.0,
+   "mid": 81800000000000.0,
+   "best": 28400000000000.0,
+   "unit": "W latent heat in a tropical depression/seedling",
+   "verdict": "PHYSICAL TEST NEEDED (best timing, still unproven): a seedling is ~4-20x smaller than a mature storm (latent ~3e13-1.6e14 W, wind gen ~5e10-3e11 W) and can be reached by barges/pumps 2-5 days ahead, but no method has ever tipped one; ~60 Atlantic tropical waves a year vs ~2-3 majors -> many false alarms per real target",
+   "note": "rain 0.5-2 cm/day over 250-300 km; NOAA FAQ method",
+   "wind_gen_W": [
+    310000000000.0,
+    150000000000.0,
+    48000000000.0
+   ],
+   "vs_mature_latent_6e14": [
+    0.273,
+    0.136,
+    0.047
+   ]
+  },
+  "ship_platform_86": {
+   "worst": 19.8,
+   "mid": 12.1,
+   "best": 7.3,
+   "unit": "hours for a ship to get clear (34-kt radius + track error)",
+   "verdict": "PASS by avoiding, not fighting: ships clear in ~9-20 h with Syldrun reroute on the NHC cone (need >= 24-48 h); offshore platforms evacuate 48-72 h ahead (measured max waves ~28 m in Ivan 2004); spidey hex raft (#64, sea state 3-4, Hs <= ~2.5 m) cannot ride a hurricane sea (Hs 10-15 m) -> leave early or park behind #316 gates",
+   "note": "standoff = R34 + track error",
+   "standoff_km": [
+    550,
+    405,
+    270
+   ]
+  },
+  "space_tether_86": {
+   "worst": 460000.0,
+   "mid": 130.0,
+   "best": 1.9,
+   "unit": "GEO-tether taper ratio (Zylon / best lab CNT yarn / ideal CNT)",
+   "verdict": "FAIL with known bulk materials: a cable from space to the storm needs a GEO elevator (Zylon taper ~5e5; km-scale ideal CNT does not exist) or a LEO line dragged through air at ~7.7 km/s (dynamic pressure ~1e+07 Pa at 10 km -> burns off). Space spiders (#318) belong in orbit as sensors, relays and solar beaming stations, not as storm harvesters",
+   "note": "taper = exp(dPhi/(sigma/rho)), dPhi ~4.85e7 J/kg ground->GEO",
+   "taper_by_material": {
+    "steel": 8.6e+110,
+    "Kevlar": 270000000.0,
+    "Zylon": 460000.0,
+    "best lab CNT yarn (~10 GPa)": 130.0,
+    "ideal single CNT (~100 GPa)": 1.9
+   }
+  },
+  "sst_cool_86": {
+   "worst": 30400000.0,
+   "mid": 2700000.0,
+   "best": 810000.0,
+   "unit": "wave-pump pipes to cool the Hlywiak-Nolan region 1 K in 2 days",
+   "verdict": "PHYSICAL TEST NEEDED / LOW PAYOFF: needs ~0.8-30 million pipes (Klima 333 m grid = ~2.3 million); best published model result is only ~15% weakening 2 days before landfall under ideal conditions (Hlywiak & Nolan 2022: \"futile\"); OPPEX-I pump failed after ~17 h at 16-45 m3/h; forecast track error (~150-250 km at 3-5 days) means the field must be huge",
+   "note": "mixing: volume x dT/dT_deep; heat per K of that region 8.6e+19 J (= 39.8 h of a 6e14 W storm)",
+   "heat_J_per_K": 8.59e+19,
+   "klima_grid_pumps": 2340000.0,
+   "his_pile_gate_local_field_km2": [
+    1000.0,
+    5000.0,
+    20000.0
+   ],
+   "local_field_note": "pumps on the #316 pile belts near one city cool ~1e3-2e4 km2: <=~1-8% of the H&N region -> too small alone; keep as add-on to drag arrays and gates"
+  },
+  "steer_86": {
+   "worst": 1.4e+17,
+   "mid": 4.8e+16,
+   "best": 1.6e+16,
+   "unit": "J to shift the deep steering flow 1 m/s over a 1,000 km box (once; it is resupplied)",
+   "verdict": "FAIL: ~5e16 J one-off (and continuously resupplied by the synoptic pattern) in the 850-200 hPa steering layer; nothing deliverable touches that layer at scale (orbital cluster 4e12 J = ~1e-4 of it); storms go where the big-scale wind takes them",
+   "note": "steering-layer mass = dp/g x area",
+   "layer_mass_kg": 8700000000000000.0
+  },
+  "storm_energy_86": {
+   "worst": 600000000000000.0,
+   "mid": 300000000000000.0,
+   "best": 100000000000000.0,
+   "unit": "W latent heat released (NOAA avg 6.0e14; lower budgets ~1e14)",
+   "verdict": "REFERENCE: latent ~1e14-6e14 W, wind kinetic generation ~1.5e12 W (NOAA, 40 m/s over 60 km) up to ~5e12 W for a Cat 5 core (70 m/s, 40 km, Cd 2.4e-3); latent:kinetic ~400:1",
+   "note": "NOAA HRD FAQ D7; Cat 5 core is a first-order estimate",
+   "kinetic_W": [
+    4760000000000.0,
+    1500000000000.0,
+    830000000000.0
+   ],
+   "stored_KE_J": [
+    1.2e+18,
+    2.6e+17,
+    7.2e+16
+   ],
+   "latent_J_per_hour": [
+    2.16e+18,
+    1.08e+18,
+    3.6e+17
+   ]
+  },
+  "surge_gate_86": {
+   "worst": 127.2,
+   "mid": 15.9,
+   "best": 0.0,
+   "unit": "Mm3 overtopping per km of gate in the WORST Cat 5 surge (8.5 m), tiers C / M / P",
+   "verdict": "PASS (surge is the killer: ~49% of US TC deaths 1963-2012, Rappaport 2014): NHC surge warnings come ~36-48 h ahead, so a 5-min #316 gate is up in time ~100% if its store works (pick #84 keeps ~94-98% after a year); in the worst 8.5 m Cat 5 surge C (7 m crest) overtops ~127 Mm3 per km over 4 h, M (8.5 m + pile belt) ~16 Mm3/km (8x less), P (10 m + pile belt + drag array) holds all cases; mid and best surges are held by all tiers. Loads ~0.1-0.5 MN/m -> piled/anchored (breaking_load sim)",
+   "note": "weir q = 1.7 H^1.5 m3/s/m, 4 h; wave share cut 50% by pile belt (M,P); P surge x0.7 by drag array",
+   "by_tier": {
+    "C": [
+     {
+      "surge_m": 8.5,
+      "overtop_head_m": 3.0,
+      "overtop_Mm3_per_km": 127.2,
+      "load_MN_per_m": 0.32
+     },
+     {
+      "surge_m": 6.0,
+      "overtop_head_m": 0.0,
+      "overtop_Mm3_per_km": 0.0,
+      "load_MN_per_m": 0.24
+     },
+     {
+      "surge_m": 4.0,
+      "overtop_head_m": 0.0,
+      "overtop_Mm3_per_km": 0.0,
+      "load_MN_per_m": 0.1
+     }
+    ],
+    "M": [
+     {
+      "surge_m": 8.5,
+      "overtop_head_m": 0.75,
+      "overtop_Mm3_per_km": 15.9,
+      "load_MN_per_m": 0.47
+     },
+     {
+      "surge_m": 6.0,
+      "overtop_head_m": 0.0,
+      "overtop_Mm3_per_km": 0.0,
+      "load_MN_per_m": 0.24
+     },
+     {
+      "surge_m": 4.0,
+      "overtop_head_m": 0.0,
+      "overtop_Mm3_per_km": 0.0,
+      "load_MN_per_m": 0.1
+     }
+    ],
+    "P": [
+     {
+      "surge_m": 5.95,
+      "overtop_head_m": 0.0,
+      "overtop_Mm3_per_km": 0.0,
+      "load_MN_per_m": 0.23
+     },
+     {
+      "surge_m": 4.2,
+      "overtop_head_m": 0.0,
+      "overtop_Mm3_per_km": 0.0,
+      "load_MN_per_m": 0.12
+     },
+     {
+      "surge_m": 2.8,
+      "overtop_head_m": 0.0,
+      "overtop_Mm3_per_km": 0.0,
+      "load_MN_per_m": 0.05
+     }
+    ]
+   }
+  }
+ },
+ "new_count": 16,
+ "all_registered_rerun": 152,
+ "errors": [],
+ "needs_sim_left": [],
+ "unittest_tail": [
+  "Ran 12 tests in 10.956s",
+  "",
+  "OK"
+ ]
+}

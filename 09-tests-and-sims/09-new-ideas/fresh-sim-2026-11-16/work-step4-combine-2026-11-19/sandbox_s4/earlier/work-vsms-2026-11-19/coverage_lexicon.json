@@ -1,0 +1,287 @@
+{
+ "targets": {
+  "AI-combine": "model knob in the AI combine (ultra_combine.py)",
+  "group2": "group-2 item model (M1-M7, PPA-1..6)",
+  "family": "family sim (cold stage, linked holders, photon source, quantum memory, PPA families)",
+  "lock": "lock stack sim (ultra_lock.py)",
+  "software": "software lane (Syldrun)",
+  "VSMS": "VSMS first-pass sim (estimate, not in the combine yet)",
+  "earlier-screen": "screened in an earlier round only; no knob in the combine or items",
+  "nuclear": "nuclear: separate secure files",
+  "no-sim": "not a simulation topic (legal, admin, apps, naming)",
+  "no-model": "mentioned by the owner but no model or sim anywhere yet (true gap)"
+ },
+ "classes": [
+  {
+   "id": "shapes",
+   "re": "shape|hexagon|honeycomb|\\begg\\b|golden|helix|helices|\\broot|tree\\b|veins|alphabet|spiral|sphere",
+   "target": "VSMS",
+   "where": "SHP-1..6"
+  },
+  {
+   "id": "optical-lanes",
+   "re": "prism|laser|light lane|lightway|optical|photon|holdgate|latch|twinpath|volley|polariz|lens|shutter",
+   "target": "AI-combine",
+   "where": "mem/omtune/m knobs; families photon2, link2"
+  },
+  {
+   "id": "hbm-memory",
+   "re": "\\bhbm\\b|memory stack|memory chip|stacks",
+   "target": "AI-combine",
+   "where": "mem tiers"
+  },
+  {
+   "id": "base-ceramic",
+   "re": "ceramic|interposer|substrate|glass core|package board|\\bbase\\b",
+   "target": "AI-combine",
+   "where": "base knob"
+  },
+  {
+   "id": "tower-heat-spread",
+   "re": "graphite|copper|tower|heat spread|spreader|diamond|vapor|baseplate",
+   "target": "AI-combine",
+   "where": "tower variants W1-W3, M6"
+  },
+  {
+   "id": "coolant-fluids",
+   "re": "coolant|cooling|fluid|liquid|\\bgas\\b|gases|water\\b|oil\\b",
+   "target": "group2",
+   "where": "M1-coolant"
+  },
+  {
+   "id": "heat-store-battery",
+   "re": "heat store|storage unit|battery|pcm|phase change|thermal storage",
+   "target": "group2",
+   "where": "M2-heatstore, PPA-1"
+  },
+  {
+   "id": "insulation-cover",
+   "re": "insulat|foil|aerogel|blanket|cover",
+   "target": "group2",
+   "where": "M3-cover"
+  },
+  {
+   "id": "radiator-surface",
+   "re": "radiator|surface|paint|solar|reflect",
+   "target": "group2",
+   "where": "M4-surface, PPA-5"
+  },
+  {
+   "id": "structure-hull",
+   "re": "hull|pykrete|structural|ice\\b|sawdust|strength",
+   "target": "group2",
+   "where": "M5, PPA-2, PPA-3"
+  },
+  {
+   "id": "superconductor",
+   "re": "superconduct|supermetal|\\bsupers\\b",
+   "target": "group2",
+   "where": "M7"
+  },
+  {
+   "id": "freezer-chiller",
+   "re": "freezer|chiller|refrigerat",
+   "target": "AI-combine",
+   "where": "fz knob"
+  },
+  {
+   "id": "paste-newmedia",
+   "re": "paste|gel\\b|gels\\b|powder|new mat|media|thermal interface",
+   "target": "AI-combine",
+   "where": "tim knob (TS-M01, TS-M08, hispaste)"
+  },
+  {
+   "id": "quantum",
+   "re": "quantum|qubit|entangle",
+   "target": "family",
+   "where": "qp/ql/qubit knobs, quantum families"
+  },
+  {
+   "id": "brains-core",
+   "re": "brain|observer|shadow|vote|\\bcore\\b|cpu|gpu",
+   "target": "AI-combine",
+   "where": "brains / core knobs"
+  },
+  {
+   "id": "lock-keys",
+   "re": "\\block\\b|\\bkey\\b|keys|clock|gear|maze|encas|cipher|enigma|ink\\b|encrypt|translator|matcher",
+   "target": "lock",
+   "where": "lock stack"
+  },
+  {
+   "id": "games-boards",
+   "re": "checkers|chess|\\bgo\\b|mahjong|domino|connect 4|games",
+   "target": "lock",
+   "where": "game-board layer"
+  },
+  {
+   "id": "vacuum",
+   "re": "vacuum",
+   "target": "VSMS",
+   "where": "VAC-1..3"
+  },
+  {
+   "id": "sound-vibration",
+   "re": "\\bsound|vibrat|frequenc|acoustic|ultrason",
+   "target": "VSMS",
+   "where": "SND-1..4"
+  },
+  {
+   "id": "magnets",
+   "re": "magnet|induction|\\bspin the|spinning",
+   "target": "VSMS",
+   "where": "MAG-1..4"
+  },
+  {
+   "id": "gravity",
+   "re": "gravity",
+   "target": "VSMS",
+   "where": "MAG-5"
+  },
+  {
+   "id": "gunpowder-explosions",
+   "re": "gunpowder|explosi",
+   "target": "VSMS",
+   "where": "MAG-4 (energy numbers only, safety flagged)"
+  },
+  {
+   "id": "superfluids-ionization",
+   "re": "superfluid|supersolid|supergas|ionization|electrolysis|filament",
+   "target": "earlier-screen",
+   "where": "exotic.py screen; no combine knob"
+  },
+  {
+   "id": "reverse-loop-pump",
+   "re": "reverse|loop system|pump|power line|spin",
+   "target": "earlier-screen",
+   "where": "solved-by-test items; no combine knob"
+  },
+  {
+   "id": "animal-natural",
+   "re": "feather|animal|fat\\b|lard|skins|shell powder|crab|lobster|natural",
+   "target": "group2",
+   "where": "material library (M1-M7 libraries)"
+  },
+  {
+   "id": "place-climate",
+   "re": "outer space|moon|mars|underground|under a large|climate|ocean|desert|arctic",
+   "target": "AI-combine",
+   "where": "worst/mid/best cases and place families"
+  },
+  {
+   "id": "original-six",
+   "re": "starhitch|lifehaven|cybertrailer|wellspring|sunreach|swiftforge|ppa-?[1-6]|trailer|orbital|fab park|factory",
+   "target": "group2",
+   "where": "PPA-1..6"
+  },
+  {
+   "id": "nuclear",
+   "re": "nuclear|fission|fusion|reactor",
+   "target": "nuclear",
+   "where": "separate secure files"
+  },
+  {
+   "id": "software-syldrun",
+   "re": "syldrun|software|code\\b|app\\b",
+   "target": "software",
+   "where": "Syldrun lane A"
+  },
+  {
+   "id": "tiers-selling",
+   "re": "tier|licens|sell|rent|customer|price|profit|revenue",
+   "target": "no-sim",
+   "where": "tier lists (not a physics sim)"
+  },
+  {
+   "id": "legal-admin",
+   "re": "lawyer|patent|claim|trademark|\\bllc\\b|file\\b|filing|name\\b|erin|calfresh|usage|plan",
+   "target": "no-sim",
+   "where": "legal / admin"
+  },
+  {
+   "id": "bible-apps",
+   "re": "bible|movie|verse|scripture|narrat|video|voice",
+   "target": "no-sim",
+   "where": "apps"
+  },
+  {
+   "id": "organic-molecule-shapes",
+   "re": "nautilus|periodic table|molecule|organic design",
+   "target": "no-model",
+   "where": "SHP-6 covers only the golden-angle spiral; nautilus (log spiral), molecule and periodic-table layouts not simulated"
+  },
+  {
+   "id": "pulsing",
+   "re": "pulsing|pulse|pulsed",
+   "target": "earlier-screen",
+   "where": "improve list / diagnostics only; no duty-cycle knob in the combine"
+  },
+  {
+   "id": "chip-arithmetic-splits",
+   "re": "divid|multipl|subtract|by 0|0s or 1s|flip the 0s|chip splits|splits side|equal parts",
+   "target": "no-model",
+   "where": "software ideas (chip splits, divide by 0, flip bits): no sim"
+  },
+  {
+   "id": "eyeglass-test",
+   "re": "eye ?glass",
+   "target": "no-model",
+   "where": "the 'eye glass test thing' (#0955 asks if it was included): not found in any model"
+  },
+  {
+   "id": "dmz-mesh-software",
+   "re": "\\bdmz\\b|mesh|bypass",
+   "target": "software",
+   "where": "software lane (10-software-code: dmz, mesh)"
+  },
+  {
+   "id": "vehicles-places",
+   "re": "drone|aircraft|ships|vehicles|workstation",
+   "target": "group2",
+   "where": "PPA place families and workload set"
+  },
+  {
+   "id": "stronger-lighter",
+   "re": "stronger and lighter|mat composition",
+   "target": "group2",
+   "where": "M5 / PPA-2 material search"
+  },
+  {
+   "id": "method-instructions",
+   "re": "make sure|best of the best|rerun|combos|combine|recombine|resume|security|diagnostic|ask me|remember|simulation|math check|improve|ceiling|speed (it )?up|speed up|\\bmine\\b|legal|options",
+   "target": "no-sim",
+   "where": "method instructions (handled by the combine / tier loops / legal rules)"
+  },
+  {
+   "id": "restamp-software",
+   "re": "restamp",
+   "target": "software",
+   "where": "swstack (restamp fixtures)"
+  },
+  {
+   "id": "supply-chain-variants",
+   "re": "geopolit|supply chain|logistics|countries",
+   "target": "no-sim",
+   "where": "market/supply research (MARKET-SUPPLY); country variants are not a physics knob"
+  },
+  {
+   "id": "missed-common-materials",
+   "re": "common materials|anything on earth|organic or not",
+   "target": "group2",
+   "where": "material libraries (M1-M7 and PPA lists)"
+  },
+  {
+   "id": "gen-tiers",
+   "re": "\\bgen ?[12]\\b|years of development",
+   "target": "AI-combine",
+   "where": "Gen-1 / Gen-2 tiers"
+  },
+  {
+   "id": "derating-handicap",
+   "re": "handicap|over ?cap|paper edge",
+   "target": "earlier-screen",
+   "where": "DERATING-2026-11-18.md; tier-cap rechecks (final_audit)"
+  }
+ ],
+ "ideaverbs": "\\b(add|try|what about|what if|how about|include|combine|test|invent|make|use|run|could|can we|maybe|perhaps|idea)\\b"
+}

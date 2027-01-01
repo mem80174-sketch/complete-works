@@ -1,0 +1,1347 @@
+{
+  "part1": {
+    "honesty": "Modeled check, not a lab measurement, not proof, not a TB/s claim. First-order Snell / Fresnel / Cauchy / evanescent-decay maths.",
+    "physics": {
+      "BK7 glass (PUBLIC)": {
+        "n_589": 1.5167,
+        "crit_air_deg": 41.25,
+        "crit_water_deg": 61.51
+      },
+      "acrylic (PUBLIC)": {
+        "n_589": 1.493,
+        "crit_air_deg": 42.05,
+        "crit_water_deg": 63.23
+      },
+      "water in a clear thin-wall box (the liquid-core idea as a prism)": {
+        "n_589": 1.3336,
+        "crit_air_deg": 48.58,
+        "crit_water_deg": 88.23
+      }
+    },
+    "HD1M_magnifying_glass": {
+      "worst": {
+        "throughput_energy": 0.837,
+        "assumed_input_beam_mm": 2.0,
+        "assumed_spot_mm": 1.2,
+        "intensity_gain_at_spot": 2.32,
+        "adds_total_energy": false,
+        "note": "Concentrates existing energy into a smaller spot (higher intensity). Does not add total energy. Assumed sizes, not measured. Overlaps HD1H as a focusing lens. needs_sim for any system-level TB/s."
+      },
+      "mid": {
+        "throughput_energy": 0.877,
+        "assumed_input_beam_mm": 2.0,
+        "assumed_spot_mm": 0.6,
+        "intensity_gain_at_spot": 9.74,
+        "adds_total_energy": false,
+        "note": "Concentrates existing energy into a smaller spot (higher intensity). Does not add total energy. Assumed sizes, not measured. Overlaps HD1H as a focusing lens. needs_sim for any system-level TB/s."
+      },
+      "best": {
+        "throughput_energy": 0.897,
+        "assumed_input_beam_mm": 2.0,
+        "assumed_spot_mm": 0.25,
+        "intensity_gain_at_spot": 57.39,
+        "adds_total_energy": false,
+        "note": "Concentrates existing energy into a smaller spot (higher intensity). Does not add total energy. Assumed sizes, not measured. Overlaps HD1H as a focusing lens. needs_sim for any system-level TB/s."
+      }
+    },
+    "cases": {
+      "worst": {
+        "alignment_err_deg": 3.0,
+        "n_home_setups": 12,
+        "best_tir_demo": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "green pointer 532 nm (class 2)",
+          "home_ok": true,
+          "n_lam0": 1.4959,
+          "tir_air_R_at_45_minus_err": 1.0,
+          "tir_contrast_air_minus_water": 0.9876,
+          "tir_visible_vs_water_release": true,
+          "dispersion_sep_mm_at_2m_60deg": null,
+          "blur_mm_model": 3.5,
+          "colour_resolved_at_2m": false,
+          "evanescent_1e_depth_um_air_45deg": 0.246
+        },
+        "best_colour_split": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "phone white LED + slit",
+          "home_ok": true,
+          "n_lam0": 1.5022,
+          "tir_air_R_at_45_minus_err": 1.0,
+          "tir_contrast_air_minus_water": 0.9864,
+          "tir_visible_vs_water_release": true,
+          "dispersion_sep_mm_at_2m_60deg": 34.88,
+          "blur_mm_model": 7.0,
+          "colour_resolved_at_2m": true,
+          "evanescent_1e_depth_um_air_45deg": 0.2
+        },
+        "best_free_water_prism": {
+          "mat": "water in a clear thin-wall box (the liquid-core idea as a prism)",
+          "source": "red pointer 650 nm (class 2)",
+          "home_ok": true,
+          "n_lam0": 1.332,
+          "tir_air_R_at_45_minus_err": 0.0744,
+          "tir_contrast_air_minus_water": 0.0744,
+          "tir_visible_vs_water_release": false,
+          "dispersion_sep_mm_at_2m_60deg": null,
+          "blur_mm_model": 3.5,
+          "colour_resolved_at_2m": false,
+          "evanescent_1e_depth_um_air_45deg": null
+        },
+        "memory_model_source_rows": [
+          {
+            "mat": "BK7 glass (PUBLIC)",
+            "source": "narrow laser (memory-model, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.5104,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.361,
+            "linewidth_nm_assumed": 1.0,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          },
+          {
+            "mat": "BK7 glass (PUBLIC)",
+            "source": " gas or other emitter (memory-model, broader spectrum, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.5214,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.201,
+            "linewidth_nm_assumed": 40.0,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          },
+          {
+            "mat": "acrylic (PUBLIC)",
+            "source": "narrow laser (memory-model, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.4862,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.419,
+            "linewidth_nm_assumed": 1.0,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          },
+          {
+            "mat": "acrylic (PUBLIC)",
+            "source": " gas or other emitter (memory-model, broader spectrum, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.498,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.228,
+            "linewidth_nm_assumed": 40.0,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          }
+        ],
+        "HDF1_diffraction_colour_split": {
+          "rows": [
+            {
+              "surface": "coarse 5 um ridges (model)",
+              "pitch_um": 5.0,
+              "incidence_deg": 0.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 80.49,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": false
+            },
+            {
+              "surface": "coarse 5 um ridges (model)",
+              "pitch_um": 5.0,
+              "incidence_deg": 45.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 138.97,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": false
+            },
+            {
+              "surface": "CD-style 1.6 um (PUBLIC example surface)",
+              "pitch_um": 1.6,
+              "incidence_deg": 0.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 266.5,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            },
+            {
+              "surface": "CD-style 1.6 um (PUBLIC example surface)",
+              "pitch_um": 1.6,
+              "incidence_deg": 45.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": false,
+              "dispersion_sep_mm_at_2m": null,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": false,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            },
+            {
+              "surface": "DVD-style 0.74 um (PUBLIC example surface)",
+              "pitch_um": 0.74,
+              "incidence_deg": 0.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 837.57,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            },
+            {
+              "surface": "DVD-style 0.74 um (PUBLIC example surface)",
+              "pitch_um": 0.74,
+              "incidence_deg": 45.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": false,
+              "dispersion_sep_mm_at_2m": null,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": false,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            }
+          ],
+          "best": {
+            "surface": "DVD-style 0.74 um (PUBLIC example surface)",
+            "pitch_um": 0.74,
+            "incidence_deg": 0.0,
+            "order": 1,
+            "first_order_exists_across_alignment_band": true,
+            "dispersion_sep_mm_at_2m": 837.57,
+            "blur_mm_model": 7.0,
+            "colour_resolved_at_2m": true,
+            "mechanism": "diffraction / interference (HDF1), not refraction",
+            "adds_total_energy": false,
+            "public_surface_example": true
+          },
+          "n": 6
+        }
+      },
+      "mid": {
+        "alignment_err_deg": 1.0,
+        "n_home_setups": 12,
+        "best_tir_demo": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "home_ok": true,
+          "n_lam0": 1.4907,
+          "tir_air_R_at_45_minus_err": 1.0,
+          "tir_contrast_air_minus_water": 0.9909,
+          "tir_visible_vs_water_release": true,
+          "dispersion_sep_mm_at_2m_60deg": null,
+          "blur_mm_model": 3.5,
+          "colour_resolved_at_2m": false,
+          "evanescent_1e_depth_um_air_45deg": 0.31
+        },
+        "best_colour_split": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "phone white LED + slit",
+          "home_ok": true,
+          "n_lam0": 1.5022,
+          "tir_air_R_at_45_minus_err": 1.0,
+          "tir_contrast_air_minus_water": 0.9893,
+          "tir_visible_vs_water_release": true,
+          "dispersion_sep_mm_at_2m_60deg": 34.88,
+          "blur_mm_model": 7.0,
+          "colour_resolved_at_2m": true,
+          "evanescent_1e_depth_um_air_45deg": 0.2
+        },
+        "best_free_water_prism": {
+          "mat": "water in a clear thin-wall box (the liquid-core idea as a prism)",
+          "source": "red pointer 650 nm (class 2)",
+          "home_ok": true,
+          "n_lam0": 1.332,
+          "tir_air_R_at_45_minus_err": 0.109,
+          "tir_contrast_air_minus_water": 0.109,
+          "tir_visible_vs_water_release": false,
+          "dispersion_sep_mm_at_2m_60deg": null,
+          "blur_mm_model": 3.5,
+          "colour_resolved_at_2m": false,
+          "evanescent_1e_depth_um_air_45deg": null
+        },
+        "memory_model_source_rows": [
+          {
+            "mat": "BK7 glass (PUBLIC)",
+            "source": "narrow laser (memory-model, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.5104,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.361,
+            "linewidth_nm_assumed": 0.2,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          },
+          {
+            "mat": "BK7 glass (PUBLIC)",
+            "source": " gas or other emitter (memory-model, broader spectrum, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.5214,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.201,
+            "linewidth_nm_assumed": 15.0,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          },
+          {
+            "mat": "acrylic (PUBLIC)",
+            "source": "narrow laser (memory-model, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.4862,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.419,
+            "linewidth_nm_assumed": 0.2,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          },
+          {
+            "mat": "acrylic (PUBLIC)",
+            "source": " gas or other emitter (memory-model, broader spectrum, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.498,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.228,
+            "linewidth_nm_assumed": 15.0,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          }
+        ],
+        "HDF1_diffraction_colour_split": {
+          "rows": [
+            {
+              "surface": "coarse 5 um ridges (model)",
+              "pitch_um": 5.0,
+              "incidence_deg": 0.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 80.49,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": false
+            },
+            {
+              "surface": "coarse 5 um ridges (model)",
+              "pitch_um": 5.0,
+              "incidence_deg": 45.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 138.97,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": false
+            },
+            {
+              "surface": "CD-style 1.6 um (PUBLIC example surface)",
+              "pitch_um": 1.6,
+              "incidence_deg": 0.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 266.5,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            },
+            {
+              "surface": "CD-style 1.6 um (PUBLIC example surface)",
+              "pitch_um": 1.6,
+              "incidence_deg": 45.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": false,
+              "dispersion_sep_mm_at_2m": null,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": false,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            },
+            {
+              "surface": "DVD-style 0.74 um (PUBLIC example surface)",
+              "pitch_um": 0.74,
+              "incidence_deg": 0.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 837.57,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            },
+            {
+              "surface": "DVD-style 0.74 um (PUBLIC example surface)",
+              "pitch_um": 0.74,
+              "incidence_deg": 45.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": false,
+              "dispersion_sep_mm_at_2m": null,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": false,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            }
+          ],
+          "best": {
+            "surface": "DVD-style 0.74 um (PUBLIC example surface)",
+            "pitch_um": 0.74,
+            "incidence_deg": 0.0,
+            "order": 1,
+            "first_order_exists_across_alignment_band": true,
+            "dispersion_sep_mm_at_2m": 837.57,
+            "blur_mm_model": 7.0,
+            "colour_resolved_at_2m": true,
+            "mechanism": "diffraction / interference (HDF1), not refraction",
+            "adds_total_energy": false,
+            "public_surface_example": true
+          },
+          "n": 6
+        }
+      },
+      "best": {
+        "alignment_err_deg": 0.3,
+        "n_home_setups": 12,
+        "best_tir_demo": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "home_ok": true,
+          "n_lam0": 1.4907,
+          "tir_air_R_at_45_minus_err": 1.0,
+          "tir_contrast_air_minus_water": 0.9915,
+          "tir_visible_vs_water_release": true,
+          "dispersion_sep_mm_at_2m_60deg": null,
+          "blur_mm_model": 3.5,
+          "colour_resolved_at_2m": false,
+          "evanescent_1e_depth_um_air_45deg": 0.31
+        },
+        "best_colour_split": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "phone white LED + slit",
+          "home_ok": true,
+          "n_lam0": 1.5022,
+          "tir_air_R_at_45_minus_err": 1.0,
+          "tir_contrast_air_minus_water": 0.9901,
+          "tir_visible_vs_water_release": true,
+          "dispersion_sep_mm_at_2m_60deg": 34.88,
+          "blur_mm_model": 7.0,
+          "colour_resolved_at_2m": true,
+          "evanescent_1e_depth_um_air_45deg": 0.2
+        },
+        "best_free_water_prism": {
+          "mat": "water in a clear thin-wall box (the liquid-core idea as a prism)",
+          "source": "red pointer 650 nm (class 2)",
+          "home_ok": true,
+          "n_lam0": 1.332,
+          "tir_air_R_at_45_minus_err": 0.1279,
+          "tir_contrast_air_minus_water": 0.1279,
+          "tir_visible_vs_water_release": false,
+          "dispersion_sep_mm_at_2m_60deg": null,
+          "blur_mm_model": 3.5,
+          "colour_resolved_at_2m": false,
+          "evanescent_1e_depth_um_air_45deg": null
+        },
+        "memory_model_source_rows": [
+          {
+            "mat": "BK7 glass (PUBLIC)",
+            "source": "narrow laser (memory-model, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.5104,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.361,
+            "linewidth_nm_assumed": 0.05,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          },
+          {
+            "mat": "BK7 glass (PUBLIC)",
+            "source": " gas or other emitter (memory-model, broader spectrum, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.5214,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.201,
+            "linewidth_nm_assumed": 5.0,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          },
+          {
+            "mat": "acrylic (PUBLIC)",
+            "source": "narrow laser (memory-model, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.4862,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.419,
+            "linewidth_nm_assumed": 0.05,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          },
+          {
+            "mat": "acrylic (PUBLIC)",
+            "source": " gas or other emitter (memory-model, broader spectrum, NOT a home source)",
+            "home_ok": false,
+            "n_lam0": 1.498,
+            "tir_air_R_45": 1.0,
+            "evanescent_1e_depth_um_air_45deg": 0.228,
+            "linewidth_nm_assumed": 5.0,
+            "note": "Memory-model source only. Not a home instruction. No TB/s assigned."
+          }
+        ],
+        "HDF1_diffraction_colour_split": {
+          "rows": [
+            {
+              "surface": "coarse 5 um ridges (model)",
+              "pitch_um": 5.0,
+              "incidence_deg": 0.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 80.49,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": false
+            },
+            {
+              "surface": "coarse 5 um ridges (model)",
+              "pitch_um": 5.0,
+              "incidence_deg": 45.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 138.97,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": false
+            },
+            {
+              "surface": "CD-style 1.6 um (PUBLIC example surface)",
+              "pitch_um": 1.6,
+              "incidence_deg": 0.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 266.5,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            },
+            {
+              "surface": "CD-style 1.6 um (PUBLIC example surface)",
+              "pitch_um": 1.6,
+              "incidence_deg": 45.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": false,
+              "dispersion_sep_mm_at_2m": null,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": false,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            },
+            {
+              "surface": "DVD-style 0.74 um (PUBLIC example surface)",
+              "pitch_um": 0.74,
+              "incidence_deg": 0.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": true,
+              "dispersion_sep_mm_at_2m": 837.57,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": true,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            },
+            {
+              "surface": "DVD-style 0.74 um (PUBLIC example surface)",
+              "pitch_um": 0.74,
+              "incidence_deg": 45.0,
+              "order": 1,
+              "first_order_exists_across_alignment_band": false,
+              "dispersion_sep_mm_at_2m": null,
+              "blur_mm_model": 7.0,
+              "colour_resolved_at_2m": false,
+              "mechanism": "diffraction / interference (HDF1), not refraction",
+              "adds_total_energy": false,
+              "public_surface_example": true
+            }
+          ],
+          "best": {
+            "surface": "DVD-style 0.74 um (PUBLIC example surface)",
+            "pitch_um": 0.74,
+            "incidence_deg": 0.0,
+            "order": 1,
+            "first_order_exists_across_alignment_band": true,
+            "dispersion_sep_mm_at_2m": 837.57,
+            "blur_mm_model": 7.0,
+            "colour_resolved_at_2m": true,
+            "mechanism": "diffraction / interference (HDF1), not refraction",
+            "adds_total_energy": false,
+            "public_surface_example": true
+          },
+          "n": 6
+        }
+      }
+    },
+    "tests": [
+      [
+        "BK7 critical angle in air near 41.2 deg",
+        true
+      ],
+      [
+        "BK7 at 45 deg is TIR vs air",
+        true
+      ],
+      [
+        "BK7 at 45 deg is NOT TIR vs water (release path exists)",
+        true
+      ],
+      [
+        "water prism has no TIR vs water at 45",
+        true
+      ],
+      [
+        "HD1M does not add energy",
+        true
+      ],
+      [
+        "worst/mid/best present",
+        true
+      ],
+      [
+        "HDF1 mid has a usable first-order colour spread (model)",
+        true
+      ],
+      [
+        "HDF1 does not add energy",
+        true
+      ],
+      [
+        "HDF1 mid spread is finite and not a data-rate claim",
+        true
+      ]
+    ]
+  },
+  "part2": {
+    "honesty": "Modeled check of the second home test (): 45-90-45 TIR, then release when water or TS-M01 paste contacts the slanted face. Not a lab measurement. Gap thicknesses and paste index are model assumptions (TS-M01 n=1.48 from the earlier open allthings model).",
+    "his_words_": "",
+    "cases": {
+      "worst": {
+        "alignment_err_deg": 3.0,
+        "n_setups": 36,
+        "recommended_BK7_red_air": {
+          "mat": "BK7 glass (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "air",
+          "n_prism": 1.5145,
+          "n_contact": 1.0,
+          "residual_air_gap_um_assumed": null,
+          "crit_air_deg": 41.32,
+          "crit_contact_deg": 41.32,
+          "evanescent_1e_depth_um": 0.27,
+          "angles": [
+            {
+              "angle_deg": 42.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 48.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            }
+          ],
+          "center_R": 1.0,
+          "center_T": 0.0,
+          "center_mode": "TIR",
+          "held_across_alignment_band": true,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "recommended_BK7_red_water": {
+          "mat": "BK7 glass (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "water",
+          "n_prism": 1.5145,
+          "n_contact": 1.333,
+          "residual_air_gap_um_assumed": 2.0,
+          "crit_air_deg": 41.32,
+          "crit_contact_deg": 61.66,
+          "evanescent_1e_depth_um": 0.27,
+          "angles": [
+            {
+              "angle_deg": 42.0,
+              "R": 0.9983,
+              "T": 0.0017,
+              "mode": "still_held"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "still_held"
+            },
+            {
+              "angle_deg": 48.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "still_held"
+            }
+          ],
+          "center_R": 1.0,
+          "center_T": 0.0,
+          "center_mode": "still_held",
+          "held_across_alignment_band": true,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "BK7_red_TS-M01": {
+          "mat": "BK7 glass (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "TS-M01 paste (prior-model n, not measured here)",
+          "n_prism": 1.5145,
+          "n_contact": 1.48,
+          "residual_air_gap_um_assumed": 2.0,
+          "crit_air_deg": 41.32,
+          "crit_contact_deg": 77.74,
+          "evanescent_1e_depth_um": 0.27,
+          "angles": [
+            {
+              "angle_deg": 42.0,
+              "R": 0.9983,
+              "T": 0.0017,
+              "mode": "still_held"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "still_held"
+            },
+            {
+              "angle_deg": 48.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "still_held"
+            }
+          ],
+          "center_R": 1.0,
+          "center_T": 0.0,
+          "center_mode": "still_held",
+          "held_across_alignment_band": true,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "acrylic_red_air": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "air",
+          "n_prism": 1.4907,
+          "n_contact": 1.0,
+          "residual_air_gap_um_assumed": null,
+          "crit_air_deg": 42.13,
+          "crit_contact_deg": 42.13,
+          "evanescent_1e_depth_um": 0.31,
+          "angles": [
+            {
+              "angle_deg": 42.0,
+              "R": 0.6667,
+              "T": 0.3333,
+              "mode": "partial"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 48.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            }
+          ],
+          "center_R": 1.0,
+          "center_T": 0.0,
+          "center_mode": "TIR",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "acrylic_red_water": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "water",
+          "n_prism": 1.4907,
+          "n_contact": 1.333,
+          "residual_air_gap_um_assumed": 2.0,
+          "crit_air_deg": 42.13,
+          "crit_contact_deg": 63.41,
+          "evanescent_1e_depth_um": 0.31,
+          "angles": [
+            {
+              "angle_deg": 42.0,
+              "R": 0.8806,
+              "T": 0.1194,
+              "mode": "leaky_FTIR"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "still_held"
+            },
+            {
+              "angle_deg": 48.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "still_held"
+            }
+          ],
+          "center_R": 1.0,
+          "center_T": 0.0,
+          "center_mode": "still_held",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "water_prism_vs_water": {
+          "mat": "water in a clear thin-wall box (the liquid-core idea as a prism)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "water",
+          "n_prism": 1.332,
+          "n_contact": 1.333,
+          "residual_air_gap_um_assumed": 2.0,
+          "crit_air_deg": 48.65,
+          "crit_contact_deg": null,
+          "evanescent_1e_depth_um": null,
+          "angles": [
+            {
+              "angle_deg": 42.0,
+              "R": 0.1435,
+              "T": 0.8565,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 0.2567,
+              "T": 0.7433,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 48.0,
+              "R": 0.6636,
+              "T": 0.3364,
+              "mode": "released"
+            }
+          ],
+          "center_R": 0.2567,
+          "center_T": 0.7433,
+          "center_mode": "released",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": true,
+          "home_ok": true
+        }
+      },
+      "mid": {
+        "alignment_err_deg": 1.0,
+        "n_setups": 36,
+        "recommended_BK7_red_air": {
+          "mat": "BK7 glass (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "air",
+          "n_prism": 1.5145,
+          "n_contact": 1.0,
+          "residual_air_gap_um_assumed": null,
+          "crit_air_deg": 41.32,
+          "crit_contact_deg": 41.32,
+          "evanescent_1e_depth_um": 0.27,
+          "angles": [
+            {
+              "angle_deg": 44.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 46.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            }
+          ],
+          "center_R": 1.0,
+          "center_T": 0.0,
+          "center_mode": "TIR",
+          "held_across_alignment_band": true,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "recommended_BK7_red_water": {
+          "mat": "BK7 glass (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "water",
+          "n_prism": 1.5145,
+          "n_contact": 1.333,
+          "residual_air_gap_um_assumed": 0.2,
+          "crit_air_deg": 41.32,
+          "crit_contact_deg": 61.66,
+          "evanescent_1e_depth_um": 0.27,
+          "angles": [
+            {
+              "angle_deg": 44.0,
+              "R": 0.7204,
+              "T": 0.2796,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 0.7754,
+              "T": 0.2246,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 46.0,
+              "R": 0.8145,
+              "T": 0.1855,
+              "mode": "leaky_FTIR"
+            }
+          ],
+          "center_R": 0.7754,
+          "center_T": 0.2246,
+          "center_mode": "released",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "BK7_red_TS-M01": {
+          "mat": "BK7 glass (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "TS-M01 paste (prior-model n, not measured here)",
+          "n_prism": 1.5145,
+          "n_contact": 1.48,
+          "residual_air_gap_um_assumed": 0.2,
+          "crit_air_deg": 41.32,
+          "crit_contact_deg": 77.74,
+          "evanescent_1e_depth_um": 0.27,
+          "angles": [
+            {
+              "angle_deg": 44.0,
+              "R": 0.7176,
+              "T": 0.2824,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 0.7729,
+              "T": 0.2271,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 46.0,
+              "R": 0.8121,
+              "T": 0.1879,
+              "mode": "leaky_FTIR"
+            }
+          ],
+          "center_R": 0.7729,
+          "center_T": 0.2271,
+          "center_mode": "released",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "acrylic_red_air": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "air",
+          "n_prism": 1.4907,
+          "n_contact": 1.0,
+          "residual_air_gap_um_assumed": null,
+          "crit_air_deg": 42.13,
+          "crit_contact_deg": 42.13,
+          "evanescent_1e_depth_um": 0.31,
+          "angles": [
+            {
+              "angle_deg": 44.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 46.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            }
+          ],
+          "center_R": 1.0,
+          "center_T": 0.0,
+          "center_mode": "TIR",
+          "held_across_alignment_band": true,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "acrylic_red_water": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "water",
+          "n_prism": 1.4907,
+          "n_contact": 1.333,
+          "residual_air_gap_um_assumed": 0.2,
+          "crit_air_deg": 42.13,
+          "crit_contact_deg": 63.41,
+          "evanescent_1e_depth_um": 0.31,
+          "angles": [
+            {
+              "angle_deg": 44.0,
+              "R": 0.6489,
+              "T": 0.3511,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 0.7265,
+              "T": 0.2735,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 46.0,
+              "R": 0.7781,
+              "T": 0.2219,
+              "mode": "released"
+            }
+          ],
+          "center_R": 0.7265,
+          "center_T": 0.2735,
+          "center_mode": "released",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": true,
+          "home_ok": true
+        },
+        "water_prism_vs_water": {
+          "mat": "water in a clear thin-wall box (the liquid-core idea as a prism)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "water",
+          "n_prism": 1.332,
+          "n_contact": 1.333,
+          "residual_air_gap_um_assumed": 0.2,
+          "crit_air_deg": 48.65,
+          "crit_contact_deg": null,
+          "evanescent_1e_depth_um": null,
+          "angles": [
+            {
+              "angle_deg": 44.0,
+              "R": 0.2064,
+              "T": 0.7936,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 0.2567,
+              "T": 0.7433,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 46.0,
+              "R": 0.3305,
+              "T": 0.6695,
+              "mode": "released"
+            }
+          ],
+          "center_R": 0.2567,
+          "center_T": 0.7433,
+          "center_mode": "released",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": true,
+          "home_ok": true
+        }
+      },
+      "best": {
+        "alignment_err_deg": 0.3,
+        "n_setups": 36,
+        "recommended_BK7_red_air": {
+          "mat": "BK7 glass (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "air",
+          "n_prism": 1.5145,
+          "n_contact": 1.0,
+          "residual_air_gap_um_assumed": null,
+          "crit_air_deg": 41.32,
+          "crit_contact_deg": 41.32,
+          "evanescent_1e_depth_um": 0.27,
+          "angles": [
+            {
+              "angle_deg": 44.7,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 45.3,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            }
+          ],
+          "center_R": 1.0,
+          "center_T": 0.0,
+          "center_mode": "TIR",
+          "held_across_alignment_band": true,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "recommended_BK7_red_water": {
+          "mat": "BK7 glass (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "water",
+          "n_prism": 1.5145,
+          "n_contact": 1.333,
+          "residual_air_gap_um_assumed": 0.0,
+          "crit_air_deg": 41.32,
+          "crit_contact_deg": 61.66,
+          "evanescent_1e_depth_um": 0.27,
+          "angles": [
+            {
+              "angle_deg": 44.7,
+              "R": 0.0109,
+              "T": 0.9891,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 0.0113,
+              "T": 0.9887,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.3,
+              "R": 0.0117,
+              "T": 0.9883,
+              "mode": "released"
+            }
+          ],
+          "center_R": 0.0113,
+          "center_T": 0.9887,
+          "center_mode": "released",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": true,
+          "home_ok": true
+        },
+        "BK7_red_TS-M01": {
+          "mat": "BK7 glass (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "TS-M01 paste (prior-model n, not measured here)",
+          "n_prism": 1.5145,
+          "n_contact": 1.48,
+          "residual_air_gap_um_assumed": 0.0,
+          "crit_air_deg": 41.32,
+          "crit_contact_deg": 77.74,
+          "evanescent_1e_depth_um": 0.27,
+          "angles": [
+            {
+              "angle_deg": 44.7,
+              "R": 0.0003,
+              "T": 0.9997,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 0.0003,
+              "T": 0.9997,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.3,
+              "R": 0.0003,
+              "T": 0.9997,
+              "mode": "released"
+            }
+          ],
+          "center_R": 0.0003,
+          "center_T": 0.9997,
+          "center_mode": "released",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": true,
+          "home_ok": true
+        },
+        "acrylic_red_air": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "air",
+          "n_prism": 1.4907,
+          "n_contact": 1.0,
+          "residual_air_gap_um_assumed": null,
+          "crit_air_deg": 42.13,
+          "crit_contact_deg": 42.13,
+          "evanescent_1e_depth_um": 0.31,
+          "angles": [
+            {
+              "angle_deg": 44.7,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            },
+            {
+              "angle_deg": 45.3,
+              "R": 1.0,
+              "T": 0.0,
+              "mode": "TIR"
+            }
+          ],
+          "center_R": 1.0,
+          "center_T": 0.0,
+          "center_mode": "TIR",
+          "held_across_alignment_band": true,
+          "released_across_alignment_band": false,
+          "home_ok": true
+        },
+        "acrylic_red_water": {
+          "mat": "acrylic (PUBLIC)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "water",
+          "n_prism": 1.4907,
+          "n_contact": 1.333,
+          "residual_air_gap_um_assumed": 0.0,
+          "crit_air_deg": 42.13,
+          "crit_contact_deg": 63.41,
+          "evanescent_1e_depth_um": 0.31,
+          "angles": [
+            {
+              "angle_deg": 44.7,
+              "R": 0.008,
+              "T": 0.992,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 0.0082,
+              "T": 0.9918,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.3,
+              "R": 0.0085,
+              "T": 0.9915,
+              "mode": "released"
+            }
+          ],
+          "center_R": 0.0082,
+          "center_T": 0.9918,
+          "center_mode": "released",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": true,
+          "home_ok": true
+        },
+        "water_prism_vs_water": {
+          "mat": "water in a clear thin-wall box (the liquid-core idea as a prism)",
+          "source": "red pointer 650 nm (class 2)",
+          "contact": "water",
+          "n_prism": 1.332,
+          "n_contact": 1.333,
+          "residual_air_gap_um_assumed": 0.0,
+          "crit_air_deg": 48.65,
+          "crit_contact_deg": null,
+          "evanescent_1e_depth_um": null,
+          "angles": [
+            {
+              "angle_deg": 44.7,
+              "R": 0.0,
+              "T": 1.0,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.0,
+              "R": 0.0,
+              "T": 1.0,
+              "mode": "released"
+            },
+            {
+              "angle_deg": 45.3,
+              "R": 0.0,
+              "T": 1.0,
+              "mode": "released"
+            }
+          ],
+          "center_R": 0.0,
+          "center_T": 1.0,
+          "center_mode": "released",
+          "held_across_alignment_band": false,
+          "released_across_alignment_band": true,
+          "home_ok": true
+        }
+      }
+    },
+    "tests": [
+      [
+        "air contact holds TIR on BK7 red mid",
+        true
+      ],
+      [
+        "water contact releases on BK7 red mid",
+        true
+      ],
+      [
+        "TS-M01 contact also releases on BK7 mid",
+        true
+      ],
+      [
+        "water prism vs water does not do this TIR demo",
+        true
+      ],
+      [
+        "worst/mid/best present",
+        true
+      ],
+      [
+        "R+T <= 1+eps on recommended mid water",
+        true
+      ]
+    ]
+  },
+  "light_instructions": "HOME LIGHT INSTRUCTIONS (restated for ; same safety rules as the earlier home-test writeup).\nModeled demo of the idea — not a lab measurement, not a data-rate test.\n\n1. Use class-2 laser pointers only (typically under 1 mW). Safe colours already in the model: red about 650 nm, and/or green about 532 nm. A phone white LED shining through a narrow slit is the colour-spread source. Do not use class 3 or stronger lasers at home. Memory-model lasers and  gas/other emitter are for the software model only — not home instructions.\n\n2. Never point any beam at eyes, faces, skin at close range, pets, windows toward a street, vehicles, or aircraft. Watch reflections off the prism, glass, and screens. If anyone might walk into the beam, do not run it.\n\n3. SECOND HOME TEST (the one  asked to software-sim): a 45-90-45 right-angle prism (glass or acrylic). Send a class-2 pointer into one of the legs so the beam hits the long slanted face from the inside at about 45 degrees.\n   - Air behind that slanted face: the beam should bounce (total internal reflection). You should see the bounce, not a bright beam leaving that face.\n   - Then put a drop of water on the outside of that same slanted face (household water is enough to try it). The bounce should weaken and the beam should escape into or through the drop — that is the controlled release. The TS-M01 paste can be used the same way in the model; water is the easier first try.\n   - A leftover air gap (poor contact, dirty face, or a bubble) can keep the bounce going; the model treats that as frustrated TIR / a leaky gap, worst case.\n\n4. FIRST HOME TEST (colour split): a 60-degree prism (or the same prism used on a colour-spread path), phone white LED through a narrow slit, a screen about 2 m away. Red + green class-2 pointers also show two colours, but white + slit shows a spread. This shows dispersion, not data rates.\n\n5. A water-filled thin-wall box used as a prism cannot show this TIR bounce against water (the critical angle is near 88 degrees). Use a glass or acrylic 45-90-45 for the bounce-and-release test.\n\n6. Optional: a magnifying glass ( / HD1M) can focus the already-existing beam to a smaller spot. It does not add energy. Keep the focused spot off eyes and skin.\n\n7. If you think you may already have something that works: try the second test first with a class-2 pointer and a drop of water on a 45-90-45 prism, following the rules above. The software results are a modeled check of that same setup, not a substitute for what you see, and not proof of a data-rate.\n\n8. This shows the ideas. It is not a bandwidth measurement and not a lab certification.",
+  "framing": "Modeled check, not a lab measurement, not proof.",
+  "included_in": " full max combine",
+  "_": "exact wording not on the words log; not invented; Part 1 included so the request in that window is not missed",
+  "_logged": true,
+  "tests_summary": "15/15"
+}

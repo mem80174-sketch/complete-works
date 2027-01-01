@@ -1,0 +1,124 @@
+cell level
+oxide 600 asr 2.176 Vd 0.896 Vc 1.222 rte 0.690 heat_in_chg 0.121
+oxide 650 asr 1.223 Vd 0.975 Vc 1.159 rte 0.792 heat_in_chg 0.166
+oxide 700 asr 0.730 Vd 1.009 Vc 1.118 rte 0.849 heat_in_chg 0.195
+oxide 750 asr 0.458 Vd 1.020 Vc 1.089 rte 0.882 heat_in_chg 0.217
+oxide 800 asr 0.300 Vd 1.020 Vc 1.065 rte 0.901 heat_in_chg 0.234
+oxide 850 asr 0.204 Vd 1.014 Vc 1.044 rte 0.913 heat_in_chg 0.250
+oxide 900 asr 0.144 Vd 1.004 Vc 1.025 rte 0.921 heat_in_chg 0.264
+oxide 950 asr 0.104 Vd 0.999 Vc 1.015 rte 0.926 heat_in_chg 0.257
+oxide 1000 asr 0.077 Vd 0.987 Vc 0.999 rte 0.930 heat_in_chg 0.268
+proton 400 asr 6.585 Vd 0.518 Vc 1.506 rte 0.324 heat_in_chg -0.081
+proton 450 asr 3.221 Vd 0.839 Vc 1.322 rte 0.597 heat_in_chg 0.050
+proton 500 asr 1.728 Vd 0.972 Vc 1.232 rte 0.743 heat_in_chg 0.115
+proton 550 asr 1.000 Vd 1.029 Vc 1.179 rte 0.821 heat_in_chg 0.152
+proton 600 asr 0.616 Vd 1.052 Vc 1.144 rte 0.865 heat_in_chg 0.177
+system
+10.0 proton 450.0 loss kW 0.25 heat need kWh 2.8 rte 0.587 cell rte 0.597
+10.0 proton 550.0 loss kW 0.30 heat need kWh 4.5 rte 0.801 cell rte 0.821
+10.0 oxide 650.0 loss kW 0.36 heat need kWh 5.3 rte 0.774 cell rte 0.792
+10.0 oxide 750.0 loss kW 0.42 heat need kWh 6.4 rte 0.859 cell rte 0.882
+10.0 oxide 850.0 loss kW 0.48 heat need kWh 7.3 rte 0.889 cell rte 0.913
+100.0 proton 450.0 loss kW 0.72 heat need kWh 14.3 rte 0.587 cell rte 0.597
+100.0 proton 550.0 loss kW 0.89 heat need kWh 28.1 rte 0.801 cell rte 0.821
+100.0 oxide 650.0 loss kW 1.06 heat need kWh 32.7 rte 0.774 cell rte 0.792
+100.0 oxide 750.0 loss kW 1.23 heat need kWh 40.1 rte 0.859 cell rte 0.882
+100.0 oxide 850.0 loss kW 1.41 heat need kWh 46.3 rte 0.889 cell rte 0.913
+1000.0 proton 450.0 loss kW 2.60 heat need kWh 105.8 rte 0.587 cell rte 0.597
+1000.0 proton 550.0 loss kW 3.21 heat need kWh 235.5 rte 0.801 cell rte 0.821
+1000.0 oxide 650.0 loss kW 3.83 heat need kWh 272.9 rte 0.774 cell rte 0.792
+1000.0 oxide 750.0 loss kW 4.44 heat need kWh 337.8 rte 0.859 cell rte 0.882
+1000.0 oxide 850.0 loss kW 5.06 heat need kWh 391.1 rte 0.889 cell rte 0.913
+== graded
+gas engine generator 100 kW ['proton'] duct 0.107 orc kW 12.4 teg 4.5
+    proton T 455 Qav 8.7 kW max store 1472.9 kWh rte100 0.563 heater 12.2
+gas turbine generator 1 MW ['proton'] duct 0.128 orc kW 356.4 teg 131.8
+    proton T 475 Qav 291.2 kW max store 47206.6 kWh rte100 0.627 heater 9.6
+gasoline car exhaust ['oxide', 'proton'] duct 0.268 orc kW 4.8 teg 2.0
+    oxide T 675 Qav 2.2 kW max store 115.1 kWh rte100 0.594 heater 44.1
+    proton T 575 Qav 4.4 kW max store 314.4 kWh rte100 0.629 heater 37.8
+furnace or incinerator ['oxide', 'proton'] duct 0.345 orc kW 483.9 teg 214.5
+    oxide T 875 Qav 453.1 kW max store 27738.9 kWh rte100 0.893 heater 0.0
+    proton T 575 Qav 293.0 kW max store 28820.8 kWh rte100 0.825 heater 0.0
+== oxide_only
+gas engine generator 100 kW [] duct 0.000 orc kW 12.4 teg 4.5
+gas turbine generator 1 MW [] duct 0.000 orc kW 356.4 teg 131.8
+gasoline car exhaust ['oxide'] duct 0.073 orc kW 4.8 teg 2.0
+    oxide T 675 Qav 2.2 kW max store 115.1 kWh rte100 0.594 heater 44.1
+furnace or incinerator ['oxide'] duct 0.171 orc kW 483.9 teg 214.5
+    oxide T 875 Qav 453.1 kW max store 27738.9 kWh rte100 0.893 heater 0.0
+== proton_only
+gas engine generator 100 kW ['proton'] duct 0.107 orc kW 12.4 teg 4.5
+    proton T 455 Qav 8.7 kW max store 1472.9 kWh rte100 0.563 heater 12.2
+gas turbine generator 1 MW ['proton'] duct 0.128 orc kW 356.4 teg 131.8
+    proton T 475 Qav 291.2 kW max store 47206.6 kWh rte100 0.627 heater 9.6
+gasoline car exhaust ['proton'] duct 0.195 orc kW 4.8 teg 2.0
+    proton T 575 Qav 6.6 kW max store 505.5 kWh rte100 0.629 heater 37.8
+furnace or incinerator ['proton'] duct 0.174 orc kW 483.9 teg 214.5
+    proton T 575 Qav 746.1 kW max store 75032.8 kWh rte100 0.825 heater 0.0
+reverse
+{'T_cell': 450.0, 'zone': 'proton', 'Vc': 1.322086083041791, 'E_tn': 1.3918181625874937, 'E_rev': 1.1610362868525979, 'heat_paid_share_of_electric_input': 0.051161658856364665, 'ceiling_heat_share': 0.16581323763289252, 'charge_is_endothermic': True}
+{'T_cell': 550.0, 'zone': 'proton', 'Vc': 1.1792451600419325, 'E_tn': 1.390158554960353, 'E_rev': 1.1292451600419324, 'heat_paid_share_of_electric_input': 0.17348894021629319, 'ceiling_heat_share': 0.18768606932456108, 'charge_is_endothermic': True}
+{'T_cell': 650.0, 'zone': 'oxide', 'Vc': 1.1587650992502505, 'E_tn': 1.3895836699374204, 'E_rev': 1.0975927518657154, 'heat_paid_share_of_electric_input': 0.19321777443195326, 'ceiling_heat_share': 0.210128345913028, 'charge_is_endothermic': True}
+{'T_cell': 750.0, 'zone': 'oxide', 'Vc': 1.0888384446632111, 'E_tn': 1.3900922404332332, 'E_rev': 1.0659460702057661, 'heat_paid_share_of_electric_input': 0.268374232494433, 'ceiling_heat_share': 0.23318320957352037, 'charge_is_endothermic': True}
+{'T_cell': 850.0, 'zone': 'oxide', 'Vc': 1.0444045536651447, 'E_tn': 1.3916662527881398, 'E_rev': 1.0341989541646095, 'heat_paid_share_of_electric_input': 0.32252238557100693, 'ceiling_heat_share': 0.2568628059402612, 'charge_is_endothermic': True}
+hold
+10.0 proton 0.0 hold h 10.7 loss 0.26
+10.0 proton 100.0 hold h 37.3 loss 0.26
+10.0 proton 1000.0 hold h 277.4 loss 0.26
+10.0 oxide 0.0 hold h 7.4 loss 0.38
+10.0 oxide 100.0 hold h 43.0 loss 0.38
+10.0 oxide 1000.0 hold h 363.2 loss 0.38
+100.0 proton 0.0 hold h 36.3 loss 0.77
+100.0 proton 100.0 hold h 45.3 loss 0.77
+100.0 proton 1000.0 hold h 126.9 loss 0.77
+100.0 oxide 0.0 hold h 25.1 loss 1.11
+100.0 oxide 100.0 hold h 37.2 loss 1.11
+100.0 oxide 1000.0 hold h 146.1 loss 1.11
+1000.0 proton 0.0 hold h 100.8 loss 2.75
+1000.0 proton 100.0 hold h 103.4 loss 2.75
+1000.0 proton 1000.0 hold h 126.0 loss 2.75
+1000.0 oxide 0.0 hold h 69.8 loss 3.98
+1000.0 oxide 100.0 hold h 73.1 loss 3.98
+1000.0 oxide 1000.0 hold h 103.4 loss 3.98
+chip
+{'coolant_C': 40.0, 'E_kWh': 10.0, 'heat_needed_kW': 0.23986538413291622, 'heat_pump_cop_assumed': 0.6879540229885057, 'heat_pump_kW': 0.34866484694853495, 'rte_with_heat_pump': 0.39343921847619373, 'rte_with_electric_heater': 0.4384868792699713, 'lfp_rte': 0.92}
+{'coolant_C': 40.0, 'E_kWh': 100.0, 'heat_needed_kW': 0.9560035877766678, 'heat_pump_cop_assumed': 0.6879540229885057, 'heat_pump_kW': 1.389632963586348, 'rte_with_heat_pump': 0.4905796591597731, 'rte_with_electric_heater': 0.5169738306309875, 'lfp_rte': 0.92}
+{'coolant_C': 60.0, 'E_kWh': 10.0, 'heat_needed_kW': 0.23986538413291622, 'heat_pump_cop_assumed': 0.7211084337349398, 'heat_pump_kW': 0.33263427927274014, 'rte_with_heat_pump': 0.39948621317859706, 'rte_with_electric_heater': 0.4384868792699713, 'lfp_rte': 0.92}
+{'coolant_C': 60.0, 'E_kWh': 100.0, 'heat_needed_kW': 0.9560035877766678, 'heat_pump_cop_assumed': 0.7211084337349398, 'heat_pump_kW': 1.3257417928467456, 'rte_with_heat_pump': 0.49429801105614274, 'rte_with_electric_heater': 0.5169738306309875, 'lfp_rte': 0.92}
+{'coolant_C': 85.0, 'E_kWh': 10.0, 'heat_needed_kW': 0.23986538413291622, 'heat_pump_cop_assumed': 0.7673333333333333, 'heat_pump_kW': 0.3125960696779968, 'rte_with_heat_pump': 0.40731146986643363, 'rte_with_electric_heater': 0.4384868792699713, 'lfp_rte': 0.92}
+{'coolant_C': 85.0, 'E_kWh': 100.0, 'heat_needed_kW': 0.9560035877766678, 'heat_pump_cop_assumed': 0.7673333333333333, 'heat_pump_kW': 1.245877829422243, 'rte_with_heat_pump': 0.4990259745585831, 'rte_with_electric_heater': 0.5169738306309875, 'lfp_rte': 0.92}
+arr
+both-held, solid iron bed with sealed shuttle gas 0.5 233
+one-and-one, iron side and shuttle gas side 0.5 222
+combo, several sections 0.5 213
+open-side, air electrode 0.5 256
+both-held, solid iron bed with sealed shuttle gas 0.7 326
+one-and-one, iron side and shuttle gas side 0.7 311
+combo, several sections 0.7 298
+open-side, air electrode 0.7 358
+both-held interpreted as stored hydrogen and oxygen gas None 951
+filed
+{'host': 'gas engine generator 100 kW', 'mode': 'Mode C heat only', 'exhaust_heat_to_150C_kW': 59.064513749999996, 'electric_kW': 0.0, 'electric_share_of_exhaust_heat': 0.0}
+{'host': 'gas engine generator 100 kW', 'mode': 'Mode M thermoelectric', 'exhaust_heat_to_150C_kW': 59.064513749999996, 'electric_kW': 4.903991495621193, 'electric_share_of_exhaust_heat': 0.08302771299156245}
+{'host': 'gas engine generator 100 kW', 'mode': 'Mode P heat, power and water', 'exhaust_heat_to_150C_kW': 59.064513749999996, 'electric_kW': 4.903991495621193, 'electric_share_of_exhaust_heat': 0.08302771299156245}
+{'host': 'gas engine generator 100 kW', 'mode': 'baseline ORC', 'electric_kW_stored': 12.389191007446662, 'orc_eta': 0.2093917795722331}
+{'host': 'gas turbine generator 1 MW', 'mode': 'Mode C heat only', 'exhaust_heat_to_150C_kW': 1672.6115, 'electric_kW': 0.0, 'electric_share_of_exhaust_heat': 0.0}
+{'host': 'gas turbine generator 1 MW', 'mode': 'Mode M thermoelectric', 'exhaust_heat_to_150C_kW': 1672.6115, 'electric_kW': 143.24057773710624, 'electric_share_of_exhaust_heat': 0.08563888131649593}
+{'host': 'gas turbine generator 1 MW', 'mode': 'Mode P heat, power and water', 'exhaust_heat_to_150C_kW': 1672.6115, 'electric_kW': 143.24057773710624, 'electric_share_of_exhaust_heat': 0.08563888131649593}
+{'host': 'gas turbine generator 1 MW', 'mode': 'baseline ORC', 'electric_kW_stored': 356.3601385334913, 'orc_eta': 0.21370236644916468}
+{'host': 'gasoline car exhaust', 'mode': 'Mode C heat only', 'exhaust_heat_to_150C_kW': 19.96042125, 'electric_kW': 0.0, 'electric_share_of_exhaust_heat': 0.0}
+{'host': 'gasoline car exhaust', 'mode': 'Mode M thermoelectric', 'exhaust_heat_to_150C_kW': 19.96042125, 'electric_kW': 2.16714850032669, 'electric_share_of_exhaust_heat': 0.10857228277818484}
+{'host': 'gasoline car exhaust', 'mode': 'Mode P heat, power and water', 'exhaust_heat_to_150C_kW': 19.96042125, 'electric_kW': 2.16714850032669, 'electric_share_of_exhaust_heat': 0.10857228277818484}
+{'host': 'gasoline car exhaust', 'mode': 'baseline ORC', 'electric_kW_stored': 4.821722933112813, 'orc_eta': 0.24945253807408524}
+{'host': 'furnace or incinerator', 'mode': 'Mode C heat only', 'exhaust_heat_to_150C_kW': 1837.0837500000002, 'electric_kW': 0.0, 'electric_share_of_exhaust_heat': 0.0}
+{'host': 'furnace or incinerator', 'mode': 'Mode M thermoelectric', 'exhaust_heat_to_150C_kW': 1837.0837500000002, 'electric_kW': 233.19209064505355, 'electric_share_of_exhaust_heat': 0.1269360151082135}
+{'host': 'furnace or incinerator', 'mode': 'Mode P heat, power and water', 'exhaust_heat_to_150C_kW': 1837.0837500000002, 'electric_kW': 233.19209064505355, 'electric_share_of_exhaust_heat': 0.1269360151082135}
+{'host': 'furnace or incinerator', 'mode': 'baseline ORC', 'electric_kW_stored': 483.9412936536478, 'orc_eta': 0.27582978258789637}
+be
+{'E_kWh': 10.0, 'T_cell': 450.0, 'cell_rte': 0.5970530557395134, 'system_rte': 0.5865470642285328, 'cell_rte_needed_to_match_lfp': 0.9461127108185932, 'heat_needed_pct_of_output': 57.56769219189989}
+{'E_kWh': 10.0, 'T_cell': 750.0, 'cell_rte': 0.8815539090369675, 'system_rte': 0.8588404834736066, 'cell_rte_needed_to_match_lfp': 0.9461127108185932, 'heat_needed_pct_of_output': 113.9967578627255}
+{'E_kWh': 100.0, 'T_cell': 450.0, 'cell_rte': 0.5970530557395134, 'system_rte': 0.5865470642285328, 'cell_rte_needed_to_match_lfp': 0.9461127108185932, 'heat_needed_pct_of_output': 22.94408610664003}
+{'E_kWh': 100.0, 'T_cell': 750.0, 'cell_rte': 0.8815539090369675, 'system_rte': 0.8588404834736068, 'cell_rte_needed_to_match_lfp': 0.9461127108185932, 'heat_needed_pct_of_output': 54.88609030892445}
+{'E_kWh': 1000.0, 'T_cell': 450.0, 'cell_rte': 0.5970530557395134, 'system_rte': 0.5865470642285329, 'cell_rte_needed_to_match_lfp': 0.9461127108185932, 'heat_needed_pct_of_output': 13.705415856238226}
+{'E_kWh': 1000.0, 'T_cell': 750.0, 'cell_rte': 0.8815539090369675, 'system_rte': 0.8588404834736068, 'cell_rte_needed_to_match_lfp': 0.9461127108185932, 'heat_needed_pct_of_output': 39.11349965311041}

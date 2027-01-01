@@ -1,0 +1,6 @@
+# Patent Center other paths (read-only, 2026-12-03)
+1. Existing submissions menu items (exact): "Add Documents / Responses / Pay Fees"; "Prior Art Submission into a Patent File under 37 CFR 1.501"; "File third-party preissuance submission"; "Pre-Grant Publication under 37 CFR 1.215, 1.217, and 1.221"; "Corrected ADS"; "eTerminal Disclaimer"; "Automated Interview Request (AIR)". All are filing actions, no list of submissions/documents; not clicked.
+2. Workbench > Applications (/workbench/applications): "No data available. There are no customer numbers associated with the profile." + "Create new customer number" button (not clicked). Filters shown: Attorney docket #, Application #, Status category, Status date.
+3. Workbench > Correspondence: "No Data Available" (default Last 7 days, all correspondence).
+4. Search (/search): only "Search by application number, patent number, PCT number, publication number or international design registration number." Single "Application #" box. No other path; not used.
+Receipt History: 34 Submissions, columns Patent Center #, Receipt date, Attorney docket #, Application #, Title, First named inventor, Preview. No spec/drawings viewed; no viewer opened.

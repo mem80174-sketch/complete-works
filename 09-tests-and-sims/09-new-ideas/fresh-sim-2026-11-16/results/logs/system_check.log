@@ -1,0 +1,80 @@
+OK       thermal | endpoint-layer heat flux, max over cells that carry all traffic [pref] | 0.88 W/mm2 | <= 1.0 W/mm2 (A) | 
+OK       thermal | endpoint-layer heat flux, max over cells that carry all traffic [base_B1] | 0.87 W/mm2 | <= 1.0 W/mm2 (A) | 
+OK       thermal | endpoint-layer heat flux, max over cells that carry all traffic [base_B0opt] | 0.88 W/mm2 | <= 1.0 W/mm2 (A) | 
+OK       thermal | endpoint-layer heat flux, max over cells that carry all traffic [tp_lane] | 0.94 W/mm2 | <= 1.0 W/mm2 (A) | 
+OK       thermal | endpoint-layer heat flux, max over cells that carry all traffic [tp_tile] | 0.96 W/mm2 | <= 1.0 W/mm2 (A) | 
+OK       thermal | endpoint-layer heat flux, max over cells that carry all traffic [latch_rx] | 0.87 W/mm2 | <= 1.0 W/mm2 (A) | 
+OK       thermal | endpoint-layer heat flux, max over cells that carry all traffic [latch_both] | 0.99 W/mm2 | <= 1.0 W/mm2 (A) | 
+fixd     thermal | ring drift, silicon ring (plain), Private 30 C loop | 0.80 nm -> 3.2 mW/ring = 0.100 pJ/b at 32 Gb/s | < 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged | athermal rings, or lock the comb to the ring temperature (implementation option)
+fixd     thermal | ring drift, silicon ring (plain), Commercial 45 C loop | 1.60 nm -> 6.4 mW/ring = 0.200 pJ/b at 32 Gb/s | < 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged | athermal rings, or lock the comb to the ring temperature (implementation option)
+fixd     thermal | ring drift, silicon ring (plain), Military (+5 C, extended range) | 2.80 nm -> 11.2 mW/ring = 0.350 pJ/b at 32 Gb/s | < 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged | athermal rings, or lock the comb to the ring temperature (implementation option)
+OK   LAB thermal | ring drift, athermal ring (A: 0.008 nm/K, TiO2/polymer clad), Private 30 C loop | 0.08 nm -> 0.3 mW/ring = 0.010 pJ/b at 32 Gb/s | < 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged | 
+OK   LAB thermal | ring drift, athermal ring (A: 0.008 nm/K, TiO2/polymer clad), Commercial 45 C loop | 0.16 nm -> 0.6 mW/ring = 0.020 pJ/b at 32 Gb/s | < 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged | 
+OK   LAB thermal | ring drift, athermal ring (A: 0.008 nm/K, TiO2/polymer clad), Military (+5 C, extended range) | 0.28 nm -> 1.1 mW/ring = 0.035 pJ/b at 32 Gb/s | < 0.4 nm (half spacing) or tuning <= 0.03 pJ/b charged | 
+OK   LAB thermal | comb laser wavelength drift (tray module with TEC, A: +/-0.5 K, 0.1 nm/K) | 0.05 nm | < 0.08 nm (10 % of spacing) | 
+OK   LAB power | core droop on 50 % activity step, hub tile (feed-forward from latch count) | 1.5 % | <= 3 % of Vcore (A) | 
+OK   LAB power | core droop on 50 % activity step, receiving end only (local sensing) | 3.0 % | <= 3 % of Vcore (A) | keep 15 % tower margin (no predictive cut) and add on-base decoupling (implementation option)
+OK   LAB power | core droop on 50 % activity step, both ends (local sensing) | 3.0 % | <= 3 % of Vcore (A) | keep 15 % tower margin (no predictive cut) and add on-base decoupling (implementation option)
+OK       power | base regulator current density at T4 ceiling with 12 V feed | about 0.3 A/mm2 (4-5 A/mm2 / 15) | < 2.5 A/mm2 (Lightmatter TSV demo) | 
+OK       timing | short/long path skew at 18 Gb/s | long-short <= 3.33 mm for 0.3 UI | <= 0.3 UI, or deskewed at the latch clock edge | 
+OK       timing | short/long path skew at 25 Gb/s | long-short <= 2.40 mm for 0.3 UI | <= 0.3 UI, or deskewed at the latch clock edge | 
+OK       timing | short/long path skew at 32 Gb/s | long-short <= 1.88 mm for 0.3 UI | <= 0.3 UI, or deskewed at the latch clock edge | 
+OK       timing | base latency, 10 cm glass route | 0.5 ns + latch/clock ~0.1 ns (A) | < 2 ns added vs electrical HBM path (A) | 
+fixd LAB timing | metastability, 2-flop synchronizer at 2 GHz word clock, 1e7 lanes | MTBF 1.3e+07 s per package | > 1e15 s (A) | 3-flop synchronizer or 1 GHz word clock
+OK   LAB timing | metastability, 3-flop synchronizer at 2 GHz word clock, 1e7 lanes | MTBF 6.7e+28 s per package | > 1e15 s (A) | 
+OK   LAB timing | metastability, 2-flop synchronizer at 1 GHz word clock, 1e7 lanes | MTBF 2.7e+29 s per package | > 1e15 s (A) | 
+fixd     timing | missed-change / silent corruption, none | 8.0e+03 undetected/s per package (2.9e+16 FIT) | < 1 FIT (A) | next protection row
+fixd     timing | missed-change / silent corruption, CRC-32 + replay | 1.8e-06 undetected/s per package (6.6e+06 FIT) | < 1 FIT (A) | next protection row
+fixd     timing | missed-change / silent corruption, FEC (BER->1e-15) + CRC-32 + replay | 1.8e-09 undetected/s per package (6.6e+03 FIT) | < 1 FIT (A) | next protection row
+OK       timing | missed-change / silent corruption, FEC (BER->1e-15) + CRC-64 + replay + 1 us refresh | 4.3e-19 undetected/s per package (1.6e-06 FIT) | < 1 FIT (A) | 
+OK       timing | protection overhead (FEC + CRC-64 + refresh) | about 3 % of lane capacity (A) | charged in reported TB/s? | 
+OK   LAB timing | error recovery: CRC fail -> replay; count mismatch -> resend full held state | tens of ns per event (A) | no lost data | 
+OK       signal_integrity | optical margin left, preferred (2.0 dB margin - crosstalk penalty - 0.5 dB laser ageing) | 1.12 dB | >= 0 dB at BER 1e-12 pre-FEC | 
+OK       signal_integrity | optical margin left, worst embodiment | 1.01 dB ({'base': 'B1', 'tp': 'lane', 'latch': 'both', 'light': 'tray+backup', 'links': 'fibre_gated', 'n_ch': 64, 'ep_pitch': 20}) | >= 0 dB | 
+OK       signal_integrity | electrical: latch output to GPU micro-bump | < 0.5 mm on-tile (A) | no SerDes/DSP needed | 
+OK   LAB failure_modes | tray laser failure -> rack shelf backup | break-before-make switch, ~us gap; latches HOLD during the gap; CRC/replay covers changes in the gap | no data loss, tray stays up | 
+OK       failure_modes | tray laser failure, tray-only embodiment | tray down for swap: 0.35 h per tray-year (A: MTBF 1e5 h, 4 h swap) | documented availability | 
+OK       failure_modes | rack shelf failure, shelf-only embodiment | N+1 modules; whole-rack outage ~2.5e-4 per year (A) | documented | 
+OK   LAB failure_modes | hub tile failure | watchdog drops power/cooling to reactive control and restores 15 % margin; data path unaffected | fail-safe | 
+OK       failure_modes | both-ends latch: transmitter-side read-back | detects stuck lanes -> spare-lane remap (C/P 5 %, Military 20 % spare) | fail-operational | 
+OK       failure_modes | single lane / tile failure | spare lanes + fuse map; KGD-tested tiles | graceful | 
+OK   LAB control | package regulator feed-forward loop (A: delay 2e-06 s, gain K=min(0.4/T, inner/10)) | phase margin 67 deg, bandwidth 3.18e+04 Hz | >= 45 deg | 
+OK   LAB control | light routing loop (A: delay 0.0001 s, gain K=min(0.4/T, inner/10)) | phase margin 67 deg, bandwidth 637 Hz | >= 45 deg | 
+OK   LAB control | energy storage dispatch loop (A: delay 0.05 s, gain K=min(0.4/T, inner/10)) | phase margin 67 deg, bandwidth 1.27 Hz | >= 45 deg | 
+OK   LAB control | coolant valves loop (A: delay 2 s, gain K=min(0.4/T, inner/10)) | phase margin 67 deg, bandwidth 0.0318 Hz | >= 45 deg | 
+OK   LAB control | pumps loop (A: delay 5 s, gain K=min(0.4/T, inner/10)) | phase margin 84 deg, bandwidth 0.00318 Hz | >= 45 deg | 
+OK   LAB control | grid ramp shaping loop (A: delay 30 s, gain K=min(0.4/T, inner/10)) | phase margin 87 deg, bandwidth 0.000318 Hz | >= 45 deg | 
+OK   LAB control | job placement loop (A: delay 120 s, gain K=min(0.4/T, inner/10)) | phase margin 89 deg, bandwidth 3.18e-05 Hz | >= 45 deg | 
+OK       control | time-scale separation package regulator feed-forward / light routing | 50.0x | >= 5x (else add hysteresis / rate limit) | 
+OK       control | time-scale separation light routing / energy storage dispatch | 500.0x | >= 5x (else add hysteresis / rate limit) | 
+OK       control | time-scale separation energy storage dispatch / coolant valves | 40.0x | >= 5x (else add hysteresis / rate limit) | 
+OK       control | time-scale separation coolant valves / pumps | 10.0x | >= 5x (else add hysteresis / rate limit) | 
+OK       control | time-scale separation pumps / grid ramp shaping | 10.0x | >= 5x (else add hysteresis / rate limit) | 
+OK       control | time-scale separation grid ramp shaping / job placement | 10.0x | >= 5x (else add hysteresis / rate limit) | 
+OK   LAB control | job placement herding (jobs chase changing latches -> more changes there) | needs hysteresis + max moves per minute | no oscillation | hysteresis band 10 %, <= 1 move per job per 10 min (implementation option)
+OK   LAB mechanical | die-to-base shift at coupler, glass core (B2), assembly (200 K) | 3.6 um | <= 3 um coupler tolerance (A: adiabatic/evanescent coupler) | 
+OK   LAB mechanical | die-to-base shift at coupler, glass core (B2), operating cycle (60 K) | 1.1 um | <= 3 um coupler tolerance (A: adiabatic/evanescent coupler) | 
+OK   LAB mechanical | die-to-base shift at coupler, silicon interposer (B1) on organic, assembly (200 K) | 0.0 um | <= 3 um coupler tolerance (A: adiabatic/evanescent coupler) | 
+OK   LAB mechanical | die-to-base shift at coupler, silicon interposer (B1) on organic, operating cycle (60 K) | 0.0 um | <= 3 um coupler tolerance (A: adiabatic/evanescent coupler) | 
+OK   LAB mechanical | die-to-base shift at coupler, CoWoS-L organic + Si bridges (B0opt), assembly (200 K) | 49.6 um | <= 3 um coupler tolerance (A: adiabatic/evanescent coupler) | 
+fixd LAB mechanical | die-to-base shift at coupler, CoWoS-L organic + Si bridges (B0opt), operating cycle (60 K) | 14.9 um | <= 3 um coupler tolerance (A: adiabatic/evanescent coupler) | couple only on the Si bridge/interposer side; keep fibre attach on a CTE-matched block (implementation option)
+OK   LAB mechanical | die-to-base shift at coupler, CoWoS-L + light bridges, AFTER FIX (couplers on the Si bridge, fibre on CTE-matched block) | ~0 um Si-to-Si; organic motion taken by fibre block | <= 3 um | 
+OK   LAB mechanical | glass panel warpage | 30-40 % lower than organic (OSAT data, sourced) | not modelled | 
+OK   LAB yield | package assembly yield pref Gen-1|Value|T3 Datacentre | 73 % (17 tiles, glass panel 75-85 %, A: 99.5 % per attach) | >= 50 % (A, cost screen) | 
+OK   LAB yield | package assembly yield pref Gen-1|Value|T3 Datacentre + tile rework | 79 % (17 tiles, glass panel 75-85 %, A: 99.5 % per attach -> 99.95 % with rework) | >= 50 % (A, cost screen) | 
+OK   LAB yield | package assembly yield pref Gen-2|Best|T4 Hyperscale | 64 % (44 tiles, glass panel 75-85 %, A: 99.5 % per attach) | >= 50 % (A, cost screen) | 
+OK   LAB yield | package assembly yield pref Gen-2|Best|T4 Hyperscale + tile rework | 78 % (44 tiles, glass panel 75-85 %, A: 99.5 % per attach -> 99.95 % with rework) | >= 50 % (A, cost screen) | 
+fixd LAB yield | package assembly yield base_B1 Gen-1|Value|T3 Datacentre | 12 % (17 tiles, large Si interposer raw ~13 % (A), A: 99.5 % per attach) | >= 50 % (A, cost screen) | stitch-repair / redundancy for the big interposer (not quantifiable from public data: OPEN)
+FAIL LAB yield | package assembly yield base_B1 Gen-1|Value|T3 Datacentre + tile rework | 13 % (17 tiles, large Si interposer raw ~13 % (A), A: 99.5 % per attach -> 99.95 % with rework) | >= 50 % (A, cost screen) | stitch-repair / redundancy for the big interposer (not quantifiable from public data: OPEN)
+fixd LAB yield | package assembly yield base_B1 Gen-2|Best|T4 Hyperscale | 12 % (22 tiles, large Si interposer raw ~13 % (A), A: 99.5 % per attach) | >= 50 % (A, cost screen) | stitch-repair / redundancy for the big interposer (not quantifiable from public data: OPEN)
+FAIL LAB yield | package assembly yield base_B1 Gen-2|Best|T4 Hyperscale + tile rework | 13 % (22 tiles, large Si interposer raw ~13 % (A), A: 99.5 % per attach -> 99.95 % with rework) | >= 50 % (A, cost screen) | stitch-repair / redundancy for the big interposer (not quantifiable from public data: OPEN)
+OK   LAB yield | package assembly yield base_B0opt Gen-1|Value|T3 Datacentre | 90 % (17 tiles, CoWoS-L >98 % (TSMC claim), A: 99.5 % per attach) | >= 50 % (A, cost screen) | 
+OK   LAB yield | package assembly yield base_B0opt Gen-1|Value|T3 Datacentre + tile rework | 97 % (17 tiles, CoWoS-L >98 % (TSMC claim), A: 99.5 % per attach -> 99.95 % with rework) | >= 50 % (A, cost screen) | 
+OK   LAB yield | package assembly yield base_B0opt Gen-2|Best|T4 Hyperscale | 88 % (22 tiles, CoWoS-L >98 % (TSMC claim), A: 99.5 % per attach) | >= 50 % (A, cost screen) | 
+OK   LAB yield | package assembly yield base_B0opt Gen-2|Best|T4 Hyperscale + tile rework | 97 % (22 tiles, CoWoS-L >98 % (TSMC claim), A: 99.5 % per attach -> 99.95 % with rework) | >= 50 % (A, cost screen) | 
+OK   LAB testability | tile known-good test | wafer-level optical test points + electrical latch read-out | KGD before attach | 
+OK   LAB testability | in-package self test | short/long loop-back patterns; hub counts TX vs RX changes per lane group | BIST coverage of every lane | 
+OK   LAB reliability | laser life with latch gating | comb/tray lasers run at slowly varying power set by the forecast; per-lane gating is done by lane switches + light routing, not by fast laser on/off | no fast thermal cycling of lasers | 
+OK   LAB reliability | glass through-via thermal cycling | not modelled | JEDEC-style cycling | 
+OK   LAB reliability | photodiode / latch ageing | 0.5 dB optical ageing reserved in the margin (A) | >= 0 dB margin end of life | 
+fails: 2 lab-only: 46

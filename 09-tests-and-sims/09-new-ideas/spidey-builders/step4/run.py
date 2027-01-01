@@ -1,0 +1,214 @@
+# Full super combine : all 315 master rows + §2 materials + MS register + all registered knobs + 25 picks + HSYLCTL1
+# + trade secrets / nuclear as private pointers (named only) + PUBLIC enablers; all x all, both ways; old vs new; skipped cycled back.
+import re,json,math,collections,glob,sys
+import numpy as np
+from loader import load
+from registry import knobs,NEW,PUB
+R='/workspace/legal/09-new-ideas/spidey-builders-/step4/'
+G='/workspace/legal/'
+MT=open(G+'INVENTIONS-MASTER.md').read
+pre,rest=MT.split('## 2. The 11 sweep items',1); sec2,post=rest.split('## 3.',1)
+rows={}
+for l in (pre+'## 3.'+post).split('\n'):
+    m=re.match(r'^\| *(\d+) *\|([^|]*)\|([^|]*)\|',l)
+    if m and int(m.group(1)) not in rows: rows[int(m.group(1))]=(m.group(2).strip,m.group(3).strip,l)
+assert sorted(rows)==list(range(1,321)), [i for i in range(1,321) if i not in rows]
+S2={}
+for l in sec2.split('\n'):
+    m=re.match(r'^\| *(\d+) *\|([^|]*)\|',l)
+    if m and int(m.group(1)) not in S2: S2[int(m.group(1))]=m.group(2).strip
+SEALROWS={43,303,304}; TSROWS={30,296,297,298,299}|set(range(306,316))
+K=knobs; M=load
+TSP=json.load(open(G+'trade-secrets-private/STEP4-MASTER-INGEST-PRIVATE-POINTERS-2026-11-21.json'))
+ts_heads=TSP.get('trade_secret_catalog_section_headings_only',[]) or list(range(14))
+PICKS={}
+for l in open(G+'09-new-ideas/supermax-step4-/sealed/OPTIONAL-DESIGN-SUGGESTIONS-.md'):
+    m=re.match(r'^(\d+)\. (.*?) — picked (t\d+(?:u|s\d+)) \(the\)',l) or re.match(r'^(\d+)\. (.*?)\s*—?\s*\(?picked (t\d+u)',l)
+    if m: PICKS[int(m.group(1))]=(m.group(2),m.group(3))
+EXP=set(range(1,28))|{29,30,31,32,33}|set(range(40,95)); assert set(PICKS)==EXP,(set(PICKS)^EXP)
+items=[]
+for n,(t,o,_) in sorted(rows.items):
+    if n in SEALROWS: items.append(('INV%03d'%n,'sealed pointer (named only) security','SEALED',n>=295)); continue
+    if n in TSROWS: items.append(('INV%03d'%n,'trade secret (private pointer, named only) mats making thin '+('heat energy' if n in (30,) else ''),'TRADE SECRET',n>=295)); continue
+    items.append(('INV%03d'%n,t,o,n>=295))
+for i,t in sorted(S2.items): items.append(('S2-%02d'%i,t+' material mats','§2 materials',i>=12))
+for i in range(1,44): items.append(('MS-%02d'%i,'materials/secrets/making register pointer mats making','MS register',True))
+for k,(d,s) in sorted(K.items): items.append((k,d,s,False))
+for k,row,t,v,e,lane,pf in NEW:
+    if k=='HSYLCTL1': continue
+    ctx=' hexagon chassis spider factory robot arm omni build drive' if k.startswith('HHEX') else ''
+    items.append((k,t+' '+v+ctx,'the '+e,True))
+items.append(('HSYLCTL1','Syldrun control layer control timing scheduling routing safety security compute energy heat path observer asks first undo','',False))
+for i,_ in enumerate(ts_heads): items.append(('TS-OLD%02d'%(i+1),'trade secret making method (private pointer) mats making','private pointer',False))
+for x in ['MC1','MC2','LY1','TR1','ST1']: items.append(('TS-'+x,'trade secret making method (private pointer) mats making thin','private pointer ',True))
+items.append(('NUC-PTR','nuclear track (private, conceptual pointer) energy heat','private pointer',False))
+for p,(t,tid) in sorted(PICKS.items):
+    txt=t if p not in (1,2,3,4) else 'sealed making-step pick (named only) mats making thin'
+    ctx={5:' observer asks first undo control layer',17:' observer asks first undo control layer security',18:' observer asks first undo control layer security',19:' spider factory robot leg drive trailer park level lock',
+         20:' cable path energy power',47:' tsunami wall structure stone protect',48:' tsunami wall structure pile anchor',49:' tsunami wall structure path gap control',50:' vacuum seal getter electron beam space secur',51:' vacuum emitter cartridge swap replace electron beam',52:' tsunami wall sensor scour detect warn syldrun control',53:' tsunami gate rise fast air buoyant',54:' tsunami vortex pile belt sensor',55:' tsunami gate stored energy power store',56:' tsunami gate self-check maintenance syldrun',57:' see-through camera display prism vehicle',58:' clear panel canopy drone transparent material',59:' flameless electric multi-motor drone fuel cell hybrid syldrun reroute',60:' waste heat reuse recapture syldrun',61:' camera display skin pixel light',62:' spider leg wheel quick coupler kit syldrun',63:' spider arm mat lay ground',64:' spider float raft water hexagon',65:' space water tank shield hexagon',66:' space arm grab hexagon',67:' space spin ring hexagon',68:' space propulsion swap electric chemical energy',69:' hybrid fuel cell battery energy power sizing',70:' spider spare section redundancy syldrun',71:' water bow curved wave drag',72:' climate pack heat cool energy waste heat'}.get(p,' spider factory robot arm leg build drive trailer' if 6<=p<=16 else (' tsunami hurricane storm surge gate wind cool energy protect syldrun' if 85<=p<=94 else ''))
+    items.append(('PICK%02d'%p,txt+ctx,'the picked '+tid,True))
+NEWK=[('HTSU1','tsunami stop bounce-back energy device underwater partly above offshore wall reflect harvest power store (row #316)',''),
+('HTSUION1','ionizing the wave water ( knob) energy',''),('HTSUPOL1','reverse polar / polarization on the wave () magnet field',''),
+('HTSUPIL1','multiple pillar rows or columns along shorelines, heights and shapes; extra energy to cities via undersea cables or waves () structure path',''),
+('HTSUDIS1','disperse in any direction including up into the air () energy',''),('HTSUBOND1','breaking electrons and bonds, thinning, stretching, taking and using, magnetic move () thin stretch magnet',''),
+('HCMPORDER1','tiers always ordered C then M then P () control rule',''),('HMISUSE1','keep things out of military/government hands that could do more than they should; misuse flags () security',''),
+('HOPTIONS1','always give options () control',''),('HSENSGATE1','acoustic sensors that track ships/subs/marine animals and the harbor gate restored to Commercial as safety () sense security',''),
+('HENOPT1','buyer energy options: solar fold-out/site array/roof, small wind, grid/shore/MCS, swap sections, HVO/diesel, LNG, methanol, H2, ammonia, batteries, hybrids (/) energy solar fuel battery','/')]
+NEWK+=[('HTSUFAN1','large fans blowing on the wave () energy air path',''),('HTSUSUC1','suction pulling water out of the wave () energy pump path',''),
+('HTSUFANSUC1','fans and suction both together () energy pump path',''),('HTSUVORT1','making vortexes to break the wave () structure energy path',''),
+('HTSUCW1','counter wave sent against the incoming wave () energy wave reverse',''),('HTSUWHOLE1','test as one whole combined unit () structure power control',''),('HTSULINK1','separate units attached or linked for power reasons () power cable path',''),
+('HTSUMIX1','mix of whole and attached units () structure power',''),('HTSUMAINT1','maintenance checks self-checks () sensor control safety',''),
+('HTSUREROUTE1','if things fail syldrun reroutes and so on () syldrun control routing safety',''),('HTSUREDUN1','redundancy is good N N+1 2N () safety control power',''),
+('HTSURISE1','proper sized large object of proper shape that rises out of the water to break it, sizes and shapes () structure wall gate protect','')]
+NEWK+=[('HSTL317','see-thru jets planes drones anything new way of making them from the things () structure material transparent light optic',''),
+('HSTLCLR1','see thru / transparent airframe panels canopies floors small drones () material transparent glass light',''),
+('HSTLPRISM1','prism tech routing light around the craft, coated prisms mirrors () prism optic light reflect',''),
+('HSTLCAM1','; camera + display adaptive skin () camera display pixel light sense',''),
+('HSTLENG1','new type of engine that does not rely on fuel that burns and makes flames; electric motor fuel cell battery hybrid () energy power battery motor heat cool',''),
+('HSTLHEAT1','heat gone or mostly: low-temperature drive, waste-heat reuse via stores and Syldrun routing () heat cool store recapture syldrun control',''),
+('SEAL-SC','sealed line S-C military signature pieces (private pointer, named only) security','SEALED '),
+('HTIERSEC1','keep it all C M P; advanced or dangerous M stuff kept in secrets; own factory release path () security control rule',''),
+('HTIERGRADE1','; exceptions by the choice () control rule','')]
+NEWK+=[('HSPYKIT1','quick attachments for spidey so it is all terrain: kits on legs/wheels, quick coupler swap () spider factory robot leg drive build',''),
+('HSPYOCEAN1','ocean / sea version: pontoons flotation amphibious, joined hex raft, sea state limits () water float wave structure',''),
+('HSPYSWAMP1','swamp and mud: wide pads, self-laid mats, tracks, ground pressure () leg drive ground',''),
+('HSPYSNOW1','snow: skis, grouser tracks () leg drive cold',''),
+('HSPYSLOPE1','inclines, bad rocks and mountains: outriggers, levelling, rock feet, winch/anchor () leg drive structure',''),
+('HSPYOBST1',': step, gap, bridging with joined sections, trunk arm clears debris () leg arm build',''),
+('HSPYCLIM1','all climates -50 to +55 C, dust, arctic, tropical humidity, salt, altitude; heating/cooling loads () heat cool energy',''),
+('HSPYSPACE1','space version of spidey, modules detach and reconnect like the land and sea versions () space structure dock',''),
+('HSPYOUTLAW1','Outlaw Star-style spaceship with grappler arms, as one example only (/) arm space grab',''),
+('HSPYSHAPES1','try all designs from everything on record and anything allowed for use; best design shape (/) structure shape hexagon prism',''),
+('HSPYDETACH1',' () split rejoin dock syldrun',''),
+('HHYB5961','hybrid engines "61km since it has both" = #59 flameless multi-motor craft + H2 fuel-cell range extender + battery, with #61 (; confirmed ) energy battery fuel cell motor','/'),
+('HMILREADY1','include all military things, ; time-pressure plan () security rule',''),
+('SEAL-SD','sealed line S-D military spidey variants (private pointer, named only) security','SEALED '),
+('HMILPOL2','try best not to sell important things to military and gov; gain standing first; only move forward on things other countries have if it saves lives of our troops and population; troops () security rule release',''),
+('HSC3ACK1','heat seeker decoy stays concept/name only, accepted () security rule','')]
+NEWK+=[('HNFNEW1','make a new fuel: new fuel or energy carrier from the pieces and public chemistry () energy fuel material store',''),
+('HNFPWR1','more power is always good: more energy per kg and per litre and more power per kg () energy power fuel battery',''),
+('HNFHEAT1','somehow less heat: flameless high-efficiency conversion, less waste heat per kW, low reject temperature () heat cool fuel cell recapture',''),
+('HNFSHORT1',': electric, battery, fuel cell () energy battery motor base',''),
+('HNFLONG1','fuel is still long it seems: dense liquid fuel for long range () fuel energy range',''),
+('HNFALL1','best combos for all things: every platform spidey sea space craft gates drones vehicles carrier island base () energy control',''),
+('HNFOPT1',': options per platform, builds, sizes, tiers C M P () control rule options',''),
+('SEAL-SE','sealed line S-E military fuel and power pieces (private pointer, named only) security','SEALED ')]
+NEWK+=[('HHURR1','Cat5 hurricane stoppers: harness disrupt disperse reroute weaken any good outcome (, row #320) storm wind water energy protect',''),
+('HHURPLANE1','whether from a plane: aircraft drop or release into or above the storm () air drone deliver',''),
+('HHURMSL1','ICBM, tomahawk cruise missile delivery, named only, energy and arrival time compared, no designs () deliver fast security',''),
+('HHURSPACE1','from space; space alone brings kinetic energy: orbital kinetic impactor energy compared () space energy deliver',''),
+('HHURFAST1','space or the missiles might be fastest: arrival time vs energy delivered () deliver timing control',''),
+('HHURSOLID1',' () space deliver structure',''),
+('HHURPLACE1',': placement in eyewall, cloud top, boundary layer, ocean () water air path',''),
+('HHURDAY1','using everything from day one: all the pieces as stoppers () control rule',''),
+('HHURHARN1','harness the storm energy: wind, wave, heat, lightning harvest and store () energy store harvest recapture',''),
+('HHURDISR1','disrupt the storm engine: inner core, eyewall, inflow () storm energy',''),
+('HHURDISP1','disperse the storm () storm energy disperse',''),
+('HHURREROUTE1','reroute the storm: steering limits () route path control',''),
+('HHURWEAK1','weaken the storm or any other good or better outcome: cool sea, drag arrays, early seedlings, surge gates () cool water protect',''),
+('HHURSPIDER1','harnessing from space via spiders or different types: space spidey hex cluster, grappler arms, detach reconnect () space spider arm dock',''),
+('HHURRIG1',': tether, kite, drone harvest rigs () cable tether charge battery',''),
+('HHURBEAM1',': microwave or laser power beaming, rectenna () beam energy store city',''),
+('SEAL-SF','sealed line S-F military storm and fast-delivery pieces (private pointer, named only) security','SEALED ')]
+NEWK+=[('HSPYBIG1','larger spidey version that extends from legs to build supermax structures and tall builds () spider build structure leg extend tall',''),
+('HSPYLEGEXT1','run leg extensions for all sizes, keep only if good (/) leg extend telescoping reach stability',''),
+('HSPYSMALL1','much smaller spidey that can actually climb and build () climb build small swarm adhesion',''),
+('HSPYBOTH1','both large and small, or both () size',''),
+('HSPYALLSIZE1','spiders of all sizes for all things, micro to mega working together () size family fleet scale smallest largest',''),
+('HSPYHIVE1','motherload core hive that drives in sections to sites () mother hive core drive sections logistics',''),
+('HSPYRESUP1','have more fuel/energy brought plus resources for the jobs; resupply () fuel energy resource resupply logistics uptime',''),
+('SEAL-SG','sealed line S-G military supermax builder / swarm / hive uses (private pointer, named only) security','SEALED ')]
+for k,t,o in NEWK: items.append((k,t,o,True))
+pubitems=[(p[0],p[1],'PUBLIC '+p[2],True) for p in PUB]
+pubitems+=[('PUB-CRT','CRT tube parts: flyback coil, getter, shadow mask, degauss coil, vacuum electron beam','PUBLIC ',True)]
+pubitems+=[('PUB-EFUEL','e-fuels: Fischer-Tropsch e-diesel/e-kerosene, e-methanol, e-methane from CO2 + green hydrogen fuel energy','PUBLIC ',True),
+('PUB-NH3','ammonia fuel (Haber-Bosch), direct-ammonia SOFC, crackers fuel energy','PUBLIC ',True),('PUB-LOHC','liquid organic hydrogen carriers (dibenzyltoluene, methylcyclohexane) fuel store heat','PUBLIC ',True),
+('PUB-METALFUEL','metal fuels: aluminium-water hydrogen, iron powder combustion/reduction, boron (concept only), Al-air and Mg-air cells fuel energy material','PUBLIC ',True),
+('PUB-HYDRIDE','solid-state hydrogen: metal hydrides, ammonia borane fuel store material','PUBLIC ',True),('PUB-SOFC','solid oxide and PEM fuel cells, SOFC-gas turbine hybrids fuel cell heat power','PUBLIC ',True),
+('PUB-NEXTBATT','Li-S, Li-air, solid-state lithium-metal batteries (research/early) battery energy store','PUBLIC ',True),('PUB-HCDENSE','high-density synthetic cycloalkane fuels (JP-10 class, public) fuel energy','PUBLIC ',True)]
+pubitems+=[('PUB-NOAAEN','NOAA HRD TC FAQ D7 hurricane energy: latent heat 6.0e14 W, wind kinetic 1.5e12 W storm energy','PUBLIC ',True),
+('PUB-STORMFURY','Project Stormfury 1962-1983 silver iodide eyewall seeding, no attributable results storm seeding','PUBLIC ',True),
+('PUB-WAVEPUMP','wave-driven upwelling pumps (Atmocean, OPPEX-I 2008; Klima et al. 2011) cool water pump pipe','PUBLIC ',True),
+('PUB-HLYWIAK','Hlywiak and Nolan 2022 targeted ocean cooling futile, at most ~15% weakening storm cool water','PUBLIC ',True),
+('PUB-JACOBSON','Jacobson Archer Kempton 2014 offshore turbine arrays reduce hurricane winds 25-41 m/s, surge 6-79% (model) wind energy storm','PUBLIC ',True),
+('PUB-SURGEBAR','storm surge barriers (Maeslantkering, IHNC Lake Borgne, Thames) wall gate water protect','PUBLIC ',True),
+('PUB-WPT','space solar power and microwave/laser wireless power transmission, rectennas beam energy space','PUBLIC ',True),
+('PUB-MONOLAYER','evaporation-suppression monolayers (cetyl alcohol) break up in wind water film','PUBLIC ',True),
+('PUB-KINETIC','orbital kinetic impactor concept (public, named only) space energy','PUBLIC ',True),
+('PUB-AWE','airborne wind energy kites and tethered rotors (Makani etc.) wind tether energy','PUBLIC ',True)]
+ALL=items+pubitems
+ids=[x[0] for x in ALL]; n=len(ALL); isnew=np.array([x[3] for x in ALL]); ispub=np.array([x[0].startswith('PUB-') for x in ALL])
+dup=[x for x,c in collections.Counter(ids).items if c>1]; print("dups",dup[:20],len(dup))
+seen=set; keep=[]
+for x in ALL:
+    if x[0] in seen: continue
+    seen.add(x[0]); keep.append(x)
+ALL=keep; ids=[x[0] for x in ALL]; n=len(ALL); isnew=np.array([x[3] for x in ALL]); ispub=np.array([x[0].startswith("PUB-") for x in ALL])
+# --- identical scoring to  (tags, edges, two-way S) ---
+src=open(G+'09-new-ideas/supermax-step4-/run.py').read
+blk=src[src.index('TAG={'):src.index('pairs_total=n*(n-1)')]
+blk=blk.replace("'path':r'path|cable|channel|pipe|hose|lane|route|link'}","'path':r'path|cable|channel|pipe|hose|lane|route|link|superlink|h-tree|shield'}")
+exec(blk)
+pairs_total=n*(n-1)
+finite=int(np.isfinite(S).sum); skipped=pairs_total-finite
+old=~isnew
+hisnew=np.where(isnew&~ispub)[0]
+picks_idx=[i for i,x in enumerate(ids) if x.startswith('PICK')]
+def bridge(idx):
+    B=np.zeros((n,n))
+    for kk in idx:
+        a=np.nan_to_num(S[:,kk]); b=np.nan_to_num(S[kk,:]); B=np.maximum(B,np.minimum(a[:,None],b[None,:]))
+    return 0.5*B
+Bh=bridge(hisnew)
+oo=np.outer(old,old); np.fill_diagonal(oo,False)
+negp=(neg[:,None]+neg[None,:])>0
+S0=np.where(oo,S,np.nan); S1=np.where(negp,S0,np.maximum(S0,Bh))
+D=S1-S0; changed=int(np.nansum(D>=0.5)); low0=(S0<=0)&oo; revived=low0&(S1>=0.5)
+still_low=int(np.nansum(low0&(S1<0.5)))
+# picks-only bridge (what the 25 picks alone add)
+Bp=bridge(picks_idx); S1p=np.where(negp,S0,np.maximum(S0,Bp)); rev_p=int(np.nansum(low0&(S1p>=0.5)))
+# two-way asymmetry check
+asym=int(np.nansum(np.abs(np.nan_to_num(S)-np.nan_to_num(S.T))>1e-9))
+# top partners per pick and per new row (the only)
+top={}
+for k in picks_idx+[ids.index('INV%03d'%r) for r in (300,301,302,305,264,265,286,316,317,318,319,320)]:
+    row=np.nan_to_num(S[k,:],nan=-9)+np.nan_to_num(S[:,k],nan=-9)
+    o=[j for j in np.argsort(-row) if not ispub[j] and not ids[j].startswith(('TS-','MS-','NUC','INV303','INV304'))][:60]
+    top[ids[k]]=[(ids[j],round(float(row[j]),2)) for j in o]
+# recycle: low-ranked queue (bottom 2% of finite two-way sums) goes back in next run
+tw=np.nan_to_num(S,nan=0)+np.nan_to_num(S.T,nan=0); iu=np.triu_indices(n,1); vals=tw[iu]
+thr=np.quantile(vals,0.02); lowq=int((vals<=thr).sum); negq=int(np.nansum(negp[iu]))
+# --- inclusion audit: every message vs corpus (all master rows, all results/inclusion files, registry, picks) ---
+corpus=[MT.lower]
+for f in glob.glob(G+'09-new-ideas/*/*.md')+glob.glob(G+'09-new-ideas/*/sealed/*.md')+glob.glob(G+'09-new-ideas/fresh-sim-2026-11-16/work-step4b-2026-11-20/*.md')+glob.glob(G+'trade-secrets-private/*.md')+glob.glob(G+'standing/*.md')+glob.glob(G+'standing/audit-/*.md'):
+    try: corpus.append(open(f,errors='ignore').read.lower)
+    except: pass
+corpus.append(json.dumps(NEW).lower); corpus.append(json.dumps(PUB).lower); corpus.append(json.dumps(K).lower)
+CW=set(re.findall(r'[a-z]{4,}',' '.join(corpus)))
+STOP=set('that this with have from they will what when your just like into them then than also some more make made would could should about there their which were been being does done want need know think please okay okies yeah really thing things stuff mine because maybe even other others still each every same much many most only well very over under after before again here where while these those such both either neither ours yours shes hers'.split)
+aud=[];flag=[]
+for m in M:
+    w=[x for x in set(re.findall(r'[a-z]{4,}',m['txt'].lower)) if x not in STOP]
+    unc=[x for x in w if x not in CW]; cov=1.0 if not w else 1-len(unc)/len(w)
+    r={'id':m['id'],'date':m['date'][:40],'coverage':round(cov,3),'uncovered':unc[:12],'quote':m['txt'][:240]}
+    aud.append(r)
+    if cov<0.85 and len(unc)>=2: flag.append(r)
+json.dump(aud,open(R+'INCLUSION-PER-MESSAGE-.json','w'),ensure_ascii=False)
+json.dump(flag,open(R+'FLAGGED-MESSAGES-.json','w'),indent=1,ensure_ascii=False)
+# master-row inclusion: every row present in the combine and its verbatim column
+rowinc=[{'row':nn,'in_combine':('INV%03d'%nn) in ids,'kind':'SEALED' if nn in SEALROWS else ('TRADE SECRET' if nn in TSROWS else 'open'),'verbatim_or_source':(rows[nn][1][:160] if nn not in SEALROWS|TSROWS else 'named only')} for nn in sorted(rows)]
+json.dump(rowinc,open(R+'ROW-INCLUSION-.json','w'),indent=0,ensure_ascii=False)
+out=dict(n_items=n,n_rows=len(rows),n_sec2=len(S2),n_ms=43,n_knobs=len(K),n_picks=len(PICKS),n_public=int(ispub.sum),n_new_his=int(len(hisnew)),
+ pairs_total=pairs_total,scored=finite,skipped=skipped,asym_pairs=asym,old_pairs=int(oo.sum),changed_old_pairs=changed,low_old=int(low0.sum),revived=int(revived.sum),revived_by_picks_only=rev_p,still_low=still_low,
+ neg_pairs_unordered=negq,lowq_cycled_back=lowq,low_threshold=round(float(thr),3),top=top,msgs=len(M),first_msg=M[0]['id'],last_msgs=sorted({m['id'] for m in M if re.match(r't\d+u$',m['id'])},key=lambda x:int(x[1:-1]))[-3:],n_tag_entries=sum(m['id']=='tag?' for m in M),flagged=len(flag),mean_cov=round(sum(a['coverage'] for a in aud)/len(aud),3),
+ rows_in_combine=sum(r['in_combine'] for r in rowinc))
+json.dump(out,open(R+'sims/SUPERMAX--RESULTS.json','w'),indent=1,default=str)
+ix={k:i for i,k in enumerate(ids)}
+nk=[k for k in ix if k.startswith(('HSPYBIG','HSPYLEG','HSPYSMALL','HSPYBOTH','HSPYALL','HSPYHIVE','HSPYRESUP'))]
+pk=[k for k in ('INV001','INV148','INV153','INV262','INV264','INV305','INV316','INV317','INV007','INV258','INV097','INV269','HENOPT1','HTSUREDUN1','HTSUREROUTE1','PICK11','PICK13','PICK16','PICK26','PICK27','PICK29','PICK31','PICK59','PICK61','INV302','INV319','INV086','INV106','INV119','PICK55','PICK65','PICK68','PICK69','PICK64','PICK66','PICK84','PICK79','PICK82','INV320','PICK85','PICK94','PICK31','INV001','INV292') if k in ix]
+cross={a:{b:round(float(np.nan_to_num(S[ix[a],ix[b]])+np.nan_to_num(S[ix[b],ix[a]])),3) for b in pk+['INV317','HSYLCTL1']} for a in nk}
+out['_cross']=cross; out['_pairs_new']=int(len(nk)*(n-1)*2)
+json.dump(out,open(R+'sims/SUPERMAX--RESULTS.json','w'),indent=1,default=str)
+print({k:v for k,v in out.items if k not in('top','_cross')})
+for a,d in cross.items: print(a,sorted(d.items,key=lambda x:-x[1])[:6])
+

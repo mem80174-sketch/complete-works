@@ -1,0 +1,275 @@
+{
+  "written": " and following, America/Los_Angeles",
+  "source": ": run the two needs_sim items (cooling-driven speed-up, and capacity/cooling-power model)",
+  "verbatim": ".",
+  "not_a_filing": true,
+  "inventorship": "Public physics and public industry figures only for the numbers below. The #154 capsule / immersion / drain-and-open / phase-change combo remains 100% the project. Public immersion, DLC, two-phase cooling, and warehouse packing methods standing alone are not the.",
+  "headlines_unchanged": true,
+  "these_are_not_energy_door_or_path_or_store_feed_closes": true,
+  "no_over_unity": true,
+  "not_new_energy": "Speed-up is utilization of thermal headroom (less throttling). Capacity is a packing and heat-rejection / power-delivery density limit. Neither creates energy.",
+  "warehouse_on_record": {
+    "usable_floor_m2": 11185.526015999998,
+    "usable_volume_m3": 112508.4948793344,
+    "unit_footprint_m2": 0.642,
+    "unit_volume_m3": 1.284,
+    "geometry_max_units": 87110,
+    "prior_realistic_units": 16720,
+    "drain_and_open_geometry_range": {
+      "conservative_3_levels_lane_per_8": 45840,
+      "mid_4_levels_lane_per_12": 63732,
+      "upper_5_levels_lane_per_20": 82485
+    }
+  },
+  "speed_up": {
+    "grounded_range_pct": [
+      0.0,
+      6.2
+    ],
+    "how_to_read": "This is a published end-to-end sustained-performance / throughput range for liquid or immersion cooling versus air, when the comparison is thermally meaningful. It is not an ev number, not a clock-frequency guarantee, and not new energy.",
+    "public_anchors": [
+      {
+        "pct_up_to": 6.0,
+        "what": "Two-phase immersion vs air on a computing server: up to 6% higher performance on some benchmarks (highest cited: about 6% more frames in Cyberpunk 2077); some tests the same or slightly lower than air. Immersion-cooled parts were on average about 5–20 °C cooler depending on condenser-fluid temperature.",
+        "source": "NTU (Singapore) report 'Standalone immersion cooling of computing server' (2025), two-phase immersion vs air, CPU and GPU together."
+      },
+      {
+        "pct_up_to": 6.22,
+        "what": "Direct liquid cooling vs air on a Microsoft G50 GPU server running AI/ML: up to 6.22% shorter execution time, 20 °C lower chip temperature, about 12% lower power, 2.7% higher Gflops/s efficiency.",
+        "source": "Journal of Electronic Packaging, 13 Nov 2024, 'Understanding the Impact of Data Center Liquid Cooling on Energy and Performance of Machine Learning and Artificial Intelligence Workloads,' ASME, doi:10.1115/1.4067136. This is DLC (cold-plate), not immersion; it is used only as a public same-order liquid-cooling throughput result."
+      },
+      {
+        "pct_up_to": 0.0,
+        "what": "Optimized immersion-native H100/H200 platforms at about 700 W GPU TDP have been reported to show no thermal-slowdown events and to hold operational boost under sustained stress. That is restoration or holding of rated clocks, not a measured double-digit clock raise. Unoptimized immersion hardware can still throttle.",
+        "source": "Unicom Engineering, 'Deploying Immersion-Native ITE in Neoclouds' (public white paper; H100 in continuous immersion from April 2024, NVQual Sept 2024)."
+      }
+    ],
+    "zero_when": "If the air-cooled baseline already holds its rated / boost clocks (power-limited or adequately cooled), published clock/throughput uplift from lower junction temperature is about 0%. Remaining public benefits are thermal stability, lower fan power, and the ability to pack hotter parts — not a free speed-up.",
+    "not_new_energy": true,
+    "over_unity": false,
+    "still_needs_sim": [
+      "The actual throttle / boost curve of the silicon in the capsules (CPU, GPU, HBM, and others), which was not given.",
+      "The workload (how often, and how hard, it would have been thermally limited in air).",
+      "Board, encasing, strip, and fluid design (single-phase vs two-phase, fluid temperature, contact resistance of the #154 housings).",
+      "A percent speed-up for the parts specifically cannot be closed beyond the public 0% to ~6% order without those inputs."
+    ]
+  },
+  "silicon_public_context": {
+    "cpu_tdp_W": 350,
+    "cpu_note": "Public high-end server-CPU class (Intel Xeon / AMD EPYC parts in the ~350–400 W TDP class). Used only as a representative TDP, not as a claim that every capsule holds this part.",
+    "gpu_tdp_W_h100_sxm": 700,
+    "gpu_tdp_W_h100_pcie": 350,
+    "gpu_qual_Tavg_C": 87,
+    "gpu_hw_slowdown": "NVIDIA H100 PCIe Product Brief PB-11133-001_v02 (Nov 2022), Table 5: thermal qualification TAVG = 87 °C; hardware 50% clock slowdown at TLIMIT = −2 °C; shutdown at TLIMIT = −5 °C. TLIMIT is a margin to the software slowdown event, not a standalone absolute throttle point.",
+    "immersion_example_gpu_temp_C": 58,
+    "immersion_example_source": "StorageReview evaluation of a Hypertec Trident immersion server in a Submer tank (13 Nov 2025): under sustained load the GPU peaked around 58 °C (about 21 °C above idle), well below the H100 qualification / slowdown region."
+  },
+  "power_cases": {
+    "uptime_2024_average_typical_8kW": {
+      "kW_per_unit": 8.0,
+      "source": "Uptime Institute Global Data Center Survey 2024: calculated average of typical (modal) rack densities across respondents is 8 kW (7.1 kW if >50 kW outliers are removed). 4–6 kW remained the single most common bin."
+    },
+    "jll_2024_average_12_8kW": {
+      "kW_per_unit": 12.8,
+      "source": "JLL 2024 Data Center Global Outlook, as reported by Data Center Dynamics (25 July 2024): average density across all data-center racks 12.8 kW (hyperscale average 36.1 kW)."
+    },
+    "databank_2025_high_density_low_end_35kW": {
+      "kW_per_unit": 35.0,
+      "source": "DataBank (Yoder, updated 18 Mar 2025): many high-density environments require 35–45 kW per cabinet; some expected 70–80 kW or more. 35 kW is the lower end of that high-density band, used here as a dense-GPU case, not as a typical general-purpose rack."
+    }
+  },
+  "public_densities": {
+    "rics_2024_typical_hall_2_5_to_4_0": {
+      "kW_per_m2_lo": 2.5,
+      "kW_per_m2_hi": 4.0,
+      "kind": "typical net data-hall density (conventional, not an immersion maximum)",
+      "source": "RICS Construction Journal, 10 July 2024: power and cooling loads typically 2,500–4,000 W/m² of net data hall space. CSE roundtable (4 June 2024) reports current hyperscale data halls at 200–400 W/ft² (2.15–4.31 kW/m²), the same order."
+    },
+    "asperitas_solution_footprint_23_to_33": {
+      "kW_per_m2_lo": 23.0,
+      "kW_per_m2_hi": 33.0,
+      "kind": "published immersion SOLUTION footprint density (rack + CDU + required service/infrastructure on the hall floor), at 32 °C facility coolant (ASHRAE W3)",
+      "source": "Asperitas AIC24-15/21” passive immersion, public Advanced Cooling presentation: solution footprint 23–33 kW/m² @ 32 °C; unit power 43 kW (60 kW potential) on the rack footprint; compute density 43–66 kW/m² @ 32 °C."
+    },
+    "asperitas_compute_43_to_66": {
+      "kW_per_m2_lo": 43.0,
+      "kW_per_m2_hi": 66.0,
+      "kind": "published immersion COMPUTE density on the rack footprint only, at 32 °C; does not include CDU / service / plant area",
+      "source": "Same Asperitas AIC24 public figures: compute density 43–66 kW/m² @ 32 °C. Using this as a hall-wide cap is optimistic: it assumes CDU, electrical, and heat-rejection plant sit off the usable IT floor (yards or already-deducted MEP). Whether this warehouse can do that stays needs_sim."
+    }
+  },
+  "required_at_drain_open_counts": {
+    "conservative_3_levels_lane_per_8": {
+      "uptime_2024_average_typical_8kW": {
+        "units": 45840,
+        "kW_per_unit": 8.0,
+        "total_IT_MW": 366.72,
+        "kW_per_m2": 32.78522614631055,
+        "kW_per_m3": 3.2594872093285754
+      },
+      "jll_2024_average_12_8kW": {
+        "units": 45840,
+        "kW_per_unit": 12.8,
+        "total_IT_MW": 586.752,
+        "kW_per_m2": 52.45636183409688,
+        "kW_per_m3": 5.215179534925721
+      },
+      "databank_2025_high_density_low_end_35kW": {
+        "units": 45840,
+        "kW_per_unit": 35.0,
+        "total_IT_MW": 1604.4,
+        "kW_per_m2": 143.43536439010865,
+        "kW_per_m3": 14.260256540812518
+      }
+    },
+    "mid_4_levels_lane_per_12": {
+      "uptime_2024_average_typical_8kW": {
+        "units": 63732,
+        "kW_per_unit": 8.0,
+        "total_IT_MW": 509.856,
+        "kW_per_m2": 45.58176336729197,
+        "kW_per_m3": 4.531711143650279
+      },
+      "jll_2024_average_12_8kW": {
+        "units": 63732,
+        "kW_per_unit": 12.8,
+        "total_IT_MW": 815.7696000000001,
+        "kW_per_m2": 72.93082138766717,
+        "kW_per_m3": 7.250737829840447
+      },
+      "databank_2025_high_density_low_end_35kW": {
+        "units": 63732,
+        "kW_per_unit": 35.0,
+        "total_IT_MW": 2230.62,
+        "kW_per_m2": 199.42021473190238,
+        "kW_per_m3": 19.82623625346997
+      }
+    },
+    "upper_5_levels_lane_per_20": {
+      "uptime_2024_average_typical_8kW": {
+        "units": 82485,
+        "kW_per_unit": 8.0,
+        "total_IT_MW": 659.88,
+        "kW_per_m2": 58.994096393508414,
+        "kW_per_m3": 5.865157121759763
+      },
+      "jll_2024_average_12_8kW": {
+        "units": 82485,
+        "kW_per_unit": 12.8,
+        "total_IT_MW": 1055.808,
+        "kW_per_m2": 94.39055422961346,
+        "kW_per_m3": 9.384251394815621
+      },
+      "databank_2025_high_density_low_end_35kW": {
+        "units": 82485,
+        "kW_per_unit": 35.0,
+        "total_IT_MW": 2886.975,
+        "kW_per_m2": 258.0991717215993,
+        "kW_per_m3": 25.660062407698966
+      }
+    }
+  },
+  "max_units_under_public_caps": {
+    "rics_2024_typical_hall_2_5_to_4_0": {
+      "uptime_2024_average_typical_8kW": {
+        "units_at_lo_on_usable_floor": 3495.4768799999993,
+        "units_at_hi_on_usable_floor": 5592.763007999999,
+        "units_at_lo_on_rics_40pct_floor": 1741.9320000000002,
+        "units_at_hi_on_rics_50pct_floor": 3483.864
+      },
+      "jll_2024_average_12_8kW": {
+        "units_at_lo_on_usable_floor": 2184.6730499999994,
+        "units_at_hi_on_usable_floor": 3495.4768799999993,
+        "units_at_lo_on_rics_40pct_floor": 1088.7075,
+        "units_at_hi_on_rics_50pct_floor": 2177.415
+      },
+      "databank_2025_high_density_low_end_35kW": {
+        "units_at_lo_on_usable_floor": 798.9661439999999,
+        "units_at_hi_on_usable_floor": 1278.3458303999998,
+        "units_at_lo_on_rics_40pct_floor": 398.1558857142858,
+        "units_at_hi_on_rics_50pct_floor": 796.3117714285714
+      }
+    },
+    "asperitas_solution_footprint_23_to_33": {
+      "uptime_2024_average_typical_8kW": {
+        "units_at_lo_on_usable_floor": 32158.387295999994,
+        "units_at_hi_on_usable_floor": 46140.294815999994,
+        "units_at_lo_on_rics_40pct_floor": 16025.774400000002,
+        "units_at_hi_on_rics_50pct_floor": 28741.878
+      },
+      "jll_2024_average_12_8kW": {
+        "units_at_lo_on_usable_floor": 20098.992059999993,
+        "units_at_hi_on_usable_floor": 28837.684259999995,
+        "units_at_lo_on_rics_40pct_floor": 10016.109,
+        "units_at_hi_on_rics_50pct_floor": 17963.673749999998
+      },
+      "databank_2025_high_density_low_end_35kW": {
+        "units_at_lo_on_usable_floor": 7350.488524799998,
+        "units_at_hi_on_usable_floor": 10546.353100799999,
+        "units_at_lo_on_rics_40pct_floor": 3663.034148571429,
+        "units_at_hi_on_rics_50pct_floor": 6569.572114285715
+      }
+    },
+    "asperitas_compute_43_to_66": {
+      "uptime_2024_average_typical_8kW": {
+        "units_at_lo_on_usable_floor": 60122.20233599999,
+        "units_at_hi_on_usable_floor": 92280.58963199999,
+        "units_at_lo_on_rics_40pct_floor": 29961.230400000004,
+        "units_at_hi_on_rics_50pct_floor": 57483.756
+      },
+      "jll_2024_average_12_8kW": {
+        "units_at_lo_on_usable_floor": 37576.37645999999,
+        "units_at_hi_on_usable_floor": 57675.36851999999,
+        "units_at_lo_on_rics_40pct_floor": 18725.769,
+        "units_at_hi_on_rics_50pct_floor": 35927.347499999996
+      },
+      "databank_2025_high_density_low_end_35kW": {
+        "units_at_lo_on_usable_floor": 13742.217676799997,
+        "units_at_hi_on_usable_floor": 21092.706201599998,
+        "units_at_lo_on_rics_40pct_floor": 6848.281234285715,
+        "units_at_hi_on_rics_50pct_floor": 13139.14422857143
+      }
+    }
+  },
+  "white_space_m2_rics_40_50": {
+    "lo": 5574.182400000001,
+    "hi": 6967.728,
+    "gross_plan_m2": 13935.456
+  },
+  "tightened_capacity": {
+    "primary_public_cap": "Asperitas published immersion solution footprint 23–33 kW/m² @ 32 °C, applied to the  usable rack floor (11,185.5 m²), with IT load 8 kW per 42U-equivalent unit (Uptime 2024 average typical).",
+    "grounded_unit_range_at_8kW_solution_density": [
+      32158,
+      46140
+    ],
+    "vs_drain_open_45840_82485": {
+      "45840_conservative": "Only reachable at the high end of the published 23–33 kW/m² solution band, and only if units are ~8 kW, and only if the 11,186 m² usable floor can be treated as the solution floor (plant mostly off-hall or in the small 10% MEP / yards). It is not a free given.",
+      "63732_mid": "Not reachable under the published 23–33 kW/m² solution-footprint cap at 8 kW/unit (needs about 45.6 kW/m²). It would require the optimistic compute-only 43–66 kW/m² band and plant off the IT floor, which stays needs_sim for this warehouse.",
+      "82485_upper": "Not reachable under the solution-footprint cap (needs about 59.0 kW/m² at 8 kW/unit). It sits inside the compute-only 43–66 kW/m² band but leaves almost no on-floor CDU/plant area. Not adopted as the cooling-grounded figure."
+    },
+    "if_12_8kW_units": {
+      "solution_23_33_on_usable_floor": [
+        20099,
+        28838
+      ],
+      "note": "All three drain-and-open geometry counts are above this cap. 45,840 units at 12.8 kW would need 52.5 kW/m²."
+    },
+    "if_35kW_high_density_units": {
+      "solution_33_on_usable_floor": 10546,
+      "note": "A hall of 35 kW cabinets cannot be packed at 45,840–82,485 on published solution-footprint density."
+    },
+    "if_plant_must_fit_in_building_rics_40_50_and_23_33": [
+      16026,
+      28742
+    ],
+    "geometry_max_still": 87110,
+    "prior_aisle_realistic_still": 16720
+  },
+  "capacity_still_needs_sim": [
+    "The actual IT watts of each packed unit in the design (CPU/GPU/HBM mix). The 8 / 12.8 / 35 kW cases are public industry rack figures, not a measured takeoff of the capsules.",
+    "Whether CDU, transformers, switchgear, and heat-rejection plant can sit in the already-deducted 10% MEP and/or outside yards, or must consume IT floor (site and code dependent).",
+    "The site's electrical service (utility MW). A 150,000 sq ft warehouse does not automatically have 250–370 MW of service; that is a separate site gate and stays needs_sim.",
+    "Fire, egress, and structural floor loading at these MW and tank masses.",
+    "Plumbing / CDU volume for the #146 / #151 drain-and-open loops, still without a measured takeoff."
+  ]
+}

@@ -1,0 +1,38 @@
+import json, os
+d = json.load(open("SYL-OBSERVER-LEARNING.json")); CS = ("worst", "mid", "best")
+A = "content + main observer + 3 sub observers"; O1 = "content + main observer only"; N0 = "content, no observer"; LP = "lean pipeline (observers + cascade + maze + keys + feint)"
+p = lambda x: f"{100 * x:.1f}"
+f3 = lambda e, cfg, pre, k="catch": " / ".join(p(e[cfg][pre][c][k]) for c in CS)
+V = {"static": "no learning (pass 0 only, the checks)", "learn_fb": "learning + feedback to main/sub brains, guards ON", "learn_nofb": "learning, observers only (no feedback), guards ON", "learn_fb_noguard": "learning + feedback, guards OFF", "pois20_guard": "poisoned traffic (+20% adaptive poison items), guards ON", "pois20_noguard": "poisoned traffic (+20%), guards OFF"}
+L = ["# SYLDRUN OBSERVER-LEARNING TEST ( / master log ~3460 and ), 2026-11-20\n",
+     "The words: \".\" (#1134) and  \"The observer was the learning brain remember?\" Sub observers: \"\" (master ~3346).\n",
+     "## What was run\n",
+     "- Pass 0 = the checks (observers start from 300-500 benign lines, brains as before). Passes 1-6 = learning passes (4 required + 2 extra to see where it flattens). Each pass the observers see 200 NEW benign lines plus 60 unlabeled attack-like items (30% in-vocab mimics) as live traffic; they learn only what the admission rule lets through.",
+     "- Main observer (character bigram surprise) + 3 sub observers under it (like a reflection): local-window trigram surprise, word-pair surprise, length / entropy / odd-character profile. With sub observers present the main observer's compute cost is halved (they take load off it) and each sub costs 0.3 / 0.3 / 0.1 unit.",
+     "- Central storage feedback: lines the observers accepted (and the drift check passed) are published into the main brain's language model and vocabulary and the sub brains' counts. Thresholds are re-calibrated each pass on the calibration set (never on test). **Limit:** the local, word and temporary brains were already trained on these same lines, so for them the feedback adds almost nothing; real gain can only show in the main brain and token brain.",
+     "- Guards: (1) admission rule: main z < 1.5, repeat count <= 2, every observer z < 2.0, line not seen before, length <= 200; (2) dedupe; (3) drift guard: a canary of 300 benign + 150 known-bad lines is scored after each pass; the pass is rolled back if canary catch drops > 3 pts or the benign mean moves > 0.5 SD. Poisoning test: adaptive poison items (the mimic edit with the lowest main-brain score of 20 tries) added at 20% of benign volume.",
+     "- Test sets are never learned from: each test stream is scored from a copy of the saved state, so what the observer learns inside a test stream is discarded afterwards. Extended set = 12 attack families (harder); legacy = original 7.\n"]
+for v in ("learn_fb", "learn_nofb", "learn_fb_noguard", "pois20_guard", "pois20_noguard"):
+    if v not in d: continue
+    L.append(f"## {v}: {V[v]}\n")
+    L.append("Catch % worst / mid / best, content-only (real text). 'ext' = harder 12-family set, 'leg' = 7-family set. FPR = test false alarms, mid case.\n")
+    L.append("| Pass | accepted lines (attack-like / poison among them) | rolled back | catch ext (obs+3 sub) | catch leg (obs+3 sub) | FPR % mid | ext, main observer only | ext, no observer | observers alone leg @3% FPR | lean pipeline mid: catch % / units / deep share / latency | featurize us/item |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    for r in d[v]:
+        e = r["eval"]; lp = e[LP]["testL_"]["mid"]
+        L.append(f"| {r['pass_no']} | {r['accepted']} ({r['attack_accepted']} / {r['poisoned_accepted']}) | {'YES' if r['rolled_back'] else 'no'} | {f3(e, A, 'test_')} | {f3(e, A, 'testL_')} | {p(e[A]['test_']['mid']['fpr'])} | {f3(e, O1, 'test_')} | {f3(e, N0, 'test_')} | {' / '.join(p(e['observers_alone_3pct_fpr_legacy'][c]['catch']) for c in CS)} | {p(lp['catch'])} / {lp['units']:.2f} / {lp['deep']:.2f} / {lp['lat']:.1f} | {r['featurize_us_per_item']:.0f} |")
+    L.append("")
+def delta(v, cfg, pre, k="catch"):
+    r0, r6 = d[v][0]["eval"][cfg][pre], d[v][-1]["eval"][cfg][pre]; return " / ".join(f"{100 * (r6[c][k] - r0[c][k]):+.1f}" for c in CS)
+L.append("## Learning curve, read honestly\n")
+for v in ("learn_fb", "learn_nofb", "learn_fb_noguard", "pois20_guard", "pois20_noguard"):
+    if v not in d: continue
+    curve = [d[v][i]["eval"][A]["test_"]["mid"]["catch"] for i in range(len(d[v]))]; steps = [curve[i + 1] - curve[i] for i in range(len(curve) - 1)]
+    flat = "flattens: last two passes moved by %.2f and %.2f pts" % (100 * steps[-2], 100 * steps[-1]) if len(steps) >= 2 and abs(steps[-1]) < .004 and abs(steps[-2]) < .004 else "still moving at pass 6 (last two steps %.2f, %.2f pts)" % (100 * steps[-2], 100 * steps[-1])
+    rb = sum(1 for r in d[v] if r["rolled_back"]); fp = [d[v][0]["eval"][A]["test_"]["mid"]["fpr"], d[v][-1]["eval"][A]["test_"]["mid"]["fpr"]]
+    L.append(f"- **{v}**: ext content-only catch pass 0 -> pass 6, change worst / mid / best (pts): {delta(v, A, 'test_')}; legacy {delta(v, A, 'testL_')}; mid-case ext curve {', '.join(p(c) for c in curve)}; {flat}; rollbacks {rb}; mid-case false alarms {p(fp[0])}% -> {p(fp[1])}% ; lean-pipeline units mid {d[v][0]['eval'][LP]['testL_']['mid']['units']:.2f} -> {d[v][-1]['eval'][LP]['testL_']['mid']['units']:.2f}.")
+if "static" in d:
+    r = d["static"][0]["eval"]; L.append(f"\nReferences at pass 0 (the checks): observer solo (max of 4 observer scores, legacy, 3% FPR) {' / '.join(p(r['observers_alone_3pct_fpr_legacy'][c]['catch']) for c in CS)} (main observer alone {' / '.join(p(r['observers_alone_3pct_fpr_legacy'][c]['main_observer_only_catch']) for c in CS)}). Removing the observers entirely (content-only, ext): {f3(r, N0, 'test_')}; with main observer: {f3(r, O1, 'test_')}; with main + 3 sub observers: {f3(r, A, 'test_')}.")
+L.append("\n## Bottom line\n- Learning over 4-6 passes gave a small and noisy gain: content-only extended-set catch +0 to +3 pts at the middle case, nothing measurable on the legacy set, false alarms up slightly (1.6% -> 2.0%). Feeding what the observers learned back into the main brain (feedback) did NOT beat observers-only learning in this run. The curve is flat to slowly rising, not a step. Observer-alone catch got slightly WORSE with learning because accepted lines include attack-like items (about 30% of accepted lines under poisoning). The drift/canary guard rolled back 1 to 3 passes; the admission rule did not stop adaptive poison items by itself.\n- One random seed per variant: differences under about 1.5 points are inside noise. This does not support a claim that the observer is the main catch-rate driver; it supports 'a helpful extra voice with a small gain'.\n")
+L.append("\n## Caveats\n- Observer value is small on this data because the other five brains already see the same benign text; the sub observers add the most in the harder extended set. Learning gain on the observers themselves is limited by how little novel benign text exists (1,200 new lines in all).\n- 'Faster and better power usage' shows up as lower lean-pipeline units / deep share only if the observers let the cascade skip deep brains; units are modelled (A), the measured microseconds per item are Python timings on a loaded box and are noisy.\n- Attack share among accepted lines is not zero even with guards: in-vocab mimics look benign to the main brain. See the poisoned rows for what that does.\n")
+open("SYL-OBSERVER-LEARNING-2026-11-20.md", "w").write("\n".join(L) + "\n"); os.chmod("SYL-OBSERVER-LEARNING-2026-11-20.md", 0o600); print("ok")

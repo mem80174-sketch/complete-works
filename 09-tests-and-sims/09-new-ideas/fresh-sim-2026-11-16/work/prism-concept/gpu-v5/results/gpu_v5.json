@@ -1,0 +1,1661 @@
+{
+ "sources": {
+  "blackwell": "nvidia.com Blackwell: 2 reticle dies, 208 B transistors, 10 TB/s NV-HBI; GB200 NVL72 page: 20 PF FP4 sparse / 8 TB/s HBM3E per GPU; TDP ~1,000-1,200 W (The Register)",
+  "rubin": "nvidia.com HGX page: Rubin 50 PF NVFP4 sparse / 35 PF dense, 288 GB HBM4, 22 TB/s (shipping 19.2 TB/s per ServeTheHome); ~1.8 kW guidance (Tom's Hardware); 45 C inlet",
+  "wires": "Dally et al. VLSI 2018 (NVIDIA): on-chip wires 20-40 fJ/bit-mm, average Manhattan distance 20 mm on a large chip",
+  "movement_share": "SC'25 (ACM 10.1145/3712285.3759815): data movement 40-60 % of A100 power on 3 of 5 apps, control plane is a big part; ASAP 2024: data movement 60-84 % of dynamic energy, DRAM largest"
+ },
+ "split": {
+  "static": 0.25,
+  "arith": 0.3,
+  "move_hbm": 0.18,
+  "move_global": 0.135,
+  "move_local": 0.135
+ },
+ "gpu_loop": [
+  {
+   "d0": 40,
+   "gate": false,
+   "total": 0.1634,
+   "global_frac_saved": 0.0,
+   "e_opt_pJ": 0.205,
+   "breakeven_mm": 6.8,
+   "same_power_perf_x": 1.279
+  },
+  {
+   "d0": 40,
+   "gate": true,
+   "total": 0.1634,
+   "global_frac_saved": 0.0,
+   "e_opt_pJ": 0.151,
+   "breakeven_mm": 5.0,
+   "same_power_perf_x": 1.279
+  },
+  {
+   "d0": 20,
+   "gate": false,
+   "total": 0.2369,
+   "global_frac_saved": 0.579,
+   "e_opt_pJ": 0.205,
+   "breakeven_mm": 6.8,
+   "same_power_perf_x": 1.462
+  },
+  {
+   "d0": 20,
+   "gate": true,
+   "total": 0.2426,
+   "global_frac_saved": 0.624,
+   "e_opt_pJ": 0.151,
+   "breakeven_mm": 5.0,
+   "same_power_perf_x": 1.478
+  },
+  {
+   "d0": 15,
+   "gate": false,
+   "total": 0.2454,
+   "global_frac_saved": 0.646,
+   "e_opt_pJ": 0.205,
+   "breakeven_mm": 6.8,
+   "same_power_perf_x": 1.486
+  },
+  {
+   "d0": 15,
+   "gate": true,
+   "total": 0.2525,
+   "global_frac_saved": 0.702,
+   "e_opt_pJ": 0.151,
+   "breakeven_mm": 5.0,
+   "same_power_perf_x": 1.508
+  },
+  {
+   "d0": 10,
+   "gate": false,
+   "total": 0.2499,
+   "global_frac_saved": 0.681,
+   "e_opt_pJ": 0.205,
+   "breakeven_mm": 6.8,
+   "same_power_perf_x": 1.5
+  },
+  {
+   "d0": 10,
+   "gate": true,
+   "total": 0.2584,
+   "global_frac_saved": 0.748,
+   "e_opt_pJ": 0.151,
+   "breakeven_mm": 5.0,
+   "same_power_perf_x": 1.526
+  },
+  {
+   "d0": 7.5,
+   "gate": false,
+   "total": 0.2506,
+   "global_frac_saved": 0.687,
+   "e_opt_pJ": 0.205,
+   "breakeven_mm": 6.8,
+   "same_power_perf_x": 1.502
+  },
+  {
+   "d0": 7.5,
+   "gate": true,
+   "total": 0.2599,
+   "global_frac_saved": 0.76,
+   "e_opt_pJ": 0.151,
+   "breakeven_mm": 5.0,
+   "same_power_perf_x": 1.53
+  },
+  {
+   "d0": 6,
+   "gate": false,
+   "total": 0.2507,
+   "global_frac_saved": 0.687,
+   "e_opt_pJ": 0.205,
+   "breakeven_mm": 6.8,
+   "same_power_perf_x": 1.502
+  },
+  {
+   "d0": 6,
+   "gate": true,
+   "total": 0.2603,
+   "global_frac_saved": 0.763,
+   "e_opt_pJ": 0.151,
+   "breakeven_mm": 5.0,
+   "same_power_perf_x": 1.532
+  },
+  {
+   "d0": 5,
+   "gate": false,
+   "total": 0.2507,
+   "global_frac_saved": 0.687,
+   "e_opt_pJ": 0.205,
+   "breakeven_mm": 6.8,
+   "same_power_perf_x": 1.502
+  },
+  {
+   "d0": 5,
+   "gate": true,
+   "total": 0.2604,
+   "global_frac_saved": 0.764,
+   "e_opt_pJ": 0.151,
+   "breakeven_mm": 5.0,
+   "same_power_perf_x": 1.532
+  },
+  {
+   "d0": 4,
+   "gate": false,
+   "total": 0.2507,
+   "global_frac_saved": 0.687,
+   "e_opt_pJ": 0.205,
+   "breakeven_mm": 6.8,
+   "same_power_perf_x": 1.502
+  },
+  {
+   "d0": 4,
+   "gate": true,
+   "total": 0.2604,
+   "global_frac_saved": 0.764,
+   "e_opt_pJ": 0.151,
+   "breakeven_mm": 5.0,
+   "same_power_perf_x": 1.532
+  }
+ ],
+ "gpu_best": {
+  "d0": 10,
+  "gate": true,
+  "total": 0.2584,
+  "global_frac_saved": 0.748,
+  "e_opt_pJ": 0.151,
+  "breakeven_mm": 5.0,
+  "same_power_perf_x": 1.526
+ },
+ "tiers": {
+  "T1 Edge": {
+   "gpu": 130,
+   "around": 2,
+   "cap": 0.6,
+   "ext": false
+  },
+  "T2 Workstation": {
+   "gpu": 600,
+   "around": 4,
+   "cap": 2.0,
+   "ext": false
+  },
+  "T3 Datacentre": {
+   "gpu": 1200,
+   "around": 8,
+   "cap": 8.0,
+   "ext": true
+  },
+  "T4 Hyperscale": {
+   "gpu": 1800,
+   "around": 12,
+   "cap": null,
+   "ext": true
+  }
+ },
+ "t4cap": {
+  "Value": 12.0,
+  "Middle": 25.0,
+  "Best": null
+ },
+ "cells": {
+  "Gen-1|Value|T1 Edge": {
+   "gpu_W": 96,
+   "cap_kW": 0.6,
+   "knobs": {
+    "cool": "C1",
+    "rateP": 18,
+    "lam": 32,
+    "rows": 1,
+    "around": 2,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.15,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 2560,
+     "rate": 16,
+     "towers": 2,
+     "pkg_TBs": 10.2,
+     "x_RubinHBM4": 0.5,
+     "pkg_kW": 0.39,
+     "wall_kW": 0.39,
+     "margin": 66.5,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 3072,
+     "rate": 17,
+     "towers": 2,
+     "pkg_TBs": 13.1,
+     "x_RubinHBM4": 0.7,
+     "pkg_kW": 0.47,
+     "wall_kW": 0.47,
+     "margin": 53.1,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 3584,
+     "rate": 18,
+     "towers": 2,
+     "pkg_TBs": 16.1,
+     "x_RubinHBM4": 0.8,
+     "pkg_kW": 0.55,
+     "wall_kW": 0.55,
+     "margin": 47.3,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": [],
+   "recheck": "refit under 0.6 kW cap"
+  },
+  "Gen-1|Value|T2 Workstation": {
+   "gpu_W": 445,
+   "cap_kW": 2.0,
+   "knobs": {
+    "cool": "C1",
+    "rateP": 18,
+    "lam": 32,
+    "rows": 1,
+    "around": 4,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.15,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 4608,
+     "rate": 16,
+     "towers": 4,
+     "pkg_TBs": 36.9,
+     "x_RubinHBM4": 1.9,
+     "pkg_kW": 1.5,
+     "wall_kW": 1.5,
+     "margin": 39.7,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 5120,
+     "rate": 17,
+     "towers": 4,
+     "pkg_TBs": 43.5,
+     "x_RubinHBM4": 2.3,
+     "pkg_kW": 1.68,
+     "wall_kW": 1.68,
+     "margin": 21.8,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 5632,
+     "rate": 18,
+     "towers": 4,
+     "pkg_TBs": 50.7,
+     "x_RubinHBM4": 2.6,
+     "pkg_kW": 1.87,
+     "wall_kW": 1.87,
+     "margin": 17.2,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-1|Value|T3 Datacentre": {
+   "gpu_W": 890,
+   "cap_kW": 8.0,
+   "knobs": {
+    "cool": "C1",
+    "rateP": 18,
+    "lam": 32,
+    "rows": 1,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.15,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 4608,
+     "rate": 16,
+     "towers": 16,
+     "pkg_TBs": 147.5,
+     "x_RubinHBM4": 7.7,
+     "pkg_kW": 4.24,
+     "wall_kW": 5.07,
+     "margin": 39.5,
+     "margin_ontop": 72.4
+    },
+    "M": {
+     "bits": 5120,
+     "rate": 17,
+     "towers": 20,
+     "pkg_TBs": 217.6,
+     "x_RubinHBM4": 11.3,
+     "pkg_kW": 5.83,
+     "wall_kW": 7.04,
+     "margin": 21.4,
+     "margin_ontop": 64.1
+    },
+    "P": {
+     "bits": 5632,
+     "rate": 18,
+     "towers": 24,
+     "pkg_TBs": 304.1,
+     "x_RubinHBM4": 15.8,
+     "pkg_kW": 7.79,
+     "wall_kW": 9.36,
+     "margin": 16.9,
+     "margin_ontop": 62.1
+    }
+   },
+   "order_ok": true,
+   "loop": [
+    [
+     {
+      "around": 12
+     },
+     262,
+     393
+    ],
+    [
+     {
+      "topP": 12,
+      "intercept": 6.0
+     },
+     393,
+     669
+    ]
+   ]
+  },
+  "Gen-1|Value|T4 Hyperscale": {
+   "gpu_W": 1335,
+   "cap_kW": 12.0,
+   "knobs": {
+    "cool": "C1",
+    "rateP": 18,
+    "lam": 32,
+    "rows": 1,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.15,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 4608,
+     "rate": 16,
+     "towers": 16,
+     "pkg_TBs": 147.5,
+     "x_RubinHBM4": 7.7,
+     "pkg_kW": 4.69,
+     "wall_kW": 5.56,
+     "margin": 39.4,
+     "margin_ontop": 72.0
+    },
+    "M": {
+     "bits": 5120,
+     "rate": 17,
+     "towers": 20,
+     "pkg_TBs": 217.6,
+     "x_RubinHBM4": 11.3,
+     "pkg_kW": 6.28,
+     "wall_kW": 7.5,
+     "margin": 21.4,
+     "margin_ontop": 63.4
+    },
+    "P": {
+     "bits": 5632,
+     "rate": 18,
+     "towers": 24,
+     "pkg_TBs": 304.1,
+     "x_RubinHBM4": 15.8,
+     "pkg_kW": 8.23,
+     "wall_kW": 9.77,
+     "margin": 16.9,
+     "margin_ontop": 61.5
+    }
+   },
+   "order_ok": true,
+   "loop": [
+    [
+     {
+      "around": 12
+     },
+     262,
+     393
+    ],
+    [
+     {
+      "topP": 12,
+      "intercept": 6.0
+     },
+     393,
+     669
+    ]
+   ]
+  },
+  "Gen-1|Middle|T1 Edge": {
+   "gpu_W": 96,
+   "cap_kW": 0.6,
+   "knobs": {
+    "cool": "C4",
+    "rateP": 25,
+    "lam": 32,
+    "rows": 2,
+    "around": 2,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 2048,
+     "rate": 22,
+     "towers": 2,
+     "pkg_TBs": 11.3,
+     "x_RubinHBM4": 0.6,
+     "pkg_kW": 0.38,
+     "wall_kW": 0.38,
+     "margin": 91.9,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 2560,
+     "rate": 23,
+     "towers": 2,
+     "pkg_TBs": 14.7,
+     "x_RubinHBM4": 0.8,
+     "pkg_kW": 0.47,
+     "wall_kW": 0.47,
+     "margin": 88.4,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 3072,
+     "rate": 25,
+     "towers": 2,
+     "pkg_TBs": 19.2,
+     "x_RubinHBM4": 1.0,
+     "pkg_kW": 0.58,
+     "wall_kW": 0.58,
+     "margin": 86.2,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-1|Middle|T2 Workstation": {
+   "gpu_W": 445,
+   "cap_kW": 2.0,
+   "knobs": {
+    "cool": "C4",
+    "rateP": 25,
+    "lam": 32,
+    "rows": 2,
+    "around": 4,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 3584,
+     "rate": 22,
+     "towers": 4,
+     "pkg_TBs": 39.4,
+     "x_RubinHBM4": 2.1,
+     "pkg_kW": 1.44,
+     "wall_kW": 1.44,
+     "margin": 85.8,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 4096,
+     "rate": 23,
+     "towers": 4,
+     "pkg_TBs": 47.1,
+     "x_RubinHBM4": 2.5,
+     "pkg_kW": 1.64,
+     "wall_kW": 1.64,
+     "margin": 81.4,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 4608,
+     "rate": 25,
+     "towers": 4,
+     "pkg_TBs": 57.6,
+     "x_RubinHBM4": 3.0,
+     "pkg_kW": 1.89,
+     "wall_kW": 1.89,
+     "margin": 79.3,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-1|Middle|T3 Datacentre": {
+   "gpu_W": 890,
+   "cap_kW": 8.0,
+   "knobs": {
+    "cool": "C4",
+    "rateP": 25,
+    "lam": 32,
+    "rows": 2,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 3072,
+     "rate": 22,
+     "towers": 16,
+     "pkg_TBs": 135.2,
+     "x_RubinHBM4": 7.0,
+     "pkg_kW": 3.94,
+     "wall_kW": 4.42,
+     "margin": 87.8,
+     "margin_ontop": 90.0
+    },
+    "M": {
+     "bits": 3584,
+     "rate": 23,
+     "towers": 20,
+     "pkg_TBs": 206.1,
+     "x_RubinHBM4": 10.7,
+     "pkg_kW": 5.54,
+     "wall_kW": 6.22,
+     "margin": 83.6,
+     "margin_ontop": 87.8
+    },
+    "P": {
+     "bits": 4096,
+     "rate": 25,
+     "towers": 24,
+     "pkg_TBs": 307.2,
+     "x_RubinHBM4": 16.0,
+     "pkg_kW": 7.82,
+     "wall_kW": 8.77,
+     "margin": 81.5,
+     "margin_ontop": 86.2
+    }
+   },
+   "order_ok": true,
+   "loop": [
+    [
+     {
+      "around": 12
+     },
+     595,
+     648
+    ]
+   ]
+  },
+  "Gen-1|Middle|T4 Hyperscale": {
+   "gpu_W": 1335,
+   "cap_kW": 25.0,
+   "knobs": {
+    "cool": "C4",
+    "rateP": 25,
+    "lam": 32,
+    "rows": 2,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 12800,
+     "rate": 22,
+     "towers": 16,
+     "pkg_TBs": 563.2,
+     "x_RubinHBM4": 29.3,
+     "pkg_kW": 14.05,
+     "wall_kW": 16.0,
+     "margin": 49.1,
+     "margin_ontop": 61.9
+    },
+    "M": {
+     "bits": 13312,
+     "rate": 23,
+     "towers": 20,
+     "pkg_TBs": 765.4,
+     "x_RubinHBM4": 39.9,
+     "pkg_kW": 18.61,
+     "wall_kW": 21.04,
+     "margin": 39.2,
+     "margin_ontop": 54.4
+    },
+    "P": {
+     "bits": 13824,
+     "rate": 25,
+     "towers": 24,
+     "pkg_TBs": 1036.8,
+     "x_RubinHBM4": 54.0,
+     "pkg_kW": 24.72,
+     "wall_kW": 27.88,
+     "margin": 37.6,
+     "margin_ontop": 53.3
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-1|Best|T1 Edge": {
+   "gpu_W": 96,
+   "cap_kW": 0.6,
+   "knobs": {
+    "cool": "C5",
+    "rateP": 32,
+    "lam": 32,
+    "rows": 2,
+    "around": 2,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 1536,
+     "rate": 29,
+     "towers": 2,
+     "pkg_TBs": 11.1,
+     "x_RubinHBM4": 0.6,
+     "pkg_kW": 0.37,
+     "wall_kW": 0.37,
+     "margin": 96.5,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 2048,
+     "rate": 30,
+     "towers": 2,
+     "pkg_TBs": 15.4,
+     "x_RubinHBM4": 0.8,
+     "pkg_kW": 0.47,
+     "wall_kW": 0.47,
+     "margin": 94.7,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 2560,
+     "rate": 32,
+     "towers": 2,
+     "pkg_TBs": 20.5,
+     "x_RubinHBM4": 1.1,
+     "pkg_kW": 0.6,
+     "wall_kW": 0.6,
+     "margin": 93.5,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-1|Best|T2 Workstation": {
+   "gpu_W": 445,
+   "cap_kW": 2.0,
+   "knobs": {
+    "cool": "C5",
+    "rateP": 32,
+    "lam": 32,
+    "rows": 2,
+    "around": 4,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 2560,
+     "rate": 29,
+     "towers": 4,
+     "pkg_TBs": 37.1,
+     "x_RubinHBM4": 1.9,
+     "pkg_kW": 1.36,
+     "wall_kW": 1.36,
+     "margin": 94.1,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 3072,
+     "rate": 30,
+     "towers": 4,
+     "pkg_TBs": 46.1,
+     "x_RubinHBM4": 2.4,
+     "pkg_kW": 1.57,
+     "wall_kW": 1.57,
+     "margin": 92.0,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 3584,
+     "rate": 32,
+     "towers": 4,
+     "pkg_TBs": 57.3,
+     "x_RubinHBM4": 3.0,
+     "pkg_kW": 1.84,
+     "wall_kW": 1.84,
+     "margin": 91.0,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-1|Best|T3 Datacentre": {
+   "gpu_W": 890,
+   "cap_kW": 8.0,
+   "knobs": {
+    "cool": "C5",
+    "rateP": 32,
+    "lam": 32,
+    "rows": 2,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 2048,
+     "rate": 29,
+     "towers": 16,
+     "pkg_TBs": 118.8,
+     "x_RubinHBM4": 6.2,
+     "pkg_kW": 3.57,
+     "wall_kW": 3.92,
+     "margin": 95.3,
+     "margin_ontop": 90.0
+    },
+    "M": {
+     "bits": 2560,
+     "rate": 30,
+     "towers": 20,
+     "pkg_TBs": 192.0,
+     "x_RubinHBM4": 10.0,
+     "pkg_kW": 5.22,
+     "wall_kW": 5.77,
+     "margin": 93.3,
+     "margin_ontop": 90.0
+    },
+    "P": {
+     "bits": 3072,
+     "rate": 32,
+     "towers": 24,
+     "pkg_TBs": 294.9,
+     "x_RubinHBM4": 15.4,
+     "pkg_kW": 7.54,
+     "wall_kW": 8.32,
+     "margin": 92.2,
+     "margin_ontop": 90.0
+    }
+   },
+   "order_ok": true,
+   "loop": [
+    [
+     {
+      "around": 12
+     },
+     582,
+     606
+    ]
+   ]
+  },
+  "Gen-1|Best|T4 Hyperscale": {
+   "gpu_W": 1335,
+   "cap_kW": null,
+   "knobs": {
+    "cool": "C5",
+    "rateP": 32,
+    "lam": 32,
+    "rows": 2,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 31744,
+     "rate": 29,
+     "towers": 16,
+     "pkg_TBs": 1841.2,
+     "x_RubinHBM4": 95.9,
+     "pkg_kW": 42.87,
+     "wall_kW": 48.53,
+     "margin": 26.8,
+     "margin_ontop": 35.6
+    },
+    "M": {
+     "bits": 32256,
+     "rate": 30,
+     "towers": 20,
+     "pkg_TBs": 2419.2,
+     "x_RubinHBM4": 126.0,
+     "pkg_kW": 55.88,
+     "wall_kW": 62.87,
+     "margin": 15.5,
+     "margin_ontop": 25.5
+    },
+    "P": {
+     "bits": 32768,
+     "rate": 32,
+     "towers": 24,
+     "pkg_TBs": 3145.7,
+     "x_RubinHBM4": 163.8,
+     "pkg_kW": 72.22,
+     "wall_kW": 80.7,
+     "margin": 16.9,
+     "margin_ontop": 26.7
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-2|Value|T1 Edge": {
+   "gpu_W": 96,
+   "cap_kW": 0.6,
+   "knobs": {
+    "cool": "C2",
+    "rateP": 18,
+    "lam": 32,
+    "rows": 3,
+    "around": 2,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 11264,
+     "rate": 16,
+     "towers": 2,
+     "pkg_TBs": 45.1,
+     "x_RubinHBM4": 2.3,
+     "pkg_kW": 0.53,
+     "wall_kW": 0.53,
+     "margin": 78.9,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 11776,
+     "rate": 17,
+     "towers": 2,
+     "pkg_TBs": 50.0,
+     "x_RubinHBM4": 2.6,
+     "pkg_kW": 0.56,
+     "wall_kW": 0.56,
+     "margin": 74.3,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 12288,
+     "rate": 18,
+     "towers": 2,
+     "pkg_TBs": 55.3,
+     "x_RubinHBM4": 2.9,
+     "pkg_kW": 0.6,
+     "wall_kW": 0.6,
+     "margin": 74.2,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-2|Value|T2 Workstation": {
+   "gpu_W": 445,
+   "cap_kW": 2.0,
+   "knobs": {
+    "cool": "C2",
+    "rateP": 18,
+    "lam": 32,
+    "rows": 3,
+    "around": 4,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 17408,
+     "rate": 16,
+     "towers": 4,
+     "pkg_TBs": 139.3,
+     "x_RubinHBM4": 7.3,
+     "pkg_kW": 1.79,
+     "wall_kW": 1.79,
+     "margin": 67.3,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 17920,
+     "rate": 17,
+     "towers": 4,
+     "pkg_TBs": 152.3,
+     "x_RubinHBM4": 7.9,
+     "pkg_kW": 1.9,
+     "wall_kW": 1.9,
+     "margin": 60.8,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 18432,
+     "rate": 18,
+     "towers": 4,
+     "pkg_TBs": 165.9,
+     "x_RubinHBM4": 8.6,
+     "pkg_kW": 1.94,
+     "wall_kW": 1.94,
+     "margin": 61.3,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": [],
+   "recheck": "refit under 2.0 kW cap"
+  },
+  "Gen-2|Value|T3 Datacentre": {
+   "gpu_W": 890,
+   "cap_kW": 8.0,
+   "knobs": {
+    "cool": "C2",
+    "rateP": 18,
+    "lam": 32,
+    "rows": 3,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 22528,
+     "rate": 16,
+     "towers": 16,
+     "pkg_TBs": 720.9,
+     "x_RubinHBM4": 37.5,
+     "pkg_kW": 4.79,
+     "wall_kW": 7.72,
+     "margin": 57.0,
+     "margin_ontop": 78.7
+    },
+    "M": {
+     "bits": 23040,
+     "rate": 17,
+     "towers": 20,
+     "pkg_TBs": 979.2,
+     "x_RubinHBM4": 51.0,
+     "pkg_kW": 6.17,
+     "wall_kW": 9.9,
+     "margin": 48.8,
+     "margin_ontop": 74.5
+    },
+    "P": {
+     "bits": 23552,
+     "rate": 18,
+     "towers": 24,
+     "pkg_TBs": 1271.8,
+     "x_RubinHBM4": 66.2,
+     "pkg_kW": 7.74,
+     "wall_kW": 12.41,
+     "margin": 49.7,
+     "margin_ontop": 75.1
+    }
+   },
+   "order_ok": true,
+   "loop": [
+    [
+     {
+      "around": 12
+     },
+     1933,
+     2900
+    ],
+    [
+     {
+      "topP": 12,
+      "intercept": 6.0
+     },
+     2900,
+     3103
+    ]
+   ],
+   "recheck": "refit under 8.0 kW cap"
+  },
+  "Gen-2|Value|T4 Hyperscale": {
+   "gpu_W": 1335,
+   "cap_kW": 12.0,
+   "knobs": {
+    "cool": "C2",
+    "rateP": 18,
+    "lam": 32,
+    "rows": 3,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 35328,
+     "rate": 16,
+     "towers": 16,
+     "pkg_TBs": 1130.5,
+     "x_RubinHBM4": 58.9,
+     "pkg_kW": 7.45,
+     "wall_kW": 12.03,
+     "margin": 32.6,
+     "margin_ontop": 66.2
+    },
+    "M": {
+     "bits": 35840,
+     "rate": 17,
+     "towers": 20,
+     "pkg_TBs": 1523.2,
+     "x_RubinHBM4": 79.3,
+     "pkg_kW": 9.54,
+     "wall_kW": 15.21,
+     "margin": 20.5,
+     "margin_ontop": 59.8
+    },
+    "P": {
+     "bits": 36352,
+     "rate": 18,
+     "towers": 24,
+     "pkg_TBs": 1963.0,
+     "x_RubinHBM4": 102.2,
+     "pkg_kW": 11.89,
+     "wall_kW": 18.87,
+     "margin": 22.6,
+     "margin_ontop": 61.0
+    }
+   },
+   "order_ok": true,
+   "loop": [
+    [
+     {
+      "topP": 12,
+      "intercept": 6.0
+     },
+     2900,
+     4617
+    ]
+   ]
+  },
+  "Gen-2|Middle|T1 Edge": {
+   "gpu_W": 96,
+   "cap_kW": 0.6,
+   "knobs": {
+    "cool": "C4",
+    "rateP": 25,
+    "lam": 64,
+    "rows": 3,
+    "around": 2,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 7680,
+     "rate": 22,
+     "towers": 2,
+     "pkg_TBs": 42.2,
+     "x_RubinHBM4": 2.2,
+     "pkg_kW": 0.47,
+     "wall_kW": 0.47,
+     "margin": 93.3,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 8192,
+     "rate": 23,
+     "towers": 2,
+     "pkg_TBs": 47.1,
+     "x_RubinHBM4": 2.5,
+     "pkg_kW": 0.51,
+     "wall_kW": 0.51,
+     "margin": 91.8,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 8704,
+     "rate": 25,
+     "towers": 2,
+     "pkg_TBs": 54.4,
+     "x_RubinHBM4": 2.8,
+     "pkg_kW": 0.56,
+     "wall_kW": 0.56,
+     "margin": 91.5,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": [],
+   "recheck": "refit under 0.6 kW cap"
+  },
+  "Gen-2|Middle|T2 Workstation": {
+   "gpu_W": 445,
+   "cap_kW": 2.0,
+   "knobs": {
+    "cool": "C4",
+    "rateP": 25,
+    "lam": 64,
+    "rows": 3,
+    "around": 4,
+    "topP": 0,
+    "inlet": 45,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 13312,
+     "rate": 22,
+     "towers": 4,
+     "pkg_TBs": 146.4,
+     "x_RubinHBM4": 7.6,
+     "pkg_kW": 1.75,
+     "wall_kW": 1.75,
+     "margin": 84.1,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 13824,
+     "rate": 23,
+     "towers": 4,
+     "pkg_TBs": 159.0,
+     "x_RubinHBM4": 8.3,
+     "pkg_kW": 1.83,
+     "wall_kW": 1.83,
+     "margin": 80.3,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 14336,
+     "rate": 25,
+     "towers": 4,
+     "pkg_TBs": 179.2,
+     "x_RubinHBM4": 9.3,
+     "pkg_kW": 1.96,
+     "wall_kW": 1.96,
+     "margin": 80.7,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": [
+    [
+     {
+      "inlet": 45
+     },
+     467,
+     485
+    ]
+   ]
+  },
+  "Gen-2|Middle|T3 Datacentre": {
+   "gpu_W": 890,
+   "cap_kW": 8.0,
+   "knobs": {
+    "cool": "C4",
+    "rateP": 25,
+    "lam": 64,
+    "rows": 3,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 16384,
+     "rate": 22,
+     "towers": 16,
+     "pkg_TBs": 720.9,
+     "x_RubinHBM4": 37.5,
+     "pkg_kW": 4.76,
+     "wall_kW": 7.26,
+     "margin": 85.4,
+     "margin_ontop": 89.4
+    },
+    "M": {
+     "bits": 16896,
+     "rate": 23,
+     "towers": 20,
+     "pkg_TBs": 971.5,
+     "x_RubinHBM4": 50.6,
+     "pkg_kW": 6.1,
+     "wall_kW": 9.36,
+     "margin": 82.7,
+     "margin_ontop": 87.4
+    },
+    "P": {
+     "bits": 17408,
+     "rate": 25,
+     "towers": 24,
+     "pkg_TBs": 1305.6,
+     "x_RubinHBM4": 68.0,
+     "pkg_kW": 7.87,
+     "wall_kW": 11.8,
+     "margin": 82.6,
+     "margin_ontop": 87.3
+    }
+   },
+   "order_ok": true,
+   "loop": [
+    [
+     {
+      "around": 12
+     },
+     2913,
+     2998
+    ]
+   ]
+  },
+  "Gen-2|Middle|T4 Hyperscale": {
+   "gpu_W": 1335,
+   "cap_kW": 25.0,
+   "knobs": {
+    "cool": "C4",
+    "rateP": 25,
+    "lam": 64,
+    "rows": 3,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 57856,
+     "rate": 22,
+     "towers": 16,
+     "pkg_TBs": 2545.7,
+     "x_RubinHBM4": 132.6,
+     "pkg_kW": 14.98,
+     "wall_kW": 23.35,
+     "margin": 48.7,
+     "margin_ontop": 62.5
+    },
+    "M": {
+     "bits": 58368,
+     "rate": 23,
+     "towers": 20,
+     "pkg_TBs": 3356.2,
+     "x_RubinHBM4": 174.8,
+     "pkg_kW": 19.32,
+     "wall_kW": 30.32,
+     "margin": 40.5,
+     "margin_ontop": 56.4
+    },
+    "P": {
+     "bits": 58880,
+     "rate": 25,
+     "towers": 24,
+     "pkg_TBs": 4416.0,
+     "x_RubinHBM4": 230.0,
+     "pkg_kW": 24.96,
+     "wall_kW": 38.76,
+     "margin": 40.9,
+     "margin_ontop": 56.7
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-2|Best|T1 Edge": {
+   "gpu_W": 96,
+   "cap_kW": 0.6,
+   "knobs": {
+    "cool": "C5",
+    "rateP": 32,
+    "lam": 128,
+    "rows": 3,
+    "around": 2,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 8192,
+     "rate": 29,
+     "towers": 2,
+     "pkg_TBs": 59.4,
+     "x_RubinHBM4": 3.1,
+     "pkg_kW": 0.51,
+     "wall_kW": 0.51,
+     "margin": 95.9,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 8704,
+     "rate": 30,
+     "towers": 2,
+     "pkg_TBs": 65.3,
+     "x_RubinHBM4": 3.4,
+     "pkg_kW": 0.55,
+     "wall_kW": 0.55,
+     "margin": 95.0,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 9216,
+     "rate": 32,
+     "towers": 2,
+     "pkg_TBs": 73.7,
+     "x_RubinHBM4": 3.8,
+     "pkg_kW": 0.59,
+     "wall_kW": 0.59,
+     "margin": 94.9,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-2|Best|T2 Workstation": {
+   "gpu_W": 445,
+   "cap_kW": 2.0,
+   "knobs": {
+    "cool": "C5",
+    "rateP": 32,
+    "lam": 128,
+    "rows": 3,
+    "around": 4,
+    "topP": 0,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": false
+   },
+   "family": {
+    "C": {
+     "bits": 13312,
+     "rate": 29,
+     "towers": 4,
+     "pkg_TBs": 193.0,
+     "x_RubinHBM4": 10.1,
+     "pkg_kW": 1.79,
+     "wall_kW": 1.79,
+     "margin": 93.3,
+     "margin_ontop": null
+    },
+    "M": {
+     "bits": 13824,
+     "rate": 30,
+     "towers": 4,
+     "pkg_TBs": 207.4,
+     "x_RubinHBM4": 10.8,
+     "pkg_kW": 1.87,
+     "wall_kW": 1.87,
+     "margin": 92.1,
+     "margin_ontop": null
+    },
+    "P": {
+     "bits": 14336,
+     "rate": 32,
+     "towers": 4,
+     "pkg_TBs": 229.4,
+     "x_RubinHBM4": 11.9,
+     "pkg_kW": 2.0,
+     "wall_kW": 2.0,
+     "margin": 92.1,
+     "margin_ontop": null
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  },
+  "Gen-2|Best|T3 Datacentre": {
+   "gpu_W": 890,
+   "cap_kW": 8.0,
+   "knobs": {
+    "cool": "C5",
+    "rateP": 32,
+    "lam": 128,
+    "rows": 3,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 12800,
+     "rate": 29,
+     "towers": 16,
+     "pkg_TBs": 742.4,
+     "x_RubinHBM4": 38.7,
+     "pkg_kW": 4.83,
+     "wall_kW": 6.6,
+     "margin": 93.4,
+     "margin_ontop": 90.0
+    },
+    "M": {
+     "bits": 13312,
+     "rate": 30,
+     "towers": 20,
+     "pkg_TBs": 998.4,
+     "x_RubinHBM4": 52.0,
+     "pkg_kW": 6.18,
+     "wall_kW": 8.43,
+     "margin": 92.2,
+     "margin_ontop": 90.0
+    },
+    "P": {
+     "bits": 13824,
+     "rate": 32,
+     "towers": 24,
+     "pkg_TBs": 1327.1,
+     "x_RubinHBM4": 69.1,
+     "pkg_kW": 7.92,
+     "wall_kW": 10.83,
+     "margin": 92.2,
+     "margin_ontop": 90.0
+    }
+   },
+   "order_ok": true,
+   "loop": [
+    [
+     {
+      "around": 12
+     },
+     2931,
+     3068
+    ]
+   ]
+  },
+  "Gen-2|Best|T4 Hyperscale": {
+   "gpu_W": 1335,
+   "cap_kW": null,
+   "knobs": {
+    "cool": "C5",
+    "rateP": 32,
+    "lam": 128,
+    "rows": 3,
+    "around": 12,
+    "topP": 12,
+    "inlet": 30,
+    "margin": 0.1,
+    "ext_laser": true
+   },
+   "family": {
+    "C": {
+     "bits": 145408,
+     "rate": 29,
+     "towers": 16,
+     "pkg_TBs": 8433.7,
+     "x_RubinHBM4": 439.3,
+     "pkg_kW": 46.1,
+     "wall_kW": 66.57,
+     "margin": 25.1,
+     "margin_ontop": 37.2
+    },
+    "M": {
+     "bits": 145920,
+     "rate": 30,
+     "towers": 20,
+     "pkg_TBs": 10944.0,
+     "x_RubinHBM4": 570.0,
+     "pkg_kW": 59.27,
+     "wall_kW": 83.13,
+     "margin": 15.3,
+     "margin_ontop": 28.4
+    },
+    "P": {
+     "bits": 146432,
+     "rate": 32,
+     "towers": 24,
+     "pkg_TBs": 14057.5,
+     "x_RubinHBM4": 732.2,
+     "pkg_kW": 75.73,
+     "wall_kW": 106.08,
+     "margin": 17.6,
+     "margin_ontop": 30.4
+    }
+   },
+   "order_ok": true,
+   "loop": []
+  }
+ },
+ "recheck": {
+  "fixed_cells": [
+   "Gen-1|Value|T1 Edge",
+   "Gen-2|Value|T2 Workstation",
+   "Gen-2|Value|T3 Datacentre",
+   "Gen-2|Middle|T1 Edge"
+  ],
+  "all_order_ok": true,
+  "all_under_cap": true,
+  "levels": {
+   "Gen-1|T1 Edge": {
+    "P_TBs": [
+     16.1,
+     19.2,
+     20.5
+    ],
+    "monotone": true,
+    "advice": "sell one build (best-value) in this tier"
+   },
+   "Gen-1|T2 Workstation": {
+    "P_TBs": [
+     50.7,
+     57.6,
+     57.3
+    ],
+    "monotone": false,
+    "advice": "sell one build (best-value) in this tier"
+   },
+   "Gen-1|T3 Datacentre": {
+    "P_TBs": [
+     304.1,
+     307.2,
+     294.9
+    ],
+    "monotone": false,
+    "advice": "sell one build (best-value) in this tier"
+   },
+   "Gen-1|T4 Hyperscale": {
+    "P_TBs": [
+     304.1,
+     1036.8,
+     3145.7
+    ],
+    "monotone": true,
+    "advice": "all 3 builds"
+   },
+   "Gen-2|T1 Edge": {
+    "P_TBs": [
+     55.3,
+     54.4,
+     73.7
+    ],
+    "monotone": false,
+    "advice": "sell one build (best-value) in this tier"
+   },
+   "Gen-2|T2 Workstation": {
+    "P_TBs": [
+     165.9,
+     179.2,
+     229.4
+    ],
+    "monotone": true,
+    "advice": "sell one build (best-value) in this tier"
+   },
+   "Gen-2|T3 Datacentre": {
+    "P_TBs": [
+     1271.8,
+     1305.6,
+     1327.1
+    ],
+    "monotone": true,
+    "advice": "sell one build (best-value) in this tier"
+   },
+   "Gen-2|T4 Hyperscale": {
+    "P_TBs": [
+     1963.0,
+     4416.0,
+     14057.5
+    ],
+    "monotone": true,
+    "advice": "all 3 builds"
+   }
+  },
+  "gpu_sensitivity": {
+   "pessimistic (laser 0.30 pJ/b, no gating, keep 50 % HBM control, no guardband cut, d0 15 mm)": {
+    "total": 0.1561,
+    "global_frac_saved": 0.489,
+    "e_opt_pJ": 0.355,
+    "breakeven_mm": 11.8,
+    "same_power_perf_x": 1.263
+   },
+   "base": {
+    "d0": 10,
+    "gate": true,
+    "total": 0.2584,
+    "global_frac_saved": 0.748,
+    "e_opt_pJ": 0.151,
+    "breakeven_mm": 5.0,
+    "same_power_perf_x": 1.526
+   },
+   "optimistic (laser 0.10, gating, keep 20 %, guardband 8 %, d0 5 mm)": {
+    "total": 0.2931,
+    "global_frac_saved": 0.811,
+    "e_opt_pJ": 0.119,
+    "breakeven_mm": 4.0,
+    "same_power_perf_x": 1.642
+   }
+  }
+ }
+}

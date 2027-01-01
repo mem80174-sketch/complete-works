@@ -1,0 +1,818 @@
+{
+ "sources": {
+  "epyc": "AMD EPYC 9965 product page (amd.com, opened 16 Nov 2026): 192 Zen 5c cores, 500 W default TDP (cTDP 450-500 W), 12 DDR5 channels up to 6400 MT/s, 614 GB/s per socket, 1kU price $11,988 (launch $14,813, AMD press release 10 Oct 2024). https://www.amd.com/en/products/processors/server/epyc/9005-series/amd-epyc-9965.html",
+  "xeon": "Intel Xeon 6980P spec page (intel.com, opened 16 Nov 2026): 128 cores, 500 W TDP, 12 channels DDR5-6400 / MRDIMM-8800, RCP $13,955. 12 x 8800 MT/s x 8 B = 844.8 GB/s. https://www.intel.com/content/www/us/en/products/sku/240777/intel-xeon-6980p-processor-504m-cache-2-00-ghz/specifications.html",
+  "latency": "Chips and Cheese (public measurements): EPYC 9355P unloaded DRAM latency ~115 ns best / ~129 ns worst (NPS1); Turin 9575F core-to-core ~45 ns intra-CCD, ~150 ns inter-CCD; loaded latency +31 to +39 ns. https://chipsandcheese.com/p/amds-turin-5th-gen-epyc-launched",
+  "d2d": "AMD ISSCC 2020 (Naffziger et al., doi 10.1109/ISSCC19947.2020.9063103): on-package die-to-die SerDes ~2 pJ/b; off-package PCIe-class SerDes ~11 pJ/b. Modern short-reach die-to-die 0.3 pJ/b class (JSSC 2016 doi 10.1109/JSSC.2016.2596773; JSSC 2023 doi 10.1109/JSSC.2022.3232024).",
+  "uncore": "Rome: ~55 W of package power is uncore/IO-die and other overhead with one core active (AnandTech-derived forum analysis); Genoa: IO-die power ~116-126 W in leaked platform data (wccftech). Both are secondary sources; used only to bound the A: data-movement share.",
+  "wires": "Dally et al. VLSI 2018: on-chip wires 20-40 fJ/bit-mm (already used in gpu-v5).",
+  "dram": "O'Connor et al. MICRO 2017: HBM2 ~3.9 pJ/b total, of which ~0.3 pJ/b I/O (for scale only)."
+ },
+ "baseline": {
+  "name": "AMD EPYC 9965 (public spec)",
+  "cores": 192,
+  "tdp_W": 500,
+  "mem_GBs": 614,
+  "price_usd": 11988,
+  "lat_dram_ns": [
+   115,
+   129
+  ],
+  "lat_c2c_inter_ns": 150,
+  "lat_c2c_intra_ns": 45,
+  "ccds": 12
+ },
+ "baseline2": {
+  "name": "Intel Xeon 6980P (public spec)",
+  "cores": 128,
+  "tdp_W": 500,
+  "mem_GBs": 844.8,
+  "price_usd": 13955
+ },
+ "assumptions": {
+  "static": [
+   0.2,
+   0.25,
+   0.3
+  ],
+  "s_dm": [
+   0.2,
+   0.27,
+   0.35
+  ],
+  "f_d2d": [
+   0.25,
+   0.35,
+   0.45
+  ],
+  "phy": [
+   0.5,
+   0.65,
+   0.8
+  ],
+  "e_d2d": [
+   0.5,
+   1.2,
+   2.0
+  ],
+  "f_mesh": [
+   0.2,
+   0.28,
+   0.35
+  ],
+  "dmax": [
+   15.0,
+   22.0,
+   30.0
+  ],
+  "wire_fJ": [
+   20.0,
+   30.0,
+   40.0
+  ],
+  "act": [
+   0.25,
+   0.5,
+   0.75
+  ],
+  "gb": [
+   0.02,
+   0.04,
+   0.06
+  ],
+  "lat_fabric_ns": [
+   8.0,
+   12.0,
+   18.0
+  ],
+  "lat_opt_ns": [
+   1.0,
+   2.0,
+   3.0
+  ],
+  "lat_phy_ns": [
+   8.0,
+   12.0,
+   16.0
+  ],
+  "lat_tower_ns": [
+   3.0,
+   5.0,
+   8.0
+  ],
+  "load_q_ns": [
+   31,
+   35,
+   39
+  ],
+  "q_cut": [
+   0.3,
+   0.5,
+   0.7
+  ]
+ },
+ "link_pJ": {
+  "today": {
+   "tx": 0.05,
+   "latch": 0.005,
+   "clk": 0.03,
+   "tune": 0.05,
+   "laser": 0.132,
+   "loss_dB": 8.54,
+   "tile_extra": 0.0,
+   "total": 0.22,
+   "total_ungated": 0.267
+  },
+  "near": {
+   "tx": 0.05,
+   "latch": 0.005,
+   "clk": 0.02,
+   "tune": 0.03,
+   "laser": 0.132,
+   "loss_dB": 8.54,
+   "tile_extra": 0.0,
+   "total": 0.19,
+   "total_ungated": 0.237
+  },
+  "ceiling": {
+   "tx": 0.05,
+   "latch": 0.005,
+   "clk": 0.01,
+   "tune": 0.01,
+   "laser": 0.132,
+   "loss_dB": 8.54,
+   "tile_extra": 0.0,
+   "total": 0.16,
+   "total_ungated": 0.207
+  }
+ },
+ "e_opt_at_activity": {
+  "today": {
+   "0.25": 0.189,
+   "0.5": 0.22,
+   "0.75": 0.25,
+   "1.0": 0.267
+  },
+  "near": {
+   "0.25": 0.159,
+   "0.5": 0.19,
+   "0.75": 0.22,
+   "1.0": 0.237
+  },
+  "ceiling": {
+   "0.25": 0.129,
+   "0.5": 0.16,
+   "0.75": 0.19,
+   "1.0": 0.207
+  }
+ },
+ "corners": {
+  "today": {
+   "low": {
+    "power": {
+     "save": 0.036546000621125,
+     "perf_x": 1.0478692896374344,
+     "e_opt": 0.18940875000000001,
+     "d2d_save": 0.6211825,
+     "mesh_save": 0.13589360640625,
+     "breakeven_mm": 9.470437500000001
+    },
+    "latency_ddr5": {
+     "dram_unloaded_cut_ns": 14.0,
+     "dram_unloaded_pct": 0.11475409836065574,
+     "c2c_cut_ns": 28.0,
+     "c2c_pct": 0.18666666666666668,
+     "loaded_extra_cut_ns": 9.299999999999999
+    },
+    "latency_towers": {
+     "dram_unloaded_cut_ns": 19.0,
+     "dram_unloaded_pct": 0.1557377049180328,
+     "c2c_cut_ns": 28.0,
+     "c2c_pct": 0.18666666666666668,
+     "loaded_extra_cut_ns": 9.299999999999999
+    }
+   },
+   "base": {
+    "power": {
+     "save": 0.11049887609504132,
+     "perf_x": 1.1727891820116072,
+     "e_opt": 0.2195625,
+     "d2d_save": 0.81703125,
+     "mesh_save": 0.44532872223657016,
+     "breakeven_mm": 7.31875
+    },
+    "latency_ddr5": {
+     "dram_unloaded_cut_ns": 20.0,
+     "dram_unloaded_pct": 0.16393442622950818,
+     "c2c_cut_ns": 40.0,
+     "c2c_pct": 0.26666666666666666,
+     "loaded_extra_cut_ns": 17.5
+    },
+    "latency_towers": {
+     "dram_unloaded_cut_ns": 27.0,
+     "dram_unloaded_pct": 0.22131147540983606,
+     "c2c_cut_ns": 40.0,
+     "c2c_pct": 0.26666666666666666,
+     "loaded_extra_cut_ns": 17.5
+    }
+   },
+   "high": {
+    "power": {
+     "save": 0.21786358458815575,
+     "perf_x": 1.4518712497624873,
+     "e_opt": 0.24971625000000003,
+     "d2d_save": 0.875141875,
+     "mesh_save": 0.6271105593847656,
+     "breakeven_mm": 6.242906250000001
+    },
+    "latency_ddr5": {
+     "dram_unloaded_cut_ns": 30.0,
+     "dram_unloaded_pct": 0.2459016393442623,
+     "c2c_cut_ns": 60.0,
+     "c2c_pct": 0.4,
+     "loaded_extra_cut_ns": 27.299999999999997
+    },
+    "latency_towers": {
+     "dram_unloaded_cut_ns": 38.0,
+     "dram_unloaded_pct": 0.3114754098360656,
+     "c2c_cut_ns": 60.0,
+     "c2c_pct": 0.4,
+     "loaded_extra_cut_ns": 27.299999999999997
+    }
+   }
+  },
+  "near": {
+   "low": {
+    "power": {
+     "save": 0.041298118621125,
+     "perf_x": 1.0544326034173914,
+     "e_opt": 0.15940875,
+     "d2d_save": 0.6811825,
+     "mesh_save": 0.21962110640624996,
+     "breakeven_mm": 7.9704375
+    },
+    "latency_ddr5": {
+     "dram_unloaded_cut_ns": 14.0,
+     "dram_unloaded_pct": 0.11475409836065574,
+     "c2c_cut_ns": 28.0,
+     "c2c_pct": 0.18666666666666668,
+     "loaded_extra_cut_ns": 9.299999999999999
+    },
+    "latency_towers": {
+     "dram_unloaded_cut_ns": 19.0,
+     "dram_unloaded_pct": 0.1557377049180328,
+     "c2c_cut_ns": 28.0,
+     "c2c_pct": 0.18666666666666668,
+     "loaded_extra_cut_ns": 9.299999999999999
+    }
+   },
+   "base": {
+    "power": {
+     "save": 0.11652594551652895,
+     "perf_x": 1.1839474635019474,
+     "e_opt": 0.1895625,
+     "d2d_save": 0.84203125,
+     "mesh_save": 0.5080611602530992,
+     "breakeven_mm": 6.31875
+    },
+    "latency_ddr5": {
+     "dram_unloaded_cut_ns": 20.0,
+     "dram_unloaded_pct": 0.16393442622950818,
+     "c2c_cut_ns": 40.0,
+     "c2c_pct": 0.26666666666666666,
+     "loaded_extra_cut_ns": 17.5
+    },
+    "latency_towers": {
+     "dram_unloaded_cut_ns": 27.0,
+     "dram_unloaded_pct": 0.22131147540983606,
+     "c2c_cut_ns": 40.0,
+     "c2c_pct": 0.26666666666666666,
+     "loaded_extra_cut_ns": 17.5
+    }
+   },
+   "high": {
+    "power": {
+     "save": 0.22427153558034327,
+     "perf_x": 1.4714276154443127,
+     "e_opt": 0.21971625,
+     "d2d_save": 0.890141875,
+     "mesh_save": 0.6673307156347655,
+     "breakeven_mm": 5.49290625
+    },
+    "latency_ddr5": {
+     "dram_unloaded_cut_ns": 30.0,
+     "dram_unloaded_pct": 0.2459016393442623,
+     "c2c_cut_ns": 60.0,
+     "c2c_pct": 0.4,
+     "loaded_extra_cut_ns": 27.299999999999997
+    },
+    "latency_towers": {
+     "dram_unloaded_cut_ns": 38.0,
+     "dram_unloaded_pct": 0.3114754098360656,
+     "c2c_cut_ns": 60.0,
+     "c2c_pct": 0.4,
+     "loaded_extra_cut_ns": 27.299999999999997
+    }
+   }
+  },
+  "ceiling": {
+   "low": {
+    "power": {
+     "save": 0.046834236621125,
+     "perf_x": 1.0621831725475888,
+     "e_opt": 0.12940875,
+     "d2d_save": 0.7411825000000001,
+     "mesh_save": 0.3233486064062499,
+     "breakeven_mm": 6.4704375
+    },
+    "latency_ddr5": {
+     "dram_unloaded_cut_ns": 14.0,
+     "dram_unloaded_pct": 0.11475409836065574,
+     "c2c_cut_ns": 28.0,
+     "c2c_pct": 0.18666666666666668,
+     "loaded_extra_cut_ns": 9.299999999999999
+    },
+    "latency_towers": {
+     "dram_unloaded_cut_ns": 19.0,
+     "dram_unloaded_pct": 0.1557377049180328,
+     "c2c_cut_ns": 28.0,
+     "c2c_pct": 0.18666666666666668,
+     "loaded_extra_cut_ns": 9.299999999999999
+    }
+   },
+   "base": {
+    "power": {
+     "save": 0.12285291576446283,
+     "perf_x": 1.1958917116137355,
+     "e_opt": 0.1595625,
+     "d2d_save": 0.86703125,
+     "mesh_save": 0.5749258296745868,
+     "breakeven_mm": 5.31875
+    },
+    "latency_ddr5": {
+     "dram_unloaded_cut_ns": 20.0,
+     "dram_unloaded_pct": 0.16393442622950818,
+     "c2c_cut_ns": 40.0,
+     "c2c_pct": 0.26666666666666666,
+     "loaded_extra_cut_ns": 17.5
+    },
+    "latency_towers": {
+     "dram_unloaded_cut_ns": 27.0,
+     "dram_unloaded_pct": 0.22131147540983606,
+     "c2c_cut_ns": 40.0,
+     "c2c_pct": 0.26666666666666666,
+     "loaded_extra_cut_ns": 17.5
+    }
+   },
+   "high": {
+    "power": {
+     "save": 0.23082342407253076,
+     "perf_x": 1.4919755928058398,
+     "e_opt": 0.18971625,
+     "d2d_save": 0.905141875,
+     "mesh_save": 0.7088008718847657,
+     "breakeven_mm": 4.74290625
+    },
+    "latency_ddr5": {
+     "dram_unloaded_cut_ns": 30.0,
+     "dram_unloaded_pct": 0.2459016393442623,
+     "c2c_cut_ns": 60.0,
+     "c2c_pct": 0.4,
+     "loaded_extra_cut_ns": 27.299999999999997
+    },
+    "latency_towers": {
+     "dram_unloaded_cut_ns": 38.0,
+     "dram_unloaded_pct": 0.3114754098360656,
+     "c2c_cut_ns": 60.0,
+     "c2c_pct": 0.4,
+     "loaded_extra_cut_ns": 27.299999999999997
+    }
+   }
+  }
+ },
+ "monte_carlo": {
+  "today": {
+   "ddr5_kept": {
+    "power_saved_frac": {
+     "p10": 0.0912,
+     "p50": 0.1098,
+     "p90": 0.1307
+    },
+    "same_power_perf_x": {
+     "p10": 1.1382,
+     "p50": 1.1716,
+     "p90": 1.2119
+    },
+    "dram_latency_cut_frac": {
+     "p10": 0.1302,
+     "p50": 0.1725,
+     "p90": 0.2233
+    },
+    "c2c_latency_cut_frac": {
+     "p10": 0.2118,
+     "p50": 0.2806,
+     "p90": 0.3632
+    },
+    "dram_latency_cut_ns": {
+     "p10": 15.8882,
+     "p50": 21.0432,
+     "p90": 27.2388
+    }
+   },
+   "with_towers": {
+    "power_saved_frac": {
+     "p10": 0.0912,
+     "p50": 0.1098,
+     "p90": 0.1307
+    },
+    "same_power_perf_x": {
+     "p10": 1.1382,
+     "p50": 1.1716,
+     "p90": 1.2119
+    },
+    "dram_latency_cut_frac": {
+     "p10": 0.1808,
+     "p50": 0.2284,
+     "p90": 0.2807
+    },
+    "c2c_latency_cut_frac": {
+     "p10": 0.2118,
+     "p50": 0.2806,
+     "p90": 0.3632
+    },
+    "dram_latency_cut_ns": {
+     "p10": 22.063,
+     "p50": 27.8614,
+     "p90": 34.2468
+    }
+   }
+  },
+  "near": {
+   "ddr5_kept": {
+    "power_saved_frac": {
+     "p10": 0.0968,
+     "p50": 0.1159,
+     "p90": 0.1373
+    },
+    "same_power_perf_x": {
+     "p10": 1.1479,
+     "p50": 1.1829,
+     "p90": 1.2251
+    },
+    "dram_latency_cut_frac": {
+     "p10": 0.1302,
+     "p50": 0.1725,
+     "p90": 0.2233
+    },
+    "c2c_latency_cut_frac": {
+     "p10": 0.2118,
+     "p50": 0.2806,
+     "p90": 0.3632
+    },
+    "dram_latency_cut_ns": {
+     "p10": 15.8882,
+     "p50": 21.0432,
+     "p90": 27.2388
+    }
+   },
+   "with_towers": {
+    "power_saved_frac": {
+     "p10": 0.0968,
+     "p50": 0.1159,
+     "p90": 0.1373
+    },
+    "same_power_perf_x": {
+     "p10": 1.1479,
+     "p50": 1.1829,
+     "p90": 1.2251
+    },
+    "dram_latency_cut_frac": {
+     "p10": 0.1808,
+     "p50": 0.2284,
+     "p90": 0.2807
+    },
+    "c2c_latency_cut_frac": {
+     "p10": 0.2118,
+     "p50": 0.2806,
+     "p90": 0.3632
+    },
+    "dram_latency_cut_ns": {
+     "p10": 22.063,
+     "p50": 27.8614,
+     "p90": 34.2468
+    }
+   }
+  },
+  "ceiling": {
+   "ddr5_kept": {
+    "power_saved_frac": {
+     "p10": 0.1026,
+     "p50": 0.1222,
+     "p90": 0.1442
+    },
+    "same_power_perf_x": {
+     "p10": 1.1583,
+     "p50": 1.195,
+     "p90": 1.2392
+    },
+    "dram_latency_cut_frac": {
+     "p10": 0.1302,
+     "p50": 0.1725,
+     "p90": 0.2233
+    },
+    "c2c_latency_cut_frac": {
+     "p10": 0.2118,
+     "p50": 0.2806,
+     "p90": 0.3632
+    },
+    "dram_latency_cut_ns": {
+     "p10": 15.8882,
+     "p50": 21.0432,
+     "p90": 27.2388
+    }
+   },
+   "with_towers": {
+    "power_saved_frac": {
+     "p10": 0.1026,
+     "p50": 0.1222,
+     "p90": 0.1442
+    },
+    "same_power_perf_x": {
+     "p10": 1.1583,
+     "p50": 1.195,
+     "p90": 1.2392
+    },
+    "dram_latency_cut_frac": {
+     "p10": 0.1808,
+     "p50": 0.2284,
+     "p90": 0.2807
+    },
+    "c2c_latency_cut_frac": {
+     "p10": 0.2118,
+     "p50": 0.2806,
+     "p90": 0.3632
+    },
+    "dram_latency_cut_ns": {
+     "p10": 22.063,
+     "p50": 27.8614,
+     "p90": 34.2468
+    }
+   }
+  }
+ },
+ "fabric_headroom": {
+  "0.01": 1125.0,
+  "0.02": 2250.0,
+  "0.05": 5625.0
+ },
+ "fabric_baseline_GBs_per_CCD": {
+  "read": 128,
+  "note": "GMI-wide 64 B/clk at ~2 GHz FCLK (Chips and Cheese); GMI-narrow 64 GB/s read"
+ },
+ "towers": [
+  {
+   "gen_key": "Gen-1|today",
+   "towers": 2,
+   "bits_per_tower": 1024,
+   "rate_Gbps": 18,
+   "TBs": 4.61,
+   "x_vs_EPYC_DDR5": 7.5,
+   "x_vs_Xeon_MRDIMM": 5.5,
+   "tower_W": 128,
+   "pkg_W": 628,
+   "wall_W": 628,
+   "margin": 85.0,
+   "ok": true,
+   "pJ_per_bit_mem_side": 3.47
+  },
+  {
+   "gen_key": "Gen-1|today",
+   "towers": 2,
+   "bits_per_tower": 2048,
+   "rate_Gbps": 18,
+   "TBs": 9.22,
+   "x_vs_EPYC_DDR5": 15.0,
+   "x_vs_Xeon_MRDIMM": 10.9,
+   "tower_W": 259,
+   "pkg_W": 759,
+   "wall_W": 759,
+   "margin": 69.9,
+   "ok": true,
+   "pJ_per_bit_mem_side": 3.51
+  },
+  {
+   "gen_key": "Gen-1|today",
+   "towers": 2,
+   "bits_per_tower": 4096,
+   "rate_Gbps": 18,
+   "TBs": 18.43,
+   "x_vs_EPYC_DDR5": 30.0,
+   "x_vs_Xeon_MRDIMM": 21.8,
+   "tower_W": 504,
+   "pkg_W": 1004,
+   "wall_W": 1004,
+   "margin": 39.9,
+   "ok": true,
+   "pJ_per_bit_mem_side": 3.415
+  },
+  {
+   "gen_key": "Gen-1|today",
+   "towers": 4,
+   "bits_per_tower": 1024,
+   "rate_Gbps": 18,
+   "TBs": 9.22,
+   "x_vs_EPYC_DDR5": 15.0,
+   "x_vs_Xeon_MRDIMM": 10.9,
+   "tower_W": 255,
+   "pkg_W": 755,
+   "wall_W": 755,
+   "margin": 85.0,
+   "ok": true,
+   "pJ_per_bit_mem_side": 3.46
+  },
+  {
+   "gen_key": "Gen-1|today",
+   "towers": 4,
+   "bits_per_tower": 2048,
+   "rate_Gbps": 18,
+   "TBs": 18.43,
+   "x_vs_EPYC_DDR5": 30.0,
+   "x_vs_Xeon_MRDIMM": 21.8,
+   "tower_W": 509,
+   "pkg_W": 1009,
+   "wall_W": 1009,
+   "margin": 69.9,
+   "ok": true,
+   "pJ_per_bit_mem_side": 3.455
+  },
+  {
+   "gen_key": "Gen-1|today",
+   "towers": 4,
+   "bits_per_tower": 4096,
+   "rate_Gbps": 18,
+   "TBs": 36.86,
+   "x_vs_EPYC_DDR5": 60.0,
+   "x_vs_Xeon_MRDIMM": 43.6,
+   "tower_W": 1015,
+   "pkg_W": 1515,
+   "wall_W": 1515,
+   "margin": 39.9,
+   "ok": true,
+   "pJ_per_bit_mem_side": 3.441
+  },
+  {
+   "gen_key": "Gen-2|near",
+   "towers": 2,
+   "bits_per_tower": 1024,
+   "rate_Gbps": 25,
+   "TBs": 6.4,
+   "x_vs_EPYC_DDR5": 10.4,
+   "x_vs_Xeon_MRDIMM": 7.6,
+   "tower_W": 53,
+   "pkg_W": 553,
+   "wall_W": 553,
+   "margin": 99.0,
+   "ok": true,
+   "pJ_per_bit_mem_side": 1.035
+  },
+  {
+   "gen_key": "Gen-2|near",
+   "towers": 2,
+   "bits_per_tower": 2048,
+   "rate_Gbps": 25,
+   "TBs": 12.8,
+   "x_vs_EPYC_DDR5": 20.8,
+   "x_vs_Xeon_MRDIMM": 15.2,
+   "tower_W": 107,
+   "pkg_W": 607,
+   "wall_W": 607,
+   "margin": 98.0,
+   "ok": true,
+   "pJ_per_bit_mem_side": 1.041
+  },
+  {
+   "gen_key": "Gen-2|near",
+   "towers": 2,
+   "bits_per_tower": 4096,
+   "rate_Gbps": 25,
+   "TBs": 25.6,
+   "x_vs_EPYC_DDR5": 41.7,
+   "x_vs_Xeon_MRDIMM": 30.3,
+   "tower_W": 218,
+   "pkg_W": 718,
+   "wall_W": 718,
+   "margin": 96.0,
+   "ok": true,
+   "pJ_per_bit_mem_side": 1.063
+  },
+  {
+   "gen_key": "Gen-2|near",
+   "towers": 4,
+   "bits_per_tower": 1024,
+   "rate_Gbps": 25,
+   "TBs": 12.8,
+   "x_vs_EPYC_DDR5": 20.8,
+   "x_vs_Xeon_MRDIMM": 15.2,
+   "tower_W": 107,
+   "pkg_W": 607,
+   "wall_W": 607,
+   "margin": 99.0,
+   "ok": true,
+   "pJ_per_bit_mem_side": 1.048
+  },
+  {
+   "gen_key": "Gen-2|near",
+   "towers": 4,
+   "bits_per_tower": 2048,
+   "rate_Gbps": 25,
+   "TBs": 25.6,
+   "x_vs_EPYC_DDR5": 41.7,
+   "x_vs_Xeon_MRDIMM": 30.3,
+   "tower_W": 218,
+   "pkg_W": 718,
+   "wall_W": 718,
+   "margin": 98.0,
+   "ok": true,
+   "pJ_per_bit_mem_side": 1.063
+  },
+  {
+   "gen_key": "Gen-2|near",
+   "towers": 4,
+   "bits_per_tower": 4096,
+   "rate_Gbps": 25,
+   "TBs": 51.2,
+   "x_vs_EPYC_DDR5": 83.4,
+   "x_vs_Xeon_MRDIMM": 60.6,
+   "tower_W": 425,
+   "pkg_W": 925,
+   "wall_W": 925,
+   "margin": 96.0,
+   "ok": true,
+   "pJ_per_bit_mem_side": 1.038
+  }
+ ],
+ "cost": {
+  "B0opt": {
+   "package_yield": 0.904,
+   "baseline_package_yield_A": 0.985,
+   "added_cost_usd": [
+    470,
+    1410
+   ],
+   "added_cost_per_good_unit_incl_scrapped_dies_usd": [
+    981,
+    2069
+   ],
+   "baseline_cogs_usd": [
+    5275,
+    5994
+   ],
+   "months_first_unit": 18,
+   "ramp_months": [
+    6,
+    12
+   ]
+  },
+  "B2": {
+   "package_yield": 0.738,
+   "baseline_package_yield_A": 0.985,
+   "added_cost_usd": [
+    520,
+    1610
+   ],
+   "added_cost_per_good_unit_incl_scrapped_dies_usd": [
+    2456,
+    4150
+   ],
+   "baseline_cogs_usd": [
+    5275,
+    5994
+   ],
+   "months_first_unit": 30,
+   "ramp_months": [
+    6,
+    12
+   ]
+  }
+ },
+ "second_method": {
+  "today": {
+   "low": 0.0365,
+   "median": 0.1098,
+   "high": 0.2179,
+   "between": true
+  },
+  "near": {
+   "low": 0.0413,
+   "median": 0.1159,
+   "high": 0.2243,
+   "between": true
+  },
+  "ceiling": {
+   "low": 0.0468,
+   "median": 0.1222,
+   "high": 0.2308,
+   "between": true
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "run": "453 provisional packet delta-sim ( upgrades +  cascade)",
+ "floor_kwh_t": 381.2,
+ "cases": {
+  "worst": {
+   "cold_presort_upper_bound_kwh_t": 0.29,
+   "cold_presort_note": "Upper bound only (assumes every recovered kg was loose and would otherwise be heated). Real loose fraction unknown -> needs_test. Main benefit is copper/aluminum yield and lower furnace load, not large kWh/t.",
+   "twin_crucible": {
+    "assumed_single_crucible_melt_duty": 0.7,
+    "twin_duty_target": 0.95,
+    "throughput_per_inverter_gain_pct_upper": 35.7,
+    "note": "Same melting energy per tonne; benefit is inverter/bus utilization and CapEx per annual tonne, not kWh/t. Duty shares are assumptions pending plant cycle data."
+   },
+   "dry_slag_granulation": {
+    "slag_sensible_available_kwh_th_t": 39.7,
+    "assumed_capture_frac": 0.5,
+    "captured_kwh_th_t": 19.9,
+    "v2_already_captured_kwh_th_t": 5.5,
+    "incremental_kwh_th_t": 14.4,
+    "incremental_electric_if_to_ORC_kwh_t": 1.44,
+    "net_primary_after_kwh_t": 551.5,
+    "above_floor": true
+   }
+  },
+  "mid": {
+   "cold_presort_upper_bound_kwh_t": 1.07,
+   "cold_presort_note": "Upper bound only (assumes every recovered kg was loose and would otherwise be heated). Real loose fraction unknown -> needs_test. Main benefit is copper/aluminum yield and lower furnace load, not large kWh/t.",
+   "twin_crucible": {
+    "assumed_single_crucible_melt_duty": 0.78,
+    "twin_duty_target": 0.95,
+    "throughput_per_inverter_gain_pct_upper": 21.8,
+    "note": "Same melting energy per tonne; benefit is inverter/bus utilization and CapEx per annual tonne, not kWh/t. Duty shares are assumptions pending plant cycle data."
+   },
+   "dry_slag_granulation": {
+    "slag_sensible_available_kwh_th_t": 47.7,
+    "assumed_capture_frac": 0.65,
+    "captured_kwh_th_t": 31.0,
+    "v2_already_captured_kwh_th_t": 13.2,
+    "incremental_kwh_th_t": 17.8,
+    "incremental_electric_if_to_ORC_kwh_t": 2.67,
+    "net_primary_after_kwh_t": 474.1,
+    "above_floor": true
+   }
+  },
+  "best": {
+   "cold_presort_upper_bound_kwh_t": 2.4,
+   "cold_presort_note": "Upper bound only (assumes every recovered kg was loose and would otherwise be heated). Real loose fraction unknown -> needs_test. Main benefit is copper/aluminum yield and lower furnace load, not large kWh/t.",
+   "twin_crucible": {
+    "assumed_single_crucible_melt_duty": 0.85,
+    "twin_duty_target": 0.95,
+    "throughput_per_inverter_gain_pct_upper": 11.8,
+    "note": "Same melting energy per tonne; benefit is inverter/bus utilization and CapEx per annual tonne, not kWh/t. Duty shares are assumptions pending plant cycle data."
+   },
+   "dry_slag_granulation": {
+    "slag_sensible_available_kwh_th_t": 51.6,
+    "assumed_capture_frac": 0.8,
+    "captured_kwh_th_t": 41.3,
+    "v2_already_captured_kwh_th_t": 21.4,
+    "incremental_kwh_th_t": 19.9,
+    "incremental_electric_if_to_ORC_kwh_t": 3.98,
+    "net_primary_after_kwh_t": 435.8,
+    "above_floor": true
+   }
+  }
+ },
+ "media": {
+  "silica_sand": "SiO2 melts ~1710 C; survives 1,550 C slag contact. OK.",
+  "calcined_clay": "Metakaolin/calcined aluminosilicate; dehydroxylated, pozzolanic. OK as medium; sintering risk at slag interface needs_test.",
+  "NaCl_direct_1550C": "NaCl melts 801 C, boils ~1,413-1,465 C -> vapor/chloride at 1,550 C. Excluded from direct slag contact.",
+  "sugar": "Caramelizes/pyrolyzes from ~160-200 C. Only usable below ~300 C (binder) - matches Tier 1.",
+  "NaCl_KCl_eutectic": "NaCl-KCl equimolar eutectic melts ~657 C, so liquid across 660-750 C Tier 2. Chloride must be isolated from steel and cement slag.",
+  "molten_salt_store_300_600C": "Solar-salt type nitrate mixtures stable ~290-565 C; sealed indirect loop only."
+ },
+ "binder": "Sugar/molasses binder credit not quantified (binder dose per tonne not defined); qualitative: sulfur-free binder, pyrolysis char gives mild FeO reduction. needs_test.",
+ "syldrun": "Zero Syldrun content in all numbers."
+}

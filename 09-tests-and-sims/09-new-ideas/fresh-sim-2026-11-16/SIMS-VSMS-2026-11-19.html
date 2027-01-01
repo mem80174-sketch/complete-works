@@ -1,0 +1,297 @@
+<html><head><meta charset="utf-8"><style>body{font-family:Helvetica,Arial,sans-serif;font-size:10.5px;line-height:1.35;margin:18px} table{border-collapse:collapse;margin:6px 0;font-size:9.5px} td,th{border:1px solid #999;padding:2px 4px;vertical-align:top}</style></head><body><h1>SIMS VSMS: vacuum, sound, magnet and shape ideas, first pass</h1>
+<p>Private to the project. 19 Nov 2026. Every number is a <strong>textbook-physics estimate (A) with public data, pending measurement</strong>, shown worst / middle / best. Nothing here changes any earlier result: the combine was <strong>not</strong> re-run. Labels: <strong>the</strong> = your idea in your words; <strong>COMMON</strong> = public textbook physics or product. Claims files untouched.</p>
+<h2>Plain summary</h2>
+<ul>
+<li><strong>Card answers recorded:</strong> F1 = all five public materials allowed; F2 = all four size options stay open (stay at biggest, 1.25x, 1.5x, as far as room allows after your enclosure size). The 1.5x cap stays a flagged stand-in until you give an enclosure size.</li>
+<li><strong>18 first-pass sims built</strong> for your vacuum (3), sound (4), magnet (5) and shape (6) ideas, each quoting your words.</li>
+<li><strong>What helps:</strong> vacuum insulation panels on the insulated stores (mid/best: large gains in the real item models), hexagon cells, a sphere (not an egg) for pressure, helix coolant tubes (+12% to +56% net), branching trees at the 0.794 ratio, colour as a matcher (44 to 176 colours per lane).</li>
+<li><strong>What does not help the main goal:</strong> sound at the towers (0% to +6%), sound or magnet chillers (they lose to the flagship), magnet energy storage and spinning magnets (they move energy, they cannot make it), vacuum light paths (under 1%), golden ratio on its own.</li>
+<li><strong>Plug-ins ready for the next loop</strong> (not run): tower variant S1 (sound-assisted), message path DH (D + air-core), and pseudo-materials for vacuum panels. Plug test: 11/11 pass. Sim sanity checks: 18/18 pass.</li>
+<li><strong>Coverage audit:</strong> 45 idea classes read from your 1279 messages; 13 classes without a full model, of which <strong>3 have no model at all</strong> (nature-shape layouts, chip split / divide ideas, the eye-glass test) and pulsing has only an earlier screen; 49 idea-like messages matched nothing (mostly instructions).</li>
+<li><strong>Three cards</strong> for you in CARDS-VSMS-2026-11-19.md (sixth public material; which no-model ideas to build; enclosure size).</li>
+</ul>
+<h2>Per-idea results (worst / middle / best)</h2>
+<h3>VAC-1: Vacuum-insulated panels (VIP) on the insulated stores (Lifehaven battery wall, ice module envelope, covers)</h3>
+<p><strong>Your words:</strong> #0673 (16 Nov 10:43 PM) ""; #0674 ""</p>
+<p><strong>Result:</strong> <strong>Helps, in the mid and best cases.</strong> A sealed air-free panel conducts 1.1 to 5 times less heat than foam or aerogel. Real item scoring (VAC-1b below) shows large gains on the insulated store covers in mid/best; in the worst case it is about even or worse (+7% / -8% / -31% on the three items). A pin-hole ruins it (it then behaves like foam).</p>
+<p><strong>Numbers (worst / middle / best):</strong> Heat conduction k (W/mK) 0.0144 / 0.007 / 0.0048; leak vs 90 mm foam, same thickness 0.63 / 0.30 / 0.21; thickness that matches 90 mm foam 56 / 27 / 19 mm</p>
+<p><strong>Plug-in hook:</strong> insul_k (items side).</p>
+<h3>VAC-2: Light travelling in vacuum / air-core (hollow-core) instead of glass: flight time</h3>
+<p><strong>Your words:</strong> #0673 ""; inventions master item #7 (light-lane stack): "remove the wires entirely ... light or laser"</p>
+<p><strong>Result:</strong> <strong>Almost nothing.</strong> Light travels about 30% faster in air-core than in glass, but the lanes are short, so the whole message gets faster by well under 1%.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Saved per step (ns) 42 / 18 / 9; share of message time 0.52 / 0.35 / 0.31 %</p>
+<p><strong>Plug-in hook:</strong> msg_prop_saving, path DH.</p>
+<h3>VAC-3: Vacuum gap inside a heat path (between tower layers / base): what it does to heat flow</h3>
+<p><strong>Your words:</strong> #0673 ""</p>
+<p><strong>Result:</strong> <strong>Do not put a vacuum gap in the cooling path.</strong> It blocks heat about 50 to 80 times better than an air gap, which is great for insulation and bad for cooling.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Heat flow through gap (W/m2K), air 130 / 260 / 520 vs vacuum 1.7 / 3.2 / 6.5</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>SND-1: Sound / ultrasonic vibration to boost the coolant heat transfer at the towers</h3>
+<p><strong>Your words:</strong> #0671 (16 Nov 10:40 PM) "?"; #0672 ""; #0732 "?"</p>
+<p><strong>Result:</strong> <strong>Tiny.</strong> Sound makes the coolant stir only about a millionth as fast as the pump already moves it. Gain at the towers: nothing in the worst case, a couple of percent mid, about 6% if a lab finds the optimistic 15% coolant-side boost.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Tower heat gain % 0.0 / 1.7 / 6.2</p>
+<p><strong>Plug-in hook:</strong> tower_gain_frac, tower variant S1.</p>
+<h3>SND-2: Thermoacoustic heat pump (sound-wave refrigerator) in place of the rack chiller</h3>
+<p><strong>Your words:</strong> #0732 "try sound vibrations frequency ... for the towers"; #0738 "or sound or vibrations or frequency"</p>
+<p><strong>Result:</strong> <strong>Loses to the flagship chiller.</strong> A sound-wave refrigerator has no moving parts, but delivers only 18% to 55% as much cooling per watt.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Share of ideal (Carnot) cooling % 10 / 18 / 30 vs flagship 55; relative efficiency 0.18 / 0.33 / 0.55</p>
+<p><strong>Plug-in hook:</strong> chiller_cop_mult (not wired: always loses).</p>
+<h3>SND-3: Sound (acousto-optic) steering of the light lanes</h3>
+<p><strong>Your words:</strong> #0807 (17 Nov 11:05 AM) "...steering by light polarization, movable lenses ... try sound also"; #1182 ""</p>
+<p><strong>Result:</strong> <strong>Works only for slow re-routing.</strong> Sound can steer a light beam, but takes 8 to 320 ns per switch and gives only 2 to 16 distinct beam positions. Only the mid and best apertures beat the 45 ns gate window.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Switch time (ns) 323 / 29 / 8; beam positions 16.1 / 2.9 / 1.7</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>SND-4: Colour / frequency as the matcher: how many distinct light colours fit (wavelength addressing)</h3>
+<p><strong>Your words:</strong> #0970 (18 Nov 12:20 PM) "?"; #0972 "..."</p>
+<p><strong>Result:</strong> <strong>Works physically.</strong> Colour (wavelength) can be the matcher: 44 to 176 distinct colours per light lane, carrying 1 to 18 Tb/s per lane.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Colours 44 / 88 / 176; address bits 5.5 / 6.5 / 7.5; Tb/s per lane 1.1 / 4.4 / 17.6</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>MAG-1: Magnetocaloric (gadolinium) cooling in place of / next to the rack chiller</h3>
+<p><strong>Your words:</strong> #0734 (17 Nov 1:25 AM) "Or magnets?"; #0958 (18 Nov) "?"</p>
+<p><strong>Result:</strong> <strong>Loses to the flagship chiller</strong> (silent, no gas, but only 22% to 73% as efficient) and the gadolinium is a costly rare metal.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Share of ideal cooling % 12 / 25 / 40 vs 55; relative efficiency 0.22 / 0.46 / 0.73; cooling W per cm3 of Gd 0.3 / 3.5 / 23</p>
+<p><strong>Plug-in hook:</strong> chiller_cop_mult (not wired).</p>
+<h3>MAG-2: Lowering / dispersing / absorbing magnetic fields: shield factors</h3>
+<p><strong>Your words:</strong> #0735 (17 Nov 1:29 AM) "?"</p>
+<p><strong>Result:</strong> <strong>Easy to shield.</strong> Soft-magnetic (mu-metal) sheet cuts a steady field 50 to 600 times; a thin copper sheet kills fast-changing fields; doubling distance cuts a magnet's field 8 times.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Steady-field cut (x) 51 / 251 / 601; copper sheet at 1 MHz (x) 21 / 1,931 / 3,729,982</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>MAG-3: Storing the field as energy (superconducting magnetic storage) and what a field can give back</h3>
+<p><strong>Your words:</strong> #0737 (17 Nov 1:32 AM) ""</p>
+<p><strong>Result:</strong> <strong>Cannot be the energy source.</strong> A steady magnetic field stores energy only while a current keeps it up. Best practical storage is 0.6 to 22 Wh per litre; a lithium cell stores 400 to 700.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Practical Wh/L 0.6 / 3.3 / 22.1 vs Li-ion 400-700</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>MAG-4: Spinning magnets: heater, generator, flywheel store; and a powder-driven spin ring (energy numbers only, safety flagged)</h3>
+<p><strong>Your words:</strong> #0733 (17 Nov 1:25 AM) "?"; #0738 "......"</p>
+<p><strong>Result:</strong> <strong>Moves energy, never makes it.</strong> A spinning magnet used as a heater has efficiency 1 (a heat pump gets 3). A spinning ring stores 43 to 120 Wh/kg, below sodium-ion batteries (110 to 160). A powder-driven ring is one-use and a class-5 safety item.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Ring Wh/kg 43 / 78 / 122 vs sodium-ion 110 / 140 / 160</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>MAG-5: Forced gravity by spinning (orbital builds): how much pull a ring gives and what it does to natural-convection cooling</h3>
+<p><strong>Your words:</strong> #1182 (18 Nov 7:10 PM) "...magnetics, gravity, forced gravity,"</p>
+<p><strong>Result:</strong> <strong>Useful only for orbital builds.</strong> In free fall there is no natural convection; a slow ring spin gives back some of it.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Pull in g 0.02 / 0.22 / 1.79; natural-convection strength vs 1 g 0.37 / 0.69 / 1.16</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>SHP-1: Hexagon / honeycomb vs square vs triangle cells, and the golden ratio: wall material per cell</h3>
+<p><strong>Your words:</strong> #0654 (16 Nov 9:45 PM) "?"; #0655 ""; #0700 "...Also perhaps golden ratios if that helps"</p>
+<p><strong>Result:</strong> <strong>Hexagons win for flat-tiling cells.</strong> 7% less wall than squares, 18% less than triangles. A golden-ratio rectangle uses 3% more wall than a square: no benefit.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Wall per unit area: circle 3.54, hexagon 3.72, square 4.00, triangle 4.56 (same in every case); honeycomb out-of-plane stiffness = its density: 0.092 / 0.058 / 0.035</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>SHP-2: Egg / shell / sphere vs cylinder vs box as an insulated or pressure-holding shell</h3>
+<p><strong>Your words:</strong> #0700 (17 Nov 12:10 AM) "."</p>
+<p><strong>Result:</strong> <strong>Sphere yes, egg no.</strong> A sphere holds pressure with 25% less wall than a cylinder and leaks least heat per volume. A stretched egg is about the same as a cylinder (-7% to +5%). A sphere in a box fills only 52% of it, so it gains nothing there unless the enclosure is shaped for it.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Egg vs cylinder wall % -7.3 / -0.0 / +4.7; sphere vs cylinder -25%</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>SHP-3: Helix (coiled) coolant tubes: heat transfer gain vs pumping penalty</h3>
+<p><strong>Your words:</strong> #0910 (18 Nov 7:34 PM) "..."; #0911 ""</p>
+<p><strong>Result:</strong> <strong>Helix tubes help.</strong> Coiled coolant tubes move 17% to 70% more heat; after paying for the extra pumping, the net gain is 12% to 56%.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Heat gain % 18 / 35 / 70; friction penalty % 18 / 26 / 35; net at equal pump power % 12 / 26 / 56</p>
+<p><strong>Plug-in hook:</strong> none (a tube option for the cold stage).</p>
+<h3>SHP-4: Tree / root / vein branching (Murray's law) for coolant networks</h3>
+<p><strong>Your words:</strong> #0911 "...their roots please"; #0974 "..."</p>
+<p><strong>Result:</strong> <strong>Branching trees work, with one best ratio.</strong> Each branch should be 0.794 times the parent diameter (Murray's law); other ratios need 13% to 5 times more pumping power.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Best ratio 0.794; 0.6 ratio costs x1.8 / x2.9 / x5.0 pumping power</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>SHP-5: Alphabet / geometric shapes as light-lane paths: extra length and corner loss</h3>
+<p><strong>Your words:</strong> #0807 (17 Nov 11:05 AM) "."; #0808 ")."; #0803 "..."</p>
+<p><strong>Result:</strong> <strong>Straight (or a gentle S) is best for light lanes.</strong> Letter shapes cost 10% to 200% more length and 0.2 to 2 dB if they have sharp corners.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Length and loss per letter shape are in ck/vsms_results.json</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h3>SHP-6: Golden-angle (sunflower) spiral vs hexagonal lattice for placing cooling pins / vias</h3>
+<p><strong>Your words:</strong> #0892 (18 Nov 1:46 AM) "... ... try all patterns shapes sizes etc."; #1018 "Golden"</p>
+<p><strong>Result:</strong> <strong>The golden angle gives no benefit by itself.</strong> A sunflower spiral fits any outline with no rows, but a hexagonal lattice fits about 50% more pins at the same minimum spacing.</p>
+<p><strong>Numbers (worst / middle / best):</strong> Sunflower spacing 0.872 vs hex 1.075 (81% of hex); hex fits x1.52 more</p>
+<p><strong>Plug-in hook:</strong> none.</p>
+<h2>VAC-1b: vacuum panels inside the real item models</h2>
+<p>Same room, chip and wear limits as the group-2 runs. Higher score is better. Compared with the flagship pick (best aerogel/foam choice) for the same case. Estimate (A); VIP also limited to the 750 mm cap where the flagship is.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Case</th>
+<th>Flagship score</th>
+<th>With vacuum panel</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M3-cover</td>
+<td>worst</td>
+<td>65.61</td>
+<td>70.44</td>
+<td>+7.4%</td>
+</tr>
+<tr>
+<td>M3-cover</td>
+<td>middle</td>
+<td>162.6</td>
+<td>355.6</td>
+<td>+118.7%</td>
+</tr>
+<tr>
+<td>M3-cover</td>
+<td>best</td>
+<td>384.4</td>
+<td>1206</td>
+<td>+213.6%</td>
+</tr>
+<tr>
+<td>PPA-1</td>
+<td>worst</td>
+<td>81.75</td>
+<td>56.32</td>
+<td>-31.1%</td>
+</tr>
+<tr>
+<td>PPA-1</td>
+<td>middle</td>
+<td>154.7</td>
+<td>145</td>
+<td>-6.2%</td>
+</tr>
+<tr>
+<td>PPA-1</td>
+<td>best</td>
+<td>212.4</td>
+<td>217</td>
+<td>+2.2%</td>
+</tr>
+<tr>
+<td>PPA-2</td>
+<td>worst</td>
+<td>5.919</td>
+<td>5.426</td>
+<td>-8.3%</td>
+</tr>
+<tr>
+<td>PPA-2</td>
+<td>middle</td>
+<td>13.79</td>
+<td>26</td>
+<td>+88.6%</td>
+</tr>
+<tr>
+<td>PPA-2</td>
+<td>best</td>
+<td>22.5</td>
+<td>61.87</td>
+<td>+175.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Reading: the vacuum panel wins on the store covers (M3 cover, ice-module envelope PPA-2) in mid/best and loses on the battery wall item PPA-1 in worst/mid because it is heavier and costlier there. Not adopted: needs card V1 and a maker's real panel data.</p>
+<h2>How to plug the sims into the next combine (not run)</h2>
+<ol>
+<li><code>vsms_plugin.attach(C)</code> after importing <code>ultra_combine</code> adds tower variants S1 and S1-flat (zero-gain control) and message path DH.</li>
+<li><code>vsms_items.py</code> injects vip_w / vip_m / vip_b into the group-2 material library at run time.</li>
+<li>Neutral control: S1-flat equals the saved tower exactly (tested). S1 lies between the saved tower and the W1-C variant (tested).</li>
+<li>Where it matters in the combine: S1 changes only the energy cells (+0.1% to +0.6% best case); DH adds +0.07% to +0.26% to decode speed. The headline x4.96 / x5.80 / x6.76 would not move.</li>
+<li>Not wired (they only lose): chiller_cop_mult from SND-2 and MAG-1.</li>
+</ol>
+<h2>Coverage audit: gaps (the words record vs models)</h2>
+<p>Run with <code>python3 coverage_audit.py --out COVERAGE-AUDIT-2026-11-19.md</code> (rules live in coverage_lexicon.json; extend the lexicon, not the code). Keyword triage; a human should confirm.</p>
+<table>
+<thead>
+<tr>
+<th>Gap class</th>
+<th>Messages</th>
+<th>Status</th>
+<th>Where it stands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shapes</td>
+<td>22</td>
+<td>VSMS</td>
+<td>SHP-1..6</td>
+</tr>
+<tr>
+<td>vacuum</td>
+<td>1</td>
+<td>VSMS</td>
+<td>VAC-1..3</td>
+</tr>
+<tr>
+<td>sound-vibration</td>
+<td>12</td>
+<td>VSMS</td>
+<td>SND-1..4</td>
+</tr>
+<tr>
+<td>magnets</td>
+<td>8</td>
+<td>VSMS</td>
+<td>MAG-1..4</td>
+</tr>
+<tr>
+<td>gravity</td>
+<td>2</td>
+<td>VSMS</td>
+<td>MAG-5</td>
+</tr>
+<tr>
+<td>gunpowder-explosions</td>
+<td>3</td>
+<td>VSMS</td>
+<td>MAG-4 (energy numbers only, safety flagged)</td>
+</tr>
+<tr>
+<td>superfluids-ionization</td>
+<td>4</td>
+<td>earlier-screen</td>
+<td>exotic.py screen; no combine knob</td>
+</tr>
+<tr>
+<td>reverse-loop-pump</td>
+<td>10</td>
+<td>earlier-screen</td>
+<td>solved-by-test items; no combine knob</td>
+</tr>
+<tr>
+<td>organic-molecule-shapes</td>
+<td>3</td>
+<td>no-model</td>
+<td>SHP-6 covers only the golden-angle spiral; nautilus (log spiral), molecule and periodic-table layouts not simulated</td>
+</tr>
+<tr>
+<td>pulsing</td>
+<td>3</td>
+<td>earlier-screen</td>
+<td>improve list / diagnostics only; no duty-cycle knob in the combine</td>
+</tr>
+<tr>
+<td>chip-arithmetic-splits</td>
+<td>11</td>
+<td>no-model</td>
+<td>software ideas (chip splits, divide by 0, flip bits): no sim</td>
+</tr>
+<tr>
+<td>eyeglass-test</td>
+<td>1</td>
+<td>no-model</td>
+<td>the 'eye glass test thing' (#0955 asks if it was included): not found in any model</td>
+</tr>
+<tr>
+<td>derating-handicap</td>
+<td>1</td>
+<td>earlier-screen</td>
+<td>DERATING-2026-11-18.md; tier-cap rechecks (final_audit)</td>
+</tr>
+</tbody>
+</table>
+<p>Status key: <strong>VSMS</strong> = now has a first-pass sim (estimate, not in the combine); <strong>earlier-screen</strong> = screened earlier, no knob in the combine; <strong>no-model</strong> = true gap. Full table and the unmatched messages: COVERAGE-AUDIT-2026-11-19.md.</p>
+<h2>Needs real-world data (before any number is trusted)</h2>
+<ul>
+<li>A vacuum-panel maker's effective k at the real size and edge loss, plus pin-hole life.</li>
+<li>A lab test of ultrasonic boost in the actual coolant loop (the only number that could change SND-1).</li>
+<li>Real Gd magnet-assembly or thermoacoustic stack data, only if you want those as chiller options.</li>
+<li>Your enclosure size (card V3).</li>
+</ul>
+<h2>Lawyer flags</h2>
+<p>optional-engineering items are in SEALED-VSMS-2026-11-19.md (no new invention; four listed choices/combinations). Nothing sent. The powder-driven ring is your idea and a class-5 safety item: not a build suggestion.</p>
+<h2>Files</h2>
+<ul>
+<li>SIMS-VSMS-2026-11-19.md / .pdf (this), COVERAGE-AUDIT-2026-11-19.md/.json, coverage_audit.py + coverage_lexicon.json + msgs.py (in the main folder), CARDS-VSMS-2026-11-19.md, SEALED-VSMS-2026-11-19.md</li>
+<li>work-vsms-2026-11-19/: vsms.py, vsms_items.py, vsms_plugin.py, test_plug.py, vsms_checks.py, ck/*.json, PROGRESS-VSMS.txt</li>
+</ul></body></html>

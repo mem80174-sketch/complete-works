@@ -1,0 +1,1 @@
+Parent review: core arithmetic shared. Weak spots disclosed: combos mapped onto a few coarse switches; some baselines (underlanes, tapered roots) set identical to the design; 243 exclusions by rule, a few relevant ones  left out; leak audit mapped to carry. Unlimited-split reading omitted as unfair. Security not assessed as a whole.

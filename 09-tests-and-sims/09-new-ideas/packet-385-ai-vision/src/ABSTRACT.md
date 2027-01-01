@@ -1,0 +1,3 @@
+# ABSTRACT (MYSTERIUM-VIS-001, proposed)
+
+An artificial-intelligence system perceives video or live visual data by holding its current scene representation until a measured change in the data meets a criterion, and then selecting only the frames or regions that changed for processing by a perception model. The perception model is attached to an AI control layer either as a plug-in the control layer calls or as a built-in part of it. A safeguard stage comprising privacy-by-design, no-military-use, deepfake and limited-surveillance safeguards is a required element, and the scene representation is withheld from the control layer unless all four are active. A version works today on ordinary computers and cameras, and a staged build chain leads to the computing units.

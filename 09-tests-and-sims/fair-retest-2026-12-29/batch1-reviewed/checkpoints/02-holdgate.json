@@ -1,0 +1,14 @@
+{
+ "name": "Zero-drift HoldGate tensor engine",
+ "verdict": "No better",
+ "code": [
+  "02-holdgate/hg2.py",
+  "02-holdgate/stream.py"
+ ],
+ "summary": [
+  "What it claims: rounding leftovers are kept in a bucket and released once they add up to a whole unit.",
+  "Baseline: a standard integer accumulator of the same width, and for a stream of outputs the known error-feedback quantizer.",
+  "Result: the exact HoldGate gives zero error, the same as a standard accumulator. Chip area was within 3 percent of a same-width standard accumulator in every case: 731 against 726 square um at 8 bits with 22 bits of sum, 237 against 233 at 4 bits with 14, and 751 against 772 at 8 bits with 26. On a stream of 4-bit outputs, the bucket cut total drift from 1.94 to 0.38 steps compared with plain rounding, while raising each value's error from 0.24 to 0.25. The known error-feedback quantizer cut drift further, to 0.25, with 0.32 error per value. Carrying rounding leftovers forward is a known technique.",
+  "Changed from the first pass: the verdict stays. I confirmed the area result at other widths and added the stream test of the original idea."
+ ]
+}

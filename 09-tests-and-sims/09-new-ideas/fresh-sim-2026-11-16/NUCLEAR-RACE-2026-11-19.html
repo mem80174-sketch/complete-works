@@ -1,0 +1,256 @@
+<html><head><meta charset='utf-8'><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;margin:14mm;line-height:1.35}table{border-collapse:collapse;font-size:7.4pt;margin:6px 0;width:100%}td,th{border:1px solid #999;padding:2px 4px;vertical-align:top}th{background:#eee}img{max-width:100%}blockquote{background:#f3f7f3;border-left:4px solid #3a7d5c;margin:8px 0;padding:4px 10px}h1{font-size:16pt}h2{font-size:13pt;border-bottom:1px solid #ccc}h3{font-size:11pt}code{font-size:8pt}</style></head><body><h1>NUCLEAR RACE, 19 Nov 2026 (SEPARATE FILE, EXPORT-SENSITIVE)</h1>
+<p>PRIVATE and kept apart from every other file by design rule (17 Nov: "And nuclear separate ofc"). <strong>Site-level, balance-of-plant and non-safety-side items only. No reactor core, fuel, enrichment, weapons, reprocessing or plant-control detail is included or should ever be added.</strong> Atomic-energy applications go through DOE review (see <code>reactor-and-portfolio/REACTOR-CONCEPTS.md</code> section 1, 180-day rule). Not nuclear-safety or legal advice. Nothing filed, sent or paid. All figures modeled (A).</p>
+<p>The methods applied to site-level pieces (each reactor application is an implementation option added earlier, to accept or reject): steam extraction driving absorption cooling, an ice or thermal store buffering data-centre peaks (Cold-Core), and fibre sensing with hold-until-change reporting.</p>
+<h2>Tally (🏆)</h2>
+<table>
+<thead>
+<tr>
+<th>🏆 tally (nuclear)</th>
+<th>Lane A (the software method)</th>
+<th>Lane B (usual methods)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decisive wins (better figure of merit by more than 0.1%)</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Ties within 0.1% (awarded to fewer evaluations)</td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Total races (item x worst/middle/best)</td>
+<td>9</td>
+<td></td>
+</tr>
+<tr>
+<td>Total incl. ties</td>
+<td>9</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>worst</th>
+<th>middle</th>
+<th>best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1-extraction-cooling</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>N2-ice-store</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>N3-fibre-sensing</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A</td>
+</tr>
+</tbody>
+</table>
+<h3>N1-extraction-cooling: Site steam extraction driving absorption cooling (site-level)</h3>
+<p>Unit: net MWe-equivalent gained. Space: 180 points. The baseline: MWt=10, T_extract=90, chiller=single, T_cond=35.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>-0.04495</td>
+<td>0.2945</td>
+<td>0.2945</td>
+<td>🏆A (tie) (38 / 92)</td>
+<td>n/a (baseline infeasible)</td>
+<td>0.2945 (n/a (baseline infeasible))</td>
+<td>0.2945</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>0.4156</td>
+<td>1.267</td>
+<td>1.267</td>
+<td>🏆A (tie) (25 / 75)</td>
+<td>+205%</td>
+<td>1.267 (+205%)</td>
+<td>1.267</td>
+</tr>
+<tr>
+<td>best</td>
+<td>0.917</td>
+<td>3.011</td>
+<td>3.011</td>
+<td>🏆A (tie) (25 / 77)</td>
+<td>+228%</td>
+<td>3.011 (+228%)</td>
+<td>3.011</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): MWt=20, T_extract=150, chiller=double, T_cond=35
+Winning settings (worst case): MWt=20, T_extract=80, chiller=single, T_cond=35. Best case: MWt=20, T_extract=150, chiller=double, T_cond=35.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 90%, median gain +205%, 5th-percentile gain -47%.</p>
+<h3>N2-ice-store: Ice / thermal store buffering a flat-running site against data-centre cooling peaks (10 MW peak)</h3>
+<p>Unit: MWh-electric saved per volume penalty. Space: 176 points. The baseline: store=ice, hours=6, dT_sensible=8.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>0.6584</td>
+<td>0.6817</td>
+<td>0.6817</td>
+<td>🏆A (tie) (30 / 61)</td>
+<td>+4%</td>
+<td>0.6817 (+4%)</td>
+<td>0.6817</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>0.7901</td>
+<td>0.8181</td>
+<td>0.8181</td>
+<td>🏆A (tie) (30 / 60)</td>
+<td>+4%</td>
+<td>0.8181 (+4%)</td>
+<td>0.8181</td>
+</tr>
+<tr>
+<td>best</td>
+<td>0.9876</td>
+<td>1.023</td>
+<td>1.023</td>
+<td>🏆A (tie) (30 / 60)</td>
+<td>+4%</td>
+<td>1.023 (+4%)</td>
+<td>1.023</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): store=ice, hours=8, dT_sensible=12
+Winning settings (worst case): store=ice, hours=8, dT_sensible=12. Best case: store=ice, hours=8, dT_sensible=12.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +4%, 5th-percentile gain +4%.
+Time-stepped sim: worst: {'stored_MWh': 80.0, 'peak_MW': 10.0, 'hours': 8, 'covers_peak_hours': True}; middle: {'stored_MWh': 80.0, 'peak_MW': 10.0, 'hours': 8, 'covers_peak_hours': True}; best: {'stored_MWh': 80.0, 'peak_MW': 10.0, 'hours': 8, 'covers_peak_hours': True}.</p>
+<h3>N3-fibre-sensing: Radiation-tolerant fibre sensing with hold-until-change reporting (non-safety side, advisory)</h3>
+<p>Unit: $M per year net (modeled). Space: 192 points. The baseline: points=10000, hold_pct=5, hz=100, conservatism_drop_pct=2.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>0.285</td>
+<td>0.5557</td>
+<td>0.5557</td>
+<td>🏆A (tie) (30 / 92)</td>
+<td>+95%</td>
+<td>0.5557 (+95%)</td>
+<td>0.5557</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>0.6794</td>
+<td>1.132</td>
+<td>1.132</td>
+<td>🏆A (tie) (30 / 93)</td>
+<td>+67%</td>
+<td>1.132 (+67%)</td>
+<td>1.132</td>
+</tr>
+<tr>
+<td>best</td>
+<td>0.7614</td>
+<td>1.248</td>
+<td>1.246</td>
+<td>🏆A  (30 / 44)</td>
+<td>+64%</td>
+<td>1.248 (+64%)</td>
+<td>1.248</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): points=3000, hold_pct=5, hz=20, conservatism_drop_pct=3
+Winning settings (worst case): points=3000, hold_pct=5, hz=20, conservatism_drop_pct=3. Best case: points=3000, hold_pct=5, hz=20, conservatism_drop_pct=3.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.17%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +72%, 5th-percentile gain +65%.</p>
+<h2>Checks</h2>
+<p>Brute force of every space (lanes never exceeded the true optimum), determinism rerun identical, assertions pass (extraction: lost electricity is at most heat times Carnot; store: stored energy equals power times hours, night COP above peak COP; sensing: raw rate 16 Mb/s at 10,000 points and 100 Hz, held rate not above raw), store dispatch sim covers 10 MW for 8 h (80 MWh). Monte Carlo: N2 and N3 winners at or above baseline in 100% of 300 draws; <strong>N1 (extraction cooling) only 91%, with a 5th-percentile gain of -47%</strong>, so its middle and best winner (a 20 MWt, 150 C, double-effect set) is fragile when electric chillers are efficient; the worst-case winner (80 C single-effect) is the safer pick.</p>
+<h2>Flags</h2>
+<ol>
+<li>N1: lost electricity uses a Carnot x 0.55 to 0.80 turbine factor (A); extraction at 150 C costs more turbine output in practice than the Carnot form shows, and the plant owner decides whether any extraction is allowed.</li>
+<li>N2: store volume and COP ratios are assumptions; ice is the best store in the registry for a 10 MW peak (modeled).</li>
+<li>N3: the uprate value ($ per year) needs a regulator-approved reduction in conservatism; this is advisory, non-safety-side sensing only, and the feasibility rules (hold threshold, rate, point count) are my stand-ins.</li>
+<li>Boron-nitride spreaders stay away from any neutron field (the TS-M04 rule); this race uses none.</li>
+<li>No nuclear item used the race-2 library additions, so no sealed choice came from nuclear.</li>
+</ol>
+<!-- supermax-section -->
+
+<h2>Supermax-ceiling pass (phase 2): nuclear items (kept separate)</h2>
+<p>design rule : best possible outcomes, fastest and most accurate; test by priority; ; learn to the max. Stages: (1) scaled-down coarse screen of every cell , (2) multi-start coordinate descent from the screen's top 3 in the learned knob order (Lane A, Syldrun), (3) three-seed Bayesian optimisation (Lane B), (4) compare with the exhaustive best and with the first-pass result. All values are model values.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>cells</th>
+<th>A within 0.1% of exhaustive best</th>
+<th>B within 0.1%</th>
+<th>mean change vs first pass A / B</th>
+<th>evaluations A / B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nuc</td>
+<td>9</td>
+<td>9</td>
+<td>9</td>
+<td>+0.00% / +0.00%</td>
+<td>738 / 1,478</td>
+</tr>
+</tbody>
+</table>
+<p>Total cells 9 (this report's items; the whole pass had 426 cells in one run, wall time 3 s). Top 3 per cell for both lanes are in <code>ck/supermax.json</code> (<code>A_top3</code>, <code>B_top3</code>), for the 'more or less' choice.</p></body></html>

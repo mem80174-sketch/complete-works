@@ -1,0 +1,140 @@
+{
+ "minimal": {
+  "rows": [
+   {
+    "stage": "S0 shakeout: port harness to GPU, smoke tests, measure real tok/s",
+    "hours": 4.0,
+    "note": "ASSUMED engineering/debug time on the pod"
+   },
+   {
+    "stage": "S1 predictor traces + training on 8B (200 GSM8K-train gens + 100x16K-token traces)",
+    "hours": 0.49,
+    "note": "derived; GBM fit on pod CPU ~0.3 h assumed"
+   },
+   {
+    "stage": "S2 wikitext-2 ppl: 16 windows x 1,024 tok x 6 policies x 2 settings",
+    "hours": 0.73,
+    "note": "196,608 tokens"
+   },
+   {
+    "stage": "S3 GSM8K full test set n=1,319 x 4 configs (full cache, evict-only, public query-aware, best learned/gap)",
+    "hours": 5.86,
+    "note": "1,582,800 gen tokens"
+   },
+   {
+    "stage": "S4 RULER-style 4 tasks x 50 ex x lengths [8192, 32768] x 3 configs ",
+    "hours": 2.27,
+    "note": "1200 runs; prefill 1.99 h + decode 0.28 h"
+   }
+  ],
+  "hours": 13.35,
+  "contingency": 0.3,
+  "hours_with_cont": 17.355,
+  "secure": 50.155950000000004,
+  "community": 34.53645,
+  "base_secure": 38.5815,
+  "base_comm": 26.566499999999998,
+  "storage_gb": 60,
+  "storage_usd": 4.2
+ },
+ "recommended": {
+  "rows": [
+   {
+    "stage": "S0 shakeout + pilot measurement (re-quote gate)",
+    "hours": 6.0,
+    "note": "ASSUMED"
+   },
+   {
+    "stage": "S1 predictor traces + training on 8B (400 GSM8K-train gens + 200x16K traces)",
+    "hours": 0.87,
+    "note": "derived"
+   },
+   {
+    "stage": "S2 wikitext-2 ppl: 24 windows x 1,024 x 8 policies x 4 settings",
+    "hours": 2.91,
+    "note": "786,432 tokens"
+   },
+   {
+    "stage": "S3 GSM8K n=1,319 x 8 configs (full, evict-only, static, public query-aware, learned, hybrid, gap, gap+KV3)",
+    "hours": 11.72,
+    "note": "3,165,600 gen tokens"
+   },
+   {
+    "stage": "S4 RULER-style 6 tasks x 100 ex x lengths [8192, 16384, 32768] x 4 configs ",
+    "hours": 12.43,
+    "note": "7200 runs; prefill 10.72 h + decode 1.71 h"
+   }
+  ],
+  "hours": 33.93,
+  "contingency": 0.3,
+  "hours_with_cont": 44.109,
+  "secure": 127.47501000000001,
+  "community": 87.77691,
+  "base_secure": 98.0577,
+  "base_comm": 67.5207,
+  "storage_gb": 120,
+  "storage_usd": 8.4
+ },
+ "full": {
+  "rows": [
+   {
+    "stage": "S0 shakeout + pilot (two model families)",
+    "hours": 10.0,
+    "note": "ASSUMED (8 h Llama + 2 h Qwen port)"
+   },
+   {
+    "stage": "S1 predictor traces + training, Llama-8B (600 gens + 300x16K) and Qwen2.5-7B (400 gens)",
+    "hours": 1.71,
+    "note": "derived"
+   },
+   {
+    "stage": "S2 wikitext-2 ppl Llama-8B: 40 windows x 1,024 x 12 policies x 4 settings",
+    "hours": 7.28,
+    "note": "1,966,080 tokens"
+   },
+   {
+    "stage": "S3a GSM8K Llama-8B n=1,319 x 12 configs (adds KV3 pairs, RRF)",
+    "hours": 17.59,
+    "note": "4,748,400 gen tokens"
+   },
+   {
+    "stage": "S3b GSM8K Qwen2.5-7B-Instruct n=1,319 x 8 configs (second model family)",
+    "hours": 11.72,
+    "note": "3,165,600 gen tokens"
+   },
+   {
+    "stage": "S4 RULER-style 8 tasks x 100 ex x lengths [4096, 8192, 16384, 32768] x 4 configs ",
+    "hours": 18.11,
+    "note": "12800 runs; prefill 15.08 h + decode 3.03 h"
+   },
+   {
+    "stage": "S5 LongBench all 4,750 items x 3 configs (full, public query-aware, best learned)",
+    "hours": 13.56,
+    "note": "14250 runs; prefill 8.28 h + decode 5.28 h"
+   }
+  ],
+  "hours": 79.97,
+  "contingency": 0.35,
+  "hours_with_cont": 107.9595,
+  "secure": 312.00295500000004,
+  "community": 214.839405,
+  "base_secure": 231.1133,
+  "base_comm": 159.1403,
+  "storage_gb": 250,
+  "storage_usd": 17.5
+ },
+ "opt70": {
+  "rows": {
+   "S0 shakeout 70B (2xH200), load/shard, smoke": 2.0,
+   "S1 predictor traces/training on 70B": 1.0,
+   "S3 GSM8K 500-question subset x 3 configs": 6.25,
+   "S4 RULER-style 4 tasks x 25 ex x {8K,32K} x 3 configs": 9.232539243861332
+  },
+  "hours": 18.482539243861332,
+  "hours_with_cont": 25.875554941405863,
+  "usd": 273.763371280074,
+  "gpus": 2,
+  "storage_gb": 300,
+  "storage_usd": 21.000000000000004
+ }
+}

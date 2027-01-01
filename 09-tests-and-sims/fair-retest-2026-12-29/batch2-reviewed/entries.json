@@ -1,0 +1,301 @@
+[
+ {
+  "n": "Spider factory",
+  "d": "The giant hexagon spider that drives up, splits into work units and builds.",
+  "v": "Not enough design detail",
+  "base": "An equal fleet of conventional machines with the same number of work heads, carried on plain road-legal trailers.",
+  "nums": [
+   "The chosen design is a set of wheeled, road-legal box sections, 2.59 m wide and 16.15 m long, with fold-out legs. Six of them join on site into a hexagon ring about 28 m across, enclosing about 680 m2.",
+   "Each section carries about 19.2 t against 21.3 t for a plain trailer section. The leg kit costs 7 to 14% of payload. A six-section ring carries about 111 t against 128 t for six plain sections.",
+   "With the same number of heads and the same head rate, build time is identical. To be 10% faster, each spider head would need to work about 11% faster than the same head on a conventional machine.",
+   "Skipping a 6 hour gantry setup saves 66% of the time on a 10 t job and 2% on a 1,000 t job. With four heads, the saving stays above 10% only for jobs under about 170 t.",
+   "The later plan to pour slabs and buy steel is sound: a truck concrete pump places about 330 t an hour, roughly 400 times a 0.8 t/h printer, and metal printing at 3.2 kg/h takes about 310 hours per tonne.",
+   "The earlier 6.5 month build time against 18 months was typed in as an input, and the 0.4 t/h spider rate was assumed."
+  ],
+  "chg": "Verdict unchanged, reasoning corrected. The first test said no size or mass existed and penalized walking and a hexagon-shaped body. The design work does size the sections, and the chosen form rolls on wheels.",
+  "val": "80,000 lb gross recomputed as 36,287 kg.",
+  "cav": "No engineered work rate, power draw or setup time exists for a spider head. A prototype head measured against a conventional one would settle build speed.",
+  "code": [
+   "01_spider"
+  ]
+ },
+ {
+  "n": "Waste-to-energy hubs",
+  "d": "Hubs that turn toilet waste and trash into energy, with optional mobile units and a dispatcher.",
+  "v": "No better",
+  "base": "The same fixed hubs with every route hauled in, using a TEDOM 800 kW biogas engine at 43.1% and Class 8 transfer trailers carrying 20 t.",
+  "nums": [
+   "The hub is standard digestion and gasification, so it performs the same as the baseline.",
+   "Because the dispatcher only uses a mobile unit when it wins, the system can never do worse than hubs alone. For routes 5 to 60 km away the gain is 0%.",
+   "One container unit with a 30 kW engine breaks even at about 330 km against a refuse truck and about 790 km against a transfer trailer.",
+   "Four containers sharing a 180 kW engine break even at about 110 km against a refuse truck and 260 km against a transfer trailer. A 10% gain needs about 460 km.",
+   "Counting diesel and electricity one for one, as the filing does, shortens break-even to about 140 km for one container against a refuse truck.",
+   "One container's digester needs about 73 m3, more than a 40 ft container's 68 m3. The mobile unit has no dry-waste line, so dry trash still goes to a hub."
+  ],
+  "chg": "Changed from Worse. The first test compared a lone mobile unit with a hub, which is not how the dispatcher works. Long hauls now use transfer trailers, and digestate on return trips is no longer charged as a full extra haul.",
+  "val": "TEDOM output recomputed at 799.9 kW against 800 kW.",
+  "cav": "A mobile unit could still serve a site with no hub at all. I did not treat hauls of several hundred kilometers as a practical niche. The optional dryer, split cells and hybrid store were not tested.",
+  "code": [
+   "02_waste"
+  ]
+ },
+ {
+  "n": "Dataplex",
+  "d": "The buried data center under farmland or a community deck.",
+  "v": "Competitive in a niche",
+  "base": "The same 100 MW data center built above ground with the same cooling plant, costing about $1.76 billion.",
+  "nums": [
+   "Burying the 100,000 m2 halls returns about 25 acres to farming or community use, roughly a quarter to two thirds of a typical campus.",
+   "Excavation, a heavier roof and waterproofing add an estimated $34 to $112 million, 2 to 6% of facility cost. The farmland itself is worth only about $150,000, so the land would have to be worth $1.4 to $4.5 million an acre to pay that back.",
+   "Two meters of soil over a concrete roof blocks hall noise almost completely, about 60 dB even at low frequencies. Outdoor cooling fans are the main noise source, so neighbors only get relief if the coolers are enclosed and ducted too.",
+   "A greenhouse on the hall footprint uses 3 to 5% of the heat. Exporting 30% would take about 0.8 km2 of greenhouse. Reusing data center heat is a known practice.",
+   "With the same cooling plant, condensing in the soil over the halls recovers about 2% of evaporated water in a 10 C climate. The filing's 1.1 km2 condensing field would recover about 19% there and 6% in a 24 C climate."
+  ],
+  "chg": "Changed from Worse. The first test compared an evaporative Dataplex in Phoenix with dry coolers. Both sides now have the same cooling, and land, noise, heat reuse and cost are scored.",
+  "val": "Water saturation pressure within 0.25% of NIST.",
+  "cav": "The niche is a site where neighbors or zoning require the land to stay usable. The cost estimate leaves out retaining walls, dewatering, ducts and the large condensing field. Rain poles, the waste elevator and the utility network were not tested.",
+  "code": [
+   "03_dataplex"
+  ]
+ },
+ {
+  "n": "Inner-gyro ship and submarine-ship hybrid",
+  "d": "A ship whose inner hull hangs free of the outer shell, and a ship that dives to shelter from storms.",
+  "v": "Competitive in a niche",
+  "base": "The same 25 t boat with one Seakeeper 9 gyro stabilizer (9,000 N m s, 18,810 N m, 1,500 to 2,000 W).",
+  "nums": [
+   "In an irregular sea near the boat's 4 s roll period, the bare boat rolls 8.9 degrees RMS and the Seakeeper boat 1.1 degrees, an 88% cut inside the maker's 70 to 90% range.",
+   "The inner hull with the same gyro rolls 0.1 to 0.4 degrees in that sea and 0.25 to 1.6 degrees in 6 to 8 s seas, where the Seakeeper boat rolls 3.2 to 3.5 degrees.",
+   "Once the boat's sideways sway is included, the sideways push felt on deck is about the same on both: 0.38 to 0.46 m/s2 against 0.42. Without its gyro, the inner hull swings 2.6 to 5.7 degrees.",
+   "The outer shell still rolls 3 to 11 degrees RMS, and the two hulls move 8 to 32 degrees relative to each other. Hanging the inner hull lowers the shell's stability by 0.14 to 0.42 m of metacentric height.",
+   "The damper absorbs 10 to 350 W, small next to the gyro's power.",
+   "The diving hull's own depth rule gives 200 m for 12 s waves and 458 m for 20 s swell. Steel is 24% of displacement at 200 m and about 33 to 55% at 458 m."
+  ],
+  "chg": "Verdict unchanged, test replaced. The first test used a crude gyro controller and a single fixed pivot. Both sides now use the same controller in irregular seas, with pivot height and righting arm varied.",
+  "val": "Resonant roll matched the analytic 10 degrees, and the gyro baseline reached 88% reduction.",
+  "cav": "The niche is a cabin or instrument that must stay level. The inner hull has to fit inside a rotating envelope. A tank test is needed.",
+  "code": [
+   "04_vessel",
+   "04b_vessel_sway"
+  ]
+ },
+ {
+  "n": "Underwater barge tunnel",
+  "d": "Movable underwater tunnel sections used as roads.",
+  "v": "Competitive in a niche",
+  "base": "A fixed concrete immersed tube of the same 9 m bore at 50 m depth, with a 1 m wall matching the Fehmarnbelt concrete share.",
+  "nums": [
+   "Steel is 10.9 t per meter: 3.5 shell, 1.6 frames, 0.9 end bulkheads and 4.9 trim cells.",
+   "Material cost is about $37,600 per meter against $22,600, 1.7 times as much. Across concrete wall thicknesses of 0.6 to 1.5 m the ratio runs from 2.4 to 1.2.",
+   "Heavy concrete ballast fits under the road deck, leaving the trim ring free. Blowing the ring then gives about 22 t per meter of lift, so the section can refloat.",
+   "Moving a section at 1 m/s takes about 0.035 MW. Ballast or tethers hold it in place.",
+   "A concrete element without its ballast also floats, with 14 t per meter of lift, so a concrete tube with removable ballast could be moved too."
+  ],
+  "chg": "Verdict unchanged, test replaced. The first test used heavy flat bulkheads every 25 m, ordinary ballast that did not fit, and treated current holding as a running cost.",
+  "val": "Fehmarnbelt density 2.70 t/m3. Shell thickness 15.9 mm against the filing's 16.5 mm.",
+  "cav": "Materials only. The niche is routes that must be moved. Heavy concrete price was assumed at 1.5 to 3 times ordinary concrete.",
+  "code": [
+   "05_tunnel"
+  ]
+ },
+ {
+  "n": "Cargo hull",
+  "d": "The stretched cargo hull with a finer bow, riblets, hexcomb decks and extra-tier control.",
+  "v": "No better",
+  "base": "A ship of the same size with air lubrication (3.5% saving) and the same finer bow.",
+  "nums": [
+   "Riblets alone save 2.6%, 3.1% and 3.6% of resistance on the 100, 200 and 300 m ships.",
+   "The finer bow saves 1.9 to 4.8%. A finer bow is a standard hull-design choice.",
+   "Against a same-size ship with both a fine bow and air lubrication, the design is within 1%. Against a same-size ship with air lubrication and a normal bow, it is 2 to 4.5% better.",
+   "Most of the per-container gain on the enlarged ships comes from being bigger. A same-size baseline gets 22 to 44%, and the design gets 24 to 46%.",
+   "Hexcomb decks save 0 to 2% of lightship weight.",
+   "Running submerged raises resistance by about 26% on a 300 m purpose-built hull against calm water, so it only pays in seas that add more than that. At 40 m, 28 to 43% of wave motion remains."
+  ],
+  "chg": "Verdict unchanged. The test now includes the later stretched hull, finer bow, hexcomb decks and submerged mode.",
+  "val": "Holtrop-Mennen worked example within 0.05% on wave resistance and 2.5% on form factor.",
+  "cav": "The extra-tier loading control could be fitted to any container ship. Combining a fuller hull with a finer bow may not be achievable. Stem radius and the storm shield need a towing tank.",
+  "code": [
+   "06_cargo_hull"
+  ]
+ },
+ {
+  "n": "Oil refinery",
+  "d": "The horizontal staged vacuum refinery.",
+  "v": "No better",
+  "scope": "This verdict is for the staged vacuum separation.",
+  "base": "The same four-stage sequence with the first two stages at atmospheric pressure, and a conventional unit with a preflash drum.",
+  "nums": [
+   "At equal yield, staged vacuum needs 36 MW of net heat. The same stages with the first two at atmospheric pressure need 31 MW, and a conventional unit with preflash needs 39 MW.",
+   "The ranking shifts with assumptions. With reflux added it is 62 against 50 MW. With cooler condensation it is 46 against 56 MW.",
+   "Peak temperature is 326 C for both staged versions and 323 C for the conventional vacuum unit, so vacuum staging does not lower the coking temperature at equal yield.",
+   "281 C at 30 mmHg only boils material that would boil near 423 C at normal pressure.",
+   "Single flashes give impure cuts, 49 to 82% of the target product. The naphtha slip costs about 5.6 MW to reboil.",
+   "Keeping the first stages at 350 mmHg instead of 30 avoids about 5 MW of vacuum pumping."
+  ],
+  "chg": "Verdict unchanged. The heat balance was made consistent on all layouts, and the verdict is limited to staged vacuum separation.",
+  "val": "Hexadecane vapor pressure 2.9% above NIST. Energy balance closes identically on every layout.",
+  "cav": "The saving over a plain conventional unit comes from staging, a known technique. The electric mesh, ceramic filter and byproduct recovery were not tested. Coking needs a lab.",
+  "code": [
+   "07_oil"
+  ]
+ },
+ {
+  "n": "Radiation shielding",
+  "d": "Layered lead-free shielding.",
+  "v": "No better",
+  "base": "Borated polyethylene in front of lead, and borated polyethylene in front of tungsten, at the same 20 g/cm2.",
+  "nums": [
+   "Tungsten version lets through 15.8%, 31.7% and 48.3% of gamma at 0.662, 1.25 and 6 MeV, and 51.1% of fast neutrons.",
+   "Borated polyethylene and lead: 12.1%, 30.1%, 44.7% and 50.8%. Borated polyethylene and tungsten: 14.7%, 31.6%, 46.0% and 52.5%.",
+   "The tungsten boride version cuts fast neutrons to 45.7% but lets more gamma through.",
+   "A hydride front layer lets 71% of fast neutrons through.",
+   "Polyethylene melts near 135 C and coated zirconium hydride loses hydrogen near 710 C, which conflicts with a 1,200 to 1,600 C rating."
+  ],
+  "chg": "Kept as is.",
+  "val": "Water neutron removal 3% below the handbook value.",
+  "cav": "Narrow-beam calculation. A beam test would include scattered radiation.",
+  "code": [
+   "../batch2-other/tests/08_ceramic"
+  ]
+ },
+ {
+  "n": "Ceramic panels",
+  "d": "Fiber-reinforced ceramic panels meant to replace steel.",
+  "v": "Can't be known without a lab",
+  "base": "Mild steel for the commercial tile, and woven silicon carbide composite (47.7 MPa m^0.5 toughness) for the high-heat tile.",
+  "nums": [
+   "The stated tile is 2.75 g/cm3, 65% lighter than steel.",
+   "The commercial tile's own claimed toughness, 9.2 to 14.5 MPa m^0.5, is below woven silicon carbide composite.",
+   "Alumina is fired at 1,500 to 1,700 C. Basalt fiber is rated 460 C continuous and softens near 1,060 C.",
+   "Holding a basalt backing at 800 C behind a 1,200 C face through 6.35 mm takes at least 63 kW/m2 of cooling.",
+   "Ion treatment reaches under 0.15% of the tile thickness."
+  ],
+  "chg": "Kept. Added the comparison with steel and the 800 C backing limit.",
+  "val": "Arithmetic checks on the shielding model.",
+  "cav": "Strength, toughness and cost need fired samples.",
+  "code": [
+   "../batch2-other/tests/08_ceramic"
+  ]
+ },
+ {
+  "n": "Super-battery",
+  "d": "A fuel cell, aluminum-sulfur buffer and aluminum-air cassette working together.",
+  "v": "Worse",
+  "base": "The same ethanol fuel cell with a lithium iron phosphate buffer and the leftover mass filled with extra ethanol.",
+  "nums": [
+   "With the design's own middle 160 Wh/kg buffer and no extra water carried, the cascade stores 1,008 Wh/kg. The baseline at the same mass stores 1,396 Wh/kg.",
+   "Carrying the 200 kg of water the cassette consumes drops it to 865 Wh/kg against 1,686.",
+   "Ethanol exhaust contains about 235 kg of water, so recovering it could avoid carrying water.",
+   "The fuel cell plus aluminum-sulfur buffer alone is 4% worse than the same fuel cell with lithium iron phosphate.",
+   "The 400 W heat loss of the buffer is easily supplied by 65 kW of recoverable fuel cell heat while running.",
+   "Recycling the aluminum gives a 25% round trip."
+  ],
+  "chg": "Verdict unchanged. The test now uses the design's own buffer density and credits exhaust heat and reused hydrogen.",
+  "val": "Aluminum charge capacity within 0.01%.",
+  "cav": "Fire safety of the aluminum-sulfur buffer was not scored.",
+  "code": [
+   "09_battery_rebar"
+  ]
+ },
+ {
+  "n": "Basalt rebar",
+  "d": "Steel-core basalt rebar and pretensioned basalt rebar.",
+  "v": "Can't be known without a lab",
+  "scope": "This verdict is for the pretensioned bar. The steel-core bar is No better than the known steel-FRP composite bar.",
+  "base": "The existing steel-FRP composite bar, and carbon fiber prestressing tendons.",
+  "nums": [
+   "The steel-core bar is 95 to 125 GPa, 1.9 to 2.5 times plain basalt, with the same stiffness per weight as steel. Steel-core composite bars are already a known product.",
+   "The stated pretension is 20 to 32% of the bar's strength.",
+   "Published basalt creep limits range from 18% to 62% of strength, so the pretension fails on some data and passes on other data.",
+   "A carbon fiber tendon can hold about 3.6 times the prestress."
+  ],
+  "chg": "Changed from No better. The first test used only the lowest creep limit.",
+  "val": "Rule-of-mixtures arithmetic.",
+  "cav": "Corrosion protection of the steel core depends on the jacket staying sealed.",
+  "code": [
+   "09_battery_rebar"
+  ]
+ },
+ {
+  "n": "HelioMesh and HelioMesh Prime",
+  "d": "The space solar power network for Earth, orbital and lunar customers.",
+  "v": "Competitive in a niche",
+  "scope": "The niche is lunar night power. Power delivered to Earth is Worse.",
+  "base": "Ground solar plus storage at $0.050 to $0.131 per kWh. On the Moon, NASA's 40 kW fission system at 223 kg per kW.",
+  "nums": [
+   "Earth power costs about $0.23 per kWh even with NASA's full 63% saving from electric tugs.",
+   "The filing's $0.037 assumes $4,300 per kW of hardware and launch and 2% yearly upkeep. With NASA's 6.8% upkeep it becomes $0.063.",
+   "For the lunar night, batteries need about 1,770 kg per kW and regenerative fuel cells about 885.",
+   "A laser-beamed system needs about 100 to 670 kg per kW with arrays of 30 to 100 W/kg and 10 to 20% beam efficiency. To beat fission by 10% it needs arrays of about 50 to 100 W/kg with a laser link.",
+   "A low lunar orbit sees one site about 10% of the time. A relay near the Earth-Moon balance point needs a 10 m laser optic for a 23 m spot.",
+   "Beaming to another spacecraft takes 5 to 20 times the mass of that spacecraft carrying its own panels.",
+   "The later 10 minute buffer weighs about 980 t per GW."
+  ],
+  "chg": "Changed from Worse. The first test only priced Earth delivery and used a 1 hour buffer.",
+  "val": "NASA cost reproduced within 0.01%.",
+  "cav": "The lunar result assumes the transmitter, receiver and spacecraft weigh as much as the solar array. Laser efficiency is based on DARPA's 20% optical-to-electric result.",
+  "code": [
+   "10_heliomesh"
+  ]
+ },
+ {
+  "n": "Steel furnace",
+  "d": "A graphite-free furnace that removes copper and aluminum before melting.",
+  "v": "Can't be known without a lab",
+  "base": "A Tenova Consteel arc furnace at $35.90 per tonne of running cost.",
+  "nums": [
+   "With gas preheating, running cost is about $28 per tonne, 21% lower. The range is $24 to $32.",
+   "That saving comes from using cheap gas instead of electricity. It disappears above about $10 per thousand cubic feet of gas.",
+   "Total purchased energy is about 680 kWh/t against 525.",
+   "An all-electric version costs about $54 per tonne.",
+   "Recovering 38 to 88% of the copper would be worth $16 to $38 per tonne, but those recovery rates were assumed."
+  ],
+  "chg": "Changed from No better. The first test judged it against a hypothetical arc furnace and left out copper recovery, which is the main claimed benefit.",
+  "val": "Iron melting energy within 0.5% of 377 kWh/t.",
+  "cav": "Copper clings to steel, and earlier Bureau of Mines work found ordinary sweating unsatisfactory.",
+  "code": [
+   "11_steel"
+  ]
+ },
+ {
+  "n": "Pykrete-X ice module",
+  "d": "A floating fiber-reinforced ice module.",
+  "v": "Can't be known without a lab",
+  "base": "A Sentinel sectional steel barge at $969 per m2 of deck.",
+  "nums": [
+   "Buoyancy cells must fill 27 to 30% of the volume to give 30% reserve buoyancy.",
+   "Cells, full insulation, sawdust and freezing cost $434 per m2 with polystyrene cells and $682 with foam glass.",
+   "At Utqiagvik the air is colder than -16 C in 4 months and colder than -10 C in 6 months.",
+   "With every face insulated, yearly heat leak is 31,500 kWh, about $900 of chiller power. A bare deck leaks about 737,000 kWh in the warm months.",
+   "Eight thermosyphons can draw roughly 1 kW through the ice."
+  ],
+  "chg": "Kept. Added the -10 C setting.",
+  "val": "Plain pykrete reserve buoyancy 4.4% against the stated 4%.",
+  "cav": "Creep under load, waterproofing and construction cost are unknown.",
+  "code": [
+   "../batch2-other/tests/12_ice",
+   "../batch2-other/tests/12b_ice"
+  ]
+ },
+ {
+  "n": "Water-side building retrofits",
+  "d": "Flood-water cooling for vaults, an ice store for heat pumps, and a passive wall loop.",
+  "v": "Worse",
+  "scope": "This verdict is for the ice store. The vault sink and wall loop are described separately.",
+  "base": "The same Trane water-source heat pump on an 86 F water loop, with the same heat recovery.",
+  "nums": [
+   "Rejecting heat into ice and refreezing it takes 0.54 kWh per kWh of cooling against 0.26.",
+   "With 40% heat reuse the ice store still uses 80% more electricity, and with 70% reuse 65% more.",
+   "Melting ice directly for cooling uses 34% more, the same penalty as ordinary ice storage.",
+   "Fiber ice holds 73 kWh per m3 against 85 for plain ice.",
+   "The vault sink moves 3 kW with about 18 W of pumping, against about 1,000 W for air cooling. It only works while water is present, and water-cooled vaults are known.",
+   "A passive air wall channel carries about 100 W per meter. A 10 mm water tube could carry up to about 200 W."
+  ],
+  "chg": "Verdict unchanged. Heat reuse was added and the three parts are now reported separately.",
+  "val": "Fitted model predicted the Trane COP at 70 F within 7.4%.",
+  "cav": "Ice storage can still shift load to cheap night power.",
+  "code": [
+   "13_water"
+  ]
+ }
+]
