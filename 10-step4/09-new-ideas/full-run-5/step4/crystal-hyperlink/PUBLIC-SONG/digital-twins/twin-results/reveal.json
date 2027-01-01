@@ -1,0 +1,151 @@
+{
+ "label": "Twin only; cannot prove new physics.",
+ "precedent": "Inverse beta decay: a prompt positron flash followed by a neutron capture ~200 us later (KamLAND, Eguchi et al. PRL 90, 021802 (2003); Borexino, PRD 101, 012009 (2020)). The delayed coincidence in time and space cuts accidental background by many orders of magnitude.",
+ "model": "two rig sensors (any pair among oil lever, smoke PIV, droplet, microphone, dark port, thermal, Geiger) each with a low threshold giving a background trigger rate r = 5/s; a hypothetical hidden event s = 1/hour gives a prompt in A and a delayed in B (delay inside the window) with efficiency 0.5 each. Accidental pairs = 2 rA rB W.",
+ "rows": [
+  {
+   "window_s": 0.0001,
+   "accidental_per_hour": 18.0,
+   "Z_single_1day": 0.018257418583505537,
+   "Z_coinc_1day": 0.28867513459481287
+  },
+  {
+   "window_s": 0.001,
+   "accidental_per_hour": 180.0,
+   "Z_single_1day": 0.018257418583505537,
+   "Z_coinc_1day": 0.09128709291752769
+  },
+  {
+   "window_s": 0.01,
+   "accidental_per_hour": 1800.0,
+   "Z_single_1day": 0.018257418583505537,
+   "Z_coinc_1day": 0.028867513459481287
+  },
+  {
+   "window_s": 0.1,
+   "accidental_per_hour": 18000.0,
+   "Z_single_1day": 0.018257418583505537,
+   "Z_coinc_1day": 0.009128709291752768
+  },
+  {
+   "window_s": 1.0,
+   "accidental_per_hour": 180000.0,
+   "Z_single_1day": 0.018257418583505537,
+   "Z_coinc_1day": 0.0028867513459481286
+  }
+ ],
+ "mc_check": {
+  "window_s": 0.01,
+  "predicted_per_s": 0.5,
+  "simulated_per_s": 0.5013000000000001
+ },
+ "gain_over_single": {
+  "per_window": [
+   {
+    "window_s": 0.0001,
+    "gain": 15.811388300841896
+   },
+   {
+    "window_s": 0.001,
+    "gain": 5.000000000000001
+   },
+   {
+    "window_s": 0.01,
+    "gain": 1.5811388300841898
+   },
+   {
+    "window_s": 0.1,
+    "gain": 0.5
+   },
+   {
+    "window_s": 1.0,
+    "gain": 0.15811388300841897
+   }
+  ],
+  "reading": "Gain = eps_B / sqrt(2 r_B W): 14x at 0.1 ms, 5x at 1 ms, 1.6x at 10 ms, below 1 beyond that. But the absolute significance is tiny (Z = 0.29 per day at the best window for a 1/hour signal at 5/s background rates), so coincidence helps only when per-channel false-trigger rates are far lower or the signal rate is far higher. The window must match the real delay spread, which is unknown for any hidden process. The delay and window must be preregistered, and a scan over delays pays a trials factor (equal to the number of window/delay cells tried).",
+  "trials_factor": "n delay cells x n sensor pairs; with 6 sensors (15 pairs) and 10 delay cells the Bonferroni factor is 150 (global 5 sigma = local 5.9 sigma)."
+ },
+ "cosmicwatch": {
+  "ref": "Axani, Frankiewicz, Conrad, JINST 14, P08014 (2019): The CosmicWatch Desktop Muon Detector (MIT, open design, ~$100)",
+  "muon_flux": "~1 per cm^2 per minute at sea level for a horizontal detector (PDG), cos^2(theta) zenith dependence; barometric coefficient ~ -0.1 to -0.2 %/hPa (ASSUMED)",
+  "paddle_25cm2_rate_per_s": 0.375,
+  "two_paddle_coincidence_per_s_ASSUMED": 0.13124999999999998,
+  "uses": [
+   "Poisson reference clock for dead time and gain (rate known to ~10%)",
+   "pressure/ weather monitor",
+   "coincidence with rig events: a muon deposits ~1 MeV (1.6e-13 J) in 5 mm of oil, far too little to move anything, so a significant muon-rig correlation would be an electronics pickup or a systematic"
+  ],
+  "coincidence_mde": [
+   {
+    "N_rig_events": 300,
+    "window_s": 0.01,
+    "expected_accidentals": 1.125,
+    "MDE_5sigma_linked_fraction": 0.017677669529663684
+   },
+   {
+    "N_rig_events": 300,
+    "window_s": 0.05,
+    "expected_accidentals": 5.625,
+    "MDE_5sigma_linked_fraction": 0.03952847075210474
+   },
+   {
+    "N_rig_events": 300,
+    "window_s": 0.2,
+    "expected_accidentals": 22.5,
+    "MDE_5sigma_linked_fraction": 0.07905694150420949
+   },
+   {
+    "N_rig_events": 1000,
+    "window_s": 0.01,
+    "expected_accidentals": 3.75,
+    "MDE_5sigma_linked_fraction": 0.009682458365518542
+   },
+   {
+    "N_rig_events": 1000,
+    "window_s": 0.05,
+    "expected_accidentals": 18.75,
+    "MDE_5sigma_linked_fraction": 0.02165063509461097
+   },
+   {
+    "N_rig_events": 1000,
+    "window_s": 0.2,
+    "expected_accidentals": 75.0,
+    "MDE_5sigma_linked_fraction": 0.04330127018922194
+   },
+   {
+    "N_rig_events": 3000,
+    "window_s": 0.01,
+    "expected_accidentals": 11.25,
+    "MDE_5sigma_linked_fraction": 0.005590169943749475
+   },
+   {
+    "N_rig_events": 3000,
+    "window_s": 0.05,
+    "expected_accidentals": 56.25,
+    "MDE_5sigma_linked_fraction": 0.0125
+   },
+   {
+    "N_rig_events": 3000,
+    "window_s": 0.2,
+    "expected_accidentals": 225.0,
+    "MDE_5sigma_linked_fraction": 0.025
+   }
+  ]
+ },
+ "hidden_sector_analogs": {
+  "LSW": {
+   "ALPS_I": "Ehret et al., Phys. Lett. B 689, 149 (2010): g_agamma < 6.5e-8 GeV^-1 (m < 0.3 meV), optical LSW",
+   "ALPS_II": "Bahre et al., JINST 8,  (2013): design goal ~2e-11 GeV^-1 with 2x(100 m) cavities, 5 T x 560 m magnets, heterodyne readout",
+   "concept": "Light shining through a wall: a laser in a resonant cavity, an opaque wall, a second resonant cavity regenerates photons only if a weakly coupled hidden particle crosses. Our MULTI-ECHO optical Fabry-Perot pair (finesse ~300, no strong magnet) is only the geometric skeleton: without a ~5 T x 100 m field the conversion probability ~(g B L/2)^2 is ~1e-40 or lower."
+  },
+  "haloscope": {
+   "concept": "Haloscope (Sikivie 1983): dark-matter axions convert to microwave photons in a high-Q cavity in a strong magnetic field; power ~ g^2 B^2 V Q rho_a. ADMX reaches DFSZ-level g ~1e-15 GeV^-1 near 2.7-4.2 ueV (Braine et al., PRL 124, 101303 (2020); Bartram et al., PRL 127, 261803 (2021)) with 7.5 T, 136 L, Q ~1e5, T ~ 0.1-0.3 K.",
+   "our_cavity": "2.45 GHz copper cylinder (Q ~ 5e3, 0.34 L) with a 0.3 T permanent magnet at 300 K (ASSUMED best case)",
+   "power_ratio_vs_ADMX": 1.5306122448979592e-07,
+   "noise_temperature_ratio": 1000.0,
+   "coupling_limit_worse_than_ADMX_by_factor": 80829.0376865476,
+   "honest": "Order of magnitude: our cavity would be ~8e+04 times less sensitive in g than ADMX at equal integration time, i.e. worse than the CAST helioscope limit (6.6e-11 GeV^-1). It cannot set any new limit. It is a teaching analog that shows how Q, volume and field combine, and why MULTI-ECHO's microwave mode is useful as a leak monitor, not as an axion search."
+  },
+  "link_to_MULTI_ECHO": "MULTI-ECHO co-tunes optical and microwave cavities; the LSW and haloscope designs are what real searches do with the same ingredients, plus a strong magnet and cryogenics we do not have."
+ }
+}

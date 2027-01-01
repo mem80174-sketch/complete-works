@@ -1,0 +1,48 @@
+{
+ "a_ms": 1.1596969892919973,
+ "b_us_per_slot": 0.20315745685380138,
+ "tri_model_peak_ratio": 10.24,
+ "scale_to_public": 1.044921875
+}
+{'evict_in_place_frees_almost_nothing': True, 'order_compaction_frees_most_blocks': True, 'order_peak_near_budget_plus_window': True, 'calib_positive': True, 'tri_anchor_reproduced_speed': True, 'tri_anchor_reproduced_mem': True, 'no_accuracy_extrapolation_below_2048': True, 'recall_never_exceeds_full': True}
+BASE full attention (no compression) || worst: mem 1.0x tps 223 acc 40.8 | mid: mem 1.0x tps 223 acc 40.8 | best: mem 1.0x tps 223 acc 40.8
+PUBLIC evict-in-place on paged (R-KV/H2O style) || worst: mem 1.3x tps 566 acc 40.8 | mid: mem 1.5x tps 566 acc 40.8 | best: mem 2.9x tps 566 acc 40.8
+PUBLIC TriAttention order-preserving (anchor) || worst: mem 10.7x tps 564 acc 40.8 | mid: mem 10.7x tps 564 acc 40.8 | best: mem 10.7x tps 564 acc 40.8
+PUBLIC TriAttention hole-filling || worst: mem 10.6x tps 565 acc 40.8 | mid: mem 10.6x tps 565 acc 40.8 | best: mem 10.6x tps 565 acc 40.8
+PUBLIC stack: TriAttention + 8-bit KV || worst: mem 19.0x tps 661 acc 40.3 | mid: mem 19.0x tps 661 acc 40.6 | best: mem 19.0x tps 661 acc 40.8
+PUBLIC stack: TriAttention + 4-bit KV (KIVI/KVQuant-style) || worst: mem 34.2x tps 738 acc 39.4 | mid: mem 34.2x tps 738 acc 39.8 | best: mem 34.2x tps 738 acc 40.2
+the packing 6-bit + catch-net || worst: mem 22.9x tps 688 acc 39.8 | mid: mem 22.9x tps 688 acc 40.3 | best: mem 22.9x tps 688 acc 40.7
+the packing 4-bit + catch-net || worst: mem 31.2x tps 728 acc 39.4 | mid: mem 31.2x tps 728 acc 39.8 | best: mem 31.2x tps 728 acc 40.2
+PUBLIC 3-bit KV, no catch-net || worst: mem 42.8x tps 760 acc 28.5 | mid: mem 42.8x tps 760 acc 34.9 | best: mem 42.8x tps 760 acc 38.4
+the packing 3-bit + catch-net || worst: mem 38.2x tps 749 acc 28.5 | mid: mem 38.2x tps 749 acc 37.8 | best: mem 38.2x tps 749 acc 40.3
+the #117 divert(4-bit tier) + recall 1024, PCIe || worst: mem 15.6x tps 419 acc 34.7 | mid: mem 15.6x tps 496 acc 36.6 | best: mem 15.6x tps 581 acc 39.8
+the #117 divert(4-bit tier) + recall 1024, C2C || worst: mem 15.6x tps 589 acc 34.7 | mid: mem 15.6x tps 598 acc 36.6 | best: mem 15.6x tps 605 acc 39.8
+the #117 divert(4-bit tier) + recall 2048, PCIe || worst: mem 15.5x tps 314 acc 36.6 | mid: mem 15.5x tps 408 acc 40.5 | best: mem 15.5x tps 537 acc 40.5
+the #117 divert(4-bit tier) + recall 2048, C2C || worst: mem 15.5x tps 550 acc 36.6 | mid: mem 15.5x tps 566 acc 40.5 | best: mem 15.5x tps 580 acc 40.5
+the #117 divert(4-bit tier) + recall 4096, PCIe || worst: mem 15.2x tps 209 acc 40.3 | mid: mem 15.2x tps 301 acc 40.3 | best: mem 15.2x tps 467 acc 40.4
+the #117 divert(4-bit tier) + recall 4096, C2C || worst: mem 15.2x tps 487 acc 40.3 | mid: mem 15.2x tps 513 acc 40.3 | best: mem 15.2x tps 536 acc 40.4
+the #117 divert + recall 1024 C2C at B3072 (already-matched budget) || worst: mem 10.6x tps 528 acc 40.7 | mid: mem 10.6x tps 536 acc 40.7 | best: mem 10.6x tps 542 acc 40.7
+the cul-de-sac variable blocks S=1, NO compaction || worst: mem 10.7x tps 566 acc 40.8 | mid: mem 10.7x tps 566 acc 40.8 | best: mem 10.7x tps 566 acc 40.8
+the cul-de-sac variable blocks S=4, NO compaction || worst: mem 3.8x tps 566 acc 40.8 | mid: mem 3.8x tps 566 acc 40.8 | best: mem 3.8x tps 566 acc 40.8
+the cul-de-sac variable blocks S=8, NO compaction || worst: mem 2.3x tps 566 acc 40.8 | mid: mem 2.3x tps 566 acc 40.8 | best: mem 2.3x tps 566 acc 40.8
+the cul-de-sac variable blocks S=32, NO compaction || worst: mem 1.2x tps 566 acc 40.8 | mid: mem 1.2x tps 566 acc 40.8 | best: mem 1.2x tps 566 acc 40.8
+the super-path continuous compaction k=64 (hole) || worst: mem 10.8x tps 567 acc 40.8 | mid: mem 10.8x tps 567 acc 40.8 | best: mem 10.8x tps 567 acc 40.8
+the super-path continuous compaction k=64 (order) || worst: mem 10.9x tps 563 acc 40.8 | mid: mem 10.9x tps 563 acc 40.8 | best: mem 10.9x tps 563 acc 40.8
+the super-path continuous compaction k=32 (hole) || worst: mem 10.9x tps 567 acc 40.8 | mid: mem 10.9x tps 567 acc 40.8 | best: mem 10.9x tps 567 acc 40.8
+the super-path continuous compaction k=32 (order) || worst: mem 11.0x tps 560 acc 40.8 | mid: mem 11.0x tps 560 acc 40.8 | best: mem 11.0x tps 560 acc 40.8
+the super-path continuous compaction k=16 (hole) || worst: mem 11.0x tps 568 acc 40.8 | mid: mem 11.0x tps 568 acc 40.8 | best: mem 11.0x tps 568 acc 40.8
+the super-path continuous compaction k=16 (order) || worst: mem 11.1x tps 555 acc 40.8 | mid: mem 11.1x tps 555 acc 40.8 | best: mem 11.1x tps 555 acc 40.8
+the cul-de-sac variable blocks S=8 (order) || worst: mem 10.7x tps 564 acc 40.8 | mid: mem 10.7x tps 564 acc 40.8 | best: mem 10.7x tps 564 acc 40.8
+the cul-de-sac variable blocks S=32 (order) || worst: mem 10.7x tps 564 acc 40.8 | mid: mem 10.7x tps 564 acc 40.8 | best: mem 10.7x tps 564 acc 40.8
+the HW compaction engine in crystal unit (order) || worst: mem 10.7x tps 565 acc 40.8 | mid: mem 10.7x tps 565 acc 40.8 | best: mem 10.7x tps 565 acc 40.8
+the HW compaction k=16 (order) || worst: mem 11.1x tps 565 acc 40.8 | mid: mem 11.1x tps 565 acc 40.8 | best: mem 11.1x tps 565 acc 40.8
+the tunnel-cooled HBM on stack vs uncooled stack (Tri alg.) || worst: mem 10.7x tps 564 acc 40.8 | mid: mem 10.7x tps 564 acc 40.8 | best: mem 10.7x tps 564 acc 40.8
+the stack without tunnel (penalty case) || worst: mem 10.7x tps 499 acc 40.8 | mid: mem 10.7x tps 499 acc 40.8 | best: mem 10.7x tps 499 acc 40.8
+the BEST: 4-bit+catch, hole k=16, HW, Syldrun overlap, tunnel HBM || worst: mem 31.7x tps 728 acc 39.4 | mid: mem 31.7x tps 728 acc 39.8 | best: mem 31.7x tps 728 acc 40.2
+the BEST+divert: 4-bit+catch, B2048+recall2048 C2C, hole k=16, HW, tunnel || worst: mem 45.1x tps 649 acc 35.4 | mid: mem 45.1x tps 671 acc 39.8 | best: mem 45.1x tps 691 acc 40.2
+the BEST no-loss: 8-bit, hole k=16, HW, tunnel || worst: mem 19.4x tps 664 acc 40.3 | mid: mem 19.4x tps 664 acc 40.6 | best: mem 19.4x tps 664 acc 40.8
+the BEST no-loss+divert: 8-bit, B2048+recall2048 C2C, hole k=16, HW || worst: mem 27.6x tps 549 acc 36.3 | mid: mem 27.6x tps 579 acc 40.6 | best: mem 27.6x tps 605 acc 40.8
+PUBLIC comparator for BEST: Tri hole k=128 + 4-bit KV || worst: mem 33.4x tps 736 acc 39.4 | mid: mem 33.4x tps 736 acc 39.8 | best: mem 33.4x tps 736 acc 40.2
+PUBLIC comparator for no-loss: Tri hole k=128 + 8-bit KV || worst: mem 18.8x tps 661 acc 40.3 | mid: mem 18.8x tps 661 acc 40.6 | best: mem 18.8x tps 661 acc 40.8
+{'curve_correct_pick_rate': [0.645, 0.845, 0.935, 0.94, 0.965, 0.975], 'best_true': {'memory_tight': 16, 'compute_idle': 16}, 'note': 'learning curve of picking the right compaction interval per phase; gain is bounded by the k-sweep spread'}
+GUARD {'redirected_or_dropped': 0, 'examples': []}

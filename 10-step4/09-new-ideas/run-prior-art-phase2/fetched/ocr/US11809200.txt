@@ -1,0 +1,462 @@
+
+
+===== PAGE 1 of 35 =====
+US011809200B1
+a2, United States Patent (10) Patent No.: US 11,809,200 B1
+Dickens et al. (45) Date of Patent: Nov. 7, 2023
+(54) MACHINE LEARNING BASED (56) References Cited
+RECONFIGURABLE MOBILE AGENTS © pers , -
+USING SWARM SYSTEM MANUFACTURING USS, PATENT DOCUMENTS
+6,374,155 B1® 4/2002. Wallac GOSD 1/029
+(71). Applicant: Florida A&M University, Tallahassee, STHISS BIS 42002, Wallach ee os
+FL (US) 6.438.456 BL® 8/2002. Feddema Gosp 10022
+70128
+(72) Inventors: Tarik J. Dickens, Tallahassee, FL (US); 8,103,382 B2* 1/2012 Root so esos
+Jolie Breaux Frketie, Tallahassee, FL 2
+; 380,349 BI* 22013 Hi
+(US); Sean Psulkowski, Femandina SS80849 BES 22013 Hickman es
+Beach, FL (US) (Continued)
+(73). Assignee: Morita A&M University, Tallahassee OTHER PUBLICATIONS
+_ _Gunasckaran etal, Agile manufacturing: an evolutionary review of
+(*) Notice: Subject to any disclaimer, the term of this pyactices. In. J. Prod. Res. 2018. vol. 37. 5154-5174
+patent i extended or adjusted under 35 (Continued)
+USC. 15406) by 508 days Primary Examiner — Jonathan L Sample
+(21) Appl. Now 177247300 (74) Auorney, Agent, or Firm— Owen G. Behrens; Smith
+& Hopen, P.A.
+(22) Filed: Dee. 7, 2020 (57) ABSTRACT
+Embodiments of the present invention include a collabora-
+tive manufacturing system utilizing a plurality of mobile
+Related U.S. Application Data agents. The mobile agents operate dual robotic arms 10
+(60) Provisional application No. 62/944,871, filed on Dec, improve single and multi-material builds’ efficiency. In
+62019. some embodiments, the dual robotic arms work together in
+the same area to create multi-functional components. In
+(1) Int. ch. addition, the mobile agents can change tool heads on the
+B2SI 9/16 (2006.01) arms to allow for hybrid manufacturing such as pick and
+G0SD 1/02 (2020.01) place, additive, and subtractive manufacturing. One or more
+(32) US.CL mobile agents interact with other mobile agents, thereby
+CPC nu GOSD 1/0295 (2013.01); B2SJ 9/1635 increasing the end product's efficiency and quality. Mobile
+(2013.01); B257 9/1697 (2013.01); Gasp aBents ulilize swarm manufacturing techniques to improve
+{70255 (2013.01) the manufactured product’s time efliciency further and use
+(68) Field of Classification Search machine leaming to adjust and re-assign mobile agents
+USPC uninnnisnninninnnnnes 7O0/24S-264 Constantly
+See application file for complete search history 10 Claims, 23 Drawing Sheets
+10
+\Q uM
+ii | 34
+| a
+Se ee)
+38 aed
+2 “46
+
+
+===== PAGE 2 of 35 =====
+US 11,809,200 BI
+Page 2
+(56) References Cited 20180021954 AL® 1/2018 Fischer B25) 13/089
+7001253,
+US. PATENT DOCUMENTS 201910287063 AL* 9/2019 Skaaksrud B6OP 3007
+20190369641 A1* 122019 Gillet ‘GOSD 1/0027
+9,205,886 BL* 122015 Hickman GOSD 1/0274 2021/0046655 A1® 2/2021 Deyle B253 9/1664
+9.637310 BL* 5/2017 Zou GO6Q 1008355
+9,870,002 BL* 1/2018 Holmberg, GOSB 19/00 OTHER PUBLICATIONS
+9.998.931 B2* 62018 Dow 1B29C 64/393
+10,065,317 B2* 92018 Tan B6IG S08 —_Gardan. Additive manufacturing technologies: state of the art and
+11,110,608 B2* 9/2021 review HO4R 1/028 trends. Int. J. Prod. Res. 2015. vol. 54: 3118-3132.
+11,144,063 B2* 10/2021 Loosararian GOIN 29/043 Jassmi et al., Large-Scale 3D Printing: The Way Forward. IOP Conf.
+2002/0165638 AL* 11/2002 Bancroft GOTE 1716 Ser Mater. Sei. Eng, 2018 vol. 324: 012088.
+700/245 ‘Durie and Urbanie. Using collaborative robots to assist with travel
+200910281660 A1* 11/2009 Schmidt F41H 1300 path development for material deposition based additive manufac
+9O1/1 turing processes. Comput.-Aided Des. Appl., 2018 vol. 15: 542-555.
+20130231779 AL* 9/2013. Purkayastha ...... GOSD 0088 Frketic et al., Automated manufacturing and processing of fiber-
+700/258 reinforced polymer (FRP) composites: An additive review of con-
+20140365258 AL* 122014 Vestal GOSD 1/0297 temporary and modern techniques for advanced materials manu-
+01/1 facturing, Addit. Manuf. 2017, vol. 14: 69-86.
+201510190925 AL* 7/2015 Hoffman B2519/161 __ Frketic et a., Dexterous Priting and Fabrication of Multi-Functional
+901/47 Parts: Design for Science and Engineering Education. Procedia
+201610271803 A1* 9/2016. Stewart B25) 11/0085 Manufacturing. 2017. vol. 10: 1087-1096.
+201710225336 Al* 82017 Deyle 8251 5/007
+2017/0329307 AL* 11/2017 Castllo-Effen ...... B2S19/1661 __* cited by examiner
+
+
+===== PAGE 31 of 35 =====
+US 11,809,200 BI
+11 12
+
+example, strain sensors, such as a resistive foil strain gauge, _ adhesive materials for reinforcement, and functional mate-
+are embedded into end product 12 and collect data for rials for manufacturing embedded electronic devices, such
+determining the overall quality of end product 12 during as sensors, batteries, and capacitors.
+manufacturing, evaluate the performance of end product 12, End Product Optimization/Smart Calibration
+and monitor the structural health of end product 12 during its s Still referring generally to FIGS. 1-5, the manufacturing
+lifetime. Strain sensors convert force, pressure, tension, process of end product 12 is continuously optimized after
+weight, or other external and/or internal forces acting onend each end product 12 is manufactured. The optimization
+product 12 into a change in electrical resistance, which is process is described in detail below with reference to an
+then measured and quantified into an optimizable variable. embodiment of mobile agent 10 having attachment 28
+
+In addition, antennas may be embedded within end prod- 10 configured as dual SCARA 34. However, it is appreciated
+uct 12 and configured to transmit and/or receive data col- that the following optimization process can be performed
+lected from embedded sensors and electronic devices 62. with various embodiments of attachment 28 coupled with
+For example, near-field communication electronic devices mobile agent 10.
+may be embedded within end product 12 and act as embed- Controls Architecture
+ded taggants, or markers, for an interconnected factory. Inan 15 An open-source Marlin firmware, modified for a single-
+embodiment, each fabricated end product 12 includes a arm SCARA 3D printer setup, controls the collaborative
+unique identifier that allows for analyses of end product 12. SCARA 34. The program interprets G-Code, or computer
+to completed, such as to measure a performance of end numerical control (CNC) programming language, from the
+product 12 post-manufacture. Taggants are radio frequency slicing software into the mechanical movement for the arms,
+microchips used in automated identification and data cap- 20 PID (proportional-integral~derivative) temperature control,
+ture, such as using radio waves to track and identify end and precise material extraction, An additive manufacturing
+products 12. application, such as that marketed under the trade name
+
+The components described above are examples of com- _Repetier-Host"™ is used to communicate G-Code directly to
+ponents usable in an additive manufacturing process; how-  SCARA 34. An image slicing software, such as that mar-
+ever, it should be understood that the components described 25 keted under the trade name Slicr™, is used to create the
+herein are not exhaustive of all components that could be G-Code files from a created computer aided design (CAD)
+implemented by one or more mobile agents 10 in the file format, such as *.stl (standard triangle language), for
+collaborative system, since each mobile agent 10 can facili- printing, and the created G-Code is transmitted directly to
+tate several different streams of task-specific data collection, SCARA 34 via Repetier-Host™. For printing collabora-
+Additionally, components may be housed within compart- 30 tively, separate instances of Repetier-Host™ run simultane-
+ment 18, or positioned elsewhere on mobile agent 10, such __ously to control the two SCARA 34 systems.
+as attachment 28 or base plate 20. Machine Vision Error Analysis
+
+Mobile Agent—Mobile Print Bed Attachment FIGS. 6A-6G depict an embodiment of visual camera 40
+
+In an embodiment as depicted in FIG. 4, mobile agent 10 subsystem that is incorporated as a means for “smart cali-
+includes print bed 74. Print bed 74 is adapted to provide a 35 bration” of the collaborative system. A computer-vision
+surface for which end product 12 may be manufactured. process utilizing the 1920x1080 pixel imaging field inter-
+Print bed 74 is disposed on mobile agent 10 at a position _prets the manipulator position during operation, translating
+above mobility mechanism 22, such that print bed 74 is captured frames from camera 40 of mobile agent 10 into
+elevated from a ground surface, and such that print bed 74 global coordinates that allow for trajectory and orientation
+can be transported around manufacturing area 14 as mobile 40 determination. A series of scripts are written via a design and
+agent 10 translates within manufacturing area 14. As such, analysis program, such as that marketed under the trade
+end product 12 disposed on print bed 74 is transportable name MATLAB®, to segment entire video clips into their
+about manufacturing area 14. individual frames and then segmented across the spectrum to
+
+For example, once the manufacturing of end product 12is create regions of interest that are tracked in real-time. The
+complete, mobile agent 10 configured having print bed 74 as. 45_regions of interest are denoted by trackers of a primary color,
+attachment 28 may transport completed end product 12 to in which positioning occurs via calculating the centroid of
+the shipping department. Alternatively, mobile agent 10 the region and the bounding box to ensure proper registra-
+having print bed 74 attachment 28 may transport end prod- tion of the objects. FIG. 6D depicts the raw, unprocessed
+uct 12 to various stationary manufacturing devices or manu- footage taken from overhead camera 40. FIG. 6E depicts the
+facturing stages, not capable of having a mobile version. so primary separation of the tracker’s identified pixels mounted
+Furthermore, print bed 74 may include adhesive layer 76 to _to the top of SCARA 34. A Gaussian distribution is com-
+prevent end product 12 from being displaced during manu- pared with a trained sample data to ensure the correct
+facture or transport within manufacturing area 14. selection of the desired trackers.
+
+Mobile Agent—Mobile Inkjet Printer Attachment FIG. 6F shows the subtractive process of the desire green
+
+In yet another embodiment, FIG. § depicts mobile agent 55 pixels from a black and white contrasted image. The image
+10 configured in the form of a mobile inkjet printer. Spe- provides a binary comparison between markers and the
+cifically, mobile agent 10 includes gantry support 80 in surroundings to measure SCARA’s 34 central position. FIG.
+mechanical communication with print head 82. Gantry sup- 6G shows the calculation of the tracker’s centroid in camera
+port 80 permits print head 82 to translate along an x-, y-, frame coordinates. A boundary box is drawn surrounding the
+and/or z-axis with respect to print bed 30. Moreover, print 60 acquired object for user verification purposes. This coordi-
+head 82 is configured to deposit one or more types of nate point is then subtracted from the origin trackers loca-
+filament or print materials for the building and manufacture tion; afterward, the resulting SCARA 34 location is trans-
+of end product 12. During the printing/manufacturing pro- lated into world frame coordinates using schematic
+cess, the filament is deposited between various printed parameters and compared to the arm’s desired path through
+layers resulting in the formation of end product 12. Such 65 test trials seen in FIG. 6H. The shapes possess the same
+printing technology permits a wide variety of end product 12. magnitude of 100 mm in both the X and Y direction and the
+utilizing conductive materials for circuitry, heat-activated identical midpoint of the bed center (ie. 0.0).
+
+
+===== PAGE 32 of 35 =====
+US 11,809,200 BI
+13 14
+‘The cross is selected to induce the largest shift in inertia Nonuniformity of calibration part dimensioning is due to
+as the arm immediately reverses direction upon reaching the the propagation of inertial effects throughout the SCARA’s
+outermost limits. The square trial is selected for its large operation. System traversal commands are issued through
+footprint in the test area whilst offering a reduced shift in stepper motor ticks once cartesian coordinates are processed
+‘momentum than the cross trials with 90-degree tums. In ans via inverse kinematic equations. Non-linear optimization of
+embodiment, the circle trial offered a smother study of homing offset values is performed with attention paid to
+similar limits of the square trial; here, there was the lowest variable link lengths and cartesian tower offsets, the range
+shift in momentum as path travel was smooth and fluid. which can be seen in Table 1. Average position data from
+‘Trends analyzed are across a variety of inertial effects to computer vision exhibits are fed into this optimization twice
+isolate system properties under these conditions. Moreover, 10 to receive convergence in theta and psi angular position
+the shapes are selected to ensure a symmetry that better offsets of arm 1 and 2 of SCARA 34 respectively, as shown
+displays error propagation while the arm traverses the path’s. in FIG. 8B.
+outer reaches.
+Resolution of Single SCARA Prints ‘TABLE 1
+Referring to FIGS. 7A-JF, print selected exclusively for 1s — A
+calibration purposes is used to visualize the actual resolution ____—Priter parameters for optimization __
+of an individual SCARA 34. The dimensional accuracy of Tested Liki Link? Of XOffoatY
+end product 12 is compared to that of the CAD file in X-, ¥-, parameter (om) (um) (um) —_ tan)
+and X-directions and the percent error of geometry with the —§ $$ $$ A
+corresponding direction is shown in FIGS. 7A-F. The largest 20, [MMsiwalve | 18S io cn ae
+dimensional variance is observed as an 11% increase in the Upper Bound 250 250 100-200
+Z-direction of the system. The latter measured a larger range —§ $$ $$ i iia
+of error between X and Y at 8.3% compared (0 4.6%. A
+Since SCARA 34 is driven by stepper motors, step-size Once the function converged to a set of offsets, both are
+can be increased at the loss of holding-torque to increase the 2s flashed to the system firmware for the next iterations of
+operational resolution of the printer. Operating procedures xhibits with a smart calibration. Specifically. FIG. 8B
+use Yie micro-stepping resulting in approximately 9.80% of SHOWS the systems tower position’s schematic and link
+total holding torque available during operation. Despite the length inputs with respect to the resulting angular position
+increased resolution, recurring vertical ridges remained Sets detailed in equations 2-5. FIG. 8C shows the imple-
+tlong the end product's fat sides, as seen in FIG. 7E, To. 3p Mestation flowchart of the non-linear optimization. FIG. 8D
+ensure that micro-stepping was sufficient, the theoretical #8 Still frame of the desired position data compared to the
+traversal points of the SCARA within a 1 mm square are ©XPerimental and fitted data.
+seen in FIG. 7F. This resolution is determined from the omer i)
+physical lengths of the arms and the gearing of the motors
+combined with the boards” motor drivers’ ability to micro- 3s rower °
+step. In a cartesian system, the resolution is a grid-like
+pattem, with the points being evenly distributed within the EYSL1e8L1 @
+X and Y. However, the resolution in the SCARA shows a .
+non-linear pattern, the observation of a pattern in the reso- Pobaal2 ®
+ution is the result of the SCARA propagating inertial effects 40 Machine Vision Results
+across variable resolution through the build area. Machine vision is used to quantify the results of printing
+‘The SCARA system dynamics is largely influenced by the with the SCARA mobile agent 10. FIG. 9 shows the extrud-
+angular velocity/acceleration of the joints traversing through _er’s desired path compared to the actual position for Exhibit
+the build area. FIG. 8A illustrates the robotic printing 1 (before smart calibration offset) and Exhibit 2 (after smart
+application’s variable resolution via equation 1, which trans- 45 calibration offset). Overall. Exhibit 1 shows a general skew
+lates the inertial effects into cartesian space for a direct to the bottom right of the desired printing area, the error in
+comparison to conventional gantry systems. X being substantially larger than Y. Moreover, the circular
+test displays a higher frequency of oscillation as the tool
+Fea" head traverses the print spaces, a behavior expectedly caused
+F is the cartesian force-moment vector acting on the so by the motor stepping. Overall, such a substantial deviation
+manipulator’s end-effector, x, is an infinitesimal cartesian from the desired path is enough to deform the end product
+displacement of the end effector, r, is a vector of torques at shape, necessitating the use of a smart calibration process of
+the joints, and @ is a vector of infinitesimal joint displace- correction. Using this trial data, the SCARA’s proper offsets
+ments [19]. As the SCARA traverses its path, the sudden can be determined, as shown in Exhibit 2. Here, the path was
+change in joint velocities caused by shifting motor torque ss consistently skewed to the upper left quadrant of the print
+requirements directly affects the end product’s dimensional area, albeit with a much smaller magnitude of error. Fur-
+accuracy. The plot highlights that the translational move- thermore, the new circular trial appears much smoother than
+‘ment across the SCARA’s horizontal and vertical axis that of the previous trial. Despite the improvement, the
+hinders machine performance while a 45-degree rotation is remaining error indicates a slight alignment issue within the
+generally favored, allowing smoother pat planning. More- 60 system itself. Specifically, the residual error is within the
+over, the X-axis suffers the largest performance discrepan- limits of the mechanical precision through the homing
+cies due to the primary angle motor possessing more torque _process, which is corrected by using high precision compo-
+via high gearing and higher joint rates. It is shown that nents (e.g., higher tolerance fasters and optical endstops).
+traditional X and Y axes bisecting the rotation angle possess ‘The positional error between exhibits is seen in FIG. 10;
+areas of worse resolution than that rotated by 45 degrees. For 65 the reduction of such witnessed in Exhibit 2 confirms the
+this reason, the printers are rotated to print within this area smart calibration process’s ellectiveness for printing. Spe-
+of higher resolution. cifically, there is a five times reduction in the error in X and
+
+
+===== PAGE 33 of 35 =====
+US 11,809,200 BI
+15 16
+
+around a three times reduction in error in Y. Moreover, it is positioning error during printing, the computer vision sys-
+shown that the standard deviation aligns with what is tem allows for significant growth in real-time monitoring
+expected by the system’s resolution. Exhibit 2 aligns closely and corrective control theory, reducing overall error by
+with the vertical axis; therefore, it is prone to a more approximately 75% in X and 80% in Y. Collaborative path
+significant error variation in the Y direction. The non-linear s_ planning between SCARA 34 mobile agents 10 successfully
+optimization performed during smart calibration generates reduces the time to complete the printing of end products by
+insight into the SCARA system parameters that affect error 36%. Furthermore, the ability to add manipulators (n>2)
+propagation, visualized in FIG. 11. Plotted is the discrep- allows for reconfigurable factories as compared to lange-
+ancy of the fitted model compared to the desired path, scale gantry sized printers, which are constrained to their
+displaying the overall narrowing of positional error after the 10 original build size.
+smart optimization occurs for both theta and psi offsets. Collaborative Mobile Agent System
+
+Furthermore, the average angle error is reduced dramati- FIGS. 13A and 138 illustrate an in-use embodiment of the
+cally by over 55.03% compared to 13.65% of average theta. manufacturing process in which mobile agents 10 collec-
+Yet, psi error remains significantly high than theta through __ tively interact with each other, the environment, such as
+all fitted trials, even after optimization. This is the result of 1s conveyor belt 84 and delta robot 86 to manufacture end
+the outer link of the SCARA experiences higher inertial product 12. During manufacturing, end product 12 is trans-
+effects from translation than that of the inner becoming ported from delta robot 86 down conveyor belt 84 to be
+‘exaggerated over time as these effects propagate along with __ presented to mobile agents 10 positioned strategically about
+areas of low resolution. Overall, the smart optimization conveyor belt 84. Moreover, one or more delta robots 86 and
+process successfully determines tower offsets of the system 20 one or more mobile agents 10 may be disposed along the
+with respect to theta and psi. However, the same smart length of conveyor belt 84. In an embodiment, conveyor belt
+optimizing method shows negligible improvement over link 84 may be print bed 74, such that print bed 74 presents end
+length offsets. product 12 part to each mobile agent 10 rather than conveyor
+
+‘To demonstrate the ability for collaborative printing with belt 84 depicted in FIGS. 13, and 13B.
+the collaborative system, a single multi-material the end 25 Pre-processing, as illustrated in FIG. 14, builds upon
+product is manufactured. Generally, the end product created previously learned data gathered during previous manufac-
+with the collaborative system can be any shape that would turing runs. Intelligent product design commences as a
+fit within the print area that the two SCARAs could reach. function of the number of mobile agents 10 upon a base
+The printing process is demonstrated in FIGS. 12A, and model. Conditions such as materials used, intended opera-
+12B. Specifically, FIG. 12A shows an above-view of two 30 tions, and desired performance contribute to path planning
+SCARAs 34 working together in a tight space—in this case, _ and task scheduling amongst mobile agents 10. Pre-process-
+on an end product that is 40 mm by 180 mm. The printing _ing includes using neural networks to assign different levels
+begins with one SCARA 34, and then the second SCARA34_—_of priority through a large variety of variables/tasks using
+starts the second side of end product 12 once second previously learned data. This results in end product 12 being
+SCARA 34 is safe from colliding with the first SCARA arm. 35 optimized for function and produced efficiently.
+Each of SCARA 34 pause if SCARA 34 are about to work Active network sensing will detect irregularities and
+in the same print area to avoid a collision. Slight overlap in signals to learn control systems for on-the-fly course cor-
+end product 12 printing allows for adhesion between the two rection during the processing stage. With different modes of
+prints, fusing end product’s 12 two sides into a solid piece. _ failure possible, various concurrent learning streams can be
+Since each print line is laid sequentially, a zipper-like effect 40 justified, such as neural networks and behavior trees. Here,
+is seen at the seam between the two prints. Careful moni- ‘each segment of the manufacturing process provided data to
+toring of potential collisions must take place to ensure that improve the overall performance of end product 12.
+end product 12 is not disrupted during printing. The final end FIG. 15 depicts a method of manufacturing a product
+product 12 is shown in FIG. 12C. Furthermore, the final _using a swarm of mobile agents 10. The steps delineated in
+print time for a single SCARA 34 printing the same 40 mm 45 the exemplary process flow diagram of FIG. 15 are merely
+by 180 mm end product was measured to be 18 minutes and exemplary of a preferred order to reduce overall build time
+44 seconds, whereas the time to complete the same end and increase the quality of end product 12. The steps may be
+product was 11 minutes and 57 seconds. This shows a near carried out in another order, with or without additional steps
+36% reduction in time to produce the same end product included therein. Additionally, the steps may be carried out
+using collaborative additive manufacturing. s0 with an alternative embodiment of mobile agents 10, as
+
+An alternative to printing side by side is printing multiple contemplated in the description above.
+materials within the same print area if seen in FIG. 12D. ‘The method of manufacturing end product 12 using a
+FIG. 12D is a single extruder printing a layer on top of a _ swarm of mobile agents 10 begins at step $02, during which
+layer previously deposited by second SCARA 30. This a plurality of mobile agents 10 is provided within a prede-
+allows for dual material printing without delay for changing 55 termined manufacturing area 14. Fach mobile agent. 10 of
+materials. The final end product 12 can be seen in FIG. 12F, the plurality of mobile agents 10, includes the components
+
+Overall, collaborative additive manufacturing and selec- discussed above. In step 504, a travel path for each mobile
+tive material placement increase speed and functionality agent 10 is calculated via remote central controller $4 and
+over current direct printing methods while maintaining optimized to reduce end product's 10 manufacturing time.
+design flexibility inherent to 3D printing ASCARA manipu- 60 Next, in step 806, the first set of instructions is transmitted
+lator framework, the collaborative system provides coop- via remote central controller 54 to each mobile agent 10. The
+erative robotics to move into the AM realm. A cyber- first set of instructions includes the travel path and a first task
+physical system demonstrates autonomous mart calibration having the manufacturing instructions for end product 12
+of parameters for improved manufacturing operations dem- being manufactured by mobile agents 10 within manufac-
+onstrates that the AM capabilities of a small-scale SCARA. 65 turing area 14. In step 508, the first end product 12 is
+is comparable to that of desktop 3D printers (e.g.. gantry- manufactured via mobile agents 10 based on the first set of
+style) on the market today. With the ability to interpret the instructions received by each mobile agent 10. In step 510,
+
+
+===== PAGE 34 of 35 =====
+US 11,809,200 BI
+17 18
+
+the manufacturing process is optimized for manufacturing a Aided Des. Appl., vol. 15, no. 4, pp. 542-555, July 2018,
+
+second end product 12—the optimizing proceeds at step _ doi: 10.1080/16864360,2017.1419642,
+
+S10A by collecting data via a sensing component, such as [13] N.R. Fry, R. C. Richardson. and J. H. Boyle, “Robotic
+
+ultrasound device 58, At step 510B, the data is then trans- additive manufacturing system for dynamic build orien-
+
+mitted to remote central controller 54, where it is processed $ tations,” Rapid Prototyp. J., vol. ahead-of-print, no.
+at step 510C using machine learning to optimize the manu- _ahead-of-print, January 2020, doi: 10.1108/RPJ-09-2019-
+
+facturing efficiency of the second or subsequent end prod- 0243
+
+ucts 12 being manufactured by mobile agents 10. Using the __[14] J. Heilala and P. Voho, “Modular reconfigurable flexible
+
+data processed in step 510C, a second task 510D is formu- final assembly systems,” Assem. Autom., vol. 21, no. 1,
+
+lated by remote central controller $4 containing optimized 10 pp. 20-30, January 2001, doi:__—_(10.1108/
+
+manufacturing instructions for end product 12. Finally, in 01445150110381646.
+
+step 512, the second task is transmitted to and carried out by [15] H. Panetto, B. Tung, D. Ivanov, G. Weichhart, and X.
+
+mobile agents 12 within manufacturing area 14 to create an Wang, “Challenges for the cyber-physical manufacturing
+
+optimized end product 20 based on the previous end product _enterprises of the future,” Annu. Rev. Control, vol. 47, pp.
+
+12 manufactured. 1s 200-213, 2019, doi: 10.1016/j.arcontrol.2019.02.002.
+
+[16] J. Frketic, 'T. Dickens. and S. Ramakrishnan, “Auto-
+REFERENCES, mated manufacturing and processing of fiber-reinforced
+polymer (FRP) composites: An additive review of con-
+
+[1] “3D Printing! Wohlers Associates.” [Online]. Available: temporary and modern techniques for advanced materials
+https://wohlersassociates.com/. [Accessed: 29 Nov. 20 manufacturing.” Addit. Mamuf., vol. 14, no. Supplement
+2019). C. pp. 69-86, March 2017, doi: 10.1016/
+
+[2] A. Gunasekaran, Y. Y. Yusuf, EO. Adeleye, T. Papado- —_j.addma.2017.01.003.
+poulos, D. Kovvuri, and D. G. Geyi, “Agile manufactur [17] J. J. Laureto and J. M. Pearce, “Open Source Multi-
+ing: an evolutionary review of practices,” Int. J. Prod. Head 3D Printer for Polymer-Metal Composite Compo-
+Res., vol. 57, no. 15-16, pp. 5154-5174, August 2019, doi: 28 nent Manufacturing.” Technologies, vol. 5, no. 2, p. 36,
+10.1080/00207543.2018. 1530478. June 2017, doi: 10.3390/technologies5020036.
+
+[3] T. D. Ngo, A. Kashani, G, Imbalzano, K. T.Q. Nguyen, [18] M. Manoharan and S. Kumaraguru, “Path Planning for
+and D. Hui, “Additive manufacturing (3D printing): A Direct Energy Deposition with Collaborative Robots: A
+review of materials, methods, applications and chal- Review,” in 2018 Conference on Information and Com-
+lenges,” Compos. Part B Eng., vol. 143, pp. 172-196, 30 munication Technology (CICT), Jabalpur, India, 2018, pp.
+June 2018, doi: 10.1016/.compositesb.2018.02.012. 1-6, doi: 10.1109/INFOCOMTECH.2018.8722362.
+
+[4] J. Gardan, “Additive manufacturing technologies: state [19] F. A. Auat Cheein and R. Carelli, “Agricultural Robot-
+of the art and trends,” Int. J. Prod. Res., vol. 54, no. 10, ics: Unmanned Robotic Service Units in Agricultural
+pp. 3118-3132, May 2016, — doi: 10.1080/ Tasks,” JEEE Ind. Electron. Mag., vol. 7, no. 3, pp. 48-58,
+(00207543.2015.1115909. 38 September 2013, doi: 10.1109/MIE.2013.2252957.
+
+[5] R. Alami, S. Fleury, M. Herrb, F. Ingrand, and F. Robert, All referenced publications are incorporated herein by
+“Multi-robot cooperation in the MARTHA project,” JEEE reference in their entirety. Furthermore, where a definition or
+Robot. Autom. Mag., vol. 5, no. 1, pp. 36-47, March 1998, use of a term in a reference, which is incorporated by
+doi: 10.1109/100.667325. reference herein, is inconsistent or contrary to the definition
+
+[6] J. Casper and R. R. Murphy, “Human-robot interactions 40 of that term provided herein, the definition of that term
+during the robot-assisted urban search and rescue provided herein applies and the definition of that term in the
+response at the World Trade Center,” IEEE Trans. Syst. reference does not apply.
+
+Man Cybern. Part B Cybern., vol. 33, n0. 3, pp. 367-385, The advantages set forth above, and those made apparent
+June 2003, doi: 10.1109/TSMCB.2003.811794 from the foregoing description, are efficiently attained. Since
+
+[7] F.A. Auat Cheein and R Carelli, “Agricultural Robotics: 45 certain changes may be made in the above construction
+Unmanned Robotic Service Units in Agricultural Tasks,” without departing from the scope of the invention, it is
+IEEE Ind. Electron. Mag., vol. 7, no. 3, pp. 48-58, intended that all matters contained in the foregoing descrip-
+September 2013, doi: 10.1109/MIE.2013.2252957. tion or shown in the accompanying drawings shall be
+
+[8] I. S. Kulkami and D. Pompili, “Task allocation for interpreted as illustrative and not in a limiting sense.
+networked autonomous underwater vehicles in critical so It is also to be understood that the following claims are
+missions,” IEEE J. Sel. Areas Commun.,vol. 28, no.5, pp. intended to cover all of the generic and specific features of
+716-727, June 2010, doi: 10.1109/JSAC.2010.100609. the invention herein described, and all statements of the
+
+[9] H. Al Jassmi, F. Al Najjar, and A.-H. I. Mourad, scope of the invention that, as a matter of language, might
+“Large-Scale 3D Printing: The Way Forward,” JOP Conf. be said to fall therebetween.
+
+Ser: Mater. Sci. Eng., vol. 324, p. 012088, March 2018, 35
+doi: 10.1088/1757-899X/324/1/01 2088. What is claimed is:
+
+[10] J. MePherson and W. Zhou, “A chunk-based slicer for 1. A swarm system including a plurality of mobile agents
+cooperative 3D printing.” Rapid Prototyp. J., vol. 24,no. each in communication with an independent remote central
+9, pp. 1436-1446, November 2018, doi: 10.1108/RPJ-07- controller, wherein the plurality of mobile agents are con-
+2017-0150. 60 figured to manufacture an end product within a mamufac-
+
+[11] N. Oxman, J. Duro-Royo, S. Keating, B. Peters, and B, turing area, the swarm system comprising
+Tsai, “Towards Robotic Swarm Printing,” Archit. Des... a first mobile agent including:
+vol. 84, no. 3, pp. 108-115, May 2014, doi: 10.1002/ a frame including a first side opposite a second side, the
+ad.1764, frame defining a compartment therein between the
+
+[12] A. Djuric and R. J. Urbanic, “Using collaborative robots 65 first side and the second side, the compartment
+to assist with travel path development for material depo- enclosed within the frame via one or more detach-
+sition based additive manufacturing processes,” Comput.- able sides removably coupled to the frame:
+
+
+===== PAGE 35 of 35 =====
+US 11,809,200 BI
+19 20
+a sensing component removably disposed within the 4. The swarm system of claim 1, wherein the end effector
+compartment, wherein the sensing component is of the attachment of the first mobile agent is a print head
+adapted to be in wireless communication with the Configured to deposit an amount of a filament onto the print
+independent remote central controller and is adapted bed! of the second mobile agent, such thatthe print head of
+to transmit data to the independent remote central > We first mobile agent is configured to manufacture the end
+roll product on the print bed of the second mobile agent.
+controller: oo 5. The swarm system of claim 4, further comprising:
+a receiver removably disposed within the compartment, a third mobile agent including:
+wherein the receiver is adapted to receive a set of a frame having a first side opposite a second side;
+instructions from the independent remote central |, a wheel coupled to the second side of the frame and
+controller, the set of instructions based on the data configured to linearly translate the third mobile agent
+transmitted by the sensing component: from a first position to a second position within the
+a base plate secured to the first side of the frame; manufacturing area; .
+an attachment coupled to the base plate, such that the a Santry Suppor Secured ce ast side a ane inns,
+he gantry support coupled to a prin at is
+attachment is secured to the frame, the attachment configured to deposit the filament tothe top surface
+including an end effector disposed at a terminal end St the print bed nt ‘he second mobite vert
+hd poder wan the ature wen an the wherein each of the first and the third mobile agents are
+a wheel coupled to the second side of the frame, the Siufigured to manufacte the end product on the print
+wheel configured to linearly translate the first mobile 5, ee oenianic nk (ity aneere aay Senet
+agent froma first postion to a second postion within inaveton recived bythe fist mobi gen om
+the manufacturis based on the set of instruc-
+Home area basen the serene 6. The swarm system of claim 1, wherein the print bed of
+‘second mobile agent including: the second mobile agent further includes an adhesive dis-
+a frame including a fist side opposite a second side; Posed on the top surface of the print ed, the adhesive
+a wheel coupled to the second side of the frame, the during the ieee turing poeese iB disp!
+wailecmet toms fietpoction trasccend peck, 7. The swarm system ofelsim 1, wherein te fist mobile
+tion within the manufacturing area: and agent further comprises an ultrasonic detector configured to
+st side of t tom swarm sys ,
+te Surface ne a ice forme & pen ca of the first mobile agent is a robotic arm having a motor
+facturing an em product on the top surface of the 4, @ Microphone in mechanical communication with the
+print bed 38" frame of the first mobile agent, the microphone adapted
+wherein the first mobile agent is configured to manufac to analyze an acoustical energy generated by the motor
+ture the end product on the print bed of the second luring operation of the robotic arm, wherein the acous-
+mobile agent based on the set of instructions received tical energy received by the microphone i tansmited
+by the first mobile agent from the remote central 4, fboturing of “ The oad product ler to optimize the manu-
+controller. f siren i
+2. The swarm system of claim 1, wherein the attachment apest Rather ooens oF claim I. wherein the frst mobile
+a apet ate coca to ihe hace plate tke antsy cation with the frame of the frst mobile agent and config
+* a ured to capture video data within the manufacturing area,
+suppor structure supporting printhead thereon, the Print as nein the video data is wirelessly. transmitted To he
+configured to translate in an x-axis, y-axis, and z-axis data is : ;
+with respect to the base plate, wherein the inkjet printer is paeuer) Tote cent Sonolier ‘0 optimize the manu-
+configured to print the end predict onthe print bed of the The swarm sytem of claim 1, wherein the whee of
+second mobile agent, oat m of clam 1 i "
+agent further comprises a second attachment coupled to the j dse
+bane plate, sich tat the scond attachments secured tothe‘ obil agents to indepennly linen trast within the
+frame, the second attachment being a robotic arm adapted to —-"™#nufacturing area.
+manufacture the end product. see

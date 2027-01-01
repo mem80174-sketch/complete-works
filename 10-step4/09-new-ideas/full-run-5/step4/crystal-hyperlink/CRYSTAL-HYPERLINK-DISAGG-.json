@@ -1,0 +1,326 @@
+{
+ "roles": [
+  "HBM / memory crystal",
+  "GPU crystal",
+  "CPU core crystal",
+  "core crystal",
+  "converter crystal"
+ ],
+ "share_grid_points": 126,
+ "yield_over_share_grid": {
+  "counts": {
+   "separate uses less silicon per good system (mid)": 126
+  },
+  "min_mid": 0.911,
+  "max_mid": 0.9328
+ },
+ "yields_equal_shares": {
+  "no pre-test (107 dies)": {
+   "single_unit_yield": [
+    0.21,
+    0.5,
+    0.87
+   ],
+   "role_crystal_yields": [
+    [
+     0.7319,
+     0.8706,
+     0.9725
+    ],
+    [
+     0.7319,
+     0.8706,
+     0.9725
+    ],
+    [
+     0.7319,
+     0.8706,
+     0.9725
+    ],
+    [
+     0.7319,
+     0.8706,
+     0.9725
+    ],
+    [
+     0.7319,
+     0.8706,
+     0.9725
+    ]
+   ],
+   "silicon_per_good_system_single": [
+    4.7619,
+    2.0,
+    1.1494
+   ],
+   "silicon_per_good_system_separate": [
+    1.3663,
+    1.1487,
+    1.0282
+   ],
+   "separate_over_single": [
+    0.2869,
+    0.5743,
+    0.8946
+   ]
+  },
+  "pre-tested sub-stacks (19)": {
+   "single_unit_yield": [
+    0.76,
+    0.89,
+    0.98
+   ],
+   "role_crystal_yields": [
+    [
+     0.9466,
+     0.977,
+     0.996
+    ],
+    [
+     0.9466,
+     0.977,
+     0.996
+    ],
+    [
+     0.9466,
+     0.977,
+     0.996
+    ],
+    [
+     0.9466,
+     0.977,
+     0.996
+    ],
+    [
+     0.9466,
+     0.977,
+     0.996
+    ]
+   ],
+   "silicon_per_good_system_single": [
+    1.3158,
+    1.1236,
+    1.0204
+   ],
+   "silicon_per_good_system_separate": [
+    1.0564,
+    1.0236,
+    1.004
+   ],
+   "separate_over_single": [
+    0.8029,
+    0.911,
+    0.984
+   ]
+  }
+ },
+ "arrangements": {
+  "arrangements": {
+   "GPU centre, 1 each of the other roles around + 2 spare ring sites HBM (hex, the tiling shape)": {
+    "mean_hops_between_roles": 1.3333,
+    "GPU_HBM_mean_hops": 1.0,
+    "pairs": {
+     "GPU crystal-HBM / memory crystal": 1.0,
+     "CPU core crystal-GPU crystal": 1.0,
+     "GPU crystal-core crystal": 1.0,
+     "GPU crystal-converter crystal": 1.0,
+     "CPU core crystal-HBM / memory crystal": 1.3333,
+     "HBM / memory crystal-core crystal": 1.3333,
+     "HBM / memory crystal-converter crystal": 1.3333,
+     "CPU core crystal-core crystal": 2.0,
+     "CPU core crystal-converter crystal": 2.0,
+     "converter crystal-core crystal": 2.0
+    }
+   },
+   "line (worst packing)": {
+    "mean_hops_between_roles": 2.0,
+    "GPU_HBM_mean_hops": 1.0,
+    "pairs": {
+     "converter crystal-core crystal": 1.0,
+     "CPU core crystal-converter crystal": 2.0,
+     "GPU crystal-converter crystal": 3.0,
+     "HBM / memory crystal-converter crystal": 4.0,
+     "CPU core crystal-core crystal": 1.0,
+     "GPU crystal-core crystal": 2.0,
+     "HBM / memory crystal-core crystal": 3.0,
+     "CPU core crystal-GPU crystal": 1.0,
+     "CPU core crystal-HBM / memory crystal": 2.0,
+     "GPU crystal-HBM / memory crystal": 1.0
+    }
+   },
+   "GPU centre, ring of 6 HBM, CPU/core/converter outside": {
+    "mean_hops_between_roles": 1.9,
+    "GPU_HBM_mean_hops": 1.0,
+    "pairs": {
+     "GPU crystal-HBM / memory crystal": 1.0,
+     "CPU core crystal-GPU crystal": 2.0,
+     "GPU crystal-core crystal": 2.0,
+     "GPU crystal-converter crystal": 2.0,
+     "CPU core crystal-HBM / memory crystal": 2.0,
+     "HBM / memory crystal-core crystal": 2.0,
+     "HBM / memory crystal-converter crystal": 2.0,
+     "CPU core crystal-core crystal": 4.0,
+     "CPU core crystal-converter crystal": 2.0,
+     "converter crystal-core crystal": 3.0
+    }
+   }
+  },
+  "P_mean_hops": [
+   "GPU centre, 1 each of the other roles around + 2 spare ring sites HBM (hex, the tiling shape)"
+  ],
+  "his_marker": "the PN-9A room lattice: hex-prism rooms with 8 doors 5.38 mean hops vs cube 6.0 (512 rooms) - 3D hex-prism stacking adds top/under neighbours (8 per crystal)"
+ },
+ "hbm_per_gpu": {
+  "rows": [
+   {
+    "HBM_crystals_per_GPU": 1,
+    "direct_neighbours": 1,
+    "multi_hop_HBM": 0,
+    "memory_capacity_rel": 1,
+    "GPU_edge_share_per_HBM": 1.0,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 2,
+    "direct_neighbours": 2,
+    "multi_hop_HBM": 0,
+    "memory_capacity_rel": 2,
+    "GPU_edge_share_per_HBM": 0.5,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 3,
+    "direct_neighbours": 3,
+    "multi_hop_HBM": 0,
+    "memory_capacity_rel": 3,
+    "GPU_edge_share_per_HBM": 0.3333,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 4,
+    "direct_neighbours": 4,
+    "multi_hop_HBM": 0,
+    "memory_capacity_rel": 4,
+    "GPU_edge_share_per_HBM": 0.25,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 5,
+    "direct_neighbours": 5,
+    "multi_hop_HBM": 0,
+    "memory_capacity_rel": 5,
+    "GPU_edge_share_per_HBM": 0.2,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 6,
+    "direct_neighbours": 6,
+    "multi_hop_HBM": 0,
+    "memory_capacity_rel": 6,
+    "GPU_edge_share_per_HBM": 0.1667,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 7,
+    "direct_neighbours": 7,
+    "multi_hop_HBM": 0,
+    "memory_capacity_rel": 7,
+    "GPU_edge_share_per_HBM": 0.1429,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 8,
+    "direct_neighbours": 8,
+    "multi_hop_HBM": 0,
+    "memory_capacity_rel": 8,
+    "GPU_edge_share_per_HBM": 0.125,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 9,
+    "direct_neighbours": 8,
+    "multi_hop_HBM": 1,
+    "memory_capacity_rel": 9,
+    "GPU_edge_share_per_HBM": 0.125,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 10,
+    "direct_neighbours": 8,
+    "multi_hop_HBM": 2,
+    "memory_capacity_rel": 10,
+    "GPU_edge_share_per_HBM": 0.125,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 12,
+    "direct_neighbours": 8,
+    "multi_hop_HBM": 4,
+    "memory_capacity_rel": 12,
+    "GPU_edge_share_per_HBM": 0.125,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   },
+   {
+    "HBM_crystals_per_GPU": 16,
+    "direct_neighbours": 8,
+    "multi_hop_HBM": 8,
+    "memory_capacity_rel": 16,
+    "GPU_edge_share_per_HBM": 0.125,
+    "note": "capacity grows with r; bandwidth per HBM crystal falls as the GPU faces are shared; beyond 8 the extra HBM crystals are 2+ hops away (latency up)"
+   }
+  ],
+  "physical_end": "8 direct neighbours (6 sides + top + under of a hex prism, the 8-door room lattice); P (capacity vs bandwidth per HBM) depends on the workload mix: the-OPEN -> ties kept across r = 1..8; r > 8 ranked lower on latency"
+ },
+ "power": {
+  "separate_converter_crystal": {
+   "pdn_loss_pct": 21.3,
+   "note": "a converter crystal beside the GPU crystal feeds it sideways: the lateral value 21.3 % at 1.8 kW"
+  },
+  "converter_under_load": {
+   "pdn_loss_pct": 2.1,
+   "note": "converters under the load (the base converters 2.1 %; base+pads+H-tree 1.4 %)"
+  },
+  "verdict": "a separate converter crystal LOSES on power delivery (21.3 % vs 1.4-2.1 % of the model) unless it is stacked under its load, which is the joined-stack option (under placement), not a side-by-side role crystal"
+ },
+ "head_to_head": {
+  "single all-in-one PN-9A": {
+   "throughput": "PF (24.0, 40.23, 84.7)",
+   "memory_bandwidth": "full (hybrid bond, memory-cooling layer: ~32 C, 1x refresh)",
+   "latency": "in-crystal vertical bonds",
+   "power_pdn_pct": 1.4,
+   "heat": "the tunnels + hollow core; memory ~32 C",
+   "yield_mid": 0.89,
+   "swap": "whole unit"
+  },
+  "separate role crystals (hex cluster, metamaterial / superlink links)": {
+   "throughput": "same silicon -> same peak PF; memory-bound work drops with link bandwidth (the 0.73 factor for a coarser memory path is the marker; side links scale with edge length, face bonds with area)",
+   "memory_bandwidth": "lower than in-crystal unless HBM crystals are joined face-to-face (= the stack option)",
+   "latency": ">= 1 hop between crystals (crystal pitch, mm) vs in-crystal bonds",
+   "power_pdn_pct": 21.3,
+   "heat": "ties: memory kept off logic heat either way (the memory-cooling layer already gives ~32 C)",
+   "yield_silicon_per_good_vs_single": [
+    0.8029,
+    0.911,
+    0.984
+   ],
+   "swap": "one role crystal at a time (best)"
+  },
+  "joined / bridged stack of role crystals (converter under GPU, HBM face-to-face)": {
+   "memory_bandwidth": "face-to-face bonds keep full-class bandwidth",
+   "power_pdn_pct": 2.1,
+   "latency": "one joint",
+   "yield_note": "each role crystal tested before joining (same yield gain as separate)",
+   "swap": "swap needs the joint opened (replaceable coupler)"
+  },
+  "giant crystal": {
+   "yield_note": "falls as Y^n with size (see giant section)",
+   "memory_bandwidth": "full in-crystal",
+   "swap": "none"
+  }
+ },
+ "standalone": {
+  "note": "each role crystal alone: HBM crystal = memory only (no compute), GPU crystal = compute needing memory links, CPU / core crystals = control, converter crystal = power only; standalone throughput of a role crystal is not a system figure; the \"newest tech\" per role (tunnels, hollow core, gel, prisms) applies to each the same way as in the single unit"
+ },
+ "verdict": "separate role crystals WIN on yield (less silicon per good system at every share point, the numbers) and on swap/repair; LOSE on memory bandwidth and latency (edge links and hops vs face bonds) and badly on power delivery if the converter crystal sits beside its load (the 21.3 % lateral vs 1.4-2.1 %); TIE on heat and peak PF. Best mix: role crystals joined (converter under GPU, HBM face-to-face or as the 6+2 hex-prism neighbours) = the joined-stack option built from tested role crystals.",
+ "pass2": "unchanged"
+}

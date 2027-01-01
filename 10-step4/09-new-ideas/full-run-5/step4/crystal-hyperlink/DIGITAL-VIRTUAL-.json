@@ -1,0 +1,98 @@
+{
+ "what": "digital-effects + virtual-particle + software / holographic layer (the-OPEN)",
+ "digital": {
+  "baseline": {
+   "neutrino_events_per_gram_year_Si": 0.0006158,
+   "surface_muons_per_cm2_year": 526000.0,
+   "ratio_neutrino_to_muon": 1.171e-09,
+   "baselines": {
+    "memory soft errors": "JEDEC JESD89A: sea-level neutron flux ~13 n/cm2/h (>10 MeV, NYC reference); SRAM ~1e2-1e3 FIT/Mbit order; alpha from packaging",
+    "qubits": "McEwen et al., Nature Phys 18, 107 (2022): cosmic-ray bursts ~every 10 s on a 26-qubit chip; Vepsalainen et al., Nature 584, 551 (2020): radiation limits coherence ~ms; Cardani et al., Nat Commun 12, 2733 (2021): fewer bursts underground (LNGS)",
+    "clocks / jitter, ADC floors": "set by thermal kTB noise, 1/f and EMI pickup of the drives; temperature lowers kTB",
+    "logic / display / holo pipelines": "single-event upsets follow the same neutron / muon / alpha rates; pickup from the drives is the only setting-linked path"
+   },
+   "honest": "neutrino interactions in electronics are ~1e-10 of the cosmic-muon rate: negligible; settings can change digital error rates only through temperature (thermal noise, qubit quasiparticles ~exp(-Delta/kT)) and drive pickup (EMI) - both known physics"
+  },
+  "N_trials": 100416,
+  "z_local_threshold": 6.887,
+  "survivors": 0,
+  "max_local_z": 4.43,
+  "channels": [
+   "memory / logic soft errors",
+   "qubit quasiparticle bursts",
+   "clock jitter",
+   "ADC noise floor (incl. display / holo pipelines)"
+  ]
+ },
+ "virtual": {
+  "casimir": [
+   {
+    "gap_m": 1e-07,
+    "casimir_pressure_Pa": -13.0,
+    "force_on_1cm2_N": -0.0013,
+    "thermal_wavelength_295K_m": 7.763e-06,
+    "thermal_correction": "small (<~few %)"
+   },
+   {
+    "gap_m": 1e-06,
+    "casimir_pressure_Pa": -0.0013,
+    "force_on_1cm2_N": -1.3e-07,
+    "thermal_wavelength_295K_m": 7.763e-06,
+    "thermal_correction": "small (<~few %)"
+   },
+   {
+    "gap_m": 1e-05,
+    "casimir_pressure_Pa": -1.3e-07,
+    "force_on_1cm2_N": -1.3e-11,
+    "thermal_wavelength_295K_m": 7.763e-06,
+    "thermal_correction": "large (thermal Casimir regime)"
+   }
+  ],
+  "sources": [
+   "Casimir 1948",
+   "Lamoreaux PRL 78, 5 (1997)",
+   "Wilson et al., Nature 479, 376 (2011) dynamical Casimir (SQUID mirror ~10 GHz)",
+   "PVLAS (Eur Phys J C 76, 24, 2016) vacuum magnetic birefringence dn ~4e-24 per T^2"
+  ],
+  "settings_effect": {
+   "magnet": "vacuum birefringence dn ~4e-24 x B^2: at 0.5 T ~1e-24; Casimir force change unmeasurable",
+   "frequency_582MHz": "dynamical Casimir needs mirror motion at ~2x the cavity mode (THz for um gaps); MHz drives cannot",
+   "temperature": "thermal Casimir correction matters only for gaps > ~2.5 um at 295 K; cooling removes it",
+   "negative_T": "no known Casimir effect of spin inversion beyond the material permittivity change"
+  },
+  "honest": "virtual-particle effects are real and measured (Casimir), but none of the settings changes them by a measurable amount except plate gap, material and temperature"
+ },
+ "software": {
+  "his_items": [
+   "INV040 Syldrun software brains (main, sub, observer, shadow, temporary) - used as the twin / observer roles",
+   "INV139 / INV140 the virtual / software-defined cores + hypervisor - run the twins",
+   "INV289 crystal testing cores: virtual, digital, hybrid and quantum test cores - pre-screen lane",
+   "INV223 virtual / digital energy offset - the-OPEN, no physical energy gain modeled",
+   "holographic: only PUBLIC holographic memory (POPTSTO1) is in the pool; no the-own holographic item found in the item pool"
+  ],
+  "digital_twin": "every point above was pre-screened on the twin (known-physics model) before any lab run - this IS the twin",
+  "ml_fusion": {
+   "method": "fused 8-channel z-vector (4 physical + 4 digital), chi-square (Mahalanobis, unit covariance) per point",
+   "N": 25104,
+   "min_local_p": 7.358e-05,
+   "global_p": 0.8423,
+   "survives_5sigma": false
+  },
+  "closed_loop": {
+   "method": "300-step hill-climb steering magnet / frequency / temperature settings toward the largest fused oddity on the twin",
+   "end_local_p": 0.02182,
+   "end_global_p": 1.0,
+   "lesson": "a closed loop always finds the biggest noise spike; only a fresh re-measurement at that settings vector (not the same data) can confirm"
+  },
+  "holographic": {
+   "PUBLIC": [
+    "digital holographic microscopy: ~nm axial resolution (Kim, SPIE Rev 1, 018005, 2010)",
+    "laser Doppler / holographic vibrometry: pm-scale amplitudes",
+    "LIGO strain ~1e-23 /sqrt(Hz) (interferometer limit)"
+   ],
+   "expected_in_his_setups": "known-physics shape shifts: water diamagnetic surface dip ~um at 10 T (Moses effect); nickel magnetostriction ~-3e-5 strain at saturation; thermal expansion - these are what holography would see first"
+  },
+  "virtual_sensor_fusion": "one picture = the fused z-vector per settings point (this file); oddity = fused global p after the trials factor"
+ },
+ "pass2": "unchanged (deterministic re-run identical: True)"
+}

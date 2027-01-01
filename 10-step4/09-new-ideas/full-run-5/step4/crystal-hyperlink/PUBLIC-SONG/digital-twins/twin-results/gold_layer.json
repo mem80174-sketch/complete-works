@@ -1,0 +1,140 @@
+{
+ "label": "Twin only.",
+ "gold": {
+  "emissivity": "0.02-0.03",
+  "IR_reflectance": "~98%",
+  "k_W_mK": 317
+ },
+ "thermal_ABC": {
+  "C none (black/clear tray, open top)": {
+   "kappa_s_W_K": 0.00135,
+   "h_total": 13.240590837856999,
+   "fin_length_mm": 10.097484650764764,
+   "dT_peak_K": 0.18280406828627965,
+   "dT_by_radius": {
+    "2.5 mm": 0.18280406828627965,
+    "5 mm": 0.10993064011364433,
+    "10 mm": 0.05032638096535623,
+    "20 mm": 0.013749701043723653
+   },
+   "uniformity_20mm_over_peak": 0.07521550900164313,
+   "marangoni_stress_Pa": 0.002653105444701363,
+   "plume_speed_rel": 1.0,
+   "marangoni_rel": 1.0,
+   "dT_peak_rel": 1.0
+  },
+  "A gold under (0.2 mm gold plate, bottom emissivity 0.02)": {
+   "kappa_s_W_K": 0.06475,
+   "h_total": 13.240590837856999,
+   "fin_length_mm": 69.93043081912217,
+   "dT_peak_K": 0.008476537527285449,
+   "dT_by_radius": {
+    "2.5 mm": 0.008476537527285449,
+    "5 mm": 0.0067810920053016175,
+    "10 mm": 0.005104064023317085,
+    "20 mm": 0.0034815415181718877
+   },
+   "uniformity_20mm_over_peak": 0.4107268453616847,
+   "marangoni_stress_Pa": 5.884296905791802e-05,
+   "plume_speed_rel": 0.2153358387004507,
+   "marangoni_rel": 0.022178903283107714,
+   "dT_peak_rel": 0.046369523428826526
+  },
+  "A' gold FILM under (100 nm, no plate)": {
+   "kappa_s_W_K": 0.0013817,
+   "h_total": 13.240590837856999,
+   "fin_length_mm": 10.215348709249616,
+   "dT_peak_K": 0.179864229068055,
+   "dT_by_radius": {
+    "2.5 mm": 0.179864229068055,
+    "5 mm": 0.1085204043345364,
+    "10 mm": 0.04998504334381706,
+    "20 mm": 0.013817654007918564
+   },
+   "uniformity_20mm_over_peak": 0.07682269053448307,
+   "marangoni_stress_Pa": 0.002595260743737418,
+   "plume_speed_rel": 0.9919264521499842,
+   "marangoni_rel": 0.9781973607270418,
+   "dT_peak_rel": 0.9839180864748549
+  },
+  "B gold over (IR-mirror lid 10 mm above, emissivity 0.02)": {
+   "kappa_s_W_K": 0.00135,
+   "h_total": 5.716199353389291,
+   "fin_length_mm": 15.367853118431654,
+   "dT_peak_K": 0.23005006765291278,
+   "dT_by_radius": {
+    "2.5 mm": 0.23005006765291278,
+    "5 mm": 0.15308337820074572,
+    "10 mm": 0.08429867405052434,
+    "20 mm": 0.03274111409900305
+   },
+   "uniformity_20mm_over_peak": 0.14232168863519348,
+   "marangoni_stress_Pa": 0.002737978678125516,
+   "plume_speed_rel": 1.1218072806899377,
+   "marangoni_rel": 1.0319901470910842,
+   "dT_peak_rel": 1.2584515750089527
+  }
+ },
+ "thermal_reading": "A gold FILM (nm) does nothing for spreading (sheet conductance 3e-5 W/K vs ~1e-3 for oil + tray): peak and Marangoni stress change by ~2%. A gold PLATE of 0.2 mm raises the sheet conductance ~46x: the spot peak falls to 4.6% of the no-gold case, the Marangoni stress to 2.2%, the plume speed to 0.22x, and the thermal footprint widens (fin length 10 to 70 mm; the 20 mm-over-peak ratio rises from 0.075 to 0.41), so the tray must be much larger than 70 mm or the edge sets the answer. A gold IR-mirror LID (emissivity 0.02, 10 mm above) cuts radiative loss: the peak rises 26%, Marangoni +3%, plume +12%, footprint 10 to 15 mm. Conclusion: gold-under (a plate, not a film) is the uniformity tool; gold-over is the insulation/IR-containment tool and a smaller effect in this fin model (it changes only the loss length, logarithmically)",
+ "SPR": {
+  "config": "SF10 prism (n=1.723) / 50 nm Au / silicone oil n=1.403, 633 nm, p-polarized (Johnson-Christy gold eps ~ -11.7+1.2i). A BK7 prism (n=1.515) CANNOT excite the oil/gold plasmon at 633 nm (needs n_p sin(theta) = 1.54 > 1.515): use SF10-class glass, or BK7 at ~850 nm (needs the gold eps at 850 nm)",
+  "dip_angle_deg": 63.095,
+  "dip_reflectance": 0.008525275297443808,
+  "sensitivity_deg_per_RIU": 92.99999999999997,
+  "known_shifts": [
+   {
+    "source": "heat spot 1 mW (0.85 K)",
+    "delta_n_RIU": -0.00029749999999999997,
+    "dip_shift_deg": -0.027667499999999987,
+    "over_1e6_floor_ratio": 297.5
+   },
+   {
+    "source": "heat spot 0.1 mW (0.085 K)",
+    "delta_n_RIU": -2.975e-05,
+    "dip_shift_deg": -0.0027667499999999992,
+    "over_1e6_floor_ratio": 29.750000000000004
+   },
+   {
+    "source": "sound 100 dB (2 Pa rms)",
+    "delta_n_RIU": 9.924496656442718e-10,
+    "dip_shift_deg": 9.229781890491725e-08,
+    "over_1e6_floor_ratio": 0.000992449665644272
+   },
+   {
+    "source": "sound 140 dB (200 Pa)",
+    "delta_n_RIU": 9.924496656442718e-08,
+    "dip_shift_deg": 9.229781890491725e-06,
+    "over_1e6_floor_ratio": 0.09924496656442718
+   },
+   {
+    "source": "sound 160 dB (2 kPa)",
+    "delta_n_RIU": 9.924496656442718e-07,
+    "dip_shift_deg": 9.229781890491724e-05,
+    "over_1e6_floor_ratio": 0.9924496656442718
+   },
+   {
+    "source": "1 mK thermal drift",
+    "delta_n_RIU": -3.5e-07,
+    "dip_shift_deg": -3.254999999999999e-05,
+    "over_1e6_floor_ratio": 0.35
+   }
+  ],
+  "noise_assumed": "angle noise 2e-4 deg/rtHz (camera/photodiode angle readout) -> ~1e-6 RIU class when averaged; typical lab SPR floor ~1e-6 RIU",
+  "MDE_unmodeled_dn_RIU_5sigma_vs_averaging_s": {
+   "1": 1.5206597444871995e-05,
+   "10": 4.8087483387092275e-06,
+   "100": 1.5206597444871998e-06,
+   "1000": 4.808748338709227e-07,
+   "10000": 1.5206597444871996e-07,
+   "86400": 5.173389508867615e-08
+  },
+  "reading": "The thermo-optic term dominates: 1 mK is 3.5e-7 RIU, so any heat on/off beat is a large known signal (fit it with a thermistor on the gold). Sound at 100 dB shifts n by ~1e-9: invisible; 160 dB gives ~1e-5. Pressure and temperature are separated at the lock-in beat by phase/frequency (heat beat vs song beat), by the cancel (pressure null) and by thermistor regression; residual dip shift at the beat beyond these goes to the LEAK-LEDGER. Gold film absorbs the 633 nm light (dip reflectance is not 0 for real films); keep optical power low (< 1 mW) to avoid self-heating (it IS a heat spot)."
+ },
+ "bom": {
+  "prism": "SF10 (or SF11) equilateral or half-cylinder prism ($40-100); index-matching fluid for the slide",
+  "gold": "50 nm gold on a glass slide (evaporated/sputtered slides ~$15-40 each; Cr or Ti 2 nm adhesion layer)",
+  "optics": "633-650 nm diode laser <1 mW + polarizer + rotation stage (or a line-focus fan beam + CMOS camera for angle-resolved readout) (~$100-300)",
+  "cell": "oil cell sealed on the gold (O-ring) + thermistor (~$30)",
+  "total": "~$250-500; the gold PLATE (A) is ~$20-60 (copper plate 0.5 mm gold-plated or gold foil)"
+ }
+}

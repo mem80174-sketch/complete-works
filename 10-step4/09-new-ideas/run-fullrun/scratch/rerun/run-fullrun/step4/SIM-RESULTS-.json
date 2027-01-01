@@ -1,0 +1,316 @@
+[
+  {
+    "sim": "sim_convection_loop_",
+    "serves": [
+      "INV-371",
+      "INV-351",
+      "INV-276",
+      "#276",
+      "#151",
+      "#356"
+    ],
+    "inputs": {
+      "fluid": "air ASSUMED",
+      "Cd": 0.6,
+      "A_m2": 0.05,
+      "T_K": 293,
+      "worst": "h=1 m, dT=2 K",
+      "mid": "h=3 m, dT=8 K",
+      "best": "h=8 m, dT=20 K"
+    },
+    "worst": 26.5,
+    "mid": 366.9,
+    "best": 2368.5,
+    "unit": "W heat carried (model)",
+    "notes": "Pointer only, not proof. Same \u0394P form as filed PPA-17 \u00a710.20 (optional-spec wording, not the). Water/gel loops would differ (higher rho, different cp) and are a kept mode, not scored here. Gravity/aqueduct #151 and pump-free multi-loop #356 stay as modes. No energy is created; fan/pump backup remains. needs bench in a wall-channel mockup.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_ice_store_capacity_",
+    "serves": [
+      "INV-351",
+      "INV-371",
+      "INV-332",
+      "#2"
+    ],
+    "inputs": {
+      "L_kJ_kg": 334,
+      "density_kg_m3": 917,
+      "usable_frac_ASSUMED": 0.7,
+      "vols_m3_from_PN7_examples_ASSUMED": {
+        "C": 0.5,
+        "M": 1.0,
+        "P": 2.5
+      }
+    },
+    "worst": 29.78,
+    "mid": 59.55,
+    "best": 148.89,
+    "unit": "kWh latent (model, usable frac ASSUMED)",
+    "notes": "Capacity only. Placement (always above, warming the floor above) is  rule and is NOT in the PN-7 draft (draft puts the store below). This sim does not decide placement; it only sizes latent capacity. Heat-path and floor-warming are needs bench. No invented COP.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_ice_placement_buoyancy_",
+    "serves": [
+      "INV-351",
+      "INV-371"
+    ],
+    "inputs": {
+      "model": "sign of buoyancy assist: +1 if store above heat source, -1 if below, 0 if side-only",
+      "not_a_measured_deltaT": true
+    },
+    "worst": -1,
+    "mid": 0,
+    "best": 1,
+    "unit": "buoyancy-assist sign (model: below / side / above)",
+    "notes": "This is a sign check, not a performance number. The words prefer , tests for optimal placement. needs bench. Do not treat +1 as a proven efficiency gain. ",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_steam_riser_power_",
+    "serves": [
+      "INV-343"
+    ],
+    "inputs": {
+      "h_fg_J_kg_public": 2200000.0,
+      "mdot_kg_s_ASSUMED": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "eta_ASSUMED": [
+        0.05,
+        0.1,
+        0.15
+      ],
+      "building_steam_unknown": true
+    },
+    "worst": 1.1,
+    "mid": 11.0,
+    "best": 66.0,
+    "unit": "kW electric (model, ASSUMED mdot and eta)",
+    "notes": "Highly assumed. Real leftover steam is building-specific. Keep credit / owner / tools-hydraulics / worker-warmth as modes (, ). Conversion losses count. needs bench / a measured steam leftover. Do not use these kW in a claim.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_master_flush_sequence_",
+    "serves": [
+      "INV-367",
+      "INV-368",
+      "#167",
+      "#321"
+    ],
+    "inputs": {
+      "N_sections_ASSUMED": 8,
+      "order": "sequential (the: proper order)",
+      "t_door_s_ASSUMED": [
+        10,
+        5,
+        2
+      ],
+      "t_drain_s_ASSUMED": [
+        60,
+        30,
+        10
+      ],
+      "modes_kept": [
+        "auto",
+        "manual",
+        "pumps",
+        "gravity",
+        "plumbing",
+        "surface points"
+      ]
+    },
+    "worst": 560.0,
+    "mid": 280.0,
+    "best": 96.0,
+    "unit": "s to seal+drain 8 sections sequential (model, ASSUMED)",
+    "notes": "Sequence only, not a watertightness proof. Pressure handling by per-section surface drains is needs bench. Auto and manual both kept. Pump vs gravity vs plumbing vs surface points all kept as modes until tests pick per case. Public tunnel flood doors standing alone are PUBLIC.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_pumpfree_head_cost_",
+    "serves": [
+      "INV-356",
+      "#151"
+    ],
+    "inputs": {
+      "m_kg_s_ASSUMED": 0.2,
+      "h_m": [
+        1,
+        3,
+        8
+      ],
+      "eta_ASSUMED": 0.5,
+      "rule": "no over-unity; lift costs energy"
+    },
+    "worst": 31.4,
+    "mid": 11.8,
+    "best": 3.9,
+    "unit": "W continuous lift cost at 0.2 kg/s (model; worst=tallest head)",
+    "notes": "Shows the energy cost of restoring head, not a gain. A 'pump-free' loop is not free energy. Compression chambers are a mode; their work also counts. needs bench.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_vibration_recapture_",
+    "serves": [
+      "INV-345",
+      "#171"
+    ],
+    "inputs": {
+      "leftover_W_ASSUMED": [
+        1,
+        10,
+        50
+      ],
+      "eta_ASSUMED": [
+        0.05,
+        0.15,
+        0.3
+      ],
+      "cap": "cannot exceed unused leftover"
+    },
+    "worst": 0.05,
+    "mid": 1.5,
+    "best": 15.0,
+    "unit": "W recovered (model, ASSUMED leftover and eta)",
+    "notes": "Standing recapture rule : never drop a small return; recovered power cannot exceed the unused leftover, then reduced by converter efficiency. needs bench. If leftover is none, recovered is none.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_latch_outage_battery_",
+    "serves": [
+      "INV-361",
+      "INV-360"
+    ],
+    "inputs": {
+      "J_per_actuation_ASSUMED": 2.0,
+      "actuations_reserve": 5,
+      "eta": 0.8,
+      "margin": 3,
+      "N_ASSUMED": [
+        8,
+        24,
+        80
+      ],
+      "modes": [
+        "closed",
+        "open",
+        "mixed",
+        "hand"
+      ]
+    },
+    "worst": 0.0833,
+    "mid": 0.25,
+    "best": 0.8333,
+    "unit": "Wh stored (model, ASSUMED)",
+    "notes": "Sizing pointer for the small battery box. Syldrun control when present is a mode; standard power-off stays. needs bench. 'Best amount' left to tests.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_ground_hub_receive_",
+    "serves": [
+      "INV-369",
+      "INV-370",
+      "INV-372",
+      "#322"
+    ],
+    "inputs": {
+      "P_in_MW_ASSUMED_scale": [
+        1,
+        10,
+        100
+      ],
+      "eta_ASSUMED_public_bands": [
+        0.15,
+        0.4,
+        0.6
+      ],
+      "flag": "PUBLIC efficiency bands, not the measured hub"
+    },
+    "worst": 0.15,
+    "mid": 4.0,
+    "best": 60.0,
+    "unit": "MW delivered at ASSUMED input and PUBLIC eta (model only)",
+    "notes": "Not a claim that the hub delivers these MW. Input scale is assumed. Efficiency bands are public SBSP/rectenna/PV figures, not the tests. 'Unlimited, limited only by capacity' () is a goal, not a measured number. Safety if something crosses the beam, and nose/eye sensing (#277/#285) as options, are needs bench. PN-5B TW-21 draft does not yet describe this hub.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_nose_eye_beam_safety_",
+    "serves": [
+      "STAND-NOSE-EYE",
+      "#277",
+      "#285",
+      "INV-369"
+    ],
+    "inputs": {
+      "model": "logical: presence of a sensing option on beam and site",
+      "no_detection_rate_invented": true
+    },
+    "worst": 0,
+    "mid": 1,
+    "best": 1,
+    "unit": "option present (0 no / 1 yes); mid=on-site only, best=path+site",
+    "notes": "No invented detection or false-alarm rates. The nose (#277, filed PPA-17 claims 139-144) and eye-like (#285, filed claims 171-175) stay options wherever sensing fits (). How they fit the beam is needs bench.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_build_in_space_screen_",
+    "serves": [
+      "STAND-SPACE-BUILD",
+      "INV-370",
+      "INV-365",
+      "INV-354"
+    ],
+    "inputs": {
+      "rule": "include if possible and supported; sealed/military named-only; space rescue civil only"
+    },
+    "worst": null,
+    "mid": null,
+    "best": null,
+    "unit": "see SPACE-BUILD-LIST-.md (open categories only)",
+    "notes": "Not a physics score. Open list is qualitative. Sealed items stay named-only and are not expanded here.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  },
+  {
+    "sim": "sim_twoway_cable_monitor_",
+    "serves": [
+      "INV-358"
+    ],
+    "inputs": {
+      "model": "when energy is not flowing back, that path is free for monitoring (logical)"
+    },
+    "worst": 0,
+    "mid": 1,
+    "best": 1,
+    "unit": "monitor-path available when return energy is unused (0/1)",
+    "notes": "Logical mode check only. Needs bench on the best cable for the use. No invented TB/s or loss numbers.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false
+  }
+]

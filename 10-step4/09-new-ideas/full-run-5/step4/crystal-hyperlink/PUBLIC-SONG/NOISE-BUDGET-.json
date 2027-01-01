@@ -1,0 +1,37 @@
+{
+ "what": "NOISE-BUDGET: every source, its level, and how it was modeled. Residuals are never discarded.",
+ "credit": "the project, with the AI assistant review (Grok Bot)",
+ "sources": [
+  {
+   "name": "thermal/Johnson",
+   "level": "not added to the digital WAV; listed for a future lab readout",
+   "how": "4 k T R Delta-f at a stated T and bandwidth, if a measurement chain is used"
+  },
+  {
+   "name": "quantization",
+   "level": "16-bit uniform, LSB/sqrt(6) rms about 8.6e-6 FS, peak -3 dBFS",
+   "how": "requantize the float mix to int16 and subtract"
+  },
+  {
+   "name": "numerical/float",
+   "level": "float64 rounding, expected far below quantization",
+   "how": "compare a second accumulation or the pre-quant residual"
+  },
+  {
+   "name": "sim discretization",
+   "level": "44100 Hz sampling, 60 s, linear interpolation none (analytic sines)",
+   "how": "time grid dt=1/44100"
+  },
+  {
+   "name": "environmental model",
+   "level": "no added room or Earth-hum noise in this digital compose; Earth modes are voices, not a noise floor",
+   "how": "omitted rather than invented"
+  },
+  {
+   "name": "leakage",
+   "level": "Hann sidelobes in the residual FFT; accounted for in n_independent and in injection-recovery",
+   "how": "Hann window, conservative independent-bin count n/4"
+  }
+ ],
+ "privacy": "the numbers: 41, 18, 7, 9, 13. No date and no origin is recorded."
+}

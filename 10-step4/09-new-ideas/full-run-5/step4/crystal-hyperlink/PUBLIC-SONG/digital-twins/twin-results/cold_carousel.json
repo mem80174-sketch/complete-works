@@ -1,0 +1,276 @@
+{
+ "label": "Twin only. No discovery claim. Laser, vacuum and high-voltage safety: lab/enclosed tier; see notes.",
+ "nanoparticle_cooling": {
+  "refs": "Delic et al., Science 367, 892 (2020) (cavity cooling by coherent scattering to n=0.43, 143 nm silica, ~300 kHz); Tebbenjohanns et al. 2021 (feedback to the ground state); Gieseler et al. 2012 (feedback cooling)",
+  "particle": {
+   "R_nm": 71.5,
+   "mass_kg": 3.368444650551144e-18,
+   "Omega_Hz": 305000.0,
+   "assumed": "silica sphere, 1550/1064 nm class trap, room-temperature gas"
+  },
+  "pressure_scan": [
+   {
+    "P_mbar": 0.001,
+    "gamma_gas_per_s": 5.123785936236069,
+    "n_thermal": 20495035.215830725,
+    "gas_heating_quanta_per_s": 105012173.20153643,
+    "cooling_rate_needed_for_n_below_1_per_s": 105012173.20153643,
+    "feedback_gamma_needed_for_Teff_below_1K": 1537.1357808708208,
+    "coherent_time_gas_s": 0.19516818470652184
+   },
+   {
+    "P_mbar": 1e-05,
+    "gamma_gas_per_s": 0.05123785936236069,
+    "n_thermal": 20495035.215830725,
+    "gas_heating_quanta_per_s": 1050121.7320153643,
+    "cooling_rate_needed_for_n_below_1_per_s": 1050121.7320153643,
+    "feedback_gamma_needed_for_Teff_below_1K": 15.371357808708206,
+    "coherent_time_gas_s": 19.516818470652183
+   },
+   {
+    "P_mbar": 1e-07,
+    "gamma_gas_per_s": 0.0005123785936236068,
+    "n_thermal": 20495035.215830725,
+    "gas_heating_quanta_per_s": 10501.217320153643,
+    "cooling_rate_needed_for_n_below_1_per_s": 10501.217320153643,
+    "feedback_gamma_needed_for_Teff_below_1K": 0.15371357808708205,
+    "coherent_time_gas_s": 1951.6818470652186
+   },
+   {
+    "P_mbar": 1e-09,
+    "gamma_gas_per_s": 5.1237859362360696e-06,
+    "n_thermal": 20495035.215830725,
+    "gas_heating_quanta_per_s": 105.01217320153644,
+    "cooling_rate_needed_for_n_below_1_per_s": 105.01217320153644,
+    "feedback_gamma_needed_for_Teff_below_1K": 0.001537135780870821,
+    "coherent_time_gas_s": 195168.1847065218
+   },
+   {
+    "P_mbar": 1e-10,
+    "gamma_gas_per_s": 5.123785936236068e-07,
+    "n_thermal": 20495035.215830725,
+    "gas_heating_quanta_per_s": 10.501217320153643,
+    "cooling_rate_needed_for_n_below_1_per_s": 10.501217320153643,
+    "feedback_gamma_needed_for_Teff_below_1K": 0.00015371357808708207,
+    "coherent_time_gas_s": 1951681.8470652185
+   }
+  ],
+  "home_vacuum_jar": {
+   "P_mbar_typical": 0.001,
+   "gamma_gas_per_s": 5.123785936236069,
+   "feedback_Teff_K_for_gamma_fb_1e4": 0.1536348588741606,
+   "reading": "At ~1e-3 mbar a feedback loop with gamma_fb ~1e4/s cools the centre-of-mass to ~mK-class effective temperature (T_eff = T gamma_gas/(gamma_gas+gamma_fb)), far above the ground state (n_th 2e7): home tier is a small vacuum-jar trap (or a charged microparticle in a Paul trap at 10 to 1e-3 mbar) with feedback cooling, a rotation/temperature probe, NOT the quantum regime."
+  },
+  "reading": "Gas heating is ~5e-7 /s x n_th 2e7 = ~10 quanta/s at 1e-10 mbar, which a coherent-scattering cooler (rate >> 10 /s, in practice ~kHz) beats by orders: ground-state cooling is a ~1e-10 mbar, cavity or active-feedback experiment (lab tier, laser class 4 enclosed, UHV). Rates scale linearly with pressure; each decade of pressure is a decade of required cooling rate. Heating by the trapping laser (absorption, recoil) is not in this table."
+ },
+ "bottle_beam": {
+  "refs": "Ozeri, Khaykovich, Davidson, PRA 59, R1750 (1999) (atoms in a dark trap); Arlt & Padgett, Opt. Lett. 25, 191 (2000) (LG00 + LG03 dark-focus beam); Shvedov/Desyatnikov et al., Opt. Express 17, 8201 (2009) (photophoretic trapping of absorbing aerosol in optical bottles; verify volume)",
+  "construction": "E = LG00 - c LG03 (equal-power-class, relative phase pi at focus; Gouy phases differ by 6 psi so the on-axis zeros are at z=0 and z=+-zR tan(pi/3) = +-1.73 zR); search over c in 0.6-1.4",
+  "best_c": 1.0,
+  "center_intensity_over_peak": 0.0,
+  "wall_axial_over_peak": 1.0,
+  "wall_radial_over_peak": 0.3394365717857274,
+  "w0_um": 1.5,
+  "zR_um": 6.643405517459619,
+  "reading": "The twin finds an ideal zero on the focus with an axial wall at the peak and a radial wall at 0.34 of the peak (a real beam has an aberration-filled core of order 1e-2 to 1e-3 of the peak, ASSUMED). A dark trap holds only particles repelled by light: blue-detuned atoms, low-index particles (air droplet in liquid), and ABSORBING particles in air through photophoresis (the 'canceling spotlight'); an ordinary high-index nanoparticle in vacuum is attracted INTO bright regions and is NOT held by a bottle beam. The benefit for a lossy or hot particle is that it sits where intensity (and absorption heating, scattering recoil) is minimal. Real beams need an SLM or phase plate and have aberration-filled cores; the twin is ideal."
+ },
+ "light_rotor": {
+  "refs": "Reimann et al., PRL 121, 033602 (2018) (1 GHz rotation of an optically trapped silica dumbbell in vacuum, circular polarization); Ahn et al., PRL 121, 033603 (2018) (nanodumbbell GHz rotor/torsion balance)",
+  "torque": "circular polarization: each absorbed/scattered photon can transfer up to hbar of spin angular momentum, tau <= P_abs/omega_L (omega_L 1.77e15 rad/s at 1064 nm); OAM adds l hbar per photon (twisted-light twin); a rotor needs an ANISOTROPIC particle (dumbbell) to turn polarization into torque; efficiency ASSUMED 5e-4",
+  "rows": [
+   {
+    "torque_efficiency": 1e-06,
+    "P_mbar": 0.1,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 2709192.063415947,
+    "rotation_Hz": 2709192.063415947,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-06,
+    "P_mbar": 0.01,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 27091920.634159464,
+    "rotation_Hz": 27091920.634159464,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-06,
+    "P_mbar": 0.001,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 270919206.3415947,
+    "rotation_Hz": 270919206.3415947,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-06,
+    "P_mbar": 0.0001,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 2709192063.415947,
+    "rotation_Hz": 1500730639.7608526,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "centrifugal"
+   },
+   {
+    "torque_efficiency": 1e-06,
+    "P_mbar": 1e-05,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 27091920634.15946,
+    "rotation_Hz": 1500730639.7608526,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "centrifugal"
+   },
+   {
+    "torque_efficiency": 1e-07,
+    "P_mbar": 0.1,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 270919.2063415947,
+    "rotation_Hz": 270919.2063415947,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-07,
+    "P_mbar": 0.01,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 2709192.063415946,
+    "rotation_Hz": 2709192.063415946,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-07,
+    "P_mbar": 0.001,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 27091920.634159464,
+    "rotation_Hz": 27091920.634159464,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-07,
+    "P_mbar": 0.0001,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 270919206.3415947,
+    "rotation_Hz": 270919206.3415947,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-07,
+    "P_mbar": 1e-05,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 2709192063.415946,
+    "rotation_Hz": 1500730639.7608526,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "centrifugal"
+   },
+   {
+    "torque_efficiency": 1e-08,
+    "P_mbar": 0.1,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 27091.920634159465,
+    "rotation_Hz": 27091.920634159465,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-08,
+    "P_mbar": 0.01,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 270919.2063415947,
+    "rotation_Hz": 270919.2063415947,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-08,
+    "P_mbar": 0.001,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 2709192.063415947,
+    "rotation_Hz": 2709192.063415947,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-08,
+    "P_mbar": 0.0001,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 27091920.634159464,
+    "rotation_Hz": 27091920.634159464,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   },
+   {
+    "torque_efficiency": 1e-08,
+    "P_mbar": 1e-05,
+    "laser_W": 0.5,
+    "free_terminal_rotation_Hz": 270919206.3415946,
+    "rotation_Hz": 270919206.3415946,
+    "centrifugal_limit_Hz": 1500730639.7608526,
+    "limited_by": "gas friction"
+   }
+  ],
+  "friction_scaling": "rotation rate Omega = tau/gamma_rot, gamma_rot ~ P: terminal speed ~ 1/P (until the centrifugal limit); rotational friction is therefore a pressure/temperature/gas-flow gauge",
+  "heat_dial": {
+   "dlnOmega_dlnT": 0.5,
+   "T_resolution_K_for_1e6_stability": 0.0006
+  },
+  "reading": "The torque efficiency is the unknown (ASSUMED sweep 1e-8 to 1e-6 of P/omega_L; an anisotropic dumbbell, not the sphere used for the friction coefficient). Terminal rotation is friction-limited (Omega = tau/gamma_rot, ~1/P) until it reaches the ~1.5 GHz centrifugal limit of silica, so at fixed efficiency each decade of pressure is a decade of rotation rate (rows): GHz-class rotation needs both a good anisotropic rotor and high vacuum, consistent in kind with the published GHz rotors, which the twin does not claim to reproduce quantitatively. The rotor frequency is a gauge of gas friction: locking to song/spin/heat means demodulating its frequency, which responds to pressure (1/P) and gas temperature (friction ~ T^-1/2 at fixed P so Omega ~ T^1/2; 1e-6 relative stability resolves ~0.6 mK of gas temperature). Any song-locked shift must be tested against pressure (Pirani) and temperature (thermistor) covariates first. Home tier: micron-scale particle in a Paul or optical trap at ~1 mbar with Hz-kHz rotation read by camera; GHz rotors are lab tier."
+ },
+ "finesse_diode": {
+  "rows": [
+   {
+    "config": "no diode",
+    "finesse": 25131.610218686354,
+    "P_circ_over_P_in": 6400.224008281947,
+    "P_circ_over_P_in_if_input_mirror_rematched": 6666.858053808796,
+    "force_multiplier_vs_single_pass": 6400.224008281947
+   },
+   {
+    "config": "low-loss non-reciprocal element 0.1%",
+    "finesse": 5024.290702432337,
+    "P_circ_over_P_in": 255.93007831290478,
+    "P_circ_over_P_in_if_input_mirror_rematched": 869.6443221388636,
+    "force_multiplier_vs_single_pass": 255.93007831290478
+   },
+   {
+    "config": "Faraday isolator 0.3 dB (6.7%)",
+    "finesse": 90.62119411444121,
+    "P_circ_over_P_in": 0.08614198627394923,
+    "P_circ_over_P_in_if_input_mirror_rematched": 14.950123522637865,
+    "force_multiplier_vs_single_pass": 0.08614198627394923
+   },
+   {
+    "config": "Faraday isolator 0.8 dB (17%)",
+    "finesse": 34.04923931342595,
+    "P_circ_over_P_in": 0.012881652159089627,
+    "P_circ_over_P_in_if_input_mirror_rematched": 5.939285438905439,
+    "force_multiplier_vs_single_pass": 0.012881652159089627
+   }
+  ],
+  "statement": "A force multiplier is the CAVITY: a photon bounces ~F/pi times, so the radiation force on a mirror or particle in the cavity is ~F/pi x the single-pass force. An optical diode/isolator does NOT multiply force: it only enforces one propagation direction, protects the laser from back-reflection, and keeps a ring cavity unidirectional and clean. An in-cavity isolator ADDS round-trip loss and cuts finesse (table); put the diode between the laser and the cavity, or accept the finesse loss (re-matching the input mirror to the new loss recovers only P_circ/P_in of order 1/loss, see table). Intracavity power is limited by mirror absorption and thermal/Kerr bistability (e.g. 1 ppm absorbed at 3 kW circulating is 3 mW).",
+  "thermal": {
+   "P_in_W": 1.0,
+   "circulating_W_at_best": 6400.224008281947,
+   "absorbed_1ppm_W": 0.006400224008281947
+  }
+ },
+ "maqro_analog": {
+  "refs": "Kaltenbaek et al., Exp. Astron. 34, 123 (2012); Kaltenbaek et al., EPJ Quantum Technol. 3, 5 (2016) (MAQRO: macroscopic quantum resonators; space-based, cold, high-vacuum, long free fall)",
+  "illustrative_values": {
+   "T_lab_K": 300.0,
+   "T_space_analog_K": 20.0,
+   "P_lab_mbar": 1e-10,
+   "P_space_analog_mbar": 1e-13,
+   "note": "ILLUSTRATIVE ratios, not the MAQRO spec; check the proposal for its actual temperature/pressure/time"
+  },
+  "gas_decoherence_ratio": 258.1988897471611,
+  "blackbody_scattering_ratio": 11390625.0,
+  "blackbody_emission_ratio": 759375.0,
+  "reading": "Space (or cryogenic, vibration-free, free-fall) conditions help because gas decoherence scales with pressure (x sqrt T), blackbody scattering ~T^6 and emission/absorption ~T^5, and free fall removes the trap's heating and noise. Ground analog: cold, dark, high vacuum, trap-free interferometry is the direction; the home bench only reproduces the COOLING and ROTATION physics classically (analog, not quantum)."
+ }
+}

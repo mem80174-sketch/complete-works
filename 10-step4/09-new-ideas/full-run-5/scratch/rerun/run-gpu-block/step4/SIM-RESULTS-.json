@@ -1,0 +1,1573 @@
+{
+ "anchors": {
+  "B200_HGX": "NVIDIA Blackwell datasheet + Lenovo LP2226: HGX B200 FP8 dense 4.5 PF, FP16 dense 2.25 PF, 1000 W TGP, 7.7 TB/s; 148 SMs (chipsandcheese/Hot Chips 2024), 2 reticle-limited dies",
+  "B200_GB200": "NVIDIA Blackwell datasheet: B200 in GB200 FP8 dense 5 PF, up to 1200 W",
+  "MI355X": "AMD MI355X product page + ROCm MI350 docs: 256 CUs, 2.4 GHz, FP8 dense 5.03 PF, FP16 dense 2.52 PF, 1400 W TBP, 8 TB/s, 256 MB Infinity Cache, 160 KB LDS/CU, 8 XCDs vertically stacked on 2 IODs (3D hybrid on 2.5D)",
+  "RUBIN": "NVIDIA Vera Rubin NVL72 page/datasheet + NVIDIA tech blog Jul 21 2026: Rubin FP8 dense 17.5 PF, FP16 dense 4 PF, NVFP4 35 PF dense / 50 PF sparse, 224 SMs, 2 reticle-limited dies, 288 GB HBM4 at 19.2 TB/s (revised Sep 2026 from 22); NVL72 MaxP 227 kW for 72 GPUs + 36 CPUs. No official per-GPU power.",
+  "WSE3": "Cerebras WSE-3: 46,225 mm2 wafer, 900k cores, 44 GB SRAM, 125 PF sparse FP16 (~15 PF dense per The Register estimate), CS-3 23-27 kW",
+  "UCIE": "Nature Electronics 2024 (s41928-024-01126-y): UCIe-A ~0.25 pJ/b; UCIe-3D 0.03 pJ/b at 9 um, 0.015 pJ/b at 1 um. TSMC 2025 UCIe 3nm 0.6 pJ/b measured",
+  "SOIC": "TSMC SoIC: hybrid bond pitch sub-10 um, 3nm stacking in volume 2025; SoIC_H VLSI 2022: >60% die-to-die I/O power cut vs microbump",
+  "RETICLE": "Reticle 26x33 mm = 858 mm2; TSMC CoWoS-L 9.5-reticle (~8,151 mm2) in 2027 (TrendForce Apr 2025)",
+  "MI300A": "AMD MI300A: CPU + GPU + HBM in one package (public; anticipated plain one-package idea,  screen)"
+ },
+ "registered_reused": {
+  "gpu_v5_saving": [
+   0.156,
+   0.258,
+   0.293
+  ],
+  "gpu_v5_perf_same_power": [
+   1.26,
+   1.53,
+   1.64
+  ],
+  "superunit_dm_saved": [
+   0.889,
+   0.935,
+   0.978
+  ],
+  "c2c_decode": [
+   1.042,
+   1.166,
+   1.502
+  ],
+  "single_die_cost": [
+   33.1,
+   3.32,
+   1.86
+  ],
+  "skin_h_needed": [
+   12500,
+   6250,
+   3500
+  ],
+  "cool_limit_Wmm2": [
+   1.0,
+   2.0,
+   4.0
+  ],
+  "cool_limit_2face_Wmm2": [
+   2.0,
+   4.0,
+   8.0
+  ],
+  "hops_4096": {
+   "2D mesh": 42.7,
+   "capsule ring": 37.3,
+   "torus": 32.0,
+   "3D cube": 15.9,
+   "hypercube (optical long links)": 6.0
+  },
+  "optical_beats_copper_mm": [
+   11.1,
+   10.0,
+   7.5
+  ],
+  "mem_path_saved_towers": [
+   0.147,
+   0.295,
+   0.834
+  ],
+  "crsb_idle_saved": [
+   0.0025,
+   0.036,
+   0.1425
+  ],
+  "his_optical_pJb": [
+   0.27,
+   0.23,
+   0.19
+  ]
+ },
+ "split": {
+  "static": 0.25,
+  "arithmetic": 0.3,
+  "memory path": 0.18,
+  "global/die-to-die": 0.135,
+  "local": 0.135
+ },
+ "assumed": {
+  "F_REM": [
+   0.05,
+   0.075,
+   0.1
+  ],
+  "LEAK_PEN": [
+   0.1,
+   0.05,
+   0.02
+  ],
+  "F_GLOB_REM": [
+   0.03,
+   0.05,
+   0.07
+  ],
+  "EFF_TFW": [
+   4.5,
+   5.56,
+   9.72
+  ],
+  "CLK": [
+   1.6,
+   2.0,
+   2.4
+  ],
+  "AREA_8192_mm2": 10.72
+ },
+ "packages": [
+  {
+   "key": "PK0",
+   "name": "GPU-v5 partial: the pieces around/inside a vendor GPU (HGPUIMPROVE1)",
+   "d2d_pJb": [
+    0.6,
+    0.4,
+    0.25
+   ],
+   "layers": [
+    1,
+    1,
+    1
+   ],
+   "power_saved_same_work": [
+    0.156,
+    0.258,
+    0.293
+   ],
+   "footprint_heat_Wmm2": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "cooling_limit_Wmm2": [
+    1.0,
+    2.0,
+    4.0
+   ],
+   "heat_ok": [
+    true,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    0.9,
+    0.95,
+    0.97
+   ],
+   "stack_yield": [
+    1,
+    1,
+    1
+   ],
+   "memory": "the towers beside HBM",
+   "the": true,
+   "public": "vendor GPU public; the pieces the",
+   "feasible": "today-class parts + bench of TwinPath/HoldGate",
+   "notes": "build-chain step 0 / buyer option ()"
+  },
+  {
+   "key": "PK1",
+   "name": "Board-level SUPERUNIT #265 (separate packages on the rack board)",
+   "d2d_pJb": [
+    10.0,
+    6.0,
+    5.0
+   ],
+   "layers": [
+    1,
+    1,
+    1
+   ],
+   "power_saved_same_work": [
+    0.0899,
+    0.1801,
+    0.1587
+   ],
+   "footprint_heat_Wmm2": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "cooling_limit_Wmm2": [
+    1.0,
+    2.0,
+    4.0
+   ],
+   "heat_ok": [
+    true,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    0.9,
+    0.95,
+    0.97
+   ],
+   "stack_yield": [
+    1,
+    1,
+    1
+   ],
+   "memory": "HBM/towers per package",
+   "the": true,
+   "public": "the filed (PPA-16)",
+   "feasible": "yes",
+   "notes": "C-floor; chip-to-chip messages leave the package"
+  },
+  {
+   "key": "PK2",
+   "name": "2.5D package: own GPU chiplets + CPU core #36 + HBM/towers on the #11 base/interposer",
+   "d2d_pJb": [
+    0.6,
+    0.4,
+    0.25
+   ],
+   "layers": [
+    1,
+    1,
+    1
+   ],
+   "power_saved_same_work": [
+    0.156,
+    0.258,
+    0.293
+   ],
+   "footprint_heat_Wmm2": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "cooling_limit_Wmm2": [
+    1.0,
+    2.0,
+    4.0
+   ],
+   "heat_ok": [
+    true,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    0.9,
+    0.95,
+    0.97
+   ],
+   "stack_yield": [
+    1,
+    1,
+    1
+   ],
+   "memory": "HBM4-class + towers beside",
+   "the": true,
+   "public": "2.5D CoWoS-class is PUBLIC (B200/Rubin)",
+   "feasible": "yes (CoWoS-L to 9.5 reticle 2027)",
+   "notes": "lowest risk own-GPU tier"
+  },
+  {
+   "key": "PK3",
+   "name": "3D stack only: memory/logic stacked, no interposer",
+   "d2d_pJb": [
+    0.05,
+    0.03,
+    0.015
+   ],
+   "layers": [
+    2,
+    2,
+    4
+   ],
+   "power_saved_same_work": [
+    0.181,
+    0.3111,
+    0.3807
+   ],
+   "footprint_heat_Wmm2": [
+    1.2,
+    1.2,
+    2.4
+   ],
+   "cooling_limit_Wmm2": [
+    1.0,
+    2.0,
+    4.0
+   ],
+   "heat_ok": [
+    false,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    1.67,
+    1.9,
+    3.88
+   ],
+   "stack_yield": [
+    0.9463,
+    0.9743,
+    0.9905
+   ],
+   "memory": "stacked DRAM/SRAM on logic only (capacity-limited)",
+   "the": true,
+   "public": "3D SoIC PUBLIC",
+   "feasible": "partial: HBM-class capacity cannot fit on top; heat-capped on 1 cooled face",
+   "notes": "fails capacity + heat alone"
+  },
+  {
+   "key": "PK4",
+   "name": "Hybrid 3.5D: 3D compute-on-base-die + 2.5D interposer with HBM",
+   "d2d_pJb": [
+    0.05,
+    0.03,
+    0.015
+   ],
+   "layers": [
+    2,
+    2,
+    2
+   ],
+   "power_saved_same_work": [
+    0.0296,
+    0.0715,
+    0.1095
+   ],
+   "footprint_heat_Wmm2": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "cooling_limit_Wmm2": [
+    1.0,
+    2.0,
+    4.0
+   ],
+   "heat_ok": [
+    false,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    1.67,
+    1.9,
+    1.94
+   ],
+   "stack_yield": [
+    0.9752,
+    0.988,
+    0.9955
+   ],
+   "memory": "HBM4-class beside",
+   "the": false,
+   "public": "PUBLIC (AMD MI300/MI355)",
+   "feasible": "yes (shipping class)",
+   "notes": "public baseline for the hybrid"
+  },
+  {
+   "key": "PK5",
+   "name": "Hybrid 3.5D + the pieces: TwinPath/HoldGate optical global, towers, #171 interleaved channels, two-sided/two-phase cooling, Syldrun control",
+   "d2d_pJb": [
+    0.05,
+    0.03,
+    0.015
+   ],
+   "layers": [
+    2,
+    2,
+    2
+   ],
+   "power_saved_same_work": [
+    0.181,
+    0.3111,
+    0.3704
+   ],
+   "footprint_heat_Wmm2": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "cooling_limit_Wmm2": [
+    2.0,
+    4.0,
+    8.0
+   ],
+   "heat_ok": [
+    true,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    1.8,
+    1.9,
+    1.94
+   ],
+   "stack_yield": [
+    0.9752,
+    0.988,
+    0.9955
+   ],
+   "memory": "towers + HBM hybrid ( Q3)",
+   "the": true,
+   "public": "combination-only on PUBLIC hybrid",
+   "feasible": "yes + bench the optics/towers",
+   "notes": "M lead"
+  },
+  {
+   "key": "PK6",
+   "name": "PK5 + 2-4 folded logic layers ( cube/fold) + CrSb idle-hold layer",
+   "d2d_pJb": [
+    0.05,
+    0.03,
+    0.015
+   ],
+   "layers": [
+    2,
+    3,
+    4
+   ],
+   "power_saved_same_work": [
+    0.181,
+    0.3159,
+    0.3807
+   ],
+   "footprint_heat_Wmm2": [
+    1.2,
+    1.7999999999999998,
+    2.4
+   ],
+   "cooling_limit_Wmm2": [
+    2.0,
+    4.0,
+    8.0
+   ],
+   "heat_ok": [
+    true,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    1.8,
+    2.85,
+    3.88
+   ],
+   "stack_yield": [
+    0.9463,
+    0.9743,
+    0.9905
+   ],
+   "memory": "towers main + HBM option",
+   "the": true,
+   "public": "combination-only",
+   "feasible": "needs bench (stack heat, CrSb)",
+   "notes": "P lead"
+  },
+  {
+   "key": "PK7",
+   "name": "Capsule tube hybrid (): facets around a coolant core, ring/torus links",
+   "d2d_pJb": [
+    0.05,
+    0.03,
+    0.015
+   ],
+   "layers": [
+    2,
+    4,
+    4
+   ],
+   "power_saved_same_work": [
+    0.181,
+    0.3188,
+    0.3807
+   ],
+   "footprint_heat_Wmm2": [
+    1.2,
+    2.4,
+    2.4
+   ],
+   "cooling_limit_Wmm2": [
+    2.0,
+    4.0,
+    8.0
+   ],
+   "heat_ok": [
+    true,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    1.8,
+    3.8,
+    3.88
+   ],
+   "stack_yield": [
+    0.9463,
+    0.9743,
+    0.9905
+   ],
+   "memory": "towers around",
+   "the": true,
+   "public": "ANTICIPATED form; combination-only",
+   "feasible": "needs bench (seals, facet assembly)",
+   "notes": "P alternate"
+  },
+  {
+   "key": "PK8",
+   "name": "Monolithic single die (everything on one die)",
+   "d2d_pJb": [
+    0.6,
+    0.4,
+    0.25
+   ],
+   "layers": [
+    1,
+    1,
+    1
+   ],
+   "power_saved_same_work": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "footprint_heat_Wmm2": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "cooling_limit_Wmm2": [
+    1.0,
+    2.0,
+    4.0
+   ],
+   "heat_ok": [
+    true,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    0.9,
+    0.95,
+    0.97
+   ],
+   "stack_yield": [
+    1,
+    1,
+    1
+   ],
+   "memory": "DRAM cannot share a logic die",
+   "the": false,
+   "public": "-",
+   "feasible": "FAIL: over reticle, 1.9-33x cost per good unit",
+   "notes": "kept only as a listed low-ranked option"
+  },
+  {
+   "key": "PK9",
+   "name": "Wafer-scale with spare tiles + the towers (P-only extreme)",
+   "d2d_pJb": [
+    0.05,
+    0.03,
+    0.015
+   ],
+   "layers": [
+    1,
+    1,
+    1
+   ],
+   "power_saved_same_work": [
+    0.1736,
+    0.3002,
+    0.3559
+   ],
+   "footprint_heat_Wmm2": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "cooling_limit_Wmm2": [
+    1.0,
+    2.0,
+    4.0
+   ],
+   "heat_ok": [
+    true,
+    true,
+    true
+   ],
+   "compute_per_footprint": [
+    0.9,
+    0.95,
+    0.97
+   ],
+   "stack_yield": [
+    1,
+    1,
+    1
+   ],
+   "memory": "on-wafer SRAM (WSE-3 class) + towers",
+   "the": true,
+   "public": "PUBLIC route (Cerebras)",
+   "feasible": "P-only, needs wafer partner",
+   "notes": "extreme upper bound; not a lead"
+  }
+ ],
+ "block": [
+  {
+   "size": "T1 edge",
+   "tier": "C",
+   "package": "PK2",
+   "budget_W": 130.0,
+   "effective_clock_GHz": [
+    0.78,
+    1.1,
+    2.02
+   ],
+   "units": 108,
+   "mac_per_unit_cycle_fp8": 4096,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    0.69,
+    0.97,
+    1.79
+   ],
+   "peak_fp16_PF": [
+    0.35,
+    0.49,
+    0.89
+   ],
+   "peak_fp4_PF": [
+    1.39,
+    1.95,
+    3.57
+   ],
+   "power_at_peak_W": [
+    130,
+    130,
+    130
+   ],
+   "eff_TF_per_W": [
+    5.33,
+    7.49,
+    13.75
+   ],
+   "sram_per_unit_KB": 512,
+   "llc_MB": 54.0,
+   "logic_layers": 1,
+   "silicon_mm2_upper": 579,
+   "footprint_mm2": 579,
+   "footprint_W_mm2": 0.22,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 32.5,
+    "arithmetic": 39.0,
+    "memory path": 23.4,
+    "global/die-to-die": 17.6,
+    "local": 17.6
+   }
+  },
+  {
+   "size": "T1 edge",
+   "tier": "M",
+   "package": "PK5",
+   "budget_W": 130.0,
+   "effective_clock_GHz": [
+    0.73,
+    1.07,
+    2.04
+   ],
+   "units": 60,
+   "mac_per_unit_cycle_fp8": 8192,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    0.71,
+    1.05,
+    2.01
+   ],
+   "peak_fp16_PF": [
+    0.36,
+    0.52,
+    1.0
+   ],
+   "peak_fp4_PF": [
+    1.43,
+    2.1,
+    4.01
+   ],
+   "power_at_peak_W": [
+    130,
+    130,
+    130
+   ],
+   "eff_TF_per_W": [
+    5.49,
+    8.07,
+    15.44
+   ],
+   "sram_per_unit_KB": 768,
+   "llc_MB": 60.0,
+   "logic_layers": 2,
+   "silicon_mm2_upper": 644,
+   "footprint_mm2": 322,
+   "footprint_W_mm2": 0.4,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 32.5,
+    "arithmetic": 39.0,
+    "memory path": 23.4,
+    "global/die-to-die": 17.6,
+    "local": 17.6
+   }
+  },
+  {
+   "size": "T1 edge",
+   "tier": "P",
+   "package": "PK6",
+   "budget_W": 260.0,
+   "effective_clock_GHz": [
+    0.7,
+    1.04,
+    2.01
+   ],
+   "units": 124,
+   "mac_per_unit_cycle_fp8": 8192,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    1.43,
+    2.11,
+    4.08
+   ],
+   "peak_fp16_PF": [
+    0.71,
+    1.06,
+    2.04
+   ],
+   "peak_fp4_PF": [
+    2.86,
+    4.23,
+    8.16
+   ],
+   "power_at_peak_W": [
+    260,
+    260,
+    260
+   ],
+   "eff_TF_per_W": [
+    5.49,
+    8.13,
+    15.7
+   ],
+   "sram_per_unit_KB": 1024,
+   "llc_MB": 248.0,
+   "logic_layers": 4,
+   "silicon_mm2_upper": 1330,
+   "footprint_mm2": 332,
+   "footprint_W_mm2": 0.78,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 65.0,
+    "arithmetic": 78.0,
+    "memory path": 46.8,
+    "global/die-to-die": 35.1,
+    "local": 35.1
+   }
+  },
+  {
+   "size": "T2 workstation",
+   "tier": "C",
+   "package": "PK2",
+   "budget_W": 600.0,
+   "effective_clock_GHz": [
+    0.77,
+    1.09,
+    2.0
+   ],
+   "units": 504,
+   "mac_per_unit_cycle_fp8": 4096,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    3.2,
+    4.5,
+    8.25
+   ],
+   "peak_fp16_PF": [
+    1.6,
+    2.25,
+    4.12
+   ],
+   "peak_fp4_PF": [
+    6.4,
+    8.99,
+    16.5
+   ],
+   "power_at_peak_W": [
+    600,
+    600,
+    600
+   ],
+   "eff_TF_per_W": [
+    5.33,
+    7.49,
+    13.75
+   ],
+   "sram_per_unit_KB": 512,
+   "llc_MB": 252.0,
+   "logic_layers": 1,
+   "silicon_mm2_upper": 2703,
+   "footprint_mm2": 2703,
+   "footprint_W_mm2": 0.22,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 150.0,
+    "arithmetic": 180.0,
+    "memory path": 108.0,
+    "global/die-to-die": 81.0,
+    "local": 81.0
+   }
+  },
+  {
+   "size": "T2 workstation",
+   "tier": "M",
+   "package": "PK5",
+   "budget_W": 600.0,
+   "effective_clock_GHz": [
+    0.71,
+    1.04,
+    1.99
+   ],
+   "units": 284,
+   "mac_per_unit_cycle_fp8": 8192,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    3.3,
+    4.84,
+    9.26
+   ],
+   "peak_fp16_PF": [
+    1.65,
+    2.42,
+    4.63
+   ],
+   "peak_fp4_PF": [
+    6.59,
+    9.69,
+    18.53
+   ],
+   "power_at_peak_W": [
+    600,
+    600,
+    600
+   ],
+   "eff_TF_per_W": [
+    5.49,
+    8.07,
+    15.44
+   ],
+   "sram_per_unit_KB": 768,
+   "llc_MB": 284.0,
+   "logic_layers": 2,
+   "silicon_mm2_upper": 3046,
+   "footprint_mm2": 1523,
+   "footprint_W_mm2": 0.39,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 150.0,
+    "arithmetic": 180.0,
+    "memory path": 108.0,
+    "global/die-to-die": 81.0,
+    "local": 81.0
+   }
+  },
+  {
+   "size": "T2 workstation",
+   "tier": "P",
+   "package": "PK6",
+   "budget_W": 1200.0,
+   "effective_clock_GHz": [
+    0.7,
+    1.03,
+    2.0
+   ],
+   "units": 576,
+   "mac_per_unit_cycle_fp8": 8192,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    6.59,
+    9.75,
+    18.83
+   ],
+   "peak_fp16_PF": [
+    3.3,
+    4.88,
+    9.42
+   ],
+   "peak_fp4_PF": [
+    13.19,
+    19.51,
+    37.67
+   ],
+   "power_at_peak_W": [
+    1200,
+    1200,
+    1200
+   ],
+   "eff_TF_per_W": [
+    5.49,
+    8.13,
+    15.7
+   ],
+   "sram_per_unit_KB": 1024,
+   "llc_MB": 1152.0,
+   "logic_layers": 4,
+   "silicon_mm2_upper": 6178,
+   "footprint_mm2": 1544,
+   "footprint_W_mm2": 0.78,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 300.0,
+    "arithmetic": 360.0,
+    "memory path": 216.0,
+    "global/die-to-die": 162.0,
+    "local": 162.0
+   }
+  },
+  {
+   "size": "T3 datacentre",
+   "tier": "C",
+   "package": "PK2",
+   "budget_W": 1200.0,
+   "effective_clock_GHz": [
+    0.77,
+    1.09,
+    2.0
+   ],
+   "units": 1008,
+   "mac_per_unit_cycle_fp8": 4096,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    6.4,
+    8.99,
+    16.5
+   ],
+   "peak_fp16_PF": [
+    3.2,
+    4.5,
+    8.25
+   ],
+   "peak_fp4_PF": [
+    12.8,
+    17.98,
+    33.0
+   ],
+   "power_at_peak_W": [
+    1200,
+    1200,
+    1200
+   ],
+   "eff_TF_per_W": [
+    5.33,
+    7.49,
+    13.75
+   ],
+   "sram_per_unit_KB": 512,
+   "llc_MB": 504.0,
+   "logic_layers": 1,
+   "silicon_mm2_upper": 5405,
+   "footprint_mm2": 5405,
+   "footprint_W_mm2": 0.22,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 300.0,
+    "arithmetic": 360.0,
+    "memory path": 216.0,
+    "global/die-to-die": 162.0,
+    "local": 162.0
+   }
+  },
+  {
+   "size": "T3 datacentre",
+   "tier": "M",
+   "package": "PK5",
+   "budget_W": 1200.0,
+   "effective_clock_GHz": [
+    0.71,
+    1.05,
+    2.0
+   ],
+   "units": 564,
+   "mac_per_unit_cycle_fp8": 8192,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    6.59,
+    9.69,
+    18.53
+   ],
+   "peak_fp16_PF": [
+    3.3,
+    4.84,
+    9.26
+   ],
+   "peak_fp4_PF": [
+    13.19,
+    19.37,
+    37.05
+   ],
+   "power_at_peak_W": [
+    1200,
+    1200,
+    1200
+   ],
+   "eff_TF_per_W": [
+    5.49,
+    8.07,
+    15.44
+   ],
+   "sram_per_unit_KB": 768,
+   "llc_MB": 564.0,
+   "logic_layers": 2,
+   "silicon_mm2_upper": 6049,
+   "footprint_mm2": 3024,
+   "footprint_W_mm2": 0.4,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 300.0,
+    "arithmetic": 360.0,
+    "memory path": 216.0,
+    "global/die-to-die": 162.0,
+    "local": 162.0
+   }
+  },
+  {
+   "size": "T3 datacentre",
+   "tier": "P",
+   "package": "PK6",
+   "budget_W": 2400.0,
+   "effective_clock_GHz": [
+    0.7,
+    1.04,
+    2.0
+   ],
+   "units": 1148,
+   "mac_per_unit_cycle_fp8": 8192,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    13.19,
+    19.51,
+    37.67
+   ],
+   "peak_fp16_PF": [
+    6.59,
+    9.75,
+    18.83
+   ],
+   "peak_fp4_PF": [
+    26.37,
+    39.01,
+    75.34
+   ],
+   "power_at_peak_W": [
+    2400,
+    2400,
+    2400
+   ],
+   "eff_TF_per_W": [
+    5.49,
+    8.13,
+    15.7
+   ],
+   "sram_per_unit_KB": 1024,
+   "llc_MB": 2296.0,
+   "logic_layers": 4,
+   "silicon_mm2_upper": 12312,
+   "footprint_mm2": 3078,
+   "footprint_W_mm2": 0.78,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 600.0,
+    "arithmetic": 720.0,
+    "memory path": 432.0,
+    "global/die-to-die": 324.0,
+    "local": 324.0
+   }
+  },
+  {
+   "size": "T4 hyperscale",
+   "tier": "C",
+   "package": "PK2",
+   "budget_W": 1800.0,
+   "effective_clock_GHz": [
+    0.77,
+    1.09,
+    2.0
+   ],
+   "units": 1512,
+   "mac_per_unit_cycle_fp8": 4096,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    9.6,
+    13.49,
+    24.75
+   ],
+   "peak_fp16_PF": [
+    4.8,
+    6.74,
+    12.37
+   ],
+   "peak_fp4_PF": [
+    19.19,
+    26.98,
+    49.49
+   ],
+   "power_at_peak_W": [
+    1800,
+    1800,
+    1800
+   ],
+   "eff_TF_per_W": [
+    5.33,
+    7.49,
+    13.75
+   ],
+   "sram_per_unit_KB": 512,
+   "llc_MB": 756.0,
+   "logic_layers": 1,
+   "silicon_mm2_upper": 8108,
+   "footprint_mm2": 8108,
+   "footprint_W_mm2": 0.22,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 450.0,
+    "arithmetic": 540.0,
+    "memory path": 324.0,
+    "global/die-to-die": 243.0,
+    "local": 243.0
+   }
+  },
+  {
+   "size": "T4 hyperscale",
+   "tier": "M",
+   "package": "PK5",
+   "budget_W": 1800.0,
+   "effective_clock_GHz": [
+    0.71,
+    1.05,
+    2.0
+   ],
+   "units": 848,
+   "mac_per_unit_cycle_fp8": 8192,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    9.89,
+    14.53,
+    27.79
+   ],
+   "peak_fp16_PF": [
+    4.95,
+    7.26,
+    13.89
+   ],
+   "peak_fp4_PF": [
+    19.78,
+    29.06,
+    55.58
+   ],
+   "power_at_peak_W": [
+    1800,
+    1800,
+    1800
+   ],
+   "eff_TF_per_W": [
+    5.49,
+    8.07,
+    15.44
+   ],
+   "sram_per_unit_KB": 768,
+   "llc_MB": 848.0,
+   "logic_layers": 2,
+   "silicon_mm2_upper": 9095,
+   "footprint_mm2": 4547,
+   "footprint_W_mm2": 0.4,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 450.0,
+    "arithmetic": 540.0,
+    "memory path": 324.0,
+    "global/die-to-die": 243.0,
+    "local": 243.0
+   }
+  },
+  {
+   "size": "T4 hyperscale",
+   "tier": "P",
+   "package": "PK6",
+   "budget_W": 3600.0,
+   "effective_clock_GHz": [
+    0.7,
+    1.04,
+    2.0
+   ],
+   "units": 1724,
+   "mac_per_unit_cycle_fp8": 8192,
+   "clock_GHz": [
+    1.6,
+    2.0,
+    2.4
+   ],
+   "peak_fp8_PF": [
+    19.78,
+    29.26,
+    56.5
+   ],
+   "peak_fp16_PF": [
+    9.89,
+    14.63,
+    28.25
+   ],
+   "peak_fp4_PF": [
+    39.56,
+    58.52,
+    113.01
+   ],
+   "power_at_peak_W": [
+    3600,
+    3600,
+    3600
+   ],
+   "eff_TF_per_W": [
+    5.49,
+    8.13,
+    15.7
+   ],
+   "sram_per_unit_KB": 1024,
+   "llc_MB": 3448.0,
+   "logic_layers": 4,
+   "silicon_mm2_upper": 18490,
+   "footprint_mm2": 4622,
+   "footprint_W_mm2": 0.78,
+   "cooling_ok": [
+    true,
+    true,
+    true
+   ],
+   "power_split_W": {
+    "static": 900.0,
+    "arithmetic": 1080.0,
+    "memory path": 648.0,
+    "global/die-to-die": 486.0,
+    "local": 486.0
+   }
+  }
+ ],
+ "vs_public": {
+  "T3 datacentre C": {
+   "Rubin (FP8 dense 17.5 PF)": [
+    0.37,
+    0.51,
+    0.94
+   ],
+   "MI355X (5.03)": [
+    1.27,
+    1.79,
+    3.28
+   ],
+   "B200 GB200 (5.0)": [
+    1.28,
+    1.8,
+    3.3
+   ],
+   "B200 HGX (4.5)": [
+    1.42,
+    2.0,
+    3.67
+   ]
+  },
+  "T3 datacentre M": {
+   "Rubin (FP8 dense 17.5 PF)": [
+    0.38,
+    0.55,
+    1.06
+   ],
+   "MI355X (5.03)": [
+    1.31,
+    1.93,
+    3.68
+   ],
+   "B200 GB200 (5.0)": [
+    1.32,
+    1.94,
+    3.71
+   ],
+   "B200 HGX (4.5)": [
+    1.46,
+    2.15,
+    4.12
+   ]
+  },
+  "T3 datacentre P": {
+   "Rubin (FP8 dense 17.5 PF)": [
+    0.75,
+    1.11,
+    2.15
+   ],
+   "MI355X (5.03)": [
+    2.62,
+    3.88,
+    7.49
+   ],
+   "B200 GB200 (5.0)": [
+    2.64,
+    3.9,
+    7.53
+   ],
+   "B200 HGX (4.5)": [
+    2.93,
+    4.34,
+    8.37
+   ]
+  },
+  "T4 hyperscale C": {
+   "Rubin (FP8 dense 17.5 PF)": [
+    0.55,
+    0.77,
+    1.41
+   ],
+   "MI355X (5.03)": [
+    1.91,
+    2.68,
+    4.92
+   ],
+   "B200 GB200 (5.0)": [
+    1.92,
+    2.7,
+    4.95
+   ],
+   "B200 HGX (4.5)": [
+    2.13,
+    3.0,
+    5.5
+   ]
+  },
+  "T4 hyperscale M": {
+   "Rubin (FP8 dense 17.5 PF)": [
+    0.57,
+    0.83,
+    1.59
+   ],
+   "MI355X (5.03)": [
+    1.97,
+    2.89,
+    5.52
+   ],
+   "B200 GB200 (5.0)": [
+    1.98,
+    2.91,
+    5.56
+   ],
+   "B200 HGX (4.5)": [
+    2.2,
+    3.23,
+    6.18
+   ]
+  },
+  "T4 hyperscale P": {
+   "Rubin (FP8 dense 17.5 PF)": [
+    1.13,
+    1.67,
+    3.23
+   ],
+   "MI355X (5.03)": [
+    3.93,
+    5.82,
+    11.23
+   ],
+   "B200 GB200 (5.0)": [
+    3.96,
+    5.85,
+    11.3
+   ],
+   "B200 HGX (4.5)": [
+    4.4,
+    6.5,
+    12.56
+   ]
+  }
+ },
+ "eff_vs_public": {
+  "his_TF_per_W": {
+   "C": [
+    5.33,
+    7.49,
+    13.75
+   ],
+   "M": [
+    5.49,
+    8.07,
+    15.44
+   ],
+   "P": [
+    5.49,
+    8.13,
+    15.7
+   ]
+  },
+  "public": {
+   "MI355X 3.59 TF/W": 3.59,
+   "B200 HGX 4.5 TF/W": 4.5,
+   "Rubin >=5.56 TF/W (bound from NVL72 227 kW/72)": 5.56,
+   "Rubin ~9.72 TF/W (if ~1.8 kW, reported not official)": 9.72
+  }
+ },
+ "same_power_vs_rubin": {
+  "PK0": [
+   1.185,
+   1.348,
+   1.414
+  ],
+  "PK2": [
+   1.185,
+   1.348,
+   1.414
+  ],
+  "PK5": [
+   1.221,
+   1.452,
+   1.588
+  ],
+  "PK6": [
+   1.221,
+   1.462,
+   1.615
+  ]
+ },
+ "crsb_idle_avg_power_saved": [
+  0.0025,
+  0.036,
+  0.1425
+ ],
+ "c2c_decode": [
+  1.042,
+  1.166,
+  1.502
+ ],
+ "superunit_dm_saved": [
+  0.889,
+  0.935,
+  0.978
+ ],
+ "tests": [
+  {
+   "name": "C<M<P saving mid",
+   "pass": true
+  },
+  {
+   "name": "no over-unity",
+   "pass": true
+  },
+  {
+   "name": "3D-only heat fails worst",
+   "pass": true
+  },
+  {
+   "name": "peak formula",
+   "pass": true
+  },
+  {
+   "name": "clock within public band",
+   "pass": true
+  },
+  {
+   "name": "fp16 = fp8/2",
+   "pass": true
+  },
+  {
+   "name": "all cases within budget",
+   "pass": true
+  },
+  {
+   "name": "C<M<P peak per size (mid)",
+   "pass": true
+  }
+ ]
+}

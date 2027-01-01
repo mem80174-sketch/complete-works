@@ -1,0 +1,62 @@
+{
+ "sims": {
+  "F1 ferrocerium chemical energy per gram": [
+   3.5,
+   3.88,
+   4.27
+  ],
+  "F2 flint-steel iron oxidation per gram Fe": [
+   7.36,
+   7.36,
+   7.36
+  ],
+  "F3 energy per strike, J (shaved mass 0.1/1/5 mg (A), ferro mid 3.9 kJ/g)": [
+   0.39,
+   3.89,
+   19.43
+  ],
+  "F4 piezo igniter electrical energy, mJ (C 10/20/50 pF, V 10/15/20 kV (A))": [
+   0.5,
+   2.25,
+   10.0
+  ],
+  "F5 minimum ignition energy, mJ (hydrogen 0.017, methane 0.28, propane 0.25; public)": [
+   0.017,
+   0.25,
+   0.28
+  ],
+  "F6 trigger leverage: chemical energy in 1 g H2 (141.9 kJ/g HHV) / piezo spark (mJ)": [
+   14190000,
+   63066667,
+   283800000
+  ],
+  "F7 pyroelectric charge, uC per m2 per K (PVDF 27, LiTaO3 176, PZT 380 uC/m2K; public)": [
+   27,
+   176,
+   380
+  ],
+  "F8 pyro current density, uA/m2 at dT/dt 0.1/1/5 K/s with LiTaO3": [
+   17.6,
+   176,
+   880
+  ],
+  "F9 autoignition temperature, C (methane ~537, hydrogen ~500-585, diesel ~210; public) vs the waste heat 45/60/85 C": [
+   "no direct autoignition from 45-85 C waste heat; needs a thermal actuator releasing stored spring energy, or a concentrated-light trigger"
+  ],
+  "F10 piezo pulses to fill 1 J store (mid 2.25 mJ, store loss OPEN)": [
+   100,
+   444,
+   2000
+  ],
+  "F11 net energy ledger": [
+   "out <= chemical energy of consumed material + trigger input (Lean spark_out_le); no material and no trigger gives zero (spark_nothing_in)"
+  ]
+ },
+ "counters": {
+  "F1": "the recycle/recapture (FS-D) gathers spark heat into stores; consumable stays a consumable",
+  "F3": "use the spark as a trigger, not a power source; the pocket store (#56) accumulates",
+  "F4": "many small pulses stacked in the pocket-trigger store (#61-63), released at capacity",
+  "F7": "the heat swings (pulsed sources, refreeze cycles) give dT/dt; pyro harvest charges a local store",
+  "F9": "the thermal actuator plus pocket trigger releases stored spring energy at a set temperature ( \"excess heat to trigger\")"
+ }
+}

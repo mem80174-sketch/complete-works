@@ -1,0 +1,2 @@
+# SAFE SUMMARY — (outward-safe)
+the project confirmed the answers on the claim-scope list, picked one more idea family and asked for several support tools. Nine private filing drafts now exist as content for the US only; none is filed. A one-page bench-result recorder, a claim-to-part-to-drawing map, a table of which items are in which files, an updated intake cheat sheet and a pre-filing re-screen checklist were made. Prior-art searches were free web searches only. Sealed items are named only; no idea text is shown here.

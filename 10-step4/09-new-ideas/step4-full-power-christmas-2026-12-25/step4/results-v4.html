@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><title>Full-Power Christmas Step 4 V4</title><style>@page { size: letter landscape; margin: 0.42in; } body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 8.8pt; line-height: 1.34; } h1 { font-size: 14pt; color: #0f2942; border-bottom: 2px solid #0f2942; } h2 { font-size: 11pt; color: #16426b; } table { border-collapse: collapse; width: 100%; margin: 4px 0 7px 0; font-size: 8pt; } th, td { border: 1px solid #cbd5e1; padding: 3px 5px; text-align: left; } th { background: #f1f5f9; }</style></head><body><h1>Full-Power Christmas Day Step 4 Day-One Combine (V4)</h1>
+<p><strong>Inventor:</strong> the project (100% sole inventor) | <strong>Date:</strong> Dec 25, 2026 (America/Los_Angeles) | <strong>Classification:</strong> Private (mode 700/600)</p>
+<p><strong>V4 adds</strong> project&#x27;s rebar upgrades: HSTLHYBREB25, HPRETENSBAS25, plus HRUBBEROFF25 for the rubber option named in (kept in the matrix, needs_sim). V3 is preserved in backup-v3/.</p>
+<p><strong>Notice:</strong> First-order sims are pointers, not proof. Unmeasured quantities are needs_measurement.</p>
+<h2>1. Coverage</h2>
+<ul>
+<li><strong>Items:</strong> <strong>3,130</strong>. <strong>Directed pairs:</strong> <strong>9,793,770</strong>. <strong>Skipped:</strong> <strong>0</strong>. <strong>Master rows:</strong> <strong>453/453</strong>.</li>
+<li><strong>Words entries checked:</strong> <strong>7,663</strong>, last id. The loader regex was updated to read the timestamped verbatim backfill lines.</li>
+<li><strong>Hub-fair scorer:</strong> top10_concentration = <strong>0.1438</strong>; max hub share <strong>24.19%</strong>.</li>
+<li><strong>Unit tests:</strong> <strong>25/25 PASS</strong> (23 prior + 2 new V4 tests).</li>
+<li><strong>:</strong> not present in DEC24-25-WORDS-SUPPLEMENT-PRIVATE.txt at run time (last logged id is).</li>
+</ul>
+<h2>2. Steel/Iron-Core Resin-Braided Basalt Hybrid Rebar (HSTLHYBREB25)</h2>
+<p>Cases are steel core volume fraction 30% / 40% / 50% (worst / middle / best for stiffness). Basalt jacket: E 50 GPa, 2.05 g/cm3, 1,100 MPa. Steel: E 200 GPa, 7.85 g/cm3, yield 420 MPa.</p>
+<table><thead><tr><th>Metric (30% / 40% / 50% steel core)</th><th>Value</th></tr></thead><tbody>
+<tr><td>Effective stiffness E_eff, rule of mixtures (GPa)</td><td>95.0 / 110.0 / 125.0</td></tr>
+<tr><td>Stretch ratio vs all-steel, equal cross-section</td><td>2.105 / 1.818 / 1.6x</td></tr>
+<tr><td>Stretch ratio vs all-steel, equal ultimate capacity (elastic range)</td><td>4.491 / 3.584 / 2.895x</td></tr>
+<tr><td>Pure basalt stretch ratio, equal tensile capacity (V3 middle)</td><td>10.48x</td></tr>
+<tr><td>Stress at steel core first yield (MPa)</td><td>199.5 / 231.0 / 262.5</td></tr>
+<tr><td>Ultimate tensile capacity, basalt rupture after steel yield (MPa)</td><td>896.0 / 828.0 / 760.0</td></tr>
+<tr><td>Effective density (g/cm3)</td><td>3.79 / 4.37 / 4.95</td></tr>
+<tr><td>Mass saving vs all-steel, equal ultimate capacity</td><td>77.4 / 71.8 / 65.2%</td></tr>
+<tr><td>Mass saving vs all-steel, equal cross-section</td><td>51.7 / 44.3 / 36.9%</td></tr>
+</tbody></table>
+<ul>
+<li>Honest note: the steel core yields at 0.21% strain while basalt ruptures near 2.2%, so the hybrid&#x27;s elastic (pre-yield) capacity is below steel&#x27;s 420 MPa yield. Matching steel&#x27;s yield force before yield would need a larger hybrid area (area ratio 2.105 / 1.818 / 1.6). The hybrid cuts stretch a lot versus pure basalt but does not fully match steel stiffness. Braid/resin efficiency, core corrosion under the jacket, fatigue and bond are needs_measurement.</li>
+</ul>
+<h2>3. Resin-Impregnated Pre-Tensioned Hex-Basalt Rebar (HPRETENSBAS25)</h2>
+<table><thead><tr><th>Metric (25% / 30% / 35% of ultimate)</th><th>Value</th></tr></thead><tbody>
+<tr><td>Pre-tension stress (MPa)</td><td>275.0 / 330.0 / 385.0</td></tr>
+<tr><td>Pre-tension strain</td><td>0.55 / 0.66 / 0.77%</td></tr>
+<tr><td>Offset of a 420 MPa basalt service stress (strain 0.84%)</td><td>65.5 / 78.6 / 91.7%</td></tr>
+<tr><td>Remaining stretch ratio vs steel after offset (that service level)</td><td>1.381 / 0.857 / 0.333x</td></tr>
+<tr><td>Mass saving vs steel, equal tensile capacity</td><td>90.0 / 90.0 / 90.0%</td></tr>
+</tbody></table>
+<ul>
+<li>Honest note: at the equal-capacity design load, where basalt sized like steel reaches its 1,100 MPa ultimate (strain 2.2%), pre-tension offsets only 25% / 30% / 35% of the strain. Pre-tension cancels service stretch only when service stress stays near or below the pre-tension stress. Long-term creep/relaxation, bond transfer length and resin durability in concrete are needs_measurement.</li>
+</ul>
+<h2>4. Rubber Option (HRUBBEROFF25)</h2>
+<ul>
+<li>project asked whether adding rubber could offset the stretching. It is in the combine matrix as its own knob but has no dedicated sim yet (needs_sim). Rubber is much less stiff than basalt, so it would not be expected to add stiffness; flagged for review, not modeled.</li>
+</ul></body></html>

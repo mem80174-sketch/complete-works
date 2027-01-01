@@ -1,0 +1,52 @@
+# SKIPPED-AND-LOW-RANKED — pass
+- Combine pairs total 8967030; scored 8967030; skipped 0; low-quantile pairs cycled back 448838 (threshold 0.0).
+- Tested badly but kept (FAIL physics verdicts, kept visible, 48):
+  - LIB-breaking_load: FAIL worst (> Kamaishi 1,200 t/m) unless piled/anchored; PASS mid/best
+  - LIB-optical_store_density: FAIL vs DRAM (~500 bits/um^2) unless ~100 layers at short wavelength; needs_sim for volumetric
+  - LIB-reflect_spread: FAIL to aim (wall shorter than the wavelength spreads it everywhere seaward); impact on neighbors is reduced by spreading, not by angle
+  - LIB-spring_store: FAIL as a bulk store; PASS as a short power buffer
+  - LIB-wall_system_47_48_49: FAIL in some case; without apron [np.float64(1.01), np.float64(13.0), np.float64(104.62)]
+  - LIB-remove_analog: FAIL as worded (any input from the real world is analog until sampled); PASS reworded as "minimal analog" (#222)
+  - LIB-ser_link: FAIL worst (224G over long copper); PASS mid/best; optics past ~1-2 m at 224G
+  - LIB-fans_72: FAIL: air fans push ~1/1,400 (big wave) to ~1/6 (small wave, hurricane-speed fans over 2 km) of the force; 10 km of fans would draw 3, 15, 41 GW
+  - LIB-thrust_72: FAIL: tens to hundreds of GW for 10-30 min (largest power plants are ~1-8 GW); also thrusters make their own waves
+  - LIB-suction_72: FAIL along a coast (hundreds to thousands of the biggest pump stations, 53.8, 5.1, 1.0 GW, and somewhere to put the water); PARTIAL only for a small harbor mout
+  - LIB-counter_wave_72: FAIL (same as the earlier wave-cancel fail): kilometres of stroke, 39.61, 2.54, 0.40 GW per 10 km, and exact phase over a 10-50 km wave
+  - LIB-rise_vs_warning: FAIL worst (MOSE-class 30 min rise misses most near-field waves); PASS best with fast buoyant/air flaps (~5 min) and automatic rise on a verified warning
+  - LIB-harvest_72: FAIL as energy sources: all three consume GW; only the passive belt and the reflecting wall leave the recapture budget untouched (recapture rule)
+  - LIB-impactor_86: FAIL: even a 900 t cluster at 8 km/s (2.9e13 J) = ~0.05 s of the storm latent heat (~0.3 s at 1e14 W), ~19 s of its wind-energy generation; impacts ADD heat and
+  - LIB-delivery_86: FAIL as stoppers: fastest paths (ICBM-class ~30 min, orbital ~10-90 min, cruise ~1-2 h) carry ~3e-6 to 7e-3 s of the storm's latent heat (each is ~1e5-1e9x shor
+  - LIB-evap_film_86: FAIL in the storm: monolayers break up above ~5-8 m/s and in whitecaps; storm inflow winds are 15-70 m/s. Mass is small (~600-850 t for a 300 km-radius disc) bu
+  - LIB-seeding_86: FAIL (track record): Project Stormfury (1962-1983; Esther 1961, Beulah 1963, Debbie 1969, Ginger 1971) found no attributable effect: hurricanes hold little supe
+  - LIB-steer_86: FAIL: ~5e16 J one-off (and continuously resupplied by the synoptic pattern) in the 850-200 hPa steering layer; nothing deliverable touches that layer at scale (
+  - LIB-space_tether_86: FAIL with known bulk materials: a cable from space to the storm needs a GEO elevator (Zylon taper ~5e5; km-scale ideal CNT does not exist) or a LEO line dragged
+  - LIB-latent_moisture_90: FAIL: the storm condenses ~40,000-240,000 t of water vapour per second; drying the inflow needs ~100,000-1,200,000 t of desiccant per second (silica-gel class 0
+  - LIB-sst_heat_90: FAIL (practical) / physical test for mixing efficiency: stirring needs far less energy than removing heat (~8e+15 J of mixing vs 8.6e+19 J of heat per 1 K), so 
+  - LIB-warm_core_90: FAIL: the warm core holds ~8e+17 J and the storm replaces it in ~18-26 min (latent 6e14 W); cooling it needs ~2e+09 t of ice each time; the pressure gradient (~
+  - LIB-shear_outflow_90: FAIL: shear above ~10 m/s weakens storms, but making it takes ~4e+17 J, constantly erased by the large-scale flow; outflow-layer cirrus/aerosol ideas are model-
+  - LIB-electric_90: FAIL as a lever: lightning is ~3e7-5e8 W (~1e-7-1e-6 of the budget); the whole global electric circuit is only ~1e9 W. Charge is a by-product of the storm, not 
+  - LIB-magnetic_90: FAIL on the storm: neutral air barely conducts (~1e-14 S/m), so even a 10 T field pushes it with ~4e-10 of the pressure-gradient force (Earth field ~1e-20); Ear
+  - LIB-polarity_reverse_90: FAIL for active counter-spin and charge/field reversal: a Cat 5 holds ~1e+22 kg m2/s of relative angular momentum and ~1e+18 J of wind energy, re-spun at ~3e+12
+  - LIB-dispersal_vs_solid_90: FAIL both ways at hurricane scale: dispersal is light (film ~650 t, ~34 C-130 loads) but the media do not survive storm winds or act on the engine; solid massiv
+  - LIB-space_ke_added_90: FAIL as an added input to the storm air: adding 4e12-3e13 J is +0.007-0.05 s of latent heat and it ADDS heat and turbulence (it cannot "disrupt" a 6e14 W engine
+  - LIB-starship_disposal_92: FAIL for all MSW: ~1.3e7-2.1e7 launches/YEAR (~36,000-57,000/day) is physically impossible (the whole world does ~200 launches/yr now); residual-only is ~2.7e6-
+  - LIB-space_cost_92: FAIL on cost: even at an optimistic $10/kg, all MSW is ~$20T/yr (~18% of world GDP ~$110T); at $100/kg ~$200T/yr (~2x world GDP); recycling/landfill cost ~$30-1
+  - LIB-space_risk_92: FAIL for hazardous/nuclear: at 0.5-5% failure, 50-500 of every 10,000 launches fail; a re-entry breakup would scatter the very waste you were removing (cf. 1978
+  - LIB-space_watering_92: FAIL by a wide margin: even a small 0.1 km3/yr need = 1e8 t = ~6.7e5-1e6 launches/yr; lifting water to space costs ~9,300 kWh/t IDEAL (orbital energy) vs ~3.5 k
+  - LIB-hm_chain_vs_direct_301: FAIL as literally described for many hops (store -> convert -> resend each hop): only 0.4-4.1% survives 4 hops (each hop = DC->beam ~50-70% x receive ~45-65%). 
+  - LIB-hm_cost_per_kWh_301: FAIL vs ground today, PASS only at P-tier assumptions (mid already assumes far cheaper launch and hardware than today): worst ~$0.53, mid ~$0.08, best ~$0.013 p
+  - LIB-imp_hive_beam_309: FAIL as main power ([1250, 174, 50] units); keep as a small top-up for idle climbers. Hive stays on swap sections (#99) + #79 e-fuel
+  - LIB-al_scrap_fuel_vs_metal_341: FAIL as general fuel: scrap aluminium is worth ~2.6-4.4x more as metal, and recycling it saves ~40-50 kWh/kg vs new aluminium. Keep the Al-water/Al-air packs (#
+  - LIB-mantis_cleaning_247: FAIL at worst (no cavitation at low speed or in air), PASS mid/best ~[0.0, 15.1, 55.1] m2/h; PUBLIC cavitation-jet hull cleaners are prior art for the cleaning 
+  - LIB-hbm_stack_thermal_: FAIL at worst: without channels and with underfill bonds, ['16-high', '24-high', '32-high'] exceed 95 C at worst; with the interleaved channels (#171) + hybrid 
+  - unified_die_yield_: FAIL for one single die (over the reticle, and DRAM cannot share a logic die); PASS for one PACKAGE / 3D stack with known-good chiplets. Wafer-scale with spare 
+  - am_thz_link_: FAIL today vs the optical links (~5x-70x worse per bit even with generous assumptions). Keep as P-only research mode / sensing, needs_bench; electrically driven
+  - am_ane_harvest_: FAIL for power (1e-7 to 6e-4 of a thermoelectric). KEPT (recapture rule): as a self-powered heat-flux SENSOR feeding Syldrun cooling timing; trickle routed to h
+  - am_motor_shield_: FAIL as magnets or shields: keep the #23 magnets, #24 shielding, #161 maglev, #172 mag-slide, #244-#246 timed magnets on their current materials. AM role there 
+  - sim_q393_route_salinity_gradient_: FAIL as a source at sea unless waste heat already makes the pair (then recapture only, <= that heat)
+  - sim_item_INV037_: FAIL (family kernels: load / stress)
+  - sim_item_HDF1_: FAIL (family kernels: load / stress)
+  - sim_item_HPL1_: FAIL (family kernels: load / stress)
+  - sim_item_INV-037_: FAIL (family kernels: load / stress)
+  - sim_item_INV021_: FAIL (family kernels: load / stress)
+- top10 concentration after: 0.1340567612687813

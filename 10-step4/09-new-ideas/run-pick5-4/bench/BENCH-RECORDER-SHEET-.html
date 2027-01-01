@@ -1,0 +1,159 @@
+<html><head><meta charset='utf-8'><base href='file:///workspace/legal/09-new-ideas/run-pick5-/bench/'><style>body{font-family:Arimo,Arial,sans-serif;font-size:10px;line-height:1.33;margin:16px}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #888;padding:3px 4px;vertical-align:top;font-size:8.2px;word-break:break-word}th{background:#e8e8e8}td:first-child{white-space:nowrap}h1{font-size:15px}h2{font-size:12.5px}h3{font-size:11px}img{max-width:100%}@page{size:landscape}body{font-size:9px}td,th{padding:1px 4px}p{margin:3px 0}</style></head><body><h1>BENCH RECORDER — one-page sheet (the pick SC--1)</h1>
+<p><strong>What it does:</strong> you (or a tester) write measured values from the B1–B15 bench tests into one CSV. The script compares them with the model, fits correction factors (heat flux scale, header-loss scale, spread scale) and <strong>re-runs the fin and header sweeps with the measured values</strong>. Nothing is bought or sent; the model inputs stay ASSUMED until measured.</p>
+<p><strong>Run it (on the box, in <code>STEP4-SIM-LIBRARY/</code>):</strong></p>
+<p><code>python3 bench_recorder.py selftest</code> (checks the tool with made-up data; recovers the true factors 0.92 and 1.4 to within 0.4 %)</p>
+<p><code>python3 bench_recorder.py summarize data.csv</code> (ratios measured/model and pass or fail per window)</p>
+<p><code>python3 bench_recorder.py refit data.csv --rerun</code> (fit plus re-run sweeps)</p>
+<p><strong>CSV columns (one row per measurement):</strong> <code>test, mode_key, measured_dP_kPa, measured_q_W_m2_20K, measured_header_loss_Pa, measured_spread_ratio, notes</code>. Leave a cell blank if not measured. Raw data comes back from the tester; keep no unit and share only the mode ID, geometry, fluid, head and measurement list.</p>
+<table>
+<thead>
+<tr>
+<th>Done</th>
+<th>Test</th>
+<th>Fill this CSV column</th>
+<th>Pass window (assumed)</th>
+<th>Mode key</th>
+<th>Measured</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>☐</td>
+<td>B1 Pressure drop vs flow</td>
+<td>measured_dP_kPa</td>
+<td>±10 % (±20 % gyroid/foam)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B2 Heat removed at 20 K</td>
+<td>measured_q_W_m2_20K</td>
+<td>±10 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B3 Fluid rise along length</td>
+<td>notes</td>
+<td>±10 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B4 Elliptical-pin multipliers</td>
+<td>notes</td>
+<td>±5 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B5 Gyroid, foam</td>
+<td>measured_dP_kPa / q</td>
+<td>±20 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B6 Clogging / fouling</td>
+<td>notes</td>
+<td>dP rise &lt; 20 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B7 Corrosion / erosion</td>
+<td>notes</td>
+<td>wall loss &lt; 10 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B8 Pump power</td>
+<td>from B1</td>
+<td>±10 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B9 Orientation, bubbles</td>
+<td>notes</td>
+<td>q change &lt; 10 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B10 Al vs Cu</td>
+<td>measured_q_W_m2_20K</td>
+<td>±5 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B11 Header split; hybrid wall</td>
+<td>measured_header_loss_Pa, measured_spread_ratio</td>
+<td>header ±10 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B12 Repeat after 1,000 h</td>
+<td>measured_q_W_m2_20K</td>
+<td>&lt; 10 % change</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B13 Equal-terms vs named product</td>
+<td>notes</td>
+<td>interval excludes 1.0</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B14 Real flow lengths</td>
+<td>measured_q_W_m2_20K</td>
+<td>±10 % of 0.45-0.75</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>B15 Tier ladder C, M, P</td>
+<td>measured_q_W_m2_20K per tier</td>
+<td>each step ±10 %</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest note on the tier order (corrected):</strong> the model gives C &lt; M in 264 of 264 mode triples but M &lt; P in only 239 of 264 (lowest P/M 0.883; the recorder's own flat-header baseline run gives 237), because the model heat flux saturates at high head. A P-class pump can be throttled to the M head, so the effective order holds. <strong>A measured value can change the order</strong>; test B15 decides. Earlier text that said a measurement never changes C &lt; M &lt; P was too strong.</p>
+<p>Run order: B1+B8, B2+B15, B4, B11, B14+B3, then B5, B10, B13, then B6, B7, B9, B12. Stop and tell project if B1 shows louver, wavy or offset multipliers off by more than 20 %.</p></body></html>

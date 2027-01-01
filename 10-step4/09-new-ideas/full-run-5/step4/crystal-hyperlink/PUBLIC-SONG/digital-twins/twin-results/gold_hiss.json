@@ -1,0 +1,221 @@
+{
+ "label": "Twin only.",
+ "johnson_nyquist": {
+  "R_ohm": 6.0,
+  "rt_Hz_nV_295K": 0.31264988277624545,
+  "in_1kHz_nV": 9.886857397575834,
+  "dlnS_dT_per_K": 0.006789830508474576,
+  "temperature_sweep": {
+   "280": {
+    "rt_Hz_nV": 0.29672858397397445
+   },
+   "295": {
+    "rt_Hz_nV": 0.31264988277624545
+   },
+   "310": {
+    "rt_Hz_nV": 0.3285711797550114
+   },
+   "330": {
+    "rt_Hz_nV": 0.3497995733204945
+   }
+  },
+  "amp_note": "a low-noise amp (~0.9 nV/rtHz, AD797/LT1028 class) is 3x above the film's 0.31 nV/rtHz: Sa/S ~ 8: use TWO amps and cross-spectra, or a 1:10 transformer",
+  "bias_1_over_f": "Hooge excess (alpha_H = 2e-3, N = 3e16 carriers): S_V/V^2 = 6.7e-20/f per Hz at 1 Hz; at 1 mA (6 mV) 2.4e-24 V2/Hz at 1 Hz vs Johnson 9.8e-20: negligible; at 100 mA it is ~2e-20: use low bias and sweep it as a control (known, bias-dependent)"
+ },
+ "excess_noise_sensitivity": [
+  {
+   "avg_s": 1,
+   "single_stat_sd": 0.40249223594996214,
+   "single_cal_floor": 0.08,
+   "single_MDE_5sigma": 2.0518284528683193,
+   "cross_sd": 0.28460498941515416,
+   "cross_MDE_5sigma": 1.4230249470757708
+  },
+  {
+   "avg_s": 10,
+   "single_stat_sd": 0.12727922061357855,
+   "single_cal_floor": 0.08,
+   "single_MDE_5sigma": 0.7516648189186453,
+   "cross_sd": 0.09,
+   "cross_MDE_5sigma": 0.44999999999999996
+  },
+  {
+   "avg_s": 100,
+   "single_stat_sd": 0.04024922359499622,
+   "single_cal_floor": 0.08,
+   "single_MDE_5sigma": 0.44777226354476224,
+   "cross_sd": 0.02846049894151541,
+   "cross_MDE_5sigma": 0.14230249470757705
+  },
+  {
+   "avg_s": 1000.0,
+   "single_stat_sd": 0.012727922061357855,
+   "single_cal_floor": 0.08,
+   "single_MDE_5sigma": 0.4050308630215727,
+   "cross_sd": 0.009,
+   "cross_MDE_5sigma": 0.045
+  },
+  {
+   "avg_s": 10000.0,
+   "single_stat_sd": 0.004024922359499621,
+   "single_cal_floor": 0.08,
+   "single_MDE_5sigma": 0.40050593004348883,
+   "cross_sd": 0.0028460498941515412,
+   "cross_MDE_5sigma": 0.014230249470757706
+  },
+  {
+   "avg_s": 86400,
+   "single_stat_sd": 0.0013693063937629153,
+   "single_cal_floor": 0.08,
+   "single_MDE_5sigma": 0.4000585894590941,
+   "cross_sd": 0.0009682458365518541,
+   "cross_MDE_5sigma": 0.00484122918275927
+  }
+ ],
+ "SPR_fluctuations": {
+  "sensing_volume_m3": 1.9999999999999998e-13,
+  "dT_rms_K": 2.0012577647153137e-06,
+  "delta_n_RIU": 7.004402176503598e-10,
+  "vs_1e6_RIU_floor": 0.0007004402176503598,
+  "coating_brownian_displacement_rt_Hz_at_1Hz_m": 2.617362818337067e-18,
+  "note": "thermodynamic temperature fluctuation of the probed oil volume and the film's Brownian thickness noise are many orders below the ~1e-6 RIU readout floor: the SPR dip noise should equal the readout noise; any excess correlated with the lock-in conditions is a leak or candidate"
+ },
+ "feedback_cool": {
+  "system": "EdH-helix torsion pendulum: kappa 6.1e-8 N m/rad, overdamped (corner kappa/gamma = 4.7 /s), lever readout 5e-8 rad/rtHz, feedback bandwidth 30 Hz, thermal rms 2.6e-7 rad",
+  "rows": [
+   {
+    "gain": 0,
+    "T_eff_over_T": 1.0,
+    "rms_rad": 2.5755409760316847e-07
+   },
+   {
+    "gain": 1,
+    "T_eff_over_T": 0.7826599934437611,
+    "rms_rad": 2.2785314699624232e-07
+   },
+   {
+    "gain": 3,
+    "T_eff_over_T": 0.8859849852484627,
+    "rms_rad": 2.424273670567034e-07
+   },
+   {
+    "gain": 10,
+    "T_eff_over_T": 1.02532229237607,
+    "rms_rad": 2.6079464143448613e-07
+   },
+   {
+    "gain": 30,
+    "T_eff_over_T": 1.091130048280479,
+    "rms_rad": 2.6903372303491764e-07
+   },
+   {
+    "gain": 100,
+    "T_eff_over_T": 1.1182628896922309,
+    "rms_rad": 2.7235817796325015e-07
+   },
+   {
+    "gain": 300,
+    "T_eff_over_T": 1.1264621542781428,
+    "rms_rad": 2.733548390802621e-07
+   }
+  ],
+  "best": {
+   "gain": 1,
+   "T_eff_over_T": 0.7826599934437611,
+   "rms_rad": 2.2785314699624232e-07
+  },
+  "latency_effect_on_damping": {
+   "0.01": 0.998884834546258,
+   "0.03": 0.9899784284969406,
+   "0.1": 0.8905207929285763
+  },
+  "formula": "T_eff/T = 1/(1+g) + (g/(1+g))^2 S_n B_fb/(kT/kappa); optimum where imprecision noise balances cooling",
+  "reading": "Cold damping lowers the effective temperature of the observed mode only until sensor imprecision dominates (here to ~0.78 of ambient near g ~ 1); phone-camera latency (10-100 ms) barely matters because the helix is slow (the corner is 0.75 Hz). Velocity feedback cools only motion driven by FORCE noise through the damping channel; displacement noise injected through the support or the readout is NOT cooled: a residual jiggle that does not follow 1/(1+g) is non-thermal-force (support motion, readout) first and a candidate only after those are excluded. With 5x lower readout noise (1e-8 rad/rtHz, e.g. averaged lever) the optimum falls to about T_eff/T ~ 0.1."
+ },
+ "cross_corr": {
+  "sim": [
+   {
+    "T_s": 100.0,
+    "truth": 0.0025000000000000005,
+    "cross_mean": 0.0024960980868594233,
+    "cross_sd": 0.0006419267337979914,
+    "auto_mean": 0.0025075448136484945,
+    "auto_sd": 0.0008943837119348978
+   },
+   {
+    "T_s": 400.0,
+    "truth": 0.0025000000000000005,
+    "cross_mean": 0.002527086186162785,
+    "cross_sd": 0.0003104355357680744,
+    "auto_mean": 0.002523440521369298,
+    "auto_sd": 0.00044536349878296735
+   },
+   {
+    "T_s": 1600.0,
+    "truth": 0.0025000000000000005,
+    "cross_mean": 0.0025098482761139705,
+    "cross_sd": 0.00016290616044567258,
+    "auto_mean": 0.002519328244162752,
+    "auto_sd": 0.00022868723622254097
+   }
+  ],
+  "rule": "cross-spectrum is unbiased by independent sensor noise and its sd falls as 1/sqrt(T) (the Holometer method); the auto-spectrum needs the noise power subtracted to the calibration accuracy eps. Common-mode (shared vibration/temperature) is NOT removed: place both at the still point (song-correlated common signal suppressed by the null, e.g. -37 dB) and veto/dummy for the rest.",
+  "MDE_table": [
+   {
+    "avg_s": 1,
+    "single_stat_sd": 0.40249223594996214,
+    "single_cal_floor": 0.08,
+    "single_MDE_5sigma": 2.0518284528683193,
+    "cross_sd": 0.28460498941515416,
+    "cross_MDE_5sigma": 1.4230249470757708
+   },
+   {
+    "avg_s": 10,
+    "single_stat_sd": 0.12727922061357855,
+    "single_cal_floor": 0.08,
+    "single_MDE_5sigma": 0.7516648189186453,
+    "cross_sd": 0.09,
+    "cross_MDE_5sigma": 0.44999999999999996
+   },
+   {
+    "avg_s": 100,
+    "single_stat_sd": 0.04024922359499622,
+    "single_cal_floor": 0.08,
+    "single_MDE_5sigma": 0.44777226354476224,
+    "cross_sd": 0.02846049894151541,
+    "cross_MDE_5sigma": 0.14230249470757705
+   },
+   {
+    "avg_s": 1000.0,
+    "single_stat_sd": 0.012727922061357855,
+    "single_cal_floor": 0.08,
+    "single_MDE_5sigma": 0.4050308630215727,
+    "cross_sd": 0.009,
+    "cross_MDE_5sigma": 0.045
+   },
+   {
+    "avg_s": 10000.0,
+    "single_stat_sd": 0.004024922359499621,
+    "single_cal_floor": 0.08,
+    "single_MDE_5sigma": 0.40050593004348883,
+    "cross_sd": 0.0028460498941515412,
+    "cross_MDE_5sigma": 0.014230249470757706
+   },
+   {
+    "avg_s": 86400,
+    "single_stat_sd": 0.0013693063937629153,
+    "single_cal_floor": 0.08,
+    "single_MDE_5sigma": 0.4000585894590941,
+    "cross_sd": 0.0009682458365518541,
+    "cross_MDE_5sigma": 0.00484122918275927
+   }
+  ]
+ },
+ "lockin_conditions": [
+  "song on/off",
+  "cancel on/off",
+  "spin on/off",
+  "heat on/off"
+ ],
+ "leak_rule": "excess beyond FDT (T and loss, from thermistor + resistance) goes to the LEAK-LEDGER; candidate only if it follows a lock-in condition and survives the dummy film and veto channels"
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "sim": "sim_p27_vortex_bath_mix_",
+    "serves": [
+      "INV-376",
+      "P27",
+      "Q53",
+      ""
+    ],
+    "inputs": {
+      "model": "circulation time T=V/Q, ASSUMED volumes and flow; not a kill-rate",
+      "worst": "V=2.0 m3, Q=0.002 m3/s",
+      "mid": "V=0.5 m3, Q=0.01 m3/s",
+      "best": "V=0.1 m3, Q=0.02 m3/s",
+      "hedge": " not sure / might"
+    },
+    "worst": 1000.0,
+    "mid": 50.0,
+    "best": 5.0,
+    "unit": "s circulation time (model, ASSUMED V and Q)",
+    "notes": "Pointer only. Does not measure decontamination. Cleaners and cellular-breakdown chemistry stay modes and are needs_sim / needs bench. Ions () are a separate mode with no dose modeled here. Standard government practice () remains the baseline. No claimed superiority.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false,
+    "claim_use": "never put these figures in claims"
+  },
+  {
+    "sim": "sim_p27_ion_mode_flag_",
+    "serves": [
+      "INV-376",
+      "P27",
+      "Q53",
+      ""
+    ],
+    "inputs": {
+      "model": "mode flag only: ions listed as an option, no dose or species invented",
+      "values": "0 = not selected, 1 = selected as a test mode"
+    },
+    "worst": 0,
+    "mid": 1,
+    "best": 1,
+    "unit": "mode flag (model; not a performance number)",
+    "notes": " is only 'Or ions'. No ion species, voltage, or current is in the words. This sim records the mode, it does not invent a performance figure. needs bench and Phase 2 prior-art screen.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false,
+    "claim_use": "never put these figures in claims"
+  },
+  {
+    "sim": "sim_p41_replacement_wait_",
+    "serves": [
+      "INV-377",
+      "P41",
+      "Q54",
+      ""
+    ],
+    "inputs": {
+      "model": "expected wait (1-p_spare)*(cart+fetch); ASSUMED times; spider-chain vs unit-cart vs people-move are modes",
+      "worst": "p_spare=0.2, cart=20 min, fetch=60 min (people-move heavier)",
+      "mid": "p_spare=0.6, cart=10 min, fetch=20 min (unit-cart-off)",
+      "best": "p_spare=0.95, cart=5 min, fetch=5 min (spider-chain + backup store)",
+      "hedge": "backup storage is a must in the view, up to buyers, I would"
+    },
+    "worst": 64.0,
+    "mid": 12.0,
+    "best": 0.5,
+    "unit": "min expected replacement wait (model, ASSUMED)",
+    "notes": "Logistics only. Does not model repair or sharpening (not claimed). Ground-leader decision is a mode, not scored as a time. Buyer may omit the backup store. needs bench on a real line. Syldrun may coordinate as a control mode without an invented utilization number.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false,
+    "claim_use": "never put these figures in claims"
+  },
+  {
+    "sim": "sim_heliomesh_chain_lighttime_",
+    "serves": [
+      "INV-375",
+      "HCHAINORB1",
+      "#322",
+      "#323",
+      "P23",
+      "Q50",
+      "Q51",
+      "",
+      ""
+    ],
+    "inputs": {
+      "c_km_s": 299792.458,
+      "public": "speed of light",
+      "worst": "earth-moon ~384000 km one way",
+      "mid": "LEO relay hop ~4000 km ASSUMED example hop, not a chosen orbit",
+      "best": "near-node hop ~400 km ASSUMED example",
+      "note": "which bodies merit a node is test-chosen; Mercury/Venus/L1 from the shared pitch are not the named picks"
+    },
+    "worst": 1.281,
+    "mid": 0.0133,
+    "best": 0.0013,
+    "unit": "s one-way light time (public c; hop distances ASSUMED except earth-moon mean distance is public)",
+    "notes": "Coordination delay pointer only. Not a power, bandwidth, or throughput claim. On-board comms are for function and coordination (), not a standalone relay product. Sun ring stays a hedged far-future mode (). Syldrun remains a control mode. needs bench. No kW/MW in claims.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false,
+    "claim_use": "never put these figures in claims"
+  },
+  {
+    "sim": "sim_p19_depot_cover_",
+    "serves": [
+      "INV-374",
+      "P19",
+      "Q48",
+      "",
+      ""
+    ],
+    "inputs": {
+      "model": "days of cover = stored units / use per day; BOTH ASSUMED; company-from-depot is the hedged default",
+      "worst": "store=2, use=1 /day",
+      "mid": "store=10, use=1 /day",
+      "best": "store=30, use=0.5 /day",
+      "flown_resupply_": "kept as a mode",
+      "later_restock_": "kept as a mode"
+    },
+    "worst": 2.0,
+    "mid": 10.0,
+    "best": 60.0,
+    "unit": "days of cover (model, ASSUMED stock and use)",
+    "notes": "Does not choose which fuel goes to which machine (that stays a test). Enclosure type and size stay test-chosen. 'Most likely' company-from-depot stays hedged. needs bench. No fire or hazmat code decision here (counsel only).",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false,
+    "claim_use": "never put these figures in claims"
+  },
+  {
+    "sim": "sim_tier_placement_flag_",
+    "serves": [
+      "Q20",
+      "HSYLCTL1"
+    ],
+    "inputs": {
+      "model": "placement is test-chosen by tier C<M<P presented Commercial, Military, Private; this is a bookkeeping flag",
+      "values": "1=C, 2=M, 3=P as catalog tags, not performance"
+    },
+    "worst": 1,
+    "mid": 2,
+    "best": 3,
+    "unit": "tier tag (C/M/P), not a measured figure",
+    "notes": "Military stays general; sealed items named only. Syldrun as control layer (HSYLCTL1) may place and time work; no invented TB/s or utilization. Actual per-item placement is in Q20-TABLE-.md.",
+    "needs_bench": true,
+    "model_only": true,
+    "over_unity": false,
+    "claim_use": "never put these figures in claims"
+  }
+]

@@ -1,0 +1,319 @@
+{
+  "metamaterial": {
+    "phononic_body": {
+      "rows": [
+        {
+          "f_Hz": 10,
+          "bragg_period_mm_in_silicon": 421650.0,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 20,
+          "bragg_period_mm_in_silicon": 210825.0,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 40,
+          "bragg_period_mm_in_silicon": 105412.5,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 80,
+          "bragg_period_mm_in_silicon": 52706.2,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 160,
+          "bragg_period_mm_in_silicon": 26353.1,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 320,
+          "bragg_period_mm_in_silicon": 13176.6,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 640,
+          "bragg_period_mm_in_silicon": 6588.2812,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 1280,
+          "bragg_period_mm_in_silicon": 3294.1406,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 2560,
+          "bragg_period_mm_in_silicon": 1647.0703,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 5120,
+          "bragg_period_mm_in_silicon": 823.5352,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 10240,
+          "bragg_period_mm_in_silicon": 411.7676,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 20480,
+          "bragg_period_mm_in_silicon": 205.8838,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 40960,
+          "bragg_period_mm_in_silicon": 102.9419,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 81920,
+          "bragg_period_mm_in_silicon": 51.4709,
+          "fits_in_crystal": false
+        },
+        {
+          "f_Hz": 163840,
+          "bragg_period_mm_in_silicon": 25.7355,
+          "fits_in_crystal": true
+        },
+        {
+          "f_Hz": 327680,
+          "bragg_period_mm_in_silicon": 12.8677,
+          "fits_in_crystal": true
+        },
+        {
+          "f_Hz": 655360,
+          "bragg_period_mm_in_silicon": 6.4339,
+          "fits_in_crystal": true
+        },
+        {
+          "f_Hz": 1310720,
+          "bragg_period_mm_in_silicon": 3.2169,
+          "fits_in_crystal": true
+        },
+        {
+          "f_Hz": 2621440,
+          "bragg_period_mm_in_silicon": 1.6085,
+          "fits_in_crystal": true
+        },
+        {
+          "f_Hz": 5242880,
+          "bragg_period_mm_in_silicon": 0.8042,
+          "fits_in_crystal": true
+        },
+        {
+          "f_Hz": 10485760,
+          "bragg_period_mm_in_silicon": 0.4021,
+          "fits_in_crystal": true
+        }
+      ],
+      "lowest_walked_frequency_with_3_periods_inside_crystal_Hz": 163840,
+      "verdict": "a Bragg phononic lattice in the body only acts above ~163840 Hz (3 periods inside an 81.6 mm crystal, silicon sound speed PUBLIC); fan / pump vibration bands (the-OPEN / PUBLIC-unknown spectrum) below that are untouched -> ties plain body there; locally resonant pockets (the filed PPA-17 vibration pocket arrays) can act below the Bragg limit in a narrow band set by pocket mass and stiffness (the-OPEN)"
+    },
+    "thermal_lattice_body": {
+      "rows": [
+        {
+          "solid_fraction": 1.0,
+          "k_eff_over_solid": 1.0
+        },
+        {
+          "solid_fraction": 0.8,
+          "k_eff_over_solid": 0.2667
+        },
+        {
+          "solid_fraction": 0.6,
+          "k_eff_over_solid": 0.2
+        },
+        {
+          "solid_fraction": 0.4,
+          "k_eff_over_solid": 0.1333
+        },
+        {
+          "solid_fraction": 0.3,
+          "k_eff_over_solid": 0.1
+        },
+        {
+          "solid_fraction": 0.2,
+          "k_eff_over_solid": 0.0667
+        },
+        {
+          "solid_fraction": 0.1,
+          "k_eff_over_solid": 0.0333
+        },
+        {
+          "solid_fraction": 0.05,
+          "k_eff_over_solid": 0.0167
+        }
+      ],
+      "P_conduction": "solid (phi = 1, plain) at every phi < 1",
+      "verdict": "hurts conduction (k_eff <= phi/3 of solid) unless coolant flows through the lattice; convective gain vs the slot tunnels (the model: slot tunnel ranks first on heat per pumping power) not quantified here -> plain solid with the tunnels kept ahead, lattice kept visible ranked lower; thermal metamaterial SKINS that steer heat are in the filed PPA-17"
+    },
+    "photonic_faces": {
+      "period_nm_silicon_1550": 222.7011,
+      "period_nm_glass_1550": 534.4828,
+      "plain_glass_air_reflect": 0.0337,
+      "plain_si_air_reflect": 0.3064,
+      "verdict": "helps confinement: a Bragg / photonic-crystal face reflects strongly inside its stop band (sub-micron period, PUBLIC silicon-photonics scale) where a plain glass face reflects ~3.4 % at normal incidence and leaks above the critical angle; the reflected share outside the band and its loss are PUBLIC-unknown here; opposite direction to the gel-on-face option (gel lets more light out). Pairs with the light-trap rooms (PN-9A) and PIN catch."
+    },
+    "gel_layer_structured": {
+      "verdict": "ties plain gel on heat (same k at equal fill) and on burst capacity (same cp x volume); structure can set acoustic damping bands (local resonance) - size the-OPEN; no change to electrical leakage (set by the medium)"
+    },
+    "edge_coupler_lattice": {
+      "verdict": "a compliant lattice coupler sets its stiffness by geometry: for the tiny-motion mode it gives a defined stiffness without sliding wear, but bridge fatigue still follows the same strain law (N_f ~ strain^-1/c, PUBLIC c 0.5-0.7) -> ties plain flexible couplers on fatigue, ranks above sliding / play couplers on wear; fixed mode unchanged"
+    },
+    "crystal_monitor": {
+      "verdict": "metasurface / structural colour splitters are the PUBLIC metamaterial route to the same 3x filter-stage bound as the prism split -> tie with the prism option on light use; the filed PPA-17 already names a metasurface replacing a dispersive element (core light path, not a screen)"
+    },
+    "his_words_tie": "the shape rule (\"\"), the hex and hollow-core shapes (PN-9A 6.2) and the Rubik's-cube light-trap rooms (PN-9A, hex-prism room lattice 5.38 vs 6.0 hops) are geometry-set behaviour of the same kind",
+    "filed_already": [
+      {
+        "app": "64/206,028 (PPA-17, filed 11/24/2026)",
+        "where": "section 10.18 [0105], FIG. 49, claim 115",
+        "text": "graded spreader (AlN with copper pillars, boron arsenide skin), phase-change fill in metal foam, graded foam walls, metasurface replacing the dispersive element, thermal metamaterial skins that steer or radiate heat, acoustic or vibration pocket arrays acting as resonators, frequency-selective skins"
+      },
+      {
+        "app": "64/210,233 (PN-9A, filed 12/01/2026)",
+        "where": "6.2 body shapes; 6.14 rooms (hex-prism room lattice, doors and hops)",
+        "text": "hex / hex-capsule / hollow core body shapes; lattice of hex-prism light-trap rooms"
+      },
+      {
+        "app": "64/209,179 (PPA-19, filed 11/30/2026)",
+        "where": "[0052]",
+        "text": "hexagonal plan lets units pack edge-to-edge in a honeycomb"
+      }
+    ]
+  },
+  "package_compare": {
+    "PUBLIC": {
+      "intel_9x_outline_mm": [
+        120,
+        120
+      ],
+      "intel_label_reticles": 9,
+      "industry_outline_mm": [
+        80,
+        80
+      ],
+      "industry_label_reticles": [
+        4,
+        5
+      ],
+      "tsmc_cowos_production_reticles": 5.5,
+      "tsmc_9x": "in development (TrendForce via Chosun 2026-12-04)",
+      "reticle_mm2": 858,
+      "panel_mm": [
+        510,
+        515
+      ]
+    },
+    "his_filed": {
+      "PPA20A_T3_outline_mm": [
+        120,
+        150
+      ],
+      "PPA20A_T4_outline_mm": [
+        150,
+        180
+      ],
+      "PPA20A_panel28_mm": [
+        300,
+        400
+      ],
+      "PN9A_95ret_silicon_mm2": 8151,
+      "PN9A_14ret_silicon_mm2": 12012
+    },
+    "compare": {
+      "outline_vs_outline": {
+        "Intel 9x package": 14400,
+        "industry 4-5x package": 6400,
+        "the PPA-20A T3 outline (example)": 18000,
+        "the PPA-20A T4 outline (example)": 27000,
+        "the PPA-20A panel 28 sheet (example)": 120000
+      },
+      "reticle_label_vs_reticle_label": {
+        "Intel (label)": 9,
+        "industry (label)": "4-5",
+        "TSMC CoWoS in production": 5.5,
+        "the PN-9A crystal": "9.5 and 14 (silicon area 8,151 and 12,012 mm2 = 858 mm2 x 9.5 / x 14)"
+      },
+      "ratios_outline": {
+        "the T3 / Intel 9x": 1.25,
+        "the T4 / Intel 9x": 1.875,
+        "Intel 9x / industry 80x80": 2.25
+      },
+      "ratios_reticle": {
+        "the 9.5-reticle crystal / Intel 9x label": 1.0556,
+        "the 14-reticle crystal / Intel 9x label": 1.5556
+      },
+      "do_not_mix": "Intel 120 x 120 mm = 14,400 mm2 package OUTLINE (16.8 reticle areas of outline) called \"9x reticle\" by Intel (silicon / interposer-class measure); the 8,151 and 12,012 mm2 are SILICON areas; the T3/T4/panel are OUTLINES. Outline is compared only with outline, reticle label only with reticle label.",
+      "post_vs_press": "post says \"volume production\"; press (Chosun, MoneyToday, Neoteo) says initial production begun, full ramp 2027; no Intel press release seen (INTELWIRE notes none)."
+    }
+  },
+  "crossover_fix": {
+    "note": "exact sides-vs-vertical crossover is h/w = 1/(2 x_L) for cap-to-cap (x_L < 0.5) and h/w = 1/(2(1 - x_L)) for base-to-base (x_L > 0.5); the main file re-ran x_L = 0.75 at 1/(2 x_L) by mistake (no crossover there, P unchanged); corrected re-run here",
+    "rows": [
+      {
+        "x_L": 0.75,
+        "h_over_w": 1.999998,
+        "P_link": [
+          "reverse / under / to opposite piece",
+          "reverse / under / to same piece",
+          "same / under / to opposite piece"
+        ]
+      },
+      {
+        "x_L": 0.75,
+        "h_over_w": 2.0,
+        "P_link": [
+          "reverse / sides / to opposite piece",
+          "reverse / under / to opposite piece",
+          "reverse / under / to same piece",
+          "same / sides / to opposite piece",
+          "same / sides / to same piece",
+          "same / under / to opposite piece"
+        ]
+      },
+      {
+        "x_L": 0.75,
+        "h_over_w": 2.000002,
+        "P_link": [
+          "reverse / sides / to opposite piece",
+          "same / sides / to opposite piece",
+          "same / sides / to same piece"
+        ]
+      },
+      {
+        "x_L": 0.25,
+        "h_over_w": 1.999998,
+        "P_link": [
+          "reverse / top / to opposite piece",
+          "reverse / top / to same piece",
+          "same / top / to opposite piece"
+        ]
+      },
+      {
+        "x_L": 0.25,
+        "h_over_w": 2.0,
+        "P_link": [
+          "reverse / sides / to opposite piece",
+          "reverse / top / to opposite piece",
+          "reverse / top / to same piece",
+          "same / sides / to opposite piece",
+          "same / sides / to same piece",
+          "same / top / to opposite piece"
+        ]
+      },
+      {
+        "x_L": 0.25,
+        "h_over_w": 2.000002,
+        "P_link": [
+          "reverse / sides / to opposite piece",
+          "same / sides / to opposite piece",
+          "same / sides / to same piece"
+        ]
+      }
+    ]
+  },
+  "pass2": "unchanged"
+}

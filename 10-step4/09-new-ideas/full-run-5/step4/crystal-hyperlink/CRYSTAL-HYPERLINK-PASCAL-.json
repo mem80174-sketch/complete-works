@@ -1,0 +1,151 @@
+{
+"what": ": Pascal's law (PUBLIC post: pressure in a confined fluid is transmitted equally in all directions) applied to the substance rack and hyper unit as a\nhydraulic / pressure method to move, hold and evenly load the crystals and to pump coolant or gel; compared with the ion, polarization and magnetic movers.\nAll per unit face area (pressure-equivalent) so no face size is chosen. PUBLIC values marked. Writes CRYSTAL-HYPERLINK-PASCAL-.json (new). No packet.",
+"public": {
+"post": "PhysicsExpvf, Pascal law and hydraulics (Dec 4 2026)"
+},
+"hydraulic": {
+"0.01 MPa": {
+"pressure_kPa": 10.0,
+"range": "microfluidic (PUBLIC)"
+},
+"0.1 MPa": {
+"pressure_kPa": 100.0,
+"range": "microfluidic (PUBLIC)"
+},
+"1 MPa": {
+"pressure_kPa": 1000.0,
+"range": "microfluidic (PUBLIC)"
+},
+"10 MPa": {
+"pressure_kPa": 10000.0,
+"range": "industrial hydraulics (PUBLIC 10-35 MPa)"
+},
+"35 MPa": {
+"pressure_kPa": 35000.0,
+"range": "industrial hydraulics (PUBLIC 10-35 MPa)"
+}
+},
+"magnetic_pressure_kPa": {
+"0.1 T": 4.0,
+"0.5 T": 99.5,
+"1 T": 397.9,
+"1.3 T": 672.4
+},
+"polar_oil_kPa": {
+"oil er 2.2, E 1 MV/m": 0.01,
+"oil er 2.2, E 5 MV/m": 0.243,
+"oil er 2.2, E 12 MV/m": 1.402,
+"oil er 2.2, E 20 MV/m": 3.896
+},
+"polar_water_kPa": {
+"water er 80, E 10 kV/m (electrolysis-limited DC; AC only)": 3.5e-05,
+"water er 80, E 100 kV/m (electrolysis-limited DC; AC only)": 0.003542,
+"water er 80, E 1000 kV/m (electrolysis-limited DC; AC only)": 0.35416
+},
+"move": {
+"rule": "net force = dp x face area; uniform p alone = 0 net force (buoyancy only)",
+"dp_needed_to_lift_1cm_Si_kPa": 0.228,
+"note": "a 1 cm tall silicon crystal needs only 0.23 kPa of dp to lift; 0.1 MPa gives 437x its weight"
+},
+"hold": {
+"evenness": "every crystal in one sealed chamber sees the same p (static); under flow p drops along the path, so only equal-length paths (the superlink [0019]: equal pressure drop to every end) keep it equal",
+"contact_conductance": "clamp pressure raises thermal contact conductance (PUBLIC: rises roughly with pressure^0.6-1 for bare contacts); a gel or paste gap needs much less clamp"
+},
+"shell_thickness": {
+"0.1 MPa": {
+"glass 30 MPa design": {
+"sphere_t_over_r": 0.0017,
+"cylinder_t_over_r": 0.0033
+},
+"silicon 100 MPa design": {
+"sphere_t_over_r": 0.0005,
+"cylinder_t_over_r": 0.001
+},
+"steel 200 MPa design": {
+"sphere_t_over_r": 0.0003,
+"cylinder_t_over_r": 0.0005
+}
+},
+"1 MPa": {
+"glass 30 MPa design": {
+"sphere_t_over_r": 0.0167,
+"cylinder_t_over_r": 0.0333
+},
+"silicon 100 MPa design": {
+"sphere_t_over_r": 0.005,
+"cylinder_t_over_r": 0.01
+},
+"steel 200 MPa design": {
+"sphere_t_over_r": 0.0025,
+"cylinder_t_over_r": 0.005
+}
+},
+"10 MPa": {
+"glass 30 MPa design": {
+"sphere_t_over_r": 0.1667,
+"cylinder_t_over_r": 0.3333
+},
+"silicon 100 MPa design": {
+"sphere_t_over_r": 0.05,
+"cylinder_t_over_r": 0.1
+},
+"steel 200 MPa design": {
+"sphere_t_over_r": 0.025,
+"cylinder_t_over_r": 0.05
+}
+}
+},
+"pump_3_6kW": {
+"0.01 MPa": {
+"hydraulic_W": 0.86,
+"shaft_W_eta_0_5": 1.72,
+"share_of_3_6kW": 0.0005
+},
+"0.1 MPa": {
+"hydraulic_W": 8.6,
+"shaft_W_eta_0_5": 17.2,
+"share_of_3_6kW": 0.0048
+},
+"0.3 MPa": {
+"hydraulic_W": 25.8,
+"shaft_W_eta_0_5": 51.6,
+"share_of_3_6kW": 0.0143
+}
+},
+"gel_dp_MPa_per_m_at_coolant_flow": {
+"water 1 mPa s": 0.0004,
+"oil 30 mPa s": 0.0105,
+"gel 1 Pa s": 0.3504,
+"gel / paste 100 Pa s": 35.0399
+},
+"speed": {
+"pressure_wave_water_m_per_s": 1480,
+"delay_per_m_ms": 0.676,
+"magnet_coil_note": "coil L/R time, typically ms (PUBLIC)",
+"electrostatic_note": "us-ms, set by the driver"
+},
+"rank_force_per_area": [
+[
+"hydraulic dp (Pascal), 0.1-35 MPa",
+"100-35000 kPa",
+"highest force per area; needs a sealed, pressure-rated chamber; moves a crystal only as a piston / across a wall; holds all crystals evenly"
+],
+[
+"magnet edge / magnet combos",
+"672.4 kPa",
+"contact-free, needs magnetic material or coils; no pressure vessel"
+],
+[
+"polarization / Maxwell stress in oil (the polar)",
+"up to 3.896 kPa",
+"fast, tiny force; breakdown-limited"
+],
+[
+"ion movers (the ion)",
+"see HYPER: 3.1 N vs magnet 3,882 N on the same face",
+"electro-osmotic / ion drag; small force, can pump fluid"
+]
+],
+"verdict": "Pascal pressure is the strongest holder and the best even-loader (same pressure on every crystal face in one chamber) and is how coolant / gel is pumped; it does not move a free-floating crystal by itself - a uniform pressure has zero net force - so moving needs a pressure difference across a wall, piston or bellows, or the magnet / ion / polar movers. Ranking by force per area: hydraulic > magnet (672 kPa at 1.3 T) >> polar (<=4 kPa in oil) ; ion small. A pressurised sealed unit needs its shell sized for it (sphere t/r = p/2sigma) and an expansion volume. Gels need 1000-100000x the pump pressure of water at the same flow, so gel is moved slowly or held, not circulated.",
+"pass2": "unchanged (deterministic re-run of every walk)"
+}

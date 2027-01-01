@@ -1,0 +1,11 @@
+# SIM COVERAGE — 
+- Registry: 575 sims (+7 this turn). Ran OK: 574. Errors: []. needs_sim = 0; unserved new keys 0; picks unserved 0; skipped 0; missing 0.
+- Tests: 176/176 pass (169 earlier + 7 new in class) (169 earlier + 7 new in class : lattice count vs  windows, Gaussian waist round-trip, light modes/jitter ordering, no free capacity in the split, exact rail hold + ricochet only loses, clear-through loss + stability, verdict/modes/sealed).
+- New sims, key -> sim (each with worst / mid / best):
+  - HCUPRIC2, HFSLIGHT1 -> hcupric2_light_side_ (.test_light_side_modes_and_jitter)
+  - HCUPRIC2 -> hcupric2_split_blend_ (test_split_blend_no_free_capacity, test_lattice_count_matches__windows)
+  - HCUPRIC2, HCUPRIC1 -> hcupric2_rail_hold_ (test_rail_hold_exact)
+  - HCUPRIC2, HCLEARTHRU1 -> hcupric2_clear_through_ (test_clear_through_loses_and_is_stable)
+  - HCUPRIC2 -> hcupric2_verdict_; HCUPRIC2, HFSLIGHT1 -> hcupric2_modes_ (8 modes kept)
+  - CHOICE--1..6 -> sealed_choices_ (test_verdict_and_modes_and_sealed)
+- Gaps found and added: HCUPRIC1 used only the wall angle and a reused lambda; it had no real light side, no layer-coverage rule for the rail, no capacity yardstick and no through-light mode. Now covered. Not added (needs bench or real data): carrier speed v, real capsule size, lane electronics.

@@ -1,0 +1,253 @@
+{
+ "eEDM_bounds": [
+  {
+   "exp": "ACME I (ThO)",
+   "bound_e_cm": 9.4e-29,
+   "cl": "90 percent",
+   "ref": "ACME I: Baron et al, Science 343, 269 (2014) (citation from memory; the 9.4e-29 value is quoted in the ACME II paper text)",
+   "Eeff_GV_cm": 78,
+   "spin_flip_energy_difference_Hz": 0.0035457394253853992
+  },
+  {
+   "exp": "JILA 2017 (HfF+)",
+   "bound_e_cm": 1.3e-28,
+   "cl": "90 percent",
+   "ref": "Cairncross et al, PRL 119, 153001 (2017) (citation from memory; the 1.3e-28 value is quoted in the ACME II paper text)",
+   "Eeff_GV_cm": 23,
+   "spin_flip_energy_difference_Hz": 0.0014459575670897906
+  },
+  {
+   "exp": "ACME II (ThO), 2018",
+   "bound_e_cm": 1.1e-29,
+   "cl": "90 percent",
+   "ref": "ACME Collaboration, Nature 562, 355 (2018): d_e=(4.3+-3.1stat+-2.6syst)e-30 e cm; VERIFIED from the paper text",
+   "Eeff_GV_cm": 78,
+   "spin_flip_energy_difference_Hz": 0.00041492695403446165
+  },
+  {
+   "exp": "Roussy et al (JILA, HfF+), 2023",
+   "bound_e_cm": 4.1e-30,
+   "cl": "90 percent",
+   "ref": "Roussy et al, Science 381, 46 (2023): d_e=(1.3+-2.0stat+-0.6syst)e-30 e cm; coherence up to 3 s; ~2.4x better than ACME II; VERIFIED from the paper text",
+   "Eeff_GV_cm": 23,
+   "spin_flip_energy_difference_Hz": 4.560327711590878e-05
+  }
+ ],
+ "ramsey_budget_lab_tier": {
+  "T_s": 3.0,
+  "Eeff_GV_cm": 23,
+  "sigma_d_target_e_cm": 2e-30,
+  "sigma_f_Hz": 1.1122750516075312e-05,
+  "N_detected_measurements_needed": 22749578.87416402,
+  "note": "sigma_d = h sigma_f/(2 Eeff) with sigma_f = 1/(2 pi T sqrt(N)). The numbers reproduce the order of the published statistical error (a few 1e-30 e cm) for ~1e6-1e7 detected ion-measurements at 3 s. The molecules supply the huge internal field; a lab tier spin+E-field+laser module is the only way to compete (the standard-model value is far below any bound, so a non-zero result would be new physics, but the published results are all consistent with zero)."
+ },
+ "home_E_reversal_check": {
+  "E_applied_V_cm": 2000.0,
+  "gamma_e_Hz_per_pT": 0.028,
+  "d_equiv_of_1fT_Eodd_B_e_cm": 2.894967387200001e-23,
+  "reading": "For a FREE electron at 2 kV/cm, a 1 fT E-odd magnetic field mimics an 'EDM' of ~3e-23 e cm, about 7 orders above the 2023 bound. The home tier therefore cannot measure d_e; its job is E-reversal systematics: how big an E-correlated B (leakage current, charging) our spin channels see.",
+  "trials": {
+   "Eodd_0.0fT_ABBA": {
+    "mean_fT": 0.4993277063739019,
+    "sd_fT": 3.202112909381719
+   },
+   "Eodd_0.0fT_single_reversal": {
+    "mean_fT": -34742.44972567081,
+    "sd_fT": 145.39833954168705
+   },
+   "Eodd_5.0fT_ABBA": {
+    "mean_fT": 4.888185294322624,
+    "sd_fT": 3.1312854273512056
+   },
+   "Eodd_5.0fT_single_reversal": {
+    "mean_fT": -34731.18193545122,
+    "sd_fT": 152.82683928575784
+   }
+  },
+  "MDE_5sigma_E_odd_B_fT_1e5s": 16.010564546908594,
+  "leakage_current_detectable_A": 4.002641136727148e-09,
+  "note": "1e5 s run, ASSUMED 1 pT/sqrt(Hz) channel with a linear plus random-walk drift. ABBA reversals cancel the linear drift; a single mid-run reversal does not (it turns the drift into a false E-odd signal). Leakage current I through the plate gap makes B ~ mu0 I/(2 pi r) at the sensor, r = 5 cm."
+ },
+ "sakharov_analog": {
+  "label": "ANALOG ONLY: classical oil-surface capillary-gravity waves after a sudden release of an electrostatic dimple. Not quantum, not cosmology, not a test of cosmology.",
+  "lab_analog": {
+   "ref": "Hung, Gurarie & Chin, Science 341, 1213 (2013), 'From Cosmology to Cold Atoms: Observation of Sakharov Oscillations in Quenched Atomic Superfluids'; interaction quench by Feshbach tuning, in situ imaging, structure factor oscillates at 2*epsilon(k)/h (read from the arXiv version), sonic horizon extracted",
+   "formula": "peaks of the spectrum at 2 epsilon(k) t/h = 2 pi n; in the phonon (linear) regime k_n = n pi/(c_s t), the sonic horizon is c_s t, exactly as BAO peaks sit at k_n = n pi/r_s with r_s the sound horizon",
+   "tier": "lab only (ultracold atoms)"
+  },
+  "bao_mapping": {
+   "BAO": "k_n r_s = n pi, r_s ~ 147 Mpc (cosmic_bao.json)",
+   "analog": "k_n v t = (n+1/2) pi in the linear regime (release from rest), v = group velocity",
+   "analog_params": {
+    "oil_depth_mm": 6,
+    "sigma_N_m": 0.032,
+    "rho": 910,
+    "tray_m": 0.3,
+    "dimple_width_mm": 3,
+    "dimple_amp_um": 200,
+    "camera_height_noise_um": 5,
+    "group_velocity_at_k200_m_s": 0.18039217688395048
+   },
+   "note": "The EXTRA ingredients of the analog: dispersion (v depends on k, so spacing in k is not uniform), viscous damping (2 nu k^2), and finite tray size. Cosmology has none of these (a nearly non-dispersive photon-baryon fluid)."
+  },
+  "runs": [
+   {
+    "nu_m2_s": 5e-06,
+    "t_s": 0.1,
+    "n_predicted_zeros_below_800": 5,
+    "predicted_first_zeros_rad_m": [
+     65.86304315215762,
+     221.5560778038902,
+     403.47392369618484,
+     570.3102655132757
+    ],
+    "spacing_rad_m": 161.26468823441172,
+    "resolution_rad_m_2dk": 41.88790204786391,
+    "sum_sq_log_resid_flat": 12.368473428375596,
+    "sum_sq_log_resid_oscillating": 6.061663478715337,
+    "improvement_ratio": 2.040442111609415,
+    "n_bins_used": 15
+   },
+   {
+    "nu_m2_s": 5e-06,
+    "t_s": 0.2,
+    "n_predicted_zeros_below_800": 10,
+    "predicted_first_zeros_rad_m": [
+     32.477873893694685,
+     100.90404520226012,
+     178.59392969648482,
+     266.5320766038302
+    ],
+    "spacing_rad_m": 77.91364568228414,
+    "resolution_rad_m_2dk": 41.88790204786391,
+    "sum_sq_log_resid_flat": 4.447944552249795,
+    "sum_sq_log_resid_oscillating": 10.530953804722971,
+    "improvement_ratio": 0.4223686320089031,
+    "n_bins_used": 15
+   },
+   {
+    "nu_m2_s": 5e-06,
+    "t_s": 0.4,
+    "n_predicted_zeros_below_800": 20,
+    "predicted_first_zeros_rad_m": [
+     16.188059402970147,
+     49.0362018100905,
+     83.13740687034353,
+     119.29721486074304
+    ],
+    "spacing_rad_m": 38.93444672233613,
+    "resolution_rad_m_2dk": 41.88790204786391,
+    "sum_sq_log_resid_flat": 0.15610380351655745,
+    "sum_sq_log_resid_oscillating": 2.7288604555561986,
+    "improvement_ratio": 0.05720475856459294,
+    "n_bins_used": 15
+   },
+   {
+    "nu_m2_s": 5e-05,
+    "t_s": 0.1,
+    "n_predicted_zeros_below_800": 5,
+    "predicted_first_zeros_rad_m": [
+     65.86304315215762,
+     221.5560778038902,
+     403.47392369618484,
+     570.3102655132757
+    ],
+    "spacing_rad_m": 161.26468823441172,
+    "resolution_rad_m_2dk": 41.88790204786391,
+    "sum_sq_log_resid_flat": 7.335257134469666,
+    "sum_sq_log_resid_oscillating": 4.709576564939531,
+    "improvement_ratio": 1.557519457073281,
+    "n_bins_used": 15
+   },
+   {
+    "nu_m2_s": 5e-05,
+    "t_s": 0.2,
+    "n_predicted_zeros_below_800": 10,
+    "predicted_first_zeros_rad_m": [
+     32.477873893694685,
+     100.90404520226012,
+     178.59392969648482,
+     266.5320766038302
+    ],
+    "spacing_rad_m": 77.91364568228414,
+    "resolution_rad_m_2dk": 41.88790204786391,
+    "sum_sq_log_resid_flat": 2.271173674618318,
+    "sum_sq_log_resid_oscillating": 4.261741330792139,
+    "improvement_ratio": 0.5329215215875549,
+    "n_bins_used": 15
+   },
+   {
+    "nu_m2_s": 5e-05,
+    "t_s": 0.4,
+    "n_predicted_zeros_below_800": 20,
+    "predicted_first_zeros_rad_m": [
+     16.188059402970147,
+     49.0362018100905,
+     83.13740687034353,
+     119.29721486074304
+    ],
+    "spacing_rad_m": 38.93444672233613,
+    "resolution_rad_m_2dk": 41.88790204786391,
+    "sum_sq_log_resid_flat": 0.18072532261996177,
+    "sum_sq_log_resid_oscillating": 0.9409607952459567,
+    "improvement_ratio": 0.19206466787250384,
+    "n_bins_used": 15
+   },
+   {
+    "nu_m2_s": 0.0005,
+    "t_s": 0.1,
+    "n_predicted_zeros_below_800": 5,
+    "predicted_first_zeros_rad_m": [
+     65.86304315215762,
+     221.5560778038902,
+     403.47392369618484,
+     570.3102655132757
+    ],
+    "spacing_rad_m": 161.26468823441172,
+    "resolution_rad_m_2dk": 41.88790204786391,
+    "sum_sq_log_resid_flat": 2.0343970051247515,
+    "sum_sq_log_resid_oscillating": 4.262898590996878,
+    "improvement_ratio": 0.47723326316542947,
+    "n_bins_used": 15
+   },
+   {
+    "nu_m2_s": 0.0005,
+    "t_s": 0.2,
+    "n_predicted_zeros_below_800": 10,
+    "predicted_first_zeros_rad_m": [
+     32.477873893694685,
+     100.90404520226012,
+     178.59392969648482,
+     266.5320766038302
+    ],
+    "spacing_rad_m": 77.91364568228414,
+    "resolution_rad_m_2dk": 41.88790204786391,
+    "sum_sq_log_resid_flat": 0.39375846968174577,
+    "sum_sq_log_resid_oscillating": 0.9507654921804929,
+    "improvement_ratio": 0.41414888626079294,
+    "n_bins_used": 15
+   },
+   {
+    "nu_m2_s": 0.0005,
+    "t_s": 0.4,
+    "n_predicted_zeros_below_800": 20,
+    "predicted_first_zeros_rad_m": [
+     16.188059402970147,
+     49.0362018100905,
+     83.13740687034353,
+     119.29721486074304
+    ],
+    "spacing_rad_m": 38.93444672233613,
+    "resolution_rad_m_2dk": 41.88790204786391,
+    "sum_sq_log_resid_flat": 0.3697828490953369,
+    "sum_sq_log_resid_oscillating": 0.21113323154268382,
+    "improvement_ratio": 1.7514194539317682,
+    "n_bins_used": 15
+   }
+  ],
+  "first_peak_audio_frequency_Hz_at_t0p2s": 1.2483574793893426,
+  "drive": "E-field release: a small electrode holds the surface in a static dimple; switching E off at t=0 starts every mode from rest (synchronous phases, the Sakharov condition). Heat-quench variant: a step in surface tension (about 2 percent for 10 K, ASSUMED d sigma/dT = 6e-5 N/m/K) gives only ~1 percent oscillating visibility on thermal ripples, which are picometre-scale (invisible at home) and therefore needs a pre-loaded drive; not recommended as the home test.",
+  "home_safety": "<= 1 kV, current limited to < 1 mA, covered tray, supervised; non-toxic oil only.",
+  "predicted_ripple_spacing_reading": "At t = 0.2 s with these numbers the first zeros/peaks are listed under runs; with ordinary viscosity (5e-5 m2/s) damping at k ~ 300 rad/m is 2 nu k^2 t ~ 1 so few peaks survive: lower-viscosity oil (5e-6) shows more."
+ }
+}

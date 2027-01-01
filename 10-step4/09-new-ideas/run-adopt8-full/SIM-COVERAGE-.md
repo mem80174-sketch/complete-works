@@ -1,0 +1,21 @@
+# SIM COVERAGE — 
+- Registry: 568 sims (+15 this turn). Ran OK: 567. Errors: 0. needs_sim = 0 (pass A 0, pass B 0); unserved new keys 0; picks unserved 0 (36 picks incl. PICK--1..8); skipped 0; missing 0.
+- Tests: 169/169 pass (154 earlier + 15 new in class) (class : 15 tests).
+- New sims (each with worst / mid / best and C/M/P tiers where asked), key -> sim:
+  - p1_zoned_getter_tiers_
+  - p2_valved_neck_tiers_
+  - p3_docked_miniracks_tiers_
+  - p4_both_ends_mli_tiers_
+  - p5_airgap_modeC_small_tiers_
+  - p6_vote_more_sensors_
+  - p7_lean_hive_tiers_
+  - p8_rigid_core_flex_edges_
+  - cup_ricochet_path_hybrid_
+  - polarization_stack_
+  - diodes_everywhere_
+  - materials_sweep_
+  - materials_making_matrix_
+  - adopt8_everywhere_
+  - sealed_choices_
+- Gaps found and added this run: tier tables for picks 3, 4, 7; vote-size sweep (pick 6); tile-shape and perforation model (pick 8); cup+ricochet hybrid; polarization stacking; diodes map; materials sweep; materials-making matrix; the neck-valve fault model (pick 2).
+- Bench tests flagged: getter texture gain and smooth-zone fraction; valve leak-by and actuation; dock overhead; MLI real degradation; case light transmittance; sensor detection / false-alarm / common-cause; perforated-strip fatigue (stress concentration ~3x); cup-guide dynamics (wall angle, restitution); PDM crosstalk; diode losses; TS-M01 / aerographite values (OPEN).

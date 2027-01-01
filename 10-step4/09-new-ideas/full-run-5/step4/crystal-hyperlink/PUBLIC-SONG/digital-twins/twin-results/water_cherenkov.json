@@ -1,0 +1,71 @@
+{
+ "label": "Twin only (model assumptions: light collection, DCR, geometry).",
+ "frank_tamm_formula": "d2N/dx dlambda = 2 pi alpha z^2 / lambda^2 (1 - 1/(beta^2 n^2))",
+ "n_water": 1.333,
+ "cone_angle_deg": 41.39337360830972,
+ "photons_per_cm_300_600nm_beta1": 334.11241852782746,
+ "photons_per_cm_350_550nm": 208.2778712900743,
+ "thresholds": {
+  "beta": 0.7501875468867217,
+  "muon_KE_MeV": 54.133270166884245,
+  "muon_p_MeV_c": 119.87342098040828,
+  "electron_KE_MeV": 0.2618079185227607
+ },
+ "tank_cm": 30.0,
+ "mean_chord_cm": 25.620482894569996,
+ "mean_photons_per_muon": 8560.121503755614,
+ "muon_rate_through_top_per_s": 15.029999999999998,
+ "detectors": {
+  "1 x SiPM 6x6 mm (PDE 0.4, DCR 30 kHz/mm2)": {
+   "collection_fraction": 0.000444247001332741,
+   "mean_pe_per_muon": 1.521123323634938,
+   "threshold_pe": 4,
+   "muon_efficiency": 0.0975014273297743,
+   "muon_rate_per_s": 1.4654464527665076,
+   "accidental_rate_per_s": 0.009627767942888,
+   "dark_rate_Hz": 1080000.0
+  },
+  "4 x SiPM 6x6 mm (sum, PDE 0.4)": {
+   "collection_fraction": 0.001774622892635315,
+   "mean_pe_per_muon": 6.0763950337218215,
+   "threshold_pe": 5,
+   "muon_efficiency": 0.6409616801325481,
+   "muon_rate_per_s": 9.633654052392195,
+   "accidental_rate_per_s": 0.16129998552827374,
+   "dark_rate_Hz": 4320000.0
+  },
+  "2 inch PMT (QE 0.25 x CE 0.7, dark 1 kHz)": {
+   "collection_fraction": 0.024096385542168676,
+   "mean_pe_per_muon": 36.096897907403196,
+   "threshold_pe": 3,
+   "muon_efficiency": 0.9635561475739722,
+   "muon_rate_per_s": 14.4822488980368,
+   "accidental_rate_per_s": 1.3322676295501878e-12,
+   "dark_rate_Hz": 1000.0
+  }
+ },
+ "paddle_geometry_fraction": 0.00645,
+ "coincidence": {
+  "1 x SiPM 6x6 mm (PDE 0.4, DCR 30 kHz/mm2)": {
+   "true_coincidence_per_hour": 30.624899969914477,
+   "accidental_per_hour": 0.0004035803067860906,
+   "single_channel_noise_per_hour": 34.6599645943968
+  },
+  "4 x SiPM 6x6 mm (sum, PDE 0.4)": {
+   "true_coincidence_per_hour": 201.32410238689212,
+   "accidental_per_hour": 0.00267989942477504,
+   "single_channel_noise_per_hour": 580.6799479017855
+  },
+  "2 inch PMT (QE 0.25 x CE 0.7, dark 1 kHz)": {
+   "true_coincidence_per_hour": 302.65003747117305,
+   "accidental_per_hour": 0.003962343298503233,
+   "single_channel_noise_per_hour": 4.796163466380676e-09
+  }
+ },
+ "notes": [
+  "Cherenkov threshold for muons is ~54 MeV kinetic energy, so almost all sea-level muons (mean ~4 GeV) radiate at beta~1: cone 41.4 deg (n=1.333). Tyvek/diffuse liner randomizes direction, so the cone is not imaged; use a clear tank + single PMT window for a ring only with a big lab setup.",
+  "Background: gamma/beta from radioactivity in glass/SiPM package and K-40 Compton electrons above the 0.26 MeV electron threshold. Use pure water, threshold >= k pe, and coincidence with a paddle.",
+  "SiPM crosstalk (~10%) raises accidentals; the table ignores it, so use k >= 4. 6 mm SiPM alone is marginal (~1-2 pe/muon); an array or small PMT is better. PMT needs ~1 kV: tier 2, enclosed and interlocked; SiPM (~30 V) is tier 1.",
+  "Use as: (1) muon clock/veto for rig triggers; (2) REVEAL coincidence partner with CosmicWatch (accidental pairs 2 rA rB W); (3) Poisson calibration."
+ ]
+}

@@ -1,0 +1,275 @@
+<html><head><meta charset='utf-8'><base href='file:///workspace/legal/09-new-ideas/run-pick5-/manifold/'><style>body{font-family:Arimo,Arial,sans-serif;font-size:10px;line-height:1.33;margin:16px}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #888;padding:3px 4px;vertical-align:top;font-size:8.2px;word-break:break-word}th{background:#e8e8e8}td:first-child{white-space:nowrap}h1{font-size:15px}h2{font-size:12.5px}h3{font-size:11px}img{max-width:100%}</style></head><body><h1>MANIFOLD MODELS FOR THE HYBRID AND ALL STANDARD FIN MODES — pick 4</h1>
+<p>Prepared Sat Nov 28, 2026 (Pacific time). Model only; nothing filed, bought or sent. Replaces the ASSUMED 0 / 10 / 20 % manifold overhead of.</p>
+<h2>1. What was modelled</h2>
+<p>Each fin block gets an <strong>inlet header and an outlet header</strong>, each the full fin height H, width wm, running along the block width W. Design choices searched per mode: header width wm in 5, 10, 20, 40, 80 mm (5 mm is the narrowest practical full-height slot, ASSUMED); arrangement <strong>U</strong> (inlet and outlet on one side) or <strong>Z</strong> (opposite sides). Losses: port entry and exit K = 1.0 each, header friction (uniform-withdrawal factor 0.5 laminar, 0.36 turbulent), momentum return and regain K = 1.0 each. <strong>All K values are ASSUMED</strong> and are what bench test B11 measures. The fin sees the pump head minus the header loss (fixed-point solve). Cross-block flow spread comes from the pressure spread along the header (5 channel samples). Footprint grows by 2 wm, so heat per footprint falls by L / (L + 2 wm). Compared with the earlier "ideal" value (whole pump head across the fin, no header).</p>
+<h2>2. Standard modes (720 modes: 3 fluids x Al/Cu x C/M/P x 4 fin heights x 10 shapes, block 0.1 m x 0.1 m)</h2>
+<table>
+<thead>
+<tr>
+<th>Tier (pump head)</th>
+<th>Header loss, share of pump head (min / mean / max)</th>
+<th>q with header / ideal q, header loss and spread only (min / mean / max)</th>
+<th>same, also counting the header footprint (min / mean / max)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C (2 kPa)</td>
+<td>2 / 13 / 35 %</td>
+<td>0.790 / 0.870 / 0.904</td>
+<td>0.658 / 0.789 / 0.822</td>
+</tr>
+<tr>
+<td>M (10 kPa)</td>
+<td>1 / 16 / 38 %</td>
+<td>0.801 / 0.877 / 0.906</td>
+<td>0.668 / 0.795 / 0.824</td>
+</tr>
+<tr>
+<td>P (50 kPa)</td>
+<td>1 / 20 / 44 %</td>
+<td>0.709 / 0.858 / 0.908</td>
+<td>0.591 / 0.766 / 0.826</td>
+</tr>
+</tbody>
+</table>
+<p>Best header chosen per mode: width 5 mm in 646 modes, 10 mm in 74, 20 mm in 0, 40+ mm in 0; U in 597, Z in 123. The optimum sits at the <strong>5 mm floor</strong> for most modes, so the result is limited by the narrowest slot that can be made (ASSUMED), not by physics; a thinner header would do better, a thicker fin block (taller H) needs more.</p>
+<p>Worst-channel flow / mean-channel flow across all 720 modes: lowest 0.964. Cross-block spread is not the limit; header loss and header footprint are.</p>
+<p><img alt="hist" src="manifold/chart-ratio-hist.png" /></p>
+<h3>Wider blocks lose more (width sensitivity, Al, 100 mm, default shape per fluid)</h3>
+<table>
+<thead>
+<tr>
+<th>Fluid</th>
+<th>Tier</th>
+<th>Block W m</th>
+<th>q with header / ideal</th>
+<th>header share of head</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dielectric</td>
+<td>C</td>
+<td>0.05</td>
+<td>0.899</td>
+<td>3 %</td>
+</tr>
+<tr>
+<td>dielectric</td>
+<td>C</td>
+<td>0.30</td>
+<td>0.765</td>
+<td>18 %</td>
+</tr>
+<tr>
+<td>dielectric</td>
+<td>M</td>
+<td>0.05</td>
+<td>0.898</td>
+<td>11 %</td>
+</tr>
+<tr>
+<td>dielectric</td>
+<td>M</td>
+<td>0.30</td>
+<td>0.748</td>
+<td>35 %</td>
+</tr>
+<tr>
+<td>dielectric</td>
+<td>P</td>
+<td>0.05</td>
+<td>0.886</td>
+<td>31 %</td>
+</tr>
+<tr>
+<td>dielectric</td>
+<td>P</td>
+<td>0.30</td>
+<td>0.669</td>
+<td>38 %</td>
+</tr>
+<tr>
+<td>oil</td>
+<td>C</td>
+<td>0.05</td>
+<td>0.894</td>
+<td>5 %</td>
+</tr>
+<tr>
+<td>oil</td>
+<td>C</td>
+<td>0.30</td>
+<td>0.771</td>
+<td>16 %</td>
+</tr>
+<tr>
+<td>oil</td>
+<td>M</td>
+<td>0.05</td>
+<td>0.901</td>
+<td>3 %</td>
+</tr>
+<tr>
+<td>oil</td>
+<td>M</td>
+<td>0.30</td>
+<td>0.788</td>
+<td>17 %</td>
+</tr>
+<tr>
+<td>oil</td>
+<td>P</td>
+<td>0.05</td>
+<td>0.901</td>
+<td>4 %</td>
+</tr>
+<tr>
+<td>oil</td>
+<td>P</td>
+<td>0.30</td>
+<td>0.785</td>
+<td>25 %</td>
+</tr>
+<tr>
+<td>water</td>
+<td>C</td>
+<td>0.05</td>
+<td>0.898</td>
+<td>2 %</td>
+</tr>
+<tr>
+<td>water</td>
+<td>C</td>
+<td>0.30</td>
+<td>0.757</td>
+<td>17 %</td>
+</tr>
+<tr>
+<td>water</td>
+<td>M</td>
+<td>0.05</td>
+<td>0.897</td>
+<td>10 %</td>
+</tr>
+<tr>
+<td>water</td>
+<td>M</td>
+<td>0.30</td>
+<td>0.732</td>
+<td>33 %</td>
+</tr>
+<tr>
+<td>water</td>
+<td>P</td>
+<td>0.05</td>
+<td>0.895</td>
+<td>29 %</td>
+</tr>
+<tr>
+<td>water</td>
+<td>P</td>
+<td>0.30</td>
+<td>0.669</td>
+<td>36 %</td>
+</tr>
+</tbody>
+</table>
+<h2>3. The hybrid (plain thin fins + one perforated supply-return wall)</h2>
+<p>Hybrid modes with header (24 per tier): ratio to its own ideal value = <strong>0.554 / 0.704 / 0.894</strong> (tier C), <strong>0.569 / 0.698 / 0.872</strong> (M), <strong>0.583 / 0.708 / 0.868</strong> (P) (min / mean / max). The hybrid loses more than plain fins to the header because its wall flow needs a supply channel too.</p>
+<p><strong>Does the hybrid still beat the best plain fin once both carry the same header?</strong> Ratio hybrid / best plain fin of any shape, Al, with header model:</p>
+<table>
+<thead>
+<tr>
+<th>Fin height</th>
+<th>Fluid</th>
+<th>0.5 kPa</th>
+<th>1 kPa</th>
+<th>2 kPa</th>
+<th>3 kPa</th>
+<th>5 kPa</th>
+<th>10 kPa</th>
+<th>20 kPa</th>
+<th>50 kPa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60 mm</td>
+<td>oil</td>
+<td>1.00</td>
+<td>1.03</td>
+<td>0.95</td>
+<td>0.93</td>
+<td>0.87</td>
+<td>0.87</td>
+<td>0.82</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>60 mm</td>
+<td>dielectric</td>
+<td>1.13</td>
+<td>1.11</td>
+<td>0.98</td>
+<td>0.92</td>
+<td>0.82</td>
+<td>0.70</td>
+<td>0.68</td>
+<td>0.57</td>
+</tr>
+<tr>
+<td>60 mm</td>
+<td>water</td>
+<td>1.14</td>
+<td>1.12</td>
+<td>0.94</td>
+<td>0.84</td>
+<td>0.76</td>
+<td>0.67</td>
+<td>0.61</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>100 mm</td>
+<td>oil</td>
+<td>0.91</td>
+<td>0.92</td>
+<td>0.89</td>
+<td>0.85</td>
+<td>0.86</td>
+<td>0.84</td>
+<td>0.79</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>100 mm</td>
+<td>dielectric</td>
+<td>1.07</td>
+<td>0.97</td>
+<td>0.88</td>
+<td>0.83</td>
+<td>0.76</td>
+<td>0.67</td>
+<td>0.65</td>
+<td>0.54</td>
+</tr>
+<tr>
+<td>100 mm</td>
+<td>water</td>
+<td>1.11</td>
+<td>0.98</td>
+<td>0.84</td>
+<td>0.72</td>
+<td>0.67</td>
+<td>0.61</td>
+<td>0.57</td>
+<td>0.54</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="hybrid" src="manifold/chart-hybrid-vs-head.png" /></p>
+<p><strong>Conclusion (honest).</strong> With the computed header the hybrid is <strong>no better than the best plain fin at 2 kPa</strong> (0.84 to 0.89 at 100 mm). It gains only at very low heads: water 1.11 at 0.5 kPa (100 mm); gain cases: {'oil (mineral-oil class) H 60 mm': 1000, 'dielectric (fluorinated class) H 60 mm': 1000, 'water H 60 mm': 1000, 'dielectric (fluorinated class) H 100 mm': 500, 'water H 100 mm': 500}. So it stays an <strong>option mode</strong> (the "keep all options"), flagged "no benefit at 2 kPa and above". The earlier gain at 2 kPa came from the ASSUMED 0 / 10 / 20 % overhead and is dropped.</p>
+<h2>4. Limits</h2>
+<p>Header K values ASSUMED; the 5 mm width floor ASSUMED; no inlet-pipe or manifold-to-pipe loss beyond the port K; laminar and turbulent friction by simple blend; spread uses a linear pressure drop along the header. Bench test <strong>B11</strong> (12 header variants and the hybrid at 4 heads) replaces these. The model is a ranking and direction tool, not a measured result.</p></body></html>

@@ -1,0 +1,252 @@
+{
+ "ducts": [
+  {
+   "shape": "parallel plates (slot/tunnel)",
+   "Nu_H1": 8.235,
+   "fRe_Darcy": 96.0,
+   "thermal_per_pump": 1.798,
+   "make": "interlayer gap between bonded dies"
+  },
+  {
+   "shape": "rect 8:1",
+   "Nu_H1": 6.49,
+   "fRe_Darcy": 82.3,
+   "thermal_per_pump": 1.492,
+   "make": "DRIE silicon (very deep, aspect-limited)"
+  },
+  {
+   "shape": "rect 4:1",
+   "Nu_H1": 5.331,
+   "fRe_Darcy": 72.9,
+   "thermal_per_pump": 1.276,
+   "make": "DRIE silicon (deep)"
+  },
+  {
+   "shape": "round tube",
+   "Nu_H1": 4.364,
+   "fRe_Darcy": 64.0,
+   "thermal_per_pump": 1.091,
+   "make": "metal/glass tubes, cable chambers; not DRIE silicon"
+  },
+  {
+   "shape": "rect 2:1",
+   "Nu_H1": 4.123,
+   "fRe_Darcy": 62.2,
+   "thermal_per_pump": 1.041,
+   "make": "DRIE silicon"
+  },
+  {
+   "shape": "hex duct",
+   "Nu_H1": 4.002,
+   "fRe_Darcy": 60.2,
+   "thermal_per_pump": 1.021,
+   "make": "metal additive; silicon only approx"
+  },
+  {
+   "shape": "square channel",
+   "Nu_H1": 3.608,
+   "fRe_Darcy": 56.9,
+   "thermal_per_pump": 0.938,
+   "make": "DRIE silicon, buried as tunnel by bonding"
+  },
+  {
+   "shape": "triangle (equilateral)",
+   "Nu_H1": 3.111,
+   "fRe_Darcy": 53.3,
+   "thermal_per_pump": 0.827,
+   "make": "KOH-etch V-groove (approx)"
+  }
+ ],
+ "gel_cube": {
+  "buffer": [
+   {
+    "cm3": 1,
+    "dT_K": 10,
+    "J": 42,
+    "s_at_180W_burst": 0.2,
+    "s_at_1800W": 0.02
+   },
+   {
+    "cm3": 1,
+    "dT_K": 20,
+    "J": 84,
+    "s_at_180W_burst": 0.5,
+    "s_at_1800W": 0.05
+   },
+   {
+    "cm3": 1,
+    "dT_K": 30,
+    "J": 125,
+    "s_at_180W_burst": 0.7,
+    "s_at_1800W": 0.07
+   },
+   {
+    "cm3": 10,
+    "dT_K": 10,
+    "J": 418,
+    "s_at_180W_burst": 2.3,
+    "s_at_1800W": 0.23
+   },
+   {
+    "cm3": 10,
+    "dT_K": 20,
+    "J": 836,
+    "s_at_180W_burst": 4.6,
+    "s_at_1800W": 0.46
+   },
+   {
+    "cm3": 10,
+    "dT_K": 30,
+    "J": 1254,
+    "s_at_180W_burst": 7.0,
+    "s_at_1800W": 0.7
+   },
+   {
+    "cm3": 100,
+    "dT_K": 10,
+    "J": 4180,
+    "s_at_180W_burst": 23.2,
+    "s_at_1800W": 2.32
+   },
+   {
+    "cm3": 100,
+    "dT_K": 20,
+    "J": 8360,
+    "s_at_180W_burst": 46.4,
+    "s_at_1800W": 4.64
+   },
+   {
+    "cm3": 100,
+    "dT_K": 30,
+    "J": 12540,
+    "s_at_180W_burst": 69.7,
+    "s_at_1800W": 6.97
+   }
+  ],
+  "main_path_R_KW": [
+   4.55,
+   2.54,
+   1.75
+  ],
+  "main_path_dT_at_1800W": [
+   8190,
+   4572,
+   3150
+  ],
+  "hydrogel_flux_W_mm2": 0.027,
+  "shortfall_x_vs_1_2_4_8_Wmm2": [
+   37,
+   74,
+   148,
+   296
+  ],
+  "evap_water_g_per_h_at_1800W": 2871,
+  "verdict": "FAILS as the main heat path; works as a burst buffer, backup evaporative sink, edge/low-power (T1) piece, and gel pads/wrap"
+ },
+ "nonstick": {
+  "dp_cut": [
+   0.1,
+   0.2,
+   0.3
+  ],
+  "heat_gain_same_pump": [
+   0.0,
+   0.15,
+   0.3
+  ],
+  "where": "feed trunks / tubes / H-tree manifold branches (not hot walls, where dimples are better)",
+  "risk": "air plastron can collapse under pressure or with gel/oils; nanograted surfaces held >1 bar (public)"
+ },
+ "optics_medium": {
+  "water_gel": {
+   "450 nm blue LED": {
+    "abs_per_cm": 0.00028,
+    "dB_per_cm": 0.0012,
+    "dB_over_1cm": 0.0012,
+    "dB_over_5cm": 0.006
+   },
+   "1310 nm laser": {
+    "abs_per_cm": 1.245,
+    "dB_per_cm": 5.407,
+    "dB_over_1cm": 5.407,
+    "dB_over_5cm": 27.035
+   },
+   "1550 nm laser": {
+    "abs_per_cm": 10.75,
+    "dB_per_cm": 46.6872,
+    "dB_over_1cm": 46.6872,
+    "dB_over_5cm": 233.436
+   }
+  },
+  "verdict": "gel/water prism medium works only with visible/blue light (Avicena-class blue microLEDs); fails for 1310/1550 nm lasers"
+ },
+ "integration": [
+  {
+   "part": "cooling - main loop",
+   "use": "NO gel; flowing water ( \"Water is best period\")",
+   "status": "gel FAILS (k 0.27-0.70)"
+  },
+  {
+   "part": "cooling - burst buffer",
+   "use": "gel cube in the hex-capsule dome caps / base pocket; Syldrun times refill",
+   "status": "PASS (seconds of burst; table)"
+  },
+  {
+   "part": "cooling - backup / edge",
+   "use": "hydrogel evaporative pad on edge parts and T1 edge units",
+   "status": "PASS low power only (27 kW/m2 = 0.027 W/mm2)"
+  },
+  {
+   "part": "feed tubes / H-tree trunks",
+   "use": "non-stick (slip) walls",
+   "status": "PASS pump power -10..-30%"
+  },
+  {
+   "part": "prism medium",
+   "use": "gel/water block only for blue-LED colour split; SiN/glass for lasers",
+   "status": "PARTIAL"
+  },
+  {
+   "part": "base (#11)",
+   "use": "no gel in the structural base; gel pocket as buffer only",
+   "status": "PARTIAL"
+  },
+  {
+   "part": "flexible wrap (K2) + rack pads/feet (K1)",
+   "use": "gel-filled flexible wrap and pads: damping + small thermal buffer",
+   "status": "PASS mechanical (no damping figure opened - bench)"
+  },
+  {
+   "part": "hollow core ( \"hollow body maybe filled\")",
+   "use": "flowing coolant, not static gel",
+   "status": "static gel core FAILS for heat; OK as reserve"
+  },
+  {
+   "part": "standalone piece",
+   "use": "sealed gel water cube module: buffer/backup sink that clips onto the unit or rack",
+   "status": "PASS as accessory"
+  }
+ ],
+ "tests": [
+  [
+   "parallel plates top thermal/pump",
+   true
+  ],
+  [
+   "gel main path dT > 1000 K (fails)",
+   true
+  ],
+  [
+   "1550 nm water loss > 40 dB/cm",
+   true
+  ],
+  [
+   "blue loss < 0.01 dB/cm",
+   true
+  ],
+  [
+   "no over-unity",
+   true
+  ]
+ ]
+}

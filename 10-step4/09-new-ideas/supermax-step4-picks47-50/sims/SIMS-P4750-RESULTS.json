@@ -1,0 +1,497 @@
+{
+ "LIB-averaging": {
+  "worst": 2.0,
+  "mid": 4.0,
+  "best": 10.0,
+  "unit": "SNR gain from averaging N samples (noise dampener)",
+  "verdict": "PASS, at N times the time or parts",
+  "note": "#184",
+  "serves": [
+   "#184"
+  ],
+  "added": ""
+ },
+ "LIB-bore_dissipation": {
+  "worst": 1.0,
+  "mid": 0.365,
+  "best": 0.1474,
+  "unit": "share of incident flux lost in the bore / spray at the wall",
+  "verdict": "PARTIAL: only big waves lose a real share; spray does not \"stop\" a wave",
+  "note": "classical bore dissipation; CFD/flume needed for the true split",
+  "serves": [
+   "#316 spray/upward",
+   "#316 breaking"
+  ],
+  "added": ""
+ },
+ "LIB-breaking_load": {
+  "worst": 1427,
+  "mid": 212,
+  "best": 63,
+  "unit": "t per m submerged weight to resist sliding under breaking load",
+  "verdict": "FAIL worst (> Kamaishi 1,200 t/m) unless piled/anchored; PASS mid/best",
+  "note": "loads MN/m [8.4, 1.2449999999999999, 0.372]",
+  "serves": [
+   "#316 breaking"
+  ],
+  "added": ""
+ },
+ "LIB-bundling": {
+  "worst": 0.615,
+  "mid": 0.928,
+  "best": 0.974,
+  "unit": "link efficiency (payload share)",
+  "verdict": "PASS: bundling small bits raises efficiency from 0.62 to 0.97",
+  "note": "#166",
+  "serves": [
+   "#166"
+  ],
+  "added": ""
+ },
+ "LIB-channel_squeeze": {
+  "worst": "speed x4.0, drop x16.0",
+  "mid": "speed x2.04, drop x4.16",
+  "best": "speed x1.23, drop x1.52",
+  "unit": "squeezing radius to ratio r (flow speed 1/r^2, laminar pressure drop 1/r^4)",
+  "verdict": "PASS as a throttle; costs pressure",
+  "note": "#163",
+  "serves": [
+   "#163"
+  ],
+  "added": ""
+ },
+ "LIB-clockgate_breakeven": {
+  "worst": 100,
+  "mid": 1,
+  "best": 0.02,
+  "unit": "us idle break-even: leave on if idle shorter than this",
+  "verdict": "PASS as a rule: leave on for short idles, gate long idles",
+  "note": "#125",
+  "serves": [
+   "#125"
+  ],
+  "added": ""
+ },
+ "LIB-contact_force": {
+  "worst": 1.0,
+  "mid": 0.45,
+  "best": 0.22,
+  "unit": "mOhm contact resistance (Holm ~F^-1/2)",
+  "verdict": "PASS: screw-on (high force) beats snap (low force) on resistance; metal threads help",
+  "note": "#211",
+  "serves": [
+   "#211"
+  ],
+  "added": ""
+ },
+ "LIB-coolant_rank": {
+  "worst": "air 1.0",
+  "mid": "water ~3,500x air (vol. heat capacity)",
+  "best": "liquid metal Ga: k ~30x water",
+  "unit": "relative coolant strength",
+  "verdict": "PASS (ranking only; costs/corrosion apply)",
+  "note": "#93",
+  "serves": [
+   "#93"
+  ],
+  "added": ""
+ },
+ "LIB-emitter_life": {
+  "worst": 500,
+  "mid": 50000,
+  "best": 500000,
+  "unit": "hours (field-emitter, ion back-bombardment ~1/pressure)",
+  "verdict": "PASS only if vacuum held near 1e-7 Pa (pair with getter #22); FAIL at 1e-5 Pa",
+  "note": "public Spindt-class order; bench test needed",
+  "serves": [
+   "pick#25"
+  ],
+  "added": ""
+ },
+ "LIB-flood_pump": {
+  "worst": 2.12,
+  "mid": 0.71,
+  "best": 0.177,
+  "unit": "kW pump to flood a 40 ft container in 0.5/1/2 h",
+  "verdict": "PASS",
+  "note": "#146",
+  "serves": [
+   "#146"
+  ],
+  "added": ""
+ },
+ "LIB-getter_life": {
+  "worst": 0.864,
+  "mid": 864.2,
+  "best": 432077,
+  "unit": "years",
+  "verdict": "PASS at mid/best (metal or welded/frit seal); FAIL with elastomer seals",
+  "note": "getter 0.1/1/5 g x ~30 Pa L/g; seal class sets the life",
+  "serves": [
+   "pick#22"
+  ],
+  "added": ""
+ },
+ "LIB-heat_pump_cop": {
+  "worst": 2.75,
+  "mid": 4.71,
+  "best": 11.0,
+  "unit": "heat-pump COP (half of Carnot)",
+  "verdict": "PASS: reverse-mode heating moves 1.4-5.5x the power as heat; it does not make energy",
+  "note": "#22",
+  "serves": [
+   "#22"
+  ],
+  "added": ""
+ },
+ "LIB-immersion_h": {
+  "worst": "500 W/m2K single-phase",
+  "mid": "1,500 W/m2K forced single-phase",
+  "best": "10,000+ W/m2K two-phase",
+  "unit": "heat transfer coefficient",
+  "verdict": "PASS: shared medium per-component housings cool well",
+  "note": "#154",
+  "serves": [
+   "#154"
+  ],
+  "added": ""
+ },
+ "LIB-level_crossing_adc": {
+  "worst": 0.5,
+  "mid": 0.9,
+  "best": 0.99,
+  "unit": "share of conversions saved by hold-until-change (event-driven) vs fixed rate",
+  "verdict": "PASS for sparse signals; no saving for busy signals",
+  "note": "#197",
+  "serves": [
+   "#197"
+  ],
+  "added": ""
+ },
+ "LIB-mask_drift_span": {
+  "worst": 0.208,
+  "mid": 1.04,
+  "best": 10.4,
+  "unit": "max span m (Invar, drift <= hole/4)",
+  "verdict": "PASS for spans up to ~0.2-10 m with Invar; steel 10x shorter",
+  "note": "steel spans [0.021, 0.104, 1.042] m",
+  "serves": [
+   "pick#23",
+   "RV6"
+  ],
+  "added": ""
+ },
+ "LIB-mode_coupling": {
+  "worst": 0.284,
+  "mid": 0.749,
+  "best": 0.992,
+  "unit": "coupling efficiency (Gaussian mode match)",
+  "verdict": "PASS with tapers/lenses that match modes (\"pull light into the end\")",
+  "note": "#202",
+  "serves": [
+   "#202"
+  ],
+  "added": ""
+ },
+ "LIB-nems_switch": {
+  "worst": "1 us",
+  "mid": "100 ns",
+  "best": "10 ns",
+  "unit": "switch time (MEMS/NEMS relay) vs CMOS ~10 ps",
+  "verdict": "PARTIAL: zero leakage when off, but 1,000-100,000x slower; use for power gating, not logic",
+  "note": "#226",
+  "serves": [
+   "#226"
+  ],
+  "added": ""
+ },
+ "LIB-optical_store_density": {
+  "worst": 0.42,
+  "mid": 13.8,
+  "best": 610,
+  "unit": "bits per um^2 footprint (1 bit per lambda^2 per layer)",
+  "verdict": "FAIL vs DRAM (~500 bits/um^2) unless ~100 layers at short wavelength; needs_sim for volumetric",
+  "note": "#126",
+  "serves": [
+   "#126"
+  ],
+  "added": ""
+ },
+ "LIB-pd_energy_bit": {
+  "worst": 50.0,
+  "mid": 6.4,
+  "best": 0.5,
+  "unit": "fJ per bit (C V^2) at the photodiode receiver",
+  "verdict": "PASS",
+  "note": "#218",
+  "serves": [
+   "#218"
+  ],
+  "added": ""
+ },
+ "LIB-photonic_adc_enob": {
+  "worst": 7.0,
+  "mid": 8.8,
+  "best": 10.3,
+  "unit": "ENOB at 10 GHz limited by sampling jitter",
+  "verdict": "PASS: optical sampling (10 fs) gives ~3 more bits than electronic (100 fs)",
+  "note": "#216",
+  "serves": [
+   "#216"
+  ],
+  "added": ""
+ },
+ "LIB-photons_per_bit": {
+  "worst": 0.1282,
+  "mid": 0.01282,
+  "best": 0.002565,
+  "unit": "fJ per bit at the receiver (photons x hv)",
+  "verdict": "PASS: right-sizing toward ~20 photons cuts optical energy 50x; quantum limit ~10 photons at BER 1e-9",
+  "note": "#191",
+  "serves": [
+   "#191"
+  ],
+  "added": ""
+ },
+ "LIB-pooled_buffer": {
+  "worst": 0.5,
+  "mid": 0.75,
+  "best": 0.88,
+  "unit": "share of buffer size saved by pooling N users (independent peaks)",
+  "verdict": "PASS",
+  "note": "#85 shared-storage power buffer; correlated peaks save less",
+  "serves": [
+   "#85"
+  ],
+  "added": ""
+ },
+ "LIB-prism_gdd": {
+  "worst": 136.0,
+  "mid": 13.6,
+  "best": 1.36,
+  "unit": "ps of pulse spread to undo (prism/grating compressor handles ps-level)",
+  "verdict": "PASS for short links; long links need fibre-based compensation",
+  "note": "#190",
+  "serves": [
+   "#190"
+  ],
+  "added": ""
+ },
+ "LIB-prisms_transmission": {
+  "worst": 0.665,
+  "mid": 0.904,
+  "best": 0.975,
+  "unit": "transmission through 5 prisms (2 faces each)",
+  "verdict": "PASS with AR coatings; uncoated 5 prisms lose 34%",
+  "note": "#82",
+  "serves": [
+   "#82"
+  ],
+  "added": ""
+ },
+ "LIB-reflect_spread": {
+  "worst": 0.101,
+  "mid": 0.226,
+  "best": 0.319,
+  "unit": "reflected amplitude at 20 km as a share of incident",
+  "verdict": "FAIL to aim (wall shorter than the wavelength spreads it everywhere seaward); impact on neighbors is reduced by spreading, not by angle",
+  "note": "angle only steers when wall >> wavelength",
+  "serves": [
+   "pick#44"
+  ],
+  "added": ""
+ },
+ "LIB-scour_armor": {
+  "worst": 2.02,
+  "mid": 0.76,
+  "best": 0.252,
+  "unit": "min armor stone size m for the lee apron (Shields 0.05)",
+  "verdict": "PASS with an armored lee apron; sand (0.2 mm) FAILS at all cases (Kamaishi lesson)",
+  "note": "overflow speed [12.5, 7.7, 4.4] m/s",
+  "serves": [
+   "#316 scour"
+  ],
+  "added": ""
+ },
+ "LIB-si_loss": {
+  "worst": 200,
+  "mid": 5.0,
+  "best": 0.1,
+  "unit": "dB loss in silicon waveguide (fibre 0.2 dB/km)",
+  "verdict": "PASS on chip; FAIL for long distance",
+  "note": "#204",
+  "serves": [
+   "#204"
+  ],
+  "added": ""
+ },
+ "LIB-site_recapture": {
+  "worst": 0.35,
+  "mid": 0.72,
+  "best": 1.55,
+  "unit": "% of daily site work recaptured as electricity (crane lowering + braking)",
+  "verdict": "CORRECTION: work recapture is ~0.3-1.3%, not the 2/6/12% used in ; heat (#32) is the big recapture",
+  "note": "recapture <= losses, so the rule holds",
+  "serves": [
+   "#119 recapture",
+   "#305 energy"
+  ],
+  "added": ""
+ },
+ "LIB-skin_ratio": {
+  "worst": 1.17,
+  "mid": 1.0,
+  "best": 1.0,
+  "unit": "approx AC/DC resistance ratio at 60 Hz (skin depth 8.5 mm)",
+  "verdict": "PASS: DC avoids skin and reactive losses on big conductors",
+  "note": "#83 (rough r/2\u03b4; exact Bessel lower)",
+  "serves": [
+   "#83"
+  ],
+  "added": ""
+ },
+ "LIB-spring_store": {
+  "worst": 0.05,
+  "mid": 0.15,
+  "best": 0.3,
+  "unit": "kJ/kg steel spring (LFP ~540 kJ/kg)",
+  "verdict": "FAIL as a bulk store; PASS as a short power buffer",
+  "note": "#171",
+  "serves": [
+   "#171"
+  ],
+  "added": ""
+ },
+ "LIB-store_breakeven": {
+  "worst": 3.87,
+  "mid": 3.96,
+  "best": 0.148,
+  "unit": "kWh/kg the store must deliver to match diesel / HVO / LFP per section",
+  "verdict": "needs_sim: no measured kWh/kg for the stores yet; to beat diesel it needs ~26x LFP",
+  "note": "numbers are the bar, not the result",
+  "serves": [
+   "#305 energy (the stores)"
+  ],
+  "added": ""
+ },
+ "LIB-thermosiphon": {
+  "worst": 21.1,
+  "mid": 42.2,
+  "best": 84.5,
+  "unit": "Pa of free driving head (gravity/aqueduct loop)",
+  "verdict": "PASS for low-flow loops; too weak for dense racks without a pump",
+  "note": "#151",
+  "serves": [
+   "#151"
+  ],
+  "added": ""
+ },
+ "LIB-twoline": {
+  "worst": 0.998,
+  "mid": 0.74,
+  "best": 0.414,
+  "unit": "wall crest with belt in front, share of wall-only crest (worst = worst gap, belt 0.5 km; mid = median gap, 1 km; best = best gap, 2 km)",
+  "verdict": "PASS: two lines cut the wall crest; gap spacing matters (some gaps resonate)",
+  "note": "linear, period 20 min, 20 m depth, square pillars 10 m @30 m, 0.8 h",
+  "serves": [
+   "pick#45"
+  ],
+  "added": ""
+ },
+ "LIB-wall_attn": {
+  "worst": "metal: none passes (skin depth ~1.3 um at 2.4 GHz)",
+  "mid": "concrete 20 cm: ~10-20 dB",
+  "best": "wood/drywall: 2-5 dB",
+  "unit": "through-material radio loss",
+  "verdict": "PASS through non-metal; FAIL through metal (use ultrasonic or a port, on record)",
+  "note": "#232 #237",
+  "serves": [
+   "#232",
+   "#237"
+  ],
+  "added": ""
+ },
+ "LIB-wide_core_bw": {
+  "worst": "step-index MM ~20 MHz km",
+  "mid": "graded MM ~500-4,700 MHz km",
+  "best": "single-mode >100 GHz km",
+  "unit": "bandwidth-distance",
+  "verdict": "PARTIAL: a wider core takes in more but carries less bandwidth-distance",
+  "note": "#200",
+  "serves": [
+   "#200"
+  ],
+  "added": ""
+ },
+ "LIB-twoline_tuned": {
+  "worst": 0.737,
+  "mid": 0.584,
+  "best": 0.414,
+  "unit": "wall crest share with tuned gap (belt 0.5 / 1 / 2 km)",
+  "verdict": "PASS: tuning removes the resonant bad gap",
+  "note": "untuned worst gaps [np.float64(0.998), np.float64(0.988), np.float64(0.907)]",
+  "serves": [
+   "pick#49",
+   "#316"
+  ],
+  "added": ""
+ },
+ "LIB-wall_system_47_48_49": {
+  "worst": 1.12,
+  "mid": 14.41,
+  "best": 111.67,
+  "unit": "factor of safety vs sliding (need >= 1.5) with #47+#48+#49",
+  "verdict": "FAIL in some case; without apron [np.float64(1.01), np.float64(13.0), np.float64(104.62)]",
+  "note": "design weight 700 t/m (vs 1,427 t/m needed alone in the worst case); loads MN/m [np.float64(4.56), np.float64(0.42), np.float64(0.06)]; crest shares [np.float64(0.737), np.float64(0.584), np.float64(0.414)]",
+  "serves": [
+   "pick#47",
+   "pick#48",
+   "pick#49",
+   "#316"
+  ],
+  "added": ""
+ },
+ "LIB-apron_with_gap": {
+  "worst": 1.49,
+  "mid": 0.44,
+  "best": 0.104,
+  "unit": "min apron stone m with #49 tuned gap",
+  "verdict": "PASS with an armored lee apron; sand (0.2 mm) FAILS at all cases (Kamaishi lesson)",
+  "note": "overflow speed [10.8, 5.9, 2.9] m/s; overflow after tuned two-line [np.float64(5.9), np.float64(1.75), np.float64(0.41)] m",
+  "serves": [
+   "pick#47",
+   "pick#49",
+   "#316"
+  ],
+  "added": ""
+ },
+ "LIB-vacuum_module_50": {
+  "worst": 0.57,
+  "mid": 5.7,
+  "best": 11,
+  "unit": "module life years = min(emitter, getter)",
+  "verdict": "PASS at mid/best (metal or welded seal); FAIL worst (elastomer-class leak)",
+  "note": "held pressure Pa ['1e-06', '2e-09', '5e-12']; emitter-limited years [0.6, 5.7, 11.4]; getter-limited years [1.0, 950.6, 475285.2]; emitter life capped at 20k/50k/100k h by other wear; bench test needed",
+  "serves": [
+   "pick#50",
+   "pick#22",
+   "pick#25",
+   "#300"
+  ],
+  "added": ""
+ },
+ "LIB-wall_worst_fix": {
+  "worst": 2.72,
+  "mid": 0.18,
+  "best": 0,
+  "unit": "MN/m of piles+anchors needed in the WORST wave for FoS 1.5 (700 t/m wall), by belt length",
+  "verdict": "PASS if belt >= 1 km or piles+anchors >= ~2.7 MN/m with a 0.5 km belt",
+  "note": "{'belt 0.5 km': {'load_MN_m': np.float64(4.56), 'pile_plus_anchor_needed_MN_m': np.float64(2.72)}, 'belt 1 km': {'load_MN_m': np.float64(2.86), 'pile_plus_anchor_needed_MN_m': np.float64(0.18)}, 'belt 2 km': {'load_MN_m': np.float64(1.44), 'pile_plus_anchor_needed_MN_m': 0}}",
+  "serves": [
+   "pick#48",
+   "pick#49",
+   "#316"
+  ],
+  "added": ""
+ }
+}

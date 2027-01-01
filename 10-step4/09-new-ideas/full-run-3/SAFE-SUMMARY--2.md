@@ -1,0 +1,6 @@
+# SAFE SUMMARY — loops ((America/Los_Angeles))
+
+the go: "start the full run, including all loops". The loops ran from the paused / state: improvement loop → tests/sims (worst/middle/best) → maxloop (converged on pass 3) → check loop (same result) → Star Wars check after the loop (0 flagged) → final verbatim pass (3,981 messages, rows 394/394) → results.
+Executed: 1,451 of 1,475 sims, 2,295 tests (2,203 pass, 92 partial ordering notes, 0 fail), 17 checks pass. Registry executed_true 3,763 / 3,805. Still not run: 14 private items (named only), 6 long benches (reused), 4 needs_sim backfills, 4 bench-only tests.
+Honest headlines for the ship family: tsunamis are harmless at any depth in the open ocean, so the protection is staying in deep water; rogue/storm wave motion fades with depth (5% at about 86 m in SS6 and about 197 m in SS8; these are curves, not the depth); underwater the reserve buoyancy is about 0, so won't-sink depends on blow capacity and subdivision and is NOT proven; no-contact magnetic shell attachment using the items is a candidate but needs active centring; the sea-salt salinity-gradient route fails as a source at sea, while the salt thermal store and sodium store work as stores. Safer seas is the goal and is NOT proven.
+Sensitive tracks (trade secrets, nuclear, harmful-military) are named only. Nothing filed, sent, paid or contacted.

@@ -1,0 +1,532 @@
+
+
+===== PAGE 1 of 34 =====
+US012206246B2
+«2 United States Patent (10) Patent No.: US 12,206,246 B2
+Mcnamara et al. (45) Date of Patent: Jan. 21, 2025
+(54) SYSTEMS AND METHODS FOR DYNAMIC (58) Field of Classification Search
+POWER ROUTING WITH None
+BEHIND-THE-METER ENERGY STORAGE See application file for complete search history
+(71) Applicant: LANCIUM LLC, Houston, TX (US) (56) References Cited
+(72) Inventors: Michael T. Menamara, Newport U.S. PATENT DOCUMENTS
+Beach, CA (US); David J. Henson, 4.106097 A S/1978 Fox et al
+Houston, TX (US); Raymond E. Cline, 4,245,319 A V/1981 Hedges
+Jr., Houston, TX (US) 41247,786 A 1/1981 Hedges
+(Continued)
+(73) Assignee; LANCIUM LLC, Houston, TX (US)
+FOREIGN PATENT DOCUMENTS.
+(*) Notice: Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35. CN 1806374 A 7/2006
+US.C. 154(b) by 0 days. oN for799681 A 8/2010
+. ° (Continued)
+(21) Appl. No.: 17/896,376
+(22) Filed: Aug. 26, 2022 OTHER PUBLICATIONS
+il Aug. 26,
+‘Trowler, Derik, and Bret Whitaker. “Bi-directional inverter and
+(65) Prior Publication Data energy storage system.” Texas Instruments, Arkansas (2008): 1-29
+US 2022/0407350 Al Dee. 22, 2022 (Year: 2008).* .
+(Continued)
+Related U.S. Application Data Primary Examiner — Carlos R Ortiz Rodriguez
+(63) Continuation of application No, 17/128,830, filed on (74) Atorney, Agent, or Firm — Barnes & Thornburg
+Dec. 21, 2020, now Pat. No, 11,431,195, which isa LEP
+continuation of application No. 16/132,011, filed on (57) ABSTRACT
+Sep. 14, 2018, now Pat. No. 10,873,211. A system includes a flexible datacenter and an energy
+61) In. Cl storage unit that receives and stores power from one or more
+Hons 328 (2006.01) grid-scale power generation units. The energy storage unit
+GosB Lad (2006.01) and the flexible datacenter are connected behind-the-meter
+M02 338 (200601) to the power generation unit(s) such that they are not
+Hos 1300 (200601) typically subject to grid transmission and distribution fees,
+6 USC . By various methods, behind-the-meter power is routed
+aaa , between the power generation unit(s), the energy storage
+Pe ‘Golson, mad aa8 Cots on Cr I30e unit, the flexible datacenter, and/or the grid based on a
+o0s0 01, Hoey 1300 (is ‘OL Hoy Yétiely of conditions and operational directives
+13700002 (2020.01); HO2J 3/381 (2013.01) 9 Claims, 13 Drawing Sheets
+la 1005 1000
+| \
+\
+1 \
+02 I I 1030
+power |! we 9? ire a EPP 140 Vi
+rT 1 i TE AIS KVAC.
+'
+1 1060
+\
+1 ENERGY FLEXIBLE: AC-AC STEP DOWN
+| | STORAGE UNIT DATACENTER |“ TRANSFORMER
+\
+\
+I 1010 200 I
+L---~----------- 1080
+L£
+LOCAL STATION
+
+
+===== PAGE 2 of 34 =====
+US 12,206,246 B2
+Page 2
+(56) References Cited 8,789,061 B2 7/2014. Pavel et al
+8,799,690 B2 $2014 Dawson et al.
+US. PATENT DOCUMENTS 8.839.551 B2 9/2014 Swann
+91003211 B2 4/2015. Pfeiffer
+4371,779 A 2/1983 Maynard et al 9,003,216 B2 4/2015 Sankar et al
+QSstS12 A 1V1985. Gurr et al 9.026.814 B2 5/2015 Aasheim et al
+5142672 A 8/1992 Johnson etal 9,027,024 B2 $2015 Mick et al.
+5367.69 A 11/1994 Holland et al 9,143,392 B2 9/2015 Duchesneau
+S'844046 A 8/1996 Niwa 9.207993 B2 12/2015. Jain
+5,761,083 A 6/1998. Brown, Jr. et al. 9,218,035 B2 12/2015 Li et al.
+51913046 A 6/1099. Barth et al 9,252,598 B2 22016. Belady et a.
+115698 A 9/2000 Tuck et al 9.282022 B2 3/2016 Matthews et al
+6.244.516 BL 6/2001 Langervik et al 9416904 B2 82016. Belady et al
+62881456 BL 9/2001 Craty 947.279 BL 102016 Piszezek et al.
+6.437.692 BL 8/2002 Petite et al 9.542.231 B2 1/2017 Khan et al
+6474744 BL 10/2002 Tuck et al. 9,552,234 B2 1/2017 Boldyrev et al
+6,519,509 BL 2/2003 Nietlich et al 9,557,792 BI 1/2017 Potlapally et al.
+6618709 BL 9/2003. Snecringer 9.618.991 BL 42017 Clidaras et al
+6,633,823 B2__ 10/2003. Bartone et al. 9,645,596 Bl 5/2017 Lee et al.
+6,643,567 B2 11/2003 Kolk et al. 9,800,052 B2 10/2017 Li et al.
+6681184 B2 1/2004. Nieilich etal. 9,890,905 B2 22018 Plummer et al.
+6.745.105 BL 6/2004 Fairlie etal 9.915927 B2 3/2018 Kobayashi
+6.748.932 BI 6/2004. Sorter et al 9.946815 BL 4/2018 Weber et al
+6772031 BL 82004. Strand 91994,118 B2 6/2018 Williams et al.
+6.775.595 Bl 8/2004. Yabutani et al 10,033,210 B2 7/2018 Peterson et al.
+6.788.392 BL $2004. Smith et a. 10,250/039 B2 4/2019 Wenzel et al
+6868293 BL 9/2003. Schurr etal 10,334,758 BL 62019 Ramirez etal
+6912450 B2 6/2008 Fairlie et al 10,340,696 B2 7/2019 Paine etal
+77010363 B2 3/2006 Donnelly et al 10,360,077 B2 7/2019 Mahindra et al
+71027992 B2 4/2006 Zaccaria et al. 10,367,335 B2 7/2019 Kawashima et al.
+71035179 B2 42006 Chen et al. 10,367,353 BL 7/2019 McNamara etal
+7,053,767 B2 —_$/2006. Petite etal 10,367,535 B2 7/2019 Corse et al
+71084271 B2 —$/2006 Brownrigg et al. 10.444/818 BL 102019 McNamara etal
+7,062,360 B2 6/2006. Fairlie et al 10,452,127 BI 10/2019 McNamara etal
+7076339 B2 7/2006 Yabutani et al 10,452,532 B2 10/2019 MeVay etal
+7088-014 B2 82006 Nierlich et al 10,497/072 B2 12/2019 Hooshmand et al
+71127328 B2 102006 Ransom 10,545,560 B2 1/2020 Mahindru et al
+7130832 B2 102006 Bannai et al 10,608,433 BI 3/2020 Menamara et al
+7.135956 B2 11/2006 Bartone et al 10,618,427 BL 42020 MeNamara et al
+7143300 B2 11/2006 Potter et al 10,637,353 B2 4/2020 Ohyama etal
+7,149,605 B2 12/2006 Chassin et al 10,709,076 B2 7/2020. Pham
+TISL316 B2 22007 Faisie et a. 10,795,428 B2 102020. Walsh
+71188003 B2 3/2007. Ransom etal 10,819/599 B2 102020 Mahindra et al
+7,206,670 B2 4/2007 Pimputkar et al. 10,822,992 B2 11/2020 Spears
+7278273 BI 102007 Whitted et al 10,838/482 B2 11/2020 Mahindra et al
+7308.282 B2 12/2007 Chen 10,857,899 BI 12/2020 McNamara et al
+7333880 B2 22008 Brewster etal 10,862;307 B2 122020 Cavness et al
+7369968 B2 —$/2008 Johnson etal 10,862,309 B2 12/2020 Cavness et al
+7376851 B2 $2008 Kim 10873,211 B2 12/2020 MeNamara etal
+71420293 B2 9/2008 Donnelly et al 10931117 B2 22021 Shoemaker
+7.460.930 BL 12/2008 Howell et al 11,009,909 B2 5/2021 Kuwabara etal.
+7468,661 B2 12/2008 Petite et al 11,016,456 B2 5/2021 Henson et al
+7319.483 B2 4/2009. Fairlie et al 11016458 B2 5/2021 MeNamara et al
+7361977 B2 7/2009 Horst et al 11,016,553 B2 5/2021 McNamara etal
+71365224 B2 7/2009. Fail et al 11,025,060 B2 62021 McNamara etal
+7647/516 B2 1/2010 Ranganathan et al. 11,031,787 B2 6/2021 MeNamara et al
+77702931 B2 4/2010. Goodnum et al I031;813 B2 6/2021 McNamara et al
+7.770.276 B2 $2010 Bolan et al 11,042/948 BI 6/2021 McNamara et al
+7783907 B2 82010 Dubinsky 11,128,165 B2 9/2021 MeNamara et al
+7'861,102 BI 12/2010 Ranganathan et al 11,163,280 B2 11/2021 Henson et al
+7921315 B2 4/2011 Langgood et al 11,169,592 B2 11/2021 Mahindra et al
+7970;561 B2 6/2011 Pfeiffer 11,194,150 B2__ 122021. Baba
+8001403 B2 8/2011 Hamilton et al. 11,256,320 B2 2/2022. MeNamara etal
+8006108 B2 82011 Brey et al 11.275427 B2_ 2022. MeNamara etal
+8214843 B2 72012 Bose et al. 11,283,261 B2 3/2022 MeNamara et al
+8260913 B2 92012 Knapp etal 11342746 B2 5/2022. MeNamara et al
+8327123 B2 122012 Jufla et al 11,397,999 B2_— 7/2022, McNamara et al.
+83374928 B2 2/2013 Gopisetty et al. 11,418,037 B2 82022. Cavness et al.
+8447993 B2 9/2013 Greene ct al 11,431,195 B2 $2022 McNamara ef al
+$571,820 B2 102013. Pfeiffer 11,451,059 B2 912022. Cavness et al.
+81595094 BI 11/2013 Forbes, J. 11,537,183 B2 122022 Lewis et al.
+81595,515 BI 11/2013 Weber et al 11,682,902 B2 62023 MeNamara et al
+8,601,287 Bl 12/2013 Weber et al 20020158749 Al 10/2002. Ikeda et al
+8,627,123 B2 1/2014 hain et al. 20020196124 Al 122002 Howard et al.
+8,639,392 B2 1/2014 Chassin 200310037150 Al 2/2003 Nakagawa
+8,700,929 BL 4/2014 Weber et al 2003/0074464 Al 4/2003 Bohrer et al,
+8706914 B2 4/2014 Duchesneau 2003/0171851 Al 9/2003. Brickfield et al.
+8706915 B2 4/2014 Duchesneau 2004'0027004 Al 2/2004 Bayoumi et al.
+8.719.223 BZ $/2014 Knapp etal 20040117330 Al 6/2004 Ehlers et al
+
+
+===== PAGE 30 of 34 =====
+US 12,206,246 B2
+17 18
+
+one or more flexible datacenters 200 or to the remote master examples of when unutilized behind-the-meter power is
+control system (420 of FIG. 4) to ramp-up to the desired available are merely exemplary and are not intended to limit
+power consumption level. When the operational directive the scope of what one of ordinary skill in the art would
+requires the cooperative action of multiple flexible datacen- recognize as unutilized behind-the-meter power availability.
+ter 200, the remote master control system (420 of FIG. 4) Behind-the-meter power availability may occur anytime
+‘may determine how to power each individual flexible data- there is power available and accessible behind-the-meter
+center 200 in accordance with the operational directive or that is not subject to transmission and distribution costs and
+provide an override to each flexible datacenter 200. there is an economic advantage to using it.
+
+‘Another example of unutilized behind-the-meter power One of ordinary skill in the art will recognize that solar
+availability is when solar farm 700 is selling power to grid 10 farm 700 and solar panel 710 may vary based on an
+790 at a negative price because grid 790 is oversupplied or application or design in accordance with one or more
+is instructed to stand down and stop producing altogether. embodiments of the present invention.
+
+‘The grid operator (not independently illustrated) may select FIG. 8 shows a flexible datacenter 200 powered by flare
+certain power generation stations to go offline and stop gas 800 in accordance with one or more embodiments of the
+producing power to grid 790. Advantageously, one or more 15 present invention. Flare gas 800 is combustible gas pro-
+flexible datacenters 200 may be used to consume power — duced as a product or by-product of petroleum refineries,
+behind-the-meter, thereby allowing solar farm 700 to stop chemical plants, natural gas processing plants, oil and gas
+producing power to grid 790, but making productive use of drilling rigs, and oil and gas production facilities. Flare gas
+the power generated behind-the-meter without transmission _800 is typically bumed off through a flare stack (not shown)
+or distribution costs. The local station control system (not 20 or vented into the air. In one or more embodiments of the
+independently illustrated) of the local station 775 or the grid present invention, flare gas 800 may be diverted 812 to a
+operator (not independently illustrated) of grid 790 may gas-powered generator that produces three-phase gas-gen-
+issue an operational directive to the one or more flexible erated AC voltage 822. This power may be considered
+datacenters 200 or to the remote master control system (420 behind-the-meter and is not subject to transmission and
+of FIG. 4) to ramp-up to the desired power consumption 25 distribution costs. As such, one or more flexible datacenters
+level. When the operational directive requires the coopera- 200 may be powered by three-phase gas-generated AC
+tive action of multiple flexible datacenters 200, the remote voltage. Specifically, the three-phase behind-the-meter AC
+master control system (420 of FIG. 4) may determine how voltage used to power flexible datacenter 200 may be
+to power each individual flexible datacenter 200 in accor- three-phase gas-generated AC voltage 822. Accordingly,
+dance with the operational directive or provide an override 30 flexible datacenter 200 may reside behind-the-meter, avoid
+to each flexible datacenter 200. transmission and distribution costs, and may be dynamically
+
+Another example of unutilized behind-the-meter power _ powered when unutilized behind-the-meter power is avail-
+availability is when solar farm 700 is producing power to able.
+grid 790 that is unstable, out of phase, or at the wrong FIG. 9A shows a method of dynamic power delivery to a
+frequency, ot grid 790 is already unstable, out of phase, or 35. flexible datacenter (200 of FIG. 2) using behind-the-meter
+at the wrong frequency for whatever reason. The grid power 900 in accordance with one or more embodiments of
+‘operator (not independently illustrated) may select certain the present invention. In step 910, the datacenter control
+power generation stations to go offline and stop producing system (220 of FIG. 4), or the remote master control system
+power to grid 790, Advantageously, one or more flexible (420 of FIG. 4), may monitor behind-the-meter power
+datacenters 200 may be used to consume power behind-the- 40 availability. In certain embodiments, monitoring may
+meter, thereby allowing solar farm 700 to stop producing include receiving information or an operational directive
+power to grid 790, but make productive use of the power from the local station control system (410 of FIG. 4) or the
+generated behind-the-meter without transmission or distri- grid operator (440 of FIG. 4) corresponding to behind-the-
+bution costs. The local station control system (not indepen- meter power availability
+dently illustrated) of local station 775 may issue an opera- 45 In step 920, the datacenter control system (220 of FIG. 4),
+tional directive to the one or more flexible datacenters 200 or the remote master control system (420 of FIG. 4), may
+or to the remote master control system (420 of FIG. 4) to determine when a datacenter ramp-up condition is met. In
+ramp-up to the desired power consumption level. When the certain embodiments, the datacenter ramp-up condition may
+operational directive requires the cooperative action of mul- be met when there is sufficient behind-the-meter power
+tiple flexible datacenters 200, the remote master control so availability and there is no operational directive from the
+system (420 of FIG. 4) may determine how to power each local station to go offline or reduce power. In step 930, the
+individual flexible datacenter 200 in accordance with the datacenter control system (220 of FIG. 4) may enable
+operational directive or provide an override to each flexible behind-the-meter power delivery to one or more computing
+datacenter 200. systems (100 of FIG. 2). In step 940, once ramped-up, the
+
+Further examples of unutilized behind-the-meter power 55 datacenter control system (220 of FIG. 4) or the remote
+availability is when solar farm 700 experiences intermittent master control system (420 of FIG. 4) may direct one or
+cloud cover such that it is not economically feasible to more computing systems (100 of FIG. 2) to perform prede-
+power up certain components, such as, for example local __ termined computational operations. In certain embodiments,
+station 775, but there may be sufficient behind-the-meter the predetermined computational operations may include the
+power availability to power one or more flexible datacenters. 60 execution of one or more hashing functions.
+
+200. Similarly, unutilized behind-the-meter power availabil- While operational, the datacenter control system (220 of
+ity may occur when solar farm 700 is starting up. or testing, FIG. 4), or the remote master control system (420 of FIG. 4),
+‘one or more panels 710. Panels 710 are frequently ofiline for may receive an operational directive to modulate power
+installation, maintenance, and service and must be tested consumption. In certain embodiments, the operational direc
+prior to coming online as part of the array. One or more 65 tive may be a directive to reduce power consumption. In
+flexible datacenters 200 may be powered by one or more such embodiments, the datacenter control system (220 of
+panels 710 that are offline from farm 700. The above-noted FIG. 4) or the remote master control system (420 of FIG. 4)
+
+
+===== PAGE 31 of 34 =====
+US 12,206,246 B2
+19 20
+
+may dynamically reduce power delivery to one or more aspects illustrated and/or described in FIG. 6 and FIG. 7
+computing systems (100 of FIG. 2) or dynamically reduce should be considered to have the same characteristics as
+power consumption of one or more computing systems. In previously illustrated and/or described.
+other embodiments, the operational directive may be a Power generation unit 1002 generates behind-the-meter
+directive to provide a power factor correction factor. In such s power and may include, for example, one or more wind
+embodiments, the datacenter control system (220 of FIG. 4) turbines (610 of FIG. 6) with three-phase wind-generated
+or the remote master control system (420 of FIG. 4) may AC voltage (620 of FIG. 6) collected at (625 of FIG. 6). As
+dynamically adjust power delivery to one or more comput- another example, power generation unit 1002 may include
+ing systems (100 of FIG. 2) to achieve a desired power factor _all of the following: one or more solar panels (710 of FIG.
+correction factor. In still other embodiments, the operational 10 7) with DC voltage (720 of FIG. 7) collected at 725 (of FIG.
+directive may be a directive to go offline or power down. In 6) and provided (730 of FIG. 7) to a DC-AC inverter (740
+such embodiments, the datacenter control system (220 of of FIG. 7). The power generation unit 1002 supplies behind-
+FIG. 4) may disable power delivery to one or more com- __the-meter AC voltage 1020, such as three-phase AC (630 of
+puting systems (100 of FIG. 2). FIG. 6 or 750 of FIG. 7), to an AC-AC-step up transformer
+
+‘As such, FIG. 9B shows a method of dynamic power 1s 1030. The AC-AC-step up transformer 1030 supplies high
+delivery to a flexible datacenter (200 of FIG. 2) using voltage AC power 1040 out to the grid 1050 and power
+behind-the-meter power 950 in accordance with one or more derived from this source may be considered grid- or
+embodiments of the present invention. In step 960, the  metered-power. As in FIG. 6 and FIG. 7, three-phase grid
+datacenter control system (220 of FIG. 4), or the remote AC voltage 1040 may be stepped down with an AC-10-AC
+master control system (420 of FIG. 4), may monitor behind- 20 step-down transformer 1060 configured to produce three-
+the-meter power availability. In certain embodiments, moni-__phase local station AC voltage 1070 provided to local station.
+toring may include receiving information or an operational 1080. In cases of renewable power generation, power gen-
+directive from the local station control system (410 of FIG. eration unit 1002 will typically generate power on an
+4) or the grid operator (440 of FIG. 4) corresponding to intermittent basis.
+behind-the-meter power availability 28 _ Grid power may be routed back to the flexible datacenter
+
+Instep 970, the datacenter control system (220 of FIG. 4), 200 as AC voltage 1090 and used to power the datacenter
+or the remote master control system (420 of FIG. 4), may control _system (220 of FIG. 4) and/or the plurality of
+determine when a datacenter ramp-town condition is met. In computing systems (100 of FIG. 3). As described with
+certain embodiments, the datacenter ramp-lown condition respect to FIG. 6 and FIG. 7, flexible datacenter 200 may be
+may be met when there is insufficient behind-the-meter 30 connected to, and configured to receive, behind-the-meter
+power availability or anticipated to be insufficient behind- AC voltage 1020.
+the-meter power availability or there is an operational direc- Also within the behind-the-meter envelope 1005 is energy
+tive from the local station to go offline or reduce power. In storage unit 1010. Energy storage unit 1010 is a grid-scale
+step 980, the datacenter control system (220 of FIG. 4)may power storage system and may take numerous forms. For
+disable behind-the-meter power delivery to one or more 35 example, energy storage unit 1010 may be a battery system,
+computing systems (100 of FIG. 2). In step 990, once a kinetic storage system (e.g., flywheels), a compressed gas
+ramped-down, the datacenter control system (220 of FIG. 4) storage system, a thermodynamic storage system, or any
+remains powered and in communication with the remote other system that can accept and return behind-the-meter AC
+master control system (420 of FIG. 4) so that it may voltage 1020 and can supply AC voltage to flexible data-
+dynamically power the flexible datacenter (200 of FIG. 2) 40 center 200. Energy storage unit 1010 may include one or
+when conditions change. more individual storage systems, which together form
+
+One of ordinary skill in the art will recognize that a energy storage unit 1010.
+datacenter control system (220 of FIG. 4) may dynamically Energy storage unit 1010 is connected to behind-the-
+modulate power delivery to one or more computing systems meter AC voltage 1020 such that it can store energy from the
+(100 of FIG. 2) of a flexible datacenter (200 of FIG. 2) based 45 power generation unit 1002 and/or dispense stored power to
+on behind-the-meter power availability or an operational the grid 1080 and/or the flexible datacenter 200.
+directive. The flexible datacenter (200 of FIG. 2) may ‘The datacenter control system (220 of FIG. 4) of flexible
+transition between a fully powered down state (while the datacenter 200 may be configured to selectively deliver
+datacenter control system remains powered), a fully pow- power to the behind-the-meter power input system (210 of
+ered up state, and various intermediate states in between. In so FIG. 4) from any of the power generation unit 1002, the
+addition, flexible datacenter (200 of FIG. 2) may have a energy storage unit 1010, and/or the local station 1080, alone
+blackout state, where all power consumption, including that _or in combination simultaneously. Alternatively or addition-
+of the datacenter control system (220 of FIG. 4) is halted. ally, the remote master control system (420 of FIG. 5) may
+However, once the flexible datacenter (200 of FIG. 2) enters _be configured to selectively direct power to the behind-the-
+the blackout state, it will have to be manually rebooted to 55 meter power input system (210 of FIG. 4) from any of the
+restore power {o datacenter control system (220 of FIG. 4). power generation unit 1002, the energy storage unit 1010,
+Local station conditions or operational directives may cause and/or the local station 1080, alone or in combination
+flexible datacenter (200 of FIG. 2) to ramp-up, reduce power _ simultaneously. Alternatively or additionally, an energy stor-
+consumption, change power factor, or ramp-down. age control system (1160 of FIG. 11) may be configured to
+
+FIG. 10 shows a power distribution scheme 1000 with a 60 selectively direct power to the behind-the-meter power input
+flexible datacenter (200 of FIG. 2) and an energy storage unit system (210 of FIG. 4) from any of the power generation
+1010 in accordance with one or more embodiments of the unit 1002, the energy storage unit 1010, and/or the local
+present invention. The power distribution scheme 1000 is station 1080, alone or in combination simultaneously. Addi-
+similar to the schemes illustrated in FIG. 6 and FIG. 7, with tionally, the energy control system (1160 of FIG. 11) may be
+the addition of energy storage unit 1010 and AC voltage 65. configured to selectively direct power to the grid 1050 from
+1090. Components and aspects illustrated and/or described the enemgy storage unit 1010. In any case, power from the
+in FIG. 10 that are similar or the same as components or power generation unit 1002 and energy storage unit 1010 are
+
+
+===== PAGE 32 of 34 =====
+US 12,206,246 B2
+21 22
+
+considered behind-the-meter and power from local station In another embodiment, the energy storage control system
+1080 is considered grid power (ie., metered power). 1160 may independently, or cooperatively with one or more
+
+FIG. U1 shows a control distribution scheme with a of local station control system 410, datacenter control sys-
+flexible datacenter and energy storage unit in accordance tem 220, and remote master control system 420, modulate
+with one or more embodiments of the present invention. The 5 power delivery to flexible datacenter 200. Specifically,
+control distribution scheme 1100 is similar to the scheme energy storage control system 1160 may selectively direct
+illustrated in FIG. 4, with the addition of energy storage power delivery to the behind-the-meter power input system
+control system 1160 and additional communication connec- from: (i) the power generation unit 1002 alone, (ii) the
+tions 1120, 1130, 1140, and 1150. Components and aspects energy storage unit alone 1010, or (iii) both the power
+illustrated and/or described in FIG. 11 that are similar or the ‘° generation unit 1002 and the energy storage unit 1010
+same as components or aspects illustrated and/or described simultaneously. In another embodiment, energy storage con-
+in FIG. 4 should be considered to have the same character- trol system 1160 may selectively direct power delivery to the
+istics as previously illustrated and/or described. behind-the-meter power input system (210 from FIG. 4)
+
+As illustrated in FIG. 11, and previously described with ,, from: (i) the power generation unit 1002 alone, (ii) the
+respect to FIG. 4, datacenter control system 220 may operate energy storage unit 1010 alone, (iii) the local station 1080
+independently, or cooperatively with one or more of local alone, or (iv) a simultaneous combination of at least two of
+station control system 410, remote master control system those sources. In any or all cases, the energy storage control
+420, and grid operator 440, to modulate power delivery to system 1160 may act through the other identified control
+flexible datacenter 200. Specifically, power delivery may be 20 systems by issuing directives that instruct the control sys-
+dynamically adjusted based on conditions or operational tems to direct power accordingly.
+directives. In another embodiment, energy storage control system
+
+Energy storage control system 1160 may communicate 1160 may selectively enable delivery of power from the
+with datacenter control system 220, remote master control power generation unit 1002 to the energy storage unit 1010,
+system 420, and/or local station control system 410 over 25 and (ii selectively enable delivery of power from the energy
+respective networked or hardwired connections 1130, 1120, storage unit 1010 to the flexible datacenter 200. Addition-
+and 1110. ally, energy storage control system 1160 may selectively
+
+In one embodiment, datacenter control system 220 may _enable delivery of power from the energy storage unit 1010
+independently, or cooperatively with one or more of local to the electrical grid 1050.
+station contro] system 410, remote master control system 30 In some embodiments, additional network or hardwired
+420, and energy storage control system 1160, modulate communication connections 1140 and 1150 may be present
+power delivery to flexible datacenter 200. Specifically, data-__to enable direct communication between the grid operator
+center control system 220 may selectively direct power 440 and the datacenter control system 220 and remote
+delivery to the behind-the-meter power input system (210 master control system 420, respectively. This provides addi-
+from FIG. 4) from: (i) the power generation unit 1002 alone, 35. tional direct communication connections for command and
+(ii) the energy storage unit alone 1010, or (iii) both the control functions, as well as for communicating information
+power generation unit 1002 and the energy storage unit 1010 regarding monitored power system conditions. Alterna-
+simultaneously. In another embodiment, datacenter control tively, information and directives may still be passed
+system 220 may selectively direct power delivery to the between control systems indirectly. For example, the grid
+behind-the-meter power input system (210 from FIG. 4) 40 operator 440 may send a signal to the remote master control
+from: (j) the power generation unit 1002 alone, (ii) the system 420 via the local station control system 410
+energy storage unit 1010 alone, (iii) the local station 1080 In various embodiments, the operational directives and/or
+alone, or (iv) a simultaneous combination of at least two of power system conditions may be passed between and among
+those sources. In any or all cases, the datacenter control the control systems, such as energy storage control system
+system 220 may act through the other identified control 45 1160, local station control system 410, datacenter control
+systems by issuing directives that instruct the control sys- system 220, and remote master control system 420. The
+tems to direct power accordingly. operational directives and/or power system conditions may
+
+Inanother embodiment, the remote master control system —_ also be passed between and among the grid operator 440 and
+420 may independently, or cooperatively with one or more the local station control system 410, datacenter control
+of local station control system 410, datacenter control sys- so system 220, and remote master control system 420. Opera-
+tem 220, and energy storage control system 1160, modulate tional directives may include, but are not limited to, a local
+power delivery to flexible datacenter 200. Specifically, station directive, a remote master control directive, a grid
+remote master control system 420 may selectively direct directive, a dispatchability directive, a forecast directive, a
+power delivery to the behind-the-meter power input system —_ workload directive based on actual behind-the-meter power
+(210 from FIG. 4) from: (i) the power generation unit 1002. 55 availability or projected behind-the-meter power availabil-
+alone, (ii) the energy storage unit alone 1010, or (iii) both the _ ity. Power system conditions, which may be monitored by
+power generation unit 1002 and the energy storage unit 1010 one or more of the control systems 220, 420, 410, and/or
+simultancously. In another embodiment, remote master con- 1160 may include, but are not limited to, excess local power
+trol system 420 may selectively direct power delivery to the generation at a local station level, excess local power
+behind-the-meter power input system (210 from FIG. 4) 60 generation that a grid cannot receive, local power generation
+from: (i) the power generation unit 1002 alone, (ii) the subject to economic curtailment, local power generation
+energy storage unit 1010 alone, (iii) the local station 1080 subject to reliability curtailment, local power generation
+alone, or (iv) a simultaneous combination of at least two of subject to power factor correction, low local power genera-
+those sources. In any or all cases, the remote master contro! _ tion, start up local power generation situations, transient
+system 420 may act through the other identified control 6s local power generation situations, or testing local power
+systems by issuing directives that instruct the control sys- _ generation situations where there is an economic advantage
+tems to direct power accordingly. to using local bebind-the-meter power generation.
+
+
+===== PAGE 33 of 34 =====
+US 12,206,246 B2
+23 24
+
+FIG. 12 shows a method of dynamic power delivery to a ‘As one example, the energy storage control system 1160
+flexible datacenter using behind-the-meter power in accor- may select the energy storage unit 1010 for power supply
+dance with one or more embodiments of the present inven- and the datacenter control system 220 alone or in conjune-
+tion. At step 1210, one or more control systems, such as tion with the energy storage control system 1160 may enable
+energy storage control system 1160, local station control sand direct behind-the-meter power from the energy storage
+system 410, datacenter control system 220, and/or remote unit 1010 to the behind-the-meter power input system 210,
+master control system 420 may monitor one or more power where the power will be delivered to the one or more
+system conditions, such as those described above. Informa- computing systems 100, When the energy storage unit 1010
+tion regarding the power system conditions may be available becomes depleted, the energy storage control system 1160,
+from, requested from, or sent from the control systems 220, 10 alone or in conjunction with the datacenter control system
+420, 410, and/or 1160, the grid operator 440, or from other 220 may switch to power delivery from the power genera-
+sources stich as sensors or market place information ser- tion unit 1002 or the local station 1080. Other combinations
+vices. Additionally, one more of the control systems 220, are possible as well.
+420, 410, and/or 1160 may determine one or more power Concurrently with any monitoring of energy sources, one
+system conditions by aggregating information and/or calcu- 13. more of the control systems 220, 420, 410, and/or 1160 may
+lating, determining, inferring, or predicting a power system continue to monitor power system conditions at 1210. Look-
+condition. ing again at step 1220, one or more control systems 220,
+
+At step 1220, one or more control systems 220, 420, 410, 420, 410, and/or 1160 may determine, based on one more
+and/or 1160 may determine, based on one more monitored monitored power system conditions and/or an operational
+power system conditions and/or an operational directive 20 directive from another control system 220, 420, 410, and/or
+from another control system 220, 420, 410, and/or 1160 or 1160 or the grid operator 440 that a flexible datacenter
+the grid operator 440 that a flexible datacenter ramp condi-_ ramp-down condition exists. In the ramp-down condition, at
+tion exists. This may be a ramp-up condition which would step 1280 one or more of the control systems 220, 420, 410,
+result in increased power utilization by the datacenter 200 or and/or 1160 will act independently or in conjunction with
+a ramp-down condition which would result in decreased 25 another of the control systems 220, 420, 410, and/or 1160 to
+power utilization by the datacenter 200. direct one or more of the computing systems 100 to stop
+
+In a ramp-up condition, one or more of the control computation operations, or alternatively to slow computa-
+systems 220, 420, 410, and/or 1160 will act independently or __tional operations in order to reduce power. At step 1290, one
+in conjunction with another of the control systems 220, 420, or more of the control systems 220, 420, 410, and/or 1160
+410, and/or 1160 to select one or more energy sources, such 30 may then act independently or in conjunction with another
+as power generation unit 1002, energy storage unit 1010, or of the control systems 220, 420, 410, and/or 1160 to disable
+local station 1080, to supply power or additional power to. power delivery from the one or more energy sources to the
+the computing systems 100 of flexible datacenter 200. The one or more computing systems 100.
+selection may be based on, but is not limited to, power Concurrently with, or in between, other steps of the
+availability at one or more of the energy sources, economic 3s method, one or more of the control systems 220, 420, 410,
+indicators, one or more operational directives, and/or power and/or 1160 may act independently or in conjunction with
+system conditions. Energy selected from power generation another of the control systems 220, 420, 410, and/or 1160 to
+unit 1002 or energy storage unit 1010 is considered behind- determine an energy storage condition at step 1215. The
+the-meter power and energy selected from local station 1080 energy storage condition may be based on the power avail-
+is considered grid (ie., metered) power. As previously 40 ability from the power generation unit 1002, the energy level
+described, selecting behind-the-meter power is preferable to in the energy storage unit 1010, power system conditions,
+selecting grid power due to the reduced cost associated with and operational directive, or any combination of the fore-
+the power and/or other factors such as the ability to accom- going. The energy storage control system 1160, alone or in
+lish power factor correction and to reduce grid congestion. _ conjunction with other control systems 220, 420, 410 may
+
+After selecting one or more energy sources, one or more 45 determine that behind-the-meter power from the power
+of the control systems 220, 420, 410, and/or 1160 will act generation unit 1002 should be stored or not stored in the
+independently or in conjunction with another of the control _ energy storage unit 1010. The energy storage control system
+systems 220, 420, 410, and/or 1160 to direct power from the 1160, alone or in conjunction with other control systems
+energy source(s) to the one or more computing systems 100 220, 420, 410 may then enable or disable behind-the-meter
+of flexible datacenter 200, as illustrated in steps 1240, 1250, so power delivery to the energy storage unit at steps 1225 or
+and/or 1260. Preferably control systems 220 and/or 420, but 1235, as appropriate.
+potentially control systems 1160 and/or 410, will then direct ‘Advantages of one or more embodiments of the present
+one or more of the computing systems 100 of flexible invention may include one or more of the following:
+datacenter 200 to perform computational operations, as One or more embodiments of the present invention pro-
+illustrated in step 1270. 3s vides a green solution to two prominent problems: the
+
+One or more of the control systems 220, 420, 410, and/or exponential increase in power required for growing block-
+1160 may then act independently or in conjunction with chain operations and the unutilized and typically wasted
+another of the control systems 220, 420, 410, and/or 1160 to energy generated from renewable energy sources.
+intermittently, periodically, or continuously monitor the One or more embodiments of the present invention allows
+energy sources at step 1275. In response to information 60 for the rapid deployment of mobile datacenters to local
+obtained during the monitoring or an operational directive, stations. The mobile datacenters may be deployed on site,
+one or more of the control systems 220, 420, 410, and/or near the source of power generation, and receive unutilized
+1160 may act independently or in conjunction with another __behind-the-meter power when it is available.
+of the control systems 220, 420, 410, and/or 1160 to select ‘One or more embodiments of the present invention allows
+anew energy source or combination of energy sources as the 65 for the power delivery to the datacenter to be modulated
+computing system 100 continue to perform computational based on conditions or an operational directive received
+operations. from the local station or the grid operator.
+
+
+===== PAGE 34 of 34 =====
+US 12,206,246 B2
+25 26
+
+One or more embodiments of the present invention may wherein the datacenter control system is configured to
+dynamically adjust power consumption by ramping-up, ‘modulate power delivery to the plurality of computing
+ramping-down, or adjusting the power consumption of one systems based on one or more monitored power system
+‘or more computing systems within the flexible datacenter. conditions or an operational directive;
+
+One or more embodiments of the present invention may s Wherein the datacenter control system is further config
+be powered by behind-the-meter power that is free from ured to act through the energy storage control system
+transmission and distribution costs. As such, the flexible by issuing a directive to instruct the energy storage
+datacenter may perform computational operations, such as fone system to direct power delivery from one or
+hashing function operations, with little to no energy cost. th of the energy storage unit and the power genera-
+
+One or more embodiments of the present invention pro- 10, 4H Unit to the behind-the-meter power input system,
+vides a number of benefits to the hosting local station. The 4,2 {ie System of claim IL. wherein the operational diree-
+local station may use the flexible datacenter to adjust a load, Feinote master control directive, or a arid directive,
+Provide power factor correction, to offload power, oF 3, The system of claim I, wherein the operational diree-
+operate in & manner that invokes a production ix ert ve compases one or more of a dspatchablitydieetive, a
+andlor generates werementa’ revenue 15 forecast directive, or a workload directive, each based on
+
+One or more embodiments of the present invention allows getyalbehind-the-meter power availability or projected
+for continued shunting of behind-the-meter power into a ehind-the-meter power availability.
+storage solution when a flexible datacenter cannot fully 4. The system of claim 1, ‘wheeia monitored. power
+wie excess Benerated behind-the-meter power. ows 20 825% conditions comprises one or more of excess local
+
+. . per: wi ‘generation that the power grid cannot receive, local power
+flexible datacenter can be operational but there is not an generation subject to economic curtailment, local power
+excess genus behind emer ee orer that generation subject to reliability curtailment, local power
+
+will also be recognized by the skilled worker that, in’ generation subject to power factor correction, low local
+addivion to improved efficiencies in controlling Power deliv: 25 power generation, start up local power generation situations,
+ui iat een seer val por sucl i, is ‘farms transient local power generation situations, testing local
+and solar. aes a arrays, to regul th Felent gnes, i sod sta power generation situations, or where there is an economic
+bili ae we more sr arids in the ie control a tT the advantage to using local behind-the-meter power generation.
+lity of such power grids in the implementation of the 5. The system of claim 1, wherein the behind-the-meter
+s s 1m a local station.
+respect to the above-noted embodiments, those skilled in the "6. ‘The system of claim 1, wherein the datacenter control
+ay having the benefit of this disclosure, will innthescne system is funher configured to selectively direct Power
+or embodiments ised s lelivery to t jind-the-meter power input system from:
+ofthe invention as disclosed herein. Accordingly, the scope 3° (the power generation unit alone, (i) the energy storage
+of the invention should be limited only by the appended nit alone, oF (ii) both the power generation unit and the
+claims. energy storage unit simultaneously.
+
+What is claimed is 7. The system of claim §, wherein the datacenter control
+
+1. A system comprising: system is further configured to selectively direct power
+
+an enemy storage unit configured to receive and store “” delivery to the behind-the-meter power input system from:
+
+power Irom a power generation unit, wherein the power (i) the power generation unit alone, (ii) the energy storage
+generation unit generates power on an intermittent Wit alone, (ii) the local station alone, or (iv) a simultaneous
+basis: combination of at least two sources selected from a group
+
+a flexible datacenter comprising: comprising the power generation unit, the energy storage
+
+: 45 ¥
+a behind-the-meter power input system configured to” Unit, and the local station.
+receive behindcthe-meter power from the power gen _® The system of claim 1, further comprising remote
+eration unit and the energy storage unit master control system, wherein the remote master control
+«a power distribution system: ° system is configured to selectively direct power delivery to
+a datacenter control system: and the behind-the-meter power input system from: (i) the power
+a plurality of computing systems 50. generation unit alone, (ii) the energy storage unit alone, or
+an cnergy storage control system configured to: (i) selec-_ Hii) both the power generation unit and the energy storage
+tively enable delivery of the behind-the-meter power Whit simultaneously.
+from the power generation unit to the energy storage _ 9: The system of claim 8, further comprising a remote
+unit Gi selectively enable delivery of the behind-the. ,, ™#ter control system, wherein the remote master control
+meter ‘power from the energy storage unit to the behind- $5 system is configured to selectively direct power delivery to
+the-meter power input system ofthe fexibledatacenter, the behind-the-meter power input system from: (i) the power
+and (iii) selectively enable delivery of the behind-the. __¢ReFation unit alone, (ii) the energy storage unit alone, (iii)
+meter power from ‘the ‘energy storage unit for transmis- the local station alone, or (iv) a simultaneous combination of
+Sion 10a power grid via step-up transformation; jo, At least 0 sources selected from a group comprising the
+wherein the energy storage unit and the flexible datacenter ©” POWer generation unit, the energy storage unit, and the local
+are within a behind-the-meter envelope between the Station.
+power generation unit and the power grid; tees

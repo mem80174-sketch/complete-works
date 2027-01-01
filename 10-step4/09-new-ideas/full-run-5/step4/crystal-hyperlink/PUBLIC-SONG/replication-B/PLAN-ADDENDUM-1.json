@@ -1,0 +1,23 @@
+{
+ "checked_after_freeze": "per-series std in the discovery/confirmation blocks and fraction of non-zero samples (a degeneracy check only; no spectra or test statistics had been computed).",
+ "code_sha256_now": {
+  "repb_common.py": "42c55e68ba42baf031c6510e31b60be84a9dd465f473d8eb883db0b1be678c7b",
+  "repb_lib.py": "9e01903b849a3b6f0257dcc30a7bf6488bcffc9cfd8e3300b6ecc9a66b4d91a4",
+  "stage_null.py": "dbd6e1e6bb5f94c1927f9ea6b74d6c4ab8e271c584b127315f193a6bce6b63f9",
+  "stage_real.py": "e895b2f74e1a68e8c3f804e066f025643c21af7578bfb68ef81f799710fc0650",
+  "stage_tierA.py": "7a684e68811582c4bcb780763ce1781cb1adbe1b306b8d69cd5af678b2f7236f"
+ },
+ "excluded_series": {
+  "NOTE-decay_Th232": "all 2,646,000 samples are exactly 0.0; nothing to analyse"
+ },
+ "n_series_analysed": 43,
+ "plan_sha256_unchanged": "84f80ba33e717bab0e582a62f9d60d4f2dffa25fad5a8cb9be6f85c04ba42c6d",
+ "reason": "First launch of the null run crashed with NaN: one residual array is identically zero and four 'decay_*' arrays are exponentially decaying tails with amplitudes down to 1e-157 in the chosen blocks. To handle this without touching any method, blocks and tierA segments are divided by their own standard deviation before analysis (all statistics are scale-free), and the all-zero array is excluded.",
+ "special_note": "NOTE-decay_K40, decay_U235, decay_U238 (and partly canon_phi) are non-stationary: the residual is the decaying float tail itself (rounded to 0 in the WAV once below half an LSB). Their stationary-noise null is therefore only approximate; they are reported but flagged.",
+ "title": "PLAN ADDENDUM 1 (made AFTER the freeze; methods unchanged)",
+ "trials_factor_update": {
+  "pair_tests": 1806,
+  "tierB_cells": 301,
+  "tierB_total_tests": 2107
+ }
+}

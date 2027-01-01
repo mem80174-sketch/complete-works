@@ -1,0 +1,404 @@
+
+
+===== PAGE 1 of 33 =====
+US 20240400364A1
+as) United States
+a2) Patent Application Publication 1) Pub. No.: US 2024/0400364 Al
+Yutzy et al. (43) Pub. Date: Dec. 5, 2024
+(94) SYSTEMS AND METHODS FOR Publication Classification
+RESTRICTING OPERATION OF A LIFT (51) Im. cL
+DEVICE BOOF 17/00 (2006.01)
+(71) Applicant: Oshkosh Corporation, Oshkosh, WI 5) Boor 114 (2006.01)
+ws) Pc BO6F 17/006 (2013.01); BOF 11/042
+(72) Inventors: Fredric Yutzy, Oshkosh, WI (US); (2013.01)
+Brian Mohiman, Oshkosh, WI (US);
+Nicholas Minnick, Oshkosh, WI(US); (57) ABSTRACT
+Korry Kobel, Oshkosh, WI (US)
+(73) Assignee: Oshkosh Corporation, Oshkosh, WI A lift device includes a chassis, tractive elements, a plat-
+(us) ° form, a lift assembly, a first set of proximity sensors, and a
+controller. The tractive elements are rotatably coupled to the
+(21) Appl. No.: 18/798,444 chassis and support the chassis. The platform is disposed
+above the chassis and includes a deck for supporting an
+(22) Filed: Aug. 8, 2024 operator. The lift assembly couples the platform to the
+chassis and can selectably move the platform between a
+Related U.S. Application Data lowered position and a raised position. The first set of
+aoe . , a oximity sensors are coupled to the platform and detect a
+(63) Continuation of application No. 18/492,735, filed on PxImIY Ser TF
+Oot 38 2023, ney Pat No. 12,103830. which isa distance of an obstacle relative to the platform, The eon-
+° i troller is operably coupled with an alert system and receives
+continuation of application No. 16/576,286, filed on" pled 4 .
+Sen 19. 2019, mee Pat No. 11840433, obstacle detection data from the first set of proximity
+Sep. 19, sensors. The controller selects a subset of the first set of
+(60) Provisional application No. 62/734,192, filed on Sep. proximity sensors to analyze based on an active function of
+20, 2018, provisional application No. 62/819,226, the lift device and determines whether the obstacle is within
+filed on Mar. 15, 2019. the minimum allowable distance.
+nR
+10
+t iu a
+n~
+6 ati 76
+~, [Bek SY PRK?
+CFG ON 150
+6 RSS 70
+SK 64
+EEE EQ 8
+Kn
+62- Ws 64
+ESSER gy
+ORY ~64
+ZED 60
+EGR SS, 64
+oe OEL Li gee
+= oe SSA sm 8
+Py KS Ht
+et |X ORO.
+ol AON an?)
+Pamir) i ae
+50 SR 42 ey
+40
+
+
+===== PAGE 2 of 33 =====
+72 10
+2 rms
+62 Ss Si 70
+nae EX
+~ <S
+ean,
+14x, LSS
+SK 64
+RZ ”
+SO 99 ~ 1 was va
+FIG. 1
+
+
+===== PAGE 29 of 33 =====
+US 2024/0400364 Al Dee. 5, 2024
+15
+that cause the lift assembly 14 to extend, retract, etc.). For distance 802 (i.¢., Al). The object detection manager 1510
+example, the controllable elements 1518 may include any of can provide the value of Al to the control signal generator
+the lift actuators 66, the primary driver 44, the pump 46, 1514.
+motors, engines, hydraulic valves, etc., of the lift device 10. [0109] ‘The control signal generator 1514 receives the
+[0104] The control signal generator 1814 can restrict the Value of Al and determines if the extendable deck 78 is
+operation of one or more of the controllable elements 1518 tended (i.c., if AI-0). If the extendable deck 78 is
+based on the detected object data received from the object ¢Xtended, the control signal generator 1514 may restrict one
+detection manager 1510. For example, if the detected object OF More operations of the lift device 10. For example, if
+data indicates that an object is detected within one of the 4!>0, the control signal generator 1514 may restrict any of
+stop zones 90, the control signal generator 1514 may restrict the extension of the lift assembly 14 (e.g., restrict the
+the lift device 10 from driving in the direction of the object. Platform 16 from being elevated), the retraction of the Tift
+In another example, if an object is detected below the  #ssembly 14 (e.g., restrict the platform 16 from moving
+platform 16, the control signal generator 1514 may restrict twards the ground), driving/steering of the lift device 10
+the lift assembly 14 from being retracted (e.g., restrict the (€-8+ restrict the primary driver from causing the tractive
+platform 16 from being lowered). In yet another example, if *Ssemblies 40 to rotate), until the extendable deck 78 is not
+‘an object is detected above the platform 16 and is substan- __&Xtended (i.e., Al is substantially equal to zero).
+tially at the minimum allowable distance relative to one of
+the ultrasonic sensors 104, the control signal generator 1514 “lett Process
+may restrict extension of the lift assembly 14 (e.g., restrict [0110] Referring now to FIG. 16, a process 1600 for
+the platform 16 from being raised/elevated) detecting objects and alerting an operator of the detected
+[0105] The control signal generator 1514 can also be —_ Object(s) is shown, according to an exemplary embodiment.
+configured to restrict additional user inputs from being Process 1600 includes steps 1602-1626. Process 1600 may
+provided to the controllable elements 1518 if the user input __be repeated throughout operation of the lift device 10.
+would cause the lift device 10 to move or extend in a [0111] Process 1600 includes receiving object detection
+direction towards a detected obstacle. In some embodiments, _ information from one or more proximity sensors (step
+the control signal generator 1514 only restricts additional _ 1602). The one or more proximity sensors may be any of
+user inputs if the detected object is at the minimum allow- lidar sensors (e.g., lidar sensors 114), ultrasonic sensors
+able distance relative to one of the ultrasonic sensors 104 or __(€-8. ultrasonic sensors 104), radar detection devices, laser
+the detected object is at the transition between one of the Fangefinders, sonar detection devices, etc., or any other
+stop zones 90 and one of the warning zones 92/93 and the __ proximity sensors positioned about the lift device 10. Step
+user input would cause the detected object to be within one 1602 can be performed by the controller 1500 or any other
+of the stop zones 90 or within the minimum allowable computing device of the lift device 10.
+distance relative to one of the ultrasonic sensors 104. How- [0112] Process 1600 includes receiving lift assembly
+ever, the control signal generator 1514 may still generateand _extension information (step 1604). The lift assembly exten-
+send control signals to the controllable elements 1518 if the sion information may be received from one of the lidar
+user input would cause the platform 16 and/or the lift device _ sensors 114 (e.g., the lidar sensor 114a) and can indicate a
+10 to move away from the detected object. distance between the lidar sensor 114 and a portion of the
+[0106] The control signal generator 1514 can also use the __¢*tendable deck 78 (.g., protrusion 160) that moves relative
+direction of travel of the lift device 10 to determine if an alert to the lidar sensor 114 with extension of the extendable deck
+should be provided to the user. For example, if an object is___78. Step 1604 may be performed by controller 1500. Spe-
+detected by ultrasonic sensor 104a in front of the lift device __ifically, step 1604 may be performed by the object detection
+10 (eg. in front of the platform 16), but the direction of  ™anager 1510 of the controller 1500. _
+travel of the lift device 10 is in an opposite direction (e.g., [0113] _ Process 1600 includes determining whether or not
+away from the object such that the distance between the __ the extendable deck 78 is extended (steps 1606 and 1608).
+object and the lift device 10 is increasing), the control signal Determining whether or not the extendable deck 78 is
+generator 1514 may determine that an alert should not be _€Xtended can include determining whether or not the extend-
+provided to the user. In another example, if the lift device 19 able deck 78 is fully retracted (ie., Al-0), if the extendable
+is travelling towards an obstacle (e.g.,an obstacle is detected eek 78 is fully extended (ie., Al-1,,..) oF if the extendable
+by ultrasonic sensor 104a in front of the lift device 10 and deck 78 is ata position between fully retracted and fully
+the lift device 10 is travelling in the forwardsipositive y _ Tetracted (i.e, O“ANKI,,,). I'the extendable deck 78 is fully
+direction), the control signal generator 1514 may provide feitacted (ie., Al is substantially equal to 0, step 1608
+alert system manager 1512 with an indication that an alert “NO”), process 1600 proceeds to step 1612. If the extend-
+Should be provided to the user via the alert system 1516, able deck 78 is at least partially extended (ie., AI>O, step
+Y 1608 “YES"), process 1600 proceeds to step 1610. Steps
+[0107] In some embodiments, the control signal generator 4696 and 1608 may be performed by the controller 1500
+1514 ceases restricting certain user inputs (as described in Specifically, steps 1606 and 1608 may be performed by the
+reater detail above) in response to receiving an override Gbject detection manager 1810 and/or the control signal
+command from the HMI 1520. generator 1514 of the controller 1500.
+[0108] The object detection manager 1510 can be config- [0114] If the extendable deck 78 is at least partially
+ured to monitor the extension of the extendable deck 78 extended (or fully extended), one or more operations of the
+using any of the techniques, methods, and functionality as lift assembly 14 and/or one or more operations of the lift
+described in greater detail above with reference to FIG. 8. device 10 are restricted (step 1610). Step 1610 can include
+For example, the object detection manager 1510 can receive _ restricting the extension and the retraction of the lift assem-
+the information from the lidar sensor 114a to determine the bly 14 (such that the platform 16 does not move upwards or
+
+
+===== PAGE 30 of 33 =====
+US 2024/0400364 Al Dee. 5, 2024
+16
+downwards while the extendable deck 78 is extended), tion information received from proximity sensors that detect
+and/or restricting the lift device 10 from being driven. Step _objects/obstacles below the lift device 10 (e.g., below the
+1610 may be performed by controller 1500. Specifically, __ platform 16).
+step 1610 can be performed by the control signal generator [0118] _ Process 1600 includes determining if'an object is in
+1514. Step 1610 can include restricting all operations of the any of the stop zones 90 (step 1616) or if an object is in any
+lift assembly 14 and/or all operation of the lift device 10 of the warning zones 92/93 (step 1618). Step 1616 can
+until the extendable deck 78 is fully retracted. Process 1600 include determining if an object is at a transition between a
+returns to step 1602 in response to performing step 1610. stop zone 90 and an adjacent warning zone 92 or an adjacent
+Steps 1604-1610 may be optional steps. ‘warning zone 93. If an object is within one of the stop zones
+90 or is at the transition between one of the stop zones 90
+[0115] "If the extendable deck 78 is not extended (step and the adjacent warning zones 93 or is at the transition
+1608, “NO”), process 1600 proceeds to determining sensor —_etween one of the stop zones and the adjacent warning zone
+limits (step 1612). Determining the sensor limits (step 1612) 92 (step 1616 “YES”), process 1600 proceeds to step 1620.
+may include determining an area of the stop zones 90 for If'an object is within one of the warning zones 92 or within
+each of the lidar sensors 114, an area of the warning zones __one of the waming zones 93 (step 1618 “YES”), process
+92 for each of the lidar sensors 114, and an area of the 1600 proceeds to step 1622. Steps 1616 and 1618 may be
+warming zones 93 for each of the lidar sensors 114. The performed concurrently. Steps 1616 and 1618 may be per-
+sensor limits may be determined based on information formed by the object detection manager 1510. Process 1600
+received from the lift assembly sensor 115 that indicates a__ Proceeds (0 step 1626 in response to performing step 1618
+degree of extension of the lift assembly 14. For example, the __(-€., in response to “NO” for step 1618).
+longitudinal width 142a can be determined based on the [0119] Process 1600 includes restricting one or more
+distance 304 between the ground and the bottom of the operations of the lift assembly 14 and/or one or more
+platform 16. Step 1612 can be performed by the controller operations of the lift device 10 (step 1620) in response to
+1500. Specifically, step 1612 can be performed by the sensor _ ‘determining that an object is in one of the stop zones 90 or
+limit manager 1508 of the controller 1500. Step 1612 may _*_4 transition between one of the stop zones 90 and an
+include determining (or retrieving) minimum allowable dis-__ *4jacent warning zone 92/93 (step 1616 “YES”). Step 1620
+tances for each of the ultrasonic sensors 104 and/or warning _ 2 include restricting the lift assembly 14 and/or the lift
+ranges for each of the ultrasonic sensors 104 device 10 from moving in the direction of the detected
+_ . . object. However, the lift assembly 14 and/or the lift device
+[0116] Process 1600 includes receiving machine function _19 can still operate to move away from the detected object,
+information (step 1613), according to some embodiments. according to some embodiments. Step 1620 can be per.
+‘The machine function information can be a currently per- formed by the control signal generator 1514 and the con-
+formed operation (¢.g.. a current driving operation such as trollable elements 1518. Process 1600 proceeds to step 1622
+forwards or rearwards motion, a current steering operation in, response to performing step 1620. Step 1622 and step
+indicating a direction of travel of the lift device 10, a current 1620 may be performed concurrently with each other.
+operation of the lift assembly 14 such a raising or lowering 19129] Process 1600 includes providing an alert to a user
+the lift assembly 14, etc.). The machine function information (step 1622) in response to determining that an object is
+can be used to determine which of the object detection present in one of the stop zones 90 (step 1616, “YES") or in
+information should be evaluated to detect the presence of — fesponse to determining that an object is present in any of
+obstacles surrounding the lit device 10. For example, ifthe the warning zones 92/93 (step 1618, “YES"). The alert
+machine function information indicates that the lift device provided to the user may be any of a visual alert, an aural
+10 is driving forwards, the controller 1500 can evaluate the Jer, or a combination of both. The alert may be provided
+object detection information received from proximity sen- {9 the user via the alert system 1516. More specifically, the
+sors that face forwards (e-g., ina direction of travel of the lift visual alert may be provided to the user via visual alert
+device 10), device(s) 1522, and the aural alert can be provided to the
+[0117] Process 1600 includes determining if an object is in user via aural alert device(s) 1524. The type of visual and/or
+any of the stop zones 90 or in any of the warning zones 92, _the type of aural alert can be provided based on a distance
+or in any of the warning zones 93 (step 1614). Step 1616 can _ between the detected object and any of the lift assembly 14,
+be performed based on the object detection information from _the platform 16, and the frame assembly 12. For example, if
+any of the proximity sensors (e.g.. the lidar sensors 114, the an object is detected at the transition between one of the stop
+ultrasonic sensors 104) received in step 1602 and the sensor Zones 90 and an adjacent one of the warning zones 92/93, the
+limits determined in step 1612 (e.g., the defined area of each __ alert provided to the user may be both a visual and an aural
+of the stop zones 90, each of the warning zones 92, and each _alert. In another example, if an object is detected within one
+of the warning zones 93). Step 1614 can be performed by of the warning zones 92/93 but is not at the transition
+controller 1500. Specifically, step 1614 can be performed by _ between the stop zone 90 and the adjacent warning zones
+object detection manager 1510, In some embodiments, step _ 92/93, the alert provided to the user may be only a visual
+1614 includes determining if an object is present in a stop alert or only an aural alert. Process 1600 proceeds to step
+zone or a warning zone based on the received object 1626 in response to performing step 1622.
+detection information and/or based on the machine function [0121] Process 1600 can be repeated (step 1626) over an
+information. For example, if the lift assembly 14 is being __ entire duration of the operation of the lift device 10. Any of
+raised, the controller 1500 may evaluate the object detection _ steps 1602-1626 may be performed concurrently with each
+information received from proximity sensors that are above _other. Process 1600 can be performed in real-time to provide
+the lift device 10. Likewise, if the lift assembly 14 is being _real time alerts to the user during operation of the lifi device
+lowered, the controller 1500 may evaluate the object detec- 10.
+
+
+===== PAGE 31 of 33 =====
+US 2024/0400364 Al Dee. 5, 2024
+17
+Configuration of Exemplary Embodiments body with one another or with the two members or the two.
+members and any additional intermediate members being
+[0122] The present disclosure contemplates methods, sys- attached to one another.
+tems, and program products on any machine-readable media _ [0126] References herein to the positions of elements
+for accomplishing various operations. The embodiments of _(€.g.. “top.” “bottom,” “above,” “below,” “between,” etc.)
+the present disclosure may be implemented using existing are _merely used to describe the orientation of various
+computer processors, or by a special purpose computer elements in the figures. It should be noted that the orienta-
+processor for an appropriate system, incorporated for this or tion of various elements may differ according to other
+another purpose, or by a hardwired system. Embodiments exemplary embodiments, and that such variations are
+within the scope of the present disclosure include program _intended to be encompassed by the present disclosure.
+products comprising machine-readable media for carrying [0127] Also, the term “or” is used in its inclusive sense
+or having machine-executable instructions or data structures (and not in its exclusive sense) so that when used, for
+stored thereon. Such machine-readable media can be any example, to connect a list of elements, the term “or” means
+available media that can be accessed by a general purpose or one, some, or all of the elements in the list. Conjunctive
+special purpose computer or other machine with a processor. language such as the phrase “at least one of X, Y, and Z,”
+By way of example, such machine-readable media can __ unless specifically stated otherwise, is otherwise understood
+comprise RAM, ROM, EPROM, EEPROM, CD-ROM or with the context as used in general to convey that an item,
+other optical disk storage, magnetic disk storage or other term, et. may be either X, Y, Z, X and Y, X and Z, Y and
+magnetic storage devices, or any other medium which canbe —_Z, or X, Y, and Z (ie. any combination of X, Y, and Z).
+used to carry or store desired program code in the form of Thus, such conjunctive language is not generally intended to
+machine-executable instructions or data structures and imply that certain embodiments require at least one of X, at
+which can be accessed by a general purpose or special _least one of Y, and at least one of Z to each be present, unless
+purpose computer or other machine with a processor. When otherwise indicated.
+information is transferred or provided over a network or [0128] It is important to note that the construction and
+another communications connection (either hardwired, arrangement of the systems as shown in the exemplary
+wireless, or a combination of hardwired or wireless) to a embodiments is illustrative only. Although only a few
+machine, the machine properly views the connection as a embodiments of the present disclosure have been described
+machine-readable medium. Thus, any such connection is in detail, those skilled in the art who review this disclosure
+properly termed a machine-readable medium. Combinations __will readily appreciate that many modifications are possible
+of the above are also included within the scope of machine-_(e.g., variations in sizes, dimensions, structures, shapes and
+readable media, Machine-executable instructions include, proportions of the various elements, values of parameters,
+for example, instructions and data which cause a general mounting arrangements, use of materials, colors, orienta-
+purpose computer, special purpose computer, or special tions, etc.) without materially departing from the novel
+purpose processing machines to perform a certain function teachings and advantages of the subject matter recited. For
+‘or group of functions. example, elements shown as integrally formed may be
+. . ° terms“ » constructed of multiple parts or elements. It should be noted
+(0123] "As utilized herein, the terms “approximately”, at the elements and/or assemblies of the components
+‘about”, “substantially”, and similar terms are intended to : of hs
+described herein may be constructed from any of a wide
+have a broad meaning in harmony with the common and Ueseribed Herein. may om
+hav “ pony wi ° “nt Variety of materials that provide sullicient strength or dura-
+accepted usage by those of ordinary skill in the art to which “ joie st
+ore " bility, in any of a wide variety of colors, textures, and
+the subject matter of this disclosure pertains. It should be ‘: Accontingly alt. such: tmodific
+understood by those of skill in the art who review this COmPInations. Accordingly, all’ such’ modifications “are
+‘ " intended 10 be included within the scope of the present
+disclosure that these terms are intended to allow a descrip- ‘ “ 4
+ry . - inventions. Other substitutions, modifications, changes, and
+tion of certain features described and claimed without bets 0 .
+‘ 0 res Clescribed ‘: omissions may be made in the design, operating conditions,
+restricting the scope of these features to the precise numeri- _ “
+the see hese cise and arrangement of the preferred and other exemplary
+cal ranges provided. Accordingly. these terms should be 4 haa . t
+" Br ms S00 embodiments without departing from scope of the present
+interpreted as indicating that insubstantial or inconsequen- nee u ‘he
+disclosure or from the spirit of the appended claim.
+tial modifications or alterations of the subject matter What is claimed iv
+described and claimed are considered to be within the scope i is claimed is:
+of the invention as recited in the appended claims. 1 * in device, comprising:
+. a platform;
+[0124] | It should be noted that the terms exemplary” and a lift assembly configured to selectably move the platform
+“example” as used herein to describe various embodiments between a lowered position and a raised position above
+is intended to indicate that such embodiments are possible the lowered position;
+examples, representations, and/or illustrations of possible a plurality of sensors coupled to the platform, the plurality
+embodiments (and such term is not intended to connote that ‘of sensors comprising:
+such embodiments are necessarily extraordinary or superla- a first sensor coupled at a bottom of the platform at a
+tive examples). first distal end oriented in a downwards direction;
+[0125] The terms “coupled.” “connected.” and the like, as a second sensor coupled at the bottom of the platform
+used herein, mean the joining of two members directly or ata second distal end oriented the downwards direc-
+indirectly to one another. Such joining may be stationary tion, the second distal end opposite the first distal
+(eg. permanent, etc.) or moveable (e.g., removable, releas- end;
+able, etc.). Such joining may be achieved with the two a third sensor positioned on a first rail of the platform
+members or the two members and any additional interme- at a comer between a first lateral side of the platform
+diate members being integrally formed as a single unitary and the first distal end of the platform, the third
+
+
+===== PAGE 32 of 33 =====
+US 2024/0400364 Al Dee. 5, 2024
+18
+sensor oriented partially downwards and partially lift device produces a sound at the rear end of the lift device
+towards the second distal end of the platform; and as the aural alert or the controller activates a visual alert
+a fourth sensor positioned on a second vertical rail of device at the rear end of the lift device such that the visual
+the platform at a corner between a second lateral side alert device emits a light at the rear end of the lift device as
+of the platform and the second distal end of the the visual alert,
+platform, the fourth sensor oriented partially down- 9. The lift device of claim 4, further comprising a plurality
+wards and partially towards the first distal end of the of ultrasonic sensors coupled to the platform, wherein the
+platform, plurality of ultrasonic sensors are configured to detect a
+2. The lift device of claim 1, further comprising a con- distance of an obstacle relative to a portion of the platform
+troller operably coupled with an alert system and configured _and provide obstacle detection data, wherein the controller
+to receive obstacle detection data from the plurality of is configured to increase a size of the stop zone or the
+sensors, wherein the controller is configured to provide an warning zone based on an extension of the lift assembly.
+alert indication to the alert system in response to determin 10. A method for providing an alert for a lift device and
+ing that an obstacle is within a minimum allowable distance restricting operation of the lift device, the method compris-
+from the lift device, wherein the controller is configured to. ing:
+(a) select a subset of the plurality of sensors to analyze based receiving object detection data from one or more sensors,
+on an active function of the Tift device and (b) determine the one or more sensors comprising a first’ sensor
+whether the obstacle is within the minimum allowable positioned at a bottom of a platform of the lift device
+distance from the lift device based on the obstacle detection on a first distal end, the first sensor oriented in a
+data from the subset of the plurality of sensors. downwards direction, a second sensor positioned at the
+3. The lift device of claim 1, wherein the fourth sensor is bottom of the platform of the lift device on a second
+configured to monitor an amount of extension or retraction distal end, the second sensor oriented in the downwards
+of an extendable deck that is configured to extend from the direction, a third sentor positioned on a rail of the
+first distal end of the platform. platform at a corner between a first lateral side of the
+4, The lift device of claim 1, wherein a controller is platform and the first distal end of the platform, the
+configured to define a stop zone and a warming zone based third sensor oriented partially downwards and partially
+on obstacle detection data received from the plurality of towards the second distal end of the platform, and a
+sensors, fourth sensor positioned on a second rail of the plat-
+5. The lift device of claim 4, wherein the controller is form at a comer between a second lateral side of the
+configured to restrict an operation of the lift device in platform and the second distal end of the platform, the
+response to determining that an obstacle is present in the fourth sensor oriented partially downwards and par-
+stop zone and the warning zone. tially towards the first distal end of the platform;
+6. The lift device of claim 5, wherein the controller is detennining if an obstacle is present in a stop zone ot a
+configured to: . . ‘warning zone using the object detection data; and
+restrict a forwards driving operation of the lift device in in response to determining that the obstacle is present in
+response to determining that the obstacle is present in the stop zone, restricting one or more operations of a
+a stop zone in front of the lift device; . lift assembly of the lift device and the lift device.
+restrict a rearwands driving ron of te lift device in 11. The method of claim 10, further comprising, in
+response 10 determining {hat the obstacle is Present IN’ response to determining that the obstacle is present in the
+a stop Zone rearwards of the lift device; and warming zone, operating at least one of an alert light or an
+restrict an extension operation of the lift assembly in ajo speaker such that the alert light emits a light as a visual
+response to determining that the obstacle is present ajert or the alert speaker produces a sound as an aural alert.
+within or at a predetermined distance above the plat-
+form. 12. The method of claim 10, wherein the one or more
+7. the tit device of claim 4, wherein, in res sensors comprise a first plurality of sensors and a second
+: im 4, in response 10 piurality of sensors, wherein the first plurality of sensors are
+determining that an obstacle is present in at least one of the PUfality wi St plurality’
+
+\ coupled with the platform of the lift device and are oriented
+stop zone and the warming zone, the controller operates at FOURS WIN te ian ae tee cecund phicality of
+least one of an alert light or an alert speaker of an alert 1 tHe downwards direction, wherein the second plurality o
+
+{oF a : uupled with the platform of the lift device and
+system such that the alert light emits a light as a visual alert. SCS0"S are coup! the platform 0”
+he alert speaker produces. sound ay an aural alert are oriented along a longitudinal axis of the platform or in
+on sPeaker produces j a direction at least partially upwards, wherein the first
+8. The lift device of claim 7, wherein in response 10 biuratity of sensors are the first, second, third, and fourth
+detecting that the obstacle is present in a warning zone in F.'s0y © soos
+front of the lift device, the controller activates atleast one of et Or nim 10, fart ‘sing deter
+an aural alert device at a front end of the lift device such that soe ere et npnsing, ler
+the aural alert device at the front end of the lift device mining a first and second sensor limit value that define the,
+produces a sound at the front end of the lift device as the 1. Zone and te Warning Zone for 4 corresponding one 0!
+aural alert or the controller activates a visual alert device at K€ ONE OF MOTE SENSOS.
+the front end of the lift device such that the visual alert 14. The method of claim 10, wherein the stop zone is an
+device at the front end of the lift device emits a light at the fa below the platform of the lift device, and the warning
+front end of the lift device as the visual alert, wherein in zone is areas adjacent the stop zone.
+response to detecting that the obstacle is present in a warning 15. An obstacle detection system for a lift device, the
+zone rearwards of the lift device, the controller activates at _ obstacle detection system comprising:
+least one of an aural alert device at a rear end of the lift a first sensor at a first end of a deck at a bottom of a
+device such that the aural alert device at the rear end of the platform and oriented in a downwards direction;
+
+
+===== PAGE 33 of 33 =====
+US 2024/0400364 Al Dee. 5, 2024
+19
+
+a second sensor at a second end of the deck at the bottom in response to determining that the obstacle is within the
+of the platform and oriented in the downwards direc- ‘warning zone, operate at least one of an alert light such
+tion; that the alert light emits a light as a visual alert or an
+
+a third sensor positioned on a first vertical rail of the alert speaker such that the alert speaker produces a
+platform at a corner between a first lateral side of the sound as an aural alert;
+platform and a first distal end of the platform, the third in response to determining that the obstacle is within the
+sensor oriented partially downwards and_ partially stop zone, restrict one or more operations of the lift
+towards a second distal end of the platform; and device.
+
+a fourth sensor positioned on a second vertical rail of the 17. The obstacle detection system of claim 18, wherein
+platform at a comer between a second lateral side of the __the controller is configured to determine if an extendable
+platform and the second distal end of the platform, the deck of the platform is extended or retracted based on the
+fourth sensor oriented partially downwards and par- obstacle detection data received from at least one of the first
+tially towards the first distal end of the platform; and sensor, the second sensor, the third sensor, or the fourth
+
+a controller operably coupled with an alert system, sensor.
+wherein the controller is configured to limit operations 18. The obstacle detection system of claim 16, wherein
+of the lift device based on obstacle detection data the controller is configured to restrict one or more lift or
+obtained from the first sensor, the second sensor, the driving operations of the lift device in response to deter-
+third sensor, and the fourth sensor. mining that an extendable deck of the platform is extended
+
+16. The obstacle detection system of claim 15, wherein 19. The obstacle detection system of claim 15, wherein
+
+the controller is configured to: the controller is configured 10 adjust a stop zone and a
+
+receive obstacle detection data from the first sensor, the Waming zone based on the obstacle detection data or a
+‘second sensor, the third sensor, and the fourth sensor degree of extension of a lift assembly of the lift device.
+
+determine a position of an obstacle relative to the lift 20. The obstacle detection system of claim 15, wherein
+device: the first sensor, the second sensor, the third sensor, and the
+
+determine if the obstacle is within a warning zone or a furth sensor are distance sensors.
+stop zone; wees

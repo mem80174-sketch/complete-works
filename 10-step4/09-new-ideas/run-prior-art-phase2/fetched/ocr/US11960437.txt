@@ -1,0 +1,444 @@
+
+
+===== PAGE 1 of 26 =====
+US011960437B2
+az United States Patent (10) Patent No.: US 11,960,437 B2
+Han et al. (45) Date of Patent: Apr. 16, 2024
+(54) SYSTEMS AND METHODS FOR (56) References Cited
+MULTI-BRANCH ROUTING FOR © pares , .
+INTERCONNECTED CHIP NETWORKS, U.S, PATENT DOCUMENTS
+7.840.914 BI* 11/2010 Agarwal GOGF 8/451
+(71) Applicant: ‘T-Head (Shanghai) Semiconductor 716/102
+Co., Ltd., Shanghai (CN) 10,580,190 B2 3/2020 S.
+10,635,631 B2 4/2020 Hutton et al
+10,915,328 B2 2/2021 Pearce et al
+(72) Inventors: Liang Han, Campbell, CA (US); 11,093.27 B2 82021. Sankaran etal
+‘Zou, Shanghai (C 211/334 B2 122021 Lin etal
+‘Yunxlao Zou, Shanghai (CN) 11354135 B2 62022. Qin et al
+11/487,541 B2 11/2022 Cosbal etal
+(73) Assignee: ‘T-Head (Shanghai) Semiconductor 11,693,691 B2 7/2023. Sankaran etal
+Co. Ltd., Shanghai Free Trade Area 2002/0199017 A1* 122002 Russell Hat 45722
+(CN) 2008/0285562 A1* 11/2008 Scott HO4L 45/28
+370/392
+(*) Notice: — Subject to any disclaimer, the term of this 2010/0325257 Al* 12/2010 Goel vo vn
+patent is extended or adjusted under 359517985169 AL 1022017 Ravindran et al *
+USCC, 154(b) by 0 days 20190122418 AL 42019 S.
+20190138890 Al 5/2019 Liang et al
+201910258796 AL® $2019 Paczkowski GO6F 9/54
+(21) Appl. No.: 17/866,345 20190294575 Al*® 9/2019 Dennison GO6F 9/3877
+202010192676 Al 6/2020 Pearce et al
+(22) Filed: Sul. 15, 2022 (Continued)
+Primary Examiner — Jacob Petranek
+(65) Prior Publication Data 67) ABSTRACT
+5 ‘A system includes a high-bandwidth inter-chip network
+US 2023/0267095 Al Aug. 24, 2023 (ICN) that allows communication between parallel process-
+ing units (PPUs) in the system. For example, the ICN allows
+(1) Inch a PPU to communicate with other PPUs on the same
+°”  GO6F 938 (2018.01) compute node or server and also with PPUs on other
+COGF 18/78 (200601) compute nodes or servers. In embodiments, communication
+; : may be at the command level (e.g., at the direct memory
+(52) U.S. CL. access level) and at the instruction level (e.g., the finer-
+Pc G06F 15/7807 (2013.01); GO6F 9/3885 grained load/store instruction level). The ICN allows PPUs
+(2013.01) in the system to communicate without using a PCle bus,
+(58) Field of Classification Search thereby avoiding its bandwidth limitations and relative lack
+CPC venues GOOF 9/3885; GO6E 15/7807; GO6F Of speed. The respective routing tables comprise information
+15/7825: GO6E 15/80 of multiple paths to any given other PPU.
+See application file for complete search history 17 Claims, 12 Drawing Sheets
+system zon
+INTERCONNECT 252 INTERCONNECT 254
+Z
+ae =
+fen
+Elles, SERVER, etc) Ht [hog i. SERVER we nz
+peut | eee | Puna | | | peu | eee | peu
+= |
+BUY) | Ey] )
+2
+NETWORK
+
+
+===== PAGE 2 of 26 =====
+US 11,960,437 B2
+Page 2
+(56) References Cited
+U.S. PATENT DOCUMENTS.
+
+202010249957 AL 8/2020 Qin et al
+
+20200401440 Al 12/2020 Sankaran et al
+
+2021/0081198 Al 3/2021 Corbal et al
+
+20220164218 AL 5/2022 Sankaran et al
+
+2023/0083705 Al 3/2023 Corbal et al
+
+2023/0089800 AL* 3/2023 Chadalavada .... GOIR 31/3177
+
+nana
+* cited by examiner
+
+
+===== PAGE 22 of 26 =====
+US 11,960,437 B2
+15 16
+
+upon a physical address (PA). A hashing function can be With reference again to FIG. 7, data 751 and 759 are
+applied to better balance accesses with strides. forwarded via egress port 2 on link 731, with data 751
+
+FIG. 7 is a block diagram of an exemplary portion of a associated with flow ID “Flow-A” and data 759 associated
+communication network 700 in accordance with one — with flow IDF. Data $52 and 753 are forwarded via egress
+embodiment. Communication network 700 includes PPU 5 port 3 on link 732, with data 752 associated with flow ID
+701, 702, 703, 704, 705, and 706. PPU 701 is communica- —“FJow-B” and data 753 associated with flow ID “Flow-C”.
+tively coupled to PU 705 via links 711 and 712. PPU 702 ata 754 and 757 are forwarded via egress port 5 on link
+is communicatively coupled to PPU 704 via links 713 and _ ated wil ow «
+
+733, with data 754 associated with flow ID “Flow-D” and
+
+714. PPU 703 is communicatively coupled to PPU 704 vis . ‘es Plow." Ins
+4 i ea to data 757 associated with flow ID “Flow-E”. In some
+link 171 and 719, PPU 704 is communicative coupled to ,, Ci bodimente by adding up the source PPU ID the syet
+PPU 708 via path 771. PPU 705 is communicatively lined to 1° pmbociments, by nena up the Tource Pi Tecate
+PPU 706 via links 731, 732, and 733. Links 711, 712, 713, 18 giving some offset to a flow ID so that different source
+714, 717, and 179 communicate data 751, 752, 753, 754, flows will start from a different linkage. However, the
+757, and 759 respectively. Link 731 communicates data 759 workload may not be well balanced.
+and 751. Link 732 communicates data 753 and 752. Link Insome embodiments, using more PA bits for interleaving
+733 communicates data 757 and 754. 1s can improve workload distribution and balance. FIG. 8
+
+Insome embodiments, relay PPU 705 receives RR ingress illustrates an example of different workload balancing based
+data from PPUs 701, 702, 703, and 704 and forwards the upon different number of PA bit interleaving in accordance
+data to PPU 706. With respect to forwarding information to with one embodiment. The tables 810 and 820 illustrate the
+PPU 706, a PPU 705 looks up the entry for destination PPU different workload distribution between 2 bit interleaving,
+706 to determine which egress ports are available. In some 20 and 3 bit interleaving over three communication links (e.g.,
+embodiments, a routing table includes information on the A, B, C, etc.). In some embodiments, the bits that are
+topology of connections between chips or PPUs. Table 2 is interleaved are the least significant bits of an address. The
+a lock diagram of an exemplary a portion of a routing table bottom table shows the same information but in a different
+used by PPU 705 for communications to destination PPU table format that provides a more instinctive indication of
+706. the better workload balance of the three bit interleaving
+
+TABLE 2
+Egress Egress Egress Egress Egress Egress Egress
+DestPPU_ID 0 t 2 3 4S
+06 ° ° er ee er
+
+‘The routing table indicates that egress ports 2,3, and S are ** compared to the two bit interleaving. The interleaving
+available to forward the information to PPU 706. After pattern repetition in the table 810 are indicated by references
+determining the ports that are available, PPU 705 then 811A, 812A, and 813A in the top table and corresponding
+utilizes “smart” features to determine which egress port to 811, 812B, and 813 B in the bottom table. The interleaving
+send the data on headed to destination PPU 706. 4 Patter repetition in the table 820 is indicated by references
+__ In some embodiments, there is a unique flow ID that ~~ gq1A in the top table and corresponding 821B in the bottom
+includes the destination information ID (e.g., PPU 706, etc.)
+in table.
+The flow ID is used to determine witch of the available . .
+
+" i In some embodiments, routing schemes utilize routing
+egress ports a communication packet is forwardedon.Inone in Some embodi routing scl
+exemplary implementation, a flow ID is unique locally. In __ Wébles and destination physical address interleaving. A rout-
+fone exemplary implementation, a globally unique ID is 45 ing scheme ata source PPU can include a flow ID is assigned
+established by adding an indication of a source PPU to the based upon interleaving a physical address into a minimum
+flow ID. In some embodiments, a first source uses the first’ link number indication (eg. PA-inter into
+linkage and a third linkage, a second source uses a second Min ink—>flowid, etc.). A routing scheme at a relay PPU.
+linkage and the third linkage, and a third source uses the can include an interleaving with flow ID and source ID (e.g.,
+third linkage and the first linkage (e.g., see FIG. 7 Tinks 731. 50 jnrorlea arn
+
+s . i interleaving with flowid=sreid, etc.).
+
+732, and 733 communicating information from first source odimments, « PPU inchades a routing table that
+PPU 701, second source PPU 702 and third source PPU 703, in some embodiments, a includes a routing table that
+etc.). In one exemplary implementation, the six traflic flows iS wee kad oon modules of whe PPU rc 'N subsys-
+are overall balanced. tem (e.g., 230, etc.). In one exemplary implementation,
+Table 3 is not a routing table, but rather an exemplary when a PPU is acting as a source PPU, an ICN subsystem
+illustration showing an association of data flows to egress °° communication control block (e.g., 232, etc.) utilizes the
+ports after a relay routing algorithm selects the egress ports routing table to forward a message. In one exemplary
+for particular flows of data. implementation, when a PPU is acting as relay PPU, an ICN
+TABLE 3
+Egress Egress Egress Hgress gress Egress Egress
+DestPPU_ID 0 1 2003 4 8 6
+706 0 ° ee
+Flow-A Flow-B Flow-D
+Flow-F Flow-C Flow-E
+
+
+===== PAGE 23 of 26 =====
+US 11,960,437 B2
+17 18
+subsystem switch (¢.g., 234 etc.) utilizes the routing table to destination; and establishing a routing selection based upon.
+forward a message. In one exemplary implementation, an the flow ID, the number of possible egress ports, and the
+ICN subsystem communication control block (e.g., 232, minimum links path.
+etc.) implements a first algorithm that utilizes the routing In block 930, the communication packet is received at a
+table to forward a message. In one exemplary implementa- 5 destination parallel processing unit (PPU). In some embodi-
+tion, when a PPU is acting as relay PPU, an ICN subsystem ments, the source PPU and destination PPU are included in
+switch (e.g., 234 etc.) implements a second algorithm that respective ones of a plurality of processing units included in
+utilizes the routing table to forward a message. The first and network, wherein a first set of the plurality processing
+second algorithm can be different. The first algorithm can cores are included in a first chip and a second set of the
+include: 10 urality processing cores are included in a second chip, and
+Port id-mapping(Flow id %/MinL.ink) wherein the plurality of processing units communicates over
+and the second algorithm can include: a plurality of interconnects and corresponding communica-
+, ; tions are configured in accordance with the static pre-
+<toncmaminge FOU Ie fow_IDP% mm po 16 determined routing tables
+° In some embodiments, exemplary communication
+In one exemplary implementation, when a PPU is acting method 900 further comprises balancing the forwarding of
+as a relay PPU, an indication of an egress port selection for the communication packet, including distributing the com-
+the relay can be expressed as the second algorithm. munication packet via physical address based interleaving.
+FIG. 9 is a flow chart of an exemplary communication "YY svement to the above-described parallel datatlo
+‘method 900 in accordance with one embodiment. 29 An improvement to the above-described parallel dataflow
+Tn block 910, a setup operation is performed, including "ting may comprise including information of a next PPU
+forming routing tables. The routing tables can include a if @ routing table. The next PPU may be a preferred
+static pre-determined routing table. In one exemplary imple- intermediate PPU, selected for use in routing to a final
+‘mentation, at setup time a driver walks through the topology ,_ ‘“estination PPU via one or more intermediate PPU(s).
+gathering information to include in the routing tables. The 7° _ Referring once again to FIG. 6, there are two exemplary
+routing tables can include an indication of the number of paths from PPU 610 to PPU 615. A first path is from PPU
+‘minimum links in the path to the destination PPU. In some _ 610 via PPU 614 to PPU 615. A second path is from PPU
+embodiments, some of the routing links may be disabled so 610 to PU 611 to PPU 615. In general, there may be a
+that each destination PPU entry in the table has a number of | plurality of paths. Further, there are multiple links available
+available egress ports equal to the number of minimum links *° between PPU 610 and PPU 611, e.g., links 631 and 632, as
+in a communication path (e.g.. #ePort=#MinL ink, etc.). well as multiple links between PPU 614 and PPU 615, e.g.,
+In block 920, a communication packet is forwarded from links 633 and 634. In some embodiments, a PPU includes a
+‘a source parallel processing unit (PPU). In some embodi- routing table comprising additional information of a next
+‘ments, the communication packet is formed and forwarded PU. In some embodiments, a routing table may have the
+in accordance with the static pre-determined routing tables. _ following configuration:
+TABLE 4
+Egress Egress Egress Egress Egress Egress Egrcse
+DaPPU NwPPU OTS
+RUS chnEN 0 1 0 1 0 0 0
+branch 1 2
+1D
+any
+rminkink 1 1
+(1) Flow 1 Flow 2
+In some embodiments, a communication packet is for- It is appreciated that the minimum link between PPU 610
+warded based upon a routing scheme. In one exemplary and PPU 615 is two. For example, there are two paths from
+implementation, a routing scheme at the source PPU is *° PPU 610 to PPU 615, e.g., PPU 610 to PPU 614 to PPU 615,
+determined by: creating a flow ID associated with a unique and PPU 610 to PPU 611 to PPU 615. However, if both links
+communication path through the interconnects, wherein the 631 and 632 are utilized to send data from PPU 610 to PPU
+flow ID is established by hashing a selected number of bits 615, the overall data flow will jam in PPU 611, as the link
+in the physical address; utilizing a corresponding one of the ,. 671 from PPU 611 to PPU 615 is a single link, and cannot
+routing tables to ascertain a minimum links path to a” carry all the data on the two links 631 and 632.
+destination; and establishing a routing selection based upon ‘Thus, the routing algorithm should also have information
+the flow ID and the minimum links path. In one exemplary of how many links are available from source to destination,
+implementation, a routing scheme at the relay PPU includes e.g., PPU 610 to PPU 615 in this example.
+selecting an egress port, wherein selection of the egress port go In some embodiments, each chip/PPU has 7 ports and a
+includes: creating a flow ID associated with a unique com- bit is set to indicate whether the port is available/should be
+munication path through the interconnects, wherein the flow _used for routing a packet. In some embodiments, a bit is set
+ID is established by hashing a selected number of bits in the __ to logical 1 to indicated the egress port is available and a
+physical address; mapping a source PPU ID and the flow ID; logical 0 to indicate the egress port is not available. In one
+determining the number of possible egress ports available os exemplary implementation, the system may support up to
+based upon the mapping: utilizing a corresponding one of 1024 chips/PPUs and a routing table may have a correspond-
+the routing tables to ascertain a minimum links path to a ing number of entries from each source PPU. For example,
+
+
+===== PAGE 24 of 26 =====
+US 11,960,437 B2
+
+19 20
+a source PPU may reach up to 1023 destination chips/PPUs. FIG. 10 illustrates a flow chart of an exemplary parallel
+Each entry corresponds to a communication from the asso- communication method 1000, in accordance with embodi-
+
+ciated source PPU to a specific destination PPU. For the ments of the present invention.
+example table above, the routing table indicates which of the In 1010, a setup operation is performed, including creat-
+7 egress ports are available/should be used to communicate Sing routing tables. The routing tables can include a static
+with PPU4 and PPUS. The routing table may include a field PFe-determined routing table. In one exemplary implemen-
+for a minimum link indication associated with to commu- ‘ation, at setup time a driver walks through the topology
+nications to an indicated destination PPU. Although there 8#thering information to include in the routing tables. The
+‘may be multiple paths with multiple hops, In some embodi- _ Puting tables can include an indication of the number of
+ments the minimum link number is a narrowest path 10 minimum links in the path to the destination PPU. In some
+Yor example, in the above routing Table 4 exemple, for ¢Mbodiments, none of the routing links are disabled. In
+
+ple, in the above routing Table 4 example, for
+some embodiments, a PPU includes a routing table com-
+destination PPU-S, ports 1 and 3 are enabled, e.g., have a i a "
+
+4 an 8 ha prising additional information of a next PPU, e.g., in a
+routing table entry of “1.” As more than one port is available forwarding chain. In some embodiments, the routing table
+for potentially sending information, a “branchID” entry is 5 includes information of how many links are available from
+added to the routing table. ‘a source to a destination In some embodiments, a routing
+
+In addition, a minimum link, eg., “minLink,” entry is table comprises information of multiple paths from a source
+added to the routing table to identify the minimum link for ppU toa destination PPU, including, for example, a plurality
+a source and destination pair. For example, the path from of intermediate PPU(s), one or more of which may be
+PPU 610 to PPU 615 has a minimum link of one. For 20 identified as a “next PPU” in a routing table.
+example, the path from PPU 610 to PPU 615 via PPU 611 In 1020, a plurality of communication packets are for-
+‘must traverse link 617 having a width of one. Similarly, the warded from a source parallel processing unit (PPU). In
+path from PPU 610 to PPU 615 via PPU 614 must traverse accordance with embodiments of the present invention, at
+link 661 having a width of one. least two of the plurality of communication packets are
+
+Some embodiments of the present invention may indicate 25 forwarded from different ports of the source PPU. In some
+fa link eg, link 632, as unavailable/not enabled. For embodiments, at least two of the plurality of communication
+example, since a minimum link for a transmission from PPU _ packets are forwarded on different paths to the destination
+610 to PPU 615 via PPU 611 is one, link 632 may be PU. In some embodiments, at least two of the plurality of
+considered redundant, and this indicated as not enabled. As __ Communication packets are received and forwarded by dif
+previously described, using both link 631 and 632 may 30 ferent relay PPUs on their journey to a destination PPU. In
+create a jam as link 671 is unable to transfer the amount of one embodiment, each of the plurality of communication
+data supplied by links 621 and 632 in combination. packets are formed and forwarded in accordance with the
+
+In accordance with embodiments of the present invention, __ static pre-determined routing tables.
+tno links of a path are permanently indicated as not available In one embodiment, the plurality of communication pack-
+in a routing table. For example, both links 631 and 632 may 35 ets is forwarded based upon a routing scheme. In one
+be enabled fora data transmission from PPU 610 to PPU 615. ¢xemplary implementation, a routing scheme at the source
+via PPU 611. A routing algorithm may dynamically select PPU is determined by: creating a flow ID associated with
+‘one of either link 631 or link 632 for a given packet on its multiple communication paths through the interconnects. In
+way to PPU 615. Since the minimum link for PPU 610 to some embodiments, one or more of the plurality of com-
+PPU 615, only one of link 631 or link 632 will be selected, 4° munication packets progress from a source PPU to a relay
+Transmission of a second packet from PPU 610 to PPU 615 PPU.
+may again select either link 631 or link 632. In one exemplary implementation, a routing scheme at a
+
+For example, a first packet is sent from PPU 610 to PPU relay PPU includes selecting an egress port for each of the
+615 via PPU 611 over link 631. A second packet is sent from _Plurality of communication packets, wherein selection of the
+PPU 610 to PPU 615 via PPU 611 over link 632. The first 45 ¢gress port includes: creating a flow ID associated with a
+and second packets may be transmitted in parallel and/or Unique communication path through the interconnects,
+overlap, maximizing the available bandwidth of links 631 Wherein the flow ID is established by hashing a selected
+and 632, in contrast to embodiments that indicate a link is number of bits in the physical address; mapping a source
+not available/not enabled. Such embodiments may enable, _ PPU ID and the flow ID; determining the number of possible
+for example, multiple processes, e.g., running on PPU 610, 5° egress ports available based upon the mapping; utilizing a
+to fill both links 631 and 632, rather than waiting ona single Corresponding one of the routing tables to ascertain a
+process to create packets, eg., at a rate less than the minimum links path to a destination; and establishing a
+available bandwidth for both links 631 and 632 routing selection based upon the flow ID, the number of
+
+‘The following is exemplary pseudo code for implement- _ Possible egress ports, and the minimum links path.
+ing a multi-branch routing system: 55 In 1030, the plurality of communication packets are
+
+received at a destination parallel processing unit (PPU). In
+one emboctiment, the source PPU and destination PPU are
+‘0, Generates mum_MinkLink_Sre2Dst fow_ids according to PA included in respective ones of a plurality of processing units
+urn_Minliak_S2Ds = sn nn_Minliak in ach eet brate)sineluded in a network, wherein a first set of the plurality
+Infor etch brach set # inLink Pons ou of eFora_thieBnack; 6% PrOcessing cores are ineluded ina first chip and a second set
+mene into a candidate ePor list of the plurality processing cores are included in a second
+/2, select an ePort from candicate_ePort_list chip, and wherein the plurality of processing units commu-
+ePort_id_local = $ rePPU_id + fow_id) % nicates over a plurality of interconnects and corresponding
+eee nee sacertt ae ‘communications are configured in accordance with the static
+
+‘ePort_id = the id of the * ePort_id_local th in thisBranch’s ¢PortList 65 pre-determined routing tables.
+———————————————————————_ in some embodiments, at least two of the plurality of
+communication packets traverse different paths fiom the
+
+
+===== PAGE 25 of 26 =====
+US 11,960,437 B2
+
+21 22
+source PPU to the destination PPU. In some embodiments, 5. A system of claim 1, wherein the respective routing
+at least two of the plurality of communication packets are tables are:
+received by different relay PPUs, and forwarded to the static and ;
+
+4 predetermined in between execution of the
+eee inte crbotiants acon tothe present die 5  cosfiguration and setup operations ofthe communica
+closure provide an improvement in the functioning of com- on capabilities of the ICN and the plurality of PPUs;
+puting systems in general and applications such as, for an
+example, neural networks and Al workloads that execute on _—re-configurable as part of ICN configuration and setup
+such computing systems. More specifically, embodiments operations of the communication capabilities of the
+
+puting, sys specifically, pe f the ipabili f the
+
+according to the present disclosure introduce methods, pro- 10 ICN and the plurality of PPUs, wherein the setup
+gramming models, and systems that increase the speed at operations include loading and storing the respective
+which applications such as neural network and AI workloads routing tables in registers of an ICN subsystem
+may be operated, ty increasing the speeds at which memory included in the PPU.
+access requests (e.g., read requests and write requests) . ; ; 7
+between elements of the system are transmitted and resultant 15 __ 6: Processing system of claim 5, wherein the respective
+data transfers are completed. routing tables comprise information of a next PPU in a
+
+While the foregoing disclosure sets forth various embodi- TUNE sequence.
+ments using specific block diagrams, flowcharts, and 7. A system of claim 1, wherein the PPU is included in a
+examples, each block diagram component, flowchart step, first set of the plurality of PPUs and the first set of the
+operation, and/or component described and/or illustrated 20. plurality of PPUs is included in a first compute node, and a
+herein may be implemented, individually and/or collec- second set of the plurality of PPUs is included in a second
+tively, using a wide range of configurations. In addition, any node of the plurality of PPUs.
+disclosure of components contained within other compo- __g, 4 system of claim 5, wherein the respective ones of the
+nents should be considered as examples because many other —_piyrality of parallel processing units include respective ones
+architecture may be implemented to achieve the same fune- 25 Of the routing tables
+tionality, in accordance with embodiments of the present ‘
+invention, 9. A system of claim 5, a respective one of a plurality of
+
+“Although the subject matter has been described in lan- _ Patallel processing units is considered a source PPU when a
+uage specific to structural features and/or methodological Communication originates at the respective one of a plurality
+fete it to be understood that the subject matter defined in. 30. Parallel processing units, a relay PPU when a communi-
+ihis disclosure is not necessarily limited to the specific <tlon passes through the respective one of a plurality of
+features or acts described above. Rather, the specific features Parallel processing units, or a destination wien @
+and acts described above are disclosed as example forms of communication ends at the respective one of a plurality of
+implementing this disclosure parallel processing. units
+
+Embodiments according to the invention are thus 35 10. A system of claim 7, wherein respective ones of the
+
+described. While the present invention has been described in plurality of interconnects are configured for multi-flow
+particular embodiments, the invention should not be con- balancing, wherein the source PPU supports parallel com-
+strued as limited by such embodiments, but rather construed munication flows up to a maximum number of links between
+according to the following claims the source PPU and the destination PPU.
+
+What is claimed is: 40 11. A system of claim 7, wherein respective ones of the
+
+1. A system comprising: . plurality of interconnects are configured for many-flow
+
+a plurality of parallel processing units (PPUs) included in halancing, wherein a relay PPU runs routing to balance
+«it cp, eae ofthe PPUs ncuding flows among egresses.
+
+a plurality of processing cores; vcati sei
+
+a plurality of memories, wherein a first set of the 45124 communication method comprising: ,
+memories couple to a first set of the plurality of performing a setup operation including creation of static
+processing cares; and pre-determined routing tables;
+
+a plurality of interconnects in an inter-chip network (ICN) forwarding a communication packet from a source par-
+configured to communicatively couple the plurality of allel processing unit (PPU), wherein the communica-
+PPUs, 50 tion packet is formed and forwarded in accordance with
+
+wherein each of the PPUs is configured to communicate the static pre-determined routing tables;
+over the ICN in accordance with respective routing receiving .
+
+: “spect 1g the communication packet at a destination par-
+fe carers woe and reside in registers included in allel processing unit (PPU);
+
+wherein the respective routing tables comprise informa- ss Wherein the source PPU and destination PPU are included
+tion of multiple paths to any given other PPU, and in respective ones of a plurality of parallel processing
+
+wherein communications are processed in accordance units (PPUs) included in a network, wherein a first set
+with the routing scheme that provides balanced work- of the plurality processing cores are included in a first
+Joads, guaranteed dependency, and guaranteed access chip and a second set of the plurality processing cores
+orders. 60 are included in a second chip, and wherein the plurality
+
+2. A processing system of claim 1, wherein the routing of processing units communicates over a plurality of
+
+tables are stored in registers associated with the plurality of interconnects and corresponding communications are
+processing units. configured in accordance with the static pre-determined
+
+3. A processing system of claim 2, wherein the routing routing tables; and
+
+tables are re-configurable. 6s balancing the forwarding of the communication packet,
+
+4. A processing system of claim 1, wherein the routing including distributing the communication packet via
+
+tables are compatible with a basic X-Y routing scheme. physical based interleaving.
+
+
+===== PAGE 26 of 26 =====
+US 11,960,437 B2
+23 24
+13. A communication method of claim 12, wherein a PPUs and the second set of PPUs, wherein PPUs
+routing scheme at the source PPU is determined by: included in the first set of PPUs and the second set of
+creating a fw ID associated with a unique communica. PPUs communicate over the plurality of interconnects
+tion path through the interconnects, wherein the flow and corresponding communications are configured in
+ite ctl aes selected number of bits accordance with routing tables that reside in storage
+utilizing © comesponding one of the routing tables to features of respective ones of the PPUS included in the
+ascertain a minimum links path to a destination; and ane *
+and the minimum links pat wo s
+14. A communication method of claim 12, wherein a Sai Bret compute node fo @ sevond BBL in sad second
+routing scheme at the relay PPU includes selecting an egress wherein balanced workloads are Ley by multi-flow
+port, wherein selection of the egress port includes: ncegh alsital lake cad intherving ith Bowe 1D
+creating a flow ID associated with a unique communica- and source parallel processing unit (PPU) ID.
+ton path through he inercomects, wherin the Now ys yguAaytem of claim 1S wherein respective ones of the
+i vse . PPUs included in the first set of PPUs and the second set of
+in the physical address; PPUs comacen
+‘mapping a source PPU ID and the flow ID; s comprises:
+determining the number of possible egress ports available Plurality of processing cores, wherein respective sets of
+based upon the mapping: aw Progessng cores ae included in respective ones ofthe
+utilizing 9 corresponding one of the routing tables to 4 plurality of memories, wherein respective sets of memo:
+ascertain a minimum links path to a destination; an aplura ~
+establishing a plurality of routing selections based upon ae are communicatively coupled to the respective ses
+the flow ID, the number of possible egress ports, and a (ve ome " the PI Pu < “spe
+ee ing 2517. A system of claim 15, wherein the plurality of pro-
+in the fist vet of PPUs are included in separate respec- sevordance with routing tables, wherein the routing tables
+tive chips: jo fe Static and predetermined, wherein the routing tables are
+ite node, i ,
+included in the wecond sey of PPUs are imeleded in before running normal processing operations, and wherein
+Separate respective chips: and the routing tables include indications of multiple links
+aplurality of interconnects in an inter-chip network (ICN) _efWeen a source and a destination.
+configured to communicatively couple the first set of es

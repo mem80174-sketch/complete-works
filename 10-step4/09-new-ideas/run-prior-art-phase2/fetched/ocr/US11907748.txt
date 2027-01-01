@@ -1,0 +1,523 @@
+
+
+===== PAGE 1 of 10 =====
+US011907748B2
+az United States Patent (10) Patent No.: US 11,907,748 B2
+Banack et al. (45) Date of Patent: Feb. 20, 2024
+(34) SECURE GRAPHICS PROCESSING UNIT (58) Field of Classification Search
+(GPU) VIRTUALIZATION USING CPC sunsnses GOGF 9/45S58; GOGE 9/547; GOGE
+SANDBOXING 2009/45579; GOGT 1/20
+See application file for complete search history.
+(71). Applicant: VMware LLC, Palo Alto, CA (US) (66) References Cited
+(72) Inventors: Michael Banack, Mountain View, CA U.S. PATENT DOCUMENTS
+(US); Mark Sheldon, Fremont, CA
+wus) 20100131944 A1* 572010 torio G6F 9/4856
+s 71811
+. . cc ane 2011/0022643 A1* 1/2011. Jalon HO4N 21/8193
+(73) Assignee: VMware LLC, Palo Alto, CA (US) 7O7/E17.014
+201510049096 A1* 2/2015 Nataros GO6T 1/20
+(*). Notice: Subject to any disclaimer, the term of this 345/506
+patent is extended or adjusted under 35.» gj ami
+Bee Teh aes dane cited by examiner
+Primary Examiner — Wissam Rashid
+(21) Appl. No.: 17/239,443 (74) Attorney, Agent, or Firm — Quarles & Brady LLP
+. (57) ABSTRACT
+(22) Filed: == Apr. 23, 2021 Techniques for implementing secure GPU virtualization
+using sandboxing are provided. In one set of embodiments,
+(65) Prior Publication Data a hypervisor of a host system can receive one or more first
+US 2022/0342687 Al Cet. 27, 2022 ‘graphies/compute commands issued by a guest application
+running within a VM of the host system. The hypervisor can
+GI) Inch further communicate the one or more first graphics/compute
+Go6r 9455 (2018.01) commands to a sandboxed software process that is separate
+GOOF 954 (2006.01) from the hypervisor. ‘The sandboxed software process can
+G06T 120 (2006.01) then translate the one or more first graphics/compute com-
+(2) US.C. mands into one or more second graphics/compute com-
+COC. G06 945558 (2013.01); Gosek 97547 Mands and issue the one or more sevond graphies/eompute
+v3.01). G06T 1/20 201301); Goor Commands for execution on a physical GPU.
+2009/45579 (2013.01) 21 Claims, 4 Drawing Sheets
+0
+a ,
+\Wasun GPU REEVES GUEST far aSSIoOuPITE
+enan Frou PaSaMRTUALR:D GUEST GPU CRNER
+10 POR PRESROCERBNG ON THE COMMAND
+06
+enn To saaeoKCoNcCTOR
+26
+Sramsox cowecTon neo GUEST aRrCaT
+-owrute conn (ao assoc NEU PRS
+DFTA) To SHARED EMORY FEIN
+oe
+mGB0¥ COMETTOR EADS BEAL TO BDEOHED
+OER BACKEND VA ONTO. CARE
+a6
+‘GecHEO NOKTON BGrEND AOS GEST
+cmuracsloouFUE COM MO ASSOCKTED WPT
+FARANS/DTA FRO SED EMERY FECK
+M2
+‘SADRONED FENEERNG BACEAD TRMGLATES LEST
+Garrac/OONFUTE CoM WTO OE O WORE
+commeso1on nos GtarecaCOWPUTE COMMS
+ae
+‘ASGBDNED RENDER ACHEND DUES TRATGATED
+1st caritesoour= cowns)
+a6
+Host GPU pmveR £8 SED WORT RAPT
+COMPUTE COMMAS) A CAUSES THEM TO BE
+XECTED BY CAL GPU
+
+
+===== PAGE 2 of 10 =====
+U.S. Patent Feb. 20,2024 Sheet 1 of 4 US 11,907,748 B2
+Host SysTeM
+100
+GuEsT APPLICATION 110
+0
+HYPERVISOR 114 |
+VIRTUAL GPU 102
+U
+RENDERING BACKEND 104
+Host GRAPHICS/COMPUTE API LIBRARY 122
+¢:
+Host GPU Driver 126
+Software ee
+HARDWARE |
+PxysicaL GPU 108
+
+
+===== PAGE 3 of 10 =====
+U.S. Patent Feb. 20,2024 Sheet 2 of 4 US 11,907,748 B2
+Host SysTeM
+100
+GUEST APPLICATION 110
+(GUEST GRAPHICS/COMPUTE API
+Lippary 118
+f
+PARAVIRTUALIZED Guest GPU
+DRIVER 116
+HYPERVISOR 114 |
+ViRTUAL GPU 102 coma. | SANDBOXED
+(CHANNEL
+0 204 | RENDERING
+BACKEND 200
+SANDBOX CONNECTOR 202 L| | —_
+SaaRED
+Ment
+REGION 206 |
+Host GRAPHICS/COMPUTE API LIBRARY 122
+¢:
+Host GPU Driver 126
+Software ee
+HARDWARE |
+PxysicaL GPU 108
+
+
+===== PAGE 4 of 10 =====
+U.S. Patent Feb. 20,2024 Sheet 3 of 4 US 11,907,748 B2
+300
+302: ,
+VIRTUAL GPU RECEIVES GUEST GRAPHICS/COMPUTE
+COMMAND FROM PARAVIRTUALIZED GUEST GPU DRIVER
+AND PERFORMS PRE-PROCESSING ON THE COMMAND
+304,
+VIRTUAL GPU DISPATCHES GUEST GRAPHICS/COMPUTE
+COMMAND TO SANDBOX CONNECTOR
+306
+SANDBOX CONNECTOR WRITES GUEST GRAPHICS/
+COMPUTE COMMAND (AND ASSOCIATED INPUT PARAMS OR
+DATA) TO SHARED MEMORY REGION
+308
+SANDBOX CONNECTOR SENDS SIGNAL TO SANDBOXED
+RENDERING BACKEND VIA CONTROL CHANNEL
+310
+SANDBOXED RENDERING BACKEND READS GUEST
+GRAPHICS/COMPUTE COMMAND AND ASSOCIATED INPUT
+PARAMS/DATA FROM SHARED MEMORY REGION
+312
+‘SANDBOXED RENDERING BACKEND TRANSLATES GUEST
+GRAPHICS/COMPUTE COMMAND INTO ONE OR MORE
+CORRESPONDING HOST GRAPHICS/COMPUTE COMMANDS
+314:
+‘SANDBOXED RENDERING BACKEND ISSUES TRANSLATED
+HOST GRAPHICS/COMPUTE COMMAND(S)
+316:
+Host GPU DRIVER HANDLES ISSUED HOST GRAPHICS/
+COMPUTE COMMAND(S) AND CAUSES THEM TO BE
+EXECUTED BY PHYSICAL GPU
+
+
+===== PAGE 5 of 10 =====
+U.S. Patent Feb. 20, 2024 Sheet 4 of 4 US 11,907,748 B2
+Host SysTEM
+100
+DRIVER VM 400
+SANDBOXED RENDERING
+Lee 118 Luray 402
+CONTROL
+ft it own) | ohn
+204 M
+Fa
+ven crum (‘|
+F
+ae
+z
+a.
+el
+SOFWARE —-- He
+HARDWARE
+PHysICAL GPU 108
+
+
+===== PAGE 6 of 10 =====
+US 11,907,748 B2
+1 2
+SECURE GRAPHICS PROCESSING UNIT 1. Overview
+(GPU) VIRTUALIZATION USING The present disclosure is directed to techniques for imple-
+SANDBOXING ‘menting secure GPU virtualization using sandboxing. As
+known in the art, sandboxing is a software management
+BACKGROUND 5. strategy that isolates a software process from critical system
+resources and from other software processes in order to
+Unless otherwise indicated, the subject matter described _ Prevent an attack on the software process from spreading
+in this section is not prior art to the claims of the present beyond the scope of that process. A software process that is
+application and is not admitted as being prior art by inclu- isolated in this manner is known as a sandboxed process.
+sion in this section. 10 Ata high level, the techniques of the present disclosure
+In modern computer systems, graphics processing units involve running the rendering backend of a hypervisor (i.e.,
+(GPUs) are commonly used to accelerate graphics and __ the component that synthesizes host graphics/compute com-
+compute workloads such as three-dimensional (3D) graphics ‘mands from guest graphies/compute commands) as a sand-
+rendering, image and video processing, machine learning, __ boxed process that is separate from the hypervisor process,
+and so on. GPU virtualization is a technology that allows a !S rather than as a part (e.g.. thread) of the hypervisor process.
+physical GPU to accelerate the graphics and compute work- For example, in one set of embodiments the rendering
+Joads of guest applications running within virtual machines backend can be run as a separate user level process that has
+(VMs), a significantly reduced and/or restricted set of privileges
+According to one GPU virtualization approach, a hyper- __ (€-8., no file system access, no network access, no process
+visor of a host system comprising a physical GPU can 20 spawning, etc.). In other embodiments, the rendering back-
+implement a software-based virtual GPU and present this endl can be run within a dedicated VM or container, either on
+virtual GPU as a physical GPU device to a VM. A guest the same host system or on a remote host system.
+application of the VM can issue graphics/compute com- With this general scheme, if malicious guest code com-
+mands to the virtual GPU (in the form of, eg., calls toa promises the rendering backend via a vulnerability in its
+guest graphics/compute application programming interface 25 guest command processing, that security breach will be
+(APD library) and the virtual GPU can pass the commands limited to the rendering backend itself due to its sandboxed
+to a virtual rendering component, referred to herein as a state and cannot be leveraged into a broader attack on the
+“rendering backend,” of the hypervisor. The rendering back- hypervisor or any other host process. Accordingly, the
+end can then translate the guest graphics/compute com- security concerns arising out of using a GPU virtualization
+‘mands into corresponding host graphics/compute commands 3° approach that relies on this type of component can be largely
+(such as, e.g., calls to a host graphics/compute API library) __ mitigated/avoided.
+that enable the commands to be understood by the host 2. Example Host System and Solution Architecture
+operating system (OS) and executed on the host system’s FIG. 1 is a simplified block diagram of an example host
+physical GPU. system 100 that implements GPU virtualization via a hyper-
+However, a significant issue with this approach is that, 35 Visor-level virtual GPU 102 and rendering backend 104,
+due to its guest command processing, the hypervisor’s thereby enabling a physical GPU 108 of host system 100 to
+rendering backend is susceptible to attacks by malicious accelerate the graphics/compute workload of a guest appli-
+guest code. For example, a malicious guest application may _ ation 110 running within a VM 112. Physical GPU 108 is
+issue a sequence of graphics/compute commands that — Specialized hardware processor (with associated memory
+exploit a vulnerability in the rendering backend and allow 40 known as video RAM or VRAM) that is designed to
+the guest application to read the rendering backend’s — elliciently carry out calculations needed for 3D graphics
+memory, cause the rendering backend to execute arbitrary rendering and other highly parallel computation tasks. Vir-
+instructions, or the like. Because the rendering backend ‘al GPU 102 is an emulated GPU device that is presented
+typically runs as a thread of the hypervisor process (which _ t© VM 112 via the host system’s hypervisor 114 and is
+is granted elevated system privileges in order to carry out its 45 designed to expose some, or all, of the functionality of
+virtualization functions), this type of attack can lead toa Physical GPU 108 to VM 112 via a paravirtualized guest
+breakdown in the security of the entire host system. GPU driver 116.
+In operation, guest application 110—which may be a
+BRIEF DESCRIPTION OF THE DRAWINGS video game, computer-aided design (CAD) tool, image/
+50 video processing program, or any other type of application
+FIG. 1 depicts an example host system. that supports GPU acceleration—issues guest graphics/com-
+FIG. 2 depicts an enhanced version of the host system of pute commands to virtual GPU 102 by invoking APIs that
+FIG. 1 according to certain embodiments. are part of a guest graphies/compute API library 118 of a
+FIG. 3 depicts a guest command processing workflow guest OS 120 of VM 112. Guest graphics/compute API
+according to certain embodiments. 55 library 118 may be, e.g., Direct3D, OpenGL, Vulkan,
+FIG. 4 depicts another enhanced version of the host OpenCL, or any other graphies/compute API library known
+system of FIG. 1 according to certain embodiments. in the art
+Paravirtualized guest GPU driver 116 (which includes an
+DETAILED DESCRIPTION implementation of guest graphics/compute API library 118)
+©o handles the API calls made by guest application 110 and
+In the following description, for purposes of explanation, forwards the calls, either in their original format or a
+numerous examples and details are set forth in order to modified format, to virtual GPU 102. Virtual GPU 102 then
+provide an understanding of various embodiments. It will be __ dispatches the calls in a synchronous fashion to rendering
+evident, however, to one skilled in the art that certain backend 104.
+embodiments can be practiced without some of these details 65 Upon receiving the guest API calls from virtual GPU 102,
+or can be practiced with modifications or equivalents rendering backend 104 translates the received calls into
+thereof. corresponding calls to a host graphies/compute API library
+
+
+===== PAGE 7 of 10 =====
+US 11,907,748 B2
+3 4
+
+122 of a host OS 124 of host system 100. Through this not affect hypervisor 114 or host system 100 as a whole;
+translation, rendering backend 104 ensures that the guest instead, it will be limited to the restrictive operating envi-
+graphics/compute commands embodied by the guest API ronment of sandboxed rendering backend 200. Accordingly,
+calls can be understood by host OS 124, even if guest this architecture substantially reduces the severity and
+graphics/compute API library 118 of guest OS 120 is dif- s potential consequences of security vulnerabilities in sand-
+ferent from host graphics/compute API library 122 of host boxed rendering backend 200, resulting in a more secure
+OS 124. As part of the translation process, rendering back- GPU virtualization solution.
+end 104 may parse shader programs provided by guest Second, because sandboxed rendering backend 200 is run
+application 110 via the guest API calls and perform other as its own, separate software process, in some cases the
+types of processing on guest-provided data/parameters. 10. architecture shown in FIG. 2 can improve GPU virtualiza-
+
+Finally, rendering backend 104 invokes the translated host tion performance by allowing host system 100 to process
+API calls, which causes a host GPU driver 126 that imple- guest graphics/compute commands in a more parallel man-
+‘ments host graphics/compute API library 122 to handle the ner. For instance, with the approach of FIG. 1, rendering
+calls and execute them on physical GPU 108. If there is any backend 104 and virtual GPU 102 must run on the same
+data to be returned to guest application 110 from physical 1s physical CPU core of host system 100 because they are both
+GPU 108 as a result of executing the translated host API part of the software process of hypervisor 114. With the
+calls, that data is returned via a reverse path through host architecture of FIG. 2, sandboxed rendering backend 200
+GPU driver 126, rendering backend 104, virtual GPU 102, can be scheduled on a different physical CPU core than
+and paravirtualized guest GPU driver 116. virtual GPU 102/hypervisor 114, leading to fewer process
+
+‘As noted in the Background section, one issue with the 20 ing bottlenecks and increased performance.
+GPU virtualization approach shown in FIG. 1 is that ren- It should be appreciated that FIGS. 1 and 2 are illustrative
+dering backend 104 is susceptible to attacks by guest appli- and not intended to limit embodiments of the present dis-
+cation 110 by virtue of the rendering backend’s guest closure. For example, although sandboxed rendering back-
+command processing and translation. For example, assume end 200 is shown as being a sandboxed user level process
+rendering backend 104 has a bug in its shader program 25 that runs on top of host OS 124 of host system 100, in certain
+parser that causes the parser to corrupt/overwrite a function embodiments backend 200 may be implemented within a
+pointer used by rendering backend 104 upon parsing a dedicated VM (referred to herein as a “driver VM") or
+specific set of shader instructions. If guest application 110 is container that runs on hypervisor 114 or the hypervisor of
+malicious, it may exploit this vulnerability by submitting the another, remote host system. By running sandboxed render-
+required set of shader instructions via one or more guest API 30 ing backend 200 in such a dedicated VM/container, any
+calls and overwriting the function pointer to, e.g., leak data __attacks on the rendering backend can be effectively isolated
+to guest application 110 or cause rendering backend 104 to _from hypervisor 114 and other host processes on host system
+execute arbitrary code. This is particularly problematic 100. Section (4) below provides additional details regarding
+because rendering backend 104 is typically run asa thread this driver VM implementation.
+of hypervisor 114°s software process, which means that such 35 Further, although only a single instance of sandboxed
+an attack would allow guest application 110 to attain the rendering backend 200 is depicted in FIG. 2, in certain
+same elevated privileges as hypervisor 114, potentially embodiments multiple sandboxed rendering backends may
+leading to a complete compromise of host system 100. be employed. For example, in a particular embodiment each
+
+‘To address the foregoing and other similar concerns, FIG. _guest application of VM 112 that is accelerated by physical
+2 depicts an enhanced version of host system 100 that 40 GPU 108 may be assigned a separate sandboxed rendering
+includes two new components: a sandboxed rendering back- backend for the purpose of translating the guest graphics!
+end 200 and a sandbox connector 202. Sandboxed rendering compute commands originating from that guest application.
+backend 200 is functionally similar to rendering backend Yet further, while foregoing description focuses on the
+104 of FIG. 1 but is run as a user level software process that notion of sandboxing the rendering backend of hypervisor
+is separate/isolated from the software process of hypervisor 45 114 to enable secure GPU virtualization, the embodiments
+114 (as well as from all other software processes of host of the present disclosure are not strictly limited to the GPU
+system 100). In addition, sandboxed rendering backend 200 _ virtualization context. Instead, they can be broadly applied
+is granted a minimal set of privileges that prevents backend —_to sandbox any type of hypervisor-level component that is
+200 from freely accessing most resources of host system _ involved in processing untrusted (e.g., guest-provided) com-
+100/host OS 124. For example, in a particular embodiment so mands and/or data, thereby preventing an attack on that
+sandboxed rendering backend 200 cannot read or write files, component from spreading to the hypervisor or other host
+cannot access network sockets, and cannot spawn new processes. One of ordinary skill in the art will recognize
+processes. other variations, modifications, and alternatives.
+
+Sandbox connector 202 is a component of hypervisor 114 3. Guest Command Processing Via Sandboxed Rendering
+that enables asynchronous communication between hyper- 35 Backend
+visor 114 and sandboxed rendering backend 200 via a FIG. 3 depicts a workflow 300 that may be executed by
+control channel 204 and a shared memory region 206. An hypervisor 114 and sandboxed rendering backend 200 of
+example workflow of the interaction between sandbox con- FIG. 2 for processing a guest graphics/compute command.
+nector 202 and sandboxed rendering backend 200 for pass- issued by guest application 110 of VM 112 according to
+ing guest graphievcompute commands (e.g., guest API 60 certain embodiments.
+calls) from hypervisor 114 to backend 200 is detailed in Starting with block 302, virtual GPU 102 of hypervisor
+section (3) below. 114 can receive (via, e.g., an asynchronous queue) the guest
+
+With the enhanced GPU virtualization architecture shown _graphics/compute command from paravirtualized guest
+in FIG. 2, a number of advantages are achieved. First, GPU driver 116 and perform one or more pre-processing
+because sandboxed rendering backend 200 is isolated from 65 steps on the command. These pre-processing steps can
+hypervisor 114, in the event that backend 200 is attackedand include, for example, —sanitizing/validating input
+compromised by malicious guest code, such an attack will parameter(s) to the command and tracking any objects (e.g.,
+
+
+===== PAGE 8 of 10 =====
+US 11,907,748 B2
+5 6
+surfaces, shaders, etc.) that are placed in the virtual VRAM rendering backend 200 can communicate via a network-
+of virtual GPU 102, or in other virtual memory accessible to. based method such as remote direct’ memory access
+virtual GPU 102, as part of the command. (RDMA).
+
+At block 304, virtual GPU 102 can dispatch the guest Certain embodiments described herein involve a hard-
+graphics/compute command to sandbox connector 202. Ins ware abstraction layer on top of a host computer. The
+response, sandbox connector 202 can write the command (as hardware abstraction layer allows multiple containers to
+well as any associated input data/parameters) to shared share the hardware resource. These containers, isolated from
+memory region 206 (block 306) and send a signal to each other, have at least a user application running therein.
+sandboxed rendering backend 200 via control channel 204 ‘The hardware abstraction layer thus provides benefits of
+indicating that the shared memory region has command data 10 resource isolation and allocation among the containers. In
+to be consumed (block 308). the foregoing embodiments, virtual machines are used as an
+
+‘Upon receiving the signal via control channel 204, sand- example for the containers and hypervisors as an example
+boxed rendering backend 200 can read the guest graphics’) for the hardware abstraction layer. As described above, each
+compute command and its associated input data/parameters _virtual machine includes a guest operating system in which
+from shared memory region 206 (block 310). Sandboxed 15 at least one application runs. It should be noted that these
+rendering backend 200 can then translate the command into. embodiments may also apply to other examples of contain-
+one or more corresponding host graphics/compute com- ers, such as containers not including a guest operating
+mands that are understood by host OS 124 of host system system, referred to herein as “OS-less containers” (see, ¢.g.,
+100 (block 312) and issue the translated host command(s) _ www.docker.com). OS-less containers implement operating
+(block 314). For example, as part of these blocks, sandboxed 20 system—level virtualization, wherein an abstraction layer is
+rendering backend 200 can translate the guest graphics/ provided on top of the kemel of an operating system on a
+command into one or more calls to host graphies/compute host computer. The abstraction layer supports multiple OS-
+API library 122 and invoke the translated host API calls. less containers each including an application and its depen-
+
+Finally, at block 316, host GPU driver 126 can handle the _dencies. Each OS-less container runs as an isolated process
+host graphics/compute command(s) issued by sandboxed 25 in userspace on the host operating system and shares the
+rendering backend 200 and cause those commands to be kernel with other containers. The OS-less container relies on
+executed by physical GPU 108 of host system 100. the kemel’s functionality to make use of resource isolation
+4. Driver VM Implementation (CPU, memory, block V/O, network, etc.) and separate
+
+‘As mentioned previously, in certain embodiments sand- namespaces and to completely isolate the application’s view
+boxed rendering backend 200 of FIG. 2 can be implemented 30 of the operating environments. By using OS-less containers,
+within a dedicated VM (i.c., driver VM) rather than as a resources can be isolated, services restricted, and processes
+sandboxed user level process running on host OS 124. FIG. provisioned to have a private view of the operating system
+4 depicts a version of host system 100 that uses this with their own process ID space, file system structure, and
+approach. As shown in FIG. 4, sandbox connector 202 of network interfaces. Multiple containers can share the same
+hypervisor 114 communicates (via control channel 206 and 35 kernel, but each container can be constrained to only use a
+shared memory region 208) with an instance of sandboxed defined amount of resources such as CPU, memory, and I/O,
+rendering backend 200 running within a driver VM 400. Further embodiments described herein can employ vari-
+Sandboxed rendering backend 200 in tum communicates ous computer-implemented operations involving data stored
+with a guest graphics/compute API library 402 and guest in computer systems. For example, these operations can
+GPU driver 404 of guest OS 406 of driver VM 400, and 40 require physical manipulation of physical quantities—usu-
+guest GPU driver 404 directly accesses physical GPU 108 ally, though not necessarily, these quantities take the form of
+via a feature known as device passthrough (also referred to. electrical or magnetic signals, where they (or representations
+as PCI passthrough). In this figure, hypervisor 114 is a of them) are capable of being stored, transferred, combined,
+bare-metal hypervisor rather than a hosted hypervisor (as in compared, or otherwise manipulated. Such manipulations
+FIGS. 1 and 2), which is a type of hypervisor that is installed 45_are often referred to in terms such as producing, identifying,
+directly on the hardware of a host system. In contrast, a determining, comparing, etc. Any operations described
+hosted hypervisor is a type of hypervisor that is installed on _herein that form part of one or more embodiments can be
+top of a host OS (which as, e.g., host OS 124) of a host —_ useful machine operations.
+system. Yet further, one or more embodiments can relate to a
+
+The driver VM approach shown in FIG. 4 is useful in so device or an apparatus for performing the foregoing opera-
+scenarios where hypervisor 114 is a bare-metal hypervisor tions. The apparatus can be specially constructed for specific
+because it does not require a host GPU driver for physical _required purposes, or it can be a general-purpose computer
+GPU 108 that has been specifically written to run on the __ system selectively activated or configured by program code
+hypervisor kernel; instead, this approach can leverage a stored in the computer system. In particular, various general
+guest GPU driver for physical GPU 108 that runs on guest 55 purpose machines may be used with computer programs
+OS 406 of driver VM 400 (e.g., Linux, Windows, etc.). In written in accordance with the teachings herein, or it may be
+addition, because guest graphics/compute API library 402. more convenient to construct a more specialized apparatus
+and guest GPU driver 404—which are functionally analo- to perform the required operations. The various embodi-
+gous to host graphics/compute API library 122 and host ments described herein can be practiced with other computer
+GPU driver 126 of FIG. 2—are also sandboxed in driver VM_ 60 system configurations including handheld devices, micro-
+400 with rendering backend 200, this approach can also processor systems, microprocessor-based or programmable
+prevent attacks on components 122 and 126 from affecting consumer electronics, minicomputers, mainframe comput-
+the rest of host system 100. ers, and the like.
+
+In some embodiments, rather than running on the same Yet further, one or more embodiments can be imple-
+host system as guest application 110/VM 112, driver VM. 65 mented as one or more computer programs or as one or more
+400 may run on the hypervisor of a remote host system. In computer program modules embodied in one or more non-
+these embodiments, sandbox connector 202 and sandboxed transitory computer readable storage media. The term non-
+
+
+===== PAGE 9 of 10 =====
+US 11,907,748 B2
+
+7 8
+transitory computer readable storage medium refers to any communicating, by the hypervisor, the one or more first
+data storage device, based on either existing or subsequently graphics or compute commands to a sandboxed soft-
+developed technology, that can store data in a non-transitory ware process that is separate from the hypervisor;
+state which can thereafier be input to a computer system. translating, by the sandboxed software process, the one or
+Examples of non-transitory computer readable media $ more first graphics or compute commands into one or
+include a hard drive, network attached storage (NAS), more second graphics or compute commands; and
+read-only memory, random-access memory, flash-based issuing, by the sandboxed software process, one or more
+nonvolatile memory (e.g., a flash memory card or a solid second graphics or compute commands for execution
+state disk), a CD (Compact Disc) (e.g., CD-ROM, CD-R, ‘on a physical graphics processing unit (GPU).
+CD-RW, etc.), a DVD (Digital Versatile Disc), a magnetic '° 2. The method of claim 1 wherein the sandboxed software
+tape, and other optical and non-optical data storage devices. process runs on a host operating system (OS) of the host
+‘The non-transitory computer readable media can also be system.
+distributed over a network coupled computer system so that 3. The method of claim 2 wherein the one or more second
+the computer readable code is stored and executed in a ,5 graphics or compute commands are calls to a host graphics
+distributed fashion. or compute AP! (application programming interface) library
+
+In addition, while described virtualization methods have of the host OS.
+generally assumed that virtual machines present interfaces 4. The method of claim 3 wherein upon being issued, the
+consistent with a particular hardware system, persons of one or more second graphics or compute commands are
+ordinary skill in the art will recognize that the methods 39 handled by a host GPU driver of the host system that
+described can be used in conjunction with virtualizations implements the host graphics or compute API library.
+that do not correspond directly to any particular hardware 5. The method of claim 1 wherein the sandboxed software
+system, Virtualization systems in accordance with the vari- process runs within another VM of the host system.
+ous embodiments, implemented as hosted embodiments, 6. The method of claim 1 wherein the sandboxed software
+non-hosted embodiments or as embodiments that tend t0 25 process runs within another VM of another host system.
+blur distinctions between the two, are all envisioned. Fur- 7. The method of claim 1 wherein communicating the one
+thermore, certain virtualization operations can be wholly or m
+
+. " or more first graphics or compute commands to the sand-
+partially implemented in hardware. boxed voftwnee trovess ,
+
+Many variations, modifications, additions, and improve- POX” Software Process comprises:
+
+‘ments are possible, regardless the degree of virtualization, y Wtiting the one or more first graphies or compute com-
+The virtualization software can therefore include compo- mands to a memory region shared by the hypervisor
+nents of a host, console, or guest operating system that and the sandboxed software process; and
+
+performs virtualization functions. Plural instances can be transmitting, via a control channel, a signal to the sand-
+provided for components, operations, or structures described boxed software process indicating that the memory
+herein as a single instance. Finally, boundaries between js __ fegion includes command data to be consumed.
+various components, operations, and data stores are some- 8. A non-transitory computer readable storage medium
+what arbitrary, and particular operations are illustrated in the having stored thereon instructions executable by a host
+context of specific illustrative configurations. Other alloca- __ system, the instructions embodying a method comprising:
+tions of functionality are envisioned and may fall within the receiving, by a hypervisor of the host system, one or more
+scope of the invention(s). In general, structures and fune- yo first graphics or compute commands issued by a guest
+tionality presented as separate components in exemplary application running within a virtual machine (VM) of
+configurations can be implemented as a combined structure the host system;
+
+or component. Similarly, structures and functionality pre- communicating, by the hypervisor, the one or more first
+sented as a single component can be implemented as sepa- ‘graphics or compute commands to a sandboxed soft-
+rate components. 45 ware process that is separate from the hypervisor,
+
+As used in the description herein and throughout the translating, by the sandboxed software process, the one or
+claims that follow, “a.” “an.” and “the” includes plural more first graphics ar compute commands into one or
+references unless the context clearly dictates otherwise. more second graphics or compute commands; and
+Also, as used in the description herein and throughout the issuing, by the sandboxed software process, one or more
+claims that follow, the meaning of “in” includes “in” and so second graphics or compute commands for execution
+“on” unless the context clearly dictates otherwise. on a physical graphics processing unit (GPU).
+
+‘The above description illustrates various embodiments 9. The non-transitory computer readable storage medium
+along with examples of how aspects of particular embodi- of claim 8 wherein the sandboxed software process runs on
+ments may be implemented. These examples and embodi- a host operating system (OS) of the host system.
+
+‘ments should not be deemed to be the only embodiments and 55 10. The non-transitory computer readable storage medium
+
+are presented to illustrate the flexibility and advantages of of claim 9 wherein the one or more second graphics or
+
+particular embodiments as defined by the following claims. compute commands are calls to a host graphics or compute
+
+Other arrangements, embodiments, implementations, and AP] (application programming interface) library of the host
+
+equivalents can be employed without departing from the Os,
+
+scope hereof as defined by the claims. 60 11. The non-transitory computer readable storage medium
+of claim 10 wherein upon being issued, the one or more
+
+What is claimed is: second graphics or compute commands are handled by a
+
+1. A method comprising: host GPU driver of the host system that implements the host
+
+receiving, by a hypervisor of a host system, one or more graphics or compute API library.
+
+first graphics or compute commands issued by a guest 65 12. The non-transitory computer readable storage medium
+application running within a virtual machine (VM) of of claim 8 wherein the sandboxed software process runs
+the host system: within another VM of the host system.
+
+
+===== PAGE 10 of 10 =====
+US 11,907,748 B2
+9 10
+13. The non-transitory computer readable storage medium graphics or compute commands for execution on a
+of claim 8 wherein the sandboxed software process runs physical graphics processing unit (GPU),
+within another VM of another host system. 16, The host system of claim 15 wherein the sandboxed
+14, The non-transitory computer readable storage medium _SOftware process runs on a host operating system (OS) of the
+of claim 8 wherein communicating the one or more first 5 BOst system. -
+
+" “ 17. The host system of claim 16 wherein the one or more
+Braphies or compute commands to the sandboxed software second graphics or compute commands are calls to a host
+process comprises: . . graphics or compute API (application programming inter-
+
+writing the one or more first graphics or compute com- face) library of the host OS
+mands to a memory region shared by the hypervisor 18. The host system of claim 17 wherein upon being
+and the sandboxed software process; and issued, the one or more second graphics or compute com-
+transmitting, via a control channel, a signal to the sand- mands are handled by a host GPU driver of the host system
+boxed software process indicating that the memory that implements the host graphics or compute API library.
+region includes command data to be consumed. 19. The host system of claim 15 wherein the sandboxed
+15. A host system comprising: ,5_ Software process runs within another VM of the host system.
+a hypervisor, and 20. The host system of claim 15 wherein the sandboxed
+anon-transitory computer readable medium having stored _ Software process runs within another VM of another host
+thereon instructions that, when executed by the hyper- System.
+visor, cances the hypervisor to: 21. The host system of claim 15 wherein the instructions
+yecvive one or more fist graphics or compute com- 39 that eause the hypervisor to communicate the one or more
+‘mands issued by a guest application running within fist graphics or compute commands to the sandboxed
+‘virtual machine (VM) of the host system; and sofiware process comprise instructions that cause the hyper-
+communicate the one or more first graphics or compute _V#S0F {0
+Cominands to a sandboxed software process that is Wsitethe one or more frst graphics or compute commands
+separate from the hypervisor, a5 1 A memory region shared by the hypervisor and the
+wherein upon receiving the one or more first graphies or sandboxed software process; and
+compute commands, the sandboxed software process transmit, via a control channel, a signal to the sandboxed
+translates the one or more first graphics or compute software process indicating that the memory region
+commands into one or more second graphics or com- includes command data to be consumed.
+pute commands and issues the one or more second we eee

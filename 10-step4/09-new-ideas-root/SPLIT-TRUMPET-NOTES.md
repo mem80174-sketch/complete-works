@@ -1,0 +1,5 @@
+# Split trumpet (the idea, private, unfiled)
+- Dec 7, 2026 ~6:37-: split the horn geometry in half and insert the long/short split path with extra piping, adjust and narrow it so the two branches play in sync from one lip buzz; two bells, branch lengths tuned to a clean interval (fifth/octave).
+-, the add: think of monks who use both sets of vocal cords, one mouth, two sounds and pitches.
+  Real-world precedents to use: Tibetan Gyuto/Gyume chant and Tuvan kargyraa: true vocal folds plus vestibular (false) folds vibrating together, false folds often locked at half the frequency (octave below) - two vibrators locked in a 2:1 ratio. Tuvan sygyt/khoomei: one source, mouth shaped as a filter to lift a single high overtone into a second audible pitch. Brass multiphonics: players hum (voice) while buzzing (lips) to get two or more notes, plus combination tones.
+  Takeaway for the split: two vibrating sources (or one source driven into 2:1 period-doubling) locked to two tuned branches is the throat-singing route; a single buzz plus a shaped branch lifting one overtone is the khoomei route.

@@ -1,0 +1,69 @@
+import json, os, datetime, glob
+import s4b_learning_all as LA
+W = os.path.dirname(os.path.abspath(__file__)); NUC = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; TSD = "/workspace/legal/trade-secrets-private"; CS = LA.CS; NS = LA.NS
+now = datetime.datetime.now.strftime("%Y-%m-%d %H:%M (America/Los_Angeles)")
+o = json.load(open(W + "/ck/learning_all.json")); res = o["res"]; TT = o["tests"]
+OC = {}
+for c in CS: OC.update(json.load(open(W + f"/syl/SYL-OBSERVER-COUNT-{c}.json")))
+HON = "HONEST LIMITS: stand-in plants and traffic (A); every coefficient is assumed. 'Static' = tuned at the factory then conditions drift; 'learned' = N parallel observers / probes per pass over 8 passes. A learning layer helps only where there is something to tune that drifts or varies; where it does not, the report says so."
+def J(m): return m["work"] - 2 * m["viol"] - .15 * m["epw"]
+# ---------------- observer count (Syldrun)
+L = [f"# OBSERVER COUNT AND TOPOLOGY, AND THE LEARNING LAYER ON ALL INVENTIONS (step 4b), {now}", "", "project : \"\". : \"\". : \"Apply to all inventions including [the private run]\". " + HON, "",
+     "## 1. How many observers (Syldrun content observers, real text, inert synthetic attacks)", "", "Topologies: CLONES (same type, different data), DIVERSE (bigram / local-trigram / word-pair / length-entropy types cycled), HIERARCHY (one main + specialised sub observers). Modes: SHARDED (traffic split, accepted lines shared through central storage), QUORUM (every observer judges every line, learned by all only on majority agreement), REPLICATED (everyone reads everything, no sharing). 6 learning passes; threshold from benign calibration at 2% FPR (max of observer scores).", ""]
+for case in CS:
+    L += [f"**{case}** (final-pass catch at fixed 2% calibration; false alarms; mean miss-overlap between observers; compute relative to 1 observer)", "", "| Topology | Mode | N | catch pass 0 | catch pass 6 | false alarms | miss-overlap | passes to 90% of gain | wall-clock lines (sum) | compute x |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for topo in ("clones", "diverse", "hierarchy"):
+        for mode in ("sharded", "quorum", "replicated"):
+            for n in (1, 3, 10, 20):
+                r = OC[f"{case}|{topo}|{mode}|{n}"]; f = r[-1]; s = r[0]["catch"]; g = f["catch"] - s; conv = next((x["pass_no"] for x in r if x["catch"] >= s + .9 * g), 6) if g > .005 else 0
+                L.append(f"| {topo} | {mode} | {n} | {s*100:.0f}% | {f['catch']*100:.0f}% | {f['fpr']*100:.1f}% | {f['miss_overlap']:.2f} | {conv if g > .005 else 'no gain'} | {sum(x['wall_lines'] for x in r):,.0f} | {f['compute']/OC[f'{case}|{topo}|{mode}|1'][-1]['compute']:.1f} |")
+    L.append("")
+L += ["### Best observer count and topology per tier (mid case; most catch at <= 4% false alarms within the compute cap)", "", "| Tier | compute cap (x of 1 observer) | Best choice | catch | false alarms |", "|---|---|---|---|---|"]
+for tier, cap in (("lite", 1.2), ("budget", 2.0), ("good", 4.0), ("better", 10.0), ("best / max", 30.0)):
+    cands = [(OC[k][-1]["catch"], -OC[k][-1]["compute"] / OC[k.rsplit("|", 3)[0] + "|clones|sharded|1"][-1]["compute"], k) for k in OC if k.startswith("mid|") and OC[k][-1]["fpr"] <= .04 and OC[k][-1]["compute"] / OC["mid|clones|sharded|1"][-1]["compute"] <= cap]
+    mx = max(c[0] for c in cands); b = max([c for c in cands if c[0] >= mx - .01], key=lambda c: c[1]); k = b[2]; _, topo, mode, n = k.split("|"); L.append(f"| {tier} | {cap:g} | {n} observer(s), {topo}, {mode} | {OC[k][-1]['catch']*100:.0f}% | {OC[k][-1]['fpr']*100:.1f}% |")
+L += ["", "**Findings (honest).**", "- More observers did NOT raise catch in this model: the single main observer is as good as any group at about the same false alarms, and the learning passes themselves gave no gain or a small loss (the lines an observer learns include mimic attacks, the same finding as the earlier learning test).",
+      "- **Clones are redundant** (miss-overlap 0.97-1.0) so extra copies only add cost. **Different observer types behave differently**: miss-overlap 0.6-0.77, far below the 0.95 found for diverse brains, so the observers do see different things; but combining them by max or mean raises the benign maximum as much as it raises catch, so the gain does not show at a fixed false-alarm budget. A trained combiner would be the missing piece, and it needs labels, which the never-cheat rule forbids for threshold setting.",
+      "- **Quorum admission is what extra observers are good for:** it stops learning from poisoned lines (catch stays at about its starting level instead of dropping 10-13 points as in sharded diverse mode), at N x compute.",
+      "- **Learning faster:** sharded mode gives N times fewer lines per observer per pass (wall-clock), at about the same total compute, but since the learning itself gives no gain here, 'faster' has nothing to speed up. Where learning does pay (below), more observers help with diminishing returns.", ""]
+# ---------------- learning on everything
+L += ["## 2. The learning layer on every invention (, )", "", "Which inventions have something a learning layer can tune, and which do not:", "", "| Invention / area | Learning layer meaningful? | What it learns |", "|---|---|---|",
+      "| Optical memory / HBM / prism, TwinPath, HoldGate | yes | which items get the short path or fast tier (popularity routing); bandwidth boost vs thermal headroom |", "| CPU / core, GPU, racks, base board, power delivery | yes | boost and slow-down points against temperature; idle routing |",
+      "| Qubits / quantum compute, sensors | yes | drift rate, so the recalibration interval; more observers = more measurement channels |", "| Rocket engine, throat, nozzle, counter-agent timing, reentry guidance | partly | throttle / burst timing against wall temperature and sensors; the geometry itself is fixed |",
+      "| PPA-1..6 (service vehicle, pykrete ice modules, hulls) | partly | cold-store dispatch and thermal management; passive hull shapes do not learn |", "| Materials as materials (pastes, aerogel, films, BAs spreaders), insulation, radiator film | **no** | passive; nothing to tune at run time. The learning layer applies to their manufacturing process (private catalog) |",
+      "| Nature-shape stacking, curved / angled, rigid / non-rigid | **no** (design-time) | fixed geometry; a design-time optimiser is the swarm / cross sweeps already done |", "| Syldrun and all brains | yes | the observer learning above |", ""]
+pub = [k for k in res["thermal"] if "NUCLEAR" not in k]
+L += ["### 2a. Boost / slow-down points learned against temperature (speed, bits per joule, heat), static factory tuning vs learned (N = 3 observers, 8 passes) vs always-boost", ""]
+for case in CS:
+    L += [f"**{case}**", "", "| Plant | speed static / learned / always-boost (work served) | energy per work static / learned | peak temperature static / learned (1.0 = limit) | limit violations static / learned / always-boost |", "|---|---|---|---|---|"]
+    for k in pub:
+        if not k.startswith(case): continue
+        r = res["thermal"][k]; a = r["static"]; b = r["learned"]["3"][-1]; n = r["naive"]
+        L.append(f"| {k.split('|')[1]} | {a['work']:.3f} / {b['work']:.3f} / {n['work']:.3f} | {a['epw']:.3f} / {b['epw']:.3f} | {a['tmax']:.2f} / {b['tmax']:.2f} | {a['viol']*100:.1f}% / {b['viol']*100:.1f}% / {n['viol']*100:.1f}% |")
+    L.append("")
+L += ["Reading: gains are real but modest, mostly in speed (a few %) and fewer limit violations, with energy per work about unchanged; always-boost loses on violations. **Where learning did not beat static** (honest): see tests below (rack / base board mid and worst, CPU best), where the factory tuning was already near the best the plant allows.", ""]
+cp = "CPU / core"; L += ["### 2b. More observers, faster and better (CPU / core, mid case): speed vs passes", "", "| Observers N | pass 1 | pass 2 | pass 4 | pass 8 |", "|---|---|---|---|---|"]
+for n in NS: c = res["thermal"][f"mid|{cp}"]["learned"][str(n)]; L.append(f"| {n} | {c[1]['work']:.3f} | {c[2]['work']:.3f} | {c[4]['work']:.3f} | {c[8]['work']:.3f} |")
+L += ["", "### 2c. Popularity routing (memory, short-path assignment, fast tier): hit rate; energy per access; latency", "", "| Case | static | learned N=1 | N=3 | N=10 | N=20 (pass 8) | ceiling (knows true popularity) | energy per access static / N=3 | latency static / N=3 |", "|---|---|---|---|---|---|---|---|---|"]
+for c in CS:
+    p = res["popularity"][c]; l = p["learned"]; L.append(f"| {c} | {p['static']['hit']*100:.0f}% | {l['1'][-1]['hit']*100:.0f}% | {l['3'][-1]['hit']*100:.0f}% | {l['10'][-1]['hit']*100:.0f}% | {l['20'][-1]['hit']*100:.0f}% | {p['oracle']['hit']*100:.0f}% | {p['static']['energy']:.2f} / {l['3'][-1]['energy']:.2f} | {p['static']['latency']:.2f} / {l['3'][-1]['latency']:.2f} |")
+L += ["", "Reading: this is where the learning layer pays most (popularity drifts, static allocation goes stale: hit rate 5-19% static vs 59-71% learned); more observers (samples) help with diminishing returns, N = 3 to 10 captures most of it.", "", "### 2d. Recalibration interval (qubits, sensors): error and cost", "", "| Case | static error / availability / cost | learned N=1 | learned N=3 | learned N=20 (pass 8) |", "|---|---|---|---|---|"]
+for c in CS:
+    q = res["calibration"][c]; l = q["learned"]; f = lambda x: f"{x['error']:.2f} / {x['avail']*100:.0f}% / {x['cost']:.2f}"
+    L.append(f"| {c} | {f(q['static'])} | {f(l['1'][-1])} | {f(l['3'][-1])} | {f(l['20'][-1])} |")
+L += ["", "Reading: learning the drift rate shortens the interval (lower error, lower availability) and lowers total cost; more measurement channels cut the estimation error. Lower availability is the price, not a defect.", "",
+      "### 2e. Batch processes (run-to-run optimisation with N parallel chambers)", "", "Process results for materials TS-M01–TS-M10 and the BAs growth process are in the private trade-secrets catalog only; a private-catalog item improved yield with learning, see the private file. Nothing method-level is stated here.", "",
+      "### 2f. Summary of what 'speed, bits and everything' translates to", "", "Speed: boost points (a few % more work served). Bits per joule: hit rate and routing (energy per access falls with hit rate, latency too). Heat: slow-down points keep peak temperature under the limit with fewer violations. Availability and error: calibration interval. Yield: process learning. Passive materials and fixed shapes: nothing to learn at run time.", "", "## 3. Tests", ""] + [f"- {'PASS' if b else 'FAIL (reported, not hidden)'}: {a}" for a, b in TT if "NUCLEAR" not in a]
+open(W + "/OBSERVER-COUNT-AND-LEARNING-ALL-2026-11-20.md", "w").write("\n".join(L)); os.chmod(W + "/OBSERVER-COUNT-AND-LEARNING-ALL-2026-11-20.md", 0o600)
+# ---------------- nuclear private
+nk = [k for k in res["thermal"] if "NUCLEAR" in k]
+N = [f"# NUCLEAR: LEARNING / OBSERVER LAYER (PRIVATE, CONCEPTUAL ONLY), {now}", "", "project : \"Apply to all inventions including [the private run]\". Stays only in /workspace/legal/nuclear-private/. Balance of plant only: heat-to-power turn-down, thermal-store dispatch, heat-rejection margin, predictive monitoring. **Flagged for the lawyer and not modelled:** reactor core and its control, safety and protection systems (a learning layer must never sit in a safety function), fuel, criticality, weapons-relevant items. " + HON, "", "| Case | speed static / learned (N=3, 8 passes) | energy per work static / learned | peak temperature static / learned | violations |", "|---|---|---|---|---|"]
+for k in nk:
+    r = res["thermal"][k]; a = r["static"]; b = r["learned"]["3"][-1]; N.append(f"| {k.split('|')[0]} | {a['work']:.3f} / {b['work']:.3f} | {a['epw']:.3f} / {b['epw']:.3f} | {a['tmax']:.2f} / {b['tmax']:.2f} | {a['viol']*100:.1f}% / {b['viol']*100:.1f}% |")
+N += ["", "Reading: the plant's thermal time constant is long and the model has no limit pressure, so the learning layer finds nothing to gain (no change in speed or energy; the plant just runs a little cooler). Honest result: for balance of plant, a learning layer is meaningful for dispatch and monitoring, not for tuning this conceptual plant. Observer count does not matter here.", "", "Fibre sensing (the TS-M03 idea) is the natural observer-learning application: anomaly baselines learned from the sensor stream, with the same Syldrun observer findings (learning gives no measured gain with the current guard; quorum protects against poisoning). Not modelled further.", ""]
+open(NUC + "/NUCLEAR-LEARNING-LAYER-PRIVATE-2026-11-20.md", "w").write("\n".join(N)); os.chmod(NUC + "/NUCLEAR-LEARNING-LAYER-PRIVATE-2026-11-20.md", 0o600)
+# ---------------- trade secrets private
+pr = res["process"]; T = [f"# LEARNING LAYER ON PROCESSES: MATERIALS TS-M01–TS-M10 AND BAs GROWTH (PRIVATE), {now}", "", "PRIVATE. Run-to-run optimisation of a batch process with N parallel chambers (the multi-chamber idea). Generic response surface (3 knobs, drifting optimum), not the method. " + HON, "", "| Case | static yield | learned N=1 | N=3 | N=10 | N=20 (pass 8) |", "|---|---|---|---|---|---|"]
+for c in CS: T.append(f"| {c} | {pr[c]['static']*100:.0f}% | " + " | ".join(f"{pr[c]['learned'][str(n)][-1]['yield_']*100:.0f}%" for n in (1, 3, 10, 20)) + " |")
+T += ["", "Reading: when the process optimum drifts far from the factory recipe (worst, mid) static yield collapses and learning recovers only part of it, and more parallel chambers help clearly (N = 20 beats N = 1 in the mid and best cases): this is the case for the multi-chamber design. In the worst case drift is too fast for 8 passes to catch up.", ""]
+open(TSD + "/LEARNING-LAYER-PROCESSES-PRIVATE-2026-11-20.md", "w").write("\n".join(T)); os.chmod(TSD + "/LEARNING-LAYER-PROCESSES-PRIVATE-2026-11-20.md", 0o600); print("ok", len(L))

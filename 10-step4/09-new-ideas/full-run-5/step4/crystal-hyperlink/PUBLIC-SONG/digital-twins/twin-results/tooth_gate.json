@@ -1,0 +1,102 @@
+{
+ "label": "Twin only.",
+ "diode": {
+  "home_Faraday_isolator": {
+   "isolation_dB": "30-40",
+   "insertion_loss_dB": "0.3-0.8",
+   "rotation_45deg_condition": "V B L = pi/4: TGG V ~ 40 rad/T/m (1 um), 0.5 T, 2 cm gives 23 deg (design for 45 deg at your wavelength)",
+   "cost": "$150-500 (visible 532 nm isolators exist; check availability)"
+  },
+  "lab_PT_symmetric_WGM_diode": "coupled WGM with gain/loss (PT symmetry) gives nonreciprocal transmission with contrast > 10 dB (Peng 2014; Chang 2014); lab tier",
+  "leak": "isolator back-reflections and finite isolation (-30 dB) feed the reverse lane: the per-tooth reciprocity test must subtract the measured leak (fit with the Faraday magnet reversed)"
+ },
+ "reciprocity_test_sensitivity": [
+  {
+   "teeth": 1,
+   "counts_total": "1e4",
+   "per_tooth_sd_ratio": 0.01414213562373095,
+   "per_tooth_MDE_nonreciprocity": 0.03643014136673093
+  },
+  {
+   "teeth": 1,
+   "counts_total": "1e6",
+   "per_tooth_sd_ratio": 0.001414213562373095,
+   "per_tooth_MDE_nonreciprocity": 0.003643014136673093
+  },
+  {
+   "teeth": 1,
+   "counts_total": "1e8",
+   "per_tooth_sd_ratio": 0.0001414213562373095,
+   "per_tooth_MDE_nonreciprocity": 0.0003643014136673093
+  },
+  {
+   "teeth": 10,
+   "counts_total": "1e4",
+   "per_tooth_sd_ratio": 0.044721359549995794,
+   "per_tooth_MDE_nonreciprocity": 0.14713327291948616
+  },
+  {
+   "teeth": 10,
+   "counts_total": "1e6",
+   "per_tooth_sd_ratio": 0.00447213595499958,
+   "per_tooth_MDE_nonreciprocity": 0.014713327291948618
+  },
+  {
+   "teeth": 10,
+   "counts_total": "1e8",
+   "per_tooth_sd_ratio": 0.00044721359549995795,
+   "per_tooth_MDE_nonreciprocity": 0.0014713327291948617
+  },
+  {
+   "teeth": 100,
+   "counts_total": "1e4",
+   "per_tooth_sd_ratio": 0.1414213562373095,
+   "per_tooth_MDE_nonreciprocity": 0.550129075763134
+  },
+  {
+   "teeth": 100,
+   "counts_total": "1e6",
+   "per_tooth_sd_ratio": 0.01414213562373095,
+   "per_tooth_MDE_nonreciprocity": 0.0550129075763134
+  },
+  {
+   "teeth": 100,
+   "counts_total": "1e8",
+   "per_tooth_sd_ratio": 0.001414213562373095,
+   "per_tooth_MDE_nonreciprocity": 0.0055012907576313394
+  }
+ ],
+ "nonreciprocity_controls": {
+  "faraday": "a Faraday rotator is a known nonreciprocal element: reverse the magnet; the ratio T_f/T_r must flip with the field (calibration of the test)",
+  "spin_magnet": "SPIN stage and magnets: a nonreciprocity that follows the stage spin sign is a (known magneto-optic/Sagnac) leak first: Sagnac at 60 rpm is ~400 Hz for R=25 um, below the MHz linewidth",
+  "rule": "passive reciprocal media give ratio = 1 per tooth; a ratio != 1 that follows neither the Faraday magnet nor the spin sign nor temperature is a candidate"
+ },
+ "boxcar_gate": {
+  "pass FWHM 1 ms": {
+   "best_gate_ms": 1.180453743502727,
+   "best_gate_over_sigma": 2.7799685659489217,
+   "SNR_gain_vs_gate_equal_to_lap_2s": 34.38899416665968,
+   "SNR_at_gate_FWHM_over_best": 0.9896519057405202,
+   "SNR_at_5x_FWHM_over_best": 0.5815814159802871
+  },
+  "pass FWHM 10 ms": {
+   "best_gate_ms": 11.80453743502727,
+   "best_gate_over_sigma": 2.779968565948922,
+   "SNR_gain_vs_gate_equal_to_lap_2s": 10.874754800888862,
+   "SNR_at_gate_FWHM_over_best": 0.9896519057405202,
+   "SNR_at_5x_FWHM_over_best": 0.581581415980287
+  },
+  "pass FWHM 100 ms": {
+   "best_gate_ms": 118.0453743502727,
+   "best_gate_over_sigma": 2.7799685659489217,
+   "SNR_gain_vs_gate_equal_to_lap_2s": 3.4388994166659677,
+   "SNR_at_gate_FWHM_over_best": 0.9896519057405204,
+   "SNR_at_5x_FWHM_over_best": 0.581581415980287
+  }
+ },
+ "boxcar_gate_notes": {
+  "sh_capacitor_droop": "choose RC >> lap-time/10: droop <1% over the hold; reset (discharge) between passes with a switch driven from the pass trigger; dead time = reset time (~us) negligible vs 2 s laps",
+  "timing_jitter": "a gate-centre error of 0.5 sigma loses ~12% of the signal; trigger from the beat-note envelope of the same event"
+ },
+ "reading": "A pass lasts ~10 ms (2 um coupling zone at 160 um/s) every 2 s lap: integrating continuously wastes 99 percent of the noise bandwidth. A boxcar gate of ~2.8 sigma (1.2 x the pass FWHM) maximizes SNR; a gate equal to the FWHM is within 1 percent of the best; the gain over integrating the whole lap is x10.9 for a 10 ms pass (x34.4 for 1 ms, x3.4 for 100 ms). Gate wider than 5x FWHM loses ~half the SNR; per-tooth gates (one per comb tooth) share the trigger."
+}

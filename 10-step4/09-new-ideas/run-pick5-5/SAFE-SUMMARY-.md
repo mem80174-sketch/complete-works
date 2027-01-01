@@ -1,0 +1,2 @@
+# SAFE SUMMARY — (outward-safe)
+the project accepted a correction, asked for the best thin-header width to be chosen, asked what "restated" meant, said yes to one more private filing draft and asked for a recheck of the filed applications. Ten private drafts now exist as content for the US only; none is new-filed. Eighteen provisionals filed earlier were rechecked against the records; issues are listed for the lawyer. Nothing was sent, paid or contacted. Secrets, military and nuclear items are named only; sealed items are counts only.

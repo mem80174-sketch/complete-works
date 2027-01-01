@@ -1,0 +1,416 @@
+<html><head><meta charset='utf-8'><style>body{font-family:sans-serif;font-size:10px;margin:18px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:3px;vertical-align:top}th{background:#eee}</style></head><body><h1>RESULTS: super-combine step 4 on SEED-A (the GPU processor) + SEED-B (the qubit)</h1>
+<p>CONFIDENTIAL. the project, sole inventor. Private work notes. Not filed, not sent, not paid, not published. Not a legal opinion. A free screen is not a paid FTO search. Generated.</p>
+<p>GO: "🏃‍♂️ 🏃‍♀️" (logged verbatim). Folded in: the answers - and additions. and were never relayed and are not invented.</p>
+<h2>Headlines</h2>
+<ol>
+<li><strong>The run is complete.</strong> 2025 items; 4,098,600 pairs, all scored, 0 skipped. 327/327 master rows are in. 2636 messages audited; the last is. 136 run knobs, 0 missing. <strong>needs_sim = 0.</strong> 513 registry sims, 0 errors. 119/119 tests pass.</li>
+<li><strong>GPU (SEED-A):</strong> a full own GPU is reachable only as staged work. It builds on the filed CPU core (#36/#214, PPA-17), the filed TwinPath + HoldGate (PPA-FS-A), the filed SUPERUNIT/RACKLINK/stripped path (#265/#266/#261, PPA-16/17), and the GPU-v5 towers. Power saved at the same work, from the GPU-v5 loop: <strong>15.6 / 25.8 / 29.3 (% GPU power saved at same work (the GPU-v5 loop))</strong>. <strong>No FLOPS figure is given</strong> because there is no design yet. The formula is peak = 2 × units × MAC/unit/cycle × clock.</li>
+<li><strong>Qubit (SEED-B):</strong> trapped ion first is a sound pick. It has the best public 2-qubit fidelity (99.99%, IonQ 2025), coherence on the scale of seconds, and needs <strong>no mK fridge</strong>. Error correction costs <strong>1057 / 337 / 161 (physical qubits per logical qubit at 1e-12 logical error)</strong>. Show-first stages S1-S3 (1, 2 and ~10 ions) can be built from public parts.</li>
+<li><strong>Prior art:</strong> nothing in SEED-A or SEED-B holds as a new standalone claim except the already-filed optical pieces (TwinPath + HoldGate) used inside GPU routes. Most of the rest is either combination-only on top of the filed pieces or anticipated (see table).</li>
+<li><strong>Honest corrections from the sims:</strong></li>
+<li>Raising pressure hurts an ion trap; only better vacuum helps.</li>
+<li>Magnets do work (Penning traps), so "mags prob not an option" is not right.</li>
+<li>"Electron on/off flip" is standard electron shelving readout.</li>
+<li>"TwinLight" is not in the record; the nearest is TwinPath #8, and both are kept.</li>
+<li>A9 radiator: real as a ~35-40 K pre-stage, but it cannot reach 4 K alone.</li>
+<li>Self-feed: about 1-6% of host waste heat comes back as electricity. That is under 100%; there is no over-unity.</li>
+<li>On-chip radio at 60 GHz is inside the broad microwave band, so it is kept selectable, not default.</li>
+</ol>
+<h2>Calls</h2>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>GPU</th>
+<th>Qubit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HOLDS-CANDIDATE</td>
+<td>A6: TwinPath + HoldGate in GPU global routes (the, PPA-FS-A priority Nov 23)</td>
+<td>none standalone</td>
+</tr>
+<tr>
+<td>COMBINATION-ONLY</td>
+<td>A4 catch-net; A8 superunit extension of the #265/#266; A9 #261 super path; A10 ISA + compat</td>
+<td>B3 CVD mats; B6 hollow-hexcomb package; B7 warm+cold rack; B8 A9 pre-stage; B9 self-feed; B10 HoldGate/TwinPath laser gating; B13 translucent mats</td>
+</tr>
+<tr>
+<td>ANTICIPATED</td>
+<td>A1 generic GPU/tensor; A2 shared-scale formats; A3 underflow predict; A6 optical NoC itself; A7 radio NoC; A8 one-package APU</td>
+<td>B1 trapped ion; B3 erasure + cleaning; B4 shelving; B5 QEC; B6 layouts; B11 Paul/Penning; B12 photonic</td>
+</tr>
+<tr>
+<td>OPEN</td>
+<td>A5 towers (never searched); A11 predictive VR/cooling from latch activity</td>
+<td>B3 CVD-grown trap surfaces from the mats</td>
+</tr>
+<tr>
+<td>NO-GO</td>
+<td>—</td>
+<td>B2 raising pressure; B13 fluids/gels/pastes around ions</td>
+</tr>
+</tbody>
+</table>
+<p>Full element-by-element table with patent ids: <code>PRIOR-ART-CLAIM-SCREEN-.md</code>.</p>
+<h2>Sims (worst / mid / best)</h2>
+<table>
+<thead>
+<tr>
+<th>Sim</th>
+<th>Result</th>
+<th>Knobs served</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gpu_own_processor_</td>
+<td>15.6 / 25.8 / 29.3 (% GPU power saved at same work (the GPU-v5 loop))</td>
+<td>HGPUOWN1, HGPUSM1, HGPUTENSOR1, HGPURASTER1, HGPUIMPROVE1, HGPUGFX1, HGPUCMP1, HGPUTIER1, HGPUFILE1, HGPUSECR1, HGPUMILRDY1</td>
+</tr>
+<tr>
+<td>gpu_number_format_</td>
+<td>0.8841 / 0.4333 / 0.0 (share of values lost to underflow (wide spread case): FP8 plain / block-shared scale / block-shared + catch-net)</td>
+<td>HGPUFMT1, HGPUOWNFMT1, HGPUFMTNET1</td>
+</tr>
+<tr>
+<td>gpu_memory_compare_</td>
+<td>14.7 / 29.5 / 83.4 (% memory-path energy saved vs HBM2-class)</td>
+<td>HGPUMEMCMP1, HGPUFAM1</td>
+</tr>
+<tr>
+<td>gpu_short_route_</td>
+<td>11.1 / 10.0 / 7.5 (mm where optical beats copper)</td>
+<td>HGPUELC1, HGPUOPT1, HGPUWAV1, HGPURADIO1, HGPUMW1</td>
+</tr>
+<tr>
+<td>gpu_superunit_</td>
+<td>88.9 / 93.5 / 97.8 (% of data-movement energy saved (NOT % of total power; data movement is ~40-60% of GPU power per GPU-v5 sources))</td>
+<td>HGPUSUPERPATH1, HGPUSUPERUNIT1, HGPURACKREDUCE1, HGPUUNIT1, HGPURACK1, HGPUHOST1</td>
+</tr>
+<tr>
+<td>gpu_isa_path_</td>
+<td>12 / 12 / 14 (hand score /20)</td>
+<td>HGPUISA1, HGPUNAT1, HGPUCUDA1, HGPUSWCMB1, HGPUSWCHG1, HGPUEXCL1</td>
+</tr>
+<tr>
+<td>qubit_own_device_</td>
+<td>1057 / 337 / 161 (physical per logical qubit at 1e-12 (QEC route))</td>
+<td>HQUBITOWN1</td>
+</tr>
+<tr>
+<td>qubit_modality_compare_</td>
+<td>2000 / 10000 / 1000000 (coherence/gate-time ratio (ops before decoherence, order only; sorted across modalities))</td>
+<td>HQUBITBUILD1, HQUBITTRAP1, HQUBITPHOT1</td>
+</tr>
+<tr>
+<td>qubit_qec_overhead_</td>
+<td>1057 / 337 / 161 (physical qubits per logical qubit at 1e-12 logical error)</td>
+<td>HQUBITQEC1, HQUBITCVE1</td>
+</tr>
+<tr>
+<td>qubit_ion_vacuum_</td>
+<td>27.6 / 2760.0 / 42300.0 (seconds between background-gas collisions)</td>
+<td>HQUBITPRES1, HQUBITCVE1, HQUBITMAT1, HQUBITMED1</td>
+</tr>
+<tr>
+<td>qubit_array_layout_</td>
+<td>5132 / 11547 / 32075 (trap sites on 100 mm2 (hex, by geometry only))</td>
+<td>HQUBITMOD1, HQUBITSWISS1, HQUBITHEX1, HQUBITRIDE1, HQUBITBOX1</td>
+</tr>
+<tr>
+<td>qubit_cold_stage_</td>
+<td>7400 / 1217 / 450 (input W per W of heat lifted at 4 K)</td>
+<td>HQUBITCOLD1, HQUBITWARM1, HQUBITTOG1, HQUBITA9R1</td>
+</tr>
+<tr>
+<td>qubit_selffeed_</td>
+<td>0.94 / 2.94 / 5.83 (% of host waste heat turned back into electricity)</td>
+<td>HQUBITSELFFEED1</td>
+</tr>
+<tr>
+<td>qubit_hold_trap_</td>
+<td>1 / 2 / 4 (trap options workable today (count of 4))</td>
+<td>HQUBITHOLD1, HQUBITEFLIP1, HQUBITRO1</td>
+</tr>
+<tr>
+<td>qubit_show_scale_</td>
+<td>1 / 2 / 10 (qubits in the show-first demo stage)</td>
+<td>HQUBITSHOW1, HQUBITCIV1, HQUBITEFLIP1, HQUBITRO1</td>
+</tr>
+<tr>
+<td>gpu_qubit_cross_</td>
+<td>116 / 2 / 38 (ordered pairs low/middle/viable)</td>
+<td>HCROSS2, HSYLCTL1</td>
+</tr>
+</tbody>
+</table>
+<p>Number formats, widest-spread case (fraction of values lost to underflow):</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP16</td>
+<td>0.2695</td>
+</tr>
+<tr>
+<td>FP8-E5M2</td>
+<td>0.6381</td>
+</tr>
+<tr>
+<td>FP8-E4M3</td>
+<td>0.8841</td>
+</tr>
+<tr>
+<td>FP8 + one global scale</td>
+<td>0.9196</td>
+</tr>
+<tr>
+<td>block-shared, 8.25 b/value</td>
+<td>0.4333</td>
+</tr>
+<tr>
+<td>block + catch-net</td>
+<td>0 (at 24.282 b/value)</td>
+</tr>
+</tbody>
+</table>
+<p>One global scale cannot fix a 15-decade spread. Block-sharing (the "pack more into one space") is what helps.</p>
+<h2>Assumptions and sources</h2>
+<p>Every sim states its sources and assumption ranges in its docstring (<code>STEP4-SIM-LIBRARY/simlib.py</code>,  block). Public anchors: IEEE 754; OCP OFP8 and MX v1.0; Dally 2018 wire energy; US 11,329,362; Gade 2018; AMD MI300A data sheet and ISCA 2024; IonQ 2025; PRX Quantum 4 020358; arXiv 1112.5419, 1901.03630; PRA 89 012318; NIST Penning. The figures come from GPU-v5.md (16 Nov).</p>
+<h2>Combine notes</h2>
+<ul>
+<li>top10_concentration = <strong>0.294</strong> (0.167). The rise comes from text overlap: INV275 (Syldrun bait layer) shares words like "syldrun", "software" and "control" with many new knobs. This is a scorer artifact, not a design link.</li>
+<li>Meaning-based anchors per knob are listed in <code>ANCHORS-.md</code> so the real pieces are tied in by name.</li>
+<li>Low-scored pairs are cycled back, not dropped: 403,190.</li>
+</ul>
+<h2>Still open</h2>
+<ol>
+<li>Tower memory prior-art search (A5).</li>
+<li>Predictive regulator/cooling from HoldGate activity (A11).</li>
+<li>CVD-grown trap surfaces from the mats (B3).</li>
+<li>Paid FTO on TwinPath + HoldGate in GPU routes (A6).</li>
+<li>CUDA-compat legal question (A10).</li>
+<li>A real GPU block design before any FLOPS number.</li>
+<li>Trap fab partner for S4 (2D junction trap).</li>
+<li>The batteries/fuel-densify seed is still queued for its own run.</li>
+</ol>
+<h2>Kept selectable (all options)</h2>
+<p>Every option named in the answers stays selectable: one of each plus combos and hybrids; all three memory types; electrical, optical, waves and radio (microwaves parked); host one/some/all; separate units or one unit or super unit; graphics and compute; all tiers; native, CUDA-replacement or hybrid; Syldrun-in-all plus options; all qubit modalities; warm and cold; Swiss cheese, hexcomb and others; mats and media; civilian/domestic first.</p>
+<p>Nothing was filed, sent, paid or published.</p>
+<hr />
+<h1>Deep prior-art screen, claim element by element: SEED-A GPU + SEED-B qubit </h1>
+<p>CONFIDENTIAL. the project, sole inventor. Private work notes. Not filed, not sent, not paid, not published. Not a legal opinion. A free screen is not a paid FTO search. Generated.</p>
+<p>Method: for each element of the (source-tagged), name the closest public patent, paper or product found by free web search this run, then make a call: HOLDS-CANDIDATE, COMBINATION-ONLY, ANTICIPATED, OPEN or NO-GO. Paid FTO is still needed before any filing.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Seed</th>
+<th>The element (source)</th>
+<th>Closest named art</th>
+<th>Call</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>GPU</td>
+<td>Own GPU processor: SM clusters + tensor/MMA unit + raster pipeline, controlled by the filed CPU core (#36/#214, PPA-17 64/206,028) — HGPUOWN1/SM1/TENSOR1/RASTER1 (Q1)</td>
+<td>NVIDIA US 12,693,857 B2 (claims 1, 9, 10: cores + warp distributor + MMA state machine + SMs + tensor core); US 11,797,303 B2 (generalized MMA datapath); US 12,730,633 (tensor memory); US 12,585,725</td>
+<td>ANTICIPATED (generic GPU / tensor core). Using the filed core as the control core = combination-only.</td>
+<td>Do not claim "a GPU with SMs and tensor cores".</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>GPU</td>
+<td>Pack more numbers into one space so range widens without losing tiny pieces — HGPUFMTNET1 / HGPUOWNFMT1 (Q2)</td>
+<td>Microsoft US 10,167,800 B1 (claim 1: shared exponent per vector subset); US 11,822,899 (shared common exponents, updated after op); US 2022/0253281 A1 (hierarchical shared exponents); OCP MX v1.0 spec (32 elements share an 8-bit UE8M0 scale)</td>
+<td>ANTICIPATED (block floating point / microscaling).</td>
+<td>Sim: wide-spread data, FP8-E4M3 loses 88% of values; block-shared scale loses 43% at 8.25 bits/value.</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>GPU</td>
+<td>Safety net that PREDICTS/knows a tiny value is about to drop — HGPUFMTNET1 (Q2)</td>
+<td>US 11,842,280 (loss scaling for reduced-precision training); US 2021/0125064 A1 (counts values below FP16 minimum vs threshold, adjusts scale)</td>
+<td>ANTICIPATED (underflow counting / dynamic loss scaling).</td>
+<td>Early-warning flag rate in sim is a tuning number only.</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>GPU</td>
+<td>Safety net that CATCHES and COLLECTS values that would drop (side store) — HGPUFMTNET1 (Q2)</td>
+<td>US 11,574,239 (outlier quantization: outlier bits held in external indexed buffer, separate dot-product); US 12,518,151 (residual quantization tensor); US 2017/0372202 A1 (rescaling to avoid underflow)</td>
+<td>COMBINATION-ONLY at best (art covers outliers/residuals; catching specifically the underflowing tiny values is a close §103 step).</td>
+<td>Honest cost: catch-net makes loss 0 but costs ~24.3 bits/value on the widest data (vs 8.25) — worth it only on narrow-spread data (10.8 bits).</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>GPU</td>
+<td>Memory: the towers vs HBM vs hybrid, where and how much — HGPUMEMCMP1 (Q3; GPU-v5 towers, unfiled)</td>
+<td>Public HBM stacked DRAM (JEDEC HBM); no tower-specific search done yet</td>
+<td>OPEN (towers themselves never searched). "Compare and pick" alone = no claim.</td>
+<td>Sim: 14.7 / 29.5 / 83.4 (% memory-path energy saved vs HBM2-class); gen-2 0.66 pJ/b needs roadmap DRAM.</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>GPU</td>
+<td>Optical short/long routes inside the GPU (HGPUOPT1) using the TwinPath (value-dependent path, #8) + HoldGate hold-until-change latch (#9)</td>
+<td>US 2022/0173825 A1 (ONoC between GPU processors and memory, WDM, SiPh interposer); Lightmatter US 11,860,413 B2; Ayar Labs US 11,822,119 B2; STMicro US 8,538,273; closest to TwinPath: US 9,136,969 (bit value -&gt; wavelength label), US 8,634,714 (energy-aware optical bypass)</td>
+<td>Optical NoC in a GPU = ANTICIPATED. TwinPath + HoldGate = HOLDS-CANDIDATE (free screen found no bit-frequency-&gt;short-path disclosure); already the with priority in PPA-FS-A 64/205,038 (Nov 23). GPU-route use = dependent material for a non-provisional.</td>
+<td>Sim break-even optical vs copper: 11.1 / 10.0 / 7.5 (mm where optical beats copper).</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>GPU</td>
+<td>Radio / safe waves for short routes — HGPURADIO1 / HGPUWAV1 (Q4,  Q5)</td>
+<td>US 9,876,708 B2 (NoC with wireless interconnects); US 10,476,545 (mm-wave radio fabric between packages); US 11,329,362 B2 (TSV on-chip antennas, 1.2 pJ/bit 60 GHz OOK); Gade et al. 2018 (4.575 pJ/bit at 20 mm)</td>
+<td>ANTICIPATED.</td>
+<td>Flag: on-chip radio at 60 GHz sits in the broad microwave/mm-wave band; design rule parks microwaves, so radio stays selectable, not default.</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>GPU</td>
+<td>Super unit for the rack joining GPU+CPU+HBM; fewer things on the rack — HGPUSUPERUNIT1 / HGPURACKREDUCE1 / HGPUUNIT1 (Q6,  Q5)</td>
+<td>AMD Instinct MI300A (public product: 24 Zen 4 cores + 228 CDNA3 CUs + 128 GB unified HBM3 in one package; ISCA 2024 paper); US 2021/0026686 A1 (chiplet-integrated ML accelerators)</td>
+<td>One-package CPU+GPU+memory = ANTICIPATED. The filed #265 SUPERUNIT / #266 RACKLINK (PPA-16 64/205,358: rack-board wrap + super cable + chambers) carries the form = COMBINATION-ONLY extension of a filed piece.</td>
+<td>Sim: 88.9 / 93.5 / 97.8 (% of data-movement energy saved (NOT % of total power; data movement is ~40-60% of GPU power per GPU-v5 sources)); package count 5 -&gt; 2 (count only).</td>
+</tr>
+<tr>
+<td>A9</td>
+<td>GPU</td>
+<td>Super path that bypasses stores and feeds, small and flexible — HGPUSUPERPATH1 (Q5) = the #261 stripped path (in filed PPA-16/17 text)</td>
+<td>MI300A unified memory removes host/device copies (AMD CDNA3 white paper)</td>
+<td>"No copy" = ANTICIPATED; the #261 stripped-path form = COMBINATION-ONLY (already in the filings).</td>
+<td></td>
+</tr>
+<tr>
+<td>A10</td>
+<td>GPU</td>
+<td>Own ISA + compatibility (native, CUDA-replacement via PPA-14 64/205,094, hybrid) — HGPUISA1/NAT1/CUDA1 (Q2,  Q8)</td>
+<td>Public translation layers (e.g. HIP, ZLUDA: public projects, not patent-searched this run)</td>
+<td>COMBINATION-ONLY. Legal flag for counsel: CUDA licence / API terms.</td>
+<td>Hand score: 12 / 12 / 14 (hand score /20) (hybrid best).</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>GPU</td>
+<td>HoldGate / gating signals tell regulator and coolant what is coming (GPU-v5 §1.3) + Syldrun in all (HGPUSWCMB1)</td>
+<td>HoldGate filed PPA-FS-A; public voltage-droop prediction art NOT searched this run</td>
+<td>OPEN (needs search on predictive VR/cooling from latch activity).</td>
+<td></td>
+</tr>
+<tr>
+<td>B1</td>
+<td>QUBIT</td>
+<td>Own trapped-ion qubit device, first to try — HQUBITOWN1 / HQUBITTRAP1 (Q11)</td>
+<td>Quantinuum US 12,322,521 (2D array of trap legs with junctions); US 12,327,651 (periodic curved legs); US 11,049,713 (reorder ion groups); IonQ 99.99% 2-qubit gate (arXiv 2510.17286, Oct 2025)</td>
+<td>ANTICIPATED (trapped-ion QC is mature public art).</td>
+<td>Sim QEC: 1057 / 337 / 161 (physical qubits per logical qubit at 1e-12 logical error).</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>QUBIT</td>
+<td>Add pressure — HQUBITPRES1 (Q11)</td>
+<td>Kinetic theory + Langevin; cryogenic ion traps &lt;1e-13 Torr (Pagano 2018); 43 min lifetime at 4.6 K (arXiv 1901.03630)</td>
+<td>RAISING pressure = NO-GO (more collisions). Lowering = ANTICIPATED (standard UHV).</td>
+<td>Sim: 27.6 / 2760.0 / 42300.0 (seconds between background-gas collisions).</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>QUBIT</td>
+<td>Chemical vapor erasure — HQUBITCVE1 (Q11); two readings kept (sealed SC--1)</td>
+<td>Reading A (erasure conversion): PRX Quantum 4, 020358 (2023); arXiv 2411.12727 (≈94% of scattering errors detected). Reading B (surface cleaning): in-situ Ar cleaning 7022 -&gt; 58 quanta/s (arXiv 1112.5419)</td>
+<td>A and B = ANTICIPATED. CVD-grown trap surfaces from the mats = COMBINATION-ONLY / OPEN.</td>
+<td></td>
+</tr>
+<tr>
+<td>B4</td>
+<td>QUBIT</td>
+<td>While trapped, flip electrons on/off to help — HQUBITEFLIP1 (Q11)</td>
+<td>Electron shelving: Dehmelt; Nagourney et al. PRL 56, 2797 (1986); Bergquist et al. PRL 57, 1699 (1986); US 12,051,519 (coherent shelving readout); US 12,367,414 (Ba state prep)</td>
+<td>ANTICIPATED (this is standard readout). Kept as the readout method.</td>
+<td></td>
+</tr>
+<tr>
+<td>B5</td>
+<td>QUBIT</td>
+<td>Error correction full vs physical-first, hybrids — HQUBITQEC1 (Q12)</td>
+<td>Surface-code public literature</td>
+<td>ANTICIPATED.</td>
+<td></td>
+</tr>
+<tr>
+<td>B6</td>
+<td>QUBIT</td>
+<td>Swiss cheese with different-size holes (one or many ions each) / hollow hexcomb — HQUBITSWISS1 / HQUBITHEX1 (Q13)</td>
+<td>US 12,322,521 / US 12,327,651 (2D junction arrays); NIST Penning 2D triangular crystals of 100-400 ions (Britton et al., Nature 484, 489, 2012); multi-zone QCCD</td>
+<td>Layouts = ANTICIPATED. The hollow-hexcomb body + the translucent mats as the trap package = COMBINATION-ONLY.</td>
+<td>Sim: hex packs 1.155x square sites at the same pitch.</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>QUBIT</td>
+<td>Warm and cold together on the same parts/rack — HQUBITWARM1/TOG1/RIDE1 (Q14)</td>
+<td>Room-temperature UHV ion systems and 4 K cryo ion systems are both public</td>
+<td>COMBINATION-ONLY.</td>
+<td></td>
+</tr>
+<tr>
+<td>B8</td>
+<td>QUBIT</td>
+<td>A9 radiator "Real" as a cold stage — HQUBITA9R1 (Q15)</td>
+<td>Passive space radiators to ~35-40 K (JWST class)</td>
+<td>COMBINATION-ONLY; cannot reach 4 K alone.</td>
+<td>Sim W in per W lifted at 4 K: 7400 / 1217 / 450 (input W per W of heat lifted at 4 K).</td>
+</tr>
+<tr>
+<td>B9</td>
+<td>QUBIT</td>
+<td>Feed it from reuse/healing loops and excess heat of what it plugs into — HQUBITSELFFEED1 (Q11)</td>
+<td>Public waste-heat recovery (thermoelectric / ORC); Carnot bound</td>
+<td>COMBINATION-ONLY; small gain; never over-unity.</td>
+<td>Sim: 0.94 / 2.94 / 5.83 (% of host waste heat turned back into electricity).</td>
+</tr>
+<tr>
+<td>B10</td>
+<td>QUBIT</td>
+<td>HoldGate, "maybe TwinLight" (not in the record; nearest = TwinPath #8) or path pieces help hold — HQUBITHOLD1 (Q11)</td>
+<td>Laser gating with AOMs is standard in ion traps; HoldGate/TwinPath are the (PPA-FS-A)</td>
+<td>COMBINATION-ONLY (the filed optical pieces applied as laser gating/delivery; they do not trap ions).</td>
+<td></td>
+</tr>
+<tr>
+<td>B11</td>
+<td>QUBIT</td>
+<td>Trap by electricity/current, polar/reverse, magnetic — HQUBITHOLD1 (Q11)</td>
+<td>Paul RF traps (public); Penning traps with 4.46 T magnet (NIST)</td>
+<td>ANTICIPATED. Correction: magnets DO work (Penning).</td>
+<td></td>
+</tr>
+<tr>
+<td>B12</td>
+<td>QUBIT</td>
+<td>Photonic qubit, both + combos — HQUBITPHOT1 (Q17)</td>
+<td>PsiQuantum US 11,747,570 B2 (single-photon source multiplexer); US 12,026,587 B2 (adaptive fusion basis); US 2022/0224996 A1</td>
+<td>ANTICIPATED (broad).</td>
+<td></td>
+</tr>
+<tr>
+<td>B13</td>
+<td>QUBIT</td>
+<td>Solid/translucent mats; fluids, gases, gels, pastes — HQUBITMAT1 / HQUBITMED1 (Q17)</td>
+<td>Ions need UHV; solid hosts (Si, diamond) public for spins</td>
+<td>Fluids/gels/pastes around ions = NO-GO (vacuum). Translucent mats as windows/substrates = COMBINATION-ONLY.</td>
+<td></td>
+</tr>
+</tbody>
+</table></body></html>

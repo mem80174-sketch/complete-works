@@ -1,0 +1,185 @@
+""" GAP LEDGER + READY NOTE + UNFILED vs HELD SPLIT ( run,  pass (every executed sim called this pass); replaces the  ledger method, which is kept on disk, not overwritten).
+Input classes (per input found in an item's executed sims):
+  the        the design / words / drawings / packet (tNu cited)
+  the-ASSUME a place where the words say to assume (catalog below, verbatim)
+  SWEEP      the general words name the variable; the sim walks it (: general words stand, tests / sims choose specifics)
+  PUBLIC     public filler for parts that are not the frame or the engines, or public property values of a material named; labelled PUBLIC, not the
+  the-OPEN   the number design rule keeps open (engine mass, Isp): not invented, stays needs_sim
+  QUESTION   an optional-chosen value with no source in the words: listed as a hint-free question (no suggested value); nothing put in its place
+Ready note (): an item is AT THE CEILING ON PAPER only when the full combine loop's P line did not move on pass 2, every serving sim executed in this run,
+no QUESTION input sits on its lines, and the Nov 18 W/M/B pass executed for it. Real-world measured is NOT the test. No legal or filing conclusion is written."""
+import sys as _gs; _gs.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import guard_t4298u  #  full write guard
+import json,re,collections,time,sys
+S='/workspace/legal/09-new-ideas/full-run-/'
+sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); sys.path.insert(0,'/workspace/legal/09-new-ideas/full-run-/step4'); import loader_t4298u as LW
+L=json.load(open(S+'step4/LOOP-RESULTS-.json')); SIMS=L['sims']
+T=json.load(open(S+'TIERS-CMP-.json')); N18=json.load(open(S+'NOV18-WMB-PASS-.json'))['items']
+SR=json.load(open(S+'SEPARATE-PHYSICS-RANKINGS-.json'))
+MT=open('/workspace/legal/INVENTIONS-MASTER.md').read
+IMP=json.load(open(S+'IMPROVE-LOOP-.json')); IC=IMP['counts']
+IMPROVED={'INV395':'rocket','INV397':'rocket','INV398':'rocket','INV386':'lanes'}
+GEN=collections.defaultdict(list)   # : generic the-option grids (options traced to the words) per item they serve
+for g in IMP.get('generic',[]):
+    for it in g.get('serves',[]):
+        m=re.match(r'^#(\d+)$',str(it)) or re.match(r'^INV-?(\d+)$',str(it))
+        if m: GEN['INV%03d'%int(m.group(1))].append(g)
+OPTRE=re.compile(r'[^.!?\n]*\b(?:or more|or best|or the best|either|options?|\d+\s*(?:or|to|-)\s*\d+|\bor\b)[^.!?\n]*',re.I)   # items with an improvement-over-the-options loop in this pass
+rows={}
+for l in MT.split('\n'):
+    m=re.match(r'^\| *(\d+) *\|',l)
+    if m and int(m.group(1)) not in rows: rows[int(m.group(1))]=l
+W={m['id']:m for m in LW.load if m['id']!=''}
+def the(m):
+    t=m['txt']
+    if m['id'].startswith('#'): return t
+    q=re.match(r'\s*"(.*?)"\s*(?:\n|$)',t,re.S)
+    return q.group(1) if q else re.split(r'\n\s*(?:=|Decision:|optional)',t,maxsplit=1)[0]
+HISLIST=None
+CATALOG=[{'id':'','when':'','verbatim':the(W['']),'context':'reply to : '+the(W[''])},
+         {'id':'#0346','when':'2026-11-12 ','verbatim':the(W['#0346']),'context':'reply after #0345 about improving the chip design (speeds, cooling, easier / cheaper / faster build)'},
+         {'id':'#1245','when':'2026-11-18 ','verbatim':the(W['#1245'])[:300],'context':'prices / placeholders'}]
+CAT_NOTE='Found by a search of the words for assum / estimate / approximat / guess / placeholder. Listed verbatim; scope is the words, nothing added. Not presented as "the 3".'
+from hiswords_t4298u import the as HISLIST   # : the words only; [RELAYED] parent relays excluded
+UNITRE=r'\d+(?:\.\d+)?\s?(?:%|x\b|m\b|mm|cm|in\b|ft|kg|t\b|K\b|C\b|bar|psi|MPa|GPa|W\b|kW|MW|GW|Wh|kWh|MWh|km|s\b|ms|ns|GB|TB|TB/s|GB/s|Hz|GHz|deg|°)'
+def norm(it):
+    m=re.match(r'^#(\d+)$',it) or re.match(r'^INV-?(\d+)$',it)
+    return 'INV%03d'%int(m.group(1)) if m else it
+serv=collections.defaultdict(set)
+for i,r in SIMS.items:
+    for it in r.get('serves',[]) or []: serv[norm(it)].add(i)
+for n,l in rows.items:
+    for k in set(re.findall(r'\b(H[A-Z0-9]+(?:-[A-Z0-9]+)*)\b',l)):
+        if k in serv: serv['INV%03d'%n]|=serv[k]
+MARK=re.compile(r'item-specific (?:model|number) (?:stays needs_sim|not derived)|never a public stand-in|stays needs_sim|SWEEP|EXAMPLE|\bassumed\b|\bASSUMED\b|\bguess\w*|PUBLIC|public',re.I)
+def classify(sim,ctx):
+    c=ctx
+    if re.search(r'never a public stand-in|the engine.*needs_sim|thrust / mass / Isp',c,re.I): return 'the-OPEN'
+    if re.search(r'item-specific (model|number) (stays needs_sim|not derived)',c): return 'ITEM-MODEL-NOT-BUILT'
+    if re.search(r'\bassumed\b|\bASSUMED\b|\bguess',c) and re.search(r'the photo|the drawing|the sketch|the outline',c,re.I): return 'the (from the drawing / photo)'
+    if re.search(r'\bassumed\b|\bASSUMED\b|\bguess',c):
+        if re.search(r'TB/s|tbs|NVL72',c,re.I): return 'the-ASSUME (: tbs, lower end)'
+        return 'QUESTION'
+    if re.search(r'SWEEP|EXAMPLE',c): return 'SWEEP'
+    if re.search(r'PUBLIC|public',c): return 'PUBLIC'
+    return 'LABEL-ONLY (marker word, no input)'
+def param(ctx):
+    m=re.search(r'([A-Za-z][A-Za-z /\-]{3,60}?)\s*(?:\(|is |are |were )?\s*(?:ASSUMED|assumed)',ctx)
+    p=(m.group(1) if m else ctx[:60]); p=re.sub(r'[\d.]+','',p).strip(' ,;:-/(')
+    return p[-60:]
+EXCL={43,303,304,30}|set(range(296,316))
+HELD={'INV379':'PN-9C (JX-PPA-039) held for counsel ()',
+      'INV322':'in held PN-8H (JX-PPA-036) per filings-vs-the-words-/FINDINGS.md lines 55-57','INV323':'in held PN-8H per FINDINGS.md line 57','INV365':'in held PN-8H per FINDINGS.md line 57',
+      'INV369':'in held PN-8H per FINDINGS.md line 56','INV375':'in held PN-8H per FINDINGS.md line 57','INV385':'#385 vision: waits for lawyer','INV405':'PN-5A-D set: export check hold'}
+FILEDSPEC={'INV366':'filed PN-8BC (PDF p.17, section 8.20) per FINDINGS.md line 114','INV378':'filed PN-9B 64/210,235','INV380':'filed PN-9A 64/210,233 (parent )','INV381':'filed PN-9A 64/210,233 (parent )'}
+PACKET={'INV386':'JX-PPA-040 (not filed; the owner files; packet not edited)'}
+filed=set
+for b,v in T['items_tiers'].items:
+    for t in v:
+        for i in t['items']:
+            if i.get('filed'): filed.add(i['id'])
+moved=not L['passes'][-1]['changed_vs_previous']
+targets=sorted(set(k for k in ['INV%03d'%n for n in rows if n not in EXCL] if k not in filed and k not in FILEDSPEC) | {'INV395','INV397','INV398'} | set(HELD))
+items={}; questions=[]
+for k in targets:
+    n=int(k[3:]); row=rows.get(n,'')
+    rowt=list(dict.fromkeys(re.findall(r'\b(t\d{3,4}u)\b',row)))
+    hiswords=[{'id':i,'his_words':the(W[i])[:240]} for i in rowt if i in W and the(W[i]).strip][:25]
+    his_opts=[{'id':i,'option_words':o.strip[:200]} for i in rowt if i in W for o in OPTRE.findall(the(W[i]))][:12]   # the option phrases in the words the row cites (verbatim pieces)
+    used_ids=set; inputs=[]; notexec=[]
+    for i in sorted(serv.get(k,)):
+        r=SIMS[i]; js=json.dumps(r)
+        used_ids|=set(re.findall(r'\bt\d{3,4}u\b',js))
+        if not r.get('executed'):
+            if 'private' not in str(r.get('status','')).lower and 'bench_reused' not in str(r.get('status','')): notexec.append(i)
+            continue
+        seen=set
+        for m in MARK.finditer(js):
+            ctx=js[max(0,m.start-120):m.end+60]; cl=classify(i,ctx)
+            key=(cl,param(ctx) if cl=='QUESTION' else cl)
+            if key in seen: continue
+            seen.add(key); inputs.append({'sim':i,'class':cl,'where':ctx.replace('\\"','"')[:220]})
+        if i.startswith('sim_item_'): inputs.append({'sim':i,'class':'PUBLIC','where':'family-kernel public physics worst/middle/best (public filler; item is not the frame or the engine unless named)'})
+    qs=[x for x in inputs if x['class']=='QUESTION']
+    found_words=[]; keep=[]
+    for x in qs:
+        p=param(x['where']); kws=[w.lower for w in re.findall(r'[A-Za-z]{5,}',p) if w.lower not in ('assumed','value','values','input','inputs','public','example')]
+        clean=bool(re.fullmatch(r"[A-Za-z][A-Za-z /\-]{3,60}",p)) and len(kws)>=1 and len(p.split)<=4 and not p[:1].islower is False and not re.match(r'^[a-z]\b',p)
+        hits=[m for m in HISLIST if kws and any(re.search(re.escape(kws[0])+r'.{0,80}'+UNITRE+'|'+UNITRE+r'.{0,80}'+re.escape(kws[0]),m[1],re.I|re.S) for _ in [0])][:3] if clean else []   # : keyword within 80 chars of a number+unit in the words
+        if hits: found_words.append({'sim':x['sim'],'input':p,'his_words_found (keyword next to a number+unit in the words; read before any re-run)':[{'id':h[0],'his_words':h[1][:200]} for h in hits]})
+        elif not clean: found_words.append({'sim':x['sim'],'input_context':x['where'][:160],'note':'input name not readable from the record; needs a read of the sim code, no question written'})
+        else: keep.append(x)
+    qs_all=qs; qs=keep
+    for x in qs:
+        qtxt='For %s (%s), what value or range of yours should the sim use for: %s?'%(k,(row.split('|')[2].strip[:70] if row else ''),param(x['where']))
+        questions.append({'item':k,'sim':x['sim'],'question':qtxt,'why':'optional-chosen value in the sim; no source for it found in the row or the words it cites; nothing put in its place'})
+    n18=N18.get(k,{}); n18ok=bool(n18) and n18.get('pass_status','').startswith('EXECUTED')
+    words_not_in_sims=[h['id'] for h in hiswords if h['id'] not in used_ids]
+    reasons=[]
+    if not moved: reasons.append('loop P line still moving')
+    if notexec: reasons.append('%d serving sim(s) not executed in this run'%len(notexec))
+    if qs: reasons.append('%d QUESTION input(s) on its lines (no source found in the words)'%len(qs))
+    if found_words: reasons.append('%d optional-chosen input(s) where the words were found or the input needs a code read; sims not yet re-run with the values'%len(found_words))
+    if any(str(SIMS[i].get('verdict','')).upper.startswith('FAIL') for i in serv.get(k,) if SIMS[i].get('executed')): reasons.append('a serving sim has a FAIL physics verdict')
+    if k in IMPROVED:
+        if IMPROVED[k]=='rocket':
+            reasons.append('improvement loops RAN this pass on the options: walls walked over all the steps in %d the height x diameter x CFRP cases (no wall written as P: "highest logical" has no number in the words); holes %d improvements pass 1 / %d pass 2 (P at the packing-table edge, PUBLIC metric); bell legs %s / %s (per-leg vs total heat pull opposite ways, range edge); engine thrust / mass / Isp stay needs_sim'%(IC['rocket_option_cases (the heights/diameters, CFRP)'],IC['holes_improvements_pass1'],IC['holes_improvements_pass2'],IC['bell_improvements_pass1'],IC['bell_improvements_pass2']))
+        else:
+            reasons.append('improvement loop RAN this pass on the #386 width x pattern options (%d improvements pass 1, %d pass 2, all %d cells enumerated) but other #386 lines have no option grid'%(IC['lanes_improvements_pass1'],IC['lanes_improvements_pass2'],IC['lanes_cells']))
+    elif GEN.get(k):
+        reasons.append('%d option grid(s) of its sims ran over options traced to the words (see generic_option_grids_this_pass); other lines of it have no grid of the options, so not every line of the options was in a loop'%len(GEN[k]))
+    else: reasons.append('no improvement loop over the options for it: its sim records carry worst/middle/best only (no grid of the options); the option phrases from the words its row cites are listed as facts (%d) and are not yet varied by any sim'%len(his_opts))
+    if not n18ok: reasons.append('Nov 18 pass not executed for it')
+    if not serv.get(k): reasons.append('no sim serves it in this run')
+    ex=[i for i in serv.get(k,) if SIMS[i].get('executed')]
+    if any(x['class']=='ITEM-MODEL-NOT-BUILT' for x in inputs): reasons.append('item-specific model not built yet (generic family kernels only on some lines)')
+    if ex and all('whole script re-run' in str(SIMS[i].get('status','')) for i in ex): reasons.append('its executed sims are whole-script re-runs whose inputs are not readable from the loop records (checked only as rc=0)')
+    if ex and not any(not i.startswith('sim_item_') for i in ex): reasons.append('only generic family-kernel sims serve it')
+    if any(x['class']=='the-OPEN' for x in inputs): reasons.append('the engine mass / Isp open (needs_sim, the number; not invented)')
+    vc=collections.Counter(('FAIL' if str(SIMS[i].get('verdict','')).upper.startswith('FAIL') else 'PARTIAL' if 'PARTIAL' in str(SIMS[i].get('verdict','')).upper[:12] else 'PASS/OTHER') for i in ex)
+    status=('CANDIDATE AT THE CEILING ON PAPER (no reason found to keep it open; parent to verify on disk); physics verdicts of its executed sims: %s'%dict(vc)) if not reasons else 'NOT YET AT THE CEILING: '+'; '.join(reasons)
+    items[k]={'title':row.split('|')[2].strip[:160] if row else '','held':HELD.get(k),'packet':PACKET.get(k),'filed_fact':FILEDSPEC.get(k),
+              'ready_note':status,'his_words_found_for_assistant_inputs':found_words,'serving_sims':len(serv.get(k,)),'not_executed':notexec[:10],
+              'his_option_phrases_in_cited_words (verbatim; facts)':his_opts,'generic_option_grids_this_pass':[{'sim':g['sim'],'metric':g.get('metric'),'traced_his':g['traced_his'],'status':g['status'][:160]} for g in GEN.get(k,[])][:10],'input_class_counts':dict(collections.Counter(x['class'] for x in inputs)),'questions':[q['question'] for q in questions if q['item']==k][:12],
+              'his_words_the_row_cites (what it is supposed to have)':hiswords,
+              'his_words_cited_by_row_and_referenced_in_its_executed_sims':sorted(set(h['id'] for h in hiswords)&used_ids),
+              'his_words_cited_by_row_not_referenced_in_any_of_its_sims (fact)':words_not_in_sims,
+              'in_a_filed_spec':FILEDSPEC.get(k) or 'not established here; the separate check of every filed application (filed-check-, running elsewhere) answers this',
+              'nov18':{'status':n18.get('pass_status'),'quantities':n18.get('quantities'),'counters':n18.get('his_counters (the items addressing the same loss words, ; options, not picks)')},
+              'inputs':inputs[:40]}
+split={'held for lawyer (stays held, still run)':sorted(k for k,v in items.items if v['held']),
+       'unfiled, not held, candidate at the ceiling on paper (parent to verify)':sorted(k for k,v in items.items if not v['held'] and v['ready_note'].startswith('CANDIDATE')),
+       'unfiled, not held, not yet at the ceiling':sorted(k for k,v in items.items if not v['held'] and not v['ready_note'].startswith('CANDIDATE')),
+       'already in a filed spec (fact from files)':FILEDSPEC}
+cls=collections.Counter(c for v in items.values for c,n in v['input_class_counts'].items for _ in range(n))
+J=SR.get('J_test_FAIL_reconciliation_',{})
+out={'run':' run,  pass (every executed sim called this pass): gap ledger, ready note, unfiled vs held split','generated':time.strftime('%Y-%m-%d %H:%M PT'),'method':__doc__,
+     'his_assume_catalog':{'note':CAT_NOTE,'entries':CATALOG},'loop':{'passes':L['passes'],'P_line_unchanged_on_last_pass':moved,'run_label':L.get('run')},
+     'fail_counts':{'loop_tests_FAIL':J.get('tests_FAIL_in_loop'),'rankings_tests_FAIL':J.get('tests_FAIL_in_loop'),'physics_tests_FAIL':J.get('tests_FAIL_from_physics_sims'),
+                    'non_physics_tests_FAIL':J.get('tests_FAIL_not_physics'),'distinct_FAIL_sims_section_B':J.get('distinct_FAIL_sims_in_section_B'),'all_physics_FAIL_trace_to_B':J.get('every_physics_test_FAIL_traces_to_section_B')},
+     'input_class_counts_all_items':dict(cls),'limits':'classification reads marker words in the sim records (ASSUMED, EXAMPLE, SWEEP, PUBLIC, needs_sim). A value an earlier script used without any marker is not caught by this pass; whole-script re-runs are checked only by rc=0.','split':split,'items':items,'questions_hint_free':questions,
+     'rocket':{'in_run':True,'rows':['INV395','INV397','INV398'],'engine':'the whole unit, bell included','hole_layouts':['12 holes','6 large / 2 mid / 6 small'],
+               'walls_in':[1,2,3,4,6,8,12,16,24,32,48,64],'heights_m':list(range(120,129)),'diameters_m':[6,7,8,9,10,11,12,15,18,21],'locked':'none',
+               'starship':'public comparison only, not the, not tiered','engine_mass_Isp':'needs_sim, not invented'}}
+json.dump(out,open(S+'GAP-LEDGER-.json','w'),indent=1)
+with open(S+'GAP-LEDGER-.md','w') as f:
+    f.write('# Gap ledger, ready note, unfiled vs held ( run,  pass (every executed sim called this pass))\n\n'+__doc__+'\n\n## The assume catalog (verbatim)\n\n'+CAT_NOTE+'\n\n')
+    for c in CATALOG: f.write('- %s (%s): "%s" (%s)\n'%(c['id'],c['when'],c['verbatim'].strip,c['context'][:160]))
+    f.write('\n## Loop and FAIL counts\n\n- %s\n- P line unchanged on last pass: %s\n- %s\n\n'%(L.get('run'),moved,json.dumps(out['fail_counts'])))
+    f.write('## Split\n\n')
+    for a,b in split.items: f.write('- **%s** (%d): %s\n'%(a,len(b),', '.join(b) if isinstance(b,list) else '; '.join('%s = %s'%x for x in b.items)))
+    f.write('\n## Per item\n\n')
+    for k,v in items.items:
+        f.write('### %s %s\n- %s%s\n- ready note: %s\n- inputs by class: %s\n- the words the row cites: %s\n- of those, not referenced in any of its sims: %s\n- in a filed spec: %s\n'%(k,v['title'][:90],('HELD: '+v['held']+'. ') if v['held'] else '',('Packet: '+v['packet']) if v['packet'] else '',v['ready_note'],json.dumps(v['input_class_counts']),
+                ', '.join(h['id'] for h in v['his_words_the_row_cites (what it is supposed to have)']) or '-',', '.join(v['his_words_cited_by_row_not_referenced_in_any_of_its_sims (fact)']) or '-',v['in_a_filed_spec']))
+        for q in v['questions'][:6]: f.write('  - question: %s\n'%q)
+qd={}
+for q in questions: qd.setdefault((q['sim'],q['question'].split('for: ')[-1]),[]).append(q['item'])
+with open(S+'QUESTIONS-HINT-FREE-.md','w') as f:
+    f.write('DRAFT for the parent to review; not sent. One line per sim input (items that share the sim listed together).\n\n')
+    f.write('- INV395 / INV397 / INV398:  words say wall thickness goes ". What decides the highest logical wall for you?\n')
+    # : no most-per-hole question:  words answer it ("Run will figure out best")
+    for (sm,pp),its in qd.items: f.write('- %s: in %s, what value or range of yours should be used for: %s?\n'%(', '.join(sorted(set(its))),sm,pp.rstrip('?')))
+if 0:
+    f.write('# DRAFT, NOT SENT. Hint-free questions (: only where a search of the words found nothing; a search miss is a search limit, not a finding about the numbers). No suggested values. Each replaces an optional-chosen value; nothing was put in its place.\n\n')
+    for q in questions: f.write('- %s\n'%q['question'])
+print('candidates',[k for k,v in items.items if v['ready_note'].startswith('CANDIDATE')]);print(len(items),{a:len(b) for a,b in split.items},dict(cls),'questions',len(questions))

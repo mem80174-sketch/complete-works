@@ -1,0 +1,17 @@
+import json, os
+W = os.path.dirname(os.path.abspath(__file__)); NP = "/workspace/legal/nuclear-private/step4-nuclear-2026-11-20"; CS = ("worst", "mid", "best")
+d = json.load(open(W + "/ck/encasing_main.json")); R = d["res"]; D = list(dict.fromkeys(k.split("|")[0] for k in R))
+def doc(title, extra):
+    L = [f"# {title}\n", "The words (): \"\"\n", extra,
+         "Stand-in model. Each contained threat has its own encasing; the threat tries to corrupt or pin it; refreshes re-seal it; a force-move (to another core, another box or an expel channel) needs an intact encasing, a movable state, a working mover and an available destination. Ties to  (staged items are born encased),  (many cores = many destinations) and - (the expel channels).\n",
+         "## Force-move success, corruption before the move, latency and maintenance cost (worst / mid / best)\n", "| design | force-move success | encasing corrupted before the move | latency ms | cost per item per step |", "|---|---|---|---|---|"]
+    for k in D: L.append(f"| {k} | " + " / ".join(f"{R[f'{k}|{c}']['success']*100:.1f}%" for c in CS) + " | " + " / ".join(f"{R[f'{k}|{c}']['p_corrupt']*100:.1f}%" for c in CS) + f" | {R[f'{k}|mid']['latency_ms']:.0f} | {R[f'{k}|mid']['cost_per_item_step']:.3f} |")
+    L += ["\nMaintenance cost at scale (items x cost per item per step), E3 mid: " + ", ".join(f"{int(N):,} items = {v:,.0f} units/step" for N, v in R[f"{D[5]}|mid"]["cost"].items) + ".\n",
+          "## Reading", "- A per-item encasing that is NOT kept fresh is a trap: set once at entry it decays (worst case 100% corrupted over the horizon), so it can be worse than nothing. Continuous refresh is what makes 'teleport no matter what' real. The 'keep updating' is the right call.",
+          "- Faster refresh helps (every 5 steps: 0.81 worst vs every 20: 0.10 worst against an adaptive attacker who times its tamper to a fixed refresh), at higher cost (cost per item per step scales as 1/interval). Random refresh intervals + re-keying + moving the shadow copy removes the timing advantage (0.88 worst) at the same average cost as fixed 20.",
+          "- Best: keep the mover and keys OUTSIDE the threat's reach (0.93 / 0.98 / 0.99), force-move latency ~25-30 ms vs ~1500 ms for whole-process migration, and the destination chain (several cores/boxes/expel channels) carries the rest of the risk.",
+          "- Cost at scale is linear in items: a million items at a 20-step average refresh is ~70,000 units/step, so refresh budget must be tiered: tight refresh for the riskiest items, slower for low-risk ones.", "- Residual: the encasing/mover control plane is itself a target; a threat that corrupts within one refresh window; state that cannot be checkpointed; destination capacity during a swarm; clock/timing leaks that reveal refresh moments; never 100%.",
+          f"- Tests passed: {sum(1 for a, b in d['tests'] if b)}/{len(d['tests'])}."]
+    return "\n".join(L) + "\n"
+open(W + "/ENCASING-FORCE-MOVE-ALL-AI-2026-11-20.md", "w").write(doc("Per-item refreshed encasing so any contained threat can be force-moved (all AI)", ""))
+open(NP + "/ENCASING-FORCE-MOVE-NUCLEAR-CONTROL-2026-11-20.md", "w").write(doc("Per-item refreshed encasing / force-move on the PRIVATE nuclear control/AI layer (conceptual)", "\nPRIVATE, conceptual only. Same engine and stand-in numbers. Government-flagged items: flagged for lawyer, not modeled.\n"))

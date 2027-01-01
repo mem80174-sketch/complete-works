@@ -1,0 +1,1359 @@
+===== rail_enclosure_hold
+{
+ "worst": 0.354,
+ "mid": 1.732,
+ "best": 3.732,
+ "unit": "whole-stack lateral hold a/g: worst = ledge rail reaching only part of the stack, mid = wall to the top carrier at a 60 deg contact, best = wall to the top at 75 deg (the closed tunnel is wall-strength limited beyond this)",
+ "verdict": "YES for the whole stack, with a threshold: the rail/half-pipe must reach the TOP carrier (5 layers 3.33 D, 8 layers 5.45 D, 12 layers 8.28 D; wall top for >= 1 g at 5 layers 2.98 D); then the hold is 1.73 g (60 deg) to 3.73 g (75 deg) instead of 0.354 g, and beyond the equator it is wall-strength limited (bench). A half-pipe (open top) holds sideways but not upward; a closed round or ceiling duct also stops lift-out; a slotted almost-closed wall keeps >= 90 % of the hold if slots are <= 0.44 D wide. The round section holds 66 % of the square count at the same width (6 D: 29 vs 44 per D of length).",
+ "note": "exact statics (rigid frictionless spheres); wall strength, friction, real dynamics = bench test",
+ "wall_top_needed": {
+  "3": {
+   "wall_top_for_all_layers_D": 1.914,
+   "wall_top_for_1.00g_D": 1.561,
+   "wall_top_for_1.73g_D": 1.664,
+   "wall_top_for_3.73g_D": 1.785
+  },
+  "5": {
+   "wall_top_for_all_layers_D": 3.328,
+   "wall_top_for_1.00g_D": 2.975,
+   "wall_top_for_1.73g_D": 3.078,
+   "wall_top_for_3.73g_D": 3.199
+  },
+  "8": {
+   "wall_top_for_all_layers_D": 5.45,
+   "wall_top_for_1.00g_D": 5.096,
+   "wall_top_for_1.73g_D": 5.2,
+   "wall_top_for_3.73g_D": 5.32
+  },
+  "12": {
+   "wall_top_for_all_layers_D": 8.278,
+   "wall_top_for_1.00g_D": 7.925,
+   "wall_top_for_1.73g_D": 8.028,
+   "wall_top_for_3.73g_D": 8.149
+  }
+ },
+ "forms": {
+  "ledge rail to the lower half only": {
+   "whole_stack_hold_g": 0.354,
+   "note": "upper layers stay at the cup-only hold; helps only the layers it reaches"
+  },
+  "half-pipe wall to the top carrier equator": {
+   "whole_stack_hold_g": "wall-strength limited (geometry >= 3.73 g at the 75 deg contact)",
+   "note": "open top: lift-out stays at the plain-cup 1 g unless the carriers are held down"
+  },
+  "ceiling duct (flat lid)": {
+   "whole_stack_hold_g": "wall-strength limited",
+   "note": "also stops lift-out up to the lid strength; square corners waste volume"
+  },
+  "closed round tunnel (full circle)": {
+   "whole_stack_hold_g": "wall-strength limited, all directions incl. up",
+   "note": "best hoop strength, no corners; round section holds fewer carriers than the square duct of the same width (~pi/4)"
+  },
+  "almost-closed slotted tunnel (vented)": {
+   "whole_stack_hold_g": "wall-limited; keeps >= 90 % of the reaction if slot s <= 0.44 D",
+   "note": "vent slots up to s = 0.44 D (never >= 0.95 D)"
+  }
+ },
+ "round_counts": {
+  "D_t=4.5 D": 14,
+  "D_t=6 D": 29,
+  "D_t=8 D": 54,
+  "square 4x4": 18,
+  "square 6x6": 44,
+  "round_vs_square_6": 0.659
+ },
+ "slot_max_D": 0.436,
+ "slot_cap_D": 0.436
+}
+===== sky_fill_capacity
+{
+ "worst": 1.556,
+ "mid": 2.556,
+ "best": 3.722,
+ "unit": "carriers per D of length vs the plain 4+1 stack (18 per D), 4 D wide: worst = 6 D duct + crush ratio 20, mid = 10 D + 100, best = 14 D + 500",
+ "verdict": "Sky-fill works on paper: a tall duct whose wall reaches the top carrier holds 1.56x (6 D) / 2.56x (10 D) / 3.72x (14 D) the carriers of the plain 4+1 stack at 4 D wide; the packing fraction climbs (0.62 -> 0.64) because the empty headroom is used. The CRUSH limit binds only for weak shells (crush ratio 20 = 11 layers max) and the wall-top height grows by 0.71 D per layer. Heat is the other limit (tunnel_vent_heat). Throughput gain needs carriers to be MOVED, so a tall stack only helps if the lanes/doors can feed and drain every layer.",
+ "note": "lattice count exact; crush ratio / vertical bump ASSUMED; bench test",
+ "rows": [
+  {
+   "H_duct_D": 6,
+   "layers_geometric": 8,
+   "N_max_crush": 11,
+   "layers_used": 8,
+   "carriers_per_D": 28,
+   "gain_vs_4plus1": 1.556,
+   "fill_fraction": 0.616,
+   "wall_top_D": 5.45,
+   "crush_limited": false
+  },
+  {
+   "H_duct_D": 10,
+   "layers_geometric": 13,
+   "N_max_crush": 67,
+   "layers_used": 13,
+   "carriers_per_D": 46,
+   "gain_vs_4plus1": 2.556,
+   "fill_fraction": 0.635,
+   "wall_top_D": 8.985,
+   "crush_limited": false
+  },
+  {
+   "H_duct_D": 14,
+   "layers_geometric": 19,
+   "N_max_crush": 417,
+   "layers_used": 19,
+   "carriers_per_D": 67,
+   "gain_vs_4plus1": 3.722,
+   "fill_fraction": 0.639,
+   "wall_top_D": 13.228,
+   "crush_limited": false
+  }
+ ],
+ "base_4plus1_per_D": 18
+}
+===== tunnel_vent_heat
+{
+ "worst": 0.0347,
+ "mid": 0.0676,
+ "best": 0.195,
+ "unit": "max heat per carrier W for dT <= 40 K: worst = closed round wall, still air (h_out 5); mid = 30 % slotted wall, finned natural convection (10); best = half-pipe, forced air (30)",
+ "verdict": "Closed round tunnel: 0.035 W per carrier before the stack passes +40 K in still air (29 carriers per D of length = 1450 per metre); venting 30 % slots lifts h from 5.0 to 6.5 W/m2K (+30 %); a half-pipe with forced air allows 0.20 W per carrier. So venting helps modestly, the OUTSIDE film (fins, forced air) and the heat per carrier decide it; filling the empty space makes the stack generate more heat per metre, so tall stacks need venting or fins. Heat per carrier is unknown; use these as the thresholds the real carrier must meet.",
+ "note": "film coefficients ASSUMED textbook ranges; heat per carrier NOT invented; bench thermal test",
+ "rows": [
+  {
+   "h_out": 5.0,
+   "phi_vent": 0.0,
+   "q_max_closed_W_per_carrier": 0.0347,
+   "q_max_slotted_W": 0.0347,
+   "q_max_half_pipe_W": 0.0433,
+   "h_closed": 3.33,
+   "h_slotted": 3.33,
+   "h_half_pipe": 4.17
+  },
+  {
+   "h_out": 10.0,
+   "phi_vent": 0.3,
+   "q_max_closed_W_per_carrier": 0.052,
+   "q_max_slotted_W": 0.0676,
+   "q_max_half_pipe_W": 0.078,
+   "h_closed": 5.0,
+   "h_slotted": 6.5,
+   "h_half_pipe": 7.5
+  },
+  {
+   "h_out": 30.0,
+   "phi_vent": 0.3,
+   "q_max_closed_W_per_carrier": 0.078,
+   "q_max_slotted_W": 0.1482,
+   "q_max_half_pipe_W": 0.195,
+   "h_closed": 7.5,
+   "h_slotted": 14.25,
+   "h_half_pipe": 18.75
+  }
+ ],
+ "carriers_per_D": 29,
+ "carriers_per_m": 1450.0
+}
+===== hop_ricochet_need
+{
+ "worst": 0.0664,
+ "mid": 0.9545,
+ "best": 1.0,
+ "unit": "P(carrier lands in the cup) with NO wall and NO ricochet: worst = 3 m hop / 20 mrad, mid = 1 m / 5 mrad, best = 0.3 m / 1 mrad (ASSUMED aim dispersion)",
+ "verdict": "Ricochet is NOT what makes a hop land. Mid and best cases land by aim alone (0.95 / 1.00); the half-pipe is then just insurance. In the worst case (3 m, 20 mrad) only 0.066 land without a wall; only 38 % of the carriers miss the wall entirely (the other 62 % touch it and are redirected, never lost); that raises the catch estimate to ~0.22, but at 1.00 bounces per hop it cannot settle anything (settling needs >= 2-23 bounces = [6.0, 18.0, 69.0] m of guided length at e 0.5/0.8/0.95). So: ricochet = containment and last-resort catcher, never energy, and not necessary when the aim budget is met. Hop speed needed for a 1 m arc at 45 deg: 3.1 m/s (0.45 s); keeping the cup hit needs speed within +/- 0.50 % at 1 m.",
+ "note": "ballistics + Gaussian miss exact; aim sigma, window, e ASSUMED; geometric wall estimate; bench test",
+ "rows": [
+  {
+   "L_hop_m": 3.0,
+   "sigma_mrad": 20.0,
+   "miss_mm": 60.0,
+   "catch_window_mm": 5.0,
+   "P_catch_no_wall": 0.0664,
+   "P_inside_halfpipe": 0.3829,
+   "P_catch_with_wall_est": 0.222,
+   "bounces_per_hop": 1.0,
+   "hop_speed_m_s": 5.42,
+   "flight_time_s": 0.782,
+   "speed_tolerance_pct": 0.083,
+   "settle_length_m_by_e": {
+    "0.5": 6.0,
+    "0.8": 18.0,
+    "0.95": 69.0
+   },
+   "ricochet_verdict": "WALL = CONTAINMENT/CATCHER ONLY (about 1.0 bounces per hop; cannot settle; fix the aim with a pilot or guide funnel)"
+  },
+  {
+   "L_hop_m": 1.0,
+   "sigma_mrad": 5.0,
+   "miss_mm": 5.0,
+   "catch_window_mm": 10.0,
+   "P_catch_no_wall": 0.9545,
+   "P_inside_halfpipe": 1.0,
+   "P_catch_with_wall_est": 0.9558,
+   "bounces_per_hop": 0.083,
+   "hop_speed_m_s": 3.13,
+   "flight_time_s": 0.452,
+   "speed_tolerance_pct": 0.5,
+   "settle_length_m_by_e": {
+    "0.5": 24.0,
+    "0.8": 72.0,
+    "0.95": 276.0
+   },
+   "ricochet_verdict": "NOT NEEDED (lands by aim alone)"
+  },
+  {
+   "L_hop_m": 0.3,
+   "sigma_mrad": 1.0,
+   "miss_mm": 0.3,
+   "catch_window_mm": 16.0,
+   "P_catch_no_wall": 1.0,
+   "P_inside_halfpipe": 1.0,
+   "P_catch_with_wall_est": 1.0,
+   "bounces_per_hop": 0.005,
+   "hop_speed_m_s": 1.72,
+   "flight_time_s": 0.247,
+   "speed_tolerance_pct": 2.667,
+   "settle_length_m_by_e": {
+    "0.5": 120.0,
+    "0.8": 360.0,
+    "0.95": 1380.0
+   },
+   "ricochet_verdict": "NOT NEEDED (lands by aim alone)"
+  }
+ ],
+ "bounces_to_settle": {
+  "0.5": 2,
+  "0.8": 6,
+  "0.95": 23
+ }
+}
+===== light_pilot_burst_wdm
+{
+ "worst": 0.009,
+ "mid": 9.74,
+ "best": 648.752,
+ "unit": "Tb/s of the best light mode WITH the big pilot (pointing loop), before WDM, in a 4D x 4D duct (worst/mid/best = D 10/20/50 mm, hop 10/3/1 m, jitter 1/0.5/0.1 mrad, loop gain 1/3/10, all ASSUMED)",
+ "verdict": "Big + small helps ONLY through pointing: the big pilot beam lets the small beams be steered, lifting the mid case from 5.39 to 9.74 Tb/s (x1.81, coupling 0.47 -> 0.92) after giving 8 % of the area to the pilot; with no loop (G = 1, worst) it is just lost area, so the worst case stays the old best mode (0.009 Tb/s). CW vs BURST vs PULSE does NOT raise throughput: the lanes are bandwidth-limited (photon budget 71710 Gb/s per lane at mid vs 51.2 Gb/s electronics), CW has the highest capacity (51.2), burst gives 46.1 Gb/s but cuts laser-on energy per delivered bit to 0.33x of CW at 30 % traffic, and a short RZ pulse costs capacity (12.8 Gb/s at fixed electronics). Prism WDM multiplies channels by 11 wavelengths at mid (dlam 2.58 nm): diffraction x dispersion ceiling 107.1 Tb/s, but one laser/modulator/detector per beam-wavelength caps the DEVICE-limited figure at 43.3 Tb/s (1000 devices, ASSUMED cap). Light-lane throughput is now a bounded band, not an unknown.",
+ "note": "Gaussian optics + photon counting exact; D, hop, jitter, loop gain, P, N_phot, util, eps, prism b, device cap ASSUMED; bench test (alignment loop bandwidth vs carrier vibration)",
+ "rows": [
+  {
+   "case": "worst",
+   "channels": 9,
+   "coupling_no_pilot": 0.0,
+   "coupling_with_pilot": 0.0,
+   "Tbps_many_smalls_no_pilot": 0.0,
+   "Tbps_with_pilot": 0.0,
+   "pilot_gain_x": 1.0,
+   "Tbps_best_of__modes": 0.009,
+   "Tbps_pilot_or_best_prev": 0.009,
+   "photon_limited_Gbps_per_lane": 0.0,
+   "lane_electronics_Gbps": 25.6,
+   "bandwidth_limited": false,
+   "prism_dlam_nm": 6.46,
+   "N_lambda": 3,
+   "Tbps_diffraction_x_dispersion_ceiling": 0.0,
+   "devices_used": 27,
+   "Tbps_device_limited_with_pilot_and_WDM": 0.009,
+   "burst_capacity_Gbps": 20.5,
+   "pulse_capacity_Gbps_fixed_electronics": 6.4,
+   "energy_per_bit_rel_CW": 1.0,
+   "energy_per_bit_rel_burst": 0.125
+  },
+  {
+   "case": "mid",
+   "channels": 225,
+   "coupling_no_pilot": 0.4676,
+   "coupling_with_pilot": 0.919,
+   "Tbps_many_smalls_no_pilot": 5.387,
+   "Tbps_with_pilot": 9.74,
+   "pilot_gain_x": 1.81,
+   "Tbps_best_of__modes": 5.387,
+   "Tbps_pilot_or_best_prev": 9.74,
+   "photon_limited_Gbps_per_lane": 71709.7,
+   "lane_electronics_Gbps": 51.2,
+   "bandwidth_limited": true,
+   "prism_dlam_nm": 2.58,
+   "N_lambda": 11,
+   "Tbps_diffraction_x_dispersion_ceiling": 107.14,
+   "devices_used": 1000,
+   "Tbps_device_limited_with_pilot_and_WDM": 43.289,
+   "burst_capacity_Gbps": 46.1,
+   "pulse_capacity_Gbps_fixed_electronics": 12.8,
+   "energy_per_bit_rel_CW": 1.0,
+   "energy_per_bit_rel_burst": 0.333
+  },
+  {
+   "case": "best",
+   "channels": 6400,
+   "coupling_no_pilot": 0.9899,
+   "coupling_with_pilot": 0.9999,
+   "Tbps_many_smalls_no_pilot": 648.752,
+   "Tbps_with_pilot": 622.529,
+   "pilot_gain_x": 0.96,
+   "Tbps_best_of__modes": 648.752,
+   "Tbps_pilot_or_best_prev": 648.752,
+   "photon_limited_Gbps_per_lane": 3901045.1,
+   "lane_electronics_Gbps": 102.4,
+   "bandwidth_limited": true,
+   "prism_dlam_nm": 1.29,
+   "N_lambda": 38,
+   "Tbps_diffraction_x_dispersion_ceiling": 23656.1,
+   "devices_used": 10000,
+   "Tbps_device_limited_with_pilot_and_WDM": 972.701,
+   "burst_capacity_Gbps": 100.4,
+   "pulse_capacity_Gbps_fixed_electronics": 25.6,
+   "energy_per_bit_rel_CW": 1.0,
+   "energy_per_bit_rel_burst": 0.816
+  }
+ ]
+}
+===== light_coat_dimple_fill
+{
+ "worst": 0.8574,
+ "mid": 0.9703,
+ "best": 0.9878,
+ "unit": "light surviving 3 bends: worst = metal mirrors (R 0.95), mid = protected-silver mirrors (R 0.99), best = AR-coated TIR prisms (0.2 % per face)",
+ "verdict": "Reflect coatings and prisms are for BENDS, not for the straight shot (a straight beam never touches the wall: divergence 0.4 mrad over 3 m = 1.2 mm vs a ~100 mm tunnel). Three elbows keep 0.86 (R 0.95 mirror) / 0.97 (R 0.99) / 0.988 (AR prism, 0.2 %), and 0.78 for an UNCOATED prism (4 % faces): AR + prism is the lossless elbow (the prism tech, FS-A). A reflective tunnel wall should be ABSORBING black next to the lanes (a mirror wall bounces stray light into neighbouring channels); mirror lining only on elbows. Dimples filled with a clear gel are MICROLENSES: a 1.0 mm wide / 0.1 mm deep pit has Rd = 1.30 mm and f = [13.0, 4.33, 2.6] mm (F/# [13.0, 4.33, 2.6]) for fill index 1.50 / 1.70 / 1.90 in a 1.40 substrate: a pit array re-collimates many small beams; public art (microlens arrays), the use is the filled-dimple-in-the-tunnel-wall/window combination. Filled with PCM the same pits buffer 5388.7-8981.2 J per m2 of wall (53.9-89.8 s of a 100 W/m2 pulse): a transient buffer only. Golf-ball dimples raise wall Nu x1.3-2.0 (ASSUMED, bench).",
+ "note": "R^n and Fresnel exact; coating/TIR loss, fill index, pit size ASSUMED; bench test",
+ "bends": [
+  {
+   "bends": 1,
+   "mirror_R_0.95_0.99_0.999": [
+    0.95,
+    0.99,
+    0.999
+   ],
+   "prism_AR_4pct_0.5pct_0.2pct": [
+    0.9215,
+    0.9899,
+    0.9959
+   ]
+  },
+  {
+   "bends": 3,
+   "mirror_R_0.95_0.99_0.999": [
+    0.8574,
+    0.9703,
+    0.997
+   ],
+   "prism_AR_4pct_0.5pct_0.2pct": [
+    0.7825,
+    0.9701,
+    0.9878
+   ]
+  },
+  {
+   "bends": 10,
+   "mirror_R_0.95_0.99_0.999": [
+    0.5987,
+    0.9044,
+    0.99
+   ],
+   "prism_AR_4pct_0.5pct_0.2pct": [
+    0.4416,
+    0.9037,
+    0.9598
+   ]
+  }
+ ],
+ "pit_Rd_mm": 1.3,
+ "pit_f_mm": [
+  13.0,
+  4.33,
+  2.6
+ ],
+ "pit_F_number": [
+  13.0,
+  4.33,
+  2.6
+ ],
+ "pit_cap_volume_m3": 3.979350694547072e-11,
+ "pcm_J_per_m2": [
+  5388.7,
+  7184.94,
+  8981.17
+ ],
+ "nu_dimple": [
+  1.3,
+  1.6,
+  2.0
+ ]
+}
+===== dimple_carrier_drag
+{
+ "worst": 1.0,
+ "mid": 0.532,
+ "best": 0.532,
+ "unit": "drag ratio dimpled / smooth sphere (1 = no gain): worst = 20 mm at 5 m/s, mid = 20 mm at 40 m/s, best = 50 mm at 40 m/s, all in air (ASSUMED)",
+ "verdict": "Dimples on the carriers cut drag only inside a Reynolds window (4e4 <= Re < 3e5): for a 20 mm carrier in air that is 30 to 225 m/s (drag x0.53 inside it); below 30 m/s dimples change nothing, above 225 m/s a smooth sphere is better (x2.5 for dimples); at 0.1 atm the window starts at 300 m/s. In a CLOSED tunnel with a train of carriers the air piston effect dominates, which is why venting or a partial vacuum matters more than dimples. Dimples are a high-speed/gas-tunnel option, kept as a mode.",
+ "note": "public drag-crisis values; speeds/pressure ASSUMED; bench/wind-tunnel test",
+ "rows": [
+  {
+   "D_mm": 20.0,
+   "rho_rel": 1.0,
+   "v_m_s": 5.0,
+   "Re": 6667,
+   "Cd_smooth": 0.47,
+   "Cd_dimpled": 0.47,
+   "drag_ratio_dimpled_over_smooth": 1.0,
+   "helps": false
+  },
+  {
+   "D_mm": 20.0,
+   "rho_rel": 1.0,
+   "v_m_s": 40.0,
+   "Re": 53333,
+   "Cd_smooth": 0.47,
+   "Cd_dimpled": 0.25,
+   "drag_ratio_dimpled_over_smooth": 0.532,
+   "helps": true
+  },
+  {
+   "D_mm": 50.0,
+   "rho_rel": 1.0,
+   "v_m_s": 40.0,
+   "Re": 133333,
+   "Cd_smooth": 0.47,
+   "Cd_dimpled": 0.25,
+   "drag_ratio_dimpled_over_smooth": 0.532,
+   "helps": true
+  }
+ ],
+ "extra_rows": [
+  {
+   "D_mm": 20.0,
+   "rho_rel": 0.1,
+   "v_m_s": 40.0,
+   "Re": 5333,
+   "Cd_smooth": 0.47,
+   "Cd_dimpled": 0.47,
+   "drag_ratio_dimpled_over_smooth": 1.0,
+   "helps": false
+  },
+  {
+   "D_mm": 20.0,
+   "rho_rel": 1.0,
+   "v_m_s": 300.0,
+   "Re": 400000,
+   "Cd_smooth": 0.1,
+   "Cd_dimpled": 0.25,
+   "drag_ratio_dimpled_over_smooth": 2.5,
+   "helps": false
+  }
+ ],
+ "window_m_s_20mm_air": [
+  30.0,
+  225.0
+ ]
+}
+===== through_clear_fill_options
+{
+ "worst": 0.0005,
+ "mid": 0.852,
+ "best": 0.923,
+ "unit": "light surviving 20 carriers at 0.2 % AR, 1.55 um: worst = index-matched liquid/gel shell (fill absorption 20 /m ASSUMED), mid = hollow gas shell (4 faces, weak lens), best = solid clear ball (2 faces, strong lens)",
+ "verdict": "NEW HONEST RESULT: a liquid/gel fill does NOT rescue the through-clear carrier - the fill path (19 mm per carrier) absorbs. At 1.55 um an index-matched organic fill (20 /m) leaves 5.0e-04 over 20 carriers (best AR) versus 0.852 for a hollow gas shell and 0.923 for a solid clear ball; at 0.85 um (2 /m) the matched fill leaves 0.432, a perfluorinated fill (0.3 /m) 0.760. A matched fill only beats a gas shell if alpha < [0.528, 0.211] /m (0.5 / 0.2 % AR) - so only very clear fluorinated fills at short wavelength qualify. Water is opaque at 1.55 um (1000 /m). The solid clear ball is a strong lens (f = 0.75 D, aberrated) but a stable chain; the thin gas shell is almost no lens (f/D -14.25) with 4 faces, so it needs the AR coatings. Through-clear therefore stays a SHORT-HOP, CLEAR-BODY (glass or gas-shell) mode; opaque carriers use the free lane. Kept as a mode.",
+ "note": "Fresnel + paraxial ABCD exact; AR level, fill absorption ASSUMED order; aberration/bench test",
+ "options": {
+  "solid clear ball": {
+   "ball_power_1_per_m": 66.67,
+   "f_over_D": 0.75,
+   "touching_chain_stable": true,
+   "half_trace": 0.333,
+   "surv_per_carrier_1.55um": [
+    0.9216,
+    0.99,
+    0.996
+   ],
+   "after_20_best_1.55um": 0.923,
+   "after_20_mid_1.55um": 0.8183,
+   "after_10_best_1.55um": 0.9608,
+   "after_150_best_1.55um": 0.5485,
+   "surv_per_carrier_0.85um": [
+    0.9216,
+    0.99,
+    0.996
+   ],
+   "after_20_best_0.85um": 0.923,
+   "after_20_mid_0.85um": 0.8183,
+   "after_10_best_0.85um": 0.9608,
+   "after_150_best_0.85um": 0.5485
+  },
+  "hollow shell, gas fill (n 1.0)": {
+   "ball_power_1_per_m": -3.51,
+   "f_over_D": -14.25,
+   "touching_chain_stable": false,
+   "half_trace": 1.035,
+   "surv_per_carrier_1.55um": [
+    0.8493,
+    0.9801,
+    0.992
+   ],
+   "after_20_best_1.55um": 0.852,
+   "after_20_mid_1.55um": 0.6696,
+   "after_10_best_1.55um": 0.923,
+   "after_150_best_1.55um": 0.3008,
+   "surv_per_carrier_0.85um": [
+    0.8493,
+    0.9801,
+    0.992
+   ],
+   "after_20_best_0.85um": 0.852,
+   "after_20_mid_0.85um": 0.6696,
+   "after_10_best_0.85um": 0.923,
+   "after_150_best_0.85um": 0.3008
+  },
+  "shell + water (n 1.33)": {
+   "ball_power_1_per_m": 48.73,
+   "f_over_D": 1.03,
+   "touching_chain_stable": true,
+   "half_trace": 0.513,
+   "surv_per_carrier_1.55um": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "after_20_best_1.55um": 0.0,
+   "after_20_mid_1.55um": 0.0,
+   "after_10_best_1.55um": 0.0,
+   "after_150_best_1.55um": 0.0,
+   "surv_per_carrier_0.85um": [
+    0.848,
+    0.911,
+    0.9194
+   ],
+   "after_20_best_0.85um": 0.1863,
+   "after_20_mid_0.85um": 0.1549,
+   "after_10_best_0.85um": 0.4317,
+   "after_150_best_0.85um": 0.0
+  },
+  "shell + perfluorinated liquid (n 1.30)": {
+   "ball_power_1_per_m": 45.07,
+   "f_over_D": 1.11,
+   "touching_chain_stable": true,
+   "half_trace": 0.549,
+   "surv_per_carrier_1.55um": [
+    0.8617,
+    0.9258,
+    0.9371
+   ],
+   "after_20_best_1.55um": 0.2725,
+   "after_20_mid_1.55um": 0.2142,
+   "after_10_best_1.55um": 0.522,
+   "after_150_best_1.55um": 0.0001,
+   "surv_per_carrier_0.85um": [
+    0.907,
+    0.9746,
+    0.9864
+   ],
+   "after_20_best_0.85um": 0.7602,
+   "after_20_mid_0.85um": 0.5975,
+   "after_10_best_0.85um": 0.8719,
+   "after_150_best_0.85um": 0.1279
+  },
+  "shell + silicone gel (n 1.45)": {
+   "ball_power_1_per_m": 61.83,
+   "f_over_D": 0.81,
+   "touching_chain_stable": true,
+   "half_trace": 0.382,
+   "surv_per_carrier_1.55um": [
+    0.3562,
+    0.3827,
+    0.385
+   ],
+   "after_20_best_1.55um": 0.0,
+   "after_20_mid_1.55um": 0.0,
+   "after_10_best_1.55um": 0.0001,
+   "after_150_best_1.55um": 0.0,
+   "surv_per_carrier_0.85um": [
+    0.8376,
+    0.8998,
+    0.9052
+   ],
+   "after_20_best_0.85um": 0.1365,
+   "after_20_mid_0.85um": 0.121,
+   "after_10_best_0.85um": 0.3694,
+   "after_150_best_0.85um": 0.0
+  },
+  "shell + index-matched clear liquid/gel (n = shell)": {
+   "ball_power_1_per_m": 66.67,
+   "f_over_D": 0.75,
+   "touching_chain_stable": true,
+   "half_trace": 0.333,
+   "surv_per_carrier_1.55um": [
+    0.6302,
+    0.677,
+    0.6811
+   ],
+   "after_20_best_1.55um": 0.0005,
+   "after_20_mid_1.55um": 0.0004,
+   "after_10_best_1.55um": 0.0215,
+   "after_150_best_1.55um": 0.0,
+   "surv_per_carrier_0.85um": [
+    0.8872,
+    0.9531,
+    0.9589
+   ],
+   "after_20_best_0.85um": 0.4317,
+   "after_20_mid_0.85um": 0.3827,
+   "after_10_best_0.85um": 0.657,
+   "after_150_best_0.85um": 0.0018
+  }
+ },
+ "best_option_at_hop": "solid clear ball",
+ "break_even_alpha_per_m": {
+  "0.005": 0.528,
+  "0.002": 0.211
+ }
+}
+===== sausage_neck_latch
+{
+ "worst": 4.8,
+ "mid": 0.345,
+ "best": 0.014,
+ "unit": "P(fail to seal | fault) %: worst = two same-shape latches at q 15 %, mid = diverse-shape pair + vote at q 5 %, best = diverse pair + vote at q 1 %",
+ "verdict": "Neck width is the real lever: laminar model x1.46 at beta 0.65 and x2.50 at 0.5; the turbulent minor-loss model says a SUDDEN neck at 0.65 with a full-bore ball valve costs x21.0 the segment friction head, but a SMOOTH sausage taper only x5.3 (the smooth shape is the sausage-link advantage; keep beta >= 0.65). Latches: a single latch fails to seal 5.0 % of faults (q = 5 %); two same-shape latches 0.72 % (common cause dominates: beta factor 10 %); DIVERSE shapes (ball + gate) + 2-of-3 vote 0.34 % and spurious closes fall from 1.0 % (series) to 0.120 % with the vote. An interlocked pair with a shared actuator is WORSE than independent latches (common cause x1.5). Double-block-and-bleed is public art. Best shapes: full-bore ball or bistable snap-gate (low K); flap/check valves (K ~ 1) are worst at the neck.",
+ "note": "Poiseuille/handbook K orders; q, beta, s, K_v ASSUMED; bench test",
+ "beta": [
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.65,
+  0.7,
+  0.8,
+  1.0
+ ],
+ "laminar_rel": [
+  13.25,
+  4.81,
+  2.5,
+  1.67,
+  1.46,
+  1.32,
+  1.14,
+  1.0
+ ],
+ "turbulent": {
+  "0.3": {
+   "ball full-bore": {
+    "sudden": 830.6,
+    "smooth_taper": 164.77
+   },
+   "gate": {
+    "sudden": 892.33,
+    "smooth_taper": 226.5
+   },
+   "iris diaphragm": {
+    "sudden": 984.92,
+    "smooth_taper": 319.09
+   },
+   "pinch / sleeve": {
+    "sudden": 892.33,
+    "smooth_taper": 226.5
+   },
+   "bistable snap-gate": {
+    "sudden": 861.47,
+    "smooth_taper": 195.64
+   },
+   "flap / check": {
+    "sudden": 1417.02,
+    "smooth_taper": 751.19
+   }
+  },
+  "0.4": {
+   "ball full-bore": {
+    "sudden": 234.26,
+    "smooth_taper": 47.47
+   },
+   "gate": {
+    "sudden": 253.8,
+    "smooth_taper": 67.0
+   },
+   "iris diaphragm": {
+    "sudden": 283.09,
+    "smooth_taper": 96.3
+   },
+   "pinch / sleeve": {
+    "sudden": 253.8,
+    "smooth_taper": 67.0
+   },
+   "bistable snap-gate": {
+    "sudden": 244.03,
+    "smooth_taper": 57.23
+   },
+   "flap / check": {
+    "sudden": 419.81,
+    "smooth_taper": 233.01
+   }
+  },
+  "0.5": {
+   "ball full-bore": {
+    "sudden": 82.24,
+    "smooth_taper": 17.44
+   },
+   "gate": {
+    "sudden": 90.24,
+    "smooth_taper": 25.44
+   },
+   "iris diaphragm": {
+    "sudden": 102.24,
+    "smooth_taper": 37.44
+   },
+   "pinch / sleeve": {
+    "sudden": 90.24,
+    "smooth_taper": 25.44
+   },
+   "bistable snap-gate": {
+    "sudden": 86.24,
+    "smooth_taper": 21.44
+   },
+   "flap / check": {
+    "sudden": 158.24,
+    "smooth_taper": 93.44
+   }
+  },
+  "0.6": {
+   "ball full-bore": {
+    "sudden": 32.53,
+    "smooth_taper": 7.56
+   },
+   "gate": {
+    "sudden": 36.39,
+    "smooth_taper": 11.42
+   },
+   "iris diaphragm": {
+    "sudden": 42.18,
+    "smooth_taper": 17.21
+   },
+   "pinch / sleeve": {
+    "sudden": 36.39,
+    "smooth_taper": 11.42
+   },
+   "bistable snap-gate": {
+    "sudden": 34.46,
+    "smooth_taper": 9.49
+   },
+   "flap / check": {
+    "sudden": 69.19,
+    "smooth_taper": 44.21
+   }
+  },
+  "0.65": {
+   "ball full-bore": {
+    "sudden": 21.02,
+    "smooth_taper": 5.26
+   },
+   "gate": {
+    "sudden": 23.82,
+    "smooth_taper": 8.06
+   },
+   "iris diaphragm": {
+    "sudden": 28.02,
+    "smooth_taper": 12.26
+   },
+   "pinch / sleeve": {
+    "sudden": 23.82,
+    "smooth_taper": 8.06
+   },
+   "bistable snap-gate": {
+    "sudden": 22.42,
+    "smooth_taper": 6.66
+   },
+   "flap / check": {
+    "sudden": 47.63,
+    "smooth_taper": 31.87
+   }
+  },
+  "0.7": {
+   "ball full-bore": {
+    "sudden": 13.74,
+    "smooth_taper": 3.79
+   },
+   "gate": {
+    "sudden": 15.82,
+    "smooth_taper": 5.88
+   },
+   "iris diaphragm": {
+    "sudden": 18.95,
+    "smooth_taper": 9.0
+   },
+   "pinch / sleeve": {
+    "sudden": 15.82,
+    "smooth_taper": 5.88
+   },
+   "bistable snap-gate": {
+    "sudden": 14.78,
+    "smooth_taper": 4.84
+   },
+   "flap / check": {
+    "sudden": 33.52,
+    "smooth_taper": 23.58
+   }
+  },
+  "0.8": {
+   "ball full-bore": {
+    "sudden": 6.03,
+    "smooth_taper": 2.23
+   },
+   "gate": {
+    "sudden": 7.25,
+    "smooth_taper": 3.45
+   },
+   "iris diaphragm": {
+    "sudden": 9.08,
+    "smooth_taper": 5.28
+   },
+   "pinch / sleeve": {
+    "sudden": 7.25,
+    "smooth_taper": 3.45
+   },
+   "bistable snap-gate": {
+    "sudden": 6.64,
+    "smooth_taper": 2.84
+   },
+   "flap / check": {
+    "sudden": 17.63,
+    "smooth_taper": 13.83
+   }
+  },
+  "1.0": {
+   "ball full-bore": {
+    "sudden": 1.25,
+    "smooth_taper": 1.25
+   },
+   "gate": {
+    "sudden": 1.75,
+    "smooth_taper": 1.75
+   },
+   "iris diaphragm": {
+    "sudden": 2.5,
+    "smooth_taper": 2.5
+   },
+   "pinch / sleeve": {
+    "sudden": 1.75,
+    "smooth_taper": 1.75
+   },
+   "bistable snap-gate": {
+    "sudden": 1.5,
+    "smooth_taper": 1.5
+   },
+   "flap / check": {
+    "sudden": 6.0,
+    "smooth_taper": 6.0
+   }
+  }
+ },
+ "forms": [
+  {
+   "q": 0.15,
+ 
+===== two_way_power_loop
+{
+ "worst": 1.458,
+ "mid": 0.208,
+ "best": 0.104,
+ "unit": "bus conduction loss % at 10 A / 48 V: worst = Si diode, mid = two-way back-to-back MOSFET, best = one-way ideal-diode MOSFET",
+ "verdict": "Two-way power on the hive bus costs only 2x the one-way ideal-diode loss (0.21% vs 0.10% at 10 A; Si diode 1.46%) and buys donor transfer between packs, load sharing and spare recharge; keep ONE-WAY at fault-prone docks (a shorted pack must not be fed back) and use two-way on the LOOP bus. A RING bus survives any single link cut: P(some pack cut off) [0.010337, 0.00269, 0.000111] vs [0.14924, 0.07726, 0.01589] for a chain (p = 2 / 1 / 0.2 %, N = 8); the price is circulating current from pack voltage mismatch ([6.25, 1.0, 0.063] W for dV 0.5 / 0.2 / 0.05 V at 40 mohm loop), so match voltages or add per-pack current limits. A two-way donor transfer returns eta^2 = [0.81, 0.9025, 0.9604] of the energy (never more): it moves energy, it does not make it. Looping is a loss unless it adds connectivity.",
+ "note": "I^2R, Vf, circulating-current and connectivity combinatorics exact; V, Rds, p, dV, eta ASSUMED; bench test",
+ "loss_pct": {
+  "Si diode (0.7 V)": 1.458,
+  "Schottky (0.4 V)": 0.833,
+  "ideal-diode MOSFET one-way": 0.104,
+  "two-way back-to-back MOSFET": 0.208
+ },
+ "ring_cut_off": [
+  0.010337,
+  0.00269,
+  0.000111
+ ],
+ "chain_cut_off": [
+  0.14924,
+  0.07726,
+  0.01589
+ ],
+ "circulating_W": [
+  6.25,
+  1.0,
+  0.063
+ ],
+ "round_trip": [
+  0.81,
+  0.9025,
+  0.9604
+ ]
+}
+===== baffle_shapes
+{
+ "worst": 0.0536,
+ "mid": 0.0126,
+ "best": 0.00292,
+ "unit": "diffuse leak fraction through a hexagon-cell baffle: worst = ell/d 5 with 10 % walls, mid = 10 with 5 %, best = 20 with 2 %",
+ "verdict": "Best baffle shape: HEXAGON honeycomb (the round tube leaks least per cell but wastes 9 % of the open area and cannot tile; the hexagon beats the square by a lower worst chord, 1.15 vs 1.41 d, at the same open area). Mid case leak: hexagon 1.3e-02, square 1.9e-02, round 8.6e-03; adding the optical diode (Faraday, 30/40/60 dB) multiplies the leak out by 1e-3 / 1e-4 / 1e-6 -> hexagon [5.36e-05, 1.26e-06, 2.92e-09]. CORRECTION to the earlier crossed-polarizer baffle: crossed polarizers alone are two-way blockers; to pass light IN and keep it from leaking OUT use a Faraday-isolator window (an optical DIODE, the diodes-everywhere rule) or accept a closed window. Labyrinths block the imaging beam too.",
+ "note": "geometric ray model + isolator dB; ell, rho, iso dB ASSUMED orders; bench light-tightness test",
+ "rows": [
+  {
+   "ell_over_d": 5.0,
+   "rho_wall": 0.1,
+   "round tube": {
+    "diffuse_leak": 0.0374,
+    "open_area": 0.75
+   },
+   "hexagon": {
+    "diffuse_leak": 0.0536,
+    "open_area": 0.826
+   },
+   "square": {
+    "diffuse_leak": 0.0767,
+    "open_area": 0.826
+   },
+   "labyrinth (2 bends)": {
+    "diffuse_leak": 0.0005,
+    "open_area": 0.5,
+    "note": "no straight line of sight: blocks the imaging beam too"
+   }
+  },
+  {
+   "ell_over_d": 10.0,
+   "rho_wall": 0.05,
+   "round tube": {
+    "diffuse_leak": 0.00859,
+    "open_area": 0.75
+   },
+   "hexagon": {
+    "diffuse_leak": 0.0126,
+    "open_area": 0.826
+   },
+   "square": {
+    "diffuse_leak": 0.0186,
+    "open_area": 0.826
+   },
+   "labyrinth (2 bends)": {
+    "diffuse_leak": 6.25e-05,
+    "open_area": 0.5,
+    "note": "no straight line of sight: blocks the imaging beam too"
+   }
+  },
+  {
+   "ell_over_d": 20.0,
+   "rho_wall": 0.02,
+   "round tube": {
+    "diffuse_leak": 0.00198,
+    "open_area": 0.75
+   },
+   "hexagon": {
+    "diffuse_leak": 0.00292,
+    "open_area": 0.826
+   },
+   "square": {
+    "diffuse_leak": 0.00437,
+    "open_area": 0.826
+   },
+   "labyrinth (2 bends)": {
+    "diffuse_leak": 4e-06,
+    "open_area": 0.5,
+    "note": "no straight line of sight: blocks the imaging beam too"
+   }
+  }
+ ],
+ "with_optical_diode_round_hex_square": [
+  [
+   3.74e-05,
+   5.36e-05,
+   7.67e-05
+  ],
+  [
+   8.59e-07,
+   1.26e-06,
+   1.86e-06
+  ],
+  [
+   1.98e-09,
+   2.92e-09,
+   4.37e-09
+  ]
+ ],
+ "best_shape": "hexagon (round tubes are the lowest-leak non-tiling option)"
+}
+===== breathable_fine_holes
+{
+ "worst": 0.493,
+ "mid": 4.93,
+ "best": 49.3,
+ "unit": "liquid entry pressure kPa (water, hydrophobic): worst = 200 um holes, mid = 20 um, best = 2 um (super-fine)",
+ "verdict": "Super-fine holes make breathable edges WATERPROOF as well: water cannot enter a hydrophobic 200 um hole below 0.493 kPa, 20 um below 4.93 kPa, 2 um below 49.3 kPa (a 1 m water head is ~10 kPa) while gas still flows (flux [3.5, 0.069, 0.0014] m/s at 100 Pa for open fractions [0.05, 0.1, 0.2]). A 20% perforated strip still bends 1.75x easier and keeps 80% of the conduction. So with holes <= ~20 um the breathable flex edge can ALSO be used on splash-exposed parts (not pressurised-vacuum or deep immersion); sealed/vacuum parts keep solid edges. Reachable by the laser, electrospinning, foam and printing methods; the 2 um end needs ultrafast-laser or membrane methods (bench).",
+ "note": "Laplace + Hagen-Poiseuille exact; contact angle, thickness ASSUMED; bench (fatigue, fouling, hydrophobic-coating durability)",
+ "LEP_kPa": [
+  0.493,
+  4.925,
+  49.251
+ ],
+ "gas_flux_m_s": [
+  3.47,
+  0.0694,
+  0.00139
+ ],
+ "stiffness_ratio": [
+  0.864,
+  0.75,
+  0.571
+ ],
+ "methods": [
+  "laser cutting/texturing ",
+  "electrospinning / fibre ",
+  "foam/pocket making (#282)",
+  "additive printing (#282, >~50 um)",
+  "lamination stacks (#282)"
+ ]
+}
+===== nonsolid_fills
+{
+ "worst": 16.0,
+ "mid": 0.267,
+ "best": 2.0,
+ "unit": "non-solid k W/mK: worst-slot = best liquid metal (spreading), mid-slot = graphite-flake gel hybrid (bound), best-slot = thermal gel",
+ "verdict": "Non-solid fills, best by job: SPREAD heat = gallium alloy 16.0 W/mK (but it conducts and attacks aluminium: sealed/insulated cells only), then thermal paste/gel 2-3; STORE heat = ['sodium-acetate trihydrate PCM (public salt hydrate)', 'paraffin PCM'] (a 30 K swing plus latent heat: salt-hydrate and paraffin PCMs win by ~10x over liquids); INSULATE = ['gas-filled aerogel (hybrid)', 'silica aerogel (clear)'] (aerogel 0.018, air 0.026); CLEAR for light lanes = ['perfluorinated liquid (fluorinert-class)', 'air', 'helium', 'vacuum', 'clear silicone gel', 'silica aerogel (clear)', 'gas-filled aerogel (hybrid)']. HYBRIDS add value: 10% graphite flake lifts a clear silicone gel from 0.20 to 0.27 W/mK (x1.33, dilute-sphere bound; aligned or percolating flake networks at 30-50 % loading reach several W/mK: bench) and speeds up PCM charging; a gas/vacuum gap in the same tile gives insulation where wanted. Pick per cell: liquids/gels for spreading and microlens fills, PCM for transient storage, aerogel/gas for insulation, clear fluorinated liquid/gel/aerogel where light must pass. All kept as options; the TS-M materials stay named-only and unmade, so each cell keeps a public fallback.",
+ "note": "public typical properties (orders); Maxwell-Eucken bound; bench test",
+ "rows": {
+  "water": {
+   "k_W_mK": 0.6,
+   "rho_cp_MJ_m3K": 4.18,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 0.0,
+   "note": "opaque at 1.55 um, freezes"
+  },
+  "glycol-water 50/50": {
+   "k_W_mK": 0.4,
+   "rho_cp_MJ_m3K": 3.6,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 0.0,
+   "note": "anti-freeze"
+  },
+  "mineral/silicone oil": {
+   "k_W_mK": 0.15,
+   "rho_cp_MJ_m3K": 1.7,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 0.7,
+   "note": "dielectric"
+  },
+  "perfluorinated liquid (fluorinert-class)": {
+   "k_W_mK": 0.065,
+   "rho_cp_MJ_m3K": 1.7,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 1.0,
+   "note": "dielectric, clear, expensive"
+  },
+  "gallium alloy (liquid metal)": {
+   "k_W_mK": 16.0,
+   "rho_cp_MJ_m3K": 1.9,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 0.0,
+   "note": "conducts: short-circuit risk, corrodes Al"
+  },
+  "air": {
+   "k_W_mK": 0.026,
+   "rho_cp_MJ_m3K": 0.0012,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 1.0,
+   "note": "insulator"
+  },
+  "helium": {
+   "k_W_mK": 0.15,
+   "rho_cp_MJ_m3K": 0.0009,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 1.0,
+   "note": "6x air conduction, leaks"
+  },
+  "vacuum": {
+   "k_W_mK": 0.0,
+   "rho_cp_MJ_m3K": 0.0,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 1.0,
+   "note": "radiation only"
+  },
+  "thermal paste": {
+   "k_W_mK": 3.0,
+   "rho_cp_MJ_m3K": 2.2,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 0.0,
+   "note": "pump-out over cycles"
+  },
+  "thermal gel (silicone)": {
+   "k_W_mK": 2.0,
+   "rho_cp_MJ_m3K": 2.0,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 0.3,
+   "note": "compliant, no pump-out"
+  },
+  "clear silicone gel": {
+   "k_W_mK": 0.2,
+   "rho_cp_MJ_m3K": 1.8,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 1.0,
+   "note": "clear, soft, dielectric"
+  },
+  "silica aerogel (clear)": {
+   "k_W_mK": 0.018,
+   "rho_cp_MJ_m3K": 0.1,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 0.9,
+   "note": "insulating AND clear"
+  },
+  "paraffin PCM": {
+   "k_W_mK": 0.2,
+   "rho_cp_MJ_m3K": 1.9,
+   "latent_MJ_m3": 190.0,
+   "clear_1.55um": 0.3,
+   "note": "latent store"
+  },
+  "sodium-acetate trihydrate PCM (public salt hydrate)": {
+   "k_W_mK": 0.5,
+   "rho_cp_MJ_m3K": 2.8,
+   "latent_MJ_m3": 300.0,
+   "clear_1.55um": 0.2,
+   "note": "latent store, supercools; the TS-M06 variant kept named-only"
+  },
+  "clear silicone gel + 10 % graphite flake (hybrid)": {
+   "k_W_mK": 0.267,
+   "rho_cp_MJ_m3K": 1.9,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 0.1,
+   "note": "hybrid"
+  },
+  "paraffin + 10 % graphite flake (hybrid)": {
+   "k_W_mK": 0.267,
+   "rho_cp_MJ_m3K": 1.9,
+   "latent_MJ_m3": 190.0,
+   "clear_1.55um": 0.0,
+   "note": "hybrid, faster PCM charge"
+  },
+  "gas-filled aerogel (hybrid)": {
+   "k_W_mK": 0.018,
+   "rho_cp_MJ_m3K": 0.1,
+   "latent_MJ_m3": 0.0,
+   "clear_1.55um": 0.9,
+   "note": "insulating and clear"
+  }
+ },
+ "best_spread": [
+  [
+   16.0,
+   "gallium alloy (liquid metal)"
+  ],
+  [
+   3.0,
+   "thermal paste"
+  ],
+  [
+   2.0,
+   "thermal gel (silicone)"
+  ]
+ ],
+ "best_store": [
+  [
+   384.0,
+   "sodium-acetate trihydrate PCM (public salt hydrate)"
+  ],
+  [
+   247.0,
+   "paraffin PCM"
+  ],
+  [
+   247.0,
+   "paraffin + 10 % graphite flake (hybrid)"
+  ]
+ ],
+ "best_insulate": [
+  [
+   0.018,
+   "gas-filled aerogel (hybrid)"
+  ],
+  [
+   0.018,
+   "silica aerogel (clear)"
+  ],
+  [
+   0.026,
+   "air"
+  ]
+ ],
+ "clear": [
+  "perfluorinated liquid (fluorinert-class)",
+  "air",
+  "helium",
+  "vacuum",
+  "clear silicone gel",
+  "silica aerogel (clear)",
+  "gas-filled aerogel (hybrid)"
+ ]
+}
+===== pcm_availability_caveat
+{
+ "worst": 1.0,
+ "mid": 1.125,
+ "best": 1.25,
+ "unit": "ranking weight of a result that depends on the unmade materials vs its public fallback (1.000): worst = UNMADE, mid = PILOT, best = MADE (the-material gain assumed +25 %)",
+ "verdict": "Applied to ALL things incl. filings, secrets and nuclear pointers: each of the 6 material-dependent options keeps its public fallback (listed) and an availability state; at UNMADE the item scores exactly its fallback (1.000), at PILOT +12.5%, at MADE +25% (gain ASSUMED, bench). PCM options are all kept (TS-M06-class, paraffin, salt hydrate, foam-held). No number in any headline depends on an unmade material.",
+ "note": "weighting rule; gain ASSUMED; materials must be made and tested",
+ "pairs": {
+  "PCM sleeve / hex core PCM (SC--6)": {
+   "fallback": "paraffin or public salt-hydrate PCM in metal foam",
+   "the": "the TS-M06-class PCM"
+  },
+  "hex-comb getter / hard skin (SC--1, -8)": {
+   "fallback": "sputtered public NEG / CVD graphite skin",
+   "the": "the new-material skins"
+  },
+  "MLI / aerogel jackets": {
+   "fallback": "public MLI foils or silica aerogel",
+   "the": "the aerogel-with-fibre cover"
+  },
+  "breathable flex edges (SC--7)": {
+   "fallback": "laser-cut holes in public polymer/foil",
+   "the": "the new-media membranes"
+  },
+  "clear through-carrier fills": {
+   "fallback": "fluorinated liquid / clear gel / aerogel (public)",
+   "the": "the clear new media"
+  },
+  "light lane coatings / dimple fills": {
+   "fallback": "public AR / moth-eye / clear gel",
+   "the": "the coating media"
+  }
+ },
+ "weights": [
+  1.0,
+  1.125,
+  1.25
+ ]
+}
+===== throughput_absolute_bounds
+{
+ "worst": 0.009,
+ "mid": 43.289,
+ "best": 972.701,
+ "unit": "device-limited light-lane Tb/s (pilot + prism WDM, 100/1,000/10,000 devices ASSUMED) in a 4D x 4D duct: worst/mid/best = D 10/20/50 mm, hop 10/3/1 m (ASSUMED); carrier flux separately = carriers per metre x v",
+ "verdict": "Absolute throughput status: LIGHT SIDE is now a bounded, device-limited band of 0.009 / 43.3 / 973 Tb/s (mid 9.7 Tb/s before WDM vs 5.39 in the previous run; the pure diffraction x dispersion ceiling is 0 / 107 / 2.37e+04 Tb/s and is NOT deliverable; bench alignment test). CARRIER SIDE is still OPEN: 900 carriers per metre in a 4D x 4D duct x speed v gives [900.0, 4500.0, 18000.0] carriers/s at v = 1/5/20 m/s (ASSUMED parameters), but energy or payload per carrier and the real speed are unknown and are NOT invented. Combined absolute throughput therefore stays OPEN, now reduced to two unknowns (carrier speed, payload per carrier) plus the beam-alignment bench test. Relative throughput stays CLOSED (no capacity multiplier from the area split; ricochet adds nothing).",
+ "note": "composition of light_pilot_burst_wdm and the lattice count; v ASSUMED; payload NOT invented",
+ "light_device_limited_Tbps": [
+  0.009,
+  43.289,
+  972.701
+ ],
+ "light_diffraction_ceiling_Tbps": [
+  0.0,
+  107.14,
+  23656.1
+ ],
+ "light_no_wdm_Tbps": [
+  0.009,
+  9.74,
+  648.752
+ ],
+ "carriers_per_m": 900.0,
+ "carrier_flux_per_s": [
+  900.0,
+  4500.0,
+  18000.0
+ ],
+ "status": "light bounded ceiling; carrier OPEN (v, payload); combined OPEN (2 unknowns + bench)"
+}
+===== keeper_verdicts
+{
+ "worst": 3,
+ "mid": 3,
+ "best": 3,
+ "unit": "keeper candidates re-judged (of 3)",
+ "verdict": "None of the three is promoted: (1) through-clear carrier unchanged (liquid-fill bodies fail on absorption), low confidence; (2) sausage neck unchanged as a standalone, stronger as a mode; (3) cup-guide hybrid stronger as a mode, already disclosed. All three go to counsel (free CLA LRIS, Dec 7) as ONE bundle; NO paid search is lined up.",
+ "note": "composed from sims",
+ "verdicts": {
+  "1 through-clear carrier": {
+   "direction": "UNCHANGED (low): the new liquid/gel-fill body options FAIL on fill absorption (matched organic fill leaves 5.0e-04 over 20 carriers at 1.55 um); the surviving bodies are the clear solid ball (0.923) and the thin gas shell (0.852), both already inside the earlier mode",
+   "confidence": "LOW",
+   "depends_on": "clear body (glass or gas shell) + AR coatings; short hops (<= ~10-20 carriers); dead if opaque or uncoated",
+   "nearest_art": "US 5,950,543 (Oster, ET3 laser tube beside capsules); US 3,101,472 (Goubau lens beam waveguide); Astratov et al. APL 2012 (dielectric-sphere waveguides)",
+   "on_paper": "0.923 (solid clear ball) / 0.852 (gas shell) survival over 20 carriers at 0.2% AR, 1.55 um"
+  },
+  "2 sausage-neck chain": {
+   "direction": "UNCHANGED as a standalone (still only \"shared coolant + link through a narrow neck\"); STRONGER as an engineering mode (smooth taper keeps the penalty low; diverse-shape latches + vote)",
+   "confidence": "LOW",
+   "depends_on": "neck ratio >= 0.65 with a smooth taper; low-K valve (ball or snap-gate); bench leak/pressure test",
+   "nearest_art": "US 11,882,678 (redundant isolation valves); US 2025/0311172 A1 (per-node valves); US 2026/0092749 A1 (leak-triggered disconnect); US 11,812,587 (sealed chassis modules sharing a coolant tank)",
+   "on_paper": "pressure penalty x5.3 smooth vs x21.0 sudden at beta 0.65 (ball valve)"
+  },
+  "3 cup-guide hybrid": {
+   "direction": "STRONGER as a mode (whole-stack hold once the wall reaches the top; closed/ceiling/slotted forms; sky-fill 2.56x carriers); ricochet shown NOT necessary where the aim budget is met (containment only)",
+   "confidence": "LOW as a standalone claim (already disclosed in the FS-C S09 claims 45-48 and PPA-16 claims 6-7)",
+   "depends_on": "wall strength, aim dispersion, heat per carrier (venting)",
+   "nearest_art": "the FS-C S09 / PPA-16; US 5,950,543; 1976 and 2002 capsule-guide art found earlier",
+   "on_paper": "whole-stack hold 1.73 g (60 deg) to 3.73 g (75 deg) when the wall reaches the top"
+  }
+ }
+}
+===== hybrid_modes
+{
+ "worst": 13,
+ "mid": 13,
+ "best": 13,
+ "unit": "mode families kept",
+ "verdict": "All 13 mode families kept; none dropped.",
+ "note": "list",
+ "modes": {
+  "RAIL forms": "ledge / half-pipe / ceiling duct / closed round tunnel / almost-closed slotted tunnel (all kept)",
+  "HOP": "ballistic jump with half-pipe catcher / jump without wall / continuous path (all kept)",
+  "RICOCHET": "damper-catcher mode and OFF mode both kept",
+  "LIGHT beams": "one big / many small / fewer-larger / big-pilot + small (all kept)",
+  "LIGHT format": "constant stream / burst / short pulse (all kept)",
+  "LIGHT bends": "mirror elbow / AR prism elbow / straight (all kept)",
+  "DIMPLES": "on carriers (drag) / on walls (heat) / filled with gel (microlens) / filled with PCM (buffer) / moth-eye AR (all kept)",
+  "FILLS": "solid / liquid / gas / paste / gel / clear / hybrid (all kept)",
+  "LATCH": "ball / gate / iris / pinch / snap-gate / flap, single / series / vote / DBB / interlocked / diverse (all kept)",
+  "POWER": "one-way / two-way / ring / chain / star (all kept)",
+  "BAFFLE": "round / hex / square / louver / labyrinth + crossed pair / optical diode (all kept)",
+  "EDGES": "solid / perforated 200 um .. 2 um holes (all kept)",
+  "PCM": "the TS-M06-class / paraffin / salt hydrate / foam-held (all kept)"
+ }
+}
+===== adopt_everywhere
+{
+ "worst": 14,
+ "mid": 14,
+ "best": 14,
+ "unit": "picks mapped to a sim (of 14)",
+ "verdict": "Every pick has a sim and a test; picks are the from the run (SC- picks recorded as picked per the parent brief; no separate pick message is in).",
+ "note": "map",
+ "map": {
+  "PICK--1": "p1_zoned_getter_tiers_ + nonsolid_fills_ + pcm_availability_caveat_",
+  "PICK--2": "sausage_neck_latch_ (shapes/interlocks)",
+  "PICK--3": "two_way_power_loop_ + diodes_everywhere_",
+  "PICK--4": "baffle_shapes_ + polarization_stack_",
+  "PICK--5": "hop_ricochet_need_ + rail_enclosure_hold_ + dimple_carrier_drag_",
+  "PICK--6": "pcm_availability_caveat_ + nonsolid_fills_",
+  "PICK--7": "breathable_fine_holes_ + p8_rigid_core_flex_edges_",
+  "PICK--8": "nonsolid_fills_ + p8_rigid_core_flex_edges_",
+  "PICK--1": "light_pilot_burst_wdm_ (short hops / relay cans via light side)",
+  "PICK--2": "through_clear_fill_options_",
+  "PICK--3": "light_pilot_burst_wdm_ (jitter-matched beam size + pilot)",
+  "PICK--4": "rail_enclosure_hold_ (rail-to-top rule)",
+  "PICK--5": "hop_ricochet_need_ (lossy damper lining)",
+  "PICK--6": "sky_fill_capacity_ + hcupric2_split_blend_ (ceiling light strip)"
+ }
+}
+===== sealed_choices
+{
+ "worst": 8,
+ "mid": 8,
+ "best": 8,
+ "unit": "new sealed choices whose sims ran (of 8)",
+ "verdict": "All new sealed choices are backed by kept sims; sealed until selection open.",
+ "note": "reuse",
+ "ok": {
+  "SC--1": true,
+  "SC--2": true,
+  "SC--3": true,
+  "SC--4": true,
+  "SC--5": true,
+  "SC--6": true,
+  "SC--7": true,
+  "SC--8": true
+ }
+}

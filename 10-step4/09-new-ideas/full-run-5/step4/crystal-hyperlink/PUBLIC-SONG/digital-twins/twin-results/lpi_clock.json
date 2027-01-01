@@ -1,0 +1,412 @@
+{
+ "label": "Twin only. Home tier: demo/calibration. Lab tier: projections from assumed stabilities. A null is the expected result (every published test so far is null).",
+ "lpi_annual": {
+  "refs": "Ashby et al., PRL 98, 070802 (2007); Guena et al., PRL 109, 080801 (2012); Peil et al., PRA 87, 010102 (2013); Will 2006 (Living Rev. Relativity) for the beta parameterization: d nu/nu = (1+beta) dU/c^2",
+  "U_over_c2": 9.870628715107787e-09,
+  "DeltaU_over_c2_peak_to_peak": 3.2977096891011946e-10,
+  "DeltaU_over_c2_amplitude": 1.6488548445505973e-10,
+  "published_bounds": {
+   "Ashby 2007 PRL 98, 070802 (H maser vs Cs fountains, 7 yr)": {
+    "value": 1e-07,
+    "sigma": 1.4e-06,
+    "quantity": "|beta_H - beta_Cs|"
+   },
+   "Guena 2012 PRL 109, 080801 (Rb vs Cs fountains, 14 yr)": {
+    "value": 1.1e-07,
+    "sigma": 1.04e-06,
+    "quantity": "beta_Rb - beta_Cs"
+   },
+   "Peil 2013 PRA 87, 010102 (continuously running clocks, 1.5 yr)": {
+    "value": -1.6e-06,
+    "sigma": 1.3e-06,
+    "quantity": "beta_Rb - beta_Cs; also beta_Rb - beta_H = (-2.7 +- 4.9)e-7"
+   }
+  },
+  "note": "GM_sun/(r c^2) = 9.87e-9; the 1.67 percent eccentricity swing is 3.30e-10 peak-to-peak (1.65e-10 amplitude, as in Guena 2012); potential is maximal at perihelion (about Jan 3).",
+  "home_twin": [
+   {
+    "config": "droplet WGM vs Rb, 1 mK control",
+    "sigma_y_1h": 2.5000000000022223e-07,
+    "annual_amp_MDE": 1.8880968934576944e-08,
+    "beta_diff_MDE": 114.50958825743716,
+    "orders_weaker_than_1e6_bound": 8.058841853077245
+   },
+   {
+    "config": "droplet WGM vs Rb, 10 uK control",
+    "sigma_y_1h": 2.500000022222222e-09,
+    "annual_amp_MDE": 1.8880969102390992e-10,
+    "beta_diff_MDE": 1.1450958927519834,
+    "orders_weaker_than_1e6_bound": 6.058841856937255
+   },
+   {
+    "config": "ideal Rb-disciplined reference only (3e-13 floor)",
+    "sigma_y_1h": 3e-13,
+    "annual_amp_MDE": 2.2657162721472192e-14,
+    "beta_diff_MDE": 0.00013741150590880244,
+    "orders_weaker_than_1e6_bound": 2.138023099124484
+   }
+  ],
+  "lab_projection": [
+   {
+    "config": "Sr/Yb optical clock pair, white FM 3e-16/sqrt(tau), 50 pct uptime",
+    "annual_amp_MDE": 5.340344467600012e-19,
+    "beta_diff_MDE": 3.238820254705651e-09,
+    "improvement_over_1e6": 308.75439862620027
+   },
+   {
+    "config": "same with 1e-17 annual systematic floor (blackbody/lattice temperature)",
+    "annual_amp_MDE": 5.000285184657298e-17,
+    "beta_diff_MDE": 3.032580582325394e-07,
+    "improvement_over_1e6": 3.297521608587219
+   }
+  ],
+  "phase_trap": {
+   "inflation_with_free_temperature_covariate": 4.606868749033672,
+   "reading": "Peil et al. note the LPI phase is close to the seasonal cycle: the potential peaks at perihelion (Jan 3) and NH seasonal temperature peaks ~19 degrees away from exact antiphase, so a free temperature term costs ~4.6x in amplitude sensitivity. Environmental covariates (temperature, humidity, pressure) must be logged for BOTH clocks; a differential comparison cancels common-mode terms."
+  },
+  "reading": "Local position invariance (Einstein equivalence principle): the gravitational redshift should be (1+beta) dU/c^2 with beta the same for every clock type. The annual swing of the solar potential (3.3e-10 peak to peak) is the largest cheap modulation available. A null means no composition dependence at the 1e-6 level in beta (not that space-time 'bending' is absent: the redshift itself, beta = 0, is confirmed); a candidate would be a violation of the equivalence principle. HOME: the twin MDE is beta ~ 115 (droplet WGM vs Rb, 1 mK) to ~1 (10 uK), i.e. 8 to 6 orders weaker than the 1e-6 published bounds: demo/calibration only. LAB: optical clocks with assumed 3e-16/sqrt(tau) projected to beta MDE of ~3e-9 statistically, ~3e-7 with a 1e-17 (1 sigma) annual systematic floor (5 sigma = 5e-17), i.e. 3x to 300x past the 1e-6 bound IF the assumed stability and a clean annual systematic budget hold (not a measurement)."
+ },
+ "clock_move": {
+  "refs": "Chou et al., Science 329, 1630 (2010) (Al+ ion clocks: 33 cm height, ~10 m/s velocity); Bothwell et al., Nature 602, 420 (2022) (redshift across mm within one Sr sample); Will 2006",
+  "height": {
+   "shift_per_m": 1.0911369672198217e-16,
+   "rows": [
+    {
+     "modulation_amplitude_m": 0.001,
+     "signal_per_unit_beta": 1.0911369672198218e-19,
+     "integration_s": 100000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 6.708203932499369e-18,
+     "beta_diff_MDE": 61.479027235156686
+    },
+    {
+     "modulation_amplitude_m": 0.001,
+     "signal_per_unit_beta": 1.0911369672198218e-19,
+     "integration_s": 100000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 2.2360679774997896e-17,
+     "beta_diff_MDE": 204.9300907838556
+    },
+    {
+     "modulation_amplitude_m": 0.001,
+     "signal_per_unit_beta": 1.0911369672198218e-19,
+     "integration_s": 1000000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 2.1213203435596427e-18,
+     "beta_diff_MDE": 19.441375439461936
+    },
+    {
+     "modulation_amplitude_m": 0.001,
+     "signal_per_unit_beta": 1.0911369672198218e-19,
+     "integration_s": 1000000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 7.071067811865476e-18,
+     "beta_diff_MDE": 64.80458479820645
+    },
+    {
+     "modulation_amplitude_m": 0.001,
+     "signal_per_unit_beta": 1.0911369672198218e-19,
+     "integration_s": 10000000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 6.70820393249937e-19,
+     "beta_diff_MDE": 6.147902723515669
+    },
+    {
+     "modulation_amplitude_m": 0.001,
+     "signal_per_unit_beta": 1.0911369672198218e-19,
+     "integration_s": 10000000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 2.2360679774997898e-18,
+     "beta_diff_MDE": 20.493009078385562
+    },
+    {
+     "modulation_amplitude_m": 0.33,
+     "signal_per_unit_beta": 3.600751991825412e-17,
+     "integration_s": 100000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 6.708203932499369e-18,
+     "beta_diff_MDE": 0.18630008253077784
+    },
+    {
+     "modulation_amplitude_m": 0.33,
+     "signal_per_unit_beta": 3.600751991825412e-17,
+     "integration_s": 100000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 2.2360679774997896e-17,
+     "beta_diff_MDE": 0.6210002751025928
+    },
+    {
+     "modulation_amplitude_m": 0.33,
+     "signal_per_unit_beta": 3.600751991825412e-17,
+     "integration_s": 1000000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 2.1213203435596427e-18,
+     "beta_diff_MDE": 0.058913258907460415
+    },
+    {
+     "modulation_amplitude_m": 0.33,
+     "signal_per_unit_beta": 3.600751991825412e-17,
+     "integration_s": 1000000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 7.071067811865476e-18,
+     "beta_diff_MDE": 0.1963775296915347
+    },
+    {
+     "modulation_amplitude_m": 0.33,
+     "signal_per_unit_beta": 3.600751991825412e-17,
+     "integration_s": 10000000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 6.70820393249937e-19,
+     "beta_diff_MDE": 0.018630008253077788
+    },
+    {
+     "modulation_amplitude_m": 0.33,
+     "signal_per_unit_beta": 3.600751991825412e-17,
+     "integration_s": 10000000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 2.2360679774997898e-18,
+     "beta_diff_MDE": 0.06210002751025928
+    },
+    {
+     "modulation_amplitude_m": 1.0,
+     "signal_per_unit_beta": 1.0911369672198217e-16,
+     "integration_s": 100000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 6.708203932499369e-18,
+     "beta_diff_MDE": 0.06147902723515669
+    },
+    {
+     "modulation_amplitude_m": 1.0,
+     "signal_per_unit_beta": 1.0911369672198217e-16,
+     "integration_s": 100000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 2.2360679774997896e-17,
+     "beta_diff_MDE": 0.20493009078385563
+    },
+    {
+     "modulation_amplitude_m": 1.0,
+     "signal_per_unit_beta": 1.0911369672198217e-16,
+     "integration_s": 1000000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 2.1213203435596427e-18,
+     "beta_diff_MDE": 0.019441375439461936
+    },
+    {
+     "modulation_amplitude_m": 1.0,
+     "signal_per_unit_beta": 1.0911369672198217e-16,
+     "integration_s": 1000000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 7.071067811865476e-18,
+     "beta_diff_MDE": 0.06480458479820646
+    },
+    {
+     "modulation_amplitude_m": 1.0,
+     "signal_per_unit_beta": 1.0911369672198217e-16,
+     "integration_s": 10000000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 6.70820393249937e-19,
+     "beta_diff_MDE": 0.0061479027235156695
+    },
+    {
+     "modulation_amplitude_m": 1.0,
+     "signal_per_unit_beta": 1.0911369672198217e-16,
+     "integration_s": 10000000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 2.2360679774997898e-18,
+     "beta_diff_MDE": 0.020493009078385565
+    },
+    {
+     "modulation_amplitude_m": 10.0,
+     "signal_per_unit_beta": 1.0911369672198218e-15,
+     "integration_s": 100000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 6.708203932499369e-18,
+     "beta_diff_MDE": 0.006147902723515669
+    },
+    {
+     "modulation_amplitude_m": 10.0,
+     "signal_per_unit_beta": 1.0911369672198218e-15,
+     "integration_s": 100000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 2.2360679774997896e-17,
+     "beta_diff_MDE": 0.02049300907838556
+    },
+    {
+     "modulation_amplitude_m": 10.0,
+     "signal_per_unit_beta": 1.0911369672198218e-15,
+     "integration_s": 1000000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 2.1213203435596427e-18,
+     "beta_diff_MDE": 0.0019441375439461935
+    },
+    {
+     "modulation_amplitude_m": 10.0,
+     "signal_per_unit_beta": 1.0911369672198218e-15,
+     "integration_s": 1000000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 7.071067811865476e-18,
+     "beta_diff_MDE": 0.006480458479820646
+    },
+    {
+     "modulation_amplitude_m": 10.0,
+     "signal_per_unit_beta": 1.0911369672198218e-15,
+     "integration_s": 10000000.0,
+     "sigma_y_1s": 3e-16,
+     "amp_MDE": 6.70820393249937e-19,
+     "beta_diff_MDE": 0.0006147902723515669
+    },
+    {
+     "modulation_amplitude_m": 10.0,
+     "signal_per_unit_beta": 1.0911369672198218e-15,
+     "integration_s": 10000000.0,
+     "sigma_y_1s": 1e-15,
+     "amp_MDE": 2.2360679774997898e-18,
+     "beta_diff_MDE": 0.002049300907838556
+    }
+   ],
+   "reading": "Moving a clock by 1 m changes its frequency by only 1.1e-16, about 1.5e6 times LESS than the annual solar-potential swing, so a height-modulation LPI test is less sensitive in beta than the annual one at equal stability (table: beta MDE ~1e-2 to 1e-1 at 1 m): its merits are lock-in at a chosen frequency (no 1/f and no seasonal systematics), sign reversals and arbitrary phases, and calibration of each clock's absolute redshift; single-sample mm-scale comparisons (Bothwell 2022) remove the clock-to-clock transfer."
+  },
+  "velocity": {
+   "rows": [
+    {
+     "v_m_s": 1,
+     "time_dilation_fraction": 5.5632502802680925e-18
+    },
+    {
+     "v_m_s": 3,
+     "time_dilation_fraction": 5.006925252241283e-17
+    },
+    {
+     "v_m_s": 10,
+     "time_dilation_fraction": 5.563250280268092e-16
+    },
+    {
+     "v_m_s": 30,
+     "time_dilation_fraction": 5.0069252522412836e-15
+    }
+   ],
+   "reading": "Time dilation v^2/2c^2: 5.6e-16 at 10 m/s (Chou 2010), 5e-18 at 1 m/s: quadratic in v (so a drive at f_m shows at 2 f_m): a known term to subtract, and a test of Lorentz invariance for composition-dependent coefficients."
+  },
+  "source_mass": {
+   "rows": [
+    {
+     "source": "lead 100 kg at 0.3 m",
+     "newtonian_potential_over_c2": 2.4752754913672832e-25,
+     "ratio_to_1m_height_shift": 2.2685286684715645e-09,
+     "alphaYukawa_MDE_with_1e19_amp": 403995.4354525701
+    },
+    {
+     "source": "tungsten 100 kg at 0.1 m",
+     "newtonian_potential_over_c2": 7.425826474101849e-25,
+     "ratio_to_1m_height_shift": 6.805586005414692e-09,
+     "alphaYukawa_MDE_with_1e19_amp": 134665.1451508567
+    },
+    {
+     "source": "lead 1000 kg at 0.5 m",
+     "newtonian_potential_over_c2": 1.4851652948203698e-24,
+     "ratio_to_1m_height_shift": 1.3611172010829385e-08,
+     "alphaYukawa_MDE_with_1e19_amp": 67332.57257542835
+    }
+   ],
+   "reading": "The Newtonian potential of a lab source mass is ~1e-25 of c^2: ~1e-9 of a 1 m height shift. A lead/tungsten near-far modulation therefore tests only an EXOTIC short-range, composition- or density-dependent coupling of the clock transition itself (a Yukawa/chameleon-like scalar), not general relativity; with an assumed 1e-19 amplitude floor the allowed coupling strength is > ~1e5 of gravity unless the scalar couples directly to alpha (then compare with the d_e bounds of Kennedy 2020)."
+  },
+  "predicted_vs_residual": "Predicted drift (every term subtracted before looking for a residual): gravitational redshift g h/c^2 per clock; second-order Doppler v^2/2c^2; blackbody and lattice shifts from the thermometers; tidal height 6e-17 (TIDE-CAL); annual potential 1.65e-10 amplitude; magnetic Zeeman from the field logs. Residual = measured differential ratio minus the sum, at the modulation frequency and its harmonics, I and Q components.",
+  "patterns": [
+   {
+    "song": 2,
+    "spin": 2,
+    "materials": 1,
+    "phases": 1,
+    "trials": 4,
+    "z_local_for_global_3sigma": 3.399537188323654,
+    "z_local_for_global_5sigma": 5.2619958293622355
+   },
+   {
+    "song": 2,
+    "spin": 2,
+    "materials": 3,
+    "phases": 4,
+    "trials": 48,
+    "z_local_for_global_3sigma": 4.028013978631967,
+    "z_local_for_global_5sigma": 5.701511102014572
+   },
+   {
+    "song": 2,
+    "spin": 2,
+    "materials": 3,
+    "phases": 8,
+    "trials": 96,
+    "z_local_for_global_3sigma": 4.188140006800653,
+    "z_local_for_global_5sigma": 5.818508615317369
+   }
+  ],
+  "unknown_phase": {
+   "z_known_phase_global_3sigma": 2.9999769927033935,
+   "z_unknown_phase_rayleigh_global_3sigma_amp_in_sigma_units": 3.4393323497364583,
+   "reading": "An unknown phase costs a modest threshold increase (2-dof Rayleigh amplitude threshold 3.4 vs 3.0 for a single known phase); the pattern grid (song x spin x material x phase) multiplies trials, see rows."
+  }
+ },
+ "sagnac_home": {
+  "earth_rate_deg_per_h": 15.041068732448707,
+  "earth_rate_rad_s": 7.2921159e-05,
+  "vertical_component_at_lat_34": 4.082973549171399e-05,
+  "horizontal_component": 6.041877298969214e-05,
+  "rows": [
+   {
+    "loop_radius_m": 0.05,
+    "fiber_length_m": 100.0,
+    "scale_factor_rad_per_rad_s": 0.13521580786785045,
+    "earth_vertical_phase_rad": 5.520825669542753e-06,
+    "phase_noise_rad_per_rtHz": 1e-05,
+    "rate_resolution_1h_rad_s": 1.2325974994695434e-06,
+    "earth_vertical_SNR_1h": 33.12495401725652
+   },
+   {
+    "loop_radius_m": 0.05,
+    "fiber_length_m": 100.0,
+    "scale_factor_rad_per_rad_s": 0.13521580786785045,
+    "earth_vertical_phase_rad": 5.520825669542753e-06,
+    "phase_noise_rad_per_rtHz": 1e-06,
+    "rate_resolution_1h_rad_s": 1.2325974994695432e-07,
+    "earth_vertical_SNR_1h": 331.2495401725652
+   },
+   {
+    "loop_radius_m": 0.1,
+    "fiber_length_m": 1000.0,
+    "scale_factor_rad_per_rad_s": 2.7043161573570087,
+    "earth_vertical_phase_rad": 0.00011041651339085505,
+    "phase_noise_rad_per_rtHz": 1e-05,
+    "rate_resolution_1h_rad_s": 6.162987497347717e-08,
+    "earth_vertical_SNR_1h": 662.4990803451303
+   },
+   {
+    "loop_radius_m": 0.1,
+    "fiber_length_m": 1000.0,
+    "scale_factor_rad_per_rad_s": 2.7043161573570087,
+    "earth_vertical_phase_rad": 0.00011041651339085505,
+    "phase_noise_rad_per_rtHz": 1e-06,
+    "rate_resolution_1h_rad_s": 6.162987497347717e-09,
+    "earth_vertical_SNR_1h": 6624.990803451304
+   },
+   {
+    "loop_radius_m": 0.15,
+    "fiber_length_m": 3000.0,
+    "scale_factor_rad_per_rad_s": 12.16942270810654,
+    "earth_vertical_phase_rad": 0.0004968743102588478,
+    "phase_noise_rad_per_rtHz": 1e-05,
+    "rate_resolution_1h_rad_s": 1.3695527771883816e-08,
+    "earth_vertical_SNR_1h": 2981.245861553087
+   },
+   {
+    "loop_radius_m": 0.15,
+    "fiber_length_m": 3000.0,
+    "scale_factor_rad_per_rad_s": 12.16942270810654,
+    "earth_vertical_phase_rad": 0.0004968743102588478,
+    "phase_noise_rad_per_rtHz": 1e-06,
+    "rate_resolution_1h_rad_s": 1.3695527771883815e-09,
+    "earth_vertical_SNR_1h": 29812.458615530868
+   }
+  ],
+  "reading": "A fibre-optic Sagnac loop (10 cm radius, 1 km, 1.55 um) turns Earth's rotation into 1.1e-4 rad of vertical-axis phase (15.04 deg/h x sin 34 deg = 8.4 deg/h); with 1e-6 rad/rtHz phase noise it resolves ~6e-9 rad/s in 1 h: Earth's rate is a ~7000-sigma signal, a robust DEMO and CALIBRATION of the rotation channel (flip the loop 180 degrees about the vertical or about the horizontal axis to remove bias drift: the Earth-rate term flips sign, bias does not). It is not an LPI test; use it to calibrate SPIN turntable rates, check loop tilt against Earth axis, and verify the sidereal turntable analysis. Typical hobby bias drift of ~0.01 deg/h is ~1e-3 of the Earth rate, so only flips give a clean number."
+ }
+}

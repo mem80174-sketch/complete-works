@@ -1,0 +1,14 @@
+# SIM COVERAGE — 
+- Registry 663 sims (+12). Ran OK 662; errors none; needs_sim 0; unserved new keys 0; picks unserved 0; skipped 0; missing 0.
+- Combine: 2,383 items, 5,676,306 ordered pairs, 0 skipped, 494 new knobs.
+- Mapping:
+  - PICK--1 -> pn2_set_
+  - PICK--2 -> pn3_fin_provisional_
+  - PICK--3, HRELEASEA -> twin_provisional_
+  - PICK--4, HNUMNAMES, HDRAW8 -> numeral_names_, drawing_items_
+  - PICK--5, HMANIFOLD2, HHYBRID2 -> manifold_v2_, hybrid_v2_
+  - HPPA21 -> ppa21_draft_
+  - HGOV -> offering_matrix_gov_
+  - HSTRENGTH -> strength_pass_
+  - CHOICE--1..5, SEAL-HCATB, SEAL-HTWINMAP -> sealed_choices_
+  - all -> adopt_everywhere_

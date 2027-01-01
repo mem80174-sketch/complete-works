@@ -1,0 +1,596 @@
+{
+ "label": "Twin only. No discovery claim. Safety: flames, hot plates and oil combustion are lab/hood tier or tightly limited at home; see notes.",
+ "optical_cooling": {
+  "refs": "Epstein et al., Nature 377, 500 (1995); Seletskiy et al., Nature Photonics 4, 161 (2010) (Yb:YLF to ~155 K); Doppler limit T_D = hbar Gamma/(2 kB)",
+  "model_assumptions": "a_b=4e-4/cm, eta_ext=0.99, lam_f=995 nm: ASSUMED Yb:YLF-like values",
+  "eta_vs_pump": [
+   {
+    "pump_nm": 960,
+    "absorption_per_cm": 1.8,
+    "eta_abs": 0.9997778271495223,
+    "eta_cooling": -0.04503633475084812,
+    "absorbed_fraction_1cm_single_pass": 0.8347672181115541,
+    "net_cooling_per_incident_W": -0.037594855873906194
+   },
+   {
+    "pump_nm": 990,
+    "absorption_per_cm": 1.8,
+    "eta_abs": 0.9997778271495223,
+    "eta_cooling": -0.0151937202118122,
+    "absorbed_fraction_1cm_single_pass": 0.8347672181115541,
+    "net_cooling_per_incident_W": -0.012683219553979762
+   },
+   {
+    "pump_nm": 1000,
+    "absorption_per_cm": 2.0,
+    "eta_abs": 0.9998000399920016,
+    "eta_cooling": -0.005224080811978227,
+    "absorbed_fraction_1cm_single_pass": 0.8647188400513027,
+    "net_cooling_per_incident_W": -0.00451736110006808
+   },
+   {
+    "pump_nm": 1010,
+    "absorption_per_cm": 2.0,
+    "eta_abs": 0.9998000399920016,
+    "eta_cooling": 0.004723678379902063,
+    "absorbed_fraction_1cm_single_pass": 0.8647188400513027,
+    "net_cooling_per_incident_W": 0.004084653689444329
+   },
+   {
+    "pump_nm": 1020,
+    "absorption_per_cm": 2.0,
+    "eta_abs": 0.9998000399920016,
+    "eta_cooling": 0.014671437571782242,
+    "absorbed_fraction_1cm_single_pass": 0.8647188400513027,
+    "net_cooling_per_incident_W": 0.012686668478956642
+   },
+   {
+    "pump_nm": 1030,
+    "absorption_per_cm": 0.8691964170141564,
+    "eta_abs": 0.9995400165040084,
+    "eta_cooling": 0.024352718421243758,
+    "absorbed_fraction_1cm_single_pass": 0.5808793349113492,
+    "net_cooling_per_incident_W": 0.014145990879815436
+   },
+   {
+    "pump_nm": 1040,
+    "absorption_per_cm": 0.37775120567512366,
+    "eta_abs": 0.9989422220688524,
+    "eta_cooling": 0.03367930838401034,
+    "absorbed_fraction_1cm_single_pass": 0.31487310224172704,
+    "net_cooling_per_incident_W": 0.010604708312229143
+   },
+   {
+    "pump_nm": 1050,
+    "absorption_per_cm": 0.1641699972477976,
+    "eta_abs": 0.9975694233050407,
+    "eta_cooling": 0.04218433721164816,
+    "absorbed_fraction_1cm_single_pass": 0.15174162088573795,
+    "net_cooling_per_incident_W": 0.006401119704486043
+   },
+   {
+    "pump_nm": 1060,
+    "absorption_per_cm": 0.07134798669450479,
+    "eta_abs": 0.9944249306715301,
+    "eta_cooling": 0.048793489695179604,
+    "absorbed_fraction_1cm_single_pass": 0.06923456847005593,
+    "net_cooling_per_incident_W": 0.003378196203193881
+   }
+  ],
+  "best": {
+   "pump_nm": 1030,
+   "absorption_per_cm": 0.8691964170141564,
+   "eta_abs": 0.9995400165040084,
+   "eta_cooling": 0.024352718421243758,
+   "absorbed_fraction_1cm_single_pass": 0.5808793349113492,
+   "net_cooling_per_incident_W": 0.014145990879815436
+  },
+  "heat_spot_compare": {
+   "heat_spot_W": 0.001,
+   "cooling_per_incident_W": 0.014145990879815436,
+   "incident_pump_needed_W_to_cancel_1mW": 0.07069140709166406,
+   "reading": "In the twin a 1 cm single-pass crystal pumped at the best wavelength (1030 nm in this assumed absorption model) has cooling efficiency 2.4 percent per absorbed photon and absorbs 58 percent, i.e. 1.4 percent net cooling per INCIDENT watt, so cancelling a 1 mW heat spot needs ~0.07 W of class-4 pump (more for a real, non-ideal sample), in a crystal that must sit near the spot: lab tier only, and scattered 1 um light heats the oil more than the crystal cools it. The absorption curve is ASSUMED (Yb:YLF-like), not a fit."
+  },
+  "doppler": {
+   "Rb87_T_D_uK": 145.65702718741795,
+   "note": "Doppler cooling needs isolated atoms in vacuum (lab tier): it cannot cool oil or a droplet; it is NAMED only. Not an analog of anything on the bench."
+  }
+ },
+ "thermal_diode": {
+  "refs": "Chang et al., Science 314, 1121 (2006) (mass-loaded nanotube rectifier, ~2-7%)",
+  "rows": [
+   {
+    "k_slope_1": 1.0,
+    "k_slope_2": -1.0,
+    "dT_K": 10,
+    "rectification": 0.01680672268907575
+   },
+   {
+    "k_slope_1": 1.0,
+    "k_slope_2": -1.0,
+    "dT_K": 20,
+    "rectification": 0.03389830508474564
+   },
+   {
+    "k_slope_1": 1.0,
+    "k_slope_2": -1.0,
+    "dT_K": 40,
+    "rectification": 0.06896551724137943
+   },
+   {
+    "k_slope_1": 2.0,
+    "k_slope_2": -2.0,
+    "dT_K": 10,
+    "rectification": 0.03389830508474564
+   },
+   {
+    "k_slope_1": 2.0,
+    "k_slope_2": -2.0,
+    "dT_K": 20,
+    "rectification": 0.06896551724137943
+   },
+   {
+    "k_slope_1": 2.0,
+    "k_slope_2": -2.0,
+    "dT_K": 40,
+    "rectification": 0.1428571428571427
+   },
+   {
+    "k_slope_1": 0.5,
+    "k_slope_2": -0.5,
+    "dT_K": 10,
+    "rectification": 0.008368200836819965
+   },
+   {
+    "k_slope_1": 0.5,
+    "k_slope_2": -0.5,
+    "dT_K": 20,
+    "rectification": 0.01680672268907575
+   },
+   {
+    "k_slope_1": 0.5,
+    "k_slope_2": -0.5,
+    "dT_K": 40,
+    "rectification": 0.03389830508474564
+   }
+  ],
+  "thermistor_rect_MDE": 0.00035355339059327376,
+  "reading": "With opposing thermal-conductivity temperature slopes of order 1 per kelvin-ratio (assumed; real oils/solids give k(T) slopes of a few 1e-3/K) the rectification is 2-8% at 10-40 K across the pair; the home measurement (two thermistors, 1 mK, dT 20 K) can detect ~1e-3 rectification, so a thermal diode of ~1% is readily checked; a song-locked rectification change is the candidate and must be compared with the reversed sample."
+ },
+ "thermal_cloak": {
+  "refs": "Schittny, Kadic, Guenneau, Wegener, PRL 110, 195901 (2013) (bilayer: insulating core + high-conductivity shell in a matrix)",
+  "analytic_ks_over_km": 1.6666666666666667,
+  "numeric_scan_ks_at_D0": 1.6457286432160805,
+  "D_dipole_uncloaked": -0.9999980000019999,
+  "D_dipole_cloaked": 1.2799991296422254e-06,
+  "D_dipole_shell_10pct_off": 0.19047735147318925,
+  "cloak_residual_fraction_at_10pct_error": 0.19047773242827318,
+  "reading": "The coated-cylinder solution gives zero external dipole at k_shell/k_matrix = (r2^2+r1^2)/(r2^2-r1^2) = 1.67 for r2 = 2 r1 (matches the numeric scan), and a 10 percent shell error leaves a residual field distortion of ~19 percent of the uncloaked one. Around the heat spot/still point the cloak is steady-state conduction only (no convection, no radiation, and the oil convects): the twin states the geometry and measurement (thermal camera of the isotherms outside), not an oil result."
+ },
+ "thermoacoustics": {
+  "refs": "Rijke 1859; Rayleigh criterion; Swift, Thermoacoustics (stack heat pumping)",
+  "rijke": {
+   "L_m": 0.5,
+   "f_res_Hz": 343.0,
+   "best_heater_position_over_L": "~0.25 (lower quarter of an open-open tube); no growth for x>L/2",
+   "rows": [
+    {
+     "x_over_L": 0.04,
+     "gain_sign": "grow",
+     "relative_gain": 0.2486898871648548
+    },
+    {
+     "x_over_L": 0.07999999999999999,
+     "gain_sign": "grow",
+     "relative_gain": 0.4817536741017152
+    },
+    {
+     "x_over_L": 0.12,
+     "gain_sign": "grow",
+     "relative_gain": 0.6845471059286886
+    },
+    {
+     "x_over_L": 0.15999999999999998,
+     "gain_sign": "grow",
+     "relative_gain": 0.844327925502015
+    },
+    {
+     "x_over_L": 0.19999999999999998,
+     "gain_sign": "grow",
+     "relative_gain": 0.9510565162951535
+    },
+    {
+     "x_over_L": 0.23999999999999996,
+     "gain_sign": "grow",
+     "relative_gain": 0.9980267284282716
+    },
+    {
+     "x_over_L": 0.27999999999999997,
+     "gain_sign": "grow",
+     "relative_gain": 0.9822872507286887
+    },
+    {
+     "x_over_L": 0.31999999999999995,
+     "gain_sign": "grow",
+     "relative_gain": 0.9048270524660197
+    },
+    {
+     "x_over_L": 0.35999999999999993,
+     "gain_sign": "grow",
+     "relative_gain": 0.7705132427757895
+    },
+    {
+     "x_over_L": 0.3999999999999999,
+     "gain_sign": "grow",
+     "relative_gain": 0.5877852522924736
+    },
+    {
+     "x_over_L": 0.4399999999999999,
+     "gain_sign": "grow",
+     "relative_gain": 0.36812455268467853
+    },
+    {
+     "x_over_L": 0.4799999999999999,
+     "gain_sign": "grow",
+     "relative_gain": 0.12533323356430498
+    },
+    {
+     "x_over_L": 0.5199999999999999,
+     "gain_sign": "damped",
+     "relative_gain": -0.12533323356430343
+    },
+    {
+     "x_over_L": 0.5599999999999999,
+     "gain_sign": "damped",
+     "relative_gain": -0.3681245526846775
+    },
+    {
+     "x_over_L": 0.6,
+     "gain_sign": "damped",
+     "relative_gain": -0.587785252292473
+    },
+    {
+     "x_over_L": 0.6399999999999999,
+     "gain_sign": "damped",
+     "relative_gain": -0.7705132427757888
+    },
+    {
+     "x_over_L": 0.6799999999999999,
+     "gain_sign": "damped",
+     "relative_gain": -0.9048270524660194
+    },
+    {
+     "x_over_L": 0.72,
+     "gain_sign": "damped",
+     "relative_gain": -0.9822872507286887
+    },
+    {
+     "x_over_L": 0.7599999999999999,
+     "gain_sign": "damped",
+     "relative_gain": -0.9980267284282716
+    },
+    {
+     "x_over_L": 0.7999999999999999,
+     "gain_sign": "damped",
+     "relative_gain": -0.9510565162951536
+    },
+    {
+     "x_over_L": 0.8399999999999999,
+     "gain_sign": "damped",
+     "relative_gain": -0.8443279255020155
+    },
+    {
+     "x_over_L": 0.8799999999999999,
+     "gain_sign": "damped",
+     "relative_gain": -0.6845471059286896
+    },
+    {
+     "x_over_L": 0.9199999999999999,
+     "gain_sign": "damped",
+     "relative_gain": -0.4817536741017161
+    },
+    {
+     "x_over_L": 0.96,
+     "gain_sign": "damped",
+     "relative_gain": -0.24868988716485535
+    }
+   ]
+  },
+  "pumping": [
+   {
+    "spl_dB": 100,
+    "p1_Pa": 2.0,
+    "T1_adiabatic_K": 0.001658374792703151,
+    "stack_dT_max_K": 0.003316749585406302
+   },
+   {
+    "spl_dB": 120,
+    "p1_Pa": 20.0,
+    "T1_adiabatic_K": 0.01658374792703151,
+    "stack_dT_max_K": 0.03316749585406302
+   },
+   {
+    "spl_dB": 140,
+    "p1_Pa": 200.00000000000003,
+    "T1_adiabatic_K": 0.1658374792703151,
+    "stack_dT_max_K": 0.3316749585406302
+   },
+   {
+    "spl_dB": 150,
+    "p1_Pa": 632.4555320336759,
+    "T1_adiabatic_K": 0.5244241559151541,
+    "stack_dT_max_K": 1.0488483118303082
+   }
+  ],
+  "lockin": {
+   "thermistor_sd_K_per_sample": 0.0005,
+   "MDE_dT_K_1h_at_1Hz_samples": 5.892556509887896e-05
+  },
+  "reading": "Heat pumping by sound is real but small in air: the adiabatic temperature swing is p1/(rho cp) = 0.8 mK/Pa, ~1.7 mK at 100 dB and ~0.17 K at 140 dB, so a two-way lock-in (swap stack orientation or drive phase; require the sign of the song-locked temperature difference to flip) has a statistical MDE of ~0.06 mK in an hour with 0.5 mK thermistors, so even 100 dB (up to ~3 mK across an ideal stack) is far above the statistical floor; the limit is systematics (drift, convection, speaker heating), which is why the stack-orientation swap and sign-flip are mandatory; 130+ dB needs a sealed resonator and hearing protection. Rijke oscillation is a self-sustained flame/heater acoustic instability: a heated gauze at L/4; hot elements must be shielded and the tube kept away from the oil."
+ },
+ "flames": {
+  "refs": "Tyndall, On Sound (1867) (sensitive flame); Kitahata et al., J. Phys. Chem. A 113, 8164 (2009) (candle-flame oscillation and synchronization)",
+  "forced_locking": [
+   {
+    "drive_strength_rad_per_s": 0.0,
+    "detuning_Hz": 0.05,
+    "phase_locking_R": 0.017126496145893975
+   },
+   {
+    "drive_strength_rad_per_s": 0.2,
+    "detuning_Hz": 0.05,
+    "phase_locking_R": 0.37503883753981115
+   },
+   {
+    "drive_strength_rad_per_s": 0.5,
+    "detuning_Hz": 0.05,
+    "phase_locking_R": 0.985364617133881
+   },
+   {
+    "drive_strength_rad_per_s": 1.0,
+    "detuning_Hz": 0.05,
+    "phase_locking_R": 0.9927768967225805
+   },
+   {
+    "drive_strength_rad_per_s": 2.0,
+    "detuning_Hz": 0.05,
+    "phase_locking_R": 0.9970011551973567
+   },
+   {
+    "drive_strength_rad_per_s": 4.0,
+    "detuning_Hz": 0.05,
+    "phase_locking_R": 0.9985932999087521
+   }
+  ],
+  "coupled_candles": [
+   {
+    "separation_mm": 8,
+    "coupling_rad_per_s": 2.466673743043125,
+    "detuning_Hz": 0.0,
+    "locked": true,
+    "lock_range_Hz": 0.39258331920030104
+   },
+   {
+    "separation_mm": 8,
+    "coupling_rad_per_s": 2.466673743043125,
+    "detuning_Hz": 0.1,
+    "locked": true,
+    "lock_range_Hz": 0.39258331920030104
+   },
+   {
+    "separation_mm": 8,
+    "coupling_rad_per_s": 2.466673743043125,
+    "detuning_Hz": 0.3,
+    "locked": true,
+    "lock_range_Hz": 0.39258331920030104
+   },
+   {
+    "separation_mm": 12,
+    "coupling_rad_per_s": 1.5815828286943607,
+    "detuning_Hz": 0.0,
+    "locked": true,
+    "lock_range_Hz": 0.2517167250959698
+   },
+   {
+    "separation_mm": 12,
+    "coupling_rad_per_s": 1.5815828286943607,
+    "detuning_Hz": 0.1,
+    "locked": true,
+    "lock_range_Hz": 0.2517167250959698
+   },
+   {
+    "separation_mm": 12,
+    "coupling_rad_per_s": 1.5815828286943607,
+    "detuning_Hz": 0.3,
+    "locked": false,
+    "lock_range_Hz": 0.2517167250959698
+   },
+   {
+    "separation_mm": 16,
+    "coupling_rad_per_s": 1.0140798924363965,
+    "detuning_Hz": 0.0,
+    "locked": true,
+    "lock_range_Hz": 0.16139582757135004
+   },
+   {
+    "separation_mm": 16,
+    "coupling_rad_per_s": 1.0140798924363965,
+    "detuning_Hz": 0.1,
+    "locked": true,
+    "lock_range_Hz": 0.16139582757135004
+   },
+   {
+    "separation_mm": 16,
+    "coupling_rad_per_s": 1.0140798924363965,
+    "detuning_Hz": 0.3,
+    "locked": false,
+    "lock_range_Hz": 0.16139582757135004
+   },
+   {
+    "separation_mm": 22,
+    "coupling_rad_per_s": 0.5206459768435754,
+    "detuning_Hz": 0.0,
+    "locked": true,
+    "lock_range_Hz": 0.0828633808155635
+   },
+   {
+    "separation_mm": 22,
+    "coupling_rad_per_s": 0.5206459768435754,
+    "detuning_Hz": 0.1,
+    "locked": false,
+    "lock_range_Hz": 0.0828633808155635
+   },
+   {
+    "separation_mm": 22,
+    "coupling_rad_per_s": 0.5206459768435754,
+    "detuning_Hz": 0.3,
+    "locked": false,
+    "lock_range_Hz": 0.0828633808155635
+   },
+   {
+    "separation_mm": 30,
+    "coupling_rad_per_s": 0.21404396008351437,
+    "detuning_Hz": 0.0,
+    "locked": true,
+    "lock_range_Hz": 0.034066154286255645
+   },
+   {
+    "separation_mm": 30,
+    "coupling_rad_per_s": 0.21404396008351437,
+    "detuning_Hz": 0.1,
+    "locked": false,
+    "lock_range_Hz": 0.034066154286255645
+   },
+   {
+    "separation_mm": 30,
+    "coupling_rad_per_s": 0.21404396008351437,
+    "detuning_Hz": 0.3,
+    "locked": false,
+    "lock_range_Hz": 0.034066154286255645
+   }
+  ],
+  "reading": "A flickering flame (~10 Hz) is a noisy limit-cycle oscillator; forced locking appears when the drive strength exceeds the detuning pull (2 pi x 0.05 Hz = 0.31 rad/s) plus noise: phase-locking R is 0.02 at no drive, 0.38 at 0.2 rad/s and 0.99 at 0.5 rad/s. Song/spin/light modulation of flicker is therefore detectable only if it injects ~0.3-0.5 rad/s or more of phase pull at the flicker frequency; a speaker at 10 Hz or a light modulation of the flame's own air supply does that easily and is a KNOWN effect (acoustic and draught forcing), so the candidate must survive a no-song, sham-modulation, and draught-shield control. Coupling parameters are ASSUMED; whether pairs lock in- or anti-phase is an experimental result. Safety: home = ONE small candle pair on a separate stable table, supervised, snuffed after, no oil/solvent within ~1 m, fire extinguisher at hand; larger flames and oil combustion = lab tier in a fume hood."
+ },
+ "leidenfrost": {
+  "refs": "Leidenfrost 1756; Biance, Clanet, Quere, Phys. Fluids 15, 1632 (2003) (lifetime/vapor layer); Linke et al., PRL 96, 154502 (2006) (self-propelled drops on a ratchet)",
+  "rows": [
+   {
+    "drop_radius_mm": 1.0,
+    "plate_C": 250,
+    "vapor_gap_um": 60.91968642653814,
+    "heat_in_W": 0.2784748465480392,
+    "lifetime_s": 17.94919590594061
+   },
+   {
+    "drop_radius_mm": 1.0,
+    "plate_C": 300,
+    "vapor_gap_um": 65.46246329007666,
+    "heat_in_W": 0.34553339378042247,
+    "lifetime_s": 14.465749665700498
+   },
+   {
+    "drop_radius_mm": 1.0,
+    "plate_C": 400,
+    "vapor_gap_um": 72.44612454217385,
+    "heat_in_W": 0.46833700040114895,
+    "lifetime_s": 10.67265573996114
+   },
+   {
+    "drop_radius_mm": 2.0,
+    "plate_C": 250,
+    "vapor_gap_um": 72.44612454217385,
+    "heat_in_W": 0.9366740008022979,
+    "lifetime_s": 42.69062295984456
+   },
+   {
+    "drop_radius_mm": 2.0,
+    "plate_C": 300,
+    "vapor_gap_um": 77.8484271101636,
+    "heat_in_W": 1.1622311687216296,
+    "lifetime_s": 34.40554485259853
+   },
+   {
+    "drop_radius_mm": 2.0,
+    "plate_C": 400,
+    "vapor_gap_um": 86.1534467599264,
+    "heat_in_W": 1.5752916190720143,
+    "lifetime_s": 25.38399628387284
+   },
+   {
+    "drop_radius_mm": 3.0,
+    "plate_C": 250,
+    "vapor_gap_um": 80.17481618318155,
+    "heat_in_W": 1.904356133671963,
+    "lifetime_s": 70.8674108556051
+   },
+   {
+    "drop_radius_mm": 3.0,
+    "plate_C": 300,
+    "vapor_gap_um": 86.1534467599264,
+    "heat_in_W": 2.362937428608022,
+    "lifetime_s": 57.11399163871388
+   },
+   {
+    "drop_radius_mm": 3.0,
+    "plate_C": 400,
+    "vapor_gap_um": 95.34446184907479,
+    "heat_in_W": 3.202732492342355,
+    "lifetime_s": 42.138014605653325
+   }
+  ],
+  "reading": "The lubrication scaling gives a vapor gap of ~60-70 micrometers and lifetimes of ~10-60 s for 1-3 mm drops on a 250-400 C plate, the right order of magnitude (published mm-scale water drops last of order a minute). Ratchet self-propulsion needs an asymmetric saw-tooth plate; the song bench can test whether a song-locked sound (vapor-film modulation, star-mode oscillations) changes lifetime or speed relative to an identical drop on the same plate, silent vs song, A/B randomized; any lifetime change must be compared with plate-temperature drift (lifetime depends strongly on T). Home tier: water only, on a covered/guarded hot plate with a heat-proof cover and splash guard, no oil. OIL drops: lab tier in a hood only (oil Leidenfrost occurs at temperatures near its flash point and decomposition; smoke and fire hazard); named only."
+ },
+ "nuclear_spin_temperature": {
+  "refs": "Purcell & Pound, Phys. Rev. 81, 279 (1951) (nuclear spin system at negative temperature in LiF by field reversal); Barnett 1915; Chudo/Matsuo (nuclear Barnett effect)",
+  "equilibrium_polarization": [
+   {
+    "B_T": 5e-05,
+    "polarization_300K": 1.7029236339938683e-10
+   },
+   {
+    "B_T": 0.01,
+    "polarization_300K": 3.405847267987735e-08
+   },
+   {
+    "B_T": 1.0,
+    "polarization_300K": 3.4058472679745674e-06
+   },
+   {
+    "B_T": 5.0,
+    "polarization_300K": 1.702923633829255e-05
+   },
+   {
+    "B_T": 9.4,
+    "polarization_300K": 3.201496430814673e-05
+   }
+  ],
+  "barnett_equivalent": [
+   {
+    "rot_Hz": 1,
+    "equivalent_field_T_protons": 2.3486595142798185e-08,
+    "polarization": 7.999175590143324e-14
+   },
+   {
+    "rot_Hz": 5,
+    "equivalent_field_T_protons": 1.1743297571399093e-07,
+    "polarization": 3.999587795071662e-13
+   },
+   {
+    "rot_Hz": 50,
+    "equivalent_field_T_protons": 1.1743297571399093e-06,
+    "polarization": 3.9995877950716614e-12
+   },
+   {
+    "rot_Hz": 500,
+    "equivalent_field_T_protons": 1.1743297571399092e-05,
+    "polarization": 3.9995877950716614e-11
+   }
+  ],
+  "negative_T_example": {
+   "P_equilibrium_proton_1T": 3.4058472679745674e-06,
+   "T_spin_after_inversion_K": -300.0,
+   "note": "Inverting the field (or a pi pulse) maps P -> -P, i.e. spin temperature T -> -T; population inversion, not a hot gas."
+  },
+  "reading": "Proton polarization at 300 K is 3.4e-6 in 1 T and 1.7e-10 at 50 uT (Earth); a rotation of 50 Hz is equivalent to a proton field of ~1.2 uT (polarization 4e-12): any nuclear Barnett polarization on the bench is far below an NMR/SQUID detection floor, so nuclear spin temperature is a LAB-TIER (partner NMR/low-field NMR) test tied to SPIN-MAG: pre-polarize/invert, measure T1 and the spin-temperature relaxation with and without rotation/song. It is named, not built at home."
+ }
+}

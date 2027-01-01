@@ -1,0 +1,56 @@
+{
+ "twin": "holo_hitmap",
+ "tier": 2,
+ "doc": "40 kHz 4-focus hologram at the dark port, read back by a MEMS-mic XY scan (41 x 41 points).\nKnown physics: designed field; element phase drift gives smooth ~1% field errors per run; mic noise 0.5% per point. Error map = sd over 12 control runs.\nHYPOTHETICAL term: a local fractional field change eps in a 1.5 mm spot (e.g. extra loss or force at the still point).\nAnalysis: blind hit map (measured - reference)/error, Sidak-corrected global 5-sigma pixel threshold.",
+ "seed": 4460,
+ "n_mc": 20,
+ "alpha": 0.0125,
+ "runs_per_arm": 10,
+ "null_example": {
+  "z_max": 4.590459557798131,
+  "threshold": 6.278867094655025,
+  "at_spot": false,
+  "test": {
+   "detected": false,
+   "p": 4.422711492090289e-06
+  }
+ },
+ "false_alarm_rate_at_eps0": 0.0,
+ "injected_example": {
+  "eps": 0.2522333409788723,
+  "z_max": 16.90552793267328,
+  "threshold": 6.278867094655025,
+  "at_spot": true,
+  "test": {
+   "detected": true,
+   "p": 4.096396545555857e-64
+  }
+ },
+ "power_curve": {
+  "eps": [
+   0.005,
+   0.007929165875686216,
+   0.012574334296829352,
+   0.01994079648317803,
+   0.03162277660168379,
+   0.05014844822490394,
+   0.07952707287670507,
+   0.12611667048943614,
+   0.2
+  ],
+  "power": [
+   0.0,
+   0.0,
+   0.0,
+   0.05,
+   0.0,
+   0.25,
+   0.75,
+   1.0,
+   1.0
+  ]
+ },
+ "min_detectable_eps_80pct": 0.12611667048943614,
+ "existing_limits": "No published limit (unknown).",
+ "label": "A digital twin validates sensitivity and the pipeline. It cannot prove new physics."
+}

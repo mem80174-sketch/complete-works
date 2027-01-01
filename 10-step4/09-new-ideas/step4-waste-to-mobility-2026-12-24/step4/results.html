@@ -1,0 +1,145 @@
+<html><head><meta charset="utf-8"><style>@page{size:A4 landscape;margin:1.2cm} body{font-family:Liberation Sans,Arial;font-size:9pt} table{border-collapse:collapse;font-size:6.5pt} td,th{border:1px solid #888;padding:2px} h1{font-size:15pt} h2{font-size:12pt} h3{font-size:10.5pt}</style></head><body>
+<h1>Step 4 Results - U.S. Waste-to-Mobility Closed-Loop System (Dec 24, 2026)</h1>
+<ul>
+<li><b>Inventor:</b> the project (sole inventor; review is not a co-inventor). Private, unfiled. Nothing filed, sent, paid or published.</li>
+<li><b>Request:</b> &quot;Step4 please&quot;, on the combine requested for in &quot;Ok now let&#x27;&quot; and &quot;Not the mats list ofc&quot;.</li>
+<li><b>Scope:</b> messages - (Dec 24, 2026, 10:56-). The plentiful-materials list itself is context only; the materials selected from it are in scope.</li>
+<li><b>Method:</b> first-order stoichiometry and mass balance, published electricity bounds, labelled scenario assumptions. Sims are pointers, not proof. No over-unity.</li>
+<li><b>Unit tests:</b> Ran 16 tests in 0.003s, ALL PASS.</li>
+<li><b>Combine:</b> 3,111 items, 9,675,210 directed pairs, 0 skipped; 453 of 453 master rows mapped.</li>
+<li><b>Hub-fair scorer:</b> top10_concentration 0.1441 (old scorer 0.3506); max hub INV317 at 24.24% of top-10 lists (none above 40%).</li>
+</ul>
+<h2>1. Reference plant and assumptions</h2>
+<ul>
+<li>Reference: 100,000 t/yr captured ethanol-plant CO2 at ~99% purity, so 99,000 t/yr pure CO2 before handling slip.</li>
+<li>Electricity price: worst $0.06/kWh, middle $0.035/kWh, best $0.015/kWh (curtailed surplus solar/wind, as briefed).</li>
+<li>CO2 split across routes is a modelling scenario, NOT a project pick: Tier C: tire_silica 40%, anode_silica 0%, aerogel 0%, soda_ash 20%, mineral_gypsum 40%, mineral_slag 0%; Tier M: tire_silica 30%, anode_silica 15%, aerogel 5%, soda_ash 15%, mineral_gypsum 35%, mineral_slag 0%; Tier P: tire_silica 25%, anode_silica 15%, aerogel 5%, soda_ash 10%, mineral_gypsum 25%, mineral_slag 20%.</li>
+<li>Tier C: no BMED (buys sulfuric acid; sells or stores Na2SO4). Tier M and Tier P: BMED regenerates H2SO4 + NaOH from the gypsum-route Na2SO4, plus 99.9%+ battery-grade purification (recovery assumption 90/95/98%).</li>
+<li>Chlor-alkali for NaOH from salt: EPA ENERGY STAR chlor-alkali guide, membrane cells 2,000-2,400 kWh per short ton Cl2 plus ~190 kWh/t auxiliaries, converted to per kg NaOH (1.128 kg NaOH per kg Cl2).</li>
+<li>BMED: worst = 4.72 (two-compartment BMED optimum, Membranes 2025, 15(10), 312); middle = 2.5 (top of the 1.5-2.5 note bound); best = 1.5 (bottom of note bound, optimistic, needs_measurement at plant scale).</li>
+<li>45Q: USD/t CO2 45Q: worst 0 (utilization LCA not approved / not qualified); middle 17 (base applicable dollar amount for equipment placed in service after July 4, 2025, before inflation adjustment, IRS Form 8933 instructions 12/2025); best 85 (5x base with prevailing wage and apprenticeship). The 60-85 band in the brief reflects pre-July 2025 utilization rates.</li>
+<li>Prices: USD/t precipitated silica Q3 2026 regional: China 1,075 / USA 1,341 / Japan 1,433 (IMARC via promoteproject price trend). USD/t soda ash 22-25 Dec 2026: light 222, dense mid 236, dense band high 244 (Beroil pricing intelligence). USD/kg silica aerogel powder wholesale 20-60 (supplier listing); battery-sheet price not on record.</li>
+</ul>
+<h2>2. Chemistry correction found by the mass balance</h2>
+<p>BMED regenerates NaOH only from Na2SO4. In this system Na2SO4 comes from the gypsum route (Na2CO3 + CaSO4 -&gt; CaCO3 + Na2SO4). The silica route (SiO2 + 2NaOH -&gt; Na2SiO3 + H2O, then Na2SiO3 + CO2 -&gt; SiO2 + Na2CO3) and the soda-ash route (2NaOH + CO2 -&gt; Na2CO3 + H2O) export their sodium as soda-ash product. That NaOH is not returned by BMED and must be replaced, here by on-site chlor-alkali from salt (co-products Cl2 and H2). Causticizing soda ash with lime would recover NaOH but consumes the soda-ash product. Consequence: with BMED, Tier M/P site electricity is higher than Tier C in this model, because BMED adds load while most NaOH still has to be made fresh. BMED&#x27;s value is avoiding purchased sulfuric acid and closing the sulfate loop, not eliminating chlor-alkali.</p>
+<h2>3. Worst / Middle / Best mass, energy and gross value (100,000 t/yr CO2 reference)</h2>
+<p>All masses in metric tons per year. &quot;Partial contribution&quot; = priced revenue + 45Q - electricity only. It is NOT a margin: feedstock purchases, heat, drying, purification, labor and capex are not deducted, and FeSO4, CaCO3, bio-ethylene, SiOx and Na2SO4 are not priced (prices not verified).</p>
+<table>
+<tr><th>Tier / case</th><th>Pure CO2 used</th><th>Tire silica</th><th>Anode silica precursor</th><th>Aerogel (as silica)</th><th>Soda ash total</th><th>CaCO3 mineralized</th><th>FeSO4 anhydrous</th><th>Bio-ethylene</th><th>NaOH makeup/purchase</th><th>Electricity MWh/yr</th><th>Gross priced + 45Q ($M/yr)</th><th>Partial after electricity ($M/yr)</th><th>Partial excl. aerogel ($M/yr)</th></tr>
+<tr><td>Tier C / worst</td><td>94,050</td><td>46,224</td><td>0</td><td>0</td><td>135,902</td><td>85,556</td><td>129,855</td><td>0</td><td>170,952</td><td>429,636</td><td>79.9</td><td>54.1</td><td>54.1</td></tr>
+<tr><td>Tier C / middle</td><td>97,020</td><td>50,333</td><td>0</td><td>0</td><td>140,193</td><td>88,258</td><td>133,955</td><td>0</td><td>176,351</td><td>408,744</td><td>101.2</td><td>86.9</td><td>86.9</td></tr>
+<tr><td>Tier C / best</td><td>98,505</td><td>52,717</td><td>0</td><td>0</td><td>142,339</td><td>89,609</td><td>136,006</td><td>0</td><td>179,050</td><td>380,014</td><td>113.6</td><td>107.9</td><td>107.9</td></tr>
+<tr><td>Tier M / worst</td><td>94,050</td><td>34,668</td><td>15,601</td><td>5,200</td><td>147,227</td><td>74,862</td><td>102,261</td><td>0</td><td>120,094</td><td>584,232</td><td>174.0</td><td>138.9</td><td>34.9</td></tr>
+<tr><td>Tier M / middle</td><td>97,020</td><td>37,750</td><td>17,931</td><td>5,977</td><td>151,876</td><td>77,226</td><td>111,350</td><td>0</td><td>119,566</td><td>431,436</td><td>326.1</td><td>311.0</td><td>71.9</td></tr>
+<tr><td>Tier M / best</td><td>98,505</td><td>39,538</td><td>19,374</td><td>6,458</td><td>154,201</td><td>78,408</td><td>116,625</td><td>0</td><td>118,262</td><td>345,001</td><td>484.7</td><td>479.5</td><td>92.0</td></tr>
+<tr><td>Tier P / worst</td><td>94,050</td><td>28,890</td><td>15,601</td><td>5,200</td><td>124,577</td><td>96,251</td><td>73,043</td><td>5,163</td><td>100,434</td><td>454,135</td><td>162.7</td><td>135.5</td><td>31.5</td></tr>
+<tr><td>Tier P / middle</td><td>97,020</td><td>31,458</td><td>17,931</td><td>5,977</td><td>128,511</td><td>99,290</td><td>79,536</td><td>5,997</td><td>100,520</td><td>343,203</td><td>312.3</td><td>300.3</td><td>61.2</td></tr>
+<tr><td>Tier P / best</td><td>98,505</td><td>32,948</td><td>19,374</td><td>6,458</td><td>130,478</td><td>100,810</td><td>83,304</td><td>6,248</td><td>99,820</td><td>279,002</td><td>470.3</td><td>466.1</td><td>78.6</td></tr>
+</table>
+<p>Electricity counted: chlor-alkali + BMED only. Excluded and needs_measurement: silicate dissolution heat, silica/aerogel drying (thermal), 99.9% purification, SiOx reduction and Mg production, ethanol dehydration heat, ZLD evaporation (Tier P), grinding, pumping, filtration.</p>
+<h3>Regeneration loop and co-products</h3>
+<table>
+<tr><th>Tier / case</th><th>Na2SO4 to BMED</th><th>NaOH regenerated</th><th>H2SO4 regenerated</th><th>NaOH exported as soda ash</th><th>Salt for chlor-alkali</th><th>Cl2 co-product</th><th>H2 from iron dissolution</th></tr>
+<tr><td>Tier C / worst</td><td>0</td><td>0</td><td>0</td><td>102,571</td><td>249,780</td><td>151,518</td><td>1,723</td></tr>
+<tr><td>Tier C / middle</td><td>0</td><td>0</td><td>0</td><td>105,810</td><td>257,668</td><td>156,303</td><td>1,778</td></tr>
+<tr><td>Tier C / best</td><td>0</td><td>0</td><td>0</td><td>107,430</td><td>261,612</td><td>158,695</td><td>1,805</td></tr>
+<tr><td>Tier M / worst</td><td>106,242</td><td>59,833</td><td>73,355</td><td>111,119</td><td>175,470</td><td>106,441</td><td>1,508</td></tr>
+<tr><td>Tier M / middle</td><td>109,597</td><td>61,723</td><td>75,672</td><td>114,628</td><td>174,699</td><td>105,973</td><td>1,556</td></tr>
+<tr><td>Tier M / best</td><td>111,274</td><td>62,667</td><td>76,830</td><td>116,382</td><td>172,794</td><td>104,818</td><td>1,579</td></tr>
+<tr><td>Tier P / worst</td><td>75,887</td><td>42,738</td><td>52,397</td><td>94,024</td><td>146,746</td><td>89,017</td><td>1,077</td></tr>
+<tr><td>Tier P / middle</td><td>78,284</td><td>44,088</td><td>54,051</td><td>96,993</td><td>146,871</td><td>89,092</td><td>1,111</td></tr>
+<tr><td>Tier P / best</td><td>79,482</td><td>44,762</td><td>54,878</td><td>98,477</td><td>145,848</td><td>88,472</td><td>1,128</td></tr>
+</table>
+<p>FeSO4 assumes all acid from the gypsum-route sulfate (regenerated in M/P, purchased in C) goes to Fe + H2SO4 -&gt; FeSO4 + H2. Iron feed needed is about 43,090 t/yr (Tier M middle). If the iron comes from slag at 15-25% FeO and 50-85% leach recovery (assumptions), slag throughput is 716,497 / 395,959 / 264,860 t/yr; scrap iron would need far less feed. Site assays needs_measurement.</p>
+<h3>CO2 fate</h3>
+<table>
+<tr><th>Tier / case</th><th>Locked in mineral CaCO3 (45Q mineralization candidate)</th><th>Stored as carbonate in soda ash (sold product, not permanent storage)</th></tr>
+<tr><td>Tier C / worst</td><td>37,620</td><td>56,430</td></tr>
+<tr><td>Tier C / middle</td><td>38,808</td><td>58,212</td></tr>
+<tr><td>Tier C / best</td><td>39,402</td><td>59,103</td></tr>
+<tr><td>Tier M / worst</td><td>32,918</td><td>61,132</td></tr>
+<tr><td>Tier M / middle</td><td>33,957</td><td>63,063</td></tr>
+<tr><td>Tier M / best</td><td>34,477</td><td>64,028</td></tr>
+<tr><td>Tier P / worst</td><td>42,322</td><td>51,728</td></tr>
+<tr><td>Tier P / middle</td><td>43,659</td><td>53,361</td></tr>
+<tr><td>Tier P / best</td><td>44,327</td><td>54,178</td></tr>
+</table>
+<p>Limestone is already CaCO3, so it does not lock additional CO2 unless it is first calcined, which releases CO2. Mineralization needs alkaline calcium/magnesium (gypsum + alkali, slag free lime, ash).</p>
+<h3>Pillar notes</h3>
+<ul>
+<li><b>Pillar 1 batteries:</b> anode precursor is reported as precipitated silica. Full reduction to Si gives at most 0.467 kg Si per kg SiO2 (Si equivalent upper bound 8,382 t/yr, Tier M middle); magnesiothermic route needs up to 14,507 t/yr Mg. SiOx composition, reduction energy, ethanol carbon-coating yield and anode cycle life are needs_measurement. Battery-grade soda ash and FeSO4 prices are not on record.</li>
+<li><b>Pillar 2 tires:</b> bentonite nanoclay permeation cut 30-50% is the range in the private note; liner thickness or weight reduction is needs_measurement; no MPGe credit taken. Corn starch, sulfur, kaolin and leftover #451 ash loadings per tire are needs_measurement. Silica aerogel is brittle and crushes under tread load; the Roman-concrete idea maps to rigid precipitated-silica particles bonded in rubber, which is public tire practice; flexible polymer aerogel stays an inner liner/damping option.</li>
+<li><b>Pillar 3 ethylene:</b> theoretical 0.609 kg ethylene per kg pure ethanol. Real yield used: worst 0.493, middle 0.573, best 0.597 kg/kg. Ethanol co-produced with 100,000 t fermentation CO2 is about 104,679 t/yr; Tier P diverts a scenario 10% (10,468 t/yr), an assumption.</li>
+</ul>
+<h2>4. Tier comparison and bottlenecks</h2>
+<ul>
+<li><b>Tier C (commercial):</b> tire silica, soda ash, FeSO4, carbonated blocks. Lowest complexity; buys acid and all NaOH; Na2SO4 is a byproduct. Bottleneck: soda-ash price is low (~$222-244/t), so tire silica carries most priced revenue.</li>
+<li><b>Tier M:</b> adds battery-grade purification, BMED, SiOx/ethanol-C anode precursor, aerogel, Quick-Click line. Bottlenecks: 99.9%+ purity capex (needs_measurement); BMED electricity sensitivity (1.5 to 4.72 kWh/kg NaOH); NaOH replacement for sodium exported as soda ash; large Cl2 co-product handling; aerogel revenue dominates gross value only if the $20-60/kg powder price applies to qualified battery sheets and the market absorbs ~5,000-6,500 t/yr (both needs_measurement).</li>
+<li><b>Tier P:</b> adds slag-route mineralization, ash/slag metals, bio-ethylene, zero-liquid-discharge. Bottlenecks: ZLD evaporation energy (needs_measurement), waste assays, ethylene heat demand, plus all Tier M bottlenecks.</li>
+<li>Quick-Click hub fatigue and safety certification is a bottleneck for Tier M/P (section 5).</li>
+</ul>
+<h2>5. Quick-Click splined hub structural torque and safety-factor check</h2>
+<p>project has not specified spline geometry, material or lock design, so this checks reference envelopes and reports the demand. It is not a certification.</p>
+<ul>
+<li>Loads: Cybercab certification label (reported Dec 24, 2026): GVWR 1,692 kg (3,730 lb), front GAWR 910 kg, rear GAWR 850 kg, front 215/60R18, rear 225/60R21. Curb 3,113 lb from the earlier Cybercab run. 4,500 lb EV as briefed.</li>
+<li>Tire radii (unloaded): front 0.3576 m, rear 0.4017 m.</li>
+<li>Design torque = mu x wheel load x radius x dynamic factor. Worst mu 1.3, dynamic 2.0, allowable shear 80 MPa; middle 1.1 / 1.5 / 120 MPa; best 1.0 / 1.5 / 180 MPa. Nominal load = half the axle rating (or weight/4); extreme = full axle rating on one wheel (upper bound).</li>
+<li>Reference splines (assumed): small 24 teeth, 40 mm pitch diameter, 30 mm face; large 30 teeth, 60 mm pitch diameter, 40 mm face; 75% tooth load share.</li>
+</ul>
+<table>
+<tr><th>Case</th><th>Vehicle / axle</th><th>Load case</th><th>Wheel load kg</th><th>Design torque Nm</th><th>Solid shaft min dia mm</th><th>Small ref root SF</th><th>Large ref root SF</th><th>Large ref tooth SF</th><th>Min pitch dia for SF 1.5 / 2.0 mm</th><th>Detent axial demand, 10 deg helix kN</th></tr>
+<tr><td>worst</td><td>Cybercab_front_GAWR</td><td>nominal</td><td>455</td><td>4149</td><td>64.2</td><td>0.21</td><td>0.72</td><td>1.64</td><td>77.0 / 84.5</td><td>24.4</td></tr>
+<tr><td>worst</td><td>Cybercab_front_GAWR</td><td>extreme</td><td>910</td><td>8297</td><td>80.8</td><td>0.10</td><td>0.36</td><td>0.82</td><td>97.0 / 106.5</td><td>48.8</td></tr>
+<tr><td>worst</td><td>Cybercab_rear_GAWR</td><td>nominal</td><td>425</td><td>4353</td><td>65.2</td><td>0.20</td><td>0.69</td><td>1.56</td><td>78.0 / 86.0</td><td>25.6</td></tr>
+<tr><td>worst</td><td>Cybercab_rear_GAWR</td><td>extreme</td><td>850</td><td>8706</td><td>82.1</td><td>0.10</td><td>0.34</td><td>0.78</td><td>98.5 / 108.0</td><td>51.2</td></tr>
+<tr><td>worst</td><td>Cybercab_curb_3113lb</td><td>nominal</td><td>353</td><td>3616</td><td>61.3</td><td>0.24</td><td>0.83</td><td>1.88</td><td>73.5 / 81.0</td><td>21.3</td></tr>
+<tr><td>worst</td><td>Cybercab_curb_3113lb</td><td>extreme</td><td>706</td><td>7231</td><td>77.2</td><td>0.12</td><td>0.41</td><td>0.94</td><td>92.5 / 102.0</td><td>42.5</td></tr>
+<tr><td>worst</td><td>EV_4500lb</td><td>nominal</td><td>510</td><td>5227</td><td>69.3</td><td>0.16</td><td>0.57</td><td>1.30</td><td>83.0 / 91.5</td><td>30.7</td></tr>
+<tr><td>worst</td><td>EV_4500lb</td><td>extreme</td><td>1021</td><td>10453</td><td>87.3</td><td>0.08</td><td>0.29</td><td>0.65</td><td>104.5 / 115.0</td><td>61.4</td></tr>
+<tr><td>middle</td><td>Cybercab_front_GAWR</td><td>nominal</td><td>455</td><td>2633</td><td>48.2</td><td>0.49</td><td>1.70</td><td>3.87</td><td>58.0 / 63.5</td><td>15.5</td></tr>
+<tr><td>middle</td><td>Cybercab_front_GAWR</td><td>extreme</td><td>910</td><td>5266</td><td>60.7</td><td>0.24</td><td>0.85</td><td>1.93</td><td>72.5 / 80.0</td><td>30.9</td></tr>
+<tr><td>middle</td><td>Cybercab_rear_GAWR</td><td>nominal</td><td>425</td><td>2762</td><td>48.9</td><td>0.46</td><td>1.62</td><td>3.68</td><td>58.5 / 64.5</td><td>16.2</td></tr>
+<tr><td>middle</td><td>Cybercab_rear_GAWR</td><td>extreme</td><td>850</td><td>5525</td><td>61.7</td><td>0.23</td><td>0.81</td><td>1.84</td><td>74.0 / 81.5</td><td>32.5</td></tr>
+<tr><td>middle</td><td>Cybercab_curb_3113lb</td><td>nominal</td><td>353</td><td>2295</td><td>46.0</td><td>0.56</td><td>1.95</td><td>4.44</td><td>55.0 / 60.5</td><td>13.5</td></tr>
+<tr><td>middle</td><td>Cybercab_curb_3113lb</td><td>extreme</td><td>706</td><td>4589</td><td>58.0</td><td>0.28</td><td>0.98</td><td>2.22</td><td>69.5 / 76.5</td><td>27.0</td></tr>
+<tr><td>middle</td><td>EV_4500lb</td><td>nominal</td><td>510</td><td>3317</td><td>52.0</td><td>0.39</td><td>1.35</td><td>3.07</td><td>62.5 / 68.5</td><td>19.5</td></tr>
+<tr><td>middle</td><td>EV_4500lb</td><td>extreme</td><td>1021</td><td>6634</td><td>65.5</td><td>0.19</td><td>0.68</td><td>1.53</td><td>78.5 / 86.5</td><td>39.0</td></tr>
+<tr><td>best</td><td>Cybercab_front_GAWR</td><td>nominal</td><td>455</td><td>2393</td><td>40.8</td><td>0.80</td><td>2.81</td><td>6.38</td><td>49.0 / 54.0</td><td>14.1</td></tr>
+<tr><td>best</td><td>Cybercab_front_GAWR</td><td>extreme</td><td>910</td><td>4787</td><td>51.4</td><td>0.40</td><td>1.40</td><td>3.19</td><td>61.5 / 68.0</td><td>28.1</td></tr>
+<tr><td>best</td><td>Cybercab_rear_GAWR</td><td>nominal</td><td>425</td><td>2511</td><td>41.4</td><td>0.77</td><td>2.68</td><td>6.08</td><td>49.5 / 54.5</td><td>14.8</td></tr>
+<tr><td>best</td><td>Cybercab_rear_GAWR</td><td>extreme</td><td>850</td><td>5023</td><td>52.2</td><td>0.38</td><td>1.34</td><td>3.04</td><td>62.5 / 69.0</td><td>29.5</td></tr>
+<tr><td>best</td><td>Cybercab_curb_3113lb</td><td>nominal</td><td>353</td><td>2086</td><td>38.9</td><td>0.92</td><td>3.22</td><td>7.32</td><td>47.0 / 51.5</td><td>12.3</td></tr>
+<tr><td>best</td><td>Cybercab_curb_3113lb</td><td>extreme</td><td>706</td><td>4172</td><td>49.1</td><td>0.46</td><td>1.61</td><td>3.66</td><td>59.0 / 64.5</td><td>24.5</td></tr>
+<tr><td>best</td><td>EV_4500lb</td><td>nominal</td><td>510</td><td>3015</td><td>44.0</td><td>0.64</td><td>2.23</td><td>5.06</td><td>53.0 / 58.0</td><td>17.7</td></tr>
+<tr><td>best</td><td>EV_4500lb</td><td>extreme</td><td>1021</td><td>6031</td><td>55.5</td><td>0.32</td><td>1.11</td><td>2.53</td><td>66.5 / 73.0</td><td>35.4</td></tr>
+</table>
+<p>Reading:</p>
+<ul>
+<li>The 40 mm reference spline fails root torsion in every case (SF below 1).</li>
+<li>The 60 mm reference spline reaches root-torsion SF 1.0 at nominal load in the middle and best cases, but stays below SF 1.0 in every worst case and in every extreme-load case except the best case; it reaches SF 1.5 on root torsion only at nominal load in the middle and best cases.</li>
+<li>For SF 2.0 on both tooth shear and root torsion, a 30-tooth spline needs about 52-64 mm pitch diameter in the best/middle nominal cases, and about 80-115 mm in the worst or extreme cases.</li>
+<li>Dual detent: axial unseating demand exists only if the lock has a helix or taper. At an assumed 30 mm collar radius and 10 degree helix, demand is about 12-61 kN. If one detent fails, the remaining detent must carry the full demand; with SF 2 it needs twice the demand. Detent capacity, fatigue life, reverse-torque and pothole shock behavior, and click cycle time are needs_measurement.</li>
+</ul>
+<h2>6. Step 4 two-way combinations (functional, physics-checked)</h2>
+<p>The hub-fair tag scorer ranks by shared wording, so its top lists mix unrelated rows (for example ocean-wave and steam-riser rows). Combinations below are chosen by physical function; the hub-fair two-way score is shown for reference.</p>
+<table>
+<tr><th>#</th><th>Combination (master row / filing)</th><th>Hub-fair two-way</th><th>Physics reading</th></tr>
+<tr><td>1</td><td>Battery-precursor refinery  + #453 tiered steel-plant stack/slag/dust refinery (filed 64/228,045)</td><td>1.358</td><td>#453 recovers iron from slag, baghouse dust and scrap; that iron feeds Fe + H2SO4 -&gt; FeSO4 + H2 for the LFP precursor. Iron feed ~43,090 t/yr in Tier M middle. Slag iron grade and leach recovery needs_measurement.</td></tr>
+<tr><td>2</td><td>Mineral refinery (-) + #451 closed-loop coal-stack and sub-furnace refinery (filed 64/227,083)</td><td>1.386</td><td>#451 makes on-site dilute waste sulfuric acid from captured SO2 and keeps ash non-glassy and sifted; that acid and ash feed the leach / pH-swing module, and leftover ash aluminosilicates feed tire sidewalls . Acid quantity from #451 not on record; needs_measurement.</td></tr>
+<tr><td>3</td><td>Battery-precursor refinery  + #269 batteries, every type (filed PPA-17, 64/206,028)</td><td>1.291</td><td>Domestic SiOx/C, FeSO4 and Na2CO3 precursors feed the honeycomb pack and cell monitoring. Precursor purity and cell performance needs_measurement.</td></tr>
+<tr><td>4</td><td>Silica aerogel cell fire armor  + #272 foams of every kind, aerogel-like, fire suppression around packs (filed PPA-17, 64/206,028)</td><td>1.067</td><td>Same function: thermal barrier between cells. Aerogel sheet output ~5,977 t/yr in the Tier M middle scenario; fire performance needs_measurement.</td></tr>
+<tr><td>5</td><td>Waste-to-battery (&quot;&quot) + #305 spider family garbage-feedstock loop (the; master row says nothing filed) + #319 new fuel / best fuel-power combos</td><td>1.309 / 1.363</td><td>Same waste-to-product pattern named. Kept as the link; no filed number for #305 on the master row.</td></tr>
+<tr><td>6</td><td>Quick-Click hub  + #352 Splitbay independent drive shaft per tire; + today&#x27;s Cybercab cupped quick-release wheel-well fairings (HCCWHEEL24, -)</td><td>0.437 / 0.0</td><td>Per-tire drive shafts and quick-release wheel-well doors fit a click-in wheel module. Low tag score because wording differs; functional link. Hub sizing in section 5.</td></tr>
+<tr><td>7</td><td>Carbonated concrete  + #453 slag-to-cement via stack-CO2 mineralization (filed 64/228,045) + #406 faster concrete curing</td><td>1.108 / 0.738</td><td>Slag free lime mineralizes CO2 directly (CaO + CO2 -&gt; CaCO3) without sulfate.</td></tr>
+</table>
+<p>Internal pairs among today&#x27;s knobs (hub-fair two-way): HW2MREF24|HW2MBATT24 1.282, HW2MREF24|HW2MTIRE24 0.54, HW2MREF24|HW2MHUB24 1.179, HW2MREF24|HW2MCONC24 1.383, HW2MREF24|HW2MALL24 0.54, HW2MBATT24|HW2MTIRE24 0.529, HW2MBATT24|HW2MHUB24 0.693, HW2MBATT24|HW2MCONC24 1.045, HW2MBATT24|HW2MALL24 0.529, HW2MTIRE24|HW2MHUB24 0.324, HW2MTIRE24|HW2MCONC24 0.326, HW2MTIRE24|HW2MALL24 0.297, HW2MHUB24|HW2MCONC24 1.068, HW2MHUB24|HW2MALL24 0.324, HW2MCONC24|HW2MALL24 0.326.</p>
+<h2>7. Honest verdict</h2>
+<ul>
+<li>The chemistry closes on mass, but the closed loop is partial: BMED closes the gypsum/sulfate loop only. Sodium sold as soda ash must be replaced by chlor-alkali from salt.</li>
+<li>Counted electricity for the reference plant is large (about 76,000-584,000 MWh/yr depending on tier and case) and excludes heat, drying, purification, reduction and ZLD.</li>
+<li>Partial contribution after electricity is positive in every case, but it is not a margin. Aerogel dominates the Tier M/P gross figure on an unverified powder price.</li>
+<li>45Q is not automatic: worst case takes $0; current base rate for equipment placed in service after July 4, 2025 is $17/t before the prevailing-wage multiplier.</li>
+<li>Quick-Click hub: feasible in principle, but the reference small spline is undersized; real geometry, fatigue and detent capacity are needs_measurement.</li>
+<li>Next steps before any filing: prior-patent search and prior-art search (the &quot;real priors&quot;), then drawings, then claims. Nothing is filed without the OK.</li>
+</ul>
+</body></html>

@@ -1,0 +1,92 @@
+{
+ "nested_shells": {
+  "single_wall_TL_72Hz_dB": 11.54861072891051,
+  "double_wall_TL_72Hz_dB": 17.569210642190136,
+  "double_wall_resonance_Hz": 143.42743312012723,
+  "TL_1kHz_single_dB": 34.40196080028514,
+  "TL_1kHz_double_dB": 56.80392160057028,
+  "TL_40kHz_single_dB": 66.44316062684439,
+  "thermal_conductance_factor_3_foil_shields": 0.25,
+  "gain_summary": "72 Hz: +6 dB only (mass doubling; the double-wall resonance is at 143 Hz). Above ~300 Hz the sealed interspace adds tens of dB. Thermal: 4x lower conductance. Flanking paths set the real floor."
+ },
+ "floating_mantle": {
+  "f0_Hz": 5.0,
+  "damping": 0.1,
+  "T_at_resonance": 5.0,
+  "T_10Hz": 0.3304093002275449,
+  "T_20Hz": 0.06657205364518845,
+  "T_72Hz": 0.00484542850630865,
+  "single_stage_dB_72Hz": -46.29335620014352,
+  "two_stage_ideal_dB_72Hz": -92.58671240028704,
+  "flanking_floor_dB_ASSUMED": -60,
+  "reading": "Isolates 10-80 Hz building vibration by 10-46 dB (two stages ideal -92 dB, flanking limits to ~-60 dB); it AMPLIFIES x5 at 5 Hz and does nothing below 7 Hz (micro-seismic, tilt)."
+ },
+ "clone_rigs": {
+  "2": {
+   "sigma_gain": 1.4142135623730951,
+   "MDE_gain_dB": 3.010299956639812
+  },
+  "3": {
+   "sigma_gain": 1.7320508075688772,
+   "MDE_gain_dB": 4.771212547196624
+  },
+  "4": {
+   "sigma_gain": 2.0,
+   "MDE_gain_dB": 6.020599913279624
+  },
+  "9": {
+   "sigma_gain": 3.0,
+   "MDE_gain_dB": 9.542425094393248
+  },
+  "note": "independent-noise averaging only; common-mode and shared-environment terms do not average (DUMMY-RIG/RIG-NETWORK already count this); cost x N."
+ },
+ "tunable_stiffness": {
+  "linewidth_Hz": 0.085,
+  "leak_attenuation_dB": {
+   "0.1 Hz": -8.153341151652857,
+   "0.4 Hz": -19.522174327509614,
+   "1 Hz": -27.440058767078984,
+   "13 Hz": -49.71113486171133
+  },
+  "reading": "A screw clamp or mass-loading that shifts the block mode by 0.4 Hz (5 linewidths) cuts the acoustic-to-block leak amplitude by ~20 dB; 1 Hz ~28 dB; 13 Hz ~50 dB. Needs the mode frequency known to better than the shift (ring-down measurement)."
+ },
+ "natural_materials": {
+  "down_feather_k_W_mK": 0.035,
+  "EPS_k_W_mK": 0.035,
+  "chitin_powder_10um_settle_um_s": 1.1473684210526318,
+  "lycopodium_30um_settle_um_s": 2.581578947368421,
+  "gain": "none measurable: down matches EPS insulation; chitin powder sinks as fast as lycopodium. Kept as alternatives."
+ },
+ "pcm_buffer": {
+  "rows": {
+   "Al block 5 kg": {
+    "tau_h": 5.059523809523809,
+    "rms_dT_per_hour_K": 0.09629507749460722
+   },
+   "Al block + 0.5 kg paraffin on its plateau": {
+    "tau_h": 104.26587301587301,
+    "rms_dT_per_hour_K": 0.006884602351954885
+   }
+  },
+  "caveat": "The plateau only exists if the room mean sits within ~0.5 K of the melt point (paraffin ~28 C); otherwise it is solid or liquid and adds only sensible heat. A PID heater on the Al block reaches mK stability without PCM. PCM is a passive supplement."
+ },
+ "prism_split": {
+  "serial_SNR_rel": 0.3779644730092272,
+  "parallel_SNR_rel": 0.14285714285714285,
+  "reading": "Dispersing all bands over the spot at once keeps simultaneity (drift cancels) but each band gets 1/7 of the power: SNR per band per unit time is 0.143 vs 0.378 for serial (white noise, signal ~ power). Use the prism for simultaneity, not for sensitivity.",
+  "gold_vs_glass_throughput": {
+   "gold_650nm": 0.95,
+   "gold_1450nm": 0.98,
+   "gold_450nm": 0.38,
+   "AR_glass_lens": 0.97,
+   "gain_dB_IR": 0.044543414262499886
+  }
+ },
+ "pixels": {
+  "binned_pixels": 64,
+  "detector_noise_gain": 8.0,
+  "gain_dB": 18.06179973983887,
+  "reading": "Reading the oil lever or PIV with an 8x8 pixel block averages detector noise by ~8x only if pixel noise is independent; air jitter and vibration are common to all pixels and do not average."
+ },
+ "capsules_dots": "No public-safe mapping to the rig; excluded (sealed)."
+}

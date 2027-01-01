@@ -1,0 +1,452 @@
+<html><head><meta charset="utf-8"><title>RESULTS-</title><style>body{font-family:"Times New Roman",serif;font-size:11pt;line-height:1.4;margin:18mm 16mm}table{border-collapse:collapse;font-size:8.4pt;width:100%}td,th{border:1px solid #777;padding:2px 4px;vertical-align:top}th{background:#eee}h1{font-size:15pt}h2{font-size:12.5pt}</style></head><body><h1>RESULTS-: CUDA W11 (KV cache pack-and-free) + Rubik's-cube light-trap rooms + shapes, merged super-combine</h1>
+<p>CONFIDENTIAL. the project, sole inventor. Private work notes. Not filed, sent, paid or published. Not a legal opinion and not a full prior-art search. First-order sims, model-only, needs bench. Ranges are worst / mid / best. Written (America/Los_Angeles).</p>
+<p>CUDA stays <strong>ON HOLD</strong>. Only W11 was run, because requested for it in. W11 is now logged in <code>syldrun-weekly/sealed/CUDA-WEAK-SPOTS-.md</code>.</p>
+<h2>1. The words (verbatim, words master)</h2>
+<ul>
+<li><strong></strong>: "?"</li>
+<li><strong></strong>: " 🙃"</li>
+<li><strong></strong>: "."</li>
+<li><strong></strong>: </li>
+<li><strong></strong>: </li>
+</ul>
+<h2>2. Short answer</h2>
+<p><strong>Does the best combo beat TriAttention? Yes, in the model.</strong> These figures compare against NVIDIA's own TriAttention result (Qwen3-8B, AIME25, 32K-token generation): 10.7× less KV memory, 563.5 tok/s and 40.8% accuracy, matching full attention.</p>
+<table>
+<thead>
+<tr>
+<th>The combo (mode)</th>
+<th>KV memory vs full</th>
+<th>vs TriAttention</th>
+<th>Decode tok/s (worst / mid / best)</th>
+<th>vs TriAttention</th>
+<th>AIME25 accuracy proxy (worst / mid / best)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No-loss, fastest</strong> (8-bit packing, hole-fill compaction every 16 tokens, HW compaction engine)</td>
+<td>19.4×</td>
+<td><strong>1.81×</strong></td>
+<td>664 / 664 / 664</td>
+<td><strong>1.18×</strong></td>
+<td>40.3 / 40.6 / 40.8</td>
+</tr>
+<tr>
+<td><strong>No-loss, most memory while still at least as fast as Tri</strong> (8-bit, order-preserving every 16, HW engine)</td>
+<td>19.7×</td>
+<td><strong>1.84×</strong></td>
+<td>663</td>
+<td><strong>1.18×</strong></td>
+<td>40.3 / 40.6 / 40.8</td>
+</tr>
+<tr>
+<td><strong>No-loss, most memory</strong> (+ #117 divert to a packed cheaper tier, recall 4096 over a C2C link)</td>
+<td>26.6×</td>
+<td><strong>2.49×</strong></td>
+<td>444 / 485 / 523</td>
+<td>0.79 / 0.86 / 0.93× (slower)</td>
+<td>40.3 / 40.6 / 40.8</td>
+</tr>
+<tr>
+<td><strong>Within ~1 point, fastest</strong> (4-bit packing, order every 64, HW engine)</td>
+<td>34.9×</td>
+<td><strong>3.26×</strong></td>
+<td>739</td>
+<td><strong>1.31×</strong></td>
+<td>39.4 / 39.8 / 40.2</td>
+</tr>
+<tr>
+<td><strong>Within ~1 point, most memory</strong> (4-bit + #117 divert, recall 4096 C2C, GPU budget 2048, compaction every 16, HW)</td>
+<td>47.8×</td>
+<td><strong>4.47×</strong></td>
+<td>566 / 602 / 634</td>
+<td>1.00 / 1.07 / 1.13×</td>
+<td>39.4 / 39.8 / 40.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest ranking against the best public stack.</strong> Most of the gain comes from <strong>public</strong> KV quantization stacked on TriAttention. KIVI, KVQuant and the 4-bit KV result in "Quantization Hurts Reasoning?" are all public, and MiniKV already publishes quantization combined with eviction. In this model, that public stack alone reaches <strong>19.0× / 661 tok/s at 8-bit</strong> and <strong>34.2× / 738 tok/s at 4-bit</strong>. the pieces add the following on top:</p>
+<ul>
+<li><strong>#117 divert + recall</strong> : <strong>+40% memory</strong> over the public 4-bit stack (47.8× vs 34.2×). It gives back most of the speed gain (602 vs 738 tok/s mid). The mechanism has a close public precedent: ArkVale (NeurIPS 2024) backs evicted pages up to CPU memory and recalls them. The angle is the specific combination: packed tier, Syldrun-gated recall, and the archive rooms inside the unified unit.</li>
+<li><strong>Continuous compaction</strong> (the super path / compress-condense-repeat,  Q5 + #147): +2–4% memory.</li>
+<li><strong>HW compaction engine in the crystal unit</strong>: 0.2% speed for hole-fill and 1.8% for order-preserving every 16 tokens (555 → 565 tok/s).</li>
+<li><strong>Tunnel-cooled HBM</strong> : <strong>no gain against a normal GPU</strong>. It prevents an 11.5% speed loss (564 → 499 tok/s) that stacking HBM on the GPU without tunnels would cause.</li>
+<li><strong>Catch-net</strong> (#342): in the model it <strong>costs</strong> about 9% memory at 4-bit (31.2× vs 34.2×), because the catch adds bits, and it buys no accuracy at 4-bit. It only pays at 3-bit; see §4.</li>
+<li><strong>Cube rooms (tailored)</strong>: +3.5% memory over one-size blocks, but only the same gain continuous compaction already gives (not additive).</li>
+</ul>
+<p><strong>Verdict:</strong> the combination beats TriAttention alone by 1.8–4.5× on memory and up to 1.31× on speed. <strong>Against the best public stack it wins clearly only in the divert mode (memory), and that mode needs bench proof.</strong> "Best in the world" is not supported on paper yet. "Ahead of TriAttention, at or slightly ahead of the best public stack" is supported. The clearest path to pull further ahead is the 3-bit catch-net target in §4.</p>
+<h2>3. What the words already covered (search, quoted with dates)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>The words (verbatim)</th>
+<th>Id, date (PT)</th>
+<th>Fit to W11</th>
+<th>Filing status (ledger)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#117 bounce / divert / store</td>
+<td>"?"</td>
+<td>, </td>
+<td>eviction side + divert-to-tier mode</td>
+<td>partial, PPA-FS-D 64/205,065</td>
+</tr>
+<tr>
+<td>#118 credit</td>
+<td>""</td>
+<td>, </td>
+<td>count freed memory/bandwidth as a benefit</td>
+<td>PN-8A FIG. 30 (64/209,401)</td>
+</tr>
+<tr>
+<td><strong>#147 compress-then-fill (the compaction concept)</strong></td>
+<td>"."</td>
+<td>, </td>
+<td><strong>this is pack-and-free in the words</strong> (store context; applying it to KV paged blocks is a mapping for counsel)</td>
+<td>check (#147 HSTOMAX1)</td>
+</tr>
+<tr>
+<td>#108 cul-de-sacs / buffers</td>
+<td>"…"</td>
+<td>, </td>
+<td>staging pocket for the 128 new tokens; variable blocks</td>
+<td>per master</td>
+</tr>
+<tr>
+<td>Store + cache/buffer</td>
+<td>"… "</td>
+<td>, </td>
+<td>packing + store-near-cache</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Cache buffer on path</td>
+<td>"source&gt;door&gt;path&gt;&gt;part"</td>
+<td>, </td>
+<td>staging room</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Marking bits + wake ahead</td>
+<td>""</td>
+<td>, </td>
+<td><strong>position tags for hole-fill</strong>; prefetch for recall</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jams recycled / diverted</td>
+<td>"."</td>
+<td>, </td>
+<td>evict / divert policy</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Filters trap / store / release</td>
+<td>""</td>
+<td>#1184, </td>
+<td>score-based keep/evict/release</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Number packing + catch-net (#342)</td>
+<td>"."</td>
+<td> Q2, </td>
+<td>fewer bits per K/V + outlier catch</td>
+<td>PN-8A K7 (64/209,401)</td>
+</tr>
+<tr>
+<td>K4 super path</td>
+<td>"."</td>
+<td> Q5</td>
+<td>continuous / near-memory compaction</td>
+<td>PN-8A K4 §8.4</td>
+</tr>
+<tr>
+<td>W2 answer</td>
+<td>""</td>
+<td>, </td>
+<td>same K4 path</td>
+<td>PN-8A K4</td>
+</tr>
+<tr>
+<td>Syldrun control (#107)</td>
+<td>"…" / "why wasn't syldrun included?"</td>
+<td>/, Nov 21, 8:38–8:39 AM</td>
+<td>gating: when to compact / recall</td>
+<td>standing knob</td>
+</tr>
+<tr>
+<td>Vending (#121)</td>
+<td>""</td>
+<td>, </td>
+<td>per-request KV budget tiers</td>
+<td>per master</td>
+</tr>
+<tr>
+<td>Archive / library (#87)</td>
+<td>relay (archive, library, storage rooms); </td>
+<td> Nov 20; </td>
+<td>archive room = divert tier</td>
+<td>per master</td>
+</tr>
+<tr>
+<td>HoldGates at clog points (#188)</td>
+<td>""</td>
+<td>, </td>
+<td>catch gates in cube rooms; hold-then-release</td>
+<td>per master</td>
+</tr>
+<tr>
+<td>H-tree (#286)</td>
+<td>(relay , "the H connect thing")</td>
+<td></td>
+<td>equal-length feed to rooms/tiers (not simmed on KV)</td>
+<td>PPA-18 draft</td>
+</tr>
+<tr>
+<td>Feed doors (#149)</td>
+<td>"."</td>
+<td>, </td>
+<td>room doors / neighbour count</td>
+<td>per master</td>
+</tr>
+<tr>
+<td>Prism pair (#96) / reverse prism (#190)</td>
+<td>""</td>
+<td> Nov 21; Nov 22</td>
+<td>light in the cube rooms</td>
+<td>PPA-17; PPA-FS-A</td>
+</tr>
+<tr>
+<td>Crystal unit + PIN</td>
+<td> / (see §1 of CRYSTAL-)</td>
+<td>Dec 1, 1:19 / 1:26 AM</td>
+<td>host for HW engine, tunnel HBM, PIN catch</td>
+<td>GENERAL; PN-9A draft</td>
+</tr>
+<tr>
+<td>Cube floorplan</td>
+<td>"try you know that movie cube? … ."</td>
+<td>, </td>
+<td>base of the cube rooms</td>
+<td><strong>FILED</strong> PN-8E1 64/209,409</td>
+</tr>
+<tr>
+<td>Tiers</td>
+<td>#44 (17 Nov); "" ; backwards compatible (#357)</td>
+<td>—</td>
+<td>C &lt; M &lt; P</td>
+<td>standing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Correction for the parent:</strong> the words for the number-packing + catch-net knob are <strong></strong> (Q2), not. holds the answers 1–5 ("I love options"). The tonight reply said the CUDA lacked the compaction step. The <strong>#147 </strong> does state compress-to-minimum, then fill the remaining space, condense and repeat. That is the pack-and-free idea in the words, though it was written for the Card 1 store and not for KV blocks. Whether it reads on KV compaction is for counsel. Compaction itself is old public art (memory compaction, garbage collection), and TriAttention publishes both variants.</p>
+<h2>4. W11 sim results (details)</h2>
+<p>Model: Qwen3-8B (36 layers, 8 KV heads, head dim 128, 144 KiB/token at FP16), 32,768 generated tokens, paged blocks of 16, keep budget 3072 (and 2048), compaction every 128/64/32/16 tokens. Token importance is a correlated random score (ρ = 0 / 0.5 / 0.9). The decode-time model is a two-point linear fit to the public full-attention (222.8 tok/s) and TriAttention (563.5 tok/s) results, so it absorbs batching. The model reproduces TriAttention at 10.24× raw, scaled ×1.045 to the public 10.7×. Accuracy proxy: a straight line between the public TriAttention AIME25 points (budget 2048 → 32.9%; 3072 → 40.8% = full), never extrapolated below 2048. On top of that sit KV bit penalties from Liu et al. 2025 (8B-class: 4-bit −1.4 / −1.0 / −0.6 pts; 3-bit −12.3 / −5.9 / −2.4). 8-bit and 6-bit penalties are ASSUMED (no reasoning anchor found).</p>
+<p><strong>Blocks freed (the post's point), budget 3072, end of trace:</strong>
+- Eviction with no compaction, 16-slot blocks: <strong>20% / 31.5% / 64%</strong> of blocks freed (random / mid / highly clustered survivors). Memory ratio 1.3 / 1.5 / 2.9×. The random case matches the arithmetic (0.9¹⁶ ≈ 18.5%). With ~90% evicted, "almost nothing" comes back.
+- Any compaction (order-preserving or hole-fill, any interval): <strong>90.6%</strong> freed, memory ratio 10.2–10.6× raw.
+- No compaction but smaller blocks (the variable blocks / cul-de-sacs): S=8 → 55%, S=4 → 73%, <strong>S=1 → 90.6% (same as compaction)</strong>. Token-level pages are already public (SGLang's default page size is 1). Kernel cost of tiny pages is not modelled (needs bench).
+- Copy traffic: order-preserving every 128 = 20.6 token copies per decoded token (~1.3% of time). Hole-fill = 0.22 copies per token, but needs a position tag per slot, <strong>0.78%</strong> extra memory at FP16. Order-preserving every 16 = 110 copies per token, which is where the HW engine helps.
+- Syldrun learning (6 passes, picking the compaction interval per load phase): correct pick 64.5% → 84.5% → 93.5% → 94% → 96.5% → 97.5%. It settles on every-16 in both phases, so its gain is capped by the small k-sweep spread (~3%).</p>
+<p><strong>Catch-net, honest:</strong> at 4-bit, the ~1% FP16 outlier catch adds ~0.5 bit, giving 31.2× vs 34.2×, with no accuracy gain in the model. At 3-bit without the catch: 42.8×, 760 tok/s, accuracy 28.5 / 34.9 / 38.4 (fails). With the catch (ASSUMED 0 / 50 / 80% loss recovery): 38.2×, 749 tok/s, 28.5 / 37.8 / 40.3. <strong>Bench target for the owner:</strong> if the catch-net recovers <strong>≥ 83%</strong> of the 3-bit loss, 3-bit packing lands within 1 point. Then the combo would reach about <strong>38× memory and ~1.33× Tri speed</strong> without divert, or more with divert. That would be a gain the public stack does not show. Public overlap: KVQuant's dense-and-sparse outlier storage.</p>
+<p><strong>Two-way combine:</strong> 15 W11 knob families, all 210 ordered pairs scored, 0 skipped (the 8 first skipped were cycled back in and run). Non-conflicting knobs commute (order A→B = B→A in all pairs). 114 pairs ranked low (accuracy below 38.8 worst-case or slower than Tri) and are kept in SKIPPED-AND-LOW-RANKED.md. Exhaustive merged space: 10,080 configurations × 3 cases.</p>
+<h2>5. Rubik's-cube light-trap rooms (/) and the shape sweep </h2>
+<p><strong>Light trap (integrating-cavity balance, public physics).</strong> Of the stray light from the prism split, these are the shares caught and registered on the room's PIN, and the leak into the neighbour room:</p>
+<ul>
+<li><strong>Winner:</strong> capsule room, clear core + dielectric-mirror shell, light concentrator at the PIN, light-tight (baffled) channels. It catches <strong>52 / 74 / 83%</strong>, with neighbour leak −20 / −31 / −42 dB.</li>
+<li><strong>By material</strong> (cube, no extra reflector):</li>
+<li>Clear uncoated walls: <strong>1% caught, 48% leaks (−3 dB)</strong>, the worst.</li>
+<li>Black: 2%, because it traps the light as heat and registers almost none.</li>
+<li>Metal: 18–31%.</li>
+<li>White diffuse: 18–36%.</li>
+<li>Mixed clear core + reflective shell: 20–36%.</li>
+<li>Mixed clear + dielectric mirror: <strong>24–39%</strong>.</li>
+<li><strong>By reflector placement</strong> (clear cube):</li>
+<li>None: 1%.</li>
+<li>All faces: 18–31%.</li>
+<li>Faces but not corners and edges: 10–13%. Corners matter.</li>
+<li><strong>Corners only (corner-cube retro): 2%.</strong> It sends light back out the entry port. That is the #117 "bounced back", but it is wrong for trapping.</li>
+<li>Concentrator at the PIN only: 2–6%.</li>
+<li><strong>All faces + concentrator at the PIN: 30–73%.</strong></li>
+<li><strong>Channels/tunnels:</strong> open channels through a room cost ~10 points of capture (74 → 64% mid). Make them light-tight (baffled or bent).</li>
+<li><strong>Energy back:</strong> only 0.03 / 0.22 / 0.9% of optical-link energy is recovered (photonic power converter 30–55%, laser wall-plug 10–20%). The real value is <strong>identification/monitoring and crosstalk containment</strong>, not power. The walls contain spatial stray light. They do not fix spectral overlap between colours (that stays a filter/prism-design job).</li>
+</ul>
+<p><strong>Shapes, ranked per use (all losers kept as tiers):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Ranking (best → worst)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light trap</td>
+<td>capsule &gt; hex-capsule &gt; cube &gt; hex = honeycomb (rounder = less wall per volume, fewer sharp edges)</td>
+<td>this run</td>
+</tr>
+<tr>
+<td>Cooling reach (edge-cooled max distance)</td>
+<td>hex / honeycomb / hex-capsule with 15% hollow core 0.373 &gt; cube 15% hollow 0.405 &gt; … &gt; capsule 2:1 15% 0.531; solid shapes 0.75–1.13</td>
+<td>registered bodies</td>
+</tr>
+<tr>
+<td>Coolant ducts</td>
+<td>slot tunnel 1.80 &gt; rect 8:1 1.49 &gt; rect 4:1 1.28 &gt; round tube 1.09 &gt; rect 2:1 1.04 &gt; hex duct 1.02 (heat per pump power)</td>
+<td>registered </td>
+</tr>
+<tr>
+<td>Surfaces</td>
+<td>water plates: louvered/wavy + dimples and pimples ("both") top; rifling only in metal tubes</td>
+<td>registered </td>
+</tr>
+<tr>
+<td>Packing / tiling</td>
+<td>cube = hex = honeycomb 1.0 &gt; hex-capsule 0.93 &gt; capsule ~0.70 (ASSUMED)</td>
+<td> + assumed</td>
+</tr>
+<tr>
+<td>Doors / routing (512 rooms)</td>
+<td>hex-prism lattice, 8 doors: mean 5.38 hops &gt; cube lattice, 6 doors: 6.0 hops (−10%)</td>
+<td>this run</td>
+</tr>
+<tr>
+<td>Physical Rubik turning</td>
+<td>cube only (hex/capsule cells cannot do face turns)</td>
+<td>geometry</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Loop to max (until nothing changes):</strong> light-only converged in 2 rounds (capsule winner). All-uses combined (ASSUMED weights light 0.4 / cooling 0.3 / tiling 0.2 / doors 0.1) converged in 3 rounds: <strong>hex-capsule room, 15% hollow core, clear core + dielectric-mirror shell, PIN concentrator, baffled channels</strong> (mid capture 63%). Physical Rubik version converged in 2 rounds: <strong>cube room</strong> with the same inside. Out of 1,440 configurations, the bottom is clear or black capsules with no reflector. Because the owner prefers rooms tailored to their function , each room type takes its own per-use winner. The combined weights are only a tie-break for one-size-fits-all (lower tier).</p>
+<p><strong>Moving parts: where they are too slow and where the virtual version works.</strong> Rule used: a move must fit in ≤10% of the window it serves.</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Move time</th>
+<th>Per-packet re-route (~10 ns)</th>
+<th>Per-layer KV window (0.14–1.4 ms)</th>
+<th>Per-token step (5–50 ms)</th>
+<th>Compaction cadence (0.6–6.4 s)</th>
+<th>Workload phase (0.5–10 s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical cube turn (mm cells, micro-motor, ASSUMED)</td>
+<td>10–100 ms</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>MEMS mirror / optical circuit switch</td>
+<td>3–20 ms</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Liquid-crystal steering</td>
+<td>10–100 ms</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Thermo-optic switch</td>
+<td>10–100 µs</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Electro-optic / PIN-diode / SOA switch</td>
+<td>1–10 ns</td>
+<td>no (sets routes; data flows through)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Electronic door (page-table remap / crossbar)</td>
+<td>10 ns–1 µs</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>So <strong>physically turning or sliding cubes is too slow for anything per token or per layer.</strong> It can only reconfigure modules and routes on second-scale events: workload phase changes, swapping a cooling or prism module, re-pointing a light path. <strong>All data work, KV compaction included, has to use the virtual (switched) rooms:</strong> doors = EO/PIN switches or page-table remaps, slides = whole-room remaps. A slide is zero-copy but frees a room only if the whole room is dead or moves together. After ~90% eviction almost no room is all-alive, so the <strong>doors (moving individual tokens) do the freeing</strong>, exactly as in compaction.</p>
+<p><strong>Cube rooms as KV blocks (CUDA use):</strong>
+- Tailored rooms by function: a 4-slot sink room, a recent-token ring room the size of the compaction window (reused, never re-allocated), compacted heavy rooms, and an archive room for #117 divert.
+- Every 128 tokens this is equal to one-size blocks (3,204 vs 3,200 peak slots). Every 16 tokens it is <strong>+3.5%</strong> (3,092). That is the same gain continuous compaction gives, so it is not additive.
+- Per-head tailored budgets are TriAttention's own stated open question. Ada-KV and PyramidKV do this publicly. Accuracy needs bench, so no number is given.</p>
+<h2>6. Tiers (lesser versions kept)</h2>
+<ul>
+<li><strong>C (one-size-fits-all):</strong> TriAttention-class compaction every 128 tokens with 8-bit packing (19.0×, 661 tok/s, ≤0.5 pt). Cube rooms with opaque walls and baffled channels, electronic doors only, no moving parts.</li>
+<li><strong>M:</strong> 4-bit packing + continuous compaction + HW engine (34.9–35.5×, 739 tok/s, ≤1.4 pt worst). Tailored rooms, mixed clear-core + reflective shell, PIN concentrators. Hex-prism rooms where no turning is needed (10% fewer hops).</li>
+<li><strong>P:</strong> + #117 divert to the packed archive tier with Syldrun-gated recall over the unified unit's chip-to-chip link (47.8×, 566–634 tok/s), or no-loss 8-bit divert (26.6×). Tunnel-cooled HBM on the stack. Loop-max room winner per use. Rubik-turnable cube cells only for second-scale module/route changes. Registered leftovers feed monitors, IDs and #117/#118 recapture.</li>
+<li>Every other configuration in the 10,080 W11 + 1,440 room sweeps is kept as a ranked option (see SKIPPED-AND-LOW-RANKED.md).</li>
+</ul>
+<h2>7. Public vs the</h2>
+<ul>
+<li><strong>PUBLIC:</strong></li>
+<li>vLLM PagedAttention (16-slot blocks); TriAttention (pre-RoPE scoring; order-preserving and hole-filling compaction every ~128 tokens).</li>
+<li>FlashAttention; H2O / SnapKV / R-KV.</li>
+<li>KV quantization: KIVI (2-bit, 2.6× peak memory, 2.35–3.47× throughput), KVQuant (dense-and-sparse outliers), Liu et al. 2025 (4-bit KV near-lossless on reasoning).</li>
+<li>MiniKV (quantization + eviction combined); ArkVale (recallable eviction to CPU); ShadowKV (offload); SGLang token-level pages; Ada-KV / PyramidKV (per-head budgets); LongLive 2.0 (fused NVFP4 KV dequant &lt;2%).</li>
+<li>Integrating-cavity physics, compound parabolic concentrators, corner-cube retroreflectors, MEMS optical circuit switches, EO / thermo-optic switches, photonic power converters, monitor photodiodes.</li>
+<li>PCIe 5.0 x16 (~64 GB/s per direction), NVLink-C2C (900 GB/s).</li>
+<li><strong>the (attributed):</strong></li>
+<li>
+<h1>117/#118 divert/store/credit; #147 compress-condense-repeat; #342 packing + catch-net; K4 super path.</h1>
+</li>
+<li>
+<h1>108 cul-de-sacs; #188 HoldGates at clog points; marking bits and waking ahead; #107 Syldrun control; #121 vending; #87 archive/library rooms.</h1>
+</li>
+<li>
+<h1>96/#190 prism pair and reverse prism; PIN catch points ; crystal unit; tunnel-cooled HBM .</h1>
+</li>
+<li>The cube floorplan (filed); cube light-trap rooms with prisms/HoldGates, moving cells and doors ; tailored vs one-size rooms ; shapes, clear/opaque, reflectors at the right points .</li>
+<li>The specific combination of all of these with W11.</li>
+<li><strong>New tonight and not in any filing:</strong> the W11 application (KV pack-and-free in the CUDA with divert tier, packing, continuous/HW compaction), the cube light-trap rooms, and the room shape/material/reflector sets. Overlaps to flag for the prior-art phase: ArkVale (divert + recall), MiniKV (pack + evict), TriAttention (compaction), SGLang (token pages), KVQuant (catch-like outliers), integrating spheres and CPCs (light trap).</li>
+<li>the optional specific settings (recall size, tier bits, group size, dielectric-mirror shell, PIN concentrator, tailored-room layout, accuracy tolerance) are kept in the sealed file <code>sealed/OPTIONAL-IMPLEMENTATIONS-.md</code> as numbered options. They are not the.</li>
+</ul>
+<h2>8. Card for the owner (one real decision; hint-free)</h2>
+<p><strong>Card W11-1, "What 'best' means for your CUDA's KV memory."</strong> The on-record answers that partly apply: "" ; "" ; keep lesser versions . Those settle that tiers exist. They do not settle which mode is the headline or default top setting.
+- A. Never lose accuracy: about 19.7× less memory, about 1.18× TriAttention speed.
+- B. Allow up to about 1 point of accuracy loss: about 35× less memory, about 1.31× TriAttention speed.
+- C. Most memory, using your divert tier: about 48× less memory, about equal to 1.13× TriAttention speed, up to about 1 point loss (needs bench).
+- D. All three as selectable modes, with the default set per tier.
+- E. Your own answer.</p>
+<p>No other card is needed: tailored vs one-size rooms is answered by, and every option is kept.</p>
+<h2>9. Limits</h2>
+<ul>
+<li>Model-only. The decode-speed model is a two-point fit and absorbs batching. Real kernels, batch sizes and GPUs will differ.</li>
+<li>The accuracy proxy sits on one benchmark (AIME25, Qwen3-8B). Quantization penalties come from five-benchmark averages on related 1.5B–14B models. Penalties are assumed to add. Public run-to-run spread is ±1–4 points, so differences under ~1 point are noise.</li>
+<li>Recall effectiveness (0.25 / 0.5 / 0.9), HW-engine contention (30%), the 8/6-bit penalties, catch-net recovery, stray-light share, edge losses, capsule packing and the room weights are ASSUMED. Every headline that uses them says so.</li>
+<li>Divert speed depends on the link. Over PCIe 5.0 the divert modes drop to 139–540 tok/s, so they need a chip-to-chip-class link. The unified unit's own link has no measured bandwidth, so the public NVLink-C2C figure was used as the upper anchor.</li>
+<li>The light-trap model is a lumped cavity balance, not ray tracing. Energy recovery is tiny either way.</li>
+<li>Not a full manual reading of all ~3,040 messages. A keyword scan of every message and every master row, plus reading of all hits, was done (see NO-MISSES.md).</li>
+<li>Nothing was filed, sent, paid or published. Filed packets were not touched. CUDA stays on hold apart from W11.</li>
+</ul>
+<h2>10. Files</h2>
+<p><code>step4/sims_w11_.py</code>, <code>step4/combine_w11_.py</code>, <code>step4/sims_cube_.py</code>, <code>step4/test_w11_.py</code> (8/8 pass; inline tests 8/8 W11 + 9/9 cube). Results: <code>SIM-W11-.json</code>, <code>PAGED-GRID-.json</code> (62 paged runs), <code>COMBINE-W11-.json</code>, <code>SIM-CUBE-.json</code>, <code>WORDS-HITS-.json</code>. Audits: INCLUSION-MATRIX.md, SIM-COVERAGE.md, NO-MISSES.md, SKIPPED-AND-LOW-RANKED.md, SAFE-SUMMARY.md. Sealed: <code>sealed/OPTIONAL-IMPLEMENTATIONS-.md</code>.</p>
+<p>Public sources: NVIDIA, "KV Cache Compression and Its Infra Problems" (June 12, 2026; research.nvidia.com/labs/eai/blogs/kv-cache-compression-and-its-infra-problems/); TriAttention (ICML 2026, github.com/WeianMao/triattention); KIVI arXiv 2402.02750; MiniKV arXiv 2411.18077; ShadowKV arXiv 2410.21465; ArkVale NeurIPS 2024; Liu et al., "Quantization Hurts Reasoning?" arXiv 2504.04823; KVQuant (NeurIPS 2024); LongLive 2.0 arXiv 2605.18739; SGLang server arguments (page_size default 1); X post @DailyDoseOfDS_ status 2127696729877442865.</p></body></html>

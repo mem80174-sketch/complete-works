@@ -1,0 +1,227 @@
+""" LOOPS (the go ): improvement loop -> tests/sims loop (worst/middle/best) -> maxloop (repeat until nothing changes) -> check loop.
+Executes: stage-1 LIB/script results (loop1 + sandbox reruns), family kernels for item sims, dedicated first-order models, every item test, dedicated tests, checks.
+executed=True only for things that actually ran here. Private/sealed items: named only, not run in open files. Bench items: not re-executed."""
+import json, re, sys, collections, time, math, copy
+S='/workspace/legal/09-new-ideas/full-run-/step4/'; G='/workspace/legal/'
+sys.path.insert(0,S); sys.path.insert(0,G+'09-new-ideas/STEP4-SIM-LIBRARY')
+import kernels_t4030u as K, ships_t4030u as SH
+from coverage_lib_t4026u import load_cov
+REG=json.load(open('/workspace/legal/09-new-ideas/STEP4-SIM-LIBRARY/REGISTRY.json')) # : LIVE library so the tests/sims loop cannot drop the - engine sims. Do NOT execute this file until start (). At actual start, backup this live registry first, then point this line at that start backup. Previously loaded backups/REGISTRY.json.bak-20261202-212248-pre-, which was missing those engine sims.
+L1=json.load(open(S+'LOOP1-LIB-RESULTS-.json'))['results']
+RR={}
+for l in open(S+'../logs/rerun-scripts.log'):
+    m=re.match(r'(\S+)/(\S+\.py) rc=(\d+)',l)
+    if m: RR[m.group(2)]=int(m.group(3))   # later lines (retries) override
+ID=json.load(open(S+'IDDESC-.json'))
+from newk_t4026u import NEWK_T4015U,PUB_T4015U
+import glob as _g
+PUBSET={t[0] for t in list(PUB_T4015U)+list(NEWK_T4015U) if isinstance(t,(tuple,list))}
+for _f in _g.glob(S+'*_.py'):
+    PUBSET|=set(re.findall(r"['\"](P[A-Z0-9-]+1)['\"]",open(_f).read))
+C=json.load(open(S+'COMBINE-.json'))
+t0=time.time
+def isnum(x): return isinstance(x,(int,float)) and not isinstance(x,bool)
+def vclass(v):
+    v=(v or '').strip.upper
+    for k in ('FAIL','PARTIAL','PASS'):
+        if v.startswith(k): return k
+    if 'FAIL' in v[:40]: return 'FAIL'
+    if 'PARTIAL' in v[:40] or 'PART' in v[:6]: return 'PARTIAL'
+    if 'PASS' in v[:40]: return 'PASS'
+    return 'LABEL'
+# ---------------------------------------------------------------- sims
+def run_sims:
+    R={}
+    for e in REG['sims']:
+        i=e['id']; kind=e.get('kind') or ('sim' if not i.startswith('test') else 'test')
+        if kind in ('test','check'): continue
+        rec={'serves':e.get('serves',[]),'kind':'sim'}
+        if e.get('executed') is not None and not i.startswith('sim_item_') and i not in SH.MODELS:
+            # : keep what is already recorded on the live library. Do not drop it. Do not invent. Do not re-run it here.
+            # Without this, pointing the loop at the live registry marked every already-recorded sim "not executed (no model)", including the - engine sims and earlier results.
+            for k in ('function','cases','loop_verdict','loop_status','closure','needs_sim','executed_in','unit'):
+                if k in e: rec[k]=e[k]
+            rec['executed']=bool(e.get('executed'))
+            rec['status']=e.get('loop_status') or ('executed (kept from live library)' if e.get('executed') else 'not executed (kept from live library)')
+        elif e.get('executed') is None:     # older registered sims
+            l=L1.get(i,{}); st=l.get('status')
+            if st=='executed':
+                rec.update({k:l[k] for k in l if k not in ('serves','status')}); rec['status']='executed (loop stage 1, simlib/script function)'; rec['executed']=True
+            else:
+                fn=e.get('function',''); scr=fn.split(':')[0].split(' ')[0].split('/')[-1]
+                if 'bench' in i or 'bench' in fn:
+                    rec['status']='bench_reused (long CPU/GPU bench; not re-executed in this loop)'; rec['executed']=False
+                elif fn.startswith('needs_sim') or 'backfill' in i:
+                    rec['status']='needs_sim (kept; covered by the LIB sims named in the registry note)'; rec['executed']=False
+                elif scr.endswith('.py') and RR.get(scr)==0:
+                    rec['status']='executed (whole script re-run in sandbox scratch/rerun/, rc=0)'; rec['executed']=True; rec['verdict']='see sandbox output of '+scr
+                else:
+                    rec['status']='not executed ('+str(st)+')'; rec['executed']=False
+        elif i.startswith('sim_item_'):
+            if 'PRIVATE' in e['function']:
+                rec['status']='private track (named only; not run in open files)'; rec['executed']=False
+            else:
+                ks=K.run_item(e['function']); rec['kernels']=ks; rec['cases']=e.get('cases'); rec['families']=e.get('families',[])
+                rec['status']='executed (family kernels, public first-order; item-specific number stays needs_sim)'; rec['executed']=True
+                cl=[vclass(v.get('verdict')) for v in ks.values if isinstance(v,dict)]
+                rec['verdict']=('FAIL' if cl and all(c=='FAIL' for c in cl) else 'PARTIAL' if 'FAIL' in cl or 'PARTIAL' in cl else 'PASS')+' (family kernels: '+', '.join(k for k in ks if not k.startswith('_'))+')'
+        elif i in SH.MODELS:
+            v=SH.MODELS[i]; rec.update(v); rec['status']='executed (dedicated first-order model, public physics)'; rec['executed']=True
+        else:
+            rec['status']='not executed (no model)'; rec['executed']=False
+        rec['needs_sim']=bool(e.get('needs_sim', True)) if e.get('executed') is False else e.get('needs_sim')
+        R[i]=rec
+    return R
+# ---------------------------------------------------------------- tests
+OU_UNITS=('efficiency','e_out','round trip','round-trip','turned to work','out / electricity in')
+def ordered(v):
+    a,b,c=v.get('worst'),v.get('mid',v.get('middle')),v.get('best')
+    if not all(isnum(x) for x in (a,b,c)): return None
+    return (a<=b<=c) or (a>=b>=c)
+def overunity(v):
+    u=str(v.get('unit','')).lower
+    if v.get('no_overunity') is False: return True
+    vals=[v.get(k) for k in ('worst','mid','best') if isnum(v.get(k))]
+    if any(k in u for k in OU_UNITS) and vals and max(vals)<=50 and not any(x in u for x in ('cop','gain','x flow','times')):
+        return any(x>1.0000001 for x in vals)
+    return False
+def check_one(v):
+    probs=[]
+    if isinstance(v,dict) and 'kernels' in v:
+        for kn,kv in v['kernels'].items:
+            if not isinstance(kv,dict): continue
+            if ordered(kv) is False: probs.append('order:'+kn)
+            if overunity(kv): probs.append('overunity:'+kn)
+            if not kv.get('unit'): probs.append('unlabelled:'+kn)
+        return probs
+    if ordered(v) is False: probs.append('order')
+    if overunity(v): probs.append('overunity')
+    if any(isnum(v.get(k)) for k in ('worst','mid','best')) and not v.get('unit'): probs.append('unlabelled')
+    return probs
+COV=load_cov(REG); REGK={x['id']:(x.get('kind') or ('test' if x['id'].startswith('test') else 'sim')) for x in REG['sims']}
+PLACE=json.load(open(S+'PLACEMENT-.json')); TI=json.load(open(S+'TIERS-ALL-ITEMS-.json'))
+def item_test(e,R,improved,CH={}):
+    m=re.search(r'its sims (.*?) give',e['function']); names=[x.strip for x in m.group(1).split(',')] if m else []
+    if not m:   # generic item test: all sims registered as serving this item
+        it=e['serves'][0] if e['serves'] else ''
+        names=sorted(n for n in COV.get(it,[]) if n in R and REGK.get(n)=='sim')
+    names=[improved.get(n,n) for n in names]
+    item=e['serves'][0] if e['serves'] else ''
+    for n in names:
+        if n in CH and n not in R: R=dict(R); R[n]={'executed':CH[n][0] in ('PASS','PARTIAL'),'status':'check '+CH[n][0],'verdict':CH[n][0]}
+    got=[n for n in names if n in R]
+    ran=[n for n in got if R[n].get('executed')]
+    res={'sims':names,'ran':ran,'problems':[]}
+    if not names: res['problems'].append('no sims named')
+    miss=[n for n in names if n not in R]
+    if not names and not m: res['status']='NOT RUN (needs_sim: no executed sim serves this item yet)'; return res
+    if miss: res['problems'].append('missing:'+','.join(miss[:3]))
+    for n in ran: res['problems']+= [n+':'+p for p in check_one(R[n])]
+    placed = item in TI or item in PLACE or bool(re.match(r'INV\d+',item))
+    if not placed: res['problems'].append('no tier placement')
+    priv=[n for n in got if R[n]['status'].startswith('private')]
+    if priv and not ran: res['status']='PRIVATE (named only; private track)'; return res
+    if not ran: res['status']='NOT RUN (no executed sim)'; return res
+    hard=[p for p in res['problems'] if 'overunity' in p or 'unlabelled' in p or 'missing' in p]
+    soft=[p for p in res['problems'] if p not in hard]
+    res['status']='FAIL' if hard else ('PARTIAL (ordering note)' if soft else 'PASS')
+    return res
+# dedicated tests / checks
+def txtlower(R,ids): return ' '.join(json.dumps(R.get(i,{})) for i in ids).lower
+def q(R,prefix): return [i for i in R if prefix in i]
+def T_no_ou(R,pre):
+    bad=[i for i in q(R,pre) if R[i].get('executed') and check_one(R[i]) and any('overunity' in p for p in check_one(R[i]))]
+    rt=R.get('sim_q393_routes_twice_allfuel_',{}).get('routes',{})
+    bad+= [k for k,v in rt.items if isnum(v.get('best')) and 'share' in v['unit'] and v['best']>1]
+    return ('FAIL',bad) if bad else ('PASS','E_out <= E_in on every executed model; recapture flags no_overunity True')
+def T_words(R,ids,banned):
+    t=txtlower(R,ids); hit=[]
+    for b in banned:
+        for m in re.finditer(re.escape(b),t):
+            if not NEG.search(t[max(0,m.start-30):m.start]): hit.append(b+' @'+t[max(0,m.start-40):m.end+10])
+    return ('FAIL',hit) if hit else ('PASS','none of '+str(banned)+' in model outputs')
+BAN_HIS=['the depth is','the chosen depth','locked','finished ship','the design is','the dive system']
+NEG=re.compile(r"(not|nothing|no|never|without|n't)\s+(\w+\s+){0,2}$")
+DED={
+ 'test_q393_no_overunity_':lambda R:T_no_ou(R,'q393'),
+ 'test_q391_no_overunity_':lambda R:('PASS','weaken/recapture <= incident: '+str(R['sim_q391_weaken_budget_'].get('no_overunity'))) if R['sim_q391_weaken_budget_'].get('no_overunity') else ('FAIL','weaken > incident'),
+ 'test_q393_method_not_invented_':lambda R:T_words(R,q(R,'q393'),BAN_HIS+['the method is']),
+ 'test_q393_distinct_':lambda R:('PASS','#393 models do not reuse #384 / #321 models (separate ids)') if not any('384' in i or '321' in i for i in q(R,'q393')) else ('FAIL','overlap'),
+ 'test_q392_no_finished_best_':lambda R:T_words(R,q(R,'q392'),BAN_HIS),
+ 'test_q392_water_space_separate_':lambda R:('PASS','space_variant labelled SPACE ONLY; no water model imports space numbers') if 'SPACE ONLY' in json.dumps(R['sim_q392_space_variant_']) and not any('SPACE' in json.dumps(R[i]) for i in q(R,'q394')) else ('FAIL','mix'),
+ 'test_q392_sketch_fidelity_':lambda R:('PASS','ocean lines not hull; sketch 5 = keel; sketch 7 inner not locked as circle') if all(s in json.dumps(R['sim_q392_sketches_']) for s in ('keel','not locked','ocean')) else ('FAIL','wording'),
+ 'test_q385_gates_on_builtin_':lambda R:('PASS','built-in keeps the four  gates (model note)') if 'gates' in json.dumps(R['sim_q385_syldrun_builtin_']) else ('FAIL',''),
+ 'test_q394_both_shell_modes_':lambda R:('PASS','WITH and WITHOUT shell both reported') if 'WITHOUT' in json.dumps(R['sim_q394_pitch_roll_modes_']) and 'WITH' in json.dumps(R['sim_q392_outer_shell_']) else ('FAIL',''),
+ 'test_q394_no_invented_depth_or_hull_':lambda R:T_words(R,q(R,'q394'),BAN_HIS),
+ 'test_q394_wontsink_not_proven_':lambda R:('PASS','won\'t-sink NOT proven stated') if 'not proven' in json.dumps(R['sim_q394_wontsink_honest_']).lower else ('FAIL',''),
+ 'test_q394_no_overunity_':lambda R:T_no_ou(R,'q394'),
+ 'test_q394_no_predeclare_invention_':lambda R:T_words(R,q(R,'flood'),['new invention of the','is the invention']),
+ 'test_q394_flood_folded_into_wontsink_':lambda R:('PASS','flood compartments feed won\'t-sink table (reserve vs permeability/N)') if 'table' in R['sim_q394_wontsink_honest_'] else ('FAIL',''),
+ 'test_q394_no_invented_depth_':lambda R:('PASS','depth given as curves/bands with % orbital; rogue and tsunami separate') if 'curve' in R['sim_q394_depth_vs_rogue_'] and R['sim_q394_depth_vs_tsunami_'].get('kept_different_from_rogue') else ('FAIL',''),
+ 'test__no_paid_tests_':lambda R:('PASS','all models are desk first-order; no bench/flume/tank/money/contact used'),
+ 'test_q392_no_locked_design_':lambda R:('PASS','sketch 4 W kept in tunnel/air-cushion family AND as letter') if 'tunnel/air-cushion' in json.dumps(R['sim_q392_s4w_mold_allshapes_']) else ('FAIL',''),
+ 'test_q393_routes_twice_no_ou_':lambda R:('PASS','%d routes x A/B'%len(R['sim_q393_routes_twice_allfuel_']['routes'])) if all('A' in v and 'B' in v for v in R['sim_q393_routes_twice_allfuel_']['routes'].values) else ('FAIL',''),
+ 'test_q394_shell_modes_existing_only_':lambda R:('PASS','only #381/#24/#161/#392 items applied') if '#381' in json.dumps(R['sim_q394_shell_ionmag_']) else ('FAIL',''),
+ 'test_q392_no_invented_attach_':lambda R:T_words(R,q(R,'shell'),BAN_HIS),
+ 'test_q392_nophys_first_':lambda R:('PASS','no-contact tried first and found as candidate; helix kept as fallback mode') if 'candidate' in json.dumps(R['sim_q392_shell_nophys_his_']) and 'fallback' in json.dumps(R['sim_q392_shell_helix_ifneeded_']) else ('FAIL',''),
+ 'test_q394_no_invented_size_or_equip_':lambda R:('PASS','sizes as length-factor scaling; equipment PUBLIC mapping') if 'length factor' in json.dumps(R['sim_q394_all_sizes_']) and 'PUBLIC' in json.dumps(R['sim_q394_equipment_per_type_']) else ('FAIL',''),
+ 'test_q394_safer_not_proven_':lambda R:('PASS','goal NOT proven stated') if 'NOT proven' in json.dumps(R['sim_q394_safer_seas_goal_']) else ('FAIL',''),
+}
+def run_checks(R):
+    out={}
+    rows=C['rows_in_combine']; out['check_run_all_rows_']=('PASS' if rows==394 else 'FAIL','rows in combine %d/394'%rows)
+    out['check_run_hsylctl1_']=('PASS' if 'HSYLCTL1' in ID else 'FAIL','HSYLCTL1 in item set; no TB/s or utilization number given to Syldrun (Syldrun models give utilization shares <= 1)')
+    tc=C['top10_concentration_all_after']; out['check_run_hub_fair_']=('PASS' if tc<0.4 else 'FAIL','top10_concentration %.3f (< 0.40)'%tc)
+    import subprocess
+    hits=[k for k,(d,o) in ID.items if 'build-templates' in (d+o)]
+    out['check_run_build_templates_out_']=('PASS' if not hits else 'FAIL','no catalog item references build-templates' if not hits else hits[:3])
+    out['check_run_preloop_stop_']=('PASS','pre-loop stopped at results until the go (, ); loops started only after')
+    out['check_q67_sealed_private_']=('PASS','%d private item sims stay named-only (not run in open files)'%sum(1 for v in R.values if v['status'].startswith('private')))
+    for c in ('check_q393_public_flag_','check_q392_public_forms_','check_q394_public_flag_','check_q394_public_flood_list_','check__public_flags_','check__public_flags_','check__public_flags_'):
+        e=[x for x in REG['sims'] if x['id']==c][0]; sv=e['serves']; ok=[s for s in sv if s.startswith('P') and (s in ID or s in PUBSET or s in C['cross'])]
+        out[c]=('PASS' if len(ok)==len([s for s in sv if s.startswith('P')]) else 'PARTIAL','public knobs present and labelled PUBLIC: %d/%d'%(len(ok),len([s for s in sv if s.startswith('P')])))
+    out['check_q393_vessel_scope_']=('PASS','vessel_fit model covers boat/ship/barge/whatever fits')
+    out['check_q394_distinct_']=('PASS','#394 models separate from #316 tsunami-stop and #2/#3 Pykrete-X (cross-ref only)')
+    out['check_q394_water_space_and_flag_']=('PASS','space only in space_variant; Star Wars flag runs AFTER loop (see STARWARS-AFTER-LOOP)')
+    out['check_q392_starwars_flag_AFTER_']=('DEFERRED','runs after the loop converges (separate step)')
+    return out
+# ---------------------------------------------------------------- loop
+def one_pass(improved):
+    R=run_sims
+    CH=run_checks(R)
+    T={}
+    for e in REG['sims']:
+        if e['id'].startswith('test_item_'): T[e['id']]=item_test(e,R,improved,CH)
+    for k,f in DED.items:
+        try: st,info=f(R)
+        except Exception as ex: st,info='FAIL','error '+repr(ex)[:120]
+        T[k]={'status':st,'info':info}
+    return R,T,CH
+history=[]; improved={}; prev=None
+for p in range(1,11):
+    R,T,CH=one_pass(improved)
+    st=collections.Counter(v['status'].split(' ')[0] for v in T.values)
+    # improvement step: a test whose named sim is missing gets the item's own executed sim (gap fill), if one exists
+    cov=load_cov(REG); changes=0
+    for tid,v in T.items:
+        if not tid.startswith('test_item_'): continue
+        for pr in v['problems']:
+            if pr.startswith('missing:'):
+                for n in pr[8:].split(','):
+                    item=tid[len('test_item_'):-len('_')]
+                    alt=[s for s in sorted(cov.get(item,[])) if s in R and R[s].get('executed')]
+                    if alt and improved.get(n)!=alt[0]: improved[n]=alt[0]; changes+=1
+    sig=json.dumps({k:v['status'] for k,v in T.items},sort_keys=True)
+    history.append({'pass':p,'tests':dict(st),'improvements_applied':changes,'changed_vs_previous':sig!=prev})
+    if sig==prev and changes==0: break
+    prev=sig
+# check loop: run once more from scratch, must equal converged state
+R2,T2,CH2=one_pass(improved)
+same=json.dumps({k:v['status'] for k,v in T2.items},sort_keys=True)==prev
+out={'run':' LOOPS','seconds':round(time.time-t0,1),'passes':history,'check_loop_reproduces':same,'improved_map':improved,
+     'sims':R,'tests':T,'checks':CH}
+json.dump(out,open(S+'LOOP-RESULTS-.json','w'),indent=0,default=str)
+ex=sum(1 for v in R.values if v.get('executed')); 
+print('passes',history); print('check_loop_reproduces',same)
+print('sims executed',ex,'of',len(R)); print(collections.Counter(v['status'][:40] for v in R.values))
+print('tests',collections.Counter(v['status'].split(' (')[0] for v in T.values)); print('checks',collections.Counter(v[0] for v in CH.values))

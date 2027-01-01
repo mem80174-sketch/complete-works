@@ -1,0 +1,231 @@
+{
+ "label": "Twin only; cannot prove new physics.",
+ "channels": {
+  "acoustic": {
+   "modes_Hz": [
+    285.83333333333337,
+    571.6666666666667,
+    857.5000000000001,
+    1143.3333333333335
+   ],
+   "Q": 204.0845227616097,
+   "ringdown_s": 0.5,
+   "finesse": null,
+   "cost": "existing echo box (plywood/acrylic, $40-80)",
+   "tier": 1
+  },
+  "optical_FP": {
+   "modes_Hz": [
+    2449346405.2287583,
+    4898692810.457517
+   ],
+   "FSR_Hz": 2449346405.2287583,
+   "finesse": 312.5845222828291,
+   "linewidth_Hz": 7835789.140617044,
+   "Q": 58862070.042181954,
+   "ringdown_s": 2.0311284573357267e-08,
+   "cost": "laser diode + 2 mirrors R=99% (~$120-200) + photodiode",
+   "tier": 2
+  },
+  "integrating_sphere": {
+   "multiplier": 24.747474747474698,
+   "ringdown_s": null,
+   "Q": null,
+   "finesse": null,
+   "note": "broadband: effective path gain M = rho/(1-rho(1-f)), no resonance",
+   "cost": "DIY: 80 mm ball + BaSO4 paint + photodiode (~$25)",
+   "tier": 1
+  },
+  "microwave": {
+   "modes_Hz": [
+    2450000000.0,
+    3920000000.0
+   ],
+   "Q": 12278.511128173888,
+   "skin_depth_um": 1.3351285802753274,
+   "linewidth_Hz": 199535.5930718918,
+   "ringdown_s": 1.5952536651899746e-06,
+   "radius_cm": 4.6838260372724605,
+   "cost": "copper pipe cavity + NanoVNA (~$50-100); 10 mW SDR drive only, no oven magnetron",
+   "tier": 1
+  },
+  "thermal_shields": {
+   "modes_Hz": [],
+   "tau_s": {
+    "0": 1200.0,
+    "1": 2142.8571428571427,
+    "3": 8571.42857142857
+   },
+   "corner_Hz": {
+    "0": 0.00013262911924324613,
+    "1": 7.427230677621783e-05,
+    "3": 1.8568076694054457e-05
+   },
+   "Q": null,
+   "finesse": null,
+   "note": "no resonance; 'echo' = memory time. 3 foil shields (eps ~0.05) cut the radiative conductance ~4x.",
+   "cost": "foil/mylar shields ~$20",
+   "tier": 1
+  },
+  "mechanical_block": {
+   "modes_Hz": [
+    8500.0,
+    17000.0,
+    25500.0
+   ],
+   "Q": 100000.0,
+   "linewidth_Hz": 0.085,
+   "ringdown_s": 3.7448221903975374,
+   "finesse": null,
+   "cost": "5 kg aluminum bar on foam (~$40); Q 1e4-1e5 ASSUMED, measure by ring-down",
+   "tier": 1
+  }
+ },
+ "couplings": {
+  "optical_to_mechanical (radiation pressure)": {
+   "force_N": 6.637674697175577e-10,
+   "displacement_m": 2.327117844119811e-13,
+   "optical_freq_shift_Hz": 1753.8208387810942,
+   "relative_to_linewidth": 0.0002238218521846271,
+   "resolved_sideband_ratio_fm_over_linewidth": 0.0010847663008107249
+  },
+  "optical_thermo-optic (photothermal)": {
+   "delta_T_K": 0.000994987437106619,
+   "freq_shift_Hz": 4589188.209916375,
+   "relative_to_linewidth": 0.5856702021406093,
+   "note": "DOMINANT known coupling: 1 mK of mirror heating (10 ppm absorbed from 0.1 W circulating, G = 1 mW/K, ASSUMED) detunes the cavity by ~0.6 linewidths. The cavity needs sub-mK thermal control (the thermal shields) before any other coupling is visible."
+  },
+  "acoustic_to_mechanical (wall elasticity, on resonance)": {
+   "force_N": 0.01,
+   "displacement_m": 7.011846618846904e-08,
+   "note": "1 Pa at the block face drives the high-Q block at 8.5 kHz: the largest known leak between channels"
+  },
+  "microwave_electrostriction": {
+   "stored_energy_J": 7.976268325949873e-09,
+   "electrostrictive_pressure_Pa": 7.715376265446483e-05,
+   "note": "~1e-4 Pa at 10 mW, and only if a dielectric (oil, eps ~2.7) sits in the field; zero in an empty cavity"
+  },
+  "thermal_to_all (modulated heating)": {
+   "attenuation_at_13s_1shield": 0.0009655395380203862,
+   "attenuation_at_13s_3shields": 0.00024138498999035267
+  }
+ },
+ "FSR_over_microwave_mismatch": 0.0002667733760170061,
+ "mode_overlap_matrix": {
+  "names": [
+   "acoustic",
+   "mechanical_block",
+   "optical_FP",
+   "microwave",
+   "thermal_shields",
+   "integrating_sphere"
+  ],
+  "values": [
+   [
+    0.0,
+    1.0194367547191862e-10,
+    0.0,
+    0.0,
+    0.00024138498999035267,
+    0.0
+   ],
+   [
+    1.0194367547191862e-10,
+    0.0,
+    0.2327117844119811,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.2327117844119811,
+    0.0,
+    0.0009934272616107021,
+    0.0,
+    0.040408163265306205
+   ],
+   [
+    0.0,
+    0.0,
+    0.0009934272616107021,
+    0.0,
+    1e-06,
+    0.0
+   ],
+   [
+    0.00024138498999035267,
+    0.0,
+    0.0,
+    1e-06,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.040408163265306205,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "sideband_mde": [
+  {
+   "pair": "acoustic-mechanical",
+   "predicted_amplitude": 7.011846618846904e-08,
+   "model_uncertainty": 0.2,
+   "MDE_5sigma_excess_over_predicted": 1.0012492197250393
+  },
+  {
+   "pair": "acoustic-mechanical",
+   "predicted_amplitude": 7.011846618846904e-08,
+   "model_uncertainty": 0.05,
+   "MDE_5sigma_excess_over_predicted": 0.25495097567963926
+  },
+  {
+   "pair": "optical-mechanical",
+   "predicted_amplitude": 2.327117844119811e-13,
+   "model_uncertainty": 0.2,
+   "MDE_5sigma_excess_over_predicted": 1.0012492197250393
+  },
+  {
+   "pair": "optical-mechanical",
+   "predicted_amplitude": 2.327117844119811e-13,
+   "model_uncertainty": 0.05,
+   "MDE_5sigma_excess_over_predicted": 0.25495097567963926
+  },
+  {
+   "pair": "optical-thermo",
+   "predicted_amplitude": 4589188.209916375,
+   "model_uncertainty": 0.2,
+   "MDE_5sigma_excess_over_predicted": 1.0012492197250393
+  },
+  {
+   "pair": "optical-thermo",
+   "predicted_amplitude": 4589188.209916375,
+   "model_uncertainty": 0.05,
+   "MDE_5sigma_excess_over_predicted": 0.25495097567963926
+  },
+  {
+   "pair": "optical-microwave",
+   "predicted_amplitude": 0.0009934272616107021,
+   "model_uncertainty": 0.2,
+   "MDE_5sigma_excess_over_predicted": 1.0012492197250393
+  },
+  {
+   "pair": "optical-microwave",
+   "predicted_amplitude": 0.0009934272616107021,
+   "model_uncertainty": 0.05,
+   "MDE_5sigma_excess_over_predicted": 0.25495097567963926
+  }
+ ],
+ "precedent": "Eichenfield, Chan, Camacho, Vahala, Painter, 'Optomechanical crystals', Nature 462, 78 (2009): a nanobeam that confines photons (~200 THz) and phonons (~2 GHz) in the same mode; the 'phoxonic' idea of co-tuned light and sound resonators.",
+ "honest": "Without a calibration run per coupling, the known-physics prediction is good to ~20%, so an 'excess sideband' must exceed ~100% of the predicted one to be flagged at 5 sigma; with a single-channel calibration of each coupling the threshold falls to ~26%. The known acoustic-to-block coupling is large (nm-scale at 1 Pa on resonance) and will dominate any coincidence unless the block is isolated on foam. Optical cavity numbers (Q ~1e8, finesse ~300) assume clean mirrors and a stabilised laser, which is the hard part of Tier 2.",
+ "bom_tiers": {
+  "tier1 (<$300 added)": "acoustic box (exists) + 5 kg Al block + foil shields + DIY integrating sphere + copper microwave cavity with NanoVNA",
+  "tier2 (~$300-800)": "Fabry-Perot cavity (laser diode, R=99% mirrors, PZT, photodiode) + a low-noise SDR",
+  "tier3 (lab)": "high-finesse supermirrors (F>1e4), cryogenic microwave cavity, SQUID/JPA readout, ultra-high-Q mechanical resonator"
+ }
+}

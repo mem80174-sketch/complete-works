@@ -1,0 +1,42 @@
+# NO-MISSES
+
+- Messages checked: 5895 (through ; line 512 skipped and never printed)
+- Master rows checked: 428
+- Ideas or instructions already correct: 3577
+- Fixed mismatches: 16 messages (9 distinct fixes: rocket ground versions , baleen , chaos picks 1-5 -, BA seed , all-in-ones not sealed , trapping rule)
+- Newly added: 3 (faster curing,  foam and origami forms with drone-sprayed concrete,  undersea roadway)
+- Question or chat only: 2182
+- Public links: 116
+- optional post excluded: 1
+- Private science items: 36 (private only); held items: 11
+
+Status breakdown:
+- IDEA/INSTRUCTION - included: 2969
+- CHAT ONLY: 1486
+- COVERED: 547
+- QUESTION: 370
+- QUESTION ONLY: 266
+- PUBLIC LINK shared: 116
+- INSTRUCTION/CHAT: 40
+- PRIVATE SCIENCE: 36
+- CHAT/SHORT: 20
+- HELD: 11
+- IDEA/INSTRUCTION: BA seed filing question; do not resume the paused run; apply all new math and science: 7
+- FIXED: chaos pick 1, coolant channels and mats in all the things plus public versions, tree-vein shapes, precision heating or cooling; mats sorted public-method vs the method: 4
+- IDEA/INSTRUCTION: chaos uses applied wherever the run finds a fit; lists sent at once: 3
+- FIXED: chaos pick 2, waste-to-fuel mixing with targeted heating or cooling; isolating, slowing, plain trapping allowed; ion trapping public: 3
+- FIXED: chaos pick 4, channels, coils and antennas along chaos curves; bit paths and pure-energy paths; all-in-one superfluid; re-score lower-tier shapes: 2
+- FIXED: all-in-ones not sealed: 2
+- NEWLY ADDED: faster concrete curing by drones, heaters or lasers during the build: 1
+- NEWLY ADDED: paper-mache, origami or foam forms with inflatables; drones spray concrete: 1
+- IDEA/INSTRUCTION: hexagon vs pentagon wording note: 1
+- IDEA/INSTRUCTION: watch looped transformers for the software: 1
+- NEWLY ADDED: underwater barge tunnel as undersea roadway, dug only as deep as needed: 1
+- IDEA/INSTRUCTION: improve older items and use them toward unfiled and filed: 1
+- FIXED: rocket engine ground versions: 1
+- FIXED: whale mouth word is baleen; mouth and tongue part of all anatomy: 1
+- FIXED: chaos pick 3, snap-between-two-positions catchers tied to the underground site leftover energy only good for sensors: 1
+- FIXED: chaos pick 5, chaotic pipe flow for treatment mixing and wall scrubbing; making methods; clean while building: 1
+- IDEA/INSTRUCTION: HoldGate in a filed spec means trademark before publication or rename: 1
+- FIXED: tiny BA seed sizing, heat-to-electric, placement last: 1
+- optional POST: 1

@@ -1,0 +1,161 @@
+{
+"what": " WASTE-TO-ENERGY ALL-IN-ONE (the words : all toilet waste, trash and the rest - spiders to trucks - into power, fuel or energy).\nCross-links: the Nov 26 garbage plan (the stuff does the work; a garbage tax per nation; some to space) and the Dec 1 Bloom SOFC notes (heat lets oxide ions pass\nthe plate; SOFC needs heat, does not turn heat into power). Every waste class x every PUBLIC route as the baseline, with sourced yields; the methods applied; the sizes;\noutputs electricity, fuels, heat, clean water, materials; C-M-P tiers; safety and emissions honesty. Medical waste: safe handling only (regulated autoclave /\nincineration routes); no handling procedure beyond that. Writes WASTE-.json (new). No packet.\nPUBLIC sources: AD food waste 137 Nm3 biogas/t (85-187), parasitic 23 kWh/t elec + 82 kWh/t heat (Slorach et al., Univ. Manchester, EU plant data); AD CHP 30.6 % electric,\n157 kWh/t net (IEA Bioenergy Task 37 food-waste digestion, Banks 2011); MSW incineration 158 kWh/t net at one plant (Olsson 2020, Uppsala); UK MSW LHV 8.9 MJ/kg,\nfood-waste incineration 255 kWh/t gross, 81 parasitic (Environment Agency 2016 via Slorach); human feces 128 g wet / 29 g dry per person-day, 4115 kcal/kg dry,\n132 kcal/person-day (Rose et al., Crit Rev Environ Sci Technol 2015, PMC4500995); sludge HTL biocrude 25-37 % (PNNL bench 2018), 32-53 % daf, HHV 38-41 MJ/kg,\nthermal eff 50-65 %, total 35-55 %, COD -99.9 %, solids -94-99 % (PNNL MHTLS); pyrolysis 40-60 wt% oil, MFC 0.5-2 W/m2 (Fuel 2025 review); mixed-plastic oil 0.8 kg/kg\noptimistic, 39.6 MJ/kg (Polymers 2023, 15, 2433); tires 45.1 % oil, 41.3 % char, 13.6 % gas at 450 C (tire pyrolysis LCA 2015); biogas ~60 % CH4, CH4 LHV 35.8 MJ/Nm3;\nSOFC electric ~50-65 % LHV (PUBLIC maker data, Bloom-class); US MSW ~2.2 kg/person-day (US EPA, 4.9 lb); US electricity ~33 kWh/person-day (PUBLIC EIA order);\nEU incinerator dioxin limit 0.1 ng TEQ/Nm3 (Directive 2010/75/EU).",
+"routes": {
+"anaerobic digestion -> biogas (food / organics / sewage solids)": {
+"biogas_Nm3_t": [
+85,
+137,
+187
+],
+"chem_kWh_t": 817,
+"engine_CHP_elec_kWh_t": 250,
+"SOFC_elec_kWh_t_55pct": 450,
+"parasitic_kWh_t": {
+"elec": 23,
+"heat": 82
+},
+"net_elec_engine": 227,
+"net_elec_SOFC": 427,
+"outputs": "electricity, heat, methane (upgraded), digestate fertiliser",
+"pathogens": "mesophilic reduces, thermophilic (~55 C) or pasteurisation needed for hygiene (PUBLIC)"
+},
+"incineration with energy recovery (MSW)": {
+"LHV_MJ_kg": 8.9,
+"chem_kWh_t": 2472,
+"net_elec_kWh_t_one_plant": 158,
+"food_waste_gross": 255,
+"food_waste_parasitic": 81,
+"outputs": "electricity, district heat, bottom-ash metals",
+"emissions": "dioxins / furans held under 0.1 ng TEQ/Nm3 by combustion control + gas cleaning; fly ash is hazardous (heavy metals) and must be stabilised"
+},
+"gasification / plasma-arc -> syngas": {
+"cold_gas_eff": "up to ~0.83 reported for tires (one study)",
+"note": "plasma arcs are energy-intensive: net positive mainly for high-LHV feeds (plastics, tires); vitrified slag binds metals",
+"SOFC_on_syngas": "SOFC accepts H2 + CO: ~50-65 % electric of syngas LHV (PUBLIC), above engines ~30-40 %"
+},
+"pyrolysis -> oil, char, gas (plastics, tires)": {
+"plastic_oil_wt": [
+0.4,
+0.6,
+0.8
+],
+"oil_MJ_kg": 39.6,
+"plastic_oil_kWh_t": [
+4400,
+6600,
+8800
+],
+"tire": {
+"oil": 0.451,
+"char": 0.413,
+"gas": 0.136
+},
+"emissions": "PVC chlorine -> HCl / chlorinated organics; oils carry PAHs - feed sorting and upgrading needed"
+},
+"hydrothermal liquefaction / carbonisation (sludge, wet organics, feces)": {
+"biocrude_yield": [
+0.25,
+0.37,
+0.53
+],
+"biocrude_HHV_MJ_kg": [
+38,
+41
+],
+"thermal_eff": [
+0.5,
+0.65
+],
+"total_eff": [
+0.35,
+0.55
+],
+"COD_removed": 0.999,
+"solids_reduced": [
+0.94,
+0.99
+],
+"pathogens": "350 C at 20 MPa sterilises",
+"water": "aqueous phase needs treatment (catalytic hydrothermal gasification turns 47-64 % of its carbon to methane, PNNL)"
+},
+"microbial fuel cells (wastewater)": {
+"power_W_m2": [
+0.5,
+2.0
+],
+"note": "low power: treatment-first, power-second"
+},
+"SOFC on biogas / syngas (the Bloom notes)": {
+"elec_eff": [
+0.5,
+0.65
+],
+"note": "needs ~600-800 C stack heat (PUBLIC); waste heat from the same plant can hold it; reversible SOEC mode stores surplus as H2"
+},
+"metal and material recovery": {
+"scrap_vehicles": "mostly steel / iron by mass; high recycling rates (PUBLIC)",
+"e_waste": "circuit boards carry precious metals at far higher grade than ore (PUBLIC)",
+"tires": "steel wire recovered after shredding",
+"energy_note": "recycled aluminium needs ~5 % of primary energy, recycled steel ~25-40 % (PUBLIC order): material recovery saves more energy than burning metals or burying them"
+}
+},
+"human_waste": {
+"chem_kWh_per_person_day": 0.153,
+"vs_US_electricity_per_person_day": "~33 kWh: feces carry ~0.5 % of it as chemical energy, ~0.1-0.2 % as electricity after AD + SOFC",
+"city_1M": {
+"chem_MW": 6.39,
+"elec_MW_AD_SOFC": 1.76,
+"note": "AD captures ~half the chemical energy as methane (order); HTL captures 35-55 % as biocrude"
+},
+"value": "the bigger gains are clean water, pathogen kill and nutrient recovery, not power"
+},
+"city_1M": {
+"MSW_t_per_day_1M": 2200.0,
+"incineration_net_MW": 14.5,
+"if_all_organics_AD_SOFC": "organics ~30 % of MSW (PUBLIC order): 11.7 MW net",
+"plastics_pyrolysis_oil_MW_chem": "plastics ~12 % (PUBLIC order) at 0.6 oil: 72.6 MW chemical"
+},
+"space": {
+"note": "sending garbage to space costs energy: reaching low orbit is ~30+ MJ/kg of orbital energy before losses (v~7.8 km/s plus altitude), MSW holds ~8.9 MJ/kg - every tonne launched spends ~3.5x its own fuel value at 100 % efficiency; real launch is far worse. Converting on the ground first and launching nothing is the energy-positive order",
+"his_plan": "kept as the option (Nov 26): the systems do the work; the space leg is an energy cost, not a gain; the garbage-tax-per-nation is policy, not modelled"
+},
+"his_methods": {
+"smart-substance / fluid rack": "HTL and AD are already fluid reactors: the pumped substance domains (~10 m) fit them; Pascal pressure holds the 20 MPa HTL loop (steel t/r 0.05)",
+"orb / light": "photocatalytic / UV disinfection of water outputs (PUBLIC UV-C); plasma orb as the arc source in plasma gasification",
+"crystals": "SOFC / SOEC ceramic stacks are crystal-class ion conductors (the Bloom notes); crystal heat spreaders on reactors",
+"the forces (magnet, ion, polar, Pascal)": "magnetic / eddy-current sorting of metals (PUBLIC practice), electrostatic sorting of plastics, Pascal-pressure HTL",
+"meta materials / breathing": "heat-recovery exchangers (PNNL: fouling is the limit) - breathing / pumped surfaces to fight fouling",
+"ion and electron trapping": "capacitive / trapped-charge buffers for MFC and SOFC transient loads (ACTIVE2)",
+"superlink": "equal-length tree to feed biogas / syngas, heat and power to many stacks evenly (PPA-18 [0019])",
+"the batteries and fuel items": "store the SOFC / engine output; SOEC mode makes H2 from surplus",
+"vessel flood-layer filter and reuse (Dec 2)": "layered filter stages for the water outputs (HTL aqueous phase, digestate liquor) before reuse",
+"#382 interlock": "quick-assemble interlocked reactor and filter modules",
+"sizes": "home (feces 0.15 kWh/person-day: treatment + water reuse, power trivial), truck (mobile pyrolysis / HTL skid), building (AD + SOFC for food waste), city (1M people: ~15 MW incineration net or AD+SOFC on organics), vessel (closed-loop water + waste), space (closed-loop life support; no launching of waste)"
+},
+"tiers": {
+"C": "proven routes (AD, incineration with gas cleaning, HTL pilot, pyrolysis with sorting, metal recovery) with the modules added",
+"M": "generic, dual-use field / expeditionary waste-to-power units; flagged for counsel",
+"P": "tightest-held best mix (HTL + CHG + SOFC/SOEC + material recovery + the superlink control)",
+"best": "the pick; ties stay ties"
+},
+"safety": [
+"dioxins / furans: form in poorly controlled combustion of chlorinated waste; held under 0.1 ng TEQ/Nm3 only with temperature control and gas cleaning",
+"fly ash and some slags are hazardous (heavy metals): stabilise / landfill as hazardous; plasma vitrification binds them",
+"pathogens: human waste and sludge need thermophilic AD, pasteurisation, HTL (350 C) or equivalent before reuse",
+"medical waste: only regulated routes (autoclave, licensed incineration); not fed to open systems",
+"e-waste: no open burning; recover metals in controlled plants (PUBLIC)",
+"insects / biomass (\"spiders\"): organic - AD or HTL; tiny energy per mass"
+],
+"best_mix": "wet wastes (sewage, feces, food, insects) -> HTL or AD -> biocrude / biogas -> SOFC; dry high-LHV (plastics, tires) -> sorted pyrolysis or gasification -> syngas -> SOFC / fuels; metals and e-waste -> recovery first; residual -> incineration with gas cleaning; water outputs -> layered filters for reuse",
+"candidates": [
+{
+"item": "waste-to-energy all-in-one: wet HTL + dry pyrolysis + SOFC/SOEC + metal recovery in one modular plant, superlink-fed, interlocked modules, layered water reuse",
+"sealed": false
+},
+{
+"item": "home / vessel closed-loop toilet-to-water unit (treatment and water first, small power)",
+"sealed": false
+}
+],
+"pass2": "unchanged (deterministic re-run)"
+}

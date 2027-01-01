@@ -1,0 +1,239 @@
+{
+ "static_dent_lensing": {
+  "note": "the ray-integral delay int(1/c - 1/c0) dl is accurate for width >> wavelength (12 cells); for narrow dents the simulation departs (diffraction). Signed phase: a slower region delays the wave so the received phase lags (negative in this e^{-i} convention is expected). RESULT (honest): the simulated phase at a point behind the dent does NOT match the ray-integral phase quantitatively (differences 0.2-1.5 rad; the widest, deepest dent even flips the wrapped sign) and the received amplitude is 1.2-2.0x the no-dent amplitude: the dent focuses the beam (lensing) and diffracts it, so the geometric-optics delay is only a rough guide here.",
+  "rows": [
+   {
+    "delta": 0.15,
+    "width": 6,
+    "ray_delay_time_units": 1.228056052848228,
+    "ray_phase_rad": 0.643008645637412,
+    "sim_phase_rad_signed": -0.28216064035849425,
+    "sim_amp_ratio": 1.2115660589034154
+   },
+   {
+    "delta": 0.15,
+    "width": 12,
+    "ray_delay_time_units": 2.456112105637416,
+    "ray_phase_rad": 1.2860172912439107,
+    "sim_phase_rad_signed": -0.9795481690602112,
+    "sim_amp_ratio": 1.3688191043032596
+   },
+   {
+    "delta": 0.15,
+    "width": 20,
+    "ray_delay_time_units": 4.09328200611653,
+    "ray_phase_rad": 2.143237446581163,
+    "sim_phase_rad_signed": -1.9082124763634727,
+    "sim_amp_ratio": 1.3103438722579108
+   },
+   {
+    "delta": 0.3,
+    "width": 6,
+    "ray_delay_time_units": 2.7101933165891037,
+    "ray_phase_rad": 1.4190539022007473,
+    "sim_phase_rad_signed": -0.5929419215732221,
+    "sim_amp_ratio": 1.3424702114607268
+   },
+   {
+    "delta": 0.3,
+    "width": 12,
+    "ray_delay_time_units": 5.420386633060131,
+    "ray_phase_rad": 2.83810780433967,
+    "sim_phase_rad_signed": -1.8181313858074237,
+    "sim_amp_ratio": 1.8268878083196771
+   },
+   {
+    "delta": 0.3,
+    "width": 20,
+    "ray_delay_time_units": 9.033501372651589,
+    "ray_phase_rad": 4.729930258085924,
+    "sim_phase_rad_signed": 2.1100353389957,
+    "sim_amp_ratio": 2.0057228596649797
+   }
+  ]
+ },
+ "rocking_seesaw_sidebands": {
+  "note": "ROCKING (small-angle) seesaw of an elliptical dent: sidebands at f_p +- f_d (first order in theta0; quadrupole Q_xy ~ sin 2theta) and a weak 2 f_d term (Q_xx - Q_yy ~ cos 2theta, second order). Full ROTATION gives the 2 f_rot line. RESULT (honest): sideband amplitude grows ~linearly with depth delta (0.064, 0.118, 0.180 at delta 0.1, 0.2, 0.3). The scattered sideband's angular content is NOT a clean m=2 (m=2, 3 and 4 harmonics are comparable) because scattering of a plane probe wave imprints the incident direction; the clean m=2 four-lobe signature is only seen for the forced quadrupole radiator (m=2 amplitude 0.79 at the emission frequency vs 9e-5 for the dipole control). Probe sideband needs a probe wave: a time-varying dent alone radiates nothing.",
+  "rows": [
+   {
+    "delta": 0.1,
+    "rocking_theta0": 0.5,
+    "sideband_amp_mean_f1": 0.06359936996805331,
+    "sideband_amp_mean_2f": 0.01217400399438888,
+    "carrier_amp": 3.3068648670233887,
+    "m_content_plus": [
+     0.0011092106315101961,
+     0.004336230140654814,
+     0.019987301004040912,
+     0.028828290208796913,
+     0.01878025085354993
+    ]
+   },
+   {
+    "delta": 0.2,
+    "rocking_theta0": 0.5,
+    "sideband_amp_mean_f1": 0.11766179438230873,
+    "sideband_amp_mean_2f": 0.026853222584939735,
+    "carrier_amp": 3.3068648670233887,
+    "m_content_plus": [
+     0.002045996950816182,
+     0.00537742817273764,
+     0.04274580548542511,
+     0.04606181849502465,
+     0.03806047526064208
+    ]
+   },
+   {
+    "delta": 0.3,
+    "rocking_theta0": 0.5,
+    "sideband_amp_mean_f1": 0.17983432108917194,
+    "sideband_amp_mean_2f": 0.05249536429941635,
+    "carrier_amp": 3.3068648670233887,
+    "m_content_plus": [
+     0.002695020995693875,
+     0.010419472777545407,
+     0.06657578130743753,
+     0.05294274685152423,
+     0.05712357000438853
+    ]
+   }
+  ]
+ },
+ "rotating_dent_sidebands": {
+  "f_rot": 0.006944444444444444,
+  "mean_abs_sideband_amp_at_fp_plus_k_frot": {
+   "-3": 0.0018147065727656658,
+   "-2": 0.4265129731446911,
+   "-1": 0.001721808555214235,
+   "1": 0.0008081015693962977,
+   "2": 0.279607082996765,
+   "3": 0.00021681968344137558
+  },
+  "expectation": "elliptical dent has 2-fold symmetry so sidebands appear at k = +-2 (even) only; odd k suppressed",
+  "quadrupole_line_ratio": 279.10875144236985
+ },
+ "forced_quadrupole_radiator": {
+  "emission_frequency_fe": 0.049999999999999996,
+  "drive_rotation_frequency": 0.025,
+  "emitted_at_twice_rotation": true,
+  "m2_amp_at_fe_halfFe_2fe": [
+   0.7940271613645085,
+   0.0010989950921941928,
+   3.4357952799836496e-05
+  ],
+  "dipole_control_m1_amp_at_fe_halfFe_2fe": [
+   8.869425575978175e-05,
+   0.0009753293372711747,
+   4.630106081123664e-06
+  ],
+  "reading": "The rotating quadrupole forcing radiates at 2x its rotation rate with an m=2 four-lobe pattern; a rotating dipole radiates at 1x with m=1. This is ordinary classical wave emission by a real source (not curved-metric emission); a scalar field has no plus/cross polarization."
+ },
+ "sideband_mde": {
+  "noise_sd_vs_carrier": 0.05,
+  "amplitude_sigma_per_bin_approx": 0.0014230480620155547,
+  "delta_5sigma_estimate": 0.01118759559041519,
+  "note": "linear scaling sideband ~ delta (checked by the three-delta sweep); approximate sigma; bench needs a per-channel noise model (NOISE-AS-SIGNAL ledger)"
+ },
+ "walker_lockstep_interaction": {
+  "sideband_amp_r40": 0.23473822627422028,
+  "sideband_amp_r70": 0.14583460516728242,
+  "ratio_r70_over_r40": 0.6212648339470667,
+  "cylindrical_expectation_sqrt40over70": 0.7559289460184544,
+  "note": "A walker or lockstep oscillator sitting in the bath sees a dent-modulated carrier with sidebands at f_p +- f_d; the analog LOCKSTEP test is whether the pair's phase offset shows a line at f_d in the drive-on vs drive-off comparison. Template only (walker coupling not simulated)."
+ },
+ "REAL_lab_tier": {
+  "label": "LAB TIER, REAL near-field Newtonian dynamic gravity plus the quadrupole estimate. Parameters are ASSUMED and stated: two equal masses on a bar rotating or rocking at a chosen frequency; detector at the stated distance.",
+  "quadrupole_formula": {
+   "h": "h = 4 G mu a^2 w^2 / (c^4 d); P = (32/5) G mu^2 a^4 w^6 / c^5 (mu = m/2, w = orbital/rotation angular frequency; GW frequency = 2 f_rot)",
+   "cases": [
+    {
+     "m_each_kg": 1.0,
+     "separation_m": 0.5,
+     "f_rot_Hz": 1.0,
+     "f_gw_Hz": 2.0,
+     "tip_speed_m_s": 1.5707963267948966,
+     "distance_m": 1.0,
+     "strain_h": 1.6309217767964143e-43,
+     "power_W": 1.695750281486256e-49
+    },
+    {
+     "m_each_kg": 1.0,
+     "separation_m": 0.5,
+     "f_rot_Hz": 10.0,
+     "f_gw_Hz": 20.0,
+     "tip_speed_m_s": 15.707963267948966,
+     "distance_m": 1.0,
+     "strain_h": 1.6309217767964143e-41,
+     "power_W": 1.6957502814862558e-43
+    },
+    {
+     "m_each_kg": 100.0,
+     "separation_m": 1.0,
+     "f_rot_Hz": 10.0,
+     "f_gw_Hz": 20.0,
+     "tip_speed_m_s": 31.41592653589793,
+     "distance_m": 1.0,
+     "strain_h": 6.523687107185656e-39,
+     "power_W": 2.713200450378009e-38
+    }
+   ],
+   "reading": "Strain at 1 m is 1.6e-43 (1 Hz, tip 1.6 m/s) to 6.5e-39 (100 kg, 10 Hz, tip 31 m/s): 15-20 orders below the ~1e-23 /sqrt(Hz) scale of LIGO-class detectors (and at 2-20 Hz, where they are less sensitive). Radiated power is 1.7e-49 W to 2.7e-38 W for the three cases."
+  },
+  "near_field_newtonian": [
+   {
+    "mode": "rot",
+    "f_Hz": 1.0,
+    "static_ax": 6.650617562105802e-10,
+    "ax_amp_f": 1.5021016877854864e-26,
+    "ax_amp_2f": 3.6827367581356676e-10,
+    "ay_amp_f": 2.1759724582867606e-27,
+    "ay_amp_2f": 2.2530248498046028e-10,
+    "line_amp_m_s2": 3.6827367581356676e-10,
+    "needed_noise_ASD_for_5sigma_1h_m_s2_per_rtHz": 3.1249057620032315e-09,
+    "_note": "5 sigma amplitude in 1 h of white noise: ASD <= A sqrt(T)/(5 sqrt 2). Compare to the sensor's ACTUAL noise at the drive harmonic (1/f raises it; the pipeline_check inflation 2.5-3x applies)."
+   },
+   {
+    "mode": "rock",
+    "f_Hz": 1.0,
+    "static_ax": 1.0843548466561854e-09,
+    "ax_amp_f": 2.357464745776129e-27,
+    "ax_amp_2f": 9.688831727603863e-11,
+    "ay_amp_f": 2.511158553188358e-10,
+    "ay_amp_2f": 2.817275649113836e-27,
+    "line_amp_m_s2": 2.511158553188358e-10,
+    "needed_noise_ASD_for_5sigma_1h_m_s2_per_rtHz": 2.130788689912905e-09,
+    "_note": "5 sigma amplitude in 1 h of white noise: ASD <= A sqrt(T)/(5 sqrt 2). Compare to the sensor's ACTUAL noise at the drive harmonic (1/f raises it; the pipeline_check inflation 2.5-3x applies)."
+   },
+   {
+    "mode": "rot",
+    "f_Hz": 10.0,
+    "static_ax": 6.650617562105804e-10,
+    "ax_amp_f": 1.6793062674609495e-25,
+    "ax_amp_2f": 3.6827367581356697e-10,
+    "ay_amp_f": 9.266292137124636e-27,
+    "ay_amp_2f": 2.2530248498046015e-10,
+    "line_amp_m_s2": 3.6827367581356697e-10,
+    "needed_noise_ASD_for_5sigma_1h_m_s2_per_rtHz": 3.124905762003233e-09,
+    "_note": "5 sigma amplitude in 1 h of white noise: ASD <= A sqrt(T)/(5 sqrt 2). Compare to the sensor's ACTUAL noise at the drive harmonic (1/f raises it; the pipeline_check inflation 2.5-3x applies)."
+   }
+  ],
+  "GW_induced_acceleration_over_0p5m_for_case_2": 6.438621098440947e-38,
+  "ratio_near_field_to_GW_acc_case_2": 5.719760025989742e+27,
+  "precedent": {
+   "Brack_2022": "T. Brack et al., 'Dynamic measurement of gravitational coupling between resonating beams in the hertz regime', Nature Physics (11 July 2022), doi 10.1038/s41567-022-01642-8: beams vibrating at 42 Hz, detector motion up to 1e-11 m, inverse-square law within ~3 percent (VERIFIED)",
+   "Brack_2023": "Brack, Fankhauser, Zybach et al., 'Dynamic gravitational excitation of structural resonances in the hertz regime using two rotating bars', Communications Physics (25 Sept 2023), doi 10.1038/s42005-023-01389-5: two tungsten bars, 42 Hz detector, up to 370 pm, near-field energy transfer ~1e25 times the propagating GW part (VERIFIED). The 2023 paper is in Communications Physics, NOT Nature Physics; the Nature Physics paper is 2022.",
+   "Westphal_2021": "Westphal et al., Nature 591, 225 (2021) mm-scale source-mass gravity (from memory, UNVERIFIED)"
+  },
+  "honesty": "Lab-made GW strain is unobservable; what IS measurable is the near-field (non-radiative) Newtonian dynamic coupling at the drive harmonics, as the ETH Zurich experiments show. A residual beyond that Newtonian model (volume-integral model, phase and amplitude) would be the signal; any excess is a systematic first (vibration/crosstalk through the floor, magnetic/electrostatic coupling, thermal)."
+ },
+ "labels": {
+  "analog": "ANALOG, not quantum: effective-metric surface waves (Unruh 1981; Weinfurtner et al. 2011; Steinhauer 2016). No spacetime is bent by the dent.",
+  "real": "REAL near-field gravity only; replica GW from the lab is not a prospect; the dent/seesaw in the oil analog cannot produce gravitational waves.",
+  "twin": "Twin cannot prove physics. Linear solver, assumed c0, dent shape and noise."
+ },
+ "look_elsewhere_trials": {
+  "analog": 30,
+  "real": 18,
+  "note": "analog: delta x w x harmonic lines tested ~ 30; real: configurations x harmonic lines ~ 18; ring-angle harmonics m=0..4 counted inside the line"
+ }
+}

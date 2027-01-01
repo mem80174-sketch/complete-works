@@ -1,0 +1,2161 @@
+{
+  "reference": {
+    "co2_captured_t": 100000.0,
+    "purity": 0.99,
+    "price_kwh": {
+      "worst": 0.06,
+      "middle": 0.035,
+      "best": 0.015
+    }
+  },
+  "case_assumptions": {
+    "worst": {
+      "co2_slip": 0.05,
+      "silica_yield": 0.9,
+      "batt_recovery": 0.9,
+      "naoh_makeup": 0.15,
+      "bmed_kwh_per_kg_naoh": 4.72,
+      "eth_conv": 0.9,
+      "eth_sel": 0.9,
+      "leach_eff": 0.5,
+      "p_silica": 1075.0,
+      "p_soda": 222.0,
+      "p_aerogel_kg": 20.0,
+      "q45": 0.0,
+      "slag_feo": 0.15,
+      "ash_fe2o3": 0.04,
+      "mu": 1.3,
+      "dyn": 2.0,
+      "tau_allow_mpa": 80.0
+    },
+    "middle": {
+      "co2_slip": 0.02,
+      "silica_yield": 0.95,
+      "batt_recovery": 0.95,
+      "naoh_makeup": 0.08,
+      "bmed_kwh_per_kg_naoh": 2.5,
+      "eth_conv": 0.98,
+      "eth_sel": 0.96,
+      "leach_eff": 0.7,
+      "p_silica": 1341.0,
+      "p_soda": 236.0,
+      "p_aerogel_kg": 40.0,
+      "q45": 17.0,
+      "slag_feo": 0.2,
+      "ash_fe2o3": 0.07,
+      "mu": 1.1,
+      "dyn": 1.5,
+      "tau_allow_mpa": 120.0
+    },
+    "best": {
+      "co2_slip": 0.005,
+      "silica_yield": 0.98,
+      "batt_recovery": 0.98,
+      "naoh_makeup": 0.03,
+      "bmed_kwh_per_kg_naoh": 1.5,
+      "eth_conv": 0.99,
+      "eth_sel": 0.99,
+      "leach_eff": 0.85,
+      "p_silica": 1433.0,
+      "p_soda": 244.0,
+      "p_aerogel_kg": 60.0,
+      "q45": 85.0,
+      "slag_feo": 0.25,
+      "ash_fe2o3": 0.1,
+      "mu": 1.0,
+      "dyn": 1.5,
+      "tau_allow_mpa": 180.0
+    }
+  },
+  "case_notes": {
+    "co2_slip": "ASSUMPTION: share of pure CO2 lost in handling/absorption (not measured)",
+    "silica_yield": "ASSUMPTION: precipitated-silica recovery from dissolved silicate",
+    "batt_recovery": "ASSUMPTION: recovery through 99.9%+ battery-grade purification (Tier M/P)",
+    "naoh_makeup": "ASSUMPTION: NaOH lost per cycle, replaced by on-site chlor-alkali",
+    "bmed_kwh_per_kg_naoh": "worst = 4.72 (two-compartment BMED optimum, Membranes 2025, 15(10), 312); middle = 2.5 (top of the 1.5-2.5 note bound); best = 1.5 (bottom of note bound, optimistic, needs_measurement at plant scale)",
+    "eth_conv/eth_sel": "ethanol dehydration conversion x selectivity; published catalyst results span ~90-100% conversion and ~90-99% selectivity (MDPI Materials 2013, 6(1), 101 review)",
+    "leach_eff": "ASSUMPTION: share of contained iron dissolved and recovered as FeSO4",
+    "p_silica": "USD/t precipitated silica Q3 2026 regional: China 1,075 / USA 1,341 / Japan 1,433 (IMARC via promoteproject price trend)",
+    "p_soda": "USD/t soda ash 22-25 Dec 2026: light 222, dense mid 236, dense band high 244 (Beroil pricing intelligence)",
+    "p_aerogel_kg": "USD/kg silica aerogel powder wholesale 20-60 (supplier listing); battery-sheet price not on record",
+    "q45": "USD/t CO2 45Q: worst 0 (utilization LCA not approved / not qualified); middle 17 (base applicable dollar amount for equipment placed in service after July 4, 2025, before inflation adjustment, IRS Form 8933 instructions 12/2025); best 85 (5x base with prevailing wage and apprenticeship). The 60-85 band in the brief reflects pre-July 2025 utilization rates",
+    "slag_feo/ash_fe2o3": "ASSUMPTION ranges for iron content: steel slag FeO ~15-25%, fly ash Fe2O3 ~4-10%; site assay needs_measurement"
+  },
+  "allocation_scenario": {
+    "Tier C": {
+      "tire_silica": 0.4,
+      "anode_silica": 0.0,
+      "aerogel": 0.0,
+      "soda_ash": 0.2,
+      "mineral_gypsum": 0.4,
+      "mineral_slag": 0.0
+    },
+    "Tier M": {
+      "tire_silica": 0.3,
+      "anode_silica": 0.15,
+      "aerogel": 0.05,
+      "soda_ash": 0.15,
+      "mineral_gypsum": 0.35,
+      "mineral_slag": 0.0
+    },
+    "Tier P": {
+      "tire_silica": 0.25,
+      "anode_silica": 0.15,
+      "aerogel": 0.05,
+      "soda_ash": 0.1,
+      "mineral_gypsum": 0.25,
+      "mineral_slag": 0.2
+    }
+  },
+  "tier_flags": {
+    "Tier C": {
+      "bmed": false,
+      "battery_grade": false,
+      "siox": false,
+      "ethylene_share": 0.0,
+      "metals": false
+    },
+    "Tier M": {
+      "bmed": true,
+      "battery_grade": true,
+      "siox": true,
+      "ethylene_share": 0.0,
+      "metals": false
+    },
+    "Tier P": {
+      "bmed": true,
+      "battery_grade": true,
+      "siox": true,
+      "ethylene_share": 0.1,
+      "metals": true
+    }
+  },
+  "ethylene_note": "Tier P ethylene share 0.10 of co-produced ethanol is a scenario ASSUMPTION",
+  "results": {
+    "Tier C|worst": {
+      "tier": "Tier C",
+      "case": "worst",
+      "co2_pure_used_t": 94050.0,
+      "co2_allocation_t": {
+        "tire_silica": 37620.0,
+        "anode_silica": 0.0,
+        "aerogel": 0.0,
+        "soda_ash": 18810.0,
+        "mineral_gypsum": 37620.0,
+        "mineral_slag": 0.0
+      },
+      "products_t": {
+        "precipitated_silica_tire": 46224.41350632825,
+        "precipitated_silica_anode_precursor": 0.0,
+        "si_equivalent_upper_bound_if_fully_reduced": 0.0,
+        "silica_aerogel_sheets_as_silica": 0.0,
+        "soda_ash_total": 135901.81190211093,
+        "caco3_mineralized": 85556.02990297439,
+        "feso4_anhydrous": 129854.77879524641,
+        "h2_from_iron_dissolution": 1723.3275011929377,
+        "bio_ethylene": 0.0,
+        "na2so4_byproduct": 121419.3642209548
+      },
+      "inputs_t": {
+        "silica_sand": 51360.459451475836,
+        "gypsum_dihydrate": 147175.24597241473,
+        "naoh_consumed_gross": 170952.20750301072,
+        "naoh_makeup_or_purchased": 170952.20750301072,
+        "nacl_for_chloralkali": 249779.90865504777,
+        "cl2_coproduct_chloralkali": 151517.7577313731,
+        "h2_coproduct_chloralkali": 4308.3187529823435,
+        "sulfuric_acid_purchased": 83834.41205208025,
+        "iron_feed_needed": 47737.71046831329,
+        "slag_feed_scenario_for_iron": 818854.1071144538,
+        "ash_feed_scenario_tier_p": 0.0,
+        "iron_from_ash_scenario": 0.0,
+        "ethanol_to_ethylene_feed": 0.0,
+        "ethanol_coproduced_estimate": 104678.58847054011,
+        "mg_for_siox_upper_bound": 0.0
+      },
+      "regen_t": {
+        "na2so4_to_bmed": 0.0,
+        "naoh_regenerated": 0.0,
+        "h2so4_regenerated": 0.0,
+        "naoh_exported_as_soda_ash_product": 102571.32450180643,
+        "naoh_balance_note": "BMED regenerates only the gypsum-route NaOH; sodium leaving as soda ash must be replaced (chlor-alkali from salt) unless soda ash is causticized with lime, which consumes the soda ash product"
+      },
+      "energy": {
+        "bmed_mwh": 0.0,
+        "chloralkali_mwh": 429635.7455366258,
+        "total_electric_mwh": 429635.7455366258,
+        "chloralkali_kwh_per_kg_naoh": 2.5131921477472545,
+        "bmed_kwh_per_kg_naoh": 4.72,
+        "excluded_needs_measurement": [
+          "silicate dissolution heat",
+          "silica/aerogel drying (thermal)",
+          "99.9% purification",
+          "SiOx reduction and Mg production",
+          "ethanol dehydration heat",
+          "ZLD evaporation (Tier P)",
+          "grinding, pumping, filtration"
+        ]
+      },
+      "co2_balance_t": {
+        "pure_co2_used": 94050.0,
+        "locked_in_mineral_caco3": 37620.0,
+        "stored_as_carbonate_in_soda_ash_products": 56430.0
+      },
+      "economics_usd_per_yr": {
+        "silica_tire": 49691244.51930287,
+        "soda_ash": 30170202.242268626,
+        "aerogel_powder_basis": 0.0,
+        "credit_45q": 0.0,
+        "electricity_cost": 25778144.732197545,
+        "gross_priced_revenue_plus_45q": 79861446.7615715,
+        "partial_contribution_after_electricity": 54083302.02937395,
+        "gross_priced_excluding_aerogel": 79861446.7615715,
+        "partial_after_electricity_excluding_aerogel": 54083302.02937395,
+        "not_priced": [
+          "FeSO4 (price not verified)",
+          "CaCO3 blocks/filler (price not verified)",
+          "bio-ethylene (price not verified)",
+          "SiOx anode (price not on record)",
+          "Na2SO4 byproduct in Tier C",
+          "feedstock purchase costs",
+          "heat",
+          "labor",
+          "capex"
+        ]
+      }
+    },
+    "Tier C|middle": {
+      "tier": "Tier C",
+      "case": "middle",
+      "co2_pure_used_t": 97020.0,
+      "co2_allocation_t": {
+        "tire_silica": 38808.0,
+        "anode_silica": 0.0,
+        "aerogel": 0.0,
+        "soda_ash": 19404.0,
+        "mineral_gypsum": 38808.0,
+        "mineral_slag": 0.0
+      },
+      "products_t": {
+        "precipitated_silica_tire": 50333.250262446316,
+        "precipitated_silica_anode_precursor": 0.0,
+        "si_equivalent_upper_bound_if_fully_reduced": 0.0,
+        "silica_aerogel_sheets_as_silica": 0.0,
+        "soda_ash_total": 140193.44806744077,
+        "caco3_mineralized": 88257.79926833148,
+        "feso4_anhydrous": 133955.45602035944,
+        "h2_from_iron_dissolution": 1777.748369651662,
+        "bio_ethylene": 0.0,
+        "na2so4_byproduct": 125253.65993319546
+      },
+      "inputs_t": {
+        "silica_sand": 52982.36869731191,
+        "gypsum_dihydrate": 151822.885318912,
+        "naoh_consumed_gross": 176350.6982662637,
+        "naoh_makeup_or_purchased": 176350.6982662637,
+        "nacl_for_chloralkali": 257667.69524415457,
+        "cl2_coproduct_chloralkali": 156302.52902815334,
+        "h2_coproduct_chloralkali": 4444.370924129154,
+        "sulfuric_acid_purchased": 86481.81453793541,
+        "iron_feed_needed": 49245.21711468108,
+        "slag_feed_scenario_for_iron": 452524.63814219803,
+        "ash_feed_scenario_tier_p": 0.0,
+        "iron_from_ash_scenario": 0.0,
+        "ethanol_to_ethylene_feed": 0.0,
+        "ethanol_coproduced_estimate": 104678.58847054011,
+        "mg_for_siox_upper_bound": 0.0
+      },
+      "regen_t": {
+        "na2so4_to_bmed": 0.0,
+        "naoh_regenerated": 0.0,
+        "h2so4_regenerated": 0.0,
+        "naoh_exported_as_soda_ash_product": 105810.41895975823,
+        "naoh_balance_note": "BMED regenerates only the gypsum-route NaOH; sodium leaving as soda ash must be replaced (chlor-alkali from salt) unless soda ash is causticized with lime, which consumes the soda ash product"
+      },
+      "energy": {
+        "bmed_mwh": 0.0,
+        "chloralkali_mwh": 408744.3809977551,
+        "total_electric_mwh": 408744.3809977551,
+        "chloralkali_kwh_per_kg_naoh": 2.317792812935796,
+        "bmed_kwh_per_kg_naoh": 2.5,
+        "excluded_needs_measurement": [
+          "silicate dissolution heat",
+          "silica/aerogel drying (thermal)",
+          "99.9% purification",
+          "SiOx reduction and Mg production",
+          "ethanol dehydration heat",
+          "ZLD evaporation (Tier P)",
+          "grinding, pumping, filtration"
+        ]
+      },
+      "co2_balance_t": {
+        "pure_co2_used": 97020.0,
+        "locked_in_mineral_caco3": 38808.0,
+        "stored_as_carbonate_in_soda_ash_products": 58212.0
+      },
+      "economics_usd_per_yr": {
+        "silica_tire": 67496888.60194051,
+        "soda_ash": 33085653.74391602,
+        "aerogel_powder_basis": 0.0,
+        "credit_45q": 659736.0,
+        "electricity_cost": 14306053.33492143,
+        "gross_priced_revenue_plus_45q": 101242278.34585653,
+        "partial_contribution_after_electricity": 86936225.0109351,
+        "gross_priced_excluding_aerogel": 101242278.34585653,
+        "partial_after_electricity_excluding_aerogel": 86936225.0109351,
+        "not_priced": [
+          "FeSO4 (price not verified)",
+          "CaCO3 blocks/filler (price not verified)",
+          "bio-ethylene (price not verified)",
+          "SiOx anode (price not on record)",
+          "Na2SO4 byproduct in Tier C",
+          "feedstock purchase costs",
+          "heat",
+          "labor",
+          "capex"
+        ]
+      }
+    },
+    "Tier C|best": {
+      "tier": "Tier C",
+      "case": "best",
+      "co2_pure_used_t": 98505.0,
+      "co2_allocation_t": {
+        "tire_silica": 39402.0,
+        "anode_silica": 0.0,
+        "aerogel": 0.0,
+        "soda_ash": 19701.0,
+        "mineral_gypsum": 39402.0,
+        "mineral_slag": 0.0
+      },
+      "products_t": {
+        "precipitated_silica_tire": 52717.45685382535,
+        "precipitated_silica_anode_precursor": 0.0,
+        "si_equivalent_upper_bound_if_fully_reduced": 0.0,
+        "silica_aerogel_sheets_as_silica": 0.0,
+        "soda_ash_total": 142339.26615010566,
+        "caco3_mineralized": 89608.68395101003,
+        "feso4_anhydrous": 136005.794632916,
+        "h2_from_iron_dissolution": 1804.9588038810246,
+        "bio_ethylene": 0.0,
+        "na2so4_byproduct": 127170.80778931582
+      },
+      "inputs_t": {
+        "silica_sand": 53793.32332022995,
+        "gypsum_dihydrate": 154146.7049921607,
+        "naoh_consumed_gross": 179049.94364789024,
+        "naoh_makeup_or_purchased": 179049.94364789024,
+        "nacl_for_chloralkali": 261611.58853870802,
+        "cl2_coproduct_chloralkali": 158694.91467654347,
+        "h2_coproduct_chloralkali": 4512.397009702561,
+        "sulfuric_acid_purchased": 87805.51578086302,
+        "iron_feed_needed": 49998.970437864984,
+        "slag_feed_scenario_for_iron": 302697.15290856286,
+        "ash_feed_scenario_tier_p": 0.0,
+        "iron_from_ash_scenario": 0.0,
+        "ethanol_to_ethylene_feed": 0.0,
+        "ethanol_coproduced_estimate": 104678.58847054011,
+        "mg_for_siox_upper_bound": 0.0
+      },
+      "regen_t": {
+        "na2so4_to_bmed": 0.0,
+        "naoh_regenerated": 0.0,
+        "h2so4_regenerated": 0.0,
+        "naoh_exported_as_soda_ash_product": 107429.96618873414,
+        "naoh_balance_note": "BMED regenerates only the gypsum-route NaOH; sodium leaving as soda ash must be replaced (chlor-alkali from salt) unless soda ash is causticized with lime, which consumes the soda ash product"
+      },
+      "energy": {
+        "bmed_mwh": 0.0,
+        "chloralkali_mwh": 380014.43265681237,
+        "total_electric_mwh": 380014.43265681237,
+        "chloralkali_kwh_per_kg_naoh": 2.122393478124337,
+        "bmed_kwh_per_kg_naoh": 1.5,
+        "excluded_needs_measurement": [
+          "silicate dissolution heat",
+          "silica/aerogel drying (thermal)",
+          "99.9% purification",
+          "SiOx reduction and Mg production",
+          "ethanol dehydration heat",
+          "ZLD evaporation (Tier P)",
+          "grinding, pumping, filtration"
+        ]
+      },
+      "co2_balance_t": {
+        "pure_co2_used": 98505.0,
+        "locked_in_mineral_caco3": 39402.0,
+        "stored_as_carbonate_in_soda_ash_products": 59103.0
+      },
+      "economics_usd_per_yr": {
+        "silica_tire": 75544115.67153172,
+        "soda_ash": 34730780.94062578,
+        "aerogel_powder_basis": 0.0,
+        "credit_45q": 3349170.0,
+        "electricity_cost": 5700216.489852185,
+        "gross_priced_revenue_plus_45q": 113624066.6121575,
+        "partial_contribution_after_electricity": 107923850.1223053,
+        "gross_priced_excluding_aerogel": 113624066.6121575,
+        "partial_after_electricity_excluding_aerogel": 107923850.1223053,
+        "not_priced": [
+          "FeSO4 (price not verified)",
+          "CaCO3 blocks/filler (price not verified)",
+          "bio-ethylene (price not verified)",
+          "SiOx anode (price not on record)",
+          "Na2SO4 byproduct in Tier C",
+          "feedstock purchase costs",
+          "heat",
+          "labor",
+          "capex"
+        ]
+      }
+    },
+    "Tier M|worst": {
+      "tier": "Tier M",
+      "case": "worst",
+      "co2_pure_used_t": 94050.0,
+      "co2_allocation_t": {
+        "tire_silica": 28215.0,
+        "anode_silica": 14107.5,
+        "aerogel": 4702.5,
+        "soda_ash": 14107.5,
+        "mineral_gypsum": 32917.5,
+        "mineral_slag": 0.0
+      },
+      "products_t": {
+        "precipitated_silica_tire": 34668.31012974618,
+        "precipitated_silica_anode_precursor": 15600.739558385783,
+        "si_equivalent_upper_bound_if_fully_reduced": 7292.35841248381,
+        "silica_aerogel_sheets_as_silica": 5200.246519461928,
+        "soda_ash_total": 147226.96289395352,
+        "caco3_mineralized": 74861.5261651026,
+        "feso4_anhydrous": 102260.63830125656,
+        "h2_from_iron_dissolution": 1507.9115635438206,
+        "bio_ethylene": 0.0,
+        "na2so4_byproduct": 0.0
+      },
+      "inputs_t": {
+        "silica_sand": 64200.57431434478,
+        "gypsum_dihydrate": 128778.34022586288,
+        "naoh_consumed_gross": 170952.20750301075,
+        "naoh_makeup_or_purchased": 120093.92577086505,
+        "nacl_for_chloralkali": 175470.3858301711,
+        "cl2_coproduct_chloralkali": 106441.22480628963,
+        "h2_coproduct_chloralkali": 3026.593923970097,
+        "sulfuric_acid_purchased": 0.0,
+        "iron_feed_needed": 41770.49665977414,
+        "slag_feed_scenario_for_iron": 716497.3437251472,
+        "ash_feed_scenario_tier_p": 0.0,
+        "iron_from_ash_scenario": 0.0,
+        "ethanol_to_ethylene_feed": 0.0,
+        "ethanol_coproduced_estimate": 104678.58847054011,
+        "mg_for_siox_upper_bound": 12621.739093140039
+      },
+      "regen_t": {
+        "na2so4_to_bmed": 106241.94369333546,
+        "naoh_regenerated": 59833.272626053775,
+        "h2so4_regenerated": 73355.11054557023,
+        "naoh_exported_as_soda_ash_product": 111118.93487695699,
+        "naoh_balance_note": "BMED regenerates only the gypsum-route NaOH; sodium leaving as soda ash must be replaced (chlor-alkali from salt) unless soda ash is causticized with lime, which consumes the soda ash product"
+      },
+      "energy": {
+        "bmed_mwh": 282413.0467949738,
+        "chloralkali_mwh": 301819.11123947974,
+        "total_electric_mwh": 584232.1580344535,
+        "chloralkali_kwh_per_kg_naoh": 2.5131921477472545,
+        "bmed_kwh_per_kg_naoh": 4.72,
+        "excluded_needs_measurement": [
+          "silicate dissolution heat",
+          "silica/aerogel drying (thermal)",
+          "99.9% purification",
+          "SiOx reduction and Mg production",
+          "ethanol dehydration heat",
+          "ZLD evaporation (Tier P)",
+          "grinding, pumping, filtration"
+        ]
+      },
+      "co2_balance_t": {
+        "pure_co2_used": 94050.0,
+        "locked_in_mineral_caco3": 32917.5,
+        "stored_as_carbonate_in_soda_ash_products": 61132.5
+      },
+      "economics_usd_per_yr": {
+        "silica_tire": 37268433.38947715,
+        "soda_ash": 32684385.76245768,
+        "aerogel_powder_basis": 104004930.38923857,
+        "credit_45q": 0.0,
+        "electricity_cost": 35053929.48206721,
+        "gross_priced_revenue_plus_45q": 173957749.5411734,
+        "partial_contribution_after_electricity": 138903820.05910617,
+        "gross_priced_excluding_aerogel": 69952819.15193483,
+        "partial_after_electricity_excluding_aerogel": 34898889.669867605,
+        "not_priced": [
+          "FeSO4 (price not verified)",
+          "CaCO3 blocks/filler (price not verified)",
+          "bio-ethylene (price not verified)",
+          "SiOx anode (price not on record)",
+          "Na2SO4 byproduct in Tier C",
+          "feedstock purchase costs",
+          "heat",
+          "labor",
+          "capex"
+        ]
+      }
+    },
+    "Tier M|middle": {
+      "tier": "Tier M",
+      "case": "middle",
+      "co2_pure_used_t": 97020.0,
+      "co2_allocation_t": {
+        "tire_silica": 29106.0,
+        "anode_silica": 14553.0,
+        "aerogel": 4851.0,
+        "soda_ash": 14553.0,
+        "mineral_gypsum": 33957.0,
+        "mineral_slag": 0.0
+      },
+      "products_t": {
+        "precipitated_silica_tire": 37749.937696834735,
+        "precipitated_silica_anode_precursor": 17931.220405996497,
+        "si_equivalent_upper_bound_if_fully_reduced": 8381.710718546205,
+        "silica_aerogel_sheets_as_silica": 5977.0734686655,
+        "soda_ash_total": 151876.23540639417,
+        "caco3_mineralized": 77225.57435979004,
+        "feso4_anhydrous": 111350.4728169238,
+        "h2_from_iron_dissolution": 1555.529823445204,
+        "bio_ethylene": 0.0,
+        "na2so4_byproduct": 0.0
+      },
+      "inputs_t": {
+        "silica_sand": 66227.9608716399,
+        "gypsum_dihydrate": 132845.02465404803,
+        "naoh_consumed_gross": 176350.6982662637,
+        "naoh_makeup_or_purchased": 119565.7734245268,
+        "nacl_for_chloralkali": 174698.6973755368,
+        "cl2_coproduct_chloralkali": 105973.11468108797,
+        "h2_coproduct_chloralkali": 3013.2834865595673,
+        "sulfuric_acid_purchased": 0.0,
+        "iron_feed_needed": 43089.564975345944,
+        "slag_feed_scenario_for_iron": 395959.0583744233,
+        "ash_feed_scenario_tier_p": 0.0,
+        "iron_from_ash_scenario": 0.0,
+        "ethanol_to_ethylene_feed": 0.0,
+        "ethanol_coproduced_estimate": 104678.58847054011,
+        "mg_for_siox_upper_bound": 14507.208760139967
+      },
+      "regen_t": {
+        "na2so4_to_bmed": 109596.95244154603,
+        "naoh_regenerated": 61722.74439319229,
+        "h2so4_regenerated": 75671.58772069348,
+        "naoh_exported_as_soda_ash_product": 114627.95387307141,
+        "naoh_balance_note": "BMED regenerates only the gypsum-route NaOH; sodium leaving as soda ash must be replaced (chlor-alkali from salt) unless soda ash is causticized with lime, which consumes the soda ash product"
+      },
+      "energy": {
+        "bmed_mwh": 154306.86098298072,
+        "chloralkali_mwh": 277128.690316478,
+        "total_electric_mwh": 431435.5512994587,
+        "chloralkali_kwh_per_kg_naoh": 2.317792812935796,
+        "bmed_kwh_per_kg_naoh": 2.5,
+        "excluded_needs_measurement": [
+          "silicate dissolution heat",
+          "silica/aerogel drying (thermal)",
+          "99.9% purification",
+          "SiOx reduction and Mg production",
+          "ethanol dehydration heat",
+          "ZLD evaporation (Tier P)",
+          "grinding, pumping, filtration"
+        ]
+      },
+      "co2_balance_t": {
+        "pure_co2_used": 97020.0,
+        "locked_in_mineral_caco3": 33957.0,
+        "stored_as_carbonate_in_soda_ash_products": 63063.0
+      },
+      "economics_usd_per_yr": {
+        "silica_tire": 50622666.45145538,
+        "soda_ash": 35842791.55590902,
+        "aerogel_powder_basis": 239082938.74661997,
+        "credit_45q": 577269.0,
+        "electricity_cost": 15100244.295481058,
+        "gross_priced_revenue_plus_45q": 326125665.75398433,
+        "partial_contribution_after_electricity": 311025421.45850325,
+        "gross_priced_excluding_aerogel": 87042727.00736436,
+        "partial_after_electricity_excluding_aerogel": 71942482.71188328,
+        "not_priced": [
+          "FeSO4 (price not verified)",
+          "CaCO3 blocks/filler (price not verified)",
+          "bio-ethylene (price not verified)",
+          "SiOx anode (price not on record)",
+          "Na2SO4 byproduct in Tier C",
+          "feedstock purchase costs",
+          "heat",
+          "labor",
+          "capex"
+        ]
+      }
+    },
+    "Tier M|best": {
+      "tier": "Tier M",
+      "case": "best",
+      "co2_pure_used_t": 98505.0,
+      "co2_allocation_t": {
+        "tire_silica": 29551.5,
+        "anode_silica": 14775.75,
+        "aerogel": 4925.25,
+        "soda_ash": 14775.75,
+        "mineral_gypsum": 34476.75,
+        "mineral_slag": 0.0
+      },
+      "products_t": {
+        "precipitated_silica_tire": 39538.09264036902,
+        "precipitated_silica_anode_precursor": 19373.66539378082,
+        "si_equivalent_upper_bound_if_fully_reduced": 9055.962461666933,
+        "silica_aerogel_sheets_as_silica": 6457.888464593605,
+        "soda_ash_total": 154200.87166261446,
+        "caco3_mineralized": 78407.59845713378,
+        "feso4_anhydrous": 116624.96889772543,
+        "h2_from_iron_dissolution": 1579.3389533958962,
+        "bio_ethylene": 0.0,
+        "na2so4_byproduct": 0.0
+      },
+      "inputs_t": {
+        "silica_sand": 67241.65415028745,
+        "gypsum_dihydrate": 134878.36686814058,
+        "naoh_consumed_gross": 179049.9436478902,
+        "naoh_makeup_or_purchased": 118262.48777943148,
+        "nacl_for_chloralkali": 172794.45422981662,
+        "cl2_coproduct_chloralkali": 104817.99114385695,
+        "h2_coproduct_chloralkali": 2980.4382249085415,
+        "sulfuric_acid_purchased": 0.0,
+        "iron_feed_needed": 43749.099133131844,
+        "slag_feed_scenario_for_iron": 264860.00879499235,
+        "ash_feed_scenario_tier_p": 0.0,
+        "iron_from_ash_scenario": 0.0,
+        "ethanol_to_ethylene_feed": 0.0,
+        "ethanol_coproduced_estimate": 104678.58847054011,
+        "mg_for_siox_upper_bound": 15674.215248767297
+      },
+      "regen_t": {
+        "na2so4_to_bmed": 111274.45681565133,
+        "naoh_regenerated": 62667.48027676157,
+        "h2so4_regenerated": 76829.82630825511,
+        "naoh_exported_as_soda_ash_product": 116382.46337112863,
+        "naoh_balance_note": "BMED regenerates only the gypsum-route NaOH; sodium leaving as soda ash must be replaced (chlor-alkali from salt) unless soda ash is causticized with lime, which consumes the soda ash product"
+      },
+      "energy": {
+        "bmed_mwh": 94001.22041514235,
+        "chloralkali_mwh": 250999.5327698245,
+        "total_electric_mwh": 345000.75318496686,
+        "chloralkali_kwh_per_kg_naoh": 2.122393478124337,
+        "bmed_kwh_per_kg_naoh": 1.5,
+        "excluded_needs_measurement": [
+          "silicate dissolution heat",
+          "silica/aerogel drying (thermal)",
+          "99.9% purification",
+          "SiOx reduction and Mg production",
+          "ethanol dehydration heat",
+          "ZLD evaporation (Tier P)",
+          "grinding, pumping, filtration"
+        ]
+      },
+      "co2_balance_t": {
+        "pure_co2_used": 98505.0,
+        "locked_in_mineral_caco3": 34476.75,
+        "stored_as_carbonate_in_soda_ash_products": 64028.25
+      },
+      "economics_usd_per_yr": {
+        "silica_tire": 56658086.7536488,
+        "soda_ash": 37625012.68567793,
+        "aerogel_powder_basis": 387473307.8756163,
+        "credit_45q": 2930523.75,
+        "electricity_cost": 5175011.297774503,
+        "gross_priced_revenue_plus_45q": 484686931.0649431,
+        "partial_contribution_after_electricity": 479511919.7671686,
+        "gross_priced_excluding_aerogel": 97213623.18932676,
+        "partial_after_electricity_excluding_aerogel": 92038611.89155227,
+        "not_priced": [
+          "FeSO4 (price not verified)",
+          "CaCO3 blocks/filler (price not verified)",
+          "bio-ethylene (price not verified)",
+          "SiOx anode (price not on record)",
+          "Na2SO4 byproduct in Tier C",
+          "feedstock purchase costs",
+          "heat",
+          "labor",
+          "capex"
+        ]
+      }
+    },
+    "Tier P|worst": {
+      "tier": "Tier P",
+      "case": "worst",
+      "co2_pure_used_t": 94050.0,
+      "co2_allocation_t": {
+        "tire_silica": 23512.5,
+        "anode_silica": 14107.5,
+        "aerogel": 4702.5,
+        "soda_ash": 9405.0,
+        "mineral_gypsum": 23512.5,
+        "mineral_slag": 18810.0
+      },
+      "products_t": {
+        "precipitated_silica_tire": 28890.258441455153,
+        "precipitated_silica_anode_precursor": 15600.739558385783,
+        "si_equivalent_upper_bound_if_fully_reduced": 7292.35841248381,
+        "silica_aerogel_sheets_as_silica": 5200.246519461928,
+        "soda_ash_total": 124576.66091026836,
+        "caco3_mineralized": 96250.5336408462,
+        "feso4_anhydrous": 73043.31307232611,
+        "h2_from_iron_dissolution": 1077.079688245586,
+        "bio_ethylene": 5163.246154195735,
+        "na2so4_byproduct": 0.0
+      },
+      "inputs_t": {
+        "silica_sand": 57780.516882910306,
+        "gypsum_dihydrate": 91984.5287327592,
+        "naoh_consumed_gross": 136761.76600240858,
+        "naoh_makeup_or_purchased": 100434.4219080188,
+        "nacl_for_chloralkali": 146745.69633484058,
+        "cl2_coproduct_chloralkali": 89016.68266718171,
+        "h2_coproduct_chloralkali": 2531.1372673771275,
+        "sulfuric_acid_purchased": 0.0,
+        "iron_feed_needed": 29836.06904269581,
+        "slag_feed_scenario_for_iron": 511783.8169465336,
+        "ash_feed_scenario_tier_p": 511783.8169465336,
+        "iron_from_ash_scenario": 7159.146895459034,
+        "ethanol_to_ethylene_feed": 10467.858847054013,
+        "ethanol_coproduced_estimate": 104678.58847054011,
+        "mg_for_siox_upper_bound": 12621.739093140039
+      },
+      "regen_t": {
+        "na2so4_to_bmed": 75887.10263809675,
+        "naoh_regenerated": 42738.05187575269,
+        "h2so4_regenerated": 52396.50753255016,
+        "naoh_exported_as_soda_ash_product": 94023.7141266559,
+        "naoh_balance_note": "BMED regenerates only the gypsum-route NaOH; sodium leaving as soda ash must be replaced (chlor-alkali from salt) unless soda ash is causticized with lime, which consumes the soda ash product"
+      },
+      "energy": {
+        "bmed_mwh": 201723.60485355268,
+        "chloralkali_mwh": 252411.00050276768,
+        "total_electric_mwh": 454134.6053563204,
+        "chloralkali_kwh_per_kg_naoh": 2.5131921477472545,
+        "bmed_kwh_per_kg_naoh": 4.72,
+        "excluded_needs_measurement": [
+          "silicate dissolution heat",
+          "silica/aerogel drying (thermal)",
+          "99.9% purification",
+          "SiOx reduction and Mg production",
+          "ethanol dehydration heat",
+          "ZLD evaporation (Tier P)",
+          "grinding, pumping, filtration"
+        ]
+      },
+      "co2_balance_t": {
+        "pure_co2_used": 94050.0,
+        "locked_in_mineral_caco3": 42322.5,
+        "stored_as_carbonate_in_soda_ash_products": 51727.5
+      },
+      "economics_usd_per_yr": {
+        "silica_tire": 31057027.82456429,
+        "soda_ash": 27656018.722079575,
+        "aerogel_powder_basis": 104004930.38923857,
+        "credit_45q": 0.0,
+        "electricity_cost": 27248076.321379222,
+        "gross_priced_revenue_plus_45q": 162717976.93588245,
+        "partial_contribution_after_electricity": 135469900.61450323,
+        "gross_priced_excluding_aerogel": 58713046.54664388,
+        "partial_after_electricity_excluding_aerogel": 31464970.22526467,
+        "not_priced": [
+          "FeSO4 (price not verified)",
+          "CaCO3 blocks/filler (price not verified)",
+          "bio-ethylene (price not verified)",
+          "SiOx anode (price not on record)",
+          "Na2SO4 byproduct in Tier C",
+          "feedstock purchase costs",
+          "heat",
+          "labor",
+          "capex"
+        ]
+      }
+    },
+    "Tier P|middle": {
+      "tier": "Tier P",
+      "case": "middle",
+      "co2_pure_used_t": 97020.0,
+      "co2_allocation_t": {
+        "tire_silica": 24255.0,
+        "anode_silica": 14553.0,
+        "aerogel": 4851.0,
+        "soda_ash": 9702.0,
+        "mineral_gypsum": 24255.0,
+        "mineral_slag": 19404.0
+      },
+      "products_t": {
+        "precipitated_silica_tire": 31458.28141402895,
+        "precipitated_silica_anode_precursor": 17931.220405996497,
+        "si_equivalent_upper_bound_if_fully_reduced": 8381.710718546205,
+        "silica_aerogel_sheets_as_silica": 5977.0734686655,
+        "soda_ash_total": 128510.66072848735,
+        "caco3_mineralized": 99290.02417687292,
+        "feso4_anhydrous": 79536.05201208843,
+        "h2_from_iron_dissolution": 1111.0927310322888,
+        "bio_ethylene": 5997.014792428823,
+        "na2so4_byproduct": 0.0
+      },
+      "inputs_t": {
+        "silica_sand": 59605.164784475906,
+        "gypsum_dihydrate": 94889.30332432002,
+        "naoh_consumed_gross": 141080.55861301097,
+        "naoh_makeup_or_purchased": 100519.89801177032,
+        "nacl_for_chloralkali": 146870.5862891681,
+        "cl2_coproduct_chloralkali": 89092.4415460474,
+        "h2_coproduct_chloralkali": 2533.291426753619,
+        "sulfuric_acid_purchased": 0.0,
+        "iron_feed_needed": 30778.26069667568,
+        "slag_feed_scenario_for_iron": 282827.8988388738,
+        "ash_feed_scenario_tier_p": 282827.8988388738,
+        "iron_from_ash_scenario": 9693.108099246505,
+        "ethanol_to_ethylene_feed": 10467.858847054013,
+        "ethanol_coproduced_estimate": 104678.58847054011,
+        "mg_for_siox_upper_bound": 14507.208760139967
+      },
+      "regen_t": {
+        "na2so4_to_bmed": 78283.53745824717,
+        "naoh_regenerated": 44087.67456656593,
+        "h2so4_regenerated": 54051.13408620964,
+        "naoh_exported_as_soda_ash_product": 96992.88404644505,
+        "naoh_balance_note": "BMED regenerates only the gypsum-route NaOH; sodium leaving as soda ash must be replaced (chlor-alkali from salt) unless soda ash is causticized with lime, which consumes the soda ash product"
+      },
+      "energy": {
+        "bmed_mwh": 110219.18641641483,
+        "chloralkali_mwh": 232984.29716872046,
+        "total_electric_mwh": 343203.4835851353,
+        "chloralkali_kwh_per_kg_naoh": 2.317792812935796,
+        "bmed_kwh_per_kg_naoh": 2.5,
+        "excluded_needs_measurement": [
+          "silicate dissolution heat",
+          "silica/aerogel drying (thermal)",
+          "99.9% purification",
+          "SiOx reduction and Mg production",
+          "ethanol dehydration heat",
+          "ZLD evaporation (Tier P)",
+          "grinding, pumping, filtration"
+        ]
+      },
+      "co2_balance_t": {
+        "pure_co2_used": 97020.0,
+        "locked_in_mineral_caco3": 43659.0,
+        "stored_as_carbonate_in_soda_ash_products": 53361.0
+      },
+      "economics_usd_per_yr": {
+        "silica_tire": 42185555.37621282,
+        "soda_ash": 30328515.931923013,
+        "aerogel_powder_basis": 239082938.74661997,
+        "credit_45q": 742203.0,
+        "electricity_cost": 12012121.925479738,
+        "gross_priced_revenue_plus_45q": 312339213.0547558,
+        "partial_contribution_after_electricity": 300327091.1292761,
+        "gross_priced_excluding_aerogel": 73256274.30813584,
+        "partial_after_electricity_excluding_aerogel": 61244152.38265613,
+        "not_priced": [
+          "FeSO4 (price not verified)",
+          "CaCO3 blocks/filler (price not verified)",
+          "bio-ethylene (price not verified)",
+          "SiOx anode (price not on record)",
+          "Na2SO4 byproduct in Tier C",
+          "feedstock purchase costs",
+          "heat",
+          "labor",
+          "capex"
+        ]
+      }
+    },
+    "Tier P|best": {
+      "tier": "Tier P",
+      "case": "best",
+      "co2_pure_used_t": 98505.0,
+      "co2_allocation_t": {
+        "tire_silica": 24626.25,
+        "anode_silica": 14775.75,
+        "aerogel": 4925.25,
+        "soda_ash": 9850.5,
+        "mineral_gypsum": 24626.25,
+        "mineral_slag": 19701.0
+      },
+      "products_t": {
+        "precipitated_silica_tire": 32948.41053364085,
+        "precipitated_silica_anode_precursor": 19373.66539378082,
+        "si_equivalent_upper_bound_if_fully_reduced": 9055.962461666933,
+        "silica_aerogel_sheets_as_silica": 6457.888464593605,
+        "soda_ash_total": 130477.66063759685,
+        "caco3_mineralized": 100809.76944488627,
+        "feso4_anhydrous": 83303.54921266105,
+        "h2_from_iron_dissolution": 1128.0992524256403,
+        "bio_ethylene": 6247.527846576838,
+        "na2so4_byproduct": 0.0
+      },
+      "inputs_t": {
+        "silica_sand": 60517.4887352587,
+        "gypsum_dihydrate": 96341.69062010042,
+        "naoh_consumed_gross": 143239.95491831217,
+        "naoh_makeup_or_purchased": 99820.34358369879,
+        "nacl_for_chloralkali": 145848.4606103297,
+        "cl2_coproduct_chloralkali": 88472.41493217298,
+        "h2_coproduct_chloralkali": 2515.661332909178,
+        "sulfuric_acid_purchased": 0.0,
+        "iron_feed_needed": 31249.356523665614,
+        "slag_feed_scenario_for_iron": 189185.7205678518,
+        "ash_feed_scenario_tier_p": 189185.7205678518,
+        "iron_from_ash_scenario": 11247.396569971166,
+        "ethanol_to_ethylene_feed": 10467.858847054013,
+        "ethanol_coproduced_estimate": 104678.58847054011,
+        "mg_for_siox_upper_bound": 15674.215248767297
+      },
+      "regen_t": {
+        "na2so4_to_bmed": 79481.75486832239,
+        "naoh_regenerated": 44762.48591197256,
+        "h2so4_regenerated": 54878.447363039384,
+        "naoh_exported_as_soda_ash_product": 98477.46900633961,
+        "naoh_balance_note": "BMED regenerates only the gypsum-route NaOH; sodium leaving as soda ash must be replaced (chlor-alkali from salt) unless soda ash is causticized with lime, which consumes the soda ash product"
+      },
+      "energy": {
+        "bmed_mwh": 67143.72886795884,
+        "chloralkali_mwh": 211858.04620617285,
+        "total_electric_mwh": 279001.77507413167,
+        "chloralkali_kwh_per_kg_naoh": 2.122393478124337,
+        "bmed_kwh_per_kg_naoh": 1.5,
+        "excluded_needs_measurement": [
+          "silicate dissolution heat",
+          "silica/aerogel drying (thermal)",
+          "99.9% purification",
+          "SiOx reduction and Mg production",
+          "ethanol dehydration heat",
+          "ZLD evaporation (Tier P)",
+          "grinding, pumping, filtration"
+        ]
+      },
+      "co2_balance_t": {
+        "pure_co2_used": 98505.0,
+        "locked_in_mineral_caco3": 44327.25,
+        "stored_as_carbonate_in_soda_ash_products": 54177.75
+      },
+      "economics_usd_per_yr": {
+        "silica_tire": 47215072.294707336,
+        "soda_ash": 31836549.19557363,
+        "aerogel_powder_basis": 387473307.8756163,
+        "credit_45q": 3767816.25,
+        "electricity_cost": 4185026.626111975,
+        "gross_priced_revenue_plus_45q": 470292745.6158973,
+        "partial_contribution_after_electricity": 466107718.9897853,
+        "gross_priced_excluding_aerogel": 82819437.74028099,
+        "partial_after_electricity_excluding_aerogel": 78634411.114169,
+        "not_priced": [
+          "FeSO4 (price not verified)",
+          "CaCO3 blocks/filler (price not verified)",
+          "bio-ethylene (price not verified)",
+          "SiOx anode (price not on record)",
+          "Na2SO4 byproduct in Tier C",
+          "feedstock purchase costs",
+          "heat",
+          "labor",
+          "capex"
+        ]
+      }
+    }
+  },
+  "hub": {
+    "worst": {
+      "Cybercab_front_GAWR": {
+        "nominal": {
+          "wheel_load_kg": 455.0,
+          "design_torque_nm": 4148.61306132,
+          "solid_shaft_min_diameter_mm": 64.15950693869074,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 146.72717237437294,
+              "root_torsion_mpa": 387.5989469473745,
+              "sf_tooth": 0.5452296170192715,
+              "sf_root": 0.2063989095689206
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 48.90905745812432,
+              "root_torsion_mpa": 111.13977320639609,
+              "sf_tooth": 1.6356888510578143,
+              "sf_root": 0.7198143175209936
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 12.098553740702636,
+              "required_capacity_each_if_one_failed_sf2_kn": 24.197107481405272,
+              "required_capacity_each_if_shared_sf2_kn": 12.098553740702636
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 24.38374717434192,
+              "required_capacity_each_if_one_failed_sf2_kn": 48.76749434868384,
+              "required_capacity_each_if_shared_sf2_kn": 24.38374717434192
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 37.053917316330065,
+              "required_capacity_each_if_one_failed_sf2_kn": 74.10783463266013,
+              "required_capacity_each_if_shared_sf2_kn": 37.053917316330065
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 77.0,
+              "face_mm": 51.33333333333333,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 84.5,
+              "face_mm": 56.33333333333333,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 910.0,
+          "design_torque_nm": 8297.22612264,
+          "solid_shaft_min_diameter_mm": 80.83591334293264,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 293.4543447487459,
+              "root_torsion_mpa": 775.197893894749,
+              "sf_tooth": 0.27261480850963576,
+              "sf_root": 0.1031994547844603
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 97.81811491624865,
+              "root_torsion_mpa": 222.27954641279217,
+              "sf_tooth": 0.8178444255289071,
+              "sf_root": 0.3599071587604968
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 24.197107481405272,
+              "required_capacity_each_if_one_failed_sf2_kn": 48.394214962810544,
+              "required_capacity_each_if_shared_sf2_kn": 24.197107481405272
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 48.76749434868384,
+              "required_capacity_each_if_one_failed_sf2_kn": 97.53498869736768,
+              "required_capacity_each_if_shared_sf2_kn": 48.76749434868384
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 74.10783463266013,
+              "required_capacity_each_if_one_failed_sf2_kn": 148.21566926532026,
+              "required_capacity_each_if_shared_sf2_kn": 74.10783463266013
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 97.0,
+              "face_mm": 64.66666666666666,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 106.5,
+              "face_mm": 71.0,
+              "teeth": 30
+            }
+          }
+        }
+      },
+      "Cybercab_rear_GAWR": {
+        "nominal": {
+          "wheel_load_kg": 425.0,
+          "design_torque_nm": 4352.961092025001,
+          "solid_shaft_min_diameter_mm": 65.19610283462367,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 153.95450552943856,
+              "root_torsion_mpa": 406.6908893245762,
+              "sf_tooth": 0.5196340290586866,
+              "sf_root": 0.1967095946822471
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 51.31816850981286,
+              "root_torsion_mpa": 116.61417958077635,
+              "sf_tooth": 1.5589020871760597,
+              "sf_root": 0.6860229200908246
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 12.694491610720467,
+              "required_capacity_each_if_one_failed_sf2_kn": 25.388983221440935,
+              "required_capacity_each_if_shared_sf2_kn": 12.694491610720467
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 25.584816216606367,
+              "required_capacity_each_if_one_failed_sf2_kn": 51.16963243321273,
+              "required_capacity_each_if_shared_sf2_kn": 25.584816216606367
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 38.8790803097399,
+              "required_capacity_each_if_one_failed_sf2_kn": 77.7581606194798,
+              "required_capacity_each_if_shared_sf2_kn": 38.8790803097399
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 78.0,
+              "face_mm": 52.0,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 86.0,
+              "face_mm": 57.33333333333333,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 850.0,
+          "design_torque_nm": 8705.922184050001,
+          "solid_shaft_min_diameter_mm": 82.14194233245317,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 307.9090110588771,
+              "root_torsion_mpa": 813.3817786491524,
+              "sf_tooth": 0.2598170145293433,
+              "sf_root": 0.09835479734112355
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 102.63633701962571,
+              "root_torsion_mpa": 233.2283591615527,
+              "sf_tooth": 0.7794510435880299,
+              "sf_root": 0.3430114600454123
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 25.388983221440935,
+              "required_capacity_each_if_one_failed_sf2_kn": 50.77796644288187,
+              "required_capacity_each_if_shared_sf2_kn": 25.388983221440935
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 51.16963243321273,
+              "required_capacity_each_if_one_failed_sf2_kn": 102.33926486642547,
+              "required_capacity_each_if_shared_sf2_kn": 51.16963243321273
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 77.7581606194798,
+              "required_capacity_each_if_one_failed_sf2_kn": 155.5163212389596,
+              "required_capacity_each_if_shared_sf2_kn": 77.7581606194798
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 98.5,
+              "face_mm": 65.66666666666666,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 108.0,
+              "face_mm": 72.0,
+              "teeth": 30
+            }
+          }
+        }
+      },
+      "Cybercab_curb_3113lb": {
+        "nominal": {
+          "wheel_load_kg": 353.0082619525,
+          "design_torque_nm": 3615.6028928061214,
+          "solid_shaft_min_diameter_mm": 61.28491894723745,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 127.87579392165564,
+              "root_torsion_mpa": 337.8005740997298,
+              "sf_tooth": 0.6256070640625917,
+              "sf_root": 0.23682612207870726
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 42.62526464055188,
+              "root_torsion_mpa": 96.86063259488604,
+              "sf_tooth": 1.876821192187775,
+              "sf_root": 0.8259289440591963
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 10.544142164402409,
+              "required_capacity_each_if_one_failed_sf2_kn": 21.088284328804818,
+              "required_capacity_each_if_shared_sf2_kn": 10.544142164402409
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 21.250944717643172,
+              "required_capacity_each_if_one_failed_sf2_kn": 42.501889435286344,
+              "required_capacity_each_if_shared_sf2_kn": 21.250944717643172
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 32.293262509301044,
+              "required_capacity_each_if_one_failed_sf2_kn": 64.58652501860209,
+              "required_capacity_each_if_shared_sf2_kn": 32.293262509301044
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 73.5,
+              "face_mm": 49.0,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 81.0,
+              "face_mm": 54.0,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 706.016523905,
+          "design_torque_nm": 7231.205785612243,
+          "solid_shaft_min_diameter_mm": 77.21415942272561,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 255.75158784331128,
+              "root_torsion_mpa": 675.6011481994595,
+              "sf_tooth": 0.31280353203129585,
+              "sf_root": 0.11841306103935363
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 85.25052928110377,
+              "root_torsion_mpa": 193.72126518977208,
+              "sf_tooth": 0.9384105960938876,
+              "sf_root": 0.41296447202959813
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 21.088284328804818,
+              "required_capacity_each_if_one_failed_sf2_kn": 42.176568657609636,
+              "required_capacity_each_if_shared_sf2_kn": 21.088284328804818
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 42.501889435286344,
+              "required_capacity_each_if_one_failed_sf2_kn": 85.00377887057269,
+              "required_capacity_each_if_shared_sf2_kn": 42.501889435286344
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 64.58652501860209,
+              "required_capacity_each_if_one_failed_sf2_kn": 129.17305003720418,
+              "required_capacity_each_if_shared_sf2_kn": 64.58652501860209
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 92.5,
+              "face_mm": 61.666666666666664,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 102.0,
+              "face_mm": 68.0,
+              "teeth": 30
+            }
+          }
+        }
+      },
+      "EV_4500lb": {
+        "nominal": {
+          "wheel_load_kg": 510.29141625,
+          "design_torque_nm": 5226.538071836668,
+          "solid_shaft_min_diameter_mm": 69.29439070253704,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 184.85097097573092,
+              "root_torsion_mpa": 488.3079291515528,
+              "sf_tooth": 0.4327810645392996,
+              "sf_root": 0.16383104845133684
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 61.61699032524364,
+              "root_torsion_mpa": 140.01697612495573,
+              "sf_tooth": 1.2983431936178988,
+              "sf_root": 0.5713592895236174
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 15.242094359078328,
+              "required_capacity_each_if_one_failed_sf2_kn": 30.484188718156656,
+              "required_capacity_each_if_shared_sf2_kn": 15.242094359078328
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 30.71932259216006,
+              "required_capacity_each_if_one_failed_sf2_kn": 61.43864518432012,
+              "required_capacity_each_if_shared_sf2_kn": 30.71932259216006
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 46.68155518530507,
+              "required_capacity_each_if_one_failed_sf2_kn": 93.36311037061014,
+              "required_capacity_each_if_shared_sf2_kn": 46.68155518530507
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 83.0,
+              "face_mm": 55.33333333333333,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 91.5,
+              "face_mm": 61.0,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 1020.5828325,
+          "design_torque_nm": 10453.076143673336,
+          "solid_shaft_min_diameter_mm": 87.30546148576602,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 369.70194195146183,
+              "root_torsion_mpa": 976.6158583031056,
+              "sf_tooth": 0.2163905322696498,
+              "sf_root": 0.08191552422566842
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 123.23398065048728,
+              "root_torsion_mpa": 280.03395224991147,
+              "sf_tooth": 0.6491715968089494,
+              "sf_root": 0.2856796447618087
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 30.484188718156656,
+              "required_capacity_each_if_one_failed_sf2_kn": 60.96837743631331,
+              "required_capacity_each_if_shared_sf2_kn": 30.484188718156656
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 61.43864518432012,
+              "required_capacity_each_if_one_failed_sf2_kn": 122.87729036864025,
+              "required_capacity_each_if_shared_sf2_kn": 61.43864518432012
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 93.36311037061014,
+              "required_capacity_each_if_one_failed_sf2_kn": 186.7262207412203,
+              "required_capacity_each_if_shared_sf2_kn": 93.36311037061014
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 104.5,
+              "face_mm": 69.66666666666666,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 115.0,
+              "face_mm": 76.66666666666666,
+              "teeth": 30
+            }
+          }
+        }
+      }
+    },
+    "middle": {
+      "Cybercab_front_GAWR": {
+        "nominal": {
+          "wheel_load_kg": 455.0,
+          "design_torque_nm": 2632.7736735300005,
+          "solid_shaft_min_diameter_mm": 48.16528452950877,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 93.11532092989054,
+              "root_torsion_mpa": 245.97625479352612,
+              "sf_tooth": 1.288724549318278,
+              "sf_root": 0.48785196807199416
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 31.038440309963512,
+              "root_torsion_mpa": 70.53100991944368,
+              "sf_tooth": 3.866173647954834,
+              "sf_root": 1.7013792959587117
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 7.677928335445904,
+              "required_capacity_each_if_one_failed_sf2_kn": 15.355856670891807,
+              "required_capacity_each_if_shared_sf2_kn": 7.677928335445904
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 15.474301091409295,
+              "required_capacity_each_if_one_failed_sf2_kn": 30.94860218281859,
+              "required_capacity_each_if_shared_sf2_kn": 15.474301091409295
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 23.514985989209464,
+              "required_capacity_each_if_one_failed_sf2_kn": 47.02997197841893,
+              "required_capacity_each_if_shared_sf2_kn": 23.514985989209464
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 58.0,
+              "face_mm": 38.666666666666664,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 63.5,
+              "face_mm": 42.33333333333333,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 910.0,
+          "design_torque_nm": 5265.547347060001,
+          "solid_shaft_min_diameter_mm": 60.68445585290397,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 186.2306418597811,
+              "root_torsion_mpa": 491.95250958705225,
+              "sf_tooth": 0.644362274659139,
+              "sf_root": 0.24392598403599708
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 62.076880619927024,
+              "root_torsion_mpa": 141.06201983888735,
+              "sf_tooth": 1.933086823977417,
+              "sf_root": 0.8506896479793559
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 15.355856670891807,
+              "required_capacity_each_if_one_failed_sf2_kn": 30.711713341783614,
+              "required_capacity_each_if_shared_sf2_kn": 15.355856670891807
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 30.94860218281859,
+              "required_capacity_each_if_one_failed_sf2_kn": 61.89720436563718,
+              "required_capacity_each_if_shared_sf2_kn": 30.94860218281859
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 47.02997197841893,
+              "required_capacity_each_if_one_failed_sf2_kn": 94.05994395683786,
+              "required_capacity_each_if_shared_sf2_kn": 47.02997197841893
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 72.5,
+              "face_mm": 48.33333333333333,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 80.0,
+              "face_mm": 53.33333333333333,
+              "teeth": 30
+            }
+          }
+        }
+      },
+      "Cybercab_rear_GAWR": {
+        "nominal": {
+          "wheel_load_kg": 425.0,
+          "design_torque_nm": 2762.4560776312505,
+          "solid_shaft_min_diameter_mm": 48.94346906757638,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 97.70189773983601,
+              "root_torsion_mpa": 258.0922951482887,
+              "sf_tooth": 1.2282258868659863,
+              "sf_root": 0.46494995106712955
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 32.567299246612,
+              "root_torsion_mpa": 74.00515242626192,
+              "sf_tooth": 3.6846776605979596,
+              "sf_root": 1.6215087202146763
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 8.056119676034143,
+              "required_capacity_each_if_one_failed_sf2_kn": 16.112239352068286,
+              "required_capacity_each_if_shared_sf2_kn": 8.056119676034143
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 16.236517983615578,
+              "required_capacity_each_if_one_failed_sf2_kn": 32.473035967231155,
+              "required_capacity_each_if_shared_sf2_kn": 16.236517983615578
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 24.673262504258016,
+              "required_capacity_each_if_one_failed_sf2_kn": 49.34652500851603,
+              "required_capacity_each_if_shared_sf2_kn": 24.673262504258016
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 58.5,
+              "face_mm": 39.0,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 64.5,
+              "face_mm": 43.0,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 850.0,
+          "design_torque_nm": 5524.912155262501,
+          "solid_shaft_min_diameter_mm": 61.66490693311808,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 195.40379547967203,
+              "root_torsion_mpa": 516.1845902965774,
+              "sf_tooth": 0.6141129434329932,
+              "sf_root": 0.23247497553356478
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 65.134598493224,
+              "root_torsion_mpa": 148.01030485252383,
+              "sf_tooth": 1.8423388302989798,
+              "sf_root": 0.8107543601073381
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 16.112239352068286,
+              "required_capacity_each_if_one_failed_sf2_kn": 32.22447870413657,
+              "required_capacity_each_if_shared_sf2_kn": 16.112239352068286
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 32.473035967231155,
+              "required_capacity_each_if_one_failed_sf2_kn": 64.94607193446231,
+              "required_capacity_each_if_shared_sf2_kn": 32.473035967231155
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 49.34652500851603,
+              "required_capacity_each_if_one_failed_sf2_kn": 98.69305001703206,
+              "required_capacity_each_if_shared_sf2_kn": 49.34652500851603
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 74.0,
+              "face_mm": 49.33333333333333,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 81.5,
+              "face_mm": 54.33333333333333,
+              "teeth": 30
+            }
+          }
+        }
+      },
+      "Cybercab_curb_3113lb": {
+        "nominal": {
+          "wheel_load_kg": 353.0082619525,
+          "design_torque_nm": 2294.517220434654,
+          "solid_shaft_min_diameter_mm": 46.00729804987822,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 81.15194614258917,
+              "root_torsion_mpa": 214.37344125559775,
+              "sf_tooth": 1.4787076059661257,
+              "sf_root": 0.5597708340042171
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 27.050648714196388,
+              "root_torsion_mpa": 61.46924760829307,
+              "sf_tooth": 4.436122817898378,
+              "sf_root": 1.9521956859581002
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 6.691474835101529,
+              "required_capacity_each_if_one_failed_sf2_kn": 13.382949670203057,
+              "required_capacity_each_if_shared_sf2_kn": 6.691474835101529
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 13.486176455427398,
+              "required_capacity_each_if_one_failed_sf2_kn": 26.972352910854795,
+              "required_capacity_each_if_shared_sf2_kn": 13.486176455427398
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 20.493801207825666,
+              "required_capacity_each_if_one_failed_sf2_kn": 40.98760241565133,
+              "required_capacity_each_if_shared_sf2_kn": 20.493801207825666
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 55.0,
+              "face_mm": 36.666666666666664,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 60.5,
+              "face_mm": 40.33333333333333,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 706.016523905,
+          "design_torque_nm": 4589.034440869308,
+          "solid_shaft_min_diameter_mm": 57.96556326182892,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 162.30389228517834,
+              "root_torsion_mpa": 428.7468825111955,
+              "sf_tooth": 0.7393538029830629,
+              "sf_root": 0.27988541700210856
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 54.101297428392776,
+              "root_torsion_mpa": 122.93849521658613,
+              "sf_tooth": 2.218061408949189,
+              "sf_root": 0.9760978429790501
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 13.382949670203057,
+              "required_capacity_each_if_one_failed_sf2_kn": 26.765899340406115,
+              "required_capacity_each_if_shared_sf2_kn": 13.382949670203057
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 26.972352910854795,
+              "required_capacity_each_if_one_failed_sf2_kn": 53.94470582170959,
+              "required_capacity_each_if_shared_sf2_kn": 26.972352910854795
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 40.98760241565133,
+              "required_capacity_each_if_one_failed_sf2_kn": 81.97520483130266,
+              "required_capacity_each_if_shared_sf2_kn": 40.98760241565133
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 69.5,
+              "face_mm": 46.33333333333333,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 76.5,
+              "face_mm": 51.0,
+              "teeth": 30
+            }
+          }
+        }
+      },
+      "EV_4500lb": {
+        "nominal": {
+          "wheel_load_kg": 510.29141625,
+          "design_torque_nm": 3316.8414686655783,
+          "solid_shaft_min_diameter_mm": 52.02010120925583,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 117.3092700422908,
+              "root_torsion_mpa": 309.88772426925476,
+              "sf_tooth": 1.0229370616383442,
+              "sf_root": 0.3872370236122506
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 39.103090014096935,
+              "root_torsion_mpa": 88.85692715622193,
+              "sf_tooth": 3.068811184915033,
+              "sf_root": 1.3504855934194588
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 9.67286757403048,
+              "required_capacity_each_if_one_failed_sf2_kn": 19.34573514806096,
+              "required_capacity_each_if_shared_sf2_kn": 9.67286757403048
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 19.494954721947735,
+              "required_capacity_each_if_one_failed_sf2_kn": 38.98990944389547,
+              "required_capacity_each_if_shared_sf2_kn": 19.494954721947735
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 29.624833098366693,
+              "required_capacity_each_if_one_failed_sf2_kn": 59.249666196733386,
+              "required_capacity_each_if_shared_sf2_kn": 29.624833098366693
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 62.5,
+              "face_mm": 41.666666666666664,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 68.5,
+              "face_mm": 45.666666666666664,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 1020.5828325,
+          "design_torque_nm": 6633.682937331157,
+          "solid_shaft_min_diameter_mm": 65.54122053120317,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 234.6185400845816,
+              "root_torsion_mpa": 619.7754485385095,
+              "sf_tooth": 0.5114685308191721,
+              "sf_root": 0.1936185118061253
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 78.20618002819387,
+              "root_torsion_mpa": 177.71385431244386,
+              "sf_tooth": 1.5344055924575164,
+              "sf_root": 0.6752427967097294
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 19.34573514806096,
+              "required_capacity_each_if_one_failed_sf2_kn": 38.69147029612192,
+              "required_capacity_each_if_shared_sf2_kn": 19.34573514806096
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 38.98990944389547,
+              "required_capacity_each_if_one_failed_sf2_kn": 77.97981888779094,
+              "required_capacity_each_if_shared_sf2_kn": 38.98990944389547
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 59.249666196733386,
+              "required_capacity_each_if_one_failed_sf2_kn": 118.49933239346677,
+              "required_capacity_each_if_shared_sf2_kn": 59.249666196733386
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 78.5,
+              "face_mm": 52.33333333333333,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 86.5,
+              "face_mm": 57.666666666666664,
+              "teeth": 30
+            }
+          }
+        }
+      }
+    },
+    "best": {
+      "Cybercab_front_GAWR": {
+        "nominal": {
+          "wheel_load_kg": 455.0,
+          "design_torque_nm": 2393.4306123,
+          "solid_shaft_min_diameter_mm": 40.76049806000824,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 84.65029175444595,
+              "root_torsion_mpa": 223.61477708502372,
+              "sf_tooth": 2.1263955063751587,
+              "sf_root": 0.8049557473187904
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 28.216763918148647,
+              "root_torsion_mpa": 64.11909992676698,
+              "sf_tooth": 6.379186519125476,
+              "sf_root": 2.8072758383318743
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 6.979934850405367,
+              "required_capacity_each_if_one_failed_sf2_kn": 13.959869700810733,
+              "required_capacity_each_if_shared_sf2_kn": 6.979934850405367
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 14.067546446735724,
+              "required_capacity_each_if_one_failed_sf2_kn": 28.135092893471448,
+              "required_capacity_each_if_shared_sf2_kn": 14.067546446735724
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 21.37725999019042,
+              "required_capacity_each_if_one_failed_sf2_kn": 42.75451998038084,
+              "required_capacity_each_if_shared_sf2_kn": 21.37725999019042
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 49.0,
+              "face_mm": 32.666666666666664,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 54.0,
+              "face_mm": 36.0,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 910.0,
+          "design_torque_nm": 4786.8612246,
+          "solid_shaft_min_diameter_mm": 51.35500951000352,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 169.3005835088919,
+              "root_torsion_mpa": 447.22955417004744,
+              "sf_tooth": 1.0631977531875794,
+              "sf_root": 0.4024778736593952
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 56.433527836297294,
+              "root_torsion_mpa": 128.23819985353396,
+              "sf_tooth": 3.189593259562738,
+              "sf_root": 1.4036379191659372
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 13.959869700810733,
+              "required_capacity_each_if_one_failed_sf2_kn": 27.919739401621467,
+              "required_capacity_each_if_shared_sf2_kn": 13.959869700810733
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 28.135092893471448,
+              "required_capacity_each_if_one_failed_sf2_kn": 56.270185786942896,
+              "required_capacity_each_if_shared_sf2_kn": 28.135092893471448
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 42.75451998038084,
+              "required_capacity_each_if_one_failed_sf2_kn": 85.50903996076168,
+              "required_capacity_each_if_shared_sf2_kn": 42.75451998038084
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 61.5,
+              "face_mm": 41.0,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 68.0,
+              "face_mm": 45.33333333333333,
+              "teeth": 30
+            }
+          }
+        }
+      },
+      "Cybercab_rear_GAWR": {
+        "nominal": {
+          "wheel_load_kg": 425.0,
+          "design_torque_nm": 2511.3237069375,
+          "solid_shaft_min_diameter_mm": 41.41904683977929,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 88.81990703621453,
+              "root_torsion_mpa": 234.62935922571697,
+              "sf_tooth": 2.026572713328878,
+              "sf_root": 0.7671674192607639
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 29.606635678738183,
+              "root_torsion_mpa": 67.27741129660173,
+              "sf_tooth": 6.079718139986634,
+              "sf_root": 2.6754893883542166
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 7.323745160031038,
+              "required_capacity_each_if_one_failed_sf2_kn": 14.647490320062076,
+              "required_capacity_each_if_shared_sf2_kn": 7.323745160031038
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 14.760470894195977,
+              "required_capacity_each_if_one_failed_sf2_kn": 29.520941788391955,
+              "required_capacity_each_if_shared_sf2_kn": 14.760470894195977
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 22.430238640234556,
+              "required_capacity_each_if_one_failed_sf2_kn": 44.86047728046911,
+              "required_capacity_each_if_shared_sf2_kn": 22.430238640234556
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 49.5,
+              "face_mm": 33.0,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 54.5,
+              "face_mm": 36.33333333333333,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 850.0,
+          "design_torque_nm": 5022.647413875,
+          "solid_shaft_min_diameter_mm": 52.18472898001965,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 177.63981407242906,
+              "root_torsion_mpa": 469.25871845143394,
+              "sf_tooth": 1.013286356664439,
+              "sf_root": 0.38358370963038196
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 59.213271357476366,
+              "root_torsion_mpa": 134.55482259320345,
+              "sf_tooth": 3.039859069993317,
+              "sf_root": 1.3377446941771083
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 14.647490320062076,
+              "required_capacity_each_if_one_failed_sf2_kn": 29.29498064012415,
+              "required_capacity_each_if_shared_sf2_kn": 14.647490320062076
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 29.520941788391955,
+              "required_capacity_each_if_one_failed_sf2_kn": 59.04188357678391,
+              "required_capacity_each_if_shared_sf2_kn": 29.520941788391955
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 44.86047728046911,
+              "required_capacity_each_if_one_failed_sf2_kn": 89.72095456093822,
+              "required_capacity_each_if_shared_sf2_kn": 44.86047728046911
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 62.5,
+              "face_mm": 41.666666666666664,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 69.0,
+              "face_mm": 46.0,
+              "teeth": 30
+            }
+          }
+        }
+      },
+      "Cybercab_curb_3113lb": {
+        "nominal": {
+          "wheel_load_kg": 353.0082619525,
+          "design_torque_nm": 2085.924745849685,
+          "solid_shaft_min_diameter_mm": 38.93427395325319,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 73.77449649326286,
+              "root_torsion_mpa": 194.88494659599792,
+              "sf_tooth": 2.439867549844108,
+              "sf_root": 0.9236218761069585
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 24.59149883108762,
+              "root_torsion_mpa": 55.881134189357326,
+              "sf_tooth": 7.3196026495323245,
+              "sf_root": 3.221122881830866
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 6.083158941001389,
+              "required_capacity_each_if_one_failed_sf2_kn": 12.166317882002778,
+              "required_capacity_each_if_shared_sf2_kn": 6.083158941001389
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 12.260160414024906,
+              "required_capacity_each_if_one_failed_sf2_kn": 24.52032082804981,
+              "required_capacity_each_if_shared_sf2_kn": 12.260160414024906
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 18.6307283707506,
+              "required_capacity_each_if_one_failed_sf2_kn": 37.2614567415012,
+              "required_capacity_each_if_shared_sf2_kn": 18.6307283707506
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 47.0,
+              "face_mm": 31.333333333333332,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 51.5,
+              "face_mm": 34.33333333333333,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 706.016523905,
+          "design_torque_nm": 4171.84949169937,
+          "solid_shaft_min_diameter_mm": 49.05411131607737,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 147.54899298652572,
+              "root_torsion_mpa": 389.76989319199583,
+              "sf_tooth": 1.219933774922054,
+              "sf_root": 0.4618109380534792
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 49.18299766217524,
+              "root_torsion_mpa": 111.76226837871465,
+              "sf_tooth": 3.6598013247661623,
+              "sf_root": 1.610561440915433
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 12.166317882002778,
+              "required_capacity_each_if_one_failed_sf2_kn": 24.332635764005556,
+              "required_capacity_each_if_shared_sf2_kn": 12.166317882002778
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 24.52032082804981,
+              "required_capacity_each_if_one_failed_sf2_kn": 49.04064165609962,
+              "required_capacity_each_if_shared_sf2_kn": 24.52032082804981
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 37.2614567415012,
+              "required_capacity_each_if_one_failed_sf2_kn": 74.5229134830024,
+              "required_capacity_each_if_shared_sf2_kn": 37.2614567415012
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 59.0,
+              "face_mm": 39.33333333333333,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 64.5,
+              "face_mm": 43.0,
+              "teeth": 30
+            }
+          }
+        }
+      },
+      "EV_4500lb": {
+        "nominal": {
+          "wheel_load_kg": 510.29141625,
+          "design_torque_nm": 3015.310426059616,
+          "solid_shaft_min_diameter_mm": 44.02268677811399,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 106.64479094753707,
+              "root_torsion_mpa": 281.7161129720497,
+              "sf_tooth": 1.6878461517032683,
+              "sf_root": 0.6389410889602136
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 35.54826364917903,
+              "root_torsion_mpa": 80.77902468747446,
+              "sf_tooth": 5.063538455109804,
+              "sf_root": 2.2283012291421076
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 8.793515976391344,
+              "required_capacity_each_if_one_failed_sf2_kn": 17.587031952782688,
+              "required_capacity_each_if_shared_sf2_kn": 8.793515976391344
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 17.722686110861574,
+              "required_capacity_each_if_one_failed_sf2_kn": 35.44537222172315,
+              "required_capacity_each_if_shared_sf2_kn": 17.722686110861574
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 26.931666453060622,
+              "required_capacity_each_if_one_failed_sf2_kn": 53.863332906121244,
+              "required_capacity_each_if_shared_sf2_kn": 26.931666453060622
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 53.0,
+              "face_mm": 35.33333333333333,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 58.0,
+              "face_mm": 38.666666666666664,
+              "teeth": 30
+            }
+          }
+        },
+        "extreme": {
+          "wheel_load_kg": 1020.5828325,
+          "design_torque_nm": 6030.620852119232,
+          "solid_shaft_min_diameter_mm": 55.465109744674535,
+          "splines": {
+            "ref_small": {
+              "tooth_shear_mpa": 213.28958189507415,
+              "root_torsion_mpa": 563.4322259440994,
+              "sf_tooth": 0.8439230758516342,
+              "sf_root": 0.3194705444801068
+            },
+            "ref_large": {
+              "tooth_shear_mpa": 71.09652729835805,
+              "root_torsion_mpa": 161.55804937494892,
+              "sf_tooth": 2.531769227554902,
+              "sf_root": 1.1141506145710538
+            }
+          },
+          "dual_detent": {
+            "helix_5deg": {
+              "axial_demand_kn": 17.587031952782688,
+              "required_capacity_each_if_one_failed_sf2_kn": 35.174063905565376,
+              "required_capacity_each_if_shared_sf2_kn": 17.587031952782688
+            },
+            "helix_10deg": {
+              "axial_demand_kn": 35.44537222172315,
+              "required_capacity_each_if_one_failed_sf2_kn": 70.8907444434463,
+              "required_capacity_each_if_shared_sf2_kn": 35.44537222172315
+            },
+            "helix_15deg": {
+              "axial_demand_kn": 53.863332906121244,
+              "required_capacity_each_if_one_failed_sf2_kn": 107.72666581224249,
+              "required_capacity_each_if_shared_sf2_kn": 53.863332906121244
+            }
+          },
+          "min_spline_for_sf": {
+            "sf_1.5": {
+              "pitch_d_mm": 66.5,
+              "face_mm": 44.33333333333333,
+              "teeth": 30
+            },
+            "sf_2.0": {
+              "pitch_d_mm": 73.0,
+              "face_mm": 48.666666666666664,
+              "teeth": 30
+            }
+          }
+        }
+      }
+    }
+  },
+  "tire_radii_m": {
+    "front_215_60R18": 0.35760000000000003,
+    "rear_225_60R21": 0.4017
+  },
+  "liner": {
+    "permeation_reduction_range": [
+      0.3,
+      0.5
+    ],
+    "note": "bentonite nanoclay 30-50% permeation cut is the range stated in the private note; liner thickness/weight reduction is needs_measurement; no vehicle MPGe credit taken"
+  },
+  "quick_click_cycle_time": "needs_measurement",
+  "siox_cycle_life": "needs_measurement"
+}

@@ -1,0 +1,478 @@
+{
+"what": " HYPERID VORTEX v3 (supersedes v2 numbers for two bugs: v2 AM pulses had twice the pulse area (a 2*pi turn, so AM read 0); v2 relax SR row divided by a zero background (nan = no well-to-well hops)). Otherwise same as v2 - magnetic drive patterns, core geometry, internal solids, force-path map (the words Dec 4, 8:26-:  relax / jumble /\nstir the mag forces matched to the frequency pitches;  solid middle or long tunnel and vice versa;  solids inside if helpful;  find the force /\nbond path moving things - hidden particle, tiny wormhole or black hole). HYPERID-VORTEX-.json (v1) stays; this adds measured sims.\nFour measured models (numpy, seeded), each run per drive pattern (relax: steady / damped; jumble: random; stir: rotating / periodic) and per sync mode\n(plain, AM, FM, PM, phase-locked) plus an unsynced control:\n M1 spin response: Bloch rotation (rotating frame, Rabi rate 1/50 of Larmor) averaged over the field inhomogeneity of each core variant -> inversion fraction;\n M2 stochastic resonance: overdamped double well x' = x - x^3 + eps cos(w t) + noise -> SNR at the signal line;\n M3 chaotic mixing: sine-flow map (Liu, Muzzio & Peskin 1994 class) -> coarse-grained variance left after 8 periods (lower = better mixed);\n M4 parametric pumping: Mathieu oscillator, pump near 2 w0 -> growth exponent per cycle.\nFrequencies ( set): 5.82 Hz, 5.82 MHz, 7.83 Hz, 528 Hz and 0.5-2x sweeps. M1-M4 are dimensionless; each frequency sets the wall time per cycle and the\nfield needed for resonance (proton 42.58 MHz/T). Core variants: (a) solid rod (stationary / rotating / counter-rotating; non-magnetic or magnet material),\n(b) open tunnel / axial flow-through, (c) swapped: hollow centre in a solid outer, solid centre in a tunnel shell, alternating segments. Rayleigh criterion\n(stable if r^2 W rises outward); vortex breakdown swirl number ~0.6 (PUBLIC). Internal solids kept only if a metric beats the no-solids control (Maxwell k_eff;\nmagnetic stress mu0 M H with magnetite Ms 4.8e5 A/m; baffles in M3). Force-path map: forces per unit volume in a reference vortex, attributed to their carriers;\nresidual bound from fifth-force limits. PUBLIC: Eot-Wash ISL to 38.6 um (Lee 2020); LHC micro-black-hole searches found none (CMS / ATLAS, multi-TeV limits);\nHawking lifetime t = 5120 pi G^2 M^3 / (hbar c^4); traversable wormholes need negative energy, no evidence; the 2022 Sycamore 'wormhole' (Jafferis et al.,\nNature 612, 51) was a quantum-circuit simulation; dark-photon / axion searches: limits only. Writes HYPERID-VORTEX2-.json (new).",
+"M1_spin_inversion": {
+"(a) solid rod, non-magnetic, in external magnet": {
+"relax-steady": {
+"plain": 0.0,
+"AM": 0.0,
+"FM": 0.0,
+"PM": 0.0,
+"phase-locked": 0.0,
+"unsynced": 0.0
+},
+"relax-damped": {
+"plain": 0.983,
+"AM": 0.972,
+"FM": 0.034,
+"PM": 0.98,
+"phase-locked": 0.983,
+"unsynced": 0.001
+},
+"jumble": {
+"plain": 0.003,
+"AM": 0.001,
+"FM": 0.256,
+"PM": 0.006,
+"phase-locked": 0.003,
+"unsynced": 0.007
+},
+"stir": {
+"plain": 0.997,
+"AM": 0.999,
+"FM": 0.907,
+"PM": 0.994,
+"phase-locked": 0.997,
+"unsynced": 0.004
+}
+},
+"(a) solid rod of magnet material": {
+"relax-steady": {
+"plain": 0.0,
+"AM": 0.0,
+"FM": 0.0,
+"PM": 0.0,
+"phase-locked": 0.0,
+"unsynced": 0.0
+},
+"relax-damped": {
+"plain": 0.148,
+"AM": 0.15,
+"FM": 0.031,
+"PM": 0.145,
+"phase-locked": 0.148,
+"unsynced": 0.001
+},
+"jumble": {
+"plain": 0.002,
+"AM": 0.002,
+"FM": 0.237,
+"PM": 0.007,
+"phase-locked": 0.002,
+"unsynced": 0.026
+},
+"stir": {
+"plain": 0.275,
+"AM": 0.407,
+"FM": 0.904,
+"PM": 0.274,
+"phase-locked": 0.275,
+"unsynced": 0.002
+}
+},
+"(b) open tunnel (solenoid bore)": {
+"relax-steady": {
+"plain": 0.0,
+"AM": 0.0,
+"FM": 0.0,
+"PM": 0.0,
+"phase-locked": 0.0,
+"unsynced": 0.0
+},
+"relax-damped": {
+"plain": 1.0,
+"AM": 0.979,
+"FM": 0.034,
+"PM": 0.996,
+"phase-locked": 1.0,
+"unsynced": 0.001
+},
+"jumble": {
+"plain": 0.003,
+"AM": 0.001,
+"FM": 0.131,
+"PM": 0.006,
+"phase-locked": 0.003,
+"unsynced": 0.007
+},
+"stir": {
+"plain": 1.0,
+"AM": 1.0,
+"FM": 0.911,
+"PM": 0.996,
+"phase-locked": 1.0,
+"unsynced": 0.004
+}
+},
+"(c) hollow centre, solid outer": {
+"relax-steady": {
+"plain": 0.0,
+"AM": 0.0,
+"FM": 0.0,
+"PM": 0.0,
+"phase-locked": 0.0,
+"unsynced": 0.0
+},
+"relax-damped": {
+"plain": 0.983,
+"AM": 0.972,
+"FM": 0.034,
+"PM": 0.98,
+"phase-locked": 0.983,
+"unsynced": 0.001
+},
+"jumble": {
+"plain": 0.003,
+"AM": 0.001,
+"FM": 0.256,
+"PM": 0.006,
+"phase-locked": 0.003,
+"unsynced": 0.007
+},
+"stir": {
+"plain": 0.997,
+"AM": 0.999,
+"FM": 0.907,
+"PM": 0.994,
+"phase-locked": 0.997,
+"unsynced": 0.004
+}
+},
+"(c) solid centre in tunnel shell": {
+"relax-steady": {
+"plain": 0.0,
+"AM": 0.0,
+"FM": 0.0,
+"PM": 0.0,
+"phase-locked": 0.0,
+"unsynced": 0.0
+},
+"relax-damped": {
+"plain": 0.983,
+"AM": 0.972,
+"FM": 0.034,
+"PM": 0.98,
+"phase-locked": 0.983,
+"unsynced": 0.001
+},
+"jumble": {
+"plain": 0.003,
+"AM": 0.001,
+"FM": 0.256,
+"PM": 0.006,
+"phase-locked": 0.003,
+"unsynced": 0.007
+},
+"stir": {
+"plain": 0.997,
+"AM": 0.999,
+"FM": 0.907,
+"PM": 0.994,
+"phase-locked": 0.997,
+"unsynced": 0.004
+}
+},
+"(c) alternating segments": {
+"relax-steady": {
+"plain": 0.0,
+"AM": 0.0,
+"FM": 0.0,
+"PM": 0.0,
+"phase-locked": 0.0,
+"unsynced": 0.0
+},
+"relax-damped": {
+"plain": 0.506,
+"AM": 0.604,
+"FM": 0.03,
+"PM": 0.503,
+"phase-locked": 0.506,
+"unsynced": 0.001
+},
+"jumble": {
+"plain": 0.003,
+"AM": 0.001,
+"FM": 0.208,
+"PM": 0.006,
+"phase-locked": 0.003,
+"unsynced": 0.013
+},
+"stir": {
+"plain": 0.807,
+"AM": 0.918,
+"FM": 0.905,
+"PM": 0.807,
+"phase-locked": 0.807,
+"unsynced": 0.003
+}
+}
+},
+"M2_stochastic_resonance_SNR": {
+"relax (no noise, D=0.005)": "no hops (no switching; SNR undefined)",
+"jumble D=0.03": 6.4,
+"jumble D=0.06": 40.7,
+"jumble D=0.1": 34.2,
+"jumble D=0.2": 20.8,
+"jumble synced to the pitch (D=0.06, noise rises / falls with the signal)": 33.7,
+"jumble unsynced control (D=0.06)": 27.5
+},
+"M3_mixing_variance_left": {
+"relax-steady": {
+"plain": 0.4933,
+"AM": 0.4933,
+"PM": 0.4933,
+"phase-locked": 0.4933,
+"unsynced": 0.4933
+},
+"jumble": {
+"plain": 0.1061,
+"AM": 0.0726,
+"PM": 0.1061,
+"phase-locked": 0.1061,
+"unsynced": 0.0961
+},
+"stir": {
+"plain": 0.2865,
+"AM": 0.0628,
+"PM": 0.1061,
+"phase-locked": 0.2865,
+"unsynced": 0.1037
+}
+},
+"M3_core_variants": {
+"stable variant, relax drive": 0.4933,
+"unstable variant (Taylor vortices), relax drive": 0.5719
+},
+"M4_parametric_growth_per_cycle": {
+"relax-steady": {
+"plain": -0.0623,
+"AM": -0.0623,
+"FM": -0.0623,
+"phase-locked": -0.0623,
+"unsynced": -0.0623
+},
+"jumble": {
+"plain": -0.073,
+"AM": -0.073,
+"FM": -0.073,
+"phase-locked": -0.073,
+"unsynced": -0.073
+},
+"stir": {
+"plain": 0.251,
+"AM": 0.101,
+"FM": -0.0135,
+"phase-locked": 0.251,
+"unsynced": -0.0595
+}
+},
+"frequencies": {
+"5.82 Hz x0.5": {
+"f_Hz": 2.91,
+"proton_resonance_B_T": 6.83e-08,
+"below_earth_field": true,
+"M1_pi_pulse_s": 8.59,
+"M3_8_periods_s": 2.75,
+"M4_efold_s": null
+},
+"5.82 Hz x1": {
+"f_Hz": 5.82,
+"proton_resonance_B_T": 1.37e-07,
+"below_earth_field": true,
+"M1_pi_pulse_s": 4.3,
+"M3_8_periods_s": 1.37,
+"M4_efold_s": null
+},
+"5.82 Hz x2": {
+"f_Hz": 11.64,
+"proton_resonance_B_T": 2.73e-07,
+"below_earth_field": true,
+"M1_pi_pulse_s": 2.15,
+"M3_8_periods_s": 0.687,
+"M4_efold_s": null
+},
+"5.82 MHz x0.5": {
+"f_Hz": 2910000.0,
+"proton_resonance_B_T": 0.0683,
+"below_earth_field": false,
+"M1_pi_pulse_s": 8.59e-06,
+"M3_8_periods_s": 2.75e-06,
+"M4_efold_s": null
+},
+"5.82 MHz x1": {
+"f_Hz": 5820000.0,
+"proton_resonance_B_T": 0.137,
+"below_earth_field": false,
+"M1_pi_pulse_s": 4.3e-06,
+"M3_8_periods_s": 1.37e-06,
+"M4_efold_s": null
+},
+"5.82 MHz x2": {
+"f_Hz": 11640000.0,
+"proton_resonance_B_T": 0.273,
+"below_earth_field": false,
+"M1_pi_pulse_s": 2.15e-06,
+"M3_8_periods_s": 6.87e-07,
+"M4_efold_s": null
+},
+"7.83 Hz x0.5": {
+"f_Hz": 3.915,
+"proton_resonance_B_T": 9.19e-08,
+"below_earth_field": true,
+"M1_pi_pulse_s": 6.39,
+"M3_8_periods_s": 2.04,
+"M4_efold_s": null
+},
+"7.83 Hz x1": {
+"f_Hz": 7.83,
+"proton_resonance_B_T": 1.84e-07,
+"below_earth_field": true,
+"M1_pi_pulse_s": 3.19,
+"M3_8_periods_s": 1.02,
+"M4_efold_s": null
+},
+"7.83 Hz x2": {
+"f_Hz": 15.66,
+"proton_resonance_B_T": 3.68e-07,
+"below_earth_field": true,
+"M1_pi_pulse_s": 1.6,
+"M3_8_periods_s": 0.511,
+"M4_efold_s": null
+},
+"528 Hz x0.5": {
+"f_Hz": 264.0,
+"proton_resonance_B_T": 6.2e-06,
+"below_earth_field": true,
+"M1_pi_pulse_s": 0.0947,
+"M3_8_periods_s": 0.0303,
+"M4_efold_s": null
+},
+"528 Hz x1": {
+"f_Hz": 528.0,
+"proton_resonance_B_T": 1.24e-05,
+"below_earth_field": true,
+"M1_pi_pulse_s": 0.0473,
+"M3_8_periods_s": 0.0152,
+"M4_efold_s": null
+},
+"528 Hz x2": {
+"f_Hz": 1056.0,
+"proton_resonance_B_T": 2.48e-05,
+"below_earth_field": true,
+"M1_pi_pulse_s": 0.0237,
+"M3_8_periods_s": 0.00758,
+"M4_efold_s": null
+}
+},
+"core_variants": {
+"(a) solid rod stationary, outer rotating": "stable (no Taylor vortices; layers stay separate)",
+"(a) solid rod rotating, outer still": "unstable (Taylor vortices / spirals; strong mixing)",
+"(a) counter-rotating rod and outer": "unstable (Taylor vortices / spirals; strong mixing)",
+"(b) open tunnel, solid-body rotation": "stable (solid-body); axial flow-through: vortex breakdown above swirl ~0.6",
+"(c) hollow centre in solid rotating outer": "stable (no Taylor vortices; layers stay separate)",
+"(c) solid centre in tunnel shell (= a)": "unstable (Taylor vortices / spirals; strong mixing)",
+"(c) alternating segments": "mixed: unstable segments mix, stable segments separate (periodic along the length)"
+},
+"internal_solids": {
+"none (control)": {
+"heat_k_ratio": 1.0,
+"magnetic_stress_Pa": 0.0011,
+"mixing_relax": 0.4933,
+"nmr_inhom": 0.001
+},
+"magnetite / ferrofluid particles 5 vol%": {
+"heat_k_ratio": 0.67,
+"magnetic_stress_Pa": 302,
+"mixing_relax": null,
+"nmr_inhom": 0.01,
+"rf_heating": "absorbs kHz-MHz fields (PUBLIC hyperthermia class)"
+},
+"meteorite Fe-Ni pieces 5 vol%": {
+"heat_k_ratio": 0.689,
+"magnetic_stress_Pa": 107,
+"mixing_relax": null,
+"nmr_inhom": 0.05,
+"note": "also grinding media (ball-mill mechanochemistry, PUBLIC)"
+},
+"baffles / vanes": {
+"heat_k_ratio": 1.0,
+"magnetic_stress_Pa": null,
+"mixing_relax": 0.5719,
+"nmr_inhom": 0.001
+},
+"hex-weave mesh (the-OPEN weave)": {
+"heat_k_ratio": 1.0,
+"magnetic_stress_Pa": null,
+"mixing_relax": 0.6166,
+"nmr_inhom": 0.001,
+"note": "static mixer + filter"
+},
+"copper / diamond beads 10 vol% (heat)": {
+"heat_k_ratio": 0.799,
+"magnetic_stress_Pa": null,
+"mixing_relax": null,
+"nmr_inhom": 0.002
+},
+"piezo / tribo particles": {
+"note": "harvest uW/cm3 class from shear (PUBLIC order); no gain on mixing / heat / spin metrics"
+},
+"catalyst particles": {
+"note": "enables a reaction (no catalyst = no reaction); vortex raises mass transfer - gain only for a chemical goal"
+},
+"nucleation seeds": {
+"note": "enables crystallisation at lower supersaturation - gain only for a making goal"
+},
+"dielectric / photonic beads": {
+"note": "scatter light on the Rprism path unless index-matched: a loss for transmission (not kept for that path)"
+},
+"the crystals / PN-9A units": {
+"note": "payload (heat sources) cooled by the vortex; Taylor vortices raise wall heat transfer; not a stimulant"
+}
+},
+"solids_kept_measured_gain": [
+"magnetite / ferrofluid particles 5 vol%",
+"meteorite Fe-Ni pieces 5 vol%"
+],
+"force_path_map": {
+"centrifugal (inertia of matter held by EM bonds)": 395000.0,
+"pressure / viscous (EM: molecular collisions)": 62.8,
+"magnetic body force (EM, photon)": 30200.0,
+"buoyancy / weight (gravity, graviton theoretical)": 9810.0,
+"mutual gravity of 1 mm drops 1 mm apart (per m3 equiv.)": 3.49e-08,
+"chemical / bond forces (EM)": "set all bonding and shape: eV per bond",
+"strong (gluon)": "holds nuclei only (fm range); no role in the motion",
+"weak (W/Z)": "beta decay only; no role in the motion"
+},
+"force_path_residual": {
+"modeled": "all motion and bonding in M1-M4 and the vortex are explained by EM forces + inertia + gravity (models close by construction)",
+"residual": "0, expected zero unless measured otherwise; error bar from fifth-force limits: any new Yukawa force at >~40 um is below the gravity scale tested by Eot-Wash, and gravity itself is ~9e-14 of the inertial term here",
+"micro_black_holes": "LHC searches: none found (multi-TeV limits); a 10 TeV black hole would evaporate in ~4.8e-85 s (Hawking)",
+"wormholes": "traversable wormholes need exotic negative energy; no evidence; the 2022 Sycamore result was a quantum-circuit simulation of a holographic model",
+"dark_photon_axion": "searches set limits only; no detection"
+},
+"honest": [
+"effects depend on matching each drive to the system (resonance, Kramers rate, pump at 2 w0) - not on the number 5.82 / 7.83 / 528 itself; each frequency only sets wall time and the field needed",
+"unsynced controls lose in M1 and M4 (tables); in M2 noise helps up to an optimum then hurts; synced noise vs unsynced shown",
+"below Earth field (5.82 / 7.83 / 528 Hz proton resonance needs nT-uT): needs magnetic shielding",
+"residual force: zero expected; nothing here indicates a hidden particle, black hole or wormhole (the-OPEN kept)"
+],
+"tiers": {
+"C": "mixers, separators, NMR / sensors, heat",
+"M": "protective only",
+"P": "sealed: harmful or enrichment-relevant"
+},
+"candidates": [
+{
+"item": "FM-swept (adiabatic) drive with magnet-material core: robust spin inversion despite field inhomogeneity",
+"sealed": false
+},
+{
+"item": "synced-noise (jumble on the pitch) stochastic-resonance pickup",
+"sealed": false
+},
+{
+"item": "baffled / hex-weave stable vortex: separate layers + on-demand chaotic mixing",
+"sealed": false
+}
+],
+"pass2": "unchanged (M1 rows for two variants recomputed identically; all models seeded)"
+}

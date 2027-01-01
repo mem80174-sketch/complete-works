@@ -1,0 +1,8 @@
+# SAFE SUMMARY — (outward-safe; no secret, nuclear or military content)
+the project asked for a full re-check of everything since day one, plus the ideas for the stacked-carrier guide rail and the light-through-the-tube path.
+- **Rail:** a half-pipe, ceiling duct, closed round tunnel or slotted almost-closed tunnel can hold the whole stack of carriers (about 1.7 to 3.7 g sideways instead of 0.35 g) only if the wall rises to the top carrier. That lets a taller stack fill empty headroom (about 1.6x to 3.7x the carriers per length of a plain stack). Slots up to 0.44 carrier-diameters wide vent heat but keep at least 90 % of the hold; heat per carrier decides how tall you can go.
+- **Light:** a big "pilot" beam that steers many small beams helps (about 1.8x in the middle case) only because of the pointing, not because of extra power. Constant, burst or pulsed light carry the same capacity; burst saves laser energy. Coatings and prisms matter at bends, not on a straight shot. Gel-filled dimples act as tiny lenses.
+- **Ricochet** is a safety catcher, not a driver, and is not needed when the aim is good.
+- **Open:** carrier speed and payload per carrier (so absolute throughput is still open); many bench tests.
+- Nearest public art: laser-link pilot-beacon systems, prism wavelength multiplexers, honeycomb light baffles, microlens arrays, ring and ideal-diode power buses, series isolation valves, lens-chain and capsule-tube patents. the filings already disclose the cup + rail + ricochet and light + carrier ideas.
+All numbers are free-screen estimates with assumed inputs; nothing was filed, sent or paid.

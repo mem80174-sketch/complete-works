@@ -1,0 +1,9 @@
+# INCLUSION MATRIX - REFINERY BYPRODUCTS RECOVERY LINE (Dec 26, 2026)
+
+| Idea ID | Verbatim Words (the project) | Earliest ID & Date | Where Included | Sims & Tests | Status | PUBLIC Flag | Wording Fixes |
+|---|---|---|---|---|---|---|---|
+| HOILGRAPH26 | 'Battery-grade synthetic graphite (from petroleum needle coke / heavy bottoms + linking to #451 coal-tar needle coke)' + 'modular stop-point' |, (2026-12-26) | RESULTS Sec 3, Schematic, Combine NEWK | sim_B1_synthetic_graphite; test_02-05, test_11-12 | Included & verified | the (specific combination); standard Acheson/inductive furnaces PUBLIC | None |
+| HOILPCF26 | 'Pitch-based carbon fiber (from heavy bottoms / pitch)' |, (2026-12-26) | RESULTS Sec 4, Schematic, Combine NEWK | sim_B2_pitch_carbon_fiber; test_02, test_06-07, test_11-12 | Included & verified | the (disjoint refinery integration); generic melt-spinning PUBLIC | Sized to realistic 8% disjoint slip-stream (887-2,311 t/yr) |
+| HOILVNI26 | 'Vanadium & Nickel recovery (heavy crude ash / spent catalyst)' + 'front-door brine/mesh + back-door resid/ash' + '?' |, (2026-12-26) | RESULTS Sec 5, Schematic, Combine NEWK | sim_B3_vanadium_nickel; test_08-09, test_11-12 | Included & verified | the (dual-door + on-site H2SO4 integration); generic acid leaching PUBLIC | None |
+| HOILLACE26 | 'Lanthanum & Cerium recovery (spent FCC catalyst + dodging hazardous disposal fees)' |, (2026-12-26) | RESULTS Sec 6, Schematic, Combine NEWK | sim_B4_lanthanum_cerium_ecat; test_09-10, test_14 | Included & verified | the (shared H2SO4 + 600 C ceramic nanofilter integration); generic E-cat leach PUBLIC | Framed honestly at 13.5-64.8 t/yr REO ($0.10M-$1.29M/yr) |
+| BUNDLE65 | '[card@33521]' | CARD@2026-12-26-byproducts (2026-12-26) | RESULTS header, Unified Filing Scope | sim_B5_integrated_tiers; test_12-13 | Applied | the instruction | None |

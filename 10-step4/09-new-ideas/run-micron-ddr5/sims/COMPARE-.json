@@ -1,0 +1,164 @@
+{
+  "run": "",
+  "when": " (America/Los_Angeles)",
+  "label": "derived compilation from public Micron PR + existing sims; no new physics; no invented figures",
+  "micron": {
+    "official_pr": "https://www.micron.com/about/press/news/micron-expands-ai-pc-memory-portfolio",
+    "title": "Micron Expands AI PC Memory Portfolio With Industry’s First 1-Gamma 64GB DDR5 CSODIMM and CUDIMM Modules",
+    "date_published": "December 1, 2026",
+    "dateline": "BOISE, Idaho",
+    "forms": [
+      "64GB DDR5 CSODIMM (notebook)",
+      "64GB DDR5 CUDIMM (desktop)"
+    ],
+    "process": "1γ (1-gamma) DRAM",
+    "launch_rate_MTs": 8000,
+    "planned_rate_MTs": [
+      8800,
+      9200
+    ],
+    "capacity_GB_per_module": 64,
+    "notebook_max_GB_published": 128,
+    "desktop_max_GB_published": 256,
+    "dies": "footnote 2: 64GB 32Gb (32-gigabit) 1γ CSODIMM vs 64GB 32Gb 1β CSODIMM",
+    "clock_driver": "integrated client clock driver (CKD)",
+    "power_claim": "more than 20% lower than previous-generation modules",
+    "power_footnote": "GSAT, 64GB 32Gb 1γ CSODIMM at 8,000 MT/s vs 64GB 32Gb 1β CSODIMM at 7,200 MT/s, current Intel platform. No equivalent CUDIMM comparison published. No absolute watts, VDD, pJ/bit published.",
+    "speed_footnote": "9,200 vs 7,200 MT/s = up to 28% faster than current 1β 64GB modules",
+    "status": "sampling with OEMs and ecosystem partners at 8,000 MT/s",
+    "price": "not announced",
+    "voltage": "not published in this PR",
+    "timings_latency": "not published in this PR",
+    "absolute_power_W": "not published",
+    "bandwidth_GBs_derived_jedec_64bit": {
+      "8000": 64.0,
+      "8800": 70.4,
+      "9200": 73.6,
+      "note": "DERIVED: Micron published MT/s only. Peak module bandwidth = MT/s × 8 bytes (JEDEC DDR5 64-bit module) / 1000 = decimal GB/s. Not a Micron-published GB/s figure."
+    },
+    "secondary_sources": [
+      {
+        "url": "https://www.storagereview.com/news/micron-64gb-ddr5-cudimm-csodimm-8000-mts-1-gamma-9200-mts-planned",
+        "points": "repeats official figures; notes 2x CSODIMM notebook / 4x CUDIMM desktop; no price, GA, or 8800/9200 timing; no named platforms"
+      },
+      {
+        "url": "https://wccftech.com/microns-1γ-ddr5-modules-sampling-64-gb-cudimm-csodimm-memory-9200-mtps/",
+        "points": "says modules will be available next year via OEM/partners; notes Crucial consumer brand ended last year"
+      }
+    ]
+  },
+  "his_items_used": {
+    "7": "Prism optical memory / HBM stack",
+    "8": "TwinPath (0/1 split paths)",
+    "9": "HoldGate latch / storage at the top",
+    "11": "Base, interposer and package board for HBM and GPU",
+    "36": "CPU plus core",
+    "44": "Tiers for selling, from components up to full equipment",
+    "46": "Optical-store read-out",
+    "104": "System-wide distributed cooling (includes optical HBM / prism memory)",
+    "147": "Store-capacity / compress-to-minimum then fill, condense, repeat",
+    "memory_cooling_layer": "PN-9A / crystal unit claim 7 area; ladder option C hybrid bond, M/P tunnel+core",
+    "cutdowns": "small device, edge card, laptop hook-ups, narrow-bus 1–1080 bits",
+    "cpu_package": "Optical CPU package that can keep DDR5",
+    "378": "Plug-in memory stick (DIMM-form) lowest C-tier buyer option (ADOPTED  card answer ; unmodeled; needs a sim; not filed)"
+  },
+  "existing_sim_figures": {
+    "source_ladder": "/workspace/legal/09-new-ideas/fresh-sim-2026-11-16/PRODUCT-LADDER.md and results/cmp_perkw_tables.md",
+    "gen1_cheapest_value_T1_edge_C": {
+      "TBs": 9.9,
+      "kW": 0.4,
+      "TBs_per_kW": 24.8,
+      "label": "sim, C Commercial"
+    },
+    "gen1_cheapest_value_T1_edge_P": {
+      "TBs": 15.6,
+      "kW": 0.56,
+      "label": "sim, P Private (same SKU family, not a cut-down)"
+    },
+    "small_device_gen2near": {
+      "TBs": 9.6,
+      "W": 143,
+      "cap_W": 150,
+      "label": "quoted from shapes job seed 3203, not rerun in merged model"
+    },
+    "small_device_300W": {
+      "TBs": 24.0,
+      "W": 301,
+      "label": "quoted, not rerun"
+    },
+    "edge_card_gen1": {
+      "TBs": 27.6,
+      "kW": 1.12,
+      "label": "sim, merged model"
+    },
+    "laptop_150W_C_speedmax": {
+      "TBs": 8.0,
+      "x_per_kW": 8.8,
+      "note": "screen, t2_small_stacks_screen.md; G2 flagged (<2048-bit floor issue on one row)"
+    },
+    "laptop_150W_C_G2free": {
+      "TBs": 7.0,
+      "x_per_kW": 7.7,
+      "wall_kW": 0.1226,
+      "note": "1 tower, 3584 bits, cap 150 W; screen not a picked SKU"
+    },
+    "optical_cpu_ddr5_kept_latency": {
+      "cut_pct": "13-22% (p50 17%, about 21 ns)",
+      "anchors_ns": "115-129 ns public DRAM (Chips and Cheese)",
+      "source": "FRESH-SIM-REPORT.md / PRODUCT-LADDER §19"
+    },
+    "optical_cpu_towers_latency": {
+      "cut_pct": "18-28% (p50 23%, about 28 ns)",
+      "source": "same"
+    },
+    "optical_cpu_bw_gen1_2x1024": {
+      "TBs": 4.61,
+      "tower_W": 128,
+      "package_W": 628,
+      "vs": "7.5x EPYC 12-channel DDR5-6400 614 GB/s public baseline"
+    },
+    "latch_link_energy_gen1": {
+      "gated_pJb": 0.22,
+      "ungated_pJb": 0.267,
+      "note": "link energy vs ungated laser, not vs a DDR5 DIMM"
+    },
+    "hbm2_public_energy_anchor": {
+      "pJb": 2.72,
+      "note": "published HBM2 used in IDEA-PRISM-OPTICAL-STACK.md; not Micron's new client module"
+    },
+    "hbm_cooling_ladder": {
+      "none_C": "95-145 C (4x refresh)",
+      "C_hybrid_bond": "49-63 C",
+      "MP_tunnel_core": "~32 C (1x refresh)",
+      "source": "BUILD-CHAIN-LADDER-"
+    },
+    "cutdown_cost": "not yet modelled",
+    "store_147_capacity_GB": "no invented GB/TB capacity number on file"
+  },
+  "derived_ratios_bandwidth_only": {
+    "note": "DERIVED raw-bandwidth ratios, not like-for-like. Micron 8000 MT/s module = 64.0 GB/s derived. The figures are optical-package or cut-down package bandwidths, not DIMM bandwidths, and at much higher package power.",
+    "micron_module_GBs_8000": 64.0,
+    "his_150W_C_G2free_GBs": 7000.0,
+    "ratio_150W_C_G2free_vs_one_module": 109.375,
+    "his_small_device_GBs": 9600.0,
+    "ratio_small_device_vs_one_module": 150.0,
+    "his_T1_C_gen1_GBs": 9900.0,
+    "ratio_T1_C_vs_one_module": 154.6875
+  },
+  "verdicts": {
+    "capacity_per_module": "unknown / not like-for-like (no GB-per-DIMM figure for the items)",
+    "bandwidth": "ahead on raw package/link TB/s (sim) with a hard class caveat; not a module-to-module win",
+    "power_energy_per_bit": "unknown vs Micron (Micron published no watts or pJ/bit)",
+    "latency": "unknown as a DIMM-class part; the CPU-package sim shows a DRAM-path cut when DDR5 is kept or when on-package towers are used",
+    "form_factor_dropin": "adopted as a buyer option (#378,  card answer) but unmodeled — no CUDIMM/CSODIMM SKU figures; needs a sim. Only public bar: Micron 64–74 GB/s per module (derived).",
+    "cost": "unknown (Micron price not announced; the cut-down costs not modelled)"
+  },
+  "updated": "2026-12-01 after  America/Los_Angeles",
+  "note_": "accepted the tier only: ''. No invented figures. Implementation options remain sealed.",
+  "note__fitcheck": "Existing #7 / PPA-FS-A / PN-8E1 cut-downs do not fit a DDR5 DIMM/SODIMM/CAMM2 slot as-is (power and protocol fail; board envelope fails for large packages; height unmodeled). No #378 SKU figures invented. Queued as FULL-RUN-QUEUE- Q55 per ; run starts only when.",
+  "queue": {
+    "item": "Q55",
+    "source": "",
+    "start": "only when"
+  }
+}

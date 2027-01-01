@@ -1,0 +1,173 @@
+{
+"what": " CATCH / DETECTION PLACEMENT ('fishing') (the words , , read in full: something that hits in between like fishing as things pass by;\na focal point or much more area; when things spin it is the very outside or inside that spins best - like running the pool edges to make a fast whirlpool, or things\nthat spin at centre; likely found outside, maybe a long band all around, or inside). Placements: (a) centre focal point / core, (b) long outer band, (c) shear /\nboundary layers between counter-rotating layers, (d) large-area / full-volume vs a small focal point. Each with the core variants, internal solids, magnetic\npatterns and frequency sync (HYPERID-VORTEX4). Measures catch rate (equal probe area), signal-to-noise and the force-map residual.\nPUBLIC: Rankine vortex (v = G r / 2 pi a^2 inside, G / 2 pi r outside); Burgers vortex v = G / 2 pi r (1 - exp(-r^2 / rc^2)), peak at r ~1.12 rc; solid-body v = W r;\nTaylor-Couette shear peaks at the walls in counter-rotation; wall-driven spin-up (Ekman) time ~ H / sqrt(nu W) (Greenspan & Howard 1963); heavy particles drift\nout and light ones (bubbles) drift in (centrifugal / Stokes drift, u_r = tau_p (rho_p - rho_f)/rho_f v^2 / r); shear encounter rate beta = (4/3) G d^3 per pair\n(Smoluchowski 1917); lock-in detection noise falls with sqrt(bandwidth); detector-volume scaling: rate of weakly coupled particles ~ target mass x time\n(LZ / XENONnT practice). Writes CATCH-PLACEMENT-.json (new).",
+"catch_rate_per_probe_area": {
+"Rankine (a = 0.2 R)": {
+"(a) centre focal (r < 0.1 R)": {
+"neutral": 0.253,
+"heavy": 0.003,
+"light": 7.61,
+"shear_encounters": 0.0,
+"area_share": 0.01
+},
+"(b) outer band (0.9-1.0 R)": {
+"neutral": 0.211,
+"heavy": 0.261,
+"light": 0.064,
+"shear_encounters": 0.045,
+"area_share": 0.191
+},
+"(c) shear layer (0.5-0.6 R, Couette inner wall)": {
+"neutral": 0.365,
+"heavy": 0.361,
+"light": 0.139,
+"shear_encounters": 0.135,
+"area_share": 0.11
+},
+"(d) full volume": {
+"neutral": 0.422,
+"heavy": 0.253,
+"light": 1.726,
+"shear_encounters": 0.162,
+"area_share": 1.0
+}
+},
+"Burgers (rc = 0.2 R)": {
+"(a) centre focal (r < 0.1 R)": {
+"neutral": 0.372,
+"heavy": 0.0,
+"light": 23.617,
+"shear_encounters": 0.128,
+"area_share": 0.01
+},
+"(b) outer band (0.9-1.0 R)": {
+"neutral": 0.33,
+"heavy": 0.48,
+"light": 0.01,
+"shear_encounters": 0.149,
+"area_share": 0.191
+},
+"(c) shear layer (0.5-0.6 R, Couette inner wall)": {
+"neutral": 0.571,
+"heavy": 0.481,
+"light": 0.031,
+"shear_encounters": 0.444,
+"area_share": 0.11
+},
+"(d) full volume": {
+"neutral": 0.595,
+"heavy": 0.319,
+"light": 3.352,
+"shear_encounters": 0.46,
+"area_share": 1.0
+}
+},
+"solid-body / wall-driven pool": {
+"(a) centre focal (r < 0.1 R)": {
+"neutral": 0.05,
+"heavy": 0.011,
+"light": 0.136,
+"shear_encounters": 0.011,
+"area_share": 0.01
+},
+"(b) outer band (0.9-1.0 R)": {
+"neutral": 0.95,
+"heavy": 2.059,
+"light": 0.272,
+"shear_encounters": 0.022,
+"area_share": 0.191
+},
+"(c) shear layer (0.5-0.6 R, Couette inner wall)": {
+"neutral": 0.55,
+"heavy": 0.264,
+"light": 0.701,
+"shear_encounters": 0.273,
+"area_share": 0.11
+},
+"(d) full volume": {
+"neutral": 0.5,
+"heavy": 0.5,
+"light": 0.5,
+"shear_encounters": 0.062,
+"area_share": 1.0
+}
+},
+"counter-rotating Couette (0.5-1.0 R)": {
+"(a) centre focal (r < 0.1 R)": "no fluid there (solid core / gap)",
+"(b) outer band (0.9-1.0 R)": {
+"neutral": 0.881,
+"heavy": 1.31,
+"light": 0.569,
+"shear_encounters": 0.003,
+"area_share": 0.191
+},
+"(c) shear layer (0.5-0.6 R, Couette inner wall)": {
+"neutral": 0.299,
+"heavy": 0.249,
+"light": 0.34,
+"shear_encounters": 0.014,
+"area_share": 0.11
+},
+"(d) full volume": {
+"neutral": 0.453,
+"heavy": 0.529,
+"light": 0.389,
+"shear_encounters": 0.006,
+"area_share": 0.75
+}
+}
+},
+"area_vs_focal": {
+"rule": "uniform signal + uniform background: SNR ~ sqrt(collecting area) -> full volume beats a focal point; a focal point wins only if the signal is concentrated there by C > sqrt(A_total / A_focal)",
+"rows": {
+"focal 1 % area, no concentration": 0.1,
+"focal 1 %, light things concentrated 20x at core": 2.0,
+"full volume": 1.0
+}
+},
+"lockin_snr_gain": {
+"1000 Hz -> 1 Hz bandwidth": 31.6,
+"100 Hz -> 0.1 Hz bandwidth": 31.6,
+"10000 Hz -> 1 Hz bandwidth": 100.0
+},
+"spin_up_s": {
+"pool H 2 m, W 0.5 rad/s": 2828,
+"container H 0.2 m, W 60 rad/s": 25.8
+},
+"core_variants": {
+"(a) solid rod": "removes the free-vortex core: fastest flow at the rod surface if the rod spins (placement a moves to the rod skin)",
+"(b) open tunnel": "light things / bubbles collect in the tunnel axis: centre catch for light things",
+"(c) swapped / segments": "outer solid drives the edge band (pool case); segments make many shear layers (placement c repeated along the length)"
+},
+"internal_solids": {
+"magnetite / Fe-Ni particles": "a magnetic-gradient probe catches them anywhere (magnetic capture); with stir drive they follow the rotating field",
+"baffles / mesh": "break the core: more shear layers, less core speed",
+"no solids": "control"
+},
+"uncoupled_things": "weakly coupled things (dark-matter candidates, neutrinos) do not follow the vortex: their rate depends on target mass x time, not on placement in the flow; spinning only adds noise - for those, the best catch is the largest quiet target with the spin off",
+"findings": [
+"free / Rankine / Burgers vortex: carried things pass fastest near the core radius (placement a) - the \"inside\"",
+"wall-driven / solid-body: fastest at the outer band (placement b) - the pool and \"long band all around\"",
+"heavy things gather at the outer band and light things at the core (table: heavy / light columns); place the catch where the target kind collects",
+"counter-rotating layers: the most encounters (Smoluchowski shear) at the walls / shear layers (placement c)",
+"full volume beats a focal point unless the target is concentrated (area rule); syncing the readout to the drive (lock-in) raises SNR by sqrt(bandwidth ratio)"
+],
+"force_residual": "0 (force-path map in HYPERID-VORTEX4: EM + inertia + gravity explain the motion); expected zero unless measured otherwise",
+"tiers": {
+"C": "separators, samplers, sensors",
+"M": "none",
+"P": "sealed if harmful"
+},
+"options_kept": [
+"(a) centre focal (r < 0.1 R)",
+"(b) outer band (0.9-1.0 R)",
+"(c) shear layer (0.5-0.6 R, Couette inner wall)",
+"(d) full volume",
+"(a) solid rod",
+"(b) open tunnel",
+"(c) swapped / segments",
+"magnetite / Fe-Ni particles",
+"baffles / mesh",
+"no solids"
+],
+"pass2": "unchanged (profiles recomputed identically)"
+}

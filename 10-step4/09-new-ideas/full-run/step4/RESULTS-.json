@@ -1,0 +1,914 @@
+{
+  "now": " (America/Los_Angeles)",
+  "n_messages": 5093,
+  "n_supp": 944,
+  "n_rows": 428,
+  "n_knobs": 29,
+  "n_pub": 30,
+  "n_reg": 13,
+  "concentration": 0.1514,
+  "maxshare": 0.226,
+  "threshold": 0.5376769498085862,
+  "tests": {
+    "1": {
+      "test": 1,
+      "title": "Echo chamber (high-finesse cavity / light-knot ring) + prism color split + more lights",
+      "the": " echo chamber / afterimage;  \"\"",
+      "worst": "ASD 73.1 am/rtHz (shot 5.79 zm, SQL 73.1 am); F 3.3e+05, ~1.1e+05 bounces, band 2.27e+05 Hz; after 1 s: 73.1 am",
+      "mid": "ASD 73.1 zm/rtHz (shot 33.8 ym, SQL 73.1 zm); F 1.9e+06, ~6e+05 bounces, band 398 Hz; after 1 h: 1.22 zm",
+      "best": "ASD 2.31 zm/rtHz (shot 1.72 ym, SQL 2.31 zm); F 2.3e+06, ~7.4e+05 bounces, band 322 Hz; after 1 yr: 4.11e-25 m",
+      "sources": [
+        "Q68",
+        "REMPE1992",
+        "SQL",
+        "TSE2019",
+        "VAHL2016",
+        "LIGO",
+        "HOLO2016"
+      ],
+      "test_result": "PASS",
+      "finding": "More hold = more bounces = lower shot noise, but the narrower band (fc) and radiation pressure (SQL) take over; the best stack is SQL-limited at 2.31 zm/rtHz (1 kg, 1 kHz) vs aLIGO design 16 zm/rtHz and Holometer 2.1e-18 (single) / 2.1e-20 m/rtHz (cross-correlated). Long averaging of a steady narrowband signal reaches 4.11e-25 m in a year (first-order, before Test 5 floors).",
+      "notes": "Prism color split = more total power through independent colors: same as more power for shot noise (1/sqrt(P)); it does not lower the SQL. Mid uses Rempe-class F 1.9e6 at 0.1 m (tau ~200 us, close to the Q68 crystal-ring 247 us)."
+    },
+    "2": {
+      "test": 2,
+      "title": "Enclosing geometry: shrunken all-in-one crystal cavities around the focus vs reverse; superfluid vs solid crystal",
+      "the": " \"\"",
+      "worst": "N=1 big cavity, 1 kg: SQL 2.31 zm/rtHz",
+      "mid": "N=26 shrunken cavities sharing 1 kg (each 11.8 zm/rtHz), combined 2.31 zm/rtHz",
+      "best": "N=100 cavities, combined 2.31 zm/rtHz; plus cross-correlation between groups (Holometer method) and cooling 300 K -> 1.5 K cuts thermal amplitude to 0.0707 x",
+      "sources": [
+        "SQL",
+        "HOLO2016",
+        "COLE2013",
+        "HE4SURF"
+      ],
+      "test_result": "PASS",
+      "finding": "For a fixed total crystal mass, shrinking and stacking N cavities around the point gives the SAME quantum floor as one big cavity (each is sqrt(N) worse, averaging N gives sqrt(N) back). What it adds: many independent views to cross-correlate (rejects uncorrelated noise, the Holometer trick), redundancy, and 3-D coverage. Inside-vs-outside (vice versa) gives the same floor; it changes which part moves, not the limit.",
+      "notes": "PUBLIC comparison only, not the mat: a superfluid-helium mirror surface has thermal ripple ~sqrt(kT/gamma) = 240 pm per mode at 1.5 K, far worse than a solid crystal mirror, so solid crystal is the enclosure; crystalline coatings cut Brownian noise up to ~10x (Cole 2013). The computing mat ( / ) is scored as the trigger / read-out / reconstruction unit in Tests 9-10, not as a mirror."
+    },
+    "3": {
+      "test": 3,
+      "title": "Electron / particle tracer probes, offset-angle streaks, software back-tracing to the source",
+      "the": " \"electrons ... \";  \"\"",
+      "worst": "1 eV electron: lambda 1.23 nm; best scale probed at backscatter hbar/2p ~ 97.6 pm",
+      "mid": "300 keV electron: lambda 1.97 pm; ptychography (software reconstruction) reaches < 20 pm, limited by atom vibration (Chen 2021)",
+      "best": "20 GeV (SLAC 1968): lambda 62 am, backscatter scale 4.93 am; LHC 13.6 TeV: lambda 91.2 zm (~0.1 am)",
+      "sources": [
+        "SLAC1969",
+        "LHC",
+        "CHEN2021",
+        "CODATA"
+      ],
+      "test_result": "PASS",
+      "finding": "The offset-angle tracer is how SLAC found quarks: the angle of the glance gives the momentum transfer q, and the structure scale is hbar/q. Shooting straight back (backscatter) gives the largest q, so the \"shooting back\" is the best angle. Software back-tracing locates the vertex (where it hit) to the tracker resolution (micrometers, Test 10); it cannot put in detail finer than the probe wave. 1 am needs 1.24 TeV (hc/E) or 197 GeV (hbar c/E).",
+      "notes": "Information limit: detail below the probe wavelength is not written into the scattered data, so no reconstruction recovers it. Electron ptychography (software) is the real \"calculate down\" champion and stops at ~20 pm because the atoms themselves jitter."
+    },
+    "4": {
+      "test": 4,
+      "title": "Charge-flipping dot capsule as a particle-bunch probe; same / opposite charge ricochet; two-beam and three-body (cue-ball) hits",
+      "the": " \"fire a dense capsule ... \";  \"\"",
+      "worst": "tabletop bunch: density needs_measurement; three-body rate needs_measurement (no tabletop three-beam data found)",
+      "mid": "LHC design L 1e34: pair collisions 7.81e+08 /s; three-body (cue-ball) hits 0.16 /s (sim: P3 = n sigma l = 2e-10)",
+      "best": "LHC 2018 peak 2.1e34: pair 1.64e+09 /s; three-body 0.335 /s; real three-hit analog: CMS triple J/psi from triple parton scattering inside one collision",
+      "sources": [
+        "LHC",
+        "ATLASXS",
+        "CMS3JPSI",
+        "CHARGEX",
+        "CODATA"
+      ],
+      "test_result": "PASS",
+      "finding": "No built object is attometer-sized (an atom is ~2e5 am), so the \"dots\" have to be particles. A particle cannot flip its own charge (charge is conserved), but a dot can release charge: H- -> p charge exchange (95% laser stripping at SNS) or pair creation (e+ e-) gives opposite charges that bend opposite ways. That is real and public. The ricochet angle again maps to momentum transfer; a third hit does not lower the resolution floor, which is set by the total collision energy.",
+      "notes": "Three-body rate uses LHC design bunch numbers and the ATLAS 78.1 mb cross section (first-order, assumes independent hits)."
+    },
+    "5": {
+      "test": 5,
+      "title": "Repeat-and-darken (pencil): averaging gain and its limits",
+      "the": " \"\"",
+      "worst": "systematics floor 1e-2 of one shot (sweep, sim value): gain stops at ~100x after ~10000 repeats",
+      "mid": "floor 1e-4 (sweep): gain stops at ~1e4x after ~1e+08 repeats",
+      "best": "floor 1e-6 (sweep): ~1e6x after ~1e+12 repeats; random (noise-like) signals average only as N^1/4 by cross-correlation: Holometer 2e8 spectra -> 119x predicted, 100x measured (2.1e-18 -> 2.1e-20)",
+      "sources": [
+        "HOLO2016"
+      ],
+      "test_result": "PASS",
+      "finding": "The pencil is signal averaging: noise drops as 1/sqrt(N) until drift, systematics or correlated noise set a floor; after that more passes add nothing. For noise-like targets (Planck-noise models) the gain is only N^1/4.",
+      "notes": "Floors are a sweep, not measured; real floors are needs_measurement for any build."
+    },
+    "6": {
+      "test": 6,
+      "title": "Weak-value amplification and localization as the real calculate-down tools",
+      "the": " \"\";  \"amplifier capsule that amplifies\";  fade capsule dots",
+      "worst": "localization: 250 nm spot, 100 photons -> 25 nm center precision",
+      "mid": "1e4 photons -> 2.5 nm; MINFLUX ~1 nm measured; weak values ~1 Angstrom (Hosten-Kwiat 2008)",
+      "best": "weak-value beam deflection: 20 fm travel / 560 frad measured (Dixon 2009); 1e6 photons -> 250 pm localization",
+      "sources": [
+        "HK2008",
+        "DIXON2009",
+        "MINFLUX"
+      ],
+      "test_result": "PASS",
+      "finding": "These LOCATE a known thing (a center, a tilt) far below the wavelength; they do not RESOLVE unknown structure below it. The on/off \"fade capsule dots\" match the 2014 Nobel super-resolution trick (switching emitters on and off so each is located alone), which is public.",
+      "notes": "Weak values trade most photons for a bigger shift; they do not beat the shot-noise limit per photon used."
+    },
+    "7": {
+      "test": 7,
+      "title": "Eye tech (#285) and tongue tech () as read-out / sensing channels",
+      "the": " \".\"; #285 eye-like sensing;  tongue \"\"",
+      "worst": "eye tech tapetum double pass, single-pass absorption 0.5 -> 0.75: shot-noise gain 1.22x; tongue: environment / contamination watch, no displacement gain",
+      "mid": "absorption 0.7 -> 0.91: gain 1.14x; mantis-shrimp polarization channel feeds the weak-value post-selection (Test 6); compound array = many pixels for localization",
+      "best": "absorption 0.9 -> 0.99: gain 1.05x; tongue-type chemical sensing flags mirror contamination / outgassing that raise the Test 5 floor (rate needs_measurement)",
+      "sources": [
+        "TINSLEY2016",
+        "MINFLUX"
+      ],
+      "test_result": "PASS",
+      "finding": "Eye tech helps as better light collection, polarization and many-pixel read-out (small, real gains). Tongue tech helps as a watchdog for the conditions that create systematics. Neither adds resolution below the probe wavelength. A human eye is not a useful detector here (single photons seen only 51.6% of the time).",
+      "notes": "Read-out efficiency enters as 1/sqrt(eta)."
+    },
+    "8": {
+      "test": 8,
+      "title": "Planck-scale reach: energy vs black-hole limit; dispersion; holographic noise; tabletop test",
+      "the": "- Planck questions and the full stack",
+      "worst": "probe route: lambda = Planck length needs 7.7e+28 eV (7.7e+19 GeV), 5.6e+15 x the LHC; at that energy the probe region collapses (black-hole limit). Dispersion in the best echo (247 us hold): delay 2e-32 s for 1 eV color spread vs attosecond clocks (1e-18 s): short by ~5e+13",
+      "mid": "holographic-noise model, shrunken 0.1 m stack, 2 kW, 15 dB squeezing: signal 17.4 ym/rtHz, time to SNR 1: 24.7 yr (model already excluded by Holometer)",
+      "best": "5 m (GQuEST-size) 2 kW 15 dB: 1.73 h; calibration check: our formula gives 3.63 h for the Holometer (39 m, no squeezing) vs 145 h used for a 5.1 sigma exclusion (consistent)",
+      "sources": [
+        "CODATA",
+        "LHC",
+        "FERMI2009",
+        "VAS2013",
+        "HOLO2016",
+        "GQUEST"
+      ],
+      "test_result": "PASS",
+      "finding": "Seeing the Planck length with a probe needs ~1e19 GeV-class energy, about a million billion times the LHC, and the black-hole limit blocks it. Dispersion: GRB 090510 already rules out linear effects up to 1.2-7.6 x the Planck energy; a tabletop echo chamber is ~14 orders short. The one real tabletop route is noise-correlation (Holometer / QUEST / GQuEST): it can test SPECIFIC Planck-noise models. Shrinking the stack HURTS here because the predicted signal grows with arm length.",
+      "notes": "Holographic-noise PSD = lP R^2/(sqrt(pi) c) (Holometer eq. 1); band taken as 18% of the free spectral range, as in the Holometer analysis (700 kHz of 3.8 MHz)."
+    },
+    "9": {
+      "test": 9,
+      "title": "The superfluid computing mat (HBM GPU + rack parts + rack + fluid/mat as one unit, power in only) as the in-mat trigger, data-acquisition and reconstruction brain",
+      "the": " \"?\";  \" ... both the trigger and measure ... super fluid pc with syldrun\";  \"all it needs is power ... \";  /  (fluid is the rack, super and tiny sizes)",
+      "worst": "hardware-trigger class (FPGA L1: 40 MHz in, ~3.8 us decision, CMS); probe it can release on its own supply: ~1 V class -> 1 eV electron, lambda 1.23 nm (atom scale, not attometer)",
+      "mid": "GPU-trigger class (LHCb Allen: 40 Tbit/s, 30 MHz, tracks + vertices + displaced vertices on ~500 GPUs) done inside the mat: real-time vertex back-tracing, averaging (Test 5) and localization fits (Test 6); Syldrun (HSYLCTL1) as calibration / timing control only",
+      "best": "in-mat accelerator to reach 1 am (1.24 TeV): ~1.46 km of chip-class gradient (850 MeV/m) or ~31.8 m of plasma gradient (39 GeV/m, BELLA); the mat can time and count it, the energy comes from acceleration length x gradient, not trigger size",
+      "sources": [
+        "CMSL1",
+        "ALLEN",
+        "DLA",
+        "BELLA",
+        "CODATA"
+      ],
+      "test_result": "PASS",
+      "finding": "Yes, the mat can be the trigger, the measure and the brain in one unit; that is a strong fit (trigger timing, data flow and reconstruction are exactly what GPU/FPGA triggers do). Triggering \"small\" is possible in timing and in count (single releases), but the size it can SEE is set by the released particle's energy/wavelength: power-supply-class voltages give ~nm waves. Software in the mat cannot add detail that is not in the data.",
+      "notes": "The mat definition is kept as in the words ( /  /  / ). Its internals (\"I forget how I did that part\", ) and throughput are needs_measurement; no TB/s or utilization number is assigned (HSYLCTL1 rule). PUBLIC comparison parts, NOT the mat: superfluid-helium electron bubbles (~1.9 nm, ~1 eV barrier), He-4 vortex core ~0.1 nm, HeRALD 145 eV threshold."
+    },
+    "10": {
+      "test": 10,
+      "title": "The mat as active target AND tracker (measuring happens inside it)",
+      "the": " \"\" (two readings kept: \"track\" = the fluid is the tracker; \"rack\" =  rack fluid, the fluid is the whole rack);  \"\"",
+      "worst": "liquid TPC class: 3 mm pitch, 600 um drift, noise ~300-400 electrons (PUBLIC comparison)",
+      "mid": "bubble chamber class: ~40 um (PUBLIC comparison); the mat's own fluid sensing: needs_measurement",
+      "best": "if the mat's transistor layer is built as monolithic pixels: ~5 um position, >99% efficiency (ALPIDE precedent); HeRALD-type quantum-evaporation readout: 145 eV threshold (PUBLIC comparison)",
+      "sources": [
+        "UBOONE",
+        "LEBC",
+        "ALPIDE",
+        "HERALD"
+      ],
+      "test_result": "PASS",
+      "finding": "Honest split: the tracker locates WHERE things happen to micrometers; the structure scale SEEN is hbar/q, set by the probe momentum. With in-mat 1 eV electrons that is ~97.6 pm (atomic). A target that is also its own tracker is real and public (bubble chambers, LAr TPCs, HeRALD); the self-powered computing mat that is target + tracker + trigger + reconstruction in one unit is the combination.",
+      "notes": "Related filed row #154 (per-component housings in a shared conductive fluid, 64/205,090) is pointed to only; filed packets untouched; no coverage claim."
+    },
+    "11": {
+      "test": 11,
+      "title": "HYBRID SENSOR layer: the eye + tongue + nose + ear (+ touch / other sense tech) fused with the fluid-PC mat, as backup where the mat alone is not enough",
+      "the": " \"\"; #285 eye;  / #346 tongue;  nose; #387 ears; #388 mouths; #389 all anatomy",
+      "worst": "mat alone SNR 1; four extra channels each at 0.1 of the mat (sweep): fused SNR 1.02x",
+      "mid": "each extra channel 0.3 of the mat (sweep): fused SNR 1.17x; timing / veto from ear-type acoustic channel (PICO precedent) and nose / tongue contamination watch",
+      "best": "each extra channel equal to the mat (sweep): fused SNR 2.24x (= sqrt(5)); particle-flow-style fusion (CMS) for reconstruction",
+      "sources": [
+        "CMSPF",
+        "PICO2017",
+        "MULTICH",
+        "TINSLEY2016"
+      ],
+      "test_result": "PASS",
+      "finding": "Independent channels add in quadrature: at most sqrt(number of equal channels), less if they share noise. Real precedents: CMS particle flow fuses all sub-detectors; PICO bubble chambers use acoustic \"ears\" to reject background; LAr TPCs and HeRALD fuse charge, light and heat. So the hybrid layer helps signal-to-noise, timing, background rejection and reconstruction, a real backup when the mat alone is short. It cannot beat the probe wavelength / energy limit (Test 3): every channel reads the same scattered data.",
+      "notes": "Channel SNR ratios are a sweep, not measured; real per-channel numbers for the eye / tongue / nose / ear tech are needs_measurement."
+    },
+    "12": {
+      "test": 12,
+      "title": "Single-cell organisms and photosynthesis machinery as living sensors / signal amplifiers in the stack (lab-tier biosafety only)",
+      "the": " \"\"",
+      "worst": "whole-cell biosensors: analyte -> light reporter, minutes-to-hours response (WCB precedent); slow, chemical, nm/molecular scale; useful only as environment watch",
+      "mid": "photosynthetic light harvesting: near-unity primary quantum yield (Blankenship) as a light collector; FMO coherence ~660 fs at 77 K (Engel 2007) but ~60 fs at physiological conditions in re-analysis (Duan 2017), debated; rod cells answer single photons (Baylor 1979)",
+      "best": "NV-diamond sensors inside living cells: ~1.8 mK, sub-micrometre (Kucsko 2013); magnetotactic bacteria magnetosomes 35-120 nm; cryptochrome radical-pair magnetic sensing (Xu 2021): magnetic / thermal side channels",
+      "sources": [
+        "WCB",
+        "PSYIELD",
+        "ENGEL2007",
+        "BAYLOR1979",
+        "KUCSKO2013",
+        "MAGNETO",
+        "CRY4"
+      ],
+      "test_result": "PASS",
+      "finding": "Living sensors can help capture light efficiently, add magnetic / thermal / chemical side channels, and amplify single events (one photon -> a cell response). They work at the nanometre / molecular scale and at slow or noisy biological rates, so they cannot set attometer resolution; probe energy still does. Best fit: photosynthetic-style light harvesting as a collector idea and NV-in-cell style sensing as a side channel for systematics (Test 5 floor).",
+      "notes": "Lab-tier biosafety only. No organism engineering steps here. Gains inside the stack are needs_measurement."
+    },
+    "13": {
+      "test": 13,
+      "title": "Named config TONGUE-IN-MAT HYBRID: the all-in-one tongue sensor built INTO the fluid-PC mat + eye / nose / ear hybrid + single-cell / photosynthesis layer, paired with the best probe of this run",
+      "the": " \"\";  /  tongue;  hybrid;  single cell + photosynthesis",
+      "worst": "catch: mat alone 0.5, tongue alone 0, TONGUE-IN-MAT HYBRID 0.595; fused SNR 1.04x the mat alone (sweep values)",
+      "mid": "catch: mat alone 0.9, tongue alone 0.05, TONGUE-IN-MAT HYBRID 0.9558; fused SNR 1.11x the mat alone (sweep values)",
+      "best": "catch: mat alone 0.99, tongue alone 0.2, TONGUE-IN-MAT HYBRID 0.999; fused SNR 1.35x the mat alone (sweep values); paired probe: optical echo V1 (shift floor 1.3e-25 m, 10 kg, 1 yr, SQL-limited) or particle branch (structure scale hbar/q)",
+      "sources": [
+        "ALPIDE",
+        "CMSPF",
+        "PICO2017",
+        "MULTICH",
+        "WCB",
+        "PSYIELD"
+      ],
+      "test_result": "PASS",
+      "finding": "the owner is right that the tongue alone would not work for this: chemical sensing is slow and integrates, so it catches ~0 single events on its own. Built into the mat, it becomes one more channel: the hybrid catches more events than the mat alone (independent channels, 1 - product of misses), adds a little SNR, gives the earliest timing from the fastest channel (pixel / ear-type acoustic), and feeds particle-flow-style reconstruction in the mat. Its unique job is the systematics watch (contamination, chemistry, temperature) that sets the Test 5 floor. Resolution stays probe-limited: none of these channels sees below the probe wavelength.",
+      "notes": "Per-channel catch fractions are a sweep, not measured, except the pixel anchor (ALPIDE >99%). Real numbers for the tongue / eye / nose / ear tech inside the mat are needs_measurement."
+    },
+    "14": {
+      "test": 14,
+      "title": "Micro / single-cell-scale microscope at the focus point as a close-up recorder; record every channel (recording in any way wins)",
+      "the": " \"\"",
+      "worst": "MINFLUX / STED / PALM (light): ~1 nm, 1e+09 x an attometer; information captured, mat channel only: 1000 bit/s; all channels: 1002.75 bit/s (sweep)",
+      "mid": "aberration-corrected TEM: ~50 pm, 5e+07 x an attometer; information all channels 3.46149e+06 bit/s vs mat only 3.45943e+06 (sweep)",
+      "best": "electron ptychography: < 20 pm, 2e+07 x an attometer; atom probe tomography rebuilds atom by atom (sub-nm); lensless on-chip and ~1.9 g miniscopes fit inside the stack; all channels 6.66209e+08 bit/s vs mat only 6.65821e+08 (sweep)",
+      "sources": [
+        "MINFLUX",
+        "STED",
+        "ERNI2009",
+        "CHEN2021",
+        "APT",
+        "LENSLESS",
+        "MINISCOPE"
+      ],
+      "test_result": "PASS",
+      "finding": "A tiny microscope at the focus does bridge the DISTANCE: it records up close, time-stamps and localizes what happens there, and that is a real gain. It does not bridge the SCALE: the best microscopes see ~20-50 pm, about 2e7-5e7 times bigger than an attometer, so the probe energy still sets resolution. \"Recording in any way wins\" is adopted as a run rule: every channel (echo, pixel tracker, eye, ear, nose, tongue, cells, microscope, mat logs) is logged with timestamps, and total captured information grows with every added channel (sum of B log2(1+SNR)).",
+      "notes": "Channel bandwidth / SNR values are a sweep, not measured; real numbers needs_measurement. Capacity counts information captured, not resolution."
+    },
+    "15": {
+      "test": 15,
+      "title": "Pull-up stage: map attometer shifts up to picometer-scale readable signals (echo cavity bounces + weak values + optical lever), chained to the microscope / recorder, mat and hybrid senses",
+      "the": " \"?\"",
+      "worst": "F 3.3e+05 (Q68 chip-class echo) x weak-value gain 1 -> 1 am mirror move read as 210 fm of signal path (pull-up 2.1e+05 x)",
+      "mid": "F 1.9e+06 (Rempe-class supermirror) x weak-value gain 100 -> 1 am mirror move read as 121 pm of signal path (pull-up 1.21e+08 x)",
+      "best": "F 2.3e+06 (the crystal-ring hold, 247 us) x weak-value gain 10000 -> 1 am mirror move read as 14.8 nm of signal path (pull-up 1.48e+10 x); quantum floor unchanged: SQL / shot noise from Test 1 (best stack 1.3e-25 m after a year)",
+      "sources": [
+        "LIGO",
+        "REMPE1992",
+        "Q68",
+        "HK2008",
+        "DIXON2009",
+        "SQL",
+        "TSE2019",
+        "OPTOMECH"
+      ],
+      "test_result": "PASS",
+      "finding": "Yes for SHIFTS: the echo chamber / light-knot loop is exactly a pull-up stage. Every bounce adds the same tiny move again, so with ~1.5 million bounces a 1 am mirror move shows up as ~1.5 pm of extra light path, the picometer range requested for; weak values (Hosten-Kwiat, Dixon) add more apparent gain. This is how LIGO reads ~1e-19 m and below. Honest limits: the pull-up raises the signal but not above the noise floor (shot noise, radiation pressure / SQL, thermal noise), and it does NOT magnify SHAPE: an image of structure stays probe-wavelength limited.",
+      "notes": "Weak-value gain sweep 1 / 100 / 1e4 (Hosten-Kwiat order; trades photons for gain). Pull-up factor = 2F/pi x weak-value gain (first-order)."
+    },
+    "16": {
+      "test": 16,
+      "title": "Retrace-and-plot imaging: record many tiny shifts, retrace and plot them into an image / map, including multi-angle tomography, reconstructed in the fluid-PC mat",
+      "the": " \"?\"",
+      "worst": "beam-spot mirror map (spot ~1 mm class, Test 1 mirror): map sharpness ~1 mm; views to fill a 1 mm object: 4 (Crowther); many-angle averaging raises contrast ~sqrt(views)",
+      "mid": "scanned-tip map, STM / AFM tip (atom apex, ~0.1 nm class): map sharpness ~100 pm; views to fill a 10 nm object: 315 (Crowther); many-angle averaging raises contrast ~sqrt(views)",
+      "best": "particle-probe tomography, 20 GeV electrons (hbar/q ~5 am at backscatter, Test 3): map sharpness ~4.93 am; views to fill a 1.68 fm object: 1073 (Crowther); many-angle averaging raises contrast ~sqrt(views)",
+      "sources": [
+        "GROSS2009",
+        "STM1982",
+        "CT",
+        "CHEN2021",
+        "SLAC1969"
+      ],
+      "test_result": "PASS",
+      "finding": "Yes, this is how AFM, STM, CT and ptychography make pictures: many small readings retraced and plotted. But the picture is only as sharp as the thing doing the touching (tip or probe), not as fine as the shift sensitivity. A mirror shift averages over the whole beam spot, so a mirror map is spot-sized; an AFM / STM tip maps atoms and bonds (Gross 2009); attometer detail needs an interaction localized to attometers, which means high-energy particle probes (back to Test 3). The mat is a good reconstruction brain for this (tomography is a GPU-class job, Test 9).",
+      "notes": "Sharpness values come from the cited probes; Crowther view count is first-order."
+    },
+    "17": {
+      "test": 17,
+      "title": "Staged-taper cone bridge probe: a probe that gets smaller in stages (cone) so the tip is tiny while the larger body stays connected; signals (light, plasmons, electrons, phonons, any wave) run down and back up",
+      "the": " \".?\"",
+      "worst": "tapered optical fibre (NSOM): ~12 nm resolution (Betzig 1992); light squeezed down the taper and back up",
+      "mid": "plasmonic metal cone (Stockman 2004 nanofocusing) + tip-enhanced Raman: sub-nm, ~0.5 nm (Zhang 2013); single-atom STM / field-emission apex ~100 pm (one atom)",
+      "best": "single-atom tip as the launch point (Fink 1986) handing off to a fired particle: tip electrons at 100 V / 1 kV / 10 kV have waves of 123 pm / 38.8 pm / 12.2 pm; to reach ~5 am the handed-off particle must be accelerated to ~20 GeV (Test 3); the bridge stays the delivery + return-signal path",
+      "sources": [
+        "FINK1986",
+        "BETZIG1992",
+        "STOCKMAN2004",
+        "ZHANG2013",
+        "STM1982",
+        "SLAC1969",
+        "CODATA"
+      ],
+      "test_result": "PASS",
+      "finding": "The cone bridge is real and public in several forms (tapered fibres, plasmonic cones, STM and field-emission tips), and it is a good delivery and return path: signals go down to the tip and the answer comes back up the same body. But a solid taper ends at one atom (~100 pm, about 1e8 attometers); it cannot be sharpened to an attometer because there is nothing smaller than an atom to build it from. Below the apex it must hand off to a fired particle or field, and that particle's energy sets the resolution. Chained: cone bridge (delivery / return) -> handed-off probe (resolution) -> echo pull-up (shift read-out) -> microscope / mat / hybrid senses (record + reconstruct).",
+      "notes": "Tip voltages are a sweep; electron waves computed from the relativistic de Broglie formula. Taper return-signal throughput for the build is needs_measurement."
+    },
+    "18": {
+      "test": 18,
+      "title": "Fan-out / multi-beam spread at the cone tip: one beam splitting into many parallel sub-beams / probe shots spread horizontally for wider coverage per shot (sensing and imaging only)",
+      "the": " (sensing reading only: \"\"; the weapon framing in the message is set aside, not used)",
+      "worst": "sweep: 7 parallel sub-beams (hex cell), one cone tip: field x7 per shot; per-beam share of fixed total current 1/7; SAME-spot averaging gain sqrt(N) = 2.65 x; fixed-total-current throughput gain 1.0x (dose per pixel unchanged); throughput gain if total current can grow with N (each beam keeps its own current): 7x",
+      "mid": "Zeiss MultiSEM 506 class: 91 beams (61 in Eberle 2015): field x91 per shot; per-beam share of fixed total current 1/91; SAME-spot averaging gain sqrt(N) = 9.54 x; fixed-total-current throughput gain 1.0x (dose per pixel unchanged); throughput gain if total current can grow with N (each beam keeps its own current): 91x",
+      "best": "IMS MBMW-101 class: 262,144 programmable 20 nm beams: field x262144 per shot; per-beam share of fixed total current 1/262144; SAME-spot averaging gain sqrt(N) = 512 x; fixed-total-current throughput gain 1.0x (dose per pixel unchanged); throughput gain if total current can grow with N (each beam keeps its own current): 262144x; arrays of tips: Millipede 1,024 AFM tips, 30-40 nm features",
+      "sources": [
+        "MSEM",
+        "MBMW",
+        "MILLIPEDE",
+        "BETZIG1992",
+        "CT"
+      ],
+      "test_result": "PASS",
+      "finding": "Fan-out helps coverage and speed: one shot covers N times the field, a hexagonal or line spread paints a bigger picture, and N beams on one spot average down noise by sqrt(N). It does not sharpen anything: each sub-beam's resolution is set by its own energy / wavelength (Test 3). Honest catches: splitting a FIXED total power or current gives each beam only 1/N (no throughput gain at equal dose per pixel); the gain is real only when the single-beam source is the limit (electron-electron repulsion, detector bandwidth, heating), which is why multi-beam microscopes gain ~N. Each sub-beam needs its own return path / detector (the cone bridge plus per-beam read-out in the mat). Precedents are PUBLIC: multi-beam SEM, multi-beam e-beam lithography, tip arrays, structured illumination.",
+      "notes": "Beam counts from the cited instruments; the 7-beam case is a sweep. Per-beam flux and gain are computed (dose = I t / A conserved). Real per-beam crosstalk for the stack is needs_measurement."
+    }
+  },
+  "pairs_n": 428,
+  "improve": [
+    {
+      "iter": 1,
+      "dx_before": "73.1 am",
+      "dx_after": "73.1 am",
+      "changes": [
+        "tau 3.51e-07 -> 0.000247 (Q68 Si3N4 chip hold 351 ns -> crystal-ring 247 us (the Q68))"
+      ]
+    },
+    {
+      "iter": 2,
+      "dx_before": "73.1 am",
+      "dx_after": "73.1 am",
+      "changes": [
+        "L 0.001 -> 0.1 (arm / cavity length walked to 0.1 m (shrunken stack))"
+      ]
+    },
+    {
+      "iter": 3,
+      "dx_before": "73.1 am",
+      "dx_after": "73.1 am",
+      "changes": [
+        "ncol 1 -> 7 (prism color split -> 7 colors (the more lights))"
+      ]
+    },
+    {
+      "iter": 4,
+      "dx_before": "73.1 am",
+      "dx_after": "73.1 am",
+      "changes": [
+        "P 0.001 -> 10 (power walked to 10 W (tabletop laser class; sweep))"
+      ]
+    },
+    {
+      "iter": 5,
+      "dx_before": "73.1 am",
+      "dx_after": "73.1 am",
+      "changes": [
+        "sq 0 -> 15 (squeezing walked to 15 dB (Vahlbruch record))"
+      ]
+    },
+    {
+      "iter": 6,
+      "dx_before": "73.1 am",
+      "dx_after": "2.31 zm",
+      "changes": [
+        "m 1e-09 -> 1 (test mass walked to 1 kg)"
+      ]
+    },
+    {
+      "iter": 7,
+      "dx_before": "2.31 zm",
+      "dx_after": "4.11e-25 m",
+      "changes": [
+        "T 1 -> 3.156e+07 (averaging walked to 1 year (Holometer-class duration))"
+      ]
+    },
+    {
+      "iter": 8,
+      "dx_before": "4.11e-25 m",
+      "dx_after": "4.11e-25 m",
+      "changes": [
+        "walls ON (per-color gel / solid walls from Q68 sizing (0 shared colors))"
+      ]
+    },
+    {
+      "iter": 9,
+      "dx_before": "4.11e-25 m",
+      "dx_after": "4.11e-25 m",
+      "changes": [
+        "mat_brain ON (the computing mat as in-mat trigger + DAQ + reconstruction)"
+      ]
+    },
+    {
+      "iter": 10,
+      "dx_before": "4.11e-25 m",
+      "dx_after": "4.11e-25 m",
+      "changes": [
+        "Ncav -> 26 (enclosing stack of 26 cavities around the focus (Holometer-style cross-correlation groups))"
+      ]
+    },
+    {
+      "iter": 11,
+      "dx_before": "4.11e-25 m",
+      "dx_after": "1.3e-25 m",
+      "changes": [
+        "m walked to 10.0"
+      ]
+    },
+    {
+      "iter": 12,
+      "dx_before": "1.3e-25 m",
+      "dx_after": "1.3e-25 m",
+      "changes": [
+        "none (converged)"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "version": "V0 start: Q68 gel loops, 1 color, no squeeze, 1 mm, 1 s",
+      "tier": "C",
+      "dx": "73.1 am",
+      "notes": "the gel light-as-light hold"
+    },
+    {
+      "version": "V1 improved: crystal-ring hold + prism multi-color + 15 dB squeeze + enclosing N cavities + the mat brain",
+      "tier": "P",
+      "dx": "1.3e-25 m",
+      "notes": "SQL-limited ASD 731 ym/rtHz; year average before systematics 1.3e-25 m; with mid systematics floor 100 ym"
+    },
+    {
+      "version": "V2 Holometer-class (39 m, 2 kW, no squeeze, cross-corr)",
+      "tier": "lab",
+      "dx": "2.1e-20 m/rtHz (published); year-averaged needs_measurement",
+      "notes": "PUBLIC; already excluded the holographic-noise model at 4.6 sigma"
+    },
+    {
+      "version": "V3 GQuEST / QUEST tabletop (~5 m photon-counting)",
+      "tier": "lab",
+      "dx": "needs_measurement (design stage)",
+      "notes": "PUBLIC; geontropic / Planck-noise models"
+    },
+    {
+      "version": "V4 particle-probe branch (electrons + mat brain + tracker)",
+      "tier": "M/P",
+      "dx": "structure scale = hbar/q (1 eV -> ~nm; 20 GeV -> ~5 am; LHC -> ~0.1 am); vertex location ~5 um (pixel) to ~3 mm (TPC)",
+      "notes": "the mat does trigger + reconstruction; energy from acceleration"
+    },
+    {
+      "version": "V5 charge-flip capsule + cue-ball third hit",
+      "tier": "lab",
+      "dx": "same as V4 (resolution = energy); three-body rate ~0.3 /s at LHC peak",
+      "notes": "charge flip = charge exchange / pair creation (PUBLIC); capsule is particles, not a built am object"
+    }
+  ],
+  "V1": {
+    "tau": 0.000247,
+    "L": 0.1,
+    "P": 10.0,
+    "ncol": 7,
+    "sq": 15.0,
+    "m": 10.0,
+    "f": 1000.0,
+    "T": 31560000.0,
+    "walls": true,
+    "mat_brain": true,
+    "Ncav": 26
+  },
+  "V1_DX": 1.3010995171653694e-25,
+  "V1_E": {
+    "F": 2326368.209539163,
+    "fc": 322.17599816173146,
+    "shot": 1.7566473116681983e-24,
+    "sql": 7.30935428985384e-22,
+    "asd": 7.30935428985384e-22,
+    "dx_T": 1.3010995171653694e-25,
+    "bounces": 740505.9999999999
+  },
+  "learn": {
+    "worst: drift 1.0 linewidth": {
+      "curve": [
+        0.1613,
+        0.191,
+        0.2257,
+        0.2723,
+        0.3283,
+        0.3743,
+        0.387,
+        0.387,
+        0.387,
+        0.387,
+        0.387,
+        0.387
+      ],
+      "gain": 1.0
+    },
+    "mid: 0.3 linewidth": {
+      "curve": [
+        0.5033,
+        0.5907,
+        0.6697,
+        0.7583,
+        0.8457,
+        0.8953,
+        0.9013,
+        0.9013,
+        0.9013,
+        0.9013,
+        0.9013,
+        0.9013
+      ],
+      "gain": 1.0
+    },
+    "best: 0.1 linewidth": {
+      "curve": [
+        0.9563,
+        0.9887,
+        0.9977,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gain": 1.0
+    }
+  },
+  "test_loop": [
+    {
+      "pass": 1,
+      "checks": [
+        [
+          "every queue test 1-18 has a dedicated sim/test",
+          true
+        ],
+        [
+          "every test has worst/mid/best",
+          true
+        ],
+        [
+          "every per-test check passes",
+          true
+        ],
+        [
+          "improved V1 dx is finite and > 0",
+          true
+        ],
+        [
+          "V1 ASD is at least the SQL (no free beat of SQL)",
+          true
+        ],
+        [
+          "every Q69 the knob maps to >=1 test",
+          true
+        ],
+        [
+          "every source cited exists",
+          true
+        ],
+        [
+          "every master row mapped (ALL rule)",
+          true
+        ],
+        [
+          "Syldrun learning curve non-decreasing",
+          true
+        ],
+        [
+          "the mat is NOT labeled as superfluid helium",
+          true
+        ],
+        [
+          "improvement loop converged (last changes none)",
+          true
+        ]
+      ]
+    }
+  ],
+  "q69_rows": [
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "?",
+      "status": "QUESTION — context for Q69 (answered in chat; feeds Tests 3 and 8)",
+      "knobs": "",
+      "tests": "3,8"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": " 😅",
+      "status": "QUESTION — context for Q69 (answered in chat; feeds Tests 3 and 8)",
+      "knobs": "",
+      "tests": "3,8"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "QUESTION — context for Q69 (answered in chat; feeds Tests 3 and 8)",
+      "knobs": "",
+      "tests": "3,8"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "?",
+      "status": "QUESTION — context for Q69 (answered in chat; feeds Tests 3 and 8)",
+      "knobs": "",
+      "tests": "3,8"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "QUESTION — context for Q69 (answered in chat; feeds Tests 3 and 8)",
+      "knobs": "",
+      "tests": "3,8"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-OFFSET,HQ69-SYLDRUN,HQ69-SOFT,HQ69-ELECTRON",
+      "tests": "3,4,5,6,9"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-CUEBALL,HQ69-SOFT",
+      "tests": "3,4,5,6,9"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "?",
+      "status": "INCLUDED",
+      "knobs": "HQ69-ECHO,HQ69-AMP",
+      "tests": "1,5,6,8"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-PRISM,HQ69-KNOT,HQ69-CRYSTAL,HQ69-ENCLOSE,HQ69-MAT,HQ69-CAPSULE,HQ69-CHARGE,HQ69-EYE,HQ69-TONGUE,HQ69-TRYALL",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "?",
+      "status": "INCLUDED",
+      "knobs": "HQ69-MAT,HQ69-TRIGGER",
+      "tests": "9,10"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-TRACK",
+      "tests": "10"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-MAT,HQ69-SYLDRUN,HQ69-BOTH",
+      "tests": "9,10"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-MAT,HQ69-POWER",
+      "tests": "9,10"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-MAT",
+      "tests": "9,10"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-HYBRID",
+      "tests": "11"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-BIO",
+      "tests": "12"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-TONGUEMAT",
+      "tests": "13"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INCLUDED",
+      "knobs": "HQ69-SCOPE",
+      "tests": "14"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "?",
+      "status": "INCLUDED",
+      "knobs": "HQ69-PULLUP",
+      "tests": "15"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "?",
+      "status": "INCLUDED",
+      "knobs": "HQ69-RETRACE",
+      "tests": "16"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": ".?",
+      "status": "INCLUDED",
+      "knobs": "HQ69-CONE",
+      "tests": "17"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "[wording withheld; treated only as a sensing fan-out idea]",
+      "status": "INCLUDED",
+      "knobs": "HQ69-FANOUT",
+      "tests": "18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INSTRUCTION — max-to-ceiling run of Tests 1-18 (done as V4: MAX-V4.json, RESULTS--V4)",
+      "knobs": "",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": " 😀",
+      "status": "INSTRUCTION — close out needs_measurement items with public physics (done as V5: MAX-V5.json, RESULTS--V5)",
+      "knobs": "",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "?",
+      "status": "INSTRUCTION — close out needs_measurement items with public physics (done as V5: MAX-V5.json, RESULTS--V5)",
+      "knobs": "",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INSTRUCTION — close out needs_measurement items with public physics (done as V5: MAX-V5.json, RESULTS--V5)",
+      "knobs": "",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INSTRUCTION — close out needs_measurement items with public physics (done as V5: MAX-V5.json, RESULTS--V5)",
+      "knobs": "",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": " 🤔",
+      "status": "INSTRUCTION — close out needs_measurement items with public physics (done as V5: MAX-V5.json, RESULTS--V5)",
+      "knobs": "",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INSTRUCTION — close out needs_measurement items with public physics (done as V5: MAX-V5.json, RESULTS--V5)",
+      "knobs": "",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INSTRUCTION — close out needs_measurement items with public physics (done as V5: MAX-V5.json, RESULTS--V5)",
+      "knobs": "",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    },
+    {
+      "id": "",
+      "date": "2026-12-06 ",
+      "txt": "",
+      "status": "INSTRUCTION — close out needs_measurement items with public physics (done as V5: MAX-V5.json, RESULTS--V5)",
+      "knobs": "",
+      "tests": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+    }
+  ],
+  "fixes": [
+    {
+      "old": "superfluid gel as helium detector",
+      "the": " \"\"",
+      "fix": "The mat = computing mat (HBM GPU + rack + fluid/mat as one). He-4 / HeRALD kept only as PUBLIC comparison, labeled not the mat."
+    },
+    {
+      "old": "rack vs track reading of ",
+      "the": " \"the fluid is entirely  rack\"",
+      "fix": "Both readings kept: \"track\" (fluid is the tracker) and \"rack\" ( rack fluid). Test 10 covers both."
+    }
+  ],
+  "hubs": [
+    {
+      "item": "ROW#7@37",
+      "score": 382.16839349221215
+    },
+    {
+      "item": "ROW#155@185",
+      "score": 382.16839349221215
+    },
+    {
+      "item": "ROW#108@138",
+      "score": 380.19494846737484
+    },
+    {
+      "item": "ROW#126@156",
+      "score": 380.0733947368519
+    },
+    {
+      "item": "ROW#104@134",
+      "score": 375.6981317412833
+    },
+    {
+      "item": "ROW#145@175",
+      "score": 375.56989570417295
+    },
+    {
+      "item": "ROW#112@142",
+      "score": 374.2372984312967
+    },
+    {
+      "item": "ROW#33@63",
+      "score": 372.7971511148768
+    },
+    {
+      "item": "ROW#148@178",
+      "score": 371.1814183413335
+    },
+    {
+      "item": "ROW#274@304",
+      "score": 370.32947987560533
+    },
+    {
+      "item": "ROW#150@180",
+      "score": 370.1981275886716
+    },
+    {
+      "item": "ROW#161@191",
+      "score": 368.76238060874743
+    }
+  ]
+}

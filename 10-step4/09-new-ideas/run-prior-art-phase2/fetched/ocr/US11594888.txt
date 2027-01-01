@@ -1,0 +1,523 @@
+
+
+===== PAGE 1 of 52 =====
+US011594888B2
+a2, United States Patent (10) Patent No.: US 11,594,888 B2
+McNamara et al. (45) Date of Patent: *Feb. 28, 2023
+(54) METHODS AND SYSTEMS FOR ADJUSTING (56) References Cited
+POWER CONSUMPTION BASED ON A 7
+FIXED-DURATION POWER OPTION US. PATENT DOCUMENTS
+AGREEMENT
+5,142,672 A $1192. Johnson et al
+(71) Applicant: LANCIUM LLC, Houston, TX (US) 5367669 A 11/1994 Holland et al
+(Continued)
+(72) Inventors: Michael T. McNamara, Newport | a .
+Beach, CA (US); Raymond E. Cline, FOREIGN PATENT DOCUMENTS:
+Jr., Houston, TX (US)
+cw lo1so3148 A 8/2010
+(73) Assignee: LANCIUM LLC, Houston, TX (US) oN 102185382 A 9/2011
+(Continued)
+(*) Notice: Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35 OTHER PUBLICATIONS
+U.S.C. 154(b) by 0 days.
+Wvisory Action dated Nov: 13,2020 for U.S. Appl. No. 16/529,3
+This patent is subject to a terminal dis- aw yaa nee ees PRE ATSADHE NS S250
+“ (Continued)
+(21) Appl. No.: 17/340,886
+(22) Filed: Jun. 7, 2021 Primary Examiner — Christopher B. Everett
+(74) Attorney, Agent, or Firm — Barnes & Thomburg
+(65) Prior Publication Data LLP
+US 2021/0294405 Al Sep. 23, 2021
+Related U.S. Application Data (57) ABSTRACT
+(63) Continuation of application No. 16/834,987, filed on Examples relate to adjusting load power consumption based
+Mar, 30, 2020, now Pat, No. 11,031,783, which isa on a power option agreement. A computing system may
+(Continued) receive power option data that is based on a power option
+agreement and specify minimum power thresholds associ-
+(1) Int.Cl. ated with time intervals. The computing system may deter-
+GOSB 19/042 (2006.01) mine a performance strategy for a load (e.g., set of comput-
+HO2S 3/14 2006.01) ing systems) based on a combination of the power option
+¢ iz Sy power op'
+(Continued) data and one or more monitored conditions. The perfor-
+(32) US.CL mance strategy may specify a power consumption target for
+CPC cues HO2J 3/14 (2013.01); GOSB 19/042 the load for cach time interval such that each power con-
+(2013.01); GO6F 13203 (2013.01); Go6Q _Sumption target is equal to or greater than the minimum
+30/06 (2013.01), Power threshold associated with each time interval. The
+(Continued) ‘computing system may provide instructions the set of com-
+(68) Feld of Classifica seo puting systems to perform one or more computational opera-
+CPC nn, HO2) 3/14; HO2T 3/008; HO2I 13700002; Hos based on the performance strategy
+HO2I 3/144; GOSB 19/042:
+(Continued) 27 Claims, 16 Drawing Sheets
+ots bet te ee te So oe
+ot ie) _
+res RR Be ster oom [ees
+
+
+===== PAGE 2 of 52 =====
+US 11,594,888 B2
+Page 2
+Related U.S. Application Data 10,367,353 BL 7/2019 McNamara etal
+. - : 10,367,535 B2 7/2019 Corse et al
+continuation of application No. 16/702.931, filed on 10.444;818 BI 102019 McNamara etal
+Dec. 4, 2019, now Pat. No. 10,608.433. 10,452,127 BL 102019 McNamara etal
+10,452/532 B2 10.2019 MeVay etal
+(60) Provisional application No. 62/927.119. filed on Oct. 10,497,072 B2 12/2019 Hooshmand et al
+28, 2019. 10,608,433 BL 3/2020 McNamara et al
+7 10,618,427 BL 4/2020 McNamara et al
+10,637,353 B2 4/2020. Ohyama etal
+(1) Int. Cl. 10,709,076 B2 7/2020 Pham
+HO2I 3/00 (2006.01) 10,795,428 B2 10/2020 Walsh
+GO6F 1/3203 (2019.01) 10,822:992 B2 11/2020 Spears
+G06Q 50/06 (2012.01) 10931,117 B2 22021 Shoemaker
+(52) US. Cl. 11,016,456 B2 5/2021 Henson et al
+CPC vecuns HOT 3/008 (2013.01); HO2I 13/0002 11,016,458 B2__ 5/2021 MeNamara et al
+(2020.01); GOSB 2219/2639 (2013.01) reed 3 Pert Nenana a a
+(58) Field of Classification Search {1031787 B2 6/2031 McNamara et al.
+CPC snnne GOSB 2219/2639; GOGF 1/3203; GOSF IL031'813 B2 62021 MeNamara et al
+1/182; GO6F 1/20; GO6F 1/206; GOoF 1.02948 BI 62021 McNamara a
+1/3209; GO6E 1/3212; GO6F 1/3296; 11,128,165 9/2021 MeNamara et
+70/3225; YO2B 90/20; YO2D 10/00: YO4S 39930074464 AL 42003. Bohrer etal
+20/00; YO4S 20/222; YO4S 50/10 2004/0117330 Al 6.2004. Ehlers et al.
+See application file for complete search history. 2005/000S528 Al 1/2005 Brault et al
+2005/0034128 Al 2/2005 Nagashima etal
+° 200510203761 Al 9/2005 Barr et al
+66) References Cited 2006005972 Al 3/2006 Brault et a
+20060161765 Al 7/2006 Cromer et al.
+US, PATENT DOCUMENTS 20060253675 AL 11/2006 Johannes Bloks
+, 2007/0067657 Al 3/2007 Ranganathan et al
+Saee St genol cay 2007/0228837 Al 10/2007 Nielsen et al
+288,45 20080000151 Al 1/2008 Houweling et al
+6.633.823 B2 10/2003 Bartone et al. 50080030078 Al 2/2008 Whitted 2 a.
+STROBE ZONA Sorter ot al 20080094797 Al 4/2008 Coplitore etal
+7.278.273 BI 10/2007. Whitted et al Joosioois23 At) Reania o at
+7376851 B2 5/2008. Kim ; ne
+HeUSGS1 BD 5/2008 inn an ctal 200910055665 Al 2/2009 Maglione et al
+647,516 B2 wganathan otal 200910070611 Al 3/2009 Bower, IIT etal
+7702931 B2 4/2010 Goodnum at al 200910078401 Al 3/2009 Cichanowicz
+7.779.276 B2 8/2010 Bolan et al Zoooio0s0s0s Al 42009 Brey eal
+7861102 BI 12/2010 Ranganathan et al 216010 ene
+79213315 B2 42011 Langgood etal 3ousi0n3s097 al 93009 Hanlon a al
+7,970,561 B2 6/2011. Pfeiffer 2010/0088350 Al 32010. Boss etal
+Seolate BE SASL Hamikon ota 20100211810 AL 82010 Zacho
+006.108 B2 8/2011 Brey et al 20100235004 A1_-9/2010Thind
+S2ih as BD 72012 Boss ot of 20100280675 Al 11/2010 Tate, I. et al
+8260913 B2 92012 Knapp eta 30100328849 Al 122010. Ewing etal
+arose Be S03 Gotu t 20100333113 AL 122010 Johnson et al
+8447993 B2 52013. Greene ta 301110072289 AL “32011 Kato
+571. 2 : 20110282982 AL 11/2011 Jain
+5627-15 B2 12014 Iain otal 20120000121 Al 1/2012. Swann
+639,392 B2 1/2 asin 20120032665 Al 2/2012 Shaver, Il et al
+8.700.929 BI 4/2014 Weber et al 201210072745 AL ¥/2012 Ahluwalia etal
+8,706,915 B2 4/2014 Duchesneau 50120105705 Al $3012. Belady et al
+8.719.223 B2_— 5/2014 Knapp et al 20120300524 Al 11/2012 Forage et al
+8799061 B2 72014 Pavel etal 30120300271 AL 122012. Kuriyama
+Soest bo Da0Lt Sent 2012/0321309 Al 12/2012. Barry et al
+$839.55 B2 972014 Swann 2012/0326511 Al 122012 Johnson
+003,211 B2 4/2015 Prefer 20130006401 Al 1/2013 Shan.
+9.003.216 B2 4/2015 Sankar etal. ‘ BOlS Pfafer ot
+9.026814 B2 5/2015 Aasheim etal Joiaoeedeot AL aaots Santee
+9,027,024 B2 5/2015. Mick et al Jors0111494 AL $2013 Tiyseret al
+2 9/2015 Duchesneau 5 3
+Pea go BE 28rs 2013/0117621 Al $/2013 Saraiya et al.
+9207-993 B2 12/2015 Jain 20130187464 Al 7/2013. Smith et al
+$2i8.0ss B2 122013 Lista 201300227139 Al $2013 Suffling
+9,252,508 2 2016 Balady otal 201310328395 AL 122013. Krizman ta
+9.416.904 B2 82016 Belady et a. slaoisies al 82014 Ching
+S'38394 22017 Baliye etal 20140150336 A1 62014 Houweting
+9.618991 BL 4/2017 Clidaras etal 2014/0180886 Al 6/2014. Forbes, Jr
+9,645,596 Bi $/2017 Lee et al 201410365402 Al 122014 Belady ct al
+91994,118 B2 6/2018 Williams etal 20140379156 AL 12.2014 Kamel etal
+10,033.210 B2 7/2018 Peterson et al 20150012113 AL 12015 Celebi
+10,250,039 B2 4/2019 Wenzel et al 20150121113 AL 4/2015 Ramamurthy et al
+10,340,696 27/2019 Paine et al 20150158712 Al 62015 Mondal
+
+
+===== PAGE 48 of 52 =====
+US 11,594,888 B2
+53 54
+power option agreement. By providing all of the minimum duration associated with a power option agreement in
+power thresholds 1206A-1206C and the time intervals in advance when the power option agreement is a fixed-
+advance, the computing system may determine a perfor- duration power option agreement. In other instances, the
+mance strategy for the load that can extend across the entire computing system may receive power option data dynami-
+duration. Particularly, the computing system may factor the s_ cally and adjust operations in real-time (or near real-time),
+minimum power thresholds and associated time intervals as For instance, the computing system may receive a series of
+well as other monitored conditions to determine the perfor- power option data that each specifies minimum power
+‘mance strategy for the total duration. This can enable the threshold changes during the duration set forth in the
+computing system to accept and assign computational opera- dynamic power option agreement. To illustrate an example,
+tions to computing systems in advance while also using a 10 the computing system may receive power option data during
+performance strategy that meets the expectations of a power hour 1 that specifies the minimum power threshold for hour
+option agreement. 2, power option data during hour 2 that specifies the mini-
+
+In some examples, the performance strategy determined mum power threshold for hour 3, and so on across the
+by the computing system may include control instructions _duration of the dynamic power option agreement.
+for the set of computing systems to execute if'a power option 15 In some examples, the minimum power threshold for a
+is exercised. For instance, the performance strategy may time interval may be zero during the duration of a power
+specify different power consumption targets for the comput- option agreement. As such, the load may use any amount of
+ing systems that depend on whether a power option is power from the power grid in accordance with the power
+exercised during each time interval option agreement, including no power at all during this time
+
+In some instances, the computing system may modify the 20 interval. When the price for power is high during this time
+performance strategy when one or more conditions change frame, the load may ramp down power usage to zero MW to
+enough to warrant @ modification. For instance, the com- avoid paying the high price for power while still being in
+puting system may receive an indication of a change in a compliance with the power option agreement.
+minimum power threshold (e.g., a decrease in the minimum FIG. 13 illustrates a method for implementing control
+power threshold) and determine one or more modifications 25 strategies based on a fixed-duration power option agree-
+based on the new minimum power threshold and/or other ment, according to one or more embodiments. The method
+conditions (e.g,, a change in the price of power). 1300 serves as an example and may include other steps
+
+In other examples, the power option agreement may be a__ within other embodiments. A control system (e.g., the
+dynamic power option agreement, Particularly, the load may remote master control system 262) may be configured to
+be subject to a changing minimum power threshold that can 30 perform one or more steps of the method 1300. As such, the
+vary during a predefined duration associated with the power control system may take various forms of a computing
+option agreement. For example, a dynamic power option system, such as a mobile computing device, a wearable
+agreement may specify that the load is subject toa minimum computing device, a network of computing systems, etc.
+power threshold that may vary from 0 MW up to 5 MW At step 1302, the method 1300 involves monitoring a set
+uring the next 24 hours and the particular minimum thresh- 35 of conditions. For instance, a computing system (eg., a
+old for each hour may depend on power option data received —_ control system) may monitor various conditions that could
+from the power entity during the prior hour. The dynamic impact the performance of operations at one or more loads,
+power option agreement may further specify the expected including the power consumption targets at the loads. The
+response time from the load. For instance, the power option _set of monitored conditions may include a variety of infor-
+agreement may indicate that an indication of a new mini- 40. mation obtained from one or more external sources, such as
+‘mum power threshold will be provided an hour prior to the one or more datacenters, databases, power generation. sta-
+start of the minimum power threshold. The computing tions, or types of sources.
+system, for example, may receive an indication at hour 7 ‘Some example conditions include, but are not limited to,
+about the increase in the minimum power threshold 1206B the price of grid power, the price and availability of alter-
+starting at hour 8. The indication may (or may not) specify 45 native power options (e.g. BTM power, and/or stored
+the total time interval associated with a new minimum energy), parameters of the load (e.g., ramping abilities, type
+power threshold. For instance, the indication received by the of computing systems, operation modes, etc.), parameters of
+computing system may specify that the 10 MW minimum tasks to be performed using the power at the load (e.g.,
+power threshold 1206B extends from hour 8 until hour 16. types, deadlines, priorities, and/or revenue associated with
+In other instances, the power option data may indicate that so computational operations), availability of other computing
+the computing system should abide by the new minimum systems and their associated costs, and/or revemue associ-
+power threshold until receiving further power option data _ated with mining a cryptocurrency. The computing system
+indicating a change to another new minimum power thresh-._- may monitor one or more of these conditions as well as
+old. others.
+
+In some examples, the power option data may arrive at the 55 At step 1304, the method 1300 involves receiving power
+computing system in an unknown order from the power option data based, at least in part, on a power option
+entity with expectations of swift power consumption adjust- agreement. As discussed above, the computing system (e.g.,
+menis by the load. As a result, the power option agreement a remote master control system) may engage in a power
+may require fast ramping of the load to meet changes. option agreement with a power entity. As a result, the
+Ramping may involve ramping up or down power consump- 60 computing system may control a load (e.g., a set of com-
+tion as well as ramping operating techniques (e.g...adjusting puting systems) in accordance with power thresholds and
+frequency or operation mode). time intervals received from the power entity based on the
+
+In some embodiments, the type of power option power power option agreement.
+agreement may depend on the delivery and content of power In some examples, the power option data may specify a
+option data provided to the load (or a control system 65_set of minimum power thresholds and a set of time intervals.
+controlling the load). For instance, a computing system may Each minimum power threshold in the set of minimum
+receive minimum power thresholds set across an entire power thresholds may be associated with a time interval in
+
+
+===== PAGE 49 of 52 =====
+US 11,594,888 B2
+55 56
+the set of time intervals. To illustrate an example, the power _ agreement. The subsequent power option data may specify
+option data may specify a first minimum power threshold __ to decrease one or more minimum power thresholds of the
+associated with a first time interval and a second minimum set of power thresholds. Responsive to receiving the subse-
+power threshold associated with a second time interval, with quent power option data, the performance strategy for the set,
+the second time interval subsequent to the first time interval. sof computing systems may be modified based on a combi-
+
+The set of time intervals may add up to the duration nation of at least a portion of the subsequent power option
+represented by the power option agreement. For instance, data and one or more conditions of the monitored conditions.
+the total duration of the set of time intervals may correspond ‘The modified performance strategy may include one or more
+to a twenty-four hour period (e.g., the next day). In other reduced power consumption targets for the set of computing
+examples, the power option agreement may span across a 10 systems. The amount of the reduction in a power consump-
+different duration (e.g., 12 hours). In additional embodi- tion target may depend linearly with the amount that the
+ments, the power option data may specify other information, corresponding minimum power threshold was reduced by.
+such as monetary incentives associated with parameters of For instance, when a minimum power threshold for a time
+the power option agreement and/or one or more maximum interval is reduced from 10 MW to 5 MW, the power
+power thresholds. 15 consumption target for that time interval may be reduced
+
+At step 1306, the method 1300 involves determining a from 10 MW to 5 MW. Instructions may be provided to the
+performance strategy for the set of computing systems based __set of computing systems to perform computational opera-
+‘on a combination of at least a portion of the power option _ tions based on the modified performance strategy.
+data and at least one condition in the set of conditions. The FIG. 14 illustrates a method for implementing control
+performance strategy may be determined responsive to 20 strategies based on a dynamic power option agreement,
+receiving the power option data. In addition, the perfor- according to one or more embodiments. ‘The method 1400
+mance strategy may include a power consumption target for serves as an example and may include other steps within
+the set of computing systems for each time interval in the set other embodiments. Similar to the method 1400, a control
+of time intervals. In some examples, each power consump- system (e.g., the remote master control system 262) may be
+tion target is equal to or greater than the minimum power 25 configured to perform one or more steps of the method 1400.
+threshold associated with each time interval. ‘As such, the control system may take various forms of a
+
+‘As an example, the performance strategy may specify a computing system, such as a mobile computing device, a
+first power consumption target for the set of computing wearable computing device, a network of computing sys-
+systems for a first time interval such that the first power tems, ete.
+consumption target is equal to or greater than a first mini- 30 At block 1402, the method 1400 involves monitoring a set,
+mum power threshold associated with the first time interval of conditions. Similar to block 1302 of the method 1300, a
+and a second power consumption target for the set for a computing system may monitor various conditions to deter-
+second time interval in a similar manner (i.c., the second mine instructions for controlling a set of computing systems.
+power consumption target is equal to or greater than a ‘At block 1404, the method 1400 involves receiving first
+second minimum power threshold) 35 power option data based, at least in part, on a power option
+
+In some examples, the performance strategy may include agreement while monitoring the set of conditions. The first
+‘an sequence for the set of computing systems to follow when power option data may specify a first minimum power
+performing computational operations. The sequence, for threshold associated with a first time interval. For example,
+example, may be based on priorities associated with the the first power option data may specify a minimum power
+computational operations. In addition, the performance 40 threshold of 10 MW for the next hour, which may start in an
+strategy may include one or more power consumption hour or less.
+targets that are greater than the minimum power thresholds The power option agreement may correspond to a
+when the price of power from the power grid is below a dynamic power option agreement in some examples. When
+threshold price during the time intervals associated with the managing a load with respect to a dynamic power option
+minimum power thresholds. 45 agreement, a computing system may receive power option
+
+‘The performance strategy may also involve transferring, data specifying changes in minimum power thresholds that
+delaying, or adjusting one or more computational operations _a load (e.g., the set of computing systems) may be desig-
+performed at the set of computing systems. In addition, the nated to use in the near term (eg., the next hour). For
+performance strategy may involve adjusting operations at example, the computing system may receive power option
+the computing systems. For instance, one or more comput- so data during each hour of the duration specified by a power
+ing systems may switch modes (e.g., operate at a higher option agreement that indicates a minimum power threshold
+frequency or switch to a low power mode). for the next hour.
+
+In addition, the performance strategy may also specify At block 1406, the method 1400 involves providing first
+power consumption targets for the set of computing systems control instructions for a set of computing systems based on
+to use if the power option is exercised during an interval. s5 a combination of at least a portion of the first power option
+This way, the computing systems may continue to perform data and at least one condition. The first control instructions
+computational operations (or suspend performance) based may be provided responsive to receiving the first power
+on the power option being exercised. option data.
+
+At step 1308, the method 1300 involves providing The first control instructions may include a first power
+instructions to the set of computing systems to perform one 60 consumption target for the set of computing systems for the
+or more computational operations based on the performance first time interval. Particularly, the first power consumption
+strategy. For example, the set of computing systems may target may be equal to or greater than the first minimum
+‘operate according to the performance strategy to ensure that _ power threshold associated with the first time interval. For
+the minimum power thresholds are met during the defined example, the first power consumption target may be greater
+time intervals based on the power option agreement. 6s than the first minimum power threshold when a cost of
+
+Some examples may further involve receiving subsequent power from the power grid is below a threshold price during
+power option data based, at least in part, on the power option the first time interval. In other instances, the first power
+
+
+===== PAGE 50 of 52 =====
+US 11,594,888 B2
+57 58
+consumption target may be equal to the first minimum power Advantages of one or more embodiments of the present
+threshold when the cost of power from the power grid is invention may include one or more of the following:
+greater than the threshold price. One or more embodiments of the present invention pro-
+
+In some examples, control instructions may specify a vides a green solution to two prominent problems: the
+sequence for the computing systems to follow when per- 5 exponential increase in power required for growing block-
+forming computational operations. The sequence may be chain operations and the unutilized and typically wasted
+based on priorities associated with each computational nergy generated from renewable energy sources
+be pi One or more embodiments of the present invention allows
+a regis contro} instructions may be determined based on for the rapid deployment of mobile datacenters to local
+@ combination of the first power option data, the price of 10 stations, ‘The mobile datacenters may be deployed on site,
+Power from the power grid, and parameters associated with pear ihe source of power generation, and receive low cost or
+computational operations to be performed at the set of
+computing systems. unutilized power behind-the-meter when it is available.
+
+In some examples, the first control instructions may One or more embodiments of the present invention pro-
+involve ramping up or down power consumption at the set 15 Vide the use of a queue system to organize computational
+of computing systems. The power consumption may be OPetations and enable efficient distribution of the computa
+ramped up or down based on the first minimum power tional operations across multiple datacenters.
+threshold and one or more other conditions (e.g. the price of __-_ One or more embodiments of the present invention enable
+power). datacenters to access and obtain computational operations
+
+At block 1408, the method 1400 involves receiving sec- 20 organized by a queue system.
+ond power option data based, at least in part, on the power _ One or more embodiments of the present invention allows
+option agreement while monitoring the set of conditions. for the power delivery to the datacenter to be modulated
+‘The computing system may receive the second power option __ based on conditions or an operational directive received
+data subsequent to receiving the first power option data. The from the local station or the grid operator.
+second power option data may specify a second minimum 2s One or more embodiments of the present invention may
+power threshold associated with a second time interval. For dynamically adjust power consumption by ramping-up,
+example, the second minimum power threshold may be 7 _ramping-down, or adjusting the power consumption of one
+MW over the duration of the upcoming hour. In other or more computing systems within the flexible datacenter.
+examples, the second minimum power threshold may differ One or more embodiments of the present invention may
+as shown in FIG. 12. 30 be powered by behind-the-meter power that is free from
+
+In some instances, the computing system may receive the transmission and distribution costs. As such, the flexible
+second power option data during the first time interval such datacenter may perform computational operations, such as
+that the second time interval overlaps the first time interval. distributed computing processes, with little to no energy
+For instance, the computing system may receive the second cost.
+power option data to enable real-time adjustments to be 35 One or more embodiments of the present invention pro-
+made to the power consumed at the set of computing vides a number of benefits to the hosting local station. The
+systems. local station may use the flexible datacenter to adjust a load,
+
+At block 1410, the method 1400 involves providing provide a power factor correction, to offload power, or
+second control instructions for the set of computing systems operate in a manner that invokes a production tax credit
+based on a combination of at least a portion of the second 40 and/or generates incremental revenue.
+power option data and at least one condition. The second —__ One or more embodiments of the present invention allows
+control instructions may be provided responsive to receiving for continued shunting of behind-the-meter power into
+the second power option data. The second control instrue- storage solution when a flexible datacenter cannot fully
+tions may specify a second power consumption target for the utilize excess generated behind-the-meter power.
+set of computing systems for the second time interval. The 45 One or more embodiments of the present invention allows
+second power consumption target may be equal to or greater _for continued use of stored behind-the-meter power when a
+than the second minimum power threshold associated with __ flexible datacenter can be operational but there is not an
+the second time interval. excess of generated behind-the-meter power,
+
+In some examples, the computing system may provide a One or more embodiments of the present invention allows
+request to a QSE to determine the power option agreement. so for management and distribution of computational opera-
+‘As such, the computing system may receive power option __ tions at computing systems across a fleet of datacenters such
+data (eg., the first and second power option data) in that the performance of the computational operations take
+response to providing the request to the QSE. advantages of increased efficiency and decreased costs.
+
+‘The computing system may monitor the price of power _It will also be recognized by the skilled worker that, in
+from the power grid, and the global mining hash rate and a. s5_addition to improved efficiencies in controlling power deliv-
+price for a cryptocurrency (e.g., Bitcoin), among other ery from intermittent generation sourves, such as wind farms
+conditions. The computing system may determine control and solar panel arrays, to regulated power grids, the inven-
+instructions (e.g.. the first and/or second control instrue- tion provides more economically efficient control and sta-
+tions) based on a combination of power option data, the bility of such power grids in the implementation of the
+price of power from the power grid, and the global mining 60 technical features as set forth herein.
+hash rate and the price for the eryptocurreney. For instance, While the present invention has been described with
+the computing system may cause one or more computing __ respect to the above-noted embodiments, those skilled in the
+systems (e.g., a subset of computing systems) to perform art, having the benefit of this disclosure, will recognize that
+mining operations for the eryptocurrency when the price of other embodiments may be devised that are within the scope
+power from the power grid is equal to of less than a revenue 65 of the invention as disclosed herein. Accordingly, the scope
+‘obtained by performing the mining operations for the cryp- _ of the invention should be limited only by the appended
+tocurrency. claims.
+
+
+===== PAGE 51 of 52 =====
+US 11,594,888 B2
+59 60
+
+What is claimed is: 9. The system of claim 8, wherein the control system is
+
+1. A system comprising: further configured to:
+
+a set of computing systems coupled to a behind-the-meter responsive to receiving the subsequent power option data,
+(BTM) power generation source, wherein the set of determine new control instructions for the set of com-
+computing systems is configured to perform computa- $ puting systems based on a combination of at least the
+tional operations; portion of the subsequent power option data and at least
+
+‘a control system configured to: ‘one condition in the set of conditions,
+monitor a set of conditions related to operation of wherein the new control instructions are based at least in
+
+computing systems of the set of computing systems; part on one or more reduced power consumption targets
+receive power option data that specify: (i) a set of '° for the set of computing systems.
+
+power thresholds, and (ii) a set of time intervals, 10. The system of claim 9, wherein the control system is,
+
+wherein cach power threshold in the set of power __ further configured to:
+
+thresholds is associated with a time interval in the set _cause the power consumption of at least some of the
+
+of time intervals; ls computing systems of the set of computing systems to
+responsive to receiving the power option data, deter- be dynamically adjusted as a function of the new
+
+mine control instructions for at least some of the control instructions.
+
+computing systems of the set of computing systems 11. The system of claim 1, wherein the control system is
+
+based at least in part on a combination of at least aa datacenter control system co-located with the set of
+
+portion of the power option data and at least one 20 computing systems.
+
+condition of the set of conditions; and 12. The system of claim 1, wherein the control system is,
+cause power consumption of at least some of the  aremote master control system positioned remotely from the
+
+computing systems of the set of computing systems _set of computing systems.
+
+to be dynamically adjusted as a function of the 13. The system of claim 1, wherein the control system is,
+
+contro! instructions. 25 configured to receive the power option data while monitor-
+
+2. The system of claim 1, wherein the set of conditions __ing the set of conditions. . .
+
+comprises a plurality of parameters associated with one or __ 14. The system of claim 1, wherein the control system is
+more computational operations to be performed at the set of further configured to: . .
+computing systems. provide a request to a qualified scheduling entity (QSE) to
++ The system of claim 2, wherein the control system is 2° d&termine a power option agreement having power
+configured to option data; and ,
+determine the control instructions based on a combination _‘°Ce!V€ power option data in response to providing the
+i ation request to the QSE,
+of at Jeast the portion option data and the plurality of 15. The system of claim 1, wherein the power option data
+Parameters associated with the one or more computa- 55. specify: (i) a first power threshold associated with a first time
+tional operations. . . interval in the set of time intervals, and (ii) a second power
+
+4. The system of claim 3, wherein the control instructions threshold associated with a second time interval in the set of
+
+further comprise: time intervals,
+
+an order for the set of computing systems to follow when wherein the second time interval is subsequent to the first
+performing the one or more computational operations, 49 time interval.
+wherein the order is based on respective priorities 16. The system of claim 15, wherein the control system is,
+associated with the one or more computational opera- configured to:
+tions. determine a performance strategy for the set of computing
+
+5. The system of claim 4, wherein configured to cause systems, wherein the performance strategy comprises:
+
+power consumption of at least some of the computing 45 a first power consumption target forthe set of computing
+systems of the set of computing systems to be dynamically systems for the first time interval, wherein the first
+adjusted comprises configured to adjust one or more of (i) power consumption target is equal to or greater than the
+which computing systems of the set of computing systems first minimum power threshold; and .
+
+will perform the one or more computational operations; and __ Second power consumption target for the set of com-
+Gi) an order by which computing systems of the set of 5° ting systems for the second time interval, wherein
+computing systems will perform the one or more computa the second power consumption target is equal to or
+“ Y greater than the second minimum power threshold.
+tional operations: 17. The system of claim 1, wherein a total duration of the
+
+6. The system of claim 4, wherein determining the control + he sys! » Where
+
+, ‘ set of time intervals corresponds to a twenty-four hour
+instructions is futher based at least in part on at east one 5 Pog,
+
+operating parameter of the set of computing systems includ- "4g. ‘The system of claim 1, wherein the set of conditions
+ing (j) operating frequencies, (i) power consumption tar monitored by the control system further comprise:
+
+gets, (iii) operating modes; (iv) power on/off states; and (v) a global mining hash rate and a price for a cryptocurrency,
+standby states. . . - wherein the control system is configured to determine the
+
+7. The system of claim 4, wherein the set of conditions ¢ control instructions for the set of computing systems
+
+monitored by the control system includes availability of based at least in part on a revenue associated with
+stored power. mining the eryptocurrency.
+
+8. The system of claim 1, wherein the control system is 19. The computing system of claim 1, wherein the control
+
+further configured to: instructions are based at least in part on a performance
+
+receive subsequent power option data, wherein the sub- 65 strategy comprising a power consumption target for the set
+
+sequent power option data specify to decrease one or of computing systems for each time interval in the set of
+more power thresholds of the set of power thresholds. time intervals.
+
+
+===== PAGE 52 of 52 =====
+US 11,594,888 B2
+61 62
+20. The computing system of claim 19, wherein each ‘computing systems at an increased frequency based on
+power consumption target is equal to or greater than the a combination of at least the portion of the power
+power threshold associated with each time interval. option data and the information about the set of com-
+21. A method comprising: 7 puting systems
+‘monitoring, by a control system, a set of conditions $26. The method of claim 25, further comprising:
+related 0 operation of computing systems of a set of receiving subsequent power option data, wherein the
+computing systems; . subsequent power option data specify to decrease one
+receiving. ‘he powes ation its paaerd ae daa, or more power thresholds of the set of power thresh-
+: olds:
+ower thresholds, and (ii) a set of time intervals, 10 ; ;
+power rest Nolvce Tne me Min the wot of rower responsive to receiving the subsequent power option data,
+thresholds is associated with a time interval in the set modifying the performanee strategy for the set of
+of time intervals; computing systems based on a combination of at least
+responsive to receiving the power option data, determin- @ portion of the subsequent power option data and at
+ing control instructions for at least some of the com. 15 least one condition of the set of conditions, wherein the
+puting systems of the set of computing systems based modified performance strategy comprises one or more
+at least in part on a combination of at least a portion of reduced power consumption targets for the set of com-
+the power option data and at least one condition of the puting systems; and
+set of conditions; and providing instructions to the set of computing systems to
+causing power consumption of the at least some of the 20 perform the one or more computational operations
+computing systems of the set of computing systems to based on the modified performance strategy.
+be dynamically adjusted as a function of the control 27. A non-transitory computer readable medium having
+instructions. stored therein instructions executable by one or more pro-
+22. The method of claim 21, wherein the control instrue-_cessors to cause a first computing system to perform func
+tions comprise a power consumption target for at least some 25 tions comprising:
+of the computing systems of the set of computing systems monitoring a set of conditions related to operation of
+for each time interval in the set of time intervals, wherein ‘second computing systems of a set of computing sys-
+each power consumption target is equal to or greater than the tems:
+power threshold associated with each time interval, and secgiving power option data that specify: (i) set of power
+perein the et osin ae ents fo aso thresholds, and (ii) a set of time intervals, wherein each
+23. The method of claim 21, wherein the control instrue- ower threshold in the set of power threshorcs
+tions are based at least in part on a performance strategy associated with a time interval in the set of time
+comprising a power consumption target for the set of com- intervals;
+puting systems for each time interval, 3s Fesponsive to receiving the power option data, determin-
+24, The method of claim 23, wherein each power con ing control instructions for at least some of the second
+sumption target is equal to or greater than the power computing systems of the set of computing systems
+threshold associated with each time interval based at least in part on a combination of at least @
+25. The method of claim 21, wherein determining the portion of ine baer aed data and at least one
+control instructions forthe at least some of the computing 40, Condition of the set of conditions, an th
+systems of the set of computing systems comprises: cocoa con consumption 0! the least feo of the
+identifying information about the set of computing sys- second computing systems of the set of computing
+‘oes aad systems to be dynamically adjusted as a function of the
+determining a performance strategy comprising operating control instructions.
+the at least some of the computing systems of the set of sees

@@ -1,0 +1,67 @@
+{
+ "label": "Twin only (classical optics).",
+ "amplification": {
+  "P_backscatter_W": 1e-12,
+  "direct_SNR": 0.03162277660168379,
+  "heterodyne_shot_limited_SNR": 2142.4887947231955,
+  "voltage_gain_equiv": 260.291076541518,
+  "ref_power_W": 0.001,
+  "microlaser": "a lasing WGM pair beats at the split frequency with a ~kHz-class beat linewidth vs ~56 MHz passive linewidth (Q=1e7): resolution gain ~5e4 for the splitting readout (needs an active medium and pump); He 2011 detected single virions/nanoparticles this way",
+  "prism_note": "a prism or grating does not amplify: it spreads the light by wavelength, so each band gets ~1/N_bands of the power (SNR per band falls ~ sqrt(N_bands) at fixed integration); use it for per-band attribution (color-specific split) only AFTER the heterodyne/microlaser stage"
+ },
+ "event_rate": {
+  "lap_s": 2.0,
+  "duty": 0.5,
+  "passes_per_hour": 900.0,
+  "per_8h": 7200.0,
+  "note": "one tracked particle at ~0.5 lap/s with 50% duty; losing the particle resets the clock; more particles multiply events"
+ },
+ "tags": {
+  "song_phase_bins": 8,
+  "spin": 2,
+  "heat": 2,
+  "HIS_numbers_tag": 5,
+  "n_cells": 160
+ },
+ "look_elsewhere": {
+  "cells": 160,
+  "global_alpha": 0.01,
+  "per_cell_z_threshold": 4.0031675714504615,
+  "note": "Sidak/Bonferroni over 160 cells; a global (untagged) shift needs only z=5/sqrt(N) precision"
+ },
+ "per_cell_MDE_relative_to_split_5sigma_equivalent_at_global_alpha": {
+  "1000": 0.032025340571603694,
+  "10000": 0.01012730190488664,
+  "100000": 0.0032025340571603693
+ },
+ "global_mean_MDE_5sigma": {
+  "1000": 0.0031622776601683794,
+  "10000": 0.001,
+  "100000": 0.00031622776601683794
+ },
+ "sig_rel_per_event": 0.02,
+ "injection_recovery_single_cell": {
+  "1000": {
+   "0.0": 0.01,
+   "0.005": 0.0,
+   "0.01": 0.0,
+   "0.02": 0.09,
+   "0.04": 0.69
+  },
+  "10000": {
+   "0.0": 0.03,
+   "0.005": 0.02,
+   "0.01": 0.43,
+   "0.02": 1.0,
+   "0.04": 1.0
+  },
+  "100000": {
+   "0.0": 0.01,
+   "0.005": 0.99,
+   "0.01": 1.0,
+   "0.02": 1.0,
+   "0.04": 1.0
+  }
+ },
+ "reading": "With heterodyne readout the twin resolves a 2 percent per-event split error; ~900 passes/h gives ~7000 events in 8 h, i.e. ~45 per cell; a single-cell effect needs z = 4.0 (the 160-cell look-elsewhere threshold at global alpha 0.01) times 2 percent over sqrt(45), about 1.2 percent of the split, to be found; pooled tests (for example all heat-on events) pay far less. False-alarm rate at eps = 0 is in the table (should be <= 0.01)."
+}

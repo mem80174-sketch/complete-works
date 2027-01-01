@@ -1,0 +1,4 @@
+# SAFE-SUMMARY — full run
+. Open summary only. Military, nuclear and trade-secret items are named only. Nothing filed, sent, paid or contacted.
+
+On go, the full run combined all 386 inventions rows and the whole catalog (2,605 items, 6,783,420 pairs, 0 skipped). It re-ran 851 registered sims, and none of the earlier results changed. It added 19 sims for the five new items: interlocking metal structure (#382), battery + capacitor store (#383), salt-liquid drying and cooling (#384), AI that watches video with the privacy, no-military, anti-deepfake and limited-surveillance conditions (#385), and self-refilling wide-and-thin lanes (#386). The audit checked 3,903 logged messages. It found one missed idea, the Möbius maps for the prism work, and added it to the run. Figures are labelled and none is a claim figure. Results: RESULTS-.pdf.

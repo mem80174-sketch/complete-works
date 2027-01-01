@@ -1,0 +1,16 @@
+test,question,article sets,fluids,points per unit,pass rule,units needed at mid CV (6 %)
+B1,"Pressure drop against flow for every shape and gap (checks Shah-London and the ASSUMED compact-fin multipliers: louver j 1.7 f 2.2, wavy 1.35 / 1.6, offset 2.0 / 3.5)",A1 A2 A3 A4 A7,water,6 flow points from 0.25 to 2 x design flow,model dP within +/-10 % (+/-20 % for gyroid and foam),150
+B2,"Heat removed at 20 K base-to-inlet for each fluid, shape and pump class (C 2 kPa, M 10 kPa, P 50 kPa)",A1 A2 A3 A5,"water, dielectric, oil",3 pump heads x 3 repeats of each,q within +/-10 % of the model value,144
+B3,Fluid temperature rise along the flow length (capacity-rate cap),A8,water,4 heater powers,outlet-inlet rise within +/-10 % of the model,39
+B4,Elliptical-pin Euler and Nusselt multipliers (0.6 and 0.9 ASSUMED),A5 A6,"oil, water",6 flow points,multipliers within +/-5 %; else the pin rank in RESULTS is re-run,72
+B5,Gyroid and open-cell foam correlations (extrapolated; test before use),A2,water,"6 flow points, 3 sizes each","q and dP within +/-20 %; outside that, drop the mode from the defaults",12
+B6,Gap clogging and strainer mesh with real particles; fouling over time,A10,"water, dielectric",3 particle loads x 24 h,"dP rise under 20 % at the rated load (screening rule, ASSUMED)",18
+B7,"Corrosion and erosion of 0.2 mm walls in water, dielectric and oil",S1,all three,"3 exposure times (100, 500, 1,000 h)","wall loss under 10 % of 0.2 mm at 1,000 h (screening rule, ASSUMED)",54
+B8,Pump power against the model (flow times pressure),A1,water,from the B1 data,within +/-10 %,48
+B9,Orientation and air-bubble sensitivity,A1 (three defaults),water,4 orientations x 3 repeats,q change under 10 % between orientations,0
+B10,"Al against Cu fin efficiency at 100 mm, 150 mm and 300 mm height",A3 A7,water,3 heights x 2 metals,efficiency within +/-5 % of the fin formula,84
+B11,"Header and manifold: total pressure split, flow spread across the block, hybrid wall gain against plain fins at 0.5, 1, 2 and 5 kPa; replaces the ASSUMED header K values (1.0 per port, 1.0 regain, 1.0 momentum)",H1 A4,water,4 heads x 2 arrangements,header loss within +/-10 % of the model; spread (worst-channel / mean) within +/-5 %,42
+B12,"Repeat each default after 1,000 hours",A9,"water, dielectric, oil",before and after,"q change under 10 % (screening rule, ASSUMED)",9
+B13,"Equal-terms comparison with a named product (the model is an ideal base-to-liquid value): same footprint, flow and head as the product datasheet, G = q / 20 K per footprint",A1 (matching size) R1,water,3 flow points,report ratio ours / reference with spread; no claim unless the interval excludes 1.0,2
+B14,"Real flow lengths: the 13 L options of the four builds, default water shape",A8,water,3 pump heads,q(L) / q(0.1 m) within +/-10 % of the model ratios 0.45 to 0.75,39
+B15,"Tier ladder spot check: C, M and P heads on each fluid default",A1 A5,"water, dielectric, oil",3 heads,the ranking C < M < P holds and each step is within +/-10 %,0

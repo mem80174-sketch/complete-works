@@ -1,0 +1,285 @@
+{
+ "tracking": {
+  "taus_samples": [
+   1,
+   4,
+   16,
+   64,
+   256,
+   1024,
+   4096
+  ],
+  "allan_deviation": {
+   "white": [
+    0.9958163971035895,
+    0.5007373316465873,
+    0.25169257984320315,
+    0.12523682567722483,
+    0.061000118580140525,
+    0.027667765377456015,
+    0.015962406205776384
+   ],
+   "flicker": [
+    0.4327908922449163,
+    0.4039151987185827,
+    0.3957785107129392,
+    0.3850793865780243,
+    0.3800846347986702,
+    0.3156625375933356,
+    0.19945127340111737
+   ],
+   "random_walk": [
+    0.0023584065421043627,
+    0.0039043856916177156,
+    0.007741592776833415,
+    0.015718110820843297,
+    0.033035038161206884,
+    0.07070396917829623,
+    0.12796819075754867
+   ]
+  },
+  "psd_log_slope": {
+   "white": -0.0009171188953812914,
+   "flicker": -1.0027703543519535,
+   "random_walk": -1.9324076067645088
+  },
+  "expected_slopes": {
+   "white": 0.0,
+   "flicker": "about -0.5 to -1 (this generator)",
+   "random_walk": -2.0
+  },
+  "policy": "Per channel and per run: raw stream archived (never discarded), PSD slope, Allan deviation curve, drift rate and the veto-flag fraction are written to a noise ledger and analysed as a science channel (lock-in against lunar phase, season, time of day, drive state, other channels)."
+ },
+ "noise_variance_modulation": {
+  "n_windows": 1440,
+  "samples_per_window": 3600,
+  "sigma_amp_relative": 0.0008268576833670397,
+  "MDE_5sigma_relative_variance_modulation": 0.004134288416835198,
+  "detect_at_2xMDE_p1e3": 1.0,
+  "reading": "A ~0.41 percent modulation of the noise VARIANCE (white, ideal) is detectable in 60 days of 1 Hz data per channel; with 1/f drift inflate by the harness factor (2.5-3x). This is the 'noise measures' channel: an effect that changes only the noise, not the mean, is invisible to a mean-only lock-in."
+ },
+ "veto_flag_not_delete": {
+  "common_glitch_fraction": 0.01,
+  "rho_raw": 0.16117930363673214,
+  "snr_raw": 72.08157589956242,
+  "rho_after_DELETING_vetoed": 0.02205269238831704,
+  "snr_after_deleting": 9.839480362741455,
+  "n_flagged": 923,
+  "rho_in_flagged_set_only": 0.9640855060735938,
+  "snr_flagged_set": 29.2897998724564,
+  "reading": "Deleting the glitchy samples removes the common-mode correlation; keeping everything and analysing the FLAGGED set as its own stream recovers it. Hence vetoes flag only; the raw stream is archived; the flagged set is analysed separately (it is where cross-channel common noise lives)."
+ },
+ "PULSAR_LINK": {
+  "label": "FRINGE what-if (public). Twin of the method; the real NANOGrav 15-yr cross-correlation test is PENDING.",
+  "context": "NANOGrav 15-yr (arXiv:2306.16213, ApJL 951 L8; VERIFIED abstract): 67 pulsars, inter-pulsar correlations follow the Hellings-Downs pattern; Bayes factor >1e14 vs independent noise, 200-1000 vs uncorrelated common spectrum; p=1e-3 (~3 sigma) Bayesian and 5e-5 to 1.9e-4 (~3.5-4 sigma) frequentist. The standard explanation is a gravitational-wave background from supermassive-black-hole binaries; more exotic sources are not excluded. HD is a QUADRUPOLAR angular pattern; a zero-lag common-mode term independent of separation is a MONOPOLE (clock-error-like) pattern and is a known systematic that PTAs model explicitly.",
+  "ER_EPR": "Maldacena & Susskind 2013 (Fortschr. Phys. 61, 781, 'Cool horizons for entangled black holes'; ER=EPR) is an UNPROVEN conjecture. Entanglement cannot transmit signals (no-signaling theorem; all Bell tests are consistent with it); nothing here tests or relies on it.",
+  "template_overlaps": {
+   "HD~monopole": 0.0009457482978263607,
+   "HD~dipole": 0.0095688343728595,
+   "dipole~monopole": 0.004360953347342579
+  },
+  "n_pulsars": 67,
+  "n_pairs": 2211,
+  "sky_positions": "random isotropic placeholders (NOT the real pulsar positions)",
+  "calibration": "pair noise set so HD amplitude 1 gives SNR 4 in the HD-only template (ASSUMED, to mimic the quoted significance); everything else follows from geometry",
+  "simulated": [
+   {
+    "case": "null",
+    "snr_HD_only_template_mean": 0.06311059530519622,
+    "snr_monopole_template_mean": -0.06110153554850517,
+    "snr_HD_with_monopole_fitted_mean": 0.06316841022861358,
+    "reduced_chi2_residual_mean": 0.9966962742528374
+   },
+   {
+    "case": "HD_only",
+    "snr_HD_only_template_mean": 4.005152467397036,
+    "snr_monopole_template_mean": -0.08837401239219184,
+    "snr_HD_with_monopole_fitted_mean": 4.005237838191379,
+    "reduced_chi2_residual_mean": 1.001989243522691
+   },
+   {
+    "case": "monopole_only",
+    "snr_HD_only_template_mean": 0.04016570308383562,
+    "snr_monopole_template_mean": 16.859006028165435,
+    "snr_HD_with_monopole_fitted_mean": 0.02422133766192091,
+    "reduced_chi2_residual_mean": 0.9989818153867555
+   },
+   {
+    "case": "HD_plus_monopole",
+    "snr_HD_only_template_mean": 3.979483613155903,
+    "snr_monopole_template_mean": 16.795667360992482,
+    "snr_HD_with_monopole_fitted_mean": 3.9636009119400706,
+    "reduced_chi2_residual_mean": 0.9984833103865598
+   }
+  ],
+  "monopole_MDE_5sigma_in_HD_units": 0.17832079606984735,
+  "DATA_STATUS": "PENDING: the per-pair cross-correlations require the NANOGrav 15-yr timing data and the PTA pipeline (enterprise / optimal statistic), which are not installed on the box; the public Zenodo record fetched here (8060824) is the free-spectrum KDE release, not pair correlations. Method: fit HD amplitude and a monopole term jointly, test the monopole and the residual chi-square against the angular bins, with a look-elsewhere count of 3 templates x 14 Fourier frequencies = 42.",
+  "plan_look_elsewhere_trials": 42
+ },
+ "DRIVE_RESPONSE": {
+  "label": "FRINGE what-if (public wording: 'hidden coupling'). Twin of the method only.",
+  "no_signaling": "Entanglement alone gives NO local change at B when A is acted on (no-signaling theorem; every Bell test is consistent with it). Any effect seen here would therefore NOT be 'entanglement'; it would have to be an ordinary field (travelling at or below c, lag = distance/speed) or an unknown hidden coupling, and a zero-lag signal beyond the light-time would be an extraordinary claim demanding the controls below.",
+  "design": {
+   "home": "two oscillators or two fiber arms ~3 m apart, A driven by a random +-1 schedule (10 ms blocks), B read at 1 kHz",
+   "lab": "two clocks or an NV pair, longer baseline",
+   "schedule_key": "sealed in PRIVATE-LAYER; only the SHA-256 is public",
+   "hash_sha256": "b1ebb30dbc14effcab985534dd82abe699c26535b1e52fb1dff7832d3f87ba64",
+   "analysis": "cross-correlate B with the sealed schedule over lags +-100 ms; z per lag; global threshold over lags x conditions",
+   "controls": [
+    "no-drive / shielded run",
+    "swapped roles (drive B, read A)",
+    "distance scaling (move B: lag moves with distance for a field, not for pickup)",
+    "battery isolation, separate grounds",
+    "randomised schedule with a decoy schedule"
+   ]
+  },
+  "twin_params": {
+   "sample_rate_Hz": 1000.0,
+   "duration_s": 200.0,
+   "noise": "white + 0.4 x 1/f (ASSUMED)",
+   "distance_m": 3.0,
+   "acoustic_lag_ms": 8.746355685131196,
+   "ground_lag_ms": 1.0,
+   "light_time_ns": 10.00667111407605
+  },
+  "runs": [
+   {
+    "case": "no_drive_control (c=0)",
+    "coupling": 0.0,
+    "true_lag_ms": 0.0,
+    "peak_lag_ms": 73.0,
+    "peak_abs_z": 4.347496284035332,
+    "null_99pct_of_max_abs_z": 5.206665170938646,
+    "detected": false
+   },
+   {
+    "case": "acoustic_through_bench",
+    "coupling": 0.01,
+    "true_lag_ms": 8.746355685131196,
+    "peak_lag_ms": 9.0,
+    "peak_abs_z": 6.574688860396337,
+    "null_99pct_of_max_abs_z": 5.339961591974472,
+    "detected": true
+   },
+   {
+    "case": "ground_vibration",
+    "coupling": 0.01,
+    "true_lag_ms": 1.0,
+    "peak_lag_ms": 0.0,
+    "peak_abs_z": 7.5231865047504245,
+    "null_99pct_of_max_abs_z": 4.70323537584299,
+    "detected": true
+   },
+   {
+    "case": "EM_or_hidden_zero_lag",
+    "coupling": 0.02,
+    "true_lag_ms": 0.0,
+    "peak_lag_ms": 0.0,
+    "peak_abs_z": 7.8554297863590605,
+    "null_99pct_of_max_abs_z": 4.807382996989428,
+    "detected": true
+   },
+   {
+    "case": "below_MDE_acoustic",
+    "coupling": 0.002,
+    "true_lag_ms": 8.746355685131196,
+    "peak_lag_ms": 3.0,
+    "peak_abs_z": 3.2728550840541377,
+    "null_99pct_of_max_abs_z": 5.862700470928791,
+    "detected": false
+   },
+   {
+    "case": "swapped_roles_control (drive B, read A, true coupling A->B only)",
+    "coupling": 0.0,
+    "true_lag_ms": 0.0,
+    "peak_lag_ms": -69.0,
+    "peak_abs_z": 3.2542612877871093,
+    "null_99pct_of_max_abs_z": 4.872721377526873,
+    "detected": false
+   }
+  ],
+  "n_lags": 201,
+  "global_z_threshold_over_lags_3sigma": 4.352932762026848,
+  "coupling_5sigma_white_noise_sd_units_per_unit_drive": 0.011180339887498949,
+  "honest_limit": "At 1 kHz sampling the light-time over 3 m (10 ns) is far below one sample, so an electromagnetic pickup and a hypothetical zero-lag hidden coupling are INDISTINGUISHABLE at lag zero: the lag scan separates acoustic/ground paths (ms lags) from zero-lag effects, but 'zero lag' itself is only evidence after shielding, grounding, and distance-scaling controls remove pickup. Resolving the light-time needs ~100 MHz timing (lab tier).",
+  "look_elsewhere_trials": 804
+ },
+ "BLIND_INJECTION": {
+  "procedure": "(1) analysis thresholds frozen from background-only trials (global 3 sigma over 20 modules, z=3.82); (2) random injections (50 percent of 40 trials per module, log-uniform 0.5-5 x effective MDE, plus one loud 'Big Dog'-style event) added to the twin streams; (3) the blind analyzer writes its detection list and hashes it; (4) only then the key is opened; (5) efficiency vs amplitude and the false-alarm count are measured.",
+  "key_sha256": "0e567c257887875b86900a2982511915f5aa537d42339221bbf1850ac1013765",
+  "detections_sha256_frozen_before_unblinding": "11a3bc3b0da02a03173af7f25a58b53788f775501f47dad5845207b702d12fc1",
+  "key_location": "PRIVATE-LAYER/blind_injection_twin_key.json (mode 600), contents unrevealed; the REAL bench key is generated at PREREG-FREEZE and stays sealed until unblinding",
+  "modules": [
+   "oil_lever",
+   "smoke_piv",
+   "dark_port",
+   "orientation_flip",
+   "thermal_floor",
+   "echo_box",
+   "node_trap",
+   "holo_hitmap",
+   "decay_constancy (fractional, 6 h)",
+   "comb_split splitting (Hz, 1 h, 5 sigma)",
+   "sidereal AM-aware (sigma_sample, 365 d hourly)",
+   "alpha-drift amplitude (1 mK control, 30 d)",
+   "ALP pseudo-field narrowband (T, 1 h, home fluxgate)",
+   "gold SPR dip (RIU, 1000 s)",
+   "gold_hiss cross-spectrum (rel., 1000 s)",
+   "time_reversal asymmetry (frac. splitting)",
+   "hydraulic magnifier (input um)",
+   "spin matrix (sigma units)",
+   "EdH-helix torque (rel.)",
+   "water_cherenkov coincidence rate (rel.)"
+  ],
+  "trials_per_module": 40,
+  "background_trials": 356,
+  "false_alarms": 0,
+  "false_alarm_rate": 0.0,
+  "expected_false_alarms": 0.048060000000000005,
+  "efficiency_vs_amplitude": [
+   {
+    "eps_over_effective_MDE": [
+     0.5,
+     1
+    ],
+    "n": 148,
+    "efficiency": 0.44594594594594594
+   },
+   {
+    "eps_over_effective_MDE": [
+     1,
+     2
+    ],
+    "n": 130,
+    "efficiency": 1.0
+   },
+   {
+    "eps_over_effective_MDE": [
+     2,
+     3
+    ],
+    "n": 67,
+    "efficiency": 1.0
+   },
+   {
+    "eps_over_effective_MDE": [
+     3,
+     5
+    ],
+    "n": 98,
+    "efficiency": 1.0
+   },
+   {
+    "eps_over_effective_MDE": [
+     5,
+     20
+    ],
+    "n": 1,
+    "efficiency": 1.0
+   }
+  ],
+  "loud_injection_recovered": true,
+  "bench_version": "Hardware blind injections on the bench: a trusted third party (or a sealed random generator) drives a calibrated actuator (oil lever, magnet coil, LED, heater, E-field) at a random schedule drawn from the sealed key; the analyst never sees the schedule until the unblinding step. Tier-4 channels get NO hardware injections.",
+  "note": "Rehearsal only: the twin shows the machinery recovers injections at the stated efficiency and keeps false alarms at the corrected level; it proves nothing about nature."
+ }
+}

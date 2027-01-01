@@ -1,0 +1,104 @@
+{
+ "twin": "smoke_piv",
+ "tier": 1,
+ "doc": "Incense smoke over the tray, phone video -> PIV (OpenPIV/PIVlab). Known physics: steady streaming cells, amplitude u0 = 5 mm/s near the rim.\nNoise: 1.25 mm/s per PIV pair, 600 pairs per run, plume drift (random uniform flow 0.5 mm/s rms per run), 3% run-to-run streaming drift.\nHYPOTHETICAL term T6: extra streaming locked to the song's timing, u = u0 (1+eps) for the song, u0 for the timing-scrambled control.",
+ "seed": 4460,
+ "n_mc": 20,
+ "alpha": 0.0125,
+ "runs_per_arm": 10,
+ "null_example": {
+  "song": [
+   0.9988401457958732,
+   1.0249787310346365,
+   1.0227659253234072,
+   1.008615264874688,
+   1.0200444431347857,
+   0.9549586775237117,
+   0.9709602448717691,
+   1.0232881171764652,
+   0.9942451357379412,
+   0.9678753001303617
+  ],
+  "control": [
+   1.0020793230530856,
+   1.02421508203046,
+   0.9909776337066433,
+   1.072107634869375,
+   0.9989687881774978,
+   0.9876479100872841,
+   0.972329521127937,
+   0.9874185903431042,
+   0.9813682814189099,
+   0.9869039398326793
+  ],
+  "test": {
+   "diff": -0.0017444719043336887,
+   "se": 0.012268861796831608,
+   "t": -0.1421869390348983,
+   "p": 0.8885117645488165,
+   "detected": false
+  }
+ },
+ "false_alarm_rate_at_eps0": 0.0,
+ "injected_example": {
+  "eps": 0.10669676460233535,
+  "song": [
+   1.1534823136805106,
+   1.1873588541589948,
+   1.0871882384497737,
+   1.0833201301934876,
+   1.1171972618810255,
+   1.0921176274586473,
+   1.0681304196988204,
+   1.114594626137759,
+   1.1292653970308457,
+   1.1301523168339422
+  ],
+  "control": [
+   1.0280989579643336,
+   1.0523592879983377,
+   1.014596328404871,
+   0.9919482005517678,
+   1.035224289436804,
+   1.0071873311397945,
+   0.9767489800807321,
+   0.9341453637850063,
+   1.0344779864536449,
+   0.998402548625073
+  ],
+  "test": {
+   "diff": 0.10896179110834425,
+   "se": 0.015730453002516367,
+   "t": 6.926805673740856,
+   "p": 1.7878247725368337e-06,
+   "detected": true
+  }
+ },
+ "power_curve": {
+  "eps": [
+   0.003,
+   0.00533483823011677,
+   0.009486832980505141,
+   0.01687023975571048,
+   0.03000000000000001,
+   0.053348382301167674,
+   0.09486832980505137,
+   0.1687023975571047,
+   0.3
+  ],
+  "power": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.25,
+   0.8,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "min_detectable_eps_80pct": 0.053348382301167674,
+ "existing_limits": "No published limit (unknown). Standard streaming theory (Rayleigh/Eckart) predicts dependence on time-averaged intensity only, so song vs scrambled (same spectrum) should match.",
+ "label": "A digital twin validates sensitivity and the pipeline. It cannot prove new physics."
+}

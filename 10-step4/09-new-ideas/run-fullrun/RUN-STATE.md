@@ -1,0 +1,11 @@
+# RUN-STATE (update after each stage)
+- DONE: backups, checksums-start, Q57 queued, combine (381/381), sims, mats, heat rows, registry rerun (828), audit, errata, counsel block, sealed options, Q57 train + wikitext PPL (data/Q57-PPL.json), build (PDF 278,363 B, pre-GSM).
+- RUNNING (14:36 PT): bench/pipeline.sh -> q57_gsm.py HYB_A_m8,GAP_mass_m8 (gsm1, started 14:25 PT); then gsm2 best+KV3. Writes data/Q57-GSM-TEST-C192.json per config. Resume: rerun bench/pipeline.sh (skips done).
+- TODO: rebuild (step4/build_.py), checksums-end, perms, snapshot, STATUS.md, report.
+- 14:55 PT: gsm1 HYB_A_m8 DONE acc 0.395 (saved). GAP_mass_m8 running.
+- 15:06 PT: GAP_mass_m8 DONE acc 0.410 (saved). gsm2 GAP_mass_m8+KV3 running.
+- ~15:07 PT: checksums-end DONE (unchanged vs start).
+- 15:20 PT: gsm2 DONE (GAP+KV3 0.420). Pipeline DONE.
+- ~15:20 PT: rebuild with GSM DONE (PDF 7 pp).
+- ~15:21 PT: perms, STATUS, snapshot DONE. RUN COMPLETE.
+-: words backfill COMPLETE (737 added, 1 omitted not-the, 0 unfindable). Q58-Q61 queued for next run. See backfill-words-/.

@@ -1,0 +1,94 @@
+{
+ "label": "Twin only; cannot prove new physics.",
+ "geoneutrinos": {
+  "statement": "Geoneutrinos cannot be drawn, steered, focused or shielded. They come from the whole Earth (mostly crustal U and Th; K-40 antineutrinos are below the IBD threshold of 1.806 MeV) and pass through the planet. The flux is a known, constant background of order 1e6 cm^-2 s^-1.",
+  "refs": "Borexino, Phys. Rev. D 101, 012009 (2020): 52.6 events (+9.4/-8.6 stat) = 47.0 TNU in 1.29e32 proton-years; KamLAND, Geophys. Res. Lett. 49, e2022GL099566 (2022): 183 events, U+Th flux 3.4(+-0.5)e6 cm^-2 s^-1; IBD cross-section ~1e-43 cm^2 (Vogel & Beacom 1999). 1 TNU = 1 event per 1e32 free protons per year.",
+  "flux_cm2_s": 3400000.0,
+  "sigma_IBD_3MeV_cm2": 2.6467738198209485e-43,
+  "events_per_year_1kg_water": 3.149e-05,
+  "events_per_year_1kg_water_UPPER_BOUND_flux_x_sigma_at_3MeV": 0.0019028631003458493,
+  "events_per_second_1kg_water": 9.977820025348542e-13,
+  "interaction_probability_per_K40_nucleus_per_s": 8.999030987391224e-37,
+  "K40_decay_rate_per_s": 1.7598428221782107e-17,
+  "ratio_interaction_to_decay": 5.1135424561682454e-20,
+  "conclusion": "A geoneutrino interacts with a given nucleus ~1e-37 times per second against a K-40 decay rate of 1.8e-17 per second: the ratio is ~5e-20 (an upper bound using the free-proton IBD cross-section) even if every interaction changed the decay. Whatever heat or vibration does to the block, the neutrino flux through it is unchanged."
+ },
+ "source": {
+  "K40_specific_Bq_per_g_K": 31.7136297660594,
+  "KCl_Bq_per_g": 16.63232054451228,
+  "KCl_1kg_Bq": 16632.32054451228,
+  "note": "Natural K: 0.0117% K-40, half-life 1.248e9 y. 1 kg KCl ~ 16 kBq (a banana is ~15 Bq). Use only store-bought KCl salt substitute; no other sources. The 1.46 MeV gamma (10.7%) and the beta (1.31 MeV max, 89%) are the only emissions."
+ },
+ "count_model": {
+  "assumed_rate_cps": 30.0,
+  "assumed_background_cps": 0.4,
+  "dead_time_s": 0.00015,
+  "dead_time_correction_fraction": 0.0045,
+  "rows": [
+   {
+    "T_s": 60,
+    "counts": 1824.0,
+    "sigma_fraction": 0.0468292905790847,
+    "MDE_5sigma_fraction": 0.2341464528954235
+   },
+   {
+    "T_s": 600,
+    "counts": 18240.0,
+    "sigma_fraction": 0.014808721943977308,
+    "MDE_5sigma_fraction": 0.07404360971988654
+   },
+   {
+    "T_s": 3600,
+    "counts": 109440.0,
+    "sigma_fraction": 0.006045635417583431,
+    "MDE_5sigma_fraction": 0.030228177087917155
+   },
+   {
+    "T_s": 21600,
+    "counts": 656640.0,
+    "sigma_fraction": 0.002468120323996218,
+    "MDE_5sigma_fraction": 0.01234060161998109
+   },
+   {
+    "T_s": 86400,
+    "counts": 2626560.0,
+    "sigma_fraction": 0.001234060161998109,
+    "MDE_5sigma_fraction": 0.006170300809990545
+   },
+   {
+    "T_s": 604800,
+    "counts": 18385920.0,
+    "sigma_fraction": 0.00046643089879129686,
+    "MDE_5sigma_fraction": 0.002332154493956484
+   }
+  ],
+  "poisson_check": null
+ },
+ "lockin_twin": {
+  "T_s": 21600,
+  "period_s": 34,
+  "null_sd": 0.0027065684057958686,
+  "null_mean": -1.678501680426424e-05,
+  "poisson_limit_sd": 0.0017568209223157662,
+  "injected_0p5pct_mean": 0.005042163769057826,
+  "injected_sd": 0.0023037286586926596,
+  "detect_frac_5sigma": 0.0,
+  "reading": "Null sd 0.27% in 6 h (Poisson floor 0.18%; the rest is slow gain drift and the nuisance fit), so the 5-sigma MDE is ~1.4% in 6 h and an injected 0.5% change is NOT detected in 6 h. Pure-Poisson MDE from the table: 0.87% (6 h), 0.44% (1 day), 0.17% (1 week)."
+ },
+ "bounds": {
+  "Emery_1972": "G. T. Emery, 'Perturbation of nuclear decay rates', Annu. Rev. Nucl. Sci. 22, 165 (1972): beta and alpha decay constants change by <~1e-3 under temperature, pressure and chemical environment; electron-capture isotopes (Be-7) shift at the 1e-3 to 1e-2 level.",
+  "Be7": "Ohtsuki et al., Phys. Rev. Lett. 93, 112501 (2004): Be-7 in C60 cages, +1.5%. Pressure shifts of Be-7 EC are ~1e-3 or below (Emery review).",
+  "seasonal": "Jenkins & Fischbach 2008 / Jenkins et al. 2009 claimed annual decay-rate modulation; refuted by Pomme et al., Phys. Lett. B 761, 281 (2016) and Metrologia 54 (2017).",
+  "note": "K-40 is mostly beta-minus (89%) with a 10.7% electron-capture branch: it is insensitive to electron-density effects in the beta channel. Expect a null at the 1e-3 level or better; our MDE ~0.3% per day is not competitive with Emery-era 1e-3 bounds, so a hit means a systematic until proven otherwise."
+ },
+ "controls": [
+  "second identical Geiger counter + KCl sample, never heated or vibrated (dummy rig)",
+  "third counter with no source (background; radon and cosmic muons)",
+  "record GM tube and electronics temperature, supply voltage, pressure and humidity",
+  "radon: log room ventilation; sealed polyethylene bag around the sample, Pb-214/Bi-214 progeny settle on surfaces, so wipe and re-count; compare to the no-source counter",
+  "microphonic pickup: vibration with the tube dummy-loaded (no source) must give zero",
+  "heat: tube temperature coefficient measured with a 2 K step before the run",
+  "lock-in on/off for heat and for song (13 s and 17 s periods are used for other channels; use 34 s here)",
+  "the muon rate (CosmicWatch) as an independent Poisson monitor of dead-time and gain"
+ ]
+}

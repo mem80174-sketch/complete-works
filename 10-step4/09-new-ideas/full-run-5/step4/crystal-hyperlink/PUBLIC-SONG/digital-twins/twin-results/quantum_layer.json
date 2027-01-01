@@ -1,0 +1,79 @@
+{
+ "label": "A twin validates sensitivity and the pipeline; it cannot prove new physics. Entanglement cannot carry a signal (no-signaling theorem).",
+ "quantum_floors": {
+  "photons_per_frame": 136340657037.61505,
+  "shot_noise_centroid_m": 2.7082410008534573e-09,
+  "camera_pixel_floor_m": 2.1e-05,
+  "shot_over_pixel": 0.00012896385718349796,
+  "radiation_pressure_force_N": 6.6712819039630414e-12,
+  "droplet_zero_point_m": 7.755510760189224e-16,
+  "squeezing": "LIGO squeezed-light injection: up to ~2 dB shot-noise reduction (LIGO Scientific Collaboration, Nat. Photon. 7, 613 (2013)); ~3 dB in Advanced LIGO O3 (Tse et al., PRL 123, 231107 (2019)). On this rig the camera floor is ~8e+03 x the shot noise, so squeezing would change nothing until the readout is ~4 orders better."
+ },
+ "phase_conjugate_retrace": "Optional readout concept: a phase-conjugate mirror (e.g. stimulated Brillouin scattering, Zel'dovich et al., JETP Lett. 15, 109 (1972)) sends light back along its own path and undoes static aberrations, the optical cousin of the acoustic time-reversal mirror (TIME-MIRROR). Lab tier: needs a pulsed high-power laser or photorefractive crystal; not in the home BOM.",
+ "chsh_twin": {
+  "S": 2.6142,
+  "classical_bound": 2.0,
+  "tsirelson": 2.8284271247461903,
+  "S_low_visibility": 1.7086999999999999,
+  "alice_marginal_shift_vs_bob_setting": 0.0043999999999999595,
+  "no_signaling": "Alice's outcome statistics do not depend on Bob's setting (shift above is pure sampling noise, ~1/sqrt(N)). Correlations appear only when the two records are compared over a classical channel.",
+  "lab_tier": "Positron-annihilation gamma pairs (Wu & Shaknov, Phys. Rev. 77, 136 (1950)) need a sealed radioactive source and licensed handling: lab tier only, institutional radiation-safety rules, not part of any home build.",
+  "prereg_rule": "Any apparent entanglement-mediated signal in the bench data is classified as a leak or systematic (no-signaling theorem)."
+ },
+ "sun_templates": {
+  "annual_flux_peak_to_peak": 0.06908819934313715,
+  "perihelion_day_of_year": 3,
+  "day_night": "Super-Kamiokande 8B solar-neutrino day-night asymmetry A_DN = -3.2 +/- 1.1(stat) +/- 0.5(syst) % (Renshaw et al., PRL 112, 091805 (2014)), from Earth-matter regeneration.",
+  "rule": "A sun-linked candidate must follow the 1/r^2 annual template with maximum near Jan 3 (and, for neutrino-linked claims, the measured day/night pattern); other phases are systematics (temperature, humidity, season).",
+  "fringe": "Claims of decay-rate modulation with Earth-Sun distance (Jenkins, Fischbach et al., Astropart. Phys. 32, 42 (2009), first circulated 2008) are fringe and were not confirmed by later dedicated tests (e.g. Pomme et al., Phys. Lett. B 761, 281 (2016))."
+ },
+ "sun_template_twin": {
+  "null_cos": -0.009651033856126846,
+  "null_sin": -0.0024326368709265593,
+  "injected_cos": -0.005749387543911247,
+  "injected_sin": -0.0024326323955485693,
+  "sd": 0.00021835842232483896,
+  "injected_shift_in_cos": 0.0039016463122155997,
+  "note": "Honest result: a Northern-summer-peaked confound (peak ~day 200) is almost exactly anti-phase to perihelion, so it loads onto the perihelion cosine with the opposite sign and can mimic or mask a 1/r^2 term. Phase alone is not enough. The discriminators are the sign (a real term peaks near Jan 3), logged temperature/humidity regressors, and a Southern-hemisphere replica (seasons flip, perihelion does not). The injected component is recovered as the shift in the cosine coefficient."
+ },
+ "light_bending": {
+  "sun_limb_arcsec": 1.7508779461418098,
+  "lab_1kg_at_1cm_rad": 2.9703305896407396e-25,
+  "lever_floor_rad": 1e-07,
+  "ref": "Dyson, Eddington & Davidson, Phil. Trans. R. Soc. A 220, 291 (1920); theta = 4GM/(c^2 b)",
+  "verdict": "A 1 kg lab mass bends the beam by ~3e-25 rad, about 18 orders below the lever floor: a known term with no effect on the rig."
+ },
+ "signaling_eps": {
+  "label": "HYPOTHETICAL nonlinear-QM / signaling term (eps). The link to cosmic expansion is SPECULATIVE / fringe.",
+  "refs": [
+   "Weinberg, Ann. Phys. 194, 336 (1989) and PRL 62, 485 (1989): nonlinear quantum mechanics",
+   "Gisin, Phys. Lett. A 143, 1 (1990): nonlinear QM permits superluminal signaling",
+   "Polchinski, PRL 66, 397 (1991): Weinberg's nonlinear QM and the EPR paradox"
+  ],
+  "existing_bound": "Bollinger, Heinzen, Itano, Gilbert & Wineland, PRL 63, 1031 (1989): 9Be+ rf spectroscopy bounds a Weinberg-type nonlinear term to ~4e-27 of the transition's energy scale (relative).",
+  "nested_double_null": {
+   "rows": {
+    "single": {
+     "residual_rms_re_carrier_dB": -28.906402439505435
+    },
+    "static": {
+     "residual_rms_re_carrier_dB": -42.04024098825414
+    },
+    "adaptive": {
+     "residual_rms_re_carrier_dB": -47.680304512743874
+    }
+   },
+   "note": "Stage 2 nulls the stage-1 residual (cf. nested/double Bracewell nullers proposed for exoplanet interferometers). A static stage 2 removes the mean leak but not its drift; an adaptive stage 2 that re-trims each second removes most of the drift. The floor then becomes room noise (-59 dB re carrier), which no null can cancel."
+  },
+  "abba": {
+   "null_estimate": -1.3932267456356283e-06,
+   "injected_eps_0p001_estimate": 0.0009973434768494151,
+   "sd_null": 1.4001335014283181e-06,
+   "min_detectable_eps_10_ABBA_blocks": 1.4788220382019138e-06,
+   "bias_null": 1.3932267456356283e-06,
+   "recovered_injection": 0.0009987367035950508,
+   "honest": "Reversing the drive phase flips EVERY drive-linear term, ordinary linear leaks included, so the flip alone cannot separate a candidate from a leak. It removes even-order distortion and linear-in-time drift (ABBA). What separates a candidate is: flips with the drive AND survives the adaptive double null AND the calibration pattern is recovered AND it appears in >= 2 senses."
+  },
+  "versus_bound": "The rig's minimum detectable eps (~1e-06 of the carrier, an acoustic residual) is not even the same observable as Bollinger's bound on an atomic energy level. Taken at face value it is ~23 orders of magnitude weaker. The tabletop rig cannot test nonlinear QM or signaling; this dial is a pipeline control only."
+ }
+}

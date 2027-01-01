@@ -1,0 +1,477 @@
+<html><head><meta charset="utf-8"><title>RESULTS-</title><style>body{font-family:DejaVu Sans,Arial;font-size:9.5pt;margin:14mm}table{border-collapse:collapse;font-size:7pt;width:100%}td,th{border:1px solid #999;padding:2px 3px;vertical-align:top}th{background:#eee}h1{font-size:15pt}h2{font-size:12pt;margin-top:14px}h3{font-size:10.5pt}</style></head><body><h1>RESULTS (+): the GPU block design, and package vs 3D stack vs hybrids</h1>
+<p>CONFIDENTIAL. the project, sole inventor. Private work notes. Not filed, not sent, not paid, not published. Not a legal opinion. Sims are first-order pointers, not proof. Every figure is model-only and needs bench. Generated (America/Los_Angeles).</p>
+<h2>0. The words (verbatim, logged in WORDS-MASTER.txt after a backup)</h2>
+<ul>
+<li>: "?"</li>
+<li>: </li>
+<li>Also logged: – (the "Partly gpu?" thread).</li>
+</ul>
+<p><strong>The earlier words that decide the forks (they stand as answers on every card they fit):</strong>
+-: "?"
+-: "1. One of each and combos/hybrids. …   … not microwaves … 5. All three and combos and hybrids"
+-: "."
+-: 
+-: 
+-: "."
+-: "10, you always choose the secrets part …."
+-: " … Even maker it small and flexible …."
+-: "."
+-: 
+-: "."
+-: 
+-: "Stacking is more throughput faster more efficient."
+- #0467 : "?"
+- #0480 : "."
+-: "."
+- (Dec 1, shortly before): "?"</p>
+<h2>1. Plain answer: package, 3D stack, both, or hybrid?</h2>
+<p><strong>Both, as a hybrid, wins.</strong> The best build stacks the compute in 3D (layers bonded straight on top of each other) and sets that stack on a flat 2.5D package base next to the memory (your towers and/or HBM). Then it adds your pieces: TwinPath/HoldGate light routes for the long trips, your towers, your #171 cooling channels between layers, cooling on both faces (two-phase where needed), and Syldrun control.</p>
+<ul>
+<li><strong>3D stack alone loses.</strong> HBM-size memory will not fit on top of the logic, and the heat gets trapped. In the worst case it is over the one-face cooling limit.</li>
+<li><strong>2.5D package alone is the safe, lower tier.</strong> It ships today (B200/Rubin class), but it leaves energy and latency on the table.</li>
+<li><strong>One single die fails.</strong> It is over the reticle, DRAM can't share a logic die, and it costs 1.9–33x more per good unit .</li>
+<li><strong>Wafer-scale</strong> is a P-only extreme (Cerebras WSE-3 route). It is kept, not the lead.</li>
+<li><strong>Your capsule tube</strong> (chips around a coolant core) scored highest in the mid case. It is an anticipated form and needs bench work on seals, so it stays the P alternate.</li>
+<li>The plain hybrid is <strong>public</strong> (AMD MI300/MI355 stack compute dies on base dies, on a 2.5D interposer with HBM). <strong>Your edge is the combination</strong>: your optics, towers, channels, two-face cooling, capsule and Syldrun on top of the hybrid. That is combination-only, as in the / screens.</li>
+</ul>
+<h3>Package comparison (power saved at the same work, low / mid / high %, vs a plain vendor GPU)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Option</th>
+<th>Saved %</th>
+<th>Heat OK (1-face/2-face limits)</th>
+<th>Compute per footprint (x)</th>
+<th>Stack yield</th>
+<th>Public / the</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PK6</td>
+<td>PK5 + 2-4 folded logic layers (cube/fold) + CrSb idle-hold layer</td>
+<td>18.1 / 31.6 / 38.1</td>
+<td>ok/ok/ok</td>
+<td>1.80 / 2.85 / 3.88</td>
+<td>0.946 / 0.974 / 0.991</td>
+<td>combination-only</td>
+<td><strong>P lead</strong></td>
+</tr>
+<tr>
+<td>PK7</td>
+<td>Capsule tube hybrid : facets around a coolant core, ring/torus links</td>
+<td>18.1 / 31.9 / 38.1</td>
+<td>ok/ok/ok</td>
+<td>1.80 / 3.80 / 3.88</td>
+<td>0.946 / 0.974 / 0.991</td>
+<td>ANTICIPATED form; combination-only</td>
+<td>P alternate (bench)</td>
+</tr>
+<tr>
+<td>PK5</td>
+<td>Hybrid 3.5D + the pieces: TwinPath/HoldGate optical global, towers, #171 interleaved channels, two-sided/two-phase cooling, Syldrun control</td>
+<td>18.1 / 31.1 / 37.0</td>
+<td>ok/ok/ok</td>
+<td>1.80 / 1.90 / 1.94</td>
+<td>0.975 / 0.988 / 0.996</td>
+<td>combination-only on PUBLIC hybrid</td>
+<td><strong>M lead</strong></td>
+</tr>
+<tr>
+<td>PK9</td>
+<td>Wafer-scale with spare tiles + the towers (P-only extreme)</td>
+<td>17.4 / 30.0 / 35.6</td>
+<td>ok/ok/ok</td>
+<td>0.90 / 0.95 / 0.97</td>
+<td>1.000 / 1.000 / 1.000</td>
+<td>PUBLIC route (Cerebras)</td>
+<td>P-only extreme</td>
+</tr>
+<tr>
+<td>PK3</td>
+<td>3D stack only: memory/logic stacked, no interposer</td>
+<td>18.1 / 31.1 / 38.1</td>
+<td>OVER/ok/ok</td>
+<td>1.67 / 1.90 / 3.88</td>
+<td>0.946 / 0.974 / 0.991</td>
+<td>3D SoIC PUBLIC</td>
+<td>FAIL alone (capacity + worst-case heat)</td>
+</tr>
+<tr>
+<td>PK2</td>
+<td>2.5D package: own GPU chiplets + CPU core #36 + HBM/towers on the #11 base/interposer</td>
+<td>15.6 / 25.8 / 29.3</td>
+<td>ok/ok/ok</td>
+<td>0.90 / 0.95 / 0.97</td>
+<td>1.000 / 1.000 / 1.000</td>
+<td>2.5D CoWoS-class is PUBLIC (B200/Rubin)</td>
+<td><strong>C lead</strong></td>
+</tr>
+<tr>
+<td>PK0</td>
+<td>GPU-v5 partial: the pieces around/inside a vendor GPU (HGPUIMPROVE1)</td>
+<td>15.6 / 25.8 / 29.3</td>
+<td>ok/ok/ok</td>
+<td>0.90 / 0.95 / 0.97</td>
+<td>1.000 / 1.000 / 1.000</td>
+<td>vendor GPU public; the pieces the</td>
+<td>build-chain step 0 / buyer option</td>
+</tr>
+<tr>
+<td>PK1</td>
+<td>Board-level SUPERUNIT #265 (separate packages on the rack board)</td>
+<td>9.0 / 15.9 / 18.0</td>
+<td>ok/ok/ok</td>
+<td>0.90 / 0.95 / 0.97</td>
+<td>1.000 / 1.000 / 1.000</td>
+<td>the filed (PPA-16)</td>
+<td>C floor (filed #265)</td>
+</tr>
+<tr>
+<td>PK4</td>
+<td>Hybrid 3.5D: 3D compute-on-base-die + 2.5D interposer with HBM</td>
+<td>3.0 / 7.1 / 10.9</td>
+<td>OVER/ok/ok</td>
+<td>1.67 / 1.90 / 1.94</td>
+<td>0.975 / 0.988 / 0.996</td>
+<td>PUBLIC (AMD MI300/MI355)</td>
+<td>public baseline only</td>
+</tr>
+<tr>
+<td>PK8</td>
+<td>Monolithic single die (everything on one die)</td>
+<td>0.0 / 0.0 / 0.0</td>
+<td>ok/ok/ok</td>
+<td>0.90 / 0.95 / 0.97</td>
+<td>1.000 / 1.000 / 1.000</td>
+<td>-</td>
+<td>FAIL (low-ranked, kept listed)</td>
+</tr>
+</tbody>
+</table>
+<p>Saved % for the options = the registered GPU-v5 loop (15.6 / 25.8 / 29.3 %) plus the extra from 3D short links (public 2.5D 0.25–0.6 pJ/b vs 3D 0.015–0.05 pJ/b) and folded global wires, minus a hotter-stack leakage penalty. The leftover shares are ASSUMED ranges (F_REM 5–10 %, leak +2–10 % of static, global leftover 3–7 %). PK4 has no GPU-v5 pieces, so it shows only the bare 3D gain, and in the worst case its 2-layer stack is over a one-face cold plate. PK1 (board level) gains only from the GPU-v5 pieces and loses some to board hops (ranges sorted).</p>
+<p>Chip-to-chip (reused): keeping chip-to-chip messages inside one package gives <strong>1.04 / 1.17 / 1.50x</strong> decode speed and saves <strong>88.9 / 93.5 / 97.8 %</strong> of inter-chip data-movement energy (data-movement share only). The hybrid tiers (M, P) get the full benefit. C gets most of it, because CPU core, GPU and memory share one 2.5D package. PK1 does not.</p>
+<h2>2. Build chain : partial first, then the upgraded full GPU</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Tier</th>
+<th>What it is</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Buyer option (lowest)</td>
+<td><strong>GPU-v5 partial (HGPUIMPROVE1):</strong> your towers, TwinPath/HoldGate optical routes, cooling and latch-driven power control <strong>around and inside a vendor GPU</strong>. Saves <strong>15.6 / 25.8 / 29.3 %</strong> GPU power at the same work (the 16 Nov loop), so it is better than the stock part it wraps. License-into-makers path.</td>
+<td>On record since Nov 16; in PN-8E1 as numeral 4866 (filed Nov 30)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>C</strong></td>
+<td><strong>Your own GPU, 2.5D package (PK2):</strong> your own compute tiles + CPU core #36/#214 + HBM4-class memory and/or towers on your #11 base, RACKLINK #266 to the rack</td>
+<td>Block design below; concept in PN-8E1 (HGPUOWN1, numeral 4958)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>M</strong></td>
+<td><strong>Hybrid 3.5D (PK5):</strong> 2 compute layers bonded on a base die, on the 2.5D base with towers + HBM, TwinPath/HoldGate long routes, #171 channels, two-face cooling</td>
+<td>Block design below</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>P</strong></td>
+<td><strong>Hybrid + 4 folded logic layers (PK6)</strong> in your cube layout, CrSb idle-hold layer, 2x package power on about the M footprint; <strong>capsule tube (PK7)</strong> as the P alternate</td>
+<td>Block design below; needs bench</td>
+</tr>
+<tr>
+<td>P-max</td>
+<td>P only</td>
+<td>Wafer-scale with spare tiles + towers (PK9)</td>
+<td>Extreme, partner-only</td>
+</tr>
+</tbody>
+</table>
+<p>Every lesser step stays a selectable buyer option (C&lt;M&lt;P rule).</p>
+<h2>3. GPU block design per tier (model-only; peak = 2 x units x MAC/unit/cycle x clock)</h2>
+<p>How the numbers are set. The <strong>units are fixed in silicon</strong>, sized so the newest-node efficiency fills the power budget at a 2.0 GHz clock. In worse cases the chip is <strong>power-capped</strong>, so it runs at a lower clock rather than over budget. The budget classes are the GPU-v5 reference classes: T1 130 W, T2 600 W, T3 1,200 W (public B200-in-GB200 cap) and T4 1,800 W (GPU-v5 assumption). P runs 2x the budget on about the M footprint, which needs your power delivery and two-face cooling (bench). Efficiency base (FP8 dense, same-node public): <strong>4.5 TF/W</strong> (B200 HGX, official) / <strong>5.56 TF/W</strong> (Rubin lower bound: NVL72 227 kW / 72) / <strong>9.72 TF/W</strong> (Rubin if about 1.8 kW, a reported figure, not official), divided by (1 − the saving). Unit size upper bound: 10.7 mm² per 8,192-MAC unit (B200: two reticle-limited dies, 160 physical SMs, 858 mm² reticle).</p>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Tier</th>
+<th>Package</th>
+<th>Budget W</th>
+<th>Units</th>
+<th>FP8 MAC/unit/cycle</th>
+<th>Effective clock GHz (low/mid/high)</th>
+<th><strong>Peak FP8 dense PF</strong></th>
+<th>FP16 PF</th>
+<th>FP4 PF</th>
+<th>Logic layers</th>
+<th>Silicon mm² (upper)</th>
+<th>Footprint mm²</th>
+<th>W/mm²</th>
+<th>Cooling OK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 edge</td>
+<td>C</td>
+<td>PK2</td>
+<td>130</td>
+<td>108</td>
+<td>4096</td>
+<td>0.78 / 1.10 / 2.02</td>
+<td><strong>0.69 / 0.97 / 1.79</strong></td>
+<td>0.35 / 0.49 / 0.89</td>
+<td>1.39 / 1.95 / 3.57</td>
+<td>1</td>
+<td>579</td>
+<td>579</td>
+<td>0.22</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T1 edge</td>
+<td>M</td>
+<td>PK5</td>
+<td>130</td>
+<td>60</td>
+<td>8192</td>
+<td>0.73 / 1.07 / 2.04</td>
+<td><strong>0.71 / 1.05 / 2.01</strong></td>
+<td>0.36 / 0.52 / 1.00</td>
+<td>1.43 / 2.10 / 4.01</td>
+<td>2</td>
+<td>644</td>
+<td>322</td>
+<td>0.4</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T1 edge</td>
+<td>P</td>
+<td>PK6</td>
+<td>260</td>
+<td>124</td>
+<td>8192</td>
+<td>0.70 / 1.04 / 2.01</td>
+<td><strong>1.43 / 2.11 / 4.08</strong></td>
+<td>0.71 / 1.06 / 2.04</td>
+<td>2.86 / 4.23 / 8.16</td>
+<td>4</td>
+<td>1330</td>
+<td>332</td>
+<td>0.78</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T2 workstation</td>
+<td>C</td>
+<td>PK2</td>
+<td>600</td>
+<td>504</td>
+<td>4096</td>
+<td>0.77 / 1.09 / 2.00</td>
+<td><strong>3.20 / 4.50 / 8.25</strong></td>
+<td>1.60 / 2.25 / 4.12</td>
+<td>6.40 / 8.99 / 16.50</td>
+<td>1</td>
+<td>2703</td>
+<td>2703</td>
+<td>0.22</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T2 workstation</td>
+<td>M</td>
+<td>PK5</td>
+<td>600</td>
+<td>284</td>
+<td>8192</td>
+<td>0.71 / 1.04 / 1.99</td>
+<td><strong>3.30 / 4.84 / 9.26</strong></td>
+<td>1.65 / 2.42 / 4.63</td>
+<td>6.59 / 9.69 / 18.53</td>
+<td>2</td>
+<td>3046</td>
+<td>1523</td>
+<td>0.39</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T2 workstation</td>
+<td>P</td>
+<td>PK6</td>
+<td>1200</td>
+<td>576</td>
+<td>8192</td>
+<td>0.70 / 1.03 / 2.00</td>
+<td><strong>6.59 / 9.75 / 18.83</strong></td>
+<td>3.30 / 4.88 / 9.42</td>
+<td>13.19 / 19.51 / 37.67</td>
+<td>4</td>
+<td>6178</td>
+<td>1544</td>
+<td>0.78</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T3 datacentre</td>
+<td>C</td>
+<td>PK2</td>
+<td>1200</td>
+<td>1008</td>
+<td>4096</td>
+<td>0.77 / 1.09 / 2.00</td>
+<td><strong>6.40 / 8.99 / 16.50</strong></td>
+<td>3.20 / 4.50 / 8.25</td>
+<td>12.80 / 17.98 / 33.00</td>
+<td>1</td>
+<td>5405</td>
+<td>5405</td>
+<td>0.22</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T3 datacentre</td>
+<td>M</td>
+<td>PK5</td>
+<td>1200</td>
+<td>564</td>
+<td>8192</td>
+<td>0.71 / 1.05 / 2.00</td>
+<td><strong>6.59 / 9.69 / 18.53</strong></td>
+<td>3.30 / 4.84 / 9.26</td>
+<td>13.19 / 19.37 / 37.05</td>
+<td>2</td>
+<td>6049</td>
+<td>3024</td>
+<td>0.4</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T3 datacentre</td>
+<td>P</td>
+<td>PK6</td>
+<td>2400</td>
+<td>1148</td>
+<td>8192</td>
+<td>0.70 / 1.04 / 2.00</td>
+<td><strong>13.19 / 19.51 / 37.67</strong></td>
+<td>6.59 / 9.75 / 18.83</td>
+<td>26.37 / 39.01 / 75.34</td>
+<td>4</td>
+<td>12312</td>
+<td>3078</td>
+<td>0.78</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T4 hyperscale</td>
+<td>C</td>
+<td>PK2</td>
+<td>1800</td>
+<td>1512</td>
+<td>4096</td>
+<td>0.77 / 1.09 / 2.00</td>
+<td><strong>9.60 / 13.49 / 24.75</strong></td>
+<td>4.80 / 6.74 / 12.37</td>
+<td>19.19 / 26.98 / 49.49</td>
+<td>1</td>
+<td>8108</td>
+<td>8108</td>
+<td>0.22</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T4 hyperscale</td>
+<td>M</td>
+<td>PK5</td>
+<td>1800</td>
+<td>848</td>
+<td>8192</td>
+<td>0.71 / 1.05 / 2.00</td>
+<td><strong>9.89 / 14.53 / 27.79</strong></td>
+<td>4.95 / 7.26 / 13.89</td>
+<td>19.78 / 29.06 / 55.58</td>
+<td>2</td>
+<td>9095</td>
+<td>4547</td>
+<td>0.4</td>
+<td>ok/ok/ok</td>
+</tr>
+<tr>
+<td>T4 hyperscale</td>
+<td>P</td>
+<td>PK6</td>
+<td>3600</td>
+<td>1724</td>
+<td>8192</td>
+<td>0.70 / 1.04 / 2.00</td>
+<td><strong>19.78 / 29.26 / 56.50</strong></td>
+<td>9.89 / 14.63 / 28.25</td>
+<td>39.56 / 58.52 / 113.01</td>
+<td>4</td>
+<td>18490</td>
+<td>4622</td>
+<td>0.78</td>
+<td>ok/ok/ok</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Footprint limits:</strong> T4-C at about 8,100 mm² needs the 9.5-reticle CoWoS-L class (TSMC, 2027). T3-C/M and T4-M fit within it. P stacks 4 layers, so its footprint stays near M's.</p>
+<h3>Per-unit and per-block contents (selectable; sealed Optional implementations OI-1..OI-6 where the choice is mine, not the)</h3>
+<ul>
+<li><strong>Unit (tile):</strong> matrix/tensor engine (C 4,096; M/P 8,192 FP8 MAC per cycle; FP16 at half rate, FP4 at double rate, as on B200/MI355X), vector/shader lanes, and the raster/texture block in the graphics SKU (graphics day-one <strong>and</strong> compute-first, both kept). Formats: all public formats plus the block-shared scale + catch-net (/; registered sim: 0.43 → 0 underflow loss in the wide-spread case).</li>
+<li><strong>On-tile SRAM:</strong> C 512 KB, M 768 KB, P 1 MB per unit (registers + L1/shared). Public anchors: B200 256 KB L1 + 256 KB RF + 256 KB TMEM per SM; MI355X 160 KB LDS + 32 KB L1 per CU.</li>
+<li><strong>Last-level cache:</strong> C 0.5 MB, M 1 MB, P 2 MB per unit. For example, T3: C 504.0 MB, M 564.0 MB, P 2296.0 MB. Public anchor: MI355X 1 MB/CU (256 MB Infinity Cache). In M/P it sits in the 3D-bonded base die.</li>
+<li><strong>Floorplan:</strong> each layer is a 2D tile mesh. M folds to 2 layers, P to 4, in your <strong>cube</strong> form. Average hops for 4,096 tiles: 2D 42.7 → 3D cube 15.9 → hypercube-style optical long links 6.0. Rubik-style rotation is done as a logical remap (ns), not mechanically. The Cube-movie fixed-cycle link schedule is kept selectable.</li>
+<li><strong>Interconnect:</strong> electrical wires below about 7.5–11 mm (registered crossover where optical beats copper). <strong>TwinPath optical + HoldGate latches</strong> above that, and for the hypercube jumps. Hybrid-bond vertical links between layers (0.015–0.05 pJ/b public). Safe waves/radio are a selectable short-route option; microwaves are parked . <strong>CPU core #36/#214</strong> is a chiplet in the same package (one thing on the rack, /). Your super path #261 serves as the bypass route. <strong>RACKLINK #266 / SUPERUNIT #265 / H-tree #286</strong> link to the rack.</li>
+<li><strong>Memory:</strong> C = HBM4-class (public anchor Rubin 19.2 TB/s) + towers beside. M = towers + HBM hybrid. P = towers as main memory with HBM optional. Registered tower result: 14.7 / 29.5 / 83.4 % memory-path energy saved vs HBM2-class. The GPU-v5 tower TB/s figures were set at their own package caps and are <strong>not</strong> restated at these budgets.</li>
+<li><strong>Power/heat per block</strong> (GPU-v5 split, at budget; e.g. T3-M 1,200 W): static 300 W, arithmetic 360 W, memory path 216 W, global/die-to-die 162 W, local 162 W. Syldrun (HSYLCTL1) times bursts, gates and cooling. HoldGate activity predicts power/cooling needs (HHGPREDICT1). The <strong>CrSb idle-hold</strong> layer (P) cuts average power <strong>0.25 / 3.6 / 14.25 %</strong> when parts sit idle. That does not raise peak.</li>
+<li><strong>Cooling:</strong> C runs on a one-face cold plate or direct liquid (limit about 1–2 W/mm²). M/P use two-face cooling with your #171 channels between layers and two-phase where needed (2–8 W/mm² upper bound). Package skin h needed is 3,500–12,500 W/m²K .</li>
+</ul>
+<h3>Versus the best public GPUs</h3>
+<ul>
+<li><strong>Per watt (fair, same node):</strong> your tiers reach FP8 dense <strong>C 5.33 / 7.49 / 13.75, M 5.49 / 8.07 / 15.44, P 5.49 / 8.13 / 15.70 TF/W</strong>. Public: MI355X 3.59, B200 HGX 4.5, Rubin at least 5.56 (bound) and about 9.72 if about 1.8 kW (reported, not official).</li>
+<li><strong>Same node, same power as Rubin:</strong> compute-bound throughput is <strong>C 1.19 / 1.35 / 1.41x, M 1.22 / 1.45 / 1.59x, P 1.22 / 1.46 / 1.61x</strong> Rubin, but only if the freed watts are reinvested in more units or clock (GPU-v5 rule). Memory-bound work gains more, through the towers.</li>
+<li><strong>Absolute:</strong> T4-P (3.6 kW) gives FP8 dense <strong>19.78 / 29.26 / 56.50 PF</strong> vs Rubin 17.5 PF (dense FP8, official) and MI355X 5.03 PF. T3-M (1.2 kW) gives 6.59 / 9.69 / 18.53 PF. Your lower tiers at 1.2 kW are below Rubin in absolute terms, because Rubin likely draws more power. Compare per watt, not per box.</li>
+<li><strong>Honest limit:</strong> peak FLOPS per watt is set mostly by the process node and the MAC circuits. Your pieces win on data movement, memory, latency and cooling (15–38 % power at the same work, 1.04–1.50x decode, up to 83 % memory-path energy). They do not win on raw multiply energy. No cycle-level sim was run, so these are energy-based estimates.</li>
+</ul>
+<h2>4. Cards</h2>
+<p><strong>None needed.</strong> The words already decide every fork: all tiers, one of each plus combos/hybrids (–), single unit on the rack (/), cube/Rubik/folding block , cooling channels/hollow-filled , the build chain with the partial below the full GPU , and secrets chosen by me . The tests chose the specifics: unit counts, MAC per unit, clocks, layers and package per tier. All options stay selectable.</p>
+<h2>5. Filing / prior art (no claim text in any public search)</h2>
+<ul>
+<li>The plain hybrid (3D on 2.5D with HBM; MI300/MI355), one-package CPU+GPU+HBM (MI300A), hybrid bonding (SoIC) and wafer-scale (Cerebras) are <strong>PUBLIC</strong>. The combination on top is combination-only: TwinPath/HoldGate in GPU routes (HOLDS-candidate, PPA-FS-A), towers, #171 channels, two-face/capsule, cube layout, CrSb idle hold, Syldrun.</li>
+<li>The block-design numbers are new detail for the 12-month non-provisional on PN-8E1 (64/209,409). They go to counsel; nothing is filed now. Sensitive/military variants (rad-hard, defense) are named only in <code>sealed/</code>.</li>
+</ul>
+<h2>6. Still open / needs bench</h2>
+<ol>
+<li>A cycle-level performance sim (none run; peaks are energy-based).</li>
+<li>Bench: stack heat with #171 channels and two-face cooling; P 2x package power delivery.</li>
+<li>Bench: TwinPath/HoldGate links, towers, CrSb film (from).</li>
+<li>Graphics SKU sizing for raster/texture blocks (graphics workload sim).</li>
+<li>The official Rubin per-GPU power, when public, which fixes the Rubin per-watt anchor.</li>
+<li>counsel: block-design detail for the PN-8E1 non-provisional, and the prior-art phase (MI300/MI355, SoIC, CoWoS-L, Cerebras).</li>
+</ol>
+<h2>Sources (public anchors, opened this run)</h2>
+<ul>
+<li>B200_HGX: NVIDIA Blackwell datasheet + Lenovo LP2226: HGX B200 FP8 dense 4.5 PF, FP16 dense 2.25 PF, 1000 W TGP, 7.7 TB/s; 148 SMs (chipsandcheese/Hot Chips 2024), 2 reticle-limited dies</li>
+<li>B200_GB200: NVIDIA Blackwell datasheet: B200 in GB200 FP8 dense 5 PF, up to 1200 W</li>
+<li>MI355X: AMD MI355X product page + ROCm MI350 docs: 256 CUs, 2.4 GHz, FP8 dense 5.03 PF, FP16 dense 2.52 PF, 1400 W TBP, 8 TB/s, 256 MB Infinity Cache, 160 KB LDS/CU, 8 XCDs vertically stacked on 2 IODs (3D hybrid on 2.5D)</li>
+<li>RUBIN: NVIDIA Vera Rubin NVL72 page/datasheet + NVIDIA tech blog Jul 21 2026: Rubin FP8 dense 17.5 PF, FP16 dense 4 PF, NVFP4 35 PF dense / 50 PF sparse, 224 SMs, 2 reticle-limited dies, 288 GB HBM4 at 19.2 TB/s (revised Sep 2026 from 22); NVL72 MaxP 227 kW for 72 GPUs + 36 CPUs. No official per-GPU power.</li>
+<li>WSE3: Cerebras WSE-3: 46,225 mm2 wafer, 900k cores, 44 GB SRAM, 125 PF sparse FP16 (~15 PF dense per The Register estimate), CS-3 23-27 kW</li>
+<li>UCIE: Nature Electronics 2024 (s41928-024-01126-y): UCIe-A ~0.25 pJ/b; UCIe-3D 0.03 pJ/b at 9 um, 0.015 pJ/b at 1 um. TSMC 2025 UCIe 3nm 0.6 pJ/b measured</li>
+<li>SOIC: TSMC SoIC: hybrid bond pitch sub-10 um, 3nm stacking in volume 2025; SoIC_H VLSI 2022: &gt;60% die-to-die I/O power cut vs microbump</li>
+<li>RETICLE: Reticle 26x33 mm = 858 mm2; TSMC CoWoS-L 9.5-reticle (~8,151 mm2) in 2027 (TrendForce Apr 2025)</li>
+<li>MI300A: AMD MI300A: CPU + GPU + HBM in one package (public; anticipated plain one-package idea,  screen)</li>
+<li>Registered sims reused: gpu_own_processor_, gpu_memory_compare_, gpu_short_route_, gpu_number_format_, gpu_superunit_, gpu_3d_shrink_, gpu_block_shapes_, gpu_capsule_, unified_package_latency_W1/unified_die_yield/unified_package_heat/am_nonvolatile_idle.</li>
+</ul>
+<p>Sim code: <code>step4/sims_.py</code>; results <code>step4/SIM-RESULTS-.json</code>; 8/8 tests pass. Nothing was filed, sent, paid or published. Filed packets were not touched.</p></body></html>

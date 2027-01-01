@@ -1,0 +1,307 @@
+{
+ "NUCLEAR_CLOCK_STATUS": {
+  "Th229": {
+   "Zhang2024_Nature_633_63": "nu(Th-229m)/nu(Sr-87) = 4.707072615078(5); nu_Th = 2,020,407,384,335(2) kHz in CaF2 at 150(1) K; two-week campaign; systematics 'to be explored'",
+   "Tiedau2024_PRL_132_182501": "first laser excitation: 148.3821(5) nm, 2020.409(7) THz, in-crystal lifetime 630(15) s (isomer half-life 1740(50) s in vacuum)",
+   "Flambaum2006_PRL_97_092502": "predicted enhancement of alpha and m_q/Lambda_QCD sensitivity by 5-6 orders of magnitude (i.e. K ~ 1e5)",
+   "K_current": "Beeks et al. 2025 Nat. Commun. 16, 9147: K = 5900(2300); Yamaguchi et al. 2024 Nature 628, 62 (Th3+): K = 4(13)e3. So the enhancement verified today is ~6e3 (not 1e5), still >> atomic clocks (K < 10 per Yamaguchi 2024)."
+  },
+  "atomic_limits": {
+   "value": 1.8e-19,
+   "sigma": 2.5e-19,
+   "src": "Filzinger et al. 2023 PRL 130, 253001 (PTB Yb+ E3/E2, ~235 days over 26 months + earlier data): (1/alpha) d alpha/dt = 1.8(2.5)e-19 /yr; ratio drift -1.2(1.8)e-18 /yr; sinusoidal ratio modulations < 2e-17 (95%) for frequencies > 1/T, T ~ 2 yr; d_e limits for m ~ 1e-24 - 1e-17 eV"
+  },
+  "Th_Sr_fractional_uncertainty_2024": 1.0622313290820446e-12,
+  "alpha_dot_reach_if_repeated_after_1yr_at_2024_precision": 1.8003920831899062e-16,
+  "alpha_dot_reach_if_repeated_after_3yr": 6.001306943966353e-17,
+  "Th_Sr_ratio_precision_needed_to_match_Yb_sigma": {
+   "after_1yr": 1.4750000000000001e-15,
+   "after_3yr": 4.425000000000001e-15
+  },
+  "reading": "A drift search with Th-229 needs a SECOND measurement campaign; only one ratio (2024) is published, so no nuclear drift or oscillation search can be run from public data today. With K = 5900 and the 2024 statistical precision (~1.1e-12), a repeat after one year reaches |alpha-dot/alpha| ~ 1.8e-16 /yr, about 700 x weaker than the Yb+ limit; the ratio must reach ~1.5e-15 (1 yr) to compete. Systematics of the solid-state host are not yet evaluated."
+ },
+ "PHASE_MATCH_BALANCE_RIPPLE": {
+  "fiducial_age_Gyr": 13.79529118865157,
+  "energy_trading_fit": {
+   "A": 0.049365150457840665,
+   "P_Gyr": 10.0,
+   "phi": 2.6986141115691846,
+   "dlnrhoDE_dt_today_per_yr": 1.1783750527960048e-11
+  },
+  "osc_w_fit": {
+   "w_today": -1.0977851083471493,
+   "dlnrhoDE_dt_today_per_yr": 2.0319920191982687e-11
+  },
+  "w0wa_fit": {
+   "w0": -0.8551598892163151,
+   "dlnrhoDE_dt_today_per_yr": -2.9998027110110746e-11
+  },
+  "kappa_upper_2sigma": {
+   "energy_trading": 5.770658487605633e-08,
+   "osc_w": 3.3464698363741456e-08,
+   "w0wa": 2.2668157392617597e-08
+  },
+  "reading": "A Gyr-period DE oscillation is effectively a constant slope over any lab baseline (years), so 'phase-matching' reduces to the present-day slope d ln rho_DE/dt. Clocks then bound a coupling kappa (d ln alpha = kappa d ln rho_DE) to the values above; no oscillation phase can be tested in years of data. The BALANCE-RIPPLE fits themselves are not preferred by BIC (light_driven_de.json).",
+  "caveat": "kappa is a phenomenological coupling introduced here; quintessence-alpha couplings are standard in the literature but no specific model is fitted."
+ },
+ "TWIN_clock_slope_recovery": {
+  "rows": [
+   {
+    "kappa_true": 0.0,
+    "injected_slope_per_yr": 0.0,
+    "recovered_mean": 5.3392080114733115e-20,
+    "recovered_sd": 1.1837106210811963e-18
+   },
+   {
+    "kappa_true": 1e-08,
+    "injected_slope_per_yr": 1.1783750527960048e-19,
+    "recovered_mean": 9.659229356844345e-20,
+    "recovered_sd": 1.1933946766515482e-18
+   },
+   {
+    "kappa_true": 1e-07,
+    "injected_slope_per_yr": 1.1783750527960047e-18,
+    "recovered_mean": 1.1278564303022268e-18,
+    "recovered_sd": 1.213501729781058e-18
+   }
+  ],
+  "chosen": {
+   "per_point_noise": 1e-17,
+   "cadence_days": 3,
+   "span_days": 730,
+   "annual_term_amp": 5e-18
+  },
+  "note": "ratio taken to measure alpha directly (k_alpha = 1 for illustration; real ratios have their own sensitivity coefficients)"
+ },
+ "NUCLEAR_HAND_look_elsewhere": {
+  "trials": 1,
+  "note": "one prespecified coupling test per DE model (3 models); clock periods not scanned here (no raw data)"
+ },
+ "SAME_PATTERN_MANY_SCALES": {
+  "label": "sourced values only; 'same pattern' = magnetic dipole/field structure recurs, not one mechanism",
+  "rows": [
+   {
+    "scale": "nucleus",
+    "quantity": "nuclear magneton",
+    "value": "5.0507837393e-27 J T^-1",
+    "src": "CODATA via scipy.constants"
+   },
+   {
+    "scale": "proton",
+    "quantity": "magnetic moment / mu_N",
+    "value": "2.792847345",
+    "src": "CODATA via scipy.constants"
+   },
+   {
+    "scale": "magnetar surface",
+    "quantity": "B",
+    "value": "~1e14 - 1e15 G (dipole spin-down estimate B = 3.2e19 sqrt(P Pdot) G; SGR 1806-20 ~8e14 G)",
+    "src": "Kaspi & Beloborodov 2017 ARA&A 55, 261"
+   },
+   {
+    "scale": "M87* near-horizon plasma",
+    "quantity": "B",
+    "value": "~1 - 30 G (one-zone models), MAD GRMHD favoured",
+    "src": "EHT Collaboration 2021 ApJL 910, L13 (Paper VIII); polarization: ApJL 910, L12"
+   },
+   {
+    "scale": "galaxies and clusters",
+    "quantity": "B",
+    "value": "1e-7 - 1e-5 G on ~Mpc scales",
+    "src": "Widrow 2002 Rev. Mod. Phys. 74, 775"
+   },
+   {
+    "scale": "galaxy clusters",
+    "quantity": "B",
+    "value": "~1 uG typical; 10 - 40 uG in cooling-flow cores",
+    "src": "Carilli & Taylor 2002 ARA&A 40, 319"
+   },
+   {
+    "scale": "cosmic-web filaments",
+    "quantity": "B",
+    "value": "mean 39 - 84 nG at z = 0; 8 - 26 nG at overdensity 10; ~30 nG (Paper I); 30 - 60 nG from stacked synchrotron (Vernstrom 2021, quoted)",
+    "src": "Carretti et al. 2023 MNRAS 518, 2273 (LoTSS DR2 RM); Carretti et al. 2022"
+   },
+   {
+    "scale": "voids (IGMF)",
+    "quantity": "B lower bound",
+    "value": ">= 3e-16 G (lambda >~ 1 Mpc; scales as lambda^-1/2 below); > 3e-16 G for lambda >~ 10 kpc with t_max = 10 yr; > 3e-13 G for t_max = 1e7 yr",
+    "src": "Neronov & Vovk 2010 Science 328, 73; Ackermann et al. (Fermi-LAT) 2018 ApJS 237, 32"
+   },
+   {
+    "scale": "void filling",
+    "quantity": "required filling factor",
+    "value": ">~ 60 % (80 % for top-hat filament-only fields)",
+    "src": "Dolag et al. 2011 ApJL 727, L4"
+   },
+   {
+    "scale": "primordial (CMB)",
+    "quantity": "B_1Mpc upper",
+    "value": "< 4.4 nG (95%, non-helical); < 2.0 nG nearly scale-invariant; < 0.9 nG with ionization history",
+    "src": "Planck 2015 XIX, A&A 594, A19"
+   },
+   {
+    "scale": "seed fields",
+    "quantity": "B_seed",
+    "value": "'of order 1e-20 G' easily generated before galaxy formation",
+    "src": "Kulsrud & Zweibel 2008 Rep. Prog. Phys. 71, 046901"
+   }
+  ]
+ },
+ "MAG_WEB_COMPARISON": {
+  "label": "HYPOTHESIS (project: jets + bursts reused over time, plus the new force)",
+  "primordial_vs_astrophysical": [
+   "Filaments: Carretti et al. 2023 favour a primordial STOCHASTIC field with B_Mpc = 0.04 - 0.11 nG and reject a primordial UNIFORM field (their five-scenario simulation comparison). That is consistent with the Planck B_1Mpc < few nG bound.",
+   "Voids: the blazar bound needs fields >~ 3e-16 G filling >~ 60 % of space (Dolag 2011). Quasar outflow bubbles fill ~5 - 20 % of the IGM volume by z ~ 3 (Furlanetto & Loeb 2001 ApJ 556, 619). Daly & Loeb 1990 ApJ 364, 451 proposed a galactic-field origin (title-level verification only).",
+   "Clusters: ~uG fields are reachable from either seed class via compression + turbulent dynamo; clusters do not discriminate origins."
+  ],
+  "gap": {
+   "required_void_filling_min": 0.6,
+   "outflow_filling_range": [
+    0.05,
+    0.2
+   ],
+   "shortfall_factor_range": [
+    2.9999999999999996,
+    11.999999999999998
+   ],
+   "reading": "The 'extra source needed' gap: outflow models as quoted fill 3 - 12 x too little volume for the void bound (if the bound and the outflow numbers both hold, and ignoring later outflow growth after z ~ 3, which Furlanetto & Loeb do not exclude). Candidates: primordial (space-filling) fields, galactic winds, or a new space-filling source; a 'new force' would have to act HERE, in the voids, generating or transporting field. No evidence for such a force is presented; the gap is also closable by standard primordial magnetogenesis."
+  }
+ },
+ "TWIN_seed_to_dynamo_chain": {
+  "chosen": "growth rate = 1 e-fold per eddy turnover (CHOSEN illustrative; kinematic small-scale dynamos are often quoted faster at small scales)",
+  "rows": [
+   {
+    "B_seed_G": 1e-20,
+    "B_target_G": 1e-06,
+    "efolds_needed": 32.23619130191664,
+    "eddy_turnovers_needed": 32.23619130191664
+   },
+   {
+    "B_seed_G": 1e-20,
+    "B_target_G": 3e-08,
+    "efolds_needed": 28.729633404596658,
+    "eddy_turnovers_needed": 28.729633404596658
+   },
+   {
+    "B_seed_G": 3e-16,
+    "B_target_G": 1e-06,
+    "efolds_needed": 21.927238641272346,
+    "eddy_turnovers_needed": 21.927238641272346
+   },
+   {
+    "B_seed_G": 4e-11,
+    "B_target_G": 1e-06,
+    "efolds_needed": 10.126631103850338,
+    "eddy_turnovers_needed": 10.126631103850338
+   }
+  ],
+  "adiabatic_compression": {
+   "delta": 10,
+   "factor": 4.641588833612778,
+   "primordial_Bmpc_nG": [
+    0.04,
+    0.11
+   ],
+   "compressed_nG": [
+    0.18566355334451115,
+    0.5105747716974056
+   ],
+   "measured_nG_at_delta10": [
+    8,
+    26
+   ],
+   "reading": "Flux-freezing alone (B ~ rho^(2/3)) lifts 0.04 - 0.11 nG to 0.19 - 0.51 nG at overdensity 10, a factor ~16 - 140 below the 8 - 26 nG measured; the rest must come from structure-formation amplification in the simulations Carretti et al. compare to (details not re-verified here)."
+  },
+  "biermann_note": "Biermann battery: dB/dt = (c / (n_e e)) grad p_e x grad n_e (non-parallel pressure and density gradients, e.g. ionization fronts, shocks), giving seeds of the 1e-20 G order quoted by Kulsrud & Zweibel 2008; a dynamo then needs the e-folds listed. Voids have little turbulence, so dynamo growth there is not expected; void fields must be space-filling at birth or transported."
+ },
+ "MAG_WEB_look_elsewhere": {
+  "trials": 3,
+  "note": "three environment comparisons (void, filament, cluster); no data fit performed beyond quoted values"
+ },
+ "JET_MAGNET": {
+  "label": "HYPOTHESIS (project: black holes as giant magnets whose hidden side acts as an opposite pole so forces balance)",
+  "citations": [
+   "Blandford & Znajek 1977 MNRAS 179, 433 (electromagnetic extraction of energy from Kerr black holes) - verified via Crossref",
+   "EHT Collaboration 2021 ApJL 910, L12 (M87* polarization: only part of ring polarized, ~15% peak, nearly azimuthal EVPA) and L13 (B ~ 1 - 30 G)",
+   "Taylor & Jagannathan 2016 MNRAS 459, L36 [volume/page from memory; DOI 10.1093/mnrasl/slw038 verified]: 65 jets in ELAIS-N1 aligned along a ~1 deg filament, chance < 0.1% (DISPUTED / small field)",
+   "Hutsemekers 1998 A&A 332, 410 [volume/page from memory]: large-scale quasar optical polarization alignments (170 quasars), follow-ups Hutsemekers & Lamy 2001; Hutsemekers et al. 2014 (polarization parallel/perpendicular to large-quasar-group axes, ~1% chance)",
+   "Eddington 1930 MNRAS 90, 668 (instability of Einstein's static universe)"
+  ],
+  "static_balance": "An exact static balance of attraction and repulsion (Einstein 1917 static universe) is unstable (Eddington 1930): a small perturbation grows. The data show acceleration (DESI/SNe/CMB), not balance; a 'balance' reading would have to be dynamical (an attractor), which is what the DE models in light_driven_de.py test.",
+  "test_design": {
+   "stat": "mean cos(2 dPA) between jet/polarization position angles and the local filament direction (projected), and the dispersion-of-PA nearest-neighbour statistic (Hutsemekers-type)",
+   "null": "random-rotation null: rotate all position angles by independent uniform angles (keeps positions and filament map) 10^4 times; global p over the 3 statistics x 2 catalogs",
+   "status": "REAL-DATA PENDING: FIRST/LoTSS jet-axis catalogues, NVSS polarization angles and a filament map (e.g. DisPerSE on SDSS) were not fetched this round (CDS/VizieR was unreachable earlier in the run). The twin below sets the minimum detectable alignment."
+  }
+ },
+ "JET_MAGNET_TWIN_random_rotation": {
+  "rows": [
+   {
+    "N": 65,
+    "aligned_fraction": 0.02,
+    "power_5sigma": 0.0
+   },
+   {
+    "N": 65,
+    "aligned_fraction": 0.05,
+    "power_5sigma": 0.0
+   },
+   {
+    "N": 65,
+    "aligned_fraction": 0.1,
+    "power_5sigma": 0.0
+   },
+   {
+    "N": 65,
+    "aligned_fraction": 0.3,
+    "power_5sigma": 0.05
+   },
+   {
+    "N": 1000,
+    "aligned_fraction": 0.02,
+    "power_5sigma": 0.005
+   },
+   {
+    "N": 1000,
+    "aligned_fraction": 0.05,
+    "power_5sigma": 0.0
+   },
+   {
+    "N": 1000,
+    "aligned_fraction": 0.1,
+    "power_5sigma": 0.29
+   },
+   {
+    "N": 1000,
+    "aligned_fraction": 0.3,
+    "power_5sigma": 1.0
+   },
+   {
+    "N": 20000,
+    "aligned_fraction": 0.02,
+    "power_5sigma": 0.195
+   },
+   {
+    "N": 20000,
+    "aligned_fraction": 0.05,
+    "power_5sigma": 1.0
+   },
+   {
+    "N": 20000,
+    "aligned_fraction": 0.1,
+    "power_5sigma": 1.0
+   },
+   {
+    "N": 20000,
+    "aligned_fraction": 0.3,
+    "power_5sigma": 1.0
+   }
+  ],
+  "note": "aligned fraction a = share of objects with PA within ~3 deg of the filament axis (CHOSEN); 5-sigma via null sd (Gaussian approx; empirical 0.9999997 quantile needs 1e7 draws)"
+ },
+ "JET_MAGNET_look_elsewhere": {
+  "trials": 6,
+  "note": "3 statistics x 2 catalogs, handled by the global random-rotation null when data exist"
+ }
+}

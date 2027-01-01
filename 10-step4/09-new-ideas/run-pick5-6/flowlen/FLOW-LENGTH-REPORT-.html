@@ -1,0 +1,242 @@
+<html><head><meta charset='utf-8'><base href='file:///workspace/legal/09-new-ideas/run-pick5-/flowlen/'><style>body{font-family:Arimo,Arial,sans-serif;font-size:10px;line-height:1.33;margin:16px}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #888;padding:3px 4px;vertical-align:top;font-size:8.2px;word-break:break-word}th{background:#e8e8e8}td:first-child{white-space:nowrap}h1{font-size:15px}h2{font-size:12.5px}h3{font-size:11px}img{max-width:100%}</style></head><body><h1>REAL FLOW LENGTHS PER BUILD, WITH OPTIONS PER TIER — pick 4 (the "set real flow lengths, try to have options")</h1>
+<p>Prepared Sat Nov 28, 2026 (Pacific time). Model values with the computed header; ASSUMED pump classes (C 2 kPa, M 10 kPa, P 50 kPa); nothing measured. C &lt; M &lt; P by pump class is kept.</p>
+<h2>1. Builds, their real size and L options</h2>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Block width W</th>
+<th>Flow-length options L</th>
+<th>Fin height options</th>
+<th>Where the size comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-CHIP (chip-module cold plate)</td>
+<td>0.063 m</td>
+<td>0.03, 0.05, 0.063, 0.09 m</td>
+<td>10, 20 mm</td>
+<td>module cold plate; 63 x 63 mm is the CoolIT reference plate in the Supermicro / CoolIT white paper; the other L are ASSUMED options</td>
+</tr>
+<tr>
+<td>B-TRAY (tray cold plate)</td>
+<td>0.19 m</td>
+<td>0.1, 0.19, 0.235 m</td>
+<td>15, 25 mm</td>
+<td>tray cold plate; 235 x 190 x 30 mm is the envelope of the ToneCooling GB200 kit datasheet (a published example); heights limited by the 30 mm envelope</td>
+</tr>
+<tr>
+<td>B-RACK (rack-width block)</td>
+<td>0.45 m</td>
+<td>0.2, 0.3, 0.45 m</td>
+<td>60, 100, 150 mm</td>
+<td>rack-width fin block; the 19 in rack opening (EIA-310, about 450 mm) sets the largest L; the others are ASSUMED options</td>
+</tr>
+<tr>
+<td>B-CAMPUS (campus heat-exchange block)</td>
+<td>1 m</td>
+<td>0.3, 0.6, 1 m</td>
+<td>100, 150, 300 mm</td>
+<td>campus loop heat-exchange block; sizes ASSUMED (no named product found)</td>
+</tr>
+</tbody>
+</table>
+<p>Only the named sources are facts; every other size is an ASSUMED option and stays an option, so several L stay selectable per tier.</p>
+<h2>2. Heat per footprint by L, three tiers (water, Al, the build's smallest fin height, default shape, kW/m2 of footprint)</h2>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>H mm</th>
+<th>L m</th>
+<th>Tier C</th>
+<th>Tier M</th>
+<th>Tier P</th>
+<th>Best-shape name at M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-CHIP</td>
+<td>10</td>
+<td>0.03</td>
+<td>867</td>
+<td>1130</td>
+<td>1174</td>
+<td>offset-strip plate</td>
+</tr>
+<tr>
+<td>B-CHIP</td>
+<td>10</td>
+<td>0.05</td>
+<td>664</td>
+<td>1169</td>
+<td>1440</td>
+<td>louvered plate</td>
+</tr>
+<tr>
+<td>B-CHIP</td>
+<td>10</td>
+<td>0.063</td>
+<td>609</td>
+<td>1040</td>
+<td>1454</td>
+<td>wavy plate</td>
+</tr>
+<tr>
+<td>B-CHIP</td>
+<td>10</td>
+<td>0.09</td>
+<td>487</td>
+<td>861</td>
+<td>1399</td>
+<td>plate (stretched vertical rect duct)</td>
+</tr>
+<tr>
+<td>B-TRAY</td>
+<td>15</td>
+<td>0.1</td>
+<td>449</td>
+<td>783</td>
+<td>1243</td>
+<td>plate (stretched vertical rect duct)</td>
+</tr>
+<tr>
+<td>B-TRAY</td>
+<td>15</td>
+<td>0.19</td>
+<td>333</td>
+<td>600</td>
+<td>1023</td>
+<td>wavy plate</td>
+</tr>
+<tr>
+<td>B-TRAY</td>
+<td>15</td>
+<td>0.235</td>
+<td>288</td>
+<td>511</td>
+<td>897</td>
+<td>plate (stretched vertical rect duct)</td>
+</tr>
+<tr>
+<td>B-RACK</td>
+<td>100</td>
+<td>0.2</td>
+<td>662</td>
+<td>1107</td>
+<td>1560</td>
+<td>wavy plate</td>
+</tr>
+<tr>
+<td>B-RACK</td>
+<td>100</td>
+<td>0.3</td>
+<td>507</td>
+<td>898</td>
+<td>1463</td>
+<td>plate (stretched vertical rect duct)</td>
+</tr>
+<tr>
+<td>B-RACK</td>
+<td>100</td>
+<td>0.45</td>
+<td>422</td>
+<td>728</td>
+<td>1217</td>
+<td>wavy plate</td>
+</tr>
+<tr>
+<td>B-CAMPUS</td>
+<td>150</td>
+<td>0.3</td>
+<td>544</td>
+<td>927</td>
+<td>1415</td>
+<td>plate (stretched vertical rect duct)</td>
+</tr>
+<tr>
+<td>B-CAMPUS</td>
+<td>150</td>
+<td>0.6</td>
+<td>378</td>
+<td>668</td>
+<td>1123</td>
+<td>plate (stretched vertical rect duct)</td>
+</tr>
+<tr>
+<td>B-CAMPUS</td>
+<td>150</td>
+<td>1</td>
+<td>287</td>
+<td>492</td>
+<td>851</td>
+<td>plate (stretched vertical rect duct)</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="L" src="flowlen/chart-q-vs-L.png" /></p>
+<p>Heat per footprint falls as L grows (the liquid warms and the header share grows). Ratio of longest to shortest L at tier M: {'B-CHIP': 0.64, 'B-TRAY': 0.64, 'B-RACK': 0.64, 'B-CAMPUS': 0.5}.</p>
+<h2>3. All 576 option cells</h2>
+<p>Every cell (build x tier x L x fin height x fluid x material: best shape and the named default shape, header width, arrangement) is in <code>FLOW-LENGTH-BUILDS-.csv</code>. Each tier has 192 cells, so every tier keeps many selectable options.</p>
+<h2>4. Where lower tiers already equal or beat today's named products</h2>
+<p>Metric: <strong>conductance per footprint G = q / 20 K, W/m2K</strong>. Product G = 1 / (R x plate area) from its published figure. Model = ideal base-to-liquid with the computed header (no spreader, no interface, no fouling, no pipe loss), so <strong>only the direction is trusted</strong>. Ratio = model G / product G.</p>
+<table>
+<thead>
+<tr>
+<th>Product (published figure)</th>
+<th>Tier C (2 kPa)</th>
+<th>Tier M (10 kPa)</th>
+<th>Tier P (50 kPa)</th>
+<th>Product G W/m2K</th>
+<th>Source read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CoolIT reference cold plate (Cu, 100 fins / in = 0.26 mm pitch)</td>
+<td>7.21</td>
+<td>12.29</td>
+<td>19.43</td>
+<td>5477</td>
+<td>Supermicro / CoolIT white paper, Table 1.2 (0.046 C/W at 1 L/min, 0.88 psi, 63 x 63 mm)</td>
+</tr>
+<tr>
+<td>Lytron CP25 Ascent flat-tube cold plate (all Cu, 3 mm thick)</td>
+<td>0.71</td>
+<td>1.33</td>
+<td>2.32</td>
+<td>30303</td>
+<td>Lytron CP20 / CP25 datasheet (0.05 C-in2/W = 0.33 C-cm2/W at 1 gpm); plate size and dP not read, L 0.05 m and fin height 1.5 to 3 mm ASSUMED</td>
+</tr>
+<tr>
+<td>Lytron CP20 flat-tube cold plate (Al, 3.3 mm thick)</td>
+<td>1.65</td>
+<td>2.95</td>
+<td>4.98</td>
+<td>11905</td>
+<td>Lytron CP20 / CP25 datasheet (0.13 C-in2/W = 0.84 C-cm2/W at 1 gpm); L 0.05 m and fin height 1.5 to 3 mm ASSUMED</td>
+</tr>
+<tr>
+<td>Lytron CP12G01 tubed cold plate (Al plate, Cu tube, 6 x 5 in)</td>
+<td>6.77</td>
+<td>12.22</td>
+<td>20.62</td>
+<td>2583</td>
+<td>Lytron CP12G01 listing (0.02 C/W at 0.5 gpm, 1.0 psi; 6 in x 5 in plate)</td>
+</tr>
+<tr>
+<td>Tuckerman and Pease 1981 silicon microchannel sink (research benchmark)</td>
+<td>0.35</td>
+<td>0.52</td>
+<td>0.75</td>
+<td>111268</td>
+<td>IEEE EDL-2 (1981): 790 W/cm2 at 71 K rise, 214 kPa, 1 x 1 cm, 50 um channels 302 um deep</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="comm" src="flowlen/chart-commercial.png" /></p>
+<p><strong>Reading it honestly.</strong> Tier C (2 kPa, the lowest) already <strong>exceeds</strong> the CoolIT reference plate (7.2x), the Lytron CP20 (1.65x) and the tubed CP12G01 (6.8x) on this metric. Tier C is <strong>below</strong> the Lytron CP25 (0.71x); tiers M and P pass it (1.33x and 2.32x). All three tiers sit <strong>below</strong> the Tuckerman and Pease 1981 research sink (0.35 / 0.52 / 0.75) because that sink used a 214 kPa head. At 214 kPa the model gives 1.003 of it, which may be coincidence. The size of any gap is <strong>not</strong> trusted: product values include spreaders, interfaces and real flow paths. <strong>Bench test B13</strong> measures a named product and our block on equal terms before any such claim is made to a buyer. No figure here is invented; ASSUMED matched sizes are stated in the source column.</p>
+<h2>5. Limits</h2>
+<p>Sizes marked ASSUMED are options; the ToneCooling GB200 kit (235 x 190 x 30 mm, 2.5 L/min, 35 kPa) is only the envelope for the tray build; the campus sizes have no named product. Pump classes and header K are ASSUMED. Water results shown; dielectric and oil are in the CSV.</p></body></html>

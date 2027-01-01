@@ -1,0 +1,91 @@
+<html><head><meta charset='utf-8'><style>body{font-family:DejaVu Sans,Arial;font-size:9pt}table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #888;padding:2px 4px;font-size:7.5pt}h1{font-size:14pt}h2{font-size:11pt}p.b{margin:2px 0 2px 10px}</style></head><body><h1>Step 4 Results - Cybercab 200+ MPGe Stack (Dec 24, 2026)</h1>
+<p class=b>- . Private, unfiled. Nothing filed, sent, paid or published.</p>
+<p class=b>- Request: &quot;Let&#x27;s step4 to see what we accomplished&quot; + &quot;&quot;.</p>
+<p class=b>- Method: first-order longitudinal dynamics, second by second, on the official EPA UDDS (city) and HWFET (highway) speed traces; EPA combined = 55% city + 45% highway on consumption. Sims are pointers, not proof. No over-unity.</p>
+<p class=b>- Unit tests: Ran 14 tests in 0.624s, ALL PASS.</p>
+<p class=b>- Combine: 3,108 items, 9,656,556 directed pairs, 0 skipped; all 453 of 453 master rows mapped.</p>
+<p class=b>- Hub-fair scorer: top10_concentration 0.1443 (old scorer 0.3498); max hub INV317 at 24.23% of top-10 lists (none above 40%).</p>
+<h2>1. Baseline check (verified)</h2>
+<p class=b>- EPA label: 176 MPGe combined, 185 city, 166 highway (window sticker report). 33,700 / 176 = 191.48 Wh/mi wall.</p>
+<p class=b>- EPA recharge energy 53.365 kWh AC from wall for the 47.6 kWh pack -&gt; wall-to-battery efficiency 89.20% (charging loss 10.80%).</p>
+<p class=b>- Recharge / 279 mi range = 191.27 Wh/mi, consistent with the label.</p>
+<p class=b>- The EPA recharge figure is &quot;AC from wall&quot;; the filing notes wireless as the primary method. DC-plug vs wireless baselines are not separately published, so both start from the same certified 175.94 combined baseline (harmonic of 185/166).</p>
+<p class=b>- Baseline reproduced by every calibration: city 185.00, highway 166.00, combined 175.94.</p>
+<h2>2. Baseline energy split (calibrated, DC Wh/mi, combined)</h2>
+<table>
+<tr><th>Calibration</th><th>CdA m2</th><th>Crr</th><th>Drive eff</th><th>Regen eff</th><th>Aux W</th><th>Inertia net</th><th>Rolling</th><th>Aero</th><th>Aux</th><th>Charging loss (wall)</th></tr>
+<tr><td>low_aero</td><td>0.46</td><td>0.0120</td><td>0.85</td><td>0.85</td><td>109</td><td>42.62</td><td>77.87</td><td>46.29</td><td>4.07</td><td>20.69</td></tr>
+<tr><td>mid_aero</td><td>0.61</td><td>0.0077</td><td>0.85</td><td>0.85</td><td>532</td><td>41.22</td><td>49.02</td><td>60.73</td><td>19.88</td><td>20.69</td></tr>
+<tr><td>high_aero</td><td>0.73</td><td>0.0052</td><td>0.85</td><td>0.6</td><td>253</td><td>55.76</td><td>33.02</td><td>72.60</td><td>9.48</td><td>20.69</td></tr>
+</table>
+<p>The split is not uniquely determined by two label numbers, so three calibrations spanning the plausible set are carried (low / mid / high aero share). Headline = mid. CdA is a calibrated effective value; at the reported Cd of about 0.199 it implies a frontal area of 2.31-3.67 m2, while width x height is 2.47 m2. Treat the split as a range, not a measurement. Test mass ASSUMED = curb 3,113 lb + 300 lb.</p>
+<h2>3. Headline: Track 1 vs Track 2 (middle calibration; spread across the 3 calibrations in brackets)</h2>
+<table>
+<tr><th>Track / charging</th><th>Worst MPGe comb (city / hwy)</th><th>Middle MPGe comb (city / hwy)</th><th>Best MPGe comb (city / hwy)</th></tr>
+<tr><td>Baseline EPA (certified, both charging paths)</td><td>175.94 (185.00 / 166.00)</td><td>175.94 (185.00 / 166.00)</td><td>175.94 (185.00 / 166.00)</td></tr>
+<tr><td>Track 1 (today&#x27;s Cybercab mods only), wireless pad</td><td>175.94 (185.00 / 166.00) [spread 175.94-175.94]</td><td>179.16 (187.29 / 170.13) [spread 178.94-179.28]</td><td>182.43 (189.59 / 174.38) [spread 181.99-182.68]</td></tr>
+<tr><td>Track 1 (today&#x27;s Cybercab mods only), DC plug</td><td>175.94 (185.00 / 166.00) [spread 175.94-175.94]</td><td>178.77 (186.88 / 169.76) [spread 178.56-178.89]</td><td>181.64 (188.77 / 173.63) [spread 181.20-181.89]</td></tr>
+<tr><td>Track 2 (+ filed commercial techs, credited), wireless pad</td><td>175.94 (185.00 / 166.00) [spread 175.94-175.94]</td><td>179.16 (187.29 / 170.13) [spread 178.94-179.28]</td><td>182.43 (189.59 / 174.38) [spread 181.99-182.68]</td></tr>
+<tr><td>Track 2 (+ filed commercial techs, credited), DC plug</td><td>175.94 (185.00 / 166.00) [spread 175.94-175.94]</td><td>178.77 (186.88 / 169.76) [spread 178.56-178.89]</td><td>181.64 (188.77 / 173.63) [spread 181.20-181.89]</td></tr>
+</table>
+<p>Track 2 equals Track 1 in credited MPGe because none of project&#x27;s filed commercial families has a measured vehicle-level saving on record. They are kept in the run as needs_sim with ceilings (section 5), not given invented numbers.</p>
+<h2>4. Wall Wh/mi saved per subsystem (middle calibration, combined)</h2>
+<table>
+<tr><th>Case / charging</th><th>Wheel fairings</th><th>Rear diffuser</th><th>Charging: less energy drawn</th><th>Charging: pad efficiency</th><th>Harness I2R</th><th>Rear-trim mass</th><th>Total saved</th></tr>
+<tr><td>worst / wireless</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0 credited (&lt;0.09 upper bound)</td><td>0 credited</td><td>0.00</td></tr>
+<tr><td>worst / dc_plug</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0 credited (&lt;0.09 upper bound)</td><td>0 credited</td><td>0.00</td></tr>
+<tr><td>middle / wireless</td><td>2.12</td><td>0.91</td><td>0.33</td><td>0.41</td><td>0 credited (&lt;0.09 upper bound)</td><td>0 credited</td><td>3.44</td></tr>
+<tr><td>middle / dc_plug</td><td>2.12</td><td>0.91</td><td>0.33</td><td>0.00</td><td>0 credited (&lt;0.09 upper bound)</td><td>0 credited</td><td>3.03</td></tr>
+<tr><td>best / wireless</td><td>4.24</td><td>1.77</td><td>0.65</td><td>0.80</td><td>0 credited (&lt;0.09 upper bound)</td><td>0 credited</td><td>6.82</td></tr>
+<tr><td>best / dc_plug</td><td>4.24</td><td>1.77</td><td>0.65</td><td>0.00</td><td>0 credited (&lt;0.09 upper bound)</td><td>0 credited</td><td>6.01</td></tr>
+</table>
+<p>Notes:</p>
+<p class=b>- &quot;Charging: less energy drawn&quot; is charging loss avoided simply because the car uses less energy after the aero gains; it applies to both charging paths.</p>
+<p class=b>- &quot;Charging: pad efficiency&quot; applies only to wireless. Worst 0 (no measured gain). Middle 2% / Best 4% charging-loss cut = the analysis&#x27;s in-chat estimate (reply), not project&#x27;s number and not measured.</p>
+<p class=b>- Wheel fairings: Worst 0 because Cybercab already has flat aero wheel covers (reported Tesla design patent) and fairings can add drag or mass. Best = CdA cut that reproduces the public Car and Driver Model 3 aero-cover result (3.1% lower consumption at 50 mph) on the highway cycle; a generous ceiling for an incremental gain on top of existing covers. Middle = half of Best.</p>
+<p class=b>- Rear diffuser: Worst 0, Best 2.5% CdA cut (public sedan diffuser CFD, up to about 2.5% drag improvement), Middle half.</p>
+<p class=b>- Harness (front penthouse): parametric upper bound 0.090 Wh/mi DC if the whole listed run length were removed (ASSUMED gauges 16/10 mm2; 0.040 at 35/25 mm2). Run lengths are optional layout estimates. Credited 0. Variant A (rear NACS) and Variant B (side-rocker NACS) are identical for driving MPGe because the charge bus is isolated while driving.</p>
+<p class=b>- Rear trim mass: 0.127 MPGe per 5 lb removed, 0.254 per 10 lb. Mass removed is not on record; credited 0. Fairing mass, if any, works the other way.</p>
+<p class=b>- Weight moved forward (penthouse): about 15-25 lb estimate from chat, under 0.5% distribution change; no MPGe effect modeled.</p>
+<h2>5. Ceilings (why 200+ is not reached by this stack)</h2>
+<p class=b>- 200 MPGe needs 168.5 Wh/mi, a cut of 23.04 Wh/mi (12.0%).</p>
+<p class=b>- Lossless charging ceiling: 197.25 MPGe.</p>
+<p class=b>- All aux removed ceiling (middle calibration): 199.11 MPGe (low-aero 180.23, high-aero 186.27).</p>
+<p class=b>- Best Track 1 result: 182.68 MPGe (wireless, best case, high-aero calibration). Honest reading: the stack improves MPGe by roughly 3-7 MPGe in middle-to-best cases, and does not reach 200 on these bounds.</p>
+<h2>6. Weight, BOM, depot payback</h2>
+<p class=b>- Car weight delta: 0 credited. Copper in the listed run lengths: 0.55-1.28 kg (only the shortened part is saved). Rear trim mass not measured.</p>
+<p class=b>- Car BOM delta: not costed; no cost data on record. Pad fix adds zero car BOM by design (note section 4).</p>
+<p class=b>- Depot pad, derived electricity price $0.174/kWh (window-sticker annual charging cost $500 / (15,000 mi x 0.1915 kWh/mi)):</p>
+<table>
+<tr><th>Cars per pad (proxy)</th><th>Case</th><th>kWh saved / pad-year</th><th>USD saved / pad-year</th></tr>
+<tr><td>10</td><td>worst</td><td>0.0</td><td>0.00</td></tr>
+<tr><td>10</td><td>middle</td><td>62.1</td><td>10.80</td></tr>
+<tr><td>10</td><td>best</td><td>124.1</td><td>21.61</td></tr>
+<tr><td>20</td><td>worst</td><td>0.0</td><td>0.00</td></tr>
+<tr><td>20</td><td>middle</td><td>124.1</td><td>21.61</td></tr>
+<tr><td>20</td><td>best</td><td>248.2</td><td>43.21</td></tr>
+</table>
+<p>Pad hardware cost is not on record, so payback months are not computed: payback months = pad cost / (USD saved per year / 12). Uses EPA 15,000 mi/yr per car; robotaxi mileage may differ.</p>
+<h2>7. Step 4 two-way combinations (functional, physics-checked)</h2>
+<p>The hub-fair tag scorer ranks by shared wording, so its top lists mix unrelated rows (for example bit-path rows for the wheel fairing). Combinations below are chosen by physical function; the hub-fair two-way score is shown for reference.</p>
+<table>
+<tr><th>#</th><th>Combination (master row / family IDs)</th><th>Hub-fair two-way</th><th>Physics reading</th></tr>
+<tr><td>1</td><td>HCCPADFUN24 + #278 through-material wave power links (filed PPA-17, 64/206,028)</td><td>0.629</td><td>Pad-side ferrite flux funnel/collar + shield on the shared depot inductive pad, paired with the filed inductive/resonant power-link family. Same physics: coupling across the air gap. Gain bounded by the charging-loss pool (20.69 Wh/mi); no measured coupling gain on record, so credited 0 in worst and only the labelled 2-4% charging-loss scenario in middle/best.</td></tr>
+<tr><td>2</td><td>HCCPENTHS24 + #264 all-in-one super cable (filed MYSTERIUM-BUNDLE-002 Part II, 64/224,720) + HCCALLIN24 </td><td>1.213</td><td>project&#x27;s remove-steps / all-in-one cable idea + front-edge penthouse. Physics: harness I2R upper bound is under 0.09 Wh/mi DC, so the MPGe gain is about 0; the real wins are copper mass/BOM and assembly, which are not costed on record.</td></tr>
+<tr><td>3</td><td>HCCTRUNK24 (internal cooling bay venting into rear diffuser) + #269 battery pack thermal hold (filed PPA-17) + #104 distributed cooling</td><td>1.13</td><td>Low-drag internal cooling path out through the diffuser plus the filed pack thermal hold / spreader. Can cut cooling energy (part of aux). EPA label cycles run HVAC off, so this shows up in real-world range more than in label MPGe; needs_sim, credited 0.</td></tr>
+<tr><td>4</td><td>HCCPENTHS24 + #269 battery pack / #383 battery+capacitor hybrid store (filed BUNDLE-004, 64/224,725)</td><td>1.023</td><td>Front penthouse on the pack edge next to the filed honeycomb pack with pocket buffer. Buffer trims cell pulse-heating; buffer losses unmeasured (filed text says so). Small MPGe effect, needs_sim, credited 0.</td></tr>
+<tr><td>5</td><td>FSD compute/memory: #7 prism optical memory (filed PPA-FS-A, 64/205,038), #399 crystal unit (filed PN-9A, 64/210,233), #191 energy-per-bit right-sizing, vs aux/FSD load</td><td>1.422</td><td>Lower-wattage compute/memory cuts aux load. Ceiling: removing ALL aux (incl. HVAC) gives 199.11 MPGe on the middle calibration (180.23 low-aero, 186.27 high-aero). Compute is only part of aux; no measured watt saving on record; credited 0.</td></tr>
+</table>
+<p>Track 1 internal pairs (hub-fair two-way): HCCWHEEL24|HCCTRUNK24 0.72, HCCWHEEL24|HCCPADFUN24 0.229, HCCWHEEL24|HCCPENTHS24 0.945, HCCWHEEL24|HCCALLIN24 0.414, HCCTRUNK24|HCCPADFUN24 0.86, HCCTRUNK24|HCCPENTHS24 0.591, HCCTRUNK24|HCCALLIN24 0.622, HCCPADFUN24|HCCPENTHS24 1.054, HCCPADFUN24|HCCALLIN24 0.396, HCCPENTHS24|HCCALLIN24 0.544.</p>
+<p>Syldrun (HSYLCTL1): kept out of all commercial / MPGe headlines per; internal pointer kept in the sealed folder.</p>
+<h2>8. Honest verdict</h2>
+<p class=b>- Track 1 (today&#x27;s mods alone): middle about 179.2 MPGe wireless / 178.8 DC plug; best about 182.4 / 181.6; worst = baseline 175.94 if the aero parts add drag or the car already captures those gains.</p>
+<p class=b>- Track 2 (with filed techs): same credited numbers; upside sits in aux/compute, thermal and charging, all needs_sim.</p>
+<p class=b>- 200+ MPGe is not reached on these bounds. project&#x27;s own words  that it &quot;might be a winner already&quot; fit the cost and factory side better than a 200 MPGe claim.</p><h1>SAFE-SUMMARY - Step 4 Cybercab 200+ MPGe stack (Dec 24, 2026)</h1>
+<p>Private engineering check for the project. Nothing filed, sent, paid or published.</p>
+<p class=b>- Baseline 175.94 MPGe combined (label 176; 185 city / 166 highway).</p>
+<p class=b>- Track 1, today&#x27;s Cybercab mods only (middle calibration): worst 175.94; middle 179.16 wireless / 178.77 DC plug; best 182.43 / 181.64.</p>
+<p class=b>- Track 2, with filed commercial techs: same credited numbers; filed families kept as needs_sim (no measured vehicle saving on record).</p>
+<p class=b>- 200 MPGe needs a 23.0 Wh/mi (12.0%) cut; not reached on these bounds.</p>
+<p class=b>- Ran 14 tests in 0.624s, all pass. Combine 3,108 items, 453/453 master rows mapped.</p>
+<p class=b>- Syldrun excluded from commercial headlines. No trade secrets, sealed items or personal dates included.</p></body></html>

@@ -1,0 +1,17 @@
+# Prior-art claim screen — (free, claim by claim; not a paid FTO or opinion)
+
+| ID | The element (knob) | Named art (ids, links) | What the art shows | Call |
+|---|---|---|---|---|
+| Q1 | Capsule vacuum body housing an ion trap (HCAPSULEQ1, HHOLLOWEMPTY1) | Duke/ColdQuanta US 12,237,162 B2; ColdQuanta US 12,531,227 B2 (patentsgazette.uspto.gov/week03/OG/html/1542-3/US12531227-20260120.html); US 2026/0321566 A1; US 12,588,526 (patents.justia.com/patent/12588526) | Compact sealed UHV enclosures ≤10 cm³ / ≤4 in with the trap inside; getter walls; LCC + window stacks | ANTICIPATED (form) |
+| Q2 | Curved / cylindrical trap electrodes (capsule inner wall) | WO 2013/026063 A1 (patents.google.com/patent/WO2013026063A1); US 6,781,119 B2; Sandia microfabricated cylindrical ion trap (osti.gov/biblio/1175286); Nature 2025 3D-printed micro traps (nature.com/articles/s41586-025-09474-1) | Cylindrical/curved electrodes; 3D-printed trap arrays | ANTICIPATED (form); the hex layout on it = COMBINATION ONLY |
+| Q3 | Pill (flat tablet) trap carrier (HPILLQ1) | US 12,588,526 (ceramic LCC UHV stack) | Flat carrier packages | ANTICIPATED |
+| Q4 | Hollow-filled jacket: cryogen / vacuum / PCM around the UHV trap volume (HHOLLOWFILL1 + fills) | Dewar/cryostat practice; US 12,237,162 B2 (warm operation, no cryopump) | Jacketed cryostats; warm compact packages | COMBINATION ONLY |
+| G1 | Chips on the outside of a hollow tube with coolant inside (HCAPSULEG1, HHOLLOWFILL1, HFILLCOOL1) | Hynix US 2012/0127660 A1 (freepatentsonline.com/y2012/0127660.html), claims 1, 10, 11 | Cylindrical substrate with a hollow region; chips on the outer circumference; cooling medium through the hollow | ANTICIPATED |
+| G2 | Bundles of cylindrical circuit substrates with coolant in the gaps (capsule rack + gap cooling) | US 5,673,131 (patents.justia.com/patent/5673131); US 7,180,736 | Parallel cylinders; coolant in gaps and hollows; cylindrical housing with axial coolant channels | ANTICIPATED; with the reuse loops = COMBINATION ONLY |
+| G3 | Capsule-shaped compute vessel filled with gas/fluid (HCAPSULEG1 + HFILLGEL1 gas option) | Microsoft Natick (microsoft.com/en-us/research/project/natick/facts-and-figures): US 10,285,309 B2 (sealed double hull with dielectric fluid), US 10,524,395 B2, US 2015/0382511 A1, WO 2016/210035 A1 (domed cylindrical shell, N2) | 12.2 m × 2.8 m cylinder, 1 atm dry N2 | ANTICIPATED |
+| G4 | PCM fill for bursts (HFILLPCM1) | Intel US 6,260,613; US 12,313,347 (patents.us/US12313347) | Paraffin PCM absorbing processor power bursts; PCM rods in a heat-sink body | ANTICIPATED |
+| G5 | Embedded microchannel / coolant-channel fill (HCOOLCHAN1, HFILLCOOL1) | Corintis EP 4435852 A1 (patents.google.com/patent/EP4435852A1); US 2026/0247969 A1; Intel US 7,557,438 B2 (coolant conduit in a stacked-die spacer) | Channels in or between dies | ANTICIPATED |
+| G6 | Rolled mesh → ring/torus links on a capsule tube | Torus interconnects (US 11,516,087 B2 twisted torus, screened) | Torus/ring networks | ANTICIPATED (topology); with TwinPath across the seam = COMBINATION ONLY |
+| R1 | Reuse loops to power / heat (HREUSEALL1) | Microsoft US 2015/0382511 A1 (power from datacenter heat) | Heat-to-power at a datacenter | ANTICIPATED; capped by Carnot |
+
+**Holds as its own filing:** none. **Combination only:** Q2 (with hex), Q4, G2 (with reuse), G6 (with TwinPath), and capsule/pill + the towers / HoldGate / TwinPath.

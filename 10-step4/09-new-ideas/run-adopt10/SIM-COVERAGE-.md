@@ -1,0 +1,23 @@
+# SIM COVERAGE — 
+- Registry: 553 sims (+11 this turn). Ran OK: 552, plus the _sectors_92 data table. Errors: 0.
+- Tests: 154/154 pass (class : getter, neck, rack, nest+jacket, bottom, prism, hive, fold+map, sealed).
+- New sims:
+  - adopt1_getter_texture_place_
+  - adopt2_sausage_neck_
+  - adopt3_rack_forms_
+  - adopt4_pcm_nest_
+  - adopt5_extra_jacket_
+  - adopt7_bottom_airgap_
+  - adopt8_prism_amber_
+  - adopt9_hive_
+  - adopt10_fold_shapes_
+  - adopt10_everywhere_ (also serves PICK--1)
+  - sealed_choices_
+- needs_sim_check_: unserved 0; picks_unserved 0 (28 picks, including PICK--1..5 and PICK--1..5); skipped 0; missing 0 → **needs_sim = 0**.
+- Bench tests flagged:
+  - getter texture gain
+  - stacked-trap optical access
+  - neck flow (CFD / bench)
+  - flexible strip bend radius
+  - off-gas sensor false alarms
+  - prism sub-band count

@@ -1,0 +1,7 @@
+# Plain Safe Summary - Step 4 Modular Dome Optimization 
+
+- **Best Shape:** **Hex-Body Capsule Dome** (6 flat hex walls + faceted low dome roof, score `86.6000`), tiling `100%` edge-to-edge into **`N = 7` or `N = 19` interconnected honeycomb clusters** (`57.1429%`-`73.6842%` exterior wall reduction).
+- **Best Span Size:** **`100 m`** minimum cost per `m^2` (`rel_cost = 1.0000`), **`100-150 m`** optimal modular band (`150 m` = `1.1125x` cost for `2.25x` floor area). Avoid single `500-1000 m` mega-domes (`7.81x`-`57.36x` cost/m^2).
+- **Best Weave Ratio:** **`30%` active smart weave + `70%` breathable/stretchable ETFE/ePTFE** (`75.2006` score, `74.200%` daylight, `71.280%` summer IR rejection, `10.0980 W/m^2` avg solar harvest, `0.1844 ACH` passive venting, `USD 561.00/m^2`), or **`20%` active + `80%` breathable ETFE/ePTFE** (`74.5359`, `USD 434.00/m^2`, `78.800%` daylight, `0.2107 ACH`) for lower-cost builds.
+- **Best Joints & Overhead Comms Hub:** Tapered-cone collar + foaming/damped gasket (`94.8`) + Racklink portals (`88.6`). Canopy provides `74.1181%` clear sky above `15 deg`, `+30.002 dB` LEO FSO margin (`10 Gbps`), `506.72 Mbps` GEO Ka-band relay, and `86.0 Gbps` middle inter-dome optical backbone hops.
+- **Step 4 Audit:** `3,100` items, `9,606,900` directed pairs (`0` skipped), `7,170` messages audited, `450/450` master rows mapped, `0` sealed leaks. Nothing was filed, sent, paid, or published.

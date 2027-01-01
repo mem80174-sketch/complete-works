@@ -1,0 +1,763 @@
+{
+ "items": [
+  {
+   "item": "Crystal unit (, sealed hex-capsule stack)",
+   "knobs": [
+    {
+     "knob": "rooms+mirror+funnel at prism edges",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy"
+    },
+    {
+     "knob": "PIN catch diodes",
+     "verdict": "helps",
+     "numbers": "PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light"
+    },
+    {
+     "knob": "shape",
+     "verdict": "neutral",
+     "numbers": "already hex-capsule with hollow core; no double credit"
+    },
+    {
+     "knob": "physical Rubik moves",
+     "verdict": "hurts",
+     "numbers": "moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)"
+    },
+    {
+     "knob": "switched doors",
+     "verdict": "neutral",
+     "numbers": "already electrically switched"
+    },
+    {
+     "knob": "blocking diodes",
+     "verdict": "mixed",
+     "numbers": "blocking diode on the 0.65 V core rail: Schottky loses 69 / 54 / 46% (HURTS); ideal-diode 7.7 / 4.6 / 3.1%; ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current"
+    }
+   ]
+  },
+  {
+   "item": "GPU tiers C/M/P (max GPU block)",
+   "knobs": [
+    {
+     "knob": "rooms (KV / cache, virtual)",
+     "verdict": "neutral",
+     "numbers": "+3.5% KV memory at k=16, same as continuous compaction (not additive)"
+    },
+    {
+     "knob": "hex door mesh on die (NoC)",
+     "verdict": "helps",
+     "numbers": "10.4% fewer hops; speed effect needs_sim"
+    },
+    {
+     "knob": "physical Rubik moves",
+     "verdict": "hurts",
+     "numbers": "moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)"
+    },
+    {
+     "knob": "blocking diodes",
+     "verdict": "mixed",
+     "numbers": "blocking diode on the 0.65 V core rail: Schottky loses 69 / 54 / 46% (HURTS); ideal-diode 7.7 / 4.6 / 3.1%"
+    }
+   ]
+  },
+  {
+   "item": "HBM / memory towers",
+   "knobs": [
+    {
+     "knob": "KV rooms + compaction (W11)",
+     "verdict": "helps",
+     "numbers": "see Part 2 (level with best public on paper)"
+    },
+    {
+     "knob": "tunnel layer",
+     "verdict": "neutral",
+     "numbers": "already counted ()"
+    },
+    {
+     "knob": "shape",
+     "verdict": "neutral",
+     "numbers": "cooling already from the tunnel layer"
+    },
+    {
+     "knob": "physical moves",
+     "verdict": "hurts",
+     "numbers": "moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)"
+    }
+   ]
+  },
+  {
+   "item": "Prism optical memory / HBM stack (#7)",
+   "knobs": [
+    {
+     "knob": "rooms+mirror+funnel",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy"
+    },
+    {
+     "knob": "PIN catch diodes",
+     "verdict": "helps",
+     "numbers": "PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light"
+    },
+    {
+     "knob": "capsule rooms",
+     "verdict": "helps",
+     "numbers": "capsule is best light-trap shape (mid capture 74% vs cube 66%)"
+    }
+   ]
+  },
+  {
+   "item": "CPU core (#36 / #214)",
+   "knobs": [
+    {
+     "knob": "hex door mesh (NoC)",
+     "verdict": "helps",
+     "numbers": "10.4% fewer hops; speed needs_sim"
+    },
+    {
+     "knob": "shape (if edge-cooled module)",
+     "verdict": "helps",
+     "numbers": "hex/hex-capsule with 15% hollow core: 63% shorter cooling reach than a solid square (registered )"
+    },
+    {
+     "knob": "blocking diodes",
+     "verdict": "mixed",
+     "numbers": "blocking diode on the 0.65 V core rail: Schottky loses 69 / 54 / 46% (HURTS); ideal-diode 7.7 / 4.6 / 3.1%"
+    },
+    {
+     "knob": "physical moves",
+     "verdict": "hurts",
+     "numbers": "moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)"
+    }
+   ]
+  },
+  {
+   "item": "Cores + spare cores (PICK265)",
+   "knobs": [
+    {
+     "knob": "switched doors to spares",
+     "verdict": "neutral",
+     "numbers": "electrical rerouting already does it (1 spare in 19 -> 97-99.97% yield)"
+    },
+    {
+     "knob": "physical Rubik swap of spares",
+     "verdict": "hurts",
+     "numbers": "physical Rubik turns take 10-100 ms (assumed): too slow for per-token or per-layer work; OK only for second-scale module or route changes; moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)"
+    }
+   ]
+  },
+  {
+   "item": "Converters: bit/prism converter pair (#92/#96/#216)",
+   "knobs": [
+    {
+     "knob": "rooms+mirror+funnel",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy"
+    },
+    {
+     "knob": "PIN monitor diodes",
+     "verdict": "helps",
+     "numbers": "colour lock without heaters (already counted in prism 8-11%); extra: stray registered"
+    },
+    {
+     "knob": "blocking diodes on DC side",
+     "verdict": "helps",
+     "numbers": "ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current"
+    }
+   ]
+  },
+  {
+   "item": "Reverse prism / prism pair (#19 / #190 / )",
+   "knobs": [
+    {
+     "knob": "rooms+mirror+funnel",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy"
+    },
+    {
+     "knob": "PIN catch diodes",
+     "verdict": "helps",
+     "numbers": "PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light"
+    },
+    {
+     "knob": "corner-only retro mirrors",
+     "verdict": "hurts",
+     "numbers": "send light back out the entry (2% caught)"
+    }
+   ]
+  },
+  {
+   "item": "Rack pads / wrap ()",
+   "knobs": [
+    {
+     "knob": "physical Rubik moves (module rotate / swap)",
+     "verdict": "helps",
+     "numbers": "physical Rubik turns take 10-100 ms (assumed): too slow for per-token or per-layer work; OK only for second-scale module or route changes; serviceability and hot-spot rotation at hour scale (no figure)"
+    },
+    {
+     "knob": "shape (pads)",
+     "verdict": "neutral",
+     "numbers": "pads are thin; reach already short"
+    },
+    {
+     "knob": "ideal-diode blocking at pad power",
+     "verdict": "helps",
+     "numbers": "ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current"
+    }
+   ]
+  },
+  {
+   "item": "Superunit (#265)",
+   "knobs": [
+    {
+     "knob": "hex rooms mesh",
+     "verdict": "helps",
+     "numbers": "hex rooms: 10.4% fewer hops than cube rooms (512 cells); where chip-to-chip delay binds, decode +5.4 / 4.4 / 3.5%"
+    },
+    {
+     "knob": "physical moves (tray-level)",
+     "verdict": "helps",
+     "numbers": "physical Rubik turns take 10-100 ms (assumed): too slow for per-token or per-layer work; OK only for second-scale module or route changes"
+    },
+    {
+     "knob": "rooms+mirror at optical joints",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy"
+    }
+   ]
+  },
+  {
+   "item": "RACKLINK (#266) / chip-to-chip",
+   "knobs": [
+    {
+     "knob": "hex rooms mesh",
+     "verdict": "neutral",
+     "numbers": "the filed hypercube links average 4.51 hops vs hex rooms 5.38: hypercube already better, so hex rooms are neutral there; hex rooms: 10.4% fewer hops than cube rooms (512 cells); where chip-to-chip delay binds, decode +5.4 / 4.4 / 3.5% applies only against a cube-room mesh"
+    },
+    {
+     "knob": "rooms+mirror+funnel at optical joints",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy"
+    },
+    {
+     "knob": "PIN catch diodes",
+     "verdict": "helps",
+     "numbers": "PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light"
+    },
+    {
+     "knob": "faster link for KV divert",
+     "verdict": "helps",
+     "numbers": "ceiling +11 / +6 / +1% decode over NVLink-C2C, see Part 2"
+    }
+   ]
+  },
+  {
+   "item": "H-tree superlink (#286)",
+   "knobs": [
+    {
+     "knob": "hex rooms",
+     "verdict": "neutral",
+     "numbers": "equal-length tree, not a mesh; lattice doors do not apply"
+    },
+    {
+     "knob": "catch rooms at optical branch splits",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy"
+    },
+    {
+     "knob": "ideal-diode at branch feeds",
+     "verdict": "helps",
+     "numbers": "ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current"
+    }
+   ]
+  },
+  {
+   "item": "K4 super path / W2 light path (PN-8A)",
+   "knobs": [
+    {
+     "knob": "rooms+mirror+funnel at joints",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy"
+    },
+    {
+     "knob": "PIN catch diodes",
+     "verdict": "helps",
+     "numbers": "PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light"
+    },
+    {
+     "knob": "as KV divert link",
+     "verdict": "helps",
+     "numbers": "link ceiling +11 / +6 / +1% over C2C; no measured K4 bandwidth"
+    }
+   ]
+  },
+  {
+   "item": "Syldrun (software)",
+   "knobs": [
+    {
+     "knob": "rooms as isolation compartments with switched doors",
+     "verdict": "helps",
+     "numbers": "containment/security (ties to #87 rooms, S-gaps); needs_sim, no figure"
+    },
+    {
+     "knob": "learning which room / when to compact",
+     "verdict": "helps",
+     "numbers": "compaction-interval learner 64.5% -> 97.5% correct in 6 passes ()"
+    },
+    {
+     "knob": "learned recall for KV divert",
+     "verdict": "helps",
+     "numbers": "the biggest new lever in Part 2 (assumption the bench must confirm)"
+    }
+   ]
+  },
+  {
+   "item": "CUDA KV (W11)",
+   "knobs": [
+    {
+     "knob": "tailored rooms",
+     "verdict": "neutral",
+     "numbers": "+3.5% (same as k=16)"
+    },
+    {
+     "knob": "switched doors = compaction",
+     "verdict": "helps",
+     "numbers": "doors (token moves) do the freeing; slides alone free nothing"
+    },
+    {
+     "knob": "physical moves",
+     "verdict": "hurts",
+     "numbers": "physical Rubik turns take 10-100 ms (assumed): too slow for per-token or per-layer work; OK only for second-scale module or route changes"
+    }
+   ]
+  },
+  {
+   "item": "HoldGates (#9 / #188) in rooms",
+   "knobs": [
+    {
+     "knob": "catch gates per room",
+     "verdict": "helps",
+     "numbers": "hold-then-release at clog points; light version = PIN catch (no new figure)"
+    }
+   ]
+  },
+  {
+   "item": "Altermagnet layer ()",
+   "knobs": [
+    {
+     "knob": "AM hold of room / door states",
+     "verdict": "neutral",
+     "numbers": "idle power 0.25 / 3.60 / 14.25% saved (registered; same mechanism, not added again)"
+    },
+    {
+     "knob": "as KV divert tier on-package",
+     "verdict": "helps",
+     "numbers": "bounded by the link ceiling (+11 / +6 / +1%)"
+    }
+   ]
+  },
+  {
+   "item": "Gel / water cube ()",
+   "knobs": [
+    {
+     "knob": "as clear core of a light room",
+     "verdict": "hurts",
+     "numbers": "water absorbs strongly at 1.3-1.55 um (public spectra): bad for IR rooms; OK for visible/blue only"
+    },
+    {
+     "knob": "as burst buffer",
+     "verdict": "neutral",
+     "numbers": "unchanged (5-46 s)"
+    }
+   ]
+  },
+  {
+   "item": "Cooling plates / ducts / surfaces ( / )",
+   "knobs": [
+    {
+     "knob": "room shapes",
+     "verdict": "neutral",
+     "numbers": "slot tunnels and louvered/wavy + dimples/pimples already the winners"
+    },
+    {
+     "knob": "mirror shells",
+     "verdict": "neutral",
+     "numbers": "no thermal role"
+    }
+   ]
+  },
+  {
+   "item": "Power delivery (4-side feed, base converters, )",
+   "knobs": [
+    {
+     "knob": "blocking diodes",
+     "verdict": "mixed",
+     "numbers": "ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current; blocking diode on the 0.65 V core rail: Schottky loses 69 / 54 / 46% (HURTS); ideal-diode 7.7 / 4.6 / 3.1%"
+    },
+    {
+     "knob": "rooms",
+     "verdict": "neutral",
+     "numbers": "no light"
+    }
+   ]
+  },
+  {
+   "item": "Energy door / store / feed doors (#147 / #149)",
+   "knobs": [
+    {
+     "knob": "room doors (more, bigger)",
+     "verdict": "helps",
+     "numbers": "10.4% fewer hops with 8-door rooms"
+    },
+    {
+     "knob": "ideal-diode blocking",
+     "verdict": "helps",
+     "numbers": "ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current"
+    }
+   ]
+  },
+  {
+   "item": "Fiber / new cables / lens refocus (#193 / #201 / #202 / #206)",
+   "knobs": [
+    {
+     "knob": "mirror rooms at joints and refocus points",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy"
+    },
+    {
+     "knob": "PIN catch diodes",
+     "verdict": "helps",
+     "numbers": "PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light"
+    }
+   ]
+  },
+  {
+   "item": "Nested conversion core (#238)",
+   "knobs": [
+    {
+     "knob": "capsule room around inner core",
+     "verdict": "helps",
+     "numbers": "capsule best for light trapping (needs_sim on conversion gain)"
+    }
+   ]
+  },
+  {
+   "item": "HELIOMESH beams (#323 family)",
+   "knobs": [
+    {
+     "knob": "catch rooms at receivers",
+     "verdict": "helps",
+     "numbers": "stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy (receiver side only; free-space capture needs_sim)"
+    }
+   ]
+  },
+  {
+   "item": "Batteries / stores (#269)",
+   "knobs": [
+    {
+     "knob": "ideal-diode blocking",
+     "verdict": "helps",
+     "numbers": "ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current (public practice)"
+    },
+    {
+     "knob": "rooms",
+     "verdict": "neutral",
+     "numbers": "no light"
+    }
+   ]
+  }
+ ],
+ "tally": {
+  "helps": 40,
+  "neutral": 16,
+  "hurts": 8,
+  "mixed": 4
+ },
+ "loop": {
+  "Crystal unit (, sealed hex-capsule stack)": {
+   "top_tier": [
+    "PIN catch diodes",
+    "blocking diodes",
+    "rooms+mirror+funnel at prism edges"
+   ],
+   "lower_or_option": [
+    "shape",
+    "physical Rubik moves",
+    "switched doors"
+   ],
+   "rounds": 2
+  },
+  "GPU tiers C/M/P (max GPU block)": {
+   "top_tier": [
+    "blocking diodes",
+    "hex door mesh on die (NoC)"
+   ],
+   "lower_or_option": [
+    "rooms (KV / cache, virtual)",
+    "physical Rubik moves"
+   ],
+   "rounds": 2
+  },
+  "HBM / memory towers": {
+   "top_tier": [
+    "KV rooms + compaction (W11)"
+   ],
+   "lower_or_option": [
+    "tunnel layer",
+    "shape",
+    "physical moves"
+   ],
+   "rounds": 2
+  },
+  "Prism optical memory / HBM stack (#7)": {
+   "top_tier": [
+    "PIN catch diodes",
+    "capsule rooms",
+    "rooms+mirror+funnel"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "CPU core (#36 / #214)": {
+   "top_tier": [
+    "blocking diodes",
+    "hex door mesh (NoC)",
+    "shape (if edge-cooled module)"
+   ],
+   "lower_or_option": [
+    "physical moves"
+   ],
+   "rounds": 2
+  },
+  "Cores + spare cores (PICK265)": {
+   "top_tier": [],
+   "lower_or_option": [
+    "switched doors to spares",
+    "physical Rubik swap of spares"
+   ],
+   "rounds": 1
+  },
+  "Converters: bit/prism converter pair (#92/#96/#216)": {
+   "top_tier": [
+    "PIN monitor diodes",
+    "blocking diodes on DC side",
+    "rooms+mirror+funnel"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "Reverse prism / prism pair (#19 / #190 / )": {
+   "top_tier": [
+    "PIN catch diodes",
+    "rooms+mirror+funnel"
+   ],
+   "lower_or_option": [
+    "corner-only retro mirrors"
+   ],
+   "rounds": 2
+  },
+  "Rack pads / wrap ()": {
+   "top_tier": [
+    "ideal-diode blocking at pad power",
+    "physical Rubik moves (module rotate / swap)"
+   ],
+   "lower_or_option": [
+    "shape (pads)"
+   ],
+   "rounds": 2
+  },
+  "Superunit (#265)": {
+   "top_tier": [
+    "hex rooms mesh",
+    "physical moves (tray-level)",
+    "rooms+mirror at optical joints"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "RACKLINK (#266) / chip-to-chip": {
+   "top_tier": [
+    "PIN catch diodes",
+    "faster link for KV divert",
+    "rooms+mirror+funnel at optical joints"
+   ],
+   "lower_or_option": [
+    "hex rooms mesh"
+   ],
+   "rounds": 2
+  },
+  "H-tree superlink (#286)": {
+   "top_tier": [
+    "catch rooms at optical branch splits",
+    "ideal-diode at branch feeds"
+   ],
+   "lower_or_option": [
+    "hex rooms"
+   ],
+   "rounds": 2
+  },
+  "K4 super path / W2 light path (PN-8A)": {
+   "top_tier": [
+    "PIN catch diodes",
+    "as KV divert link",
+    "rooms+mirror+funnel at joints"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "Syldrun (software)": {
+   "top_tier": [
+    "learned recall for KV divert",
+    "learning which room / when to compact",
+    "rooms as isolation compartments with switched doors"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "CUDA KV (W11)": {
+   "top_tier": [
+    "switched doors = compaction"
+   ],
+   "lower_or_option": [
+    "tailored rooms",
+    "physical moves"
+   ],
+   "rounds": 2
+  },
+  "HoldGates (#9 / #188) in rooms": {
+   "top_tier": [
+    "catch gates per room"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "Altermagnet layer ()": {
+   "top_tier": [
+    "as KV divert tier on-package"
+   ],
+   "lower_or_option": [
+    "AM hold of room / door states"
+   ],
+   "rounds": 2
+  },
+  "Gel / water cube ()": {
+   "top_tier": [],
+   "lower_or_option": [
+    "as clear core of a light room",
+    "as burst buffer"
+   ],
+   "rounds": 1
+  },
+  "Cooling plates / ducts / surfaces ( / )": {
+   "top_tier": [],
+   "lower_or_option": [
+    "room shapes",
+    "mirror shells"
+   ],
+   "rounds": 1
+  },
+  "Power delivery (4-side feed, base converters, )": {
+   "top_tier": [
+    "blocking diodes"
+   ],
+   "lower_or_option": [
+    "rooms"
+   ],
+   "rounds": 2
+  },
+  "Energy door / store / feed doors (#147 / #149)": {
+   "top_tier": [
+    "ideal-diode blocking",
+    "room doors (more, bigger)"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "Fiber / new cables / lens refocus (#193 / #201 / #202 / #206)": {
+   "top_tier": [
+    "PIN catch diodes",
+    "mirror rooms at joints and refocus points"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "Nested conversion core (#238)": {
+   "top_tier": [
+    "capsule room around inner core"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "HELIOMESH beams (#323 family)": {
+   "top_tier": [
+    "catch rooms at receivers"
+   ],
+   "lower_or_option": [],
+   "rounds": 2
+  },
+  "Batteries / stores (#269)": {
+   "top_tier": [
+    "ideal-diode blocking"
+   ],
+   "lower_or_option": [
+    "rooms"
+   ],
+   "rounds": 2
+  }
+ },
+ "constants": {
+  "capture": [
+   0.5158787391917227,
+   0.7377708639198352,
+   0.8322700471040225
+  ],
+  "leak_dB": [
+   -19.677614636464398,
+   -31.134175890078815,
+   -42.371660831975
+  ],
+  "energy_pct": [
+   0.02692887018580792,
+   0.22110992791677456,
+   0.915497051814425
+  ],
+  "hop_cut": 0.10416666666666663,
+  "hypercube_mean": 4.5088062622309195,
+  "hex_mean": 5.375,
+  "cube_mean": 6.0,
+  "w1_gain": [
+   1.0543783676572676,
+   1.0442017680707227,
+   1.0345651308407833
+  ],
+  "diode": {
+   "Schottky on 0.65 V core rail": [
+    69.23076923076923,
+    53.84615384615385,
+    46.15384615384615
+   ],
+   "ideal-diode (MOSFET) on 0.65 V core rail": [
+    7.692307692307692,
+    4.615384615384615,
+    3.0769230769230766
+   ],
+   "ideal-diode on 12 V feed": [
+    0.4166666666666667,
+    0.25,
+    0.16666666666666666
+   ],
+   "ideal-diode on 48 V feed": [
+    0.10416666666666667,
+    0.0625,
+    0.041666666666666664
+   ]
+  },
+  "cool_reach_cut": 0.6273726273726273
+ },
+ "tests": {
+  "hypercube_beats_hex": true,
+  "w1_gain_small": true,
+  "schottky_core_hurts": true,
+  "ideal_48V_tiny": true,
+  "every_item_has_verdict": true
+ }
+}

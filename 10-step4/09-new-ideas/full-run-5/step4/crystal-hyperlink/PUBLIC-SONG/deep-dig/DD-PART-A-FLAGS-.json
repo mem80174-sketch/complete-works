@@ -1,0 +1,134 @@
+{
+ "repro_44100": {
+  "max_abs_diff_vs_saved": 0.0,
+  "bit_exact": true
+ },
+ "voice_duplicates": [
+  {
+   "a": "HIS18",
+   "b": "HIS9",
+   "relation": "exact negatives (cancel in mix if same pan)"
+  }
+ ],
+ "voice_table_HIS_F": {
+  "HIS41": {
+   "f": 41.0,
+   "s": -1.0,
+   "A": 0.06,
+   "fpan": 0.07
+  },
+  "HIS18": {
+   "f": 72.0,
+   "s": 1.0,
+   "A": 0.06,
+   "fpan": 0.07
+  },
+  "HIS7": {
+   "f": 56.0,
+   "s": -1.0,
+   "A": 0.06,
+   "fpan": 0.07
+  },
+  "HIS9": {
+   "f": 72.0,
+   "s": -1.0,
+   "A": 0.06,
+   "fpan": 0.07
+  },
+  "HIS13": {
+   "f": 52.0,
+   "s": -1.0,
+   "A": 0.06,
+   "fpan": 0.07
+  }
+ },
+ "OF1": {
+  "max_abs_sum": 0.0,
+  "n_nonzero": 0,
+  "explanation": "Li = -L exactly (render_song line 'Li, Ri = -L, -R'); IEEE x+(-x)=0 exactly, so peak_sum is the 1e-30 epsilon (test_overlay_and_protocol: 'peak_sum = max|s| + 1e-30'), giving 20*log10(1e-30/0.6306) = -596.0 dB. True value is -inf (exact zero); -596 is the epsilon, not a floor.",
+  "check_db": -595.9954760363302
+ },
+ "OF3": {
+  "rms_inside": 0.08496232577808426,
+  "rms_outside": 0.01699246484555833,
+  "corr_inside_outside": -0.029002807463329422,
+  "predicted": 0.08712682991419995,
+  "measured": 0.08712682991419995,
+  "explanation": "Difference of the mix and a 20 ms delayed 0.2x copy; with low correlation at 20 ms lag it is ~quadrature sum sqrt(a^2+b^2-2*rho*a*b). Built into the proxy (main.py line 'outside[dly:] = 0.2 * mid[:n-dly]')."
+ },
+ "wav_quantizer": {
+  "wav_matches_truncation": true,
+  "trunc_err_mean_LSB": 0.002676122329016449,
+  "trunc_err_rms_LSB": 0.577086056277767,
+  "round_err_rms_LSB": 0.2886411536599074,
+  "corr_trunc_err_with_sign_signal": 0.8659343024191747,
+  "explanation": "write_wav_stereo uses (x*32767).astype(np.int16), which truncates toward zero. Error = -frac*sign(x): mean magnitude 0.5 LSB, signal-correlated (odd-harmonic distortion near -96 dBFS). save_residuals uses np.round, so the saved residual models a rounding quantizer, not the quantizer actually used in the WAV. Code bug, inaudible.",
+  "coherence_trunc_err_vs_signal_50_5000Hz": 0.09827619351503396,
+  "coherence_round_err_vs_signal_50_5000Hz": 0.0017838734807151752
+ },
+ "seeds": {
+  "rows": [
+   {
+    "seed": 4461,
+    "max_abs_diff_L_vs_4460": 0.018925042591455624,
+    "rms_diff": 0.0010633323703294732,
+    "resid_rms_LSB": 0.2886359608538062
+   },
+   {
+    "seed": 4462,
+    "max_abs_diff_L_vs_4460": 0.019558159695064234,
+    "rms_diff": 0.0012359405182261055,
+    "resid_rms_LSB": 0.2887063904159152
+   }
+  ],
+  "note": "Only the decay-percussion onset times depend on SEED in render_song; FE voices use fixed seeds 4471+. Residual rms is unchanged (quantization)."
+ },
+ "aliasing_2x": {
+  "rms_diff_rel_dB": -18.972734841823623,
+  "band_20_18000_diff_rel_dB": -19.028024059159375,
+  "note": "Render at 88200, decimated with a Kaiser anti-alias filter, minus the 44100 render. Includes aliased images of hard-gated tones (boxcar gate rising edges, harmonica blow/draw switch, coil interrupter square), plus peak-normalization gain difference and filter edge. Gain ratio recorded.",
+  "gain_ratio_88_over_44": null,
+  "top_diff_freqs_Hz": [
+   26.91650390625,
+   56.524658203125,
+   29.608154296875,
+   34.991455078125,
+   48.44970703125,
+   37.68310546875,
+   51.141357421875,
+   32.2998046875,
+   21.533203125,
+   43.06640625
+  ]
+ },
+ "OF4": {
+  "written_cents": 8.656170014763026e-05,
+  "correct_cents": -8.656170466792097e-05,
+  "explanation": "ch_song_finish_.py lead_water_shifts(): 'Minnaert_pitch_shift_cents=1200*log2(1.0 + 0.5*mass_frac)' has the wrong sign; f ~ rho^-1/2 so pitch drops. Magnitude 8.66e-5 cents is right; f_pb in make_drip_tracks uses the correct minus sign. Inaudible either way."
+ },
+ "OF5": {
+  "tau_s": 40.0,
+  "window_s": 60.0,
+  "fraction_of_energy_left_at_end": 0.049787068367863944,
+  "explanation": "exp(-t/40) over 60 s ends at exp(-1.5)=0.22 amplitude, then the 0.5 s fade cuts it; the audible 'ring-down' is truncated by duration and fade (make_srf_and_decay). Q=pi*f*tau=6.6e4 is a stand-in, not lab SRF Q."
+ },
+ "OF2": {
+  "saved_candidates": 4123,
+  "old_pipeline_on_white_uniform": [
+   4001,
+   4018,
+   3979,
+   4068,
+   3985,
+   3945,
+   3998,
+   4039,
+   4052,
+   3902
+  ],
+  "white_mean": 3998.7,
+  "per_bin_exceed_prob_exponential": 0.003520021607137393,
+  "expected_exceedances_all_bins": 4656.992106264378,
+  "explanation": "unblind_residual_search: 'z = (ps - med)/med' on raw Hann periodogram bins, which are ~exponential (chi^2_2), not Gaussian. A bin exceeds z=7.15 with probability 2^-(8.15)=0.0035, so ~4600 exceedances (fewer as local maxima) are expected from pure white noise. The threshold 7.15 is a Gaussian 5-sigma number applied to a non-Gaussian statistic. Injection SNR is per-sample amplitude; a coherent sine over 2.6e6 samples gains ~N/4 in power, so recovery at SNR 0.25 is trivial. Both are calibration bugs; the 4123 'candidates' are pure white-noise exceedances."
+ }
+}

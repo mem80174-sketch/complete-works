@@ -1,0 +1,92 @@
+{
+  "what": " HANDEDNESS FRAME (the-OPEN)",
+  "the": "\"\"",
+  "scale_and_bounds": {
+    "earth_rotation_spin_energy_eV": 4.8e-20,
+    "note": "a spin in a rotating frame sees an energy shift hbar*Omega (the spin-rotation / \"gyroscopic\" term): 4.8e-20 eV; comagnetometers measure Earth rotation through it (e.g. Venema et al. PRL 1992; Gemmel et al. 2010)",
+    "bounds_PUBLIC": [
+      {
+        "test": "Eot-Wash spin-polarized torsion pendulum (Heckel et al. PRD 78 (2008) 092006)",
+        "particle": "electron",
+        "limit": "|b_perp| < ~1e-22 eV (sidereal), |b_z| ~ 1e-21 eV"
+      },
+      {
+        "test": "K-3He comagnetometer (Brown et al. PRL 105 (2010) 151604)",
+        "particle": "neutron",
+        "limit": "|b_perp| < ~4e-24 eV"
+      },
+      {
+        "test": "3He-129Xe comagnetometer (Allmendinger et al. PRL 112 (2014) 110801)",
+        "particle": "neutron",
+        "limit": "|b_perp| < ~8e-25 eV"
+      },
+      {
+        "test": "SME data tables (Kostelecky & Russell, Rev. Mod. Phys. 83 (2011) 11; annual updates)",
+        "particle": "all",
+        "limit": "CPT-odd spin couplings tested to 1e-22..1e-27 eV depending on particle"
+      }
+    ],
+    "reading": "a hidden handedness frame coupling to spin must be below ~1e-24 eV for neutrons: <~2e-5 of the Earth-rotation spin term"
+  },
+  "frame_cases": {
+    "earth_axis_frame": {
+      "like": "Coriolis exactly: coupling ~ b (z_axis . vertical) = b sin(lat): flips sign N/S, zero at equator, steady over a day (no sidereal term)",
+      "rows": [
+        {
+          "site": "Super-K",
+          "lat": 36.4,
+          "vertical_projection": 0.593,
+          "sign": "+"
+        },
+        {
+          "site": "Gran Sasso",
+          "lat": 42.4,
+          "vertical_projection": 0.674,
+          "sign": "+"
+        },
+        {
+          "site": "SNO",
+          "lat": 46.5,
+          "vertical_projection": 0.725,
+          "sign": "+"
+        },
+        {
+          "site": "equator",
+          "lat": 0.0,
+          "vertical_projection": 0.0,
+          "sign": "0"
+        },
+        {
+          "site": "SUPL",
+          "lat": -37.1,
+          "vertical_projection": -0.603,
+          "sign": "-"
+        },
+        {
+          "site": "IceCube",
+          "lat": -89.99,
+          "vertical_projection": -1.0,
+          "sign": "-"
+        }
+      ],
+      "test": "compare matched vs flipped spin at N and S sites; a real frame term flips with hemisphere; the known Earth-rotation term (4.8e-20 eV) does exactly this and must be subtracted"
+    },
+    "space_fixed_frame": {
+      "like": "frame fixed to the galaxy / CMB / the \"pathway\" direction: horizontal components rotate once per SIDEREAL day (23 h 56 m 4 s), not solar day",
+      "test": "fit sidereal vs solar 24 h harmonics; the sidereal/solar split separates a space-fixed frame from day/night (thermal, human) effects; over a year the two phase-slip by 24 h"
+    }
+  },
+  "sidereal_search": {
+    "points": 17532,
+    "trials": 36,
+    "z_local_threshold_5sigma_global": 5.651,
+    "max_local_z": 1.439,
+    "survivors": 0,
+    "min_sidereal_amp_eV": 6.036e-25,
+    "note": "simulated one year at 1e-23 eV per half-hour point (no hidden frame); sidereal, 2x sidereal and solar terms fitted; hemisphere sign flip compared N vs S"
+  },
+  "tie": "hidden pathway (PATHWAY / MIST / REJECTION) given a direction = an SME-like background vector; twisted helix inverse (SHADOW) sets which hand it favours; hemisphere module gives the N/S sign",
+  "verdict": "the analogy is physically exact in form (rotation -> spin energy hbar*Omega, sign ~ sin lat). A hidden frame of this type is bounded at <~1e-24 eV for neutrons, <~1e-22 eV for electrons; 0 survivors on simulated data; real comagnetometer logs at N and S sites are the test.",
+  "tier": "the-OPEN",
+  "pass2": "unchanged (re-run identical: True)"
+}

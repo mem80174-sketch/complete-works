@@ -1,0 +1,26 @@
+DRAFT for the parent to review; not sent. One line per sim input (items that share the sim listed together).
+
+- INV395 / INV397 / INV398: words say wall thickness goes ". What decides the highest logical wall for you?
+- INV090: in sim_item_INV090_, what value or range of yours should be used for: loads?
+- INV109, INV181, INV317, INV320: in LIB-creature_hybrid_modules_, what value or range of yours should be used for: penalties?
+- INV109, INV181, INV317, INV320: in LIB-inline_cleaner_, what value or range of yours should be used for: capture shares and healing?
+- INV109, INV181, INV317, INV320: in LIB-redundancy_74, what value or range of yours should be used for: independent failures?
+- INV109, INV181, INV317, INV320: in LIB-sec_redundancy_78, what value or range of yours should be used for: independent faults?
+- INV109, INV181, INV255, INV317, INV320: in LIB-space_shutdown_, what value or range of yours should be used for: probabilities?
+- INV109, INV181, INV317, INV320: in LIB-sw_target_thin_, what value or range of yours should be used for: sigma values?
+- INV109, INV181, INV317, INV320: in LIB-syldrun_regen_, what value or range of yours should be used for: rates?
+- INV128: in sim_item_INV128_, what value or range of yours should be used for: loads?
+- INV129: in sim_item_INV129_, what value or range of yours should be used for: loads?
+- INV133: in sim_item_INV133_, what value or range of yours should be used for: loads?
+- INV141: in sim_item_INV141_, what value or range of yours should be used for: loads?
+- INV142: in sim_item_INV142_, what value or range of yours should be used for: loads?
+- INV143: in sim_item_INV143_, what value or range of yours should be used for: loads?
+- INV144: in sim_item_INV144_, what value or range of yours should be used for: loads?
+- INV181: in sim_item_INV181_, what value or range of yours should be used for: loads?
+- INV186: in sim_item_INV186_, what value or range of yours should be used for: loads?
+- INV195: in sim_item_INV195_, what value or range of yours should be used for: loads?
+- INV255: in LIB-space_shutdown__handled, what value or range of yours should be used for: probabilities?
+- INV255: in sim_item_INV255_, what value or range of yours should be used for: loads?
+- INV290: in sim_item_INV290_, what value or range of yours should be used for: loads?
+- INV322: in LIB-creature_apply_across_376, what value or range of yours should be used for: speeds/widths?
+- INV325: in LIB-hunger_insitu_325, what value or range of yours should be used for: all shares?

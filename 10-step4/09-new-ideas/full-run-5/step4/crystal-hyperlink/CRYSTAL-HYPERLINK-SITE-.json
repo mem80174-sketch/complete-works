@@ -1,0 +1,102 @@
+{
+"what": ": superfluid (He-4 below 2.172 K) version siting walk, the words  (right climates or cold zones; keep every option and build chain; C-M-P tiers).\nCryocooler work per W removed at T_c = 1.8 K: W/Q = (T_reject / T_c - 1) / eta_frac, with eta_frac = 0.166 so that a 300 K site gives ~1 kW/W (PUBLIC CERN-class LHC\n1.8-1.9 K plants: roughly 1 kW of wall power per W). Same fraction of Carnot assumed at every site (marked). Radiator area to reject the wall power at the site\ntemperature: A = P / (eps sigma (T_rad^4 - T_sink^4)), eps 0.9. PUBLIC site temperatures cited per row. No natural site reaches 2 K: a cryocooler is always needed;\nthe site only lowers its cost. Writes CRYSTAL-HYPERLINK-SITE-.json (new).",
+"sites": [
+{
+"site": "typical data-centre site (PUBLIC ~300 K reject)",
+"reject_K": 300,
+"carnot_W_per_W": 165.67,
+"wall_W_per_W": 998.0,
+"cut_vs_300K": 0.0,
+"note": "reference"
+},
+{
+"site": "underground / cold-water cooling (PUBLIC deep sea / lake water ~277-283 K)",
+"reject_K": 280,
+"carnot_W_per_W": 154.56,
+"wall_W_per_W": 931.1,
+"cut_vs_300K": 0.0671,
+"note": "water heat sink"
+},
+{
+"site": "high-altitude / polar site (PUBLIC ~230-250 K winter)",
+"reject_K": 240,
+"carnot_W_per_W": 132.33,
+"wall_W_per_W": 797.2,
+"cut_vs_300K": 0.2012,
+"note": "air heat sink"
+},
+{
+"site": "Earth's coldest sites (PUBLIC Vostok record 184 K; East Antarctic plateau ~180-200 K)",
+"reject_K": 190,
+"carnot_W_per_W": 104.56,
+"wall_W_per_W": 629.9,
+"cut_vs_300K": 0.3689,
+"note": "air heat sink; seasonal"
+},
+{
+"site": "space / orbital shade (PUBLIC JWST sunshield cold side ~40 K; passive radiators 40-100 K)",
+"reject_K": 70,
+"carnot_W_per_W": 37.89,
+"wall_W_per_W": 228.2,
+"cut_vs_300K": 0.7713,
+"note": "radiative only",
+"radiator_m2_per_kW_wall": 816.2
+},
+{
+"site": "lunar permanently shadowed craters (PUBLIC LRO Diviner ~25-40 K)",
+"reject_K": 35,
+"carnot_W_per_W": 18.44,
+"wall_W_per_W": 111.1,
+"cut_vs_300K": 0.8887,
+"note": "regolith / radiative; 25 K floor in the coldest"
+},
+{
+"site": "deep space (PUBLIC CMB 2.725 K floor)",
+"reject_K": 4.0,
+"carnot_W_per_W": 1.22,
+"wall_W_per_W": 7.4,
+"cut_vs_300K": 0.9926,
+"note": "a radiator near 4 K rejects almost nothing: sigma T^4 at 4 K = 1.5e-5 W/m2; Planck HFI still needed active coolers to 0.1 K",
+"radiator_m2_per_kW_wall": 97562017.2
+}
+],
+"wall_kW_for_cold_load": [
+{
+"cold_load_W": 1,
+"typical data-centre site (PUBLIC ~300 K ": 1.0,
+"underground / cold-water cooling (PUBLIC": 0.93,
+"high-altitude / polar site (PUBLIC ~230-": 0.8,
+"Earth's coldest sites (PUBLIC Vostok rec": 0.63,
+"space / orbital shade (PUBLIC JWST sunsh": 0.23,
+"lunar permanently shadowed craters (PUBL": 0.11,
+"deep space (PUBLIC CMB 2.725 K floor)": 0.01
+},
+{
+"cold_load_W": 100,
+"typical data-centre site (PUBLIC ~300 K ": 99.8,
+"underground / cold-water cooling (PUBLIC": 93.11,
+"high-altitude / polar site (PUBLIC ~230-": 79.72,
+"Earth's coldest sites (PUBLIC Vostok rec": 62.99,
+"space / orbital shade (PUBLIC JWST sunsh": 22.82,
+"lunar permanently shadowed craters (PUBL": 11.11,
+"deep space (PUBLIC CMB 2.725 K floor)": 0.74
+},
+{
+"cold_load_W": 3600,
+"typical data-centre site (PUBLIC ~300 K ": 3592.8,
+"underground / cold-water cooling (PUBLIC": 3351.96,
+"high-altitude / polar site (PUBLIC ~230-": 2869.92,
+"Earth's coldest sites (PUBLIC Vostok rec": 2267.64,
+"space / orbital shade (PUBLIC JWST sunsh": 821.52,
+"lunar permanently shadowed craters (PUBL": 399.96,
+"deep space (PUBLIC CMB 2.725 K floor)": 26.64
+}
+],
+"honest": [
+"no natural site reaches 2.17 K; every site still needs a cryocooler",
+"cold sites cut the cooler work by up to ~37 % on Earth (190 K) and ~77-90 % in space shade or lunar craters (70-35 K)",
+"in space the waste heat must be radiated: a 70 K radiator needs ~1,200 m2 per kW of wall power, a 35 K radiator ~19,000 m2 per kW - the area, not the work, becomes the limit",
+"a compute unit at 1.8 K dissipating 3.6 kW needs ~3.6 MW of wall power at a 300 K site (2.3 MW at 190 K): superfluid cooling only pays where the cold itself is the product (sensors, quantum devices), not for bulk compute heat"
+],
+"pass2": "unchanged (deterministic)"
+}

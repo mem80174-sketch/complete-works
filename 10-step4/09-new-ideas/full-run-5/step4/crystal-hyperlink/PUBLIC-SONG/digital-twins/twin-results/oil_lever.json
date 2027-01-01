@@ -1,0 +1,104 @@
+{
+ "twin": "oil_lever",
+ "tier": 1,
+ "doc": "Laser pointer reflected off a vibrated 20 cSt oil surface onto a screen 2 m away; phone camera 240 fps tracks the spot.\nKnown physics: sub-threshold surface wave slope s0 at the 40 Hz Faraday response; spot = 2 L slope.\nNoise: 0.1 px centroid (2.1e-5 m), floor vibration (low-pass random, 5e-6 rad rms), air-draft ripple (0.3-3 Hz, 3e-6 rad), run-to-run drive drift 1%.\nHYPOTHETICAL term T3: extra damping at the still point -> amplitude x 1/(1+eps) in still-point runs only.",
+ "seed": 4460,
+ "n_mc": 20,
+ "alpha": 0.0125,
+ "runs_per_arm": 10,
+ "null_example": {
+  "still": [
+   0.0009991060194716147,
+   0.0010052253478873845,
+   0.0009988982185934504,
+   0.0010107641003008904,
+   0.0009990100385971303,
+   0.0010157961479264498,
+   0.001015257392568713,
+   0.0009903415139260337,
+   0.0010018492710484543,
+   0.0010008203356142273
+  ],
+  "control": [
+   0.001024633781162561,
+   0.0009884366677692263,
+   0.0010036413078032495,
+   0.0010166670148968682,
+   0.001003442108615967,
+   0.0010113218175373134,
+   0.0009967952403583961,
+   0.001009065625660578,
+   0.0009864722242145202,
+   0.0009935435993177124
+  ],
+  "test": {
+   "diff": -3.04899859795418e-07,
+   "se": 4.668411782693384e-06,
+   "t": -0.06531126087157411,
+   "p": 0.9486460836003345,
+   "detected": false
+  }
+ },
+ "false_alarm_rate_at_eps0": 0.05,
+ "injected_example": {
+  "eps": 0.0706692984282806,
+  "still": [
+   0.0009473009458188836,
+   0.0009278552207125636,
+   0.0009384700326552806,
+   0.000941369010394222,
+   0.0009303756683027774,
+   0.0009419918422997485,
+   0.0009425955447711832,
+   0.0009408118332705943,
+   0.0009221481814340187,
+   0.0009328823088810606
+  ],
+  "control": [
+   0.0009936930189577372,
+   0.0010020641267174109,
+   0.0009822007401988327,
+   0.0009978936090585823,
+   0.0010089137484445953,
+   0.00099529416736509,
+   0.001010808420573928,
+   0.000998861671029532,
+   0.0010067234887332008,
+   0.0009957601825910717
+  ],
+  "test": {
+   "diff": 6.264125851296494e-05,
+   "se": 3.65683398531721e-06,
+   "t": 17.12991586833854,
+   "p": 1.3710013699774622e-12,
+   "detected": true
+  }
+ },
+ "power_curve": {
+  "eps": [
+   0.001,
+   0.0020400469235504898,
+   0.004161791450287817,
+   0.008490249844618393,
+   0.017320508075688777,
+   0.0353346492141403,
+   0.07208434242404264,
+   0.14705544099832826,
+   0.3
+  ],
+  "power": [
+   0.0,
+   0.0,
+   0.05,
+   0.2,
+   0.75,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "min_detectable_eps_80pct": 0.0353346492141403,
+ "existing_limits": "No published limit on a still-point-only damping term (unknown). Standard viscometry of PDMS agrees with tables to ~1%, which bounds only a location-independent change.",
+ "label": "A digital twin validates sensitivity and the pipeline. It cannot prove new physics."
+}

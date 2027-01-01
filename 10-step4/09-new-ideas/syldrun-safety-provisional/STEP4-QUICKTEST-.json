@@ -1,0 +1,97 @@
+{
+ "written": " | America/Los_Angeles",
+ "tags": [
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "row": 255,
+ "knob": "HSWOFF1",
+ "method": "Boolean scenario check of host routes; no invented catch rates or probabilities.",
+ "scenarios": {
+  "phone_broken_tv_present": {
+   "routes_available": [
+    "television_remote"
+   ],
+   "routes_not_compromised": [
+    "television_remote"
+   ],
+   "stop_reachable": true,
+   "safe_entry_possible": true,
+   "check_down_layers": 1
+  },
+  "phone_absent_fax_line_present": {
+   "routes_available": [
+    "fax_line"
+   ],
+   "routes_not_compromised": [
+    "fax_line"
+   ],
+   "stop_reachable": true,
+   "safe_entry_possible": true,
+   "check_down_layers": 1
+  },
+  "phone_absent_no_fax_line_no_screen_host": {
+   "routes_available": [],
+   "routes_not_compromised": [],
+   "stop_reachable": false,
+   "safe_entry_possible": false,
+   "check_down_layers": 0
+  },
+  "only_host_is_compromised": {
+   "routes_available": [
+    "other_screen_host"
+   ],
+   "routes_not_compromised": [],
+   "stop_reachable": true,
+   "safe_entry_possible": false,
+   "check_down_layers": 1
+  },
+  "phone_ok_plus_tv_plus_fax": {
+   "routes_available": [
+    "own_phone",
+    "television_remote",
+    "fax_line"
+   ],
+   "routes_not_compromised": [
+    "own_phone",
+    "television_remote",
+    "fax_line"
+   ],
+   "stop_reachable": true,
+   "safe_entry_possible": true,
+   "check_down_layers": 3
+  },
+  "bubbles_spread_to_many_hosts": {
+   "routes_available": [
+    "television_remote",
+    "other_screen_host"
+   ],
+   "routes_not_compromised": [
+    "television_remote",
+    "other_screen_host"
+   ],
+   "stop_reachable": true,
+   "safe_entry_possible": true,
+   "check_down_layers": 2
+  }
+ },
+ "verdict": "PASS as design logic: with the phone broken or absent, the stop stays reachable whenever any capable host (TV via remote, fax line, any activatable/screen host) is present; each available route adds one owner-only check-down layer ( both ways).",
+ "honest_residuals": [
+  "Works only if a host can be activated or can show a screen; with no capable host nearby the route fails (scenario phone_absent_no_fax_line_no_screen_host).",
+  "Fax route needs an existing fax line.",
+  "A compromised host is a code-entry security risk (scenario only_host_is_compromised: reachable but not safe); owner-only verification still applies to every route.",
+  "Bubble spread raises the chance a capable host carries an instance but is not a guarantee.",
+  "Not measured on real hardware; real-world tests later ()."
+ ],
+ "never_written": [
+  "contact number value",
+  "owner code values",
+  "mappings"
+ ],
+ "check_downs": "closed by : host routes count both as other methods and as check-down layers",
+ "switchoff_card": "closed (, )",
+ "nothing_filed": true
+}

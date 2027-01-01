@@ -1,0 +1,80 @@
+{
+ "twin": "echo_box",
+ "tier": 2,
+ "doc": "Reverberant box with switchable T60 (0.04, 0.115, 0.23, 0.575 s). Known physics: leaks grow with reverberant amplitude ~ sqrt(T60).\nNoise: 2% measurement noise per level; leak with random sign/size per run scaling as sqrt(T60).\nHYPOTHETICAL term T2 (non-reciprocal): forward-minus-inverse asymmetry eps x (T60/0.575), i.e. it accumulates per pass.\nAnalysis: fit asymmetry(T60) = b_leak sqrt(T60) + b_eps T60; test b_eps (the leak scaling is a nuisance regressor).",
+ "seed": 4460,
+ "n_mc": 20,
+ "alpha": 0.0125,
+ "runs_per_arm": 10,
+ "null_example": {
+  "eps_hat": [
+   0.06919236819120958,
+   0.023094953003254363,
+   0.01159815539950073,
+   -0.07494598408415891,
+   0.028559215076728813,
+   0.05977396264048983,
+   -0.036558899949388955,
+   -0.07306895600513588,
+   -0.0673795453290986,
+   0.04083932481823379
+  ],
+  "test": {
+   "mean": -0.001889540623836524,
+   "se": 0.01773530979729854,
+   "t": -0.10654116817989503,
+   "p": 0.9174900251377386,
+   "detected": false
+  }
+ },
+ "false_alarm_rate_at_eps0": 0.0,
+ "injected_example": {
+  "eps": 0.2,
+  "eps_hat": [
+   0.19229866013674768,
+   0.09967108101107774,
+   0.22092354375380904,
+   0.21268686961876776,
+   0.19027406453985257,
+   0.2728216271034169,
+   0.2552703590079842,
+   0.2743852681475571,
+   0.11395075273575196,
+   0.2536945920842182
+  ],
+  "test": {
+   "mean": 0.20859768181391827,
+   "se": 0.019510082495991704,
+   "t": 10.691788815181798,
+   "p": 2.045040411085135e-06,
+   "detected": true
+  }
+ },
+ "power_curve": {
+  "eps": [
+   0.001,
+   0.0017782794100389228,
+   0.0031622776601683794,
+   0.005623413251903491,
+   0.01,
+   0.01778279410038923,
+   0.03162277660168379,
+   0.056234132519034905,
+   0.1
+  ],
+  "power": [
+   0.0,
+   0.0,
+   0.0,
+   0.05,
+   0.0,
+   0.1,
+   0.1,
+   0.5,
+   0.8
+  ]
+ },
+ "min_detectable_eps_80pct": 0.1,
+ "existing_limits": "Linear acoustics is reciprocal; no published limit on this parameterization (unknown).",
+ "label": "A digital twin validates sensitivity and the pipeline. It cannot prove new physics."
+}

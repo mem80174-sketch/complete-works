@@ -1,0 +1,596 @@
+{
+ "now": " (America/Los_Angeles)",
+ "src5": {
+  "COLE2013": "Cole, Zhang, Martin, Ye, Aspelmeyer, Nature Photonics 7, 644 (2013): GaAs/AlGaAs crystalline coating loss angle 2.5e-5, ~10x below ion-beam-sputtered SiO2/Ta2O5 (~4e-4); finesse 150,000.",
+  "LIGOCTN": "aLIGO coating: Ti:Ta2O5 loss 2.4e-4, SiO2 5e-5; ~4.7 um stack, 6 cm beam radius -> coating Brownian ~1e-20 m/rtHz at 100 Hz (Harry 2002; Cagnoli DAWN V 2019; Caltech Exp. Gravity).",
+  "LIGOSUSP": "aLIGO monolithic fused-silica suspension: horizontal thermal-noise 1e-19 m/rtHz at 10 Hz, falling faster than f^-2; in-situ re-eval 30-40% lower (Cumming 2020).",
+  "VOYAGER": "LIGO Voyager: 200 kg crystalline-silicon test masses at 123 K (thermo-elastic alpha-zero crossing), 2 um laser, ~3 MW arm power, 10 dB squeezing (Adhikari 2020 CQG 37, 165003).",
+  "KAGRA": "KAGRA: 23 kg sapphire test masses near 20 K (thermo-elastic null), 4 sapphire fibres 35 cm x 1.6 mm; sapphire Q 1e8 cold -> thermal noise ~3e-24 /rtHz (Yamamoto 2014; Sakakibara 2016).",
+  "LIDT": "CW 1064 nm HR dielectric coatings: typical guaranteed LIDT ~1 MW/cm2, commercial ~5-10 MW/cm2, IBS mirror tested to 86 MW/cm2 undamaged (Edmund; LaserComponents; LaserOptik 2023). aLIGO coating absorption 0.5 ppm design; ~7 kW/cm2 at 6 cm spot for 800 kW (Reitze).",
+  "TCS": "aLIGO thermal compensation: ring heaters + CO2 projectors hold residual wavefront distortion <5.4 nm RMS at 125 W input; 0.5 ppm coating absorption -> ~375 mW absorbed at 750 kW (Brooks 2016).",
+  "MULTISEM": "Zeiss MultiSEM 61/91-beam SEM: crosstalk between adjacent beams < 1%; one detector per beam; >99% secondary-electron collection in a 4-beam column (Eberle 2015; Ren 2014).",
+  "HEIM": "Helium-ion microscope focused probe ~0.35 nm (Hlawacek 2014; AAPPS 2022).",
+  "ZONEPLATE": "Soft-X-ray Fresnel zone plate direct imaging 7 nm, 8.8 nm outer zone (Rosner 2020).",
+  "UEDCOMP": "RF / achromat bunch compression: 95 keV bunches to <100 fs (van Oudheusden 2010); MeV UED 29 fs FWHM (Qi 2020); 6.2 fs rms simulated (2020).",
+  "LEVITATE": "Levitated-optomechanics ground-state cooling: Delic 2020 Science n=0.43; Magrini 2021 Nature n=0.56; Tebbenjohanns 2021 n=0.65; Corbitt 2007 1 g optical-spring mirror, Q 1.6e6, 6.9 mK; Slezak 2018 diamagnetic 3.1e-15 kg, 0.6-1.2 mK.",
+  "SEISMIC": "aLIGO seismic: test-mass requirement 1e-19 m/rtHz at 10 Hz; SEI platform 2e-13 m/rtHz, quad suspension filters the rest. Optical tables: active isolation ~99% at 10 Hz (floor-spectrum dependent).",
+  "OVERLAP": "Hogan holographic-noise model: two co-located interferometers share the signal only where their causal diamonds overlap; cross-correlation falls as separation grows and vanishes beyond ~arm length L; orthogonal arms give zero (Hogan 2012 PRD 85 064007; Holometer proposal 2009; Chou 2017 bent-arm).",
+  "PICO": "PICO-60 bubble chamber: acoustic discrimination of alphas >99.4%; single-bubble selection 98.7%; data-quality cuts 99.9% (Amole 2019).",
+  "ALPIDE": "ALPIDE CMOS pixel sensor (ALICE ITS2): >99% detection efficiency, <1e-5 fake-hit rate (Mager 2016).",
+  "GELLOSS": "The gel-ring LightGate (full-run-): PEG light-guiding hydrogel waveguide loss 0.23 dB/cm (450-550 nm), <1 dB/cm wet; up to 2.4 dB/cm at 1550 nm (Choi 2013). Gel loop hold 81.5 ps; switchable door needs >10 dB extinction to beat fill-leak ( Tests 4, 5, 42).",
+  "TSATURYAN": "Soft-clamped SiN membrane: Q 2.1e8 at 777 kHz, 16 ng effective mass, room temp (Tsaturyan 2017) -> chip-tier low-loss mechanical resonator anchor."
+ },
+ "thermal": {
+  "worst": {
+   "f": 100000.0,
+   "w": 5e-05,
+   "quantum_asd": 7.309354289853839e-19,
+   "quantum_yr": 1.3010995171653693e-22,
+   "rows": {
+    "tantala / room 295 K": {
+     "thermal_asd": 3.9139684383206536e-19,
+     "coating": 3.9139684383206536e-19,
+     "susp": 1e-27,
+     "with_quantum_asd": 8.29130924949582e-19,
+     "yr": 1.4758921285512745e-22,
+     "thermal_limited": false
+    },
+    "tantala / Voyager Si 123 K": {
+     "thermal_asd": 2.527312043774287e-19,
+     "coating": 2.527312043774287e-19,
+     "susp": 6.457159999120146e-28,
+     "with_quantum_asd": 7.733948946121333e-19,
+     "yr": 1.3766793673619151e-22,
+     "thermal_limited": false
+    },
+    "tantala / KAGRA sapphire 20 K": {
+     "thermal_asd": 1.0191105771965637e-19,
+     "coating": 1.0191105771965637e-19,
+     "susp": 2.6037782196164773e-28,
+     "with_quantum_asd": 7.380057350939668e-19,
+     "yr": 1.3136849953065205e-22,
+     "thermal_limited": false
+    },
+    "crystalline_AlGaAs / room 295 K": {
+     "thermal_asd": 9.784921095801634e-20,
+     "coating": 9.784921095801634e-20,
+     "susp": 1e-27,
+     "with_quantum_asd": 7.374558084598382e-19,
+     "yr": 1.3127060999762802e-22,
+     "thermal_limited": false
+    },
+    "crystalline_AlGaAs / Voyager Si 123 K": {
+     "thermal_asd": 6.318280109435717e-20,
+     "coating": 6.318280109435717e-20,
+     "susp": 6.457159999120146e-28,
+     "with_quantum_asd": 7.3366113955979455e-19,
+     "yr": 1.305951410467656e-22,
+     "thermal_limited": false
+    },
+    "crystalline_AlGaAs / KAGRA sapphire 20 K": {
+     "thermal_asd": 2.5477764429914092e-20,
+     "coating": 2.5477764429914092e-20,
+     "susp": 2.6037782196164773e-28,
+     "with_quantum_asd": 7.313793255393492e-19,
+     "yr": 1.3018896739550564e-22,
+     "thermal_limited": false
+    }
+   }
+  },
+  "mid": {
+   "f": 10000.0,
+   "w": 0.0005,
+   "quantum_asd": 3.1901240170948554e-22,
+   "quantum_yr": 5.67857112098306e-26,
+   "rows": {
+    "tantala / room 295 K": {
+     "thermal_asd": 1.2377054955109562e-19,
+     "coating": 1.2377054955105522e-19,
+     "susp": 9.999999999999999e-26,
+     "with_quantum_asd": 1.2377096066966863e-19,
+     "yr": 2.203181440937103e-23,
+     "thermal_limited": true
+    },
+    "tantala / Voyager Si 123 K": {
+     "thermal_asd": 7.992062416304525e-20,
+     "coating": 7.992062416301917e-20,
+     "susp": 6.457159999120145e-26,
+     "with_quantum_asd": 7.992126084793193e-20,
+     "yr": 1.4226361149962963e-23,
+     "thermal_limited": true
+    },
+    "tantala / KAGRA sapphire 20 K": {
+     "thermal_asd": 3.2227106115110476e-20,
+     "coating": 3.2227106115099955e-20,
+     "susp": 2.603778219616477e-26,
+     "with_quantum_asd": 3.2228685009895075e-20,
+     "yr": 5.736857845768448e-24,
+     "thermal_limited": true
+    },
+    "crystalline_AlGaAs / room 295 K": {
+     "thermal_asd": 3.09426373879254e-20,
+     "coating": 3.0942637387763806e-20,
+     "susp": 9.999999999999999e-26,
+     "with_quantum_asd": 3.0944281821252263e-20,
+     "yr": 5.508228023992188e-24,
+     "thermal_limited": true
+    },
+    "crystalline_AlGaAs / Voyager Si 123 K": {
+     "thermal_asd": 1.9980156040859132e-20,
+     "coating": 1.9980156040754792e-20,
+     "susp": 6.457159999120145e-26,
+     "with_quantum_asd": 1.9982702628261376e-20,
+     "yr": 3.5570152588416845e-24,
+     "thermal_limited": true
+    },
+    "crystalline_AlGaAs / KAGRA sapphire 20 K": {
+     "thermal_asd": 8.056776528817063e-21,
+     "coating": 8.056776528774989e-21,
+     "susp": 2.603778219616477e-26,
+     "with_quantum_asd": 8.063089789140511e-21,
+     "yr": 1.4352679888665677e-24,
+     "thermal_limited": true
+    }
+   }
+  },
+  "best": {
+   "f": 3000.0,
+   "w": 0.06,
+   "quantum_asd": 1.2182257149756399e-22,
+   "quantum_yr": 2.1684991952756156e-26,
+   "rows": {
+    "tantala / room 295 K": {
+     "thermal_asd": 1.883109270687191e-21,
+     "coating": 1.883108942886774e-21,
+     "susp": 1.1111111111111113e-24,
+     "with_quantum_asd": 1.8870456444596996e-21,
+     "yr": 3.359030195435532e-25,
+     "thermal_limited": true
+    },
+    "tantala / Voyager Si 123 K": {
+     "thermal_asd": 1.215953785665364e-21,
+     "coating": 1.21595357399939e-21,
+     "susp": 7.174622221244608e-25,
+     "with_quantum_asd": 1.2220410581482969e-21,
+     "yr": 2.1752906859639994e-25,
+     "thermal_limited": true
+    },
+    "tantala / KAGRA sapphire 20 K": {
+     "thermal_asd": 4.903198904173177e-22,
+     "coating": 4.903198050653591e-22,
+     "susp": 2.893086910684975e-25,
+     "with_quantum_asd": 5.0522701220850165e-22,
+     "yr": 8.993278962491341e-26,
+     "thermal_limited": true
+    },
+    "crystalline_AlGaAs / room 295 K": {
+     "thermal_asd": 4.7077854692165e-22,
+     "coating": 4.707772357216935e-22,
+     "susp": 1.1111111111111113e-24,
+     "with_quantum_asd": 4.862850801412061e-22,
+     "yr": 8.65610364317281e-26,
+     "thermal_limited": true
+    },
+    "crystalline_AlGaAs / Voyager Si 123 K": {
+     "thermal_asd": 3.0398924016263846e-22,
+     "coating": 3.039883934998475e-22,
+     "susp": 7.174622221244608e-25,
+     "with_quantum_asd": 3.274907587412771e-22,
+     "yr": 5.829489872530402e-26,
+     "thermal_limited": true
+    },
+    "crystalline_AlGaAs / KAGRA sapphire 20 K": {
+     "thermal_asd": 1.2258029267372859e-22,
+     "coating": 1.2257995126633977e-22,
+     "susp": 2.893086910684975e-25,
+     "with_quantum_asd": 1.7281975314834832e-22,
+     "yr": 3.076273066829965e-26,
+     "thermal_limited": true
+    }
+   }
+  }
+ },
+ "thbest": {
+  "worst": {
+   "room_tantala": {
+    "thermal_asd": 3.9139684383206536e-19,
+    "coating": 3.9139684383206536e-19,
+    "susp": 1e-27,
+    "with_quantum_asd": 8.29130924949582e-19,
+    "yr": 1.4758921285512745e-22,
+    "thermal_limited": false
+   },
+   "room_crystalline": {
+    "thermal_asd": 9.784921095801634e-20,
+    "coating": 9.784921095801634e-20,
+    "susp": 1e-27,
+    "with_quantum_asd": 7.374558084598382e-19,
+    "yr": 1.3127060999762802e-22,
+    "thermal_limited": false
+   },
+   "cryo123_crystalline": {
+    "thermal_asd": 6.318280109435717e-20,
+    "coating": 6.318280109435717e-20,
+    "susp": 6.457159999120146e-28,
+    "with_quantum_asd": 7.3366113955979455e-19,
+    "yr": 1.305951410467656e-22,
+    "thermal_limited": false
+   },
+   "cryo20_crystalline": {
+    "thermal_asd": 2.5477764429914092e-20,
+    "coating": 2.5477764429914092e-20,
+    "susp": 2.6037782196164773e-28,
+    "with_quantum_asd": 7.313793255393492e-19,
+    "yr": 1.3018896739550564e-22,
+    "thermal_limited": false
+   }
+  },
+  "mid": {
+   "room_tantala": {
+    "thermal_asd": 1.2377054955109562e-19,
+    "coating": 1.2377054955105522e-19,
+    "susp": 9.999999999999999e-26,
+    "with_quantum_asd": 1.2377096066966863e-19,
+    "yr": 2.203181440937103e-23,
+    "thermal_limited": true
+   },
+   "room_crystalline": {
+    "thermal_asd": 3.09426373879254e-20,
+    "coating": 3.0942637387763806e-20,
+    "susp": 9.999999999999999e-26,
+    "with_quantum_asd": 3.0944281821252263e-20,
+    "yr": 5.508228023992188e-24,
+    "thermal_limited": true
+   },
+   "cryo123_crystalline": {
+    "thermal_asd": 1.9980156040859132e-20,
+    "coating": 1.9980156040754792e-20,
+    "susp": 6.457159999120145e-26,
+    "with_quantum_asd": 1.9982702628261376e-20,
+    "yr": 3.5570152588416845e-24,
+    "thermal_limited": true
+   },
+   "cryo20_crystalline": {
+    "thermal_asd": 8.056776528817063e-21,
+    "coating": 8.056776528774989e-21,
+    "susp": 2.603778219616477e-26,
+    "with_quantum_asd": 8.063089789140511e-21,
+    "yr": 1.4352679888665677e-24,
+    "thermal_limited": true
+   }
+  },
+  "best": {
+   "room_tantala": {
+    "thermal_asd": 1.883109270687191e-21,
+    "coating": 1.883108942886774e-21,
+    "susp": 1.1111111111111113e-24,
+    "with_quantum_asd": 1.8870456444596996e-21,
+    "yr": 3.359030195435532e-25,
+    "thermal_limited": true
+   },
+   "room_crystalline": {
+    "thermal_asd": 4.7077854692165e-22,
+    "coating": 4.707772357216935e-22,
+    "susp": 1.1111111111111113e-24,
+    "with_quantum_asd": 4.862850801412061e-22,
+    "yr": 8.65610364317281e-26,
+    "thermal_limited": true
+   },
+   "cryo123_crystalline": {
+    "thermal_asd": 3.0398924016263846e-22,
+    "coating": 3.039883934998475e-22,
+    "susp": 7.174622221244608e-25,
+    "with_quantum_asd": 3.274907587412771e-22,
+    "yr": 5.829489872530402e-26,
+    "thermal_limited": true
+   },
+   "cryo20_crystalline": {
+    "thermal_asd": 1.2258029267372859e-22,
+    "coating": 1.2257995126633977e-22,
+    "susp": 2.893086910684975e-25,
+    "with_quantum_asd": 1.7281975314834832e-22,
+    "yr": 3.076273066829965e-26,
+    "thermal_limited": true
+   }
+  }
+ },
+ "damage": {
+  "mid": {
+   "P_circ": 2000.0,
+   "cavity_L": 0.001,
+   "w_min": {
+    "conservative 1 MW/cm2": {
+     "w_min_m": 0.00035682482323055425,
+     "w_min_mm": 0.35682482323055426
+    },
+    "commercial 10 MW/cm2": {
+     "w_min_m": 0.00011283791670955126,
+     "w_min_mm": 0.11283791670955126
+    },
+    "tested 86 MW/cm2": {
+     "w_min_m": 3.847741023677736e-05,
+     "w_min_mm": 0.03847741023677736
+    }
+   },
+   "rayleigh_range_m": {
+    "conservative 1 MW/cm2": 0.3759398496240602,
+    "commercial 10 MW/cm2": 0.03759398496240601,
+    "tested 86 MW/cm2": 0.00437139360027977
+   },
+   "verdict": "at 1 mm cavity the LIDT-safe waist (>=0.36 mm at 1 MW/cm2) has a Rayleigh range (>=0.38 m) far longer than the 1 mm cavity, so 2 kW does NOT fit a 1 mm cavity: either lengthen to ~1 cm+ with a larger beam, drop to tested-LIDT coatings, or lower power. Tabletop headline is recomputed at a LIDT-safe 1 cm cavity below.",
+   "recomputed": {
+    "L": "1 cm",
+    "w": "0.5 mm",
+    "asd": 3.483276123104393e-22,
+    "yr": 6.200395687777519e-26,
+    "note": "same finesse class as V4 mid (F=3.3e+05), mass 1 kg; quantum-only"
+   }
+  },
+  "best": {
+   "P_circ": 239000.0,
+   "cavity_L": 0.1,
+   "w_min": {
+    "conservative 1 MW/cm2": {
+     "w_min_m": 0.003900668219624068,
+     "w_min_mm": 3.900668219624068
+    },
+    "commercial 10 MW/cm2": {
+     "w_min_m": 0.0012334995970645956,
+     "w_min_mm": 1.2334995970645957
+    },
+    "tested 86 MW/cm2": {
+     "w_min_m": 0.000420619871468582,
+     "w_min_mm": 0.420619871468582
+    }
+   },
+   "rayleigh_range_m": {
+    "conservative 1 MW/cm2": 44.92481203007519,
+    "commercial 10 MW/cm2": 4.492481203007518,
+    "tested 86 MW/cm2": 0.5223815352334323
+   },
+   "verdict": "LIGO runs 800 kW on a 6 cm beam = 7 kW/cm2, far under even the conservative 1 MW/cm2; 239 kW on a 6 cm beam is safe. Thermal lensing from 0.5 ppm absorption is corrected by a ring-heater/CO2 TCS to <5.4 nm RMS (cited); the cooling family removes the absorbed heat (needs_measurement which mirror temperature the mat reaches -> bench: measure coating absorption and steady mirror temperature at power)."
+  }
+ },
+ "effN": {
+  "worst": {
+   "N_claimed": 100,
+   "note": "pairs correlate only while separation < ~arm length R=0.1 m; a tightly packed stack keeps full overlap but then shares ONE causal diamond, so added instruments cut uncorrelated technical noise (N(N-1)/2 pairs) but do NOT add independent holographic signal. Orthogonal arms give zero. Effective independent samples: needs_measurement of the model overlap function; cross-correlation noise-reduction still scales as [N(N-1)/2]^(1/4)."
+  },
+  "mid": {
+   "N_claimed": 26,
+   "note": "pairs correlate only while separation < ~arm length R=5 m; a tightly packed stack keeps full overlap but then shares ONE causal diamond, so added instruments cut uncorrelated technical noise (N(N-1)/2 pairs) but do NOT add independent holographic signal. Orthogonal arms give zero. Effective independent samples: needs_measurement of the model overlap function; cross-correlation noise-reduction still scales as [N(N-1)/2]^(1/4)."
+  },
+  "best": {
+   "N_claimed": 26,
+   "note": "pairs correlate only while separation < ~arm length R=39.06 m; a tightly packed stack keeps full overlap but then shares ONE causal diamond, so added instruments cut uncorrelated technical noise (N(N-1)/2 pairs) but do NOT add independent holographic signal. Orthogonal arms give zero. Effective independent samples: needs_measurement of the model overlap function; cross-correlation noise-reduction still scales as [N(N-1)/2]^(1/4)."
+  }
+ },
+ "fanout": {
+  "crosstalk": "<1% between adjacent beams (MultiSEM, cited), with one detector per beam and a beam splitter separating return paths",
+  "per_beam_return": ">99% secondary collection per beam (cited 4-beam column)",
+  "limit": "crosstalk <1% means fan-out sqrt(N) averaging holds to the few-hundred-beam scale demonstrated (61/91; up to 262,144 built, IMS); beyond, per-beam return-path isolation is needs_measurement -> bench: measure adjacent-channel leakage at the chosen pitch"
+ },
+ "catch5": {
+  "cited_channels_catch": 0.999999994,
+  "cited_list": [
+   "mat_pixel (CMOS/ALPIDE)",
+   "ear (acoustic/PICO)",
+   "eye (photon/CMOS)",
+   "scope (SE collection)"
+  ],
+  "needs_measurement": [
+   "tongue (chemical/ISFET)",
+   "cells/photosynthesis (biosensor)"
+  ],
+  "note": "with only the cited channels the catch is already 1.0000; the tongue and bio channels can only raise it, so they are not needed for the headline and stay needs_measurement."
+ },
+ "ch5": {
+  "mat_pixel (CMOS/ALPIDE)": {
+   "eff": 0.99,
+   "src": "ALPIDE >99% (cited)"
+  },
+  "ear (acoustic/PICO)": {
+   "eff": 0.994,
+   "src": "PICO-60 acoustic alpha rejection >99.4% (cited)"
+  },
+  "eye (photon/CMOS)": {
+   "eff": 0.99,
+   "src": "back-illuminated CMOS/SPAD photon detection; ~0.99 as a pixel channel (ALPIDE-class, cited)"
+  },
+  "scope (SE collection)": {
+   "eff": 0.99,
+   "src": "multibeam SE collection >99% (cited)"
+  },
+  "tongue (chemical/ISFET)": {
+   "eff": null,
+   "src": "ion-sensitive FET per-event efficiency for single quanta: needs_measurement -> bench: expose ISFET array to a calibrated single-ion source, count detections"
+  },
+  "cells/photosynthesis (biosensor)": {
+   "eff": null,
+   "src": "single-photon biosensor / photosystem quantum efficiency ~0.9 for absorbed photons is cited, but per-incident-event CATCH in this geometry: needs_measurement -> bench: calibrated photon source on the cell layer"
+  }
+ },
+ "seismic": {
+  "facility": "aLIGO reaches 1e-19 m/rtHz at 10 Hz via a 2e-13 m/rtHz active platform + quad pendulum (cited). At the kHz-MHz signal bands used here, seismic is already negligible.",
+  "tabletop": "active optical-table isolation ~99% at 10 Hz (cited, floor-dependent); the vibration-cancelling / shock-damping items (#15, #184, #293, #336, #345) map here.",
+  "limit": "seismic and the isolation items matter only at low frequency (<~50 Hz); the shift headlines here sit at 3-100 kHz where the floor is coating-thermal then SQL, so isolation does not change the headline. Low-frequency variants: needs_measurement of the local floor spectrum."
+ },
+ "cool": {
+  "worst": {
+   "crystalline_room": 9.784921095801634e-20,
+   "to_123K": 6.318280109435717e-20,
+   "to_20K": 2.5477764429914092e-20,
+   "drop_123": 1.5486684550735312,
+   "drop_20": 3.840572873934304,
+   "quantum": 7.309354289853839e-19,
+   "stops_at": "the quantum limit (7.3e-19 m/rtHz): cooling lowers coating/substrate thermal as ~sqrt(T) but cannot go below the SQL; the cooling/heat family (gels, superfluids #31, coolants #93, PCM #103, plumbing #146, per-component housings #154, hollow pipes #165, insulation/foil #240) provides the heat removal that reaching 123 K / 20 K and running high circulating power require. Which temperature the mat actually reaches: needs_measurement -> bench: measure mat thermal conductivity and steady mirror temperature at operating power."
+  },
+  "mid": {
+   "crystalline_room": 3.09426373879254e-20,
+   "to_123K": 1.9980156040859132e-20,
+   "to_20K": 8.056776528817063e-21,
+   "drop_123": 1.5486684550735315,
+   "drop_20": 3.8405728739343044,
+   "quantum": 3.1901240170948554e-22,
+   "stops_at": "the quantum limit (3.2e-22 m/rtHz): cooling lowers coating/substrate thermal as ~sqrt(T) but cannot go below the SQL; the cooling/heat family (gels, superfluids #31, coolants #93, PCM #103, plumbing #146, per-component housings #154, hollow pipes #165, insulation/foil #240) provides the heat removal that reaching 123 K / 20 K and running high circulating power require. Which temperature the mat actually reaches: needs_measurement -> bench: measure mat thermal conductivity and steady mirror temperature at operating power."
+  },
+  "best": {
+   "crystalline_room": 4.7077854692165e-22,
+   "to_123K": 3.0398924016263846e-22,
+   "to_20K": 1.2258029267372859e-22,
+   "drop_123": 1.5486684550735312,
+   "drop_20": 3.8405728739343044,
+   "quantum": 1.2182257149756399e-22,
+   "stops_at": "the quantum limit (1.2e-22 m/rtHz): cooling lowers coating/substrate thermal as ~sqrt(T) but cannot go below the SQL; the cooling/heat family (gels, superfluids #31, coolants #93, PCM #103, plumbing #146, per-component housings #154, hollow pipes #165, insulation/foil #240) provides the heat removal that reaching 123 K / 20 K and running high circulating power require. Which temperature the mat actually reaches: needs_measurement -> bench: measure mat thermal conductivity and steady mirror temperature at operating power."
+  }
+ },
+ "trap": {
+  "suspension_removed": "levitation (optical-spring Corbitt 2007; cavity cooling Delic 2020 n=0.43; feedback Magrini 2021 n=0.56; diamagnetic Slezak 2018) removes the fused-silica SUSPENSION thermal noise",
+  "effect": "suspension noise is 1.1e-24 m/rtHz (best tier, 3 kHz) vs coating thermal 4.7e-22 and quantum 1.2e-22 -> at these kHz+ bands suspension is already negligible, so trapping the mass does NOT lower the headline floor; it mainly helps below ~50 Hz",
+  "cost": "trap adds laser-recoil / photon-shot heating and trap-laser noise (needs_measurement -> bench: measure heating rate of the levitated mass at operating power)",
+  "his_trap_items": "the light-knot/loop traps, ion-trapping from the #379 heat-activated-split-cell family, gel/crystal holds, Q68 pin-magnet traps (#248,  spinning-pin fields) map here; they trap the PROBE light/charge, not the test mass.",
+  "stops_at": "the quantum limit stays the floor."
+ },
+ "hold": {
+  "role": "store stray/circulating light, heat or charge near a clog point or mirror, release when the path is clear (the #9, #188, #197, #233-#236)",
+  "effect": "on the cavity: dumps stray/scattered light that would otherwise be absorbed and drive thermal lensing (ties the TCS job) and recycles circulating light (ties power recycling) -> lets a given input reach the circulating-power cap with less waste heat; does not change the quantum or coating-thermal floor",
+  "limit": "store-then-release is a timing/heat lever, not a noise-floor lever; gain capped by the gate loss per cycle (see LightGate loss)."
+ },
+ "lightgate": {
+  "per_cycle_loss": {
+   "best gel 0.23 dB/cm (visible)": {
+    "eta_per_cm": 0.9484184633008972,
+    "useful_recycles_to_half": 14
+   },
+   "mid gel 1 dB/cm (wet)": {
+    "eta_per_cm": 0.7943282347242815,
+    "useful_recycles_to_half": 4
+   },
+   "worst gel 2.4 dB/cm (1550 nm)": {
+    "eta_per_cm": 0.5754399373371569,
+    "useful_recycles_to_half": 2
+   }
+  },
+  "on_cavity": "catch-and-refire of stray/circulating light (ties LIGO power & signal recycling and photon recycling): raises delivered circulating power toward the cap for fixed input; store-then-release (cavity dumping / Q-switch) gives a high-PEAK pulse = stored energy / release time, but the TIME-AVERAGE power and the coating-thermal and quantum floors are unchanged.",
+  "on_taper": "between focusing layers, light/beam that misses an aperture is caught, stored and re-launched down the taper instead of lost -> raises the energy fraction delivered to the tip. It recovers LOSS; it cannot shrink the spot (etendue/brightness conserved) or lower the energy-set resolution.",
+  "energy_delivered": {
+   "worst": {
+    "stages": 2,
+    "per_stage_pass": 0.6,
+    "without": 0.36,
+    "with_lightgate": 0.741277552667655,
+    "gain": 2.0591043129657085
+   },
+   "mid": {
+    "stages": 3,
+    "per_stage_pass": 0.75,
+    "without": 0.421875,
+    "with_lightgate": 0.7569822240243061,
+    "gain": 1.7943282347242813
+   },
+   "best": {
+    "stages": 4,
+    "per_stage_pass": 0.9,
+    "without": 0.6561,
+    "with_lightgate": 0.8877261132456004,
+    "gain": 1.3530347709885693
+   }
+  },
+  "limit": "useful recycles are capped by the gel loss per catch: at 0.23 dB/cm ~14 passes before half is gone, at 2.4 dB/cm only ~2; a lower-loss carrier (crystal/glass whispering-gallery, 247 us hold in ) does better. Exact per-catch loss in the gel at the working wavelength: needs_measurement -> bench: cut-back loss measurement of the gel ring."
+ },
+ "taper": {
+  "spot_precedents": "multi-stage demag reaches HeIM ~0.35 nm probe (cited), soft-X-ray zone plate 7 nm (cited); electron condenser+objective + aberration correction set the spot",
+  "current_tradeoff": "brightness/etendue is conserved: each demag stage trades beam current for a smaller spot; current delivered ~ (spot/source)^2 for fixed brightness",
+  "floors": "diffraction (lambda/2NA) and aberrations floor the spot; resolution of the STRUCTURE seen is still set by probe energy/wavelength (V4 Headline 2), not by adding layers",
+  "pulse_compression": "HoldGate/LightGate store-then-release can time-compress delivery (cavity dumping optics; RF/achromat bunch compression to <100 fs / 29 fs / 6.2 fs sim, cited) -> higher peak flux per shot, not a smaller spot",
+  "stray_heat": "LightGate catch-and-refire rejects stray light/heat at each aperture (recovers loss); does not beat the spot floor"
+ },
+ "shift_v5": {
+  "worst": {
+   "quantum_only_yr": 1.3010995171653693e-22,
+   "room_crystalline_yr": 1.3127060999762802e-22,
+   "cryo123_yr": 1.305951410467656e-22,
+   "cryo20_yr": 1.3018896739550564e-22,
+   "thermal_limited_room": false,
+   "limit": "the quantum limit (SQL); thermal already below it"
+  },
+  "mid": {
+   "quantum_only_yr": 5.67857112098306e-26,
+   "room_crystalline_yr": 5.508228023992188e-24,
+   "cryo123_yr": 3.5570152588416845e-24,
+   "cryo20_yr": 1.4352679888665677e-24,
+   "thermal_limited_room": true,
+   "limit": "coating thermal noise (room temp); crystalline AlGaAs coating + cryogenic operation walk it toward the SQL"
+  },
+  "best": {
+   "quantum_only_yr": 2.1684991952756156e-26,
+   "room_crystalline_yr": 8.65610364317281e-26,
+   "cryo123_yr": 5.829489872530402e-26,
+   "cryo20_yr": 3.076273066829965e-26,
+   "thermal_limited_room": true,
+   "limit": "coating thermal noise (room temp); crystalline AlGaAs coating + cryogenic operation walk it toward the SQL"
+  }
+ },
+ "tier_f": {
+  "worst": 100000.0,
+  "mid": 10000.0,
+  "best": 3000.0
+ },
+ "tier_w": {
+  "worst": 5e-05,
+  "mid": 0.0005,
+  "best": 0.06
+ },
+ "qfloor": {
+  "worst": 7.309354289853839e-19,
+  "mid": 3.1901240170948554e-22,
+  "best": 1.2182257149756399e-22
+ },
+ "test_loop": [
+  [
+   "thermal model anchored to cited aLIGO value, scales with T/phi/w/f",
+   true
+  ],
+  [
+   "no with-thermal result below its quantum floor",
+   true
+  ],
+  [
+   "cooling lowers thermal monotonically room>123K>20K",
+   true
+  ],
+  [
+   "tabletop 2 kW flagged as not fitting a 1 mm cavity; recomputed safe",
+   true
+  ],
+  [
+   "facility 239 kW on 6 cm beam under 1 MW/cm2 LIDT",
+   true
+  ],
+  [
+   "fan-out crosstalk <1% cited",
+   true
+  ],
+  [
+   "cited-only channel catch >= mat alone and <=1",
+   true
+  ],
+  [
+   "LightGate recycles finite and capped by gel loss",
+   true
+  ],
+  [
+   "LightGate energy delivered with >= without",
+   true
+  ],
+  [
+   "trapping does not lower the kHz-band floor (suspension already negligible)",
+   true
+  ],
+  [
+   "quantum limit remains the floor in every tier",
+   true
+  ]
+ ],
+ "tl_passes": 1
+}

@@ -1,0 +1,116 @@
+<html><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:10pt;line-height:1.3;margin:14mm 12mm}table{border-collapse:collapse;font-size:7.5pt;width:100%}td,th{border:1px solid #777;padding:2px 3px;vertical-align:top}th{background:#eee}h1{font-size:15pt}</style></head><body><h1>RESULTS — FULL RUN (all the stuff)</h1>
+<p> (America/Los_Angeles)</p>
+<p>The go,: " 😌". The rule held: all sims and fixes went in first (GATE-.md), and then the run.</p>
+<p><strong>These are run candidates only, NOT the locked pick. choice open.</strong> Combine scores are keyword pointers, not physics. Sims are first-order pointers, not proof. needs_sim stays needs_sim. E_out &lt;= E_in everywhere. Space and water stay separate. Private, sealed and nuclear items are named only.</p>
+<h2>What ran</h2>
+<ul>
+<li>Gate: 9 the knobs , 16 new executing sims, 27 new tests (9 the items plus 18 PUBLIC posts), 4 test fixes (HALSR1, HWHOLESYL-ON/OFF and HCUDAGAP1 now execute from recorded bench numbers), and the loader fix.</li>
+<li>Combine: 2846 items, 8,096,870 two-way pairs, 0 skipped, rows 394/394, HSYLCTL1 in, hub_fair top10_concentration 0.1466, 4076 messages, build templates not ingested.</li>
+<li>Loops: improvement, tests/sims (worst/middle/best), maxloop pass history [(1, {'PASS': 2253, 'PRIVATE': 14, 'PARTIAL': 92}), (2, {'PASS': 2253, 'PRIVATE': 14, 'PARTIAL': 92})]. Check loop reproduces: True.</li>
+<li>Sims executed: 1696 of 1721. Tests (2359): PASS 2253, PARTIAL 92 (ordering notes), PRIVATE 14, NOT RUN 0, FAIL 0. Checks: 16 PASS. Star Wars check, run AFTER the loop: 0 flagged out of 1014 scanned.</li>
+<li>Mid-loop add: pubplace_.py. The 18 PUBLIC tests went from PARTIAL to PASS.</li>
+<li>Final inclusion pass: 4078 entries checked one by one (INCLUSION-MATRIX-).</li>
+</ul>
+<h2>the engine candidates (NOT locked)</h2>
+<table>
+<thead>
+<tr>
+<th>sim</th>
+<th>worst / middle / best</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>needs_hexshaft_count_n2up_len_</td>
+<td>1.2754 / 2.1205 / 4.4413</td>
+<td>PARTIAL: started at 2 and worked up through every count to 24 (the highest count the existing shaft model already holds; no higher stop invented). More shafts give more wall cooling and more pressure drop at nearly the same rate, so cooling per pump pressure is best at N=2 (only slightly), total coo</td>
+</tr>
+<tr>
+<td>needs_shaft_compart_compress_</td>
+<td>1 / 1.0312 / 1.0516</td>
+<td>PARTIAL: OPTION A kept as a mode next to plain shafts and OPTION B. Compressing a GAS in sections raises pressure and gives a small exhaust-speed gain, but the squeeze costs work that has to come from the pumps/turbines/fuels (E_out &lt;= E_in). A LIQUID barely compresses (water: 0.45% denser at 10 MPa</td>
+</tr>
+<tr>
+<td>needs_shaft_flowboost_</td>
+<td>1 / 1.0247 / 1.0488</td>
+<td>PARTIAL: OPTION B kept as a mode. Adding energy to the flow from the batteries or fuels raises exhaust speed by the square root of the energy added (a 10% energy add gives about 4.9% more thrust at the same flow); energy out never exceeds chemical + electric energy in (no over-unity). The stronger-b</td>
+</tr>
+<tr>
+<td>needs_shaft_modes_all_</td>
+<td>1 / 1.0312 / 1.0516</td>
+<td>PARTIAL: three modes kept side by side: plain shafts, OPTION A compartments, OPTION B flow boost (and A+B together as a hybrid mode). Each at every hex-shaft count from 2 up and each public height case. Which is best is a run candidate per job; nothing locked. Nothing locked; the run compares, the owner ch</td>
+</tr>
+<tr>
+<td>needs_engines_howgood_</td>
+<td>162 / 239 / 310</td>
+<td>PARTIAL: how good the engines are, on paper only: in the Nov 20 first-order models (re-run and reproduced) the best channel method cuts the throat gas-side wall temperature by 162 / 239 / 310 K vs plain channels (worst/middle/best), and the best chamber option beats the best public option on</td>
+</tr>
+<tr>
+<td>needs_engines_bestcombo_</td>
+<td>combine keyword pointers (not physics) / engine sims modes (all kept) / choice open</td>
+<td>PARTIAL: candidates listed per engine knob from the two-way combine (keyword pointers, not physics) and the engine sims (options kept as modes, lesser/matching kept). No best locked. Nothing locked; the run compares; the choice stays open.</td>
+</tr>
+<tr>
+<td>needs_scale_hisstuff_</td>
+<td>photo-measured proportions (shape) / the written numbers (hole counts, per-hole counts, one engine size) / PUBLIC heights 124 m / 72 m / 52 m as comparison cases</td>
+<td>PASS (rule check): parts are scaled only from the photo-measured proportions, the written numbers and the three PUBLIC heights as comparison cases (none picked as the). The words do not give the engine diameter, the engine-to-vehicle ratio, shaft size or hole spacing, so absolute part sizes stay nee</td>
+</tr>
+<tr>
+<td>needs_realrocket_hiseng_</td>
+<td>real rocket / uses the engines / frame + engines are the; normal rocket stuff inside may be public </td>
+<td>PASS (rule check): the real rocket in the run uses the engines; the owner makes the frame and the engines; no company, internals or product name invented. Nothing locked; the run compares; the choice stays open.</td>
+</tr>
+<tr>
+<td>bench_recorded_hcudagap1_</td>
+<td>0.0324 / 0.0111 / -0.0928</td>
+<td>PARTIAL: recorded bench numbers re-read (not re-run): the gap-trained recall is +0.032 to -0.093 perplexity vs public query-aware; differences under ~0.03 are noise . No clear win, no clear loss.</td>
+</tr>
+<tr>
+<td>bench_recorded_hwholesyl_on_</td>
+<td>17.7164 / 15.5936 / 14.2174</td>
+<td>PARTIAL: recorded bench re-read: with the learned recall 14.217-17.716 perplexity; public query-aware stays slightly ahead . Rest of whole Syldrun has no measurable CPU-bench effect (needs_sim).</td>
+</tr>
+<tr>
+<td>bench_recorded_hwholesyl_off_</td>
+<td>17.4467 / 15.4692 / 14.0907</td>
+<td>PASS (recorded): public-only baseline for the with/without comparison (/ whole Syldrun both sides).</td>
+</tr>
+<tr>
+<td>sim_backfill__organizers_</td>
+<td>50.1717 / 25085.8 / 1.67239e+07</td>
+<td>PARTIAL: organizers in the archive/library/storage rooms, in addition to (not instead of) the download/upload staging (/). Public search math shows organized lookup scales far better; real item counts and costs are not in the words (needs_sim). Nothing locked; the run compares, the owner choose</td>
+</tr>
+<tr>
+<td>sim_backfill__cooling_straps_</td>
+<td>0.0479 / 0.1311 / 0.201</td>
+<td>PARTIAL: cooling straps powered by diverted extra power (/): the diverted share can never exceed the Carnot ceiling; real devices get a fraction of it (needs_sim). No over-unity. Nothing locked; the run compares; the choice stays open.</td>
+</tr>
+<tr>
+<td>sim_backfill__capsule_fade_</td>
+<td>outer capsule fades/degrades / dots do not fade / Syldrun controls timing if needed</td>
+<td>PASS (rule check): the outer capsule is the fade/degrade one; the dots do not fade; Syldrun controls the timing if needed . No numbers invented; fade rates stay needs_sim.</td>
+</tr>
+<tr>
+<td>sim_pub18_public_refs_</td>
+<td>1.5933 / 2.1355 / 2.2954</td>
+<td>PASS (public math reproduced): drum ratios [1.0, 1.5933, 2.1355, 2.2954], room lowest mode 34.3 Hz for 5 m (343 m/s), Basel partial sums -&gt; pi^2/6, Landauer kT ln2 at 300 K = 2.871e-21 J/bit. These are the POSTS' public numbers, NOT the. Raptor 3, F-1, desalination, vape-chip, Pauli, wormhole, latti</td>
+</tr>
+<tr>
+<td>needs_engine_split_tripod_</td>
+<td>0.6444 / 0.4592 / 0.3017</td>
+<td>PARTIAL: SECOND engine design kept BESIDE the first (single bell, flame out the open bottom). Started at a 3-split and worked up to 20 legs (highest count the existing packing model already holds; no higher split invented). On paper: splitting the same throat area into k legs keeps the ideal thrust</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Hex shafts : every count from 2 up to 24 was tried. Which count is best depends on the job. N=2 gives slightly the best cooling per unit of pump pressure. N=24 gives the most total wall cooling. 7 and 19 fill a hex outline. Picking one best count needs the heat load and pump budget, so it stays needs_sim. Lengths are comparison cases at the 124 m / 72 m / 52 m PUBLIC heights; none of them is picked as the.</li>
+<li>Option A : compartments that compress the flow give a small gain for a gas, which costs work. A liquid barely compresses. Option B: the batteries, fuels and tech raise exhaust speed by sqrt(1 + added/jet power). Plain, A, B and A+B are all kept as modes on both designs.</li>
+<li>Second design , the tri/3-or-more split: it sits beside the first design and does not replace it. Splits from 3 up to 20 were tried. Ideal thrust stays the same. Heat per leg drops as k^-0.4, but total wall heat rises as k^0.6. Any tilt loses cos(tilt), and the tilt is not the, so it is an EXAMPLE only. Whether the split gives more power is a candidate and needs_sim.</li>
+<li>How good : on paper, the best channel method cuts the throat wall temperature by 162 / 239 / 310 K compared with plain channels. The chamber option beats the public one on "more push" in every case. This is a candidate, not a rating.</li>
+<li>Holes: "12 holes" and "6 large / 2 mid / 6 small" are both kept. 6+2+6=14 is NOT the. Small "3 or best", mid "4 or best", large "3-9 or best".</li>
+<li>Q20 #366: the number from, , is the uncertain range and is not locked.</li>
+</ul>
+<h2>Files</h2>
+<p>Q20-TABLE-.md/.pdf, INCLUSION-MATRIX-.md/.csv, SIM-COVERAGE-.md, NO-MISSES-.md, SKIPPED-AND-LOW-RANKED-.md, SAFE-SUMMARY-.md, CHANGELOG-.md, GATE-.md, step4/LOOP-RESULTS-.json, step4/combine-/, step4/STARWARS-AFTER-LOOP-.json, CHECKSUMS-START/END-.txt, SNAPSHOT-.tgz.</p>
+<p>Nothing was filed, sent, paid, offered or contacted. Claim 66 is still waiting. The live registry was not written (it is still b496774c...).</p></body></html>

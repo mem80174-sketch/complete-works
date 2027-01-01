@@ -1,0 +1,2 @@
+# X1 — split-secret bound for the contract-fab strategy (SEALED, named only outside)
+If the making method is split into k pieces and each partner holds one, the whole method leaks only if all k leak. With independent leak chance q per partner (sweep, not data): k=3 → worst q=0.1: 1e-3; mid q=0.01: 1e-6; best q=0.001: 1e-9. Collusion or a shared weak point (same IT system, same staff) breaks independence → the kill/owner-code, bait layer (#275) and layered secrets cover it. Real q OPEN. Contract + NDA first (counsel Dec 7). Nothing filed.

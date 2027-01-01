@@ -1,0 +1,329 @@
+{
+ "stamp": "2026-12-02 / remaining sims + fixes (no run; executed first-order; not a loop)",
+ "run_started": false,
+ "combine_started": false,
+ "loops_started": false,
+ "registry_n": 4017,
+ "registry_executed_true": 3975,
+ "sims": {
+  "sim_q61_pocket_speeds_": {
+   "worst": 0.4467,
+   "mid": 0.07027,
+   "best": 0.0009255,
+   "unit": "share of arrivals blocked at a pocket (M/M/1/K, K=8 slots, EXAMPLE input, NOT the) when the pocket runs at 0.5x / 1x / 2x speed at load 0.9 (EXAMPLE input, NOT the); trigger modes: at capacity, every pass, various speeds all kept",
+   "verdict": "PARTIAL: item-specific queue model of the trigger modes (); real pocket sizes/speeds are the to give or measure (needs_sim for numbers); faster pockets cost power (E_out <= E_in)",
+   "note": "{\"speed x0.5, load 0.6\": {\"blocked_share\": 0.2067, \"mean_in_pocket\": 5.16}, \"speed x0.5, load 0.9\": {\"blocked_share\": 0.4467, \"mean_in_pocket\": 6.8}, \"speed x0.5, load 1.2\": {\"blocked_share\": 0.5836, \"mean_in_pocket\": 7.29}, \"speed x1.0, load 0.6\": {\"blocked_share\": 0.006787, \"mean_in_pocket\": 1.41}, \"speed x1.0, load 0.9\": {\"blocked_share\": 0.07027, \"mean_in_pocket\": 3.31}, \"speed x1.0, load 1.2\": {\"blocked_share\": 0.2067, \"mean_in_pocket\": 5.16}, \"speed x2.0, load 0.6\": {\"blocked_share\": 4.593e-05, \"mean_in_pocket\": 0.428}, \"speed x2.0, load 0.9\": {\"blocked_share\": 0.0009255, \"mean_in_pocket\": 0.811}, \"speed x2.0, load 1.2\": {\"blocked_share\": 0.006787, \"mean_in_pocket\": 1.41}}",
+   "better": "lower",
+   "id": "sim_q61_pocket_speeds_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#61",
+    "INV061",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q64_pocket_storing_": {
+   "worst": 0.8889,
+   "mid": 0.4467,
+   "best": 0.07027,
+   "unit": "blocked share when the pocket stores (holds) 90 / 50 / 0% of its service time (M/M/1/K, K=8, load 0.9, EXAMPLE input, NOT the); storing mode vs pass-through",
+   "verdict": "PARTIAL: storing trades pass-through for holding; it helps only if there is spare capacity; numbers need the pocket size (needs_sim)",
+   "note": "{\"storing share 0.0\": {\"blocked_share\": 0.07027, \"mean_in_pocket\": 3.31}, \"storing share 0.5\": {\"blocked_share\": 0.4467, \"mean_in_pocket\": 6.8}, \"storing share 0.9\": {\"blocked_share\": 0.8889, \"mean_in_pocket\": 7.88}}",
+   "better": "lower",
+   "id": "sim_q64_pocket_storing_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#64",
+    "INV064",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q126_store_volumetric_": {
+   "worst": 53,
+   "mid": 12,
+   "best": 3,
+   "unit": "layers needed to match ~500 bits/um2 (DRAM areal pointer from the existing LIB sim) with diffraction-limited pixels (lambda/2) and log2(colours) bits each; lambda and colour count are EXAMPLE input, NOT the (the words: light, pixels, colours only)",
+   "verdict": "PARTIAL: closes the \"needs_sim for volumetric\" gap on paper: a few to tens of layers are needed; colour separation, crosstalk, read speed need bench (needs_sim)",
+   "note": "{\"405 nm, 2 colours\": {\"bits_per_um2_per_layer\": 24.4, \"layers_to_match_DRAM_500\": 21}, \"405 nm, 8 colours\": {\"bits_per_um2_per_layer\": 73.2, \"layers_to_match_DRAM_500\": 7}, \"405 nm, 256 colours\": {\"bits_per_um2_per_layer\": 195.0, \"layers_to_match_DRAM_500\": 3}, \"532 nm, 2 colours\": {\"bits_per_um2_per_layer\": 14.1, \"layers_to_match_DRAM_500\": 36}, \"532 nm, 8 colours\": {\"bits_per_um2_per_layer\": 42.4, \"layers_to_match_DRAM_500\": 12}, \"532 nm, 256 colours\": {\"bits_per_um2_per_layer\": 113.0, \"layers_to_match_DRAM_500\": 5}, \"650 nm, 2 colours\": {\"bits_per_um2_per_layer\": 9.47, \"layers_to_match_DRAM_500\": 53}, \"650 nm, 8 colours\": {\"bits_per_um2_per_layer\": 28.4, \"layers_to_match_DRAM_500\": 18}, \"650 nm, 256 colours\": {\"bits_per_um2_per_layer\": 75.7, \"layers_to_match_DRAM_500\": 7}}",
+   "better": "lower",
+   "id": "sim_q126_store_volumetric_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#126",
+    "INV126"
+   ],
+   "executed": true
+  },
+  "sim_q44_rulecheck_cmp_tiers_": {
+   "worst": 2589,
+   "mid": 2590,
+   "best": 1,
+   "unit": "items whose tiers follow C then M then P (C within M within P, scores C <= M <= P) / items tiered / exceptions",
+   "verdict": "RULE CHECK (not physics): PARTIAL: exceptions listed",
+   "note": "[\"INV289\"]",
+   "better": "label",
+   "id": "sim_q44_rulecheck_cmp_tiers_",
+   "closure": "rule_check",
+   "serves": [
+    "#44",
+    "INV044",
+    "",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q88_rulecheck_inventorship_": {
+   "worst": 335,
+   "mid": 394,
+   "best": 394,
+   "unit": "master rows with 5 cells and a non-empty source cell / rows / highest row number",
+   "verdict": "RULE CHECK (not physics): inventorship preserved = every row keeps the words and a source; PARTIAL",
+   "note": "",
+   "better": "label",
+   "id": "sim_q88_rulecheck_inventorship_",
+   "closure": "rule_check",
+   "serves": [
+    "#88",
+    "INV088"
+   ],
+   "executed": true
+  },
+  "sim_q120_rulecheck_ingest_": {
+   "worst": 391,
+   "mid": 394,
+   "best": 3,
+   "unit": "master rows mapped to at least one registry sim/test / rows / unmapped",
+   "verdict": "RULE CHECK (not physics): standing ingest rule FAIL: unmapped [43, 303, 304]",
+   "note": "",
+   "better": "label",
+   "id": "sim_q120_rulecheck_ingest_",
+   "closure": "rule_check",
+   "serves": [
+    "#120",
+    "INV120",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q124_rulecheck_applyall_": {
+   "worst": 3,
+   "mid": 28,
+   "best": 2590,
+   "unit": "registry entries serving #122/#123 / tiered items whose best partners include #122 or #123 / tiered items",
+   "verdict": "RULE CHECK (not physics): apply-all for #122/#123 is applied as knobs across the combine; PASS",
+   "note": "",
+   "better": "label",
+   "id": "sim_q124_rulecheck_applyall_",
+   "closure": "rule_check",
+   "serves": [
+    "#124",
+    "INV124",
+    "#122",
+    "#123"
+   ],
+   "executed": true
+  },
+  "sim_q21_shapes_golden_": {
+   "worst": 0.801,
+   "mid": 0.894,
+   "best": 1.0,
+   "unit": "isoperimetric quotient 36 pi V^2/S^3 (1 = sphere; higher = more volume per skin) for egg / golden-ratio / sphere shell shapes",
+   "verdict": "PASS as a geometry ranking of the named shapes (t \"egg shaped and any shell shapes ... golden ratios\"); strength per mass needs material (needs_sim)",
+   "note": "{\"sphere\": 1.0, \"egg ~ prolate 1.25:1 (NOT the)\": 0.975, \"golden-ratio prolate 1.618:1 (the \\\"golden ratios\\\")\": 0.894, \"prolate 2:1\": 0.801}",
+   "better": "higher",
+   "id": "sim_q21_shapes_golden_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#21",
+    "INV021"
+   ],
+   "executed": true
+  },
+  "sim_q56_powercube_shape_": {
+   "worst": 0.524,
+   "mid": 0.781,
+   "best": 1.0,
+   "unit": "isoperimetric quotient for the \"power cube or whatever shaped\" store: cube / capsule / sphere (skin per volume sets heat loss and casing mass)",
+   "verdict": "PASS as geometry; store supplies only what was charged in (E_out <= E_in); cube packs with no gaps, sphere has the least skin: both kept",
+   "note": "{\"cube\": 0.524, \"capsule L=2D\": 0.781, \"sphere\": 1.0}",
+   "better": "higher",
+   "id": "sim_q56_powercube_shape_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#56",
+    "INV056",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q152_rack_box_packing_": {
+   "worst": 0.74,
+   "mid": 0.907,
+   "best": 1.0,
+   "unit": "packing fraction of racks/boxes by shape (public): sphere / cylinder / hexagonal prism (cube also 1.0); : start tests with hexagonal, not locked",
+   "verdict": "PASS as geometry for the optimal-shape rack/box; flow through the gaps (the #151 plumbing) favours some gap: trade-off needs_sim",
+   "note": "{\"cube / box\": 1.0, \"hexagonal prism\": 1.0, \"cylinder (hex packing)\": 0.907, \"sphere (FCC)\": 0.74}",
+   "better": "higher",
+   "id": "sim_q152_rack_box_packing_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#152",
+    "INV152",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q78_grating_cd_dvd_": {
+   "worst": 14.7,
+   "mid": 24.0,
+   "best": 61.4,
+   "unit": "first-order diffraction angle (deg), d sin(theta) = lambda, for the named CD/DVD-style gratings (public track pitches) at 405/532/650 nm",
+   "verdict": "PASS as a closed geometry result for the grating named; split efficiency and fluid \"bounce-jump\" use need bench (needs_sim)",
+   "note": "{\"CD 1.6 um, 405 nm\": 14.7, \"CD 1.6 um, 532 nm\": 19.4, \"CD 1.6 um, 650 nm\": 24.0, \"DVD 0.74 um, 405 nm\": 33.2, \"DVD 0.74 um, 532 nm\": 46.0, \"DVD 0.74 um, 650 nm\": 61.4}",
+   "better": "label",
+   "id": "sim_q78_grating_cd_dvd_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#78",
+    "INV078",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q81_prism_coating_bounces_": {
+   "worst": 0.3487,
+   "mid": 0.5987,
+   "best": 0.99,
+   "unit": "light kept after 10 bounces off coated prism faces (R^n) for public mirror coatings; the \"any or all of a prism's different surfaces\"; bounce count is EXAMPLE input, NOT the",
+   "verdict": "PASS as closed loss math: coating choice dominates long bounce paths; which faces to coat is a run choice (not locked)",
+   "note": "{\"aluminium 0.90 (public)\": {\"1 coated-face bounces\": 0.9, \"3 coated-face bounces\": 0.729, \"10 coated-face bounces\": 0.3487, \"100 coated-face bounces\": 2.656e-05}, \"silver 0.95 (public)\": {\"1 coated-face bounces\": 0.95, \"3 coated-face bounces\": 0.8574, \"10 coated-face bounces\": 0.5987, \"100 coated-face bounces\": 0.005921}, \"dielectric 0.999 (public)\": {\"1 coated-face bounces\": 0.999, \"3 coated-face bounces\": 0.997, \"10 coated-face bounces\": 0.99, \"100 coated-face bounces\": 0.9048}}",
+   "better": "higher",
+   "id": "sim_q81_prism_coating_bounces_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#81",
+    "INV081",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q97_coating_everywhere_": {
+   "worst": 0.3487,
+   "mid": 0.5987,
+   "best": 0.99,
+   "unit": "light kept after 10 bounces off coated prism faces (R^n) for public mirror coatings; the \"in all the right places, or everywhere\"; bounce count is EXAMPLE input, NOT the",
+   "verdict": "PASS as closed loss math: coating choice dominates long bounce paths; which faces to coat is a run choice (not locked)",
+   "note": "{\"aluminium 0.90 (public)\": {\"1 coated-face bounces\": 0.9, \"3 coated-face bounces\": 0.729, \"10 coated-face bounces\": 0.3487, \"100 coated-face bounces\": 2.656e-05}, \"silver 0.95 (public)\": {\"1 coated-face bounces\": 0.95, \"3 coated-face bounces\": 0.8574, \"10 coated-face bounces\": 0.5987, \"100 coated-face bounces\": 0.005921}, \"dielectric 0.999 (public)\": {\"1 coated-face bounces\": 0.999, \"3 coated-face bounces\": 0.997, \"10 coated-face bounces\": 0.99, \"100 coated-face bounces\": 0.9048}}",
+   "better": "higher",
+   "id": "sim_q97_coating_everywhere_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#97",
+    "INV097",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q127_double_wall_bubble_": {
+   "worst": 0.25,
+   "mid": 0.01,
+   "best": 0.0001,
+   "unit": "escape probability through the double-wall bubble (2 walls) vs one wall, for catch per wall 0.5/0.9/0.99",
+   "verdict": "PARTIAL: assumes the walls fail independently; an adaptive attacker erodes this (red-team needs_sim); wall count 2 is the",
+   "note": "{\"catch per wall 0.5 (EXAMPLE input, NOT the)\": {\"one wall\": 0.5, \"the double wall\": 0.25}, \"catch per wall 0.9 (EXAMPLE input, NOT the)\": {\"one wall\": 0.1, \"the double wall\": 0.01}, \"catch per wall 0.99 (EXAMPLE input, NOT the)\": {\"one wall\": 0.01, \"the double wall\": 0.0001}}",
+   "better": "lower",
+   "id": "sim_q127_double_wall_bubble_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#127",
+    "INV127"
+   ],
+   "executed": true
+  },
+  "sim_q148_split_rejoin_": {
+   "worst": 0.847,
+   "mid": 0.68,
+   "best": 0.409,
+   "unit": "time with the split-into-smaller-faster-forms-then-rejoin / time staying whole, through a jam (split count k, jam slowdown, piece speed-up and rejoin overhead are EXAMPLE input, NOT the)",
+   "verdict": "PARTIAL: splitting wins only when the jam is bad enough to pay the split/rejoin overhead; real numbers need the path data (needs_sim)",
+   "note": "{\"k=2, jam slowdown x5\": 0.847, \"k=2, jam slowdown x20\": 0.742, \"k=4, jam slowdown x5\": 0.68, \"k=4, jam slowdown x20\": 0.545, \"k=8, jam slowdown x5\": 0.574, \"k=8, jam slowdown x20\": 0.409}",
+   "better": "lower",
+   "id": "sim_q148_split_rejoin_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#148",
+    "INV148"
+   ],
+   "executed": true
+  },
+  "sim_q392_hull_sphere_capsule_": {
+   "worst": 0.168,
+   "mid": 0.0973,
+   "best": 0.128,
+   "unit": "spherical / capsule-end shell under the 200 m top + example 15 m hull (EXAMPLE input, NOT the), safety factor 1.5, public knockdown 0.25: shell mass / displaced mass for steel / aluminium / titanium (the \"common mats plus all mine options\")",
+   "verdict": "PARTIAL: sphere/capsule (the candidate shapes) carry the pressure at much less shell mass than a long unstiffened cylinder; the mats have no property data here (needs_sim); stacked egg/pinecone () geometry not invented (needs_sim)",
+   "note": "{\"mild steel (public; the \\\"common mats\\\", )\": {\"sphere/capsule end t_over_R\": 0.00732, \"governs\": \"buckling\", \"shell_mass_over_displaced\": 0.168}, \"titanium alloy (public common)\": {\"sphere/capsule end t_over_R\": 0.00984, \"governs\": \"buckling\", \"shell_mass_over_displaced\": 0.128}, \"aluminium alloy (public common)\": {\"sphere/capsule end t_over_R\": 0.0123, \"governs\": \"buckling\", \"shell_mass_over_displaced\": 0.0973}}",
+   "better": "lower",
+   "id": "sim_q392_hull_sphere_capsule_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#392",
+    "#394",
+    "",
+    "",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q394_wave_making_at_200m_": {
+   "worst": 2.67e-08,
+   "mid": 4.59e-48,
+   "best": 4.44e-190,
+   "unit": "wave-making decay factor exp(-2 g h / v^2) for a body at the 200 m (top) vs 20 m, speeds 3-15 m/s (EXAMPLE input, NOT the)",
+   "verdict": "PASS as closed first-order: at the 200 m the submerged mode makes essentially no surface waves, so powering there is friction + form drag; surface mode wave-making still needs the size/speed (needs_sim)",
+   "note": "{\"v=3 m/s (EXAMPLE input, NOT the)\": {\"exp(-2 k h) at the 200 m top\": 4.44e-190, \"at 20 m (for contrast)\": 1.16e-19}, \"v=6 m/s (EXAMPLE input, NOT the)\": {\"exp(-2 k h) at the 200 m top\": 4.59e-48, \"at 20 m (for contrast)\": 1.85e-05}, \"v=10 m/s (EXAMPLE input, NOT the)\": {\"exp(-2 k h) at the 200 m top\": 9.08e-18, \"at 20 m (for contrast)\": 0.0198}, \"v=15 m/s (EXAMPLE input, NOT the)\": {\"exp(-2 k h) at the 200 m top\": 2.67e-08, \"at 20 m (for contrast)\": 0.175}}",
+   "better": "lower",
+   "id": "sim_q394_wave_making_at_200m_",
+   "closure": "closed_first_order",
+   "serves": [
+    "#394",
+    "#392",
+    ""
+   ],
+   "executed": true
+  },
+  "sim_q392_kg_ceiling_walnut_": {
+   "worst": 0.443,
+   "mid": 0.944,
+   "best": 1.33,
+   "unit": "passive-upright ceiling: KG must stay below KM; KM/R for the walnut n-gon sections (n=3-9, both orientations) at half-area waterline",
+   "verdict": "PARTIAL: gives the KG limit for passive stability without inventing KG; the gyro (#390, \"stays upright at all times\") can add active righting above that limit at a power cost (E_out <= E_in); the KG and Cd still needs_sim",
+   "note": "{\"n=3,vertex_down\": 0.943, \"n=4,vertex_down\": 1.33, \"n=5,vertex_down\": 0.979, \"n=6,vertex_down\": 0.944, \"n=7,vertex_down\": 0.989, \"n=8,vertex_down\": 1.07, \"n=9,vertex_down\": 0.994, \"n=3,edge_down\": 0.443, \"n=4,edge_down\": 0.589, \"n=5,edge_down\": 0.788, \"n=6,edge_down\": 0.994, \"n=7,edge_down\": 0.89, \"n=8,edge_down\": 0.892, \"n=9,edge_down\": 0.933}",
+   "better": "label",
+   "id": "sim_q392_kg_ceiling_walnut_",
+   "closure": "item_specific_first_order",
+   "serves": [
+    "#392",
+    "#394",
+    "#390",
+    ""
+   ],
+   "executed": true
+  }
+ },
+ "item-133": {
+  "go": " \"\" ()",
+  "pre_run_gate_done": true,
+  "gate_adds": "step4/sims_.py (13 dedicated first-order models), loops_.py, run_combine_.py",
+  "run_started": true,
+  "combine_started": true,
+  "loops_started": true,
+  "stamp": "2026-12-03 01:13 PST",
+  "loops_start_stamp": "2026-12-03 01:14 PST",
+  "loops_done": true,
+  "results": "RESULTS--FULL-RUN.md/.pdf",
+  "done_stamp": "2026-12-03 01:25 PST"
+ }
+}

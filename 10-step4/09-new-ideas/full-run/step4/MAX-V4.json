@@ -1,0 +1,685 @@
+{
+ "now": " (America/Los_Angeles)",
+ "shift_T": {
+  "worst": {
+   "1 s": 7.309354289853839e-19,
+   "1 h": 1.2182257149756399e-20,
+   "1 yr": 1.3010995171653693e-22
+  },
+  "mid": {
+   "1 s": 3.1901240170948554e-22,
+   "1 h": 5.316873361824759e-24,
+   "1 yr": 5.67857112098306e-26
+  },
+  "best": {
+   "1 s": 1.2182257149756399e-22,
+   "1 h": 2.0303761916260663e-24,
+   "1 yr": 2.1684991952756156e-26
+  }
+ },
+ "ligo_real_1yr": 2.8480754180356177e-24,
+ "shift": {
+  "worst": {
+   "state": {
+    "tau": 3.51e-07,
+    "L": 0.001,
+    "Pc": 0.1,
+    "ncol": 1,
+    "sq": 0,
+    "eta": 0.9,
+    "m": 1e-09,
+    "f": 100000.0,
+    "Tav": 31560000.0
+   },
+   "res": {
+    "F": 330589.1666187232,
+    "fc": 226716.4431508481,
+    "shot": 2.9053552516516874e-19,
+    "sql": 7.309354289853839e-19,
+    "asd": 7.309354289853839e-19,
+    "dx": 1.3010995171653693e-22,
+    "lim": "SQL (radiation pressure / mirror mass)"
+   },
+   "hist": [
+    {
+     "iter": 1,
+     "before": "2.31 fm",
+     "after": "477 ym",
+     "changes": [
+      "m 1e-12 -> 1e-09",
+      "f 1000.0 -> 30000.0",
+      "Tav 1 -> 31560000.0"
+     ]
+    },
+    {
+     "iter": 2,
+     "before": "477 ym",
+     "after": "164 ym",
+     "changes": [
+      "Pc 0.001 -> 0.01",
+      "f 30000.0 -> 100000.0"
+     ]
+    },
+    {
+     "iter": 3,
+     "before": "164 ym",
+     "after": "130 ym",
+     "changes": [
+      "Pc 0.01 -> 0.1"
+     ]
+    },
+    {
+     "iter": 4,
+     "before": "130 ym",
+     "after": "130 ym",
+     "changes": [
+      "none: stopped improving"
+     ]
+    }
+   ],
+   "why": {
+    "tau": "stopped at cap (Q68 holds (351 ns chip, 247 us crystal ring); 1-4 ms only with km arms (F from Rempe-class mirrors))",
+    "L": "stopped at cap (the shrunken stack 1 mm-0.1 m; GQuEST ~5 m; Holometer 39 m; LIGO 4 km)",
+    "Pc": "more power stops helping once the SQL dominates (radiation pressure)",
+    "ncol": "no gain: colors share the fixed total circulating power (same shot noise); and the floor is the SQL",
+    "sq": "more squeezing gives nothing once SQL-limited; beating the SQL needs back-action evasion / frequency-dependent squeezing (needs_measurement)",
+    "eta": "no further gain at this tier",
+    "m": "stopped at mass cap (the chip / tabletop masses (sweep); LIGO 40 kg)",
+    "f": "signal frequency balanced where shot noise (cavity band) meets the SQL",
+    "Tav": "capped at 1 year; real limit is drift / systematics (needs_measurement), Test 5"
+   },
+   "name": "C: chip-scale, inside the mat (the Q68 chip loops)"
+  },
+  "mid": {
+   "state": {
+    "tau": 3.51e-07,
+    "L": 0.001,
+    "Pc": 2000,
+    "ncol": 1,
+    "sq": 15,
+    "eta": 0.99,
+    "m": 1,
+    "f": 10000.0,
+    "Tav": 31560000.0
+   },
+   "res": {
+    "F": 330589.1666187232,
+    "fc": 226716.4431508481,
+    "shot": 3.1901240170948554e-22,
+    "sql": 2.3114207781060702e-22,
+    "asd": 3.1901240170948554e-22,
+    "dx": 5.67857112098306e-26,
+    "lim": "shot noise (light power / bounces)"
+   },
+   "hist": [
+    {
+     "iter": 1,
+     "before": "73.1 am",
+     "after": "473 ym",
+     "changes": [
+      "m 1e-09 -> 1e-06",
+      "Tav 1 -> 31560000.0"
+     ]
+    },
+    {
+     "iter": 2,
+     "before": "473 ym",
+     "after": "43.4 ym",
+     "changes": [
+      "tau 3.51e-07 -> 0.0002",
+      "m 1e-06 -> 0.001",
+      "f 1000.0 -> 300"
+     ]
+    },
+    {
+     "iter": 3,
+     "before": "43.4 ym",
+     "after": "20.4 ym",
+     "changes": [
+      "m 0.001 -> 0.1",
+      "f 300 -> 100"
+     ]
+    },
+    {
+     "iter": 4,
+     "before": "20.4 ym",
+     "after": "1.37 ym",
+     "changes": [
+      "tau 0.0002 -> 0.000247",
+      "Pc 0.001 -> 1",
+      "m 0.1 -> 1",
+      "f 100 -> 300"
+     ]
+    },
+    {
+     "iter": 5,
+     "before": "1.37 ym",
+     "after": "1.37e-25 m",
+     "changes": [
+      "joint Pc 1 -> 2000 and f 300 -> 3000.0"
+     ]
+    },
+    {
+     "iter": 6,
+     "before": "1.37e-25 m",
+     "after": "6.97e-26 m",
+     "changes": [
+      "joint sq 0 -> 15 and f 3000.0 -> 10000.0"
+     ]
+    },
+    {
+     "iter": 7,
+     "before": "6.97e-26 m",
+     "after": "5.68e-26 m",
+     "changes": [
+      "tau 0.000247 -> 3.51e-07",
+      "eta 0.9 -> 0.99"
+     ]
+    },
+    {
+     "iter": 8,
+     "before": "5.68e-26 m",
+     "after": "5.68e-26 m",
+     "changes": [
+      "none: stopped improving"
+     ]
+    }
+   ],
+   "why": {
+    "tau": "no further gain at this tier",
+    "L": "no further gain at this tier",
+    "Pc": "stopped at cited cap (Holometer 2 kW; LIGO O3 239 kW circulating)",
+    "ncol": "colors share total power",
+    "sq": "at 15 dB record; beating the SQL needs back-action evasion / frequency-dependent squeezing (needs_measurement)",
+    "eta": "stopped at cap (detector efficiency sweep)",
+    "m": "stopped at mass cap (the chip / tabletop masses (sweep); LIGO 40 kg)",
+    "f": "signal frequency balanced where shot noise (cavity band) meets the SQL",
+    "Tav": "capped at 1 year; real limit is drift / systematics (needs_measurement), Test 5"
+   },
+   "name": "M: tabletop lab (the crystal-ring hold, <= 5 m arms, <= 1 kg)"
+  },
+  "best": {
+   "state": {
+    "tau": 0.000247,
+    "L": 0.1,
+    "Pc": 239000.0,
+    "ncol": 1,
+    "sq": 15,
+    "eta": 0.9,
+    "m": 40,
+    "f": 3000.0,
+    "Tav": 31560000.0
+   },
+   "res": {
+    "F": 2326368.209539163,
+    "fc": 322.17599816173146,
+    "shot": 1.079496142660944e-22,
+    "sql": 1.2182257149756399e-22,
+    "asd": 1.2182257149756399e-22,
+    "dx": 2.1684991952756156e-26,
+    "lim": "SQL (radiation pressure / mirror mass)"
+   },
+   "hist": [
+    {
+     "iter": 1,
+     "before": "103 zm",
+     "after": "4.11e-25 m",
+     "changes": [
+      "Pc 1 -> 2000",
+      "Tav 1 -> 31560000.0"
+     ]
+    },
+    {
+     "iter": 2,
+     "before": "4.11e-25 m",
+     "after": "6.51e-26 m",
+     "changes": [
+      "joint Pc 2000 -> 239000.0 and m 1 -> 40"
+     ]
+    },
+    {
+     "iter": 3,
+     "before": "6.51e-26 m",
+     "after": "2.17e-26 m",
+     "changes": [
+      "joint sq 0 -> 15 and f 1000.0 -> 3000.0"
+     ]
+    },
+    {
+     "iter": 4,
+     "before": "2.17e-26 m",
+     "after": "2.17e-26 m",
+     "changes": [
+      "none: stopped improving"
+     ]
+    }
+   ],
+   "why": {
+    "tau": "no further gain at this tier",
+    "L": "no further gain at this tier",
+    "Pc": "stopped at cited cap (Holometer 2 kW; LIGO O3 239 kW circulating)",
+    "ncol": "no gain: colors share the fixed total circulating power (same shot noise); and the floor is the SQL",
+    "sq": "at 15 dB record; beating the SQL needs back-action evasion / frequency-dependent squeezing (needs_measurement)",
+    "eta": "no further gain at this tier",
+    "m": "stopped at mass cap (the chip / tabletop masses (sweep); LIGO 40 kg)",
+    "f": "signal frequency balanced where shot noise (cavity band) meets the SQL",
+    "Tav": "capped at 1 year; real limit is drift / systematics (needs_measurement), Test 5"
+   },
+   "name": "P: facility class (LIGO-class 40 kg mirrors, <= 239 kW circulating, <= 4 km)"
+  }
+ },
+ "struct": [
+  {
+   "tier": "worst",
+   "config": "C: self-contained in the mat (power in only), eV-class electrons from mat supply, shot straight back, cone apex one atom",
+   "probe": "1 eV (sweep: on-chip supply class)",
+   "scale": 9.759573907220849e-11,
+   "limit": "probe energy available inside the mat (eV-class) and the one-atom cone apex (~100 pm)"
+  },
+  {
+   "tier": "mid",
+   "config": "M: lab laser-plasma accelerator (7.8 GeV in 20 cm, BELLA), cone bridge delivery, backscatter, fan-out + retrace in the mat",
+   "probe": "7.8 GeV electrons",
+   "scale": 1.2648338065506308e-17,
+   "limit": "highest lab-scale accelerator energy reached (7.8 GeV, BELLA 2019)"
+  },
+  {
+   "tier": "best",
+   "config": "P: facility collider (LHC 13.6 TeV centre of mass), the mat as trigger + reconstruction",
+   "probe": "13.6 TeV",
+   "scale": 1.4509338235294118e-20,
+   "limit": "highest built collider energy (LHC 13.6 TeV)"
+  }
+ ],
+ "struct_extra": {
+  "microscope_best": "electron ptychography < 20 pm (limit: thermal atom vibration, Chen 2021)",
+  "tabletop_TEM": "300 keV TEM backscatter scale 157 fm, but real images stop at ~20-50 pm (aberrations / atom vibration)",
+  "planck": "Planck length needs ~1.2e19 GeV (hbar c / l_P); stopped by the black-hole limit (probe energy collapses the region it looks at)",
+  "no_change": "fan-out, retrace angles, microscope placement, hybrid channels and the mat brain do not change this number (they add coverage, SNR and reconstruction, not resolution)"
+ },
+ "planck": {
+  "worst": {
+   "config": "C: the shrunken 0.1 m enclosing stack",
+   "R": 0.1,
+   "Pc": 2000,
+   "sq": 15,
+   "N": 100,
+   "pairs": 4950,
+   "t_model": 157444.77727704906,
+   "t_1pct": 1574447772.7704902,
+   "limit": "signal grows with arm length squared (R=0.1 m); shot noise per instrument at 2000 W circulating, 15 dB; more instruments (pairs) only divide the time"
+  },
+  "mid": {
+   "config": "M: GQuEST-size 5 m arms, enclosing stack",
+   "R": 5.0,
+   "Pc": 2000,
+   "sq": 15,
+   "N": 26,
+   "pairs": 325,
+   "t_model": 19.184040554372753,
+   "t_1pct": 191840.40554372754,
+   "limit": "signal grows with arm length squared (R=5 m); shot noise per instrument at 2000 W circulating, 15 dB; more instruments (pairs) only divide the time"
+  },
+  "best": {
+   "config": "P: Holometer-size 39 m arms, LIGO-class power",
+   "R": 39.06,
+   "Pc": 239000.0,
+   "sq": 15,
+   "N": 26,
+   "pairs": 325,
+   "t_model": 2.817848043314265e-06,
+   "t_1pct": 0.028178480433142646,
+   "limit": "signal grows with arm length squared (R=39.06 m); shot noise per instrument at 239000 W circulating, 15 dB; more instruments (pairs) only divide the time"
+  }
+ },
+ "holo_check": 13077.861719175018,
+ "catch": {
+  "worst": {
+   "used": [
+    "mat_pixel",
+    "eye",
+    "ear",
+    "scope"
+   ],
+   "catch": 0.6355,
+   "mat_alone": 0.5,
+   "tongue_alone": 0.0,
+   "snr_x": 1.0583005244258363,
+   "hist": [
+    [
+     "mat_pixel",
+     0.5
+    ],
+    [
+     "eye",
+     0.55
+    ],
+    [
+     "ear",
+     0.595
+    ],
+    [
+     "scope",
+     0.6355
+    ],
+    [
+     "tongue",
+     "stopped: added catch < 1e-4"
+    ],
+    [
+     "nose",
+     "stopped: added catch < 1e-4"
+    ],
+    [
+     "bio",
+     "stopped: added catch < 1e-4"
+    ]
+   ],
+   "fanout_sqrtN": [
+    [
+     7,
+     2.6457513110645907
+    ],
+    [
+     91,
+     9.539392014169456
+    ],
+    [
+     262144,
+     512.0
+    ]
+   ],
+   "limit": "per-channel efficiencies (sweep values except the ALPIDE >99% pixel anchor; needs_measurement); fused SNR bounded by sqrt(channels) for independent noise; fan-out sqrt(N) bounded by beam repulsion / heating / detector count (needs_measurement)"
+  },
+  "mid": {
+   "used": [
+    "mat_pixel",
+    "eye",
+    "ear",
+    "scope",
+    "tongue",
+    "bio"
+   ],
+   "catch": 0.96904425,
+   "mat_alone": 0.9,
+   "tongue_alone": 0.05,
+   "snr_x": 1.1573703697777589,
+   "hist": [
+    [
+     "mat_pixel",
+     0.9
+    ],
+    [
+     "eye",
+     0.93
+    ],
+    [
+     "ear",
+     0.951
+    ],
+    [
+     "scope",
+     0.9657
+    ],
+    [
+     "tongue",
+     0.96742
+    ],
+    [
+     "bio",
+     0.96904
+    ],
+    [
+     "nose",
+     "stopped: added catch < 1e-4"
+    ]
+   ],
+   "fanout_sqrtN": [
+    [
+     7,
+     2.6457513110645907
+    ],
+    [
+     91,
+     9.539392014169456
+    ],
+    [
+     262144,
+     512.0
+    ]
+   ],
+   "limit": "per-channel efficiencies (sweep values except the ALPIDE >99% pixel anchor; needs_measurement); fused SNR bounded by sqrt(channels) for independent noise; fan-out sqrt(N) bounded by beam repulsion / heating / detector count (needs_measurement)"
+  },
+  "best": {
+   "used": [
+    "mat_pixel",
+    "eye",
+    "ear",
+    "scope",
+    "tongue",
+    "bio"
+   ],
+   "catch": 0.9995904,
+   "mat_alone": 0.99,
+   "tongue_alone": 0.2,
+   "snr_x": 1.4776849118483324,
+   "hist": [
+    [
+     "mat_pixel",
+     0.99
+    ],
+    [
+     "eye",
+     0.996
+    ],
+    [
+     "ear",
+     0.9984
+    ],
+    [
+     "scope",
+     0.99936
+    ],
+    [
+     "tongue",
+     0.99949
+    ],
+    [
+     "bio",
+     0.99959
+    ],
+    [
+     "nose",
+     "stopped: added catch < 1e-4"
+    ]
+   ],
+   "fanout_sqrtN": [
+    [
+     7,
+     2.6457513110645907
+    ],
+    [
+     91,
+     9.539392014169456
+    ],
+    [
+     262144,
+     512.0
+    ]
+   ],
+   "limit": "per-channel efficiencies (sweep values except the ALPIDE >99% pixel anchor; needs_measurement); fused SNR bounded by sqrt(channels) for independent noise; fan-out sqrt(N) bounded by beam repulsion / heating / detector count (needs_measurement)"
+  }
+ },
+ "comb_counts": {
+  "LOW": 3972,
+  "PAIRED": 7566,
+  "N/A": 8334,
+  "POINTER": 324
+ },
+ "n_items": 1122,
+ "pp_counts": {
+  "chains": 147,
+  "different headline; no direct effect, kept": 109,
+  "same headline (shift)": 10,
+  "same headline (catch)": 36,
+  "same headline (structure)": 4
+ },
+ "learn": {
+  "worst: drift 1.0 linewidth": {
+   "curve": [
+    0.1397,
+    0.1703,
+    0.222,
+    0.2833,
+    0.3373,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385,
+    0.385
+   ],
+   "gain": 0.8388608000000004
+  },
+  "mid: 0.3": {
+   "curve": [
+    0.446,
+    0.5453,
+    0.6747,
+    0.7733,
+    0.845,
+    0.887,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897,
+    0.897
+   ],
+   "gain": 1.0
+  },
+  "best: 0.1": {
+   "curve": [
+    0.946,
+    0.9813,
+    0.9983,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gain": 1.0
+  }
+ },
+ "winners": [
+  {
+   "rank": 1,
+   "name": "ECHO PULL-UP SHIFT SENSOR",
+   "headline": "smallest shift",
+   "pieces": "the echo chamber / light-knot crystal-ring hold, prism multi-color, enclosing stack, pull-up, the mat as trigger + reconstruction, Syldrun lock + squeezed light, supermirrors, heavy test mass (PUBLIC)",
+   "result": "mid 5.68e-26 m, best 2.17e-26 m",
+   "limit": "SQL (radiation pressure / mirror mass)"
+  },
+  {
+   "rank": 2,
+   "name": "CONE-BRIDGE FIRED-PROBE IMAGER",
+   "headline": "smallest structure",
+   "pieces": "the cone bridge, shoot-back offset tracer, fan-out (sensing only), retrace-and-plot, mat reconstruction + accelerators, multi-beam optics, ptychography (PUBLIC)",
+   "result": "mid 12.6 am (lab 7.8 GeV), best 14.5 zm (LHC)",
+   "limit": "probe energy"
+  },
+  {
+   "rank": 3,
+   "name": "ENCLOSING CROSS-CORRELATED PLANCK-NOISE STACK",
+   "headline": "Planck-model test time",
+   "pieces": "the enclosing stack of cavities around the focus, mat as correlator brain + Holometer / GQuEST method, squeezing (PUBLIC)",
+   "result": "mid 19.2 s, best 2.82 us to reach the (already excluded) model level",
+   "limit": "arm length (signal ~R^2) and shot noise"
+  },
+  {
+   "rank": 4,
+   "name": "TONGUE-IN-MAT HYBRID RECORDER",
+   "headline": "catch fraction / SNR",
+   "pieces": "the tongue in the mat, eye / nose / ear, cells / photosynthesis, microscope recorder, record-everything + CMOS pixels, particle flow, acoustic read-out (PUBLIC)",
+   "result": "best catch 0.9996 vs mat alone 0.99; SNR 1.48x",
+   "limit": "per-channel efficiencies (needs_measurement)"
+  }
+ ],
+ "test_loop": [
+  [
+   "all 18 tests present with worst/mid/best",
+   true
+  ],
+  [
+   "every tier loop ended with \"stopped improving\"",
+   true
+  ],
+  [
+   "no shift result below its SQL",
+   true
+  ],
+  [
+   "circulating power within cited caps (<= 239 kW)",
+   true
+  ],
+  [
+   "structure scales ordered worst > mid > best",
+   true
+  ],
+  [
+   "Holometer calibration check within 2x of 145 h / (5.1 sigma)^2 scaling",
+   true
+  ],
+  [
+   "catch fractions <= 1 and >= mat alone",
+   true
+  ],
+  [
+   "two-way combine size = 18 x items",
+   true
+  ],
+  [
+   "pieces x pieces two-way = 18 x 17",
+   true
+  ],
+  [
+   "Syldrun curves non-decreasing",
+   true
+  ],
+  [
+   "all sources exist",
+   true
+  ]
+ ],
+ "tl_passes": 1
+}

@@ -1,0 +1,7 @@
+# PRIVATE: HoldGate in the capture chain (twin only; the mechanism; do not publish)
+Source: INVENTIONS-MASTER rows 9 (latch, hold-until-change, cuts burnout) and 188 (modified HoldGates at clog points, quick store then release when the path is free). Twin: `holdgate_chain_twin.py`, results `holdgate_chain_results.json`.
+Chain modeled: comb teeth (16) -> diodes/anti-diode lane -> phase-conjugate retrace -> carousel pass events -> tags (song x spin x heat), one recorder with 0.3 s service time.
+Arms: A none (lap-integrated), B generic boxcar (gated, 60 ms reset), C HoldGate (per-tooth latch, FIFO store depth 8, store/release at the recorder, reduced duty).
+Results (≈650 offered events/h): kept fraction A 87%, B 85%, C 99.6%; dropped 12.8% / 14.6% / 0.35%; MDE (5 sigma, song x spin interaction) A 0.21, B 0.019, C 0.018 (generic gate gives x10.8 over none; HoldGate adds only 7-8% over the boxcar at this load). Load sweep (MDE ratio C/B): 0.98 at 0.25x load, 0.92 at 1x, 0.87 at 3x, 0.83 at 10x; kept fraction at 10x: B 49%, C 72%.
+Honesty (matches the master row): it is a buffer: no rise in the physical event rate or bandwidth ceiling, adds latency (mean 40 ms), cannot create signal. Risks: held stale values add memory correlation (null z spread 1.0 at rho 0, 1.3 at 0.3, 2.0 at 0.6; false alarm at z>3 rises to 14% at rho 0.6), so per-event timestamps and block-shuffle nulls are required. Reduced duty (0.35) is an ASSUMED lever against heating, not validated.
+Public side keeps only the generic sample-and-hold/boxcar gate. Nothing posted.

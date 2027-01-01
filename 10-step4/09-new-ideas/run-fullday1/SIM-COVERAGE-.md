@@ -1,0 +1,21 @@
+# SIM COVERAGE — 
+- Registry: 594 sims (+19 this turn, all `LIB-<fn>_`, added -20261128). Ran OK: 593. Errors: []. needs_sim = 0; unserved new keys 0; picks unserved 0 (PICK--1..8 and PICK--1..6 included); skipped 0; missing 0.
+- Tests: 193/193 pass (176 earlier + 17 new in class ; two assertions tightened this run: LEP ratio tolerance and worst-case device-limited vs ceiling).
+- New sims, key -> sim (each with worst / mid / best):
+  - HRAILENCL1, HHALFPIPE1, PICK--4 -> rail_enclosure_hold_ (test_rail_enclosure_threshold_and_slot, test_circle_count_matches_square_logic)
+  - HSKYFILL1 -> sky_fill_capacity_ (test_sky_fill_gain_and_crush)
+  - HVENTHEAT1, HRAILENCL1 -> tunnel_vent_heat_ (test_vent_heat_ordering)
+  - HHOPCAP1, HRICOCHNEED1, PICK--5, PICK--5 -> hop_ricochet_need_ (test_hop_ricochet_not_necessary_when_aim_ok)
+  - HBIGSMALL1, HPULSEBURST1, HPRISMTECH1, HRAILTHRU1, PICK--1, -3 -> light_pilot_burst_wdm_ (test_pilot_helps_pointing_not_format)
+  - HREFLECTCOAT1, HDIMPLEFILL1, HPRISMTECH1 -> light_coat_dimple_fill_ (test_coat_dimple_fill)
+  - HDIMPLEFILL1 -> dimple_carrier_drag_ (test_dimple_drag_window)
+  - HCLEARTHRU1, HNONSOLID1, PICK--2 -> through_clear_fill_options_ (test_through_clear_absorption_kills_liquid_fill)
+  - HLATCHSHAPE1, PICK--2 -> sausage_neck_latch_ (test_neck_taper_and_latch_diversity)
+  - HTWOWAYPWR1, PICK--3 -> two_way_power_loop_ (test_two_way_power_not_overunity)
+  - HBAFFLESHAPE1, PICK--4 -> baffle_shapes_ (test_baffle_shape_order_and_diode)
+  - HFINEHOLES1, PICK--7 -> breathable_fine_holes_ (test_fine_holes_laplace)
+  - HNONSOLID1, PICK--1, -6, -8 -> nonsolid_fills_ (test_nonsolid_fills_and_hybrid)
+  - HPCMOPT1, HMATAVAIL1 -> pcm_availability_caveat_ (test_availability_caveat_never_below_fallback)
+  - HRAILTHRU1, HFULLDAY1 -> throughput_absolute_bounds_ (test_throughput_open_closed_split)
+  - HKEEPERBUNDLE1, HFREELAWYER1, HFSA261CONFIRM1 -> keeper_verdicts_; HFULLDAY1, HFULLIMPROVE1, HUNSEALNOTE1 -> hybrid_modes_ (13 mode families kept); PICK--1..8 + PICK--1..6 -> adopt_everywhere_ (14 of 14 mapped); CHOICE--1..8 -> sealed_choices_ (8 of 8) (test_verdicts_modes_sealed)
+- Gaps found and added: HCUPRIC2 (last run) only counted square ducts, only the side wall angle and no heat, hop or enclosure form; the through-clear body had no fill-absorption check; the baffle used crossed polarizers as a one-way window (wrong, corrected); the light side had no pointing loop; the latch had no common-cause model; no sim existed for non-solid fills, fine holes, or the materials-availability weight. All now covered. Not added (needs bench or real data): carrier speed v, payload per carrier, heat per carrier, wall strength.

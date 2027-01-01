@@ -1,0 +1,80 @@
+{
+  "what": " NEUTRINO-REJECTION FORCE (the-OPEN)",
+  "the": "",
+  "parent_numbers_check": {
+    "parent": "~2% of L_sun, ~27 W/m2, ~1e-7 Pa",
+    "computed": {
+      "energy_flux_W_m2": 33.05,
+      "fraction_of_1361": 0.02428,
+      "momentum_flux_full_absorption_Pa": 1.102e-07
+    },
+    "verdict": "close: from PUBLIC fluxes it is ~2.4% (~33 W/m2) and ~1.1e-7 Pa at full absorption; 1e-7 Pa order is right, 27 W/m2 is ~20% low"
+  },
+  "sm_accel_per_kg_m2_s": {
+    "Be": 2.327e-29,
+    "Ti": 1.185e-28,
+    "Pt": 5.886e-28,
+    "Pb": 6.326e-28,
+    "W": 5.521e-28,
+    "H2O (per O)": 2.98e-29
+  },
+  "solar_gravity_m2_s": 0.00593,
+  "ratio_Pb_to_gravity": 1.067e-25,
+  "differential_BeTi_m2_s": 9.519e-29,
+  "differential_TiPt_m2_s": 4.702e-28,
+  "bounds_on_eps": {
+    "Eot-Wash torsion balance (Schlamminger et al. PRL 100, 041101, 2008; Wagner et al. CQG 29, 184002, 2012)": {
+      "da_m_s2": 3e-15,
+      "pair": "Be-Ti",
+      "eps_max": 31520000000000.0
+    },
+    "MICROSCOPE (Touboul et al. PRL 129, 121102, 2022: eta ~1e-15 in g~7.9 m/s2)": {
+      "da_m_s2": 1e-14,
+      "pair": "Ti-Pt",
+      "eps_max": 21270000000000.0,
+      "note": "Sun-direction force appears at a different frequency than its Earth-EP test; order-of-magnitude bound"
+    },
+    "COHERENT CEvNS rate (Science 357, 1123, 2017; PRL 129, 081801, 2022)": {
+      "eps_max": "~1.2-1.5 if the enhancement is the same (Standard Model) interaction at 10-50 MeV",
+      "note": "strongest by far for a universal enhancement"
+    },
+    "neutrino magnetic moment (XENONnT PRL 129, 161805, 2022)": {
+      "limit": "mu_nu < 6.4e-12 Bohr magnetons",
+      "note": "bounds a literal magnetic rejection of neutrinos by matter"
+    }
+  },
+  "signatures": {
+    "sun_direction": "force points away from the Sun (rejection) - a lab torsion balance sees it rotate once per solar day",
+    "day_night": "flux through Earth drops by only ~1e-11 (optical depth); the day / night signal is the rotating direction, not the size",
+    "annual": "flux ~1/r^2: eccentricity 0.0167 gives +-3.3% (peak early January); Borexino saw this in 7Be (Astropart Phys 92, 21, 2017)",
+    "reactor_on_off": {
+      "momentum_flux_3GW_20m_Pa": 0.0002565,
+      "vs_solar": 2328.0,
+      "accel_Pb_m2_s": 7.865e-23,
+      "note": "~2000x the solar momentum flux at 20 m: the best on/off handle"
+    },
+    "geoneutrino_up": {
+      "momentum_flux_Pa": 4.008e-11,
+      "direction": "net upward"
+    },
+    "composition": "a push ~sigma per kg ~N^2/A: differs between materials - gravity does not (equivalence principle)"
+  },
+  "required_sensitivity": {
+    "sm_accel_Pb_m2_s": 6.326e-28,
+    "torsion_floor_m2_s": 1e-15,
+    "improvement_needed_x": 1581000000000.0,
+    "reactor_case_improvement_x": 12720000.0,
+    "capsule_and_nets": "a dense capsule or net raises the total force (more mass) but not the acceleration per kg, which is what balances read; best gain = composition contrast (W vs Be: N^2/A 66 vs 2.8)"
+  },
+  "honest": [
+    "At Standard Model coupling the push is ~1e-26 of solar gravity on lead and differs by material - it cannot be gravity.",
+    "An enhanced coupling eps is capped near 1 by CEvNS measurements if it is the same interaction; a separate hidden coupling is capped by torsion / MICROSCOPE at eps up to ~1e10-1e11 (table) - still a push, composition-dependent, not gravity.",
+    "Rejection (elastic) of an isotropic flux gives no net pull (Maxwell refill); only the directional solar / reactor parts give a push."
+  ],
+  "tiers": {
+    "rejection_as_gravity": "FAIL (size and composition dependence)",
+    "extra_hidden_push": "the-OPEN, bounded",
+    "reactor_on_off_torsion_test": "PARTIAL: feasible concept, needs ~1e7 better than today"
+  },
+  "pass2": "unchanged (deterministic re-run identical: True)"
+}

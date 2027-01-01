@@ -1,0 +1,380 @@
+{
+ "sim_q390_gyro_power_": {
+  "walk": "rotor material over ALL mats listed (the \"all mats\"); shape factor k walked 0.5 (disc) .. 1 (thin ring); rim speed walked up to each material limit (the physical stop)",
+  "rows": [
+   {
+    "material": "alloy steel 4340 (PUBLIC 1.8 GPa / 7850)",
+    "rim_speed_limit_m_s": 479,
+    "stored_kJ_per_kg_walk_k_0.5_to_1": [
+     57.3,
+     68.8,
+     80.3,
+     91.7,
+     103.2,
+     114.6
+    ]
+   },
+   {
+    "material": "maraging steel (PUBLIC 2.0 GPa / 8000)",
+    "rim_speed_limit_m_s": 500,
+    "stored_kJ_per_kg_walk_k_0.5_to_1": [
+     62.5,
+     75.0,
+     87.5,
+     100.0,
+     112.5,
+     125.0
+    ]
+   },
+   {
+    "material": "titanium Ti-6Al-4V (PUBLIC 0.95 GPa / 4430)",
+    "rim_speed_limit_m_s": 463,
+    "stored_kJ_per_kg_walk_k_0.5_to_1": [
+     53.6,
+     64.3,
+     75.1,
+     85.8,
+     96.5,
+     107.2
+    ]
+   },
+   {
+    "material": "aluminium 7075 (PUBLIC 0.57 GPa / 2810)",
+    "rim_speed_limit_m_s": 450,
+    "stored_kJ_per_kg_walk_k_0.5_to_1": [
+     50.7,
+     60.9,
+     71.0,
+     81.1,
+     91.3,
+     101.4
+    ]
+   },
+   {
+    "material": "CFRP hoop-wound (PUBLIC 2.0 GPa / 1600; the filed CFRP)",
+    "rim_speed_limit_m_s": 1118,
+    "stored_kJ_per_kg_walk_k_0.5_to_1": [
+     312.5,
+     375.0,
+     437.5,
+     500.0,
+     562.5,
+     625.0
+    ]
+   },
+   {
+    "material": "glass fibre composite (PUBLIC 1.0 GPa / 2000)",
+    "rim_speed_limit_m_s": 707,
+    "stored_kJ_per_kg_walk_k_0.5_to_1": [
+     125.0,
+     150.0,
+     175.0,
+     200.0,
+     225.0,
+     250.0
+    ]
+   },
+   {
+    "material": "aramid composite (PUBLIC 1.4 GPa / 1440)",
+    "rim_speed_limit_m_s": 986,
+    "stored_kJ_per_kg_walk_k_0.5_to_1": [
+     243.1,
+     291.7,
+     340.3,
+     388.9,
+     437.5,
+     486.1
+    ]
+   }
+  ],
+  "his_own_mats": "the-OPEN: the materials (Pykrete-X, the mats) carry no strength / density numbers in the words; named, not given a number",
+  "calm_share_walk": "0..1: Syldrun-gated running hours saved rise in direct proportion",
+  "P (top on this metric; not locked)": "CFRP hoop-wound (PUBLIC 2.0 GPa / 1600; the filed CFRP)",
+  "stopped_by": "material rim-speed limit (PUBLIC properties)"
+ },
+ "LIB-prism_eye_heat_": {
+  "walk": "spreader over ALL listed mats (PUBLIC k), thickness 0.1-2 mm, chip temperature up to the PUBLIC silicon junction limit 150 C, ambient -40..55 C (PUBLIC electronics range), emissivity 0..1, spread ratio walked up until fin efficiency stops the gain (physical stop)",
+  "cases": 1104,
+  "W_shed_per_1.5cm2_stack_min_max": [
+   0.3582,
+   225.323
+  ],
+  "spread_where_gain_stopped (max over cases)": 1000,
+  "P (most shed; not locked)": {
+   "spreader": "diamond 2000 (PUBLIC)",
+   "t_mm": 2.0,
+   "T_chip_C": 150,
+   "T_amb_C": -40,
+   "eps": 1.0,
+   "spread_stop": 1000,
+   "W": 225.323
+  },
+  "tpv": "TPV recapture walked up to the Carnot bound 1 - Tamb/Tchip",
+  "stopped_by": "fin efficiency (heat cannot spread further than conduction allows) and the 150 C PUBLIC limit"
+ },
+ "LIB-ice_cold_store_341": {
+  "walk": "saving per kWh of cooling = peak price - cheap price/(1+night COP gain); prices are the-ASSUME placeholders (the words: guess / create placeholders for prices) walked 0.05-0.40 and 0-0.10 per kWh; night COP gain walked 0..1 (bounded share); condenser gain walked 0..1 share",
+  "cases": 150,
+  "saving_per_kWh_min_max": [
+   -0.05,
+   0.4
+  ],
+  "per_tonne": "= saving per kWh x cooling kWh per tonne of the process (a process property; the per-kWh result does not need it)",
+  "stopped_by": "bounded shares; price placeholders per the words"
+ },
+ "LIB-inline_cleaner_": {
+  "walk": "hot-spot temperature walked 45..160 C (top = the worst of the run HBM model), share of heat pulled walked 0..1, recapture bounded by Carnot (1 - Tin/Tpeak); life gain from temperature (Black, Ea 0.9 eV PUBLIC) reported per unit of the healing factor",
+  "cases": 77,
+  "peak_drop_C_max": 125.0,
+  "life_gain_from_temperature_max": 17700.0,
+  "carnot_recapture_bound_max": 0.289,
+  "his_healing_factor": "the-OPEN: the healing (#261/#262) has no number in the words; results are per unit of it",
+  "stopped_by": "share 0..1, Carnot bound, model temperature range"
+ },
+ "LIB-syldrun_regen_": {
+  "walk": "per node; daily corruption chance walked 0..1; reimage time walked 0..1440 min (a day); golden-image good share walked 0.05..1; lost hours capped at 24 per node-day (physical stop)",
+  "cases": 441,
+  "node_hours_lost_per_day_min_max": [
+   0.0,
+   24.0
+  ],
+  "stopped_by": "24 h per day cap; shares 0..1"
+ },
+ "LIB-hbm_stack_thermal_": {
+  "walk": "power per die walked from 0 up to the stated 95 C limit (PUBLIC HBM class limit in the sim) -> max W per die; stack height 8-32; bond resistance walked 0.01-0.5 K/W (hybrid bond .. underfill classes, PUBLIC); base 0.05-0.5; ambient -40..55 C; the channel factor walked 0.1..1 (share)",
+  "cases": 6000,
+  "max_W_per_die_at_limit_min_max": [
+   0.1429,
+   1776.3158
+  ],
+  "stopped_by": "95 C limit"
+ },
+ "LIB-hunger_insitu_325": {
+  "walk": "every input a share, walked over its bounded range (politics loss 0..1, logistics 0..1, climate yield shift -0.5..+0.2, crop and storage gains 0..0.5 / 0..0.3); result capped at the whole gap (1)",
+  "cases": 23232,
+  "gap_closed_min_max": [
+   0.0,
+   1.0
+  ],
+  "stopped_by": "shares bounded; gap closed <= 1"
+ },
+ "LIB-debt_path_216": {
+  "walk": "interest walked 0.5-16 % and nominal growth -2..+12 % (PUBLIC historical ranges, US 1962-2024; not the numbers), primary fix walked 0..10 % of GDP; 10 years",
+  "cases": 384,
+  "debt_to_GDP_after_10y_min_max": [
+   -0.113,
+   6.118
+  ],
+  "stopped_by": "PUBLIC historical ranges"
+ },
+ "LIB-redundancy_74": {
+  "walk": "motor count doubled 2..64, per-hour fault walked 1e-6..0.1",
+  "cases": 36,
+  "loss_of_2plus_min_max": [
+   9.999778782798785e-13,
+   0.9871546024801079
+  ],
+  "note": "more motors: more chances of 2 faults per hour but each loss matters less; both reported",
+  "stopped_by": "share bounded 0..1"
+ },
+ "LIB-sec_redundancy_78": {
+  "walk": "sections walked 1..24 (until the drop-below chance stops moving at each spare count), sections needed 1..n, per-section fault 0.001..0.3",
+  "cases": 1500,
+  "drop_below_min_max": [
+   -6.661338147750939e-16,
+   0.9998084187686195
+  ],
+  "stopped_by": "share bounded; spare count drives it"
+ },
+ "sim_q394_powering_": {
+  "walk": "length 1 m up to the 200 m top; speed walked from rest (Froude 0.05) upward through the PUBLIC displacement hump marker (~0.4-0.5) to Froude 1.0 (PUBLIC planing marker); the words give no speed number (searched the ship / sub words: \"favor speed\", \"objectives like speed or stability\"), so speed is a try-all walk, not the number and not locked",
+  "markers (PUBLIC, not the, not stops)": {
+   "displacement hump": "Fr ~0.4-0.5",
+   "planing begins": "Fr ~1.0"
+  },
+  "grid": {
+   "L=1m Fr=0.05": 0.0152,
+   "L=1m Fr=0.1": 0.101,
+   "L=1m Fr=0.15": 0.3082,
+   "L=1m Fr=0.2": 0.6823,
+   "L=1m Fr=0.25": 1.2658,
+   "L=1m Fr=0.3": 2.0993,
+   "L=1m Fr=0.35": 3.2219,
+   "L=1m Fr=0.4": 4.6717,
+   "L=1m Fr=0.45": 6.4858,
+   "L=1m Fr=0.5": 8.7002,
+   "L=1m Fr=0.55": 11.3507,
+   "L=1m Fr=0.6": 14.4723,
+   "L=1m Fr=0.65": 18.0993,
+   "L=1m Fr=0.7": 22.2657,
+   "L=1m Fr=0.75": 27.0051,
+   "L=1m Fr=0.8": 32.3506,
+   "L=1m Fr=0.85": 38.335,
+   "L=1m Fr=0.9": 44.9908,
+   "L=1m Fr=0.95": 52.35,
+   "L=1m Fr=1": 60.4446,
+   "L=2m Fr=0.05": 0.0327,
+   "L=2m Fr=0.1": 0.2228,
+   "L=2m Fr=0.15": 0.688,
+   "L=2m Fr=0.2": 1.5347,
+   "L=2m Fr=0.25": 2.863,
+   "L=2m Fr=0.3": 4.7687,
+   "L=2m Fr=0.35": 7.3446,
+   "L=2m Fr=0.4": 10.681,
+   "L=2m Fr=0.45": 14.866,
+   "L=2m Fr=0.5": 19.9861,
+   "L=2m Fr=0.55": 26.1262,
+   "L=2m Fr=0.6": 33.3699,
+   "L=2m Fr=0.65": 41.7996,
+   "L=2m Fr=0.7": 51.4966,
+   "L=2m Fr=0.75": 62.5415,
+   "L=2m Fr=0.8": 75.0138,
+   "L=2m Fr=0.85": 88.9921,
+   "L=2m Fr=0.9": 104.5546,
+   "L=2m Fr=0.95": 121.7785,
+   "L=2m Fr=1": 140.7404,
+   "L=5m Fr=0.05": 0.095,
+   "L=5m Fr=0.1": 0.6612,
+   "L=5m Fr=0.15": 2.0656,
+   "L=5m Fr=0.2": 4.6431,
+   "L=5m Fr=0.25": 8.711,
+   "L=5m Fr=0.3": 14.5745,
+   "L=5m Fr=0.35": 22.5297,
+   "L=5m Fr=0.4": 32.8655,
+   "L=5m Fr=0.45": 45.8648,
+   "L=5m Fr=0.5": 61.8055,
+   "L=5m Fr=0.55": 80.9609,
+   "L=5m Fr=0.6": 103.6007,
+   "L=5m Fr=0.65": 129.9911,
+   "L=5m Fr=0.7": 160.395,
+   "L=5m Fr=0.75": 195.0727,
+   "L=5m Fr=0.8": 234.2819,
+   "L=5m Fr=0.85": 278.2779,
+   "L=5m Fr=0.9": 327.3138,
+   "L=5m Fr=0.95": 381.6408,
+   "L=5m Fr=1": 441.5081,
+   "L=10m Fr=0.05": 0.2188,
+   "L=10m Fr=0.1": 1.5427,
+   "L=10m Fr=0.15": 4.853,
+   "L=10m Fr=0.2": 10.9594,
+   "L=10m Fr=0.25": 20.6322,
+   "L=10m Fr=0.3": 34.614,
+   "L=10m Fr=0.35": 53.6272,
+   "L=10m Fr=0.4": 78.3775,
+   "L=10m Fr=0.45": 109.557,
+   "L=10m Fr=0.5": 147.8464,
+   "L=10m Fr=0.55": 193.9162,
+   "L=10m Fr=0.6": 248.428,
+   "L=10m Fr=0.65": 312.0358,
+   "L=10m Fr=0.7": 385.3861,
+   "L=10m Fr=0.75": 469.1193,
+   "L=10m Fr=0.8": 563.8696,
+   "L=10m Fr=0.85": 670.2661,
+   "L=10m Fr=0.9": 788.9326,
+   "L=10m Fr=0.95": 920.4883,
+   "L=10m Fr=1": 1065.5481,
+   "L=20m Fr=0.05": 0.5135,
+   "L=20m Fr=0.1": 3.6607,
+   "L=20m Fr=0.15": 11.5829,
+   "L=20m Fr=0.2": 26.2597,
+   "L=20m Fr=0.25": 49.58,
+   "L=20m Fr=0.3": 83.3702,
+   "L=20m Fr=0.35": 129.4095,
+   "L=20m Fr=0.4": 189.4387,
+   "L=20m Fr=0.45": 265.1677,
+   "L=20m Fr=0.5": 358.2791,
+   "L=20m Fr=0.55": 470.4325,
+   "L=20m Fr=0.6": 603.2668,
+   "L=20m Fr=0.65": 758.4029,
+   "L=20m Fr=0.7": 937.4448,
+   "L=20m Fr=0.75": 1141.9818,
+   "L=20m Fr=0.8": 1373.5892,
+   "L=20m Fr=0.85": 1633.8297,
+   "L=20m Fr=0.9": 1924.2544,
+   "L=20m Fr=0.95": 2246.4032,
+   "L=20m Fr=1": 2601.8061,
+   "L=50m Fr=0.05": 1.6248,
+   "L=50m Fr=0.1": 11.7205,
+   "L=50m Fr=0.15": 37.3222,
+   "L=50m Fr=0.2": 84.9767,
+   "L=50m Fr=0.25": 160.956,
+   "L=50m Fr=0.3": 271.3408,
+   "L=50m Fr=0.35": 422.0665,
+   "L=50m Fr=0.4": 618.9517,
+   "L=50m Fr=0.45": 867.7183,
+   "L=50m Fr=0.5": 1174.0049,
+   "L=50m Fr=0.55": 1543.3787,
+   "L=50m Fr=0.6": 1981.3429,
+   "L=50m Fr=0.65": 2493.3441,
+   "L=50m Fr=0.7": 3084.7774,
+   "L=50m Fr=0.75": 3760.9914,
+   "L=50m Fr=0.8": 4527.2917,
+   "L=50m Fr=0.85": 5388.9446,
+   "L=50m Fr=0.9": 6351.1795,
+   "L=50m Fr=0.95": 7419.1921,
+   "L=50m Fr=1": 8598.1459,
+   "L=100m Fr=0.05": 3.9425,
+   "L=100m Fr=0.1": 28.6517,
+   "L=100m Fr=0.15": 91.6054,
+   "L=100m Fr=0.2": 209.1413,
+   "L=100m Fr=0.25": 396.9499,
+   "L=100m Fr=0.3": 670.2711,
+   "L=100m Fr=0.35": 1044.001,
+   "L=100m Fr=0.4": 1532.7594,
+   "L=100m Fr=0.45": 2150.9359,
+   "L=100m Fr=0.5": 2912.7234,
+   "L=100m Fr=0.55": 3832.1437,
+   "L=100m Fr=0.6": 4923.0672,
+   "L=100m Fr=0.65": 6199.2287,
+   "L=100m Fr=0.7": 7674.2409,
+   "L=100m Fr=0.75": 9361.605,
+   "L=100m Fr=0.8": 11274.7198,
+   "L=100m Fr=0.85": 13426.89,
+   "L=100m Fr=0.9": 15831.3326,
+   "L=100m Fr=0.95": 18501.1829,
+   "L=100m Fr=1": 21449.5001,
+   "L=150m Fr=0.05": 6.6558,
+   "L=150m Fr=0.1": 48.5587,
+   "L=150m Fr=0.15": 155.5807,
+   "L=150m Fr=0.2": 355.7101,
+   "L=150m Fr=0.25": 675.8635,
+   "L=150m Fr=0.3": 1142.2095,
+   "L=150m Fr=0.35": 1780.3451,
+   "L=150m Fr=0.4": 2615.4079,
+   "L=150m Fr=0.45": 3672.1519,
+   "L=150m Fr=0.5": 4975.0037,
+   "L=150m Fr=0.55": 6548.1043,
+   "L=150m Fr=0.6": 8415.3423,
+   "L=150m Fr=0.65": 10600.3803,
+   "L=150m Fr=0.7": 13126.6766,
+   "L=150m Fr=0.75": 16017.5034,
+   "L=150m Fr=0.8": 19295.962,
+   "L=150m Fr=0.85": 22984.9961,
+   "L=150m Fr=0.9": 27107.403,
+   "L=150m Fr=0.95": 31685.8434,
+   "L=150m Fr=1": 36742.8504,
+   "L=200m Fr=0.05": 9.6711,
+   "L=200m Fr=0.1": 70.7389,
+   "L=200m Fr=0.15": 226.963,
+   "L=200m Fr=0.2": 519.408,
+   "L=200m Fr=0.25": 987.6021,
+   "L=200m Fr=0.3": 1669.9996,
+   "L=200m Fr=0.35": 2604.2338,
+   "L=200m Fr=0.4": 3827.2772,
+   "L=200m Fr=0.45": 5375.5508,
+   "L=200m Fr=0.5": 7285.0043,
+   "L=200m Fr=0.55": 9591.1762,
+   "L=200m Fr=0.6": 12329.2415,
+   "L=200m Fr=0.65": 15534.0495,
+   "L=200m Fr=0.7": 19240.1552,
+   "L=200m Fr=0.75": 23481.8453,
+   "L=200m Fr=0.8": 28293.1602,
+   "L=200m Fr=0.85": 33707.9127,
+   "L=200m Fr=0.9": 39759.7047,
+   "L=200m Fr=0.95": 46481.9408,
+   "L=200m Fr=1": 53907.8418
+  },
+  "wetted_area_assumption": "removed (per m2 metric)",
+  "better": "lower; power per area rises with speed as v^3 - speed vs energy is the trade, no single speed locked"
+ }
+}

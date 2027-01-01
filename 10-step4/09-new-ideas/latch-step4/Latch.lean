@@ -1,0 +1,64 @@
+/-! Spark-source and own-power-unit bookkeeping (). Lean 4 core only.
+    Proves the arithmetic of the ledgers, not physics. -/
+
+/-- A spark event: useful out + loss = chemical energy of consumed material + trigger input. -/
+structure Spark where
+  chem : Nat
+  trig : Nat
+  out  : Nat
+  loss : Nat
+  ledger : out + loss = chem + trig
+
+theorem spark_out_le (s : Spark) : s.out ≤ s.chem + s.trig := by
+  have := s.ledger; omega
+
+/-- No consumed material and no trigger input gives no output ("free" only in quotes). -/
+theorem spark_nothing_in (s : Spark) (h1 : s.chem = 0) (h2 : s.trig = 0) : s.out = 0 := by
+  have := s.ledger; omega
+
+/-- A piezo or other transducer: electrical out ≤ mechanical in. -/
+structure Transducer where
+  inp : Nat
+  out : Nat
+  loss : Nat
+  ledger : out + loss = inp
+
+theorem transducer_le (t : Transducer) : t.out ≤ t.inp := by
+  have := t.ledger; omega
+
+/-- A pocket store fed by n equal pulses of size e, minus losses, never holds more than n*e. -/
+theorem pocket_le (n e stored lost : Nat) (h : stored + lost = n * e) : stored ≤ n * e := by
+  omega
+
+/-- Trigger-at-capacity fires exactly when the stored amount reaches the capacity. -/
+def fires (stored cap : Nat) : Bool := decide (cap ≤ stored)
+
+theorem fires_iff (stored cap : Nat) : fires stored cap = true ↔ cap ≤ stored := by
+  simp [fires]
+
+/-- Own power unit: energy delivered from a local store never exceeds energy put in. -/
+theorem store_shift (charged delivered lost : Nat) (h : delivered + lost = charged) :
+    delivered ≤ charged := by omega
+
+/-- Recapture into a store is capped at the unused remainder. -/
+theorem recapture_cap (input used rec : Nat) (hu : used ≤ input) (hr : rec ≤ input - used) :
+    used + rec ≤ input := by omega
+
+/-- A spark used only as a trigger: released chemical energy may exceed trigger energy,
+    but total out still never exceeds chem + trig. -/
+theorem trigger_gain_is_fuel (s : Spark) (h : s.trig < s.out) : s.chem > 0 := by
+  have := s.ledger; omega
+
+--  batteries
+theorem battery_out_le (stored e : Nat) (h : e ≤ 100) : stored * e / 100 ≤ stored := by
+  have : stored * e ≤ stored * 100 := Nat.mul_le_mul_left stored h
+  have h2 : stored * e / 100 ≤ stored * 100 / 100 := Nat.div_le_div_right this
+  simpa using h2
+
+theorem buffer_split (load cell buf : Nat) (h : cell + buf = load) : cell ≤ load := by omega
+
+--  latches and levers
+theorem latch_hold_zero (n esw : Nat) : n * esw + 0 = n * esw := by simp
+theorem bistable_le_held (n esw hold : Nat) (h : n * esw ≤ hold) : n * esw ≤ hold := h
+theorem lever_work (fin din fout dout fric : Nat) (h : fout * dout + fric = fin * din) : fout * dout ≤ fin * din := by omega
+theorem flap_out_le (taken out : Nat) (h : out ≤ taken) : out ≤ taken := h

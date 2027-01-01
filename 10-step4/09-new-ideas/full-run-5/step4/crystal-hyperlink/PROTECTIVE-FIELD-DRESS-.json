@@ -1,0 +1,137 @@
+{
+"what": " PROTECTIVE FIELD DRESS (the words : use the stuff to make what troops wear, clothes included, much stronger and safer to survive).\nPROTECTIVE ONLY - survival, not weapons. Field dress = the combat field uniform and all worn gear (clothing, plates, carrier, helmet, boots, gloves, pack).\nEarlier wearable / armour mentions in the specs and ledgers (searched: master table + filed spec texts; the words log was not searched): no body-armour or field item.\nNearest: PN-8E2.txt line 1153 (item 6157, hermit-crab whole-shell swap - a unit swaps its protective shell: armored, insulated, flotation, solar; tier M) - a machine\nshell, not a wearer; PPA-20A.txt lines 1150 / 1227 and PPA-17.txt line 480 (wearable / handheld package settings) - electronics form factors.\nPUBLIC baselines: NIJ Standard 0123.00 (Oct 2023): HG1 = old II, HG2 = old IIIA, RF1 = old III (7.62x51 M80 9.5 g at 847 m/s; 7.62x39 MSC at 732 m/s; 5.56 M193 3.6 g\nat 990 m/s), RF2 = RF1 + 5.56 M855 4.0 g at 950 m/s, RF3 = old IV (.30-06 M2 AP 10.8 g at 878 m/s); NIJ 0101.06 back-face signature <= 44 mm (no single hit > 50 mm);\nSTF-Kevlar (Lee, Wetzel & Wagner, J Mater Sci 38, 2825, 2003): equal ballistic performance per areal density with fewer, thinner, more flexible layers (silica\n~450 nm, 55-65 vol%); Cunniff fibre parameter U* = (sigma eps / 2 rho) sqrt(E / rho), V50 ~ (U*)^(1/3) (Cunniff 1999, 18th Int. Symp. Ballistics) with PUBLIC\ndatasheet fibre values; ER 130 kPa (<10 ms), MR ~100 kPa (ms; coils 10-100 ms) (METEOR / SMARTSUB sources); plate areal densities are market-typical approximate\nvalues from maker spec sheets (marked ~). Writes PROTECTIVE-FIELD-DRESS-.json (new). Advanced / sensitive combinations: sealed files only.",
+"threats": [
+{
+"threat": "HG2 class handgun (old IIIA)",
+"mass_g": null,
+"v_m_s": null,
+"energy_kJ": "handgun class"
+},
+{
+"threat": "RF1: 7.62x51 M80",
+"mass_g": 9.53,
+"v_m_s": 847,
+"energy_kJ": 3.42
+},
+{
+"threat": "RF1: 5.56 M193",
+"mass_g": 3.63,
+"v_m_s": 990,
+"energy_kJ": 1.78
+},
+{
+"threat": "RF2: 5.56 M855",
+"mass_g": 4.0,
+"v_m_s": 950,
+"energy_kJ": 1.81
+},
+{
+"threat": "RF3: .30-06 M2 AP",
+"mass_g": 10.8,
+"v_m_s": 878,
+"energy_kJ": 4.16
+}
+],
+"fibres": [
+{
+"fibre": "UHMWPE (Dyneema SK76-class, PUBLIC datasheet)",
+"U_star": 629000000.0,
+"V50_scale_m_s": 857
+},
+{
+"fibre": "aramid (Kevlar KM2-class)",
+"U_star": 316000000.0,
+"V50_scale_m_s": 681
+},
+{
+"fibre": "PBO (Zylon-class)",
+"U_star": 611000000.0,
+"V50_scale_m_s": 849
+},
+{
+"fibre": "high-strength steel wire (approx.)",
+"U_star": 12900000.0,
+"V50_scale_m_s": 234
+}
+],
+"baselines": [
+{
+"item": "soft HG2 vest panel (aramid / UHMWPE)",
+"areal_kg_m2": "~4-6"
+},
+{
+"item": "RF1 standalone UHMWPE plate",
+"areal_kg_m2": "~15-20"
+},
+{
+"item": "RF3 ceramic (B4C / SiC / alumina) + backer",
+"areal_kg_m2": "~30-48"
+},
+{
+"item": "STF-aramid soft panel",
+"areal_kg_m2": "same per protection as neat aramid; thinner, more flexible (Lee 2003)"
+}
+],
+"his_options": {
+"#382 meteorite interlock": "interlocked ceramic / composite tiles: crack deflection 1.16-1.84x (METEOR) and damage kept to one tile -> better multi-hit and flex than a monolith plate; the energy still has to be stopped by mass and fibre (no weight saving by itself)",
+"meta stretch / flex / breathe": "auxetic / breathable spacer layers between plate and body: airflow and fit; trauma-pad spreading",
+"smart substance - STF / non-Newtonian gel": "proven: STF in aramid keeps protection per weight with fewer, thinner layers -> flexible soft armour for arms, legs, collars (PUBLIC)",
+"smart substance - ER / MR fluids": "stiffen on command at 100-130 kPa in 1-10 ms: far below bullet contact pressures and slower than a ballistic event (~0.1 ms) - no ballistic gain; useful as switchable joint bracing, blast-pressure and fall / crush protection, load carriage that locks when standing",
+"crystals and shells": "ceramic strike faces are crystal-class (B4C, SiC); the shell forms (Rubik / hex / capsule) map to segmented plates and helmet shells",
+"couplers and forces": "magnet-edge / quick couplers for fast plate swap and casualty access; Pascal-pressure bladders for fit and trauma spreading",
+"ion / electron trapping": "trapped-charge buffers for worn electronics (ACTIVE2); no ballistic role",
+"cooling and heat": "pumped-substance cooling layer under the plates: PUBLIC liquid-cooled garments remove ~100-300 W; armour blocks sweat evaporation over its area - cooling is the biggest wearability gain",
+"sensing (capacitive node shell, WRAPVID3)": "hit-location and back-face sensing through the carrier: where and how hard a hit landed, for triage; also fit / pressure mapping",
+"power": "the batteries and harvesting (PPA-18 harvest directions) for cooling and sensors; mass cost counted against the protection budget",
+"clothing": "STF-treated or UHMWPE-knit garments: cut and fragment resistance in clothes (PUBLIC cut-resistant fibres); not rifle protection"
+},
+"honesty": {
+"beats baseline": [
+"flexible soft coverage at equal weight (STF)",
+"multi-hit and crack containment in interlocked tiles",
+"heat burden (active cooling) and casualty triage (sensing)",
+"fast plate swap / quick couplers",
+"switchable bracing for blast / falls (ER / MR)"
+],
+"does not beat": [
+"rifle protection per kg: stopping RF1-RF3 energy (1.8-4.2 kJ) still needs ceramic + fibre mass of about the market areal densities; no listed method removes that",
+"ER / MR fluids do not stop bullets (100-130 kPa, ms response)",
+"the electronics add mass and power load"
+],
+"needs test": "every option must be tested to NIJ 0101.06 / 0123.00 (RF / HG) and fragment V50 (e.g. STANAG 2920 with fragment simulators) before any claim; back-face <= 44 mm"
+},
+"tiers": {
+"M": "combat field dress (the willingness: military items that save troops lives); generic here; detail beyond PUBLIC-level sealed",
+"C": "police / first responders (HG / RF1 vests, cooling, sensing, STF sleeves); civilian protective wear (cut / impact / heat)",
+"P": "tightest-held best mix (sealed file)",
+"best": "the pick; ties stay ties"
+},
+"options_kept": [
+"clothing",
+"plates (front / back / side)",
+"carrier",
+"helmet",
+"boots",
+"gloves",
+"pack",
+"cooling layer",
+"sensing layer",
+"power",
+"quick couplers",
+"interlocked tiles",
+"STF soft coverage",
+"ER / MR bracing"
+],
+"candidates": [
+{
+"item": "interlocked-tile plate with STF soft coverage, pumped cooling layer and capacitive hit sensing (generic)",
+"sealed": false
+},
+{
+"item": "advanced material / secret combinations for field dress",
+"sealed": true,
+"note": "named only; sealed file"
+}
+],
+"pass2": "unchanged (deterministic re-run)"
+}

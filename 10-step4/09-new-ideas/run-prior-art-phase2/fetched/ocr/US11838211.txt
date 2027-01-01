@@ -1,0 +1,470 @@
+
+
+===== PAGE 1 of 15 =====
+US011838211B2
+az United States Patent (10) Patent No.: US 11,838,211 B2
+Bourai et al. (45) Date of Patent: *Dec. 5, 2023
+(54) SYSTEM AND METHOD TO DETERMINE (56) References Cited
+OPTIMAL PATH(S) AND USE LOAD © pares : .
+BALANCING IN AN INTERCONNECT U.S, PATENT DOCUMENTS
+(71) Applicant: ARTERIS, INC., Campbell, CA (US) Sa A Fiske Been stat
+(72) Inventors: Youcef Bourai, Santa Clara, CA (US); (Continued)
+Syed Ijlal Ali Shah, Austin, TX (US): “ORE! SNE DOCUMENTS
+Khaled Labib, San Jose, CA (US) FORBIGN PATENT DOCUMENTS
+aepie . se ane oN 105187313 B$/2018,
+(73) Assignee: ARTERIS, INC., Campbell, CA (US) CN 109s87081 A 42019,
+(Continued)
+(*) Notice: Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35,
+USC. 1540) by 0 days OTHER PUBLICATIONS
+This patent is subject to a terminal dis- “A distributed interleaving scheme for eflicient access to widelO
+claimer. «dram memory”, Seiculescu Ciprian, Benini Luca, De Micheli Giovanni,
+CODES+ISSS'12 (Year: 2012)
+(21) Appl. No.: 17/875,389 (Continued)
+(22) Filed: Sul. 27, 2022 Primary Examiner — Atique Ahmed
+5 » (74) Attorney, Agent, or Firm —DANA LEGAL
+(65) Prior Publication Data SERVICRS. bts Dane
+US 2022/0368637 Al Nov. 17, 2022
+Related U.S. Application Data on ABSTRACT -
+. A system, and corresponding method, is described for find-
+(63) Continuation of application No. 16/845,056, filed on jing the optimal or the best set of routes from a master to each
+Apr. 9, 2020, now Pat. No. 11,418,448. of its connected slaves, for all the masters and slaves using
+G1) Incl an interconnect, such as a network-on-chip (NoC). Some
+5 Pa embodiments of the invention apply to a class of intercon-
+aha Goel) neets that utilize a two-dimensional mesh topology, wherein
+L _ f ) a set of switches are arranged on a two-dimensional grid
+(Continued) Masters (initiators or sources) inject data packets or traffic
+(52) US. CL into the interconnect. Slaves (targets or destinations) service
+CPC ine HOAL 47/125 (2013.01); HOML 45/121 the data packets or traflic traveling through the interconnect.
+(2013.01); HOAL 45/128 (2013.01); HO4L ‘The interconnect includes switches and links that are part of
+45/24 (2013.01) a path. Additionally, one or more optimal routes. which is
+(58) Field of Classification Search defined by the system, move the traffic in a way that avoids
+CPC... HO4L 47/125; HO4L 45/121; HO4L 45/128; deadlock scenarios.
+HOAL, 45/24; HO4L. 45/12; HO4L. 49/109
+See application file for complete search history 14 Claims, 6 Drawing Sheets
+6 8 8
+= % % %
+yy Ox) OX)
+=) EI) =)
+A &) ca)
+iM mM %
+YO) b<)
+=] =) =)
+ta ca) &]
+SZ iM SZ
+RY Rg 06)
+UF
+
+
+===== PAGE 2 of 15 =====
+US 11,838,211 B2
+Page 2
+(51) Int. CL 20130174113 AL 7/2013. Lecler et al.
+HOAL 45/24 (2022.01) 30130208598 A1® $2013 Nakaya HoaW 2810236
+370/237
+HOM. 45/128 (2022.01) 20130258847 AL* 102013. Zhang HO4L 47822
+370/232
+(56) References Cited 2013/0283226 AL 1012013. Ho et al
+20140115218 Al 42014 Philip etal
+US. PATENT DOCUMENTS 20140126572 Al 5/2014 Hutton et al.
+201410153575 AL 62014 Munoz
+5,623,420 A 4/1997 Yee et al 20140160939 A 6.2014. Arad et al
+5638.288 A 6/1997 Deeley 20140169173 AI* 62014 Naouri Hal. 47/122
+S761,078 A 6/1998 Fuller etal 370/237
+5,887,670 A * 3/1999 Tabata BOOK 6/48 20140204735 A 7/2014 Kumar et al.
+‘903910 -:20140211622 AL* 72014 Kumar HAL. 47/70
+5,903,886 A 5/1999 Heimlich et al 370/235,
+5.983.277 A 11/1999. Heile et al 2014/0298281 Al 10/2014 Varadarajan et al,
+6.002;857 A 12/1999 Ramachandran 201410321839 A1* 102014 Armstrong F24H 15/254
+6.134.705 A 10/2000 Pedersen et al 392/498
+6.145.117 A 11/2000 Eng 201510036536 AL 2/2015. Kumar etal.
+6.249902 BL 6/2001 Igusa et al 2015/0106778 Al 42015 Mangano et al
+6.321363 BL 11/2001 Huang et al 20150178435 Al 62015 Kumar
+63360356 BL 3/2002 Eng 2015/0254325 AL 912015 Suingham
+6378.121 B2_ 4/2002 Hiraga 201510341224 AL 11/2015 Van etal
+64421321 BI* 7/2002 Sakagawa HO4L 45/10 2015/0347641 AL 122015 Gristede et al
+370/238.1 -2016/0103943 Al 4/2016 Xia et al
+6.437.804 BL 812002 Ibe etal 201610275213 Al 9/2016 Tomita
+6.449.761 BL 9/2002. Greidinger et al 2017/0060204 Al 3/2017 Gangwar et al
+6,622.25 BL 9/2003 Kessler etal. 20170063734 Al 3/2017 Kumar
+6.883.455 B2 4/2005 Maeda et al 20170132350 Al 5/2017 Janae
+6.907.591 BL 6/2005 Teig et al 20170177778 Al 6/2017 Lescure
+7,096:436 B2 $2006 Bednar etal 2017/0193136 Al 7/2017 Prasad etal
+7398497 B2 7/2008. Sato etal 2OL8O11S487 AL* 4/2018 Thubert HO4L 65/60
+7,587,687 B2 9/2009 Watanabe et al. 20180144071 AL 5/2018 Yu et al
+7.788.625 BI 8/2010 Donlin et al 20180227180 Al 82018 Rao et al.
+8,042,087 B2 102011 Murali et al 201970012909 AL* 1/2019. Mintz, GO8G VoLl2
+8302041 BL 10/2012 Chan et al 20190073440 Al 3/2019 Farbiz et al
+SS19611 B2_ 8/2014. Philip et al. 201910205493 Al 7/2019 Garibay etal
+9,184,998 B2* 11/2015 Xue HO4L 41/0654 20190246989 Al 82019 Genov et al
+9.262359 BL 2/2016 Noice et al 2019/0251227 Al 82019 Fink
+91444702 BL 92016. Rapons et al 201910260504 A1* $2019 Philip HAL 10041
+9/569'574 BL__2/2017 Khan et al. 201910363789 Al 11/2019 Lee et al
+9.792'397 BL 10/2017 Nagaraja 202010092230 Al 3/2020 Schultz etal
+9.825.779 B2__ 11/2017 Ruymbeke et al 20200162335 Al 5/2020. Chen etal
+9.940.423 B2 4/2018 Lescure 20200234582 AL* 7/2020. Mintz, GO8G 014s
+10,068047 BI 9/2018 Finn 202010366607 Al 11/2020 Kommula et al
+10,282,502 BI 5/2019 BShara et al. 20210203557 Al 7/2021 Cherif et al
+10,348,563 B2 7/2019 Rao et al 2021/0320869 Al 10/2021 Bourai et al
+10,460,062 B2 10/2019 Feld et al 2021/0409284 A 122021 Cherif et al
+10,733,350 BI 8/2020 Prasad etal 2022/0294704 Al 9/2022. Lescure etal
+1734384 122020. Angiolini
+101922471 B2 2/2021 Baeckler et al. ‘OREIG! : JMENTS
+10,990,724 BL 4/2021. Cherif ta FORFIGN PATENT DOCUMENT:
+115121,933 B2 912021 Cherif etal oN 113081215 A 6/2021
+17651878 2/2022 Janae cx 113088219 A 62001
+11,281,827 Bl 3/2022. Labib ot al DE 102015014851 AL 5/2016
+11,449,655 B2 9/2022 Cherif et al EP 3842087 Al 62021
+20030093765 Al 5/2003 Lam etal iP 4024262 AL 7/2022
+20040040007 Al 2/2004 Ham EP 4057179 Al 9/2022
+2004/0230919 AL 11/2004 Balasubramanian etal
+2005/0073316 Al 42005 Graham
+2005/0268258 Al 12/2005 Decker OTHER PUBLICATIONS.
+2007/0156378 AL 7/2007 MeNamara
+2007/0157131 AL 7/2007 Watanabe et al “‘Thread-Fair Memory Request Reordering”; Kun Fang, Nick Hliev,
+2007/0174795 Al 7/2007 Lavagno et al. Ehsan Noohi, Suyw Zhang, and Zhichun Zhu; Dept. of ECE,
+2007/0186018 Al 8/2007 Radulescu et al Univeristy of Ilinois at Chicago; SWAC-3 Jun. 9, 2012.
+200810046854 Al 2/2008 Tang 19th Asia and South Pacific Design Automation Conterence Alberto
+toe bosolas Al 22008 Heinze et al Ghiribaldi, Hervé Tatenguem Fankem, Federico Angiolini, Mikkel
+oogon791Ss AL 11/2008 Wiley etal Stensgaard, Tobias Bjerregaard, Davide Bertozzi A Vertically Inte-
+2008/0291826 Al 11/2008 Licardie et al sated and Interoperable Multi-Vendor Synthesis Flow for Predict-
+20090031277 Al 1/2009 Meelvain et al sie Not: Desian in Nanoscale Technol
+2009/0313502 AL 12/2009 Murali etal Ee arose Technora.
+: ACM ICCAD "06 Srinivasan Murali, Paolo Meloni, Federico
+201010061352 Al* 3/2010. Fasolo OAL 45/121 q
+S4oja2 Angiolini, David Atienza, Salvatore Carta, Luca Benini, Giovanni
+201010162189 AL 6/2010 Lavagno et al 370352 ‘De Micheli, Luigi Ratfo Designing Application-Specific Networks
+2100218146 Al 82010. Platzker et al ‘on Chips with Floorplan Information p. 8, Figure &
+20100274785 Al 10/2010 Procopiue et al. Alessandro Pinto et al, “System level design paradigms”, ACM
+2011/0170406 Al 7/2011 Krishnaswamy ‘Transactions on Design Automation of Electronic Systems, ACM,
+2012/0013509 Al 1/2012 Wisherd et al New York, NY, US, (Jun. 7, 2004), vol. I1, No. 3, doi:10.1145/
+20120311512 Al 12/2012 Michel et al 1142980.1142982, ISSN 1084-4309, pp. 537-563, XPOS8222500
+
+
+===== PAGE 11 of 15 =====
+US 11,838,211 B2
+3 4
+
+other instances, well-known structures, materials, or opera- In order to prevent overload, the system can perform load
+tions are not shown or described in detail to avoid obscuring balancing in a mesh-type NoC based on the various band-
+the aspects of the invention. widths associated with the routes connecting one master to
+
+All publications and patents cited in this specification are _its corresponding slave or slaves, which is referred to as a
+herein incorporated by reference as if each individual pub- s connected slave with respect to the master. The various
+lication or patent were specifically and individually indi- routes, which connect the switches, along the path from one
+cated to be incorporated by reference and are incorporated master to a connected slave are part of a mesh network. A
+herein by reference to disclose and describe the methods routing algorithm, such as a pathfinder algorithm, is used to
+and/or system in connection with which the publications are determine a path that will be used or followed by a packet
+cited. The citation of any publication is for its disclosure 10 that is traveling from the master (source) to the connected
+prior to the filing date and should not be construed as an slave (destination).
+admission that the invention is not entitled to antedate such ‘An important aspect of the invention, which is considered
+publication by virtue of prior invention. Further, the dates of while designing or selecting the fastest route, is avoiding a
+publication provided may be different from the actual pub- deadlock. A deadlock is a situation wherein no further
+lication dates, which may need to be independently con- 15 transportation of packets can take place due to the saturation
+firmed. of network resources, such as routes/links or bullers. For
+
+Systems use an interconnect or a transport unit to manage example, a network might have four channels. Consider the
+communication between various IP cores or IP blocks. One situation when four packets have filled up the input buffers
+example ofa transport of interconnect isa Network-on-Chip of the four channels. At some point, packets need to be
+(NoC). A NoC delivers messages between System-on-Chip 20 forwarded to the next channel. If the output buffers of all
+(SoC) IPs, such as CPUs, memory, and memory controllers, these channels are also filled with packets that need to be
+‘The NoC includes interconnected switches, through which transmitted to the next channel, then it is impossible to
+messages are steered or passed, and links. Links connect transmit packets any further because the output buflers and
+switches. input buffers of all channels are already full. This is known
+
+‘The term “router,” “interconnect,” and “transport unit” 25 as cyclic acquisition of channels and it results ina deadlock
+are used interchangeably herein. A transport unit implements Turn restriction routing is a routing algorithm for mesh-
+the communication protocol or the decentralized logic family of topologies that avoids deadlocks by restricting the
+behind the communication protocol that connects masters types of turns that are allowed in the algorithm while
+and slaves. A transport unit plays the role of transporting determining the route from a source node (associated with a
+information. The transport unit receives packets sent on 30 master) to a destination node (associated with a connected
+links or from Tinks and, according to the address information slave),
+in each packet, forwards the packet to the IP core attached In accordance with some aspects and embodiment of the
+to it or to another link and/or switch. The protocol includes invention, the mesh-type NoC topology is defined using a set
+a set of policies defined during the design (and implemented _of scenarios. The scenarios describe all the traflies that the
+within the router) to handle transmission of a packet, such as 3s NoC or network will have to carry in terms of minimum
+avoiding deadlock, reducing the communication latency, throughput requirements. The scenarios are provided to the
+increasing the throughput, etc. The logic connection system in accordance with the various aspects of the inven-
+between the network and IP cores is through a network tion. The system uses an adaptive deadlock free routing
+adapter (NA) or a network interface unit (NIU). algorithm that provides the NoC with an optimized through-
+
+‘The terms “IP core” and “IP unit” and “IP block” are used 40 put and a minimum latency for all the scenarios. In accor-
+interchangeably herein. In accordance with some aspects dance with an aspect of the invention, latency minimization
+and embodiments of the invention, some IP units are referred _is addressed by a shortest path paradigm. In accordance with
+to herein as masters of initiators. In accordance with some an aspect of the invention, the optimized throughput is
+other aspects and embodiments of the invention, some IP addressed by using load balancing on the links of the
+units are referred to as slaves or targets. 45 mesh-type NoC or network. In accordance with some
+
+‘As used herein, the term “path” and “route” represent the aspects of the invention, the system uses a path finder
+combination of switches and links, which are defined algorithm instead of the classical Djikstra, which finds the
+between a master and a connected slave, through the net- shortest path between to nodes (or switches). The optimal
+work. path is determined based on a cost function in light of the
+
+Referring now to FIG. 1, in accordance with various so bandwidth of the respective links being traversed by the
+embodiments of the invention, a NoC 100 is shown. The packet of data. In accordance with the various aspects of the
+NoC 100 includes various paths or routed that are repre- invention, the optimal path is defined based on the require-
+sented by switches 102 connected through links 106. The ment that the traflic is always advancing through the NoC or
+size and speed of each switch depends on the following: 1) network as the packet or data traflie moves from the master
+the logical parameters, such as the number of input/output 55. to the connected slave. The overall cost function that over-
+ports and the data bus width; and 2) the physical conditions, sees the search of the path finder algorithm is defined as:
+such as process technology, type of the standard cell library,
+operating voltage and temperature. The NoC 100 is in Fah
+‘communication with (or connected to) masters 110(M1-M9) where g is the cost of the path from the source (S) to the
+and slaves 120 (S1-S9). In accordance with the various 60 present position and h is the cost of the path from the present
+embodiments of the invention, trallic is sent to the network position to the target (I). The decomposition reduces the
+from the masters 110 and the traflic is serviced by the slaves space of the search. As indicated, the traflic is advancing
+120, all of which are connected to the NoC 100 at the from the master to the slave as it travels through the network.
+switches 102. The switches 102 can have different perfor- Referring now to FIG. 2, an initiator or master 200 and a
+mances. The switches 102 are connected through the links 65 target or slave 202 are shown in accordance with an embodi-
+106. In accordance with the various embodiments of the ment of the invention. The master 200 and the slave 202 are
+invention, the links 106 can have different bandwidths. connected through paths 210, 220, and 230. In accordance
+
+
+===== PAGE 12 of 15 =====
+US 11,838,211 B2
+
+5 6
+with one embodiment and aspect of the invention, each path The weight on every link is define as
+has a different capacity or bandwidth. Path 210 travels
+through switches 240, 244, 248, and 250, Path 220 travels
+through switches 240, 244, 246, and 250. Path 230 travels linksWeight =
+through 240, 242, 246, and 250. In accordance with some 5 Ws
+aspects of the invention, paths 210 and 220 share links
+between the switches 240 and 244. The common path Where:
+portion of paths 210 and 220, which is between switch 240 een
+and 244, represents a different capacity or bandwidth. Traffic ;
+can travel along either path of the common path portion, 1? and where k is a constant. In accordance with one
+using the link between the switch 240 and the switch 244, In embodiment of the invention, the value of k is fixed at ~1.3,
+accordance with some aspects of the invention, paths 220 #4
+and 230 share links between the switches 246 and 250. The X=2*linkLoad*10-10
+common path portion of paths 220 and 230, which is 5 Where “linkLoad” is the load that has been accumulated
+between switch 246 and 250, represents a different capacity so far by the link during the path search. As indicated, the
+or bandwidth. Traffic can travel along either path of the Joad on each link is gradually increased, relative to the link’
+common path portion, using the link between the switch 246 capacity or bandwidth, in order to prevent an overload
+and the switch 250. situation.
+
+The system balances the traffic load between the various 20 Referring now to FIG. 3, in accordance with some aspects
+paths to avoid an overload situation. For example, data 4% embodiments of the invention, the behavior of the
+packets are sent from the master 200 to the slave 202 using Weight of the links for a given set of rates (percentage) of the
+any one of the paths 210, 220, and 230. Additionally, there _{fallic load is shown. In accordance with some aspects of the
+are other packets traveling from different masters to different invention, the path finder algorithm is illustrated in a routing
+connected slaves, which may also travel through any one or 25 “gorithm. The routing algorithm, which is set forth below
+tnore of the links that are part of the paths 210, 220, andor With the name FindRoute, shows how the sigmoid function
+
+: is used to update the weight of the links to guide the search
+230, Thus, the overall traflic load of data packets, for the fc optimal path for each flow, as follows,
+network, may use any one or combination of the paths 210,
+220, and/or 230. The system sends data along any one or yy
+more of the paths 210, 220, and 230 based on the capacity FindRoute(Flows, AnayOrPath)
+to receive additional traffic without reaching an overload t
+situation. Accordingly, the system determines the optimal 1d sapOtPaies vey of pate os oxi
+balance of data packets traveling along each of the paths M1 Where each element is a path foreach fow in Flows
+210, 220, and/or 230. 35 PriovinyQueve Q;
+. 1 Bows in Q are ordered according to thir latency
+The system distributes the load between the paths 210, QeFlow;
+220, and 230. The load on any given path gradually while (Q t= empty)
+increases, with respect to the capacity of each path, using a © vowi = Qenuaci
+path finder algorithm with a sigmoid function. There are pathi = PahFinder ow;
+Various approaches to gradually increasing and balance the “” UpadetBandWith(pathi):
+trafic load on any given path. In accordance with one aspect 1 AmyorPah merous
+of the invention, the system uses specific scheduling of data hone
+traveling along each path to balance the load. In accordance }
+with various embodiments and aspects of the invention, the 4, Upset)
+system gradually increases the data load on each path. The foreach (ink © payh)
+system identifies an optimal path between the master 200 t °
+and the connected slave 202 (or an initiator and its corre- ‘newl-oad = Updatel.ink link)
+sponding target). The optimal path traversed includes using {5 Sgnsiruncionento
+various switched and links between the master 200 and the 50 )
+slave 202. For example, if the optimal path includes the retum;
+paths 210, 220 and 230, then the system balances the load "
+between the paths 210, 220 and 230,
+js Referring now to FIG. 4, in accordance with one aspect of
+fee eemine an optimal paths the System Uses ihe Pate 55 the invention, a deadlock is avoided by adopting a west first
+finder algorithm and the sigmoid function. The system tries "
+turning model that forbids two turns, turn 400 and tum 402.
+to distribute the load, evenly, on the links to avoid conges- Referring now to FIG, 5, process 300 is shown for load
+tion and, thus, optimize the throughput. The load is defined gistbution among a plurality of paths in accordance with
+by the amount of data the link must be able to transfer per the various aspects and embodiments of the invention. At
+unit of time, asa part ofthis path. In accordance with various gy top S02, the system identifies a plurality of paths between
+aspects of the invention, the system controls the load dis-  jnitiators (masters) and target (slaves) that communicate
+tribution using a sigmoid function. As shown in FIG. 3. the sing a Network-on-Chip (NoC). At step 304, the system
+sigmoid function increases very slowly as depicted. The determines a shortest path from the plurality of paths in
+slowness of the function gives equal chance to every link to accordance with the various aspects and embodiments of the
+accept more load as if the links grow in the same time. In 65 invention. The shortest path is typically the lowest cost path
+other words, the links share almost equally the loads toavoid in accordance with the various aspects and embodiments of
+congestion the invention. The shortest path is typically the lowest delay
+
+
+===== PAGE 13 of 15 =====
+US 11,838,211 B2
+7 8
+
+path, in accordance with the various aspects and embodi- paths in such a way that the traffic load added to each path
+ments of the invention, Ideally, the traflic load travels along _is even further reduced (even more gradual) or slowed down.
+the shortest path. However, sending all the traflic along the At step 610, in accordance with some aspects of the inven-
+shortest path would most like result in a traffic jam on the tion, the system controls distribution of the load on the paths.
+shortest path. Thus, in accordance with the various aspects s by selectively adding traffic load to paths based on the
+and embodiments of the invention, the traflic is distributed availability of each path’s bandwidth. Further, the amount of
+and the traffic load is balanced among the various paths. traffic load added to any one path can be increased or
+
+At step 510 the system balances traffic load among the decreased based on the rate at which the path recovers or
+plurality of paths by gradually increasing traflic load oneach moves the current traflic load it is handling. At step 612, any
+path, At step 512, the system analyzes the traflic load on 10 path that is near overload capacity or conditions, which may
+each path and updates the traffic load information for each result in a trafic jam if additional trafic is distributed to that
+path. At step 514, the system determines if there are more __path, is skipped for traffic load distribution, in accordance
+messages to distribute. If not, then the process ends. If there with one aspect of the invention. Additional message pack-
+are more messages to distribute, the process continues to ets or data packets are not received on the path, which is
+step 516. At step 516, the system analyzes the traflic path 15 near-overload conditions, until the path’s traflic load condi-
+Joad information to determine if any path is near overload tions are reduced. At step 614, if there are no more message
+condition. If so, then at step 518 the system continues to _or data packets to distribute, then the process ends. If there
+gradually distribute the traflic and balance the traffic load _—_are more data packets to distribute, then the process contin-
+among the paths that are not near-overload condition. Then _ues to step 606.
+the process continues to step 512 to re-update the traffic load 20 Some embodiments of physical machines described and
+information based on the most recent (and updated) balanc- claimed herein are programmable in numerous variables,
+ing and distribution of the traflic load. If at step 516 traffic combinations of which provide essentially an infinite variety
+does not need to be reassigned or distributed to different of operating behaviors. Some embodiments of hardware
+paths because the paths are not near-overload condition, then __ description language representations described and claimed
+the process continues to step 520 and the traffic load is 25 herein are configured by software tools that provide numer-
+balanced and gradually distributed. The process continues to. ous parameters, combinations of which provide for essen-
+step 512 to update the traffic load distribution information tially an infinite variety of physical machine embodiments of
+for each path based on the most recent traffic load balancing the invention described and claimed. Methods of using such
+and distribution. In accordance with some aspects of the software tools to configure hardware description language
+invention, the traffic load conditions are constantly chang- 30 representations embody the invention described and
+ing. Thus, while one path may be near-overload condition at claimed. Physical machines, such as semiconductor chips;
+‘one moment in time, that path may not be near-overload hardware description language representations of the logical
+conditions at some later point in time. Thus, the path can or functional behavior of machines according to the inven-
+again receive traflic load because its traflic load information _ tion described and claimed; and one or more non-transitory
+is updated to indicate that the potential traffic jam or 35 computer readable media arranged to store such hardware
+near-overload condition of that path no longer exists. description language representations all can embody
+
+Referring now to FIG. 6, a process 600 is shown for machines described and claimed herein.
+distribution of trafic, which is in the form of data packets or The behavior of either or a combination of humans and
+messages, among multiple paths. At step 602, the system machines; instructions that, if executed by one or more
+gradually distributes data packets or messages among a 40 computers, would cause the one or more computers to
+plurality of paths. The messages are gradually distributed perform methods according to the invention described and
+among the paths to ensure there is load balancing and the claimed; and one or more non-transitory computer readable
+traffic load increases gradually. For example, as discussed, media arranged to store such instructions embody methods
+above with respect to FIG. 3, the value of the sigmoid described and claimed herein. Each of more than one
+function for traffic on a link increases gradually until the 45 non-transitory computer readable medium needed to prac-
+traffic load for the link reaches 0.5. Then the sigmoid tice the invention described and claimed herein alone
+function increases rapidly as indicated by the link weight. embodies the invention.
+Further, the paths are identified or selected to avoid dead- Additionally, it is intended that such equivalents include
+lock. In accordance with various aspects of the invention, both currently known equivalents and equivalents developed
+the system continues to distribute the messages that make up so in the future, i.e., any elements developed that perform the
+the traffic load by gradually building up the traffic on paths same function, regardless of structure. The scope of the
+that can handle additional traffic load. The build-up is invention, therefore, is not intended to be limited to the
+gradually increased to ensure that no one-path is overloaded, exemplary embodiments shown and described herein.
+which delays or avoids traflic jams on overloaded paths. At In accordance with the teachings of the invention, a
+step 606, the system determines, based on continued updated 55 computer and a computing device are articles of manufac-
+traffic load information for each path, if any path is near- ture. Other examples of an article of manufacture include: an
+overload, which could result in a traffic jam on that path. If electronic component residing on a mother board, a server,
+not, then at step 608, the system continues to gradually a mainframe computer, or other special purpose computer
+increase traflic loads on the paths. This analysis is performed each having one or more processors (e.g., a Central Pro-
+for each path being used for load balancing and traflic load. 60 cessing Unit, a Graphical Processing Unit, or a micropro-
+distribution. If at step 606, the system determines that one cessor) that is configured to execute a computer readable
+path is nearing traffic overload conditions (near-overload), program code (e.g.,.an algorithm, hardware, firmware, and/
+which may lead to a traffic jam, then at step 610 the system —_ or software) to receive data, transmit data, store data, or
+controls distribution or gradual distribution of messages perform methods. The article of manufacture (e.g., computer
+among the paths. At step 610, in accordance with one aspect 65 or computing device) includes a non-transitory computer
+of the invention, the system controls distribution of the readable medium or storage that may include a series of
+traflic, such as the messages or data packets, among the instructions, such as computer readable program steps or
+
+
+===== PAGE 14 of 15 =====
+US 11,838,211 B2
+9 10
+code encoded therein. In certain aspects of the invention, the balancing traffic loads among the plurality of paths by
+non-transitory computer readable medium includes one or introducing gradual changes in traffic load on any one
+‘more data repositories. Thus, in certain embodiments that of the plurality of paths;
+are in accordance with any aspect of the invention, computer _—_ updating traffic load for each path of the plurality of paths;
+readable program code (or code) is encoded in a non- Sand
+transitory computer readable medium of the computing rebalancing traffic loads based on the updated traflic load
+device. The processor or a module, in turn, executes the of each path,
+computer readable program code to create or amend an wherein the traffic loads are gradually distributed based
+Fairs 2 ompie iel design using a tool. The term on available capacity of each path thereby preventing
+“module” as used herein may refer fo one or more circus. 1 rae gyertoad on the optimal path, and
+iponents. registers, processors, software subroutines, or wherein the pathfinder module uses a sigmoid function to
+any combination thereof. In other aspects of the embodi- nie
+ments, the creation or amendment of the computer-aided update traffic load for each of the plurality of paths as
+design is implemented as a web-based software application traflic progresses toward the target to generate a plu-
+in which portions of the data related to the computer-aided 1s rality of updated paths with an updated traffic load for
+design or the tool or the computer readable program code are each of the plurality of updated paths.
+received or transmitted to a computing device of a host 2. The method of claim 1, wherein the least latency path
+‘An article of manufacture or system, in accordance with __i8 a shortest path from the initiator to the target.
+various aspects of the invention, is implemented in a variety 3. The method of claim 1 further comprising balancing
+of ways: with one or more distinct processors or micropro- 20 traffic loads among the plurality of updated paths.
+cessors, volatile and/or non-volatile memory and peripherals 4. The method of claim 1 further comprising reassigning
+or peripheral controllers; with an integrated microcontroller, _traflic, when any one of the plurality of updated paths could
+which has a processor, local volatile and non-volatile result in an overloaded updated positive path with a potential
+memory, peripherals and inpuv/output pins; discrete logic traffic jam, intended for the overloaded updated positive path
+which implements a fixed version of the article of manu- 25. to at least one other updated path of the plurality of updated
+facture or system; and programmable logic which imple- paths.
+ments a version of the article of manufacture or system. A system comprising:
+which can be reprogrammed either through a local orremote_an initiator for generating requests;
+interface. Such logic could implement a control system —_a target for generating responses, wherein the requests and
+either in logic or via a set of commands executed by a 30 the responses are traflic that include packets of data;
+processor. an interconnect including a plurality of communication
+‘Accordingly, the preceding merely illustrates the various paths, which includes a least latency communication
+aspects and principles as incorporated in various embodi- path between the initiator and the target, wherein the
+ments of the invention. It will be appreciated that those of interconnect transports requests and responses between.
+ordinary skill in the art will be able to devise various 3s the initiator and the target, respectively, using the
+arrangements, which, although not explicitly described or plurality of communication paths;
+shown herein, embody the principles of the invention and memory for storing pathfinder code; and
+are included within its spirit and scope. Furthermore, all processor in communication with the memory, the
+examples and conditional language recited herein are prin- initiator, the target, and the interconnect, wherein the
+cipally intended to aid the reader in understanding the 40 processor executes the pathfinder code to:
+principles of the invention and the concepts contributed by identify, in the interconnect, a plurality of optimal
+the inventors to furthering the art, and are to be construed as communication paths between the initiator and the
+being without limitation to such specifically recited target from the plurality of communication paths,
+examples and conditions. Moreover, all statements herein through which the traffic can travel, wherein the
+reciting principles, aspects, and embodiments of the inven- 45 plurality of optimal communication paths includes
+tion, as well as specific examples thereof, are intended to the least latency communication path and the plu-
+encompass both structural and functional equivalents rality of optimal communication paths are utilized to
+thereof. Additionally, it is intended that such equivalents avoid a deadlock;
+include both currently known equivalents and equivalents balance traflic, through the interconnect, among the
+developed in the future, i.e., any elements developed that so plurality of optimal communication paths by gradu-
+perform the same function, regardless of structure. ally increasing traffic on any one optimal communi-
+‘The scope of the invention, therefore, is not intended to be cation path selected from the plurality of optimal
+limited to the various aspects and embodiments discussed communication paths thereby delaying a trafic over-
+and described herein. Rather, the scope and spirit of inven- load on any one optimal communication path by
+tion is embodied by the appended claims. 8s gradually increasing traffic load on all of the plurality
+of optimal communication paths; and
+Whaat is claimed is: distribute traffic load among the plurality of optimal
+1. Amethod for managing traffic loads between a plurality communication paths by gradually increasing traflic
+of IP blocks, the method comprising: Joad on any given optimal communication path
+identifying a plurality of paths for propagating messages. 60 based on an updated communication path traffic load
+using an interconnect between two IP blocks, wherein for each optimal communication path of the plurality
+the two IP blocks are an initiator and a target; of optimal communication paths and thereby avoid-
+finding a least latency path from the initiator to the target, ing a traflic overload on any optimal communication
+using a pathfinder module, from the plurality of paths path,
+between the initiator and the target, wherein the least 65 6. The system of claim 5, wherein the least latency
+latency path from the initiator to the target is at least — communication path is a shortest path for traflic traveling
+one optimal path for traflic: between the initiator and the target.
+
+
+===== PAGE 15 of 15 =====
+US 11,838,211 B2
+11 12
+7. The system of claim 5, wherein balanced traffic reduces distributing the plurality of messages on any one path of
+delay caused by traffic jams on any given optimal commu- the set of paths except any path of the set of paths that
+nication path selected from the plurality of optimal commu- is reaching overload capacity due to higher latency in
+nication paths. a . order to prevent the path from having a traffic jam;
+i ee synem ot claim 5, wherein at on each a the 5 updating tralfic load for each path of the set of paths; and
+i of each path, wherein the rebalancing of the traflic
+oy The ainten at a sey tute compete wnormly loads is a gradual distribution, using a sigmoid fune-
+distributing trafic load among the plurality of optimal yo fo" bese oe oie oe low
+communication paths based on the updated communication i She ° hod a ° “0. a pal he path:
+path trafic load, such that only some optimal communica- Hts! ee ey oath the set of paths
+tion paths selected from the plurality of optimal communi- me The aa eee ea iL wherein the least lat h
+cation paths receive additional trallic load based on the 5. 32. ate te le cl ie » Wherein the least latency pal
+updated communication path traffic load. 1 aera thod at claigr 10 farther comprising uniformly
+10. A method for controlling trafic load, which inckudes 4,13, The met of clnim 10 further comprising unifnrnly
+a plurality of messages, distribution, the method comprising: oa ting hee st 7 cd fon q ‘hes ° a wine that
+gradually distributing the plurality of messages amonga ©! ma ane ot 7 sereet from the set of paths receive
+set of paths selected from a plurality of paths inamesh —™ ee ho os tim 10 farth .
+interconnect, in order to delay traffic jam on any one 29 , 14 The method of claim 10 further comprising reassign-
+path selected from the set of paths; ing traffic, when any one path of the set of paths could result
+controlling the gradual distribution of the plurality of i @f overloaded updated positive path with a potential
+message among the set of paths so that each path ofthe allie jam, intended forthe overloaded updated positive path
+set of paths is utilized up to near-overloaded condition _ © at least one other path of the set of paths.
+based on latency; wee ee

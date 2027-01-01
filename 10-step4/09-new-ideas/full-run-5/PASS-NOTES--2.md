@@ -1,0 +1,22 @@
+# pass notes (run record)
+
+re-read at start and before this note: 1,194,808 bytes, mode 600, prefix SHA256 starts 0f00754606db25e0, last entry (no new entry; no engine-movement answer in the log yet). Combine input = every entry through the latest (same combine as).
+
+## Built and executed this pass (new files only)
+- step4/ideas-/models_.py: 33 idea models (hull shape with two geometry metrics, surface texture ITTC-1978, roll control, depth below waves, layered containment, code entry, delivery time, storm placement, cooling media, fin shape, beam optics with focus / catch / refocus walks, absorbing layers, pinholes, lane layouts incl. zigzag, energy carriers, compartments, hollow vs solid, supports, keels, hull openings, throughput, link loss, IR signature, return options, doors, laser timing, sensing media, time-out, leaks, burst duty, modules, mass placement, conductivity, convection orientation, loop shape, queue, buffer, bit errors, recapture (Carnot), insulation, channels, feature resolution, wave barriers, dispersal, clusters, storm fields, cold store, fouling, launch share, drain, shell, size, optical media, lattice, rocket walk links). Public constants are labelled PUBLIC in each model.
+- step4/ideas-/line_map_.txt + run_ideas_.py -> IDEA-RANKS-.json: all 359 distinct option lines of the not-held rows (587 row-lines) read one by one: 207 ranked on their idea model, 7 walked as SWEEP (links to the wall / engines-per-hole / diameter walks), 2 ranked by the direction in the words, 131 recorded as lines with no design alternative in them (questions, instructions, remarks, fragments), 12 relay / record text. Pass 2 re-run: 0 of 359 P / rank changes.
+- extras_.py -> IDEA-RANKS-EXTRA-.json: item models for battery+capacitor hybrid (store mass over walked energy and peak), liquid-salt desiccant + evaporative (wet-bulb), hunger in place (the two-way switch); the boats / ships / barges line and the two rocket-height lines ranked (volume vs whole-vehicle stiffness, both reported, nothing locked); creature-module penalty and hull-crawler walks.
+- walks_.py -> WALKS-.json: the 34 remaining optional-chosen values walked with stops from physics and the words ("all mats" -> all listed materials, PUBLIC properties; fin efficiency; 150 C PUBLIC silicon limit; 95 C stack limit; Carnot; shares 0..1; 24 h/day cap; price placeholders per the words; PUBLIC historical rate ranges). Ship speed: the ship words give no speed number; walked from rest through the PUBLIC hump marker (~0.4-0.5) to 1.0; not the, not locked.
+- item_models_.py -> ITEM-MODELS-.json: 19 rows now have item models from their own words; 10 rows recorded as a name / rule / record / statement (no physical model applies); 4 rows stay needs_sim (the number not in the words).
+- step4/gap_ledger_.py -> GAP-LEDGER-.json/.md, QUESTIONS-HINT-FREE-.md; audit files INCLUSION-MATRIX / SIM-COVERAGE / NO-MISSES / SKIPPED-AND-LOW-RANKED -.
+
+## Ledger result (GAP-LEDGER-)
+47 not-held rows marked candidate at the ceiling on paper (parent to verify); 12 not-held rows open; 8 held rows run and stay held.
+Open rows and exact reasons: INV036, INV119, INV186, INV318, INV393 - FAIL physics verdict kept visible (no fix invented); INV395, INV397, INV398 - engine thrust / mass / Isp are the numbers (needs_sim); INV398 also 9 engine lines at the edge of the open range (hole fill still climbs at 60 engines per hole; engine size vs hole size is not in the words; nothing locked); INV058 - nozzle concept, same engine numbers; INV049 - the BA seed crystal has no numbers in the words; INV329 - creature-form combo bodies have no model variable in the words; INV294 - sealed row, named only, no sim serves it.
+
+## Judgments the parent should check (they changed ledger counts)
+- 131 lines classed "no design alternative" and 12 relay / record lines (list with the reason for each: IDEA-RANKS-.json).
+- 10 rows classed name / rule / record (ITEM-MODELS-.json 'not_a_device_row').
+- One record-only pointer (organizers) counted as executed because its physics sim with the same serves executed.
+- Rows cite whole messages, so some lines are ranked under rows they do not belong to (for example ship lines under the lanes row); the rank is the same model result either way.
+- Many ties remain where the first-order model cannot tell options apart (single layer types, texture kinds, mags / fields / ion); ties are reported as tied, not ordered.

@@ -1,0 +1,629 @@
+{
+ "title": "PUBLIC VIRTUAL-BENCH results (DRAFT, not posted)",
+ "statement": "The twins validate design and sensitivity, not new physics.",
+ "look_elsewhere_total": 15063,
+ "z_local_for_5sigma_global": 6.611438033303496,
+ "p_local": 1.9030221842797346e-11,
+ "setups": [
+  {
+   "name": "NG15 spectral pipeline (PUMP-ECHO real-data leg)",
+   "kind": "real-data",
+   "json": "digital-twins/twin-results/pump_echo.json",
+   "calibration": {
+    "status": "CALIBRATED",
+    "target": "NANOGrav 15-yr GWB paper (Agazie et al. 2023 ApJL 951 L8): free-gamma A = 6.4 +4.2/-2.7 e-15, gamma = 3.2 +-0.6; fixed 13/3 A = 2.4 +0.7/-0.6 e-15 (90%)",
+    "twin_key": [
+     "fits",
+     "30f_fs{hd}_ceffyl"
+    ],
+    "note": "max-likelihood vs posterior median; agreement test = inside the published 90% interval",
+    "result": {
+     "twin_free_A": 7.062434603645227e-15,
+     "twin_free_gamma": 3.1216361684966474,
+     "twin_fixed13_3_A": 2.6959224115884868e-15,
+     "published_free_A": "6.4 +4.2/-2.7 e-15",
+     "published_gamma": "3.2 +-0.6",
+     "published_fixed_A": "2.4 +0.7/-0.6 e-15",
+     "inside_published_90pct": true
+    }
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "NG15 anisotropy pipeline (GW-PATCH real-data leg)",
+   "kind": "real-data",
+   "json": "digital-twins/twin-results/gw_patch.json",
+   "calibration": {
+    "status": "QUALITATIVE",
+    "target": "Agazie et al. 2023 ApJL 956 L3 Fig. radiometer map (hot region near RA ~5 h, Dec ~-20 deg read off the published figure)",
+    "note": "digitized map reproduces the published figure by construction; no noise covariance"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "MIRROR-LIGHT light-shining-through-wall (LSW) twin",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/mirror_light.json",
+   "calibration": {
+    "status": "CALIBRATED (floor ratio 0.998 to the vector-digitised ALPS I Fig. 5 floor 2.911e-7; curve shape within [0.975,1.046] over 0.105-0.66 meV, not reproduced above ~0.7 meV)",
+    "target": "ALPS I (Ehret et al. 2010 PLB 689 149) Table-1 probability limits 1.14e-25 to 10.8e-25 (95%) -> chi floor 2.9e-7; ALPS II (arXiv:2512.14110) eps < 2.0e-7 not reproduced (cavity twin UNCALIBRATED)",
+    "note": "twin chi floor 3.4e-7 vs published ~2e-7 (factor 1.7; exact curve not digitized)",
+    "result": {
+     "target": "ALPS I (Ehret et al. 2010, arXiv:1004.1313) Fig. 5 hidden-photon floor, vector-digitised: 2.911e-07",
+     "twin_chi_at_optimal_mass": 2.9053350078892907e-07,
+     "ratio_twin_over_published": 0.9980539360664,
+     "status": "CALIBRATED (floor + smooth-region shape): floor ratio 0.998; over 0.105-0.66 meV (29 digitised points) the twin curve is within [0.975, 1.046] of the digitised Fig. 5 curve (median 1.014) with no fitted parameter (wavelength and tube lengths come from the paper). Above ~0.7 meV the twin lies above the published limit (which combines several data sets and gas pressures, not modelled) and its oscillation peaks are not reproduced. CORRECTION: an earlier version compared the magnet-on rows only to an unsourced '~2e-7' (ratio 1.7); withdrawn."
+    }
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": 2.9053350078892907e-07,
+    "WORST": 5.097132734541368e-07,
+    "NORMAL": 3.5975240243179453e-07,
+    "BEST": null,
+    "status": "SCORED from sourced ALPS I configuration rows (chi at optimal mass, 95% CL, ~2 sigma one-sided, not global 5 sigma); BEST NOT SCORED (no sourced spec)",
+    "counter": "P limit ~ 1/sqrt(T) for background-limited counting -> chi ~ T^(-1/8): 16x longer integration lowers chi by 16^(-1/8) = 0.71 (standard scaling)"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "MINI-INFLATE ring BEC (ANALOG)",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/mini_inflate.json",
+   "calibration": {
+    "status": "CALIBRATED-SCALING",
+    "target": "Eckel et al. 2018 PRX 8 021021: R_i 11.3(4) um, R_f 46.4(1.4) um, v_p ~1.3 c, w_i/w_f ~ a^(9/7)",
+    "note": "exponent set from the published expectation; Hubble-friction amplitude and pair numbers not calibrated",
+    "result": {
+     "target": "Eckel et al. 2018 PRX 8 021021 Fig. 2c: w_i/w_f vs a follows a^(9/7)",
+     "twin_ratio_at_a": 6.147633609344342,
+     "a": 4.106194690265487,
+     "expected": 6.147633609344343,
+     "status": "CALIBRATED (scaling exponent set from the published expectation; amplitude/Hubble-friction not calibrated)"
+    }
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "CLACKER cradle/FPUT chain (ANALOG)",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/clacker_bench.json",
+   "calibration": {
+    "status": "QUALITATIVE",
+    "target": "Fermi, Pasta, Ulam 1955 (LA-1940) recurrence; Zabusky & Kruskal 1965 PRL 15 240",
+    "note": "near-recurrence reproduced (mode-1 returns to 0.90); published recurrence time not checked"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "DENT-SEESAW sideband (ANALOG + lab line)",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/dent_seesaw.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "Brack et al. 2023 Commun. Phys. (ETH dynamic gravitational coupling between resonators)"
+   },
+   "MDC_global5_paper": 0.014793218997537893,
+   "MDE_local5": 0.01118759559041519,
+   "four_number": {
+    "PAPER": 0.014793218997537893,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   },
+   "counter_integration_x4": 0.0073966094987689465
+  },
+  {
+   "name": "CLOCK-ENTANGLE polarisation-tag analog",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/clock_entangle.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "Margalit et al. 2015 Science (clock-interferometer visibility; verified earlier in run)"
+   },
+   "MDC_global5_paper": 14.545163673267691,
+   "MDE_local5": 11.0,
+   "note": "nonlinear observable: linear z-scaling is approximate",
+   "four_number": {
+    "PAPER": 14.545163673267691,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   },
+   "counter_integration_x4": 7.2725818366338455
+  },
+  {
+   "name": "QUANTUM-FISSION / FOAM two-channel cross-spectrum",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/quantum_fission.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "Fermilab Holometer null (Chou et al. 2016 PRL 117 111102; 2017) - published spectral floor not yet reproduced"
+   },
+   "MDC_global5_paper": 0.11734512988711802,
+   "MDE_local5": 0.08874402913255841,
+   "four_number": {
+    "PAPER": 0.11734512988711802,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   },
+   "counter_integration_x4": 0.05867256494355901
+  },
+  {
+   "name": "DRIVE-RESPONSE lock-in",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/noise_blind.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "none named in class yet (any published lock-in null with the same noise model)"
+   },
+   "MDC_global5_paper": 0.014783624871494136,
+   "MDE_local5": 0.011180339887498949,
+   "four_number": {
+    "PAPER": 0.014783624871494136,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   },
+   "counter_integration_x4": 0.007391812435747068
+  },
+  {
+   "name": "noise-variance lock-in",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/noise_blind.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "-"
+   },
+   "MDC_global5_paper": 0.005466718335942065,
+   "MDE_local5": 0.004134288416835198,
+   "four_number": {
+    "PAPER": 0.005466718335942065,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   },
+   "counter_integration_x4": 0.0027333591679710324
+  },
+  {
+   "name": "SPLIT-TIMING remote-shift test (GRAVITON-TRAP)",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/graviton_trap.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "no hardware result in class (no-signalling is untested in this form); Donadi et al. 2021 / Helou et al. 2017 bound collapse noise, not remote splits"
+   },
+   "MDC_global5_paper": 0.9348573379091143,
+   "four_number": {
+    "PAPER": 0.9348573379091143,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   },
+   "counter_integration_x4": 0.46742866895455715
+  },
+  {
+   "name": "GRAVITON-TRAP route 1 (stimulated absorption)",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/graviton_trap.json",
+   "calibration": {
+    "status": "FORMULA-CHECK",
+    "target": "Tobar et al. 2024 Nat. Commun. 15 7229 worked example (1800 kg Al, h=5e-22 -> ~1 Hz); no hardware exists"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "GRAVITON-TRAP route 2 (gravity-mediated entanglement)",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/graviton_trap.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "no hardware result exists (Bose et al. 2017 proposal)"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "GRAVITON-TRAP route 3 (short-range force)",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/graviton_trap.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "Eot-Wash short-range limit (Lee et al. 2020 PRL 124 101101, FM) - not reproduced"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "mini-haloscope (WAVE-DM-RIDE)",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/wave_dm_ride.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "ADMX limits (Du et al. 2018 PRL 120 151301, FM) - not reproduced"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "NUCLEAR-HAND NMR / DTC twin",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/time_crystal_analog.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "Rovny, Blum & Barrett 2018 PRL 120 180603 / Pal et al. 2018 (FM) - qualitative period-2 only"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "COIL-LOOP / WALKER-DRIVE",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/walker_drive.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "walking-droplet literature (Couder/Fort; FM)"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "LOCKSTEP",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/lockstep.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "-"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "JITTER-GRID",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/jitter_grid.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "-"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "FOAM-REVERSE",
+   "kind": "bench",
+   "json": "digital-twins/twin-results/foam_reverse.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "Holometer (as above)"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "SHADOW-GRAVITON siren forecast",
+   "kind": "forecast",
+   "json": "digital-twins/twin-results/shadow_graviton.json",
+   "calibration": {
+    "status": "UNCALIBRATED",
+    "target": "GWTC-3 siren pipeline (Abbott et al. 2023 ApJ 949 76) - not reproduced"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": null,
+    "WORST": null,
+    "NORMAL": null,
+    "BEST": null,
+    "status": "NOT SCORED: no sourced worst/normal/best instrument specs (noise, isolation, temperature, duty) recorded for this setup; physical constants and hypothesis couplings are never varied"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "LIMB-LOCK limb-beam twin (GR deflection/Shapiro + LRI noise)",
+   "kind": "forecast",
+   "json": "digital-twins/twin-results/limb_lock.json",
+   "calibration": {
+    "status": "CALIBRATED-SCALING",
+    "target": "Cassini gamma-1 = (2.1 +- 2.3)e-5 (Bertotti, Iess & Tortora 2003): sigma_gamma = (1+gamma) sigma_y / y_peak = 2.0e-5 from the published noise and peak (secondary slide figures); LRI estimator recovers 1 nm/rtHz",
+    "note": "formula-level calibration; no hardware reproduced"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": 6.819052955277643e-06,
+    "WORST": 0.0005455242364222115,
+    "NORMAL": 6.819052955277644e-05,
+    "BEST": 2.0457158865832927e-06,
+    "status": "SCORED on sourced GRACE-FO LRI noise levels only (Abich et al. 2019: PAPER 1 nm/rtHz, WORST 80 nm/rtHz requirement, NORMAL 10 nm/rtHz at 40 mHz, BEST 0.3 nm/rtHz at 1 Hz); quantity = 5-sigma fractional change of the GR limb-path signal; idealised (no orbit-determination error, no atmosphere)"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "BOUNCE-BACK-GRAVITY LLR equivalence-principle twin",
+   "kind": "forecast",
+   "json": "digital-twins/twin-results/bounce_steady.json",
+   "calibration": {
+    "status": "CALIBRATED-SCALING",
+    "target": "Hofmann & Muller 2018: Delta(mg/mi)_EM = (-3 +- 5)e-14 (20,856 normal points); Hannover 2020: (-2.1 +- 2.4)e-14",
+    "note": "ONE free parameter (sigma_eff = 15 cm) reproduces the order of magnitude: not an independent test; statistics-only 2 cm would give 7e-15"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": 2.5140702611280807e-13,
+    "WORST": 5.028140522256161e-13,
+    "NORMAL": 8.380234203760269e-14,
+    "BEST": 1.676046840752054e-14,
+    "status": "SCORED on ranging precision per normal point only (PAPER = calibrated 15 cm; WORST/NORMAL/BEST CHOSEN 30/5/1 cm, BEST ~ APOLLO-class FM) with N = 20,856 normal points (Hofmann & Muller 2018); 5-sigma local on Delta(mg/mi)"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  },
+  {
+   "name": "STEADY-STREAM LRI narrow-line twin (+ LISA forecast)",
+   "kind": "forecast",
+   "json": "digital-twins/twin-results/bounce_steady.json",
+   "calibration": {
+    "status": "CALIBRATED-SCALING",
+    "target": "GRACE-FO LRI noise ~1 nm/rtHz above 100 mHz (Abich et al. 2019): Welch estimator recovers 1.0 nm/rtHz from injected white noise",
+    "note": "noise level is the published input, so this checks the pipeline only; REAL GRACE-FO L1B data NOT reached (PO.DAAC login 401, GFZ ISDC unreachable)"
+   },
+   "MDC_global5_paper": null,
+   "note": "no linear-estimator sigma in the twin output: MDC extractor PENDING (see twin JSON for injection-recovery tables)",
+   "four_number": {
+    "PAPER": 2.4056261216234407e-11,
+    "WORST": 1.9245008972987524e-09,
+    "NORMAL": 2.4056261216234405e-10,
+    "BEST": 7.216878364870322e-12,
+    "status": "SCORED on sourced GRACE-FO LRI noise levels (Abich et al. 2019) for a 1-day coherent line, metres; LISA 15 pm/rtHz 1-yr line forecast is in the JSON (requirement, flat model)"
+   },
+   "false_alarm": {
+    "global_design": 2.866515718791933e-07,
+    "per_test_local": 1.9030221842797346e-11
+   }
+  }
+ ],
+ "real_data_legs": [
+  [
+   "DARK-GEARS / LDDE / CLACKER-cosmo",
+   "DESI DR2 BAO + Pantheon+ (STAT+SYS) + compressed Planck CMB + S8 (DES Y6, KiDS-Legacy, HSC Y3) + BOSS/eBOSS fsigma8"
+  ],
+  [
+   "PUMP-ECHO",
+   "NANOGrav 15-yr HD and CURN free spectra (ceffyl KDE, Zenodo 8060824)"
+  ],
+  [
+   "GW-PATCH",
+   "NANOGrav 15-yr radiometer maps (digitized) x 2MRS (Huchra et al. 2012)"
+  ],
+  [
+   "SHADOW-GRAVITON",
+   "GW170817 bright siren H0 and GWTC-3 dark-siren H0 (published summaries)"
+  ],
+  [
+   "MIRROR-STARS",
+   "Gaia DR3 gaia_source within 100 pc (live ADQL faint-blue box, 57 quality-cut candidates) cross-matched with eROSITA-DE DR1 eRASS1 and ROSAT 2RXS via HEASARC TAP: 0 matches in both"
+  ],
+  [
+   "LATTICE-CHECK",
+   "Pierre Auger Observatory open data: 109 highest-energy SD events (E 46-166 EeV), analytic exposure"
+  ],
+  [
+   "MOON-SONG",
+   "Apollo 12 PSE short-period MHZ/MH1 1969-11-20 (LM impact) + lunar event catalog 1969-77 (IRIS/PDS mirrors)"
+  ],
+  [
+   "PTA-SPECTRA",
+   "EPTA DR2 hd_fs/hd_pl chains (Zenodo 8091568, CC-BY 4.0; 4 data sets), IPTA DR2 free_spec_CP chain (Zenodo 5787557), PPTA DR3 CURN free-spectrum chain (public GitHub); power-law fits via independent-bin KDE: EPTA CALIBRATED, IPTA consistent, PPTA UNCALIBRATED"
+  ],
+  [
+   "LIMB-LOCK",
+   "COSMIC-2 CDAAC atmPrf bending angles, day 2026/300, 112 profiles (first 40 MB of tarball)"
+  ],
+  [
+   "HIDDEN-COUNT",
+   "Published Neff/BBN numbers: Planck 2018, ACT DR6, PDG 2025 BBN (no new data)"
+  ],
+  [
+   "WAVE-RIDE",
+   "Fermi GBM NaI photons of GRB 090510"
+  ],
+  [
+   "WAVE-DM-RIDE / EMERGENT-SPACE / SPIN-TIMING",
+   "SPARC rotation curves, KiDS-1000 lensing RAR, ATNF pulsars (earlier passes)"
+  ]
+ ],
+ "trust_anchor": "Combination: (1) NG15 spectral pipeline reproduces the published NANOGrav 15-yr amplitude and slope inside their 90% intervals (CALIBRATED); (2) MIRROR-LIGHT LSW twin reproduces the ALPS I hidden-photon floor within a factor 1.7 (CALIBRATED, approximate); (3) MINI-INFLATE ring-BEC twin uses and reproduces Eckel et al. 2018 geometry/timing numbers (CALIBRATED-SCALING); plus LLR / Cassini / GRACE-FO LRI scaling checks (CALIBRATED-SCALING, one free parameter or published-noise inputs)"
+}

@@ -1,0 +1,98 @@
+{
+ "label": "PRIVATE twin only. HoldGate chain vs generic boxcar vs none.",
+ "arms": [
+  {
+   "arm": "A",
+   "events_offered": 651.4666666666667,
+   "yield_kept": 568.3333333333334,
+   "kept_fraction": 0.8723905034793287,
+   "dropped_fraction": 0.12760949652067133,
+   "mean_latency_s": 0.0,
+   "MDE_5sigma_abs": 0.21017139748609823,
+   "MDE_rel_to_A": 1.0,
+   "null_z_sd": 1.1204129587526725,
+   "null_false_alarm_z3": 0.03333333333333333
+  },
+  {
+   "arm": "B",
+   "events_offered": 651.4666666666667,
+   "yield_kept": 556.4333333333333,
+   "kept_fraction": 0.8541240278346295,
+   "dropped_fraction": 0.14587597216537052,
+   "mean_latency_s": 0.0,
+   "MDE_5sigma_abs": 0.019484204037610798,
+   "MDE_rel_to_A": 0.09270625913261855,
+   "null_z_sd": 0.9539074705834457,
+   "null_false_alarm_z3": 0.0
+  },
+  {
+   "arm": "C",
+   "events_offered": 651.4666666666667,
+   "yield_kept": 649.1666666666666,
+   "kept_fraction": 0.996469504707327,
+   "dropped_fraction": 0.0035304952926730193,
+   "mean_latency_s": 0.04030891197317983,
+   "MDE_5sigma_abs": 0.018065697398307698,
+   "MDE_rel_to_A": 0.08595697423338802,
+   "null_z_sd": 1.0528693496616788,
+   "null_false_alarm_z3": 0.0
+  }
+ ],
+ "latch_memory_correlation_null": [
+  {
+   "rho": 0.0,
+   "null_z_sd": 1.0078852997555359,
+   "false_alarm_z3": 0.0
+  },
+  {
+   "rho": 0.1,
+   "null_z_sd": 1.0548567618558422,
+   "false_alarm_z3": 0.0033333333333333335
+  },
+  {
+   "rho": 0.3,
+   "null_z_sd": 1.2965914542337145,
+   "false_alarm_z3": 0.013333333333333334
+  },
+  {
+   "rho": 0.6,
+   "null_z_sd": 2.026312297684616,
+   "false_alarm_z3": 0.13666666666666666
+  }
+ ],
+ "reading": "In the twin the generic gate supplies the large per-event SNR gain (about x10); the HoldGate adds YIELD: the single-slot recorder drops events during bursts, the per-tooth latch plus store/release recovers most of them (kept fraction in the table), at the cost of latency and a memory-correlation risk (if stale held values repeat, the null z spread widens: block-shuffle or per-event timestamps must be used). It does not raise the physical event rate and gives no discovery by itself. Reduced duty is an ASSUMPTION lever on heating (0.35 duty), not validated. Load sweep: the benefit grows with offered load and vanishes at low load; at very high load the kept fraction falls again (queue depth, recorder service rate), so the ceiling is the recorder service rate and queue depth, not the gate.",
+ "load_sweep": [
+  {
+   "rate_mult": 0.25,
+   "B_kept_fraction": 0.9529993815708102,
+   "B_yield": 154.1,
+   "C_kept_fraction": 0.9987631416202846,
+   "C_yield": 161.5,
+   "MDE_ratio_C_over_B": 0.9768211538267727
+  },
+  {
+   "rate_mult": 1,
+   "B_kept_fraction": 0.8438504236050248,
+   "B_yield": 577.7,
+   "C_kept_fraction": 0.9962021618463336,
+   "C_yield": 682.0,
+   "MDE_ratio_C_over_B": 0.920362672363646
+  },
+  {
+   "rate_mult": 3,
+   "B_kept_fraction": 0.6875748144601389,
+   "B_yield": 1436.0,
+   "C_kept_fraction": 0.9036150347139095,
+   "C_yield": 1887.2,
+   "MDE_ratio_C_over_B": 0.8723047874575034
+  },
+  {
+   "rate_mult": 10,
+   "B_kept_fraction": 0.4933144843022913,
+   "B_yield": 3350.0,
+   "C_kept_fraction": 0.7172056311480237,
+   "C_yield": 4870.4,
+   "MDE_ratio_C_over_B": 0.8293542759953042
+  }
+ ]
+}

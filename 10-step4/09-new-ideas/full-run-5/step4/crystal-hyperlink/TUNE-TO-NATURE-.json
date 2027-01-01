@@ -1,0 +1,645 @@
+{
+  "what": " TUNE-TO-NATURE layer on the RESONANCE scan (the-OPEN)",
+  "the": "\" universal \" (log: unverisal)",
+  "precedent_PUBLIC": "Johannes Kepler, Harmonices Mundi (1619): planetary motions assigned to musical intervals. Some of that was numerology; some ratios later showed up as real resonances (the Laplace 1:2:4 chain is the honest later descendant, not Kepler's scale). This layer does the honest version: tune the knobs to measured natural rhythms and their small-integer harmonics, then test the leftover.",
+  "references": [
+    {
+      "name": "Schumann F1 fundamental",
+      "Hz": 7.83,
+      "period": 0.1277,
+      "source": "long-term measured average ~7.83 Hz (Balser & Wagner 1960 class; BBC Sky at Night overview 2026-10-05; Price, Lightning Electromagnetics). Ideal lossless-cavity formula c/(2 pi a)*sqrt(n(n+1)) gives 10.6 Hz; losses pull the measured peak down ~20-25%. The peak wanders by a few tenths of a Hz."
+    },
+    {
+      "name": "Schumann F2",
+      "Hz": 14.3,
+      "period": 0.06993,
+      "source": "same measured-average set: 14.3 Hz"
+    },
+    {
+      "name": "Schumann F3",
+      "Hz": 20.8,
+      "period": 0.04808,
+      "source": "same: 20.8 Hz"
+    },
+    {
+      "name": "Schumann F4",
+      "Hz": 27.3,
+      "period": 0.03663,
+      "source": "same: 27.3 Hz"
+    },
+    {
+      "name": "Schumann F5",
+      "Hz": 33.8,
+      "period": 0.02959,
+      "source": "same: 33.8 Hz"
+    },
+    {
+      "name": "solar p-mode envelope nu_max",
+      "Hz": 0.0031,
+      "period": 322.6,
+      "source": "the \"5-minute\" oscillation is a broad p-mode envelope peaking near 3.1 mHz (period ~5.4 min), not a single line (Leighton, Noyes & Simon 1962; Claverie et al. 1979). nu_max: GONG 3138+/-2 uHz, BiSON 3169+/-2 uHz, VIRGO 3085+/-4 uHz (Howe et al. / Chaplin et al., MNRASL 2020, 25 yr Sun-as-a-star). Large separation Delta-nu ~135 uHz. Used here: 3.10 mHz as the envelope peak, with those measured nu_max values as the range."
+    },
+    {
+      "name": "sidereal day",
+      "Hz": 1.161e-05,
+      "period": 86160.0,
+      "source": "IAU / IERS mean sidereal day 23 h 56 m 4.0905 s = 86164.0905 s"
+    },
+    {
+      "name": "mean solar day",
+      "Hz": 1.157e-05,
+      "period": 86400.0,
+      "source": "SI / IERS: 86400 s mean solar day"
+    },
+    {
+      "name": "lunar synodic month",
+      "Hz": 3.919e-07,
+      "period": 2551000.0,
+      "source": "mean synodic month 29.530588853 d (Meeus / IAU astro constants)"
+    },
+    {
+      "name": "M2 principal lunar tide",
+      "Hz": 2.236e-05,
+      "period": 44710.0,
+      "source": "standard tidal harmonic constituent M2, 12.4206012 h (IHO / IERS tidal potential)"
+    },
+    {
+      "name": "S2 principal solar tide",
+      "Hz": 2.315e-05,
+      "period": 43200.0,
+      "source": "tidal constituent S2, 12.000 h exactly (solar)"
+    },
+    {
+      "name": "K1 luni-solar diurnal tide",
+      "Hz": 1.161e-05,
+      "period": 86160.0,
+      "source": "tidal constituent K1, 23.9344694 h (one sidereal day)"
+    },
+    {
+      "name": "O1 principal lunar diurnal tide",
+      "Hz": 1.076e-05,
+      "period": 92950.0,
+      "source": "tidal constituent O1, 25.8193417 h"
+    },
+    {
+      "name": "tropical year",
+      "Hz": 3.169e-08,
+      "period": 31560000.0,
+      "source": "mean tropical year 365.24219 d (IAU)"
+    },
+    {
+      "name": "anomalistic year (perihelion to perihelion)",
+      "Hz": 3.169e-08,
+      "period": 31560000.0,
+      "source": "mean anomalistic year 365.259636 d; perihelion epoch from USNO 2027-01-03 02:33 UTC"
+    },
+    {
+      "name": "Io mean motion",
+      "Hz": 6.542e-06,
+      "period": 152900.0,
+      "source": "Galilean satellite Io, sidereal period 1.769137 d (JPL / IAU), Laplace 1:2:4 chain"
+    },
+    {
+      "name": "Europa mean motion",
+      "Hz": 3.259e-06,
+      "period": 306800.0,
+      "source": "Europa 3.551181 d"
+    },
+    {
+      "name": "Ganymede mean motion",
+      "Hz": 1.618e-06,
+      "period": 618200.0,
+      "source": "Ganymede 7.154553 d"
+    },
+    {
+      "name": "Jupiter sidereal orbit",
+      "Hz": 2.671e-09,
+      "period": 374300000.0,
+      "source": "Jupiter sidereal period 4332.589 d (JPL DE / IAU)"
+    }
+  ],
+  "knobs": [
+    {
+      "name": "5.82 relax MHz",
+      "Hz": 5820000.0,
+      "band": "RF"
+    },
+    {
+      "name": "5.82 relax Hz",
+      "Hz": 5.82,
+      "band": "ELF"
+    },
+    {
+      "name": "anti-frequency",
+      "Hz": 7.83,
+      "band": "ELF / audio, can be set to a line or its harmonic"
+    },
+    {
+      "name": "anti-light (optical carrier proxy, 532 nm)",
+      "Hz": 563533834586466.1,
+      "band": "optical; \"anti-light\" is phase / helicity / dark-port, not a retune of the colour unless specified"
+    },
+    {
+      "name": "capsule / rack magnet drive",
+      "Hz": 10.0,
+      "band": "lab drive / spin (vortex, capsule)"
+    },
+    {
+      "name": "qubit / chip clock",
+      "Hz": 5000000000.0,
+      "band": "GHz qubit / clock; a natural rhythm is a MODULATION of this carrier, not a retune of the 5 GHz itself"
+    }
+  ],
+  "scan": {
+    "n_reference_rhythms": 19,
+    "n_knobs": 6,
+    "n_ratios": 44,
+    "n_tune_targets": 5016,
+    "seven_step_in_tune_count": 19,
+    "seven_step_in_tune": [
+      {
+        "knob": "5.82 relax Hz",
+        "ref": "Schumann F1 fundamental",
+        "ratio": "3:4",
+        "target_Hz": 5.873,
+        "nearest": {
+          "step": "+0.07",
+          "value_Hz": 5.89,
+          "rel_err": 0.00298,
+          "in_tune": true
+        },
+        "band": "ELF",
+        "exact_tune_Hz": 5.873
+      },
+      {
+        "knob": "5.82 relax Hz",
+        "ref": "Schumann F1 fundamental",
+        "ratio": "5:6",
+        "target_Hz": 6.525,
+        "nearest": {
+          "step": "+0.7",
+          "value_Hz": 6.52,
+          "rel_err": 0.0007663,
+          "in_tune": true
+        },
+        "band": "ELF",
+        "exact_tune_Hz": 6.525
+      },
+      {
+        "knob": "5.82 relax Hz",
+        "ref": "Schumann F2",
+        "ratio": "2:7",
+        "target_Hz": 4.086,
+        "nearest": {
+          "step": "/1.42857",
+          "value_Hz": 4.074,
+          "rel_err": 0.002867,
+          "in_tune": true
+        },
+        "band": "ELF",
+        "exact_tune_Hz": 4.086
+      },
+      {
+        "knob": "5.82 relax Hz",
+        "ref": "Schumann F3",
+        "ratio": "2:5",
+        "target_Hz": 8.32,
+        "nearest": {
+          "step": "x1.42857",
+          "value_Hz": 8.314,
+          "rel_err": 0.0006868,
+          "in_tune": true
+        },
+        "band": "ELF",
+        "exact_tune_Hz": 8.32
+      },
+      {
+        "knob": "5.82 relax Hz",
+        "ref": "Schumann F3",
+        "ratio": "4:1",
+        "target_Hz": 83.2,
+        "nearest": {
+          "step": "x14.2857",
+          "value_Hz": 83.14,
+          "rel_err": 0.0006868,
+          "in_tune": true
+        },
+        "band": "ELF",
+        "exact_tune_Hz": 83.2
+      },
+      {
+        "knob": "5.82 relax Hz",
+        "ref": "Schumann F5",
+        "ratio": "6:5",
+        "target_Hz": 40.56,
+        "nearest": {
+          "step": "x7",
+          "value_Hz": 40.74,
+          "rel_err": 0.004438,
+          "in_tune": true
+        },
+        "band": "ELF",
+        "exact_tune_Hz": 40.56
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F1 fundamental",
+        "ratio": "1:7",
+        "target_Hz": 1.119,
+        "nearest": {
+          "step": "/7",
+          "value_Hz": 1.119,
+          "rel_err": 0.0,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 1.119
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F1 fundamental",
+        "ratio": "7:1",
+        "target_Hz": 54.81,
+        "nearest": {
+          "step": "x7",
+          "value_Hz": 54.81,
+          "rel_err": 0.0,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 54.81
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F1 fundamental",
+        "ratio": "7:10",
+        "target_Hz": 5.481,
+        "nearest": {
+          "step": "/1.42857",
+          "value_Hz": 5.481,
+          "rel_err": 0.0,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 5.481
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F1 fundamental",
+        "ratio": "10:7",
+        "target_Hz": 11.19,
+        "nearest": {
+          "step": "x1.42857",
+          "value_Hz": 11.19,
+          "rel_err": 0.0,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 11.19
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F2",
+        "ratio": "1:2",
+        "target_Hz": 7.15,
+        "nearest": {
+          "step": "-0.7",
+          "value_Hz": 7.13,
+          "rel_err": 0.002797,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 7.15
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F3",
+        "ratio": "3:8",
+        "target_Hz": 7.8,
+        "nearest": {
+          "step": "-0.007",
+          "value_Hz": 7.823,
+          "rel_err": 0.002949,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 7.8
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F3",
+        "ratio": "5:7",
+        "target_Hz": 14.86,
+        "nearest": {
+          "step": "+7",
+          "value_Hz": 14.83,
+          "rel_err": 0.001827,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 14.86
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F4",
+        "ratio": "1:5",
+        "target_Hz": 5.46,
+        "nearest": {
+          "step": "/1.42857",
+          "value_Hz": 5.481,
+          "rel_err": 0.003846,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 5.46
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F4",
+        "ratio": "2:1",
+        "target_Hz": 54.6,
+        "nearest": {
+          "step": "x7",
+          "value_Hz": 54.81,
+          "rel_err": 0.003846,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 54.6
+      },
+      {
+        "knob": "anti-frequency",
+        "ref": "Schumann F4",
+        "ratio": "2:7",
+        "target_Hz": 7.8,
+        "nearest": {
+          "step": "-0.007",
+          "value_Hz": 7.823,
+          "rel_err": 0.002949,
+          "in_tune": true
+        },
+        "band": "ELF / audio, can be set to a line or its harmonic",
+        "exact_tune_Hz": 7.8
+      },
+      {
+        "knob": "capsule / rack magnet drive",
+        "ref": "Schumann F2",
+        "ratio": "3:4",
+        "target_Hz": 10.73,
+        "nearest": {
+          "step": "+0.7",
+          "value_Hz": 10.7,
+          "rel_err": 0.002331,
+          "in_tune": true
+        },
+        "band": "lab drive / spin (vortex, capsule)",
+        "exact_tune_Hz": 10.73
+      },
+      {
+        "knob": "capsule / rack magnet drive",
+        "ref": "Schumann F2",
+        "ratio": "7:10",
+        "target_Hz": 10.01,
+        "nearest": {
+          "step": "+0.007",
+          "value_Hz": 10.01,
+          "rel_err": 0.0002997,
+          "in_tune": true
+        },
+        "band": "lab drive / spin (vortex, capsule)",
+        "exact_tune_Hz": 10.01
+      },
+      {
+        "knob": "capsule / rack magnet drive",
+        "ref": "Schumann F4",
+        "ratio": "5:8",
+        "target_Hz": 17.06,
+        "nearest": {
+          "step": "+7",
+          "value_Hz": 17.0,
+          "rel_err": 0.003663,
+          "in_tune": true
+        },
+        "band": "lab drive / spin (vortex, capsule)",
+        "exact_tune_Hz": 17.06
+      }
+    ],
+    "phase_tests": 266,
+    "trials": 1330,
+    "z_local_threshold_5sigma_global": 6.242,
+    "survivors": 0,
+    "top_leftover_peaks": [
+      {
+        "knob": "5.82 relax Hz",
+        "ref": "Europa mean motion",
+        "ratio": "8:1",
+        "target_Hz": 2.607e-05,
+        "nearest_step": {
+          "step": "/142.857",
+          "value_Hz": 0.04074,
+          "rel_err": 1561.0,
+          "in_tune": false
+        },
+        "polarity": "anti-phase",
+        "lockin": {
+          "X": -2.484,
+          "Y": 0.6614,
+          "R": 2.57,
+          "phase_deg": 165.1
+        },
+        "strongest_phase": "trough",
+        "leftover_at_phase": {
+          "rising zero": 2.049,
+          "crest": -1.833,
+          "falling zero": 0.7257,
+          "trough": 3.134
+        }
+      },
+      {
+        "knob": "qubit / chip clock",
+        "ref": "S2 principal solar tide",
+        "ratio": "8:1",
+        "target_Hz": 0.0001852,
+        "nearest_step": {
+          "step": "/142.857",
+          "value_Hz": 35000000.0,
+          "rel_err": 189000000000.0,
+          "in_tune": false
+        },
+        "polarity": "in-phase",
+        "lockin": {
+          "X": -2.138,
+          "Y": 0.7475,
+          "R": 2.265,
+          "phase_deg": 160.7
+        },
+        "strongest_phase": "crest",
+        "leftover_at_phase": {
+          "rising zero": 1.392,
+          "crest": -2.399,
+          "falling zero": -0.1035,
+          "trough": 1.876
+        }
+      },
+      {
+        "knob": "anti-light (optical carrier proxy, 532 nm)",
+        "ref": "O1 principal lunar diurnal tide",
+        "ratio": "8:1",
+        "target_Hz": 8.607e-05,
+        "nearest_step": {
+          "step": "/142.857",
+          "value_Hz": 3945000000000.0,
+          "rel_err": 4.583e+16,
+          "in_tune": false
+        },
+        "polarity": "in-phase",
+        "lockin": {
+          "X": -0.6741,
+          "Y": -2.054,
+          "R": 2.162,
+          "phase_deg": -108.2
+        },
+        "strongest_phase": "falling zero",
+        "leftover_at_phase": {
+          "rising zero": -1.097,
+          "crest": -1.047,
+          "falling zero": 3.01,
+          "trough": 0.3017
+        }
+      },
+      {
+        "knob": "5.82 relax Hz",
+        "ref": "Schumann F3",
+        "ratio": "4:1",
+        "target_Hz": 83.2,
+        "nearest_step": {
+          "step": "x14.2857",
+          "value_Hz": 83.14,
+          "rel_err": 0.0006868,
+          "in_tune": true
+        },
+        "polarity": "in-phase",
+        "lockin": {
+          "X": -1.377,
+          "Y": 1.661,
+          "R": 2.157,
+          "phase_deg": 129.7
+        },
+        "strongest_phase": "rising zero",
+        "leftover_at_phase": {
+          "rising zero": 1.748,
+          "crest": -1.392,
+          "falling zero": -1.573,
+          "trough": 1.362
+        }
+      },
+      {
+        "knob": "5.82 relax Hz",
+        "ref": "S2 principal solar tide",
+        "ratio": "8:1",
+        "target_Hz": 0.0001852,
+        "nearest_step": {
+          "step": "/142.857",
+          "value_Hz": 0.04074,
+          "rel_err": 219.0,
+          "in_tune": false
+        },
+        "polarity": "in-phase",
+        "lockin": {
+          "X": 2.111,
+          "Y": -0.4194,
+          "R": 2.152,
+          "phase_deg": -11.24
+        },
+        "strongest_phase": "trough",
+        "leftover_at_phase": {
+          "rising zero": 0.1822,
+          "crest": 1.882,
+          "falling zero": 1.021,
+          "trough": -2.34
+        }
+      },
+      {
+        "knob": "5.82 relax MHz",
+        "ref": "Schumann F1 fundamental",
+        "ratio": "8:1",
+        "target_Hz": 62.64,
+        "nearest_step": {
+          "step": "/142.857",
+          "value_Hz": 40740.0,
+          "rel_err": 649.4,
+          "in_tune": false
+        },
+        "polarity": "anti-phase",
+        "lockin": {
+          "X": 0.2672,
+          "Y": -2.076,
+          "R": 2.093,
+          "phase_deg": -82.67
+        },
+        "strongest_phase": "falling zero",
+        "leftover_at_phase": {
+          "rising zero": -1.396,
+          "crest": 1.288,
+          "falling zero": 2.756,
+          "trough": 0.7537
+        }
+      },
+      {
+        "knob": "anti-light (optical carrier proxy, 532 nm)",
+        "ref": "Schumann F4",
+        "ratio": "8:1",
+        "target_Hz": 218.4,
+        "nearest_step": {
+          "step": "/142.857",
+          "value_Hz": 3945000000000.0,
+          "rel_err": 18060000000.0,
+          "in_tune": false
+        },
+        "polarity": "anti-phase",
+        "lockin": {
+          "X": 1.684,
+          "Y": 1.107,
+          "R": 2.015,
+          "phase_deg": 33.32
+        },
+        "strongest_phase": "trough",
+        "leftover_at_phase": {
+          "rising zero": 1.905,
+          "crest": 1.092,
+          "falling zero": -0.3087,
+          "trough": -2.275
+        }
+      },
+      {
+        "knob": "anti-light (optical carrier proxy, 532 nm)",
+        "ref": "anomalistic year (perihelion to perihelion)",
+        "ratio": "8:1",
+        "target_Hz": 2.535e-07,
+        "nearest_step": {
+          "step": "/142.857",
+          "value_Hz": 3945000000000.0,
+          "rel_err": 1.556e+19,
+          "in_tune": false
+        },
+        "polarity": "anti-phase",
+        "lockin": {
+          "X": -1.781,
+          "Y": 0.748,
+          "R": 1.931,
+          "phase_deg": 157.2
+        },
+        "strongest_phase": "trough",
+        "leftover_at_phase": {
+          "rising zero": 0.7954,
+          "crest": -1.289,
+          "falling zero": -0.7007,
+          "trough": 2.273
+        }
+      }
+    ],
+    "honest": "most of the knobs do not sit in the same band as the natural rhythm (5.82 MHz and 5 GHz vs millihertz orbits; optical anti-light vs ELF). A 7-step of the base cannot jump bands. The musical reading is to set a modulation, an anti-drive, or an ELF knob (5.82 Hz, anti-frequency, capsule drive) onto a harmonic of the reference. 7-step in-tune hits are listed. Exact-tune targets are also placed on paper and sampled at in-phase and anti-phase. After known waveforms are subtracted, no leftover peak survives the trials factor."
+  },
+  "tier": "the-OPEN",
+  "pass2": "unchanged (re-run identical: True)"
+}

@@ -1,0 +1,44 @@
+# No-misses audit — 
+
+- Messages audited: 2642 (through); mean coverage 0.981; older low-coverage flagged: 38
+- Coverage: 1.0, 1.0 (no uncovered words)
+- -> 9,574 lines (backup WORDS-MASTER.txt.bak-20261127-231048-pre-).
+  - is logged as a **parent summary**, labelled NOT verbatim, because the verbatim text was not relayed. No words were invented.
+  - – were never received.
+
+Checklist :
+- All 5 picked ✔, tagged adopted-by-pick ✔, PICK--SC1..5 served ✔.
+- Pick 1:
+  - interlocking ✔
+  - linking / connecting in any way ✔
+  - just adjacent ✔
+  - space between, empty ✔
+  - space between, filled ✔
+  - all kept selectable ✔
+  - best found ✔
+- Pick 2:
+  - dimples here ✔
+  - dimples anywhere else ✔ (GPU, qubit, families)
+  - drag ✔
+  - thermal ✔
+  - surface area ✔
+  - smooth mode kept ✔
+- Pick 3:
+  - traffic-light hold / pause / go here ✔
+  - traffic light anywhere else ✔
+  - two-state kept ✔
+- Pick 4:
+  - all-one-unit / smaller ✔
+  - same connecting options ✔
+  - whole rack ✔
+  - stacks ✔
+  - container / wall-building ✔
+  - flooded / gel-filled ✔
+- Pick 5:
+  - folded ✔
+  - non-folded ✔
+  - areas / sections / all / hybrids ✔
+- Both ways:
+  - GPU ✔
+  - qubit ✔
+  - other families ✔

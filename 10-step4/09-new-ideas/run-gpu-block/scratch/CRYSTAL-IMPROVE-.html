@@ -1,0 +1,584 @@
+<html><head><meta charset="utf-8"><title>CRYSTAL-IMPROVE-</title><style>body{font-family:DejaVu Sans,Arial;font-size:9.5pt;margin:14mm}table{border-collapse:collapse;font-size:6.8pt;width:100%}td,th{border:1px solid #999;padding:2px 3px;vertical-align:top}th{background:#eee}h1{font-size:15pt}h2{font-size:12pt}h3{font-size:10.5pt}</style></head><body><h1>CRYSTAL-IMPROVE-: improving the crystal single unit to the max </h1>
+<p>CONFIDENTIAL. the project, sole inventor. These are private work notes: not filed, not sent, not paid and not published. They are not a legal opinion or a full prior-art search. All figures come from first-order sims, are model-only and need bench tests. Ranges are given as worst / mid / best. Written (America/Los_Angeles). Sim: step4/sims_crystal_improve_.py → SIM-CRYSTAL-IMPROVE-.json (6/6 tests pass).</p>
+<h2>The words (verbatim; logged to the words master after backups)</h2>
+<ul>
+<li><strong></strong>: "Ok now can this be improved?"</li>
+<li>Context only: <strong></strong> (Dec 1, 2026): . CUDA stays on hold. W2 maps to the light path (K4 / PN-8A) and W7 to diodes on any wire that is still needed. No number is credited to either here.</li>
+<li>Context only: <strong></strong>: "." This confirms the rack pads plus wrap / rack (K1 + K2). The pads are now used below as the side power entry points.</li>
+</ul>
+<h2>Plain answer</h2>
+<p><strong>Yes, it can be improved. Four of the five walls move a lot, and one is designed out.</strong>
+1. <strong>Power delivery, the multi-side feed through the rack pads, base converters and H-tree power:</strong>
+   - At the 1.8 kW unit (2,769 A), delivery loss drops from 383 W (21 %, two-side lateral) to 26–38 W (1.4–2.1 %). That is about 345–357 W saved per unit at the system level. It is not added to chip TF/W.
+   - Backside power on the die adds perf/W ×1.031 / 1.047 / 1.063.
+   - Delivery is now an actual design rather than an assumed cap. The T4 footprint carries 13,000 A sustained (8.1–8.8 kW) and about 23,400 A in bursts.
+2. <strong>Memory heat, using a coolant tunnel layer plus the hollow core and hybrid bonds:</strong>
+   - HBM sitting on the GPU with microbumps reaches 95–145 °C. That means 4× refresh and only 0.73 of normal bandwidth.
+   - With the tunnel layer and hollow core it stays at about 32 °C at any GPU flux, so refresh stays at 1× and bandwidth stays full.
+   - That removes up to 27 % of lost memory bandwidth and up to 36 % of extra HBM energy (4× refresh on a 12 % refresh share). It also allows HBM to sit directly on the P stack.
+3. <strong>No swap once bonded, fixed with spare units, Syldrun reroute, PICK265 and pre-tested sub-stacks:</strong>
+   - Unit yield goes from 0.76 / 0.89 / 0.98 to 0.966 / 0.993 / 0.9997 with <strong>one spare unit</strong> (+5.3 % silicon).
+   - With two spares (+10.5 %) it reaches 0.997 / 0.9997 / 1.0.
+   - Field failures are handled by Syldrun reroute plus PICK265 spare cores. No failure rate is public, so needs_bench.
+4. <strong>Package size:</strong> a bigger crystal is the only route to much more PF:
+   - 9.5-reticle: 85 / 130 / 205 PF at about 11–12 kW
+   - 14-reticle (planned for 2028): 112 / 184 / 291 PF at about 15–16 kW
+   - wafer-scale: 328 / 538 / 1,000 PF at about 43–47 kW
+   - Each option is limited by both delivery and cooling.
+5. <strong>Light losing inside the stack:</strong> the loss case is designed out. Every vertical hop is copper hybrid bond (0.015–0.05 pJ/b) plus HoldGate hold. Light is used only beyond the 7.5–11 mm crossover: H-tree trunks across the big crystals, and unit-to-unit links. No new chip-level figure.</p>
+<p><strong>Net at the same power:</strong> TF/W rises by +3 % / +5 % / +6 % on every tier (C +3 / +5 / +6 %, M and P the same, best case up to +6 %) and PF by +2.7 / +4.3 / +0.1 % (best is clock-capped at 2.4 GHz).
+- T4-M at 1.8 kW goes from 11.7 / 19.1 / 41.6 to <strong>12.0 / 20.0 / 41.7 PF</strong>, which is <strong>0.68 / 1.14 / 2.38× Rubin</strong> (17.5 PF FP8 dense). Before, it was 0.67 / 1.09 / 2.38×.
+- T4-P at 3.6 kW goes from 23.4 / 38.5 / 84.7 to <strong>24.0 / 40.2 / 84.7 PF</strong>, which is <strong>1.37 / 2.30 / 4.84×</strong>.
+- The same-node per-watt lead over a Rubin-class part rises in the mid case from about 1.91× (M) / 1.93× (P) to about <strong>2.00× / 2.02×</strong>.</p>
+<h2>Lever by lever</h2>
+<h3>L1 Power delivery (multi-side via rack pads, converters in base, H-tree power, backside power, higher-voltage input)</h3>
+<table>
+<thead>
+<tr>
+<th>Delivery mode at 1.8 kW (2,769 A at 0.65 V)</th>
+<th>PDN R</th>
+<th>Loss W</th>
+<th>% of 1.8 kW</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lateral, 2-side (today's common)</td>
+<td>50 µΩ</td>
+<td>383</td>
+<td>21.3 %</td>
+<td>Vicor 2019 (lateral 50 µΩ); TDK (lateral &gt;20 % of TDP)</td>
+</tr>
+<tr>
+<td>The multi-side, 4 sides via the rack pads</td>
+<td>25 µΩ (ASSUMED: half of 2-side)</td>
+<td>192</td>
+<td>10.7 %</td>
+<td>model</td>
+</tr>
+<tr>
+<td>Lateral-vertical mix</td>
+<td>12.5 µΩ</td>
+<td>96</td>
+<td>5.3 %</td>
+<td>Vicor (~4× lower than lateral)</td>
+</tr>
+<tr>
+<td>Vertical converters in the base (the converters under the stack)</td>
+<td>5 µΩ</td>
+<td>38</td>
+<td>2.1 %</td>
+<td>Vicor 2019 (vertical 5 µΩ); Infineon (−70 %)</td>
+</tr>
+<tr>
+<td>Base + 4-side pads + H-tree power grid</td>
+<td>3.3 µΩ (ASSUMED ÷1.5)</td>
+<td>26</td>
+<td>1.4 %</td>
+<td>model</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Higher-voltage input:</strong> a 48 V feed brings 37.5 A to the unit; an 800 V facility feed brings 2.25 A. The heavy current then exists only in the last millimetres, inside the base converters (48 V→1 V is public: TDK, OCP 48 V rack). Converter efficiency is not credited (needs_bench).</li>
+<li><strong>Backside power on the die (PowerVia-class):</strong> the public figure is &gt;30 % less voltage droop and +6 % frequency. With droop margins of 5 / 7.5 / 10 % (ASSUMED, sealed OI-19), the voltage won back gives <strong>perf/W ×1.031 / 1.047 / 1.063</strong>. This is the only L1 gain counted in TF/W.</li>
+<li><strong>Designed delivery caps</strong> use Vicor GCM-class modules (33 × 30 mm, 1,000 A continuous / 1,800 A peak), placed under the base and around the hex perimeter at the rack-pad sides:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tier P</th>
+<th>Footprint mm²</th>
+<th>Base modules</th>
+<th>Side (pad) modules</th>
+<th>Amps</th>
+<th>Cap W (V 0.68/0.65/0.62)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 edge</td>
+<td>418</td>
+<td>0</td>
+<td>2</td>
+<td>2,000</td>
+<td>600 (product cap)</td>
+</tr>
+<tr>
+<td>T2 workstation</td>
+<td>1,924</td>
+<td>1</td>
+<td>4</td>
+<td>5,000</td>
+<td>2,000 (product cap)</td>
+</tr>
+<tr>
+<td>T3 datacentre</td>
+<td>3,848</td>
+<td>3</td>
+<td>6</td>
+<td>9,000</td>
+<td>6,120 / 5,850 / 5,580</td>
+</tr>
+<tr>
+<td>T4 hyperscale</td>
+<td>5,773</td>
+<td>5</td>
+<td>8</td>
+<td>13,000</td>
+<td>8,840 / 8,450 / 8,060</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest finding:</strong> the earlier "P run harder" caps (8 kW for T3, 12–25 kW for T4) were assumed, not designed. With a real public-module design on the same footprint, sustained P-hard is:</p>
+<table>
+<thead>
+<tr>
+<th>P run harder</th>
+<th>Before (assumed caps) PF</th>
+<th>After, sustained (designed caps) PF</th>
+<th>W</th>
+<th>TF/W</th>
+<th>After, burst (1,800 A peak) PF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>4.0 / 6.5 / 10.5</td>
+<td>4.1 / 6.7 / 10.7</td>
+<td>~600</td>
+<td>6.9 / 11.2 / 18.1</td>
+<td>same (product cap)</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>12.9 / 22.1 / 42.3</td>
+<td>13.8 / 23.7 / 43.5</td>
+<td>~2,000</td>
+<td>6.9 / 11.8 / 21.8</td>
+<td>same (product cap)</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>45.9 / 68.8 / 110.6</td>
+<td>41.9 / 62.8 / 99.3</td>
+<td>6,094 / 5,776 / 5,538</td>
+<td>6.9 / 10.9 / 17.9</td>
+<td>46.6 / 79.8 / 112.9</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>68.8 / 127.0 / 169.4</td>
+<td>61.1 / 93.2 / 146.8</td>
+<td>8,824 / 8,441 / 8,006</td>
+<td>6.9 / 11.0 / 18.3</td>
+<td>69.9 / 117.5 / 169.4</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Sustained P-hard PF goes down for T3 and T4 because the old caps had no delivery design behind them. Per watt, though, it goes <strong>up</strong> a lot: T4 mid reaches 11.0 TF/W, against about 6.5 for the old 19.5 kW point. Bursts reach the old peaks again.</li>
+<li>More sustained PF on the T4 needs either larger-current modules (none are public) or a bigger crystal (L4).</li>
+</ul>
+<h3>L2 Memory heat (HBM cooling layer: tunnels, hollow core, the gel)</h3>
+<p>Inputs and assumptions:
+- Model: HBM temperature = 30 °C coolant + flux × 12 interfaces × R.
+- Interface R: microbump 4.2, hybrid bond 1.2 mm²K/W.
+- HBM4 base about 35 W on an 11 × 11 mm footprint (ASSUMED).
+- Refresh trip points are 85 / 95 °C (early) and 95 / 105 °C (later).</p>
+<table>
+<thead>
+<tr>
+<th>GPU flux passing up</th>
+<th>Case</th>
+<th>ΔT °C</th>
+<th>HBM °C</th>
+<th>Refresh</th>
+<th>Bandwidth</th>
+<th>Refresh energy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 W/mm²</td>
+<td>HBM on GPU, microbumps, no tunnel</td>
+<td>65.0</td>
+<td>95.0</td>
+<td>4×</td>
+<td>0.73</td>
+<td>4×</td>
+</tr>
+<tr>
+<td>1 W/mm²</td>
+<td>HBM on GPU, hybrid bond, no tunnel</td>
+<td>18.6</td>
+<td>48.6</td>
+<td>1×</td>
+<td>1.00</td>
+<td>1×</td>
+</tr>
+<tr>
+<td>1 W/mm²</td>
+<td><strong>Tunnel layer between + hybrid bond + hollow core</strong></td>
+<td>2.1</td>
+<td>32.1</td>
+<td>1×</td>
+<td>1.00</td>
+<td>1×</td>
+</tr>
+<tr>
+<td>2 W/mm²</td>
+<td>HBM on GPU, microbumps, no tunnel</td>
+<td>115.4</td>
+<td>145.4</td>
+<td>over limit</td>
+<td>0.73 or shutdown</td>
+<td>4×</td>
+</tr>
+<tr>
+<td>2 W/mm²</td>
+<td>HBM on GPU, hybrid bond, no tunnel</td>
+<td>33.0</td>
+<td>63.0</td>
+<td>1×</td>
+<td>1.00</td>
+<td>1×</td>
+</tr>
+<tr>
+<td>2 W/mm²</td>
+<td><strong>Tunnel layer between + hybrid bond + hollow core</strong></td>
+<td>2.1</td>
+<td>32.1</td>
+<td>1×</td>
+<td>1.00</td>
+<td>1×</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The tunnel layer separates the GPU's heat path from the memory. That makes the memory temperature independent of how hard the GPU runs, which is what lets P run harder with HBM on top of it.</li>
+<li>The public reference point is a 12-Hi HBM simulated at about 107 °C (JSTS 2025, NCF 0.2 W/mK).</li>
+<li><strong>The gel cube</strong> remains a burst buffer (4.6–46 s of +180 W, from the crystal run). It is not a steady cooling path.</li>
+<li>Bandwidth and refresh-energy effects are reported here and <strong>not</strong> added to peak PF, because peak PF is a compute figure.</li>
+</ul>
+<h3>L3 No swap once bonded (Syldrun spare-core reroute, PICK265, pre-tested sub-stacks)</h3>
+<table>
+<thead>
+<tr>
+<th>Spare units on 19</th>
+<th>Unit yield (per-bond 0.9855 / 0.9937 / 0.9987)</th>
+<th>Extra silicon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (crystal run)</td>
+<td>0.758 / 0.885 / 0.976</td>
+<td>0 %</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>0.966 / 0.993 / 0.9997</strong></td>
+<td>+5.3 %</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.997 / 0.9997 / 1.000</td>
+<td>+10.5 %</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Pre-tested sub-stacks are what make this binomial model valid. A failure is mapped out at test, and <strong>Syldrun reroute</strong> (HSYLCTL1 standing knob) sends work to the spare.</li>
+<li>In the field, <strong>PICK265</strong> spare cores take over failed cores in place. No public field-failure rate exists for this stack, so no uptime figure is claimed (needs_bench).</li>
+<li>A monolithic bond of about 107 dies stays rejected (0.21 / 0.50 / 0.87).</li>
+</ul>
+<h3>L4 Package size limit (the options)</h3>
+<table>
+<thead>
+<tr>
+<th>Crystal size</th>
+<th>Footprint mm²</th>
+<th>Delivery cap (designed)</th>
+<th>PF</th>
+<th>W</th>
+<th>TF/W</th>
+<th>Status (public)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current T4-P</td>
+<td>5,773</td>
+<td>8.1–8.8 kW</td>
+<td>61 / 93 / 147</td>
+<td>8.0–8.8 k</td>
+<td>6.9 / 11.0 / 18.3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9.5-reticle CoWoS-L</td>
+<td>8,151</td>
+<td>11.2–12.2 kW</td>
+<td>85 / 130 / 205</td>
+<td>11.0–12.2 k</td>
+<td>6.9 / 11.2 / 18.6</td>
+<td>TSMC, 2027</td>
+</tr>
+<tr>
+<td>14-reticle</td>
+<td>12,012</td>
+<td>14.9–16.3 kW</td>
+<td>112 / 184 / 291</td>
+<td>14.7–16.2 k</td>
+<td>6.9 / 11.8 / 19.8</td>
+<td>planned 2028 (secondary source)</td>
+</tr>
+<tr>
+<td>Wafer-scale (Cerebras-class)</td>
+<td>46,225</td>
+<td>43–48 kW</td>
+<td>328 / 538 / 1,000</td>
+<td>43–47 k</td>
+<td>6.9 / 11.8 / 23.1</td>
+<td>shipped (Cerebras); TSMC SoW-X 2027</td>
+</tr>
+<tr>
+<td>Panel (CoPoS 310 × 310 mm)</td>
+<td>—</td>
+<td>—</td>
+<td>not computed</td>
+<td>—</td>
+<td>—</td>
+<td>pilot 2027, volume 2H28–2029; warpage risk</td>
+</tr>
+<tr>
+<td>The superunit: many crystals via RACKLINK / H-tree superlink (#265 / #266 / #286)</td>
+<td>N × unit</td>
+<td>N × unit</td>
+<td>N × unit PF, minus link losses</td>
+<td>—</td>
+<td>per unit</td>
+<td>the; light only between crystals</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The superunit is the route that needs no new package: many crystals joined by the RACKLINK / H-tree superlink. Units link by light beyond the crossover length, and the rack pads plus wrap  form the shared base and skin.</li>
+</ul>
+<h3>L5 Light losing inside the stack</h3>
+<ul>
+<li>The loss case is designed out. Copper hybrid bonds (0.015–0.05 pJ/b) carry every vertical hop, with HoldGate hold. Light carries the H-tree trunks across the big crystals and the unit-to-unit links (beyond 7.5–11 mm).</li>
+<li><strong> notes, context only:</strong> W2, the light path removes the store-and-feed (K4 / PN-8A); W7, diodes on any wire still needed. Both are kept, with no figure, and diode-joining is needs_bench.</li>
+</ul>
+<h3>Other levers in the words</h3>
+<ul>
+<li><strong>Gel-buffer burst turbo:</strong> +10 % power for 4.6–46 s. T4-M goes 12.7 / 21.0 / 41.7 PF (best is already at the 2.4 GHz cap).</li>
+<li><strong>Syldrun scheduling / HSYLCTL1:</strong> the standing knob, also used for spare reroute (L3).</li>
+<li><strong>Self-feed:</strong> facility level only, not credited to the chip.</li>
+<li><strong>Non-stick feeds and the H-tree manifold</strong> (crystal run): pump power −10 to −30 % and a −75 % coolant path, carried forward with no double count.</li>
+</ul>
+<h2>Per-tier TF/W and PF, same power (before = IMPROVE / crystal; after = , backside power reinvested in clock)</h2>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Tier</th>
+<th>W</th>
+<th>TF/W before</th>
+<th>TF/W after</th>
+<th>PF before</th>
+<th>PF after</th>
+<th>Clock after GHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>C</td>
+<td>130</td>
+<td>6.29 / 9.87 / 20.61</td>
+<td>6.48 / 10.33 / 21.74</td>
+<td>0.82 / 1.28 / 2.68</td>
+<td>0.84 / 1.34 / 2.69</td>
+<td>0.75 / 1.19 / 2.4</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>M</td>
+<td>130</td>
+<td>6.48 / 10.63 / 23.14</td>
+<td>6.68 / 11.13 / 24.22</td>
+<td>0.84 / 1.38 / 3.01</td>
+<td>0.86 / 1.44 / 3.03</td>
+<td>0.68 / 1.14 / 2.4</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>P</td>
+<td>260</td>
+<td>6.48 / 10.71 / 23.52</td>
+<td>6.68 / 11.21 / 24.81</td>
+<td>1.69 / 2.78 / 6.12</td>
+<td>1.71 / 2.91 / 6.13</td>
+<td>0.67 / 1.14 / 2.4</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>C</td>
+<td>600</td>
+<td>6.29 / 9.87 / 20.61</td>
+<td>6.48 / 10.33 / 21.91</td>
+<td>3.78 / 5.92 / 12.36</td>
+<td>3.86 / 6.18 / 12.37</td>
+<td>0.75 / 1.2 / 2.4</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>M</td>
+<td>600</td>
+<td>6.48 / 10.63 / 23.14</td>
+<td>6.68 / 11.13 / 24.41</td>
+<td>3.89 / 6.38 / 13.88</td>
+<td>4.00 / 6.67 / 13.92</td>
+<td>0.69 / 1.15 / 2.4</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>P</td>
+<td>1,200</td>
+<td>6.48 / 10.71 / 23.52</td>
+<td>6.68 / 11.21 / 25.00</td>
+<td>7.78 / 12.85 / 28.23</td>
+<td>8.00 / 13.41 / 28.23</td>
+<td>0.68 / 1.14 / 2.4</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>C</td>
+<td>1,200</td>
+<td>6.29 / 9.87 / 20.61</td>
+<td>6.48 / 10.33 / 21.91</td>
+<td>7.55 / 11.85 / 24.73</td>
+<td>7.73 / 12.37 / 24.73</td>
+<td>0.75 / 1.2 / 2.4</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>M</td>
+<td>1,200</td>
+<td>6.48 / 10.63 / 23.14</td>
+<td>6.68 / 11.13 / 24.60</td>
+<td>7.78 / 12.76 / 27.77</td>
+<td>7.99 / 13.32 / 27.80</td>
+<td>0.69 / 1.15 / 2.4</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>P</td>
+<td>2,400</td>
+<td>6.48 / 10.71 / 23.52</td>
+<td>6.68 / 11.21 / 25.00</td>
+<td>15.56 / 25.70 / 56.46</td>
+<td>16.00 / 26.82 / 56.47</td>
+<td>0.68 / 1.14 / 2.4</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>C</td>
+<td>1,800</td>
+<td>6.29 / 9.87 / 20.61</td>
+<td>6.48 / 10.33 / 21.91</td>
+<td>11.33 / 17.77 / 29.88</td>
+<td>11.58 / 18.55 / 29.88</td>
+<td>0.93 / 1.49 / 2.4</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>M</td>
+<td>1,800</td>
+<td>6.48 / 10.63 / 23.14</td>
+<td>6.68 / 11.13 / 24.60</td>
+<td>11.67 / 19.14 / 41.65</td>
+<td>11.98 / 19.97 / 41.68</td>
+<td>0.69 / 1.15 / 2.4</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>P</td>
+<td>3,600</td>
+<td>6.48 / 10.71 / 23.52</td>
+<td>6.68 / 11.21 / 25.00</td>
+<td>23.35 / 38.55 / 84.69</td>
+<td>24.00 / 40.23 / 84.70</td>
+<td>0.68 / 1.14 / 2.4</td>
+</tr>
+</tbody>
+</table>
+<p>The step 0 GPU-v5 and every lower tier (C &lt; M &lt; P) are kept. In the best case the clock is capped at 2.4 GHz, so the gain shows up as lower power (more TF/W) rather than more PF.</p>
+<h2>Raw total vs Rubin (17.5 PF FP8 dense, official; power ~1.8 kW reported, not official)</h2>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Before PF (× Rubin)</th>
+<th>After PF (× Rubin)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T4-M at 1.8 kW</td>
+<td>11.7 / 19.1 / 41.6 (0.67 / 1.09 / 2.38)</td>
+<td><strong>12.0 / 20.0 / 41.7 (0.68 / 1.14 / 2.38)</strong></td>
+</tr>
+<tr>
+<td>T4-P at 3.6 kW</td>
+<td>23.4 / 38.5 / 84.7 (1.33 / 2.20 / 4.84)</td>
+<td><strong>24.0 / 40.2 / 84.7 (1.37 / 2.30 / 4.84)</strong></td>
+</tr>
+<tr>
+<td>T4-M burst (gel, +10 %, seconds)</td>
+<td>—</td>
+<td>12.7 / 21.0 / 41.7 (0.72 / 1.20 / 2.38)</td>
+</tr>
+<tr>
+<td>T4 P-hard, sustained</td>
+<td>68.8 / 127 / 169 at assumed 11–20 kW (3.9 / 7.3 / 9.7)</td>
+<td>61.1 / 93.2 / 146.8 at designed 8.0–8.8 kW (3.5 / 5.3 / 8.4)</td>
+</tr>
+<tr>
+<td>T4 P-hard, burst (1,800 A peak)</td>
+<td>—</td>
+<td>69.9 / 117.5 / 169.4 (4.0 / 6.7 / 9.7)</td>
+</tr>
+<tr>
+<td>14-reticle crystal (2028)</td>
+<td>—</td>
+<td>112 / 184 / 291 at ~15–16 kW (6.4 / 10.5 / 16.6)</td>
+</tr>
+<tr>
+<td>Wafer-scale crystal</td>
+<td>—</td>
+<td>328 / 538 / 1,000 at ~43–47 kW (18.7 / 30.8 / 57.2)</td>
+</tr>
+</tbody>
+</table>
+<p>The worst case still loses to Rubin at the same power, because it assumes B200-node efficiency. The fair comparison remains per watt: about 2.0× a Rubin-class part at the same node in the mid case (up from about 1.9×).</p>
+<h2>Walls remaining</h2>
+<ol>
+<li><strong>Sustained delivery above about 8.8 kW on the T4 footprint.</strong> It needs modules above 1,000 A per 990 mm² (none public) or a bigger crystal. Converter efficiency at 48 V or higher is not credited (needs_bench).</li>
+<li><strong>Backside power needs a backside-power process node</strong> (PowerVia / A16-class). On a front-side node, the ×1.03–1.06 is lost.</li>
+<li><strong>Package size:</strong> 14-reticle is planned only (secondary source). The panel has warpage risk. Wafer-scale brings yield, cost and 43–47 kW of facility power.</li>
+<li><strong>Memory capacity and bandwidth per watt</strong> are not modelled here. The tunnel layer fixes the heat only.</li>
+<li><strong>Field reliability with no swap.</strong> Spares and Syldrun cover it in the model, but there is no public failure rate (needs_bench).</li>
+<li><strong>Light inside the stack is a physics limit</strong> and is designed around rather than beaten. W2 / W7 have no figure yet.</li>
+<li><strong>Everything is model-only.</strong> Bench tests are needed for the tunnel-layer HBM temperature, multi-side PDN resistance and gel burst duration.</li>
+</ol>
+<h2>Build chain (step 0 kept)</h2>
+<p>Step 0: GPU-v5 partial → IMPROVE- → CRYSTAL- → <strong>this pass</strong>. The order: backside power plus base converters, then rack-pad side feeds and the H-tree power grid, then the HBM tunnel layer on the P stack, then 1–2 spare units with Syldrun / PICK265, then a 9.5- or 14-reticle crystal or the multi-crystal superunit.</p>
+<h2>Sealed</h2>
+<p>My assumptions and added implementations are listed as OI-19 to OI-24 in sealed/OPTIONAL-IMPLEMENTATIONS--SEALED.md. Sensitive tracks are unchanged and kept out of all filings.</p>
+<h2>Sources (public; no claim text used in any search)</h2>
+<p>Intel PowerVia, VLSI Symposium 2023 (&gt;30 % droop, 6 % frequency, &gt;90 % cell utilization). Vicor, AI Hardware Summit 2019 (PDN 5 / 50 / 400 µΩ; GCM 33 × 30 × 4.1 mm, 1,000 A / 1,800 A peak; lateral-vertical ~4×). Infineon vertical power delivery (2,000 A: lateral ~180 W vs vertical ~50 W). TDK vertical power (lateral &gt;20 % of TDP, vertical &lt;7 %; 48 V→1 V; OCP 48 V rack). OCP 30 °C coolant paper (HBM 85/95 → 95/105 °C trip points; SoC Tj 105 °C). UCLA HBM refresh study (2× refresh: bandwidth 0.91, latency 1.24; 4×: 0.73 / 1.71; refresh 12 % of HBM energy). Samsung HBM4, JEDEC Mobile &amp; Computing Forum 2024 (~35 W logic base; 105 °C). Electronics 2025 review (hybrid bond 1.2 vs microbump 4.2 mm²K/W). JSTS 2025 (12-Hi HBM about 107 °C; NCF 0.2 W/mK). TSMC (9.5-reticle CoWoS 2027; SoW-X 2027; CoPoS pilot 2027); 14-reticle 2028 from secondary reporting. Cerebras WSE-3 (46,225 mm²). NVIDIA Rubin (17.5 PF FP8 dense). The registered sims: IMPROVE-, CRYSTAL-, shapes, water cube.</p></body></html>

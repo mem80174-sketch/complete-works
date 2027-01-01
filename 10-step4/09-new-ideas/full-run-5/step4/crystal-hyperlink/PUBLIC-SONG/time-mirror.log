@@ -1,0 +1,74 @@
+part1_ok
+runner_part1_ok
+{
+ "credit": "the project, with the AI assistant review (Grok Bot)",
+ "principle": "A simulation of known physics cannot show new physics.",
+ "TRM": {
+  "ring_radius_m": 2.0,
+  "n_transducers": 32,
+  "band_Hz": [
+   150,
+   1000
+  ],
+  "centre_lambda_m": 0.5965217391304348,
+  "refocus_gain_TRM": 12.62151460742807,
+  "refocus_gain_plain_reversed": 0.9478600273145923,
+  "spot_fwhm_TRM_m": 0.41999999999999993,
+  "diffraction_limit_lambda_over_2_m": 0.2982608695652174,
+  "spot_fwhm_with_active_sink_m": 0.41999999999999993,
+  "note": "Fink 1992 TRM: refocus to ~lambda/2. The active sink (de Rosny & Fink, PRL 89, 124301, 2002) cancels the diverging wave; the spot is then set by the sink size (lambda/14 assumed here, as in their experiment), not by diffraction."
+ },
+ "CPA": {
+  "model": "single-mode resonator, two ports, radiative rate gr each, internal loss ga=2gr (CPA condition); Chong, Ge, Cao & Stone PRL 105, 053901 (2010); Wan et al. Science 331, 889 (2011); acoustic CPA versions are published.",
+  "absorption_at_CPA": 1.0,
+  "absorption_odd_input": 0.0,
+  "random_phase_control_mean": 0.49515092194853133
+ },
+ "source_minus_sink": [
+  {
+   "sink_amp": 1.0,
+   "sink_phase_rad": 0.0,
+   "absorbed_fraction": 1.0
+  },
+  {
+   "sink_amp": 0.9,
+   "sink_phase_rad": 0.0,
+   "absorbed_fraction": 0.99
+  },
+  {
+   "sink_amp": 1.0,
+   "sink_phase_rad": 0.2,
+   "absorbed_fraction": 0.9601331556824833
+  },
+  {
+   "sink_amp": 0.8,
+   "sink_phase_rad": 0.3,
+   "absorbed_fraction": 0.8885383826009696
+  }
+ ],
+ "STILL_POINT": {
+  "f_Hz": 72.0,
+  "lambda_m": 4.763888888888889,
+  "source_separation_m": 2.0,
+  "null_at_focus_exact": true,
+  "quiet_zone_10dB_width_along_axis_m": 0.18000000000000016,
+  "rule_lambda_over_10_m": 0.4763888888888889,
+  "geometry_note": "For a symmetric antiphase pair the null is the whole mid-plane (x=0), not a point. The \u226510 dB zone is a slab around that plane; its computed thickness across the axis is compared with the Elliott & Nelson rule of thumb (~lambda/10 diameter for a single secondary source in a diffuse primary field), which describes a different geometry, so the two are compared, not equated.",
+  "inphase_control_level_at_focus_dB_re_single": 6.020599913279624,
+  "links": "Related to the active sink (de Rosny & Fink 2002) and to coherent perfect absorption: all three cancel a wave by adding its exact opposite.",
+  "breath_beat_Hz_design_choice": 0.125,
+  "stem_note": "Listener walks along the axis through the focal point over 60 s (ears 0.18 m apart); the 72 Hz pair (plus a soft 144 Hz overtone pair) cancels on the mid-plane. In the BREATH version, the second voice is detuned by 0.125 Hz (design choice), so the null breathes every 8 s."
+ },
+ "temporal_reflection": {
+  "model": "1D wave with a sudden speed step c1->c2 (momentum k conserved, f2 = f1*c2/c1); continuity of u and u_t gives forward amplitude (1+c1/c2)/2 and time-reflected amplitude (1-c1/c2)/2.",
+  "ratio_c2_over_c1": 1.5,
+  "forward_amp": 0.8333333333333333,
+  "reflected_amp": 0.16666666666666669,
+  "context": "Time reflection of EM waves has been reported in metamaterials and films switched faster than a wave cycle; this is an acoustic-voice analog only. The Technion/Science item named by project was not opened this run and is not cited for any number here.",
+  "adiabatic": "a slow switch gives a frequency slide with no reflected wave"
+ },
+ "GHOST_PASS": {
+  "definition": "The old outside proxy (0.2x mix, 20 ms delay), kept as a labeled ghost track at its true faint level (about -14 dB re mix), plus a 350 ms late shadow (0.1x) so it is heard as a shadow. Zero interaction by construction; used as the transparency baseline control in the science layer.",
+  "analogy": "Like neutrinos passing through matter with a tiny interaction probability. Analogy only: the song does not detect or involve neutrinos."
+ },
+ "TRM_inverse_track": "v2/PUBLIC-COMPOSE-EQUATION-TRM-INVERSE-V2-.wav: the time-reversed song as heard at the TRM focus (ring of 32

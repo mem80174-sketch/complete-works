@@ -1,0 +1,6 @@
+""": knobs for the later inputs (Dec 4 2026, 6:40-): Pascal / hydraulic method (PUBLIC post), PUBLIC baselines (HGX A100, AMD local model PC tier), and the orb under-structure wrapping all round. Keyword knobs only."""
+NEWK_T4460U_OPTS3=[
+ ('HCRYSTAL-PASCAL-PUB1','PUBLIC: Pascal law, pressure in a confined fluid transmitted equally in all directions; hydraulic hold, even load, pump coolant gel; vs ion polar magnet movers. pascal hydraulic pressure fluid pump hold load crystal','PUBLIC post Dec 4 2026'),
+ ('PUB-HGXA100-BASE1','PUBLIC baseline: NVIDIA HGX A100 8-GPU, 640 GB HBM2e (80 GB version), 16.3 TB/s memory, 4.8 TB/s NVSwitch, 5 PF sparse FP16. gpu rack memory bandwidth nvswitch baseline','PUBLIC post + NVIDIA datasheet'),
+ ('PUB-AMDLOCAL-BASE1','PUBLIC baseline: local MoE model (3B active) on Ryzen AI Max+ 92 tok/s and Radeon AI PRO R9700 191 tok/s; bandwidth-bound. pc local model memory bandwidth monitor all-in-one baseline','PUBLIC post + AMD blog'),
+ ('HCRYSTAL-ORBWRAP-T4502U1','the item: the electricity pattern under the orb wraps all around it as a full shell or cage in every direction. orb wrap cage electricity under all around shell feed contain','the words Dec 4 2026 evening')]

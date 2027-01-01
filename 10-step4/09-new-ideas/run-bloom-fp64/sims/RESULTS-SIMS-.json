@@ -1,0 +1,365 @@
+{
+ "bloom_derived_": {
+  "skid_area_m2": 11.7,
+  "kw_per_m2_skid": 27.8,
+  "w_per_kg": 25.0,
+  "kw_per_m2_with_chp_cooling_1p3MW": 3.63,
+  "kw_per_m2_with_chp_cooling_10p4MW": 6.15,
+  "units_for_4p3GW": 13231,
+  "skid_area_acres_4p3GW": 38.3,
+  "weight_kt_4p3GW": 172.0,
+  "years_of_factory_output_at_2GW_yr": 2.15,
+  "years_at_5GW_yr": 0.86,
+  "gas_input_GW_thermal_at_54pct": 7.96,
+  "co2_Mt_per_yr_at_100pct_CF": [
+   11.6,
+   14.2
+  ],
+  "note": "DERIVED from datasheet; 4.3 GW is a permit ceiling, not an order; 100% capacity factor is an upper bound",
+  "fuel_cost_usd_per_MWh": {
+   "$3/MMBtu": [
+    17.4,
+    21.4
+   ],
+   "$4/MMBtu": [
+    23.2,
+    28.5
+   ],
+   "$6/MMBtu": [
+    34.9,
+    42.8
+   ]
+  },
+  "fuel_cost_note": "heat rate 5.811-7.127 MMBtu/MWh (datasheet) x ASSUMED gas price; fuel only"
+ },
+ "heat_bottoming_over_bloom_": {
+  "TEG_his_loop_class": {
+   "added_points_of_electrical_eff": [
+    1.08,
+    1.8,
+    2.88
+   ],
+   "system_elec_eff_pct_from_54": [
+    55.08,
+    55.8,
+    56.88
+   ]
+  },
+  "ORC_PUBLIC": {
+   "added_points_of_electrical_eff": [
+    3.6,
+    5.4,
+    7.2
+   ],
+   "system_elec_eff_pct_from_54": [
+    57.6,
+    59.4,
+    61.2
+   ]
+  },
+  "CHP_use_heat_directly_total_eff": "datasheet: total >90% (heat capture), >82.5% avg (CHP block); that is public Bloom, not the",
+  "verdict": "The loop on Bloom exhaust is a add-on: TEG class adds about 1.1/1.8/2.9 points; that is a SIM with ASSUMED TEG efficiency, and the pairing is not a replacement for Bloom."
+ },
+ "cooling_flow_turbine_": {
+  "flow_kg_s": 23.9,
+  "cases_worst_mid_best": [
+   {
+    "dp_bar": 1.0,
+    "eta": 0.5,
+    "hydraulic_W": 2389,
+    "recovered_W": 1194,
+    "pct_of_1MW_heat": 0.119
+   },
+   {
+    "dp_bar": 2.0,
+    "eta": 0.6,
+    "hydraulic_W": 4778,
+    "recovered_W": 2867,
+    "pct_of_1MW_heat": 0.287
+   },
+   {
+    "dp_bar": 4.0,
+    "eta": 0.7,
+    "hydraulic_W": 9556,
+    "recovered_W": 6689,
+    "pct_of_1MW_heat": 0.669
+   }
+  ],
+  "verdict": "At most about 0.1-0.7% of the heat load as electricity, and the pressure the turbine takes must be paid by the pump (net <= 0 in a pumped loop). It only nets positive where flow is gravity-driven (the #151 aqueduct idea) and then it is small. SIM, assumptions stated.",
+  "basis": "ASSUMED 1 MW heat, dT 10 K, turbine drop 1/2/4 bar, turbine+generator 50/60/70%"
+ },
+ "sofc_power_density_check_": {
+  "his_sim_assumption_kW_per_kg": "0.05-0.3 (, SOFC converters incl. weight)",
+  "bloom_stationary_system_kW_per_kg": 0.025,
+  "verdict": " sim assumed SOFC converters of 0.05-0.3 kW/kg. Bloom's real stationary 325 kW system with skid is 0.025 kW/kg. Mobile SOFC may differ (smaller, lighter), but the low end of the range is 2x Bloom's real figure. Needs a sim re-run with a mobile SOFC datasheet before trusting #73 section energy."
+ },
+ "ozaki2_compare_": {
+  "paper": "arXiv 2609.37693, Mazumder/Calotoiu/Hoefler (ETH Zurich)",
+  "Q": {
+   "INT8": 16,
+   "FP8": 30,
+   "FP4": 59
+  },
+  "Q_prior": {
+   "FP8": 42,
+   "FP4": 75
+  },
+  "b300_implied_effective_TF": [
+   74.7,
+   99.6
+  ],
+  "b300_ideal_TF": 228.8,
+  "eta_worst_mid_best": [
+   0.326,
+   0.381,
+   0.435
+  ],
+  "eta_note": "ASSUMPTION: the same fraction of ideal (peak/Q) carries over to other chips. Paper itself: FP4 GEMMs reach 48-52% of peak via cuBLASLt on B300; GEMMs are >=75% of a call at n=2^15.",
+  "public_gpus": {
+   "B300": {
+    "INT8": {
+     "ideal_TF": 10.4,
+     "est_TF": [
+      3.4,
+      4.0,
+      4.5
+     ]
+    },
+    "FP8": {
+     "ideal_TF": 150.0,
+     "est_TF": [
+      49.0,
+      57.1,
+      65.3
+     ]
+    },
+    "FP4": {
+     "ideal_TF": 228.8,
+     "est_TF": [
+      74.7,
+      87.2,
+      99.6
+     ]
+    },
+    "native_fp64_TF": 1.2,
+    "best_FP4_or_FP8_est_TF": [
+     74.7,
+     87.2,
+     99.6
+    ],
+    "speedup_vs_native_est": [
+     62.2,
+     72.7,
+     83.0
+    ],
+    "gflops_per_W_est": [
+     67.9,
+     79.3,
+     90.5
+    ],
+    "power_W_assumed": 1100
+   },
+   "B200": {
+    "INT8": {
+     "ideal_TF": 281.2,
+     "est_TF": [
+      91.8,
+      107.1,
+      122.4
+     ]
+    },
+    "FP8": {
+     "ideal_TF": 150.0,
+     "est_TF": [
+      49.0,
+      57.1,
+      65.3
+     ]
+    },
+    "FP4": {
+     "ideal_TF": 152.5,
+     "est_TF": [
+      49.8,
+      58.1,
+      66.4
+     ]
+    },
+    "native_fp64_TF": 37.0,
+    "best_FP4_or_FP8_est_TF": [
+     49.8,
+     58.1,
+     66.4
+    ],
+    "speedup_vs_native_est": [
+     1.3,
+     1.6,
+     1.8
+    ],
+    "gflops_per_W_est": [
+     49.8,
+     58.1,
+     66.4
+    ],
+    "power_W_assumed": 1000
+   },
+   "Rubin": {
+    "INT8": {
+     "ideal_TF": 15.6,
+     "est_TF": [
+      5.1,
+      6.0,
+      6.8
+     ]
+    },
+    "FP8": {
+     "ideal_TF": 583.3,
+     "est_TF": [
+      190.4,
+      222.2,
+      253.9
+     ]
+    },
+    "FP4": {
+     "ideal_TF": 593.2,
+     "est_TF": [
+      193.7,
+      225.9,
+      258.2
+     ]
+    },
+    "native_fp64_TF": 33.0,
+    "best_FP4_or_FP8_est_TF": [
+     193.7,
+     225.9,
+     258.2
+    ],
+    "speedup_vs_native_est": [
+     5.9,
+     6.8,
+     7.8
+    ],
+    "gflops_per_W_est": [
+     107.6,
+     125.5,
+     143.4
+    ],
+    "power_W_assumed": 1800
+   }
+  },
+  "his_block": {
+   "T3-M (1.2 kW)": {
+    "est_TF": [
+     72.9,
+     125.1,
+     273.4
+    ],
+    "gflops_per_W": [
+     60.8,
+     104.2,
+     227.8
+    ],
+    "x_vs_Rubin_est_same_formula": [
+     0.38,
+     0.55,
+     1.06
+    ],
+    "x_vs_B300_est": [
+     0.98,
+     1.43,
+     2.74
+    ],
+    "x_vs_B300_per_W": [
+     0.89,
+     1.32,
+     2.52
+    ]
+   },
+   "T4-M (1.8 kW, crystal)": {
+    "est_TF": [
+     132.8,
+     258.2,
+     615.3
+    ],
+    "gflops_per_W": [
+     73.8,
+     143.4,
+     341.8
+    ],
+    "x_vs_Rubin_est_same_formula": [
+     0.69,
+     1.14,
+     2.38
+    ],
+    "x_vs_B300_est": [
+     1.78,
+     2.96,
+     6.18
+    ],
+    "x_vs_B300_per_W": [
+     1.09,
+     1.81,
+     3.78
+    ]
+   },
+   "T4-P (3.6 kW)": {
+    "est_TF": [
+     218.9,
+     377.8,
+     833.7
+    ],
+    "gflops_per_W": [
+     60.8,
+     104.9,
+     231.6
+    ],
+    "x_vs_Rubin_est_same_formula": [
+     1.13,
+     1.67,
+     3.23
+    ],
+    "x_vs_B300_est": [
+     2.93,
+     4.33,
+     8.37
+    ],
+    "x_vs_B300_per_W": [
+     0.9,
+     1.32,
+     2.56
+    ]
+   },
+   "Crystal T4-P sustained (8.0-8.8 kW)": {
+    "est_TF": [
+     676.2,
+     1203.3,
+     2166.1
+    ],
+    "gflops_per_W": [
+     80.5,
+     143.2,
+     257.9
+    ],
+    "x_vs_Rubin_est_same_formula": [
+     3.49,
+     5.33,
+     8.39
+    ],
+    "x_vs_B300_est": [
+     9.05,
+     13.8,
+     21.75
+    ],
+    "x_vs_B300_per_W": [
+     1.19,
+     1.81,
+     2.85
+    ]
+   }
+  },
+  "sealed_whatif_int8_full_rate": {
+   "FP8_rate_over_16_vs_FP4_rate_over_59": 1.84,
+   "note": "if the block kept INT8 at the FP8 rate (B300 cut it), INT8 path would give about 1.84x the FP4 path per peak. ASSUMPTION; sealed OI only."
+  },
+  "rubin_nvidia_claim": "NVIDIA preliminary Vera Rubin datasheet (cited in the paper): FP64 33 TF, FP64 DGEMM 200 TF by Tensor Core emulation"
+ }
+}

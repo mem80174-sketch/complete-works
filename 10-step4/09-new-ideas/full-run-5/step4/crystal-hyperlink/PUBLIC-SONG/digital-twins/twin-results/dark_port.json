@@ -1,0 +1,86 @@
+{
+ "twin": "dark_port",
+ "tier": 1,
+ "doc": "Mic at the still-point null of an antiphase speaker pair (72 Hz room budget, null -29.6 dB).\nKnown physics: residual = leak(f) x carrier + speaker distortion difference + room noise + mic noise.\nNoise/leaks: leak known to 3e-3 of itself, absolute drift 1e-3 (temperature, reflections), room noise -59 dB re carrier, mic self-noise -69 dB, distortion unknowns.\nEach run carries the KNOWN-FAINT calibration pattern (sign(carrier)) at a fixed level; the run is valid only if it is recovered.\nHYPOTHETICAL term: a drive-locked residual eps x carrier_rms x sign(carrier delayed 5 ms) that the antiphase pair does not cancel.\nbright=True gives the same twin at the bright (non-cancelled) port for comparison.",
+ "seed": 4460,
+ "n_mc": 20,
+ "alpha": 0.0125,
+ "runs_per_arm": 10,
+ "null_example": {
+  "calibration_recovered_fraction": 1.0076637787317257,
+  "calibration_ok": true,
+  "eps_hat": [
+   -0.00019723632053276333,
+   0.00015062439201177265,
+   -0.0005755446160660997,
+   -0.00022825709599014394,
+   -0.00011204692250485791,
+   -0.00020368801944196038,
+   0.00012330176067303167,
+   0.0002360367438770873,
+   0.0002770582961628556,
+   -0.0004235562184183871
+  ],
+  "test": {
+   "mean": -9.533080002294653e-05,
+   "se": 9.038094235047018e-05,
+   "t": -1.0547666083551361,
+   "p": 0.31902338847298845,
+   "detected": false
+  }
+ },
+ "false_alarm_rate_at_eps0": 0.0,
+ "injected_example": {
+  "eps": 0.0007066929842828061,
+  "calibration_recovered_fraction": 0.9908117949169198,
+  "calibration_ok": true,
+  "eps_hat": [
+   0.0006752555214592234,
+   0.00032204378898590677,
+   0.00018995210464948386,
+   0.00032955026190050596,
+   0.0007963508658262144,
+   0.000165490197110281,
+   0.000806985549595276,
+   0.0008660343535491021,
+   0.0008175459290524976,
+   0.0007791604598700307
+  ],
+  "test": {
+   "mean": 0.0005748369031998523,
+   "se": 9.057029189289734e-05,
+   "t": 6.346859341908909,
+   "p": 0.00013336971283233926,
+   "detected": true
+  }
+ },
+ "power_curve": {
+  "eps": [
+   1e-05,
+   2.0400469235504898e-05,
+   4.1617914502878174e-05,
+   8.490249844618393e-05,
+   0.00017320508075688776,
+   0.00035334649214140303,
+   0.0007208434242404265,
+   0.0014705544099832826,
+   0.003
+  ],
+  "power": [
+   0.05,
+   0.05,
+   0.05,
+   0.05,
+   0.2,
+   0.9,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "min_detectable_eps_80pct": 0.00035334649214140303,
+ "existing_limits": "Generic term; no specific published limit (unknown). The point of this twin is the dark-vs-bright sensitivity gain and the per-run calibration check.",
+ "label": "A digital twin validates sensitivity and the pipeline. It cannot prove new physics.",
+ "bright_port_mde": 0.0008490249844618393,
+ "dark_over_bright_gain_dB": 7.614393726401687
+}

@@ -1,0 +1,547 @@
+{
+ "results": {
+  "E1_carnot_waste_heat_to_work": {
+   "worst": 0.06286342920006283,
+   "mid": 0.10505778177997904,
+   "best": 0.16752757224626558,
+   "unit": "fraction of waste heat (max, reversible)",
+   "note": "outlet 45/60/85 C (A) to 25 C ambient",
+   "his_counter": "hotter collection (#0715 heat up + feed storage), colder sink (#0062 deep water,  refreeze), cold path"
+  },
+  "E1_carnot_to_77K_sink": {
+   "worst": 0.757975797579758,
+   "mid": 0.7688728800840462,
+   "best": 0.7850062822839592,
+   "unit": "fraction",
+   "note": "only if a 77 K sink already exists; making it costs work (E9)",
+   "his_counter": "supers inner door "
+  },
+  "E2_curzon_ahlborn_max_power": {
+   "worst": 0.0319418556719141,
+   "mid": 0.05398614269133406,
+   "best": 0.08760073007825442,
+   "unit": "fraction",
+   "note": "efficiency at max power, endoreversible",
+   "his_counter": "Syldrun schedules harvest at max-power point ()"
+  },
+  "E3_TE_eta_ZT_0.5_1_2_at_60C": {
+   "worst": 0.011139001492504859,
+   "mid": 0.018845137435865418,
+   "best": 0.029275918602917804,
+   "unit": "fraction",
+   "note": "ZT 0.5/1/2 (A); Tm-based form",
+   "his_counter": "the new semis / BAs (), function-placed mats (FS-E)"
+  },
+  "E4_SQ_single_junction_1sun": {
+   "worst": 0.29999333209817053,
+   "mid": 0.3002183834430707,
+   "best": 0.30495291781457323,
+   "unit": "fraction of sunlight (detailed-balance max)",
+   "note": "worst/mid = Si 1.12 eV / GaAs 1.424 eV, best = optimum 1.26 eV; BB 5772 K sun",
+   "his_counter": "prism split of light (#0316) -> E5 split-spectrum"
+  },
+  "E5_prism_split_two_gap_1sun": {
+   "worst": 0.30495291781457323,
+   "mid": 0.36359709621537384,
+   "best": 0.4222412746161745,
+   "unit": "fraction (ideal, lossless prism)",
+   "note": "best gaps 0.96/1.80 eV; mid = halfway (A); prism loss OPEN",
+   "his_counter": "the prism splits light on entry (#0316), reverse prism (#0973)"
+  },
+  "E6_laser_to_diode_photon_bound": {
+   "worst": 0.9280150329962505,
+   "mid": 0.9376194827168458,
+   "best": 0.9611547399260311,
+   "unit": "fraction (Eg/hv upper bound; real OPEN)",
+   "note": "InGaAs@1550, GaAs@808, Si@1064 nm (pairs (A))",
+   "his_counter": "light cable #261, diodes everywhere"
+  },
+  "E7_radiative_cooling_net_Wm2": {
+   "worst": 99.69062584870471,
+   "mid": 190.16893460102565,
+   "best": 263.0357862152854,
+   "unit": "W/m^2 (night, no convection gain)",
+   "note": "sky effective 280/260/240 K, emissivity 0.90/0.95/0.97 (A)",
+   "his_counter": "night refreeze store , Syldrun timing, radiative film (mats row 9)"
+  },
+  "E8_joule_W_per_m_1mm2_Cu": {
+   "worst": 16800.000000000004,
+   "mid": 168.00000000000003,
+   "best": 1.6800000000000002,
+   "unit": "W/m",
+   "note": "1000/100/10 A (A); superconductor DC = 0",
+   "his_counter": "supers at correct spots /, wide paths , light instead of wires #0306"
+  },
+  "E9_min_work_per_W_removed": {
+   "worst": 70.42857142857143,
+   "mid": 14.0,
+   "best": 2.896103896103896,
+   "unit": "W input per W removed (Carnot minimum)",
+   "note": "at 4.2/20/77 K",
+   "his_counter": "supers only at inner door ; cold sinks (deep water #0062, space )"
+  },
+  "E10_landauer_J_per_bit": {
+   "worst": 3.349475365925178e-21,
+   "mid": 2.870978885078724e-21,
+   "best": 7.368845805035391e-22,
+   "unit": "J (erasure floor)",
+   "note": "350/300/77 K",
+   "his_counter": "reversible rules / HoldGate fire-on-change (FS-A)"
+  },
+  "E10_photon_1550_over_landauer_300K": {
+   "value": 44.639059486465214,
+   "unit": "ratio",
+   "note": "one 1550 nm photon vs kT ln2"
+  },
+  "E11_conduction_W_per_m2_per_K_over_1mm": {
+   "copper": 401000.0,
+   "aluminum": 237000.0,
+   "diamond(IIa)": 2300000.0,
+   "BAs": 1300000.0,
+   "fused silica": 1379.9999999999998,
+   "water": 613.0,
+   "air": 26.3,
+   "helium": 152.0
+  },
+  "E11_note": "q = k dT / L; values Incropera 300 K, BAs Kang 2018",
+  "E12_convection_h_W_m2K": {
+   "free conv gas": [
+    2,
+    25
+   ],
+   "free conv liquid": [
+    50,
+    1000
+   ],
+   "forced conv gas": [
+    25,
+    250
+   ],
+   "forced conv liquid": [
+    100,
+    20000
+   ],
+   "boiling/condensation": [
+    2500,
+    100000
+   ]
+  },
+  "E12_heat_removed_W_per_cm2_at_dT40K": {
+   "worst": 0.1,
+   "mid": 4.0,
+   "best": 400.0,
+   "unit": "W/cm^2",
+   "note": "forced gas top / free liquid top / phase-change top (Incropera ranges), dT 40 K (A)",
+   "his_counter": "immersion/gel/water , coolant pump #0808, boiling/refreeze"
+  },
+  "E13_water_J_per_kg": {
+   "fusion": 333610.87982237025,
+   "vaporization": 2256452.955870108,
+   "sensible_per_K": 4179.85012489592,
+   "fusion_equiv_K": 79.81407702523241,
+   "vapor_equiv_K": 539.8406374501992
+  },
+  "E13_storage_kJ_per_kg_water": {
+   "worst": 41.798501248959205,
+   "mid": 333.61087982237024,
+   "best": 2256.4529558701083,
+   "unit": "kJ/kg",
+   "note": "10 K sensible / melt ice / boil water",
+   "his_counter": "pykrete/ice store #0082, refreeze , boil-condense loops"
+  },
+  "E14_chemical": {
+   "HHV_H2_MJ_per_kg": 141.78075396825398,
+   "HHV_CH4_MJ_per_kg": 55.49460824035405,
+   "fuelcell_max_dG_over_dH": 0.8296190043032572,
+   "E0_V": 1.2288396317947248
+  },
+  "E14_fuel_to_work_max": {
+   "worst": 0.6687222222222222,
+   "mid": 0.8012333333333334,
+   "best": 0.8296190043032572,
+   "unit": "fraction",
+   "note": "worst/mid = heat engine with 900/1500 K source (A) under Carnot; best = H2 fuel cell Gibbs limit",
+   "his_counter": "catalytic converter body , battery box #0275, electrolysis #0926"
+  },
+  "E15_gravity_kJ_per_tonne": {
+   "worst": 98.0665,
+   "mid": 980.665,
+   "best": 9806.65,
+   "unit": "kJ per tonne lifted",
+   "note": "10/100/1000 m (A)",
+   "his_counter": "gravity flood gates #0808, water holes #0062"
+  },
+  "E15_energy_density_ratio_H2_HHV_over_100m_lift": 144576.1335096633,
+  "E16_kinetic_kJ_per_tonne": {
+   "worst": 12.5,
+   "mid": 112.5,
+   "best": 450.0,
+   "unit": "kJ per tonne (recoverable by regen braking, minus losses OPEN)",
+   "note": "5/15/30 m/s (A)",
+   "his_counter": "Starhitch #1 vehicles, generators , magnets spin #0738"
+  },
+  "E17_photosynthesis_max": {
+   "worst": 0.046,
+   "mid": 0.053,
+   "best": 0.06,
+   "unit": "fraction sunlight->biomass (theoretical max)",
+   "note": "C3 / mid / C4 (Zhu 2008)",
+   "his_counter": "plants used for heat absorption/structure  #0911 - power route ranks low"
+  },
+  "E18_ATP_dG0_kJ_per_mol": {
+   "value": -30.5,
+   "note": "Berg; metabolism route: biology only, no device number"
+  },
+  "E19_ionization_H_eV": 13.605693122885842,
+  "E19_note": "free-atom ionization 13.6 eV vs solid-state photoconduction needs only > Eg (0.75-1.42 eV): the ionizing semi core uses the cheap one",
+  "E20_magnetic_J_per_m3": {
+   "worst": 3978.8735778227256,
+   "mid": 397887.3577822725,
+   "best": 39788735.77822725,
+   "unit": "J/m^3 (B^2/2mu0)",
+   "note": "B 0.1/1/10 T (A)",
+   "his_counter": "store/convert magnetic fields #0737, magnets #0734"
+  },
+  "MC_TE_harvest_fraction_p5_p50_p95": {
+   "values": [
+    0.0131274656498718,
+    0.027913536015623228,
+    0.048205855837660565
+   ],
+   "inputs": "Th U(45,85 C), Tc U(5,30 C), ZT U(0.5,2) (A)",
+   "corr": {
+    "Th": 0.5997386908348453,
+    "Tc": -0.43922985912788476,
+    "ZT": 0.6428205588292562
+   }
+  },
+  "OAT": {
+   "dCarnot_dTh_per_K": 0.0026863283254986436,
+   "dCarnot_dTc_per_K": -0.0030016509079993647,
+   "drad_dTsky_W_m2_per_K": -3.7872310533795144
+  }
+ },
+ "checks": [
+  {
+   "check": "const c",
+   "kind": "constants cross-check",
+   "a": 299792458.0,
+   "b": 299792458.0,
+   "rel_tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "const h",
+   "kind": "constants cross-check",
+   "a": 6.62607015e-34,
+   "b": 6.62607015e-34,
+   "rel_tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "const e",
+   "kind": "constants cross-check",
+   "a": 1.602176634e-19,
+   "b": 1.602176634e-19,
+   "rel_tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "const k_B",
+   "kind": "constants cross-check",
+   "a": 1.380649e-23,
+   "b": 1.380649e-23,
+   "rel_tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "const N_A",
+   "kind": "constants cross-check",
+   "a": 6.02214076e+23,
+   "b": 6.02214076e+23,
+   "rel_tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "const sigma",
+   "kind": "constants cross-check",
+   "a": 5.6703744191844314e-08,
+   "b": 5.6703744191844314e-08,
+   "rel_tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "const Faraday",
+   "kind": "constants cross-check",
+   "a": 96485.33212331001,
+   "b": 96485.33212331001,
+   "rel_tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "const g_n",
+   "kind": "constants cross-check",
+   "a": 9.80665,
+   "b": 9.80665,
+   "rel_tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "Rydberg energy (eV) derived vs CODATA",
+   "kind": "constants cross-check",
+   "a": 13.605693122885842,
+   "b": 13.60569312299,
+   "rel_tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "sigma*T^4 vs Planck integral at 300 K",
+   "kind": "re-derivation",
+   "a": 459.30032795393896,
+   "b": 459.3003279539383,
+   "rel_tol": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "Carnot formula vs entropy balance Th=318.15",
+   "kind": "re-derivation",
+   "a": 0.06286342920006283,
+   "b": 0.06286342920006283,
+   "rel_tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "Carnot formula vs entropy balance Th=333.15",
+   "kind": "re-derivation",
+   "a": 0.10505778177997904,
+   "b": 0.10505778177997904,
+   "rel_tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "Carnot formula vs entropy balance Th=358.15",
+   "kind": "re-derivation",
+   "a": 0.16752757224626558,
+   "b": 0.16752757224626558,
+   "rel_tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "TE ZT->inf approaches Carnot",
+   "kind": "limit check",
+   "a": 0.10505758270173116,
+   "b": 0.10505778177997904,
+   "rel_tol": 1e-05,
+   "ok": true
+  },
+  {
+   "check": "TE ZT=0 gives 0",
+   "kind": "limit check",
+   "a": 0.0,
+   "b": 0.0,
+   "rel_tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "SQ max: quad vs trapezoid at best Eg",
+   "kind": "re-derivation",
+   "a": 415.09069884859315,
+   "b": 415.1149946250373,
+   "rel_tol": 0.002,
+   "ok": true
+  },
+  {
+   "check": "SQ ultimate efficiency vs SQ1961 (~44% near 1.1 eV)",
+   "kind": "literature cross-check",
+   "a": 0.4387731234303455,
+   "b": 0.44,
+   "rel_tol": 0.03,
+   "ok": true
+  },
+  {
+   "check": "Pin vs 1361 W/m^2 solar constant order",
+   "kind": "literature cross-check",
+   "a": 1361.163230781052,
+   "b": 1361.0,
+   "rel_tol": 0.02,
+   "ok": true
+  },
+  {
+   "check": "two-gap > one-gap (physics sense)",
+   "kind": "sanity",
+   "a": 0.4222412746161745,
+   "b": 0.30495291781457323,
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "Raman 2014 day value 40.1 W/m2 below night upper bound",
+   "kind": "literature cross-check",
+   "a": 40.1,
+   "b": 190.16893460102565,
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "cryo COP via entropy balance at 77 K",
+   "kind": "re-derivation",
+   "a": 2.896103896103896,
+   "b": 2.896103896103896,
+   "rel_tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "E0 H2/O2 from dG/(nF) vs tabulated 1.229 V",
+   "kind": "literature cross-check",
+   "a": 1.2288396317947248,
+   "b": 1.229,
+   "rel_tol": 0.001,
+   "ok": true
+  },
+  {
+   "check": "mgh = 1/2 m v^2 with v=sqrt(2gh)",
+   "kind": "re-derivation",
+   "a": 980665.0,
+   "b": 980665.0000000001,
+   "rel_tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "MC: no sample exceeds Carnot",
+   "kind": "2nd-law audit",
+   "a": -0.034898824381550085,
+   "b": 0.0,
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units carnot",
+   "kind": "dimensional analysis",
+   "a": "dimensionless",
+   "b": "dimensionless",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units sigma T^4",
+   "kind": "dimensional analysis",
+   "a": "kilogram / second ** 3",
+   "b": "kilogram / second ** 3",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units mgh",
+   "kind": "dimensional analysis",
+   "a": "joule",
+   "b": "joule",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units kT ln2",
+   "kind": "dimensional analysis",
+   "a": "joule",
+   "b": "joule",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units I^2R",
+   "kind": "dimensional analysis",
+   "a": "watt",
+   "b": "watt",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units dG/(nF)",
+   "kind": "dimensional analysis",
+   "a": "volt",
+   "b": "volt",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units B^2/2mu0",
+   "kind": "dimensional analysis",
+   "a": "joule / meter ** 3",
+   "b": "joule / meter ** 3",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units k dT/L",
+   "kind": "dimensional analysis",
+   "a": "watt / meter ** 2",
+   "b": "watt / meter ** 2",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units hc/lambda",
+   "kind": "dimensional analysis",
+   "a": "joule",
+   "b": "joule",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "units E_H",
+   "kind": "dimensional analysis",
+   "a": "joule",
+   "b": "joule",
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "no fraction > 1 in any sim",
+   "kind": "conservation audit",
+   "a": 0,
+   "b": 0,
+   "rel_tol": 0,
+   "ok": true
+  },
+  {
+   "check": "CA and TE below Carnot (same temps)",
+   "kind": "2nd-law audit",
+   "a": 0,
+   "b": 0,
+   "rel_tol": 0,
+   "ok": true
+  }
+ ],
+ "citations": {
+  "SI2019": "BIPM SI Brochure 9th ed. (2019): exact c, h, e, k_B, N_A",
+  "g_n": "3rd CGPM (1901): standard gravity 9.80665 m/s^2 exact",
+  "CODATA2018": "Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021), CODATA 2018 (m_e, eps0; cross-check via scipy.constants)",
+  "Carnot": "Carnot (1824); Clausius entropy statement; any heat-to-work route",
+  "CA": "Curzon & Ahlborn, Am. J. Phys. 43, 22 (1975): efficiency at max power 1-sqrt(Tc/Th)",
+  "TE": "Ioffe (1957); Snyder & Toberer, Nature Mater. 7, 105 (2008): eta_max = eta_C (sqrt(1+ZT)-1)/(sqrt(1+ZT)+Tc/Th)",
+  "SQ": "Shockley & Queisser, J. Appl. Phys. 32, 510 (1961): detailed balance; ultimate efficiency ~44% at 1.1 eV",
+  "DeVos": "De Vos, J. Phys. D 13, 839 (1980): tandem/split-spectrum detailed balance",
+  "Sun": "IAU 2015 Resolution B3: nominal solar radius 6.957e8 m, T_eff 5772 K; IAU 2012 B2: au = 1.495978707e11 m exact",
+  "Ruhle": "Ruhle, Solar Energy 130, 139 (2016): SQ limit 33.7% at 1.34 eV for AM1.5G (different spectrum; sanity only)",
+  "Ioffe_semi": "Ioffe Institute NSM database: Eg(300K) GaAs 1.424 eV, Si 1.12 eV, In0.53Ga0.47As 0.75 eV",
+  "Landauer": "Landauer, IBM J. Res. Dev. 5, 183 (1961); Berut et al., Nature 483, 187 (2012)",
+  "Incropera": "Incropera et al., Fundamentals of Heat and Mass Transfer, 6th ed.: Table 1.1 (h ranges); Tables A.1, A.3, A.4, A.6 (k at 300 K)",
+  "BAs": "Kang et al., Science 361, 575 (2018): BAs k ~1300 W/m K",
+  "CRC": "CRC Handbook of Chemistry and Physics: water dHfus 6.01 kJ/mol, dHvap(100 C) 40.65 kJ/mol, cp 75.3 J/mol K, M 18.015 g/mol; Cu resistivity 1.68e-8 ohm m (20 C)",
+  "NIST": "NIST Chemistry WebBook / CODATA key values: H2 dcH -285.83 kJ/mol, H2O(l) dfG -237.13 kJ/mol; CH4 dcH -890.3 kJ/mol",
+  "Bard": "Bard, Parsons & Jordan, Standard Potentials in Aqueous Solution (1985): H2/O2 E0 1.229 V",
+  "Zhu": "Zhu, Long & Ort, Curr. Opin. Biotechnol. 19, 153 (2008): max solar-to-biomass 4.6% (C3), 6.0% (C4)",
+  "Berg": "Berg, Tymoczko & Stryer, Biochemistry: ATP hydrolysis dG0 -30.5 kJ/mol",
+  "Raman": "Raman et al., Nature 515, 540 (2014): 40.1 W/m^2 net radiative cooling under direct sun (sanity check)",
+  "Rydberg": "Bohr/Rydberg: E_H = m_e e^4/(8 eps0^2 h^2) = 13.6057 eV"
+ },
+ "sq_best_Eg_eV": 1.2600000000000007,
+ "two_gap": {
+  "eff": 0.4222412746161745,
+  "E1": 0.9600000000000002,
+  "E2": 1.8000000000000003
+ },
+ "ultimate_best": {
+  "eff": 0.4387731234303455,
+  "Eg": 1.0800000000000005
+ }
+}

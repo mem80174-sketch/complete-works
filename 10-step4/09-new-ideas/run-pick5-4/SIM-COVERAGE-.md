@@ -1,0 +1,14 @@
+# SIM COVERAGE — 
+- Registry 687 sims (+12). Needs-sim check: errors none; unserved new keys 0; picks unserved 0; skipped 0; missing 0; needs_sim 0.
+- Tests: **299/299 OK** (284 + 15 in ; the ladder test was rewritten to the paired per-mode form).
+- Combine: 2,418 items, 5,844,306 ordered pairs, 0 skipped, 529 new knobs, 2,689 messages checked.
+- Mapping:
+  - PICK--1 -> bench_recorder_
+  - PICK--2 -> claim_map_
+  - PICK--3, HREMIND -> reminders_
+  - PICK--4 -> cheat_sheet_
+  - PICK--5 -> deep_screens_
+  - HBONE -> pn6_steam_retrofit_ (also the B1 energy sim b1_steam_hp_)
+  - H19YES, HPARTSOK -> decisions_applied_
+  - HBTABLE -> b_table_; HLADDER -> ladder_paired_; HFEES9 -> fees_nine_
+  - CHOICE--1..5 -> sealed_choices_; all -> adopt_everywhere_

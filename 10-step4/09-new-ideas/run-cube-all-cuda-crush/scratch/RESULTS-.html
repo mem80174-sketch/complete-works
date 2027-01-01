@@ -1,0 +1,597 @@
+<html><head><meta charset="utf-8"><title>RESULTS-</title><style>body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.45;margin:22mm 20mm}table{border-collapse:collapse;font-size:8.6pt;width:100%}td,th{border:1px solid #777;padding:2px 4px;vertical-align:top}th{background:#eee}h1{font-size:15pt}h2{font-size:12.5pt}h3{font-size:11.5pt}pre{white-space:pre-wrap;border:1px solid #999;padding:4px;font-size:10pt;background:#f6f6f6}</style></head><body><h1>RESULTS-: cube rooms + diodes on every item, and the CUDA "crush" check</h1>
+<p><strong>PRIVATE. the project. for counsel only. NOT A FILING. NOT SENT.</strong>
+Written (America/Los_Angeles). Every number is a model result (worst / mid / best). Nothing here has been bench tested. Public work is marked PUBLIC; the items carry their message id. the optional own settings are only in <code>sealed/OPTIONAL-IMPLEMENTATIONS-.md</code>. CUDA work stays ON HOLD for real-world tests; this is paper prep only.</p>
+<h2>The words (verbatim)</h2>
+<blockquote>
+<p>.</p>
+</blockquote>
+<h2>1. Short answer</h2>
+<ul>
+<li><strong>Cube + diodes:</strong> 40 helps, 4 mixed, 16 neutral, 8 hurts across 25 items. The big, clean win is <strong>light</strong>: every place light moves (crystal unit prisms, converters, reverse prism, K4/W2 light path, RACKLINK optical joints, fiber joints, H-tree optical splits, prism memory) gets a capsule/cube room with a mirror shell, a light funnel and a <strong>PIN catch diode</strong>. That catches <strong>52 / 74 / 83%</strong> of stray light and cuts leak into the next room to <strong>−20 / −31 / −42 dB</strong> (clear walls: about −3 dB). Energy back is tiny (<strong>0.03 / 0.22 / 0.92%</strong> of link energy). The value is clean signals, not power.</li>
+<li><strong>Diodes, careful:</strong> a <strong>blocking diode on a 0.65 V core rail hurts badly</strong>. A Schottky drops <strong>69 / 54 / 46%</strong> of the rail; even an ideal-diode (MOSFET) switch drops <strong>7.7 / 4.6 / 3.1%</strong>. At the <strong>48 V / 12 V feed</strong> an ideal-diode costs only <strong>0.10 / 0.06 / 0.04%</strong> (48 V) or <strong>0.42 / 0.25 / 0.17%</strong> (12 V), and it blocks back-feed and fault current. So: PIN catch diodes wherever there is light; blocking diodes at feeds, never in series on core rails or low-swing signal wires. An electrical blocking diode does not stop light.</li>
+<li><strong>Physical Rubik turns:</strong> they <strong>hurt</strong> inside sealed units (crystal unit, GPU, CPU, HBM). They help only at rack and tray level (pads/wrap, superunit), where a 10–100 ms turn is fine for hour-scale rotation or service.</li>
+<li><strong>Hex rooms:</strong> about <strong>10.4%</strong> fewer hops than cube rooms. That helps on-die meshes (GPU and CPU network-on-chip) and the superunit, worth <strong>+5.4 / +4.4 / +3.5%</strong> decode where chip-to-chip delay limits speed (from W1 on record). It is <strong>neutral for RACKLINK</strong>, because the filed hypercube already averages <strong>4.51</strong> hops against <strong>5.38</strong> for hex rooms.</li>
+<li><strong>CUDA vs the best public setup:</strong> on anchored, published accuracy numbers the CUDA is <strong>LEVEL</strong> in all three modes, not clearly ahead (§3). A clear lead needs three bench-confirmed assumptions: (1) learned recall, (2) catch-net at 2-bit, (3) the link speed. With those it leads by <strong>+14–17% speed</strong> and <strong>+4–13% memory</strong>.</li>
+<li><strong>Correction to RESULTS-:</strong> that report said the divert mode gave about 40% more memory saved than the best public stack. That no longer holds. Once KVTuner's K4V2 packing (PUBLIC, ICML 2025) and ArkVale-style recall over a public NVLink-C2C (GH200) link are counted, the public stack reaches the same memory. In the same way, the earlier "3-bit catch-net" target is matched by public K4V2 at the same average bits, because the catch-net index costs about 0.5 bit. The catch-net only pulls ahead if it works <strong>below</strong> 3 bits average (KV2).</li>
+<li><strong>Cards:</strong> none. Mode D (A/B/C selectable, default per tier) is already the answer (W11-1), and the variants are kept as tiers.</li>
+<li><strong>Newly filing-worthy:</strong> nothing new is clear. Learned recall is close to PUBLIC InfiniGen (OSDI 2024) and ShadowKV. Catch-net at 2-bit is close to PUBLIC KVQuant dense-and-sparse. Rooms with PIN catch points are already in the crystal-unit / cube work (filed as PN-8E1). Counsel can judge whether the full combination is worth a claim review <strong>after</strong> the bench.</li>
+</ul>
+<h2>2. Part 1: cube stuff + diodes on every item</h2>
+<p>Variants: tailored rooms; switched doors; slow physical Rubik turns; capsule / hex-capsule shapes; mirror shell; light funnel; PIN catch diodes; blocking diodes. Every variant stays as a tiered option. "Top tier" for an item means it helps there.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Cube / diode variant</th>
+<th>Verdict</th>
+<th>Numbers (worst / mid / best, model-only)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crystal unit (sealed hex-capsule stack)</td>
+<td>rooms+mirror+funnel at prism edges</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy</td>
+</tr>
+<tr>
+<td></td>
+<td>PIN catch diodes</td>
+<td><strong>HELPS</strong></td>
+<td>PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light</td>
+</tr>
+<tr>
+<td></td>
+<td>shape</td>
+<td><strong>neutral</strong></td>
+<td>already hex-capsule with hollow core; no double credit</td>
+</tr>
+<tr>
+<td></td>
+<td>physical Rubik moves</td>
+<td><strong>HURTS</strong></td>
+<td>moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)</td>
+</tr>
+<tr>
+<td></td>
+<td>switched doors</td>
+<td><strong>neutral</strong></td>
+<td>already electrically switched</td>
+</tr>
+<tr>
+<td></td>
+<td>blocking diodes</td>
+<td><strong>mixed</strong></td>
+<td>blocking diode on the 0.65 V core rail: Schottky loses 69 / 54 / 46% (HURTS); ideal-diode 7.7 / 4.6 / 3.1%; ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current</td>
+</tr>
+<tr>
+<td>GPU tiers C/M/P (max GPU block)</td>
+<td>rooms (KV / cache, virtual)</td>
+<td><strong>neutral</strong></td>
+<td>+3.5% KV memory at k=16, same as continuous compaction (not additive)</td>
+</tr>
+<tr>
+<td></td>
+<td>hex door mesh on die (NoC)</td>
+<td><strong>HELPS</strong></td>
+<td>10.4% fewer hops; speed effect needs_sim</td>
+</tr>
+<tr>
+<td></td>
+<td>physical Rubik moves</td>
+<td><strong>HURTS</strong></td>
+<td>moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)</td>
+</tr>
+<tr>
+<td></td>
+<td>blocking diodes</td>
+<td><strong>mixed</strong></td>
+<td>blocking diode on the 0.65 V core rail: Schottky loses 69 / 54 / 46% (HURTS); ideal-diode 7.7 / 4.6 / 3.1%</td>
+</tr>
+<tr>
+<td>HBM / memory towers</td>
+<td>KV rooms + compaction (W11)</td>
+<td><strong>HELPS</strong></td>
+<td>see Part 2 (level with best public on paper)</td>
+</tr>
+<tr>
+<td></td>
+<td>tunnel layer</td>
+<td><strong>neutral</strong></td>
+<td>already counted </td>
+</tr>
+<tr>
+<td></td>
+<td>shape</td>
+<td><strong>neutral</strong></td>
+<td>cooling already from the tunnel layer</td>
+</tr>
+<tr>
+<td></td>
+<td>physical moves</td>
+<td><strong>HURTS</strong></td>
+<td>moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)</td>
+</tr>
+<tr>
+<td>Prism optical memory / HBM stack (#7)</td>
+<td>rooms+mirror+funnel</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy</td>
+</tr>
+<tr>
+<td></td>
+<td>PIN catch diodes</td>
+<td><strong>HELPS</strong></td>
+<td>PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light</td>
+</tr>
+<tr>
+<td></td>
+<td>capsule rooms</td>
+<td><strong>HELPS</strong></td>
+<td>capsule is best light-trap shape (mid capture 74% vs cube 66%)</td>
+</tr>
+<tr>
+<td>CPU core (#36 / #214)</td>
+<td>hex door mesh (NoC)</td>
+<td><strong>HELPS</strong></td>
+<td>10.4% fewer hops; speed needs_sim</td>
+</tr>
+<tr>
+<td></td>
+<td>shape (if edge-cooled module)</td>
+<td><strong>HELPS</strong></td>
+<td>hex/hex-capsule with 15% hollow core: 63% shorter cooling reach than a solid square (registered)</td>
+</tr>
+<tr>
+<td></td>
+<td>blocking diodes</td>
+<td><strong>mixed</strong></td>
+<td>blocking diode on the 0.65 V core rail: Schottky loses 69 / 54 / 46% (HURTS); ideal-diode 7.7 / 4.6 / 3.1%</td>
+</tr>
+<tr>
+<td></td>
+<td>physical moves</td>
+<td><strong>HURTS</strong></td>
+<td>moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)</td>
+</tr>
+<tr>
+<td>Cores + spare cores (PICK265)</td>
+<td>switched doors to spares</td>
+<td><strong>neutral</strong></td>
+<td>electrical rerouting already does it (1 spare in 19 -&gt; 97-99.97% yield)</td>
+</tr>
+<tr>
+<td></td>
+<td>physical Rubik swap of spares</td>
+<td><strong>HURTS</strong></td>
+<td>physical Rubik turns take 10-100 ms (assumed): too slow for per-token or per-layer work; OK only for second-scale module or route changes; moving parts inside a sealed, bonded unit add wear, particles and seal risk (no figure)</td>
+</tr>
+<tr>
+<td>Converters: bit/prism converter pair (#92/#96/#216)</td>
+<td>rooms+mirror+funnel</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy</td>
+</tr>
+<tr>
+<td></td>
+<td>PIN monitor diodes</td>
+<td><strong>HELPS</strong></td>
+<td>colour lock without heaters (already counted in prism 8-11%); extra: stray registered</td>
+</tr>
+<tr>
+<td></td>
+<td>blocking diodes on DC side</td>
+<td><strong>HELPS</strong></td>
+<td>ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current</td>
+</tr>
+<tr>
+<td>Reverse prism / prism pair (#19 / #190 /)</td>
+<td>rooms+mirror+funnel</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy</td>
+</tr>
+<tr>
+<td></td>
+<td>PIN catch diodes</td>
+<td><strong>HELPS</strong></td>
+<td>PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light</td>
+</tr>
+<tr>
+<td></td>
+<td>corner-only retro mirrors</td>
+<td><strong>HURTS</strong></td>
+<td>send light back out the entry (2% caught)</td>
+</tr>
+<tr>
+<td>Rack pads / wrap </td>
+<td>physical Rubik moves (module rotate / swap)</td>
+<td><strong>HELPS</strong></td>
+<td>physical Rubik turns take 10-100 ms (assumed): too slow for per-token or per-layer work; OK only for second-scale module or route changes; serviceability and hot-spot rotation at hour scale (no figure)</td>
+</tr>
+<tr>
+<td></td>
+<td>shape (pads)</td>
+<td><strong>neutral</strong></td>
+<td>pads are thin; reach already short</td>
+</tr>
+<tr>
+<td></td>
+<td>ideal-diode blocking at pad power</td>
+<td><strong>HELPS</strong></td>
+<td>ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current</td>
+</tr>
+<tr>
+<td>Superunit (#265)</td>
+<td>hex rooms mesh</td>
+<td><strong>HELPS</strong></td>
+<td>hex rooms: 10.4% fewer hops than cube rooms (512 cells); where chip-to-chip delay binds, decode +5.4 / 4.4 / 3.5%</td>
+</tr>
+<tr>
+<td></td>
+<td>physical moves (tray-level)</td>
+<td><strong>HELPS</strong></td>
+<td>physical Rubik turns take 10-100 ms (assumed): too slow for per-token or per-layer work; OK only for second-scale module or route changes</td>
+</tr>
+<tr>
+<td></td>
+<td>rooms+mirror at optical joints</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy</td>
+</tr>
+<tr>
+<td>RACKLINK (#266) / chip-to-chip</td>
+<td>hex rooms mesh</td>
+<td><strong>neutral</strong></td>
+<td>the filed hypercube links average 4.51 hops vs hex rooms 5.38: hypercube already better, so hex rooms are neutral there; hex rooms: 10.4% fewer hops than cube rooms (512 cells); where chip-to-chip delay binds, decode +5.4 / 4.4 / 3.5% applies only against a cube-room mesh</td>
+</tr>
+<tr>
+<td></td>
+<td>rooms+mirror+funnel at optical joints</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy</td>
+</tr>
+<tr>
+<td></td>
+<td>PIN catch diodes</td>
+<td><strong>HELPS</strong></td>
+<td>PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light</td>
+</tr>
+<tr>
+<td></td>
+<td>faster link for KV divert</td>
+<td><strong>HELPS</strong></td>
+<td>ceiling +11 / +6 / +1% decode over NVLink-C2C, see Part 2</td>
+</tr>
+<tr>
+<td>H-tree superlink (#286)</td>
+<td>hex rooms</td>
+<td><strong>neutral</strong></td>
+<td>equal-length tree, not a mesh; lattice doors do not apply</td>
+</tr>
+<tr>
+<td></td>
+<td>catch rooms at optical branch splits</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy</td>
+</tr>
+<tr>
+<td></td>
+<td>ideal-diode at branch feeds</td>
+<td><strong>HELPS</strong></td>
+<td>ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current</td>
+</tr>
+<tr>
+<td>K4 super path / W2 light path (PN-8A)</td>
+<td>rooms+mirror+funnel at joints</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy</td>
+</tr>
+<tr>
+<td></td>
+<td>PIN catch diodes</td>
+<td><strong>HELPS</strong></td>
+<td>PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light</td>
+</tr>
+<tr>
+<td></td>
+<td>as KV divert link</td>
+<td><strong>HELPS</strong></td>
+<td>link ceiling +11 / +6 / +1% over C2C; no measured K4 bandwidth</td>
+</tr>
+<tr>
+<td>Syldrun (software)</td>
+<td>rooms as isolation compartments with switched doors</td>
+<td><strong>HELPS</strong></td>
+<td>containment/security (ties to #87 rooms, S-gaps); needs_sim, no figure</td>
+</tr>
+<tr>
+<td></td>
+<td>learning which room / when to compact</td>
+<td><strong>HELPS</strong></td>
+<td>compaction-interval learner 64.5% -&gt; 97.5% correct in 6 passes </td>
+</tr>
+<tr>
+<td></td>
+<td>learned recall for KV divert</td>
+<td><strong>HELPS</strong></td>
+<td>the biggest new lever in Part 2 (assumption the bench must confirm)</td>
+</tr>
+<tr>
+<td>CUDA KV (W11)</td>
+<td>tailored rooms</td>
+<td><strong>neutral</strong></td>
+<td>+3.5% (same as k=16)</td>
+</tr>
+<tr>
+<td></td>
+<td>switched doors = compaction</td>
+<td><strong>HELPS</strong></td>
+<td>doors (token moves) do the freeing; slides alone free nothing</td>
+</tr>
+<tr>
+<td></td>
+<td>physical moves</td>
+<td><strong>HURTS</strong></td>
+<td>physical Rubik turns take 10-100 ms (assumed): too slow for per-token or per-layer work; OK only for second-scale module or route changes</td>
+</tr>
+<tr>
+<td>HoldGates (#9 / #188) in rooms</td>
+<td>catch gates per room</td>
+<td><strong>HELPS</strong></td>
+<td>hold-then-release at clog points; light version = PIN catch (no new figure)</td>
+</tr>
+<tr>
+<td>Altermagnet layer </td>
+<td>AM hold of room / door states</td>
+<td><strong>neutral</strong></td>
+<td>idle power 0.25 / 3.60 / 14.25% saved (registered; same mechanism, not added again)</td>
+</tr>
+<tr>
+<td></td>
+<td>as KV divert tier on-package</td>
+<td><strong>HELPS</strong></td>
+<td>bounded by the link ceiling (+11 / +6 / +1%)</td>
+</tr>
+<tr>
+<td>Gel / water cube </td>
+<td>as clear core of a light room</td>
+<td><strong>HURTS</strong></td>
+<td>water absorbs strongly at 1.3-1.55 um (public spectra): bad for IR rooms; OK for visible/blue only</td>
+</tr>
+<tr>
+<td></td>
+<td>as burst buffer</td>
+<td><strong>neutral</strong></td>
+<td>unchanged (5-46 s)</td>
+</tr>
+<tr>
+<td>Cooling plates / ducts / surfaces (/)</td>
+<td>room shapes</td>
+<td><strong>neutral</strong></td>
+<td>slot tunnels and louvered/wavy + dimples/pimples already the winners</td>
+</tr>
+<tr>
+<td></td>
+<td>mirror shells</td>
+<td><strong>neutral</strong></td>
+<td>no thermal role</td>
+</tr>
+<tr>
+<td>Power delivery (4-side feed, base converters)</td>
+<td>blocking diodes</td>
+<td><strong>mixed</strong></td>
+<td>ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current; blocking diode on the 0.65 V core rail: Schottky loses 69 / 54 / 46% (HURTS); ideal-diode 7.7 / 4.6 / 3.1%</td>
+</tr>
+<tr>
+<td></td>
+<td>rooms</td>
+<td><strong>neutral</strong></td>
+<td>no light</td>
+</tr>
+<tr>
+<td>Energy door / store / feed doors (#147 / #149)</td>
+<td>room doors (more, bigger)</td>
+<td><strong>HELPS</strong></td>
+<td>10.4% fewer hops with 8-door rooms</td>
+</tr>
+<tr>
+<td></td>
+<td>ideal-diode blocking</td>
+<td><strong>HELPS</strong></td>
+<td>ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current</td>
+</tr>
+<tr>
+<td>Fiber / new cables / lens refocus (#193 / #201 / #202 / #206)</td>
+<td>mirror rooms at joints and refocus points</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy</td>
+</tr>
+<tr>
+<td></td>
+<td>PIN catch diodes</td>
+<td><strong>HELPS</strong></td>
+<td>PIN catch diodes at stray-light points absorb and register the stray (same capture as the room funnel); an electrical blocking diode does not stop light</td>
+</tr>
+<tr>
+<td>Nested conversion core (#238)</td>
+<td>capsule room around inner core</td>
+<td><strong>HELPS</strong></td>
+<td>capsule best for light trapping (needs_sim on conversion gain)</td>
+</tr>
+<tr>
+<td>HELIOMESH beams (#323 family)</td>
+<td>catch rooms at receivers</td>
+<td><strong>HELPS</strong></td>
+<td>stray light caught 52 / 74 / 83%; neighbour leak -20 / -31 / -42 dB (vs about -3 dB with clear walls); energy back 0.03 / 0.22 / 0.92% of link energy (receiver side only; free-space capture needs_sim)</td>
+</tr>
+<tr>
+<td>Batteries / stores (#269)</td>
+<td>ideal-diode blocking</td>
+<td><strong>HELPS</strong></td>
+<td>ideal-diode blocking at the feed: 48 V 0.10 / 0.06 / 0.04%, 12 V 0.42 / 0.25 / 0.17% loss; blocks back-feed and fault current (public practice)</td>
+</tr>
+<tr>
+<td></td>
+<td>rooms</td>
+<td><strong>neutral</strong></td>
+<td>no light</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Loop to max (per item):</strong> every variant that helps (or is mixed but has a safe form, such as the ideal-diode at the feed) goes into that item's top tier. A second pass added nothing on every item, so the loop is at a fixed point. Two-way checks between variants: shape credit is not counted twice (the crystal unit is already a hex-capsule); AM hold of door states is the mechanism and is not added again; rooms in the KV cache equal k=16 compaction and are not added on top.</p>
+<p><strong>No over-unity:</strong> the light energy recovered (≤0.92% of link energy) is a recapture of light already spent. Nothing creates energy.</p>
+<h2>3. Part 2: can the CUDA crush the best public setup before the bench?</h2>
+<p><strong>Best PUBLIC setup modelled:</strong> TriAttention (pre-RoPE scoring + compaction) + KIVI/KVQuant/KVTuner packing (including K8V4 and K4V2) + ArkVale/ShadowKV recall from a host tier over <strong>NVLink-C2C 900 GB/s</strong> (PUBLIC GH200) or PCIe5 + SGLang token pages. The public side also got the same loop to max. Reference: TriAttention alone is 10.7× memory at 563.5 tok/s (PUBLIC).</p>
+<table>
+<thead>
+<tr>
+<th>Mode (the D, selectable)</th>
+<th>Best PUBLIC</th>
+<th>The, anchored (published accuracy only)</th>
+<th>Standing</th>
+<th>The, conditional (needs bench)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> no loss</td>
+<td>35.1× mem, 547 / 581 / 611 tok/s</td>
+<td>35.1×, 550 / 584 / 614 (HW compaction engine)</td>
+<td><strong>LEVEL</strong> (+0.5% speed)</td>
+<td>36.5×, 677 tok/s (learned recall + the link): +4% mem, <strong>+16.5% speed</strong></td>
+</tr>
+<tr>
+<td><strong>B</strong> ~1 pt loss</td>
+<td>42.8×, 760 tok/s (K4V2)</td>
+<td>43.7×, 761 (HW engine lets k=64 at no cost)</td>
+<td><strong>LEVEL</strong> (+2% mem)</td>
+<td>KV2 + catch-net: 49.2×, 771 (+15% mem, +1.4% speed)</td>
+</tr>
+<tr>
+<td><strong>C</strong> max memory ~1 pt</td>
+<td>59.8×, 606 / 639 / 667</td>
+<td>59.8×, 608 / 641 / 669</td>
+<td><strong>LEVEL</strong></td>
+<td>62.9×, 729 (learned recall + the link): +5% mem, <strong>+14% speed</strong>; or KV2 + catch + divert C2C: 67.4×, 650 / 678 / 702 (+13% mem, +6% speed)</td>
+</tr>
+</tbody>
+</table>
+<p>Accuracy (AIME25 proxy, PUBLIC anchors): A 40.3 / 40.6 / 40.8 (TriAttention budget 3072 is 40.8); B and C 39.4 / 39.8 / 40.2.</p>
+<p><strong>What each lever is worth (isolated, mid case):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Lever (the id)</th>
+<th>A</th>
+<th>C</th>
+<th>Bench must confirm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learned recall: Syldrun + marking bits / wake-ahead (#107)</td>
+<td>+12.6% speed, +4% mem</td>
+<td>+11% speed, +5% mem</td>
+<td>recall hit rate 0.6 / 0.8 / 0.95 (ASSUMED) vs public 0.25 / 0.5 / 0.9; must also beat PUBLIC InfiniGen/ShadowKV</td>
+</tr>
+<tr>
+<td>The link for divert (#117 over K4 / RACKLINK instead of PCIe)</td>
+<td>+7% speed</td>
+<td>+6% speed</td>
+<td>a measured link faster than 900 GB/s; ceiling +11 / +6 / +1% decode</td>
+</tr>
+<tr>
+<td>Catch-net at 2-bit </td>
+<td>—</td>
+<td>+13% mem</td>
+<td>2-bit with catch-net within ~1 pt (PUBLIC KVQuant claims near this; not anchored here)</td>
+</tr>
+<tr>
+<td>HW compaction engine in crystal unit</td>
+<td>+0.3–0.5% speed</td>
+<td>+0.3%</td>
+<td>engine cost; contention 30% (sealed setting)</td>
+</tr>
+<tr>
+<td>#147 condense-and-repeat (continuous compaction)</td>
+<td>in all winners (k=16)</td>
+<td>same</td>
+<td>already matched by public order-preserving compaction at k=16</td>
+</tr>
+<tr>
+<td>K vs V separate packing</td>
+<td>in all winners</td>
+<td>same</td>
+<td>PUBLIC (KVTuner); not the edge</td>
+</tr>
+<tr>
+<td>Tailored rooms</td>
+<td>+0 (one-size wins)</td>
+<td>+0</td>
+<td>same as k=16</td>
+</tr>
+<tr>
+<td>3-bit catch-net</td>
+<td>dominated by K4V2</td>
+<td>—</td>
+<td>needs ≥83% loss recovery and still only ties</td>
+</tr>
+<tr>
+<td>#108 cul-de-sacs</td>
+<td>= SGLang page 1 (PUBLIC)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>HREUSE1</td>
+<td>overlaps prefix caching (PUBLIC)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tunnel HBM, altermagnet hold</td>
+<td>0 vs standard GPU on this metric</td>
+<td>—</td>
+<td>AM hold saves idle power only</td>
+</tr>
+<tr>
+<td>W2 light-path store-free feed</td>
+<td>no number (needs_sim)</td>
+<td>—</td>
+<td>bounded by link ceiling for the KV part</td>
+</tr>
+<tr>
+<td>Prefetch (wake-ahead)</td>
+<td>inside learned recall</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest standing:</strong> on paper today the owner is <strong>level</strong> with the best public setup and ahead of TriAttention alone. "Clearly ahead" is <strong>not supported until the bench</strong>. The most likely route to a clear lead is <strong>learned recall</strong> (largest single lever), then <strong>the link</strong>, then <strong>2-bit catch-net</strong>. All three are bench questions, not paper ones.</p>
+<p><strong>Recheck W1–W10 for anything now beatable on paper:</strong>
+- <strong>W1</strong> chip-to-chip: hex rooms give nothing over the hypercube; the KV divert gains at most +11% from a faster link. No change on paper.
+- <strong>W2</strong> memory waits: the K4 store-free path  still has no number (needs_sim); the KV part is bounded by the link ceiling.
+- <strong>W7</strong> on-die wire energy: answer (diodes on wires). Model: a series diode on a 0.65 V low-swing wire costs 46–69% (Schottky) or 3–8% (ideal-diode) of the swing. So on-die it <strong>hurts</strong>. PIN catch diodes for light and ideal-diodes at feeds <strong>help</strong>. Needs bench.
+- <strong>W9</strong> energy door leftover: PIN catch recapture adds 0.03–0.92% of link energy. Real but tiny.
+- <strong>W3, W4, W5, W6, W8, W10:</strong> not touched by cube, diode or KV levers. Unchanged, no new number.</p>
+<h2>4. Assumptions the bench must confirm</h2>
+<ol>
+<li>Learned recall hit rate ≥0.8 (the A/C leads vanish at the public 0.5). At R1024 the worst case fails accuracy (36.2), so keep R2048.</li>
+<li>2-bit + catch-net accuracy within ~1 pt on long reasoning (AIME-type) tasks.</li>
+<li>Measured K4 / RACKLINK bandwidth above 900 GB/s, and its latency.</li>
+<li>HW compaction engine cost and HBM contention.</li>
+<li>The decode model (two-point fit) and the accuracy line between the two TriAttention points; no extrapolation below budget 2048.</li>
+<li>Room capture figures (integrating-cavity model), mirror reflectance, PIN response, and Rubik turn time 10–100 ms.</li>
+<li>Diode drops are typical public datasheet ranges, not measured parts.</li>
+</ol>
+<h2>5. Files</h2>
+<ul>
+<li>step4/sims_cube_all_.py → SIM-CUBE-ALL-.json (5/5 tests)</li>
+<li>step4/sims_crush_.py → SIM-CRUSH-.json (4/4 tests, plus an isolation block)</li>
+<li>Audit: INCLUSION-MATRIX.md, NO-MISSES.md, SIM-COVERAGE.md, SKIPPED-AND-LOW-RANKED.md, SAFE-SUMMARY.md</li>
+<li>Sealed: sealed/OPTIONAL-IMPLEMENTATIONS-.md (not the)</li>
+<li>PUBLIC sources: TriAttention; KIVI (2-bit); KVQuant (dense-and-sparse); KVTuner (arXiv 2502.04420); Liu et al. 2025 KV penalties; MiniKV; ArkVale (NeurIPS 2024); ShadowKV; InfiniGen (OSDI 2024); SGLang; NVIDIA GH200 NVLink-C2C 900 GB/s; PCIe 5.0 x16 64 GB/s.</li>
+</ul>
+<h2>Honesty</h2>
+<p>Model-only. No invented figures: every number comes from the sims above, the record, or the cited public work, and assumptions are labelled ASSUMED. Nothing filed, sent or paid.</p></body></html>

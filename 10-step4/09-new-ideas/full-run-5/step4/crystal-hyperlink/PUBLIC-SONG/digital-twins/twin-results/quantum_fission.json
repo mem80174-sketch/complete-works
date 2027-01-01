@@ -1,0 +1,308 @@
+{
+ "constants": {
+  "t_Planck_s": 5.391125280988461e-44,
+  "t_Planck_PSD_per_Hz": 5.391125280988461e-44,
+  "E_Planck_GeV": 1.2209e+19
+ },
+ "CROSS_SPECTRUM_SENSITIVITY": {
+  "formula": "common-signal PSD 5-sigma floor = 5 sqrt(S1 S2 / (T df)) (independent averages N = T df; independent noises average down as 1/sqrt(N): the Holometer principle)",
+  "rows": [
+   {
+    "label": "home Michelson pair (chosen 1e-12 m/rtHz each, 1 m arms)",
+    "T_s": 3600.0,
+    "independent_averages_at_1Hz": 3600.0,
+    "sensitivity_m_per_rtHz_5sigma": 2.8867513459481285e-13,
+    "strain_PSD_equiv": 8.333333333333332e-26,
+    "strain_PSD_over_tPlanck": 1.545750265296268e+18,
+    "arm_m": 1.0
+   },
+   {
+    "label": "home Michelson pair (chosen 1e-12 m/rtHz each, 1 m arms)",
+    "T_s": 100000.0,
+    "independent_averages_at_1Hz": 100000.0,
+    "sensitivity_m_per_rtHz_5sigma": 1.2574334296829353e-13,
+    "strain_PSD_equiv": 1.5811388300841895e-26,
+    "strain_PSD_over_tPlanck": 2.932854919287441e+17,
+    "arm_m": 1.0
+   },
+   {
+    "label": "home Michelson pair (chosen 1e-12 m/rtHz each, 1 m arms)",
+    "T_s": 1000000.0,
+    "independent_averages_at_1Hz": 1000000.0,
+    "sensitivity_m_per_rtHz_5sigma": 7.071067811865475e-14,
+    "strain_PSD_equiv": 5e-27,
+    "strain_PSD_over_tPlanck": 9.274501591777611e+16,
+    "arm_m": 1.0
+   },
+   {
+    "label": "improved bench pair (chosen 1e-14 m/rtHz, 1 m arms)",
+    "T_s": 3600.0,
+    "independent_averages_at_1Hz": 3600.0,
+    "sensitivity_m_per_rtHz_5sigma": 2.8867513459481287e-15,
+    "strain_PSD_equiv": 8.333333333333334e-30,
+    "strain_PSD_over_tPlanck": 154575026529626.84,
+    "arm_m": 1.0
+   },
+   {
+    "label": "improved bench pair (chosen 1e-14 m/rtHz, 1 m arms)",
+    "T_s": 100000.0,
+    "independent_averages_at_1Hz": 100000.0,
+    "sensitivity_m_per_rtHz_5sigma": 1.2574334296829355e-15,
+    "strain_PSD_equiv": 1.5811388300841897e-30,
+    "strain_PSD_over_tPlanck": 29328549192874.414,
+    "arm_m": 1.0
+   },
+   {
+    "label": "improved bench pair (chosen 1e-14 m/rtHz, 1 m arms)",
+    "T_s": 1000000.0,
+    "independent_averages_at_1Hz": 1000000.0,
+    "sensitivity_m_per_rtHz_5sigma": 7.071067811865475e-16,
+    "strain_PSD_equiv": 5e-31,
+    "strain_PSD_over_tPlanck": 9274501591777.611,
+    "arm_m": 1.0
+   },
+   {
+    "label": "Holometer for scale (2.1e-20 m/rtHz sensitivity per 381 Hz bin and 39 m from the PRL abstract; the paper reaches below t_P only after averaging bandwidths > 11 kHz, so the per-bin ratio shown is ~5 t_P)",
+    "sensitivity_m_per_rtHz": 2.1e-20,
+    "strain_PSD_equiv": 2.8994082840236685e-43,
+    "vs_Planck_time": 5.3781133490781405,
+    "arm_m": 39.0
+   }
+  ],
+  "Planck_reference_displacement_m_per_rtHz_at_1m": 2.3218796870183563e-22,
+  "reading": "A home pair is many orders (computed above) short of Planck-PSD sensitivity and cannot test the Planck-scale models; the honest purpose is the METHOD (cross-correlation removes uncorrelated noise, correlated pickup remains the enemy) and a bound on shared bench noise of unknown origin. Atom/clock version: same formula with fractional-frequency PSDs."
+ },
+ "CLOCK_CROSS_SPECTRUM": {
+  "rows": [
+   {
+    "label": "two independent chosen clocks, white-FM level S_y = (1e-11)^2 /Hz",
+    "T_s": 100000.0,
+    "df_Hz": 0.001,
+    "N": 100.0,
+    "common_fractional_frequency_PSD_5sigma": 4.9999999999999997e-23,
+    "asd": 7.071067811865475e-12
+   },
+   {
+    "label": "two independent chosen clocks, white-FM level S_y = (1e-11)^2 /Hz",
+    "T_s": 1000000.0,
+    "df_Hz": 0.001,
+    "N": 1000.0,
+    "common_fractional_frequency_PSD_5sigma": 1.5811388300841897e-23,
+    "asd": 3.976353643835253e-12
+   },
+   {
+    "label": "two better chosen clocks S_y = (1e-13)^2 /Hz",
+    "T_s": 100000.0,
+    "df_Hz": 0.001,
+    "N": 100.0,
+    "common_fractional_frequency_PSD_5sigma": 5e-27,
+    "asd": 7.071067811865475e-14
+   },
+   {
+    "label": "two better chosen clocks S_y = (1e-13)^2 /Hz",
+    "T_s": 1000000.0,
+    "df_Hz": 0.001,
+    "N": 1000.0,
+    "common_fractional_frequency_PSD_5sigma": 1.5811388300841897e-27,
+    "asd": 3.9763536438352536e-14
+   }
+  ],
+  "note": "Shared clock-hand 'twitches' would appear as common fractional-frequency noise; same cross-spectrum logic, chosen noise levels, not measurements."
+ },
+ "TWIN_stationary_common_signal": {
+  "label": "exact simulated injection-recovery (white noise, N=2^19 samples, Welch 1024)",
+  "null_sd_cross_PSD": 3.150201082672151e-06,
+  "theory_sd_approx": 2.8591321047082236e-06,
+  "rows": [
+   {
+    "common_amp": 0.0,
+    "true_cross_PSD": 0.0,
+    "est_mean": -2.9823116272071156e-07,
+    "est_sd": 3.0886936714644982e-06,
+    "snr": -0.09467051622867759
+   },
+   {
+    "common_amp": 0.01,
+    "true_cross_PSD": 2.0000000000000002e-07,
+    "est_mean": 7.016230538692323e-07,
+    "est_sd": 2.2366681906263924e-06,
+    "snr": 0.2227232597082603
+   },
+   {
+    "common_amp": 0.02,
+    "true_cross_PSD": 8.000000000000001e-07,
+    "est_mean": -2.2975448270313813e-07,
+    "est_sd": 2.3149518680476005e-06,
+    "snr": -0.07293327526516162
+   },
+   {
+    "common_amp": 0.03,
+    "true_cross_PSD": 1.8e-06,
+    "est_mean": 2.414191487096453e-06,
+    "est_sd": 2.7178664051272695e-06,
+    "snr": 0.766361074655152
+   },
+   {
+    "common_amp": 0.05,
+    "true_cross_PSD": 5.000000000000001e-06,
+    "est_mean": 6.101708668017335e-06,
+    "est_sd": 3.2005724900575015e-06,
+    "snr": 1.9369267255922513
+   }
+  ],
+  "five_sigma_floor_amp": 0.08874402913255841,
+  "note": "Empirical sd compared with the rough sqrt(Pxx Pyy/(N_avg N_bins)) estimate (see theory_sd_approx); recovery is unbiased; the 5-sigma floor amplitude is in units of the per-channel white-noise rms."
+ },
+ "TWIN_shared_pickup_false_positive": {
+  "pickup_amp": 0.1,
+  "cross_PSD_est": 2.0644266914332515e-05,
+  "snr_vs_null": 6.55331719231747,
+  "reading": "A shared pickup at 10 percent of each channel's noise rms gives a cross-spectrum many sigma above the null (see snr_vs_null; the 5-sigma floor is ~9 percent of the rms), so any shared pickup above ~9 percent of the rms is a false positive (the Holometer limiting systematic class is electronic/ground cross-talk). Remedy (PREREG): independent isolated supplies/lasers/detectors, shielded THIRD channel, injection into one arm only to measure transfer (LOCKSTEP transfer ratio separates common-source pickup from a coupling that shows no transfer), flag-never-delete."
+ },
+ "TWIN_shared_bursts_variance_comodulation": {
+  "label": "NOISE-AS-SIGNAL: a shared burst changes both channels' variance at the same times while the instantaneous waveforms stay uncorrelated: the cross-spectrum is blind to this, the squared-envelope correlation is not",
+  "null_sd": 0.011692503136040314,
+  "five_sigma_threshold": 0.0594417733079515,
+  "rows": [
+   {
+    "burst_amp": 0.5,
+    "mean_corr": 0.006559149321239394,
+    "detect_frac_5sigma": 0.0
+   },
+   {
+    "burst_amp": 1.0,
+    "mean_corr": 0.07038528943115899,
+    "detect_frac_5sigma": 0.7333333333333333
+   },
+   {
+    "burst_amp": 1.5,
+    "mean_corr": 0.2745485189597074,
+    "detect_frac_5sigma": 1.0
+   },
+   {
+    "burst_amp": 2.0,
+    "mean_corr": 0.5417897861067748,
+    "detect_frac_5sigma": 1.0
+   },
+   {
+    "burst_amp": 3.0,
+    "mean_corr": 0.8225961931362292,
+    "detect_frac_5sigma": 1.0
+   }
+  ],
+  "note": "30 bursts of 64 samples among 8192 windows; amplitude in units of the per-channel noise rms; threshold is 5 empirical null sd (local, not global: apply the look-elsewhere count)."
+ },
+ "COSMIC_PUSH_STACK": {
+  "rows": [
+   {
+    "N_events": 30,
+    "trials": 480,
+    "local_z_for_3sigma_global_empirical": 4.550517997687493,
+    "local_z_for_5sigma_global_Sidak": 6.081922414078556,
+    "MDE_bin_sigma_per_event_3sigma_global": 1.0647941951217674,
+    "MDE_bin_sigma_per_event_5sigma_global": 1.3443891096285738
+   },
+   {
+    "N_events": 90,
+    "trials": 480,
+    "local_z_for_3sigma_global_empirical": 4.371249203154296,
+    "local_z_for_5sigma_global_Sidak": 6.081922414078556,
+    "MDE_bin_sigma_per_event_3sigma_global": 0.5958626250478485,
+    "MDE_bin_sigma_per_event_5sigma_global": 0.7761834143396584
+   },
+   {
+    "N_events": 300,
+    "trials": 480,
+    "local_z_for_3sigma_global_empirical": 4.339336702404562,
+    "local_z_for_5sigma_global_Sidak": 6.081922414078556,
+    "MDE_bin_sigma_per_event_3sigma_global": 0.3245249318231121,
+    "MDE_bin_sigma_per_event_5sigma_global": 0.4251331647952097
+   },
+   {
+    "N_events": 1000,
+    "trials": 480,
+    "local_z_for_3sigma_global_empirical": 4.491352285232955,
+    "local_z_for_5sigma_global_Sidak": 6.081922414078556,
+    "MDE_bin_sigma_per_event_3sigma_global": 0.18255678044810167,
+    "MDE_bin_sigma_per_event_5sigma_global": 0.23285502430189753
+   }
+  ],
+  "label": "stack of the bench cross-correlation amplitude (and shared-variance statistic) around public event times (GW/GRB/flare list in cosmic_push): trials = 120 lag bins x 2 statistics x 2 windows; MDE in units of the per-bin noise sd for 90 percent power",
+  "real_stack": "PENDING: needs actual bench data from the built rig (none exists) and the event time list; GW170817 anchor handled in cosmic_push.json",
+  "note": "Reading: MDE falls as 1/sqrt(N); a 5-sigma-global claim needs local z ~ 5.6 over these 480 trials (Sidak)."
+ },
+ "GRB_ENERGY_DEPENDENT_TIMING": {
+  "label": "PUBLIC-DATA CHECK: method + bound arithmetic from the Abdo et al. numbers (z = 0.903; 31 GeV photon at 0.829 s; E_QG,1 > 1.2 E_Planck from the abstract); standard linear time-of-flight integral dt = (dE/E_QG) * (1/H0) * int (1+z)/E(z) dz (Jacob-Piran form, from memory), H0 = 70, Om = 0.3 (paper used 0.71/0.27/0.73)",
+  "cosmology_light_travel_scale_s": 4.4516516951702106e+17,
+  "predicted_linear_delay_s_dE_30p9GeV": {
+   "1.0": 1.1266773477005447,
+   "1.2": 0.9388977897504539,
+   "10.0": 0.11266773477005447
+  },
+  "reading": "For E_QG = 1.2 E_Planck the linear delay of a 31 GeV photon relative to 0.1 GeV is of order one second for E_QG = 1.0-1.2 E_Planck with these assumptions (see the computed values; compare with the 0.829 s arrival of the 31 GeV photon and the burst duration): that is why GRB 090510 reached the Planck scale; a 'burst blur' from QUANTUM-FISSION would be a RANDOM, energy-dependent spread, not a systematic shift.",
+  "real_data_status": "PENDING: the Fermi-LAT photon event lists for GRB 090510 and other bursts (time, energy) were NOT fetched here; method below, no numbers invented."
+ },
+ "GRB_BLUR_TWIN": {
+  "label": "twin: isotropic-energy photons 0.1-31 GeV (log-uniform), intrinsic pulse sd 20 ms (chosen, as the paper's 'a few tens of ms' bound on the relevant spike), blur sd s0 (E/GeV)^n; statistic = correlation of |t - median| with ln E; threshold at 0.0027/8 (3 sigma global over 8 look-elsewhere cells)",
+  "rows": [
+   {
+    "N_photons": 30,
+    "index": 1,
+    "null_thr_corr": 0.45868584013796,
+    "s0_seconds_90pct_power": 0.01
+   },
+   {
+    "N_photons": 30,
+    "index": 2,
+    "null_thr_corr": 0.4921699258740979,
+    "s0_seconds_90pct_power": 0.01
+   },
+   {
+    "N_photons": 100,
+    "index": 1,
+    "null_thr_corr": 0.2613408254228821,
+    "s0_seconds_90pct_power": 0.0031622776601683794
+   },
+   {
+    "N_photons": 100,
+    "index": 2,
+    "null_thr_corr": 0.29899701645167226,
+    "s0_seconds_90pct_power": 0.0002371373705661655
+   },
+   {
+    "N_photons": 300,
+    "index": 1,
+    "null_thr_corr": 0.1610766832326924,
+    "s0_seconds_90pct_power": 0.0017782794100389228
+   },
+   {
+    "N_photons": 300,
+    "index": 2,
+    "null_thr_corr": 0.19279972798698558,
+    "s0_seconds_90pct_power": 0.0001
+   }
+  ],
+  "reading": "With a few tens of photons the twin is sensitive to a blur of a few ms per GeV or worse; real bursts have far fewer high-energy photons and unknown intrinsic lags, so a real bound would be weaker."
+ },
+ "INTERPRETATION_LAYER": {
+  "label": "interpretation only, not a test",
+  "EMERGENT_SPACE": "the 'hidden-information bursts' map onto the idea that gravity/space is thermodynamic/entropic (Verlinde; verified in emergent_space.json). The tested emergent-gravity piece is the lensing RAR; its result (EG and MOND similar, data limited by baryon budget) does not support or refute bursts.",
+  "BIG_WAVE": "a 'sloshing medium' for galaxies would need real stress-energy on galactic scales; the BIG-WAVE environment test (global p ~ 0.27-0.30, null) gives no sign of environment-driven ripples in SPARC outer curves.",
+  "stochastic_GW_energy_check": {
+   "Omega_gw_if_Planck_PSD_were_a_real_propagating_GW_background_at_1MHz": 68928564112.0336,
+   "formula": "Omega_gw = (2 pi^2 / 3 H0^2) f^3 S_h(f) (standard one-sided relation, from memory), S_h = t_P, f = 1 MHz, H0 = 70",
+   "reading": "A Planck-time strain PSD interpreted as a REAL propagating gravitational-wave background at 1 MHz would carry an energy density many orders above the critical density: impossible. So any Holometer-scale 'holographic noise' must be a non-propagating position/geometry-correlation effect, not ripples radiating through space. A bursty version has the same energy problem unless its duty cycle is tiny."
+  },
+  "inflation": "Primordial GWs: r < 0.036 (95% CL, BICEP/Keck 2021, verified) constrains the tensor amplitude at CMB scales (nano-Hz frequencies); it does not constrain MHz ripples, and is the only mainstream 'ripples from the early universe' signal.",
+  "clock_hands": "CLOCK-ENTANGLE twin shows remote operations cannot change a local clock hand (no-signalling): any QUANTUM-FISSION clock shift would have to be a local geometry/metric fluctuation, not entanglement-mediated."
+ },
+ "blind_injection_plan": "Sealed key (PRIVATE-LAYER, hash public in PREREG-FREEZE-DRAFT): a helper injects a common stationary signal and a shared-burst train into one or both channels with a hidden schedule; the analyst reports amplitude and burst times before unblinding. Noise-as-signal: raw archive kept, variance co-modulation statistic computed on all data, flag-never-delete vetoes.",
+ "look_elsewhere_trials": {
+  "freq_bands_EST": 2000,
+  "cross_spectrum_stationary_statistics": 2,
+  "cosmic_push_stack": 480,
+  "GRB_cells": 80,
+  "total_added_EST": 2560,
+  "note": "2000 independent frequency bands is an ESTIMATE for a 1 kHz-100 kHz search with logarithmic resolution"
+ }
+}

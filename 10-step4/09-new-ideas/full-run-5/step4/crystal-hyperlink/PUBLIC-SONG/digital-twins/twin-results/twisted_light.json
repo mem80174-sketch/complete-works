@@ -1,0 +1,87 @@
+{
+ "label": "Twin only. OAM vs plain A/B for the oil heat spot; electron vortex beams are the particle analog.",
+ "refs": [
+  "Allen et al. 1992",
+  "He et al. 1995",
+  "Marrucci et al. 2006",
+  "Uchida & Tonomura 2010",
+  "Verbeeck et al. 2010"
+ ],
+ "waist_mm": 1.0,
+ "power_W": 0.001,
+ "beam_rows": [
+  {
+   "l": 0,
+   "peak_irradiance_W_m2": 636.6199846450386,
+   "ring_radius_mm": 0.0,
+   "dark_core_radius_mm_1pct": 0.0,
+   "centre_irradiance_W_m2": 636.6199846450386
+  },
+  {
+   "l": 1,
+   "peak_irradiance_W_m2": 234.19932598242482,
+   "ring_radius_mm": 0.707117852975496,
+   "dark_core_radius_mm_1pct": 0.04300716786131022,
+   "centre_irradiance_W_m2": 0.0
+  },
+  {
+   "l": 2,
+   "peak_irradiance_W_m2": 172.31421526344454,
+   "ring_radius_mm": 1.0001666944490748,
+   "dark_core_radius_mm_1pct": 0.1960326721120187,
+   "centre_irradiance_W_m2": 0.0
+  },
+  {
+   "l": 5,
+   "peak_irradiance_W_m2": 111.70599005003469,
+   "ring_radius_mm": 1.5812635439239875,
+   "dark_core_radius_mm_1pct": 0.6611101850308385,
+   "centre_irradiance_W_m2": 0.0
+  }
+ ],
+ "torque_on_absorbing_particle": [
+  {
+   "l": 1,
+   "torque_Nm_1mW_fully_absorbed": 2.824230477814821e-19,
+   "spin_rate_rad_s": 8.989804819500282e-05,
+   "rot_diffusion_rad2_s": 1.2964489668468048e-06,
+   "drift_over_diffusion_rms_in_100s": 0.5582870472032702,
+   "time_for_5sigma_s": 8020.933299304236
+  },
+  {
+   "l": 2,
+   "torque_Nm_1mW_fully_absorbed": 5.648460955629642e-19,
+   "spin_rate_rad_s": 0.00017979609639000565,
+   "rot_diffusion_rad2_s": 1.2964489668468048e-06,
+   "drift_over_diffusion_rms_in_100s": 1.1165740944065403,
+   "time_for_5sigma_s": 2005.233324826059
+  },
+  {
+   "l": 5,
+   "torque_Nm_1mW_fully_absorbed": 1.4121152389074105e-18,
+   "spin_rate_rad_s": 0.0004494902409750141,
+   "rot_diffusion_rad2_s": 1.2964489668468048e-06,
+   "drift_over_diffusion_rms_in_100s": 2.791435236016351,
+   "time_for_5sigma_s": 320.8373319721694
+  },
+  {
+   "l": 10,
+   "torque_Nm_1mW_fully_absorbed": 2.824230477814821e-18,
+   "spin_rate_rad_s": 0.0008989804819500282,
+   "rot_diffusion_rad2_s": 1.2964489668468048e-06,
+   "drift_over_diffusion_rms_in_100s": 5.582870472032702,
+   "time_for_5sigma_s": 80.20933299304235
+  }
+ ],
+ "optics": {
+  "spiral_phase_plate_step_um_per_l": 1.064,
+  "q_plate_orders": "q=1/2 gives l = +-2 for circular polarization (sign flips with handedness)",
+  "fork_hologram_efficiency_first_order": {
+   "binary_amplitude": 0.1,
+   "binary_phase": 0.34,
+   "blazed_ideal": 1.0
+  }
+ },
+ "A_B_design": "A = plain Gaussian, B = vortex l=+1, C = vortex l=-1 (same optics, same power, same ring irradiance). B-C isolates the OAM sign at identical intensity profile and identical heating: a sign-odd residual is the candidate; B-A also contains the intensity-profile difference (known thermal/Marangoni difference). Randomize order.",
+ "honest": "Known effects: the ring heats and drives Marangoni flow with no net swirl (sign-even); OAM torque on a fully absorbing 50 um particle at 1 mW is ~3e-19 N m (spin ~1e-4 rad/s), comparable to Brownian rotation, so one tracked particle needs ~2.2 h per 5 sigma at l=1, ~5 min at l=5 and ~80 s at l=10 (water-like viscosity, all light absorbed by the particle; real spots in oil with partial absorption are slower). Conventional expectation is a null on B-C; a hit would be a polarization/handedness or optics-asymmetry leak first (check by swapping the plate, flipping it, and q-plate handedness)."
+}

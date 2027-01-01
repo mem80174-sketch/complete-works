@@ -1,0 +1,989 @@
+{
+ "gpu_own_processor_": {
+  "worst": 15.6,
+  "mid": 25.8,
+  "best": 29.3,
+  "unit": "% GPU power saved at same work (the GPU-v5 loop)",
+  "verdict": "A full own GPU is plausible only as staged work: start from the filed CPU core + GPU-v5 methods + towers; arithmetic/leakage untouched. No FLOPS claim without a design.",
+  "note": "src: GPU-v5.md; sub-sims attached",
+  "flops_formula": "peak_FLOPS = 2 * n_units * MAC_per_unit_per_cycle * clock_Hz",
+  "sub": {
+   "format": "Packing many numbers under one shared scale (the Q2 idea) cuts tiny-value loss sharply at ~8.25 bits/value; a catch-net makes loss 0 at a small bit cost. BOTH are public prior art in form (block floating point, MX, loss scaling); the angle must be a specific combination.",
+   "memory": "Towers win per bit; hybrid keeps HBM as a selectable fallback. Gen-2 0.66 pJ/b needs roadmap DRAM (not today).",
+   "route": "Short (<~5-10 mm) stays electrical; optical wins long on-die/die-to-die; on-chip radio rarely beats optical on energy but adds broadcast/no-wire links. NOTE: on-chip radio at 60 GHz is inside the broad microwave/mm-wave band; design rule parks microwaves, so radio is kept selectable and flagged.",
+   "superunit": "A single CPU+GPU+memory unit is shipping public art (AMD MI300A: 24 Zen4 + 228 CU + 128 GB unified HBM3). The novelty must come from the super-path/towers/optical route mix, not from the one-package idea.",
+   "isa": "All kept selectable; hybrid (own ISA + compat translator) scores best; compatibility layers face CUDA-licence/API-copyright questions for counsel."
+  },
+  "tiers": [
+   "T1 edge",
+   "T2 workstation",
+   "T3 datacentre",
+   "T4 hyperscale"
+  ]
+ },
+ "gpu_number_format_": {
+  "worst": 0.8841,
+  "mid": 0.4333,
+  "best": 0.0,
+  "unit": "share of values lost to underflow (wide spread case): FP8 plain / block-shared scale / block-shared + catch-net",
+  "verdict": "Packing many numbers under one shared scale (the Q2 idea) cuts tiny-value loss sharply at ~8.25 bits/value; a catch-net makes loss 0 at a small bit cost. BOTH are public prior art in form (block floating point, MX, loss scaling); the angle must be a specific combination.",
+  "note": "assumption: log-normal data; src: IEEE 754, OCP OFP8, OCP MX v1.0",
+  "cases": [
+   {
+    "log10_mu": -6.0,
+    "log10_sd": 2.5,
+    "FP32": {
+     "bits": 32,
+     "underflow_lost": 0.0,
+     "overflow": 0.0,
+     "range_decades": 83.4
+    },
+    "BF16": {
+     "bits": 16,
+     "underflow_lost": 0.0,
+     "overflow": 0.0,
+     "range_decades": 78.6
+    },
+    "FP16": {
+     "bits": 16,
+     "underflow_lost": 0.2695,
+     "overflow": 0.0,
+     "range_decades": 12.0
+    },
+    "FP8-E5M2": {
+     "bits": 8,
+     "underflow_lost": 0.6381,
+     "overflow": 0.0,
+     "range_decades": 9.6
+    },
+    "FP8-E4M3": {
+     "bits": 8,
+     "underflow_lost": 0.8841,
+     "overflow": 0.0003,
+     "range_decades": 5.4
+    },
+    "FP4-E2M1": {
+     "bits": 4,
+     "underflow_lost": 0.9845,
+     "overflow": 0.0034,
+     "range_decades": 1.1
+    },
+    "FP8-E4M3+lossscale": {
+     "bits": 8,
+     "underflow_lost": 0.9196,
+     "overflow_clipped": 0.0001
+    },
+    "MXFP8-E4M3(block32)": {
+     "bits": 8.25,
+     "underflow_lost": 0.4333
+    },
+    "MXFP8+catchnet": {
+     "bits": 24.282,
+     "underflow_lost": 0.0,
+     "caught": 0.4333
+    },
+    "predict_flag_rate": 0.5631
+   },
+   {
+    "log10_mu": -4.0,
+    "log10_sd": 2.0,
+    "FP32": {
+     "bits": 32,
+     "underflow_lost": 0.0,
+     "overflow": 0.0,
+     "range_decades": 83.4
+    },
+    "BF16": {
+     "bits": 16,
+     "underflow_lost": 0.0,
+     "overflow": 0.0,
+     "range_decades": 78.6
+    },
+    "FP16": {
+     "bits": 16,
+     "underflow_lost": 0.0385,
+     "overflow": 0.0,
+     "range_decades": 12.0
+    },
+    "FP8-E5M2": {
+     "bits": 8,
+     "underflow_lost": 0.2872,
+     "overflow": 0.0,
+     "range_decades": 9.6
+    },
+    "FP8-E4M3": {
+     "bits": 8,
+     "underflow_lost": 0.6895,
+     "overflow": 0.0005,
+     "range_decades": 5.4
+    },
+    "FP4-E2M1": {
+     "bits": 4,
+     "underflow_lost": 0.955,
+     "overflow": 0.0087,
+     "range_decades": 1.1
+    },
+    "FP8-E4M3+lossscale": {
+     "bits": 8,
+     "underflow_lost": 0.8052,
+     "overflow_clipped": 0.0001
+    },
+    "MXFP8-E4M3(block32)": {
+     "bits": 8.25,
+     "underflow_lost": 0.2551
+    },
+    "MXFP8+catchnet": {
+     "bits": 17.689,
+     "underflow_lost": 0.0,
+     "caught": 0.2551
+    },
+    "predict_flag_rate": 0.3993
+   },
+   {
+    "log10_mu": -3.0,
+    "log10_sd": 1.5,
+    "FP32": {
+     "bits": 32,
+     "underflow_lost": 0.0,
+     "overflow": 0.0,
+     "range_decades": 83.4
+    },
+    "BF16": {
+     "bits": 16,
+     "underflow_lost": 0.0,
+     "overflow": 0.0,
+     "range_decades": 78.6
+    },
+    "FP16": {
+     "bits": 16,
+     "underflow_lost": 0.0013,
+     "overflow": 0.0,
+     "range_decades": 12.0
+    },
+    "FP8-E5M2": {
+     "bits": 8,
+     "underflow_lost": 0.0798,
+     "overflow": 0.0,
+     "range_decades": 9.6
+    },
+    "FP8-E4M3": {
+     "bits": 8,
+     "underflow_lost": 0.4984,
+     "overflow": 0.0001,
+     "range_decades": 5.4
+    },
+    "FP4-E2M1": {
+     "bits": 4,
+     "underflow_lost": 0.9453,
+     "overflow": 0.0056,
+     "range_decades": 1.1
+    },
+    "FP8-E4M3+lossscale": {
+     "bits": 8,
+     "underflow_lost": 0.4514,
+     "overflow_clipped": 0.0001
+    },
+    "MXFP8-E4M3(block32)": {
+     "bits": 8.25,
+     "underflow_lost": 0.0697
+    },
+    "MXFP8+catchnet": {
+     "bits": 10.828,
+     "underflow_lost": 0.0,
+     "caught": 0.0697
+    },
+    "predict_flag_rate": 0.1713
+   }
+  ],
+  "over_claim": false
+ },
+ "gpu_memory_compare_": {
+  "worst": 14.7,
+  "mid": 29.5,
+  "best": 83.4,
+  "unit": "% memory-path energy saved vs HBM2-class",
+  "verdict": "Towers win per bit; hybrid keeps HBM as a selectable fallback. Gen-2 0.66 pJ/b needs roadmap DRAM (not today).",
+  "note": "src: GPU-v5.md (the, 16 Nov) figures; HBM4 per-bit not public",
+  "rows": [
+   {
+    "tower_pJb": 2.8,
+    "tower_share": 0.5,
+    "all_tower_save_pct": 29.5,
+    "hybrid_save_pct": 14.7
+   },
+   {
+    "tower_pJb": 2.8,
+    "tower_share": 0.7,
+    "all_tower_save_pct": 29.5,
+    "hybrid_save_pct": 20.6
+   },
+   {
+    "tower_pJb": 0.66,
+    "tower_share": 0.9,
+    "all_tower_save_pct": 83.4,
+    "hybrid_save_pct": 75.0
+   }
+  ]
+ },
+ "gpu_short_route_": {
+  "worst": 11.1,
+  "mid": 10.0,
+  "best": 7.5,
+  "unit": "mm where optical beats copper",
+  "verdict": "Short (<~5-10 mm) stays electrical; optical wins long on-die/die-to-die; on-chip radio rarely beats optical on energy but adds broadcast/no-wire links. NOTE: on-chip radio at 60 GHz is inside the broad microwave/mm-wave band; design rule parks microwaves, so radio is kept selectable and flagged.",
+  "note": "src: Dally 2018; GPU-v5.md; US 11,329,362; Gade et al. Integration 2018",
+  "cases": [
+   {
+    "wire_fJ_per_mm": 90,
+    "optical_pJ": 1.0,
+    "radio_pJ": 4.6,
+    "breakeven_optical_mm": 11.1,
+    "breakeven_radio_mm": 51.1,
+    "winner_by_mm": {
+     "1": "wire",
+     "2": "wire",
+     "5": "wire",
+     "10": "wire",
+     "20": "optical",
+     "40": "optical"
+    }
+   },
+   {
+    "wire_fJ_per_mm": 30,
+    "optical_pJ": 0.3,
+    "radio_pJ": 2.0,
+    "breakeven_optical_mm": 10.0,
+    "breakeven_radio_mm": 66.7,
+    "winner_by_mm": {
+     "1": "wire",
+     "2": "wire",
+     "5": "wire",
+     "10": "wire",
+     "20": "optical",
+     "40": "optical"
+    }
+   },
+   {
+    "wire_fJ_per_mm": 20,
+    "optical_pJ": 0.15,
+    "radio_pJ": 1.2,
+    "breakeven_optical_mm": 7.5,
+    "breakeven_radio_mm": 60.0,
+    "winner_by_mm": {
+     "1": "wire",
+     "2": "wire",
+     "5": "wire",
+     "10": "optical",
+     "20": "optical",
+     "40": "optical"
+    }
+   }
+  ],
+  "microwave_flag": true
+ },
+ "gpu_superunit_": {
+  "worst": 88.9,
+  "mid": 93.5,
+  "best": 97.8,
+  "unit": "% of data-movement energy saved (NOT % of total power; data movement is ~40-60% of GPU power per GPU-v5 sources)",
+  "verdict": "A single CPU+GPU+memory unit is shipping public art (AMD MI300A: 24 Zen4 + 228 CU + 128 GB unified HBM3). The novelty must come from the super-path/towers/optical route mix, not from the one-package idea.",
+  "note": "assumption ranges; src: AMD MI300A data sheet, ISCA 2024",
+  "rows": [
+   {
+    "offpkg_share": 0.3,
+    "base_pJ": 3.14,
+    "superunit_pJ": 0.35,
+    "saved_pct": 88.9
+   },
+   {
+    "offpkg_share": 0.4,
+    "base_pJ": 2.46,
+    "superunit_pJ": 0.16,
+    "saved_pct": 93.5
+   },
+   {
+    "offpkg_share": 0.5,
+    "base_pJ": 2.525,
+    "superunit_pJ": 0.055,
+    "saved_pct": 97.8
+   }
+  ],
+  "parts_on_rack": {
+   "baseline": [
+    "CPU",
+    "GPU",
+    "HBM",
+    "DIMM",
+    "NIC"
+   ],
+   "superunit": [
+    "SuperUnit(CPU+GPU+towers)",
+    "NIC"
+   ],
+   "reduction": "5->2 packages (count, not a performance number)"
+  }
+ },
+ "gpu_isa_path_": {
+  "worst": 12,
+  "mid": 12,
+  "best": 14,
+  "unit": "hand score /20",
+  "verdict": "All kept selectable; hybrid (own ISA + compat translator) scores best; compatibility layers face CUDA-licence/API-copyright questions for counsel.",
+  "note": "hand-scored, qualitative",
+  "options": {
+   "own ISA": {
+    "exclusivity": 5,
+    "ecosystem": 1,
+    "effort": 1,
+    "syldrun_inside": 5
+   },
+   "RISC-V vector base + own extensions": {
+    "exclusivity": 3,
+    "ecosystem": 4,
+    "effort": 3,
+    "syldrun_inside": 4
+   },
+   "CUDA/PTX-compatible layer (via the PPA-14 replacement software)": {
+    "exclusivity": 2,
+    "ecosystem": 5,
+    "effort": 2,
+    "syldrun_inside": 3
+   },
+   "hybrid: own ISA + compat translator": {
+    "exclusivity": 4,
+    "ecosystem": 4,
+    "effort": 1,
+    "syldrun_inside": 5
+   }
+  },
+  "totals": {
+   "own ISA": 12,
+   "RISC-V vector base + own extensions": 14,
+   "CUDA/PTX-compatible layer (via the PPA-14 replacement software)": 12,
+   "hybrid: own ISA + compat translator": 14
+  }
+ },
+ "qubit_own_device_": {
+  "worst": 1057,
+  "mid": 337,
+  "best": 161,
+  "unit": "physical per logical qubit at 1e-12 (QEC route)",
+  "verdict": "Trapped-ion own device is plausible as staged show-first work with public physics; patentable room is in the packaging/shapes/materials/control mix, not in ions, shelving, erasure or QCCD themselves.",
+  "note": "sub-sims attached",
+  "sub": {
+   "modality": "Trapped ion first is a sound pick: best 2-qubit fidelity, long coherence, no mK fridge needed; slow gates (neutral atoms score higher on this ratio by order only). Superconducting needs mK and makes heat at scale ( point holds).",
+   "qec": "Physical-first (show) needs 0 overhead but no protection; full QEC costs ~10^2-10^3 physical per logical. Better gates + erasure conversion cut it several-fold.",
+   "vacuum": "Pressure helps only DOWNWARD (better vacuum). Raising pressure hurts the trap. Surface cleaning (~120x) and cryo (~100x) cut motional heating.",
+   "layout": "Hex packs ~15% more sites than square at the same pitch and uses 3-way (Y) junctions; multi-size holes = multi-zone QCCD. Both forms exist in Quantinuum patents and NIST Penning 2D crystals; the shapes/materials are the only open angle.",
+   "cold": "A9 radiator is REAL as a pre-stage (~35-40 K) but cannot reach 4 K or mK alone; a small cryocooler still needed (or run the ion trap at room temp with UHV, accepting ~100x heating).",
+   "selffeed": "Self-feed is real but small (about 1-6% of host waste heat); it offsets, never replaces, supply. Waste heat can also drive absorption pre-cooling. No free energy.",
+   "trap": "Paul first, Penning kept (magnets do work), optical research-only; HoldGate/TwinLight/path as control interfaces.",
+   "show": "Show first: S1-S3 are buildable with public parts; S4 needs a fab and junction trap. Electron shelving (the on/off flip idea) is the standard readout."
+  }
+ },
+ "qubit_modality_compare_": {
+  "worst": 2000,
+  "mid": 10000,
+  "best": 1000000,
+  "unit": "coherence/gate-time ratio (ops before decoherence, order only; sorted across modalities)",
+  "verdict": "Trapped ion first is a sound pick: best 2-qubit fidelity, long coherence, no mK fridge needed; slow gates (neutral atoms score higher on this ratio by order only). Superconducting needs mK and makes heat at scale ( point holds).",
+  "note": "public anchors, order of magnitude",
+  "modalities": {
+   "trapped ion": {
+    "best_2q_fid": 0.9999,
+    "coherence_s": 1.0,
+    "temp_K": "300 (UHV) or ~4",
+    "gate_2q_s": 0.0001,
+    "src": "IonQ 2025 arXiv 2510.17286; hyperfine coherence s-scale"
+   },
+   "superconducting": {
+    "best_2q_fid": 0.999,
+    "coherence_s": 0.0001,
+    "temp_K": "~0.01",
+    "gate_2q_s": 5e-08,
+    "src": "public ~100 us coherence"
+   },
+   "neutral atom": {
+    "best_2q_fid": 0.995,
+    "coherence_s": 1.0,
+    "temp_K": "300 (UHV)",
+    "gate_2q_s": 1e-06,
+    "src": "public order"
+   },
+   "photonic": {
+    "best_2q_fid": null,
+    "coherence_s": null,
+    "temp_K": "~1-4 (detectors)",
+    "gate_2q_s": null,
+    "src": "PsiQuantum fusion patents (probabilistic fusion; no fixed 2q fidelity)"
+   },
+   "spin (Si)": {
+    "best_2q_fid": 0.99,
+    "coherence_s": 0.001,
+    "temp_K": "~0.1-1",
+    "gate_2q_s": 1e-07,
+    "src": "public order"
+   }
+  },
+  "ops_ratio": {
+   "trapped ion": 10000.0,
+   "superconducting": 2000.0000000000002,
+   "neutral atom": 1000000.0,
+   "photonic": null,
+   "spin (Si)": 10000.0
+  }
+ },
+ "qubit_qec_overhead_": {
+  "worst": 1057,
+  "mid": 337,
+  "best": 161,
+  "unit": "physical qubits per logical qubit at 1e-12 logical error",
+  "verdict": "Physical-first (show) needs 0 overhead but no protection; full QEC costs ~10^2-10^3 physical per logical. Better gates + erasure conversion cut it several-fold.",
+  "note": "src: surface-code scaling (public); erasure gain assumption",
+  "rows": [
+   {
+    "p_phys": 0.001,
+    "erase_frac": 0.0,
+    "p_eff": 0.001,
+    "d@1e-09": 17,
+    "phys_per_logical@1e-09": 577,
+    "d@1e-12": 23,
+    "phys_per_logical@1e-12": 1057
+   },
+   {
+    "p_phys": 0.0003,
+    "erase_frac": 0.6,
+    "p_eff": 0.00017999999999999998,
+    "d@1e-09": 9,
+    "phys_per_logical@1e-09": 161,
+    "d@1e-12": 13,
+    "phys_per_logical@1e-12": 337
+   },
+   {
+    "p_phys": 8.4e-05,
+    "erase_frac": 0.94,
+    "p_eff": 2.0832e-05,
+    "d@1e-09": 5,
+    "phys_per_logical@1e-09": 49,
+    "d@1e-12": 9,
+    "phys_per_logical@1e-12": 161
+   }
+  ]
+ },
+ "qubit_ion_vacuum_": {
+  "worst": 27.6,
+  "mid": 2760.0,
+  "best": 42300.0,
+  "unit": "seconds between background-gas collisions",
+  "verdict": "Pressure helps only DOWNWARD (better vacuum). Raising pressure hurts the trap. Surface cleaning (~120x) and cryo (~100x) cut motional heating.",
+  "note": "src: kinetic theory + Langevin; arXiv 1901.03630 (43 min @4.6K); arXiv 1112.5419; PRA 89 012318",
+  "rows": [
+   {
+    "P_mbar": 1e-09,
+    "T_K": 300,
+    "n_cm3": 24100000.0,
+    "hits_per_s": 0.0362,
+    "mean_s_between_hits": 27.6
+   },
+   {
+    "P_mbar": 1e-11,
+    "T_K": 300,
+    "n_cm3": 241000.0,
+    "hits_per_s": 0.000362,
+    "mean_s_between_hits": 2760.0
+   },
+   {
+    "P_mbar": 1e-14,
+    "T_K": 4.6,
+    "n_cm3": 15700.0,
+    "hits_per_s": 2.36e-05,
+    "mean_s_between_hits": 42300.0
+   }
+  ],
+  "heating": {
+   "room_temp_uncleaned": 7022.0,
+   "in_situ_cleaned": 58.0,
+   "clean_gain": 121,
+   "cryo_gain_order": 100.0
+  },
+  "raise_pressure_helps": false
+ },
+ "qubit_array_layout_": {
+  "worst": 5132,
+  "mid": 11547,
+  "best": 32075,
+  "unit": "trap sites on 100 mm2 (hex, by geometry only)",
+  "verdict": "Hex packs ~15% more sites than square at the same pitch and uses 3-way (Y) junctions; multi-size holes = multi-zone QCCD. Both forms exist in Quantinuum patents and NIST Penning 2D crystals; the shapes/materials are the only open angle.",
+  "note": "geometry; zone split assumption",
+  "rows": [
+   {
+    "pitch_um": 150,
+    "linear_sites(10mm row)": 66,
+    "square_sites": 4444,
+    "hex_sites": 5132,
+    "swiss_cheese_zones": {
+     "storage": 2222,
+     "gate": 1333,
+     "readout": 888
+    }
+   },
+   {
+    "pitch_um": 100,
+    "linear_sites(10mm row)": 100,
+    "square_sites": 10000,
+    "hex_sites": 11547,
+    "swiss_cheese_zones": {
+     "storage": 5000,
+     "gate": 3000,
+     "readout": 2000
+    }
+   },
+   {
+    "pitch_um": 60,
+    "linear_sites(10mm row)": 166,
+    "square_sites": 27777,
+    "hex_sites": 32075,
+    "swiss_cheese_zones": {
+     "storage": 13888,
+     "gate": 8333,
+     "readout": 5555
+    }
+   }
+  ],
+  "hex_vs_square": 1.155
+ },
+ "qubit_cold_stage_": {
+  "worst": 7400,
+  "mid": 1217,
+  "best": 450,
+  "unit": "input W per W of heat lifted at 4 K",
+  "verdict": "A9 radiator is REAL as a pre-stage (~35-40 K) but cannot reach 4 K or mK alone; a small cryocooler still needed (or run the ion trap at room temp with UHV, accepting ~100x heating).",
+  "note": "src: Carnot; JWST passive ~40 K; carnot_frac assumption",
+  "rows": [
+   {
+    "T_cold": 4.0,
+    "T_reject": 300.0,
+    "carnot_W_per_W": 74.0,
+    "real_W_per_W": 7400
+   },
+   {
+    "T_cold": 4.0,
+    "T_reject": 77.0,
+    "carnot_W_per_W": 18.2,
+    "real_W_per_W": 1217
+   },
+   {
+    "T_cold": 4.0,
+    "T_reject": 40.0,
+    "carnot_W_per_W": 9.0,
+    "real_W_per_W": 450
+   }
+  ],
+  "room_temp_option": true,
+  "mK_needed_for_ions": false
+ },
+ "qubit_selffeed_": {
+  "worst": 0.94,
+  "mid": 2.94,
+  "best": 5.83,
+  "unit": "% of host waste heat turned back into electricity",
+  "verdict": "Self-feed is real but small (about 1-6% of host waste heat); it offsets, never replaces, supply. Waste heat can also drive absorption pre-cooling. No free energy.",
+  "note": "src: Carnot; fraction assumption",
+  "rows": [
+   {
+    "T_hot_K": 320.0,
+    "carnot_pct": 6.2,
+    "recovered_pct_of_waste_heat": 0.94
+   },
+   {
+    "T_hot_K": 340.0,
+    "carnot_pct": 11.8,
+    "recovered_pct_of_waste_heat": 2.94
+   },
+   {
+    "T_hot_K": 360.0,
+    "carnot_pct": 16.7,
+    "recovered_pct_of_waste_heat": 5.83
+   }
+  ],
+  "over_unity": false
+ },
+ "qubit_hold_trap_": {
+  "worst": 1,
+  "mid": 2,
+  "best": 4,
+  "unit": "trap options workable today (count of 4)",
+  "verdict": "Paul first, Penning kept (magnets do work), optical research-only; HoldGate/TwinLight/path as control interfaces.",
+  "note": "qualitative; src: NIST Penning; Paul trap public",
+  "options": {
+   "Paul RF (electric, alternating)": {
+    "status": "standard, public",
+    "his_angle": "the shapes/materials for electrodes"
+   },
+   "Penning (E + magnetic)": {
+    "status": "public (NIST 2D crystals, 100-400 ions)",
+    "his_angle": "magnets ARE workable; correction to \"mags prob not an option\""
+   },
+   "optical hold (tweezer) for ions": {
+    "status": "research only, short holds",
+    "his_angle": "TwinLight/prism laser delivery"
+   },
+   "HoldGate/path interface": {
+    "status": "the (GPU-v5 HoldGate latch, unfiled)",
+    "his_angle": "gate lasers on/off with latch; route beams via the paths"
+   }
+  },
+  "magnets_workable": true
+ },
+ "qubit_show_scale_": {
+  "worst": 1,
+  "mid": 2,
+  "best": 10,
+  "unit": "qubits in the show-first demo stage",
+  "verdict": "Show first: S1-S3 are buildable with public parts; S4 needs a fab and junction trap. Electron shelving (the on/off flip idea) is the standard readout.",
+  "note": "milestones only",
+  "stages": [
+   [
+    "S1 one ion held + shelving readout",
+    1
+   ],
+   [
+    "S2 two-ion Bell pair",
+    2
+   ],
+   [
+    "S3 short chain demo",
+    10
+   ],
+   [
+    "S4 QCCD 2D zones",
+    50
+   ]
+  ]
+ },
+ "gpu_qubit_cross_": {
+  "worst": 116,
+  "mid": 2,
+  "best": 38,
+  "unit": "ordered pairs low/middle/viable",
+  "verdict": "All pairs scored both ways; low ones listed, not dropped.",
+  "note": "hand-scored",
+  "pairs": {
+   "FMT->MEM": 3,
+   "FMT->ROUTE": 0,
+   "FMT->SUPER": 0,
+   "FMT->ISA": 4,
+   "FMT->QION": 0,
+   "FMT->QQEC": 2,
+   "FMT->QVAC": 0,
+   "FMT->QLAY": 0,
+   "FMT->QCOLD": 0,
+   "FMT->QFEED": 0,
+   "FMT->QTRAP": 0,
+   "FMT->SYL": 0,
+   "MEM->FMT": 3,
+   "MEM->ROUTE": 4,
+   "MEM->SUPER": 5,
+   "MEM->ISA": 0,
+   "MEM->QION": 0,
+   "MEM->QQEC": 0,
+   "MEM->QVAC": 0,
+   "MEM->QLAY": 0,
+   "MEM->QCOLD": 0,
+   "MEM->QFEED": 0,
+   "MEM->QTRAP": 0,
+   "MEM->SYL": 0,
+   "ROUTE->FMT": 0,
+   "ROUTE->MEM": 4,
+   "ROUTE->SUPER": 5,
+   "ROUTE->ISA": 0,
+   "ROUTE->QION": 0,
+   "ROUTE->QQEC": 0,
+   "ROUTE->QVAC": 0,
+   "ROUTE->QLAY": 3,
+   "ROUTE->QCOLD": 0,
+   "ROUTE->QFEED": 0,
+   "ROUTE->QTRAP": 4,
+   "ROUTE->SYL": 0,
+   "SUPER->FMT": 0,
+   "SUPER->MEM": 5,
+   "SUPER->ROUTE": 5,
+   "SUPER->ISA": 0,
+   "SUPER->QION": 0,
+   "SUPER->QQEC": 0,
+   "SUPER->QVAC": 0,
+   "SUPER->QLAY": 0,
+   "SUPER->QCOLD": 3,
+   "SUPER->QFEED": 4,
+   "SUPER->QTRAP": 0,
+   "SUPER->SYL": 5,
+   "ISA->FMT": 4,
+   "ISA->MEM": 0,
+   "ISA->ROUTE": 0,
+   "ISA->SUPER": 0,
+   "ISA->QION": 0,
+   "ISA->QQEC": 3,
+   "ISA->QVAC": 0,
+   "ISA->QLAY": 0,
+   "ISA->QCOLD": 0,
+   "ISA->QFEED": 0,
+   "ISA->QTRAP": 0,
+   "ISA->SYL": 5,
+   "QION->FMT": 0,
+   "QION->MEM": 0,
+   "QION->ROUTE": 0,
+   "QION->SUPER": 0,
+   "QION->ISA": 0,
+   "QION->QQEC": 0,
+   "QION->QVAC": 5,
+   "QION->QLAY": 5,
+   "QION->QCOLD": 0,
+   "QION->QFEED": 0,
+   "QION->QTRAP": 5,
+   "QION->SYL": 0,
+   "QQEC->FMT": 2,
+   "QQEC->MEM": 0,
+   "QQEC->ROUTE": 0,
+   "QQEC->SUPER": 0,
+   "QQEC->ISA": 3,
+   "QQEC->QION": 0,
+   "QQEC->QVAC": 0,
+   "QQEC->QLAY": 0,
+   "QQEC->QCOLD": 0,
+   "QQEC->QFEED": 0,
+   "QQEC->QTRAP": 0,
+   "QQEC->SYL": 3,
+   "QVAC->FMT": 0,
+   "QVAC->MEM": 0,
+   "QVAC->ROUTE": 0,
+   "QVAC->SUPER": 0,
+   "QVAC->ISA": 0,
+   "QVAC->QION": 5,
+   "QVAC->QQEC": 0,
+   "QVAC->QLAY": 0,
+   "QVAC->QCOLD": 4,
+   "QVAC->QFEED": 0,
+   "QVAC->QTRAP": 0,
+   "QVAC->SYL": 0,
+   "QLAY->FMT": 0,
+   "QLAY->MEM": 0,
+   "QLAY->ROUTE": 3,
+   "QLAY->SUPER": 0,
+   "QLAY->ISA": 0,
+   "QLAY->QION": 5,
+   "QLAY->QQEC": 0,
+   "QLAY->QVAC": 0,
+   "QLAY->QCOLD": 0,
+   "QLAY->QFEED": 0,
+   "QLAY->QTRAP": 4,
+   "QLAY->SYL": 0,
+   "QCOLD->FMT": 0,
+   "QCOLD->MEM": 0,
+   "QCOLD->ROUTE": 0,
+   "QCOLD->SUPER": 3,
+   "QCOLD->ISA": 0,
+   "QCOLD->QION": 0,
+   "QCOLD->QQEC": 0,
+   "QCOLD->QVAC": 4,
+   "QCOLD->QLAY": 0,
+   "QCOLD->QFEED": 3,
+   "QCOLD->QTRAP": 0,
+   "QCOLD->SYL": 0,
+   "QFEED->FMT": 0,
+   "QFEED->MEM": 0,
+   "QFEED->ROUTE": 0,
+   "QFEED->SUPER": 4,
+   "QFEED->ISA": 0,
+   "QFEED->QION": 0,
+   "QFEED->QQEC": 0,
+   "QFEED->QVAC": 0,
+   "QFEED->QLAY": 0,
+   "QFEED->QCOLD": 3,
+   "QFEED->QTRAP": 0,
+   "QFEED->SYL": 0,
+   "QTRAP->FMT": 0,
+   "QTRAP->MEM": 0,
+   "QTRAP->ROUTE": 4,
+   "QTRAP->SUPER": 0,
+   "QTRAP->ISA": 0,
+   "QTRAP->QION": 5,
+   "QTRAP->QQEC": 0,
+   "QTRAP->QVAC": 0,
+   "QTRAP->QLAY": 4,
+   "QTRAP->QCOLD": 0,
+   "QTRAP->QFEED": 0,
+   "QTRAP->SYL": 0,
+   "SYL->FMT": 0,
+   "SYL->MEM": 0,
+   "SYL->ROUTE": 0,
+   "SYL->SUPER": 5,
+   "SYL->ISA": 5,
+   "SYL->QION": 0,
+   "SYL->QQEC": 3,
+   "SYL->QVAC": 0,
+   "SYL->QLAY": 0,
+   "SYL->QCOLD": 0,
+   "SYL->QFEED": 0,
+   "SYL->QTRAP": 0
+  },
+  "viable": {
+   "FMT->MEM": 3,
+   "FMT->ISA": 4,
+   "MEM->FMT": 3,
+   "MEM->ROUTE": 4,
+   "MEM->SUPER": 5,
+   "ROUTE->MEM": 4,
+   "ROUTE->SUPER": 5,
+   "ROUTE->QLAY": 3,
+   "ROUTE->QTRAP": 4,
+   "SUPER->MEM": 5,
+   "SUPER->ROUTE": 5,
+   "SUPER->QCOLD": 3,
+   "SUPER->QFEED": 4,
+   "SUPER->SYL": 5,
+   "ISA->FMT": 4,
+   "ISA->QQEC": 3,
+   "ISA->SYL": 5,
+   "QION->QVAC": 5,
+   "QION->QLAY": 5,
+   "QION->QTRAP": 5,
+   "QQEC->ISA": 3,
+   "QQEC->SYL": 3,
+   "QVAC->QION": 5,
+   "QVAC->QCOLD": 4,
+   "QLAY->ROUTE": 3,
+   "QLAY->QION": 5,
+   "QLAY->QTRAP": 4,
+   "QCOLD->SUPER": 3,
+   "QCOLD->QVAC": 4,
+   "QCOLD->QFEED": 3,
+   "QFEED->SUPER": 4,
+   "QFEED->QCOLD": 3,
+   "QTRAP->ROUTE": 4,
+   "QTRAP->QION": 5,
+   "QTRAP->QLAY": 4,
+   "SYL->SUPER": 5,
+   "SYL->ISA": 5,
+   "SYL->QQEC": 3
+  },
+  "low": {
+   "FMT->ROUTE": 0,
+   "FMT->SUPER": 0,
+   "FMT->QION": 0,
+   "FMT->QVAC": 0,
+   "FMT->QLAY": 0,
+   "FMT->QCOLD": 0,
+   "FMT->QFEED": 0,
+   "FMT->QTRAP": 0,
+   "FMT->SYL": 0,
+   "MEM->ISA": 0,
+   "MEM->QION": 0,
+   "MEM->QQEC": 0,
+   "MEM->QVAC": 0,
+   "MEM->QLAY": 0,
+   "MEM->QCOLD": 0,
+   "MEM->QFEED": 0,
+   "MEM->QTRAP": 0,
+   "MEM->SYL": 0,
+   "ROUTE->FMT": 0,
+   "ROUTE->ISA": 0,
+   "ROUTE->QION": 0,
+   "ROUTE->QQEC": 0,
+   "ROUTE->QVAC": 0,
+   "ROUTE->QCOLD": 0,
+   "ROUTE->QFEED": 0,
+   "ROUTE->SYL": 0,
+   "SUPER->FMT": 0,
+   "SUPER->ISA": 0,
+   "SUPER->QION": 0,
+   "SUPER->QQEC": 0,
+   "SUPER->QVAC": 0,
+   "SUPER->QLAY": 0,
+   "SUPER->QTRAP": 0,
+   "ISA->MEM": 0,
+   "ISA->ROUTE": 0,
+   "ISA->SUPER": 0,
+   "ISA->QION": 0,
+   "ISA->QVAC": 0,
+   "ISA->QLAY": 0,
+   "ISA->QCOLD": 0,
+   "ISA->QFEED": 0,
+   "ISA->QTRAP": 0,
+   "QION->FMT": 0,
+   "QION->MEM": 0,
+   "QION->ROUTE": 0,
+   "QION->SUPER": 0,
+   "QION->ISA": 0,
+   "QION->QQEC": 0,
+   "QION->QCOLD": 0,
+   "QION->QFEED": 0,
+   "QION->SYL": 0,
+   "QQEC->MEM": 0,
+   "QQEC->ROUTE": 0,
+   "QQEC->SUPER": 0,
+   "QQEC->QION": 0,
+   "QQEC->QVAC": 0,
+   "QQEC->QLAY": 0,
+   "QQEC->QCOLD": 0,
+   "QQEC->QFEED": 0,
+   "QQEC->QTRAP": 0,
+   "QVAC->FMT": 0,
+   "QVAC->MEM": 0,
+   "QVAC->ROUTE": 0,
+   "QVAC->SUPER": 0,
+   "QVAC->ISA": 0,
+   "QVAC->QQEC": 0,
+   "QVAC->QLAY": 0,
+   "QVAC->QFEED": 0,
+   "QVAC->QTRAP": 0,
+   "QVAC->SYL": 0,
+   "QLAY->FMT": 0,
+   "QLAY->MEM": 0,
+   "QLAY->SUPER": 0,
+   "QLAY->ISA": 0,
+   "QLAY->QQEC": 0,
+   "QLAY->QVAC": 0,
+   "QLAY->QCOLD": 0,
+   "QLAY->QFEED": 0,
+   "QLAY->SYL": 0,
+   "QCOLD->FMT": 0,
+   "QCOLD->MEM": 0,
+   "QCOLD->ROUTE": 0,
+   "QCOLD->ISA": 0,
+   "QCOLD->QION": 0,
+   "QCOLD->QQEC": 0,
+   "QCOLD->QLAY": 0,
+   "QCOLD->QTRAP": 0,
+   "QCOLD->SYL": 0,
+   "QFEED->FMT": 0,
+   "QFEED->MEM": 0,
+   "QFEED->ROUTE": 0,
+   "QFEED->ISA": 0,
+   "QFEED->QION": 0,
+   "QFEED->QQEC": 0,
+   "QFEED->QVAC": 0,
+   "QFEED->QLAY": 0,
+   "QFEED->QTRAP": 0,
+   "QFEED->SYL": 0,
+   "QTRAP->FMT": 0,
+   "QTRAP->MEM": 0,
+   "QTRAP->SUPER": 0,
+   "QTRAP->ISA": 0,
+   "QTRAP->QQEC": 0,
+   "QTRAP->QVAC": 0,
+   "QTRAP->QCOLD": 0,
+   "QTRAP->QFEED": 0,
+   "QTRAP->SYL": 0,
+   "SYL->FMT": 0,
+   "SYL->MEM": 0,
+   "SYL->ROUTE": 0,
+   "SYL->QION": 0,
+   "SYL->QVAC": 0,
+   "SYL->QLAY": 0,
+   "SYL->QCOLD": 0,
+   "SYL->QFEED": 0,
+   "SYL->QTRAP": 0
+  },
+  "n_pairs": 156
+ }
+}

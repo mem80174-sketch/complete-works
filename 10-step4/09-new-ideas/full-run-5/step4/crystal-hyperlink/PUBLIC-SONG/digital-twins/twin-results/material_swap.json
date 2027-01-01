@@ -1,0 +1,92 @@
+{
+ "faraday_80Hz_drive": {
+  "silicone oil 20 cSt": {
+   "k_per_m": 1322.7819034212957,
+   "wavelength_mm": 4.749978277544095,
+   "damping_gamma_s": 69.99007856075465,
+   "Gamma_F": 5.422244286355788,
+   "capillary_fraction": 0.7945635352806887
+  },
+  "light mineral oil (~25 cSt, ASSUMED)": {
+   "k_per_m": 1137.908977158292,
+   "wavelength_mm": 5.5216941190416025,
+   "damping_gamma_s": 64.74184201487151,
+   "Gamma_F": 5.830534529002024,
+   "capillary_fraction": 0.8232754796273369
+  },
+  "water": {
+   "k_per_m": 909.3251878058151,
+   "wavelength_mm": 6.9097231567298785,
+   "damping_gamma_s": 1.6537445943561617,
+   "Gamma_F": 0.18637174016619173,
+   "capillary_fraction": 0.858775999747289
+  }
+ },
+ "gorkov_40kHz_beads": {
+  "EPS foam": {
+   "f1": 0.995,
+   "f2": 0.9126213592233009,
+   "contrast": 2.3639320388349514,
+   "P_required_Pa": 252.6475374953742,
+   "P_required_dB": 139.0194015223625
+  },
+  "soda-lime glass": {
+   "f1": 1.0,
+   "f2": 0.9992801727585381,
+   "contrast": 2.4989202591378072,
+   "P_required_Pa": 2750.2373638204926,
+   "P_required_dB": 159.75650368922268
+  },
+  "aluminum": {
+   "f1": 1.0,
+   "f2": 0.999333481448567,
+   "contrast": 2.4990002221728504,
+   "P_required_Pa": 2858.084780596198,
+   "P_required_dB": 160.09060227627543
+  }
+ },
+ "model_note": "Faraday: Mathieu-tongue threshold a_c = 4 gamma omega0 / k with gamma = 2 nu k^2 (deep layer, weak damping). This UNDERESTIMATES thresholds for thin, viscous layers (measured 20 cSt values are higher); use Kumar & Tuckerman 1994 for the real prediction. Gor'kov: small-sphere limit (kR = 0.37 for 1 mm beads); finite-size corrections of several % are part of what the swap tests.",
+ "composition_fit": {
+  "method": "Same session, same P: sag z_i ~ rho_i/contrast_i/P^2. Ratio aluminum/glass removes P and k; inferred eta = (g_Al/g_glass) - 1. Bead density 1%, radius 0.5%, pressure drift between swaps 0.3%, sag 0.2% per bead (ASSUMED)",
+  "sigma_eta_single_pair": 0.016777951149165124,
+  "rows": [
+   {
+    "bead_pairs": 1,
+    "sigma_eta": 0.016777951149165124,
+    "eta_MDE_5sigma": 0.08388975574582562
+   },
+   {
+    "bead_pairs": 4,
+    "sigma_eta": 0.008388975574582562,
+    "eta_MDE_5sigma": 0.04194487787291281
+   },
+   {
+    "bead_pairs": 16,
+    "sigma_eta": 0.004194487787291281,
+    "eta_MDE_5sigma": 0.020972438936456405
+   },
+   {
+    "bead_pairs": 64,
+    "sigma_eta": 0.0020972438936456405,
+    "eta_MDE_5sigma": 0.010486219468228202
+   }
+  ],
+  "injection_eta_0p05": {
+   "mean": 0.0511159950084325,
+   "sd": 0.01757011270052991
+  },
+  "dominant_systematic": "Bead density and size (weigh each bead on a 1 mg scale and measure under a microscope); finite-kR correction differs between materials only through f2, which is ~1 for both dense beads.",
+  "charge_to_mass": "Charged beads: add a DC field across the node (Millikan-in-the-node). Measured q/m differences are ordinary triboelectric charging; the 0-volt vs +/-V ABBA separates them."
+ },
+ "existing_bounds": {
+  "Eotvos_1922": "eta ~ 1e-8 (Eotvos, Pekar, Fekete, Ann. Phys. 1922)",
+  "Eot_Wash_2008": "eta(Be-Ti) = (0.3 +/- 1.8) x 1e-13 (Schlamminger et al., PRL 100, 041101)",
+  "MICROSCOPE_2022": "eta(Ti-Pt) = [-1.5 +/- 2.3(stat) +/- 1.5(syst)] x 1e-15 (Touboul et al., PRL 129, 121102; first result PRL 119, 231101, 2017)"
+ },
+ "honest": "Our single-pair sigma_eta ~ 1.7e-02 is about 10^10 to 10^12 times weaker than Eot-Wash and MICROSCOPE. Composition terms coupling to baryon number per mass differ between Al and SiO2 by only ~1e-3, which costs another factor of 1000. The value is a home-scale demonstration of the method and a check of the Gor'kov and Faraday models across materials, not a competitive EP test.",
+ "fluids_walkers": "Water is too low-viscosity for stable walkers at these frequencies; use it for the Faraday and lever channels only.",
+ "bom": "Mineral oil (light, 500 mL) ~$8; distilled water ~$2; glass beads 1 mm ~$8; aluminum balls 1-2 mm ~$12; EPS beads ~$5; 1 mg pocket scale ~$25. Total ~$60.",
+ "label": "Twin only; cannot prove new physics.",
+ "levitation_reality": "In the small-sphere limit the required pressure does not depend on bead size (force and weight both scale with volume): EPS needs ~253 Pa (139 dB), while solid glass and aluminum need ~2.8 kPa (~160 dB). That is at or beyond a TinyLev-class array. Practical home swap: EPS vs hollow glass microspheres (~0.2-0.6 g/cc) vs small polymer beads, or dense beads only if the array reaches ~3 kPa (check with the mic before buying). The Faraday deep-layer estimate for 20 cSt (Gamma_F ~5.4) is the same order as walker-literature values (~4-4.5 at 80 Hz).",
+ "sigma_budget": "sigma_eta per pair ~1.7e-2: dominated by bead density (1%) and pressure squared between swaps (0.6%); sag reading adds 0.2%."
+}

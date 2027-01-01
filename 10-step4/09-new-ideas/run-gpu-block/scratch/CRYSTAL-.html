@@ -1,0 +1,890 @@
+<html><head><meta charset="utf-8"><title>CRYSTAL-</title><style>body{font-family:DejaVu Sans,Arial;font-size:9.5pt;margin:14mm}table{border-collapse:collapse;font-size:6.8pt;width:100%}td,th{border:1px solid #999;padding:2px 3px;vertical-align:top}th{background:#eee}h1{font-size:15pt}h2{font-size:12pt}h3{font-size:10.5pt}</style></head><body><h1>CRYSTAL-: the "crystal" single unit, built around the max GPU (–, full super-combine)</h1>
+<p>CONFIDENTIAL. the project, sole inventor. Private work notes. Not filed, not sent, not paid, not published. Not a legal opinion or a full prior-art search. First-order sims, model-only, needs bench. Ranges are worst / mid / best. Written (America/Los_Angeles).</p>
+<h2>The words (verbatim; logged to the words master after backups)</h2>
+<ul>
+<li><strong></strong>: " 🤔"</li>
+<li><strong></strong>: "."</li>
+<li><strong></strong>: </li>
+<li><strong></strong>: </li>
+</ul>
+<h2>Plain answers</h2>
+<ol>
+<li><strong>Does the reverse prism / splitting the light do anything?</strong> Yes, but not mainly for heat. Splitting into colors (WDM) puts more channels on each path and gives every channel a color tag, so <strong>identification gets better</strong> (2 / 12 / 64 IDs with LEDs, 8 / 32 / 256 with a laser comb, counting colors × positions × time slots). <strong>Heat:</strong> a passive prism or grating color splitter removes only the ring-heater share of a public WDM link, which is <strong>8–11 % of link energy</strong> (0.4–0.6 of 4.96–5.56 pJ/b). The lasers, modulators, receivers and clocks still make most of the heat. <strong>Refocus points:</strong> passive refocus (lens or reverse prism) is free but only gathers spread. An active <strong>boost</strong> point costs 2.05–2.7 pJ/b on a 200 Gb/s bundle (0.26–0.34 on 1.6 Tb/s), so boost only on long runs, never inside the unit. Over 1 mm of SiN the loss is 0.03–0.08 dB, so short hops need no boost.</li>
+<li><strong>Inside the stack, light still loses.</strong> Hybrid-bond copper is 0.015–0.05 pJ/b, below even a microLED transmitter alone (0.08–0.2 pJ/b). The prisms go at the <strong>edges and long hops</strong> ("proper placements"), and copper plus HoldGate hold goes on vertical hops.</li>
+<li><strong>Best shape:</strong> <strong>hex</strong> for the stack body and small chiplets. Its worst-case center-to-edge reach is 0.620 vs 0.707 for a square of the same area (−12 %), it tiles 100 %, and it gives +2 % dies per wafer at 25 mm² with plasma dicing. <strong>Hex-capsule</strong> (hex column with domed two-face coolant caps) is best for P. <strong>Capsule</strong> alone is kept as a lesser option: it tiles only 89 % and its reach is 0.748. Big reticle dies stay rectangular: hex gives −3 % at 800 mm².</li>
+<li><strong>Surfaces:</strong> in water or dielectric, <strong>wavy / louvered / offset-strip plates</strong> win (the registered fin run). In oil, <strong>elliptical pins</strong> win. Inside the channels, <strong>dimples</strong> are the default (better heat per pumping power). <strong>Pimples</strong> (protrusions) raise heat transfer more but cost much more pressure, so use them only at hot spots. <strong>Both</strong> (a dimple plus a small secondary pimple) is best in the hottest layers. Same-temperature power headroom is 1.03 / 1.17 / 1.36×.</li>
+<li><strong>Pin diodes:</strong> PIN photodiodes, one per color at each reverse-prism catch point, plus monitor PIN diodes that lock colors without heaters. Alternative reading, also kept: pin fins (elliptical pins in oil zones).</li>
+<li><strong>Single unit?</strong> <strong>Yes, as one sealed unit, modular inside:</strong> the max GPU core plus HBM towers, CPU, converters, base, rack pads and wrap in one module. <strong>No, as one monolithic bonded stack</strong> at P-max power. Bonding all ~107 dies as one stack gives unit yield 0.21 / 0.50 / 0.87, against 0.76 / 0.89 / 0.98 with pre-tested sub-stacks. Current is 2,800 A at 1.8 kW and ~40,000 A at 25 kW.</li>
+<li><strong>"We might just have it already now"?</strong> <strong>Mostly yes, in pieces, in the words:</strong></li>
+<li>the reverse prism (#19 / HREVPRISM1,  Nov 22) and the prism-converter pair (#96,  Nov 21)</li>
+<li>the prism stack (#7) and the CPU core (#36 / #214)</li>
+<li>the base (#11) and the superunit with hex or capsule chambers (#265)</li>
+<li>RACKLINK (#266), the H-tree (#286), and rack feet/pads plus the wrap (K1/K2)</li>
+<li>the fin shapes , dimples (/), and the max GPU (–)</li>
+</ol>
+<p><strong>What is new in –:</strong> the GPU stack body itself as a crystal (hex / hex-capsule), dimple/pimple surfaces in the interlayer channels, PIN-diode catch points, and all of it written as <strong>one unit</strong> with the rack pads and wrap as its base or skin. As far as these files show, no packet yet describes it as one unit.
+8. <strong>Vs IMPROVE- numbers:</strong> the core GPU is unchanged, so <strong>TF/W and PF for C and M are the same</strong>, and the Rubin answer is the same (mid case beats Rubin just at ~1.8 kW). For P, the better surfaces add +1.2 / 0 / 0 PF on T3 and +1.7 / 0 / 0 PF on T4 when run harder. The power-delivery caps bind before cooling does, so they are the wall now.</p>
+<h2>The words found (deep search, quoted with dates)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>The words</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reverse prism</td>
+<td>"."</td>
+<td>, (#19 / HREVPRISM1)</td>
+</tr>
+<tr>
+<td>Prism converter pair</td>
+<td>""</td>
+<td>, (#96)</td>
+</tr>
+<tr>
+<td>Prism / reverse converter</td>
+<td>""</td>
+<td> context, Nov 27, 2026 (relayed)</td>
+</tr>
+<tr>
+<td>Dimples + diodes on the beam</td>
+<td>" … Prisms techs of mine too could help"</td>
+<td>, </td>
+</tr>
+<tr>
+<td>Dimples</td>
+<td>"capped pocket buffer + golf-ball-style dimples here and anywhere they may help"</td>
+<td> block, Nov 27, 2026</td>
+</tr>
+<tr>
+<td>Wavy / louvered</td>
+<td>"."</td>
+<td>, </td>
+</tr>
+<tr>
+<td>Bumps (pimples)</td>
+<td>""</td>
+<td>, </td>
+</tr>
+<tr>
+<td>Hex</td>
+<td>"."</td>
+<td>, </td>
+</tr>
+<tr>
+<td>Hex / capsule chambers</td>
+<td>" … Thus eliminating common racks all together potentially"</td>
+<td>, (#265)</td>
+</tr>
+<tr>
+<td>Hollow hex</td>
+<td>"?"</td>
+<td>, </td>
+</tr>
+<tr>
+<td>Crystal (optics)</td>
+<td>"."</td>
+<td>, Nov 24, 2026 (relayed)</td>
+</tr>
+<tr>
+<td>Diodes everywhere</td>
+<td>""</td>
+<td>, </td>
+</tr>
+<tr>
+<td>Pins</td>
+<td>" … make sure diodes are in all combos"</td>
+<td>, </td>
+</tr>
+<tr>
+<td>Rack feet / pads + wrap</td>
+<td>"?" then "?"</td>
+<td> /, Nov 29, 2026, 3:49 / (K1 feet/pads + K2 wrap = "the other rack piece"; PN-8A claims approved in chat)</td>
+</tr>
+<tr>
+<td>Converters</td>
+<td>" … Maybe try holdgate principles"</td>
+<td>, </td>
+</tr>
+<tr>
+<td>CPU core</td>
+<td>"?"</td>
+<td>, (#36 / #214)</td>
+</tr>
+<tr>
+<td>Base / board</td>
+<td>"[logB-4142]"</td>
+<td>Nov 13, 2026 (#11)</td>
+</tr>
+</tbody>
+</table>
+<h2>(a) Light: prism, reverse prism, both vs the TwinPath/HoldGate and copper</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>pJ/bit</th>
+<th>W at Rubin-class scale-up I/O (3.6 TB/s)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copper hybrid bond (in stack)</td>
+<td>0.05 / 0.03 / 0.015</td>
+<td>1.4 / 0.9 / 0.4</td>
+<td>Nature Electronics 2024</td>
+</tr>
+<tr>
+<td>Copper 2.5D UCIe</td>
+<td>0.6 / 0.25 / 0.25</td>
+<td>17.3 / 7.2 / 7.2</td>
+<td>TSMC 2025; UCIe-A</td>
+</tr>
+<tr>
+<td>Ring WDM silicon photonics</td>
+<td>5.56 / 5.26 / 4.96</td>
+<td>160 / 152 / 143</td>
+<td>Ayar Labs TeraPHY 2021</td>
+</tr>
+<tr>
+<td><strong>Passive prism WDM (the #96/#19, no ring heaters)</strong></td>
+<td>4.96 / 4.76 / 4.56</td>
+<td>143 / 137 / 131</td>
+<td>the above minus the 0.4–0.6 tuning share</td>
+</tr>
+<tr>
+<td>microLED parallel</td>
+<td>&lt;1 (link); Tx 0.08–0.2</td>
+<td>≤28.8</td>
+<td>Avicena 2025</td>
+</tr>
+<tr>
+<td>The TwinPath/HoldGate light</td>
+<td>0.27 / 0.23 / 0.19</td>
+<td>7.8 / 6.6 / 5.5</td>
+<td>registered, model-only</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Placements (the "both"):</strong> colors split <strong>out</strong> at the sending edge (prism) and caught <strong>in</strong> at the receiving edge (reverse prism, with PIN photodiodes). Passive refocus lenses sit along long runs, with active boost only at metres and beyond. Light is not used inside the stack.</li>
+<li><strong>Best clear material per tier:</strong> C = glass / fused-silica block (cheapest; no loss figure opened, so needs bench). M = silicon nitride (0.3–0.8 dB/cm; dn/dT 7–10× below silicon; an athermal SiN echelle demux has been shown stable from 20 to 80 °C). P = SiN plus hybrid-bonded Ge PIN photodiodes per color, with microLEDs where only coarse colors are needed (LED light is broad, so it allows only a few colors).</li>
+<li><strong>System I/O gain, if the baseline were ring-WDM optics:</strong> passive prism saves 11.5–17.3 W (0.64–0.96 % of 1.8 kW). The TwinPath route would save ~135–154 W, but that rests on the registered model figure, and Rubin's own NVLink energy per bit is not public. So <strong>none of this is added to TF/W</strong>.</li>
+</ul>
+<h2>(b) The crystal unit</h2>
+<h3>Shapes (same area = 1)</h3>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Perimeter (shoreline / side cooling)</th>
+<th>Max reach</th>
+<th>Mean reach</th>
+<th>Plane tiling</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Square</td>
+<td>4.000</td>
+<td>0.707</td>
+<td>0.383</td>
+<td>100 %</td>
+<td>lesser (big dies)</td>
+</tr>
+<tr>
+<td><strong>Hex</strong></td>
+<td>3.722</td>
+<td><strong>0.620</strong></td>
+<td><strong>0.377</strong></td>
+<td>100 %</td>
+<td><strong>best body for C/M</strong></td>
+</tr>
+<tr>
+<td>Capsule (2:1)</td>
+<td>3.848</td>
+<td>0.748</td>
+<td>0.410</td>
+<td>89.3 %</td>
+<td>lesser (tube/immersion PK7)</td>
+</tr>
+<tr>
+<td><strong>Hex-capsule</strong></td>
+<td>3.722</td>
+<td>0.620</td>
+<td>0.377</td>
+<td>100 % (5–10 % dome volume, ASSUMED)</td>
+<td><strong>best for P</strong> (domed two-face coolant caps)</td>
+</tr>
+</tbody>
+</table>
+<p>Wafer count, 300 mm (square with saw streets vs hex with plasma dicing at 10–15 µm streets): 25 mm² 2,545 → 2,593–2,597 (+2 %); 100 mm² +0.6 %; 800 mm² −3 % (conservative). Same area gives the same defect yield. The hex power gain from shorter H-tree wires is &lt;0.12 %, so hex is picked for reach, timing and tiling, not watts.</p>
+<h3>Surfaces</h3>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Thermal performance factor (Nu ratio / friction ratio^1/3)</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dimples</td>
+<td>1.08 / 1.40 / 4.61</td>
+<td>default in channels</td>
+</tr>
+<tr>
+<td>Pimples (protrusions)</td>
+<td>0.82 / 1.12 / 2.04</td>
+<td>hot spots only, where pressure budget allows</td>
+</tr>
+<tr>
+<td>Both (dimple + small pimple)</td>
+<td>1.64 / 1.71 / 1.78</td>
+<td>hottest P layers</td>
+</tr>
+<tr>
+<td>Plates: flat / wavy / louvered / offset strip</td>
+<td>registered: plate family best in water and dielectric; elliptical pin best in oil</td>
+<td>per fluid</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: Oyewola 2020 (teardrop ducts); Appl. Sci. 2019 9:2900; ASME J. Heat Transfer 2016 (dimple + secondary protrusion). Same-temperature power headroom (convection 40–60 % of thermal resistance, ASSUMED): <strong>1.03 / 1.17 / 1.36×</strong>.</p>
+<h3>P run harder with the crystal surfaces (vs IMPROVE-)</h3>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Before PF (worst/mid/best)</th>
+<th>Crystal PF</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>4.0 / 6.5 / 10.5</td>
+<td>same</td>
+<td>power cap binds</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>12.9 / 22.1 / 42.3</td>
+<td>same</td>
+<td>power cap binds</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>44.7 / 68.8 / 110.6</td>
+<td><strong>45.9</strong> / 68.8 / 110.6</td>
+<td>8 kW cap</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>67.1 / 127.0 / 169.4</td>
+<td><strong>68.8</strong> / 127.0 / 169.4</td>
+<td>12/25 kW caps, 2.4 GHz</td>
+</tr>
+</tbody>
+</table>
+<p>The surfaces' real value is the same power at a lower temperature (less leakage, already counted in the cold lever, not added twice) and lower pump power. To get more PF, raise the power-delivery caps first.</p>
+<h2>Single unit: what goes in, and is it achievable?</h2>
+<p><strong>Inside the one unit (the max GPU stays the core):</strong>
+- the IMPROVE- GPU block (unchanged)
+- HBM plus memory towers (already counted, no double credit)
+- the CPU core (#36/#214; board hop removed, credited 0 because no figure was opened)
+- the bit / prism converter pair at the optical gate (#92/#96/#216)
+- power converters in the base (#11)
+- superunit (#265) plus RACKLINK (#266)
+- the H-tree (#286) from the hex center
+- prism stack (#7) and reverse prism (#19) at the edges
+- cooling: #171, two-phase, HIMMERS1, double-layer fins, dimples/pimples
+- rack feet/pads (K1) underneath and a flexible wrap (K2) around it
+- Syldrun (#107)
+- CrSb idle-hold and recorder
+- all improve-pass levers</p>
+<p><strong>Blockers to a true monolithic single unit:</strong>
+1. <strong>Power delivery:</strong> I = P / V gives 2,769 A at 1.8 kW, 5,538 A at 3.6 kW, 18,462 A at 12 kW and 40,323 A at 25 kW. That needs converters in the base and many power layers (bench).
+2. <strong>Yield:</strong> at a per-bond yield of 0.9855–0.9987 (from the registered 8-layer 0.89–0.99), bonding all 107 dies gives 0.21 / 0.50 / 0.87. Pre-tested sub-stacks bonded as 19 units give 0.76 / 0.89 / 0.98.
+3. <strong>DRAM heat:</strong> memory tolerates less heat than logic, so the HBM needs its own cooling layer (public EP4823313 places a cooling die between).
+4. <strong>Light inside the stack:</strong> it loses to bonds, so prisms go at the edges only.
+5. <strong>Size:</strong> 9.5-reticle (~8,151 mm², 2027) per package. Bigger means wafer-scale (Cerebras 46,225 mm²), which is P-max only.
+6. <strong>Serviceability:</strong> nothing swaps once bonded, so keep a socketed or modular lesser mode.
+7. <strong>Rack pads and wrap</strong> are mechanical: they belong in the module base or skin, not in the silicon.</p>
+<p><strong>Verdict:</strong> achievable as <strong>one sealed unit, one SKU, modular inside</strong>. Not achievable as one monolithic bonded block at P-max power with today's yields and current delivery.</p>
+<h2>Best per tier (top); lesser kept</h2>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Shape</th>
+<th>Surface</th>
+<th>Prism mode</th>
+<th>Base / wrap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 0 GPU-v5 partial</td>
+<td>vendor package</td>
+<td>the fins / cold plate</td>
+<td>prism at off-package I/O only</td>
+<td>rack pads</td>
+</tr>
+<tr>
+<td><strong>C crystal-lite</strong></td>
+<td>rectangular or hex chiplets, 2.5D</td>
+<td>flat or wavy plate, dimpled, one face</td>
+<td>reverse prism only at off-package I/O (glass)</td>
+<td>pads + wrap</td>
+</tr>
+<tr>
+<td><strong>M crystal</strong></td>
+<td><strong>hex</strong> hybrid stack, CPU + converters in base</td>
+<td>wavy/louvered plates (water), dimpled channels, two face</td>
+<td><strong>both</strong> at the package edge (SiN), PIN PD catch points</td>
+<td>pads + flexible wrap, H-tree from center</td>
+</tr>
+<tr>
+<td><strong>P crystal</strong></td>
+<td><strong>hex-capsule</strong>, 4–8 layers</td>
+<td>dimples + small pimples in the hottest layers; elliptical pins in oil zones</td>
+<td>both, plus colors on long hops</td>
+<td>full superunit base (#265/#266) + wrap</td>
+</tr>
+<tr>
+<td><strong>P-crystal-hard / P-max</strong></td>
+<td>hex-capsule cubes / wafer-scale hex tiles</td>
+<td>same, two-phase</td>
+<td>same</td>
+<td>superunit + rack, H-tree superlink</td>
+</tr>
+</tbody>
+</table>
+<p>Lesser options kept: capsule body, square body, flat surfaces, pimple-only, active-boost optics, monolithic bonding (as a research mode), and light inside the stack (as a research mode only). Build chain: step 0 GPU-v5 → C → M → P → P-hard → <strong>P-crystal (single unit)</strong> → P-crystal-hard → P-max.</p>
+<h2>Prior-art notes (no claim text used in any search)</h2>
+<p>WDM and color splitting by prism, grating, AWG or echelle demux are long public. Other public art:
+- Ayar Labs ring WDM, and Avicena microLED arrays
+- Lightmatter optically interfaced stacked memory (US11367711B2)
+- TSMC prisms in the package RDL (US12210188B2), and Intel through-substrate optical vias (US12313890B2)
+- EP4823313 (HBM + optical chiplet + cooling die)
+- dimple / protrusion channels (turbine cooling literature)
+- plasma-diced hex dies
+- interlayer microfluidic pin-fin cooling, hybrid bonding / SoIC, CoWoS-L, and Cerebras wafer scale</p>
+<p>Possible room is only in <strong>the specific combination</strong>: a hex or hex-capsule GPU-HBM-CPU-converter stack with passive reverse-prism color catch at edge placements, PIN catch points, dimple/pimple interlayer channels, and the rack-pad base plus wrap as one unit. That is for counsel; it is not proven new.</p>
+<h2>Sealed</h2>
+<p>My own choices are logged as OI-13 to OI-17 in <code>sealed/OPTIONAL-IMPLEMENTATIONS--SEALED.md</code>: LED color count, convection share, die counts and saw street, hex-capsule dome, per-tier material picks, and boost bundle sizes. No new sensitive item; the existing sensitive file is unchanged.</p>
+<h2>Sources</h2>
+<p>Ayar Labs/CW-WDM 1 Tbps paper (4.96–5.56 pJ/b, tuning 0.4–0.6 pJ/b); TeraPHY page (16 λ/port); Avicena (Mar/Sep/Nov 2025: &lt;1 pJ/b link, 200 and 80 fJ/b Tx); UGent III-V/Si SOA (540 mW/27 dB, 410 mW/24.7 dB); IPCON 2019 (456 mW/17 dB); SiN loss (SPIE 2018, JLT 2019); SiN dn/dT (Photonica); Nature Electronics 2024 UCIe-3D; dimple/protrusion papers above; plasma dicing (IMAPS, EEJournal); EP4823313; earlier anchors in RESULTS- and IMPROVE-.</p>
+<p>Code: <code>step4/sims_crystal_.py</code> → <code>step4/SIM-CRYSTAL-.json</code>; 9/9 tests pass. Nothing filed, sent or paid. Filed packets untouched.</p>
+<hr />
+<h1>Part 2: full super-combine run (–)</h1>
+<p><strong>The words (verbatim, logged after backups):</strong>
+- <strong></strong>: 
+- <strong></strong>: "?"
+- <strong></strong>: "Yea go full run super combine everything"
+- No was relayed to this run (id gap noted, nothing invented).</p>
+<p><strong>Earlier words of the that this builds on:</strong> "" (, HIMMERS1); "" ; "hollow body maybe filled" (Nov 27); "" ; "" ; "let the prism " ; "" ; "" ; "" (Nov 27); "." (Nov 21).</p>
+<h2>Combine</h2>
+<ul>
+<li>2,682 items (every words-master message and inventions-master row from the  ingest, plus 16 GPU/improve knobs and 14 new crystal / shape / water-cube knobs). <strong>7,190,442 ordered pairs scored both ways, 0 skipped.</strong></li>
+<li>Scorer: hub-fair. Top-10 concentration is 0.16 (largest single hub share 0.178, under the 0.40 flag). 6,347,002 low or zero pairs were cycled back and kept as options; none were dropped.</li>
+<li>Top partners of HCRYSTAL1: HRACKPADBASE1; INV-347; INV347; WORDS-; HSINGLEUNIT1; HGPUSUPERUNIT1</li>
+<li>Top partners of HWATERCUBE1: HFILLGEL1; HNONSTICK1; HNSFLUID1; HNOMOVE1; PNSFLUID1; PNOMOVE1</li>
+<li>Top partners of HSHAPEALL1: HGROOVERIFLE1; HSOLIDBODY1; HHOLLOWEMPTY1; HHOLLOWFILL1; HHEXSHAPE1; HHOLLOW1</li>
+<li>Top partners of HREVPRISMWDM1: CC-PRISMPAIR; HPRISMBOTH1; INV096; HTSUPOL1; CC-OVERLAP; PICK-SC6</li>
+<li>Top partners of HSINGLEUNIT1: HGPUPKGCMP1; PUB-CONPRINT; INV325; INV326; HGPUUNIT1; HPILLG1</li>
+<li><strong>The combine confirms "we might have it already":</strong> the crystal knob pairs first with the existing items, including:</li>
+<li>INV347 dimples and diodes, HGPUSUPERUNIT1, and chip-to-chip "one whole thing"</li>
+<li>HFILLGEL1, HNSFLUID1 (row #189 non-stick fluids), HSOLIDBODY1, HHOLLOWFILL1 and HHEXSHAPE1</li>
+<li>CC-PRISMPAIR and INV096 (prism pair)</li>
+</ul>
+<h2>Shape study (every shape and surface in the catalog)</h2>
+<p>Combinations tested: 156 fin × texture × fluid, × 8 bodies × 4 hollow levels × 7 layouts = <strong>34,944</strong>, plus 8 duct shapes and 9 water-cube placements.</p>
+<h3>Body: solid vs hollow (area = 1; edge/core-cooled max distance to a cooled wall, relative to a solid square)</h3>
+<table>
+<thead>
+<tr>
+<th>Body</th>
+<th>Solid</th>
+<th>Hollow 5 %</th>
+<th>Hollow 10 %</th>
+<th>Hollow 15 %</th>
+<th>Usable area (solid → 15 %)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>square</td>
+<td>1.001</td>
+<td>0.482</td>
+<td>0.435</td>
+<td>0.405</td>
+<td>1.0 → 0.85</td>
+</tr>
+<tr>
+<td>rectangle_2to1</td>
+<td>0.709</td>
+<td>0.587</td>
+<td>0.538</td>
+<td>0.501</td>
+<td>1.0 → 0.85</td>
+</tr>
+<tr>
+<td>triangle</td>
+<td>0.874</td>
+<td>0.501</td>
+<td>0.467</td>
+<td>0.438</td>
+<td>1.0 → 0.85</td>
+</tr>
+<tr>
+<td>rhombus_60</td>
+<td>0.93</td>
+<td>0.535</td>
+<td>0.501</td>
+<td>0.472</td>
+<td>1.0 → 0.85</td>
+</tr>
+<tr>
+<td>hex</td>
+<td>1.075</td>
+<td>0.459</td>
+<td>0.411</td>
+<td>0.373</td>
+<td>1.0 → 0.85</td>
+</tr>
+<tr>
+<td>circle</td>
+<td>1.13</td>
+<td>0.439</td>
+<td>0.387</td>
+<td>0.347</td>
+<td>0.907 → 0.771</td>
+</tr>
+<tr>
+<td>capsule_2to1</td>
+<td>0.751</td>
+<td>0.623</td>
+<td>0.57</td>
+<td>0.531</td>
+<td>0.893 → 0.759</td>
+</tr>
+<tr>
+<td>hex_capsule</td>
+<td>1.072</td>
+<td>0.459</td>
+<td>0.411</td>
+<td>0.373</td>
+<td>1.0 → 0.85</td>
+</tr>
+</tbody>
+</table>
+<p>Reading: a <strong>hollow coolant core is the biggest single shape lever</strong> for a stack cooled from its edges and core. A 5 % core cuts the hex body's farthest point from coolant by 57 % (1.075 → 0.459) for 5 % of area. Solid, the long thin shapes (2:1 rectangle, capsule) are nearest the edges; with a core, hex and circle gain most. Interlayer-cooled stacks already have coolant in every layer, so there the body shape is about reach, tiling and wafer use, not heat. <strong>Conflict:</strong> the hollow core sits where the H-tree root would be, so the root becomes a ring around the core (sealed OI-18).</p>
+<h3>Ducts: tubes vs channels vs tunnels (laminar, fully developed; Shah &amp; London 1978)</h3>
+<table>
+<thead>
+<tr>
+<th>Duct</th>
+<th>Nu (H1)</th>
+<th>f·Re (Darcy)</th>
+<th>Heat per pumping (Nu/(fRe)^⅓)</th>
+<th>How it is made</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>parallel plates (slot/tunnel)</td>
+<td>8.235</td>
+<td>96.0</td>
+<td>1.798</td>
+<td>interlayer gap between bonded dies</td>
+</tr>
+<tr>
+<td>rect 8:1</td>
+<td>6.49</td>
+<td>82.3</td>
+<td>1.492</td>
+<td>DRIE silicon (very deep, aspect-limited)</td>
+</tr>
+<tr>
+<td>rect 4:1</td>
+<td>5.331</td>
+<td>72.9</td>
+<td>1.276</td>
+<td>DRIE silicon (deep)</td>
+</tr>
+<tr>
+<td>round tube</td>
+<td>4.364</td>
+<td>64.0</td>
+<td>1.091</td>
+<td>metal/glass tubes, cable chambers; not DRIE silicon</td>
+</tr>
+<tr>
+<td>rect 2:1</td>
+<td>4.123</td>
+<td>62.2</td>
+<td>1.041</td>
+<td>DRIE silicon</td>
+</tr>
+<tr>
+<td>hex duct</td>
+<td>4.002</td>
+<td>60.2</td>
+<td>1.021</td>
+<td>metal additive; silicon only approx</td>
+</tr>
+<tr>
+<td>square channel</td>
+<td>3.608</td>
+<td>56.9</td>
+<td>0.938</td>
+<td>DRIE silicon, buried as tunnel by bonding</td>
+</tr>
+<tr>
+<td>triangle (equilateral)</td>
+<td>3.111</td>
+<td>53.3</td>
+<td>0.827</td>
+<td>KOH-etch V-groove (approx)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tunnels (slot gaps between bonded dies) win (1.80), then deep 8:1 channels (1.49); round tubes (1.09) are best for feed lines and cable chambers.</strong> Square and triangle channels are kept as lesser options.</p>
+<h3>Layouts</h3>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Path per coolant parcel (straight = 1)</th>
+<th>Even temperatures?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>straight parallel</td>
+<td>1.0</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>wavy path (same span)</td>
+<td>1.11</td>
+<td>yes — sinusoid amplitude 0.25 pitch: arc/span = 1.11 (computed)</td>
+</tr>
+<tr>
+<td>serpentine single</td>
+<td>8.0</td>
+<td>no — 8 passes (ASSUMED)</td>
+</tr>
+<tr>
+<td>spiral / nautilus</td>
+<td>5.498</td>
+<td>no — 6 turns into centre (ASSUMED); one long hot path</td>
+</tr>
+<tr>
+<td>tree / vein manifold (k=2)</td>
+<td>0.5</td>
+<td>yes — feed L/4 + local L/4</td>
+</tr>
+<tr>
+<td>H-tree manifold (k=3)</td>
+<td>0.25</td>
+<td>yes — equal-length branches (the #286 pattern), local L/8</td>
+</tr>
+<tr>
+<td>web / string mesh</td>
+<td>0.6</td>
+<td>partly — multiple parallel paths; needs bench</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The H-tree pattern (#286) used as a coolant manifold is best (0.25), then tree/vein (0.50).</strong> Spiral/nautilus and serpentine are kept as lesser options: they make one long, hot path.</p>
+<h3>Fins / structures × textures × fluid (the registered  fin run; texture multipliers ASSUMED there; pimple and both scaled from public ratios)</h3>
+<ul>
+<li><strong>Water, metal plate (any tier):</strong> louvered + both 2.15 MW/m² (metal only); wavy + both 2.11 MW/m²; pin-ellip + both 2.07 MW/m²; louvered + grooves+dimples 2.06 MW/m² (metal only); louvered + rifling 2.05 MW/m² (metal only)</li>
+<li><strong>Water, inside silicon (M/P interlayer):</strong> wavy + both 2.11 MW/m²; pin-ellip + both 2.07 MW/m²; wavy + grooves+dimples 2.01 MW/m²; plain + both 1.97 MW/m²; wavy + dimples 1.96 MW/m²</li>
+<li><strong>Dielectric (immersion / two-phase):</strong> pin-ellip + both 0.69 MW/m²; pin-ellip + dimples 0.66 MW/m²; pin-ellip + grooves 0.66 MW/m²</li>
+<li><strong>Oil (tall structures only):</strong> pin-ellip + none 0.60 MW/m²; pin-ellip + grooves 0.60 MW/m²; pin-ellip + pimples 0.60 MW/m²</li>
+<li><strong>Double layer</strong> (registered): two-sided gives +78 % total in water (+75 % dielectric, +68 % oil), but −11 % per face. Open one-sided gives +10 %.</li>
+<li><strong>Grooves and rifling:</strong> rifling is the top texture on plain/wavy water fins (+18.6 / +13.1 % mid) but <strong>hurts</strong> offset-strip (−4 %) and everything in oil. Rifling is a 3D helix, so it fits metal tubes and feed lines, not silicon. Grooves are etchable in silicon. Public: grooved/rifled tubes give Nu ×1.1–3.6 and friction ×1.2–3.3; at equal pumping power, 1.0–1.3 (1.77 in transition).</li>
+<li><strong>Gyroid / honeycomb / foam:</strong> lowest in the registered run (gyroid 1.24 vs plain 1.56 MW/m² in water). Public: gyroid h is +31–140 % over pin fins but PEC is 0.87–0.98, so they stay lesser options. Solid TPMS beats sheet (hollow-wall) TPMS (Sci. Rep. 2025): <strong>solid lattice beats hollow lattice; a hollow body core beats a solid body.</strong></li>
+</ul>
+<h2>Water cube (slightly gelled) and non-stick water</h2>
+<ul>
+<li><strong>As the main heat path: FAILS.</strong> Gel conducts 0.27–0.70 W/mK. A 10 mm gel slab over the 8,147 mm² unit at 1.8 kW would need ΔT 3,150–8,190 K. A hydrogel evaporative sink handles 0.027 W/mm² (public 27 kW/m²), which is 37–296× short of 1–8 W/mm². Evaporating away 1.8 kW uses ~2,871 g of water per hour.</li>
+<li><strong>As a burst buffer: PASS.</strong> At ΔT 20 K, 1 / 10 / 100 cm³ of gel water stores 84 / 836 / 8,360 J, which rides a +180 W (10 %) burst for 0.5 / 4.6 / 46.4 s. Public hydrogel chip tests show −5 to −7.2 °C and ~15 K swing cut (passive).</li>
+<li><strong>As a prism medium: PARTIAL.</strong> Water absorbs 0.0012 dB/cm at 450 nm (blue LED: fine), 5.407 dB/cm at 1310 nm and 46.7 dB/cm at 1550 nm (lasers: fails). Hale &amp; Querry 1973.</li>
+<li><strong>Non-stick water (slip walls): PASS for feed lines.</strong> Public: pressure drop −10 to −30 % (&gt;40 % with posts/ridges). Heat transfer at the wall falls, but heat at equal pumping power rises up to +30 %. Use in tubes, H-tree trunks and feeds, not on hot walls (dimples go there). Risk: the trapped air layer can collapse under pressure.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Water-cube / non-stick use</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cooling - main loop</td>
+<td>NO gel; flowing water ("Water is best period")</td>
+<td>gel FAILS (k 0.27-0.70)</td>
+</tr>
+<tr>
+<td>cooling - burst buffer</td>
+<td>gel cube in the hex-capsule dome caps / base pocket; Syldrun times refill</td>
+<td>PASS (seconds of burst; table)</td>
+</tr>
+<tr>
+<td>cooling - backup / edge</td>
+<td>hydrogel evaporative pad on edge parts and T1 edge units</td>
+<td>PASS low power only (27 kW/m2 = 0.027 W/mm2)</td>
+</tr>
+<tr>
+<td>feed tubes / H-tree trunks</td>
+<td>non-stick (slip) walls</td>
+<td>PASS pump power -10..-30%</td>
+</tr>
+<tr>
+<td>prism medium</td>
+<td>gel/water block only for blue-LED colour split; SiN/glass for lasers</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>base (#11)</td>
+<td>no gel in the structural base; gel pocket as buffer only</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>flexible wrap (K2) + rack pads/feet (K1)</td>
+<td>gel-filled flexible wrap and pads: damping + small thermal buffer</td>
+<td>PASS mechanical (no damping figure opened - bench)</td>
+</tr>
+<tr>
+<td>hollow core ("hollow body maybe filled")</td>
+<td>flowing coolant, not static gel</td>
+<td>static gel core FAILS for heat; OK as reserve</td>
+</tr>
+<tr>
+<td>standalone piece</td>
+<td>sealed gel water cube module: buffer/backup sink that clips onto the unit or rack</td>
+<td>PASS as accessory</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer to "integrate into one of the parts?":</strong> yes, into <strong>four</strong>: the burst buffer in the hex-capsule dome caps / base pocket; the gel-filled flexible wrap and rack pads; an edge/backup evaporative pad (low-power parts and T1); and the blue-LED prism block. Also as a <strong>standalone clip-on module</strong>. Non-stick walls go in every feed tube and trunk. Not as the main coolant, not as static core filler, not in the structural base.</p>
+<h2>Full specs: every item in the single unit (best pick, options kept, placement)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item (the source)</th>
+<th>Best pick</th>
+<th>Placement</th>
+<th>Spec (model-only)</th>
+<th>Lesser options kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Max GPU core (–)</td>
+<td>IMPROVE- M (hybrid) / P (stack) block</td>
+<td>center of the crystal</td>
+<td>T4-M 1.8 kW: 11.7 / 19.1 / 41.6 PF FP8, 6.48 / 10.63 / 23.14 TF/W; T4-P 3.6 kW: 23.4 / 38.6 / 84.7 PF</td>
+<td>C 2.5D, GPU-v5 partial, P-hard, P-max</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Body shape </td>
+<td>P: hex-capsule, hollow 5 % core; M: hex, solid or 5 % core; C: rectangular or hex chiplets</td>
+<td>whole stack</td>
+<td>hollow 5 %: max distance to coolant −57 % for −5 % area; hex reach −12 % vs square; +2 % dies at 25 mm²</td>
+<td>capsule, square, triangle, rhombus, circle, 10–15 % cores</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ducts </td>
+<td>slot tunnels between layers + deep 8:1 channels; round tubes for feeds</td>
+<td>interlayer / base / feeds</td>
+<td>Nu/(fRe)^⅓ 1.80 / 1.49 / 1.09</td>
+<td>square, triangle, hex duct</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Coolant layout (#286,  tree/vein)</td>
+<td>H-tree manifold k=3 (ring root around the hollow core)</td>
+<td>every layer + caps</td>
+<td>path 0.25 vs straight 1.0</td>
+<td>tree/vein 0.5, web 0.6, straight, wavy path; spiral/serpentine</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fins / plates </td>
+<td>water: louvered + dimple/pimple both (metal faces); wavy + both / elliptical pin + both (in silicon)</td>
+<td>two faces + interlayer</td>
+<td>2.15 / 2.11 / 2.07 MW/m² mid (registered model)</td>
+<td>offset-strip, plain, round/hex pins, honeycomb, foam, gyroid; double-layer two-sided +78 % total</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Textures </td>
+<td>dimples default; pimples at hot spots; both in hottest P layers; grooves in silicon; rifling in metal feed tubes</td>
+<td>channel walls</td>
+<td>TPF dimples 1.08 / 1.40 / 4.61; pimples 0.82 / 1.12 / 2.04; both 1.64–1.78; same-temp headroom 1.03 / 1.17 / 1.36×</td>
+<td>pimple-only, grooves+dimples</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Non-stick water </td>
+<td>slip walls in feed tubes and H-tree trunks</td>
+<td>feeds only</td>
+<td>pump power −10 to −30 %</td>
+<td>none on hot walls</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Water cube, gelled </td>
+<td>10–100 cm³ burst buffer in dome caps / base pocket + gel wrap/pads + clip-on module</td>
+<td>caps, wrap, pads, edge</td>
+<td>4.6–46 s of +10 % burst at ΔT 20 K</td>
+<td>evaporative edge pad (T1/low power); blue-LED prism block</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Prism / reverse prism / both (#7, #19, #96)</td>
+<td>both: color split out (prism) + catch in (reverse prism), passive, no ring heaters</td>
+<td>package edge + long hops (beyond 7.5–11 mm); never inside the stack</td>
+<td>tuning heat −8 to −11 % of link; IDs 8 / 32 / 256 (laser comb)</td>
+<td>LED coarse colors; active boost only at metres+</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Clear medium (glass/crystal/quartz)</td>
+<td>C glass / fused silica; M/P silicon nitride</td>
+<td>edge optics block</td>
+<td>SiN 0.3–0.8 dB/cm; dn/dT 7–10× below Si</td>
+<td>gel/water (blue only)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Prism spacer </td>
+<td>light-interference spacer around each prism</td>
+<td>edge optics block</td>
+<td>needs bench (no figure)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>PIN diodes (diodes)</td>
+<td>Ge PIN photodiode per color at each catch point + monitor PINs for heater-free locking</td>
+<td>reverse-prism outputs</td>
+<td>Ge PD 18 GHz class (public)</td>
+<td>pin-fin reading: elliptical pins in oil zones</td>
+</tr>
+<tr>
+<td>13</td>
+<td>HBM + memory towers (#8/#9)</td>
+<td>towers over/beside the GPU with their own cooling layer</td>
+<td>in-stack + beside</td>
+<td>already counted in PK6 / towers (no double credit)</td>
+<td>HBM-only, towers-only</td>
+</tr>
+<tr>
+<td>14</td>
+<td>CPU core (#36 / #214)</td>
+<td>on-unit CPU chiplet in the base</td>
+<td>base, next to the GPU</td>
+<td>board hop removed; credited 0 (no figure)</td>
+<td>separate CPU board</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Converters (#92, #96, #216)</td>
+<td>bit / prism converter pair at the optical gate; power converters in the base</td>
+<td>edge gate + base</td>
+<td>2,769 A at 1.8 kW; 40,323 A at 25 kW to deliver</td>
+<td>external VRMs</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Base (#11) + superunit (#265) + RACKLINK (#266)</td>
+<td>crystal base = rack board piece; short light/radio links to the rack</td>
+<td>bottom</td>
+<td>—</td>
+<td>socketed module</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Rack feet/pads (K1) + wrap (K2) (/)</td>
+<td>gel-filled flexible pads under the base + flexible wrap around the unit, test-best fin shape per fluid</td>
+<td>base underside + skin</td>
+<td>damping/buffer: needs bench</td>
+<td>plain, padded, wrapped feet</td>
+</tr>
+<tr>
+<td>18</td>
+<td>H-tree superlink (#286)</td>
+<td>equal-length tree from the unit center (ring around the core)</td>
+<td>base + rack</td>
+<td>—</td>
+<td>straight buses</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Cooling extras (#171, two-phase, HIMMERS1, freezer/cold /#1178, ice stores above)</td>
+<td>water main loop; two-phase dielectric at P-hard; ice/cold store above the unit</td>
+<td>loop + rack</td>
+<td>cold lever 2.5 / 5 / 7.5 % (improve pass)</td>
+<td>oil for tall parts; gel immersion (fails as main)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Syldrun (#107, HSYLCTL1)</td>
+<td>times bursts, buffer refills, pumps, colors/IDs, routing</td>
+<td>everywhere</td>
+<td>raises utilization only (no invented %)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Altermagnet CrSb idle-hold + recorder </td>
+<td>all layers</td>
+<td>logic + memory layers</td>
+<td>avg power −0.25 / 3.6 / 14.25 %</td>
+<td>off</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Improve-pass levers (format, wide-and-slow, HoldGate, guardband, cold)</td>
+<td>all on</td>
+<td>core</td>
+<td>inside the core numbers</td>
+<td>each selectable</td>
+</tr>
+</tbody>
+</table>
+<h2>Single unit: final answer</h2>
+<ul>
+<li><strong>Achievable as one sealed unit (one SKU), modular inside.</strong> Every item above has a place. Pre-tested sub-stacks keep unit yield at 0.76 / 0.89 / 0.98, against 0.21 / 0.50 / 0.87 if all ~107 dies are bonded as one stack.</li>
+<li><strong>Remaining blockers:</strong> current delivery (2,800–40,000 A), DRAM heat (its own cooling layer), the 9.5-reticle size limit (bigger means wafer-scale, P-max only), no field swaps once bonded, and light losing inside the stack.</li>
+<li><strong>"We might just have it already now": yes in pieces.</strong> Almost every part already exists in the words and rows (dated above), and already asked for . New in –: the crystal body (hex-capsule, hollow core), the duct/layout/texture placements, PIN catch points, the gel water cube placements, non-stick feeds, and writing it all as <strong>one unit</strong>. As far as these files show, no packet yet describes it as one unit.</li>
+<li><strong>Numbers vs IMPROVE-:</strong> the core TF/W and PF are unchanged, so the Rubin answer is unchanged (mid case just ahead at ~1.8 kW). For P run harder: T3 +1.2 PF and T4 +1.7 PF in the worst case; otherwise the power caps bind first. Gains outside the FLOPS headline: pump power −10 to −30 % (non-stick feeds), −75 % coolant path (H-tree manifold vs straight), same-temperature headroom 1.03–1.36×, burst riding (gel buffer), and I/O tuning heat −8 to −11 %.</li>
+</ul>
+<h2>Prior art added for Part 2</h2>
+<p>Already public, not the:
+- duct Nu tables (Shah &amp; London) and manifold microchannels
+- superhydrophobic slip channels (Ou &amp; Rothstein) and hydrogel evaporative chip cooling (Cell Rep. Phys. Sci. 2023; Adv. Sci. 2024)
+- grooved/rifled microfin tubes, TPMS/gyroid heat sinks, and dimple/protrusion channels</p>
+<p><strong>the earlier filed disclosure:</strong> PPA-17 (filed Nov 23, 2026) already describes dimpled surfaces and a swirl element over them (flagged in RESULTS-). Counsel decides how that interacts with any new filing.</p>
+<h2>Part 2 sources</h2>
+<p>Shah &amp; London 1978 (laminar duct tables); Hale &amp; Querry 1973 (water absorption); PolyU hydrogel review 2024 (k 0.27–0.70); PMC12401836 (0.484 W/mK); Cell Rep. Phys. Sci. 2023 moisture thermal battery; PMC11672180 Co-hydrogel; Chem. Eng. Technol. 2009 hydrophobic microchannels (−10–30 %); Rothstein Annu. Rev. Fluid Mech. 2010; Appl. Therm. Eng. 2015 SH microchannels; microfin tube papers (NYCU; JEHT 2024; JEHT 2009; IMECE 1995); IEEE SEFET 2025 and Energy Convers. Manag. 2024 gyroid; Sci. Rep. 2025 solid vs sheet TPMS; the registered run-fin-hybrids-.</p>
+<p>Code: <code>step4/sims_shapes_.py</code> (6/6 tests), <code>step4/sims_watercube_.py</code> (5/5), <code>step4/combine_.py</code>, and <code>step4/sims_crystal_.py</code> (9/9). Nothing filed, sent or paid.</p></body></html>

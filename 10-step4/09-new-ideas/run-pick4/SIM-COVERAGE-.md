@@ -1,0 +1,11 @@
+# SIM COVERAGE — 
+- Registry 638 sims (+8). Ran OK 637; errors none; needs_sim 0; unserved new keys 0; picks unserved 0; skipped 0; missing 0.
+- Tests 244/244 (234 + 10 in).
+  - PICK--3, HFINSTD, COND--3 -> standard_fin_block_
+  - PICK--4, HFINHYBRID -> hybrid_fin_option_
+  - HFINSTD -> fin_flow_length_sensitivity_
+  - PICK--2, HTEMPLATEFIX -> filing_drawing_numeral_crosscheck_
+  - PICK--1, HPPA20C -> ppa20c_build_detail_
+  - PICK--2, HTEMPLATEFIX -> template_fix_
+  - CHOICE--1, CHOICE--2, CHOICE--3, CHOICE--4, CHOICE--5 -> sealed_choices_
+  - PICK--1, PICK--2, PICK--3, PICK--4 -> adopt_everywhere_

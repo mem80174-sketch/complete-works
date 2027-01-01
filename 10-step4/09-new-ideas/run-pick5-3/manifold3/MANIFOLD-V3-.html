@@ -1,0 +1,75 @@
+<html><head><meta charset='utf-8'><base href='file:///workspace/legal/09-new-ideas/run-pick5-/manifold3/'><style>body{font-family:Arimo,Arial,sans-serif;font-size:10px;line-height:1.33;margin:16px}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #888;padding:3px 4px;vertical-align:top;font-size:8.2px;word-break:break-word}th{background:#e8e8e8}td:first-child{white-space:nowrap}h1{font-size:15px}h2{font-size:12.5px}h3{font-size:11px}img{max-width:100%}</style></head><body><h1>MANIFOLD v3 — finer header grid and worst-channel objective </h1>
+<p><strong>PRIVATE. Model result, ASSUMED inputs (pump classes C 2 / M 10 / P 50 kPa, loss coefficients, header geometry). Not measured. Bench test B11 decides.</strong> Sat Nov 28, 2026 (Pacific time). Chosen: pick 5 yes .</p>
+<h2>What was run</h2>
+<ul>
+<li>Same 792 modes as v2 (3 liquids x 2 base metals x 3 tiers x 4 fin heights x 11 fin shapes, plus the perforated-wall hybrid). Block 0.10 m x 0.10 m, 20 K difference.</li>
+<li><strong>Finer header grid:</strong> flat header widths 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 9, 10, 20, 40, 80 mm (v2 had 1, 2, 3, 4, 5, 10, 20, 40, 80). Tree branch widths 2 to 6 mm in 0.5 mm steps; trunk 2, 3, 4, 5, 6, 10 mm; 2, 4 or 8 branches; U and Z arrangements.</li>
+<li><strong>Two objectives:</strong> (a) mean heat flux across the five sampled channel positions (as v2); (b) <strong>worst-channel heat flux</strong> (the minimum across the five positions), so the design is picked on its weakest channel.</li>
+<li>Widths below 2 mm were not re-run (the nearest art, US 7,353,859, covers 0.5 to 2 mm).</li>
+</ul>
+<h2>Results (model)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modes</td>
+<td>792</td>
+</tr>
+<tr>
+<td>Mean objective: v3 vs v2 optimum (at least 2 mm headers)</td>
+<td>ratio min 1.000, median 1.0004, max 1.069; 316 modes improve by more than 0.1 %</td>
+</tr>
+<tr>
+<td>Worst-channel objective: worst-channel flux vs v2 optimum</td>
+<td>median ratio 1.0008, max 1.069 (best gain about 6.9 %)</td>
+</tr>
+<tr>
+<td>Worst-channel pick vs mean pick (worst-channel flux)</td>
+<td>changes the best header in 86 of 792 modes, max gain about 2.1 %</td>
+</tr>
+<tr>
+<td>Cost of the worst-channel pick in mean flux</td>
+<td>at most about 0.4 %</td>
+</tr>
+<tr>
+<td>Channel spread (worst / mean)</td>
+<td>median 0.9967 (mean pick) and 0.9971 (worst pick): under 1 %</td>
+</tr>
+<tr>
+<td>Best width wider than 2 mm and up to 6 mm (worst objective)</td>
+<td>80 % of modes; up to 10 mm 96 %; 2 mm to under 5 mm 50 %</td>
+</tr>
+<tr>
+<td>Median best width by tier (worst objective)</td>
+<td>C 5.0, M 4.5, P 4.5 mm</td>
+</tr>
+<tr>
+<td>Tree manifold wins</td>
+<td>0 of 792 (flat always best at 0.10 m block width)</td>
+</tr>
+<tr>
+<td>Best header 20 mm or wider</td>
+<td>26 modes (all perforated-wall hybrid modes)</td>
+</tr>
+</tbody>
+</table>
+<h2>Honest reading</h2>
+<ol>
+<li>The finer grid finds a slightly better header than v2 in about 40 % of modes, but the gain is small (median about 0.04 %, best about 6.9 %). The big v2 finding stands: headers thinner than 5 mm are best in about half of the modes.</li>
+<li>The worst-channel objective rarely changes the answer (about 11 % of modes, best about 2 %), because channel spread is under 1 % in the model. It is a safe choice and costs almost nothing.</li>
+<li>The tree manifold did not win at the 0.10 m block. The v2 wider-block tree sweep (up to 1.0 m) is not repeated here; it is unchanged.</li>
+<li>Effect on PN-3: the thin-header claim is widened from "wider than 2 mm and under 5 mm" to <strong>"wider than 2 mm and not wider than 6 mm"</strong> (dependent: about 3 mm to about 5 mm), covering about 80 % of best designs instead of about 50 %. It stays clear of US 7,353,859 (0.5 to 2 mm). optional; needs the OK (decision list item 3).</li>
+<li>All of this is model output on ASSUMED inputs; no bench measurement exists. B11 on the bench checklist is the test.</li>
+</ol>
+<p><img alt="width" src="chart-width.png" /></p>
+<p><img alt="gain" src="chart-gain.png" /></p>
+<p><img alt="tier" src="chart-tier.png" /></p>
+<p>Files: manifold3-modes.json (per-mode best designs), manifold3-rows.json, manifold3-stats.json.</p>
+<hr />
+<h2>ERRATA (added Sat Nov 28, 2026, run): tier ladder wording</h2>
+<p>Earlier text in this run said or implied that the tier order C &lt; M &lt; P holds for the model heat flux in every mode, and that a measured value never changes it. <strong>Corrected result (paired per mode, 264 mode triples):</strong> C is below M in 264 of 264; M is below P in 239 of 264 (lowest P/M ratio 0.883) (a second run, the recorder's own flat-header baseline, gives 237 of 264; both show the same effect). The 25 exceptions are modes where the model heat flux saturates at high head (a cap on the heat the liquid can carry), so more head adds nothing and the forced full head costs a little. A P-class pump can be throttled to the M head, so P is never worse in use and the effective ladder holds. The pump classes are ordered by head (2, 10, 50 kPa, ASSUMED), not by guaranteed heat flux. <strong>A measurement can change this; bench test B15 decides.</strong> The earlier per-fluid-mean statement was not wrong on average, only too strong per mode. All other numbers in this file are unchanged.</p></body></html>

@@ -1,0 +1,126 @@
+{
+  "what": " NIGHT / MOON channel (the-OPEN)",
+  "the": "",
+  "magnitudes": {
+    "lunar_tidal_accel_m_s2": 1.099e-06,
+    "solar_tidal_accel_m_s2": 5.052e-07,
+    "solid_earth_tide_m": "~0.3-0.4 m peak vertical (public geodesy)",
+    "ocean_loading": "cm-level vertical, larger near coasts",
+    "moonlight_irradiance_full_W_m2": 0.002835,
+    "moonlight_pressure_Pa": 9.458e-12,
+    "moonlight_vs_sunlight": 2.083e-06,
+    "night_solar_neutrinos": {
+      "total_flux_change_through_earth": "~1e-11 (optical depth)",
+      "flavour_day_night_A_DN": "-3.3% (8B nu-e ES, Super-K 2014): more nu-e at night by regeneration; neutral-current total unchanged",
+      "force_effect": "the push direction flips (from below at night); size unchanged to ~1e-11"
+    },
+    "moon_on_neutrinos": "Moon shadow of solar neutrinos only during eclipses, ~5e-12 attenuation; moon emits no relevant neutrinos"
+  },
+  "correlation_search": {
+    "samples": 8766,
+    "noise_m_s2_per_hour": 1e-11,
+    "trials": 12,
+    "z_local_threshold_5sigma_global": 5.459,
+    "rows": [
+      {
+        "regressor": "solar day (S1, 24 h) cos",
+        "amp_m_s2": -1.374e-13,
+        "local_z": -0.4033,
+        "global_p": 1.0,
+        "solar_only": true
+      },
+      {
+        "regressor": "solar day (S1, 24 h) sin",
+        "amp_m_s2": -1.818e-13,
+        "local_z": -1.195,
+        "global_p": 0.958,
+        "solar_only": true
+      },
+      {
+        "regressor": "day/night (sun up vs down)",
+        "amp_m_s2": 1.423e-13,
+        "local_z": 0.5895,
+        "global_p": 0.9999,
+        "solar_only": true
+      },
+      {
+        "regressor": "lunar day (M1, 24.84 h) cos",
+        "amp_m_s2": 7.557e-14,
+        "local_z": 0.5001,
+        "global_p": 1.0,
+        "solar_only": false
+      },
+      {
+        "regressor": "lunar day (M1, 24.84 h) sin",
+        "amp_m_s2": -1.007e-13,
+        "local_z": -0.6667,
+        "global_p": 0.9998,
+        "solar_only": false
+      },
+      {
+        "regressor": "lunar semidiurnal (M2, 12.42 h) cos",
+        "amp_m_s2": 5.226e-13,
+        "local_z": 2.029,
+        "global_p": 0.4062,
+        "solar_only": false
+      },
+      {
+        "regressor": "lunar semidiurnal (M2, 12.42 h) sin",
+        "amp_m_s2": 1.288e-13,
+        "local_z": 0.8525,
+        "global_p": 0.9975,
+        "solar_only": false
+      },
+      {
+        "regressor": "lunar phase (synodic 29.53 d) cos",
+        "amp_m_s2": 4.696e-14,
+        "local_z": 0.3098,
+        "global_p": 1.0,
+        "solar_only": false
+      },
+      {
+        "regressor": "lunar phase (synodic 29.53 d) sin",
+        "amp_m_s2": -1.304e-13,
+        "local_z": -0.865,
+        "global_p": 0.9972,
+        "solar_only": false
+      },
+      {
+        "regressor": "annual 1/r^2 (365.25 d) cos",
+        "amp_m_s2": 7.707e-14,
+        "local_z": 0.5096,
+        "global_p": 1.0,
+        "solar_only": true
+      },
+      {
+        "regressor": "annual 1/r^2 (365.25 d) sin",
+        "amp_m_s2": -1.295e-13,
+        "local_z": -0.8571,
+        "global_p": 0.9974,
+        "solar_only": true
+      },
+      {
+        "regressor": "tide-shape template",
+        "amp_m_s2": -2.064e-13,
+        "local_z": -1.133,
+        "global_p": 0.9718,
+        "solar_only": false
+      }
+    ],
+    "survivors": 0,
+    "min_detectable_amp_m_s2": 8.265e-13,
+    "solar_vs_lunar": "solar-only regressors (S1, day/night, annual) kept separate from lunar ones (M1, M2, phase, tide)"
+  },
+  "honest": [
+    "Moonlight is reflected sunlight, ~2e-6 of daylight; its pressure ~1e-11 Pa.",
+    "Night neutrinos come up through Earth with the same total flux; only their flavour mix shifts ~3% (measured).",
+    "Lunar tides (~1e-6 m/s2) are real and large; any residual-force test must subtract them first. On a simulated year with no hidden signal, nothing survives; a real lunar-locked residual would need ~8.265e-13 m/s2 to survive 5 sigma global with a 1e-11 m/s2 gravimeter."
+  ],
+  "tiers": {
+    "moonlight_force": "FAIL (tiny)",
+    "night_neutrino_flux_change": "FAIL (total), PASS (flavour -3% known)",
+    "tide": "known physics",
+    "hidden_lunar_residual": "the-OPEN (testable with gravimeter data)"
+  },
+  "pass2": "unchanged (deterministic re-run identical: True)"
+}

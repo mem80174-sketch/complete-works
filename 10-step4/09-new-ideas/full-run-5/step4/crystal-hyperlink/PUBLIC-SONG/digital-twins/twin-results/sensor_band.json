@@ -1,0 +1,61 @@
+{
+ "label": "Sensor-band table",
+ "units": "A/W, ideal eta=0.8 (real parts differ; check datasheets)",
+ "table": {
+  "Si photodiode": {
+   "cutoff_nm": 1106.9999999999998,
+   "UV-A 365": 0.235,
+   "blue 450": 0.29,
+   "green 532": 0.343,
+   "red 650": 0.419,
+   "NIR 850": 0.548,
+   "NIR 1000": 0.645,
+   "NIR 1064": 0.686,
+   "SWIR 1310": 0.0,
+   "SWIR 1450": 0.0,
+   "SWIR 1550": 0.0,
+   "note": "ideal; real Si responsivity falls steeply above ~1000 nm (thin absorption depth) and is ~0 beyond 1100 nm"
+  },
+  "Ge photodiode": {
+   "cutoff_nm": 1878.5454545454543,
+   "UV-A 365": 0.235,
+   "blue 450": 0.29,
+   "green 532": 0.343,
+   "red 650": 0.419,
+   "NIR 850": 0.548,
+   "NIR 1000": 0.645,
+   "NIR 1064": 0.686,
+   "SWIR 1310": 0.845,
+   "SWIR 1450": 0.935,
+   "SWIR 1550": 1.0
+  },
+  "InGaAs (standard)": {
+   "cutoff_nm": 1675.4594594594594,
+   "UV-A 365": 0.235,
+   "blue 450": 0.29,
+   "green 532": 0.343,
+   "red 650": 0.419,
+   "NIR 850": 0.548,
+   "NIR 1000": 0.645,
+   "NIR 1064": 0.686,
+   "SWIR 1310": 0.845,
+   "SWIR 1450": 0.935,
+   "SWIR 1550": 1.0
+  },
+  "InGaAs (extended, x=0.82)": {
+   "cutoff_nm": 2583.0,
+   "UV-A 365": 0.235,
+   "blue 450": 0.29,
+   "green 532": 0.343,
+   "red 650": 0.419,
+   "NIR 850": 0.548,
+   "NIR 1000": 0.645,
+   "NIR 1064": 0.686,
+   "SWIR 1310": 0.845,
+   "SWIR 1450": 0.935,
+   "SWIR 1550": 1.0
+  }
+ },
+ "rule": "Light sweep: UV-A/visible/NIR<=1000 nm -> Si photodiode (BH1750 is visible-only); 1064-1700 nm -> InGaAs (e.g. a 1 mm InGaAs PD, $15-60) or a thermopile (flat, mW-class, ~$10-30 plus a power calibration); Si is blind at the 1450 nm SWIR bin.",
+ "uv_safety": "UV at hobby/eye-safe level only: UV-A LED (365-395 nm), shielded enclosure with interlock, UV-blocking eyewear, no UV lasers; exposure guidelines (ICNIRP UV-A about 10 kJ/m2 per 8 h; verify) must be met at the eye position."
+}

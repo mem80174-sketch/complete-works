@@ -1,0 +1,591 @@
+{
+ "label": "Twin only; cannot prove new physics.",
+ "constants": {
+  "oil": {
+   "rho": 950.0,
+   "cp": 1500.0,
+   "k": 0.15,
+   "beta": 0.00095,
+   "dsig": -6.5e-05,
+   "nu": 2e-05,
+   "n": 1.4,
+   "h": 0.005,
+   "mu": 0.019000000000000003,
+   "alpha": 1.0526315789473683e-07
+  },
+  "air": {
+   "k": 0.026,
+   "alpha": 2.2e-05,
+   "nu": 1.5e-05,
+   "beta": 0.0034,
+   "eta": 1.85e-05,
+   "rho": 1.2,
+   "M": 0.029,
+   "p": 100000.0,
+   "T": 300.0
+  },
+  "spot_radius_m": 0.0025
+ },
+ "power_ladder": {
+  "0.1 mW": {
+   "dT_surface_K": 0.08488263631567752,
+   "marangoni_stress_Pa": 0.0022069485442076154,
+   "marangoni_surface_speed_m_s": 0.00014519398317155361,
+   "bottom_buoyant_speed_m_s": 0.0,
+   "air_plume_speed_m_s": 0.0007285913787499189,
+   "air_dT_K": 0.025464790894703257
+  },
+  "1 mW": {
+   "dT_surface_K": 0.8488263631567752,
+   "marangoni_stress_Pa": 0.022069485442076153,
+   "marangoni_surface_speed_m_s": 0.0014519398317155363,
+   "bottom_buoyant_speed_m_s": 0.0,
+   "air_plume_speed_m_s": 0.002304008240412147,
+   "air_dT_K": 0.25464790894703254
+  },
+  "10 mW": {
+   "dT_surface_K": 8.48826363156775,
+   "marangoni_stress_Pa": 0.2206948544207615,
+   "marangoni_surface_speed_m_s": 0.014519398317155359,
+   "bottom_buoyant_speed_m_s": 0.0,
+   "air_plume_speed_m_s": 0.007285913787499188,
+   "air_dT_K": 2.546479089470325
+  },
+  "20 mW": {
+   "dT_surface_K": 16.9765272631355,
+   "marangoni_stress_Pa": 0.441389708841523,
+   "marangoni_surface_speed_m_s": 0.029038796634310717,
+   "bottom_buoyant_speed_m_s": 0.0,
+   "air_plume_speed_m_s": 0.010303838092562476,
+   "air_dT_K": 5.09295817894065
+  }
+ },
+ "note_power": "Conduction-only dT overestimates (surface cooling, convection); calibrate with the thermopile and IR pyrometer. Keep absorbed power <= 20 mW: dT >> 10 K breaks the model. Safety: class-2 or lower lasers; LED spot only for heating.",
+ "photophoresis": {
+  "ref": "Ehrenhaft, Phys. Z. 18, 352 (1917); Hettner (1926); Rohatschek, J. Aerosol Sci. 26, 717 (1995)",
+  "assumptions": "0.5 um soot-like particle, k_s = 0.3 W/m/K ASSUMED, continuum regime order-of-magnitude (Hettner with Rubinowitz gradient)",
+  "cases": {
+   "1 mW over spot": {
+    "irradiance_W_m2": 50.92958178940651,
+    "grad_K_m": 78.11285550522472,
+    "force_N": 3.6117620055003176e-16,
+    "speed_m_s": 4.14291730772521e-06,
+    "weight_N": 6.420629985774139e-16,
+    "over_weight": 0.5625245518746157
+   },
+   "10 mW over spot": {
+    "irradiance_W_m2": 509.2958178940651,
+    "grad_K_m": 781.1285550522471,
+    "force_N": 3.6117620055003175e-15,
+    "speed_m_s": 4.1429173077252094e-05,
+    "weight_N": 6.420629985774139e-16,
+    "over_weight": 5.625245518746157
+   },
+   "100 mW over spot": {
+    "irradiance_W_m2": 5092.958178940651,
+    "grad_K_m": 7811.285550522471,
+    "force_N": 3.611762005500317e-14,
+    "speed_m_s": 0.0004142917307725209,
+    "weight_N": 6.420629985774139e-16,
+    "over_weight": 56.252455187461564
+   },
+   "1000 mW over spot": {
+    "irradiance_W_m2": 50929.58178940651,
+    "grad_K_m": 78112.85550522471,
+    "force_N": 3.6117620055003175e-13,
+    "speed_m_s": 0.004142917307725209,
+    "weight_N": 6.420629985774139e-16,
+    "over_weight": 562.5245518746157
+   }
+  },
+  "verdict": "Photophoretic speed of a 0.5 um soot-like particle is ~4 um/s per mW over the 2.5 mm spot and grows linearly (4 mm/s at 1 W). The buoyant plume over a 1 mW ABSORBED spot is ~2 mm/s, so photophoresis is ~500x below buoyancy there. It only shows when the light heats the oil little: use a band the oil does not absorb (visible, alpha ~0.005/cm) over a WHITE tray bottom, so the oil stays cold and the smoke sees light without a heat plume. Note Ehrenhaft reported anomalous ('negative/positive') photophoresis of particles; the modern explanation is the particle asymmetry factor J1, not new physics."
+ },
+ "schlieren": {
+  "setup": "spherical mirror f = 1 m, LED + 1 mm slit image, razor knife edge, phone camera; path through the warm layer L = 5 mm, layer thickness 2 mm (ASSUMED)",
+  "rows": [
+   {
+    "air_dT_K": 0.01,
+    "deflection_rad": 2.4166666666658452e-08,
+    "image_shift_um_f1m": 0.024166666666658454,
+    "knife_edge_contrast": 2.416666666665845e-05
+   },
+   {
+    "air_dT_K": 0.03,
+    "deflection_rad": 7.249999999997536e-08,
+    "image_shift_um_f1m": 0.07249999999997536,
+    "knife_edge_contrast": 7.249999999997536e-05
+   },
+   {
+    "air_dT_K": 0.1,
+    "deflection_rad": 2.4166666666658454e-07,
+    "image_shift_um_f1m": 0.24166666666658454,
+    "knife_edge_contrast": 0.00024166666666658454
+   },
+   {
+    "air_dT_K": 0.3,
+    "deflection_rad": 7.249999999997536e-07,
+    "image_shift_um_f1m": 0.7249999999997535,
+    "knife_edge_contrast": 0.0007249999999997535
+   },
+   {
+    "air_dT_K": 1.0,
+    "deflection_rad": 2.4166666666658455e-06,
+    "image_shift_um_f1m": 2.4166666666658454,
+    "knife_edge_contrast": 0.0024166666666658454
+   }
+  ],
+  "min_detectable_air_dT_K": {
+   "single_frame_8bit": 1.6551724137936663,
+   "averaged_100_frames": 0.16551724137936663
+  },
+  "reading": "With f = 1 m and a 1 mm slit image, a 0.3 K warm layer gives ~7e-4 contrast: invisible in one 8-bit frame (min detectable ~1.7 K) and ~0.17 K after 100-frame averaging. A 0.1 mm slit gives ~10x more contrast; a longer path (a 5 cm warm sheet) adds another 10x."
+ },
+ "acoustic_still_point": {
+  "model": "two point sources 1 m apart, 72 Hz, one source gives 2.5 Pa at the midpoint; 2% amplitude and 0.02 rad phase mismatch; streaming ~ 3/8 u^2/c (ORDER OF MAGNITUDE)",
+  "rows": {
+   "single": {
+    "p_Pa": 2.5,
+    "u_m_s": 0.011032787539370906,
+    "streaming_m_s": 1.3307842662780386e-07,
+    "rad_pressure_Pa": 2.2135051438317937e-05
+   },
+   "antiphase": {
+    "p_Pa": 0.0710627539653038,
+    "u_m_s": 0.02228511663651099,
+    "streaming_m_s": 5.42958917823869e-07,
+    "rad_pressure_Pa": 1.788482052947504e-08
+   },
+   "inphase": {
+    "p_Pa": 5.049747526857047,
+    "u_m_s": 0.00031360810658471365,
+    "streaming_m_s": 1.0752555887279423e-10,
+    "rad_pressure_Pa": 9.031083308895834e-05
+   }
+  },
+  "key_finding": "The antiphase 'still point' is a PRESSURE null; the particle VELOCITY there is about twice the single-source value, so streaming is NOT minimal. The in-phase pair makes a velocity null (pressure doubled): that is the calm point for streaming and for flow tracers. Use the velocity null for the heat-spot flow work and the pressure null for droplet trapping and Gor'kov.",
+  "vs_heat": {
+   "marangoni_stress_1mW_Pa": 0.022069485442076153,
+   "acoustic_rad_pressure_antiphase_Pa": 1.788482052947504e-08,
+   "marangoni_over_acoustic_streaming": 13503206.557923796
+  }
+ },
+ "light_sweep": {
+  "bands": [
+   {
+    "band": "UV 365",
+    "oil_alpha_per_cm_ASSUMED": 0.05,
+    "frac_absorbed_top_1mm": 0.00498752080731768,
+    "frac_absorbed_oil_layer": 0.024690087971667385,
+    "frac_reaching_black_bottom": 0.9753099120283326,
+    "smoke_optical_depth_ASSUMED": 0.11352974291611935,
+    "smoke_absorbed_frac": 0.10732235481999075,
+    "fresnel_T_45deg": {
+     "s": 0.9315309638985942,
+     "p": 0.9953119910953444,
+     "unpolarized": 0.9634214774969694
+    }
+   },
+   {
+    "band": "blue 450",
+    "oil_alpha_per_cm_ASSUMED": 0.01,
+    "frac_absorbed_top_1mm": 0.000999500166624978,
+    "frac_absorbed_oil_layer": 0.00498752080731768,
+    "frac_reaching_black_bottom": 0.9950124791926823,
+    "smoke_optical_depth_ASSUMED": 0.07469135802469137,
+    "smoke_absorbed_frac": 0.07197012889633903,
+    "fresnel_T_45deg": {
+     "s": 0.9315309638985942,
+     "p": 0.9953119910953444,
+     "unpolarized": 0.9634214774969694
+    }
+   },
+   {
+    "band": "green 520",
+    "oil_alpha_per_cm_ASSUMED": 0.005,
+    "frac_absorbed_top_1mm": 0.000499875020830709,
+    "frac_absorbed_oil_layer": 0.0024968776025399153,
+    "frac_reaching_black_bottom": 0.9975031223974601,
+    "smoke_optical_depth_ASSUMED": 0.05593565088757396,
+    "smoke_absorbed_frac": 0.05440001754775492,
+    "fresnel_T_45deg": {
+     "s": 0.9315309638985942,
+     "p": 0.9953119910953444,
+     "unpolarized": 0.9634214774969694
+    }
+   },
+   {
+    "band": "red 650",
+    "oil_alpha_per_cm_ASSUMED": 0.005,
+    "frac_absorbed_top_1mm": 0.000499875020830709,
+    "frac_absorbed_oil_layer": 0.0024968776025399153,
+    "frac_reaching_black_bottom": 0.9975031223974601,
+    "smoke_optical_depth_ASSUMED": 0.035798816568047336,
+    "smoke_absorbed_frac": 0.035165617348926426,
+    "fresnel_T_45deg": {
+     "s": 0.9315309638985942,
+     "p": 0.9953119910953444,
+     "unpolarized": 0.9634214774969694
+    }
+   },
+   {
+    "band": "NIR 850",
+    "oil_alpha_per_cm_ASSUMED": 0.03,
+    "frac_absorbed_top_1mm": 0.0029955044966269995,
+    "frac_absorbed_oil_layer": 0.014888060396937353,
+    "frac_reaching_black_bottom": 0.9851119396030626,
+    "smoke_optical_depth_ASSUMED": 0.020934256055363323,
+    "smoke_absorbed_frac": 0.02071665559687763,
+    "fresnel_T_45deg": {
+     "s": 0.9315309638985942,
+     "p": 0.9953119910953444,
+     "unpolarized": 0.9634214774969694
+    }
+   },
+   {
+    "band": "NIR 940",
+    "oil_alpha_per_cm_ASSUMED": 0.08,
+    "frac_absorbed_top_1mm": 0.007968085162939342,
+    "frac_absorbed_oil_layer": 0.03921056084767682,
+    "frac_reaching_black_bottom": 0.9607894391523232,
+    "smoke_optical_depth_ASSUMED": 0.017117473970122227,
+    "smoke_absorbed_frac": 0.016971802373433542,
+    "fresnel_T_45deg": {
+     "s": 0.9315309638985942,
+     "p": 0.9953119910953444,
+     "unpolarized": 0.9634214774969694
+    }
+   },
+   {
+    "band": "SWIR 1450",
+    "oil_alpha_per_cm_ASSUMED": 3.0,
+    "frac_absorbed_top_1mm": 0.2591817793182821,
+    "frac_absorbed_oil_layer": 0.7768698398515702,
+    "frac_reaching_black_bottom": 0.2231301601484298,
+    "smoke_optical_depth_ASSUMED": 0.007193816884661117,
+    "smoke_absorbed_frac": 0.007168003320417449,
+    "fresnel_T_45deg": {
+     "s": 0.9315309638985942,
+     "p": 0.9953119910953444,
+     "unpolarized": 0.9634214774969694
+    }
+   }
+  ],
+  "brewster_deg": 54.46232220802562,
+  "radiation_pressure_N_per_W": 3.3355570380253504e-09,
+  "radiation_pressure_N_per_W_reflected": 6.671114076050701e-09,
+  "rule": "Conventional response y = a*P_surface + c*P_bottom, where the P's come from the band absorption table times the Fresnel transmission. Normalize each measurement by the absorbed power; a conventional effect gives a constant ratio across bands and polarizations. Radiation pressure P/c = 3.34 nN/W is a known additive term (1e-13 N for a 20 uW spot).",
+  "anomaly_fit": {
+   "model": "extra term b*P_incident (does not follow absorbed power); a = 1 (arbitrary units), 3% noise per run",
+   "sigma_b": 0.0409496706290681,
+   "MDE_5sigma_b_over_a": 0.20474835314534048,
+   "injected_b_0p05_recovered": {
+    "mean": 0.04868649619528137,
+    "sd": 0.05088249384028843
+   }
+  }
+ },
+ "floaters": {
+  "lycopodium_30um_ASSUMED_rho1050": 2.5815789473684207e-06,
+  "talc_10um_rho2700": 5.019736842105263e-06,
+  "fine_sand_100um_rho2500": 0.00044460526315789455,
+  "marangoni_speed_1mW": 0.0014519398317155363,
+  "tracking_min_speed_m_s_phone": 0.00012000000000000002,
+  "reading": "Lycopodium (30 um) sinks at ~2.6 um/s, so it rides the surface for tens of minutes (5 mm takes ~30 min); talc (10 um) sinks at ~5 um/s; sand sinks ~170x faster than lycopodium (use it on the Chladni plate, not the oil). Phone at 20 um/pixel, 60 fps, 0.1 px tracking resolves 0.12 mm/s: the 1 mm/s Marangoni flow is easily seen, the acoustic streaming (<1e-6 m/s) is not. Capillary clumping of floaters is a nuisance: use sparse dust."
+ },
+ "chladni": {
+  "ref": "Chladni, Entdeckungen ueber die Theorie des Klanges (1787)",
+  "plate": "aluminum 1.5 mm",
+  "first_free_square_mode_Hz_at_200mm": 124.55867687675794,
+  "plate_side_for_72Hz_first_mode_m": 0.2630575316000897,
+  "sand_threshold_Gamma": "0.3-1 (sand moves when plate acceleration exceeds friction) ASSUMED",
+  "node_resolution_um_at_72Hz": 23.967033457063405,
+  "use": "Cheap still-point mapper for the MECHANICAL null of the tray plate (not the air-pressure null). Sand collects where plate acceleration is below ~0.5 g: amplitude ~24 um at 72 Hz. Coefficient 13.5 is the textbook first free-plate eigenvalue (verify with the sand)."
+ },
+ "insulation": {
+  "model": "room: 1 K daily + 0.15 K 15-min HVAC square + random walk; tray C = 600 J/K, G bare 0.5 W/K (ASSUMED), foam box G 0.28 W/K (25 mm EPS)",
+  "results": {
+   "bare tray": {
+    "tau_s": 1200.0,
+    "rms_dT_per_hour_K": 0.22474271084800165,
+    "p2p_15min_cycle_K": 0.6540629752652318,
+    "viscosity_drift_pct_per_hr": 0.38206260844160284,
+    "Gamma_F_drift_pct_per_hr": 0.38206260844160284
+   },
+   "foam box": {
+    "tau_s": 2142.8571428571427,
+    "rms_dT_per_hour_K": 0.2176714832756058,
+    "p2p_15min_cycle_K": 0.594410171331902,
+    "viscosity_drift_pct_per_hr": 0.3700415215685299,
+    "Gamma_F_drift_pct_per_hr": 0.3700415215685299
+   },
+   "foam box + 5 kg aluminum block": {
+    "tau_s": 18214.285714285714,
+    "rms_dT_per_hour_K": 0.11459479422235809,
+    "p2p_15min_cycle_K": 0.3224224327858284,
+    "viscosity_drift_pct_per_hr": 0.19481115017800876,
+    "Gamma_F_drift_pct_per_hr": 0.19481115017800876
+   }
+  },
+  "reading": "The tray's own thermal mass already filters the 15-min HVAC cycle: a foam box alone changes the rms hourly drift only from 0.225 to 0.218 K. A 5 kg aluminum block inside halves it (0.115 K/h) because the daily 1 K swing is slow. The foam box's larger benefit is stopping drafts (room air 0.05-0.2 m/s vs <1e-4 m/s needed for smoke streaming work): ASSUMED 100-1000x reduction, measure with a smoke test.",
+  "note_Gamma_F": "Faraday threshold scales with viscosity (~1.7%/K for silicone oil): 0.1 K drift = 0.17% shift, small against a 1% readout but not against the 1e-7 tide."
+ },
+ "laser_readers": {
+  "rows": [
+   {
+    "name": "MLX90614 thermopile pyrometer (5 deg FOV)",
+    "measures": "temperature",
+    "noise": "0.05-0.1 K RMS (datasheet table, BAA/ACF types)",
+    "dens": 0.022360679774997897,
+    "unit": "K",
+    "cost": "$6-25",
+    "tier": 1,
+    "sigma_amp_60s": 0.00408248290463863,
+    "sigma_amp_600s": 0.0012909944487358058
+   },
+   {
+    "name": "MLX90640 32x24 IR array",
+    "measures": "temperature map",
+    "noise": "NETD 0.1-0.25 K RMS at 1 Hz (BAA/BAB)",
+    "dens": 0.1979898987322333,
+    "unit": "K",
+    "cost": "$35-45",
+    "tier": 1,
+    "sigma_amp_60s": 0.03614784456460255,
+    "sigma_amp_600s": 0.011430952132988165
+   },
+   {
+    "name": "Panasonic HG-C1030 laser triangulation",
+    "measures": "displacement",
+    "noise": "10 um repeatability, 50 um beam, 1.5-10 ms response",
+    "dens": 1.0000000000000002e-06,
+    "unit": "m",
+    "cost": "~$430",
+    "tier": 2,
+    "sigma_amp_60s": 1.8257418583505539e-07,
+    "sigma_amp_600s": 5.773502691896259e-08
+   },
+   {
+    "name": "DIY self-mixing laser-diode vibrometer",
+    "measures": "displacement",
+    "noise": "35 nm (published analog design) to 129 nm average error (DIY, ~$50)",
+    "dens": 4.0793381816172095e-09,
+    "unit": "m",
+    "cost": "~$50-100",
+    "tier": 1,
+    "sigma_amp_60s": 7.447818472546172e-10,
+    "sigma_amp_600s": 2.3552069972722147e-10
+   },
+   {
+    "name": "Commercial self-mixing/LDV (VSM-1000 class)",
+    "measures": "displacement",
+    "noise": "<5 pm/sqrt(Hz) (maker spec)",
+    "dens": 5e-12,
+    "unit": "m",
+    "cost": "$$$$ (lab tier 3)",
+    "tier": 3,
+    "sigma_amp_60s": 9.128709291752768e-13,
+    "sigma_amp_600s": 2.886751345948129e-13
+   }
+  ],
+  "refs": "Melexis MLX90614/90640 datasheets; Panasonic HG-C1030 datasheet; Giuliani/Donati-class self-mixing vibrometers (IEEE Sensors 2010, 35 nm); Julight VSM datasheet",
+  "readout_checks": {
+   "min_detectable_absorbed_power_mW_MLX90614_600s": 0.0076045850174505224,
+   "faraday_amplitude_example_um": 10.0,
+   "reading": "The pyrometer sees the predicted 0.85 K at 1 mW easily (SNR ~200 in 60 s for white noise) and resolves ~0.008 mW absorbed in 10 min if emissivity (oil ~0.9) is calibrated and drift is controlled (real drift will be several times worse). The HG-C1030's 0.18 um (60 s) is enough for 10 um Faraday waves, not for a threshold-level search; the self-mixing reader (0.7 nm in 60 s) is the one to co-locate with the oil lever. Colocation: the pyrometer and the vibrometer beam should hit the same 2.5 mm spot; the laser sensors add their own heat (<1 mW, negligible vs the 1 mW heat spot, but check)."
+  }
+ },
+ "thermal_still_point": {
+  "ref": "Mandelis, Diffusion-Wave Fields: Mathematical Methods and Green Functions (Springer 2001); Rosencwaig & Gersho (1976); thermal-wave interferometry",
+  "model": "two surface sources, antiphase intensity modulation, half-space Green function exp(-(1+i)r/mu)/(2 pi k r); mu = sqrt(2 alpha/omega)",
+  "null_depth_dB_vs_mismatch": {
+   "delta=0.02,phi=0": -33.97940008672037,
+   "delta=0,phi=0.02": -33.97954485203023,
+   "delta=0.02,phi=0.02": -30.925959490965905,
+   "delta=0.05,phi=0.05": -22.90352471281797
+  },
+  "rows": [
+   {
+    "d_mm": 2.0,
+    "f_Hz": 0.01,
+    "diffusion_length_mm": 1.830472720605802,
+    "quiet_halfwidth_um_at_10pct": 47.36842105263158,
+    "single_source_amp_K_per_mW_at_null": 0.3464816591073977,
+    "residual_ratio_at_0p2mm_offset": 0.4604768112399445
+   },
+   {
+    "d_mm": 2.0,
+    "f_Hz": 0.03,
+    "diffusion_length_mm": 1.0568239179860266,
+    "quiet_halfwidth_um_at_10pct": 33.83458646616541,
+    "single_source_amp_K_per_mW_at_null": 0.19681245994235955,
+    "residual_ratio_at_0p2mm_offset": 0.680144696613057
+   },
+   {
+    "d_mm": 2.0,
+    "f_Hz": 0.1,
+    "diffusion_length_mm": 0.5788462991919363,
+    "quiet_halfwidth_um_at_10pct": 22.55639097744361,
+    "single_source_amp_K_per_mW_at_null": 0.06518735953716018,
+    "residual_ratio_at_0p2mm_offset": 1.1944993960175563
+   },
+   {
+    "d_mm": 2.0,
+    "f_Hz": 0.3,
+    "diffusion_length_mm": 0.3341970666578831,
+    "quiet_halfwidth_um_at_10pct": 13.533834586466167,
+    "single_source_amp_K_per_mW_at_null": 0.010899850109119109,
+    "residual_ratio_at_0p2mm_offset": 2.290331716599464
+   },
+   {
+    "d_mm": 2.0,
+    "f_Hz": 1.0,
+    "diffusion_length_mm": 0.18304727206058022,
+    "quiet_halfwidth_um_at_10pct": 6.766917293233083,
+    "single_source_amp_K_per_mW_at_null": 0.00033103783301162285,
+    "residual_ratio_at_0p2mm_offset": 5.729639556472166
+   },
+   {
+    "d_mm": 2.0,
+    "f_Hz": 3.0,
+    "diffusion_length_mm": 0.10568239179860264,
+    "quiet_halfwidth_um_at_10pct": 4.511278195488722,
+    "single_source_amp_K_per_mW_at_null": 1.1577133013971395e-06,
+    "residual_ratio_at_0p2mm_offset": 18.382583390153666
+   },
+   {
+    "d_mm": 4.0,
+    "f_Hz": 0.01,
+    "diffusion_length_mm": 1.830472720605802,
+    "quiet_halfwidth_um_at_10pct": 63.1578947368421,
+    "single_source_amp_K_per_mW_at_null": 0.0800049080151511,
+    "residual_ratio_at_0p2mm_offset": 0.3382099724418494
+   },
+   {
+    "d_mm": 4.0,
+    "f_Hz": 0.03,
+    "diffusion_length_mm": 1.0568239179860266,
+    "quiet_halfwidth_um_at_10pct": 40.601503759398504,
+    "single_source_amp_K_per_mW_at_null": 0.025814356816657006,
+    "residual_ratio_at_0p2mm_offset": 0.5470853612674986
+   },
+   {
+    "d_mm": 4.0,
+    "f_Hz": 0.1,
+    "diffusion_length_mm": 0.5788462991919363,
+    "quiet_halfwidth_um_at_10pct": 22.55639097744361,
+    "single_source_amp_K_per_mW_at_null": 0.0028319325778066646,
+    "residual_ratio_at_0p2mm_offset": 1.0297936188922272
+   },
+   {
+    "d_mm": 4.0,
+    "f_Hz": 0.3,
+    "diffusion_length_mm": 0.3341970666578831,
+    "quiet_halfwidth_um_at_10pct": 13.533834586466167,
+    "single_source_amp_K_per_mW_at_null": 7.917666064858827e-05,
+    "residual_ratio_at_0p2mm_offset": 2.0509008736876075
+   },
+   {
+    "d_mm": 4.0,
+    "f_Hz": 1.0,
+    "diffusion_length_mm": 0.18304727206058022,
+    "quiet_halfwidth_um_at_10pct": 4.511278195488722,
+    "single_source_amp_K_per_mW_at_null": 7.303169669485908e-08,
+    "residual_ratio_at_0p2mm_offset": 5.239819938488377
+   },
+   {
+    "d_mm": 4.0,
+    "f_Hz": 3.0,
+    "diffusion_length_mm": 0.10568239179860264,
+    "quiet_halfwidth_um_at_10pct": 4.511278195488722,
+    "single_source_amp_K_per_mW_at_null": 8.932194591026248e-13,
+    "residual_ratio_at_0p2mm_offset": 16.902131511315527
+   },
+   {
+    "d_mm": 8.0,
+    "f_Hz": 0.01,
+    "diffusion_length_mm": 1.830472720605802,
+    "quiet_halfwidth_um_at_10pct": 72.18045112781955,
+    "single_source_amp_K_per_mW_at_null": 0.008531381948736129,
+    "residual_ratio_at_0p2mm_offset": 0.28403659367326317
+   },
+   {
+    "d_mm": 8.0,
+    "f_Hz": 0.03,
+    "diffusion_length_mm": 1.0568239179860266,
+    "quiet_halfwidth_um_at_10pct": 45.11278195488722,
+    "single_source_amp_K_per_mW_at_null": 0.0008881958563657558,
+    "residual_ratio_at_0p2mm_offset": 0.4872637132770211
+   },
+   {
+    "d_mm": 8.0,
+    "f_Hz": 0.1,
+    "diffusion_length_mm": 0.5788462991919363,
+    "quiet_halfwidth_um_at_10pct": 18.045112781954888,
+    "single_source_amp_K_per_mW_at_null": 1.0689365923489355e-05,
+    "residual_ratio_at_0p2mm_offset": 0.9537562059779201
+   },
+   {
+    "d_mm": 8.0,
+    "f_Hz": 0.3,
+    "diffusion_length_mm": 0.3341970666578831,
+    "quiet_halfwidth_um_at_10pct": 9.022556390977444,
+    "single_source_amp_K_per_mW_at_null": 8.355654756834736e-09,
+    "residual_ratio_at_0p2mm_offset": 1.9374744309656617
+   },
+   {
+    "d_mm": 8.0,
+    "f_Hz": 1.0,
+    "diffusion_length_mm": 0.18304727206058022,
+    "quiet_halfwidth_um_at_10pct": 0.0,
+    "single_source_amp_K_per_mW_at_null": 7.109006414406689e-15,
+    "residual_ratio_at_0p2mm_offset": 5.001611085356919
+   },
+   {
+    "d_mm": 8.0,
+    "f_Hz": 3.0,
+    "diffusion_length_mm": 0.10568239179860264,
+    "quiet_halfwidth_um_at_10pct": 0.0,
+    "single_source_amp_K_per_mW_at_null": 1.0634142527040844e-24,
+    "residual_ratio_at_0p2mm_offset": 16.16346448676712
+   }
+  ],
+  "reading": "On the bisector the null depth is set by LED-current and timing mismatch only (same identity as the Lean-verified acoustic null: |1-(1+d)e^{i phi}|^2 = d^2 + 2(1+d)(1-cos phi)); 2% and 0.02 rad give -31 dB. Away from the line the quiet band (<10% of one source) is ~63 um half-width at 0.01 Hz (mu 1.8 mm), 23 um at 0.1 Hz and 13 um at 0.3 Hz (d = 4 mm). A 0.2 mm positioning error destroys the null for f >= 0.1 Hz (residual 1.0-2x one source) and leaves 0.34 at 0.01 Hz. The signal left at the null falls steeply with frequency (2.8e-3 K/mW at 0.1 Hz, 8e-5 at 0.3 Hz), so the usable window is 0.01-0.1 Hz. The 5 mm pyrometer spot cannot resolve this; use a thermistor on the line or the thermal-camera array. Air thermal waves (alpha 2.2e-5) have 14x longer diffusion lengths.",
+  "double_quiet": "Stacking the acoustic null and the thermal null removes two separate disturbances of the same readout. The residuals add in power; they do not multiply into a deeper single null. Value: both known nuisances are suppressed while the oil surface is read."
+ },
+ "optical_vortex": {
+  "beam": "l = 1 Laguerre-Gauss donut (spiral phase plate, q-plate or SLM; or a simple ring mask/axicon as the cheap variant) with a dark centre",
+  "DC_centre_over_single_spot_dT": 0.3125,
+  "marangoni_direction": "Spot: surface flow outward from the hot spot (sigma falls with T). Ring: outward outside the ring AND inward toward the colder centre, converging there (a testable sign difference; floaters collect at the centre).",
+  "centre_cancellation": [
+   {
+    "f_Hz": 0.03,
+    "diffusion_length_mm": 1.0568239179860266,
+    "centre_amp_ratio_Pc_over_Pr": 0.004551202129983111,
+    "centre_phase_offset_deg": 165.97407660181534,
+    "antiphase_would_be_exact": false
+   },
+   {
+    "f_Hz": 0.1,
+    "diffusion_length_mm": 0.5788462991919363,
+    "centre_amp_ratio_Pc_over_Pr": 0.00029216445854104284,
+    "centre_phase_offset_deg": -0.6232435532379501,
+    "antiphase_would_be_exact": true
+   },
+   {
+    "f_Hz": 0.3,
+    "diffusion_length_mm": 0.3341970666578831,
+    "centre_amp_ratio_Pc_over_Pr": 3.193863557952571e-06,
+    "centre_phase_offset_deg": 78.82010091107095,
+    "antiphase_would_be_exact": false
+   },
+   {
+    "f_Hz": 1.0,
+    "diffusion_length_mm": 0.18304727206058022,
+    "centre_amp_ratio_Pc_over_Pr": 3.1317974789885756e-10,
+    "centre_phase_offset_deg": -126.865164917073,
+    "antiphase_would_be_exact": false
+   }
+  ],
+  "reading": "Steady heating of a ring still warms its dark centre to ~30% of a single spot's rise (diffusion fills it). Modulate the ring and add an antiphase-modulated centre spot with amplitude ratio and phase offset above to null the thermal wave at the centre: at f where the phases agree it is a true antiphase pair; otherwise it needs a phase offset. Needs a second small LED or a split beam."
+ }
+}

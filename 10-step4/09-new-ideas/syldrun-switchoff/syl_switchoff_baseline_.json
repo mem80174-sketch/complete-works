@@ -1,0 +1,126 @@
+{
+  "as_of": " | America/Los_Angeles",
+  "what": "Syldrun Switchoff baseline tests (-). Data for later. No real wipe. No owner-code values stored.",
+  "scheme_source": "In-chat owner-only lock-screen pad and dead-man from , , , , -, and the Nov 20 safe sandbox. Intents only: normal unlock, kill, and duress. The owner code set is private and is not in this file.",
+  "inventorship": "100% the project. review is not a co-inventor.",
+  "honesty": "100% guaranteed stop is a design goal, not a claim. This is a stand-in of the specified flow, not a real-phone measurement. Existing architecture stand-ins (s4b_killswitch V0-V5) are reused, not replaced. Nothing filed.",
+  "all_specified_cases_ok": true,
+  "cases": [
+    {
+      "name": "owner phone present, normal intent, test mode",
+      "fired": null,
+      "looks_like": "normal_unlock",
+      "result": "NORMAL_UNLOCK_SIMULATED",
+      "ok": true,
+      "residuals": []
+    },
+    {
+      "name": "owner phone present, kill intent, test mode",
+      "fired": "kill_simulated",
+      "looks_like": "kill_report",
+      "result": "TEST_MODE_KILL_REPORTED_NO_WIPE",
+      "ok": true,
+      "residuals": [
+        "test mode must never wipe a live unit"
+      ]
+    },
+    {
+      "name": "owner phone present, duress intent, test mode",
+      "fired": "duress_simulated",
+      "looks_like": "normal_unlock",
+      "result": "TEST_MODE_DURESS_REPORTED_NO_WIPE",
+      "ok": true,
+      "residuals": [
+        "test mode must never wipe a live unit"
+      ]
+    },
+    {
+      "name": "owner phone present, unknown intent, test mode",
+      "fired": null,
+      "looks_like": null,
+      "result": "REJECTED_UNKNOWN_INTENT",
+      "ok": true,
+      "residuals": [
+        "wrong or unknown intent is rejected; no kill"
+      ]
+    },
+    {
+      "name": "non-owner tries kill, phone present",
+      "fired": null,
+      "looks_like": null,
+      "result": "REJECTED_NOT_OWNER",
+      "ok": true,
+      "residuals": [
+        "owner-only: a non-owner cannot fire the pad"
+      ]
+    },
+    {
+      "name": "owner, phone broken, manual kill intent",
+      "fired": null,
+      "looks_like": null,
+      "result": "MANUAL_PATH_UNAVAILABLE",
+      "ok": true,
+      "residuals": [
+        "manual pad needs the phone; this path cannot complete if the phone is broken or not with the owner"
+      ]
+    },
+    {
+      "name": "owner, phone not present, manual kill intent",
+      "fired": null,
+      "looks_like": null,
+      "result": "MANUAL_PATH_UNAVAILABLE",
+      "ok": true,
+      "residuals": [
+        "manual pad needs the phone; this path cannot complete if the phone is broken or not with the owner"
+      ]
+    },
+    {
+      "name": "phone broken, missed check-in, production dead-man (already-specified path)",
+      "fired": "deadman",
+      "result": "DEADMAN_TRIP_SIMULATED",
+      "ok": true,
+      "residuals": [
+        "a forgotten check-in or a dead network can false-trip; an untested timer is a residual failure"
+      ]
+    },
+    {
+      "name": "valid check-in, no dead-man trip",
+      "fired": null,
+      "result": "CHECKIN_OK_NO_TRIP",
+      "ok": true,
+      "residuals": []
+    },
+    {
+      "name": "missed check-in in test mode, no wipe",
+      "fired": "deadman_simulated",
+      "result": "TEST_MODE_DEADMAN_REPORTED_NO_WIPE",
+      "ok": true,
+      "residuals": [
+        "test mode reports a missed check-in without wiping"
+      ]
+    },
+    {
+      "name": "owner phone present, kill intent, production (simulated only here)",
+      "fired": "kill",
+      "looks_like": "kill",
+      "result": "KILL_FIRED_SIMULATED",
+      "ok": true,
+      "residuals": [
+        "simulated only in this baseline; a real phone path is still future real-world work"
+      ]
+    }
+  ],
+  "open_unspecified_not_simulated": [
+    {
+      "name": "multiple check-downs",
+      "status": "not_simulated",
+      "reason": "requested for multiple check-downs () but has not said what they are. This baseline does not invent them."
+    },
+    {
+      "name": "other methods when the phone is broken or not with the owner",
+      "status": "not_simulated",
+      "reason": "requested for redundant ways and other methods if the phone is broken or not with the owner (). The already-specified dead-man path was tested. No other method was named, so none was invented or simulated."
+    }
+  ],
+  "no_owner_code_values_in_this_file": true
+}

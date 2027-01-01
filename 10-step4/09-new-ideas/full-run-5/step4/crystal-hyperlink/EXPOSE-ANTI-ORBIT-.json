@@ -1,0 +1,199 @@
+{
+  "what": "EXPOSE + ANTI-PHASE + ORBITAL TIMING (the-OPEN)",
+  "the": {
+    "item-561": "Bury...or expose?!",
+    "item-562": "",
+    "item-563": "ancient builders used certain parts of the orbit to affect different things differently",
+    "item-564": "Dec 21"
+  },
+  "expose": {
+    "observable": "stone emission count rate (U/Th/K gammas, radon daughters) as the signal (expose mode)",
+    "trials": 13,
+    "z_local_threshold": 5.474,
+    "survivors": 0,
+    "rows": [
+      {
+        "regressor": "annual (Sun distance)",
+        "amp_rel": 3.691e-05,
+        "local_z": 1.465,
+        "global_p": 0.8654
+      },
+      {
+        "regressor": "day/night",
+        "amp_rel": -5.374e-06,
+        "local_z": -0.3018,
+        "global_p": 1.0
+      },
+      {
+        "regressor": "lunar phase",
+        "amp_rel": -2.539e-05,
+        "local_z": -1.005,
+        "global_p": 0.9927
+      },
+      {
+        "regressor": "tide M2",
+        "amp_rel": 2.107e-05,
+        "local_z": 0.8362,
+        "global_p": 0.9988
+      },
+      {
+        "regressor": "sidereal day",
+        "amp_rel": 1.655e-05,
+        "local_z": 0.6573,
+        "global_p": 0.9999
+      },
+      {
+        "regressor": "the setting on/off: 5.82 drive",
+        "amp_rel": 2.094e-05,
+        "local_z": 1.176,
+        "global_p": 0.9716
+      },
+      {
+        "regressor": "the setting on/off: 7.83 drive",
+        "amp_rel": 6.177e-07,
+        "local_z": 0.03468,
+        "global_p": 1.0
+      },
+      {
+        "regressor": "the setting on/off: 528 drive",
+        "amp_rel": -9.325e-06,
+        "local_z": -0.5233,
+        "global_p": 1.0
+      },
+      {
+        "regressor": "the setting on/off: magnet",
+        "amp_rel": -3.918e-06,
+        "local_z": -0.2199,
+        "global_p": 1.0
+      },
+      {
+        "regressor": "the setting on/off: spin",
+        "amp_rel": -1.055e-05,
+        "local_z": -0.5921,
+        "global_p": 1.0
+      },
+      {
+        "regressor": "the setting on/off: temperature step",
+        "amp_rel": -1.708e-05,
+        "local_z": -0.9585,
+        "global_p": 0.9953
+      },
+      {
+        "regressor": "the setting on/off: anti-phase drive",
+        "amp_rel": 2.084e-05,
+        "local_z": 1.17,
+        "global_p": 0.9726
+      },
+      {
+        "regressor": "the setting on/off: anti light",
+        "amp_rel": -1.955e-06,
+        "local_z": -0.1098,
+        "global_p": 1.0
+      }
+    ],
+    "min_detectable_annual_amp_rel": 0.0001379,
+    "published": {
+      "claim": "Jenkins/Fischbach 2009: ~1e-3 annual",
+      "bounds": "later nulls at ~1e-5 or below (Pomme 2016, Kossert 2014, Bellotti 2013, Norman 2009)",
+      "neutrino_link": "solar neutrino flux varies +-3.3% yearly; a decay-rate coupling is then < ~3e-4 relative per unit flux change"
+    }
+  },
+  "anti": {
+    "swept": 136,
+    "cancellation_hits": [
+      {
+        "anti_frequency": 7.83,
+        "from_base": "7.83 Hz",
+        "step": "base",
+        "sense": "co",
+        "matches": "Schumann 7.83 Hz (natural, real)",
+        "meaning": "active anti-phase cancels this deterministic line (known noise)"
+      },
+      {
+        "anti_frequency": -7.83,
+        "from_base": "7.83 Hz",
+        "step": "base",
+        "sense": "counter",
+        "matches": "Schumann 7.83 Hz (natural, real)",
+        "meaning": "active anti-phase cancels this deterministic line (known noise)"
+      },
+      {
+        "anti_frequency": 7.837,
+        "from_base": "7.83 Hz",
+        "step": "+0.007",
+        "sense": "co",
+        "matches": "Schumann 7.83 Hz (natural, real)",
+        "meaning": "active anti-phase cancels this deterministic line (known noise)"
+      },
+      {
+        "anti_frequency": -7.837,
+        "from_base": "7.83 Hz",
+        "step": "+0.007",
+        "sense": "counter",
+        "matches": "Schumann 7.83 Hz (natural, real)",
+        "meaning": "active anti-phase cancels this deterministic line (known noise)"
+      },
+      {
+        "anti_frequency": 7.823,
+        "from_base": "7.83 Hz",
+        "step": "-0.007",
+        "sense": "co",
+        "matches": "Schumann 7.83 Hz (natural, real)",
+        "meaning": "active anti-phase cancels this deterministic line (known noise)"
+      },
+      {
+        "anti_frequency": -7.823,
+        "from_base": "7.83 Hz",
+        "step": "-0.007",
+        "sense": "counter",
+        "matches": "Schumann 7.83 Hz (natural, real)",
+        "meaning": "active anti-phase cancels this deterministic line (known noise)"
+      }
+    ],
+    "shot_noise": "radioactive decay is Poisson shot noise: random, no phase reference - anti-phase drives cannot cancel it; only deterministic lines (mains, Schumann, vibration) cancel",
+    "anti_light": {
+      "dark_port": "destructive-interference dark port removes the carrier, leaving only differential signal (LIGO-type)",
+      "helicity": "opposite circular polarization filters by helicity (known optics)",
+      "squeezed": "squeezed light cuts quantum shot noise ~3-6 dB in LIGO/Virgo; helps only where photon shot noise dominates, not decay noise"
+    },
+    "lee": "residual after cancellation = white noise in the model: 0 survivors (same thresholds as SWEEP7)"
+  },
+  "orbit": {
+    "windows": {
+      "Dec 21 2026 winter solstice (PRIORITY, )": "2026-12-21 20:50 UT =  (USNO; parent figure verified)",
+      "perihelion 2027": "~2027-01-03 (2026: Jan 3 17:15 UT)",
+      "aphelion 2027": "~2027-07 (2026: Jul 6 17:30 UT)",
+      "equinoxes 2027": "~Mar 20 / Sep 23",
+      "June solstice 2027": "~Jun 21",
+      "lunar major standstill": "peaked 2024-2025; next minor ~2034 (18.6-yr nodal cycle)",
+      "eclipses": "2027-02-06 annular solar, 2027-02-20 penumbral lunar, 2027-08-02 total solar (NASA / Espenak catalogs); 2026: Feb 17 annular, Mar 3 total lunar, Aug 12 total solar, Aug 28 partial lunar",
+      "new / full moon": "synodic 29.53 d",
+      "sidereal vs solar day": "23.934 h vs 24 h"
+    },
+    "alignments_PUBLIC": [
+      "Stonehenge: solstice axis (summer sunrise / winter sunset)",
+      "Newgrange: winter-solstice sunrise roof-box (~3200 BC)",
+      "Maeshowe: winter-solstice sunset",
+      "Abu Simbel: ~Feb 22 / Oct 22",
+      "Chichen Itza: equinox serpent shadow",
+      "Callanish: lunar standstill alignments (proposed)"
+    ],
+    "crossed_with": [
+      "stone chamber expose",
+      "stone chamber shield",
+      "night / moon / anti",
+      "all the settings (SWEEP7 bases)"
+    ],
+    "trials": 72,
+    "z_local_threshold": 5.769,
+    "survivors": 0,
+    "physics": "known: solar neutrino flux +-3.3% (perihelion high), tides peak near new / full moon and perigee, eclipses block light (not neutrinos), solstices change daylight length; no known channel lets orbit timing change gravity beyond tides",
+    "dec21_priority": ": winter-solstice window marked priority; ~2 weeks before perihelion (neutrino flux ~+3.2% above mean)"
+  },
+  "tiers": {
+    "expose_mode": "the-OPEN; bounded by decay-rate nulls (~1e-5)",
+    "anti_cancel": "PASS for deterministic lines, FAIL for shot noise",
+    "orbit_timing": "the-OPEN (known modulations only)"
+  },
+  "pass2": "unchanged (deterministic re-run identical: True)"
+}

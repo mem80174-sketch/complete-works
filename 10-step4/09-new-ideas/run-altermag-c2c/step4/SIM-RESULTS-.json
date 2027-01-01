@@ -1,0 +1,500 @@
+{
+ "am_ane_harvest_": {
+  "worst": 2.5e-07,
+  "mid": 2.5e-05,
+  "best": 0.00063,
+  "unit": "power factor vs thermoelectric (1.0 = same)",
+  "verdict": "FAIL for power (1e-7 to 6e-4 of a thermoelectric). KEPT (recapture rule): as a self-powered heat-flux SENSOR feeding Syldrun cooling timing; trickle routed to the stores, losses counted, never over-unity.",
+  "note": "assumption; needs_bench"
+ },
+ "am_bit_crosstalk_": {
+  "worst": 1.0,
+  "mid": 1.0,
+  "best": 1.46,
+  "unit": "x bit density, AM vs FM, in-plane (stray field only)",
+  "verdict": "PARTIAL: at today's ~20 nm bits the array is litho-limited, so \"no stray field\" gives ~1.0x; only at ~10 nm bits with a tight crosstalk budget does it reach ~1.4-1.5x (and ~1.5x on stacked layers). The bigger practical win is dropping the field-cancelling reference stack and placing memory right next to sensors/qubits/logic.",
+  "note": "Ms, Bk, eps, residual are assumption ranges; reference-layer offset fields not modelled",
+  "rows": [
+   {
+    "d_nm": 20,
+    "eps": 0.01,
+    "fm_side_rmin_nm": 22.4,
+    "fm_stack_rmin_nm": 28.3,
+    "litho_pitch_nm": 40,
+    "inplane_gain_x": 1.0,
+    "stacked_layer_gain_x": 1.0
+   },
+   {
+    "d_nm": 15,
+    "eps": 0.005,
+    "fm_side_rmin_nm": 23.3,
+    "fm_stack_rmin_nm": 29.4,
+    "litho_pitch_nm": 30,
+    "inplane_gain_x": 1.0,
+    "stacked_layer_gain_x": 1.0
+   },
+   {
+    "d_nm": 10,
+    "eps": 0.002,
+    "fm_side_rmin_nm": 24.2,
+    "fm_stack_rmin_nm": 30.5,
+    "litho_pitch_nm": 20,
+    "inplane_gain_x": 1.46,
+    "stacked_layer_gain_x": 1.52
+   }
+  ]
+ },
+ "am_cache_capacity_W2_": {
+  "worst": 1.011,
+  "mid": 1.062,
+  "best": 1.176,
+  "unit": "x speed on memory-wait-bound steps (W2, sim only)",
+  "verdict": "SMALL-TO-MODERATE: 1.01-1.18x. Any dense on-package memory gives the same effect; AM is one route, not a unique one.",
+  "note": "rule-of-thumb + assumption ranges; CUDA on hold",
+  "rows": [
+   {
+    "k": 1.25,
+    "miss_cut_pct": 10.6,
+    "speedup_x": 1.011
+   },
+   {
+    "k": 2.0,
+    "miss_cut_pct": 29.3,
+    "speedup_x": 1.062
+   },
+   {
+    "k": 4.0,
+    "miss_cut_pct": 50.0,
+    "speedup_x": 1.176
+   }
+  ]
+ },
+ "am_field_robust_": {
+  "worst": 10.0,
+  "mid": 167.0,
+  "best": 2000.0,
+  "unit": "x higher external field before state is disturbed (AM vs FM)",
+  "verdict": "PASS (pointer): a magnet held to the case cannot wipe or flip an AM record the way it can disturb FM MRAM; useful for the air-gapped endless event recorder and field-heavy placements. Not proof against other attacks (heat above T_N, current, radiation): defence-in-depth stays.",
+  "note": "both ends assumption ranges; needs_bench per material"
+ },
+ "am_full_family_table_": {
+  "worst": 4,
+  "mid": 4,
+  "best": 4,
+  "unit": "families (of 10) with a PASS/PARTIAL verdict",
+  "verdict": "see table",
+  "note": "summary only",
+  "families": [
+   [
+    "memory / stores / HBM-tower hold layer",
+    "PARTIAL-PASS (hybrid M; pure AM P needs_bench)"
+   ],
+   [
+    "chip-to-chip interconnect",
+    "SMALL direct effect; big lever is the one-whole unit"
+   ],
+   [
+    "spintronic logic / idle hold",
+    "PASS as a mode"
+   ],
+   [
+    "sensors",
+    "PASS (field-robust, stray-free)"
+   ],
+   [
+    "motors / actuators / maglev / MHD",
+    "FAIL (no net moment)"
+   ],
+   [
+    "energy converters",
+    "FAIL for power; KEEP as sensor/recapture trickle"
+   ],
+   [
+    "shielding",
+    "FAIL as a shield; PASS as non-polluting material"
+   ],
+   [
+    "quantum / qubit",
+    "SMALL placement plus; magnon research P-only"
+   ],
+   [
+    "Syldrun hardware control",
+    "PASS (tamper-resistant record, fast nonvolatile state)"
+   ],
+   [
+    "CUDA W1-W10 (sim only, on hold)",
+    "W1 via unified package 1.04/1.17/1.50x; W2 1.01-1.18x; W7/W3-W6/W10 no AM effect; W8/W9 small"
+   ]
+  ]
+ },
+ "am_material_temp_": {
+  "worst": 0.681,
+  "mid": 0.701,
+  "best": 0.76,
+  "unit": "CrSb order fraction (mean-field) at 105 C / 85 C / 25 C",
+  "verdict": "PASS for CrSb on hot packages (keeps ~0.68-0.70 of its order at 85-105 C, 0.76 at 25 C). FAIL for MnTe on any hot chip: T_N 307 K is ~34 C, so MnTe is a cooled-side / cryo / qubit-side material only (the freezer/ice-store cooling would have to hold it below ~230 K for half its order). Mn5Si3 switching is shown only at 180 K. KV2Se2O and RuO2: needs_bench; RuO2 is contested and ranks last.",
+  "note": "mean-field shape is an assumption; real M(T) differs; T_N values from cited public sources",
+  "table": {
+   "alpha-MnTe": {
+    "4 K (qubit cryo)": 0.993,
+    "77 K (LN2)": 0.866,
+    "230 K (deep-cooled store)": 0.501,
+    "298 K (25 C room)": 0.17,
+    "358 K (85 C chip)": 0.0,
+    "378 K (105 C hot chip / hot space side)": 0.0
+   },
+   "CrSb": {
+    "4 K (qubit cryo)": 0.997,
+    "77 K (LN2)": 0.944,
+    "230 K (deep-cooled store)": 0.821,
+    "298 K (25 C room)": 0.76,
+    "358 K (85 C chip)": 0.701,
+    "378 K (105 C hot chip / hot space side)": 0.681
+   },
+   "Mn5Si3 (thin film)": {
+    "4 K (qubit cryo)": "needs_bench (no verified T_N used)",
+    "77 K (LN2)": "needs_bench (no verified T_N used)",
+    "230 K (deep-cooled store)": "needs_bench (no verified T_N used)",
+    "298 K (25 C room)": "needs_bench (no verified T_N used)",
+    "358 K (85 C chip)": "needs_bench (no verified T_N used)",
+    "378 K (105 C hot chip / hot space side)": "needs_bench (no verified T_N used)"
+   },
+   "KV2Se2O": {
+    "4 K (qubit cryo)": "needs_bench (no verified T_N used)",
+    "77 K (LN2)": "needs_bench (no verified T_N used)",
+    "230 K (deep-cooled store)": "needs_bench (no verified T_N used)",
+    "298 K (25 C room)": "needs_bench (no verified T_N used)",
+    "358 K (85 C chip)": "needs_bench (no verified T_N used)",
+    "378 K (105 C hot chip / hot space side)": "needs_bench (no verified T_N used)"
+   },
+   "RuO2": {
+    "4 K (qubit cryo)": "needs_bench (no verified T_N used)",
+    "77 K (LN2)": "needs_bench (no verified T_N used)",
+    "230 K (deep-cooled store)": "needs_bench (no verified T_N used)",
+    "298 K (25 C room)": "needs_bench (no verified T_N used)",
+    "358 K (85 C chip)": "needs_bench (no verified T_N used)",
+    "378 K (105 C hot chip / hot space side)": "needs_bench (no verified T_N used)"
+   }
+  },
+  "max_T_for_half_order_K": {
+   "alpha-MnTe": 230.2,
+   "CrSb": 528.8,
+   "Mn5Si3 (thin film)": null,
+   "KV2Se2O": null,
+   "RuO2": null
+  }
+ },
+ "am_motor_shield_": {
+  "worst": 0.0,
+  "mid": 0.0,
+  "best": 0.0,
+  "unit": "fraction of a NdFeB/ferrite motor or mu-metal shield replaced by AM",
+  "verdict": "FAIL as magnets or shields: keep the #23 magnets, #24 shielding, #161 maglev, #172 mag-slide, #244-#246 timed magnets on their current materials. AM role there is only the non-polluting SENSOR / memory placed inside them.",
+  "note": "first-order physics",
+  "rows": []
+ },
+ "am_nonvolatile_idle_": {
+  "worst": 0.25,
+  "mid": 3.6,
+  "best": 14.25,
+  "unit": "% chip power saved (power-off idle with AM state hold)",
+  "verdict": "PASS as a mode: small at worst (~0.25%), real at best (~14%). Syldrun picks per block: idle-on backfill (#125) when there is useful work, AM power-off hold when there is not.",
+  "note": "assumption ranges; public normally-off computing concept"
+ },
+ "am_read_margin_": {
+  "worst": 0.005,
+  "mid": 0.2,
+  "best": 1.0,
+  "unit": "read margin vs FM MRAM (1.0 = same)",
+  "verdict": "WEAK SPOT: pure-AM readout today is 0.005-0.2x of FM MRAM. HYBRID mode (AM reference/pin layer, FM free layer) keeps full read margin and still removes the reference-layer stray field. Pure AM read waits on bench data.",
+  "note": "Mn5Si3 Hall readout and 41% switching ratio at 180 K are the only measured device numbers found; TMR figures are calc",
+  "modes": {
+   "C": "none (keep FM MRAM / the stores as-is)",
+   "M": "HYBRID AM-pinned FM MTJ",
+   "P": "pure AM bit + AM-MTJ readout (needs_bench)"
+  }
+ },
+ "am_stray_qubit_": {
+  "worst": 56.5,
+  "mid": 0.209,
+  "best": 5.65e-08,
+  "unit": "nT at the qubit from a FM memory array (AM is ~1,000x less)",
+  "verdict": "SMALL: even a 1-Gbit FM array 1 mm away gives only ~tens of nT; random arrays give far less. AM helps only field-sensitive qubits at very close placement; for the trapped-ion clock qubits (SEED-B) it is a minor placement plus. Bulk magnetic parts (nickel plating, connectors) matter more.",
+  "note": "point-dipole first order; Ms assumption",
+  "rows": [
+   {
+    "N": 1000000000.0,
+    "z_mm": 1,
+    "aligned": true,
+    "fm_B_nT": 56.5,
+    "am_B_nT": 0.0565,
+    "fm_shift_Hz_sensitive_qubit": 792.0
+   },
+   {
+    "N": 100000000.0,
+    "z_mm": 3,
+    "aligned": true,
+    "fm_B_nT": 0.209,
+    "am_B_nT": 0.000209,
+    "fm_shift_Hz_sensitive_qubit": 2.93
+   },
+   {
+    "N": 1000000.0,
+    "z_mm": 10,
+    "aligned": false,
+    "fm_B_nT": 5.65e-08,
+    "am_B_nT": 5.65e-11,
+    "fm_shift_Hz_sensitive_qubit": 7.92e-07
+   }
+  ]
+ },
+ "am_syldrun_learn_": {
+  "worst": 0.559,
+  "mid": 0.728,
+  "best": 0.895,
+  "unit": "right-mode / right-placement rate after 12 passes",
+  "verdict": "PASS as a pointer: the curve flattens by pass ~8-12; company oversight () caps what it may change.",
+  "note": "toy learning curve; assumptions",
+  "curves": [
+   [
+    0.346,
+    0.385,
+    0.418,
+    0.446,
+    0.47,
+    0.49,
+    0.507,
+    0.521,
+    0.533,
+    0.543,
+    0.552,
+    0.559
+   ],
+   [
+    0.4,
+    0.477,
+    0.537,
+    0.584,
+    0.621,
+    0.65,
+    0.672,
+    0.689,
+    0.703,
+    0.713,
+    0.721,
+    0.728
+   ],
+   [
+    0.498,
+    0.63,
+    0.719,
+    0.779,
+    0.819,
+    0.846,
+    0.864,
+    0.876,
+    0.884,
+    0.889,
+    0.893,
+    0.895
+   ]
+  ]
+ },
+ "am_thz_link_": {
+  "worst": 12.6,
+  "mid": 3.6,
+  "best": 1.0,
+  "unit": "pJ/bit wall-plug (the optical link: 0.19-0.27 pJ/bit)",
+  "verdict": "FAIL today vs the optical links (~5x-70x worse per bit even with generous assumptions). Keep as P-only research mode / sensing, needs_bench; electrically driven AM THz oscillators are not shown yet.",
+  "note": "eff, Ptx are assumptions; Friis/Shannon public",
+  "rows": [
+   {
+    "f_THz": 0.3,
+    "d_mm": 10,
+    "Ptx_uW": 1,
+    "SNR_dB": 7.2,
+    "Gbps": 79.5,
+    "pJ_per_bit_wall": 12.6
+   },
+   {
+    "f_THz": 1.0,
+    "d_mm": 5,
+    "Ptx_uW": 10,
+    "SNR_dB": 7.6,
+    "Gbps": 274.3,
+    "pJ_per_bit_wall": 3.6
+   },
+   {
+    "f_THz": 1.0,
+    "d_mm": 1,
+    "Ptx_uW": 100,
+    "SNR_dB": 31.5,
+    "Gbps": 1047.6,
+    "pJ_per_bit_wall": 1.0
+   }
+  ],
+  "his_optical_pJ": [
+   0.267,
+   0.22,
+   0.189
+  ]
+ },
+ "am_write_time_": {
+  "worst": 1.0,
+  "mid": 1.67,
+  "best": 4.0,
+  "unit": "x faster write, system level (AM vs FM SOT-MRAM)",
+  "verdict": "PARTIAL: the material itself is ~30-290x faster in these cases, but the wires and drivers set the real write time, so system gain is ~1-4x. The short paths / straight-through / RACKLINK pieces are what unlock the upper end.",
+  "note": "MnTe magnon top 35 meV = 8.46 THz (Science 2026); others assumption ranges",
+  "rows": [
+   {
+    "fm_intrinsic_ps": 59.5,
+    "am_intrinsic_ps": 2.0,
+    "intrinsic_gain_x": 30.0,
+    "fm_system_ps": 1000,
+    "am_system_ps": 1000,
+    "system_gain_x": 1.0
+   },
+   {
+    "fm_intrinsic_ps": 29.8,
+    "am_intrinsic_ps": 0.5,
+    "intrinsic_gain_x": 60.0,
+    "fm_system_ps": 500,
+    "am_system_ps": 300,
+    "system_gain_x": 1.67
+   },
+   {
+    "fm_intrinsic_ps": 17.9,
+    "am_intrinsic_ps": 0.06,
+    "intrinsic_gain_x": 286.0,
+    "fm_system_ps": 200,
+    "am_system_ps": 50,
+    "system_gain_x": 4.0
+   }
+  ],
+  "mnte_magnon_THz": 8.46
+ },
+ "unified_die_yield_": {
+  "worst": 33.1,
+  "mid": 3.32,
+  "best": 1.86,
+  "unit": "x silicon cost per good unit, one die vs chiplets in one package",
+  "verdict": "FAIL for one single die (over the reticle, and DRAM cannot share a logic die); PASS for one PACKAGE / 3D stack with known-good chiplets. Wafer-scale with spare tiles is the P-only extreme (public route).",
+  "note": "D0 and areas are assumption ranges; reticle and process facts public",
+  "rows": [
+   {
+    "mono_cm2": 20.0,
+    "over_reticle_x": 2.33,
+    "mono_yield": 0.018,
+    "chiplet_yield": 0.67,
+    "n_chiplets": 10,
+    "assembly_yield": 0.904,
+    "cost_ratio_mono_over_chiplet": 33.1
+   },
+   {
+    "mono_cm2": 14.0,
+    "over_reticle_x": 1.63,
+    "mono_yield": 0.247,
+    "chiplet_yield": 0.861,
+    "n_chiplets": 10,
+    "assembly_yield": 0.951,
+    "cost_ratio_mono_over_chiplet": 3.32
+   },
+   {
+    "mono_cm2": 10.0,
+    "over_reticle_x": 1.17,
+    "mono_yield": 0.497,
+    "chiplet_yield": 0.932,
+    "n_chiplets": 10,
+    "assembly_yield": 0.99,
+    "cost_ratio_mono_over_chiplet": 1.86
+   }
+  ]
+ },
+ "unified_package_heat_": {
+  "worst": 12500,
+  "mid": 6250,
+  "best": 3500,
+  "unit": "W/m2K needed at the package skin",
+  "verdict": "PASS only with direct liquid / two-phase / the distributed channels (#104, #171 cooling-channels-first, #154 housings, #146 flood/seal). Air and plain immersion FAIL at one-whole power. Stacked memory on logic adds layer resistance: the interleaved channels are required for the P stack.",
+  "note": "P, A, dT assumption ranges",
+  "passes_with": {
+   "12500": [],
+   "6250": [
+    "cold plate (direct liquid)",
+    "two-phase"
+   ],
+   "3500": [
+    "cold plate (direct liquid)",
+    "two-phase"
+   ]
+  }
+ },
+ "unified_package_latency_W1_": {
+  "worst": 1.042,
+  "mid": 1.166,
+  "best": 1.502,
+  "unit": "x decode tokens/s from keeping chip-to-chip messages inside one unit (W1, sim only)",
+  "verdict": "PASS as a pointer: ~1.04x / 1.17x / 1.50x on decode, on top of path D already counted. This is the biggest chip-to-chip lever in this run, and it comes from the one-whole unit, not from altermagnets.",
+  "note": "calibrated to CUDA-WEAK-SPOTS- W1 halving figures; share/ratio are assumptions; CUDA list ON HOLD",
+  "rows": [
+   {
+    "comm_share": 0.321,
+    "latency_cut": 0.125,
+    "decode_speedup_x": 1.042
+   },
+   {
+    "comm_share": 0.406,
+    "latency_cut": 0.35,
+    "decode_speedup_x": 1.166
+   },
+   {
+    "comm_share": 0.495,
+    "latency_cut": 0.675,
+    "decode_speedup_x": 1.502
+   }
+  ]
+ },
+ "gpu_superunit_ (registered, reused)": {
+  "worst": 88.9,
+  "mid": 93.5,
+  "best": 97.8,
+  "unit": "% of data-movement energy saved (NOT % of total power; data movement is ~40-60% of GPU power per GPU-v5 sources)",
+  "verdict": "A single CPU+GPU+memory unit is shipping public art (AMD MI300A: 24 Zen4 + 228 CU + 128 GB unified HBM3). The novelty must come from the super-path/towers/optical route mix, not from the one-package idea.",
+  "note": "assumption ranges; src: AMD MI300A data sheet, ISCA 2024",
+  "rows": [
+   {
+    "offpkg_share": 0.3,
+    "base_pJ": 3.14,
+    "superunit_pJ": 0.35,
+    "saved_pct": 88.9
+   },
+   {
+    "offpkg_share": 0.4,
+    "base_pJ": 2.46,
+    "superunit_pJ": 0.16,
+    "saved_pct": 93.5
+   },
+   {
+    "offpkg_share": 0.5,
+    "base_pJ": 2.525,
+    "superunit_pJ": 0.055,
+    "saved_pct": 97.8
+   }
+  ],
+  "parts_on_rack": {
+   "baseline": [
+    "CPU",
+    "GPU",
+    "HBM",
+    "DIMM",
+    "NIC"
+   ],
+   "superunit": [
+    "SuperUnit(CPU+GPU+towers)",
+    "NIC"
+   ],
+   "reduction": "5->2 packages (count, not a performance number)"
+  }
+ }
+}

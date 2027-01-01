@@ -1,0 +1,11 @@
+""": two more PUBLIC posts the owner linked (Dec 4 2026 evening) + the linked new item (crystal monitor). PUBLIC values only as the posts / press state them."""
+PUB_T4460U_C=[
+ ('CARRIO-INTEL-9X-RETICLE-2026-12-04','PUBLIC, NOT the: Carrio post (2026-12-04): Intel Foundry qualified HBM from Samsung, SK Hynix and Micron and entered volume production on a 9x-reticle AI chip package, about 2x the current industry standard. '
+  'Press check (Chosun / MoneyToday / Neoteo, 2026-12-04, Intel roundtable): 120 x 120 mm package (outline), 20+ EMIB-T bridges, HBM from all three validated, INITIAL production begun, full volume ramp for the first customer planned 2027 (so "volume production" in the post is stronger than the press wording); industry today ~4-5x reticle, ~80 x 80 mm, 10-12 bridges. '
+  'package reticle multiple interposer outline HBM EMIB bridge 9x crystal tier panel','PUBLIC link'),
+ ('WEVOLVER-METAMATERIALS-2026-12-04','PUBLIC, NOT the: Wevolver explainer (2026-12-04): metamaterials get their properties from engineered internal geometry, not chemistry, and can manipulate sound and more. General principle, not a product. '
+  'metamaterial lattice geometry phononic acoustic thermal photonic optical structure shape hollow hex light trap room','PUBLIC link')]
+NEWK_T4460U_MON=[('HCRYSTAL-MONITOR-T4477U1','the item: a crystal monitor / screen for the PC form, linked to Crystal hyperlink (""): the crystal, prism, reverse prism, light, holdgate / PIN catch and gel tech in display forms; '
+  'the monitor built from that tech and the crystal compute inside or driving the monitor (all-in-one PC). screen display monitor pixel prism colour light gel brightness contrast refresh crystal pc','the words Dec 4 2026 evening'),
+ ('HCRYSTAL-HYPERLINK-ADDS-T4476U1','the adds to Crystal hyperlink: magnetized movable edges (fixed / tiny / sway), replaceable edge coupler, gel directly on and between crystals (ion/polarization move forward and reverse, more cooling, light escape), try all materials and combos, one giant crystal beside the stacks, PC form. '
+  'magnet edge coupler replaceable latch holdgate gel ion polarization reverse cooling light escape materials giant crystal pc','the words Dec 4 2026 evening')]

@@ -1,0 +1,119 @@
+{
+ "label": "Twin only (classical optics).",
+ "sagnac": {
+  "formula": "Delta f = 2 R Omega /(n lambda) (dispersion term ignored)",
+  "splits_Hz": {
+   "R=25 um": {
+    "0.1 rpm": 0.674115222471803,
+    "1 rpm": 6.741152224718029,
+    "10 rpm": 67.41152224718029,
+    "60 rpm": 404.46913348308175,
+    "300 rpm": 2022.3456674154088,
+    "Earth rotation (7.29e-5 rad/s)": 0.004692810794108558
+   },
+   "R=100 um": {
+    "0.1 rpm": 2.696460889887212,
+    "1 rpm": 26.964608898872115,
+    "10 rpm": 269.64608898872115,
+    "60 rpm": 1617.876533932327,
+    "300 rpm": 8089.382669661635,
+    "Earth rotation (7.29e-5 rad/s)": 0.018771243176434232
+   },
+   "R=500 um": {
+    "0.1 rpm": 13.48230444943606,
+    "1 rpm": 134.8230444943606,
+    "10 rpm": 1348.2304449436058,
+    "60 rpm": 8089.382669661635,
+    "300 rpm": 40446.91334830818,
+    "Earth rotation (7.29e-5 rad/s)": 0.09385621588217118
+   }
+  },
+  "linewidths_Hz": {
+   "Q=1e+06": 563533834.5864661,
+   "Q=1e+07": 56353383.45864661,
+   "Q=1e+08": 5635338.34586466
+  },
+  "min_detectable_Omega_rad_s_R25um": {
+   "resolve 1000.0 Hz": 15.5344,
+   "resolve 1.0 Hz": 0.0155344,
+   "resolve 0.001 Hz": 1.55344e-05
+  },
+  "reading": "At 60 rpm a 25 um resonator splits CW/CCW by only ~400 Hz against MHz linewidths: the Sagnac shift is ~1e-4 of the linewidth, so the readout needs a beat-note or locked-laser technique with Hz-level resolution (Omega_min ~ 1.6e-2 rad/s per Hz of resolution); intrinsic backscatter locks the CW/CCW modes below a threshold rotation rate (like a ring-laser gyro). Excess split beyond 2 R Omega/(n lambda) after temperature, backscatter and stage-vibration terms is the candidate. WGM gyros are not competitive with fiber/ring-laser gyros (Earth rate 5 mHz here)."
+ },
+ "nanoparticle_backscatter_splitting": {
+  "model": "reactive shift: |dw|/w = alpha_ex f^2 /(2V), alpha_ex = 4 pi r^3 (e_p - e_m)/(e_p + 2 e_m), f^2 = 0.3, V = 500 um^3 (toroid-class), water, polystyrene",
+  "rows": [
+   {
+    "r_nm": 12.5,
+    "g_over_omega": 9.094637478607978e-10,
+    "split_2g_MHz": 1.0250271864987486,
+    "resolved_Q1e7": false
+   },
+   {
+    "r_nm": 50,
+    "g_over_omega": 5.8205679863091056e-08,
+    "split_2g_MHz": 65.60173993591991,
+    "resolved_Q1e7": true
+   },
+   {
+    "r_nm": 100,
+    "g_over_omega": 4.6564543890472845e-07,
+    "split_2g_MHz": 524.8139194873593,
+    "resolved_Q1e7": true
+   }
+  ],
+  "linewidth_MHz_Q1e7": 56.35338345864661,
+  "lockin": "splitting is a SELF-REFERENCED observable (both split modes drift together with temperature), so the common thermo-optic shift cancels; the splitting changes with the particle's evanescent position f^2(r): song (acoustic streaming moves the particle), spin (negligible), heat (viscosity changes the orbit speed, not the splitting): a splitting change beyond the position/streaming model is the candidate"
+ },
+ "exceptional_point": {
+  "response": {
+   "eps=0.01": {
+    "response_DP": 0.01,
+    "response_EP": 0.1,
+    "enhancement": 10.0
+   },
+   "eps=0.0001": {
+    "response_DP": 0.0001,
+    "response_EP": 0.01,
+    "enhancement": 100.0
+   },
+   "eps=1e-06": {
+    "response_DP": 1e-06,
+    "response_EP": 0.001,
+    "enhancement": 1000.0
+   }
+  },
+  "honest_note": "Near an exceptional point the eigenfrequency splitting scales as sqrt(eps) (not eps): a large response enhancement, but the noise is enhanced too (Petermann factor, excess noise); Lau & Clerk 2018 show that for a given coupling the quantum-limited SNR is NOT improved, and Chen et al. 2017 / Hokmabadi et al. 2019 report real but modest net gains (the latter for a Sagnac ring-laser gyroscope), so treat the EP as a way to beat technical noise (readout-limited regimes), not fundamental noise. Use it only after the plain splitting measurement is calibrated."
+ },
+ "droplet_optomechanics": {
+  "rows": [
+   {
+    "drop": "mist drop",
+    "a_um": 25,
+    "l2_mode_Hz": 30557.749073643907,
+    "thermal_amp_m": 4.108630662700707e-11,
+    "G_rad_s_per_m": 1.4163150038289021e+20,
+    "thermal_dw_rad_s": 5819115252.774496,
+    "beta_thermal": 30307.891941533835,
+    "song_100dB_drive_amp_m": 1.6276132026095324e-09,
+    "song_dw_rad_s": 230521299928.58917,
+    "beta_song_72Hz": 509563949.6056159,
+    "song_with_37dB_null_amp_m": 2.299064756809646e-11
+   },
+   {
+    "drop": "levitated drop",
+    "a_um": 500,
+    "l2_mode_Hz": 341.646020840245,
+    "thermal_amp_m": 4.1086306627007063e-11,
+    "G_rad_s_per_m": 7.081575019144509e+18,
+    "thermal_dw_rad_s": 290955762.63872474,
+    "beta_thermal": 135541.01327197545,
+    "song_100dB_drive_amp_m": 6.813004116002384e-07,
+    "song_dw_rad_s": 4824679975321.12,
+    "beta_song_72Hz": 10664884262.622776,
+    "song_with_37dB_null_amp_m": 9.623624105522724e-09
+   }
+  ],
+  "note": "Rayleigh l=2 capillary mode f = (1/2pi) sqrt(8 sigma/(rho a^3)): 30.6 kHz for a 25 um water drop, 340 Hz for 0.5 mm. G ~ omega/a (breathing/shape shift), shifts are many linewidths in a mm drop (sideband index beta >> 1: strongly nonlinear, comb-like), so quantitative sidebands are for mist-size drops, microspheres and a damped (viscous) drop; song-driven 72 Hz quasi-static deformation (oblateness ~1e-3 at 100 dB) is the known leak and the cancel/null removes it (-37 dB). Precedent: Dahan et al., Nat. Commun. 7, 11237 (2016) (droplet optomechanics; Carmon group)."
+ }
+}

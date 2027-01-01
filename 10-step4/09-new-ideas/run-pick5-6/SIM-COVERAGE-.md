@@ -1,0 +1,15 @@
+# SIM COVERAGE — 
+- Registry 651 sims (+13). Ran OK 650; errors none; needs_sim 0; unserved new keys 0; picks unserved 0; skipped 0; missing 0.
+- Tests 256/256 (244 + 12 in).
+  - PICK--4, HMANIFOLD -> hybrid_manifold_, standard_manifold_
+  - HFLOWLEN -> flow_length_builds_
+  - HLOWTIERWIN -> commercial_compare_
+  - PICK--1, HNUMSENT -> numeral_sentences_
+  - HEYECHECK -> eye_check_
+  - PICK--3, HBENCH -> bench_plan_
+  - PICK--5, HMATRIX -> offering_matrix_
+  - SEAL-HMILNUC, SEAL-HPARTNER -> sealed_review_counts_ (counts only)
+  - HPROVNOW, HFIRST18 -> provisional_now_
+  - HBOLSTER -> claim_bolstering_
+  - CHOICE--1..5 -> sealed_choices_
+  - PICK--1..5, HASSYHOLD -> adopt_everywhere_

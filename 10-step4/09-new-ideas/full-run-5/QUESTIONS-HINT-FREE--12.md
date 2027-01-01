@@ -1,0 +1,67 @@
+# Hint-free an open question . No suggested values. Each replaces an optional-chosen value; nothing was put in its place.
+
+- For INV036 (CPU plus core, and qubits invented from the words  related, Sun), what value or range of yours should the sim use for: K/W and power?
+- For INV090 (Syldrun "cards and solve" pattern (the way review works with project): w), what value or range of yours should the sim use for: loads?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: y as heat Capsule/hollow coolant cores make the heat easier?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: penalties?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: a colder condenser may also keep a little more light oil?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: capture shares and healing?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: independent failures?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: independent faults?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: probabilities?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: sigma values?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: rates?
+- For INV109 (**CORRECTION / purpose record — Syldrun’s main purpose is a better CUD), what value or range of yours should the sim use for: erdict": "PASS as spin-energy sizing; Syldrun gating saves r?
+- For INV119 (Standing recapture rule: never drop a lever or unused return just beca), what value or range of yours should the sim use for: K/W and power?
+- For INV128 (Per-use-type marked list and partner-code match in the sealed interspa), what value or range of yours should the sim use for: loads?
+- For INV129 (Decompose-to-smallest-units and rebuild-only-exact-legit-templates in ), what value or range of yours should the sim use for: loads?
+- For INV133 (Dream-world full replica / false-placement temp cloud, with teleport b), what value or range of yours should the sim use for: loads?
+- For INV141 (Reverse-time retrieval bubbles: attached bubbles carry spare bubbles, ), what value or range of yours should the sim use for: loads?
+- For INV142 (Persistent carried re-entry key / link, company-triggered full reverse), what value or range of yours should the sim use for: loads?
+- For INV143 (Redundant multi-copy clone bubbles running both ways, with camouflage ), what value or range of yours should the sim use for: loads?
+- For INV144 (Known-presence deterrence layer for the "action itself is the harm" li), what value or range of yours should the sim use for: loads?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: y as heat Capsule/hollow coolant cores make the heat easier?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: penalties?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: a colder condenser may also keep a little more light oil?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: capture shares and healing?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: independent failures?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: independent faults?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: probabilities?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: sigma values?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: rates?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: loads?
+- For INV181 (Direction, 100% project: use all of the already-logged stuff, words, id), what value or range of yours should the sim use for: erdict": "PASS as spin-energy sizing; Syldrun gating saves r?
+- For INV186 (Direction / need, 100% project: the owner needs a better serdes, cad, adc, or), what value or range of yours should the sim use for: loads?
+- For INV195 (Direction / need, 100% project:  co), what value or range of yours should the sim use for: loads?
+- For INV255 (Syldrun's own owner-only stop (named Switchoff at), what value or range of yours should the sim use for: probabilities?
+- For INV255 (Syldrun's own owner-only stop (named Switchoff at), what value or range of yours should the sim use for: probabilities?
+- For INV255 (Syldrun's own owner-only stop (named Switchoff at), what value or range of yours should the sim use for: loads?
+- For INV290 (SURROUNDINGS MESH + OPT-IN OUTSIDE-SYSTEM HELP: the units in equipment), what value or range of yours should the sim use for: loads?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: y as heat Capsule/hollow coolant cores make the heat easier?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: penalties?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: a colder condenser may also keep a little more light oil?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: capture shares and healing?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: independent failures?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: independent faults?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: probabilities?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: sigma values?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: rates?
+- For INV317 (SEE-THROUGH + LOW-HEAT CRAFT AND ADAPTIVE SKINS (civilian side open; t), what value or range of yours should the sim use for: erdict": "PASS as spin-energy sizing; Syldrun gating saves r?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: y as heat Capsule/hollow coolant cores make the heat easier?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: penalties?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: a colder condenser may also keep a little more light oil?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: capture shares and healing?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: independent failures?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: independent faults?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: probabilities?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: sigma values?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: rates?
+- For INV320 (CAT 5 HURRICANE STOPPERS — harness, disrupt, disperse, reroute, weaken), what value or range of yours should the sim use for: erdict": "PASS as spin-energy sizing; Syldrun gating saves r?
+- For INV322 (HELIOMESH + HELIOMESH PRIME (the space solar power relay chain) + STAT), what value or range of yours should the sim use for: speeds/widths?
+- For INV325 (IN-SITU HUNGER MODEL (the Grok share "In-Situ Hunger Model: 3D), what value or range of yours should the sim use for: all shares?
+- For INV326 (SOLVENCY — US NATIONAL DEBT SOLVER MODEL (the Grok share "Solv), what value or range of yours should the sim use for: r and g?
+- For INV386 (SELF-REFILLING / SELF-RESHAPING WIDE-AND-THIN LANES, using a FIXED SHA), what value or range of yours should the sim use for: spread factors?
+- For INV390 (GYRO STABILIZATION, useful for things generally: a gyroscope or like d), what value or range of yours should the sim use for: erdict": "PASS as spin-energy sizing; Syldrun gating saves r?
+- For INV391 (SEA-WAVE COUNTER / SPLIT / WEAKEN FOR SHIPS AND BOATS: using everythin), what value or range of yours should the sim use for: "sim", "worst": , "mid": , "best": , "unit": "sha?
+- For INV392 (INNER-GYRO SHAPE-WITHIN-SHIP, SCALABLE: a new ship design that can be ), what value or range of yours should the sim use for: "sim", "worst": , "mid": , "best": , "unit": "sha?
+- For INV393 (SEA-SALT CONVERSION AND STORAGE DEVICE, FOR SHIPS AND BOATS AND BARGES), what value or range of yours should the sim use for: "sim", "worst": , "mid": , "best": , "unit": "sha?

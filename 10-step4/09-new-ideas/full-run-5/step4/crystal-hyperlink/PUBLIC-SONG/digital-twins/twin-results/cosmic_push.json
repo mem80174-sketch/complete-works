@@ -1,0 +1,104 @@
+{
+ "COSMIC_PUSH": {
+  "label": "Capstone. Post-arrival window = exotic-field test (Dailey 2021 framework); PRE-arrival window = FRINGE (precursor/time-message).",
+  "credit": "review (Grok Bot), with the project",
+  "anchor": {
+   "event": "GW170817",
+   "GPS": 1187008882.4,
+   "luminosity_distance_Mpc": 40.0,
+   "light_years_M": 130.5,
+   "GRB170817A_delay_s": "~1.74 (literature summary, verified)",
+   "note": "the 1.74 s offset over ~130 Mly shows c_GW = c to ~1e-15; it is the model for the LAG in the stack: an ELF burst, if massive, arrives later (Dailey et al)"
+  },
+  "sources": {
+   "GW": "GWOSC GWTC catalogs (GWTC-1: 11 events, GPS list read; GWTC-2/3 pending)",
+   "GRB": "Fermi GBM burst catalog / Swift (pending)",
+   "solar": "NOAA GOES flare list (pending)",
+   "note": "Solar flares have STANDARD ground-sensor effects (geomagnetic crochet, ionosphere): they are POSITIVE CONTROLS, not exotic searches; GRBs and GW events have no conventional ground effect (except very rare very bright ones)."
+  },
+  "channels": {
+   "bench": [
+    "walkers",
+    "lockstep PLV",
+    "NOISE-AS-SIGNAL streams (variance, Allan deviation)",
+    "clocks/oscillators",
+    "oil lever, tilt, torsion"
+   ],
+   "public": [
+    "GNOME magnetometers",
+    "IGETS gravimeters (registration)",
+    "IRIS/EarthScope seismometers (open)",
+    "Schumann stations",
+    "NMDB neutron monitors"
+   ]
+  },
+  "method": {
+   "stack": "superposed epoch of each channel's baseline-subtracted series (event time = 0), bin 60 s, +-1 h; per-channel noise model (PSD/Allan, whitened); statistic = stack mean over sqrt(N) per bin",
+   "null": "event-time scrambling: random reference times in the same records (excluding +-10 min), >= 1000 scrambles; the bench streams are collected continuously so scrambled stacks are free",
+   "lags": "post window: lags 0 to +1 h (ELF delay scan); pre window: -1 h to 0 (FRINGE)",
+   "blind": "event list is public, but the lag/window assignment and the analysis thresholds are frozen in PREREG-FREEZE before the stack is run on bench data; the bench data themselves are archived raw"
+  },
+  "look_elsewhere": {
+   "channels": 20,
+   "lag_bins": 120,
+   "windows": 2,
+   "trials": 4800,
+   "z_local_for_3sigma_global": 5.003666629231162,
+   "z_local_for_5sigma_global": 6.44092186243152,
+   "note": "channels x lag bins x windows; the correlated bins (a burst longer than 60 s spans several bins) make this conservative"
+  },
+  "twin": {
+   "white_noise_unit_per_bin": true,
+   "mde_table": [
+    {
+     "n_events": 11,
+     "A_min_per_event_3sigma_global_in_bin_sigma": 1.508662253198374,
+     "A_min_per_event_5sigma_global_in_bin_sigma": 1.9420110110620412
+    },
+    {
+     "n_events": 90,
+     "A_min_per_event_3sigma_global_in_bin_sigma": 0.5274327733515907,
+     "A_min_per_event_5sigma_global_in_bin_sigma": 0.6789327772152436
+    },
+    {
+     "n_events": 300,
+     "A_min_per_event_3sigma_global_in_bin_sigma": 0.28888682753217587,
+     "A_min_per_event_5sigma_global_in_bin_sigma": 0.37186679711041837
+    },
+    {
+     "n_events": 1000,
+     "A_min_per_event_3sigma_global_in_bin_sigma": 0.15822983200547722,
+     "A_min_per_event_5sigma_global_in_bin_sigma": 0.20367983316457308
+    },
+    {
+     "n_events": 5000,
+     "A_min_per_event_3sigma_global_in_bin_sigma": 0.07076253208652378,
+     "A_min_per_event_5sigma_global_in_bin_sigma": 0.0910883905203603
+    }
+   ],
+   "null_9973pct_of_max_abs_z_N90": 4.6845424193738205,
+   "injection_recovery_N90": [
+    {
+     "A_per_event": 0.1,
+     "detect_fraction": 0.0
+    },
+    {
+     "A_per_event": 0.2,
+     "detect_fraction": 0.0
+    },
+    {
+     "A_per_event": 0.3,
+     "detect_fraction": 0.04
+    },
+    {
+     "A_per_event": 0.5,
+     "detect_fraction": 0.52
+    }
+   ],
+   "note": "twin assumes white unit noise per bin per event; real channels need the per-channel noise model (the NOISE-AS-SIGNAL ledger). 'A_per_event' is the burst amplitude in bin sigma units."
+  },
+  "reading": "With ~90 GW events and 20 channels over +-1 h, an exotic-burst amplitude of about a third of the per-bin noise per event is detectable at 3 sigma global in the twin; Fermi GRBs (hundreds per year) and GOES flares give 10-100x more events but no extra reach for the GW-specific ELF scenario. A pre-arrival excess is FRINGE and is far more likely a systematic (event selection by time-of-day, detector-trigger leakage, scrambling that does not preserve diurnal structure).",
+  "DATA_STATUS": "PENDING real-data stack (see docstring).",
+  "look_elsewhere_trials": 4800
+ }
+}

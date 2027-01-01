@@ -1,0 +1,116 @@
+{
+ "what": "components and materials as the detector, incl. the qubits at modality level (the-OPEN)",
+ "result": {
+  "rows": [
+   {
+    "component": "skipper-CCD silicon",
+    "precedent": "SENSEI PRL 125, 171802 (2020); DAMIC-M",
+    "sensitivity": "single-electron (~1 e-, few eV) ionization",
+    "known_backgrounds": "dark current ~1e-4 e-/pix/day, radiogenic, muons",
+    "settings_paths": "T,EMI",
+    "max_local_z": 3.655
+   },
+   {
+    "component": "superconducting transmon qubits",
+    "precedent": "McEwen et al. Nat Phys 18, 107 (2022); Dixit et al. PRL 126, 141302 (2021) qubit photon counting",
+    "sensitivity": "quasiparticle bursts; single-photon counting (dark photon eps < ~1.7e-15 at 6 GHz)",
+    "known_backgrounds": "cosmic / radioactive bursts ~every 10 s",
+    "settings_paths": "T,EMI",
+    "max_local_z": 3.3
+   },
+   {
+    "component": "CMOS phone camera",
+    "precedent": "CRAYFIS Astropart Phys 79, 1 (2016); DECO (Vandenbroucke et al. 2016)",
+    "sensitivity": "charged-particle tracks ~1e-2 /cm2/s",
+    "known_backgrounds": "muons, gammas, hot pixels",
+    "settings_paths": "T",
+    "max_local_z": 3.747
+   },
+   {
+    "component": "crystals (NaI, CaWO4, Ge, sapphire)",
+    "precedent": "COSINE-100 Nature 564, 83 (2018); CRESST (~30 eV threshold); SuperCDMS",
+    "sensitivity": "nuclear recoils keV / sub-keV",
+    "known_backgrounds": "radiogenic, cosmogenic",
+    "settings_paths": "T",
+    "max_local_z": 4.058
+   },
+   {
+    "component": "magnets / magnetometers (SQUID, SERF)",
+    "precedent": "GNOME, Afach et al. Nat Phys 17, 1396 (2021)",
+    "sensitivity": "exotic spin couplings, fT/sqrt(Hz)",
+    "known_backgrounds": "1/f, environmental fields",
+    "settings_paths": "T,EMI",
+    "max_local_z": 3.357
+   },
+   {
+    "component": "superconductors (TES, MKID, SNSPD)",
+    "precedent": "Hochberg et al. PRL 123, 151802 (2019)",
+    "sensitivity": "meV-eV energy deposits, single photons",
+    "known_backgrounds": "dark counts ~1e-4 /s",
+    "settings_paths": "T",
+    "max_local_z": 3.222
+   },
+   {
+    "component": "liquids (LXe, LAr, water, scintillator, superfluid He)",
+    "precedent": "LZ PRL 131, 041002 (2023); HeRALD / DELight proposals",
+    "sensitivity": "keV recoils; Cherenkov; quasiparticles in He-II",
+    "known_backgrounds": "radon, 85Kr, muons",
+    "settings_paths": "T",
+    "max_local_z": 3.46
+   },
+   {
+    "component": "metamaterials / dielectric stacks",
+    "precedent": "ALPHA plasma haloscope Lawson et al. PRL 123, 141802 (2019); MADMAX",
+    "sensitivity": "axion-photon conversion boost at GHz-THz",
+    "known_backgrounds": "thermal photons",
+    "settings_paths": "T,EMI",
+    "max_local_z": 4.377
+   },
+   {
+    "component": "meteorite Fe-Ni interlock (Widmanstatten)",
+    "precedent": "paleo-detectors: Baum, Drukier, Freese et al. PRD 99, 043014 (2019); cosmic-ray exposure ages",
+    "sensitivity": "passive damage-track / cosmogenic-nuclide record over Myr",
+    "known_backgrounds": "natural U/Th fission tracks, cosmic exposure",
+    "settings_paths": "none (passive)",
+    "max_local_z": 4.276
+   },
+   {
+    "component": "the chips and processors (CPU / GPU / memory)",
+    "precedent": "JEDEC JESD89A soft-error testing",
+    "sensitivity": "single-event upsets as a particle counter",
+    "known_backgrounds": "neutron / alpha / muon SEU rates",
+    "settings_paths": "T,EMI",
+    "max_local_z": 3.329
+   },
+   {
+    "component": "the qubits: trapped-ion device (modality only; details sealed)",
+    "precedent": "ion force sensing ~390 yN/sqrt(Hz): Biercuk et al. Nat Nanotech 5, 646 (2010); Gilmore et al. Science 373, 673 (2021)",
+    "sensitivity": "electric-field / force / motional heating",
+    "known_backgrounds": "electric-field noise from trap surfaces (scales ~d^-4)",
+    "settings_paths": "T,EMI",
+    "max_local_z": 3.835
+   },
+   {
+    "component": "the qubits: photonic option (modality only)",
+    "precedent": "photon-counting dark-matter searches (as above)",
+    "sensitivity": "single photons",
+    "known_backgrounds": "dark counts",
+    "settings_paths": "T",
+    "max_local_z": 3.799
+   },
+   {
+    "component": "the qubits: superconducting trap option (modality only)",
+    "precedent": "as transmon / TES rows",
+    "sensitivity": "quasiparticles",
+    "known_backgrounds": "cosmic bursts",
+    "settings_paths": "T,EMI",
+    "max_local_z": 4.262
+   }
+  ],
+  "N_trials": 40794,
+  "z_local_threshold_5sigma_global": 6.757,
+  "survivors": 0,
+  "honest": "every component is already a known particle / field detector for its own background; under the settings only temperature and drive pickup change their outputs (known physics). Correlations beyond that: none surviving the trials factor in this model; a real test needs the hardware logged alongside the settings."
+ },
+ "pass2": "unchanged (deterministic re-run identical: True)"
+}

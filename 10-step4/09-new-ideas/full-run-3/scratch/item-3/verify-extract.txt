@@ -1,0 +1,111 @@
+B n 48
+LIB-breaking_load | serves=['#316', 'PICK48'] | FAIL worst (> Kamaishi 1,200 t/m) unless piled/anchored; PASS mid/best | pass_path=True
+LIB-optical_store_density | serves=['#126'] | FAIL vs DRAM (~500 bits/um^2) unless ~100 layers at short wavelength; needs_sim for volumetric | pass_path=False
+LIB-reflect_spread | serves=['pick#44', 'PICK44'] | FAIL to aim (wall shorter than the wavelength spreads it everywhere seaward); impact on neighbors is reduced by spreading, not by angle | pass_path=False
+LIB-spring_store | serves=['#171'] | FAIL as a bulk store; PASS as a short power buffer | pass_path=True
+LIB-wall_system_47_48_49 | serves=['pick#47', 'pick#48', 'pick#49', '#316'] | FAIL in some case; without apron [np.float64(1.01), np.float64(13.0), np.float64(104.62)] | pass_path=False
+LIB-remove_analog | serves=['#212'] | FAIL as worded (any input from the real world is analog until sampled); PASS reworded as "minimal analog" (#222) | pass_path=True
+LIB-ser_link | serves=['#186', '#192'] | FAIL worst (224G over long copper); PASS mid/best; optics past ~1-2 m at 224G | pass_path=True
+LIB-fans_72 | serves=['#316'] | FAIL: air fans push ~1/1,400 (big wave) to ~1/6 (small wave, hurricane-speed fans over 2 km) of the force; 10 km of fans would draw 3, 15, 41 GW | pass_path=False
+LIB-thrust_72 | serves=['#316'] | FAIL: tens to hundreds of GW for 10-30 min (largest power plants are ~1-8 GW); also thrusters make their own waves | pass_path=False
+LIB-suction_72 | serves=['#316'] | FAIL along a coast (hundreds to thousands of the biggest pump stations, 53.8, 5.1, 1.0 GW, and somewhere to put the water); PARTIAL only for a small harbor mouth drawdown | pass_path=True
+LIB-counter_wave_72 | serves=['#316'] | FAIL (same as the earlier wave-cancel fail): kilometres of stroke, 39.61, 2.54, 0.40 GW per 10 km, and exact phase over a 10-50 km wave | pass_path=False
+LIB-rise_vs_warning | serves=['#316', '#302', 'PICK46'] | FAIL worst (MOSE-class 30 min rise misses most near-field waves); PASS best with fast buoyant/air flaps (~5 min) and automatic rise on a verified warning | pass_path=True
+LIB-harvest_72 | serves=['#316'] | FAIL as energy sources: all three consume GW; only the passive belt and the reflecting wall leave the recapture budget untouched (recapture rule) | pass_path=False
+LIB-impactor_86 | serves=['#320', 'HHURSPACE1', 'HHURSOLID1', 'HHURPLACE1'] | FAIL: even a 900 t cluster at 8 km/s (2.9e13 J) = ~0.05 s of the storm latent heat (~0.3 s at 1e14 W), ~19 s of its wind-energy generation; impacts ADD heat and turbulence, they do not remove the engine; ~$1.4-9 B launch c
+LIB-delivery_86 | serves=['#320', 'HHURPLANE1', 'HHURMSL1', 'HHURFAST1', 'PICK88'] | FAIL as stoppers: fastest paths (ICBM-class ~30 min, orbital ~10-90 min, cruise ~1-2 h) carry ~3e-6 to 7e-3 s of the storm's latent heat (each is ~1e5-1e9x short of even one hour of it); speed does not fix that gap;
+LIB-evap_film_86 | serves=['#320', 'HHURWEAK1'] | FAIL in the storm: monolayers break up above ~5-8 m/s and in whitecaps; storm inflow winds are 15-70 m/s. Mass is small (~600-850 t for a 300 km-radius disc) but it blows away; a seedling-stage calm-zone trial is the only physical test left | pass_pa
+LIB-seeding_86 | serves=['#320', 'HHURDISR1', 'HHURDISP1'] | FAIL (track record): Project Stormfury (1962-1983; Esther 1961, Beulah 1963, Debbie 1969, Ginger 1971) found no attributable effect: hurricanes hold little supercooled water and natural eyewall cycles mimic "success". Aerosol / sea-salt-sp
+LIB-steer_86 | serves=['#320', 'HHURREROUTE1'] | FAIL: ~5e16 J one-off (and continuously resupplied by the synoptic pattern) in the 850-200 hPa steering layer; nothing deliverable touches that layer at scale (orbital cluster 4e12 J = ~1e-4 of it); storms go where the big-scale wind takes them | pass
+LIB-space_tether_86 | serves=['#320', 'HHURSPIDER1', 'HHURRIG1', '#318', 'PICK89'] | FAIL with known bulk materials: a cable from space to the storm needs a GEO elevator (Zylon taper ~5e5; km-scale ideal CNT does not exist) or a LEO line dragged through air at ~7.7 km/s (dynamic pressure ~1e+07 Pa a
+LIB-latent_moisture_90 | serves=['#320', 'HV2HEAT1', 'HV2ATTACK1'] | FAIL: the storm condenses ~40,000-240,000 t of water vapour per second; drying the inflow needs ~100,000-1,200,000 t of desiccant per second (silica-gel class 0.2-0.4 kg/kg); hygroscopic seeding = Stormfury-class track record; cutt
+LIB-sst_heat_90 | serves=['#320', 'HV2COOL1', 'HV2HEAT1', 'HV2OPT1', 'HV2SPKE1'] | FAIL (practical) / physical test for mixing efficiency: stirring needs far less energy than removing heat (~8e+15 J of mixing vs 8.6e+19 J of heat per 1 K), so space kinetic COULD act through the ocean, but at 5% effi
+LIB-warm_core_90 | serves=['#320', 'HV2PRES1', 'HV2HEAT1'] | FAIL: the warm core holds ~8e+17 J and the storm replaces it in ~18-26 min (latent 6e14 W); cooling it needs ~2e+09 t of ice each time; the pressure gradient (~25-95 hPa) is a result of that heat, so filling the low means beating the heat 
+LIB-shear_outflow_90 | serves=['#320', 'HV2WKMV1'] | FAIL: shear above ~10 m/s weakens storms, but making it takes ~4e+17 J, constantly erased by the large-scale flow; outflow-layer cirrus/aerosol ideas are model-only (physical test + ENMOD/15 CFR 908) | pass_path=False
+LIB-electric_90 | serves=['#320', 'HV2ELEC1', 'HV2ION1', 'PICK105'] | FAIL as a lever: lightning is ~3e7-5e8 W (~1e-7-1e-6 of the budget); the whole global electric circuit is only ~1e9 W. Charge is a by-product of the storm, not its engine, so draining it, seeding ions or charged aerosols (the ioni
+LIB-magnetic_90 | serves=['#320', 'HV2MAGF1', 'HV2MAGNET1', 'PICK104'] | FAIL on the storm: neutral air barely conducts (~1e-14 S/m), so even a 10 T field pushes it with ~4e-10 of the pressure-gradient force (Earth field ~1e-20); Earth's whole field in the storm volume stores only ~4e+12 J (vs 6e14 
+LIB-polarity_reverse_90 | serves=['#320', 'HV2POLREV1', 'HV2KIN1'] | FAIL for active counter-spin and charge/field reversal: a Cat 5 holds ~1e+22 kg m2/s of relative angular momentum and ~1e+18 J of wind energy, re-spun at ~3e+12 W; cancelling that needs ~1-3x ALL the world's generating capacity (~3
+LIB-dispersal_vs_solid_90 | serves=['#320', 'HV2DISP1', 'HV2OPT1'] | FAIL both ways at hurricane scale: dispersal is light (film ~650 t, ~34 C-130 loads) but the media do not survive storm winds or act on the engine; solid massive drops act on the ocean (stirring) but need millions of tonnes (~1e5 h
+LIB-space_ke_added_90 | serves=['#320', 'HV2SPKE1'] | FAIL as an added input to the storm air: adding 4e12-3e13 J is +0.007-0.05 s of latent heat and it ADDS heat and turbulence (it cannot "disrupt" a 6e14 W engine); the only physical path for space kinetic to weaken is through the ocean (sst_heat_9
+LIB-starship_disposal_92 | serves=['deep-space', 'Starship', 'PICK122', 'CHOICE122'] | FAIL for all MSW: ~1.3e7-2.1e7 launches/YEAR (~36,000-57,000/day) is physically impossible (the whole world does ~200 launches/yr now); residual-only is ~2.7e6-9.5e6/yr, still impossible; ONLY a tiny hazardous/nuc
+LIB-space_cost_92 | serves=['space'] | FAIL on cost: even at an optimistic $10/kg, all MSW is ~$20T/yr (~18% of world GDP ~$110T); at $100/kg ~$200T/yr (~2x world GDP); recycling/landfill cost ~$30-150/t (~1,000x cheaper per t than ~$10,000-200,000/t to launch) | pass_path=False
+LIB-space_risk_92 | serves=['space'] | FAIL for hazardous/nuclear: at 0.5-5% failure, 50-500 of every 10,000 launches fail; a re-entry breakup would scatter the very waste you were removing (cf. 1978 Kosmos-954 nuclear satellite scattering debris over Canada); Outer Space Treaty Art. VI/VII + Liabil
+LIB-space_watering_92 | serves=['', 'space', 'space', '#79', 'HWATERPLAN1', 'PICK127'] | FAIL by a wide margin: even a small 0.1 km3/yr need = 1e8 t = ~6.7e5-1e6 launches/yr; lifting water to space costs ~9,300 kWh/t IDEAL (orbital energy) vs ~3.5 kWh/t to DESALINATE on Earth (~2,600x less) — 
+LIB-hm_chain_vs_direct_301 | serves=['INV322', 'HHMCHAIN1', 'CHOICE137', 'PICK137', ''] | FAIL as literally described for many hops (store -> convert -> resend each hop): only 0.4-4.1% survives 4 hops (each hop = DC->beam ~50-70% x receive ~45-65%). PASS with change: relays pass the beam on op
+LIB-hm_cost_per_kWh_301 | serves=['INV322', 'HHMCOST1', 'CHOICE212', 'CHOICE213', 'PICK212', 'PICK213'] | FAIL vs ground today, PASS only at P-tier assumptions (mid already assumes far cheaper launch and hardware than today): worst ~$0.53, mid ~$0.08, best ~$0.013 per kWh vs ground solar+storage ~$0
+LIB-imp_hive_beam_309 | serves=['PICK158', 'PICK98', 'PICK99', 'IMP--HIVEBEAM'] | FAIL as main power ([1250, 174, 50] units); keep as a small top-up for idle climbers. Hive stays on swap sections (#99) + #79 e-fuel | pass_path=True
+LIB-al_scrap_fuel_vs_metal_341 | serves=['HSPYGARB1', 'PICK77', 'PICK78', 'PICK187', '', 'CHOICE187'] | FAIL as general fuel: scrap aluminium is worth ~2.6-4.4x more as metal, and recycling it saves ~40-50 kWh/kg vs new aluminium. Keep the Al-water/Al-air packs (#77/#78) for rafts, islands and
+LIB-mantis_cleaning_247 | serves=['PICK247', 'HCRMANTIS1', ''] | FAIL at worst (no cavitation at low speed or in air), PASS mid/best ~[0.0, 15.1, 55.1] m2/h; PUBLIC cavitation-jet hull cleaners are prior art for the cleaning effect. | pass_path=True
+LIB-hbm_stack_thermal_ | serves=['HSHRINKCHIP1', , 'PICK171', 'HBIDICOOL1', 'EXP-14', ] | FAIL at worst: without channels and with underfill bonds, ['16-high', '24-high', '32-high'] exceed 95 C at worst; with the interleaved channels (#171) + hybrid bonds mid/best stay at [64.5
+unified_die_yield_ | serves=['HUNI1', 'HC2C1'] | FAIL for one single die (over the reticle, and DRAM cannot share a logic die); PASS for one PACKAGE / 3D stack with known-good chiplets. Wafer-scale with spare tiles is the P-only extreme (public route). | pass_path=True
+am_thz_link_ | serves=['HAMLINK1', '#266'] | FAIL today vs the optical links (~5x-70x worse per bit even with generous assumptions). Keep as P-only research mode / sensing, needs_bench; electrically driven AM THz oscillators are not shown yet. | pass_path=False
+am_ane_harvest_ | serves=['HAMCONV1', '#119'] | FAIL for power (1e-7 to 6e-4 of a thermoelectric). KEPT (recapture rule): as a self-powered heat-flux SENSOR feeding Syldrun cooling timing; trickle routed to the stores, losses counted, never over-unity. | pass_path=True
+am_motor_shield_ | serves=['HAMMOTOR1', 'HAMSHIELD1', '#23', '#24', '#161'] | FAIL as magnets or shields: keep the #23 magnets, #24 shielding, #161 maglev, #172 mag-slide, #244-#246 timed magnets on their current materials. AM role there is only the non-polluting SENSOR / memory placed inside 
+sim_q393_route_salinity_gradient_ | serves=['#393', 'HSEASALT1', 'PSEASALT1'] | FAIL as a source at sea unless waste heat already makes the pair (then recapture only, <= that heat) | pass_path=False
+sim_item_INV037_ | serves=['INV037'] | FAIL (family kernels: load / stress) | pass_path=False
+sim_item_HDF1_ | serves=['HDF1'] | FAIL (family kernels: load / stress) | pass_path=False
+sim_item_HPL1_ | serves=['HPL1'] | FAIL (family kernels: load / stress) | pass_path=False
+sim_item_INV-037_ | serves=['INV-037'] | FAIL (family kernels: load / stress) | pass_path=False
+sim_item_INV021_ | serves=['INV021', '#21'] | FAIL (family kernels: load / stress) | pass_path=False
+NOPASS 34
+STRUCT
+sim_item_INV037_ | serves=['INV037'] | FAIL (family kernels: load / stress) | pass_path=False
+sim_item_HDF1_ | serves=['HDF1'] | FAIL (family kernels: load / stress) | pass_path=False
+sim_item_HPL1_ | serves=['HPL1'] | FAIL (family kernels: load / stress) | pass_path=False
+sim_item_INV-037_ | serves=['INV-037'] | FAIL (family kernels: load / stress) | pass_path=False
+sim_item_INV021_ | serves=['INV021', '#21'] | FAIL (family kernels: load / stress) | pass_path=False
+
+D n 25
+-bench-kv-quant-catchnet | bench_reused (long CPU/GPU bench; not re-executed in this loop)
+-bench-learned-recall | bench_reused (long CPU/GPU bench; not re-executed in this loop)
+-bench-recall-mass-ppl | bench_reused (long CPU/GPU bench; not re-executed in this loop)
+-bench-recall-mass-gsm | bench_reused (long CPU/GPU bench; not re-executed in this loop)
+-bench-q57-hybrid-gap-ppl | bench_reused (long CPU/GPU bench; not re-executed in this loop)
+-bench-q57-hybrid-gap-gsm | bench_reused (long CPU/GPU bench; not re-executed in this loop)
+-backfill--laser-compare | needs_sim (kept; covered by the LIB sims named in the registry note)
+-backfill--capsule-fade-dots | needs_sim (kept; covered by the LIB sims named in the registry note)
+-backfill--organizers | needs_sim (kept; covered by the LIB sims named in the registry note)
+-backfill--cooling-straps | needs_sim (kept; covered by the LIB sims named in the registry note)
+sim_item_INV296_ | private track (named only; not run in open files)
+sim_item_INV297_ | private track (named only; not run in open files)
+sim_item_INV298_ | private track (named only; not run in open files)
+sim_item_INV299_ | private track (named only; not run in open files)
+sim_item_INV306_ | private track (named only; not run in open files)
+sim_item_INV307_ | private track (named only; not run in open files)
+sim_item_INV308_ | private track (named only; not run in open files)
+sim_item_INV309_ | private track (named only; not run in open files)
+sim_item_INV310_ | private track (named only; not run in open files)
+sim_item_INV311_ | private track (named only; not run in open files)
+sim_item_INV312_ | private track (named only; not run in open files)
+sim_item_INV313_ | private track (named only; not run in open files)
+sim_item_INV314_ | private track (named only; not run in open files)
+sim_item_INV315_ | private track (named only; not run in open files)
+needs_cmp_buyers_ | queued (recording only; not a loop)
+
+A lowest
+n ranked 2965 numeric 2965
+standing <= 0 45
+standing <= 0.1 46
+standing <= 0.25 64
+standing <= 0.5 1668
+TOP 20 weakest
+0.000 HV2SPKE1 counts={'FAIL': 2} fails=['LIB-sst_heat_90', 'LIB-space_ke_added_90']
+0.000 CHOICE122 counts={'FAIL': 1} fails=['LIB-starship_disposal_92']
+0.000 CHOICE127 counts={'FAIL': 1} fails=['LIB-space_watering_92']
+0.000 CHOICE128 counts={'FAIL': 1} fails=['LIB-space_watering_92']
+0.000 CHOICE137 counts={'FAIL': 1} fails=['LIB-hm_chain_vs_direct_301']
+0.000 CHOICE187 counts={'FAIL': 1} fails=['LIB-al_scrap_fuel_vs_metal_341']
+0.000 CHOICE212 counts={'FAIL': 1} fails=['LIB-hm_cost_per_kWh_301']
+0.000 CHOICE213 counts={'FAIL': 1} fails=['LIB-hm_cost_per_kWh_301']
+0.000 HAMCONV1 counts={'FAIL': 1} fails=['am_ane_harvest_']
+0.000 HAMLINK1 counts={'FAIL': 1} fails=['am_thz_link_']
+0.000 HAMMOTOR1 counts={'FAIL': 1} fails=['am_motor_shield_']
+0.000 HAMSHIELD1 counts={'FAIL': 1} fails=['am_motor_shield_']
+0.000 HBIDICOOL1 counts={'FAIL': 1} fails=['LIB-hbm_stack_thermal_']
+0.000 HDF1 counts={'FAIL': 1} fails=['sim_item_HDF1_']
+0.000 HHMCHAIN1 counts={'FAIL': 1} fails=['LIB-hm_chain_vs_direct_301']
+0.000 HHMCOST1 counts={'FAIL': 1} fails=['LIB-hm_cost_per_kWh_301']
+0.000 HHURDISP1 counts={'FAIL': 1} fails=['LIB-seeding_86']
+0.000 HHURMSL1 counts={'FAIL': 1} fails=['LIB-delivery_86']
+0.000 HHURPLANE1 counts={'FAIL': 1} fails=['LIB-delivery_86']
+0.000 HHURSOLID1 counts={'FAIL': 1} fails=['LIB-impactor_86']

@@ -1,0 +1,66 @@
+{
+ "what": "TRM check replacing the defective 12-wall 1D replay in FORWARD-INVERSE-SONG--r2.json (that proxy peaked at the centre for both sources, spatial_peak_over_mean only 1.924 \u2014 a model defect, not a physics claim). This file is the one to use for dent vs centre gain.",
+ "precedent": "Fink, Physics Today 50(3), 34-40 (1997); Draeger & Fink, PRL 79, 407 (1997): in a time-reversal cavity the field refocuses at the original source. The modal sum sum_n \u03c6_n(x) \u03c6_n(x_s) is the standard completeness argument used here (1-D Dirichlet diameter of an air-filled R=10 m sphere, c=343.2 m/s, linear, lossless except a bandwidth cut).",
+ "results": [
+  {
+   "tag": "center, 40 modes",
+   "x_source_m": 0.0,
+   "N_modes": 40,
+   "kcut": null,
+   "gain_at_source": 38.1189,
+   "gain_at_center": 38.1189,
+   "peak_location_m": 0.0,
+   "spatial_peak_over_mean": 38.1189,
+   "source_is_the_peak": true
+  },
+  {
+   "tag": "dent 0.6R, 40 modes",
+   "x_source_m": 6.0,
+   "N_modes": 40,
+   "kcut": null,
+   "gain_at_source": 37.9742,
+   "gain_at_center": 0.0,
+   "peak_location_m": 5.985,
+   "spatial_peak_over_mean": 37.9742,
+   "source_is_the_peak": true
+  },
+  {
+   "tag": "dent 0.6R, 12 modes (bandwidth-limited)",
+   "x_source_m": 6.0,
+   "N_modes": 12,
+   "kcut": null,
+   "gain_at_source": 11.9557,
+   "gain_at_center": 0.1054,
+   "peak_location_m": 5.89,
+   "spatial_peak_over_mean": 12.0708,
+   "source_is_the_peak": false
+  },
+  {
+   "tag": "dent 0.6R, 40 modes Gaussian low-pass kcut=12",
+   "x_source_m": 6.0,
+   "N_modes": 40,
+   "kcut": 12,
+   "gain_at_source": 14.3177,
+   "gain_at_center": 0.0,
+   "peak_location_m": 5.985,
+   "spatial_peak_over_mean": 14.3177,
+   "source_is_the_peak": true
+  },
+  {
+   "tag": "opposite offset -0.4R, 40 modes",
+   "x_source_m": -4.0,
+   "N_modes": 40,
+   "kcut": null,
+   "gain_at_source": 38.0506,
+   "gain_at_center": 0.0,
+   "peak_location_m": -3.99,
+   "spatial_peak_over_mean": 38.0506,
+   "source_is_the_peak": true
+  }
+ ],
+ "polarity": "Positive (in-phase) and negative (polarity-inverted) replay give the same |p|^2 focus (a global sign does not move the peak). Neutral (no replay) is a rest: gain is zero.",
+ "reading": "With a reasonably complete mode set, the peak sits at the source: a source at the dent is refocused at the dent, not at the cavity centre. A source at the centre is refocused at the centre. Cutting the number of modes or applying a low-pass weight lowers the contrast but does not move the peak off the source in this linear model. Real stone and water absorb, and a pyramid interior is not a high-Q chaotic cavity; the numbers are a check of the PUBLIC idea, not a built device.",
+ "harmful": "Dimensionless linear gain only (peak over spatial mean). Intensity scaling toward cavitation or damage is not in this open file.",
+ "r2_defect": "Do not use source_at_dent_offset_0p6R / source_at_center in FORWARD-INVERSE-SONG--r2.json for a focusing claim. Those came from an incomplete replay proxy that failed to implement modal completeness.",
+ "tier": "the (model check on a PUBLIC precedent)"
+}

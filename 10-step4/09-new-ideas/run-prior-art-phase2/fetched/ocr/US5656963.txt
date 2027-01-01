@@ -1,0 +1,288 @@
+
+
+===== PAGE 1 of 8 =====
+US005656963A
+United States Patent 19 (11) Patent Number: 5,656,963
+Masleid et al. [45] Date of Patent: Aug. 12, 1997
+[S4] CLOCK DISTRIBUTION NETWORK FOR 5,517,136 5/1996 Hants et al. wnonsninninnsnne 326193
+REDUCING CLOCK SKEW SS2L541 5/1996 Okamura caeinnnnnneneinnnne 327292
+[75] Inventors: Robert Paul Masleid; Larry Bryce OTHER PUBLICATIONS
+Phillips, both of Austin, Tex. IBM Technical Disclosure Bulletin, vol. 25 No. 3A Aug.
+1982; pp. 1057-1058.
+(73] Assignee: International Business Machines IBM Technical Disclosure Bulletin, vol. 26 No. 5 Oct. 1983;
+Corporation, Armonk, N.Y. pp. 2377-2378.
+IBM Technical Disclosure Bulletin vol. 35 No. 1A Jun.
+[21] Appl. No.: 525,805 1992; pp. 284-287.
+i IBM Technical Disclosure Bulletin vol. 35 No. 3 Aug. 1992;
+[22] Filed: Sep. 8, 1995 pp. 80-81.
+[51] Int. CLS ennennnmennnennnmen HO3K 19/003 IBM Technical Disclosure Bulletin, vol. 37 No. 6A Jun,
+[52] US. Ch. nsonsnnenne 327/297; 327/292; 327/293; 1994; pp. 349-351.
+327/565; 257/208; 257/786 Primary Examiner—Timothy P. Callahan
+[58] Field of Search .veoovsnnsnsnnomm 327/297, 292, Assistant Examiner—Dinh T. Le
+327/293, 565, 291, 295; 257/786, 208, Attomey, Agent, or Firm—Benman Collins & Sawyer;
+202, 532 Michael A. Davis, Jr.
+156) References Cited (71 ABSTRACT
+US. PATENT DOCUMENTS A clock distribution network for distributing a clock signal
+across a VLSI chip. A H-tree is combined with an x-y grid
+pater oio89 Madey io ei to allow buffering of the clock signal, while minimizing
+i Johansson Ct als serene clock skew across the chip. The H-tree distributes a plurality
+eee Toer aarpemay et a: moms S649 of repower buffer levels above a final repower buffering
+3097437 5/1992 Vet ahs sovmevenewnes 30875 level. The output of the final level are coupled by the x-y
+$214,682 5/1993. Clatk wencrncrssnnnnsvnene 37156 SFI to minimizes clock skew caused by the chip and by
+5,278,873 1/1994 Lowery et al. cnennnneenee 375/118 local loading variations in the circuits.
+5,325,516 6/1994 Blomgren et al. stnmsnsnennee 395/550
+5,453,708 9/1995 Gupta etal. cucrvnsvsernrone~ 326/04 10 Claims, 3 Drawing Sheets
+20 28
+240, 18 3
+26
+ry FINAL hist
+DRIVERS
+24h \
+TREE
+422 7]
+32/7
+24A i] HIRE
+“Ee "ge REPOWER’ “E “E
+BUFFER j
+32C E
+24A.
+24B 24B 24B 248
+
+
+===== PAGE 2 of 8 =====
+US. Patent Aug. 12, 1997 Sheet 1 of 3 5,656,963
+PRIOR ART
+10 12
+14
+B 18 A A 9 16
+j 30A j 30B
+scceccecephcecccsssssl ; by LEVEL
+E j j “Ee 3
+wv Ww vw Ww
+j LEVEL
+30
+eBicssel Biman \LEVEL
+30c $6 g0Dts«é@S 3
+wo oO ow ow
+
+
+===== PAGE 3 of 8 =====
+US. Patent Aug. 12, 1997 Sheet 2 of 3 5,656,963
+LEVEL 4
+LEVEL 3 {
+\ wl
+LEVEL2~ 6 “DP
+pected,
+LEVELI™ af
+PRIOR ART y Dy
+140g Lek
+Y 18
+; >
+; >
+12 “>
+BEE S
+[Chat quote omitted]
+“a>
+
+
+===== PAGE 4 of 8 =====
+US, Patent Aug. 12,1997 Sheet 3 of 3 5,656,963
+20 28
+24a, | 18 ry
+mx 74 FINAL OT OD
+j j DRIVERS ;
+24a, § \ y
+H-TREE 4
+y $22 7
+327
+Li = Lt]
+B BUFFER 4 j
+y 32C y 32D
+24A j
+248 248 248 248
+
+
+===== PAGE 5 of 8 =====
+5,656,963
+1 2
+CLOCK DISTRIBUTION NETWORK FOR FIG. 2 is a block diagram depicting a clock distribution
+REDUCING CLOCK SKEW network of the present invention.
+FIELD OF THE INVENTION DESCRIPTION OF THE INVENTION
+The present invention relates to a system and method for, a - .
+distributing a clock signal across a VLSI chip, and more * __ The present invention relates to an improvement in clock
+particularly to a system and method for providing a low __‘listribution networks. The following description is pre-
+clock skew distribution network. sented to enable one of ordinary skill in the art to make and
+use the invention and is provided in the context of a patent
+Lars ‘Noe pertrman ora le sate i application and its requirements. Various modifications to
+¢ high-performance very large scale integration 10 the preferred embodiment will be readily apparent to those
+(VLSI chips have an internal clock that is a function of an skilled in the art and the generic principles herein may be
+external clock. Associated with the internal clock is an applied to other embodiments. Thus, the present invention is
+internal cycle time. The internal clock cycle time comprises _not intended to be limited to the embodiment shown but is
+several components, such as (1) delays associated with to be accorded the widest scope consistent with the prin-
+storage devices on the chip, (2) clock skew, (3) logic 15 ciples and features described herein.
+evaluation, and (4) signal transmission. Of these four com- an H{-tree network is a conventional method for distrib-
+ponents only the logic evaluation component performs real ting a clock signal to circuits ona VLSI chip. FIGS. 1A and
+ip. FIGS. 1A ani
+work, the other three ‘components are overhead that merely 1B are diagrams illustrating conventional H-trees 10. FIG.
+cycle An internal clock signal is distributed to the 1.4 depicts a classic H. ‘ i
+Clock skew within a chip is the variability in the time that signal received from a primary input 12 on a chip to other
+si internal coc an reaches various _ i the Satan areas of the chip using a network of branching wires 14. The
+main contributors to clock skew are (1) the resistance branching wires 14 are laid out in a hierarchal succession of
+and capacitance Oo louie ooay Variations, (2) H's to form various levels of the H-tree 10.
+device variations an zed loading Variations. ‘As shown, a new level of the H-tree 10 is formed from the
+ik oe has ine Past ese arelatively vat portion terminal points, or tips, of the preceding level of in the
+fon of whe clock, kev ww tothe eyele (eaase: aialty He-tree 10. A three-level H-tree is shown in FIG. 1A, and a
+dramatic four-level H-tree 10 i in FIG. 1B. .
+increased due to both the base technology andto the increase jOurdevel Hiatus 10 is shown in FIG. 48. tn FIG. 1A,
+in typical chip sizes. In addition to clock skew's effect on a 30 MOWever, only the lower quarter of the H-tree 10 is shown,
+circuit's cycle time, the delay between a circuit's external Each tip of an Hin the H-tree 10 includes a repower buffer
+clock and its internal clock in proportion to cycle time has fF Tepowering the clock signal and for distributing the clock
+been increasing, which makes interfacing difficult. Conven-_$ghal © the following level, Repower buffers, 30A. 30B,
+tional techniques for controlling this delay are also limited {1h SP 1.vel of the Ek tree 10 fe called a pre arives batfer 16.
+by clock skew since they rely on sampling the internal clock. 35 7! repower Feta on the final level of the etree 18
+‘ a routing | ivers 18, Disbursing the vers 18 across
+sidlog daaeay leads palin te oad ceca er thg _ the chipinthis fashion spreads the clock distbution burden
+distribution network. These techniques are limited in their “° coaniy load cet, rather than over burdening one large
+effectiveness by both the precision to which they can equal “Yh ‘ional Hutrees 10 ble of deti
+ize loads and distance, and by ignoring the device (both Although conventional H-trees 10 are capal v-
+° castance, a ering the clock signal to all locations on the chip at the same
+transistor and ne) variations. time, H-trees 10 cannot handle cross-chip imbalances of
+Accordingly, what is needed is a system and method for 4. jock: Joad and cross-chip variations of RC transmission
+redneing the ciock ‘skew in a clock disebation network. The “" delays, Ifthe H-tree is correctly tuned, then the clock arrival
+Present invention addresses such a ni time of neighboring circuits will be substantially the same.
+SUMMARY OF THE INVENTION However, for two circuits that are nearby each other, but in
+‘The present invention is a low clock skew clock distri- different branches of the H-tree, any imbalance occurring at
+bation system and method. The system and method com- 50 one clock delivery point will advance or retard the clock
+prises means for accepting a primary clock signal, tree iva time in that area of the chip, producing discrepancies
+‘means for deriving a plurality of separate clock signals from i the clock arrival times of the two circuits. Thus, H-trees
+the primary clock signal where the tree means includes a 10 do not provide a mechanism to correlate the various clock
+plurality of terminal points located on a chip. The system __“Clivery points across the chip to smooth out local imbal-
+and method further comprises repower means for transmit- 55 atices in the clock signal distribution. ;
+ting the plurality of separate clock signals to the plurality of Besides a clock signal, a power signal is also delivered to
+terminal points, and grid means for coupling adjacent ones various areas of chip. A network called an x-y grid is
+of the plurality of terminal points, whereby the plurality of _ typically used to distribute the power signal across the chip.
+clock signals arrive at the plurality of terminal points on the An X-y grid comprises a series of intersecting vertical and
+chip at a uniform arrival time. 6 horizontal wires on the chip connected at the intersections.
+According to the system and method disclosed herein, the The primary disadvantage of the x-y grid is there is low
+present invention smooths local imbalances in the circuits of Skew in the power signal near the areas of the chip where the
+the chip to minimize clock skew. eagelae is connected to ie xy sre ae in
+¢ signal at remote regions of the x-y grid due to ys.
+BRIEF DESCRIPTION OF THE DRAWINGS 65 The x-y grid does, however, provide good local averaging
+FIGS. 1A and 1B are diagrams illustrating conventional __of the arrival times of the power signal at the intersections
+H-trees for distributing a clock signal to a chip. of the grid, since the intersections are interconnected.
+
+
+===== PAGE 6 of 8 =====
+5,656,963
+3 4
+
+‘The present invention is a system and method for com- _ other) which greatly decreases skew due to random device
+bining an H-tree with an x-y grid to provide a distribution _ variations. Finally, the x-y grid 24 eliminates the need to
+network that smooths local imbalances to minimize clock manually or automatically route clocks, and being a much
+skew. To more particularly illustrate the clock distribution more regular structure that can be planned for at the floor-
+network in accordance with the present invention, refer now 5 plan stage and more easily analyzed, will improve skew due
+to FIG. 2 depicting a block diagram of one embodiment of to fewer deviations from ideal routing imposed by other chip
+such a system. The distribution network 20 includes an structures, such as large custom blocks, for example.
+H-tree 22 and an x-y grid 24. The x~y grid comprises a A clock distribution network combining the characteris-
+plurality of horizontal wires 24A, and plurality of intersect- tics of an H-tree and an x-y grid has been disclosed that
+ing vertical wires 24B. The xy grid 24 is used to intercon- 10 controls noise and significantly reduces clock skew in large
+nect the final drivers 26 on the lowest level of the H-tree 22. high-speed VLSI circuits.
+
+According to the present invention, instead of using the Although the present invention has been described in
+H-tree 22 to distribute the clock signal to circuits on a chip —_ accordance with the embodiments shown, one of ordinary
+using final drivers 26, the H-tree 22 is used to distribute the skill in the art will readily recognized that there could be
+clock signal to a x-y grid 24 using the final drivers 26, and 15 variations to the embodiments and those variations would be
+the x-y grid 24 is used to transmit the clock signals from the within the spirit and scope of the present invention. For
+final drivers 26 to the circuits on the chip. example, the x-y grid has been described as connecting final
+
+In operation, a pre-driver buffer 29 drives the clock signal drivers that are horizontally and vertically adjacent to one
+from the primary chip input 28 to a repower buffer 32. The another. The x-y grid, however, may be configured to
+clock signal is then transmitted from the repower buffer 32 ”° connect the final drivers in any geometrical arrangement,
+to four repower buffers, 32A, 32B, 32C, and 32D. After such as connecting diagonally adjacent final drivers, for
+being transmitted from the four repower buffers, 32A, 32B, example. Accordingly, many modifications may be made by
+32C, and 32D, the clock signal is arrives at the sixteen final one of ordinary skill in the art without departing from the
+drivers 26 shown on the third level. spirit and scope of the appended claims.
+
+‘Assuming that the propagation rates of the branching * — What is claimed is:
+wires 14 are uniform, the clock signal arrives simulta- 1. A clock distribution network, comprising
+neously at the final drivers 26, Assuming that the input _a primary input for accepting a primary clock signal;
+capacitance loads of the final drivers 26 are the same, then ee means for deriving a plurality of separate clock
+the clock signal arrives at x-y grid 24 at the same time. The ,, signals from the primary clock signal, the tree means
+present invention therefore eliminates the disadvantage of including
+the x-y grid 24 when used alone, which is that signals do not it is
+seach the intersections of the ards at the sae tine 6: ae al anda went leted ors cp includes
+
+ssuming, however, that one of the final drivers 26 is ality ‘th ‘
+given a higher loading, then the circuits in that segment of y, “™PgWar means for ansmiting the plurality Of separate
+the H-tree 22 will have the clock signal retarded, and the ignals to the plurality of said final drivers; an‘
+
+a sf ra signal 4 X-Y grid for vertically and horizontally connecting all
+clock signal will arrive at the x-y grid at different times. By an f end for ly and y ne
+connecting the x-y grid 24 to the terminal points of the of the plarality of final drivers, such that clock skew
+H-tree 22 to interconnect the final drivers 26, the present across the chip is reduced. oo
+invention averages the timing error over adjacent segments 4g ,. % A network as in claim 1 wherein the primary input
+of the H-tree 22, even though the adjacent segments may be "includes a pre-driver buffer.
+separated by many levels of the H-tree 22. 3. A network as in claim 2 wherein the tree means
+
+‘The clock distribution network of the present invention Comprises @ network of branching wires laid out in a
+
+. ; ime Pres vent hierarchal succession of H's to form various levels.
+offers several improvements over traditional clock distribu- 4. A network as in claim 3 wherein the network of
+tion methods. The use of the H-tree 22 to distribute pre- 45 branching wires forms an H-tree.
+driver buffers 29 decreases localized power supply noise 5. A network as in claim 4 wherein the repower means
+typically found when concentrating large drivers, while still comprise repower butlers.
+maintaining okey “he dematation Estiouting ne re 6. A method for minimizing clock skew when distributing
+minimized, which will improve the transition time of the 50 “neg nul Jock signal to various segments of a chip, the
+clock signal and minimize power dissipation due to overlap prising the steps of:
+current in the final drivers 26. Distribution of the final (a) accepting the external clock signal;
+drivers 26 across the chip eases the problem of power noise (b) deriving a plurality of separate clock signals from the
+when the clock signal switches, and also allows for the use external clock signal using a network of branching
+of larger on chip decoupling capacitors due to the ability to s3 ‘Wires, the network of branching wires forming a first
+effectively distribute them over a much wider area. level and a last level, wherein the last level includes a
+
+‘The x-y grid 24 solves many difficulties when used with Bincality of final drivers; .
+the H-tree 22. The x-y grid 24 creates a virtual plane for the (©) transmitting the plurality of separate clock signals to
+clock system that in itself lessens skew and transition time the plurality of final drivers; and
+degradation due to RC effects. The x-y grid 24 also thereby 60 (4) vertically and horizontally interconnecting all of the
+reduces skew due to local concentrations of loads. without plurality of final drivers with a xy grid to transmit the
+resorting to adding dummy loads that increase chip power. plurality of separate clock signals from the final drivers
+It eliminates hard clock-domain boundaries that are the to the chip.
+source for fast path timing problems between storage _7-Amethod as in claim 6 wherein step (a) further includes
+devices. The x-y grid 24 ties all of the final buffers 26 65 the step of:
+together (and due to the plane effect increases the number of (al) accepting the external clock signal at a primary chip
+batfers that are within one transition time’s RC delay of each input.
+
+
+===== PAGE 7 of 8 =====
+5,656,963
+5 6
+8. A method as in claim 7 wherein step (c) further includes ing wires having a first level and a last level, wherein
+the step of: the last level includes a plurality of final drivers located
+(cl) transmitting the plurality of separate clock signals ona chip;
+using a plurality af repower buffers. . repower means for transmitting the plurality of separate
+ne pet asin claim 8 wherein step (d)furtherincludes * "scx signals to the plurality of final drivers; and
+(d1) coupling the final drivers using an xy grid to smooth a grid comprising intersecting wires forming a plurality of
+local imbalances in the chip and to minimize clock intersections for coupling the plurality of final drivers,
+skew. wherein cach one of the plurality of final drivers is
+10. A clock distribution network, comprising 0 connected to the grid at respective intersection, and
+a primary chip input for accepting a primary clock signal; wherein the grid transmits the plurality of clock signals
+a network of branching wires coupled to the primary chip from the final drivers to the chip.
+input for deriving a plurality of separate clock signals
+from the primary clock signal, the network of branch- setae
+
+
+===== PAGE 8 of 8 =====
+UNITED STATES PATENT AND TRADEMARK OFFICE
+CERTIFICATE OF CORRECTION
+PATENT NO. : 5,656,963
+DATED ; August 12, 1997
+INVENTOR(S) : Masleid, et. al.
+Itis certified that error appears in the above-indentified patent and that said Letters Patent is hereby
+corrected as shown below:
+Title page, item [57], os de
+Inthe - “A Hetree” should read “An H-tree,” “minimizes” should read “minimize’
+Column 3, Line 23: “signal is arrives” should read “signal arrives”
+Signed and Sealed this
+Twenty-first Day of September, 1999
+Q. TODD DICKINSON,
+Attesting Officer Acting Commissioner of Patents and Trademarks

@@ -1,0 +1,7 @@
+""": three more PUBLIC posts the owner linked ( Dec 4 2026). PUBLIC values as stated / checked; nothing else."""
+PUB_T4460U_D=[
+ ('PHILOSOPHYOFPHY-EM-RADIATION-2026-12-04','PUBLIC, NOT the: textbook EM radiation (Purcell 1965) post: light is a field disturbance from an accelerated charge; E and B perpendicular to each other and to propagation; radiation fields ~1/r, intensity ~1/r^2. Background physics only. light field polarization prism trap link','PUBLIC link'),
+ ('KYZOROX-LINKED-CARDS-2026-12-04','PUBLIC, NOT the (post citing The Information, Dec 2): smaller models trained on linked RTX PRO 5500 cards (84 GB, ~1,398 GB/s memory, PCIe 5.0 x16 128 GB/s) vs H200 (141 GB, 4.8 TB/s, NVLink 900 GB/s); the card-to-card link is the bottleneck. Quoted Aug 9 2026 article: DGX Spark 128 GB at 273 GB/s vs RTX PRO 6000 96 GB at 1,792 GB/s. '
+  'interconnect link bandwidth memory bandwidth bottleneck card gpu pc tier superlink bridge per-part crystal','PUBLIC link'),
+ ('NEWS2082680-TSMC-COPOS-2026-12-03','PUBLIC, NOT the (post citing TrendForce): TSMC CoPoS square-panel packaging >75 % area use vs 50-65 % for CoWoS; pilot line 2026, volume 2H 2028, NVIDIA projected first customer. CoPoS reported publicly by TrendForce / MoneyDJ on 2025-06-11 (310 x 310 mm panels); TrendForce 2026-06-17 press release. '
+  'panel packaging glass panel square substrate utilization package tier T4 panel 28','PUBLIC link')]

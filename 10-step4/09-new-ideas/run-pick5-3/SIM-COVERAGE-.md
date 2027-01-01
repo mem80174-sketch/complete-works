@@ -1,0 +1,16 @@
+# SIM COVERAGE — 
+- Registry 675 sims (+12). Needs-sim check: errors none; unserved new keys 0; picks unserved 0; skipped 0; missing 0; needs_sim 0.
+- Tests: **284/284 OK** (270 + 14 in).
+- Combine: 2,401 items, 5,762,400 ordered pairs, 0 skipped, 512 new knobs.
+- Mapping:
+  - PICK--1 -> bench_checklist_
+  - PICK--2 -> claim_decisions_
+  - PICK--3, HSPLIT -> pn5_split_
+  - PICK--4 -> gov_outline_
+  - PICK--5 -> manifold_v3_
+  - HUSONLY -> offering_matrix_us_
+  - HNAMES7, H4860 -> numeral_fix_48_60_
+  - HNARROW, HPARTS82 -> narrowing_, pn2_set_
+  - HPRIORART -> prior_art_screen_
+  - CHOICE--1..5 -> sealed_choices_
+  - all -> adopt_everywhere_

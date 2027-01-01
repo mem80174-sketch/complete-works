@@ -1,0 +1,1884 @@
+                                      1/61
+
+
+                                CONTROL LAYER
+                                     700
+
+
+
+
+LIGHT-DECODED                    MULTI-LANE                    ENERGY CONVERSION
+ HYBRID CORE                     THREE-WAY                       AND RECAPTURE
+      100                      CONVERTER BODY                         500
+                                    300
+
+
+
+
+   COMPUTING PACKAGE, PATHS, CABLES AND ENCLOSURES (incorporated applications)
+                                    20
+
+
+
+                                  SYSTEM 10
+
+
+
+
+                                   FIG. 1
+
+                                2/61
+
+
+
+
+                           SHORTER PATH 104
+INSTRUCTION
+   STORE
+    102
+
+                                              DECODE
+                                               STAGE
+      frequent ops → 104                        110
+
+
+FREQUENCY
+ RANKING
+   108
+
+
+                            LONGER PATH 106
+
+
+
+
+                             FIG. 2
+
+                                  3/61
+
+
+
+       COLOR 1
+
+
+       COLOR 2
+
+
+       COLOR 3
+
+
+                           SELECTOR               BEAM 116     k lit colors
+       COLOR 4             lights k of M
+                                114                          (e.g. 2 of 16)
+
+
+       COLOR 5
+
+
+       COLOR 6
+
+
+       COLOR 7
+
+
+       COLOR 8
+
+
+... M COLOR SOURCES 112
+
+
+
+                          identifiers = C(M, k)
+
+
+
+
+                               FIG. 3
+
+                                      4/61
+
+
+
+                                                         DETECTOR ROW 120
+
+
+
+
+beam 116
+
+
+
+
+            DISPERSIVE ELEMENT 118
+
+
+
+
+                                                    THRESHOLDS
+                                                        122
+
+
+       RE-REQUEST (wrong count)               COUNT CHECK: exactly k lit?
+                126                                    124
+
+
+
+
+                                                DECODED OPERATION
+                                                       128
+
+
+
+
+                                     FIG. 4
+
+                      5/61
+
+
+             DECODED OPERATION
+                    128
+
+
+
+
+             EXECUTION UNIT 130
+
+        SPLIT OVERSIZE / GROW UNDERSIZE
+                       132
+
+
+
+         ADD SUBTRACT MULTIPLY DIVIDE
+                    134
+
+
+
+           DIVIDE BY ZERO → 0 (defined)
+                       136
+
+
+
+THREE-WAY COMPARE → LOWER / EQUAL / HIGHER JUMP
+                     138
+
+
+
+                  LOAD / STORE
+                      140
+
+
+
+
+                   FIG. 5
+
+                                    6/61
+
+
+
+                                           held value
+
+
+
+
+incoming value      COMPARE                differs?      HOLD-UNTIL-CHANGE
+                      144                                    REGISTER
+                                                                142
+
+
+
+
+                                                           FIRE ON CHANGE
+                                                                 146
+
+
+
+
+                 unchanged value: no update, no write energy
+
+
+
+
+                                FIG. 6
+
+                                   7/61
+
+                      TIMED SOURCES 150 (ring)
+
+                                    S7
+
+
+
+     S6                                                             S8
+
+
+
+
+S5                                CORE                                    S1
+                                   100
+
+
+
+
+     S4                                                             S2
+
+
+
+                                    S3
+
+
+
+
+     SLOT SCHEDULE 152: S1 | S2 | S3 | ... (different or smaller slots)
+             AMOUNT 154 per source (larger or smaller)
+
+
+
+
+                               FIG. 7
+
+     8/61
+
+
+
+
+                        DEFLECTING 160
+
+
+
+
+         PREDICTED OVERLAP 156
+
+
+
+
+OPAQUE 158
+
+
+
+
+                       REVERSE PRISM / LENS 162
+
+
+
+
+  FIG. 8
+
+                               9/61
+
+      MASTER PULSED SOURCE 170, EQUAL-LENGTH SPOKES 172
+
+
+
+
+                                170
+
+
+
+
+RECEIVERS 174 with HOLD-UNTIL-CHANGE DESKEW 176; LEARNED OFFSETS 178
+
+
+
+
+                             FIG. 9
+
+                           10/61
+
+
+
+                 MEMORY TOWERS 32 (radial)
+
+
+
+
+                     PROCESSOR SITE
+                        (core 100)
+                            20
+
+
+
+
+SHUTTERS /   ONE-WINDOW-               SPARE   FANLESS
+ CYCLER       EARLY GATE               LANES   COOLING
+   180           182                    184      186
+
+
+
+
+                       FIG. 10
+
+                 11/61
+
+
+
+      HYBRID PUMP (heat + electric)
+                188
+
+
+
+
+ SPIRAL CHANNEL, PUMP, GAUGE, TRAPS
+                 190
+
+
+
+
+FLOOD-GATE MEDIA (gas/liquid/solid/powder)
+                192
+
+
+
+
+REPLACEMENT CHECKS, ONE PER CHANNEL
+               194
+
+
+
+
+  LOCAL FALLBACK FROM HELD VALUES
+                196
+
+
+
+
+              FIG. 11
+
+                       12/61
+
+
+                  CONTROL LAYER
+                       700
+
+
+
+
+                 HYPERVISOR LAYER
+                       200
+
+
+
+
+GUEST        GUEST                GUEST          GUEST
+ 202          202                  202            202
+
+
+
+
+vCORE        vCORE                vCORE          vCORE
+ 204          204                  204            204
+
+
+
+
+             CORE 100 + CONTAINMENT
+                       206
+
+
+
+        cross-guest access: trapped and denied
+
+
+
+
+                     FIG. 12
+
+                                    13/61
+
+
+
+                                 UNIT IDLE?
+                                    212
+
+
+
+                      DECISION: backfill value vs leakage
+                                    210
+
+
+
+
+LEAVE ON + BACKFILL                                         GATE OFF
+
+
+
+
+                              MIXED ADAPTIVE
+
+
+
+
+ BACKFILL QUEUE
+      214
+
+
+
+
+                                FIG. 13
+
+                  14/61
+
+
+
+RULE DEFINITIONS (core, converter, control)
+                220
+
+
+
+        MACHINE PROOF CHECK
+                 222
+
+
+
+           ALL PROOFS PASS?
+
+
+
+               BUILD GATE
+                   224
+
+
+
+  MEASURE PHYSICAL PERFORMANCE
+
+
+
+
+              FIG. 14
+
+             15/61
+
+
+
+
+         HOUSING 302
+
+
+       LANE 304 — ADC 306
+
+       LANE 304 — DAC 308
+
+      LANE 304 — SerDes 310
+
+       LANE 304 — ADC 306
+312                           314
+       LANE 304 — DAC 308
+
+      LANE 304 — SerDes 310
+
+       LANE 304 — ADC 306
+
+       LANE 304 — DAC 308
+
+      LANE 304 — SerDes 310
+
+
+
+
+         FIG. 15
+
+                                 16/61
+
+
+
+
+A            D             S             A            D            S
+
+
+       A            D             S            A            D            S
+
+
+A            D             S             A            D            S
+
+
+       A            D             S            A            D            S
+
+
+A            D             S             A            D            S
+
+
+       A            D             S            A            D            S
+
+
+
+
+    A = analog-to-digital 306 D = digital-to-analog 308 S = SerDes 310
+
+
+
+
+                               FIG. 16
+
+                             17/61
+
+
+
+
+                                              DETECTOR ROW 326
+                                 BEAM 324
+
+
+
+ INPUT
+SIGNAL
+   320
+
+
+ EO CRYSTAL/PRISM 322
+
+
+
+
+TIMED PULSES
+     330
+                                            DIGITAL VALUE
+                                                 328
+
+
+
+
+                        HOLD-UNTIL-CHANGE    LEVEL DOTS
+                               332               334
+
+
+
+
+                          FIG. 17
+
+                18/61
+
+
+
+
+PULSE SOURCE
+     340
+
+
+
+
+  input        SEMICONDUCTOR
+                    GATE
+                     342
+
+
+
+                               SAMPLE
+                                 344
+
+
+
+
+               FIG. 18
+
+               19/61
+
+
+
+
+SOURCE ×1
+   350
+
+
+
+
+SOURCE ×2
+
+                                    358
+                  COMBINER   DET.
+                    354      356
+SOURCE ×4
+
+
+
+
+SOURCE ×8
+
+
+
+AMOUNTS 352
+
+
+
+
+              FIG. 19
+
+                     20/61
+
+
+
+
+CONVERTER BODY                    OUTPUT MONITOR
+     300                               360
+
+
+
+
+                 CONTROL LAYER
+                      700
+
+
+
+
+ CORRECTION                          WARM-UP
+    362                                364
+
+
+
+
+                 HEAT RECAPTURE
+                       366
+
+
+
+
+                  FIG. 20
+
+                 21/61
+
+
+
+
+ SPLITTING       GATE                    REINSTATER
+CONVERTER         372                        374
+    370
+
+
+
+
+    PRISM 376             REVERSED PRISM 378
+
+
+
+                  GATE
+                   372
+
+
+
+
+                FIG. 21
+
+                    22/61
+
+
+         BURST / VOLLEY SCHEDULE 380
+
+
+
+lane 1
+
+
+
+lane 2
+
+
+
+lane 3
+
+
+
+lane 4
+
+
+
+lane 5
+
+
+
+lane 6
+
+
+
+
+                 FIG. 22
+
+            23/61
+
+
+
+
+GRADED-INDEX TAPER 390
+
+
+
+
+                         LENS 392
+
+
+
+
+        FIG. 23
+
+                                    24/61
+
+
+
+
+ANALOG FRONT (reduced)                              LANES ADDED →
+steering + pulses + detectors                     LARGER CONVERTER
+             396                                         304
+
+
+
+
+                                LANES MATCHED →
+                                 MORE EFFICIENT
+
+
+
+
+                                  FIG. 24
+
+              25/61
+
+
+
+HEAT SOURCE (core, converter, rack)
+             502
+
+
+
+     PHASE-CHANGE STORE
+             504
+
+
+                                      LEDGER
+ THERMOELECTRIC HARVESTER               510
+           506
+
+
+
+               SINK
+               508
+                                      CONTROL
+                                       LAYER
+                                        700
+
+
+
+
+          FIG. 25
+
+             26/61
+
+
+
+
+CONDENSER
+   514
+
+
+
+
+                      ICE STORE
+                       (refreeze)
+                          516
+
+
+
+
+ BOILING
+CHAMBER
+   512
+
+
+
+
+            FIG. 26
+
+                   27/61
+
+                   SKY
+
+
+
+
+           RADIATIVE SKIN 520
+
+
+
+
+                ICE STORE
+                    516
+
+
+
+
+night refreeze scheduled by control layer 700
+
+
+
+
+              FIG. 27
+
+                28/61
+
+
+
+
+        CHAMBERED CABLE 532
+LASER                            PV
+ 530                          CONVERTER
+                                 534
+
+
+
+
+                                DATA
+                                 536
+
+
+
+
+             FIG. 28
+
+                            29/61
+
+
+
+
+SUNLIGHT 540
+
+
+                                     CELL A
+                                      544
+
+
+
+
+               PRISM 542
+                                     CELL B
+                                      546
+
+
+
+
+                                     STORE
+                                      548
+
+
+
+
+                           FIG. 29
+
+      30/61
+
+
+
+
+VEHICLE OR CARRIER
+        552
+
+
+
+
+     MOTOR-
+    GENERATOR
+       550
+
+
+
+
+      STORE
+       548
+
+
+
+
+   FIG. 30
+
+    31/61
+
+
+
+ ELECTROLYSER
+      560
+
+
+
+HYDROGEN STORE
+     562
+
+
+
+   FUEL CELL
+      564
+
+
+
+
+                    CATALYTIC
+                 BODY (combustion
+                  where it remains)
+                        566
+
+
+
+
+  FIG. 31
+
+                       32/61
+
+
+
+
+             SUPERCONDUCTING SEGMENT 572
+INNER DOOR                                 PART
+    570
+
+
+
+
+                     COLD STAGE
+                        574
+
+
+
+
+                    FIG. 32
+
+                                         33/61
+
+                 CONTROL LAYER 700: one loop per route (sensor → action)
+
+gravity/flow                                  sensor → learn → act
+
+generator/motor                               sensor → learn → act
+
+combustion                                    sensor → learn → act
+
+battery/fuel cell                             sensor → learn → act
+
+laser                                         sensor → learn → act
+
+photovoltaic                                  sensor → learn → act
+
+resistive                                     sensor → learn → act
+
+thermoelectric                                sensor → learn → act
+
+heat engine                                   sensor → learn → act
+
+recapture                                     sensor → learn → act
+
+conduction                                    sensor → learn → act
+
+convection                                    sensor → learn → act
+
+radiative                                     sensor → learn → act
+
+friction                                      sensor → learn → act
+
+tension                                       sensor → learn → act
+
+phase change                                  sensor → learn → act
+
+magnetic/radio                                sensor → learn → act
+
+
+
+
+                                      FIG. 33
+
+                         34/61
+
+
+
+                      STAGE INPUT
+
+
+
+                          USED
+
+
+
+                 UNUSED REMAINDER
+                        580
+
+
+
+               RECAPTURE ≤ REMAINDER
+
+
+
+
+closed loop: output ≤ input; outside input makes up losses
+
+
+
+
+                     FIG. 34
+
+                         35/61
+
+
+
+
+       METALS                     SEMIS / CRYSTALS / GLASS
+
+
+
+
+POLYMERS / COMPOSITES               SUPERCONDUCTORS
+
+
+
+
+       LIQUIDS                            GASES
+
+
+
+
+      PLASMAS                     GELS / FOAMS / AEROGELS
+
+
+
+
+ PHASE-CHANGE MEDIA                ORGANIC / BIOLOGICAL
+
+
+
+
+                        FIG. 35
+
+              36/61
+
+
+  FETCH (shorter path if frequent)
+              102
+
+
+   COLOR IDENTIFIER (k of M)
+            116
+
+
+ DISPERSE TO DETECTOR ROW
+            120
+
+
+COUNT CHECK → re-request if wrong
+            124
+
+
+      EXECUTE BY RULES
+            130
+
+
+  HOLD-UNTIL-CHANGE WRITE
+             142
+
+
+
+
+          FIG. 36
+
+                                                 37/61
+
+                   OUTSIDE SOURCE 596 (outlet / rack feed / dock / campus tie)
+
+
+
+
+CABLE SEGMENT   SUPERUNIT CELL     LIGHT SOURCE          REGISTERS        CONTROL / STOP   CARRIER
+
+
+
+
+    STORE           STORE              STORE               STORE               STORE        STORE
+
+     592             592                 592                592                 592          592
+
+
+
+                  each unit: OWN POWER UNIT 590 + PLUG-IN 594 to source 596
+
+
+
+                  chambered cable: a store at each segment feeds its emitters and links
+
+
+
+
+                                           segment stores 592
+
+
+
+
+                                               FIG. 37
+
+                     38/61
+
+
+
+SOURCE AVAILABLE? charge store (and from harvest)
+                    596
+
+
+     HOLD; LEDGER 598 records stored energy
+                    598
+
+
+     DIP / PEAK / UNPLUGGED? release to unit
+                      592
+
+
+
+      RECAPTURE ≤ UNUSED REMAINDER
+
+
+
+     DELIVERED = STORED × η (< STORED)
+
+
+
+
+                 FIG. 38
+
+                                          39/61
+
+
+                                     TRIGGER 602
+
+     LIGHT                       RECAPTURED HEAT                             LOCAL STORE
+      604                              606                                    pocket-trigger
+                                                                                  592
+
+
+
+                                THERMAL ACTUATOR
+                                      608
+
+
+                    flint/steel · pyrophoric alloy · pyrite · piezo · pyro
+
+
+                                    SPARK SOURCE
+                                         600
+
+
+
+
+                                        USES 610
+
+  IGNITE FUEL                          MEASURE                                 CONVERT
+(body / reformer)                (prism → detector row)                      (to local store)
+
+
+
+
+                                 SPARK LEDGER 612
+                            out ≤ consumed chem + trigger
+
+
+
+
+                                     FIG. 39
+
+                        40/61
+
+
+
+
+SPARK
+ 600
+
+
+                                                DETECTOR ROW 120
+           DISPERSIVE ELEMENT 118
+
+
+
+
+        EMISSION SPECTRUM → materials present
+
+
+
+
+         SPARK LEDGER 612 · replacement count
+
+
+
+
+                    FIG. 40
+
+                                                  41/61
+
+CELLS 632 IN HONEYCOMB · COOLANT 634 IN CHAMBER WALLS
+                   BATTERY PACK 630
+
+
+ cell             cell            cell           cell           POCKET BUFFER
+                                                                     636
+
+
+          cell           cell            cell           cell
+
+                                                               THERMAL HOLD LOOP
+                                                                      638
+ cell             cell            cell           cell
+
+
+
+
+        LIGHT-READ MONITOR
+           colour lane per cell
+                   640
+                                                                118 → 120
+
+
+
+
+                                          CONTROL LAYER 700
+
+
+
+
+                                                FIG. 41
+
+                                          42/61
+
+                                       LATCH 660
+
+
+ SNAP-THROUGH                         BIMETAL / SMA                              FLEXURE
+    bistable                            self-moving                              one piece
+
+
+
+
+MAGNETIC DETENT                         FLOW FLAP                             RATCHET / PAWL
+                                        exhaust only                             one-way
+
+
+
+
+                  LAYERS: laminate · bimetal/trimetal · composite · graded
+                    LINING: spreader · light coating · liquid-metal contact
+
+
+
+
+                                      FIG. 42
+
+                                    43/61
+                      moved by heat · light · flow · contact
+
+                              BISTABLE LATCH
+                                    662
+
+
+
+
+POCKET STORE   STRIKER → SPARK                  POLARIZER GATE   CONTACT (no drop)
+    592              664                             666              668
+
+
+
+
+                                  DIODES 670
+                     electrical · optical isolator · thermal
+
+
+
+
+                         LEDGER: out ≤ in (no gain)
+
+
+
+
+                                FIG. 43
+
+                                                 44/61
+
+
+
+
+                                    CABLE / UNIT CHAMBERS
+
+
+
+
+SUCTION       VALVE               HARD VACUUM                    VALVE                IONIZED AIR   SUCTION
+  680          686                    682                         686                     684         680
+
+
+
+
+          suction at several points · hard vacuum for light paths and stores · ion wind at ~1 atm
+
+
+
+
+                                              RESERVOIR
+                                                 688
+
+
+
+
+                                            FIG. 44
+
+                 45/61
+
+
+          CONTROL LAYER 700
+
+
+
+
+      PUMP DOWN RESERVOIR 688
+
+
+
+
+ POCKET-TRIGGER BURST via VALVES 686
+
+
+
+
+ZONE RULES: no HV near breakdown minimum
+   no ignition with hydrogen · ozone limit
+
+
+
+
+    LEDGER: flow work ≤ pump + emitter
+
+
+
+
+      HEAT → RECAPTURE (capped)
+
+
+
+
+              FIG. 45
+
+                                                46/61
+
+                                             FOAMS 690
+
+
+      FOAM-CORE PANEL                                                      OPEN-CELL METAL FOAM
+      in hard-vacuum zone                                                   + coolant (suction zone)
+               692                                                                    694
+
+
+
+
+          FOAMING PUMP                                                           BATTERY PACK 630
+air + liquid → mesh → bubble cells                                               surrounded by foam
+                696                                                                     690
+
+
+
+
+                            liquid foam only at ~1 atm · away from ionizers
+                             clear foam diffuses test light (not signal paths)
+
+
+
+
+                                            FIG. 46
+
+                                 47/61
+
+
+             RACK / CABLE FACE WITH POCKETS 720
+
+
+
+
+                                                                 OUT-POCKET CELL 632
+
+
+
+
+EMPTY   FILLED            FILLED + SEALED                SOLID
+
+
+
+
+             heat buffer · insulation (vacuum) · battery seat
+                  half sphere = 2× area over footprint
+
+
+
+
+                            FIG. 47
+
+                                                  48/61
+                                         VORTEX ELEMENTS 730
+
+
+  SWIRL ELEMENT                             SHEDDING METER                             CYCLONE
+
+
+
+
+    VORTEX TUBE                            VORTEX-RING BURST
+(cold / hot → recapture)
+
+
+
+
+                      COOLING METHODS FROM ROCKETRY AND HEAT SHIELDS
+
+
+          REGENERATIVE WALL                                            TRANSPIRATION / FOAM WALL
+
+
+
+
+            HEAT-SHIELD SKIN                                                 SPACE RADIATOR
+           honeycomb filled cells
+
+
+
+
+                              no energy gain: vortex moves and separates energy
+
+
+
+
+                                               FIG. 48
+
+                                             49/61
+                                        STRUCTURES
+
+
+     GRADED SPREADER                                                  PCM IN METAL FOAM
+   AlN + Cu pillars + BAs skin                                                742
+              740
+
+
+
+
+     GRADED FOAM WALL                                                  LAMINATED LATCH
+           744                                                             with lining
+
+
+
+
+METASURFACE → DETECTOR ROW                                         THERMAL / ACOUSTIC / EM
+            746                                                      METAMATERIAL SKINS
+
+
+
+
+                          effective k between series and parallel bounds
+
+
+
+
+                                         FIG. 49
+
+                                          50/61
+                       ACCELERATOR PRINCIPLES (low power)
+
+
+
+  RESONANT CAVITY                                                FOCUSING / STEERING LENS
+release at pocket trigger                                               ion-wind flow
+          750                                                                752
+
+
+
+
+      BUNCHER                                                    SUPERCONDUCTING CAVITY
+    pulses or bursts                                                   on cold stage
+          754
+
+
+
+
+                    outside facilities: ion implantation, beamline testing
+                          of the structures (making / measuring)
+
+
+
+
+                   ledger: cavity out ≤ stored; focusing adds no energy
+
+
+
+
+                                      FIG. 50
+
+                                       51/61
+                  BAIT LAYER 760 OF CONTROL LAYER 700
+
+
+  DECOY CREDENTIALS                                                   DECOY DATA
+         762                                                             762
+
+
+
+
+DECOY SERVICES / TARPITS                                     DECOY HARDWARE PORTS
+         762                                                          762
+
+
+
+
+   DECOY LIGHT LANES                                         DECOY MEMORY REGIONS
+          762                                                         762
+
+
+
+
+DECOY ENERGY POCKETS                                       MARKED LIST (legit not flagged)
+         762
+
+
+
+
+                   placed across cables, units, racks, stores, core
+
+
+
+
+                                  FIG. 51
+
+                   52/61
+
+
+            BAIT 762 TOUCHED
+
+
+
+
+            RECORD BEHAVIOR
+
+
+
+
+ FINGERPRINT (timing · sequence · spread)
+
+
+
+
+ISOLATE IN ENCLOSURE · STAMP · FOLLOW
+
+
+
+
+           EXPOSE TO OWNER
+
+
+
+
+           ROTATE / FADE BAITS
+
+
+
+
+ defensive only: no action outside the system
+
+
+
+
+               FIG. 52
+
+                                          53/61
+
+                                  STACK CHANNEL 770
+
+                                                                              HIGH OUTLET
+                                                                                 lee side
+                                                                                   774
+
+
+
+
+PRESSURE-RELIEF FLAP                                                    VENT FLAPS (self-moving)
+        778                                                                      776
+
+
+                                        warm air rises
+
+
+
+                                                                         THERMOSIPHON LOOP
+                                                                              no pump
+                                                                                780
+
+
+
+
+     LOW INLET
+      wind side
+         772
+
+
+
+
+                  moves air only from existing differences; fan backup kept
+
+
+
+
+                                      FIG. 53
+
+                                                     54/61
+                                            NOSE-LIKE INLET 790
+
+
+
+
+air in
+         HAIR ARRAY   CILIA CONVEYOR    STICKY TRAP
+                                                SWIRL CHANNEL (warm/humidify)
+                                                                       SENSOR ARRAY   PURGE BURST
+             792             794            796            798                800         802
+
+
+
+
+                                             CONTROL LAYER 700
+
+
+
+
+                                workload placement · safety alarms · bait layer 760
+
+
+
+
+                                                 FIG. 54
+
+                                          55/61
+
+
+
+OUTSIDE SOURCE
+      816                  TX
+                           810
+
+
+                       link 814 (short gap)       CHAMBER / CABLE / BOARD WALL
+
+
+
+                                        RX                            LOCAL STORE
+                                        812
+
+
+
+
+                                        TX                                  RX
+                                        810                                 812
+
+
+
+
+                 CONTROL LAYER 700: power caps · loss heat reuse
+
+
+
+
+                                     FIG. 55
+
+                                             56/61
+                                      UNIFIED CELL 820
+
+                                                                  tiled: board / rack / room
+
+
+core/converter lanes
+  chamber + store
+    vents · zones
+foam · pockets · swirl
+nose inlet · power link
+     bait · agent
+
+
+
+
+                                                                 shrunk: chip / board
+
+
+
+
+      SCALING RULES 822: S/V and R ∝ 1/L · stack ∝ h · shedding ∝ 1/D · gap ∝ size
+
+
+
+
+                    folded back into each arrangement at chosen size and shape
+
+
+
+
+                                         FIG. 56
+
+                                          57/61
+
+PRESSURIZED CHAMBER / CAPSULE
+
+
+
+
+ FIELD COMPRESSION STORE                                  PULSE COMPRESSOR
+           830                                                   832
+
+
+
+
+  POLARITY REVERSER (+ / −)                                  LOW-LOSS PATH
+            836                                                   834
+
+
+
+
+                      energy out ≤ energy in · losses recovered as heat
+
+
+
+
+                                      FIG. 57
+
+                           58/61
+                BREATHABLE SKIN 840
+
+
+
+
+                    HYDROGEL LAYER
+                         848
+
+
+
+       VAPOR-PERMEABLE LIQUID-PROOF LAYER
+                      844
+
+
+
+                     WICKING LAYER
+                          842
+
+
+
+PORE                                                       PORE
+ 846                                                        846
+
+
+
+
+         UNIT / CABLE / RACK / BATTERY FACE
+
+
+       vapor out · liquid kept out · pores open when hot
+
+
+
+
+                      FIG. 58
+
+                59/61
+           FORM TILE BODY
+
+
+         LAMINATE / CUT FLAPS
+
+
+EMBED CHAMBERS · STORES · CELLS · FILL
+
+
+           POCKETS · FOAM
+
+
+   BREATHABLE / HYDROGEL LAYERS
+
+
+      HAIR · CILIA · SENSOR ARRAY
+
+
+          COILS / ANTENNAS
+
+
+         STACK / VENT PATHS
+
+
+        BAITS · CONTROL AGENT
+
+
+        SIZE BY SCALING RULES
+
+
+         SELF-TEST, THEN TILE
+
+
+         METHOD OF MAKING
+
+
+
+
+            FIG. 59
+
+                                              60/61
+outside power + comm lines                                         BUILDING
+
+   SHARED ENTRY
+       858                                 RELAY                   RELAY        RELAY
+                                            854                     854          854
+
+
+
+
+                                                                                HOTSPOT
+                                                                                  856
+                                              RECEIVER
+                                                852
+
+
+
+
+                                              SPLITTER                        RF HARVESTER
+                                                850                                860
+
+
+
+
+                                         DATA                 STORE             SENSORS
+
+
+
+
+                             harvested + data ≤ received · exposure caps
+
+
+
+
+                                          FIG. 60
+
+                                             61/61
+                                     EYE-LIKE SENSING
+
+
+                                          IRIS                       LENS                 LAYERED DETECTOR
+                                          872                         874                        876
+
+
+
+                                                                                           BACK REFLECTOR
+COMPOUND ARRAY 870                                                                               878
+
+
+
+
+   POLARIZATION + MULTI-BAND                                               INFRARED PIT
+              880                                                              882
+
+
+
+
+          EYELID WIPER                                                       FLUID FILM
+               884                                                              886
+
+
+
+
+                     light lanes · core · inlets · racks · inspection in making
+
+
+
+
+                                         FIG. 61

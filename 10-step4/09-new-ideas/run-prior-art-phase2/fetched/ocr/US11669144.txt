@@ -1,0 +1,530 @@
+
+
+===== PAGE 1 of 38 =====
+US011669144B2
+az United States Patent (10) Patent No.: US 11,669,144 B2
+McNamara et al. (45) Date of Patent: *Jun. 6, 2023
+(54) METHODS AND SYSTEMS FOR (56) References Cited
+DISTRIBUTED POWER CONTROL OF © pares : .
+FLEXIBLE DATACENTERS U.S, PATENT DOCUMENTS
+. : 5 5,142,672 A $1992 Johnson etal
+(71) Applicant: LANCIUM LLC, Houston, TX (US) $367,669 A 11/1994. Holland et al
+(72) Inventors: Michael T. McNamara, Newport (Continued)
+Beach, CA (US); David J. Henson, “ORE! SNE DOCUMENTS
+Houston, TX (US); Raymond E. Cline, FOREIGN PATENT DOCUMENTS
+J, Houston, TX (US) oN 1o1so3148. A 82010
+oN 102188382 A 92011
+(73) Assignee: LANCIUM LLC, Houston, TX (US) (Continued)
+(*) Notice: Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35 OTHER PUBLICATIONS
+US. 154(b) by 0 days. Advisory Action dated Nov. 13, 2020 for U.S. Appl. No. 16/529,360,
+This patent is subject to a terminal dis- filed Aug. 1, 2019, 182 pages.
+claimer. (Continued)
+(21) Appl. No.: 17/692,636 Primary Examiner —Nitin C Patel
+(74) Attorney, Agent, or Firm — Barnes & Thornburg
+(22) Filed: Mar. 11, 2022 LLP
+(65) Prior Publication Data (57) ABSTRACT
+US 2022/0197363 Al Jun. 23, 2022 A distributed power control system is provided. The system
+can include a datacenter and a remote master control system.
+Related U.S. Application Data The datacenter can include (i) computing systems, (ii) a
+(63) Continuation of application No. 17/328.275, fled on Pebind-the-meter power input system configured t¢ receive
+May 24, 2021, now Pat. No. 11,275,427, which is a Power from a behind-the-meter power source and deliver
+‘Continued power to the computing systems, and (iii) a datacenter
+(Continued) control system configured to control the computing systems
+61) Incl and the behind-the-meter power input system. The remote
+Go6r 1/00 (2006.01) ‘master control system can be configured to issue instructions
+GOOF 13234 (019.01) to the datacenter that affect an amount of behind-the-meter
+" power consumed by the datacenter. The datacenter control
+- (Continued) system can receive, from a local station contro! system
+(52) U.S. CL. — configured to at least partially control the behind-the-meter
+CPC vnenennee GOOF 1/3234 (2013.01); GO6F 1/324 power source, a directive for the datacenter to ramp-down
+(2013.01); GO6F 1/329 (2013.01); GO6F power consumption, and in response to receiving the direc-
+1/3287 (2013.01); GO6F 1/3296 (2013.01) tive, cause the computing systems to perform a set of
+(58) Field of Classification Search predetermined operations correlated with the directive.
+None
+See application file for complete search history 21 Claims, 13 Drawing Sheets
+440 Grip OPERATOR 400
+y
+410 1-445 id
+430 \ 415
+‘\ LOCAL STATION 2 200
+CONTROL SYSTEM j
+~~ fee
+4
+t
+REMOTE MASTER DATACENTER 8-T-M POWER 1
+CONTROL SYSTEM 7 4 | CONTROL SYSTEM S INPUT SYSTEM | |
+¢ 425 | N 435 ’ 1
+420 | 220 210 |
+Lo ~-~~--~-~-~~~~~~~~-~~-~
+
+
+===== PAGE 2 of 38 =====
+US 11,669,144 B2
+Page 2
+Related U.S. Application Data 1093117 B2 22021 Shoemaker
+11,0165 52021 Henson et
+continuation of application No. 16/132,092, filed on 110164458 B2 $2021 MeNamara et al
+Sep. 14, 2018, now Pat. No. 11,016,553. 11,016,553 B2_— $2021 MeNamara et al
+11,025/060 B2 6/2021. McNamara et al
+(51) Int. Cl. 11,031,787 B2 6/2021 McNamara et al.
+11,031'813 B2 6/2021 MeNamara et al
+nay (019.01) 10423948 BL 62021 MeNamara etal
+GOGF 1/3296 (2019.01) 11,128,165 B2 9/2021 McNamara et al.
+GOOF 1/324 (2019.01) 11,163,280 B2 11/2021 Henson et al
+GO6F 1/3287 (2019.01) 11,194,150 B2 12/2021. Baba
+11,256,320 B2 2/2022 McNamara et al.
+sc 11275427 B2_ 3/2022. MeNamara et al
+66) References Cited 11,397,999 B2 7/2022 MeNamara et al
+11431,195 B2 82022 MeNamara etal
+US. PATENT DOCUMENTS 11,537)183 B2 12/2022 Lewis et al
+20020158749 Al 10/2002 Ikeda et al
+eee Bt Stor Cake 2003/0037150 A 2/2003 Nakagawa
+288, y 2003/0074464 Al 42003. Bohrer etal
+6,633,823 B2 10/2003. Bartone et al. x
+6.693.823 B2 102003 Bartone ot 20040117330 Al 6/2004 Ehlers et al
+Coes'see BL 80d Smid otal 2005/0005528 Al 1/2005 Brault et a.
+785,592 BIB 20050034128 Al 2/2005 Nagashima etal
+7.143.300 B2 11/2006 Peter otal 2005/0154499 Al 7/2005 Aldridge et al.
+2278273 BL 10/2007 Whitted et ab 200510203761 Al 9/2005 Barr et al
+376.851 B2 5/2008 Kim 2006/0059772 Al 3/2006 Brault et al
+7.647.516 B2 1/2010 Ranganathan et al. 20060161765 AL 7/2006 Cromer et al
+7.702.931 B2 4/2010. Goodrum etal 02 x
+7702931 B 42010 Goodrum ¢ 2006/0253675 Al 11/2006 Johannes Bloks
+hide 7 3 jan et 2007/0067657 Al 3/2007 Ranganathan et al.
+7861-102 BL 122010 Ranganathan etal. 200710228837 Al 102007 Nielsen ct al
+To2131S B2 42011 Langgood et al. 20080000151 Al 1/2008 Houvweling et al
+7970.561 B2 2011 Phifer 20080030078 Al 2/2008 Whitted etal
+001403 B2 8/2011 Hamilton et a 20080094797 Al 4/2008. Coglitore et al.
+8,006,108 B2 8/2011 Brey et al. 2008/0238195 Al 10/2008 Shaver et al.
+8214843 Bz 72012 Boss etal. 300910012523 AL "12009 Rute a
+260 2018 Knapp et al 2009/0055665 Al 2/2009 Maglione et al
+aes 3 2a Gosetty 4 al 2009/0070611 Al 3/2009 Bower, III et al.
+447.993 B25 iene etal 30090078401 Al 3/2009 Cichanowicz
+8571,820 B2 102013 Pfeifer 3005/0080595 Al 42009 Brey et al.
+8,677,123 B2 1/2014 Jain et al 2009/0216910 Ai §/2009 Duchesneau
+8,639,392 B2 1/2014 Chassin 2009/0235097 Al 9/2009 Hamilton et al.
+87000929 BI 4/2014. Weber et al 201000058350 Al 32010. Boss ct
+F19923 BY $2014 Knap et al 2010/0211810 Al 8/2010 Zacho
+8 719.223 B2 5/2014 Knapp eta 20100235004 Al 92010 Thind
+8789.061 B2 7/2014 Pavel etal 20100280675 Al 11/2010 Tate, J. et al
+8,799,690 B2_— 8/2014 Dawson et al 20100328849 Al 122010 Ewing et al
+8,839,551 B2 9/2014 Swann 20100333113 Al 122010 Johnson et al
+9,003,211 B2 4/2015 Peiffer 20110072289 AL 3/2011 Kato
+9.003.216 B2 42015 Sankar tal. 20110280982 Al 112011 Jain
+$2681 BZ 52015 Aasheim eta 2011/0316337 Al 12/2011 Pelio etal
+027. 2015 etal 201200000121 AL 1/2012. Swann
+9443.92 B2 912018 Ducheanean 2012/0032665 Al 2/2012. Shaver, II et al.
+sees BS 0k ean 20120072745 Al 3/2012 Ahluwalia et al
+218,035 B2 12/2015 2012/0109705 Al 5/2012 Belady et al
+Soares be Sable ey eae 20120300524 Al 11/2012 Formage et al.
+282.02: 034 2012 Kuriyama
+Sate bs sane Bates zorzonge7! AL 122012 Kunyama,
+9842231 B2 12017 Khan etal Planet] Al gadis hive
+91552934 B2 1/2017. Boldyrev et a soisio0oe401 Al ‘12013 Shan
+9.618991 BL 4/2017 Clidaras etal 0130007815 Al L013. Shaw et al
+645,596 BL 5/2017 Lee etal. y
+3688 696 Bos Lee 2013/0054987 Al 2/2013. Pfeiffer et al.
+setts Be TeamkG Nitkah eat pisces) A 32013 Xiao tal
+10,033.210 B2 7/2018 Peterson etal SoLMltiaod AL SA0I3 Hyper ef al
+10,250,039 B2_ 4/2019 Wenzel et al Al 52013. Ser
+40,250,039 B2 42019 Wenzel ct 201300117621 AL 5/2013 Saraiya etal
+Cee ae ee aa poroisnigs AL 72013 Snih al
+10,367,535 B2 7/2019 Corse et al. 2013/0328395 Al 122013. Krizman et al
+10444818 BI 102019 McNamara et al. : xold Ka
+10,452532 B2 10/2019 MeVay etal 30140150336 Al 62014. Houwel
+10,497,072 B2 12/2019 Hooshmand et al j sold babe.
+10,608.43 BI 3/2020 McNamara et al 2O1A/OLBOERS Al 62014 Forbes, I
+lots BL 42020 Mewar gt ar 201410365402 Al 122014 Belady et al
+10,637,353 B2 4/2020 Ohyama et al 20140579156 AL 122014 Kamel etal
+10,709/076 B2 7/2020 Pham 20150012113 Al 1/2015 Celebi
+10:795428 B2 102020. Walsh 20150121113 AL 4/2015 Ramamurthy et al
+10,822,992 B2 11/2020. Spears 2015/0155712 AL 62015 Mondal
+10,857;899 BI 12/2020 McNamara et al 2015/0212122 Al 7/2015. Sobotka et al.
+10,862:307 B2 12/2020 Cavness et al 2015/0229227 Al 8/2015 Aeloiza et al.
+10,873,211 B2 12/2020 McNamara et al 20150277410 AL 102015 Gupta et al.
+
+
+===== PAGE 34 of 38 =====
+US 11,669,144 B2
+29 30
+
+In an example embodiment, the remote master control computing systems 100, and perhaps also for the computing
+system 420 can determine that a reduced power generation _ systems 100 to disconnect form any network(s) to which the
+condition has been met. In response to determining that the computing systems 100 are connected. Other predetermined
+reduced power generation condition has been met, the operations are possible as well.
+remote master control system 420 can generate and send, to s However, in other scenarios, it may be desirable and
+the datacenter control system 220 (and thus the datacenter _ feasible to more slowly ramp down power consumption. As
+control system 220 can receive from the remote master such, the first set of predetermined operations could include
+control system 420), a first operational directive for the computational operations that can result in a more gradual
+flexible datacenter 200 to ramp-down power consumption. ramp-down of power consumption by the computing sys-
+In response to receiving the first operational directive, the 10 tems 100.
+datacenter control system 220 can cause (e-g., issue instruc- For example, the first set of predetermined operations can
+tions to) the computing systems 100 of the flexible datacen-__include reducing a computational speed of the computing
+ter 200 to perform a first set of predetermined operations _ systems 100. More particularly, the first set of predetermined
+correlated with the first operational directive. Particularly, operations can include reducing a computational speed of
+the first set of predetermined operations can include any one 15 the computing systems 100 to be at a predetermined rate.
+or more predetermined operations that result in reduced Additionally or alternatively, as another example, the first
+consumption of the behind-the-meter power by one or more __set of predetermined operations can include the computing
+‘of the computing systems 100. Examples of such predeter- systems 100 (i) completing one or more computational tasks
+mined operations will be described in more detail below. _(€., blockchain hashing functions or other data processing
+
+As noted above, the reason for the remote master control 20 related to or unrelated to blockchain) that the computing
+system 420 directing the flexible datacenter 200 to ramp- systems 100 are currently performing or scheduled to per-
+down power consumption can be that there has been a form and (ii) ramp-down power consumption and enter into
+reduced generation of behind-the-meter power by the a reduced-power state of operation. As a more particular
+behind-the-meter power source 1002, which can occur for example, the first set of predetermined operations can
+any number of reasons such as those described herein. As 25 include the computing systems 100 completing the one or
+such, the first operational directive can be associated with a more computational tasks within a period of time (e.g., ten
+reduced power generation condition of the behind-the-meter minutes). The period of time can be determined by the
+power source. The reduced power generation condition can datacenter control system 220, specified by the remote
+be associated with a current or expected reduction in avail- master control system 420 in the first operational directive,
+able behind-the-meter power below a predetermined avail- 30 or otherwise conveyed to the datacenter control system 220
+ability level. For example, if the amount of available behind- to in turn convey to the computing systems 100. Further, the
+the-meter power has dropped below a predetermined period of time can vary depending on the condition that
+availability level (e.g., 10 MW) or is expected (e.g., pre- triggers the first operational directive to be sent. If there is,
+dicted using any forecasting algorithm or technique an emergency where the available behind-the-meter power
+employed by the remote master control system 420) to fall 35 has dropped below a particular threshold or the extent of
+below the predetermined availability level (e.g., currently at__reduction exceeds a particular extent, the period of time may.
+20 MW, and forecasted to drop below 10 MW), the remote _be shorter (e.g., two minutes) than in other scenarios in
+master control system 420 can direct the datacenter control which it is feasible to take more time to complete compu-
+system 220 to ramp-down power consumption by the flex- tational tasks.
+ible datacenter 200. Additionally or alternatively, a ramp- 40 Additionally or alternatively, as another example, the first
+down condition could be detected if the current or expected _set of predetermined operations can include the computing
+extent of reduction of available behind-the-meter power systems 100 completing less than an entirety of any one or
+exceeds a predetermined amount (e.g.. a drop of 10 MW). more of the one or more computational tasks that the
+Additionally or alternatively, a ramp-down condition could computing systems 100 are currently performing or sched-
+take any of the other forms discussed above. 45. uled to perform. In particular, the first set of predetermined
+
+It should be understood that the reason for directing the operations can include the computing systems 100, before a
+flexible datacenter 200 to ramp-down power consumption _ given computational task has been completed, (i) complet-
+can relate to behind-the-meter power availability, but can be ing a portion of the computational task, (ii) communicating
+a reason different from a current or expected reduction in to the datacenter control system 220 a result or results of the
+available behind-the-meter power. Further, it should be so completed portion of the computational task, and then (iii)
+understood that other conditions could be taken into con- _ramp-down power consumption and enter into a reduced-
+sideration in addition to or alternative to conditions related power state of operation. In some embodiments, this
+to power availability, such as economic conditions. (How- example predetermined operation can involve the comput-
+ever, in some embodiments, the remote master control ing systems 100 determining a point (or reaching a prede-
+system 420 might only monitor behind-the-meter power 55. termined point specified by the first operational directive or
+availability conditions.) by a command from the datacenter control system 220)
+
+As further noted above, performance of the first set of where the computing systems 100 can stop performing the
+predetermined operations can result in the computing sys- computational task and then completing the computational
+tems 100 reducing consumption of behind-the-meter power. task up to that point. For instance, if the computing systems
+In some scenarios, it may be desirable for the computing 60 100 has a certain amount of data to process, the computing
+systems 100 to quickly (e.g, as soon as possible, and/or systems 100 can stop alter half of the data has been
+within a predetermined period of time) stop performing any processed and send the processed data to the datacenter
+computational operation that the computing systems 100 are control _system 220. Additionally or alternatively, this
+currently performing, and perhaps also to quickly turn off example predetermined operation can involve the comput-
+and disconnect from any network(s) to which the computing 65 ing systems 100 communicating, along with the result of the
+systems 100 can be connected. In these scenarios, the first. — completed portion of the computational task, an indication
+set of predetermined operations could include turning off the of the stopping point, so that the computational task can be
+
+
+===== PAGE 35 of 38 =====
+US 11,669,144 B2
+31 32
+
+resumed by the same computing system(s) or different system 210 to reduce the power delivered to the computing,
+computing system(s) at the stopping point. Other variations _ systems 100. ‘This reduction by the behind-the-meter power
+of this example predetermined operation are possible as input system 210 can be performed before performance,
+well. during performance, or after performance of the first set of
+
+Additionally or alternatively, as another example, the firsts predetermined operations by the computing systems 100.
+set of predetermined operations can include the computing Thus, two different forms of power control can be advan-
+systems 100 reducing a load factor or other factor that tageously employed: controlling the computing systems 100
+defines an extent of energy usage by the computing systems to reduce the amount of power that the computing systems
+100, thereby reducing power consumption. For example, the 100 pull, and controlling the behind-the-meter power input
+first set of predetermined operations can include having the 10 system 210 to push less power to the computing. systems
+computing systems 100 reduce a load factor to a predeter- 100.
+mined load factor, such as reducing to a 50% load. At some point before, during, or after the datacenter
+
+In some embodiments, the first set of predetermined control system 220 receives the first operational directive
+operations can be selected based on other power-related and causes the computing systems 100 to perform the first
+decisions. For example, if there are ten computing systems 15 set of predetermined operations, the datacenter control sys-
+at the flexible datacenter 200 and a 10% decrease in power _ tem 220 can receive from the remote master control system
+consumption is desired, the datacenter control system 220 420 a second operational directive generated by the remote
+can either (i) cause one of the ten computing systems to turn _ master control system 420. The second operational directive
+off and stop consuming power or (ii) cause each of the ten can be in some way associated with an existing or antici-
+computing systems to reduce its respective power consump- 20 pated situation in which ramping up power consumption by.
+tion by 10%. Thus, performance of the first set of predeter- the flexible datacenter 200 would be desirable or would not
+‘mined operations can at times result in one or more, but not likely have a negative impact. In some embodiments, the
+all, of the computing systems 100 being tumed off, or can second operational directive can be associated with a non-
+result in all of the computing systems 100 reducing its reduced power generation condition of the behind-the-meter
+respective power consumption by a predetermined amount, 2s power source 1002. For example, the non-reduced power
+which could be specified by the first operational directive or generation condition could indicate that there is a current or
+dynamically determined by the datacenter control system expected increase in available behind-the-meter power
+220 in response to receiving the first operational directive. above a predetermined availability level. The non-reduced
+
+The first set of predetermined operations can include other power generation condition could take additional or alter-
+operations as well, such as any of the operations described 30 native forms as well. (For instance, the flexible datacenter
+with respect to other Figures herein in relation to ramp-down 200 might not ramp-up power consumption even if there is
+conditions. fan increase or an excess of available behind-the-meter
+
+As noted above, in some embodiments, the first set of power.) Additionally or alternatively, conditions other than
+predetermined operations can be selected based on other non-reduced power conditions could in some way contribute
+power-related decisions. For example, if there are ten com- 35 to the second operational directive being sent to the data-
+puting systems at the flexible datacenter 200 and a 10% center control system 220.
+decrease in power consumption is desired, the datacenter In any event, the second operational directive can be an
+control system 220 can either (i) cause one of the ten operational directive that indicates to the flexible datacenter
+computing systems to tun off and stop consuming power or _200 that the flexible datacenter 200 is permitted to ramp-up
+ii) cause each of the ten computing systems to reduce its 40 power consumption. In some embodiments, the flexible
+respective power consumption by 10%. Thus, performance datacenter 200 might be configured such that it cannot
+of the first set of predetermined operations can at times result ramp-up power consumption by the computing systems 100
+in one or more (but possibly not all) of the computing the flexible datacenter 200 without permission from the
+systems 100 being turned off to achieve a desired power remote master control system 420 (and/or from the local
+consumption reduction, or can result in all of the computing 45_ station control system 410), although in other embodiments,
+systems 100 reducing its respective power consumption by the flexible datacenter 200 might not be configured in this
+a predetermined amount, which could be specified by the way.
+first operational directive or dynamically determined by the Furthermore, the datacenter control system 220 can be
+datacenter control system 220 in response to receiving the configured such that, upon or after receipt of the second
+first operational directive. 50 operational directive (and, in some embodiments, in
+
+The remote master control system 420 can monitor and response to the received second operational directive indi-
+maintain (or otherwise have access to) performance data cating that permission is granted to ramp-up power con-
+and/or other data related to the computing systems 100 to sumption), the datacenter control system 220 can determine
+which other systems (e.g, the local station control system whether @ ramp-up condition exists and, in response to
+410) might not have access. Because the remote master 55 determining that the ramp-up condition exists, the datacenter
+control system 420 might have more intimate knowledge of control system 220 can cause the computing systems 100 to
+what each of the computing systems 100 are capable of perform a second set of predetermined operations correlated
+and/or the types of computational tasks that each of the with the second operational directive.
+computing systems 100 are performing (e.g., whether some The reason(s) for directing the flexible datacenter 200 to
+computing systems are carrying out more critical or com- 60 ramp-up power consumption can vary, and thus the ramp-up
+putationally-intensive tasks than others), it can be advanta- condition could take various forms, such as any of the
+geous 10 have the remote master control system 420 deter- ramp-up conditions discussed above (e.g., when there is an
+mine and send the first operational directive. ‘excess of available behind-the-meter power). In some sce-
+
+In some embodiments, the datacenter control system 220 _narios, however, the reason for directing the flexible data-
+can perform other operations in response to receiving the 65 center 200 to ramp-up power consumption can be something
+first operational directive. For example, the datacenter con- other than there being an excess of available behind-the-
+trol system 220 can cause the behind-the-meter power input meter power. For instance, there could be one or more
+
+
+===== PAGE 36 of 38 =====
+US 11,669,144 B2
+33 34
+economic-driven reasons for doing so, and the remote mas- therein. Further, this embodiment can be combined with
+ter control system 420 could, in that scenario, direct the features, aspects, and/or implementations of any of the
+flexible datacenter to ramp-up power consumption, or at previous figures or otherwise described herein.
+least notify the flexible datacenter 200 that ramping up At block 1100, the datacenter control system 220 receives
+power consumption is permitted. Sa first operational directive from a local station control
+In some embodiments, the datacenter control system 220 system (e.g., local station control system 410). As discussed
+causing the computing systems 100 to perform the second above, the local station control system can be configured to
+set of predetermined operations can result in increased at least partially control the behind-the-meter power source
+consumption of the behind-the-meter power by the comput- _(e.g., behind-the-meter power source 1002), and the first
+ing systems 100. 10 operational directive can be an operational directive for the
+For example, the second set of predetermined operations flexible datacenter to ramp-down power consumption.
+can include increasing the computational speed of the com- ‘At block 1102, in response to receiving the first opera-
+puting systems 100. More particularly, the second set of tional directive, the datacenter control system 220 causes the
+predetermined operations can include increasing a compu- _ plurality of computing systems (e.g.. computing systems.
+tational speed of the computing systems 100 to be at a 1s 100) of the flexible datacenter to perform a first set of
+predetermined rate. predetermined operations correlated with the first opera-
+As another example, the second set of predetermined tional directive.
+‘operations can include turning on the computing systems Furthermore, as discussed above, in the same embodiment
+100, connecting to a server or servers, resuming one ormore _ ora different embodiment, the datacenter control system 220
+computational tasks (¢.g., at a previously-identified stopping 20 can receive a second operational directive from the local
+point), beginning performance of one or more computational station control system. In response to receiving the second
+tasks, and/or other possible operations including, but not operational directive, the datacenter control system 220 can
+limited 10, any of the operations described with respect to determine whether a ramp-up condition exists and, in
+other Figures herein in relation to ramp-up conditions. response to determining that the ramp-up condition exists,
+In some scenarios, despite some conditions being present 25 can cause the plurality of computing systems of the flexible
+where ramping up power consumption could be appropriate, datacenter to perform a second set of predetermined opera-
+it might not be desirable to ramp up power consumption tions correlated with the second operational directive.
+even if those conditions are present. For example, the remote FIG. 12 shows another flowchart for the operation of the
+master control system 420 could determine that, over a distributed power control system in accordance with one or
+recent period of time, there have been fluctuations in avail- 30 more embodiments of the present invention. In particular,
+able behind-the-meter power (¢.g., fluctuations that exceed FIG. 12 relates to one or more embodiments in which a
+a predetermined threshold) and/or a combination of ramp-up remote master control system sends a directive for ramping
+and ramp-down operations that were performed by the — down power consumption. The process illustrated by FIG.
+computing systems 100. As such, the second set of prede- 12 can be carried out by a datacenter control system, such as
+termined operations can include the computing systems 100 35. the datacenter control system 220 of the flexible datacenter
+continuing performance of operations in which the comput- 200 described above, in an environment such as the distrib-
+jing systems 100 are currently engaged. In alternative uted power control system 1000 shown in FIG. 10. However,
+embodiments, the datacenter control system 220 could the process can be carried out by other types of computing
+determine that the flexible datacenter 200 should not ramp devices or combinations of computing devices, and can be
+up power consumption and, instead of causing the comput- 40 carried out in other environments.
+ing systems 100 to perform operations, responsively take no Further, the embodiment of FIG. 12 can be simplified by
+special action with respect (0 the computing systems 100, the removal of any one or more of the features shown
+In some embodiments, the datacenter control system 220 therein, Further, this embodiment can be combined with
+can perform other operations in response to receiving the features, aspects, and/or implementations of any of the
+second operational directive. For example, the datacenter 45 previous figures or otherwise described herein.
+control system 220 can cause the behind-the-meter power At block 1200, the datacenter control system 220 receives
+input system 210 to increase the power delivered to the a first operational directive from a remote master control
+computing systems 100. This increase by the behind-the- system (e.g., remote master control system 420). As dis-
+meter power input system 210 can be performed before cussed above, the first operational directive can be an
+performance, during performance, or after performance of so operational directive for the flexible datacenter to ramp-
+the second set of predetermined operations by the computing down power consumption.
+systems 100. At block 1202, in response to receiving the first opera-
+FIG. 11 shows a flowchart for the operation of the tional directive, the datacenter control system 220 causes the
+distributed power control system in accordance with one or plurality of computing systems (e.g., computing systems
+more embodiments of the present invention. In particular, 55 100) of the flexible datacenter to perform a first set of
+FIG. 11 relates to one or more embodiments in which a local__ predetermined operations correlated with the first opera-
+station control system sends a directive for ramping down tional directive.
+power consumption. The process illustrated by FIG. 11 can Furthermore, as discussed above, in the same embodiment
+be carried out by a datacenter control system, such as the ora different embodiment, the datacenter control system 220
+datacenter control system 220 of the flexible datacenter 200 60 can receive a second operational directive from the remote
+described above, in an environment such as the distributed master control system. In response to receiving the second
+power control system 1000 shown in FIG. 10. However, the operational directive, the datacenter control system 220 can
+process can be carried out by other types of computing determine whether a ramp-up condition exists and, in
+devices or combinations of computing devices, and can be response to determining that the ramp-up condition exists,
+carried out in other environments. 65 can cause the plurality of computing systems of the flexible
+Further, the embodiment of FIG. 11 can be simplified by datacenter to perform a second set of predetermined opera-
+the removal of any one or more of the features shown tions correlated with the second operational directive.
+
+
+===== PAGE 37 of 38 =====
+US 11,669,144 B2
+35 36
+
+Advantages of one or more embodiments of the present reduce power consumption in a smooth and more gradual
+invention may include one or more of the following: manner that allows for the computing systems to finish at
+
+In one or more embodiments of the present invention, a least a portion of the computational tasks assigned to them.
+method and system for distributed power control allows for In one or more embodiments of the present invention, a
+a datacenter control system of a flexible datacenter to be in method and system for distributed power control may be
+communication with a local station control system, which in powered by unutilized behind-the-meter power that is free
+tum allows the local station control system to issue direc- from transmission and distribution costs. As such, the flex-
+tives to the flexible datacenter based on various conditions ible datacenter may perform computational operations, such
+associated with a behind-the-meter power source. Thus, the _as hashing function operations, with little to no energy cost.
+method and system for distributed power control allows for 10 One or more embodiments of the present invention also
+power consumption by the flexible datacenter to be modu- involve dynamic power delivery to the flexible datacenter
+lated based on ramp-down and/or ramp-up directives using unutilized energy sources. Dynamic power delivery in
+received from the local station control system. this manner provides a green solution to two prominent
+
+In some scenarios, a local station control system might be problems: the exponential increase in power required for
+able to act more quickly than a remote master control system 15 growing distributed computing operations (¢.g., blockchain)
+in directing a flexible datacenter to modulate its power and the unutilized and potentially wasted energy generated
+consumption. In these and other scenarios, actions by the from renewable energy sources.
+local station control system would not require communica- Dynamic power delivery in this manner also allows for
+tions (eg., directives, or power availability information) to the rapid deployment of datacenters to local stations. The
+be routed through the remote master control system, and 20 datacenters may be deployed on site, near the source of
+thus, such communications would not be blocked or delayed —_ power generation, and receive unutilized behind-the-meter
+by the remote master control system. power when it is available
+
+Conversely, the remote master control system can act on Dynamic power delivery in this manner also allows for
+{information that is not available to the local station control the power delivery to the datacenter to be modulated based
+system, such as performance data or other data related to the 25 on conditions or an operational directive received from the
+flexible datacenter and the computing systems thereof, as local station or the grid operator.
+discussed above. For at least this reason, it could be advan- Dynamic power delivery in this manner also provides a
+tageous in some scenarios to have the remote master control number of benefits to the hosting local station. The local
+system direct the flexible datacenter in addition to or instead station may use the flexible datacenter to adjust a load,
+of the local station control system. (One of the reasons for 30 provide a power factor correction, to offload power, or
+why the local station control system might not have access operate in a manner that invokes a production tax credit
+to this type of information is that the flexible datacenter and__and/or generates incremental revenue.
+the remote master control system are operated by or other- It will also be recognized by the skilled worker that, in
+wise associated with the same entity, whereas the local addition to improved efficiencies in controlling power deliv
+station control system is operated by a different entity.) 35 ery from intermittent generation sources, such as wind farms
+Thus, in one or more embodiments of the present invention, and solar panel arrays, to regulated power grids, the inven-
+a method and system for distributed power control allows __tion provides more economically efficient control and sta-
+for a datacenter control system of a flexible datacenter to be bility of such power grids in the implementation of the
+in communication with a remote master control system, technical features as set forth herein.
+which in turn allows the remote master control system to 40 While the present invention has been described with
+issue directives to the flexible datacenter based on various respect to the above-noted embodiments, those skilled in the
+conditions associated with a behind-the-meter power source. _art, having the benefit of this disclosure, will recognize that
+‘Thus, the method and system for distributed power control other embodiments may be devised that are within the scope
+allows for power consumption by the flexible datacenter to _of the invention as disclosed herein. Accordingly, the scope
+be modulated based on ramp-down and/or ramp-up direc- 45 of the invention should be limited only by the appended
+tives received from the remote master control system. claims.
+
+In one or more embodiments of the present invention, a
+method and system for distributed power control allows for What is claimed is
+a datacenter control system of a flexible datacenter to be in 1. A distributed power control system comprising:
+communication with a remote master control system, which 50 a flexible datacenter comprising a plurality of computing
+in tum allows the remote master control system to issue systems powered by power received from a power
+directives to the flexible datacenter based on various con- generation station prior to the power undergoing step-
+ditions associated with a behind-the-meter power source. up transformation for transmission to a grid, and to
+‘Thus, the method and system for distributed power control deliver the power to the plurality of computing sys-
+allows for power consumption by the flexible datacenter to ss tems;
+be modulated based on ramp-down and/or ramp-up direc a local station control system associated with the power
+tives received from the remote master control system. As generation station, the local station control system
+discussed above, this can be further advantageous because configured to issue a first operational directive that
+the flexible datacenter and the remote master control system affects an amount of power consumed by the flexible
+can be operated by or otherwise associated with the same 60 datacenter;
+entity. a remote master control system operated independently of
+
+In one or more embodiments of the present invention, a the local station control system and configured to issue
+method and system for distributed power control allows for a second operational directive that affects the amount of
+reduction in power consumption by the flexible datacenter power consumed by the flexible datacenter; and
+without necessarily having to abruptly turn off computing 65 a datacenter control system associated with the flexible
+systems or disconnect from servers/networks. Rather, com- datacenter and operable independently of the local
+puting systems of the flexible datacenter can be directed to station control system, the datacenter control system
+
+
+===== PAGE 38 of 38 =====
+US 11,669,144 B2
+37 38
+
+configured to control the amount of power consumed 12. The distributed power control system of claim 1,
+by the flexible datacenter by one or more of: wherein at least one of the first operational objective and the
+G modulating the amount of power consumed by the Second operational objective is responsive to the atleast one
+
+flexible datacenter in response to the first operational Monitored condition.
+
+directive, s 13. The distributed power control system of claim 10,
+Gi) modulating the amount of power consumed by the Wherein the at least one monitored condition is related to
+
+hhexible datacenter in response to the second opera. wHutilized power at the power generation station.
+
+Hentl Sinectiec andl 14. The distributed power control system of claim 1,
+(ii) modulating the amount of power consumed by the Whefein the local station control system at least partially
+
+flexible datacenter based on at least one monitored 1° controls the power generation station.
+
+condition. 15. The distributed power control system of claim 1,
+
+2. The distributed power control system of claim 1, Wherein the remote master control system at least partially
+wherein the datacenter control system disables delivery of Controls the power generation station.
+the behind-the-meter power to a computing system of the 16. A system comprising:
+plurality of computing systems in response to the frst 15 @ flexible datacenter comprising a plurality of computing
+operational directive regardless of the second operational systems powered by power received from a power
+directive. generation station prior to the power undergoing step-
+
+STs distibuted power control system of elim 1, Up transformation for transmission to a grid, and to
+wherein the datacenter control system further is operable deliver the power to the plurality of computing sys-
+independently of the remote master control system. 20 tems; .
+
+4. 'The disuibuted power control system of claim 1, # l0eal station control system configured to issue a first
+wherein the datacenter control system modulates the amount operational directive that affects an amount of power
+of power consumed by the flexible datacenter independently consumed by the flexible datacenter; and configured to
+from one or both of the fist operational directive and the issue a second operational directive that affects the
+second operational directive 2s amount of power consumed by the flexible datacenter;
+
+5. The distributed power control system of claim 1, and
+wherein the datacenter control system modulates the amount _—* “atacenter control system associated with the flexible
+of power consumed by the flexible datacenter collectively datacenter and operated independently of the local
+With one or both of the first operational directive and the station control system and a remote master control
+Second operational directive. 30 system, the datacenter control system configured to
+
+atin disttbated tower control system of elim 1, control the amount of power consumed by the flexible
+wherein the datacenter control system modulates the amount datacenter by one or more oft
+of power consumed by the flexible datacenter independently (@ modulating the amount of power consumed by the
+from the local station control system and the remote master flexible datacenter in response to the first operational
+control system 55 directive; and
+
+7. The distributed power control system of claim 1, i) modulating the amount of power consumed by the
+wherein the datacenter control system modulates the amount flexible datacenter in response to monitored concl-
+‘of power consumed by the flexible datacenter collectively tions.
+with one or both of the local station control system and the 17. The distributed power control system of claim 16,
+emote master control system 40 Wherein the datacenter control system modulates the amount
+
+8. The distributed power control system of claim 1, Power consumed by the flexible datacenter independently
+wherein the local station control system issues the first {fom the first operational directive
+Dperational disecive to the datacenter control system, 18, The distributed power control system of claim 16,
+
+9. ‘The distributed power control system of claim 1, Wherein the datacenter control system modulates the amount
+wherein the local station control system issues the first 45 Of power consumed by the flexible datacenter collectively
+operational directive to the remote master control system, With the first operational directive.
+which in tum issues the first operational directive to the 19. The distributed power control system of claim 16,
+datacenter contol system, wherein the datacenter control system enables and disables
+
+10. ‘The distributed power control system of claim 1, delivery of the behind-the-meter power to a computing
+wherein the datacenter control system enables and disables 50 ¥Stem of the plurality of computing systems in response to
+delivery of the behind-the-meter power to a computing ‘é first operational directive. -
+system of the plurality of computing systems in response to 20. The distributed power control system of claim 16,
+the first operational directive wherein the first operational objective is responsive to the at
+
+11. The distributed power control system of claim 10, least one monitored condition.
+wherein the datacenter control system further enables and 55 21. The distributed power control system of claim 20,
+Uisables delivery of the bebindthemeter power to the Whetein the at least one monitored condition is related to
+computing system of the plurality of computing systems in “Utilized power at the power generation station
+response to the second operational directive. see ee

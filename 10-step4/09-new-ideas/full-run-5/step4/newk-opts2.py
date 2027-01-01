@@ -1,0 +1,8 @@
+""": the later Crystal hyperlink knobs (Dec 4 2026 evening): free-floating orb, single hyper unit, heat through the shell into stacked cooling, metamaterial /
+stretch / breathe mats with ion and electron trapping, superlink through walls. Keyword knobs only."""
+NEWK_T4460U_OPTS2=[
+ ('HCRYSTAL-FLOATORB-T4494U1','the item: a free-floating sphere of light or laser surrounded by crystals (all-in-one first, parts, large, stacks) intercepting the wave bounces. float levitate orb sphere laser light crystals surround bounce','the words Dec 4 2026 evening'),
+ ('HCRYSTAL-HYPERUNIT-T4495U1','the item: single hyper unit - orb, substance rack powering and moving crystals by ions, polar, magnets, wetware plus hardware plus software, all inside a crystal Rubik / hex / capsule shell that stacks onto cooling. hyper unit shell rubik hex capsule float move ion polar magnet wetware stack cooling','the words Dec 4 2026 evening'),
+ ('HCRYSTAL-HEATPASS-T4496U1','design rule: heat passes through the shell into the stacked cooling, more efficient and cooler. heat shell cooling stack efficient','the words Dec 4 2026 evening'),
+ ('HCRYSTAL-METABREATHE-T4497U1','the item: meta shaping and stretching, flexing, breathing mats, properties, principles and methods, trapping ions or electrons, for heat and faster energy transfer. meta stretch flex breathe trap ion electron heat energy transfer','the words Dec 4 2026 evening'),
+ ('HCRYSTAL-SUPERLINKWALL-T4498U1','the item: superlink in the hyper unit and all forms, through walls or outside. superlink racklink wall through outside link light radio','the words Dec 4 2026 evening')]

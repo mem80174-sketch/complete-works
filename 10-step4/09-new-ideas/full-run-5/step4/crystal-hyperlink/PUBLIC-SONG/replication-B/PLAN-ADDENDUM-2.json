@@ -1,0 +1,38 @@
+{
+ "addendum1_sha256": "6158c0cd278c945f274ba5fd195babba1a6edf1ca88cc91780185b05688650f3",
+ "code_sha256_final": {
+  "acf_period.py": "10630c0adeb19aaa12e33ca1e171051504cc519afb340784c0b83cc6ff093eea",
+  "analyze_tierA.py": "cccd67429a25c82c7371404b33467497fee39bac64c7d24cc02a113bf4cabe37",
+  "analyze_tierB.py": "eae8b425ad0e8eb8132c2716a57bbfe96c27166e0c01e9af1c38263e854b900a",
+  "check_quant.py": "8fe4f60b1bd9b5b79aa12b22ae9904cfe7ce9efff47bdc16fbe77b697f8543ca",
+  "final_summary.py": "42a4f643892b3b0b94ebb8e8790d50c73f359432c3c68d2b0b65c503f5e67c58",
+  "final_tierB.py": "6a2e9d72666f68a38c4045fc5b7e951e0a5098ef35029f8d570289ff1b4fd42e",
+  "flag_of5.py": "d02caf32d267779a4a905dfad5de3e721df1be82a0d9959b3a96797ff17e39f6",
+  "flags_wav.py": "bd7f69d886aa25f94fe00d4d0d1bbe85196ad87f1dc459bcf123c933009dc6ab",
+  "inject.py": "783aabecc7f2eef1da522c3675f98064846f8bb33c6b60297dc72fd1a1f53f10",
+  "make_plan.py": "349c65082d29e5ee86854182b24e7c60643ac681475ec9bddf319f94d2b99a10",
+  "plots_a.py": "6bd9ad9d8dae20e6cc4c9ac4b3c1b108c9d3750ae570592f82754826fda80681",
+  "plots_b.py": "b6c467c133ab6b4c99eef351ce4a12b08f97cca9d19ce7eced8a0c15ec6dbbde",
+  "repb_common.py": "42c55e68ba42baf031c6510e31b60be84a9dd465f473d8eb883db0b1be678c7b",
+  "repb_lib.py": "9e01903b849a3b6f0257dcc30a7bf6488bcffc9cfd8e3300b6ecc9a66b4d91a4",
+  "stage2.py": "d3d3f1772f024452259700b6226b635e224f406fb8dc4d948ac7cace15856ece",
+  "stage_null.py": "dbd6e1e6bb5f94c1927f9ea6b74d6c4ab8e271c584b127315f193a6bce6b63f9",
+  "stage_real.py": "e895b2f74e1a68e8c3f804e066f025643c21af7578bfb68ef81f799710fc0650",
+  "stage_tierA.py": "7a684e68811582c4bcb780763ce1781cb1adbe1b306b8d69cd5af678b2f7236f",
+  "stage_tierA2.py": "a38f1f5d67f62f18f4280bfd33b7f7392d1685d415b01557d457b1b24ac7f7d0",
+  "tierA_inject.py": "21f6562cd2bdfc15c15c33672210fe79265d8ac0f1d54d93beca0d7d6b4d6803",
+  "write_report.py": "bb6ed0a75214baec96a7d96303570edca8ebbbc223a8ff3f3fa72f8cc29e1259"
+ },
+ "deviations": [
+  "Tier A trials factor: the plan used N/(2*NW) = 130,953 independent frequencies per series. A synthetic-noise check (uniform and Gaussian white noise, 2^21 samples) gave strongly heavier maxima than that count predicts (max F 53.5, 84.3, 86.7); the analytic F(2,12) tail itself was confirmed (P(F>48)=1.67e-6 observed vs 1.88e-6 expected). The trials factor was changed to the native bin count N/2 = 1,048,576 per series (x43 series = 45,088,768 tests), threshold F>=180.5 for global 5%. This is more conservative than the plan.",
+  "Tier A injection levels were changed from [0.0005..0.008] to [0.004..0.064] x sigma (the planned levels were far below the detection floor), 8 trials per level, series FULLMIX, NOTE-Hbeta_vis, NOTE-528.",
+  "Stage 2 (20000 extra IAAFT / 5000 extra PR surrogates) was NOT run. Replaced by: (a) normal-tail (two-sided statistics) and generalised-Pareto-tail (upper-tail statistics) extrapolation of the 1000-surrogate nulls; (b) for pairs, a pooled IAAFT null over all 946 pairs (946,000 values); (c) 1000 confirmation-block surrogates for every cell that passed the discovery rule (done as planned).",
+  "Westfall-Young min-p cannot resolve below 1/1001; every test beyond all 1000 surrogates gets WY p = 1/1001 (reported as a floor). The global significance used for candidates is the Bonferroni product over 2,107 tests of the extrapolated local p (a cell whose GPD fit has finite support below the observed value is reported as 'beyond null support', not given a number).",
+  "OF-5 protocol: the stem is a sum of steady decaying/sustained lines (no onsets), so per-line complex demodulation (4 Hz low-pass) replaced onset detection.",
+  "Line statistics (mt_F, ls) use the BG null as primary (IAAFT and PR keep every spectral line, so they are blind to lines). HHT and matrix-profile statistics turned out to be insensitive to the injected signals (see controls).",
+  "Post-hoc analyses added (not pre-registered, labelled so): exact-equality and correlation check between series, autocorrelation period search, comb test on the autocorrelation lag, amplitude/uniformity checks of the residuals (check_quant), and a count of how many 'implied attenuation' matches chance alone gives in OF-3.",
+  "Plan sentence in 'p_local' about pair p-values ('NO: per pair ...') was a drafting slip; the intended rule is: per-pair p from that pair's own 1000 replicate values, and (post hoc) the pooled null."
+ ],
+ "plan_sha256_unchanged": "84f80ba33e717bab0e582a62f9d60d4f2dffa25fad5a8cb9be6f85c04ba42c6d",
+ "title": "PLAN ADDENDUM 2 (all deviations, made after the freeze, methods otherwise unchanged)"
+}

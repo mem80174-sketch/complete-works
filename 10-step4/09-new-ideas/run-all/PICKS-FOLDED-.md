@@ -1,0 +1,19 @@
+# PICKS FOLDED — SC--1..9 accepted as the 
+
+**Date:** (America/Los_Angeles). **Mode:** 600. Content only. Nothing filed, sent or paid.
+**The words (verbatim):** "."
+**Status:** all nine are **the (picked)** and source-tagged. They are keyed in `STEP4-SIM-LIBRARY/REGISTRY.json` as `PICK-SC1` … `PICK-SC9`, plus a `CHOICE-SC<n>` alias and `` on the serving sims. Each one is a **lead / default**. Every alternative that may be worth it stays **selectable** as a backup ("keep all"; ). Sensitive and nuclear items stay named only.
+
+| key | the pick (was sealed SC--n) | lead form | backup options KEPT (selectable) | serving sims | where it lives |
+|---|---|---|---|---|---|
+| PICK-SC1 | Vortex seed lead = spin edge-reinforcement of thinned parts | spin-placed rim material + the bond-counter / edge healing | atom/molecule spin sorting (ultracentrifuge scale only); film spin-thinning; larger spin-cast rings/tubes; inner/axis targeting of light particles; the improved gate mechanism in the liquid stage; regular gate | vortex_edge_ | making-methods family; **claim-open prep #2** |
+| PICK-SC2 | Cord lead = printed jacket/splice over fed Cu/Al + higher-voltage tether | co-extrusion as it moves | **printed-conductor backup** (printed silver for short, low-power runs; e.g. 2.5% loss for 1 kW / 100 m at 400 V / 4 mm²); long spools; a spool-swap relay between units | spider_print_cord_ | spider / creature family |
+| PICK-SC3 | Tongue lead = leg/foot/sucker contact taste for sorting | tarsal / octopus-sucker touch-taste on spider units | **"universal tongue" umbrella** (all species; digital / virtual / mechanical / analog / software / hardware; separate + combos, /); fixed-station e-tongue; gripper-tip taste | tongue_all_species_, tongue_learning_curve_ | spider / creature family; **claim-open prep #3** |
+| PICK-SC4 | S6+S7+S8 as one self-powering subsea burrowing spider | vent heat → own tether + digging | each seed standalone (geothermal-only, cord-only, dig-only); melt / mm-wave drilling for hot hard rock; shore export (low value); **SEAL-VOLC named only** | spider_geo_vent_, spider_print_cord_, spider_dig_, run_all_cross_ | spider / creature family (PPA-19 line) |
+| PICK-SC5 | Hypocaust folded as dependent material in C2+C3 | passive-managed wall loop discharging fibre-ice + gel-pad PCM | standalone hypocaust kit; floor (classic) hypocaust; air-only / water-only / both; manual dampers; B1 riser-room add-on | hypocaust_wall_, apt_hp_ice_ | inside C2+C3 filing pick |
+| PICK-SC6 | Night vision repositioned as a solar-recharged low-light colour camera/goggle | powered gain + colour recovery; solar cell recharges by day | prism band-split onto stacked sensors; reverse-prism display; AI colourise; thermal fusion. ("Passive daylight vision" stays listed only as **tested-impossible**, not as a working option.) | nv_solar_prism_ | product option (no claim) |
+| PICK-SC7 | Syldrun Side 2 defaults = 2-of-3 owner quorum + graded response escalating to kill | quorum + graded | sole owner; customer owner; split roles; binary kill/wipe/brick; plus overwatch and full in-house replacement (both selectable) | side2_quorum_, side2_graded_vs_binary_ | PPA-14 / containment family; name out of claims |
+| PICK-SC8 | Synthetic brain parked until professional search; if revived, ionic/neuromorphic co-processor under the observer/shadow brains | parked | living-neuron (organoid) co-processor (ethics/biosafety review); silicon neuromorphic; hybrid | synth_brain_ | parked (no filing) |
+| PICK-SC9 | Counsel searches the narrow candidates first | the three claim-open preps (B1 riser-preserving, spin edge-reinforcement, leg contact-taste) | — | vortex_edge_, tongue_all_species_, b1_steam_hp_ | `CLAIM-OPEN-PREP-.md` + `counsel/COUNSEL-DEC7-QUESTIONS.md` |
+
+Note on SC9:  extends SC9 from two candidates to all three (B1 added).

@@ -1,0 +1,134 @@
+{
+ "lockin": {
+  "blockONOFF": {
+   "T_s": [
+    120,
+    480,
+    1920,
+    7680
+   ],
+   "sigma_eps": [
+    0.09727003532097182,
+    0.10287187657385867,
+    0.10732657110554727,
+    0.0979053342342569
+   ],
+   "slope_loglog": 0.004466736731121893
+  },
+  "square13": {
+   "T_s": [
+    120,
+    480,
+    1920,
+    7680
+   ],
+   "sigma_eps": [
+    0.03780644613077654,
+    0.0193332822947683,
+    0.00858656133703853,
+    0.004309965642403994
+   ],
+   "slope_loglog": -0.5284793046893497
+  },
+  "mseq31": {
+   "T_s": [
+    120,
+    480,
+    1920,
+    7680
+   ],
+   "sigma_eps": [
+    0.03131305922705054,
+    0.01465262561391101,
+    0.007500252979897112,
+    0.004064663596658799
+   ],
+   "slope_loglog": -0.4901408926023995
+  }
+ },
+ "note": "noise: unit white + 1/f below a 0.05 Hz knee; drive adds eps when ON (on/off modulation)",
+ "injection_square13_": {
+  "eps_true": 0.05,
+  "eps_hat_mean": 0.04992668969967399,
+  "eps_hat_sd": 0.009025223865805591,
+  "detect_frac_3sigma": 1.0
+ },
+ "why_13s": "f_mod = 1/13 s = 0.077 Hz sits above the 0.05 Hz 1/f knee (noise near the white floor), far below the drive (72 Hz / 40 kHz), camera (60/240 fps) and mains (60 Hz) frequencies. An odd, non-integer-seconds period does not share harmonics with 1 min / 1 h environmental cycles. The m-sequence spreads the reference over many frequencies, so a narrow environmental line at any one frequency leaks in only at ~1/sqrt(31) weight.",
+ "scaling": "Lock-in and m-sequence: sigma ~ T^-1/2 (fitted slopes above). Single ON-vs-OFF block: the 1/f + drift noise does not average down, so it stalls.",
+ "dummy": {
+  "model": "common-mode room noise (3x the local noise, 1/f knee 0.2 Hz) seen by both rigs; dummy gain (1+delta); acoustic crosstalk kappa of the driven signal into the dummy",
+  "rows": [
+   {
+    "delta": 0.0,
+    "kappa": 0.0,
+    "subtract_mean": 0.05312668757011502,
+    "subtract_sd": 0.014194623675669692,
+    "fitted_gain_mean": 0.050115921191295675,
+    "fitted_gain_sd": 0.011744847140034924
+   },
+   {
+    "delta": 0.0,
+    "kappa": 0.1,
+    "subtract_mean": 0.04687314354006393,
+    "subtract_sd": 0.011908530991202274,
+    "fitted_gain_mean": 0.04378946110646014,
+    "fitted_gain_sd": 0.01214170510407769
+   },
+   {
+    "delta": 0.05,
+    "kappa": 0.0,
+    "subtract_mean": 0.050609064938199215,
+    "subtract_sd": 0.012110407973374798,
+    "fitted_gain_mean": 0.04858588463836963,
+    "fitted_gain_sd": 0.013262514136499993
+   },
+   {
+    "delta": 0.05,
+    "kappa": 0.1,
+    "subtract_mean": 0.04338979183657159,
+    "subtract_sd": 0.012420859459802293,
+    "fitted_gain_mean": 0.048503843920039445,
+    "fitted_gain_sd": 0.012133612147302388
+   },
+   {
+    "delta": 0.2,
+    "kappa": 0.0,
+    "subtract_mean": 0.04672251617869268,
+    "subtract_sd": 0.01621646758263513,
+    "fitted_gain_mean": 0.04923137796036927,
+    "fitted_gain_sd": 0.011892064827392452
+   },
+   {
+    "delta": 0.2,
+    "kappa": 0.1,
+    "subtract_mean": 0.04773139092171284,
+    "subtract_sd": 0.016316575926190447,
+    "fitted_gain_mean": 0.04550225770447166,
+    "fitted_gain_sd": 0.01203411784629107
+   },
+   {
+    "delta": 0.5,
+    "kappa": 0.0,
+    "subtract_mean": 0.05687151075174847,
+    "subtract_sd": 0.024580287011644473,
+    "fitted_gain_mean": 0.04976504571694118,
+    "fitted_gain_sd": 0.011572666059503038
+   },
+   {
+    "delta": 0.5,
+    "kappa": 0.1,
+    "subtract_mean": 0.039026462214551604,
+    "subtract_sd": 0.018137787930915552,
+    "fitted_gain_mean": 0.04480002022054849,
+    "fitted_gain_sd": 0.00951784248839041
+   }
+  ],
+  "driven_rig_alone": {
+   "mean": 0.05224313605644692,
+   "sd": 0.03866921953807621
+  },
+  "reading": "Residual common mode after plain subtraction is delta x common-mode; fitting the dummy gain removes most of it. Crosstalk kappa biases the estimate low by a factor (1 - kappa): measure kappa by driving with the dummy tray empty and keep the dummy behind a baffle. The independent local noise of the dummy adds sqrt(2) at worst, so the dummy pays off only when the common mode exceeds the local noise."
+ },
+ "bom": "Second tray + same oil, second phone or $15 USB camera, contact mic (~$10); total ~$40-70. Same table, same smoke source, baffle between.",
+ "label": "Twin only; cannot prove new physics."
+}

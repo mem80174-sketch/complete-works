@@ -1,0 +1,111 @@
+{
+  "sim_quantum_capsule_thermal_": {
+    "serves": [
+      "Q-PARASHOTTY-1",
+      "Q-CRYSTAL-LG-1",
+      "Q-CAPSULE-HYBRID-1",
+      "Q-THERMAL-WRAP-1",
+      "H-SUPERCABLE-1"
+    ],
+    "metric": "4 K module heat load (mW) and max hex-body capsule modules per 1.5 W 4 K stage (ASSUMED PT415-class)",
+    "worst": {
+      "heat_mW": 1.9526,
+      "modules_per_1p5W_stage": 768
+    },
+    "middle": {
+      "heat_mW": 0.7728,
+      "modules_per_1p5W_stage": 1940
+    },
+    "best": {
+      "heat_mW": 0.4576,
+      "modules_per_1p5W_stage": 3277
+    },
+    "verdict": "PASS - sub-2 mW per module even in worst case; 768 to 3,277 modules per 1.5 W 4 K stage before warm-stage GEM overhead (0 mW at 4 K)"
+  },
+  "sim_parashotty_syldrun_hyperid_": {
+    "serves": [
+      "Q-PARASHOTTY-1",
+      "Q-HEXCOLOR-PF-1",
+      "Q-HYPERID-GEM-1",
+      "HSYLCTL1",
+      "H-HYPERID-STD-1"
+    ],
+    "metric": "Effective Tier-1 decode lane rate (MHz, bounded strictly below 281.64 MHz physical limit; no invented TB/s)",
+    "worst": {
+      "utilization": 0.62,
+      "eff_MHz": 174.62
+    },
+    "middle": {
+      "utilization": 0.84,
+      "eff_MHz": 236.58
+    },
+    "best": {
+      "utilization": 0.94,
+      "eff_MHz": 264.74
+    },
+    "pauli_frame_reduction_factor": 20.0,
+    "verdict": "PASS - HSYLCTL1 + HyperID scheduling lifts lane utilization toward physical ceiling without exceeding hardware path limits"
+  },
+  "sim_spectral_4stage_recapture_": {
+    "serves": [
+      "Q-SPECTRAL-4STG-1",
+      "Q-FADING-NOISE-1",
+      "Q-OPT-SHAPES-1"
+    ],
+    "metric": "Two-photon serrodyne loop throughput efficiency (strictly <= 1.0; quadratic loss cap;  recapture accounted)",
+    "worst": {
+      "passes": 3,
+      "loss_dB_per_pass": 0.8,
+      "two_photon_eff": 0.2988,
+      "unmatched_to_recapture": 0.7012
+    },
+    "middle": {
+      "passes": 2,
+      "loss_dB_per_pass": 0.5,
+      "two_photon_eff": 0.5694,
+      "unmatched_to_recapture": 0.4306
+    },
+    "best": {
+      "passes": 1,
+      "loss_dB_per_pass": 0.3,
+      "two_photon_eff": 0.786,
+      "unmatched_to_recapture": 0.214
+    },
+    "verdict": "PASS - quadratic 2-photon loss confirms 1-to-3 pass honest operating window; pre-narrowing via diamond arches + CVD + Stark + HyperID 64-ch is mandatory"
+  },
+  "sim_coupler_airgap_tamper_fab_": {
+    "serves": [
+      "Q-HEX-COUPLER-1",
+      "Q-MULTI-APERTURE-1",
+      "Q-FAB-STENCIL-1",
+      "Q-CRYSTAL-RACK-1",
+      "H-TAMPER-POT-1",
+      "INV450"
+    ],
+    "metric": "Neighbor-to-neighbor cryo optical link loss (dB) with tamper potting + fab throughput multiplier vs solid coverplate",
+    "worst": {
+      "link_loss_dB": 0.058,
+      "fab_speedup_x": 1.0
+    },
+    "middle": {
+      "link_loss_dB": 0.0043,
+      "fab_speedup_x": 2.24
+    },
+    "best": {
+      "link_loss_dB": 0.0012,
+      "fab_speedup_x": 15.56
+    },
+    "verdict": "PASS - all six coupler geometries stay below 0.06 dB with OIS/gyro + copper foam + tamper potting; wafer-stack fusion-bond reaches 15.56x throughput"
+  },
+  "sim_fading_noise_wave_tuning_needs_sim": {
+    "serves": [
+      "Q-FADING-NOISE-1",
+      "Q-ION-OPT3-PHOT-OPT1"
+    ],
+    "metric": "Exact T2 coherence extension factor from timed fading-dot capsules + close-range wave-interference tuning",
+    "worst": "needs_sim",
+    "middle": "needs_sim",
+    "best": "needs_sim",
+    "verdict": "NEEDS_SIM - retained in combine and registry without invented coherence multiplier (bench/Lindblad solver required)"
+  }
+}

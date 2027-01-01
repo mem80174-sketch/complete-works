@@ -1,0 +1,444 @@
+
+
+===== PAGE 1 of 24 =====
+US010606795B2
+a2 United States Patent (10) Patent No.: US 10,606,795 B2
+Denz et al. (45) Date of Patent: Mar. 31, 2020
+(54) METHODS FOR MANAGING A BUFFER 7,701,949 BI* 4/2010 Rose Hal. 12/5693
+CACHE AND DEVICES THEREOF 370/229
+7,752,395 BI* 7/2010. Fair GO6F 12/0866
+. 5 TA/133
+(71) Applicant: NetApp, Ine, Sunnyvale, CA (US) 8,117,396 BI* 22012 Fair GO6F 12/0866
+709/201
+(72) Inventors: Peter Denz, Cary, NC (US); Matthew 200210086025 A1* 5/2002 Qiu Go6F 12/122
+Curtis-Maury, Apex, NC (US) 
+(Continued)
+(73) Assignee: NETAPP, INC., Sunnyvale, CA (US)
+(*) Notice: Subject to any disclaimer, the term of this OTHER PUBLICATIONS
+patent is extended or adjusted under 35. A. K. Datta and R. Patel, “CPU Scheduling for Power/Energy
+U.S.C. 154(b) by 81 days. Management on Multicore Processors Using Cache Miss and Con-
+text Switch Data.” in IEEE Transactions on Parallel and Distributed
+(21) Appl. No.: 14/743,322 Systems, vol. 25, No. 5, pp. 1190-1199, May 2014 (Year: 2014).*
+. (Continued)
+(22) Filed: Jun, 18, 2015
+. — Primary Examiner — Melvin H Pollack
+(65) Prior Publication Data Assistant Examiner — Messeret F Gebre
+US 2016/0371225 Al Dec. 22, 2016 (74) Attorney, Agent, or Firm —Klein, O°Neill & Singh,
+LLP
+(51) Int. CL
+GOOF 15/16 (2006.01) (67) ABSTRACT
+an we re OL A method, non-transitory computer readable medium, and
+eae g ee ol) data storage computing device that obtains data to be stored
+Z. (2013.01) in a buller in a bufler cache, determines a priority of the
+(52) US. Cle — buffer based on the data, identifies one of a set of global
+CPC vnnnne GOOF 15/167 (2013.01); HOAL 49/90 recycle queues based on the priority, and inserts the buffer
+- __ (2013.01); HO4L 67/1097 (2013.01) and metadata into the global recycle queue. When the global
+(58) Field of Classification Search recycle queue is determined to be a lowest priority global
+CPC ... HO4L 49/00; HO4L 67/00; HO4L 49/90; recycle queue and the buffer is determined to be a least
+. GO6F 15/167 recently used buffer, the bufler is removed from the global
+USPC snnnnnnmmnnnnnesnninne 709/219, 213 pecyele queue and inserted into a per-thread recycle queue.
+Sce application file for complete search history, When the buffer is least recently used in the per-thread
+« recycle queue, the buffer is removed from the per-thread
+(56) References Cited recycle queue and placed in a free pool. With this technol-
+US. PATENT DOCUMENTS ogy, bufler cache can be more efficiently managed, particu-
+larly with respect to aging and scavenging operations,
+5,822,749 A * 10/1998 Agarwal GO6F 12/0866 among other advantages.
+61523060 B1* 2/2003 Kao GOGF 5106
+370/413 20 Claims, 14 Drawing Sheets
+to Data Storage Nework 2
+| 1
+\ | Storage Data Storage |
+Client | | ‘Management Computing |
+Device | Computing Device 180) |
+~ |} Device 6 y
+200) yy | —
+G ‘ | ‘Communication
+pe ‘ommunication i __ “Network :
+Network(s) 22 | work 16
+. | 1
+. | Data Storage |
+3 | Computing |
+Client i - |
+Device | Deviee 86m) |
+20¢n | i |
+
+
+===== PAGE 2 of 24 =====
+US 10,606,795 B2
+Page 2
+(56) References Cited OTHER PUBLICATIONS
+U.S. PATENT DOCUMENTS Kastaniotis, G., Maragos, E., Douligeris, C, & Despotis, D. K.
+c0s'0200456 AL® 9/2006 Zon Hod, 67229202) Using data envelopment analysis to evaluate the efcieney
+2006' + 9/2006 Zohar 3
+2006 0200S AL 92006 Zohar Geek i136 of Web caching object replacement strategies. Journal of Network
+711/133 and Computer Applications, 35(2), 803-17. (Year: 2012).
+2008/0172673 Al_ 7/2008 Naik Y. Lin, B. Li and B. Liang, “Differentiated Data Persistence with
+20120089784 AL* 4/2012. Surtani GO6F 9/524 Priority Random Linear Codes,” 27th International Conference on
+711/136 Distributed Computing Systems (ICDCS °07), Toronto, ON, 2007,
+201410064291 AL* 3/2014. Biswas HO4L 47624 pp. 47-47. (Year. 2007)
+370/412 Non-Final Office Action on co-pending U.S. Appl. No. 14/839,450
+2014/0223106 AL* 82014 Shivashankaraiah ted tun. 16, 2017
+GOGF h ee Final Office Action on co-pending U.S. Appl. No. 14/839,450 dated
+, . Nov. 29, 2017,
+201410579992, ALS 122014 Dey ee Lii3s. Notice of Allowance on co-pending U.S. Appl. No. 14/839.450
+2016/0117241 Al 4/2016 Shah et al, dated Apr. 19, 2018.
+20160127252 AL* 5/2016 Tsitkin G06F 9145558
+709/238
+2017/0060753 AL 3/2017 Denz et al * cited by examiner
+
+
+===== PAGE 20 of 24 =====
+US 10,606,795 B2
+7 8
+
+ciated one of the set of global recycle queues 400, and organization of the lowest priority one of the set of global
+increments a counter stored in the metadata for the buffer, or recycle queues 400. More specifically, the next and previous
+promotes the buller to a higher priority one of the set of pointers associated with each buffer in one of the set of the
+global recycle queues 400 if the data storage computing global recycle queues 400 are modified when a most
+device 18 determines that the buffer has been touched a 5 recently used buffer is inserted into, and a least recently used
+threshold number of times based on the counter. buffer is removed from, the one of the set of the global
+
+Moving and/or promoting buffers can be managed by the recycle queues 400. Accordingly, the least recently used
+cache management module 38, for example, and can include uy ffer will not have a next or last pointer, depending on the
+modifying pointers stored in the metadata associated with specific order that is used, pointing to another buer in the
+each of the one or more buflers maintained by each of the 10 P wt soe
+
+same one of the set of the global recycle queues 400.
+
+global recycle queues in the set of global recycle queues Referring to FIG, a block diagram of the set of global
+400. The pointers include an address of a next and a previous CHOPIN 10 EG. 9 a Block Glagram oF the set of glopa
+buffer such that the each of the global recycle queues in the WeYcle queues 400, an exemplary set of holding queues 500,
+set of global recycle queues 400 includes a doubly-linked 4 an exemplary set of per-thread recycle queues 502(1)-
+list of buffers, 15 502(n) for each of a plurality of threads is illustrated prior to
+
+More specifically, in order to retrieve and move the buffer, @2Y sorting or scavenging. In this example, the global
+one of the processors 24(1)-24(n) executing a thread — Fecycle queue 504 is the lowest priority one of the set of
+requesting the buffer can take a lock on one of the set of global recycle queues 400 and it includes four buffers
+global recycle queues 400 holding the butfer, when the one 506(1), 506(2), 506(3), and 506(4). Additionally, in this
+of the set of global recycle queues 400 is released if 20 example, each of the sets of per-thread recycle queues
+currently locked by another of the processors 24(1)-24(n).  302(1)-802(n) includes a pre-flush queue 508(1)-508(n), a
+Next, the one of the processors 24(1)-24(n) can retrieve and flush queue $10(1)-510(7z), and a once queue 511(1)-511(n).
+provide the butler data, replace pointer(s) in other buller(s) While optional pre-flush queues $08(1)-508(») and once
+in the same one of the set of global recycle queues 400 to queues S11(1)-S11(7) are included in each of the sets of
+maintain the most recently used to least recently used order 25 per-thread recycle queues 502(1)-502(n) in this example, in
+in the doubly-linked list, and release the lock. The locking other examples, only flush queues 510(1)-510(n) can be
+‘mechanism can be implemented based on metadata associ- used. The pre-fhush queues $08(1)-808(») are used to facili-
+ated with each of the global recycle queues in the set of tate movement of bullers to the optional victim cache 42, as
+global recycle queues 400 and stored in the bufler cache 40, described and illustrated in more detail later. The once queue
+
+In examples in which the data storage computing device 30 S11(1)-511(n) holds buffers that are speculatively read-head
+18 determines that the buffer should be promoted, the one of or expected to only be accessed one time in the future. When
+the processors 24(1)-24(n) can take a lock on the one of the the buffers are accessed that one time, they are immediately
+set of global recycle queues 400, when the one of the set of scheduled for scavenging. Ifa buffer is not accessed within
+global recycle queues 400 is released if currently locked by a fixed time period from being read, then the buller is
+another of the processors 24(1)-24(n). Next, one of the 35 expired and scavenged.
+processors 24(1)-24(n) can retrieve and provide the buffer Referring back to FIG. 3C, in step 310, the data storage
+data, replace pointer(s) in other buffer(s) in the same one of computing device 18 determines whether the buffer identi-
+the set of global recycle queues 400 to remove the buffer fied in step 308 is able to be scavenged, such as based on
+from the doubly-linked list, and release the lock. ‘metadata associated with the buffer. Accordingly, the cache
+
+‘Then, one of the processors 24(1)-24(n) can take an 40 management module 38, for example, can insert metadata
+additional lock on another higher priority one of the set of associated with the buffer to indicate that the buller is
+global recycle queues 400, when another of the set of global _associated with system data, for example, and is a relatively
+recycle queues 400 is released if currently locked by another important or high priority buffer that should be treated
+of the processors 24(1)-24(n), insert the buffer into another differently than other buffers. If the data storage computing
+one of the set of global recycle queues 400 by replacing 45 device 18 determines that the buffer is able to be scavenged,
+pointer(s) to insert the buffer as the most recently used buffer then the Yes branch is taken to step 312.
+in the doubly linked list, and release the additional lock. In step 312, the data storage computing device 18 moves
+Other methods for moving or promoting buffers, implement- the buller to a pre-flush queue for a corresponding thread.
+ing locks, or organizing each of the global recycle queues in The thread corresponding to the buffer can be determined
+the set of global recycle queues 400 can also be used. so from a thread identifier stored in the metadata associated
+
+Referring back to step 304, if the data storage computing _with the buffer, as described and illustrated in more detail
+device 18 determines that a request to use a buffer has not earlier with reference to step 302 of FIG. 3A, for example.
+been received then the No branch is taken to step 307. Instep The butler can be moved by removing the buffer from the set
+307, the data storage computing device 18 reads a block into. _ of global recycle queues 400 and into the pre-flush queue for
+the buffer cache, such as from one of the disk storage devices ss the corresponding thread using the associated locks, as
+36, for example. Subsequent to providing the buffer data or described and illustrated earlier.
+reading the block, the data storage computing device pro- Referring to FIG. 6 a block diagram of the exemplary set
+ceeds back to step 304 of global recycle queues 400, the exemplary set of holding
+
+Referring to FIG. 3C, an exemplary method for sorting _ queues $00, and the exemplary set of per-thread recycle
+the set of global recycle queues 400 in a first scavenging 60 queues 02(1)-502(7) subsequent to four iterations of sort-
+stage is illustrated. In step 308, the data storage computing ing the exemplary set of global recycle queues 400, as
+device 18 identifies a least recently used buffer in a lowest described with reference 10 steps 308-312 of FIG. 3, is
+priority one of the set of global recycle queues 400. The _ illustrated. In this particular example, the four buffers 506
+lowest priority one of the set of global recycle queues 400 (1), $06(2), 506(3), and 506(4) are all moved to a pre-flush
+can be identified based on the head pointer maintained by the 6s queue 508(1)-508(n) of a one of the sets of per-thread
+cache management module 38. The least recently used recycle queues $02(1)-502(n). respectively, for a corre-
+buller can be identified based on the inherent order and sponding thread.
+
+
+===== PAGE 21 of 24 =====
+US 10,606,795 B2
+9 10
+
+Referring back to FIG. 3C, in step 314, the data storage tion, then the Yes branch is again taken to step 316 and the
+computing device 18 determines whether the lowest priority head pointer is moved, as described and illustrated earlier.
+global recycle queue 504 is empty. If the data storage Referring to FIG. 9 a block diagram of the exemplary set
+computing device 18 determines that the lowest priority of global recycle queues 400, the exemplary set of holding
+global recycle queue 504 is empty, then the Yes branch is s queues 500, and the exemplary set of per-thread recycle
+taken to step 316. queues 502(1)-802(n) subsequent to another implicit aging
+
+In step 316, the data storage computing device 18 moves is illustrated. In this particular example, the lowest priority
+the head pointer so that the head pointer corresponds to an global recycle queue 700 is empty subsequent to moving the
+address or identifier of a new lowest priority one of the set _ buffers 702(1) and 702(2) to the set of holding queues 500.
+of global recycle queues 400. Accordingly. by moving the 10 Accordingly, the global recycle queue 700 has become the
+head pointer, the data storage computing device 18 imple- highest priority global recycle queue via the movement of
+ments implicit aging without walking any of the set of the __ the head pointer.
+global recycle queues 400. With the exception of the pre- Referring back to FIG. 3C, subsequent to moving the head
+vious lowest priority global recycle queue, the global pointer in step 316, or if the data storage computing device
+recycle queues in the set of global recycle queues 400 will 1s 18 determines in step 314 that the lowest priority one of the
+all become closer to the head pointer, and the buffers held set of global recycle queues 400 is not empty and the No
+therein will become closer to being scavenged, as described _branch is taken, then the data storage computing device 18
+and illustrated in more detail later. Additionally, the previous _ proceeds back to step 308 and the data storage computing
+lowest priority global recycle queue will become the highest. device 18 continues the first, sorting stage of scavenging for
+priority one of the global recycle queues 400 as it will be 20 other builers in the set of global recycle queues 400.
+furthest away from the head pointer. Referring to FIG. 3D, an exemplary method of scaveng-
+
+Referring back to FIG. 6, in this example, the lowest ing a bufler in one of the sets of per-thread recycle queue
+priority global recycle queue 504 is empty after the four 502(1)-502(n) is illustrated. In step 320, the data storage
+iterations of steps 308-312. Accordingly, the head pointer computing device 18 determines whether a buffer is
+will be moved. Referring to FIG. 7, a block diagram of the 25 requested by the vietim cache 42. The buffer can be the
+exemplary set of global recycle queues 400, the exemplary _butfer inserted in step 302 and/or identified in step 308, or
+set of holding queues 500, and the exemplary set of per- the buffer can be any other bufler held by any pre-flush
+thread recycle queues 502(1)-502(n) subsequent to an queue in a set of per-thread recycle queues for any thread.
+implicit aging implemented as described and illustrated with The buller is offered to the vietim cache 42 prior to the
+reference to step 316 is illustrated. In this example, the 30 buifers being scavenged and returned to a free pool, in order
+global recycle queue 504 has become the highest priority to maintain the associated data in a storage medium that is
+global recycle queue and the global recycle queue 700 has slower than the buffer cache 40, but faster than the disk
+become the lowest priority recycle queue via the movement —_ storage devices 36. Accordingly, if the data storage com-
+of the head pointer. The global recycle queue 700 includes puting device 18 determines that the buffers has been
+‘two butlers 702(1) and 702(2) 38 requested by the victim cache 42, then the Yes branch is
+
+Referring back to FIG. 3C, if the data storage computing _taken to step 322. In step 322, the data storage computing
+device 18 determines in step 310 that the buffer is not able device 18 moves the buffer to the victim cache 42.
+to be scavenged, then the No branch is taken to step 318. In Referring to FIG. 10, a block diagram of the exemplary
+step 318, the data storage computing device 18 moves the set of global recycle queues 400, the exemplary set of
+butfer identified in step 308 to one of a set of holding queues. 40 holding queues 500, and the exemplary set of per-thread
+‘The particular holding queue to which the bufler is moved recycle queues $02(1)-802(n) subsequent to moving the
+can be determined based on the associated type of data, buller 506(4) to the victim cache 42 is illustrated. In this
+workload, or consistency point, and/or any number of other example, the buffer $06(4), which was present in the pre-
+parameters. The buffer can be moved by removing the buffer flush queue $08(7), as illustrated in FIG. 9, is removed from
+from the set of global recycle queues 400 and into the set of 45. the pre-flush queue 508(7) and inserted into the victim cache
+holding queues using the associated locks, as described and 42.
+illustrated earlier. In this example, the holding queues hold Referring back to FIG. 3D, if the data storage computing
+bullers that would normally be scavenged, but cannot device 18 determines in step 320 that the bufler is not
+because they are needed to be kept around unti] some future requested by the victim cache 42, then the No branch is
+event occurs. Once this event occurs, the buffers in the so taken to step 324. In step 324, the data storage computing
+respective holding queue become available to be scavenged. _ device 18 moves the buffer to a flush queue in the same set
+
+Referring to FIG. 8, a block diagram of the exemplary set of per-thread recycle queues for the corresponding thread,
+of global recycle queues 400, the exemplary set of holding _Relerring to FIG: 11, a block diagram of the exemplary set
+queues 500, and the exemplary set of per-thread recycle of global recycle queues 400, the exemplary set of hoiding
+queues 502(1)-502(12) subsequent to two iterations of sorting 55 queues $00, and the exemplary set of per-thread recycle
+the exemplary set of global recycle queues 400, as described queues 502(1)-502(n) subsequent to moving the butler 506
+with reference to steps 308-310 and 318 of FIG. 3, is (2) to the flush queue $10(4) of the set of per-thread recycle
+illustrated. In this example, the two buffers 702(1) and queues 502(4) is illustrated. In this particular example, the
+702(2) have both been moved from the lowest priority buffer $06(2) was offered to the victim cache 42 but the
+global recycle queue 700 to respective queues in the set of 60 victim cache 42 did not request it and it was therefore moved
+holding queues 500. to the flush queue 510(4) of the set of per-thread recycle
+
+Referring back to FIG. 3C, subsequent to moving the queues 502(4)
+buffer in step 318, the data storage computing device 18 Referring back to FIG. 3D, in step 326, the data storage
+determines whether the lowest priority global recycle queue _ computing device 18 identifies a lowest priority buffer in a
+is empty in step 314, as described and illustrated earlier. If 65 flush queue ina per-thread recycle queue. In some examples,
+the data storage computing device 18 determines that the the lowest priority buffer is identified in a flush queue having
+lowest priority global recycle queue is empty in this itera- the most buffers than other flush queues in sets of per-thread
+
+
+===== PAGE 22 of 24 =====
+US 10,606,795 B2
+
+11 12
+flush queues corresponding to other threads. In these What is claimed is:
+examples, butlers are scavenged from the thread currently 1. A method, comprising:
+using the most buffers or having the most buffers available identifying, by a data storage computing device, a first
+for returning to a free pool, which results in a relatively fair global recycle queue in a set of global recycle queues
+scavenging. However, other methods for identifying thenext 5 based on a buller priority to store data obtained by the
+butler to be scavenged and returned to a free pool can also data storage computing device, the buffer priority based
+be used in other examples. ‘on data type,
+
+In step 328, the data storage computing device 18 wherein the global recycle queues are arranged within a
+removes the buffer identified in step 326 from the flush circular data structure such that a head pointer points to
+queue and places the butler in a free pool. The buffer can be ‘° a Jowest priority global recycle queue and a position of
+placed in the free pool by removing any pointers associated each global recycle queue within the circular data
+with the buffer that identify any other buffers and the structure is indicative of a priority level of each global
+pointers associated with any other bullers that identify the recycle queue:
+buffer. Accordingly, if the buffer is not linked to any other ,, — wherein the circular data structure includes an insertion
+buffers, then it is available to the cache management module window having a subset of the set of the global recycle
+38 for recycling and reuse as described and illustrated earlier queues for randomly accepting buffers of same priority;
+with reference to FIG. 3A. In other examples, the buffer can wherein the head pointer is moved within the circular data
+be marked as available for reuse and other methods for structure from lower priority to higher priority, to
+returning the buffer to the free pool can also be used. 20 promote and demote, the set of global recycle queues
+‘Subsequent to removing the buffer in step 328, or moving without evaluating an age of each global recycle queue;
+the buffer to the victim cache 42 in step 322, the data storage inserting, by the data storage computing device, the buffer
+computing device 18 proceeds back to step 320 and contin- and metadata associated with the buffer into the first
+ues the second scavenging stage with respect to other global recycle queue using the insertion window, based
+butlers 2s on the buifer priority, wherein the metadata includes a
+
+Referring to FIG. 12, a block diagram of the exemplary thread identifier corresponding to a first thread from a
+set of global recycle queues 400, the exemplary set of plurality of threads executed by a plurality of proces-
+holding queues $00, and the exemplary set of per-thread sors of the data storage computing device, the first
+recycle queues 502(1)-502(n) subsequent to scavenging the thread associated with the data, and the metadata indi-
+builer $06(2) and returning the buffer $06(2) to a free pool 30 _cates whether the bufler is eligible for scavenging:
+is illustrated. In this particular example, the data storage determining, by the data storage computing device, that
+computing device determined that a buffer should be the first global recycle queue has become a lowest
+removed from the flush queue 510(4) and identified the priority queue of the set of global recycle queues, based
+buffer 506(2) as the least recently used buffer in the flush on the head pointer location, and when the buffer is a
+queue 510(4). Accordingly, the data storage computing 35 least recently used butler in the first global recycle
+device 18 removed the buffer 506(2) from the flush queue queue;
+
+510(4) and thereby returned the buffer 506(2) to the free determining, by the data storage computing device,
+pool so that itis available for reuse by the same or another whether the buffer is scavengable, based on the meta-
+thread executing on one of the processors 24(1)-24(1). data;
+
+Therefore, the flush queue 510(4) is illustrated in FIG. 12 40 wherein the buffer is moved to a holding queue, when the
+without the buffer $06(2). buller is not scavengable, and when the buller is
+
+‘Accordingly, with this technology, a buller cache can be scavengable, the buller is moved to a first pre-flush
+more effectively and efficiently managed resulting in recycle queue of a per-thread recycle queue set of the
+improved performance for the threads utilizing the buffer first thread;
+cache. In particular, this technology facilitates relatively 45 moving, by the data storage computing device, the head
+inexpensive implicit aging of buflers without requiring any pointer to a next global recycle queue, when the first
+walking of recycle queues. Distributed scavenging is also global recycle queue is determined to be empty; and
+improved and lock contention can be reduced with this scavenging, by the data storage computing device, the
+technology. Additionally, this technology allows partitioning bufler from the first pre-flush recycle queue, when the
+of buffers into holding queues so that more important buffers so buffer has a lowest priority in the first pre-flush recycle
+associated with a thread are not scavenged prior to less queue, wherein the buffer is scavenged by removing the
+important buffers associated with another thread. buffer from the first pre-flush recycle queue to a first
+
+Having thus described the basic concept of the invention, flush queue of the per-thread recycle queue set of the
+it will be rather apparent to those skilled in the art that the first thread, and placing the bufler in a free pool, when
+foregoing detailed disclosure is intended to be presented by 55 the buffer has a lowest priority in the first flush queue.
+way of example only, and is not limiting. Various alterations, 2. The method of claim 1, wherein the buffer has a lowest
+improvements, and modifications will occur and are priority in the first pre-flush recycle queue when the buffer
+intended to those skilled in the art, though not expressly is least recently used.
+stated herein. These alterations, improvements, and modifi- 3. The method of claim 1, further comprises:
+cations are intended to be suggested hereby, and are within 60 determining, by the data storage computing device,
+the spirit and scope of the invention. Additionally, the recited whether the buller is requested by a victim cache: and
+order of processing elements or sequences, or the use of removing, by the data storage computing device, the
+numbers, letters, or other designations therefore, is not buffer from either the first global recycle queue or the
+intended to limit the claimed processes to any order except first pre-flush recycle queue, prior to the scavenging,
+as may be specified in the claims. Accordingly, the invention 6s and moving the buffer to the victim cache, when the
+is limited only by the following claims and equivalents determining indicates the buffer is requested by the
+thereto. victim cache.
+
+
+===== PAGE 23 of 24 =====
+US 10,606,795 B2
+13 14
+4, The method of claim 1, wherein prior to the scavenging, pre-flush recycle queue, wherein the buffer is scav-
+the bufler is moved from the holding queue to a victim enged by removing the bufler from the first pre-flush
+cache, when the buffer is requested by the victim cache. recycle queue to a first flush queue of the per-thread
+5. The method of claim 1, further comprising: recycle queue set of the first thread, and placing the
+promoting, by the data storage computing device, the s _bufler in a free pool, when the buffer has a lowest
+buffer to a higher priority in response to a determination priority in the first flush queue.
+that the buffer has been accessed a threshold number of —_9. The non-transitory computer readable medium of claim
+times; 8, wherein the buffer has a lowest priority in the first
+wherein to promote the buffer, the first thread takes a lock _pre-flush recycle queue when the buller is least recently
+on a second global recycle queue of a higher priority 10 used
+than the first global recycle queue indicated by a 10. The non-transitory computer readable medium of
+position of the second global recycle queue within the claim 8, wherein the method further comprising:
+circular data structure. determining whether the buffer is requested by a victim
+6. The method of claim 1, wherein the buffer from the cache; and
+holding queue is released for scavenging when the bufler 15 removing the buller from either the first global recycle
+becomes eligible for scavenging. queue or the first pre-flush recycle queue, prior to the
+7. The method of claim 1, wherein the per-thread recycle scavenging, and moving the bufler to the vietim cache,
+queue set of the first thread includes a once queue with when the determining indicates the buffer is requested
+buffers that are expected to be accessed only once and then by the vietim cache.
+scheduled for scavenging after being accessed once. 20 11. The non-tansitory computer readable medium of
+8. A non-transitory computer readable medium having claim 8, wherein prior to the scavenging, the buller is moved
+stored thereon instructions comprising executable code, from the holding queue to a victim cache, when the buffer
+which when executed by a processor, causes the processorto is requested by the victim cache.
+perform a method comprising: 12. The non-transitory computer readable medium of
+identifying a first global recycle queue in a set of global 25 claim 8, wherein the method further comprising:
+recycle queues based on a buffer priority to store data promoting the butler to a higher priority in response to a
+obtained by a data storage computing device, the buffer determination that the
+priority based on data type, buffer has been accessed a threshold number of times;
+wherein the global recycle queues are arranged within a wherein to promote the butler, the first thread takes a lock
+circular data structure such that a head pointer points to 30 on a second global recycle queue of a higher priority
+a lowest priority global recycle queue and a position of than the first global recycle queue indicated by a
+each global recycle queve within the circular data position of the second global recycle queue within the
+structure is indicative of a priority level of each global circular data structure.
+recycle queue; 13. The non-transitory computer readable medium of
+wherein the circular data structure includes an insertion 35 claim 8, wherein the buffer from the holding queue is
+window having a subset of the set of the global recycle released for scavenging when the butler becomes eligible for
+queues for randomly accepting buffers of same priority; scavenging.
+wherein the head pointer is moved within the circular data 14, The non-transitory computer readable medium of
+structure from lower priority to higher priority, to claim 8, wherein the per-thread recycle queue set of the first
+promote and demote, the set of global recycle queues 40 thread includes a once queue with butlers that are expected
+without evaluating an age of each global recycle queue: _to be accessed only once and then scheduled for scavenging
+inserting the buller and metadata associated with the after being accessed once.
+buffer into the first global recycle queue using the 15. A data storage computing device, comprising a
+insertion window, based on the buffer priority, wherein memory containing machine readable medium comprising
+the metadata includes a thread identifier corresponding 45 machine executable code having stored thereon instructions;
+to a first thread from a plurality of threads executed by and a processor coupled to the memory, the processor
+a plurality of processors of the data storage computing _ configured to execute the machine executable code to:
+device, the first thread associated with the data, and the identify a first global recycle queue in a set of global
+‘metadata indicates whether the bufler is eligible for recycle queues based on a buffer priority to store data
+scavenging; 50 obtained by a data storage computing device, the buffer
+determining that the first global recycle queue has become priority based on data type,
+a lowest priority queue of the set of global recycle wherein the global recycle queues are arranged within a
+queues, based on the head pointer location, and when circular data structure such that a head pointer points to
+the buffer is a least recently used buffer in the first a lowest priority global recycle queue and a position of
+global recycle queue; 58 each global recycle queue within the circular data
+determining whether the butler is scavengable, based on structure is indicative of a priority level of each global
+the metadata; recycle queue;
+wherein the buffer is moved to a holding queue, when the wherein the circular data structure includes an insertion
+buffer is not scavengable; and when the bufler is window having a subset of the set of the global recycle
+scavengable, the buffer is moved to a first pre-flush 69 queues for randomly accepting buffers of same priority;
+recycle queue of a per-thread recycle queue set of the wherein the head pointer is moved within the circular data
+first thread; structure from lower priority to higher priority, to
+moving the head pointer to a next global recycle queue, promote and demote, the set of global recycle queues
+when the first global recycle queue is determined to be without evaluating an age of each global recycle queue;
+empty; and 65 insert the butler and metadata associated with the bufler
+scavenging the buffer from the first pre-flush recycle into the first global recycle queue using the insertion
+queue when the butler has a lowest priority in the first window, based on the buller priority, wherein the
+
+
+===== PAGE 24 of 24 =====
+US 10,606,795 B2
+15 16
+
+‘metadata includes a thread identifier corresponding to a 17. The data storage computing device of claim 15,
+first thread from a plurality of threads executed by a wherein the processor further causes the machine executable
+plurality of processors of the data storage computing code to:
+device, the first thread associated with the data, and the determine whether the bulk ted by a viet
+metadata indicates whether the bufler is eligible for s | ““Gthvand
+scavenging; 0 .
+
+determine that the first global recycle queue has become remove the buffer from either the first global recycle
+at lowest priority queue of the set of wlobal recycle queue or the first pre-flush recycle queue, prior to the
+Gueues, bused on the head pointer location, and when scavenging, and! moving the buffer to the vietim cache,
+the buffer is a least recently used buffer in the first when the determining indicates the buffer is requested
+global recycle queue; by the vietim cache.
+
+determine whether the bul is scavengable, based on the ‘18, ‘The data storage computing device of claim 18,
+metadata; ' wherein prior to the scavenging, the bufler is moved from
+
+wherein the buffer is moved to a holding ene, phe the the holding queue to a victim cache, when the buffer is
+
+uffer is not scavengable; and when the buffer is requested by the victim cache.
+1s
+scavengable, the buffer is moved to a first pre-flush '* 49. ‘The data storage computing device of claim 18,
+meyete queue of a per-thread recycle queue set of the wherein the processor further causes the machine executable
+I; code to:
+move the head pointer to a next global recyele queue, .
+3 l promote the butler to a higher priority in response to a
+
+shen the ist ol eye gue i dtemined 0 be, nto ta the ar
+
+scavenge the buffer from the first pre-flush recycle queue has been accessed a threshold number of times;
+When the buller has a lower priority ie theft Whetein to promote the butfe, the fist thread takes Tock
+pre-flush recycle queve, wherein the buffer is scav- on a second global recycle queue of a higher priority
+enged by removing the buffer from the first pre-flush than the first global recycle queue indicated by a
+rae ducts ta a ist Mush queue of the pocthread 2S Position of the second global reeyele queue within the
+recycle queue set of the first thread, and placing the circular data structure. .
+buffer in a free pool, when the buffer has a lowest _20. The data storage computing device of claim 15,
+priority in the first flush queue wherein the buffer from the holding queue is released for
+
+16 The data store combuting device of claim 18, _ Sivenging when the bulfer becomes eligible for seaveng-
+
+wherein the buffer has a lowest priority in the first pre-flush °° iP&
+recycle queue when the buffer is least recently used. eens

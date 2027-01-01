@@ -1,0 +1,206 @@
+{
+  "what": "- COSMIC-RAY branch, used both ways (the-OPEN)",
+  "the": [
+    "\"\"",
+    "\"\"",
+    "\"\"",
+    "\"\""
+  ],
+  "item-537": "remark on the double helix (\"\"): not an item",
+  "as_background": {
+    "public": [
+      "PDG cosmic-ray review; Grieder, Cosmic Rays at Earth",
+      "depth-intensity: Crouch; MACRO; Gran Sasso muon flux ~ 3e-4 m-2 s-1 at 3800 mwe (order 1e-6 of surface)"
+    ],
+    "rows": [
+      {
+        "depth_mwe": 0,
+        "muon_over_surface": 1.0,
+        "neutron_over_surface": 1.01,
+        "digital_SEU_rel": 1.007,
+        "qubit_burst_rel": 1.202
+      },
+      {
+        "depth_mwe": 10,
+        "muon_over_surface": 0.9876,
+        "neutron_over_surface": 0.4445,
+        "digital_SEU_rel": 0.6074,
+        "qubit_burst_rel": 1.076
+      },
+      {
+        "depth_mwe": 30,
+        "muon_over_surface": 0.9632,
+        "neutron_over_surface": 0.09172,
+        "digital_SEU_rel": 0.3532,
+        "qubit_burst_rel": 0.9815
+      },
+      {
+        "depth_mwe": 100,
+        "muon_over_surface": 0.8825,
+        "neutron_over_surface": 0.009065,
+        "digital_SEU_rel": 0.2711,
+        "qubit_burst_rel": 0.8843
+      },
+      {
+        "depth_mwe": 400,
+        "muon_over_surface": 0.6065,
+        "neutron_over_surface": 0.006065,
+        "digital_SEU_rel": 0.1862,
+        "qubit_burst_rel": 0.6077
+      },
+      {
+        "depth_mwe": 1400,
+        "muon_over_surface": 0.348,
+        "neutron_over_surface": 0.00348,
+        "digital_SEU_rel": 0.1068,
+        "qubit_burst_rel": 0.3487
+      },
+      {
+        "depth_mwe": 2400,
+        "muon_over_surface": 0.1997,
+        "neutron_over_surface": 0.001997,
+        "digital_SEU_rel": 0.0613,
+        "qubit_burst_rel": 0.2001
+      },
+      {
+        "depth_mwe": 3600,
+        "muon_over_surface": 0.1025,
+        "neutron_over_surface": 0.001025,
+        "digital_SEU_rel": 0.03147,
+        "qubit_burst_rel": 0.1027
+      },
+      {
+        "depth_mwe": 7200,
+        "muon_over_surface": 0.01387,
+        "neutron_over_surface": 0.0001387,
+        "digital_SEU_rel": 0.004259,
+        "qubit_burst_rel": 0.0139
+      }
+    ],
+    "shadow_map": "these muon and neutron terms are a known-physics piece: they are filled first and subtracted before the leftover gap is traced (PUZZLE-GAP / SHADOW-MAP method). After subtraction, a residual that still tracks depth or the solar-cycle / Forbush / seasonal templates is a leftover; one that does not is accounted for."
+  },
+  "as_signal": {
+    "primary": {
+      "composition": "~90% protons, ~9% helium, ~1% heavier (PUBLIC, above the atmosphere)",
+      "spectrum": "power law dN/dE ~ E^-2.7 below the knee (~3 PeV); solar-modulated below a few GeV"
+    },
+    "neutrons": {
+      "what": "secondary air-shower neutrons at the surface, counted by the worldwide neutron-monitor network (NM64)",
+      "solar_cycle": "~10-20% peak-to-peak at mid latitudes (solar max suppresses Galactic CRs: Forbush 1954; Usoskin)",
+      "forbush": "Forbush decrease: a few % to ~20% drop over hours-days after a CME, then recovery (Forbush 1937; lock-in on the neutron-monitor time series is a standard test)",
+      "public": "neutron monitors: IGY/NM64; Bartol, Oulu, Moscow; IZMIRAN / NMDB"
+    },
+    "muon_seasonal": {
+      "effect": "annual modulation from stratospheric temperature (more pions decay to muons when the air is warmer / less dense)",
+      "amplitude_PUBLIC": [
+        "MACRO: ~1.3% annual (deep underground)",
+        "Borexino: ~1.5% (Agostini et al. JCAP 2019)",
+        "IceCube: seasonal muon rate, ~10% at the South Pole (larger temperature swing; IceCube 2016)"
+      ],
+      "phase": "maximum in (local) summer"
+    },
+    "anti": {
+      "antiproton": {
+        "source": "PAMELA (Adriani et al. 2010); AMS-02 (Aguilar et al. PRL 117 (2016) 091103)",
+        "ratio": "p-bar / p ~ 1e-4 at 1-10 GeV, rising slowly, consistent with secondary production in the ISM at current precision"
+      },
+      "antihelium": {
+        "source": "AMS-02 reported a handful of Z=-2 candidates (conference updates 2016-2021); not a published flux, not a confirmed cosmic anti-helium detection",
+        "status": "the-OPEN as a candidate only; if real, the flux is tiny vs helium. Wired to the antis / shadow-family / \"or the opposite\" (): a literal anti-matter side of the primary flux, already searched, not established."
+      },
+      "tie": "the negatives / anti / shadow family: the cosmic-ray \"opposite\" is real (antiprotons, a few e+ excess debates) and tightly bounded; anti-helium remains unconfirmed"
+    },
+    "jets": {
+      "tie": "CR of Galactic/extragalactic origin include jet and accretion-engine sources (TXS 0506+056, NGC 1068 in JET-.json)",
+      "sealed": "build/plasma parameters stay in sealed--fin11/JET-SEALED-POINTER-.json (named only); this file adds no new jet-engine detail"
+    },
+    "digital": {
+      "the": "\"\" (); \"they're like neutrons a lot actually\" ()",
+      "seu": "single-event upsets in SRAM/DRAM are driven mainly by atmospheric neutrons at the surface (JEDEC JESD89; Taber & Normand; Autran). Muons contribute, especially at low energy and in shrinking nodes (IBM / Intel measurements).",
+      "qubits": "ionizing tracks (muons, gammas) create bursts of quasiparticles and correlated multi-qubit errors (Vepsäläinen et al. Nature 2020; McEwen et al. Nature 2022; Cardani et al.). Rate tracks the muon flux: lower underground, seasonal and Forbush-modulated at the surface.",
+      "honest": "this is a real coupling of cosmic rays to the digital / virtual / chip / qubit branches. It is known, subtractable, and also usable as a tagged signal (a CR-coincident oddity vs a CR-anti-coincident leftover)."
+    }
+  },
+  "sweep": {
+    "points": 3536,
+    "trials": 14144,
+    "z_local_threshold_5sigma_global": 6.602,
+    "survivors": 0,
+    "near_misses": [
+      {
+        "moved": "antiproton_ratio",
+        "step": "/142.857",
+        "role": "signal-tag",
+        "hand": "matter",
+        "counter_current": 0,
+        "site": "surface",
+        "muon_rel": 0.2027,
+        "neutron_rel": 0.001997,
+        "SEU_rel": 0.0622,
+        "anti_weight": 7e-07,
+        "settings": {
+          "depth_mwe": 2400,
+          "primary_index": 2.7,
+          "solar_mod": 1.0,
+          "forbush": 1.0,
+          "muon_seasonal_amp": 0.015,
+          "antiproton_ratio": 7e-07,
+          "SEU_per_bit_hr": 1e-12
+        },
+        "local_z": 4.059
+      },
+      {
+        "moved": "forbush",
+        "step": "x7",
+        "role": "signal-tag",
+        "hand": "matter",
+        "counter_current": 0,
+        "site": "surface",
+        "muon_rel": 1.419,
+        "neutron_rel": 0.001997,
+        "SEU_rel": 0.427,
+        "anti_weight": 0.0001,
+        "settings": {
+          "depth_mwe": 2400,
+          "primary_index": 2.7,
+          "solar_mod": 1.0,
+          "forbush": 7.0,
+          "muon_seasonal_amp": 0.015,
+          "antiproton_ratio": 0.0001,
+          "SEU_per_bit_hr": 1e-12
+        },
+        "local_z": 3.522
+      },
+      {
+        "moved": "primary_index",
+        "step": "x7",
+        "role": "signal-tag",
+        "hand": "matter",
+        "counter_current": 0,
+        "site": "surface",
+        "muon_rel": 0.2027,
+        "neutron_rel": 0.001997,
+        "SEU_rel": 0.0622,
+        "anti_weight": 0.0001,
+        "settings": {
+          "depth_mwe": 2400,
+          "primary_index": 18.9,
+          "solar_mod": 1.0,
+          "forbush": 1.0,
+          "muon_seasonal_amp": 0.015,
+          "antiproton_ratio": 0.0001,
+          "SEU_per_bit_hr": 1e-12
+        },
+        "local_z": 3.517
+      }
+    ],
+    "known_templates": "depth, solar-cycle, Forbush, seasonal-muon, and SEU-vs-neutron templates are KNOWN (subtracted as background, or used as a tag when role=signal). Survivors would be leftovers after those templates. None on simulated data."
+  },
+  "shadow_map_update": {
+    "added_known_piece": "cosmic-ray muons and neutrons (depth, season, solar cycle, Forbush), plus SEU/qubit-burst rates that track them",
+    "method": "fill this piece first, subtract, then re-trace the leftover gap (same negative-space rule as )",
+    "effect_on_earlier_gap": "the earlier PUZZLE-GAP leftover was already a residual after a generic known-physics twin, and was consistent with empty. Explicitly subtracting the CR templates does not carve a new significant hole: it accounts for a real, previously named slice of the digital / bury-expose / timing channels. The leftover shape stays a shallow dent (night/Moon, capsule, 7-step) with the same isolated z 4.78 history-inputs point, still not significant."
+  },
+  "pass2": "unchanged (re-run identical: True)",
+  "tier": "the-OPEN"
+}

@@ -1,0 +1,137 @@
+{
+ "label": "Twin only; cannot prove new physics.",
+ "refs": [
+  "Abbott et al. (LIGO), Class. Quantum Grav. 33, 134001 (2016): environmental (PEM) and auxiliary channels used to veto noise transients",
+  "Smith et al., Class. Quantum Grav. 28, 235005 (2011): hierarchical veto (hveto)"
+ ],
+ "model": "48 h; rig intrinsic trigger rate 0.01/s; five aux channels with glitch rates, rig-coupling probabilities, efficiencies and false-trigger rates as in `aux`; glitch to rig delay jitter 0.4 s; 20% of glitch triggers ring a second trigger 0.5-5 s later; true eps events = prompt + delayed pair with a 2.0 s gap (rate 2e-4/s); pair rule: gap 2.0 +- 0.05 s",
+ "aux_channels": {
+  "seismometer (Raspberry Shake / geophone)": {
+   "glitch_rate": 0.005,
+   "couples": 0.6,
+   "efficiency": 0.9,
+   "false_rate": 0.001
+  },
+  "mains hum pickup": {
+   "glitch_rate": 0.002,
+   "couples": 0.3,
+   "efficiency": 0.9,
+   "false_rate": 0.0005
+  },
+  "room light meter": {
+   "glitch_rate": 0.003,
+   "couples": 0.2,
+   "efficiency": 0.95,
+   "false_rate": 0.0005
+  },
+  "barometer": {
+   "glitch_rate": 0.001,
+   "couples": 0.1,
+   "efficiency": 0.9,
+   "false_rate": 0.0002
+  },
+  "magnetometer": {
+   "glitch_rate": 0.001,
+   "couples": 0.05,
+   "efficiency": 0.9,
+   "false_rate": 0.0002
+  }
+ },
+ "baseline_no_veto": {
+  "glitch_trig_removed": 0.0,
+  "signal_survival": 1.0,
+  "noise_left": 2647.25,
+  "noise_total": 2647.25,
+  "true_pairs": 34.375,
+  "acc_pairs": 7.75,
+  "Z_pair_after": 12.347864513544136
+ },
+ "rows": [
+  {
+   "glitch_trig_removed": 0.07473963680076887,
+   "signal_survival": 1.0,
+   "noise_left": 2577.25,
+   "noise_total": 2647.25,
+   "true_pairs": 34.375,
+   "acc_pairs": 6.875,
+   "window_s": 0.05,
+   "Z_pair_after": 13.110110601173433
+  },
+  {
+   "glitch_trig_removed": 0.2942598434296034,
+   "signal_survival": 0.9977678571428572,
+   "noise_left": 2371.625,
+   "noise_total": 2647.25,
+   "true_pairs": 34.25,
+   "acc_pairs": 4.5,
+   "window_s": 0.2,
+   "Z_pair_after": 16.14560483529888
+  },
+  {
+   "glitch_trig_removed": 0.6062315532683932,
+   "signal_survival": 0.9905996347402598,
+   "noise_left": 2073.5,
+   "noise_total": 2647.25,
+   "true_pairs": 33.75,
+   "acc_pairs": 3.125,
+   "window_s": 0.5,
+   "Z_pair_after": 19.091883088982083
+  },
+  {
+   "glitch_trig_removed": 0.76499275716635,
+   "signal_survival": 0.9785981227387477,
+   "noise_left": 1908.375,
+   "noise_total": 2647.25,
+   "true_pairs": 32.875,
+   "acc_pairs": 2.0,
+   "window_s": 1.0,
+   "Z_pair_after": 23.246135425696213
+  },
+  {
+   "glitch_trig_removed": 0.8155900654758171,
+   "signal_survival": 0.9575543047569257,
+   "noise_left": 1819.875,
+   "noise_total": 2647.25,
+   "true_pairs": 32.5,
+   "acc_pairs": 2.0,
+   "window_s": 2.0,
+   "Z_pair_after": 22.98097038281755
+  },
+  {
+   "glitch_trig_removed": 0.9174673122448869,
+   "signal_survival": 0.9259206679191558,
+   "noise_left": 1596.75,
+   "noise_total": 2647.25,
+   "true_pairs": 31.125,
+   "acc_pairs": 1.75,
+   "window_s": 5.0,
+   "Z_pair_after": 23.528288438102024
+  },
+  {
+   "glitch_trig_removed": 0.9319610852213147,
+   "signal_survival": 0.7941997950692508,
+   "noise_left": 1397.625,
+   "noise_total": 2647.25,
+   "true_pairs": 26.25,
+   "acc_pairs": 1.625,
+   "window_s": 10.0,
+   "Z_pair_after": 20.592194183173262
+  },
+  {
+   "glitch_trig_removed": 0.9590144797998658,
+   "signal_survival": 0.4604632729002689,
+   "noise_left": 821.125,
+   "noise_total": 2647.25,
+   "true_pairs": 15.25,
+   "acc_pairs": 0.875,
+   "window_s": 30.0,
+   "Z_pair_after": 16.302935747341923
+  }
+ ],
+ "reading": "Glitch-induced triggers removed: 29% (0.2 s), 61% (0.5 s), 77% (1 s), 92% (5 s), 96% (30 s); true pairs surviving: 100%, 98%, 95%, 91%, 44% (the cost grows ~exp(-2 W R_aux)). The rig's own intrinsic noise triggers are NOT vetoed (only ~28% of ALL single triggers go at 1 s), so the veto fixes the environmental part only. The REVEAL fixed-gap pair rule alone gives Z = 12.3 (true pairs / sqrt(accidental pairs)); adding the veto raises it to ~23 at 1-5 s (1.9x), flat in that range, so choose 1-2 s. Averages over 8 seeds of 48 h with ~2-8 accidental pairs: Z has ~30% scatter. Real vetoes need a safety test: inject the true-signal template with the aux channels recording and confirm they do not veto it; each aux channel and window choice adds to the trials factor.",
+ "bom": {
+  "tier1": "ESP32 logger ($8) + geophone SM-24 or ADXL355/MPU6050 accelerometer ($5-100) + QMC5883/MMC5983 magnetometer ($3-15) + BME280/BMP388 barometer ($5-10) + BH1750/TSL2591 light ($5) + 60 Hz mains pickup (small coil or AC-adapter tap through an isolating transformer/ADC, $5) = ~$50-150",
+  "tier2": "Raspberry Shake 1D-class seismometer (~$400 class, verify price) and a fluxgate magnetometer",
+  "tier3": "LIGO-style PEM array: broadband seismometer, tri-axial fluxgate, infrasound microphones"
+ }
+}

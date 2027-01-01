@@ -1,0 +1,491 @@
+
+
+===== PAGE 1 of 22 =====
+US009130856B2
+«a2, United States Patent (10) Patent No: US 9,130,856 B2
+Kumar et al. (45) Date of Patent: Sep. 8, 2015
+(54) CREATING MULTIPLE NOC LAYERS FOR (56) References Cited
+ISOLATION OR AVOIDING NOC TRAFFIC = per ,
+CONGESTION US. PATENT DOCUMENTS
+$432,785 A 7/1995 Ahmed eta.
+(71) Applicants:Sailesh Kumar, San Jose, CA (US); aetae ‘ Ay 1399 pelender tal
+Erie Norige, East Lansing, MI (US); 991,308 iano et
+* 6,003,029 A 12/1999 Agrawal etal
+Joji Philip, San Jose, CA (US); 6249902 BL 62001 Igusaet al.
+Mahmud Hassan, San Carlos, CA (US); 6.415.282 BL 7/2002 Mukherjea et al
+Sundari Mitra, Saratoga, CA (US); 6,925,627 BI 2005 Longway et al.
+project Rowlands, San Jose, CA (US) 7,065,730 B2 6/2006 Alpert et al
+7318214 BL 1/2008 Prasad etal
+7/590,959 B2 9/2009 Tanaka
+(72) Inventors: Sailesh Kumar, San Jose, CA (US); 7,725,859 BL 52010 ‘Lenahan et al
+Brie Norige. Fast Lansing, MI (US): 7808968 BI 102010 Kalmanek, Jr. etal
+Joji Philip, San Jose, CA (US); (Continued)
+Mahmud Hassan, San Carlos, CA (US); , neNT DOC MATA
+Sundari Mitra, Saratoga, CA (US); FOREIGN PATENT DOCUMENTS
+project Rowlands, San Jose, CA (US) cN 103684961 A. 32014
+wo 2014059024 AL 4/2014
+(73) Assignee: NetSpeed Systems, San Jose, CA (US) OTHER PUBLICATIONS.
+. . ___ Abts, D, etal, Age-Based Packet Arbitration in Large-Radix k-ary
+(*) Notice: Subject to any disclaimer, the term of this p-cubes, Supercomputing 2007 (SCO7), Nov. 10-16, 2007, 11 pgs.
+patent is extended or adjusted under 35 (Continued)
+U.S.C. 154(b) by 129 days.
+Primary Examiner —Samina Choudhry
+(21) Appl. No.: 13/752,226 (74) Attorney, Agent, or Firm — Procopio, Cory, Hargreaves
+& Savitch LLP
+(22) Filed: Jan, 28, 2013 (37) ABSTRACT
+Systems and methods described herein are directed to solu-
+* 7 tions for Network on Chip (NoC) interconnects that automati-
+5)
+(65) Prior Publication Data cally and dynamically determines the number of layers
+US 2014/0211622.A1 Jul. 31, 2014 needed ina NoC interconnect system based on the bandwidth
+requirements of the system trafic flows. The number of layers
+is dynamically allocated and minimized by performing load
+G1) Int. Cl. balancing of the traffic flows between the channels and routes
+GOIR 31/08 (2006.01) of different NoC layers as they are mapped. Additional layers
+HOM 12/803 (2013.01) may be allocated to provide the additional virtual channels,
+(52) U.S.CL that may be needed for deadlock avoidance and to maintain
+cee HOAL 47/125 (2013.01) the isolation properties between various system flows. Layer
+1 - 6. S allocation for additional bandwidth and additional virtual
+8) Fars af Ciassification Search HoaL 47/19 channels (VCs) may be performed in tandem.
+See application file for complete search history 20 Claims, 13 Drawing Sheets
+Cr) 4! . k4
+© © a a
+bof i c
+[eH FH]
+iG R a bec)
+G 4
+¢ =) (0 |
+we RQ l
+
+
+===== PAGE 2 of 22 =====
+US 9,130,856 B2
+Page 2
+(56) References Cited 201410068132 Al 3/2014. Philip tal.
+201410092740 Al 4/2014 Wang etal
+U.S. PATENT DOCUMENTS 2014/0098683 Al 4/2014 Kumaret al
+20140115218 Al 42014. Philip etal
+
+7917885 B2 3/2011 Becker 20140115298 Al 42014 Philip etal.
+
+8.050.256 BI 11/2011 Bao etal
+
+8,059,551 B2 11/2011 Milliken OTHER PUBLICATIONS
+
+8.099.757 B2 2012. Riedl et al Das, R. et al, Aetgia: Exploiting Packet Latency Slack in On-Chip
+
+3281297 B2 10/2012 Dare etal ‘Networks, 37th International Symposium on Computer Architecture
+
+8,306,042 BI* 11/2012 Abts 370/401 (ISCA."10), Jun. 19-23, 2010, 11 pgs.
+
+8312402 BI 11/2012 Okhmatovski etal Ebrahimi, E., et a., Fairness via Source Throttling: A Configurable
+
+81448,102 B2 5/2013 Kornachuk etal and High-Performance Fairness Substrate for Multi-Core Memory
+
+8,492,886 B2 7/2013 Or-Bach et al Systems, ASPLOS "10, Mar. 13-17, 2010, 12 pgs.
+
+SS4819 BL 9/2013 Or-Bach et al. Grot, B.. Preemptive Virtual Clock: A Flexible, Efficient, and Cost-
+
+8543964 BY 912013 Geet al. Effective QOS Scheme for Networks-on-Chip, Micto °09, Dec. 16,
+
+8.601.423 BL 122013 Philip etal. 2009, 12 pes.
+
+8,635,577 B2 1/2014 Kazda etal Grot, B., Kilo-NoC: A Heterogeneous Network-on-Chip Architec-
+
+8,667,439 BL 3/2014 Kumar tal ture for Scalability and Service Guarantees, ISCA *I1, Jun. 4-8,
+
+8717875 B2 5/2014 Bejerano et a. 2011, 12 pas,
+
+8,738,860 BI* 5/2014 Griffin etal 711/122 Grot. B., Topology-Aware Quality-of-Service Support in Highly
+2002/0071392 Al 6/2002. Grover etal. Integrated Chip Multiprocessors, 6th Annual Workshop on the Inte
+20020073380 Al 6/2002 Cooke etal action between Operating Systems and Computer Architecture, Jun
+200210095430 AL 7/2002, Faison etl 2006, LI pas.
+
+2004/0216072 Al 10/2004 Alpert et Jiang, N., et al., Performance Implications of Age-Based Allocations
+2o0siaaTogl AL 7/2005 Acharya et al in On-Chip Networks, CVA MEMO 129, May 24, 2011, 21 pgs.
+ert AL 75006 Rhee Lee, J. W,, et al., Globally-Synchronized Frames for Guaranteed
+300710244676 Al 102007 Shang et Quality-of-Service in On-Chip Networks, 35th IEEE/ACM Interna-
+300710286044 AL 11/2007 Conyer eta tional Symposium on Computer Architecture (SCA), Jun, 2008, 12
+2007'0267680 Al 11/2007 Uchino etal pes _
+20080072182 AL 3/2008 He et al Lee, M.M. et al, Approximating Age-Based Arbitration in On-Chip
+2008/0120129 AL $/2008. Seubert et al Networks, PACT "10, Sep. 11-15, 2010, 2 pgs.
+
+200910070726 AL 3/2009 Mehrotra etal Li, B,, etal, CoQoS: Coordinating QoS-Aware Shared Resources in
+20090268677 A1 10/2009 Chou et al. NoC-based SoCs, J. Parallel Distrib: Comput, 71 (5), May 2011, 14
+20090313592 Al 12/2009 Murali etal Poe
+
+20100040162 AL 2/2010 Suchiro io Dpinion for PC 3
+Zoro DOM LOD AL 22010 Such 10/317 Itgiational Search Report and Writen Opinion for PCT'US2OL
+2011/0035523 Al 2/2011 Feero etal eee ene tke
+
+JotLovcosst At 3 0LL eke at International Search Report and Written Opinion for PCT/US2014,
+20110072407 AL 3/2011 Keinert et al 912008, Mar 26, 2014, 9 pgs. -
+DOLVOIS4282 AL 62011 Chang etal International Search Report and Written Opinion for PCT/US2014,
+20110276937 Al 11/2011 Waller 012012, May 14, 2014, 9 pgs. .
+
+20120022841 Al 1/2012. Appleyard Ababei, C., et al,, Achieving Network on Chip Fault Tolerance by
+20120023473 Al 1/2012 Brown et al Adaptive Remapping, Parallel & Distributed Processing, 2009, IEEE
+20120026917 Al 2/2012 Guo etal. International Symposium, 4 pas.
+
+2O1ZOL1OS41 AL 9/2012 Geet al Beretta, I, et al., A Mapping Flow for Dynamically Reconfigurable
+eee Onsiaoy ate Samty Gamey tal: 370400 Multi-Core System-on-Chip Design, IEEE Transactions on Com-
+Dolnunss@il Als 32013. Ham Joo2%6 —ulerAMed Design of Integrated Circuits an Systems, Aug, 2011,
+Joiaorosaes At aaots tee Gindin, R., et al., NoC-Based FPGA: Architecture and Routing,
+JoL¥0181218 Al 62013 Mustapha Proceedings of the First International Symposium on Networks-on-
+2013/0159044 AL 6.2013 Uno etal. Chip (NoCs'07), May 2007, pp. 253-262
+
+2OLMOLTATIS AL 7/2013 Lecter et al ‘Yang, J, etal, Homogeneous NoC-based FPGA: The Foundation for
+20130207801 A1 8/2013 Barnes Virtual FPGA, 10th IEEE International Conference on Computer and
+20130219148 Al 82013 Chen etal Information Technology (CIT 2010), Jun. 2010, pp. 62-67,
+20130263068 Al 10/2013 Cho etal
+
+20130326458 AL 12/2013 Kazda et al. * cited by examiner
+
+
+===== PAGE 18 of 22 =====
+US 9,130,856 B2
+5 6
+allocated for additional virtual channels needed for the sys- congestion, the link may be increased in width, so that more
+tem traffic for deadlock avoidance and isolation properties of bits of @ packet may traverse over the link per cycle. The
+various traffic flows. ‘maximum width however may be limited if packets are short,
+
+“Aspects of the present application include a system, which __ since making a link wider than the packet size will not result
+may involve automatically and dynamically determining the 5 in any bandwidth gains. Additionally, link width may be
+number of layers needed in a network on chip (NoC) inter- limited due to certain design restrictions such as wiring con-
+connect based on the bandwidth requirements of flows at the —_gestion and clock frequency. To avoid traffic congestion on
+channels; performing load balancing between NoC layers by __ the links, system flows may be routed in a load balanced
+automatically assigning the traflic flows and messages to be ‘manner using different routes so that all links in the NoC
+routed over certain NoC layers; automatically determining 10 experience a substantially uniform load. NoC links may
+the routes of various traffic flows in the corresponding NoC remain congested, however, if a single NoC layer does not
+layers; automatically configuring the channel widths of all have sufficient bandwidth. To further increase the bandwidth,
+‘NoC layers based on the bandwidth requirements ofthetraffic additional NoC layers may be used and traffic flows may be
+flows. Multiple NoC layers may also be allocated for addi- distributed over the added layers. Each additional NoC layer
+tional virtual channels needed for the system traffic for dead- 15 can provide proportionally higher interconnect bandwidth,
+lock avoidance and isolation properties of various traffic thus to satisfy a given bandwidth requirement, some number
+flows. of NoC layers will be sufficient. Example implementations
+
+are directed to automatic computation and allocation of the
+BRIEF DESCRIPTION OF THE DRAWINGS required number of layers in the NoC interconnect to satisfy
+20 the system bandwidth requirements.
+
+FIGS. 1(a), 1(@) 1(c) and 1(4) illustrate examples of Bidi- Example implementations described herein are directed to
+rectional ring, 2D Mesh, 2D Taurus, and 3D Mesh NoC solutions for 2-D, 2.5-D and 3-D NoC interconnects for auto-
+‘Topologies. matically allocating additional NoC layers in a multi-layer
+
+FIG. 2(a) illustrates an example of XY routing in arelated — NoC to meet the system bandwidth requirements. The
+art two dimensional mesh. 2s example implementations involve: 1) automatically assign-
+
+FIG. 2(6) illustrates three different routes between source _ing system traffic flows to NoC layers; 2) balancing the load
+and destination nodes. at various channels in each NoC layer by automatically com-
+
+FIG. 3(a) illustrates an example of a related art wo layer puting the route for various flows assigned to the NoC layers;
+NoC interconnect. 3) determining the width of the NoC channels based on the
+
+FIG. 3(6) illustrates the related art bridge logic between 30 packet sizes, bandwidth requirements and channel width con-
+host and multiple NoC layers. straints; 4) automatically allocating additional NoC layers if
+
+FIG. 4 illustrates a flowchart to perform additional NoC bandwidth requirements of all flows at all channels are not
+layer allocation automatically during traffic mapping to sat- satisfied within the channel width limits; 5) repeating points 1
+isfy the bandwidth requirements, in accordance with an thru 3, i. re-assigning traffic flows to various NoC layers,
+example implementation. 38 re-computing the routes for all flows atall NoC layers and the
+
+FIG. § illustrates an example implementation to perform channel widths; and 6) finally repeating the last two steps, 4
+additional NoC layer allocation automatically during traffic and 5, until all system flows are mapped to the NoC layers and
+‘mapping to satisfy the bandwidth requirements. bandwidth requirements are fully met.
+
+FIG. 6 illustrates an example implementation to perform ‘Another example implementation may combine points 1
+additional NoC layer allocation automatically during traffie 40 and 2 of the above example so that the assignment of system
+mapping to satisfy the bandwidth requirements. traffic flow to NoC layer and the route computation of the
+
+FIG. 7 illustrates a flowchart of an example implementa- flows are carried out substantially simultaneously for each
+tion in which additional NoC layers may be allocated auto- _flow. Flows are processed in a sequence. Available routes in
+matically to satisfy bandwidth requirements and/or provide the NoC layers are evaluated for the flow and selected based
+additional VCs for deadlock avoidance and/ortraffic isolation 45 on a load balancing configuration. The load balancing con-
+between various system flows. figuration may be based on a number of policies, such as
+
+FIG. 8 illustrates a computer/server block diagram upon selecting the route in the NoC layer that has the lowest total
+which the example implementations described herein may be _ channel load (sum of load on all channels along the route), or
+implemented, the lowest peak channel load. The flow is then assigned to the
+
+30 selected NoC layer and the route for the flow is marked in the
+DETAILED DESCRIPTION NoC layer.
+Another example implementation may combineall steps of
+
+‘The following detailed description provides further details the above examples and in some order, map each traffic flow
+of the figures and example implementations of the present to some NoC layer and some route and then automatically
+application. Reference numerals and descriptions of redun- sS re-compute the channel widths after each mapping. If the
+dant elements between figures are omitted for clarity. Terms bandwidth requirement of a channel exceeds the channel
+used throughout the description are provided asexamplesand width limits during a flow’s mapping, additional NoC layers
+are not intended to be limiting. For example, the use of the are automatically allocated and the flow is assigned to this
+term “automatic” may involve fully automatic or semi-auto- new layer. Subsequently, the mapping process will resume
+matic implementations involving user or administrator con- 60 and map the next traffic flow; this flow will have one more
+trol over certain aspects of the implementation, dependingon No layer available for mapping. Altematively, all traflic
+the desired implementation of one of ordinary skill in the art flows may be re-mapped with an additional NoC layer.
+practicing implementations of the present application. Example implementations may further involve using a
+
+Inadistributed NoC interconnect connecting various com- maximum bandwidth first order of flow mapping. Thus the
+ponents in a system on chip with each other using multiple 6s-flows are sorted with respect to their bandwidth requirements
+routers and point to point links between the routers, conges- with higher bandwidth values ordered at the beginning; flows
+tionmay occur if there is excessive traffic onalink. Toaddress are then mapped in this sequence. A number of other
+
+
+===== PAGE 19 of 22 =====
+US 9,130,856 B2
+7 8
+
+sequences may be used. One may also use multiple choicesof channel width, then the current number of NoC layers is
+sequences and map flows using those choices. Then the assumed to be insufficient to meet the system traffic band-
+sequence that requires the minimum number of NoC layers to width requirements. At 406, a new NoC layers allocated and
+map all flows, and produces the NoC layers with minimum —_ added to the current set of NoC layers, and the entire proce-
+channel width can be chosen as the sequence of choice ands dure may then be repeated starting at 400.
+used for the final mapping, In the above example implementation, the assignment of
+
+One example implementation for mapping system traffic traffic flows to NoC layers is performed prior to the route
+flows to the NoC interconnect and automatically allocating selection. Upon route selection, the number of flows on a
+NoC layers is described in FIG. 4, wherein the bandwidth channel is known, and the NoC assignment may be imple-
+requirement of various system traffic flows, and the maxi- 10 mented without knowledge of the number of flows mapped to
+mum NoC channel width (which determines the channel's aparticularchannel and the resulting channel loads. This may
+bandwidth) limit is known in advance. The present example lead to some non-uniformity for the channel load. An
+implementation further assumes that there can be a single example implementation to address this possibility is
+route configured between any pair of source and destination _ described in FIG. 5. Reference numerals and descriptions
+nodes in each NoC layer. Alternative designs may use mul- 15 from redundant elements of FIG. 4 are omitted for clarity.
+tiple routes. The system starts with a single NoC layer and In this example implementation, the flows are processed in
+begins mapping traffic flows onto the NoC channels. The some sequence; for each flow currently being processed, both
+traffic flows are mapped to the NoC one by one, andas shown __ the NoC layer selection and the route selection are carried out
+at 400, a sequence is determined in which the flows are substantially simultaneously at $00. All candidate routes in
+mapped. Once the sequence is determined, and flows are put 20 all NoC layers are examined for the flow and selected based
+into an ordered list for processing and mapping. A numberof ona load balancing configuration; subsequently in step 501,
+sequences may be used, such as higher bandwidth flow first, the flow is assigned to all channels of the selected route in the
+lower latency flow first, and flows with common source and selected NoC layer and the route is configured in the NoC
+common destination may be processed consecutively. At401, layer between the source and destination nodes (ifit is was not
+NoC layers are determined for all flows in the sequence. 25 configured earlier). To select the route and NoC layer, the load
+Notice that in this design, the NoC layer determination may balancing configuration may be based on a number of
+be oblivious of the channel loads as route within the NoC schemes such as selecting the one with the minimum number
+layers for various flows are not yet determined. Thus, of flows assigned to the channels along the route, or the one
+schemes can be used such as tracking the total loadon various that has the smallest maximum flows assigned to any channel
+NoC layers, and using the least loaded NoC layer for the next 30 along the route.
+flow. This example implementation may result in more efficient
+
+At 402, the system traffic flows are again sequenced for use of NoC layers and uniform number of flows mapped to
+route computation; the same sequence determined at 400 or NoC channels. However the example implementation may.
+an alternative sequence may be used. The sequence may be __not take into account the load on various channels of the NoC.
+determined using the bandwidth requirements of various 35 layers during flow mapping; the channel loads are analyzed
+flows, or based on the dependencies of various flows. Various later at 502. If load exceeds the width limit, then a new NoC
+sequences may provide different results, and one may try a__layer is allocated and the entire procedure can be repeated.
+number of sequences and then the one that gives the best An additional implementation may maintain and update
+results is used. If a route between the source and destination the load on various channels of the NoC as flows are mapped
+nodes is already configured in the NoC layer where flow is 40 incrementally, and use the load value as a feedback to map the
+‘mapped, then this flow may be skipped as shown at 403. At remaining flows, instead of using the number of flows on a
+404, the route is computed between the sourceand destination _channel as the feedback. This example procedure is described
+nodes of the flow in the flow’s NoC layer. Assuming that the in FIG. 6. Reference numerals and descriptions fiom the
+shortest path Manhattan route is used and there are multiple _ elements of FIG. § are omitted for clarity.
+such routes available, a number of schemes can be used for 45 In the example implementation of FIG. 6, the flows are
+the route selection. One may selecta route that has the lowest processed in some sequence, and for every flow currently
+‘cumulative load on all channels along the route, or one may _ being processed, all valid routes at all NoC layers are exam-
+pick the route that has the lowest peak loadacrossallchannels ined to determine if adding the flow to the route in the NoC
+of the route. Such schemes will attempt to keep the load on all layer will violate the channel width limit or not. At 600, all
+channels uniform. 30 valid routes and NoC layers where violation does not occur
+
+After routes for all flows are computed and configured in areadded toalist 2. Subsequently, at 601, the best NoC layer
+their respective NoC layers, the resulting bandwidth require- and route is chosen from among alll choices in list L2. Again
+ment or load on the channels of the NoC is computed as this selection may be performed to minimize the average load
+shown at 405, wherein channels may be processed in any onal! NoC channels or the peak load on the most loaded NoC
+order. To compute the load on channel, a bipartite graph may 55- channel. At 602, the chosen route is configured in the chosen,
+be constructed with the source nodes of the flows on the NoClayerifit is notalready configured, and the channel loads
+channel on the left hand side, and the destination nodes on the are updated. If no valid routes exist then a new NoC layer is
+right. The flows will add edges between the source and des- allocated (603) and the procedure from 600 is repeated, ice.
+tination graph nodes; the capacity of the edge will be equal tothe flow is attempted to be mapped again. In an alternative
+the bandwidth of the flow. In this graph the maximum flow 60 design, the entire procedure may be repeated with the addi-
+will represent the maximum load on the channel. Thescheme tional NoC layer as illustrated by the dotted arrow from the
+is described in greater detail in U.S. application Ser. No. NoC layer allocation at 603.
+13/647,557, herein incorporated by reference in its entirety This example implementation remains aware of the load on
+forall purposes. Altemative schemes may be used to compute _various NoC channels as flows are being mapped to one of the
+the channel load. Once the channel load is computed, the 65. available NoC layers/routes and may ensure that no channel's
+width of the channel is determined to satisfy this load or the width limitation is violated. This can potentially detect the
+bandwidth requirement. If the width exceeds the limit on the need of additional NoC layers early on during the mapping,
+
+
+===== PAGE 20 of 22 =====
+US 9,130,856 B2
+9 10
+and may also lead to more balanced load on all channels. One in the art. The term “computer-readable medium” as used
+further optimization may be utilized in this scheme. Since herein refers to any medium that participates in providing
+only valid routes where width violation does not occur are _ instructions to processor 810 for execution, which may come
+considered for mapping any flow, one may map the flows to. __in the form of computer-readable storage mediums, such as,
+the most loaded but valid routes (the one where the channels Shut not limited to optical disks, magnetic disks, read-only
+are most loaded) as part of the procedure at 601 instead of the memories, random aecess memories, solid state devices and
+more intuitive least loaded routes. Thus, the flows will tend to rives, or any other types of tangible media suitable for stor-
+‘map to the busiest routes first while ensuring that the chan- ing electronic information, or computer-readable signal
+nel’s along the route remains within the width limit,and keep mediums, which can include transitory media such as carrier
+the less loaded routes and channels available for the future 10 y aves, The /O unit processes input from user interfaces 840
+flows. This optimization may fully utilize the existing Chan een ee ee eee uy tiie input device
+nels of the existing NoC layers before needing to allocate a *4 Operator interlaces Hel may whlize input devices
+s ce such as a keyboard, mouse, touch device, or verbal command,
+
+new NoC layer, thus reducing the number of NoC layers
+heeded to map all traffic flows in the system, The server 805 may also be connected to an extemal stor-
+
+Using multiple NoC layers and dynamically allocating 1s #8 850, which can contain removable storage such as a
+additional ones during traflic mapping is important for band- Portable hard drive, optical media (CD or DVD), disk media
+width provisioning in the NoC to satisfy the system traffic 0F any other medium from which a computer can read execut-
+bandwidth requirements. Example implementations of the able code. The server may also be connected an output device
+present application are also directed to ensuring that multiple 855. such as a display to output data and other information to
+NoC layers may also be automatically provisioned for the 20 @ user, as well as request additional information from a user.
+additional virtual channels (VCs) that are required to provide Theconnections from the server 805 to the user interface 840,
+the isolation properties specified between various traffic the operator interface 845, the external storage 850, and the
+classes and to avoid the network level deadlocks. In a single output device 855 may via wireless protocols, such as the
+NoC layer the number of VCs may be limited based on the 802.11 standards, Bluetooth® or cellular protocols, or via
+hardware design of the individual routers. If the number of 25. physical transmission media, such as cables or fiber optics.
+VCsis not sufficient to map all traffic flows while maintaining The output device 85S may therefore further act as an input
+the deadlock avoidance and traffic isolation properties then device for interacting with a user.
+additional NoC layers are needed to obtain more VCs to map ‘The processor 810 may execute one or more modules. The
+the traflic flows. Additional layers will also provide more traffic flow sequencer module 811 may be configured to order
+bandwidth in addition to the inereased number of VCs there- 30. the flows based on various properties of the flows and system
+fore additional layers may be allocated dynamically to pro- _ for processing and to assign the flows to one or more NoC
+vide both the additional bandwidth needed and the additional _layers, based on a load balancing configuration. The NoC
+VCs intandem. Anexample implementation is now described _layer and route selector module 812 may track the properties
+where additional layers are allocated for more bandwidth such as load on various channels in the NoC layers to deter-
+and/or more VCs needed to avoid deadlock and enforce the 3s mine which NoC layers and which routes may be used for any
+isolation properties of various traffic flows. given flow and then select the most suitable route. The VC
+
+FIG. 7 illustrates the flowchart in which additional layers selector module 813 may be configured to select VCs along a
+are allocated for both more VCs needed for traffic isolation _ route ina NoC layer which avoids deadlock and maintains the
+and deadlock avoidance as well as more bandwidth. This traffic isolation properties. The NoC layer allocator module
+procedure is different from the one shown in FIG. 6at700and_ 40 814 may determine when to allocate an additional NoC layer
+701. Reference numerals and descriptions from the elements _ based on a load balancing configuration from the feedback
+of FIG. 6 are omitted for clarity. from the other modules and/or a satisfaction of interconnect
+
+At 700, when the NoC layers and routes available to map a bandwidth requirements of the NoC system, and may gener-
+flow are considered, an additional check is performed to ate additional virtual channels when allocating an additional
+determine whether the route in the NoC layer has the needed 45. NoC layer. Other requirements that the NoC layer allocator
+VCs to map the flow fo which can maintain deadlock avoid- module can use to determine the addition of NoC layers can
+ance; only such routes are considered for the flow. For this include a satisfaction of deadlock avoidance and/or a provi-
+purpose, a dependency graph is constructed and updated sion of system traffic isolation, and bandwidth requirements.
+every time a flow is mapped to a NoC layer, a route and VCs. Furthermore, some portions of the detailed description are
+at 701. The details of the dependency graph construction and so presented in terms of algorithms and symbolic representa-
+deadlock detection and avoidance with additional VCs are tions of operations within a computer. These algorithmic
+described in U.S. application Ser. Nos. 13/599,559 and descriptions and symbolic representations are the means used
+13/745,684, herein incorporated by reference in theirentirety _by those skilled in the data processing arts to most effectively
+{or all purposes. At 700, a check is performed as to whether __ convey the essence of their innovations to others skilled in the
+there are VCs in the route in the NoC layer that can provide the 55 art. An algorithm is a series of defined steps leading to a
+isolation properties to the flow; only those where such VCs desired end state or result. In the example implementations,
+are available are considered for the flow. To facilitate this, the the steps carried out require physical manipulations of tan-
+VCs maintain certain properties such as QoS class, priority, gible quantities for achieving a tangible result.
+etc., which can be updated when a flow is mapped, as shown Moreover, other implementations of the present applica-
+at 701. These VC properties may be used to match against the 60. tion will be apparent to those skilled in the art from consid-
+needed properties of a flow to determine whetheraVC can be eration of the specification and practice of the example imple-
+used for a flow or not. mentations disclosed herein. Various aspects and/or
+
+FIG. 8 illustrates an example computer system 800 on components of the described example implementations may
+which example implementations may be implemented. The be used singly or in any combination. It is intended that the
+computer system 800 includes a server 805 which may 65. specification and examples be considered as examples, with a
+involve an 1/O unit 835, storage 860, and a processor 810 true scope and spirit of the application being indicated by the
+operable to execute one or more units as known to one of skill following claims.
+
+
+===== PAGE 21 of 22 =====
+US 9,130,856 B2
+11 12
+
+Whaat is claimed is: ancing routes in the NoC system for the one or more traffic
+
+1. A method, comprising: flows assigned to the each of the plurality of NoC layers.
+
+utilizing a processor for assigning one or more traffic flows 10. The non-transitory computer readable storage medium
+
+to a plurality of Network on Chip (NoC) layers in an _ of claim 8, wherein the instructions further comprise deter-
+NoC system, based on a load balancing configuration, mining a width for at least one virtual channel in at least one
+wherein each of the plurality of NoC layers is a separate of the plurality of NoC layers, based on the assigned one or
+physical or virtual interconnect connecting one or more nore traffic flows and at least one of a packet size, a band-
+cores of the NoC system, theeach ofthe plurality ofNoC yi requirement, and a channel width constraint.
+layers is connected by one or more bridges and associ- 44 The non-transitory computer readable storage medium,
+ated with a sequence of traffic flows, wherein the 10 or isin 8, wherein the instructions further comprise:
+sequence of traffic flows is processed by a substantially determining satisfaction of interconnect bandwidth
+simultaneous selection of a NoC layer of the plurality of " *
+NoC layers and a route for each of the one or more traffic requirements of the NoC system; and
+flows; allocating additional ones of the NoC layers to the NoC
+Wherein the load balancing configuration comprises one or 1s S¥Stem based on the determined satisfaction ofthe inter-
+more policies to balance traffic across one or more channels connect bandwidth requirements.
+of one or more NoC layers of the plurality of NoC layers. 12. The non-transitory computer readable storage medium
+
+2. The method of claim 1, wherein theoneormore policies of claim 8, wherein the instructions further comprise provid-
+of the load balancing configuration comprises acomputation _ing additional virtual channels to the NoC system by allocat-
+of load balancing routes in the NoC system for the one or 20 ing additional NoC layers based on a satisfaction of at least
+more traffic flows assigned to the each of the plurality of NoC__one of deadlock avoidance and a provision of system traffic
+layers. isolation.
+
+3. The method of claim 1, further comprising determining 13. The non-transitory computer readable storage medium
+a width for at least one virtual channel in at least one of the of claim 8, wherein the instructions further comprise provid-
+plurality of NoC layers, based on the assigned one or more 25 ing additional virtual channels and additional bandwidth to
+traffic flows and at least one of a packet size, a bandwidth the NoC system by allocating additional No layers.
+requirement, and a channel width constraint 14. The non-transitory computer readable storage medium
+
+4. The method of claim 1, further comprising: of claim 8, wherein the instructions further comprise deter-
+
+determining satisfaction of interconnect bandwidth mining an order for assigning the one or more traflic flows
+
+requirements of the NoC system; and allocating addi- 30. based onat least one of achannel load, a bandwidth utilization
+tional ones of the NoC layers to the NoC system based _and a dependency between flows.
+
+on the determined satisfaction of the interconnect band- 15, A system, comprising
+
+width requirements. a processor configured to utilize one or more modules,
+
+5. The method of claim 1, further comprising providing ‘comprising:
+additional virtual channels to the NoC system by allocating 3 atralfic flow sequencer module configured to assign one or
+additional NoC layers based on a satisfaction of at least one of more traffic flows 10 a plurality of Network on Chip
+deadlock avoidance and a provision of system traffic isola- (NoC) layers in an NoC system, based on a load balanc-
+tion ing configuration,
+
+6. The method of claim 1, further comprising providing wherein each NoC layer of the plurality of NoC layers is a
+additional virtual channels and additional bandwidth to the 40 separate physical or virtual interconnect connecting one
+NoC system by allocating additional NoC layers. or more cores of the NoC system, the each of the plural-
+
+7, The method of claim 1, further comprising determining ity of NoC layers is connected by one or more bridges
+aan order for assigning the one or more traffic flows based on and associated with a sequence of traffic flows, wherein
+at least one of a channel load, a bandwidth utilization and a the sequence of traffic flows is processed by a substan-
+dependency between flows, 45 tially simultaneous selection of a NoC layer of the plu-
+
+8. A non-transitory computer readable storage medium rality of NoC layers and a route for each of the one or
+storing instructions for executing a process, the instructions more traflic flows;
+comprising: wherein the load balancing configuration comprises one or
+
+assigning one or more traflic flows to a plurality of Net- more policies to balance traffic across one or more chan-
+
+work on Chip (NoC) layers in an NoC system, based on so _nels of one or more NoC layers of the plurality of NoC
+a Joad balancing configuration, layers,
+wherein each of the plurality of NoC layers is a separate 16. The system of claim 15, wherein the one or more
+physical or virtual interconnect connecting one or policies comprises a computation of load balancing routes in
+more cores of the NoC system, the each of the plural- the NoC system for the one or more traflic flows assigned to
+ity of NoC layers is connected by one or more bridges $5_the each of the plurality of NoC layers
+and associated with a sequence of traffic flows, 17. The system of claim 15, further comprising an NoC
+wherein the sequence of traffic flows is processed by _ layer allocator module configured to:
+a substantially simultaneous selection of a NoC layer determine satisfaction of interconnect bandwidth require
+of the plurality of NoC layers and a route for each of ‘ments ofthe NoC system; and allocate additional ones of
+the one or more tral flows; 6 the NoC layers to the NoC system based on the deter-
+wherein the load balancing configuration comprises one or mined satisfaction of the interconnect bandwidth
+‘more policies to balance traffic across one or more chan- requirements.
+nels of one or more NoC layers of the plurality of NoC 18. The system of claim 15, further comprising an NoC
+layers. layer allocator module configured to provide additional vir-
+
+9. The non-transitory computer readable storage medium 65 tual channels to the NoC system by allocating additional NoC
+of claim 8, wherein the one or more policies of the load layers based on a satisfaction of at least one of deadlock
+balancing configuration comprises a computation ofload bal-_ avoidance and a provision of system traffic isolation.
+
+
+===== PAGE 22 of 22 =====
+US 9,130,856 B2
+13 14
+
+19. The system of claim 15, further comprising an NoC
+layer allocator module configured to provide additional vir-
+tual channels and additional bandwidth to the NoC system by
+allocating additional NoC layers.
+
+20. The system of claim 18, wherein the traffic flow s
+sequencer module is further configured to determine an order
+for assigning the one or more traflic flows based on at least
+one of a channel load, a bandwidth utilization and a depen-
+dency between flows.
+
+eee ee to

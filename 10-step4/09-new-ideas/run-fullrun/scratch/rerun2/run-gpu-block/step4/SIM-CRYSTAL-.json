@@ -1,0 +1,824 @@
+{
+ "public": {
+  "hybrid_bond_pJb": [
+   0.05,
+   0.03,
+   0.015
+  ],
+  "ucie_2p5d_pJb": [
+   0.6,
+   0.25,
+   0.25
+  ],
+  "ring_wdm_pJb": [
+   5.56,
+   5.26,
+   4.96
+  ],
+  "ring_tuning_pJb": [
+   0.6,
+   0.5,
+   0.4
+  ],
+  "microled_link_pJb": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "microled_tx_pJb": [
+   0.2,
+   0.14,
+   0.08
+  ],
+  "his_twinpath_pJb": [
+   0.27,
+   0.23,
+   0.19
+  ],
+  "soa_W": [
+   0.54,
+   0.456,
+   0.41
+  ],
+  "soa_gain_dB": [
+   27,
+   17,
+   24.7
+  ],
+  "sin_loss_dBcm": [
+   0.8,
+   0.55,
+   0.3
+  ],
+  "sin_vs_si_dndT": [
+   0.14285714285714285,
+   0.11764705882352941,
+   0.1
+  ],
+  "rubin_nvlink_TBs": 3.6,
+  "rubin_hbm_TBs": 19.2,
+  "dimple": {
+   "Nu": [
+    1.53,
+    4.76
+   ],
+   "f": [
+    1.1,
+    1.31
+   ]
+  },
+  "protr": {
+   "Nu": [
+    1.07,
+    2.32
+   ],
+   "f": [
+    1.48,
+    2.25
+   ]
+  },
+  "blade": {
+   "dimple": [
+    1.08,
+    1.005
+   ],
+   "protr": [
+    1.16,
+    1.108
+   ]
+  },
+  "both": {
+   "Nu": [
+    2.1,
+    2.2
+   ],
+   "f": [
+    1.9,
+    2.1
+   ]
+  },
+  "plasma_street_um": [
+   15,
+   12,
+   10
+  ]
+ },
+ "optics": {
+  "scaleup_bps": 28800000000000.0,
+  "modes": {
+   "copper_hybrid_bond_in_stack": {
+    "pJb": [
+     0.05,
+     0.03,
+     0.015
+    ],
+    "W_at_scaleup": [
+     1.4,
+     0.9,
+     0.4
+    ]
+   },
+   "copper_2p5D_UCIe": {
+    "pJb": [
+     0.6,
+     0.25,
+     0.25
+    ],
+    "W_at_scaleup": [
+     17.3,
+     7.2,
+     7.2
+    ]
+   },
+   "ring_WDM_SiPh (public)": {
+    "pJb": [
+     5.56,
+     5.26,
+     4.96
+    ],
+    "W_at_scaleup": [
+     160.1,
+     151.5,
+     142.8
+    ]
+   },
+   "prism_passive_WDM (the #96/#19 reverse prism demux, no ring heaters)": {
+    "pJb": [
+     4.96,
+     4.76,
+     4.56
+    ],
+    "W_at_scaleup": [
+     142.8,
+     137.1,
+     131.3
+    ]
+   },
+   "microLED parallel (public)": {
+    "pJb": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "W_at_scaleup": [
+     28.8,
+     28.8,
+     28.8
+    ]
+   },
+   "the TwinPath/HoldGate optical (registered)": {
+    "pJb": [
+     0.27,
+     0.23,
+     0.19
+    ],
+    "W_at_scaleup": [
+     7.8,
+     6.6,
+     5.5
+    ]
+   }
+  },
+  "prism_heat_cut_vs_ring": [
+   0.108,
+   0.095,
+   0.081
+  ],
+  "boost_cost": [
+   {
+    "bundle_Gbps": 200,
+    "pJb_per_boost": [
+     2.7,
+     2.28,
+     2.05
+    ]
+   },
+   {
+    "bundle_Gbps": 1600,
+    "pJb_per_boost": [
+     0.34,
+     0.28,
+     0.26
+    ]
+   }
+  ],
+  "loss": [
+   {
+    "mm": 1,
+    "dB": [
+     0.08,
+     0.055,
+     0.03
+    ]
+   },
+   {
+    "mm": 10,
+    "dB": [
+     0.8,
+     0.55,
+     0.3
+    ]
+   },
+   {
+    "mm": 50,
+    "dB": [
+     4.0,
+     2.75,
+     1.5
+    ]
+   }
+  ],
+  "ident": {
+   "led_colors": [
+    2,
+    3,
+    4
+   ],
+   "laser_colors": [
+    8,
+    8,
+    16
+   ],
+   "positions": [
+    1,
+    2,
+    4
+   ],
+   "slots": [
+    1,
+    2,
+    4
+   ],
+   "ids_led": [
+    2,
+    12,
+    64
+   ],
+   "ids_laser": [
+    8,
+    32,
+    256
+   ]
+  },
+  "verdict": {
+   "in_stack (<1 mm vertical)": "copper hybrid bond wins (0.015-0.05 pJ/b) - prism/light FAILS here; keep electrical HoldGate hold",
+   "in_package (beyond 7.5-11 mm crossover)": "the TwinPath/HoldGate light + reverse-prism colour split (passive, SiN/glass) - more channels per path, no ring heaters, colour IDs",
+   "unit-to-unit / rack (cm-m)": "colour split (prism out) + reverse prism (in) + passive refocus lenses; active boost only where loss budget runs out (metres+), never in-unit"
+  },
+  "best_material": {
+   "C": "glass / fused-silica block or glass interposer (cheapest clear mat; no loss figure opened - needs bench)",
+   "M": "silicon nitride waveguides + SiN echelle/prism demux (0.3-0.8 dB/cm; dn/dT 7-10x below Si; athermal echelle shown 20-80 C)",
+   "P": "SiN + hybrid-bonded Ge PIN photodiodes per colour at each catch point; microLED variant where only coarse colours are needed"
+  }
+ },
+ "shapes": {
+  "square": {
+   "perimeter": 4.0,
+   "max_r": 0.707,
+   "mean_r": 0.383,
+   "plane_tiling": 1.0
+  },
+  "hex": {
+   "perimeter": 3.722,
+   "max_r": 0.62,
+   "mean_r": 0.377,
+   "plane_tiling": 1.0
+  },
+  "capsule": {
+   "perimeter": 3.848,
+   "max_r": 0.748,
+   "mean_r": 0.41,
+   "plane_tiling": 0.893
+  },
+  "hex_capsule": {
+   "perimeter": 3.722,
+   "max_r": 0.62,
+   "mean_r": 0.377,
+   "plane_tiling": 1.0,
+   "dome_volume_loss": [
+    0.1,
+    0.075,
+    0.05
+   ]
+  }
+ },
+ "wafer": [
+  {
+   "die_mm2": 25,
+   "square_saw": 2545,
+   "hex_plasma": [
+    2593,
+    2597,
+    2597
+   ],
+   "hex_vs_square": [
+    1.019,
+    1.02,
+    1.02
+   ]
+  },
+  {
+   "die_mm2": 100,
+   "square_saw": 621,
+   "hex_plasma": [
+    625,
+    625,
+    625
+   ],
+   "hex_vs_square": [
+    1.006,
+    1.006,
+    1.006
+   ]
+  },
+  {
+   "die_mm2": 800,
+   "square_saw": 69,
+   "hex_plasma": [
+    67,
+    67,
+    67
+   ],
+   "hex_vs_square": [
+    0.971,
+    0.971,
+    0.971
+   ]
+  }
+ ],
+ "surfaces": {
+  "TPF_dimple": [
+   1.08,
+   1.4,
+   4.61
+  ],
+  "TPF_pimple": [
+   0.82,
+   1.12,
+   2.04
+  ],
+  "TPF_both": [
+   1.64,
+   1.71,
+   1.78
+  ],
+  "picked": [
+   1.08,
+   1.4,
+   1.78
+  ],
+  "conv_share": [
+   0.4,
+   0.5,
+   0.6
+  ],
+  "power_mult_same_T": [
+   1.031,
+   1.167,
+   1.357
+  ],
+  "fins": {
+   "water/dielectric": "plates / wavy / louvered / offset-strip best (registered P03/P08 fin run, )",
+   "oil": "elliptical pin best; hex honeycomb and hex pins trail (registered: oil mid Al 843,640 vs 507,048 W/m2)"
+  }
+ },
+ "P_hard_crystal": [
+  {
+   "size": "T1 edge",
+   "hard": [
+    {
+     "layers": 4,
+     "units": 156,
+     "clock": 1.55,
+     "peak_fp8_PF": 4.0,
+     "power_W": 590,
+     "W_mm2": 1.41,
+     "TF_per_W": 6.71
+    },
+    {
+     "layers": 6,
+     "units": 234,
+     "clock": 1.7,
+     "peak_fp8_PF": 6.5,
+     "power_W": 592,
+     "W_mm2": 1.42,
+     "TF_per_W": 11.02
+    },
+    {
+     "layers": 8,
+     "units": 312,
+     "clock": 2.05,
+     "peak_fp8_PF": 10.5,
+     "power_W": 594,
+     "W_mm2": 1.42,
+     "TF_per_W": 17.65
+    }
+   ]
+  },
+  {
+   "size": "T2 workstation",
+   "hard": [
+    {
+     "layers": 4,
+     "units": 718,
+     "clock": 1.1,
+     "peak_fp8_PF": 12.9,
+     "power_W": 1928,
+     "W_mm2": 1.0,
+     "TF_per_W": 6.71
+    },
+    {
+     "layers": 6,
+     "units": 1077,
+     "clock": 1.25,
+     "peak_fp8_PF": 22.1,
+     "power_W": 1951,
+     "W_mm2": 1.01,
+     "TF_per_W": 11.31
+    },
+    {
+     "layers": 8,
+     "units": 1436,
+     "clock": 1.8,
+     "peak_fp8_PF": 42.3,
+     "power_W": 1992,
+     "W_mm2": 1.04,
+     "TF_per_W": 21.26
+    }
+   ]
+  },
+  {
+   "size": "T3 datacentre",
+   "hard": [
+    {
+     "layers": 4,
+     "units": 1436,
+     "clock": 1.95,
+     "peak_fp8_PF": 45.9,
+     "power_W": 7809,
+     "W_mm2": 2.03,
+     "TF_per_W": 5.87
+    },
+    {
+     "layers": 6,
+     "units": 2154,
+     "clock": 1.95,
+     "peak_fp8_PF": 68.8,
+     "power_W": 7516,
+     "W_mm2": 1.95,
+     "TF_per_W": 9.16
+    },
+    {
+     "layers": 8,
+     "units": 2872,
+     "clock": 2.35,
+     "peak_fp8_PF": 110.6,
+     "power_W": 7875,
+     "W_mm2": 2.05,
+     "TF_per_W": 14.04
+    }
+   ]
+  },
+  {
+   "size": "T4 hyperscale",
+   "hard": [
+    {
+     "layers": 4,
+     "units": 2154,
+     "clock": 1.95,
+     "peak_fp8_PF": 68.8,
+     "power_W": 11714,
+     "W_mm2": 2.03,
+     "TF_per_W": 5.87
+    },
+    {
+     "layers": 6,
+     "units": 3231,
+     "clock": 2.4,
+     "peak_fp8_PF": 127.0,
+     "power_W": 19535,
+     "W_mm2": 3.38,
+     "TF_per_W": 6.5
+    },
+    {
+     "layers": 8,
+     "units": 4308,
+     "clock": 2.4,
+     "peak_fp8_PF": 169.4,
+     "power_W": 12538,
+     "W_mm2": 2.17,
+     "TF_per_W": 13.51
+    }
+   ]
+  }
+ ],
+ "P_hard_before": [
+  {
+   "size": "T1 edge",
+   "hard": [
+    {
+     "layers": 4,
+     "units": 156,
+     "clock": 1.55,
+     "peak_fp8_PF": 4.0,
+     "power_W": 590,
+     "W_mm2": 1.41,
+     "TF_per_W": 6.71
+    },
+    {
+     "layers": 6,
+     "units": 234,
+     "clock": 1.7,
+     "peak_fp8_PF": 6.5,
+     "power_W": 592,
+     "W_mm2": 1.42,
+     "TF_per_W": 11.02
+    },
+    {
+     "layers": 8,
+     "units": 312,
+     "clock": 2.05,
+     "peak_fp8_PF": 10.5,
+     "power_W": 594,
+     "W_mm2": 1.42,
+     "TF_per_W": 17.65
+    }
+   ]
+  },
+  {
+   "size": "T2 workstation",
+   "hard": [
+    {
+     "layers": 4,
+     "units": 718,
+     "clock": 1.1,
+     "peak_fp8_PF": 12.9,
+     "power_W": 1928,
+     "W_mm2": 1.0,
+     "TF_per_W": 6.71
+    },
+    {
+     "layers": 6,
+     "units": 1077,
+     "clock": 1.25,
+     "peak_fp8_PF": 22.1,
+     "power_W": 1951,
+     "W_mm2": 1.01,
+     "TF_per_W": 11.31
+    },
+    {
+     "layers": 8,
+     "units": 1436,
+     "clock": 1.8,
+     "peak_fp8_PF": 42.3,
+     "power_W": 1992,
+     "W_mm2": 1.04,
+     "TF_per_W": 21.26
+    }
+   ]
+  },
+  {
+   "size": "T3 datacentre",
+   "hard": [
+    {
+     "layers": 4,
+     "units": 1436,
+     "clock": 1.9,
+     "peak_fp8_PF": 44.7,
+     "power_W": 7331,
+     "W_mm2": 1.91,
+     "TF_per_W": 6.1
+    },
+    {
+     "layers": 6,
+     "units": 2154,
+     "clock": 1.95,
+     "peak_fp8_PF": 68.8,
+     "power_W": 7516,
+     "W_mm2": 1.95,
+     "TF_per_W": 9.16
+    },
+    {
+     "layers": 8,
+     "units": 2872,
+     "clock": 2.35,
+     "peak_fp8_PF": 110.6,
+     "power_W": 7875,
+     "W_mm2": 2.05,
+     "TF_per_W": 14.04
+    }
+   ]
+  },
+  {
+   "size": "T4 hyperscale",
+   "hard": [
+    {
+     "layers": 4,
+     "units": 2154,
+     "clock": 1.9,
+     "peak_fp8_PF": 67.1,
+     "power_W": 10996,
+     "W_mm2": 1.9,
+     "TF_per_W": 6.1
+    },
+    {
+     "layers": 6,
+     "units": 3231,
+     "clock": 2.4,
+     "peak_fp8_PF": 127.0,
+     "power_W": 19535,
+     "W_mm2": 3.38,
+     "TF_per_W": 6.5
+    },
+    {
+     "layers": 8,
+     "units": 4308,
+     "clock": 2.4,
+     "peak_fp8_PF": 169.4,
+     "power_W": 12538,
+     "W_mm2": 2.17,
+     "TF_per_W": 13.51
+    }
+   ]
+  }
+ ],
+ "single_unit": {
+  "current": [
+   {
+    "power_W": 1800,
+    "V": 0.65,
+    "amps": 2769
+   },
+   {
+    "power_W": 3600,
+    "V": 0.65,
+    "amps": 5538
+   },
+   {
+    "power_W": 12000,
+    "V": 0.65,
+    "amps": 18462
+   },
+   {
+    "power_W": 25000,
+    "V": 0.62,
+    "amps": 40323
+   }
+  ],
+  "per_bond_yield": [
+   0.9855,
+   0.9936,
+   0.9987
+  ],
+  "dies_if_all_bonded": 107,
+  "yield_monolithic": [
+   0.21,
+   0.504,
+   0.874
+  ],
+  "yield_modular_inside": [
+   0.758,
+   0.885,
+   0.976
+  ],
+  "parts": [
+   [
+    "max GPU block (IMPROVE-, HGPUOWN1)",
+    "core, unchanged"
+   ],
+   [
+    "HBM + memory towers",
+    "the towers beside/over the GPU; already counted in PK6 / towers - no double credit"
+   ],
+   [
+    "CPU core (#36 / HCPU3IN1 #214)",
+    "on-unit control/digital side; board hop removed; no opened figure so credited 0"
+   ],
+   [
+    "converters: bit/prism converter pair (#92 / #96 / HPRISMCV1 #216)",
+    "at the optical gate in the unit edge"
+   ],
+   [
+    "power converters (voltage regulators)",
+    "must sit in the base (#11) - see current table"
+   ],
+   [
+    "#11 base / interposer / package board",
+    "the crystal base"
+   ],
+   [
+    "#265 SUPERUNIT + #266 RACKLINK",
+    "base extended to board + rack; short light/radio links"
+   ],
+   [
+    "#286 H-TREE SUPERLINK",
+    "equal-length tree from the unit centre (hex centre = shortest max reach)"
+   ],
+   [
+    "prism stack #7, reverse prism #19/HREVPRISM1, prism-converter pair #96",
+    "edge and long hops only"
+   ],
+   [
+    "cooling: #171, two-phase, HIMMERS1, double-layer fins, dimples/pimples",
+    "interlayer + two-face"
+   ],
+   [
+    "rack feet / pads (K1) + wrap of pieces and whole (K2) - PN-8A, /",
+    "the base underneath + flexible wrap around the unit"
+   ],
+   [
+    "Syldrun control (#107)",
+    "runs cooling, bursts, routing"
+   ],
+   [
+    "altermagnet CrSb idle-hold + recorder ()",
+    "all layers"
+   ],
+   [
+    "improve-pass levers (format, wide-and-slow, HoldGate, guardband, cold)",
+    "already inside the core numbers"
+   ]
+  ],
+  "blockers": [
+   [
+    "power delivery current",
+    "1.8 kW at 0.65 V = ~2,800 A; 25 kW = ~40,000 A into one unit - needs on-unit converters in the base and many power layers (bench)"
+   ],
+   [
+    "one bonded stack yield",
+    "if all ~107 dies are bonded as one stack, unit yield falls to [0.21, 0.504, 0.874]; pre-tested sub-stacks bonded as 19 units give [0.758, 0.885, 0.976]"
+   ],
+   [
+    "DRAM heat",
+    "memory tolerates less heat than logic, so HBM layers need their own cooling layer (public EP4823313 puts a cooling die between)"
+   ],
+   [
+    "light inside the stack",
+    "loses to hybrid bonds per bit; prisms stay at the edges/long hops"
+   ],
+   [
+    "reticle / package size",
+    "9.5-reticle CoWoS-L (~8,151 mm2, 2027) caps a package; bigger = wafer-scale (Cerebras 46,225 mm2) = P-max only"
+   ],
+   [
+    "serviceability",
+    "nothing can be swapped once bonded; keep a socketed/modular lesser mode"
+   ],
+   [
+    "rack feet/pads + wrap",
+    "mechanical; fine as the base/wrap of the module, not bonded silicon"
+   ]
+  ],
+  "verdict": "YES as one sealed unit (one module/SKU: crystal stack + base + wrap), modular inside; NO as one monolithic bonded stack at P-max power with today's yields and current delivery"
+ },
+ "io_gain": {
+  "prism_vs_ring_W_saved": [
+   17.3,
+   14.4,
+   11.5
+  ],
+  "of_1800W": [
+   0.96,
+   0.8,
+   0.64
+  ]
+ },
+ "tests": [
+  [
+   "in-stack copper beats every optical mode per bit",
+   true
+  ],
+  [
+   "passive prism saves only the tuning share (<15%)",
+   true
+  ],
+  [
+   "active boost costs >=0.25 pJ/b even on a 1.6 Tb/s bundle",
+   true
+  ],
+  [
+   "hex max reach < square",
+   true
+  ],
+  [
+   "capsule tiles <100%",
+   true
+  ],
+  [
+   "surface power multiplier in [1,2)",
+   true
+  ],
+  [
+   "P-hard crystal >= before",
+   true
+  ],
+  [
+   "modular yield > monolithic",
+   true
+  ],
+  [
+   "no over-unity",
+   true
+  ]
+ ]
+}

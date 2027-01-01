@@ -1,0 +1,178 @@
+{
+ "WAVE_RIDE_EXPECTED_GR_TIMING": {
+  "rows": [
+   {
+    "case": "LVK O3 flat limit at 25 Hz",
+    "f_Hz": 25.0,
+    "h_c": 1.8331716197474475e-24,
+    "timing_modulation_s": 1.1670332992743304e-26,
+    "relative_to_1ms": 1.1670332992743304e-23
+   },
+   {
+    "case": "LVK O3 at 100 Hz (flat-spectrum extrapolation)",
+    "f_Hz": 100.0,
+    "h_c": 4.582929049368619e-25,
+    "timing_modulation_s": 7.293958120464565e-28,
+    "relative_to_1ms": 7.293958120464565e-25
+   },
+   {
+    "case": "NANOGrav band, 1/yr (A_GWB directly)",
+    "f_Hz": 3.168808781402895e-08,
+    "h_c": 2.4e-15,
+    "timing_modulation_s": 1.2054115277080313e-08,
+    "relative_to_1ms": 1.2054115277080313e-05
+   }
+  ],
+  "formula": "delta t ~ h / (2 pi f) (order of magnitude; geometric factor <= 1)",
+  "verdict": "UNDETECTABLE in GRB/FRB light curves: at burst-relevant frequencies (1-1000 Hz) the allowed background gives timing modulations ~1e-27 s; the nanohertz background gives ~10 ns over a YEAR, i.e. no effect within a sub-second burst. GWs cannot lengthen bursts measurably, and GW170817 shows light and gravity arrive together (fractional speed difference -3e-15 .. +7e-16)."
+ },
+ "WAVE_RIDE_GRB090510_PERIODICITY": {
+  "n_photons": 8169,
+  "window_s": [
+   0,
+   1.2
+  ],
+  "band_Hz": [
+   100.0,
+   500
+  ],
+  "max_Z2_obs": 17.890931597031443,
+  "f_at_max": 336.0,
+  "null_max_quantiles_50_95_99": [
+   13.511987323279342,
+   18.851509423372807,
+   21.564052120914898
+  ],
+  "p_global": 0.07960199004975124,
+  "injection": [
+   {
+    "mod_fraction": 0.02,
+    "f_Hz": 137.0,
+    "power_at_p01": 0.0
+   },
+   {
+    "mod_fraction": 0.05,
+    "f_Hz": 137.0,
+    "power_at_p01": 0.1
+   },
+   {
+    "mod_fraction": 0.1,
+    "f_Hz": 137.0,
+    "power_at_p01": 1.0
+   }
+  ],
+  "note": "Z^2_1 Rayleigh scan of photon times; null = envelope-preserving inhomogeneous Poisson sims; global p is the max-statistic over the 900 scanned frequencies. FRB light curves (CHIME/FRB) PENDING."
+ },
+ "GERTSENSHTEIN_NOTE": {
+  "rows": [
+   {
+    "case": "filament mean field (Carretti 2023 39-84 nG; 55 nG used), L = 1 Mpc CHOSEN coherence",
+    "B_G": 5.5e-08,
+    "L_cm": 3.0857e+24,
+    "P_conv": 2.990214425527591e-14
+   },
+   {
+    "case": "cluster ~1 uG (Carilli & Taylor 2002), L = 10 kpc CHOSEN",
+    "B_G": 1e-06,
+    "L_cm": 3.0857e+22,
+    "P_conv": 9.885006365380465e-16
+   },
+   {
+    "case": "primordial at Planck limit 4.4 nG, L = 1 Mpc",
+    "B_G": 4.4e-09,
+    "L_cm": 3.0857e+24,
+    "P_conv": 1.9137372323376579e-16
+   }
+  ],
+  "formula_status": "P ~ 4 pi G B^2 L^2 / c^4 (Gaussian) for coherent conversion without plasma mass: textbook order-of-magnitude form recalled FROM MEMORY (O(1) factor uncertain); the plasma frequency limits the coherence length and suppresses P further, which Domcke & Garcia-Cely handle in full.",
+  "reading": "Coherent no-plasma conversion fractions come out ~1e-16 to ~3e-14 (computed above) - tiny, and the plasma mass suppresses them further; this is why the existing CMB/radio limits (EDGES, ARCADE 2) constrain only very high-frequency GW backgrounds. No measurable 'light from GWs' in filaments or clusters at astrophysical GW frequencies."
+ },
+ "WAVE_RIDE_look_elsewhere": {
+  "freqs": 800,
+  "handled_by_maxstat": true
+ },
+ "INFLATION_PUMP": {
+  "label": "HYPOTHESIS (project: the first inflation pumped out magnetic fields because the new force counteracted ours)",
+  "theory": [
+   "Conformal invariance of electromagnetism must be broken (f(phi) F^2, Ratra 1992; gravitational/axion couplings, Turner & Widrow 1988).",
+   "Backreaction + strong coupling (Demozzi, Mukhanov & Rubinstein 2009): trustworthy models give <= 1e-32 G on Mpc today; ~1e-7 G needs a strongly coupled regime that is not trustworthy. A 'new force' in this language is the f(phi) coupling itself."
+  ],
+  "data": {
+   "PMF_CMB": "Planck 2015 XIX: B_1Mpc < 4.4 nG (non-helical), < 5.6 nG (maximally helical)",
+   "filaments": "Carretti 2023 favour primordial stochastic B_Mpc 0.04-0.11 nG (helicity not measured)",
+   "voids": "Neronov & Vovk 2010 / Fermi-LAT 2018: B > 3e-16 G (helicity not measured)",
+   "parity_CMB": "Minami & Komatsu 2020: EB beta = 0.35 +- 0.14 deg (2.4 sigma); dust EB / calibration caveats; not a magnetic-helicity measurement",
+   "parity_gamma": "Tashiro et al. 2014 Q hint (p ~ 0.2%) -> Asplund et al. 2020 and Kachelriess & Martinez 2020: not significant"
+  },
+  "template_comparison": "Primordial HELICAL template predicts a nonzero, sky-coherent Q (and helical-PMF TB/EB); AGN-seeded NON-HELICAL template predicts Q consistent with 0 (random jet helicity signs average out). Current data: Q consistent with 0, EB hint not specific -> the data do NOT discriminate; Bayes factor ~1 unless the helical fraction is large."
+ },
+ "INFLATION_PUMP_TWIN_Q_power": {
+  "rows": [
+   {
+    "N_triplets": 1000,
+    "helical_fraction": 0.01,
+    "expected_Q_over_sigma": 0.09486832980505137
+   },
+   {
+    "N_triplets": 1000,
+    "helical_fraction": 0.05,
+    "expected_Q_over_sigma": 0.4743416490252569
+   },
+   {
+    "N_triplets": 1000,
+    "helical_fraction": 0.2,
+    "expected_Q_over_sigma": 1.8973665961010275
+   },
+   {
+    "N_triplets": 10000,
+    "helical_fraction": 0.01,
+    "expected_Q_over_sigma": 0.3
+   },
+   {
+    "N_triplets": 10000,
+    "helical_fraction": 0.05,
+    "expected_Q_over_sigma": 1.5
+   },
+   {
+    "N_triplets": 10000,
+    "helical_fraction": 0.2,
+    "expected_Q_over_sigma": 6.0
+   },
+   {
+    "N_triplets": 100000,
+    "helical_fraction": 0.01,
+    "expected_Q_over_sigma": 0.9486832980505139
+   },
+   {
+    "N_triplets": 100000,
+    "helical_fraction": 0.05,
+    "expected_Q_over_sigma": 4.743416490252569
+   },
+   {
+    "N_triplets": 100000,
+    "helical_fraction": 0.2,
+    "expected_Q_over_sigma": 18.973665961010276
+   },
+   {
+    "N_triplets": 1000000,
+    "helical_fraction": 0.01,
+    "expected_Q_over_sigma": 3.0
+   },
+   {
+    "N_triplets": 1000000,
+    "helical_fraction": 0.05,
+    "expected_Q_over_sigma": 15.0
+   },
+   {
+    "N_triplets": 1000000,
+    "helical_fraction": 0.2,
+    "expected_Q_over_sigma": 60.0
+   }
+  ],
+  "note": "toy: each triplet's triple-product sign is + with probability (1 + h q0)/2, q0 CHOSEN; sigma_Q from binomial; realistic exposure/background (Asplund 2020) inflate sigma substantially"
+ },
+ "INFLATION_PUMP_look_elsewhere": {
+  "trials": 3,
+  "note": "Q, EB and PMF-spectrum comparisons; no new data fit"
+ }
+}
