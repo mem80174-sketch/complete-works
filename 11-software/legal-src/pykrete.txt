@@ -1,0 +1,785 @@
+<cursor_untrusted_data_1337 source="ReadCanvas">
+
+Canvas "Pykrete-X: the WWII ice ship material, verified and modernised" (https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/cee57887-fb93-4824-8c72-72c9fe6beb4d):
+
+import { Page, Section, Text, Callout, Properties, Rows, Table, Bars, Scatter, Segmented, Toggle, Select, Input, Steps, BulletList, LinkCards, TableOfContents, Status, Grid, ProsCons, Quote, Metrics, StackedBars, Button, useState, useMemo, useEffect, useGrokTheme } from "grok/canvas";
+import type { CSSProperties } from "grok/canvas";
+
+type Mat = { name: string; rho: string; comp: number; compD: string; ten: number; tenD: string; floats: string; fire: string; ballistic: string; cooling: string; src: string; heavy: boolean };
+
+const MATS: Mat[] = [
+  { name: "Plain ice", rho: "910", comp: 3.4, compD: "3.4", ten: 1.1, tenD: "1.1", floats: "Yes, 89% submerged", fire: "Cannot burn", ballistic: "Shattered by pistol and rifle rounds (Perutz; MythBusters)", cooling: "Below 0 °C", src: "1943 Admiralty table", heavy: false },
+  { name: "Pykrete, 14% pulp (1943)", rho: "980", comp: 7.6, compD: "7.6", ten: 4.8, tenD: "4.8", floats: "Barely, 96% submerged", fire: "Cannot burn while frozen; no fire test found", ballistic: "Rifle bullet embedded in a 1 ft block (Perutz); stopped a .45 (MythBusters)", cooling: "At or below −15 °C to stop sagging", src: "1943 Admiralty table; Perutz", heavy: false },
+  { name: "Pykrete, 10% sawdust (modern)", rho: "970 (est.)", comp: 12, compD: "12", ten: 3.7, tenD: "3.7 (flexural)", floats: "Barely", fire: "Not tested", ballistic: "No published test", cooling: "Below freezing", src: "Vasiliev et al. 2015; Pronk 2015", heavy: false },
+  { name: "Normal concrete", rho: "2,400", comp: 30, compD: "20–40", ten: 3, tenD: "2–4", floats: "Sinks solid; floats as hollow pontoon", fire: "Non-combustible", ballistic: "Thick walls stop small arms; spalls", cooling: "None", src: "Typical published ranges", heavy: false },
+  { name: "Fibre geopolymer concrete", rho: "2,300", comp: 50, compD: "30–80", ten: 4, tenD: "3–6 (est.)", floats: "As hollow or foam-cored pontoon", fire: "Non-combustible, heat resistant", ballistic: "Similar to concrete", cooling: "None", src: "Typical ranges (est.)", heavy: false },
+  { name: "UHPC", rho: "2,500", comp: 150, compD: "120–200", ten: 8, tenD: "7–10", floats: "As hollow pontoon", fire: "Non-combustible (spalling risk)", ballistic: "Strong; used in protective structures", cooling: "None", src: "Typical published ranges", heavy: true },
+  { name: "Structural steel S355", rho: "7,850", comp: 355, compD: "355 (yield)", ten: 510, tenD: "470–630", floats: "As a hull only", fire: "Non-combustible; weakens above 400 °C", ballistic: "Armour steel grades rated", cooling: "None", src: "EN 10025 grade values", heavy: true },
+  { name: "Foam glass (core)", rho: "130", comp: 0.9, compD: "0.4–1.6", ten: 0.5, tenD: "0.5 (flexural, est.)", floats: "Yes, closed cells", fire: "Non-combustible", ballistic: "None", cooling: "None", src: "Manufacturer ranges (est.)", heavy: false },
+];
+
+const SURV_EXTRA: string[][] = [
+  ["UHMWPE fibre panels (Dyneema type)", "Yes, density 970", "Combustible, melts near 140 °C", "Commercial rifle-rated plates exist", "None"],
+];
+
+type Calc = "ice" | "pyk" | "px2" | "px3";
+const INS: { value: string; label: string; k: number }[] = [
+  { value: "pir", label: "PIR, k 0.023", k: 0.023 },
+  { value: "xps", label: "XPS, k 0.030", k: 0.03 },
+  { value: "aero", label: "Aerogel, k 0.015", k: 0.015 },
+  { value: "cork", label: "Cork 1943, k 0.045", k: 0.045 },
+];
+
+function num(s: string, d: number): number {
+  const v = parseFloat(s);
+  return isFinite(v) ? v : d;
+}
+function fmt(v: number, digits: number): string {
+  return v.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
+}
+
+function CrossSection() {
+  const t = useGrokTheme();
+  const c = t.dataviz.categorical;
+  const layers: { label: string; h: number; color: string; note: string }[] = [
+    { label: "Strike and wear skin", h: 26, color: t.dataviz.other, note: "10–20 mm UHMWPE or HDPE sheet; sacrificial on deck" },
+    { label: "Insulation", h: 40, color: c[1], note: "150–200 mm PIR, or aerogel where thin matters" },
+    { label: "Sacrificial pulp-ice layer", h: 30, color: c[2], note: "Melts first, forms the insulating wet-pulp crust Perutz saw" },
+    { label: "PX-1 fibre-ice core", h: 90, color: c[0], note: "Ice + 2–6% cellulose + basalt fibre, held at −15 to −20 °C" },
+    { label: "Closed-cell buoyancy cells", h: 44, color: t.dataviz.singleSeriesRest, note: "Foam glass blocks cast in, about 30% of volume" },
+  ];
+  let y = 10;
+  return (
+    <svg width="100%" viewBox="0 0 1280 270" role="img" aria-label="PX-2 hull cross-section">
+      {layers.map((l) => {
+        const top = y;
+        y += l.h + 6;
+        return (
+          <g key={l.label}>
+            <rect x={20} y={top} width={520} height={l.h} rx={4} fill={l.color} />
+            <text x={560} y={top + l.h / 2 - 4} fill={t.text.primary} fontSize={15} fontFamily={t.font.family}>{l.label}</text>
+            <text x={560} y={top + l.h / 2 + 14} fill={t.text.tertiary} fontSize={13} fontFamily={t.font.family}>{l.note}</text>
+          </g>
+        );
+      })}
+      {[110, 230, 350, 470].map((x) => (
+        <g key={x}>
+          <rect x={x} y={2} width={8} height={176} fill={t.text.secondary} />
+          <rect x={x - 14} y={0} width={36} height={6} fill={t.text.secondary} />
+        </g>
+      ))}
+      <text x={20} y={246} fill={t.text.tertiary} fontSize={13} fontFamily={t.font.family}>Dark vertical bars: ammonia or CO₂ thermosyphons (as on the Trans-Alaska Pipeline) with radiators on deck,</text>
+      <text x={20} y={264} fill={t.text.tertiary} fontSize={13} fontFamily={t.font.family}>plus a solar chiller loop for warm months. Not to scale.</text>
+    </svg>
+  );
+}
+
+type Scheme = "ford" | "pxs" | "warm";
+const F_FULL = 101600, F_STRUCT = 45000, F_BUILD = 9.6, F_HULL = 2.0, LT = 1.016, TPC = 107;
+const PRESET: Record<Scheme, { struct: string; foam: string; save: string; nre: string }> = {
+  ford: { struct: "100", foam: "0", save: "0", nre: "0" },
+  pxs: { struct: "105", foam: "15000", save: "30", nre: "2.5" },
+  warm: { struct: "170", foam: "15000", save: "35", nre: "3.5" },
+};
+
+type CMat = { n: string; rho: string; str: string; spec: string; tough: string; fat: string; fire: string; shock: string; cost: string; supply: string; st: string; tone?: "success" | "warning" };
+const CM: CMat[] = [
+  { n: "Shipbuilding steel (AH36)", rho: "7,850", str: "355 yield", spec: "45", tough: "High", fat: "Good; welds are the weak points", fire: "Non-combustible; keeps about half its strength near 600 °C", shock: "Ductile: bends and absorbs energy", cost: "$900–1,300/t", supply: "US mills", st: "Domestic", tone: "success" },
+  { n: "HY-80 / HSLA-80 naval steel", rho: "7,850", str: "552 yield", spec: "70", tough: "Very high, tough when cold", fat: "Good", fire: "As steel", shock: "Excellent; the carrier hull standard", cost: "$2,000–4,000/t (est.)", supply: "US mills; nickel, chromium, molybdenum from US and allies", st: "Domestic and allied", tone: "success" },
+  { n: "HSLA-115 (Ford flight deck)", rho: "7,850", str: "793 yield", spec: "101", tough: "High", fat: "Good", fire: "As steel", shock: "Excellent", cost: "$3,000–5,000/t (est.)", supply: "US mills", st: "Domestic and allied", tone: "success" },
+  { n: "Al-Mg 5083-H116", rho: "2,660", str: "215 yield", spec: "81", tough: "Good", fat: "No fatigue limit; cracking is a known problem on aluminium superstructures", fire: "Loses about half its strength near 300 °C; melts near 640 °C", shock: "Absorbs less energy than steel", cost: "$5,000–8,000/t (est.)", supply: "China makes 61% of primary aluminium and 86% of magnesium (USGS)", st: "Chokepoint", tone: "warning" },
+  { n: "UHPC with steel fibres", rho: "2,500", str: "150 compression, 8 tension", spec: "60 / 3", tough: "Moderate with fibres", fat: "Good in compression; cracks in tension", fire: "Non-combustible; spalls unless polypropylene fibres are added", shock: "Good against impact and spall in protective structures", cost: "$600–1,200/t", supply: "US cement, silica fume and steel fibre", st: "Domestic", tone: "success" },
+  { n: "Lightweight cement core (SCS)", rho: "1,450", str: "60 compression", spec: "41", tough: "Ductile with fibres", fat: "Limited data", fire: "Non-combustible", shock: "High energy absorption in SCS impact tests", cost: "$300–600/t (est.)", supply: "US cement and expanded aggregates", st: "Domestic", tone: "success" },
+  { n: "Foam glass (structural grade)", rho: "115–165", str: "0.5–1.6 compression", spec: "7", tough: "Brittle; crushes", fat: "Fine under steady compression", fire: "Non-combustible", shock: "Crushes and absorbs energy; gives no structural cover", cost: "$300–600/m³", supply: "Recycled glass; US plants", st: "Domestic", tone: "success" },
+  { n: "Basalt fibre composite", rho: "2,000", str: "About 400 (all directions)", spec: "200", tough: "Moderate", fat: "Good", fire: "Resin burns; fibre survives about 700 °C (est.)", shock: "Delaminates", cost: "$2.5–4/kg fibre", supply: "Russia about 37%, China about 28% of the market; one US plant", st: "Chokepoint", tone: "warning" },
+  { n: "E-glass fibre composite", rho: "1,900", str: "About 250 (all directions)", spec: "130", tough: "Moderate", fat: "Moderate", fire: "Resin burns; needs a fire barrier", shock: "Delaminates", cost: "$3–6/kg laminate (est.)", supply: "US and EU plants; China leads output", st: "Allied available" },
+  { n: "Carbon fibre composite", rho: "1,550", str: "About 600 (all directions)", spec: "390", tough: "Low; brittle failure", fat: "Excellent", fire: "Resin burns with toxic smoke", shock: "Delaminates", cost: "$30–60/kg (est.)", supply: "Japan, US and EU makers", st: "Allied", tone: "success" },
+];
+
+const BUILD: { label: string; s: number; e: number }[] = [
+  { label: "Panel factory: SCS panels", s: 0, e: 16 },
+  { label: "Superlift blocks, pre-outfitted", s: 6, e: 34 },
+  { label: "Dock erection, keel at month 12", s: 12, e: 36 },
+  { label: "Float-out", s: 36, e: 37 },
+  { label: "Outfitting and system tests", s: 36, e: 64 },
+  { label: "Sea trials and delivery", s: 64, e: 72 },
+];
+
+function clamp01(x: number): number {
+  return Math.max(0, Math.min(1, x));
+}
+
+function HullAnim({ scheme, playing }: { scheme: Scheme; playing: boolean }) {
+  const t = useGrokTheme();
+  const c = t.dataviz.categorical;
+  const [ph, setPh] = useState<number>(0);
+  useEffect(() => {
+    if (!playing) return undefined;
+    const id = window.setInterval(() => setPh((p: number) => (p + 0.008 >= 1 ? 0 : p + 0.008)), 50);
+    return => window.clearInterval(id);
+  }, [playing]);
+  const reveal = clamp01(ph / 0.3);
+  const fl = clamp01((ph - 0.4) / 0.35);
+  const foamed = scheme !== "ford";
+  const wl = 290;
+  const voidBot = 390;
+  const wh = fl * (voidBot - wl) * (foamed ? 0.15 : 1);
+  const f = t.font.family;
+  const outer = "M390 58 L390 400 Q390 440 430 440 L850 440 Q890 440 890 400 L890 58 Z";
+  const skin = "M390 58 L390 400 Q390 440 430 440 L850 440 Q890 440 890 400 L890 58";
+  const mid = "M398 58 L398 399 Q398 432 431 432 L849 432 Q882 432 882 399 L882 58";
+  const innerSkin = "M406 58 L406 398 Q406 424 432 424 L848 424 Q874 424 874 398 L874 58";
+  const voids = [{ x: 414, y: 190, w: 40, h: 200 }, { x: 826, y: 190, w: 40, h: 200 }, { x: 460, y: 394, w: 360, h: 26 }];
+  const shellLabel = scheme === "ford" ? "Shell: welded high-strength steel plate and stiffeners" : scheme === "pxs" ? "Shell: two steel skins around a lightweight cement core (SCS sandwich)" : "Shell: thick fibre UHPC or geopolymer walls, no steel skins";
+  return (
+    <svg width="100%" viewBox="0 0 1280 510" role="img" aria-label="Animated carrier midship cross-section showing shell, void spaces and flooding">
+      <rect x={20} y={wl} width={1240} height={180} fill={c[0] + t.dataviz.areaAlpha} />
+      <text x={30} y={wl - 10} fill={t.text.tertiary} fontSize={17} fontFamily={f}>Waterline</text>
+      <path d={outer} fill={t.bg.base} />
+      <polygon points="150,58 390,58 390,135" fill={t.dataviz.singleSeriesRest} />
+      <polygon points="1130,58 890,58 890,135" fill={t.dataviz.singleSeriesRest} />
+      <rect x={150} y={40} width={980} height={18} rx={3} fill={t.text.secondary} />
+      {[120, 190, 260, 330].map((y: number) => <line key={y} x1={460} x2={820} y1={y} y2={y} stroke={t.border.default} strokeWidth={2} />)}
+      {voids.map((v: { x: number; y: number; w: number; h: number }) => (
+        <rect key={v.x + "-" + v.y} x={v.x} y={v.y} width={v.w} height={v.h} fill={foamed ? c[2] : "none"} fillOpacity={foamed ? 0.8 * reveal : 0} stroke={t.border.strong} strokeDasharray="6 4" strokeWidth={2} />
+      ))}
+      {scheme === "ford" ? <path d={skin} fill="none" stroke={t.text.secondary} strokeWidth={5} /> : null}
+      {scheme === "pxs" ? (
+        <g>
+          <path d={mid} fill="none" stroke={c[1]} strokeWidth={14} opacity={0.3 + 0.7 * reveal} />
+          <path d={skin} fill="none" stroke={t.text.primary} strokeWidth={3} />
+          <path d={innerSkin} fill="none" stroke={t.text.primary} strokeWidth={3} />
+        </g>
+      ) : null}
+      {scheme === "warm" ? <path d={mid} fill="none" stroke={t.dataviz.other} strokeWidth={20} opacity={0.3 + 0.7 * reveal} /> : null}
+      <line x1={20} x2={1260} y1={wl} y2={wl} stroke={t.dataviz.other} strokeDasharray="8 6" strokeWidth={2} />
+      {fl > 0 ? (
+        <g>
+          <rect x={872} y={330} width={22} height={24} fill={c[0]} opacity={0.7} />
+          <rect x={826} y={voidBot - wh} width={40} height={wh} fill={c[0]} opacity={0.9} />
+          <text x={910} y={190} fill={t.text.primary} fontSize={19} fontFamily={f}>Side space opened to the sea</text>
+          <text x={910} y={216} fill={t.text.primary} fontSize={19} fontFamily={f}>{"Water taken on: " + (foamed ? "about 310 t" : "about 2,050 t")}</text>
+          <text x={910} y={240} fill={t.text.tertiary} fontSize={16} fontFamily={f}>Illustrative 2,000 m³ space</text>
+        </g>
+      ) : null}
+      <text x={150} y={28} fill={t.text.primary} fontSize={18} fontFamily={f}>Flight deck: steel (HSLA-115 on Ford), same in every version</text>
+      <text x={30} y={190} fill={t.text.primary} fontSize={18} fontFamily={f}>Void spaces</text>
+      <text x={30} y={214} fill={t.text.tertiary} fontSize={16} fontFamily={f}>{foamed ? "Packed with foam glass" : "Empty"}</text>
+      <text x={910} y={410} fill={t.text.tertiary} fontSize={16} fontFamily={f}>{foamed ? "Closed cells keep about 85% of it dry" : "An empty space floods to the waterline"}</text>
+      <text x={30} y={496} fill={t.text.secondary} fontSize={17} fontFamily={f}>{shellLabel + ". Not to scale."}</text>
+    </svg>
+  );
+}
+
+function BuildAnim({ playing }: { playing: boolean }) {
+  const t = useGrokTheme();
+  const c = t.dataviz.categorical;
+  const f = t.font.family;
+  const [m, setM] = useState<number>(0);
+  useEffect(() => {
+    if (!playing) return undefined;
+    const id = window.setInterval(() => setM((p: number) => (p >= 108 ? 0 : p + 1)), 140);
+    return => window.clearInterval(id);
+  }, [playing]);
+  const X = (mo: number): number => 340 + (mo / 108) * 900;
+  const nB = 14;
+  const placed = m < 12 ? 0 : Math.min(nB, Math.floor((m - 12) / (24 / nB)) + 1);
+  const floated = m >= 36;
+  const lift = floated ? -8 : 0;
+  const now = BUILD.filter((s: { s: number; e: number }) => m >= s.s && m <= s.e).map((s: { label: string }) => s.label).join(", ");
+  const status = now !== "" ? now : m < 102 ? "PX-S delivered; Ford reference still in build" : "Ford reference delivered";
+  const craneX = placed > 0 && !floated ? 90 + (placed - 1) * 76 : -1;
+  return (
+    <svg width="100%" viewBox="0 0 1280 470" role="img" aria-label="Animated carrier build sequence and schedule">
+      <text x={40} y={30} fill={t.text.primary} fontSize={20} fontFamily={f}>{"Month " + m}</text>
+      <text x={190} y={30} fill={t.text.secondary} fontSize={17} fontFamily={f}>{status}</text>
+      <rect x={60} y={80} width={1160} height={120} fill={floated ? c[0] + t.dataviz.areaAlpha : "none"} stroke={t.border.strong} strokeWidth={2} />
+      <text x={1210} y={72} textAnchor="end" fill={t.text.tertiary} fontSize={15} fontFamily={f}>{floated ? "Dock flooded, ship afloat" : "Dry dock"}</text>
+      {Array.from({ length: placed }, (_: unknown, i: number) => (
+        <rect key={i} x={90 + i * 76} y={140 + lift} width={70} height={50} rx={3} fill={i === placed - 1 && !floated ? c[1] : c[0]} />
+      ))}
+      {floated && m >= 40 ? <rect x={90 + 9 * 76} y={98 + lift} width={60} height={42} rx={3} fill={c[0]} /> : null}
+      {craneX > 0 ? (
+        <g>
+          <rect x={craneX - 15} y={46} width={100} height={8} fill={t.text.secondary} />
+          <rect x={craneX - 15} y={46} width={6} height={154} fill={t.text.secondary} />
+          <rect x={craneX + 79} y={46} width={6} height={154} fill={t.text.secondary} />
+          <line x1={craneX + 35} y1={54} x2={craneX + 35} y2={140} stroke={t.text.secondary} strokeWidth={2} />
+        </g>
+      ) : null}
+      {BUILD.map((s: { label: string; s: number; e: number }, i: number) => (
+        <g key={s.label}>
+          <text x={40} y={240 + i * 28 + 15} fill={t.text.primary} fontSize={15} fontFamily={f}>{s.label}</text>
+          <rect x={X(s.s)} y={240 + i * 28} width={Math.max(6, X(s.e) - X(s.s))} height={18} rx={3} fill={c[0]} opacity={m >= s.s ? 1 : 0.3} />
+        </g>
+      ))}
+      <text x={40} y={240 + 6 * 28 + 15} fill={t.text.primary} fontSize={15} fontFamily={f}>Ford CVN-78, keel to delivery</text>
+      <rect x={X(12)} y={240 + 6 * 28} width={X(102) - X(12)} height={18} rx={3} fill={t.dataviz.other} opacity={m >= 12 ? 1 : 0.3} />
+      <line x1={X(m)} x2={X(m)} y1={232} y2={432} stroke={t.text.primary} strokeWidth={2} />
+      {[0, 24, 48, 72, 96].map((mo: number) => (
+        <text key={mo} x={X(mo)} y={456} textAnchor="middle" fill={t.text.tertiary} fontSize={15} fontFamily={f}>{mo + " mo"}</text>
+      ))}
+    </svg>
+  );
+}
+
+export default function App() {
+  const [metric, setMetric] = useState<"comp" | "ten" | "spec">("spec");
+  const [heavy, setHeavy] = useState<boolean>(false);
+  const [view, setView] = useState<"strength" | "survive">("strength");
+
+  const [mat, setMat] = useState<Calc>("px2");
+  const [L, setL] = useState<string>("50");
+  const [W, setW] = useState<string>("20");
+  const [H, setH] = useState<string>("6");
+  const [fb, setFb] = useState<string>("1");
+  const [ins, setIns] = useState<string>("pir");
+  const [thk, setThk] = useState<string>("200");
+  const [tw, setTw] = useState<string>("10");
+  const [td, setTd] = useState<string>("40");
+  const [tc, setTc] = useState<string>("-18");
+  const [foam, setFoam] = useState<string>("30");
+  const [shell, setShell] = useState<string>("250");
+  const [price, setPrice] = useState<string>("0.08");
+
+  const [hs, setHs] = useState<Scheme>("pxs");
+  const [hp, setHp] = useState<boolean>(true);
+  const [bp, setBp] = useState<boolean>(true);
+  const [matView, setMatView] = useState<"strength" | "survive" | "cost">("strength");
+  const [cs, setCs] = useState<Scheme>("pxs");
+  const [cStruct, setCStruct] = useState<string>("105");
+  const [cFoam, setCFoam] = useState<string>("15000");
+  const [cN, setCN] = useState<string>("6");
+  const [cSave, setCSave] = useState<string>("30");
+  const [cNre, setCNre] = useState<string>("2.5");
+  const [cSpiral, setCSpiral] = useState<boolean>(true);
+  const pickScheme = (v: Scheme) => {
+    const p = PRESET[v];
+    setCs(v); setCStruct(p.struct); setCFoam(p.foam); setCSave(p.save); setCNre(p.nre);
+  };
+  const car = useMemo(() => {
+    const warn: string[] = [];
+    const b = (label: string, raw: string, d: number, lo: number, hi: number, unit: string): number => {
+      const p = parseFloat(raw);
+      if (!isFinite(p)) { warn.push(label + " is empty, using " + fmt(d, 2) + " " + unit); return d; }
+      const c = Math.min(hi, Math.max(lo, p));
+      if (c !== p) warn.push(label + " must be " + fmt(lo, 2) + " to " + fmt(hi, 2) + " " + unit + ", using " + fmt(c, 2));
+      return c;
+    };
+    const sf = b("Structure", cStruct, 105, 80, 250, "% of steel");
+    const fv = b("Foam fill", cFoam, 15000, 0, 40000, "m³");
+    const n = Math.round(b("Ships in series", cN, 6, 1, 12, "ships"));
+    const sv = b("Hull labour saving", cSave, 30, 0, 50, "%");
+    const nre = b("New design cost", cNre, 2.5, 0, 8, "$B");
+    const structT = F_STRUCT * sf / 100;
+    const foamT = fv * 0.15;
+    const added = structT - F_STRUCT + foamT;
+    const spiralT = cSpiral ? added * 0.25 : 0;
+    const full = F_FULL + added + spiralT;
+    const diff = (full / F_FULL - 1) * 100;
+    const draftM = (full - F_FULL) / TPC / 100;
+    const hullCost = F_HULL * ((structT + spiralT) / F_STRUCT) * (1 - sv / 100);
+    const build = F_BUILD - F_HULL + hullCost + fv * 450 / 1e9;
+    const perShip = build + nre / n;
+    const vs = (perShip / F_BUILD - 1) * 100;
+    return { warn, structT, full, diff, draftM, build, perShip, vs, n };
+  }, [cStruct, cFoam, cN, cSave, cNre, cSpiral]);
+  const cmCols = matView === "strength" ? ["Material", "Density kg/m³", "Strength MPa", "MPa per t/m³", "Toughness", "Fatigue"] : matView === "survive" ? ["Material", "Fire", "Shock and fragments"] : ["Material", "Cost", "Supply source", "Status"];
+  const cmRows = CM.map((m: CMat) => matView === "strength" ? [m.n, m.rho, m.str, m.spec, m.tough, m.fat] : matView === "survive" ? [m.n, m.fire, m.shock] : [m.n, m.cost, m.supply, <Status tone={m.tone}>{m.st}</Status>]);
+
+  const bars = useMemo(() => {
+    const list = MATS.filter((m) => heavy || !m.heavy).filter((m) => !(metric === "spec" && m.name.startsWith("Foam")));
+    const rows = list.map((m) => {
+      const rho = parseFloat(m.rho.replace(",", "")) / 1000;
+      const v = metric === "comp" ? m.comp : metric === "ten" ? m.ten : m.comp / rho;
+      return { label: m.name, value: v, display: metric === "spec" ? fmt(v, 1) + " MPa per t/m³" : fmt(v, 1) + " MPa" };
+    });
+    return rows.sort((a, b) => b.value - a.value);
+  }, [metric, heavy]);
+
+  const tableCols = view === "strength" ? ["Material", "Density kg/m³", "Compressive MPa", "Tensile MPa", "Source"] : ["Material", "Floats in seawater", "Fire", "Ballistic (documented)", "Cooling needed"];
+  const tableRows: string[][] = view === "strength"
+    ? MATS.map((m) => [m.name, m.rho, m.compD, m.tenD, m.src])
+    : MATS.map((m) => [m.name, m.floats, m.fire, m.ballistic, m.cooling]).concat(SURV_EXTRA);
+
+  const out = useMemo(() => {
+    const warn: string[] = [];
+    const b = (label: string, raw: string, d: number, lo: number, hi: number, unit: string): number => {
+      const p = parseFloat(raw);
+      if (!isFinite(p)) { warn.push(label + " is empty, using " + fmt(d, 2) + " " + unit); return d; }
+      const c = Math.min(hi, Math.max(lo, p));
+      if (c !== p) warn.push(label + " must be " + fmt(lo, 2) + " to " + fmt(hi, 2) + " " + unit + ", using " + fmt(c, 2));
+      return c;
+    };
+    const cooled = mat !== "px3";
+    const l = b("Length", L, 50, 1, 2000, "m"), w = b("Width", W, 20, 1, 500, "m"), h = b("Depth", H, 6, 0.5, 100, "m");
+    const free = b("Freeboard", fb, 1, 0, h, "m");
+    const V = l * w * h;
+    const f = mat === "px2" ? b("Foam cells", foam, 30, 0, 70, "%") / 100 : 0.3;
+    const maxShell = Math.max(50, Math.min(2000, Math.floor(Math.min(l, w, h) * 400)));
+    const s = mat === "px3" ? b("Shell", shell, 250, 50, maxShell, "mm") / 1000 : 0.25;
+    const t = cooled ? b("Insulation", thk, 200, 10, 1000, "mm") / 1000 : 0.2;
+    const Tw = cooled ? b("Water", tw, 10, -2, 35, "°C") : 10;
+    const Td = cooled ? b("Sunlit deck", td, 40, -50, 80, "°C") : 40;
+    const Tc = cooled ? b("Core", tc, -18, -30, 0, "°C") : -18;
+    const pr = cooled ? b("Power price", price, 0.08, 0.01, 1, "$/kWh") : 0.08;
+    let massKg = 0;
+    let waterKg = 0;
+    if (mat === "ice") { massKg = 917 * V; waterKg = massKg; }
+    if (mat === "pyk") { massKg = 980 * V; waterKg = massKg * 0.86; }
+    if (mat === "px2") { massKg = (1 - f) * 980 * V + f * 130 * V; waterKg = (1 - f) * 980 * V * 0.86; }
+    if (mat === "px3") {
+      const inner = Math.max(0, (l - 2 * s) * (w - 2 * s) * (h - 2 * s));
+      massKg = (V - inner) * 2300 + inner * 130;
+    }
+    const massT = massKg / 1000;
+    const draft = massT / (1.025 * l * w);
+    const payload = 1.025 * l * w * Math.max(0, h - free) - massT;
+    const k = (INS.find((i) => i.value === ins) || INS[0]).k;
+    const aDeck = l * w;
+    const aRest = l * w + 2 * (l * h + w * h);
+    const qNet = cooled ? (k / t) * (aDeck * (Td - Tc) + aRest * (Tw - Tc)) : 0;
+    const qW = Math.max(0, qNet);
+    const tCold = Tc - 5 + 273.15;
+    const tHot = Tw + 10 + 273.15;
+    const cop = Math.max(0.5, 0.45 * tCold / Math.max(5, tHot - tCold));
+    const kWe = qW / 1000 / cop;
+    const mwhYr = kWe * 8760 / 1000;
+    const costYr = mwhYr * 1000 * pr;
+    const freezeMWh = cooled ? (waterKg * (4.186 * Math.max(0, Tw) + 334 + 2.05 * Math.abs(Tc)) / 3.6e6) / cop : 0;
+    const freezeCost = freezeMWh * 1000 * pr;
+    const pv = kWe * 24 / (5 * 0.2);
+    const ride = cooled && qW > 0 ? (waterKg * 2050 * 5) / qW / 86400 : 0;
+    return { V, massT, draft, payload, cooled, qW, qNet, cop, kWe, mwhYr, costYr, freezeMWh, freezeCost, pv, ride, h, warn };
+  }, [mat, L, W, H, fb, ins, thk, tw, td, tc, foam, shell, price]);
+
+  const ctl: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-end", maxWidth: "100%", minWidth: 0 };
+  const grid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 150px), 1fr))", gap: 12, alignItems: "end", width: "100%", minWidth: 0, boxSizing: "border-box" };
+  const cell: CSSProperties = { minWidth: 0, maxWidth: "100%" };
+
+  return (
+    <Page width="wide" title="Pykrete-X: the WWII ice ship material, verified and modernised" summary="What Project Habakkuk and pykrete really were, which famous claims are documented and which are legend, and a modern family of designs that meets or beats the original's goals, with estimates labelled.">
+      <TableOfContents items={[
+        { label: "The short answer" }, { label: "What pykrete is" }, { label: "Project Habakkuk timeline" }, { label: "The Habakkuk II design" },
+        { label: "Documented or legend" }, { label: "Why it was cancelled" }, { label: "Modern research since 1945" }, { label: "Material comparison" },
+        { label: "Published strength data" }, { label: "The Pykrete-X family" }, { label: "Module calculator" }, { label: "Uses for the projects" },
+        { label: "Not available yet, and why" }, { label: "Limitations" }, { label: "Rough costs" }, { label: "Test plan" },
+        { label: "PX carrier: the short answer" }, { label: "Carrier weight, fully equipped" }, { label: "Carrier hull cross-section, animated" }, { label: "Carrier materials compared" },
+        { label: "Carrier tonnage and cost calculator" }, { label: "Carrier build plan, animated" }, { label: "Forgeport shipyard concept" }, { label: "Carrier cost against Ford" },
+        { label: "Where these materials apply" }, { label: "Carrier feasibility" }, { label: "Sources" },
+      ]} />
+
+      <Section heading="The short answer">
+        <Callout lead="It was pykrete, for Project Habakkuk.">The material was ordinary frozen water mixed with about 14% wood pulp or sawdust by weight, not dry ice. Dry ice does appear in the story: Max Perutz packed demonstration rods of pykrete in dry ice inside thermos flasks to carry them to meetings. Pykrete was about twice as strong as ice in compression and four times in tension, melted slowly, floated, and stopped bullets that shattered plain ice. It was never invulnerable, and the ship was cancelled in December 1943.</Callout>
+        <Text>The best modern version depends on where it must work. In polar waters, a refrigerated fibre-ice module (PX-2 below) is the faithful heir. Everywhere else, a foam-cored, fibre-reinforced geopolymer or UHPC pontoon (PX-3) meets every original goal without any refrigeration, using technology that already floats bridges today.</Text>
+      </Section>
+
+      <Section heading="What pykrete is">
+        <Properties items={[
+          { label: "Recipe (1943)", value: "86% water, 14% wood pulp by weight (about 6 to 1), frozen" },
+          { label: "Inventors", value: "Herman Mark and Walter Hohenstein, Polytechnic Institute of Brooklyn; named after Geoffrey Pyke" },
+          { label: "Tested by", value: "Max Perutz and Kenneth Pascoe, in a meat store under Smithfield Market, London, 1943" },
+          { label: "Low-fibre result", value: "Even 4% pulp made ice weight for weight as strong as concrete (Perutz)" },
+          { label: "Slow melting", value: "Surface ice melts, leaving a wet pulp crust that insulates the interior" },
+          { label: "Thermal conductivity", value: "About 1.6–1.7 W/m·K, roughly 21% below pure ice" },
+          { label: "Main weakness", value: "Creep: it slowly sags under its own weight unless held at or below about −15 to −16 °C" },
+          { label: "Workability", value: "Can be sawn and machined like wood, cast like metal, repaired with seawater; expands when freezing" },
+        ]} />
+      </Section>
+
+      <Section heading="Project Habakkuk timeline">
+        <Rows rows={[
+          { lead: "1930", title: "German scientist A. Gerke tests ice-island ideas on Lake Zurich", detail: "Pyke was not the first to imagine a floating ice airfield" },
+          { lead: "Oct 1942", title: "Pyke's memo to Mountbatten", detail: "Ice needs about 1% of the energy of an equal mass of steel; an iceberg carrier 'could not be sunk'" },
+          { lead: "Dec 1942", title: "Churchill orders research at highest priority" },
+          { lead: "Early 1943", title: "Perutz switches from pure ice to Mark and Hohenstein's fibre ice", detail: "Smithfield tests; optimum fixed at 14% pulp by April 1943" },
+          { lead: "1943", title: "Patricia Lake model, Jasper, Alberta", detail: "60 × 30 ft, 1,000 tons, plain lake ice, kept cold by a one-horsepower motor; built by conscientious objectors" },
+          { lead: "May 1943", title: "Creep problem becomes serious", detail: "More steel and insulation needed; estimate rises from £700,000 to £2.5 million" },
+          { lead: "Aug 1943", title: "Quebec (Quadrant) Conference", detail: "Habakkuk I (wood), II (huge pykrete) and III (smaller, faster) presented to the Chiefs of Staff" },
+          { lead: "Dec 1943", title: "Final Habakkuk board meeting", detail: "Ruled 'impractical because of the enormous production resources required'" },
+        ]} />
+        <Text>Accounts disagree on how long the Patricia Lake model took to melt (one summer versus three) and whether it was built in 1943 or 1944. Its metal parts still lie on the lake bottom.</Text>
+      </Section>
+
+      <Section heading="The Habakkuk II design">
+        <Properties items={[
+          { label: "Size", value: "2,000 ft long, 300 ft wide (610 × 91 m)" },
+          { label: "Displacement", value: "2.2 million tons" },
+          { label: "Hull walls", value: "At least 40 ft (12 m) of pykrete, the Admiralty's torpedo-proof requirement" },
+          { label: "Propulsion", value: "Steam turbogenerators, 33,000 hp, driving 26 electric motors in external nacelles" },
+          { label: "Speed and range", value: "About 6 knots (Goodeve); 7,000 mile range required" },
+          { label: "Air group", value: "Up to 150 twin-engined bombers or fighters" },
+          { label: "Guns", value: "40 twin 4.5 inch dual-purpose turrets plus light anti-aircraft guns" },
+          { label: "Canadian materials list", value: "300,000 t wood pulp, 25,000 t fibreboard, 35,000 t timber, 10,000 t steel" },
+          { label: "Goodeve's critique", value: "40,000 t cork, thousands of miles of brine piping, four power stations" },
+          { label: "Unsolved", value: "A rudder over 100 ft tall that could be mounted and controlled" },
+        ]} />
+      </Section>
+
+      <Section heading="Documented or legend">
+        <Table columns={["Claim", "Verdict", "What the record shows"]} rows={[
+          ["It was made with dry ice", { text: "Not so", tone: "warning" }, "Ordinary water ice. Dry ice only packed demo rods in thermos flasks (Perutz)."],
+          ["Bullets bounced off", { text: "Partly documented", tone: "success" }, "Alan Brooke's diary, 19 Aug 1943: a bullet 'rebounded out of the block and buzzed round our legs like an angry bee'. Perutz: a rifle bullet made a small crater and embedded in a 1 ft block. MythBusters 2009: pykrete stopped a .45."],
+          ["Mountbatten fired and grazed Admiral King's trousers", { text: "Disputed", tone: "warning" }, "Perutz says the ricochet happened at COHQ in London, fired by Lt Cdr Douglas Adshead-Grant, hitting Brooke in the shoulder. The King detail is unverified."],
+          ["Unsinkable", "True in principle", "Density 980 kg/m³ against seawater 1,025, so a holed block still floats, but with only about 4% reserve buoyancy. Melting and sagging were the real threats."],
+          ["Could not be set ablaze", "Plausible, untested", "Frozen water cannot burn. No wartime or modern fire test was found; once the pulp crust dries it is wood, so this needs testing."],
+          ["All incoming fire did little damage", { text: "Overstated", tone: "warning" }, "Only small-arms tests are recorded. Bomb resistance was Bernal's estimate; the torpedo-proof 40 ft wall was a design requirement, never tested."],
+          ["Super strong", "Relative", "About 2× ice in compression, 4× in tension; weight for weight like concrete, but well below concrete's absolute strength."],
+          ["Pykrete melted in Churchill's bath", "Anecdote", "From Mountbatten's after-dinner speech, retold in Lampe's 1959 biography of Pyke."],
+        ]} />
+        <Quote cite="Max Perutz, I Wish I'd Made You Angry Earlier (2002)">When we fired a rifle bullet into an upright block of pure ice two feet square and one foot thick, the block shattered; in pykrete the bullet made a little crater and was embedded without doing any damage.</Quote>
+      </Section>
+
+      <Section heading="Why it was cancelled">
+        <BulletList items={[
+          "Steel: the refrigeration plant needed more steel than building the whole carrier from steel (Perutz, on the US Navy's verdict).",
+          "Creep: the hull would sag unless chilled to about −16 °C, which needed insulation, ducts and brine piping everywhere.",
+          "Cost: estimates more than tripled in a few months, and Canada judged the 1943 season impractical.",
+          "The need vanished: Azores airfields, long-range aircraft and more escort carriers closed the mid-Atlantic air gap.",
+          "Engineering gaps: steering a 2,000 ft ice hull, a 100 ft rudder, and 6 knot speed.",
+        ]} />
+      </Section>
+
+      <Section heading="Modern research since 1945">
+        <Table columns={["Year", "Who and where", "What they did", "Result"]} rows={[
+          ["1985", "Oslo harbour", "Pykrete considered for a quay", "Shelved as unreliable"],
+          ["2009", "MythBusters, Alaska", "Newspaper 'super pykrete' boat, no refrigeration", "Ran at 23–25 mph, leaked within 20 minutes: 'plausible but ludicrous'"],
+          ["2010", "BBC Bang Goes the Theory", "5 t hemp-fibre pykrete boat, Portsmouth", "Leaked at motor mounts and capsized"],
+          ["2011", "TU Wien, Obergurgl, Austria", "10 m ice dome shaped by controlled creep", "Stood about 3 months"],
+          ["2014", "TU Eindhoven, Juuka, Finland", "Sprayed pykrete dome, 29 m span", "Record span; roof later caved in, no one hurt"],
+          ["2015", "TU Eindhoven, Juuka", "1:5 Sagrada Família in fibre ice", "Towers reached 21 m; 30 m main tower unfinished"],
+          ["2015", "Vasiliev, Pronk et al. review", "Reinforced ice as a cold-region building material", "Up to 3× ice strength, far tougher, slower creep"],
+          ["2016", "TU Eindhoven, Juuka", "35 m span bridge, ice with 2% paper fibre", "Collapsed in a thaw before the mould was removed"],
+          ["2016–18", "Kokushikan University, Japan", "Aramid, glass, carbon, pulp, nanocellulose fibre ice", "Aramid best; true strength about 30 MPa; nanocellulose least effective"],
+          ["2019", "Harbin Institute of Technology", "Pulp fibre 0–6% at −15 and −5 °C", "More fibre gives more strength and ductility; warmer is weaker"],
+          ["2021–26", "Construction and Building Materials, Cold Regions Sci. Tech.", "Tensile, splitting and hybrid sisal-pulp fibre ice", "Fibre turns brittle failure into ductile failure"],
+        ]} />
+      </Section>
+
+      <Section heading="Material comparison">
+        <div style={ctl}>
+          <Segmented options={[{ value: "spec", label: "Strength per weight" }, { value: "comp", label: "Compressive" }, { value: "ten", label: "Tensile" }]} value={metric} onChange={(v: "comp" | "ten" | "spec") => setMetric(v)} />
+          <Toggle label="Include UHPC and steel" value={heavy} onChange={(v: boolean) => setHeavy(v)} />
+        </div>
+        <Bars bars={bars} />
+        <Text>Strength per weight is compressive strength divided by density. Modern 10% sawdust pykrete matches normal concrete on that measure, which is what Perutz meant by 'weight for weight as strong as concrete'.</Text>
+        <Segmented options={[{ value: "strength", label: "Strength" }, { value: "survive", label: "Survivability" }]} value={view} onChange={(v: "strength" | "survive") => setView(v)} />
+        <Table columns={tableCols} rows={tableRows} />
+      </Section>
+
+      <Section heading="Published strength data" caption="Compressive strength against fibre content; tests differ in method and temperature, so the spread is real">
+        <Scatter x={{ name: "Fibre content", unit: "% by weight", floor: 0, ceiling: 20 }} y={{ name: "Compressive strength", unit: "MPa", floor: 0, ceiling: 14 }} points={[
+          { x: 0, y: 3.4, label: "Ice", series: "1943 Admiralty table" },
+          { x: 14, y: 7.6, label: "Pykrete", series: "1943 Admiralty table" },
+          { x: 0, y: 4.3, label: "Ice, −15 °C", series: "Perutz via CRREL, −15 °C" },
+          { x: 14, y: 7.6, label: "14% pulp, −15 °C", series: "Perutz via CRREL, −15 °C" },
+          { x: 0, y: 3, label: "Ice", series: "Vasiliev, Pronk 2015" },
+          { x: 10, y: 12, label: "10% sawdust", series: "Vasiliev, Pronk 2015" },
+          { x: 18, y: 4.83, label: "18% fine sawdust, −20 °C", series: "Other studies" },
+        ]} />
+        <Text>Off this chart: pulp fibre ice above 20 MPa (JSME 2015) and aramid fibre ice at about 30 MPa true strength (Kokushikan), both in lab samples. Too much sawdust (18%) lowers strength again; the useful band is roughly 2–14%.</Text>
+      </Section>
+
+      <Section heading="The Pykrete-X family">
+        <Grid columns={3}>
+          <Section heading="PX-1 Core">
+            <Status tone="success">Works today</Status>
+            <BulletList items={["Ice + 2–6% cellulose or paper fibre + 0.5–1% chopped basalt fibre", "Target 10–15 MPa compressive, from published 10% results", "Cast in blocks or sprayed on inflatable forms", "Held at −15 to −20 °C to stop creep"]} />
+          </Section>
+          <Section heading="PX-2 Cold-Core Module">
+            <Status tone="accent">Near-term</Status>
+            <BulletList items={["PX-1 cast around foam-glass cells, about 30% of volume", "Passive ammonia or CO₂ thermosyphons plus a solar chiller", "PIR or aerogel insulation under a UHMWPE wear skin", "Sacrificial pulp-ice layer and fibre-optic temperature sensing", "Cold seas and polar sites only"]} />
+          </Section>
+          <Section heading="PX-3 Warmcrete">
+            <Status tone="success">Works today</Status>
+            <BulletList items={["No ice: foam-glass core in a fibre geopolymer or UHPC shell", "Compartments so a holed module still floats", "Non-combustible shell and core", "UHPC mass plus rifle-rated panels where ballistic cover is needed", "Builds on floating concrete pontoon practice"]} />
+          </Section>
+        </Grid>
+        <CrossSection />
+        <Text>PX-2 fixes Habakkuk's two killers. Foam cells raise reserve buoyancy from about 4% to about 30%, and passive thermosyphons do most of the cooling for free in cold air, so far less steel goes into refrigeration. PX-3 is the version that beats the original in warm water: it needs no power to stay solid.</Text>
+      </Section>
+
+      <Section heading="Module calculator" caption="Physics estimates: steady heat leak through insulation, chiller efficiency at 45% of the ideal limit, 5 kWh/m² of sun per day at 20% panel efficiency">
+        <div style={grid}>
+          <div style={cell}><Select label="Build" value={mat} onChange={(v: Calc) => setMat(v)} options={[{ value: "ice", label: "Plain ice" }, { value: "pyk", label: "Pykrete 14%" }, { value: "px2", label: "PX-2 Cold-Core" }, { value: "px3", label: "PX-3 Warmcrete" }]} /></div>
+          <div style={cell}><Input label="Length m (1–2,000)" type="number" value={L} onChange={setL} /></div>
+          <div style={cell}><Input label="Width m (1–500)" type="number" value={W} onChange={setW} /></div>
+          <div style={cell}><Input label="Depth m (0.5–100)" type="number" value={H} onChange={setH} /></div>
+          <div style={cell}><Input label="Freeboard m (0–depth)" type="number" value={fb} onChange={setFb} /></div>
+          {mat === "px2" ? <div style={cell}><Input label="Foam cells % (0–70)" type="number" value={foam} onChange={setFoam} /></div> : null}
+          {mat === "px3" ? <div style={cell}><Input label="Shell mm (50–2,000)" type="number" value={shell} onChange={setShell} /></div> : null}
+          {mat !== "px3" ? <div style={cell}><Select label="Insulation" value={ins} onChange={(v: string) => setIns(v)} options={INS.map((i) => ({ value: i.value, label: i.label }))} /></div> : null}
+          {mat !== "px3" ? <div style={cell}><Input label="Insulation mm (10–1,000)" type="number" value={thk} onChange={setThk} /></div> : null}
+          {mat !== "px3" ? <div style={cell}><Input label="Water °C (−2–35)" type="number" value={tw} onChange={setTw} /></div> : null}
+          {mat !== "px3" ? <div style={cell}><Input label="Sunlit deck °C (−50–80)" type="number" value={td} onChange={setTd} /></div> : null}
+          {mat !== "px3" ? <div style={cell}><Input label="Core °C (−30–0)" type="number" value={tc} onChange={setTc} /></div> : null}
+          {mat !== "px3" ? <div style={cell}><Input label="Power $/kWh (0.01–1)" type="number" value={price} onChange={setPrice} /></div> : null}
+        </div>
+        {out.warn.length > 0 ? <Callout tone="warning" lead="Some inputs are out of range, so the results use the nearest allowed value.">{out.warn.join(". ") + "."}</Callout> : null}
+        <Properties items={[
+          { label: "Volume", value: fmt(out.V, 0) + " m³" },
+          { label: "Mass", value: fmt(out.massT, 0) + " t" },
+          { label: "Empty draft", value: out.draft > out.h ? "Sinks below deck level" : fmt(out.draft, 2) + " m of " + fmt(out.h, 1) + " m depth" },
+          { label: "Payload at chosen freeboard", value: out.payload > 0 ? fmt(out.payload, 0) + " t" : <Status tone="danger">Cannot hold that freeboard</Status> },
+          ...(out.cooled ? [
+            { label: "Heat leak", value: out.qNet > 0 ? fmt(out.qW / 1000, 1) + " kW into the core" : "None: surroundings are colder than the core, so heat flows out" },
+            { label: "Chiller power", value: out.qW > 0 ? fmt(out.kWe, 1) + " kW electric at COP " + fmt(out.cop, 1) : "0 kW" },
+            { label: "Yearly cooling electricity", value: fmt(out.mwhYr, 0) + " MWh, about $" + fmt(out.costYr, 0) },
+            { label: "First freeze from water", value: fmt(out.freezeMWh, 0) + " MWh, about $" + fmt(out.freezeCost, 0) },
+            { label: "Solar panels to run chiller", value: fmt(out.pv, 0) + " m²" },
+            { label: "Ride-through with chiller off", value: out.qW > 0 ? fmt(out.ride, 0) + " days before the bulk warms 5 °C" : "Indefinite while surroundings stay colder than the core" },
+          ] : [{ label: "Cooling", value: "None needed" }]),
+        ]} />
+        <Text>Default PX-2 module (50 × 20 × 6 m, 200 mm PIR): about 13 kW of heat leak and 5 kW of chiller power, roughly $3,400 a year of electricity, about 155 MWh for the first freeze, and about a month of ride-through from its own cold mass. Real hulls add wave abrasion, wet insulation and joints, so plan for 2–3× these loads. All values are estimates.</Text>
+      </Section>
+
+      <Section heading="Uses for the projects">
+        <Table columns={["Use", "Build", "Rating", "Honest note"]} rows={[
+          ["Arctic runways, ice roads, piers", "PX-1", <Status tone="success">Works today</Status>, "Fibre ice runways are studied; ice runways already operate in polar regions"],
+          ["Floating Lifehaven medical or disaster base", "PX-3", <Status tone="success">Works today</Status>, "Concrete pontoons float the 2.3 km SR 520 bridge (77 pontoons)"],
+          ["Offshore staging platform", "PX-3", <Status tone="success">Works today</Status>, "Japan floated a 1,000 m steel test runway (Mega-Float)"],
+          ["Cold-region emergency domes", "PX-1", <Status tone="accent">Near-term</Status>, "30 m spans built, but the 2014 roof and 2016 bridge collapses show margins are needed"],
+          ["Polar floating base or ice island", "PX-2", <Status tone="accent">Near-term</Status>, "Every component exists; the combination is untested at sea"],
+          ["Wellspring cooling storage", "Plain ice", <Status tone="success">Works today</Status>, "Ice banks for cooling already exist; fibre adds nothing here"],
+          ["Swiftforge fabs on floating hulls", "Any", <Status tone="warning">Not a fit</Status>, "Chip fabs need vibration-still ground; floating power barges are the better marine role"],
+          ["Habakkuk-size ice carrier in warm seas", "PX-2", <Status tone="warning">Not feasible yet</Status>, "Creep, melting and cooling plant still lose to steel or concrete hulls"],
+        ]} />
+      </Section>
+
+      <Section heading="Not available yet, and why">
+        <Rows rows={[
+          { title: "Certified ballistic rating for any ice composite", detail: "No UL 752 or NIJ test data found; only demonstrations and TV tests", status: { label: "Missing", tone: "warning" } },
+          { title: "Fire test data for pykrete", detail: "No furnace or flame-spread test found, frozen or thawed", status: { label: "Missing", tone: "warning" } },
+          { title: "Long-term seawater durability of insulated fibre ice", detail: "MythBusters and BBC boats lasted minutes to hours with no cooling", status: { label: "Missing", tone: "warning" } },
+          { title: "A design code for structural ice composites", detail: "Concrete and steel have codes; fibre ice is still research-stage", status: { label: "Missing", tone: "warning" } },
+          { title: "The '100 MPa super ice'", detail: "Nominal only; true strength was about 30 MPa, aimed at throwaway metal-forming dies", status: { label: "Overstated", tone: "warning" } },
+        ]} />
+      </Section>
+
+      <Section heading="Limitations">
+        <ProsCons prosHeading="What holds up" consHeading="What still limits it" pros={[
+          "Raw materials are water and waste fibre",
+          "Freezing takes a small fraction of steel's production energy",
+          "Tough, ductile failure instead of shattering",
+          "Repairable with seawater and pulp",
+        ]} cons={[
+          "Creeps above about −15 °C, so it needs constant cooling",
+          "Barely floats: 980 against 1,025 kg/m³",
+          "Melts in warm water without a skin",
+          "Much weaker than concrete, UHPC or steel in absolute terms",
+          "Heavy: thick sections needed for real loads",
+        ]} />
+      </Section>
+
+      <Section heading="Rough costs" caption="Rough 2026 US estimates, not quotes">
+        <Table columns={["Item", "Estimate", "Basis"]} rows={[
+          ["Pykrete material", "$7–12 per m³", "Sawdust $20–60/t at 14%, plus about 45 kWh of freezing electricity per tonne at $0.08"],
+          ["Normal ready-mix concrete", "$150–200 per m³", "Typical US delivered price"],
+          ["UHPC", "$1,500–3,000 per m³", "Premium mix with steel fibres"],
+          ["Structural steel plate", "$900–1,300 per t", "Mill price range"],
+          ["Foam glass core", "$300–600 per m³", "Insulation-grade blocks"],
+          ["PIR insulation, 100 mm", "$10–25 per m²", "Board stock"],
+          ["Aerogel blanket, 10 mm", "$40–80 per m²", "Premium; use only where thickness is limited"],
+          ["Cooling a 6,000 m³ PX-2 module", "$3,500–10,000 per year", "Calculator default, up to a 3× real-world margin"],
+        ]} />
+        <Text>The material is almost free; the cost lives in insulation, cooling hardware, joints and upkeep, the same trap that sank Habakkuk.</Text>
+      </Section>
+
+      <Section heading="Test plan">
+        <Steps steps={[
+          { title: "Coupon matrix", detail: "Fibre type (pulp, paper, basalt, aramid, nanocellulose) × 0, 2, 4, 6, 10, 14% × −5, −10, −15, −20 °C; compression, flexure, splitting tension to standard ice test methods" },
+          { title: "Creep", detail: "30-day constant loads of 0.2–1 MPa at each temperature to set the safe working stress" },
+          { title: "Melt and skin", detail: "Blocks in flowing 5, 15 and 25 °C seawater, bare and with PIR plus UHMWPE skins" },
+          { title: "Fire", detail: "Furnace and flame-spread tests on frozen and thawed faces at an accredited lab" },
+          { title: "Ballistic", detail: "UL 752 levels on 300 mm blocks of PX-1 and PX-3, at a licensed range only; record depth of penetration and spall" },
+          { title: "Thermal pilot", detail: "A 1 m³ PX-2 cube with thermosyphons and a solar chiller outdoors through a full summer" },
+          { title: "Floating pilot", detail: "A 10 m instrumented module in a cold lake, plus 1:50 wave-tank tests of a platform" },
+          { title: "PX-3 pontoon", detail: "Design to floating-concrete offshore standards, then puncture and compartment-flooding tests" },
+        ]} />
+      </Section>
+
+      <Section heading="PX carrier: the short answer">
+        <Callout lead="Heavier, not lighter, and that is the honest answer.">The best PX carrier, PX-S Sandwich, is a Ford-size ship whose side shell, bottom and bulkheads are steel-concrete-steel sandwich and whose empty void spaces are packed with foam glass. Fully equipped it displaces about 107,200 t (105,500 long tons), about 5.5% more than Ford's 101,600 t (100,000 long tons). An all-concrete PX-3 Warmcrete hull would be about 143,800 t, 41% heavier. It wins on flooding resistance, non-combustible fill, domestic materials and faster hull erection, not on weight or price.</Callout>
+        <Text>Every figure below is a top-down public-source estimate, not a ship design. Survivability is discussed only at a general, public level.</Text>
+        <Metrics metrics={[
+          { value: "107,200 t", label: "PX-S full load", detail: "5.5% heavier than Ford (est.)" },
+          { value: "101,600 t", label: "USS Gerald R. Ford full load", detail: "About 100,000 long tons" },
+          { value: "143,800 t", label: "All-Warmcrete hull", detail: "41% heavier (est.)" },
+          { value: "$9.5B", label: "PX-S per ship, 6-ship series", detail: "Ford follow-on $9.6B, FY2015 dollars (est.)" },
+        ]} />
+      </Section>
+
+      <Section heading="Carrier weight, fully equipped" caption="Tonnes. Ford's split isn't public, so USS Nimitz's Naval Vessel Register figures (light 78,280 and full 101,196 long tons) are the proxy; hull structure from the reported 47,000 tons of steel">
+        <StackedBars series={["Hull structure", "Reactors, machinery, systems", "Foam fill and growth", "Fuel, aircraft, crew, stores"]} bars={[
+          { label: "PX-3 Warmcrete hull", values: [76500, 33300, 10690, 23300], display: "143,800 t" },
+          { label: "PX-S Sandwich", values: [47250, 33300, 3375, 23300], display: "107,200 t" },
+          { label: "USS Gerald R. Ford", values: [45000, 33300, 0, 23300], display: "101,600 t" },
+        ]} />
+        <Table columns={["Item", "Ford CVN-78", "PX-S Sandwich", "PX-3 Warmcrete hull"]} rows={[
+          ["Hull structure", "45,000", "47,250", "76,500"],
+          ["Reactors, machinery, systems", "33,300", "33,300", "33,300"],
+          ["Foam-glass void fill, 15,000 m³", "0", "2,250", "2,250"],
+          ["Growth to carry the extra weight (25%)", "0", "1,125", "8,440"],
+          ["Fuel, aircraft, crew, stores", "23,300", "23,300", "23,300"],
+          ["Full load, tonnes", "101,600", "107,225", "143,790"],
+          ["Full load, long tons", "100,000", "105,540", "141,520"],
+          ["Against Ford", "Baseline", { text: "5.5% heavier", tone: "warning" }, { text: "41.5% heavier", tone: "warning" }],
+        ]} />
+        <Text>Why heavier: concrete is about a third of steel's density but under a twentieth of its tensile strength, and a 337 m hull bends in waves, so concrete hulls need far more material. A WWI 3,500-ton concrete ship's hull weighed 2,500 t against 1,160 t for steel, and a 1991 study found modern concrete barges are still heavier than steel. Sandwich panels come out about even with steel; the foam fill adds about 2,250 t but is what makes flooding far smaller.</Text>
+      </Section>
+
+      <Section heading="Carrier hull cross-section, animated">
+        <div style={ctl}>
+          <Segmented options={[{ value: "ford", label: "Ford steel" }, { value: "pxs", label: "PX-S Sandwich" }, { value: "warm", label: "PX-3 Warmcrete" }]} value={hs} onChange={(v: Scheme) => setHs(v)} />
+          <Button label={hp ? "Pause" : "Play"} variant="primary" onClick={() => setHp(!hp)} />
+        </div>
+        <HullAnim scheme={hs} playing={hp} />
+        <Text>The animation builds the shell, then opens one side space to the sea. Empty, it fills to the waterline; packed with closed-cell foam glass, only the gaps between blocks flood, so the ship takes on about 85% less water there. Same flight deck, reactors and air wing in every version.</Text>
+      </Section>
+
+      <Section heading="Carrier materials compared" caption="Typical published values; cost ranges are rough 2026 estimates">
+        <Segmented options={[{ value: "strength", label: "Strength" }, { value: "survive", label: "Survivability" }, { value: "cost", label: "Cost and supply" }]} value={matView} onChange={(v: "strength" | "survive" | "cost") => setMatView(v)} />
+        <Table columns={cmCols} rows={cmRows} />
+        <Text>Steel stays the backbone: it is tough, ductile, fire-tolerant and made in the US. The PX additions, cement cores, UHPC and foam glass, are also domestic. Avoid aluminium-magnesium and basalt fibre at scale: their supply runs through China or Russia.</Text>
+      </Section>
+
+      <Section heading="Carrier tonnage and cost calculator" caption="Top-down estimates in FY2015 then-year dollars from CRS; extra draft uses about 107 t per cm of sinkage">
+        <div style={grid}>
+          <div style={cell}><Select label="Design" value={cs} onChange={pickScheme} options={[{ value: "ford", label: "Ford steel" }, { value: "pxs", label: "PX-S Sandwich" }, { value: "warm", label: "PX-3 Warmcrete hull" }]} /></div>
+          <div style={cell}><Input label="Structure % of steel (80–250)" type="number" value={cStruct} onChange={setCStruct} /></div>
+          <div style={cell}><Input label="Foam fill m³ (0–40,000)" type="number" value={cFoam} onChange={setCFoam} /></div>
+          <div style={cell}><Input label="Ships in series (1–12)" type="number" value={cN} onChange={setCN} /></div>
+          <div style={cell}><Input label="Hull labour saving % (0–50)" type="number" value={cSave} onChange={setCSave} /></div>
+          <div style={cell}><Input label="New design cost $B (0–8)" type="number" value={cNre} onChange={setCNre} /></div>
+          <div style={cell}><Toggle label="Weight growth, 25% of added weight" value={cSpiral} onChange={setCSpiral} /></div>
+        </div>
+        {car.warn.length > 0 ? <Callout tone="warning" lead="Some inputs are out of range, so the results use the nearest allowed value.">{car.warn.join(". ") + "."}</Callout> : null}
+        <Bars bars={[{ label: "This design", value: car.full, display: fmt(car.full, 0) + " t" }, { label: "USS Gerald R. Ford", value: F_FULL, display: "101,600 t" }].sort((a: { value: number }, b: { value: number }) => b.value - a.value)} />
+        <Properties items={[
+          { label: "Full load", value: fmt(car.full, 0) + " t, " + fmt(car.full / LT, 0) + " long tons" },
+          { label: "Against Ford", value: Math.abs(car.diff) < 0.5 ? <Status tone="neutral">About the same</Status> : car.diff > 0 ? <Status tone="warning">{fmt(car.diff, 1) + "% heavier"}</Status> : <Status tone="success">{fmt(-car.diff, 1) + "% lighter"}</Status> },
+          { label: "Hull structure", value: fmt(car.structT, 0) + " t against Ford's 45,000 t (est.)" },
+          { label: "Draft change if the hull isn't enlarged", value: (car.draftM >= 0 ? "About " + fmt(car.draftM, 2) + " m deeper" : "About " + fmt(-car.draftM, 2) + " m shallower") + " on a 12 m draft" },
+          { label: "Construction per ship", value: "$" + fmt(car.build, 2) + "B against Ford's $9.6B" },
+          { label: "Per ship with design cost over " + car.n + " ships", value: "$" + fmt(car.perShip, 2) + "B, " + (car.vs >= 0 ? fmt(car.vs, 1) + "% more" : fmt(-car.vs, 1) + "% less") + " than a Ford follow-on" },
+        ]} />
+        <Text>The calculator holds Ford's reactors, systems, air wing and loads fixed and changes only the hull. Hull structure is about $2B of Ford's $9.6B construction cost (our estimate), so even a big hull saving moves the total little.</Text>
+      </Section>
+
+      <Section heading="Carrier build plan, animated" caption="Target schedule for a follow-on ship in a purpose-built yard; an estimate, not a contract">
+        <div style={ctl}>
+          <Button label={bp ? "Pause" : "Play"} variant="primary" onClick={() => setBp(!bp)} />
+        </div>
+        <BuildAnim playing={bp} />
+        <Steps steps={[
+          { title: "Factory-made panels", detail: "Robots weld flat steel skins; the cement core is pumped in as the panel's own formwork. SCS needs far fewer stiffeners and welds than stiffened plate." },
+          { title: "Pre-outfitted superlifts", detail: "Pipe, cable and ducts go into 1,000 t blocks under cover, Swiftforge-style, in parallel halls." },
+          { title: "Fast dock erection", detail: "About 24 months keel to float-out against about 47 for Ford (Nov 2009 to Oct 2013)." },
+          { title: "Outfitting and trials", detail: "Still the critical path: Kennedy (CVN-79) slipped two years on arresting gear and weapons elevators, not hull steel." },
+        ]} />
+        <Text>Target: about 5 years keel to delivery against 7.5 for Ford (Nov 2009 to May 2017). Kennedy, started in 2011, reached preliminary acceptance on 29 Sep 2026 with delivery planned for March 2027.</Text>
+      </Section>
+
+      <Section heading="Forgeport shipyard concept" caption="Name provisional; costs are rough estimates">
+        <Table columns={["Part", "Estimate", "Basis"]} rows={[
+          ["Graving dock about 400 × 90 m", "$3–4.5B", "Pearl Harbor's new submarine dry dock: $3.4B in 2024, about $4.5B in 2025"],
+          ["SCS panel factory with robotic welding and core pumping", "$0.8–1.5B", "Swiftforge-style prefabricated halls with parallel lines"],
+          ["Block halls and two 1,000 t gantry cranes", "$1–2B", "Superlift method already used at Newport News"],
+          ["Outfitting piers, dredging, power, rail", "$1–2B", "Typical deep-water yard works"],
+          ["Total", "$6–10B, 6–8 years", "Adds $1–1.7B per ship over 6 ships unless the yard builds other ships too"],
+        ]} />
+        <Text>A second carrier-capable yard mainly buys competition and capacity; Newport News is the only one today. Skilled welders, nuclear-qualified suppliers and permits limit it more than concrete or steel do.</Text>
+      </Section>
+
+      <Section heading="Carrier cost against Ford" caption="FY2015 then-year dollars; CRS figures for Ford, our estimates for PX-S">
+        <Table columns={["Item", "Ford CVN-78", "PX-S Sandwich", "Basis"]} rows={[
+          ["Design and engineering", "$3.3B", "$2.5B", "CRS split for Ford; PX-S needs a new hull design only and reuses Ford's systems"],
+          ["Construction of one ship", "$9.6B", "$9.1B", "CRS split; PX-S hull 30% less labour, 7.5% more weight"],
+          ["Of which hull structure", "$2.0B", "$1.5B", "Our estimate; not published"],
+          ["Lead ship", "$12.9B, final $13.3B", "$11.6B", "PX-S lead ship avoids Ford's one-time catapult, radar and reactor design costs"],
+          ["Per ship in a 6-ship series", "$9.6B per follow-on", "$9.5B", "Design cost spread over the series"],
+          ["New yard", "Not needed", "$6–10B", "Only if a second carrier yard is wanted"],
+        ]} />
+        <Text>Honest verdict: about the same price per ship, not dramatically cheaper. Bigger savings come from repeat designs and multi-ship contracts. Recent Ford-class ships run about $12.7–12.8B in then-year dollars because of inflation and delays (CRS, FY2024).</Text>
+      </Section>
+
+      <Section heading="Where these materials apply">
+        <Table columns={["Use", "Best material", "Fit", "Why"]} rows={[
+          ["Aircraft structure", "Carbon fibre, aluminium-lithium, titanium", <Status tone="warning">PX doesn't apply</Status>, "UHPC and foam glass are far too heavy or weak per kilogram; basalt composite is denser than carbon fibre and weaker"],
+          ["Drones and eVTOL", "Carbon fibre; glass or basalt for cheap parts", <Status tone="accent">Partly</Status>, "Glass or basalt skins suit low-cost secondary parts"],
+          ["Cars, trucks, trailers", "High-strength steel, aluminium, glass-fibre panels", <Status tone="accent">Partly</Status>, "Composite panels fit; concrete and foam glass don't"],
+          ["Buildings, towers, shelters", "UHPC, SCS walls, foam-glass fill", <Status tone="success">Strong fit</Status>, "Steel-concrete modules already form AP1000 nuclear plant walls"],
+          ["Bridges, ports, breakwaters", "UHPC, PX-3 pontoons", <Status tone="success">Strong fit</Status>, "Concrete pontoons float the 2.3 km SR 520 bridge"],
+          ["Floating bases, barges, docks", "PX-3, PX-S", <Status tone="success">Strong fit</Status>, "Weight matters little; durability and cost matter most"],
+          ["Large slow ships, tankers, carriers", "PX-S sandwich", <Status tone="accent">Near-term</Status>, "About as heavy as steel, with far less flooding when holed"],
+          ["Fast warships, frigates, destroyers", "PX-S in bulkheads only", <Status tone="accent">Limited</Status>, "Every extra tonne costs speed or payload"],
+          ["Rockets and spacecraft", "Stainless steel, aluminium-lithium, carbon fibre", <Status tone="warning">Doesn't apply</Status>, "Far too heavy"],
+        ]} />
+      </Section>
+
+      <Section heading="Carrier feasibility">
+        <Table columns={["Part", "Rating", "Why"]} rows={[
+          ["PX-S sandwich side shell, bottom and bulkheads", <Status tone="accent">Near-term</Status>, "SCS is used in Arctic structures, immersed tunnels and nuclear plant walls, but never in a warship hull"],
+          ["Foam-glass fill in void spaces", <Status tone="accent">Near-term</Status>, "Common material; needs water-uptake, crushing and inspection tests"],
+          ["Steel flight deck and island as on Ford", <Status tone="success">Works today</Status>, "Proven; HSLA-115 is already the best choice there"],
+          ["All-Warmcrete (PX-3) carrier hull", <Status tone="warning">Not feasible yet</Status>, "About 40% heavier, and wave bending puts a 337 m concrete hull in tension"],
+          ["Aluminium-magnesium island", <Status tone="warning">Not recommended</Status>, "Weak in fire, and magnesium supply runs through China"],
+          ["Composite topside, as on the Zumwalt deckhouse", <Status tone="accent">Near-term</Status>, "Saves topside weight; the third Zumwalt went back to steel"],
+          ["Forgeport yard", <Status tone="accent">Near-term</Status>, "Every part exists; money, permits and workers are the limits"],
+          ["Keel to delivery in about 5 years", <Status tone="accent">Target</Status>, "Nimitz-class follow-ons took roughly 5–6 years; Ford took 7.5"],
+        ]} />
+        <Rows rows={[
+          { title: "Design rules for sandwich warship hulls", detail: "No public Navy or class rules; full-scale tests would be needed", status: { label: "Not available yet", tone: "warning" } },
+          { title: "Shock data for SCS and foam-filled structure", detail: "Public data is lab-scale only", status: { label: "Not available yet", tone: "warning" } },
+          { title: "Inspecting steel hidden behind cores and fill", detail: "Hidden corrosion is a real risk; needs embedded sensors and access plans", status: { label: "Not available yet", tone: "warning" } },
+          { title: "A full naval architecture study", detail: "These numbers are top-down estimates; stability, speed and strength need a real design", status: { label: "Not done", tone: "warning" } },
+          { title: "Basalt fibre free of Russia and China", detail: "One US plant; use glass or carbon fibre until it scales", status: { label: "Not available yet", tone: "warning" } },
+        ]} />
+      </Section>
+
+      <Section heading="Sources">
+        <LinkCards links={[
+          { title: "Pykrete", site: "Wikipedia", href: "https://en.wikipedia.org/wiki/Pykrete" },
+          { title: "Project Habakkuk", site: "Wikipedia", href: "https://en.wikipedia.org/wiki/Project_Habakkuk" },
+          { title: "Perutz 1948: A Description of the Iceberg Aircraft Carrier", site: "Journal of Glaciology", href: "https://doi.org/10.1017/s0022143000007796" },
+          { title: "Vasiliev, Pronk et al. 2015: reinforced ice review", site: "Cold Regions Science and Technology", href: "https://www.sciencedirect.com/science/article/abs/pii/S0165232X15000634" },
+          { title: "Some properties of sawdust-snow-ice mixtures", site: "US Army CRREL", href: "https://hdl.handle.net/11681/11565" },
+          { title: "Pykrete Dome and spraying method", site: "POAC 2015", href: "https://poac.com/Papers/2015/pdf/poac15Final00108.pdf" },
+          { title: "Reinforced ice as a building material: overview", site: "Polish Academy of Sciences", href: "https://journals.pan.pl/Content/129472/PDF/art13_int.pdf" },
+          { title: "Fibre ice uniaxial compression, 0–6% pulp", site: "Harbin Institute of Technology, 2019", href: "https://hit.ijournals.cn/hitxb_cn/article/abstract/20191217" },
+          { title: "Super fibre-reinforced ice project", site: "KAKEN, Kokushikan University", href: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-16K14138/" },
+          { title: "Sawdust-ice mixture as a retaining structure", site: "Springer, 2022", href: "https://link.springer.com/article/10.1007/s40999-022-00751-y" },
+          { title: "MythBusters episode 115 results", site: "mythresults.com", href: "https://mythresults.com/alaska-special-2" },
+          { title: "Sagrada Família in ice", site: "TU Eindhoven, 2015", href: "https://www.tue.nl/en/news/news-overview/26-01-2015-sagrada-familia-in-ice" },
+          { title: "Largest ice bridge attempt", site: "TU Eindhoven, 2015", href: "https://www.tue.nl/en/news-and-events/news-overview/22-12-2015-students-heading-for-finland-to-build-largest-ice-bridge-ever" },
+          { title: "Ice bridge collapses in thaw", site: "NU.nl, 2016", href: "https://www.nu.nl/overig/4211051/ijsbrug-studenten-tu-eindhoven-stort-in-vanwege-dooi.html" },
+          { title: "Trans-Alaska Pipeline facts: 124,300 heat pipes", site: "Alyeska", href: "https://alyeska-pipe.com/wp-content/uploads/2025/01/24-APSC-0352-FACTBOOK-UPDATE-FOR-WEB-FINAL1%5FAA.pdf" },
+          { title: "Solar-powered thermosyphons", site: "US Army ERDC", href: "https://doi.org/10.21079/11681/42421" },
+          { title: "Bullet penetration in snow", site: "US Army CRREL", href: "http://hdl.handle.net/11681/12027" },
+          { title: "Evergreen Point Floating Bridge", site: "Wikipedia", href: "https://en.wikipedia.org/wiki/Evergreen_Point_Floating_Bridge" },
+          { title: "Very large floating structure (Mega-Float)", site: "Wikipedia", href: "https://en.wikipedia.org/wiki/Very_large_floating_structure" },
+          { title: "Geopolymer", site: "Wikipedia", href: "https://en.wikipedia.org/wiki/Geopolymer" },
+          { title: "USS Gerald R. Ford: 100,000 long tons, 337 m", site: "Wikipedia", href: "https://en.wikipedia.org/wiki/USS_Gerald_R._Ford" },
+          { title: "Ford-class program: final cost $13.3B", site: "Congressional Research Service", href: "https://www.congress.gov/crs_external_products/RS/PDF/RS20643/RS20643.279.pdf" },
+          { title: "Ford-class program: $3.3B design, $9.6B build", site: "CRS, 2014", href: "https://www.everycrsreport.com/files/20140326_RS20643_8e922ee5254ea2bb386b09be32b1674dcd09cb72.pdf" },
+          { title: "USS Nimitz light and full displacement", site: "Naval Vessel Register", href: "https://web.archive.org/web/20210508004848/www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68_5151.HTML" },
+          { title: "Ford carries 47,000 tons of steel", site: "Scientific American", href: "https://www.scientificamerican.com/article/americas-first-next-gen-aircraft-ca-2013-11/" },
+          { title: "Concrete Ships: hull weights against steel", site: "University of Rhode Island", href: "https://digitalcommons.uri.edu/ma_etds/117" },
+          { title: "The weight of concrete barge and pontoon hulls", site: "Marine Technology, 1991", href: "https://doi.org/10.5957/mt1.1991.28.4.213" },
+          { title: "Lightweight cement core in SCS ship plates", site: "MDPI, 2023", href: "https://www.mdpi.com/2504-477X/7/8/331" },
+          { title: "Ship lightweight reduction with sandwich plates", site: "FME Transactions", href: "https://www.mas.bg.ac.rs/_media/istrazivanje/fme/vol37/3/03_mmotok.pdf" },
+          { title: "Magnesium metal", site: "USGS Mineral Commodity Summaries 2025", href: "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-magnesium-metal.pdf" },
+          { title: "Aluminum", site: "USGS Mineral Commodity Summaries 2025", href: "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-aluminum.pdf" },
+          { title: "Basalt: China aims for pole position", site: "JEC Composites", href: "https://www.jeccomposites.com/news/spotted-by-jec/basalt-china-aims-for-pole-position/?news_type=product-technology&tax_product=basalt" },
+          { title: "Navy's $3.4 billion dry dock in Hawaii", site: "Stars and Stripes, 2024", href: "https://www.stripes.com/branches/navy/2024-02-16/navy-new-dry-dock-hawaii-13030318.html" },
+          { title: "Kennedy delivery delayed two years", site: "USNI News, 2025", href: "https://news.usni.org/2025/07/07/carrier-john-f-kennedy-delivery-delayed-2-years-fleet-will-drop-to-10-carriers-for-1-year" },
+          { title: "Navy partially accepts carrier John F. Kennedy", site: "USNI News, 29 Sep 2026", href: "https://news.usni.org/2026/09/29/navy-partially-accepts-carrier-john-f-kennedy-from-hii-newport-news-shipbuilding" },
+        ]} />
+        <Text>Also used: Alan Brooke's War Diaries (entry for 19 August 1943), Perutz's I Wish I'd Made You Angry Earlier (2002), Lampe's Pyke, the Unknown Genius (1959), and The National Archives file ADM 1/15677 for the 1943 property table. Names in the Pykrete-X family are provisional.</Text>
+      </Section>
+    </Page>
+  );
+}
+
+
+</cursor_untrusted_data_1337>

@@ -1,0 +1,2902 @@
+{
+ "build_chain": [
+  {
+   "items": [
+    "LOX/CH4 upper-stage engine with one electric pump loop or one turbine loop",
+    "fixed body-mounted solar panels",
+    "flat 1-sun multi-junction cells",
+    "standard check valves and battery"
+   ],
+   "name": "Today's hardware",
+   "stage": 1
+  },
+  {
+   "items": [
+    "fused-silica or silicone Fresnel micro-lenslet array under 1 kg/m2",
+    "small multi-junction cells at moderate concentration",
+    "0.2-0.5 mm CVD diamond heat spreader under each cell tile",
+    "broadband AR coat, cold-mirror IR rejection above 1800 nm, cavity light trapping"
+   ],
+   "name": "Compound-eye optics + CVD diamond spreader",
+   "stage": 2
+  },
+  {
+   "items": [
+    "electric pump loop and separate pressure-fed or gas-generator fallback, isolated by check valves, no shared shaft",
+    "optional independent Hall thruster backup with its own xenon",
+    "deployable arms that extend from the empty bay after payload unload and unfold solar arrays",
+    "battery recharge in sunlight, then chemical relight or electric-thruster burn"
+   ],
+   "name": "Full fail-independent hybrid tug with post-unload solar arms",
+   "stage": 3
+  }
+ ],
+ "concept": "",
+ "leftovers": [
+  "Orbit period: stated 92.5 min vs Kepler 400 km 92.5604 min, gap -0.0604045 min [DERIVED]. Sunlit 57 + eclipse 35.5 = 92.5 min, which matches the stated 92.5 min exactly.",
+  "Common-cause beta: under beta x geometric mean, dual GG feed failure at beta 1 is 0.0147522 vs single 0.0218217, gap 0.00706945. Under the harsher beta x max(qA, qB), common cause alone at beta 1 is 0.0218217, equal to the single string, so the redundancy gain depends on how common cause is modeled. Shared chamber/tanks floor 0.002998 remains whatever the feed redundancy.",
+  "Thrust 25 kN: delta-v cost of redundancy before unload, pressure-fed fallback 81.239 m/s vs gas-generator fallback 14.7509 m/s vs GG + Hall + xenon 108.653 m/s [MODELED].",
+  "Thrust 50 kN: delta-v cost of redundancy before unload, pressure-fed fallback 81.239 m/s vs gas-generator fallback 19.4773 m/s vs GG + Hall + xenon 113.078 m/s [MODELED].",
+  "Thrust 100 kN: delta-v cost of redundancy before unload, pressure-fed fallback 81.239 m/s vs gas-generator fallback 28.8839 m/s vs GG + Hall + xenon 121.887 m/s [MODELED].",
+  "Slowest recharge: 10 m2 array with 500 kWh battery takes 166.285 orbits, 256.356 h (10.6815 days). Fastest: 100 m2 with 50 kWh takes 1.66285 orbits, 2.56356 h.",
+  "Chemical relight limited by battery energy rather than remaining propellant in 0 of 27 cases; in the rest the battery can pump more propellant than remains, so remaining propellant sets the chemical delta-v.",
+  "Hall xenon: 0 of 27 cases use more xenon per full battery than the 150 kg backup load.",
+  "Tracking: fused-silica 3-D acceptance margin under 1 deg at no tested C. High concentration needs fine sun tracking.",
+  "Tracking, 2-D line-focus silica acceptance margin under 1 deg: C 100 margin 0.568689 deg. A 2-D trough needs tighter tracking than a 3-D lens at the same C.",
+  "Bare diamond two-surface loss 0.314364 vs bare fused silica 0.0683517, gap 0.246013 [DERIVED]; diamond's higher index costs more reflection unless AR coated.",
+  "W/kg: flat 1-sun reference 322.607 W/kg; best compound-eye row C 100, spreader 0.2 mm, 802.553 W/kg. Compound-eye rows below the flat reference: 3 of 18. Concentrator optics add mass per aperture, so the gain is cell-area and cost, not automatically W/kg.",
+  "Spreader at C 100, 0.2 mm: lateral rise diamond 0.567066 K, copper 2.83533 K, aluminium 5.53235 K; copper minus diamond 2.26826 K [MODELED].",
+  "Spectral stack heat: full stack vs bare cell heat change -0.228771 at C 1 (negative means more heat), because AR raises absorbed light from 0.7 to 0.97 and part of the extra becomes heat. Cold mirror vs AR only cuts heat by 0.0934974 at C 1 and saves 0.453101 kg/m2 radiator; the cold-mirror benefit is real but smaller than the AR absorption increase.",
+  "Optical diode: no passive gain on isotropic light; the measured-style gain modeled is spectral: full stack electric gain vs bare cell 0.420496 at C 1, mostly from AR lowering reflection from 0.30 to 0.03 [ASSUMED inputs]."
+ ],
+ "part1": {
+  "beta_crossover_dual_gg_feed_equals_single": 1.0,
+  "beta_crossover_dual_gg_high_thrust_equals_single": 1.0,
+  "dual_gg_feed_failure_at_beta_1": 0.014752213974546376,
+  "dual_gg_high_thrust_failure_at_beta_1": 0.017705986837050713,
+  "failure_probabilities_assumed": {
+   "electric_motor_inverter_controller": 0.008,
+   "electric_path_check_valve_closed": 0.001,
+   "electric_path_valves": 0.003,
+   "electric_pumps": 0.004,
+   "gas_generator_turbine": 0.006,
+   "gg_path_check_valve_closed": 0.001,
+   "gg_path_valves": 0.003,
+   "hall_thruster_ppu_xenon": 0.02,
+   "pressurant_regulator_valves": 0.005,
+   "pressure_fed_path_check_valve_closed": 0.001,
+   "pump_power_bus_battery": 0.006,
+   "shared_chamber_injector_nozzle": 0.002,
+   "shared_tanks_manifold": 0.001
+  },
+  "inputs": {
+   "baseline_dry_kg": {
+    "tag": "ASSUMED",
+    "value": 1800.0
+   },
+   "battery_Wh_kg": {
+    "tag": "ASSUMED",
+    "value": 250.0
+   },
+   "eta_motor_inverter": {
+    "tag": "ASSUMED",
+    "value": 0.88
+   },
+   "eta_pump": {
+    "tag": "ASSUMED",
+    "value": 0.6
+   },
+   "hall_backup_power_W": {
+    "tag": "ASSUMED",
+    "value": 10000.0
+   },
+   "isp_chem_s": {
+    "tag": "ASSUMED",
+    "value": 360.0
+   },
+   "min_gauge_m": {
+    "tag": "ASSUMED",
+    "value": 0.002
+   },
+   "mixture_ratio": {
+    "tag": "ASSUMED",
+    "value": 3.6
+   },
+   "motor_specific_W_kg": {
+    "tag": "ASSUMED",
+    "value": 3000.0
+   },
+   "payload_before_unload_kg": {
+    "tag": "ASSUMED",
+    "value": 2500.0
+   },
+   "propellant_kg": {
+    "tag": "ASSUMED",
+    "value": 6000.0
+   },
+   "pump_pressure_rise_Pa": {
+    "tag": "ASSUMED",
+    "value": 8000000.0
+   },
+   "rho_lch4_kg_m3": {
+    "tag": "PUBLISHED",
+    "value": 422.6
+   },
+   "rho_lox_kg_m3": {
+    "tag": "PUBLISHED",
+    "value": 1141.0
+   },
+   "tank_allowable_stress_Pa": {
+    "tag": "ASSUMED",
+    "value": 300000000.0
+   },
+   "tank_pressure_pressfed_Pa": {
+    "tag": "ASSUMED",
+    "value": 2500000.0
+   },
+   "tank_ullage_pumpfed_Pa": {
+    "tag": "ASSUMED",
+    "value": 400000.0
+   },
+   "xenon_kg": {
+    "tag": "ASSUMED",
+    "value": 150.0
+   }
+  },
+  "path_failure": {
+   "electric_path_qE": 0.021821660920575914,
+   "gas_generator_path_qG": 0.009973018000000056,
+   "hall_backup_qEP": 0.02,
+   "pressure_fed_path_qP": 0.005994999999999973,
+   "shared_chamber_tanks_q": 0.002998000000000056
+  },
+  "reliability_vs_beta": [
+   {
+    "any_propulsion_failure_dual_gg_plus_hall": 6.429950737910195e-05,
+    "any_propulsion_failure_single_string_plus_hall": 0.0004950847916227219,
+    "beta": 0.0,
+    "feed_failure_dual_gas_generator": 0.00021762781715080137,
+    "feed_failure_dual_pressure_fed": 0.000130820857218852,
+    "feed_failure_ratio_single_over_dual_gg": 100.27054999800406,
+    "feed_failure_single_string": 0.021821660920575914,
+    "high_thrust_failure_dual_gas_generator": 0.0032149753689550975,
+    "high_thrust_failure_dual_pressure_fed": 0.0031284286562889285,
+    "high_thrust_failure_single_string": 0.024754239581136095,
+    "high_thrust_reliability_dual_gas_generator": 0.9967850246310449,
+    "high_thrust_reliability_dual_pressure_fed": 0.9968715713437111,
+    "high_thrust_reliability_single_string": 0.9752457604188639,
+    "shared_floor_high_thrust_failure": 0.002998000000000056
+   },
+   {
+    "any_propulsion_failure_dual_gg_plus_hall": 6.715474854966708e-05,
+    "any_propulsion_failure_single_string_plus_hall": 0.0004950847916227219,
+    "beta": 0.01,
+    "feed_failure_dual_gas_generator": 0.0003608191633349642,
+    "feed_failure_dual_pressure_fed": 0.00024259446792237918,
+    "feed_failure_ratio_single_over_dual_gg": 60.47810964052902,
+    "feed_failure_single_string": 0.021821660920575914,
+    "high_thrust_failure_dual_gas_generator": 0.003357737427483354,
+    "high_thrust_failure_dual_pressure_fed": 0.0032398671697075887,
+    "high_thrust_failure_single_string": 0.024754239581136095,
+    "high_thrust_reliability_dual_gas_generator": 0.9966422625725166,
+    "high_thrust_reliability_dual_pressure_fed": 0.9967601328302924,
+    "high_thrust_reliability_single_string": 0.9752457604188639,
+    "shared_floor_high_thrust_failure": 0.002998000000000056
+   },
+   {
+    "any_propulsion_failure_dual_gg_plus_hall": 7.858439224668779e-05,
+    "any_propulsion_failure_single_string_plus_hall": 0.0004950847916227219,
+    "beta": 0.05,
+    "feed_failure_dual_gas_generator": 0.000934019803705917,
+    "feed_failure_dual_pressure_fed": 0.0006899505524509255,
+    "feed_failure_ratio_single_over_dual_gg": 23.363167284027547,
+    "feed_failure_single_string": 0.021821660920575914,
+    "high_thrust_failure_dual_gas_generator": 0.003929219612334389,
+    "high_thrust_failure_dual_pressure_fed": 0.003685882080694758,
+    "high_thrust_failure_single_string": 0.024754239581136095,
+    "high_thrust_reliability_dual_gas_generator": 0.9960707803876656,
+    "high_thrust_reliability_dual_pressure_fed": 0.9963141179193052,
+    "high_thrust_reliability_single_string": 0.9752457604188639,
+    "shared_floor_high_thrust_failure": 0.002998000000000056
+   },
+   {
+    "any_propulsion_failure_dual_gg_plus_hall": 9.289097465117192e-05,
+    "any_propulsion_failure_single_string_plus_hall": 0.0004950847916227219,
+    "beta": 0.1,
+    "feed_failure_dual_gas_generator": 0.0016514999293467869,
+    "feed_failure_dual_pressure_fed": 0.0012497343519690934,
+    "feed_failure_ratio_single_over_dual_gg": 13.213237574407268,
+    "feed_failure_single_string": 0.021821660920575914,
+    "high_thrust_failure_dual_gas_generator": 0.0046445487325585955,
+    "high_thrust_failure_dual_pressure_fed": 0.004243987648381964,
+    "high_thrust_failure_single_string": 0.024754239581136095,
+    "high_thrust_reliability_dual_gas_generator": 0.9953554512674414,
+    "high_thrust_reliability_dual_pressure_fed": 0.995756012351618,
+    "high_thrust_reliability_single_string": 0.9752457604188639,
+    "shared_floor_high_thrust_failure": 0.002998000000000056
+   },
+   {
+    "any_propulsion_failure_dual_gg_plus_hall": 0.00012156923207082838,
+    "any_propulsion_failure_single_string_plus_hall": 0.0004950847916227219,
+    "beta": 0.2,
+    "feed_failure_dual_gas_generator": 0.003089724597885788,
+    "feed_failure_dual_pressure_fed": 0.002371264263863712,
+    "feed_failure_ratio_single_over_dual_gg": 7.062655660477916,
+    "feed_failure_single_string": 0.021821660920575914,
+    "high_thrust_failure_dual_gas_generator": 0.0060784616035414185,
+    "high_thrust_failure_dual_pressure_fed": 0.005362155213600728,
+    "high_thrust_failure_single_string": 0.024754239581136095,
+    "high_thrust_reliability_dual_gas_generator": 0.9939215383964586,
+    "high_thrust_reliability_dual_pressure_fed": 0.9946378447863993,
+    "high_thrust_reliability_single_string": 0.9752457604188639,
+    "shared_floor_high_thrust_failure": 0.002998000000000056
+   }
+  ],
+  "single_high_thrust_failure": 0.024754239581136095,
+  "tank_mass_pressfed_kg": 255.21614093147664,
+  "tank_mass_pumpfed_kg": 126.46960121648559,
+  "tank_penalty_pressure_fed_kg": 128.74653971499106,
+  "tanks": [
+   {
+    "area_m2": 12.829719870238012,
+    "mass_pressfed_kg": 145.83889037076557,
+    "mass_pumpfed_kg": 69.28048729928527,
+    "radius_m": 1.0104240040281827,
+    "t_pressfed_m": 0.0042101000167840946,
+    "t_pumpfed_m": 0.002,
+    "volume_m3": 4.321152307281942
+   },
+   {
+    "area_m2": 10.590576651333393,
+    "mass_pressfed_kg": 109.37725056071108,
+    "mass_pumpfed_kg": 57.189113917200324,
+    "radius_m": 0.9180257687704964,
+    "t_pressfed_m": 0.003825107369877068,
+    "t_pumpfed_m": 0.002,
+    "volume_m3": 3.240807424021069
+   }
+  ],
+  "thrust_rows": [
+   {
+    "delta_v_after_unload_m_s": {
+     "dual_gas_generator": 5130.467235582117,
+     "dual_gg_plus_hall": 4847.034489446589,
+     "dual_pressure_fed": 4927.864492006564,
+     "single_string": 5176.747589645902
+    },
+    "delta_v_before_unload_m_s": {
+     "dual_gas_generator": 3069.150218515834,
+     "dual_gg_plus_hall": 2975.2480094396356,
+     "dual_pressure_fed": 3002.66208322224,
+     "single_string": 3083.9010904281176
+    },
+    "delta_v_loss_after_unload_m_s": {
+     "dual_gas_generator": 46.280354063785126,
+     "dual_gg_plus_hall": 329.713100199313,
+     "dual_pressure_fed": 248.8830976393374
+    },
+    "delta_v_loss_before_unload_m_s": {
+     "dual_gas_generator": 14.750871912283856,
+     "dual_gg_plus_hall": 108.65308098848209,
+     "dual_pressure_fed": 81.23900720587744
+    },
+    "dry_mass_kg": {
+     "dual_gas_generator": 1831.0,
+     "dual_gg_plus_hall": 2036.0,
+     "dual_pressure_fed": 1974.746539714991,
+     "single_string": 1800.0
+    },
+    "electric_loop_mass_kg": {
+     "motor_inverter": 42.92847422581135,
+     "pump_battery": 121.24354226876723,
+     "pumps": 6.25,
+     "total": 170.42201649457857
+    },
+    "fallback_added_mass_kg": {
+     "gas_generator": {
+      "check_valves": 6.0,
+      "gg_turbopump": 25.0,
+      "total": 31.0
+     },
+     "gas_generator_plus_hall_backup": {
+      "gg_path": 31.0,
+      "hall_thruster_ppu_tank": 55.0,
+      "total": 236.0,
+      "xenon": 150.0
+     },
+     "pressure_fed": {
+      "check_valves": 6.0,
+      "pressurant": 40.0,
+      "tank_penalty": 128.74653971499106,
+      "total": 174.74653971499106
+     }
+    },
+    "full_load_burn_s": 847.2945599999999,
+    "liftoff_T_W_before_unload": {
+     "dual_gas_generator": 0.24676125568142684,
+     "dual_gg_plus_hall": 0.2419599973846641,
+     "dual_pressure_fed": 0.24337491344341255,
+     "single_string": 0.24750393518881755
+    },
+    "mdot_kg_s": 7.0813625901245025,
+    "pump_electric_W": 128785.42267743405,
+    "pump_energy_full_load_kWh": 30.310885567191807,
+    "pump_hydraulic_W": 67998.70317368518,
+    "thrust_N": 25000.0,
+    "volume_flow_m3_s": 0.008499837896710648
+   },
+   {
+    "delta_v_after_unload_m_s": {
+     "dual_gas_generator": 5115.743815387539,
+     "dual_gg_plus_hall": 4834.127572805474,
+     "dual_pressure_fed": 4927.864492006564,
+     "single_string": 5176.747589645902
+    },
+    "delta_v_before_unload_m_s": {
+     "dual_gas_generator": 3064.4237914603113,
+     "dual_gg_plus_hall": 2970.822722915858,
+     "dual_pressure_fed": 3002.66208322224,
+     "single_string": 3083.9010904281176
+    },
+    "delta_v_loss_after_unload_m_s": {
+     "dual_gas_generator": 61.00377425836268,
+     "dual_gg_plus_hall": 342.6200168404275,
+     "dual_pressure_fed": 248.8830976393374
+    },
+    "delta_v_loss_before_unload_m_s": {
+     "dual_gas_generator": 19.47729896780629,
+     "dual_gg_plus_hall": 113.07836751225977,
+     "dual_pressure_fed": 81.23900720587744
+    },
+    "dry_mass_kg": {
+     "dual_gas_generator": 1841.0,
+     "dual_gg_plus_hall": 2046.0,
+     "dual_pressure_fed": 1974.746539714991,
+     "single_string": 1800.0
+    },
+    "electric_loop_mass_kg": {
+     "motor_inverter": 85.8569484516227,
+     "pump_battery": 121.24354226876723,
+     "pumps": 12.5,
+     "total": 219.60049072038993
+    },
+    "fallback_added_mass_kg": {
+     "gas_generator": {
+      "check_valves": 6.0,
+      "gg_turbopump": 35.0,
+      "total": 41.0
+     },
+     "gas_generator_plus_hall_backup": {
+      "gg_path": 41.0,
+      "hall_thruster_ppu_tank": 55.0,
+      "total": 246.0,
+      "xenon": 150.0
+     },
+     "pressure_fed": {
+      "check_valves": 6.0,
+      "pressurant": 40.0,
+      "tank_penalty": 128.74653971499106,
+      "total": 174.74653971499106
+     }
+    },
+    "full_load_burn_s": 423.64727999999997,
+    "liftoff_T_W_before_unload": {
+     "dual_gas_generator": 0.49304526301998275,
+     "dual_gg_plus_hall": 0.4834611288535598,
+     "dual_pressure_fed": 0.4867498268868251,
+     "single_string": 0.4950078703776351
+    },
+    "mdot_kg_s": 14.162725180249005,
+    "pump_electric_W": 257570.8453548681,
+    "pump_energy_full_load_kWh": 30.310885567191807,
+    "pump_hydraulic_W": 135997.40634737036,
+    "thrust_N": 50000.0,
+    "volume_flow_m3_s": 0.016999675793421296
+   },
+   {
+    "delta_v_after_unload_m_s": {
+     "dual_gas_generator": 5086.591135584593,
+     "dual_gg_plus_hall": 4808.549584981012,
+     "dual_pressure_fed": 4927.864492006564,
+     "single_string": 5176.747589645902
+    },
+    "delta_v_before_unload_m_s": {
+     "dual_gas_generator": 3055.0171573468715,
+     "dual_gg_plus_hall": 2962.013807217607,
+     "dual_pressure_fed": 3002.66208322224,
+     "single_string": 3083.9010904281176
+    },
+    "delta_v_loss_after_unload_m_s": {
+     "dual_gas_generator": 90.15645406130898,
+     "dual_gg_plus_hall": 368.1980046648896,
+     "dual_pressure_fed": 248.8830976393374
+    },
+    "delta_v_loss_before_unload_m_s": {
+     "dual_gas_generator": 28.88393308124614,
+     "dual_gg_plus_hall": 121.88728321051076,
+     "dual_pressure_fed": 81.23900720587744
+    },
+    "dry_mass_kg": {
+     "dual_gas_generator": 1861.0,
+     "dual_gg_plus_hall": 2066.0,
+     "dual_pressure_fed": 1974.746539714991,
+     "single_string": 1800.0
+    },
+    "electric_loop_mass_kg": {
+     "motor_inverter": 171.7138969032454,
+     "pump_battery": 121.24354226876723,
+     "pumps": 25.0,
+     "total": 317.95743917201264
+    },
+    "fallback_added_mass_kg": {
+     "gas_generator": {
+      "check_valves": 6.0,
+      "gg_turbopump": 55.0,
+      "total": 61.0
+     },
+     "gas_generator_plus_hall_backup": {
+      "gg_path": 61.0,
+      "hall_thruster_ppu_tank": 55.0,
+      "total": 266.0,
+      "xenon": 150.0
+     },
+     "pressure_fed": {
+      "check_valves": 6.0,
+      "pressurant": 40.0,
+      "tank_penalty": 128.74653971499106,
+      "total": 174.74653971499106
+     }
+    },
+    "full_load_burn_s": 211.82363999999998,
+    "liftoff_T_W_before_unload": {
+     "dual_gas_generator": 0.9841870601080285,
+     "dual_gg_plus_hall": 0.965092005468416,
+     "dual_pressure_fed": 0.9734996537736502,
+     "single_string": 0.9900157407552702
+    },
+    "mdot_kg_s": 28.32545036049801,
+    "pump_electric_W": 515141.6907097362,
+    "pump_energy_full_load_kWh": 30.310885567191807,
+    "pump_hydraulic_W": 271994.8126947407,
+    "thrust_N": 100000.0,
+    "volume_flow_m3_s": 0.03399935158684259
+   }
+  ]
+ },
+ "part2": {
+  "arrays": [
+   {
+    "area_m2": 10.0,
+    "arm_mechanism_mass_kg": 7.2,
+    "array_mass_kg": {
+     "100": 37.0192,
+     "150": 24.679466666666663
+    },
+    "array_plus_arm_kg": {
+     "100": 44.2192,
+     "150": 31.879466666666662
+    },
+    "bol_array_power_W": 3701.9199999999996,
+    "bus_power_W": 3516.8239999999996,
+    "specific_power_with_arm_W_kg": {
+     "100": 83.71748018960089,
+     "150": 116.12239435205943
+    },
+    "stored_Wh_per_sunlit_pass": 3006.8845199999996
+   },
+   {
+    "area_m2": 30.0,
+    "arm_mechanism_mass_kg": 15.6,
+    "array_mass_kg": {
+     "100": 111.05760000000001,
+     "150": 74.0384
+    },
+    "array_plus_arm_kg": {
+     "100": 126.6576,
+     "150": 89.63839999999999
+    },
+    "bol_array_power_W": 11105.76,
+    "bus_power_W": 10550.472,
+    "specific_power_with_arm_W_kg": {
+     "100": 87.68332891196422,
+     "150": 123.89511637869487
+    },
+    "stored_Wh_per_sunlit_pass": 9020.653559999999
+   },
+   {
+    "area_m2": 100.0,
+    "arm_mechanism_mass_kg": 45.0,
+    "array_mass_kg": {
+     "100": 370.19199999999995,
+     "150": 246.79466666666664
+    },
+    "array_plus_arm_kg": {
+     "100": 415.19199999999995,
+     "150": 291.79466666666667
+    },
+    "bol_array_power_W": 37019.2,
+    "bus_power_W": 35168.24,
+    "specific_power_with_arm_W_kg": {
+     "100": 89.16164087940038,
+     "150": 126.86729481004906
+    },
+    "stored_Wh_per_sunlit_pass": 30068.845199999996
+   }
+  ],
+  "chemical_relight_dv": [
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 50.0,
+    "extra_dv_m_s": 758.8098932789671,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 9897.434350275696,
+    "propellant_used_kg": 500.0,
+    "pump_energy_for_remaining_kWh": 2.5259071305993173,
+    "remaining_propellant_kg": 500.0,
+    "tug_mass_kg": 2585.2192
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 50.0,
+    "extra_dv_m_s": 1913.2816153666754,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 9897.434350275696,
+    "propellant_used_kg": 1500.0,
+    "pump_energy_for_remaining_kWh": 7.577721391797952,
+    "remaining_propellant_kg": 1500.0,
+    "tug_mass_kg": 3585.2192
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 50.0,
+    "extra_dv_m_s": 3147.2197009560905,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 9897.434350275696,
+    "propellant_used_kg": 3000.0,
+    "pump_energy_for_remaining_kWh": 15.155442783595904,
+    "remaining_propellant_kg": 3000.0,
+    "tug_mass_kg": 5085.2192
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 200.0,
+    "extra_dv_m_s": 602.8456519716541,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 39589.737401102786,
+    "propellant_used_kg": 500.0,
+    "pump_energy_for_remaining_kWh": 2.5259071305993173,
+    "remaining_propellant_kg": 500.0,
+    "tug_mass_kg": 3185.2192
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 200.0,
+    "extra_dv_m_s": 1566.777266020974,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 39589.737401102786,
+    "propellant_used_kg": 1500.0,
+    "pump_energy_for_remaining_kWh": 7.577721391797952,
+    "remaining_propellant_kg": 1500.0,
+    "tug_mass_kg": 4185.2192
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 200.0,
+    "extra_dv_m_s": 2648.174384371737,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 39589.737401102786,
+    "propellant_used_kg": 3000.0,
+    "pump_energy_for_remaining_kWh": 15.155442783595904,
+    "remaining_propellant_kg": 3000.0,
+    "tug_mass_kg": 5685.2192
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 500.0,
+    "extra_dv_m_s": 427.39023481410595,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 98974.34350275696,
+    "propellant_used_kg": 500.0,
+    "pump_energy_for_remaining_kWh": 2.5259071305993173,
+    "remaining_propellant_kg": 500.0,
+    "tug_mass_kg": 4385.2192
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 500.0,
+    "extra_dv_m_s": 1152.598129683104,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 98974.34350275696,
+    "propellant_used_kg": 1500.0,
+    "pump_energy_for_remaining_kWh": 7.577721391797952,
+    "remaining_propellant_kg": 1500.0,
+    "tug_mass_kg": 5385.2192
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 500.0,
+    "extra_dv_m_s": 2020.0828490090091,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 98974.34350275696,
+    "propellant_used_kg": 3000.0,
+    "pump_energy_for_remaining_kWh": 15.155442783595904,
+    "remaining_propellant_kg": 3000.0,
+    "tug_mass_kg": 6885.2192
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 50.0,
+    "extra_dv_m_s": 732.7461481415742,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 9897.434350275696,
+    "propellant_used_kg": 500.0,
+    "pump_energy_for_remaining_kWh": 2.5259071305993173,
+    "remaining_propellant_kg": 500.0,
+    "tug_mass_kg": 2667.6576
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 50.0,
+    "extra_dv_m_s": 1856.6556151626344,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 9897.434350275696,
+    "propellant_used_kg": 1500.0,
+    "pump_energy_for_remaining_kWh": 7.577721391797952,
+    "remaining_propellant_kg": 1500.0,
+    "tug_mass_kg": 3667.6576
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 50.0,
+    "extra_dv_m_s": 3067.1087726173387,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 9897.434350275696,
+    "propellant_used_kg": 3000.0,
+    "pump_energy_for_remaining_kWh": 15.155442783595904,
+    "remaining_propellant_kg": 3000.0,
+    "tug_mass_kg": 5167.6576000000005
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 200.0,
+    "extra_dv_m_s": 586.2998298391001,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 39589.737401102786,
+    "propellant_used_kg": 500.0,
+    "pump_energy_for_remaining_kWh": 2.5259071305993173,
+    "remaining_propellant_kg": 500.0,
+    "tug_mass_kg": 3267.6576
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 200.0,
+    "extra_dv_m_s": 1528.8857514989156,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 39589.737401102786,
+    "propellant_used_kg": 1500.0,
+    "pump_energy_for_remaining_kWh": 7.577721391797952,
+    "remaining_propellant_kg": 1500.0,
+    "tug_mass_kg": 4267.6576000000005
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 200.0,
+    "extra_dv_m_s": 2592.243710855038,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 39589.737401102786,
+    "propellant_used_kg": 3000.0,
+    "pump_energy_for_remaining_kWh": 15.155442783595904,
+    "remaining_propellant_kg": 3000.0,
+    "tug_mass_kg": 5767.6576000000005
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 500.0,
+    "extra_dv_m_s": 419.016635366494,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 98974.34350275696,
+    "propellant_used_kg": 500.0,
+    "pump_energy_for_remaining_kWh": 2.5259071305993173,
+    "remaining_propellant_kg": 500.0,
+    "tug_mass_kg": 4467.6576000000005
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 500.0,
+    "extra_dv_m_s": 1132.1069870719418,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 98974.34350275696,
+    "propellant_used_kg": 1500.0,
+    "pump_energy_for_remaining_kWh": 7.577721391797952,
+    "remaining_propellant_kg": 1500.0,
+    "tug_mass_kg": 5467.6576000000005
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 500.0,
+    "extra_dv_m_s": 1987.9761729421014,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 98974.34350275696,
+    "propellant_used_kg": 3000.0,
+    "pump_energy_for_remaining_kWh": 15.155442783595904,
+    "remaining_propellant_kg": 3000.0,
+    "tug_mass_kg": 6967.6576000000005
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 50.0,
+    "extra_dv_m_s": 654.1458940001187,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 9897.434350275696,
+    "propellant_used_kg": 500.0,
+    "pump_energy_for_remaining_kWh": 2.5259071305993173,
+    "remaining_propellant_kg": 500.0,
+    "tug_mass_kg": 2956.192
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 50.0,
+    "extra_dv_m_s": 1682.8320724425296,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 9897.434350275696,
+    "propellant_used_kg": 1500.0,
+    "pump_energy_for_remaining_kWh": 7.577721391797952,
+    "remaining_propellant_kg": 1500.0,
+    "tug_mass_kg": 3956.192
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 50.0,
+    "extra_dv_m_s": 2817.744880504359,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 9897.434350275696,
+    "propellant_used_kg": 3000.0,
+    "pump_energy_for_remaining_kWh": 15.155442783595904,
+    "remaining_propellant_kg": 3000.0,
+    "tug_mass_kg": 5456.192
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 200.0,
+    "extra_dv_m_s": 534.9274626198641,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 39589.737401102786,
+    "propellant_used_kg": 500.0,
+    "pump_energy_for_remaining_kWh": 2.5259071305993173,
+    "remaining_propellant_kg": 500.0,
+    "tug_mass_kg": 3556.192
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 200.0,
+    "extra_dv_m_s": 1409.7480721013508,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 39589.737401102786,
+    "propellant_used_kg": 1500.0,
+    "pump_energy_for_remaining_kWh": 7.577721391797952,
+    "remaining_propellant_kg": 1500.0,
+    "tug_mass_kg": 4556.192
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 200.0,
+    "extra_dv_m_s": 2414.4771379367185,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 39589.737401102786,
+    "propellant_used_kg": 3000.0,
+    "pump_energy_for_remaining_kWh": 15.155442783595904,
+    "remaining_propellant_kg": 3000.0,
+    "tug_mass_kg": 6056.192
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 500.0,
+    "extra_dv_m_s": 392.12963202770953,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 98974.34350275696,
+    "propellant_used_kg": 500.0,
+    "pump_energy_for_remaining_kWh": 2.5259071305993173,
+    "remaining_propellant_kg": 500.0,
+    "tug_mass_kg": 4756.192
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 500.0,
+    "extra_dv_m_s": 1065.830471608849,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 98974.34350275696,
+    "propellant_used_kg": 1500.0,
+    "pump_energy_for_remaining_kWh": 7.577721391797952,
+    "remaining_propellant_kg": 1500.0,
+    "tug_mass_kg": 5756.192
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 500.0,
+    "extra_dv_m_s": 1883.3956838439633,
+    "limited_by": "propellant",
+    "propellant_pumpable_by_battery_kg": 98974.34350275696,
+    "propellant_used_kg": 3000.0,
+    "pump_energy_for_remaining_kWh": 15.155442783595904,
+    "remaining_propellant_kg": 3000.0,
+    "tug_mass_kg": 7256.192
+   }
+  ],
+  "hall_dv": [
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 50.0,
+    "burn_time_h_at_array_power": 14.217373402820273,
+    "extra_dv_m_s": 5.541186399447276,
+    "isp_s": 1500.0,
+    "jet_energy_J": 91080000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.24194642669345123,
+    "tug_mass_kg": 2235.2192,
+    "xenon_margin_kg": 149.15816079290386,
+    "xenon_used_kg": 0.8418392070961347
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 50.0,
+    "burn_time_h_at_array_power": 14.217373402820273,
+    "extra_dv_m_s": 4.155547339687412,
+    "isp_s": 2000.0,
+    "jet_energy_J": 91080000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.18145982002008842,
+    "tug_mass_kg": 2235.2192,
+    "xenon_margin_kg": 149.52646544600842,
+    "xenon_used_kg": 0.4735345539915757
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 50.0,
+    "burn_time_h_at_array_power": 14.217373402820273,
+    "extra_dv_m_s": 2.7702018476922268,
+    "isp_s": 3000.0,
+    "jet_energy_J": 91080000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.12097321334672562,
+    "tug_mass_kg": 2235.2192,
+    "xenon_margin_kg": 149.78954019822598,
+    "xenon_used_kg": 0.21045980177403367
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 200.0,
+    "burn_time_h_at_array_power": 56.869493611281094,
+    "extra_dv_m_s": 17.481249207535214,
+    "isp_s": 1500.0,
+    "jet_energy_J": 364320000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.24194642669345123,
+    "tug_mass_kg": 2835.2192,
+    "xenon_margin_kg": 146.63264317161546,
+    "xenon_used_kg": 3.3673568283845388
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 200.0,
+    "burn_time_h_at_array_power": 56.869493611281094,
+    "extra_dv_m_s": 13.107528401726745,
+    "isp_s": 2000.0,
+    "jet_energy_J": 364320000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.18145982002008842,
+    "tug_mass_kg": 2835.2192,
+    "xenon_margin_kg": 148.1058617840337,
+    "xenon_used_kg": 1.8941382159663027
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 200.0,
+    "burn_time_h_at_array_power": 56.869493611281094,
+    "extra_dv_m_s": 8.736730134942261,
+    "isp_s": 3000.0,
+    "jet_energy_J": 364320000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.12097321334672562,
+    "tug_mass_kg": 2835.2192,
+    "xenon_margin_kg": 149.15816079290386,
+    "xenon_used_kg": 0.8418392070961347
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 500.0,
+    "burn_time_h_at_array_power": 142.17373402820272,
+    "extra_dv_m_s": 30.72043527313328,
+    "isp_s": 1500.0,
+    "jet_energy_J": 910800000.0000001,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.24194642669345123,
+    "tug_mass_kg": 4035.2192,
+    "xenon_margin_kg": 141.58160792903865,
+    "xenon_used_kg": 8.418392070961348
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 500.0,
+    "burn_time_h_at_array_power": 142.17373402820272,
+    "extra_dv_m_s": 23.02979981330889,
+    "isp_s": 2000.0,
+    "jet_energy_J": 910800000.0000001,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.18145982002008842,
+    "tug_mass_kg": 4035.2192,
+    "xenon_margin_kg": 145.26465446008424,
+    "xenon_used_kg": 4.735345539915757
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 500.0,
+    "burn_time_h_at_array_power": 142.17373402820272,
+    "extra_dv_m_s": 15.348192421369948,
+    "isp_s": 3000.0,
+    "jet_energy_J": 910800000.0000001,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.12097321334672562,
+    "tug_mass_kg": 4035.2192,
+    "xenon_margin_kg": 147.89540198225967,
+    "xenon_used_kg": 2.104598017740337
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 50.0,
+    "burn_time_h_at_array_power": 4.739124467606758,
+    "extra_dv_m_s": 5.344052220202247,
+    "isp_s": 1500.0,
+    "jet_energy_J": 91080000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.7258392800803538,
+    "tug_mass_kg": 2317.6576,
+    "xenon_margin_kg": 149.15816079290386,
+    "xenon_used_kg": 0.8418392070961347
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 50.0,
+    "burn_time_h_at_array_power": 4.739124467606758,
+    "extra_dv_m_s": 4.007720638811037,
+    "isp_s": 2000.0,
+    "jet_energy_J": 91080000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.5443794600602654,
+    "tug_mass_kg": 2317.6576,
+    "xenon_margin_kg": 149.52646544600842,
+    "xenon_used_kg": 0.4735345539915757
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 50.0,
+    "burn_time_h_at_array_power": 4.739124467606758,
+    "extra_dv_m_s": 2.671662107548073,
+    "isp_s": 3000.0,
+    "jet_energy_J": 91080000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.3629196400401769,
+    "tug_mass_kg": 2317.6576,
+    "xenon_margin_kg": 149.78954019822598,
+    "xenon_used_kg": 0.21045980177403367
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 200.0,
+    "burn_time_h_at_array_power": 18.956497870427032,
+    "extra_dv_m_s": 16.98703129667988,
+    "isp_s": 1500.0,
+    "jet_energy_J": 364320000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.7258392800803538,
+    "tug_mass_kg": 2917.6576,
+    "xenon_margin_kg": 146.63264317161546,
+    "xenon_used_kg": 3.3673568283845388
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 200.0,
+    "burn_time_h_at_array_power": 18.956497870427032,
+    "extra_dv_m_s": 12.737054974554365,
+    "isp_s": 2000.0,
+    "jet_energy_J": 364320000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.5443794600602654,
+    "tug_mass_kg": 2917.6576,
+    "xenon_margin_kg": 148.1058617840337,
+    "xenon_used_kg": 1.8941382159663027
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 200.0,
+    "burn_time_h_at_array_power": 18.956497870427032,
+    "extra_dv_m_s": 8.48983824970844,
+    "isp_s": 3000.0,
+    "jet_energy_J": 364320000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.3629196400401769,
+    "tug_mass_kg": 2917.6576,
+    "xenon_margin_kg": 149.15816079290386,
+    "xenon_used_kg": 0.8418392070961347
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 500.0,
+    "burn_time_h_at_array_power": 47.39124467606757,
+    "extra_dv_m_s": 30.104760766376202,
+    "isp_s": 1500.0,
+    "jet_energy_J": 910800000.0000001,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.7258392800803538,
+    "tug_mass_kg": 4117.6576000000005,
+    "xenon_margin_kg": 141.58160792903865,
+    "xenon_used_kg": 8.418392070961348
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 500.0,
+    "burn_time_h_at_array_power": 47.39124467606757,
+    "extra_dv_m_s": 22.56846165591613,
+    "isp_s": 2000.0,
+    "jet_energy_J": 910800000.0000001,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.5443794600602654,
+    "tug_mass_kg": 4117.6576000000005,
+    "xenon_margin_kg": 145.26465446008424,
+    "xenon_used_kg": 4.735345539915757
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 500.0,
+    "burn_time_h_at_array_power": 47.39124467606757,
+    "extra_dv_m_s": 15.040832257041757,
+    "isp_s": 3000.0,
+    "jet_energy_J": 910800000.0000001,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 0.3629196400401769,
+    "tug_mass_kg": 4117.6576000000005,
+    "xenon_margin_kg": 147.89540198225967,
+    "xenon_used_kg": 2.104598017740337
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 50.0,
+    "burn_time_h_at_array_power": 1.4217373402820273,
+    "extra_dv_m_s": 4.752310704218191,
+    "isp_s": 1500.0,
+    "jet_energy_J": 91080000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 2.4194642669345123,
+    "tug_mass_kg": 2606.192,
+    "xenon_margin_kg": 149.15816079290386,
+    "xenon_used_kg": 0.8418392070961347
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 50.0,
+    "burn_time_h_at_array_power": 1.4217373402820273,
+    "extra_dv_m_s": 3.56398113702766,
+    "isp_s": 2000.0,
+    "jet_energy_J": 91080000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 1.8145982002008842,
+    "tug_mass_kg": 2606.192,
+    "xenon_margin_kg": 149.52646544600842,
+    "xenon_used_kg": 0.4735345539915757
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 50.0,
+    "burn_time_h_at_array_power": 1.4217373402820273,
+    "extra_dv_m_s": 2.3758674958964536,
+    "isp_s": 3000.0,
+    "jet_energy_J": 91080000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 1.2097321334672562,
+    "tug_mass_kg": 2606.192,
+    "xenon_margin_kg": 149.78954019822598,
+    "xenon_used_kg": 0.21045980177403367
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 200.0,
+    "burn_time_h_at_array_power": 5.686949361128109,
+    "extra_dv_m_s": 15.457516208013692,
+    "isp_s": 1500.0,
+    "jet_energy_J": 364320000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 2.4194642669345123,
+    "tug_mass_kg": 3206.192,
+    "xenon_margin_kg": 146.63264317161546,
+    "xenon_used_kg": 3.3673568283845388
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 200.0,
+    "burn_time_h_at_array_power": 5.686949361128109,
+    "extra_dv_m_s": 11.590472164639333,
+    "isp_s": 2000.0,
+    "jet_energy_J": 364320000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 1.8145982002008842,
+    "tug_mass_kg": 3206.192,
+    "xenon_margin_kg": 148.1058617840337,
+    "xenon_used_kg": 1.8941382159663027
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 200.0,
+    "burn_time_h_at_array_power": 5.686949361128109,
+    "extra_dv_m_s": 7.725713066223667,
+    "isp_s": 3000.0,
+    "jet_energy_J": 364320000.0,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 1.2097321334672562,
+    "tug_mass_kg": 3206.192,
+    "xenon_margin_kg": 149.15816079290386,
+    "xenon_used_kg": 0.8418392070961347
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 500.0,
+    "burn_time_h_at_array_power": 14.217373402820273,
+    "extra_dv_m_s": 28.131498954114782,
+    "isp_s": 1500.0,
+    "jet_energy_J": 910800000.0000001,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 2.4194642669345123,
+    "tug_mass_kg": 4406.192,
+    "xenon_margin_kg": 141.58160792903865,
+    "xenon_used_kg": 8.418392070961348
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 500.0,
+    "burn_time_h_at_array_power": 14.217373402820273,
+    "extra_dv_m_s": 21.08979712304983,
+    "isp_s": 2000.0,
+    "jet_energy_J": 910800000.0000001,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 1.8145982002008842,
+    "tug_mass_kg": 4406.192,
+    "xenon_margin_kg": 145.26465446008424,
+    "xenon_used_kg": 4.735345539915757
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 500.0,
+    "burn_time_h_at_array_power": 14.217373402820273,
+    "extra_dv_m_s": 14.055665389191285,
+    "isp_s": 3000.0,
+    "jet_energy_J": 910800000.0000001,
+    "thrust_N_if_battery_feeds_thruster_at_array_power": 1.2097321334672562,
+    "tug_mass_kg": 4406.192,
+    "xenon_margin_kg": 147.89540198225967,
+    "xenon_used_kg": 2.104598017740337
+   }
+  ],
+  "inputs": {
+   "arm_fixed_kg": {
+    "tag": "ASSUMED",
+    "value": 3.0
+   },
+   "arm_per_m2_kg": {
+    "tag": "ASSUMED",
+    "value": 0.42
+   },
+   "array_W_kg": {
+    "tag": "PUBLISHED",
+    "value": [
+     100.0,
+     150.0
+    ]
+   },
+   "battery_Wh_kg": {
+    "tag": "ASSUMED",
+    "value": 250.0
+   },
+   "cell_eff_1sun": {
+    "tag": "PUBLISHED",
+    "value": 0.32
+   },
+   "charge_eff": {
+    "tag": "ASSUMED",
+    "value": 0.9
+   },
+   "eta_hall": {
+    "tag": "ASSUMED",
+    "value": 0.55
+   },
+   "eta_ppu": {
+    "tag": "ASSUMED",
+    "value": 0.92
+   },
+   "mppt": {
+    "tag": "ASSUMED",
+    "value": 0.95
+   },
+   "packing": {
+    "tag": "ASSUMED",
+    "value": 0.85
+   },
+   "pump_J_per_kg_propellant": {
+    "tag": "DERIVED",
+    "value": 18186.531340315083
+   },
+   "tug_dry_dual_gg_kg": 1841.0
+  },
+  "orbit": {
+   "AM0_W_m2": {
+    "tag": "PUBLISHED",
+    "value": 1361.0
+   },
+   "altitude_km": {
+    "tag": "ASSUMED",
+    "value": 400
+   },
+   "eclipse_min": {
+    "tag": "PUBLISHED",
+    "value": 35.5
+   },
+   "kepler_period_min": {
+    "tag": "DERIVED",
+    "value": 92.56040452087046
+   },
+   "stated_minus_kepler_min": -0.06040452087046333,
+   "stated_period_min": {
+    "tag": "PUBLISHED",
+    "value": 92.5
+   },
+   "sunlit_min": {
+    "tag": "PUBLISHED",
+    "value": 57.0
+   },
+   "sunlit_plus_eclipse_min": 92.5
+  },
+  "recharge_grid": [
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 50.0,
+    "battery_mass_kg": 200.0,
+    "days_to_full": 1.06815061708973,
+    "hours_to_full": 25.635614810153516,
+    "orbits_to_full": 16.628506903883363,
+    "sunlit_hours_to_full": 15.797081558689193
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 200.0,
+    "battery_mass_kg": 800.0,
+    "days_to_full": 4.27260246835892,
+    "hours_to_full": 102.54245924061406,
+    "orbits_to_full": 66.51402761553345,
+    "sunlit_hours_to_full": 63.18832623475677
+   },
+   {
+    "area_m2": 10.0,
+    "battery_kWh": 500.0,
+    "battery_mass_kg": 2000.0,
+    "days_to_full": 10.681506170897299,
+    "hours_to_full": 256.35614810153515,
+    "orbits_to_full": 166.2850690388336,
+    "sunlit_hours_to_full": 157.97081558689192
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 50.0,
+    "battery_mass_kg": 200.0,
+    "days_to_full": 0.35605020569657664,
+    "hours_to_full": 8.54520493671784,
+    "orbits_to_full": 5.542835634627787,
+    "sunlit_hours_to_full": 5.265693852896398
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 200.0,
+    "battery_mass_kg": 800.0,
+    "days_to_full": 1.4242008227863066,
+    "hours_to_full": 34.18081974687136,
+    "orbits_to_full": 22.171342538511148,
+    "sunlit_hours_to_full": 21.06277541158559
+   },
+   {
+    "area_m2": 30.0,
+    "battery_kWh": 500.0,
+    "battery_mass_kg": 2000.0,
+    "days_to_full": 3.5605020569657664,
+    "hours_to_full": 85.45204936717839,
+    "orbits_to_full": 55.42835634627787,
+    "sunlit_hours_to_full": 52.65693852896398
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 50.0,
+    "battery_mass_kg": 200.0,
+    "days_to_full": 0.10681506170897298,
+    "hours_to_full": 2.5635614810153515,
+    "orbits_to_full": 1.6628506903883362,
+    "sunlit_hours_to_full": 1.5797081558689194
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 200.0,
+    "battery_mass_kg": 800.0,
+    "days_to_full": 0.4272602468358919,
+    "hours_to_full": 10.254245924061406,
+    "orbits_to_full": 6.651402761553345,
+    "sunlit_hours_to_full": 6.318832623475678
+   },
+   {
+    "area_m2": 100.0,
+    "battery_kWh": 500.0,
+    "battery_mass_kg": 2000.0,
+    "days_to_full": 1.06815061708973,
+    "hours_to_full": 25.635614810153516,
+    "orbits_to_full": 16.628506903883363,
+    "sunlit_hours_to_full": 15.797081558689193
+   }
+  ]
+ },
+ "part3": {
+  "concentration": [
+   {
+    "C": 1,
+    "diamond": {
+     "C_max_3D": 269016.6663394771,
+     "C_over_Cmax": 3.717241811100586e-06,
+     "acceptance_half_angle_deg": 90.0,
+     "tracking_margin_deg": 89.733
+    },
+    "fused_silica": {
+     "C_max_3D": 97957.73905635005,
+     "C_over_Cmax": 1.020848387920378e-05,
+     "acceptance_half_angle_deg": 90.0,
+     "tracking_margin_deg": 89.733
+    },
+    "fused_silica_2D": {
+     "C_max_2D": 312.98201075517113,
+     "acceptance_half_angle_deg": 90.0,
+     "tracking_margin_deg": 89.733
+    },
+    "silicone": {
+     "C_max_3D": 91551.21474398341,
+     "C_over_Cmax": 1.0922847968718168e-05,
+     "acceptance_half_angle_deg": 90.0,
+     "tracking_margin_deg": 89.733
+    }
+   },
+   {
+    "C": 5,
+    "diamond": {
+     "C_max_3D": 269016.6663394771,
+     "C_over_Cmax": 1.858620905550293e-05,
+     "acceptance_half_angle_deg": 90.0,
+     "tracking_margin_deg": 89.733
+    },
+    "fused_silica": {
+     "C_max_3D": 97957.73905635005,
+     "C_over_Cmax": 5.10424193960189e-05,
+     "acceptance_half_angle_deg": 40.712291486263176,
+     "tracking_margin_deg": 40.44529148626317
+    },
+    "fused_silica_2D": {
+     "C_max_2D": 312.98201075517113,
+     "acceptance_half_angle_deg": 16.95975998529847,
+     "tracking_margin_deg": 16.69275998529847
+    },
+    "silicone": {
+     "C_max_3D": 91551.21474398341,
+     "C_over_Cmax": 5.461423984359084e-05,
+     "acceptance_half_angle_deg": 39.09227497932053,
+     "tracking_margin_deg": 38.825274979320525
+    }
+   },
+   {
+    "C": 10,
+    "diamond": {
+     "C_max_3D": 269016.6663394771,
+     "C_over_Cmax": 3.717241811100586e-05,
+     "acceptance_half_angle_deg": 49.846757150340046,
+     "tracking_margin_deg": 49.57975715034004
+    },
+    "fused_silica": {
+     "C_max_3D": 97957.73905635005,
+     "C_over_Cmax": 0.0001020848387920378,
+     "acceptance_half_angle_deg": 27.46574348496719,
+     "tracking_margin_deg": 27.198743484967192
+    },
+    "fused_silica_2D": {
+     "C_max_2D": 312.98201075517113,
+     "acceptance_half_angle_deg": 8.386503897248627,
+     "tracking_margin_deg": 8.119503897248627
+    },
+    "silicone": {
+     "C_max_3D": 91551.21474398341,
+     "C_over_Cmax": 0.00010922847968718168,
+     "acceptance_half_angle_deg": 26.47972828405487,
+     "tracking_margin_deg": 26.21272828405487
+    }
+   },
+   {
+    "C": 25,
+    "diamond": {
+     "C_max_3D": 269016.6663394771,
+     "C_over_Cmax": 9.293104527751466e-05,
+     "acceptance_half_angle_deg": 28.907697848185514,
+     "tracking_margin_deg": 28.640697848185514
+    },
+    "fused_silica": {
+     "C_max_3D": 97957.73905635005,
+     "C_over_Cmax": 0.0002552120969800945,
+     "acceptance_half_angle_deg": 16.95975998529847,
+     "tracking_margin_deg": 16.69275998529847
+    },
+    "fused_silica_2D": {
+     "C_max_2D": 312.98201075517113,
+     "acceptance_half_angle_deg": 3.3445348279396905,
+     "tracking_margin_deg": 3.0775348279396906
+    },
+    "silicone": {
+     "C_max_3D": 91551.21474398341,
+     "C_over_Cmax": 0.0002730711992179542,
+     "acceptance_half_angle_deg": 16.379607289924365,
+     "tracking_margin_deg": 16.112607289924366
+    }
+   },
+   {
+    "C": 50,
+    "diamond": {
+     "C_max_3D": 269016.6663394771,
+     "C_over_Cmax": 0.0001858620905550293,
+     "acceptance_half_angle_deg": 19.987517800546915,
+     "tracking_margin_deg": 19.720517800546915
+    },
+    "fused_silica": {
+     "C_max_3D": 97957.73905635005,
+     "C_over_Cmax": 0.000510424193960189,
+     "acceptance_half_angle_deg": 11.903446676838493,
+     "tracking_margin_deg": 11.636446676838494
+    },
+    "fused_silica_2D": {
+     "C_max_2D": 312.98201075517113,
+     "acceptance_half_angle_deg": 1.6715549968365933,
+     "tracking_margin_deg": 1.4045549968365934
+    },
+    "silicone": {
+     "C_max_3D": 91551.21474398341,
+     "C_over_Cmax": 0.0005461423984359084,
+     "acceptance_half_angle_deg": 11.502115313006058,
+     "tracking_margin_deg": 11.235115313006059
+    }
+   },
+   {
+    "C": 100,
+    "diamond": {
+     "C_max_3D": 269016.6663394771,
+     "C_over_Cmax": 0.0003717241811100586,
+     "acceptance_half_angle_deg": 13.986897480135916,
+     "tracking_margin_deg": 13.719897480135916
+    },
+    "fused_silica": {
+     "C_max_3D": 97957.73905635005,
+     "C_over_Cmax": 0.001020848387920378,
+     "acceptance_half_angle_deg": 8.386503897248627,
+     "tracking_margin_deg": 8.119503897248627
+    },
+    "fused_silica_2D": {
+     "C_max_2D": 312.98201075517113,
+     "acceptance_half_angle_deg": 0.8356885742397208,
+     "tracking_margin_deg": 0.5686885742397207
+    },
+    "silicone": {
+     "C_max_3D": 91551.21474398341,
+     "C_over_Cmax": 0.0010922847968718168,
+     "acceptance_half_angle_deg": 8.105716058669348,
+     "tracking_margin_deg": 7.838716058669347
+    }
+   }
+  ],
+  "diamond_fresnel": {
+   "R_per_surface": 0.17196883252315948,
+   "fused_silica_R_per_surface": 0.034780694902474825,
+   "fused_silica_two_surface_bare_loss": 0.06835169306705058,
+   "two_surface_bare_loss": 0.31436438568694036,
+   "two_surface_bare_transmission": 0.6856356143130596
+  },
+  "diamond_lens_mass_kg_m2": {
+   "0.003": 10.545,
+   "0.005": 17.575,
+   "0.01": 35.15
+  },
+  "diamond_lens_over_lenslet_mass_ratio": {
+   "0.003": 17.575,
+   "0.005": 29.291666666666668,
+   "0.01": 58.583333333333336
+  },
+  "faraday": {
+   "band": "narrow, set by rotator dispersion and polarizer",
+   "magnet_note": "needs permanent magnets or coils around the rotator; mass scales with aperture",
+   "use": "one known beam, one direction, one band; not a broadband solar collector gain"
+  },
+  "flat_1sun_reference": {
+   "W_per_kg": 322.6074074074074,
+   "mass_kg_m2": 1.35,
+   "power_W_m2": 435.52
+  },
+  "inputs": {
+   "cell_eta_by_C": {
+    "tag": "ASSUMED",
+    "value": {
+     "1": 0.32,
+     "5": 0.36,
+     "10": 0.38,
+     "25": 0.4,
+     "50": 0.41,
+     "100": 0.42
+    }
+   },
+   "cell_side_m": {
+    "tag": "ASSUMED",
+    "value": 0.003
+   },
+   "fresnel_T": {
+    "tag": "ASSUMED",
+    "value": 0.88
+   },
+   "k_W_mK": {
+    "tag": "PUBLISHED",
+    "value": {
+     "CVD_diamond": 2000.0,
+     "aluminium": 205.0,
+     "copper": 400.0,
+     "fused_silica": 1.38
+    }
+   },
+   "lenslet_kg_m2": {
+    "tag": "ASSUMED",
+    "value": 0.6
+   },
+   "n_diamond": {
+    "tag": "PUBLISHED",
+    "value": 2.417
+   },
+   "n_fused_silica": {
+    "tag": "PUBLISHED",
+    "value": 1.4585
+   },
+   "n_silicone": {
+    "tag": "PUBLISHED",
+    "value": 1.41
+   },
+   "rho_diamond": {
+    "tag": "PUBLISHED",
+    "value": 3515.0
+   },
+   "solar_half_angle_deg": {
+    "tag": "PUBLISHED",
+    "value": 0.267
+   }
+  },
+  "optical_diode": {
+   "C_max_3D_diamond": 269016.6663394771,
+   "C_max_3D_fused_silica": 97957.73905635005,
+   "C_max_3D_silicone": 91551.21474398341,
+   "etendue_note": "Concentration limit C_max = n^2 / sin^2(theta_s) (3-D); a passive diode does not change etendue.",
+   "second_law_note": "A passive linear reciprocal optic cannot raise radiance above the source value or move heat from the colder cell to a hotter reservoir; an ideal one-way element on isotropic thermal light would allow that, so it cannot.",
+   "solar_fraction_blackbody_above_1100nm": 0.2345197193521632,
+   "solar_fraction_blackbody_above_1800nm": 0.07830993262566088
+  },
+  "optics_rows": [
+   {
+    "C": 1,
+    "W_per_kg": {
+     "compound_eye": 143.02095945721825,
+     "solid_diamond_AR_5mm": 21.967377623802733,
+     "solid_diamond_bare_5mm": 15.213369815856112
+    },
+    "cell_area_fraction": 1.0,
+    "cell_area_saved_fraction": 0.0,
+    "cell_eta": 0.32,
+    "mass_kg_m2": {
+     "cells": 0.85,
+     "compound_eye_total": 2.653,
+     "diamond_spreader": 0.7030000000000001,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 12.597999999999999,
+      "0.005": 19.628,
+      "0.01": 37.203
+     },
+     "substrate": 0.5
+    },
+    "power_W_m2": {
+     "compound_eye": 379.43460544000004,
+     "solid_diamond_AR": 431.17568800000004,
+     "solid_diamond_bare": 298.60802274562377
+    },
+    "spreader_mm": 0.2,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 0.011111111111111108,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 8.0629853656e-05,
+      "heat_W_per_cell": 0.0072566868290400025
+     },
+     "aluminium": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 0.10840108401084009,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0007866327185951221,
+      "heat_W_per_cell": 0.0072566868290400025
+     },
+     "copper": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 0.05555555555555554,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.00040314926828,
+      "heat_W_per_cell": 0.0072566868290400025
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 16.10305958132045,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.11685486037101453,
+      "heat_W_per_cell": 0.0072566868290400025
+     }
+    },
+    "tile_radius_over_cell_radius": 1.0
+   },
+   {
+    "C": 1,
+    "W_per_kg": {
+     "compound_eye": 126.28876866034283,
+     "solid_diamond_AR_5mm": 21.580904827448133,
+     "solid_diamond_bare_5mm": 14.945720500794502
+    },
+    "cell_area_fraction": 1.0,
+    "cell_area_saved_fraction": 0.0,
+    "cell_eta": 0.32,
+    "mass_kg_m2": {
+     "cells": 0.85,
+     "compound_eye_total": 3.0045,
+     "diamond_spreader": 1.0545,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 12.9495,
+      "0.005": 19.9795,
+      "0.01": 37.5545
+     },
+     "substrate": 0.5
+    },
+    "power_W_m2": {
+     "compound_eye": 379.43460544000004,
+     "solid_diamond_AR": 431.17568800000004,
+     "solid_diamond_bare": 298.60802274562377
+    },
+    "spreader_mm": 0.3,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 0.01666666666666666,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.00012094478048399999,
+      "heat_W_per_cell": 0.0072566868290400025
+     },
+     "aluminium": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 0.1626016260162601,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.001179949077892683,
+      "heat_W_per_cell": 0.0072566868290400025
+     },
+     "copper": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 0.0833333333333333,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.00060472390242,
+      "heat_W_per_cell": 0.0072566868290400025
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 24.15458937198067,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.17528229055652175,
+      "heat_W_per_cell": 0.0072566868290400025
+     }
+    },
+    "tile_radius_over_cell_radius": 1.0
+   },
+   {
+    "C": 1,
+    "W_per_kg": {
+     "compound_eye": 102.34244246527311,
+     "solid_diamond_AR_5mm": 20.847367968088964,
+     "solid_diamond_bare_5mm": 14.437714142179319
+    },
+    "cell_area_fraction": 1.0,
+    "cell_area_saved_fraction": 0.0,
+    "cell_eta": 0.32,
+    "mass_kg_m2": {
+     "cells": 0.85,
+     "compound_eye_total": 3.7075,
+     "diamond_spreader": 1.7575,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 13.6525,
+      "0.005": 20.6825,
+      "0.01": 38.2575
+     },
+     "substrate": 0.5
+    },
+    "power_W_m2": {
+     "compound_eye": 379.43460544000004,
+     "solid_diamond_AR": 431.17568800000004,
+     "solid_diamond_bare": 298.60802274562377
+    },
+    "spreader_mm": 0.5,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 0.02777777777777777,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.00020157463414,
+      "heat_W_per_cell": 0.0072566868290400025
+     },
+     "aluminium": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 0.2710027100271002,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0019665817964878048,
+      "heat_W_per_cell": 0.0072566868290400025
+     },
+     "copper": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 0.13888888888888884,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0010078731707,
+      "heat_W_per_cell": 0.0072566868290400025
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 0.0,
+      "R_through_K_W": 40.25764895330112,
+      "dT_lateral_K": 0.0,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.2921371509275363,
+      "heat_W_per_cell": 0.0072566868290400025
+     }
+    },
+    "tile_radius_over_cell_radius": 1.0
+   },
+   {
+    "C": 5,
+    "W_per_kg": {
+     "compound_eye": 422.3866328121907,
+     "solid_diamond_AR_5mm": 26.970056545236186,
+     "solid_diamond_bare_5mm": 18.677943776622783
+    },
+    "cell_area_fraction": 0.2,
+    "cell_area_saved_fraction": 0.8,
+    "cell_eta": 0.36,
+    "mass_kg_m2": {
+     "cells": 0.16999999999999998,
+     "compound_eye_total": 1.0106000000000002,
+     "diamond_spreader": 0.1406,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.955599999999999,
+      "0.005": 17.9856,
+      "0.01": 35.5606
+     },
+     "substrate": 0.1
+    },
+    "power_W_m2": {
+     "compound_eye": 426.86393112,
+     "solid_diamond_AR": 485.072649,
+     "solid_diamond_bare": 335.9340255888267
+    },
+    "spreader_mm": 0.2,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.3201874992042351,
+      "R_through_K_W": 0.011111111111111108,
+      "dT_lateral_K": 0.010934119568464138,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.00037943460544000005,
+      "heat_W_per_cell": 0.034149114489600015
+     },
+     "aluminium": {
+      "R_lateral_K_W": 3.1237804800413183,
+      "R_through_K_W": 0.10840108401084009,
+      "dT_lateral_K": 0.10667433725330867,
+      "dT_lateral_minus_diamond_K": 0.09574021768484453,
+      "dT_through_K": 0.003701801028682928,
+      "heat_W_per_cell": 0.034149114489600015
+     },
+     "copper": {
+      "R_lateral_K_W": 1.6009374960211755,
+      "R_through_K_W": 0.05555555555555554,
+      "dT_lateral_K": 0.054670597842320694,
+      "dT_lateral_minus_diamond_K": 0.04373647827385656,
+      "dT_through_K": 0.0018971730272000003,
+      "heat_W_per_cell": 0.034149114489600015
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 464.0398539191814,
+      "R_through_K_W": 16.10305958132045,
+      "dT_lateral_K": 15.846550099223391,
+      "dT_lateral_minus_diamond_K": 15.835615979654927,
+      "dT_through_K": 0.5499052252753626,
+      "heat_W_per_cell": 0.034149114489600015
+     }
+    },
+    "tile_radius_over_cell_radius": 2.23606797749979
+   },
+   {
+    "C": 5,
+    "W_per_kg": {
+     "compound_eye": 394.9152845961699,
+     "solid_diamond_AR_5mm": 26.865049595976938,
+     "solid_diamond_bare_5mm": 18.60522187145624
+    },
+    "cell_area_fraction": 0.2,
+    "cell_area_saved_fraction": 0.8,
+    "cell_eta": 0.36,
+    "mass_kg_m2": {
+     "cells": 0.16999999999999998,
+     "compound_eye_total": 1.0809,
+     "diamond_spreader": 0.2109,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 11.0259,
+      "0.005": 18.0559,
+      "0.01": 35.630900000000004
+     },
+     "substrate": 0.1
+    },
+    "power_W_m2": {
+     "compound_eye": 426.86393112,
+     "solid_diamond_AR": 485.072649,
+     "solid_diamond_bare": 335.9340255888267
+    },
+    "spreader_mm": 0.3,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.21345833280282345,
+      "R_through_K_W": 0.01666666666666666,
+      "dT_lateral_K": 0.00728941304564276,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.00056915190816,
+      "heat_W_per_cell": 0.034149114489600015
+     },
+     "aluminium": {
+      "R_lateral_K_W": 2.082520320027546,
+      "R_through_K_W": 0.1626016260162601,
+      "dT_lateral_K": 0.07111622483553913,
+      "dT_lateral_minus_diamond_K": 0.06382681178989637,
+      "dT_through_K": 0.00555270154302439,
+      "heat_W_per_cell": 0.034149114489600015
+     },
+     "copper": {
+      "R_lateral_K_W": 1.0672916640141172,
+      "R_through_K_W": 0.0833333333333333,
+      "dT_lateral_K": 0.0364470652282138,
+      "dT_lateral_minus_diamond_K": 0.02915765218257104,
+      "dT_through_K": 0.0028457595408,
+      "heat_W_per_cell": 0.034149114489600015
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 309.35990261278766,
+      "R_through_K_W": 24.15458937198067,
+      "dT_lateral_K": 10.564366732815596,
+      "dT_lateral_minus_diamond_K": 10.557077319769954,
+      "dT_through_K": 0.8248578379130436,
+      "heat_W_per_cell": 0.034149114489600015
+     }
+    },
+    "tile_radius_over_cell_radius": 2.23606797749979
+   },
+   {
+    "C": 5,
+    "W_per_kg": {
+     "compound_eye": 349.4588056651657,
+     "solid_diamond_AR_5mm": 26.657469788146066,
+     "solid_diamond_bare_5mm": 18.461463775386843
+    },
+    "cell_area_fraction": 0.2,
+    "cell_area_saved_fraction": 0.8,
+    "cell_eta": 0.36,
+    "mass_kg_m2": {
+     "cells": 0.16999999999999998,
+     "compound_eye_total": 1.2215000000000003,
+     "diamond_spreader": 0.35150000000000003,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 11.1665,
+      "0.005": 18.196500000000004,
+      "0.01": 35.7715
+     },
+     "substrate": 0.1
+    },
+    "power_W_m2": {
+     "compound_eye": 426.86393112,
+     "solid_diamond_AR": 485.072649,
+     "solid_diamond_bare": 335.9340255888267
+    },
+    "spreader_mm": 0.5,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.12807499968169406,
+      "R_through_K_W": 0.02777777777777777,
+      "dT_lateral_K": 0.004373647827385656,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0009485865136000002,
+      "heat_W_per_cell": 0.034149114489600015
+     },
+     "aluminium": {
+      "R_lateral_K_W": 1.2495121920165273,
+      "R_through_K_W": 0.2710027100271002,
+      "dT_lateral_K": 0.04266973490132347,
+      "dT_lateral_minus_diamond_K": 0.038296087073937814,
+      "dT_through_K": 0.009254502571707318,
+      "heat_W_per_cell": 0.034149114489600015
+     },
+     "copper": {
+      "R_lateral_K_W": 0.6403749984084702,
+      "R_through_K_W": 0.13888888888888884,
+      "dT_lateral_K": 0.021868239136928275,
+      "dT_lateral_minus_diamond_K": 0.017494591309542618,
+      "dT_through_K": 0.004742932568,
+      "heat_W_per_cell": 0.034149114489600015
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 185.61594156767256,
+      "R_through_K_W": 40.25764895330112,
+      "dT_lateral_K": 6.338620039689356,
+      "dT_lateral_minus_diamond_K": 6.334246391861971,
+      "dT_through_K": 1.3747630631884062,
+      "heat_W_per_cell": 0.034149114489600015
+     }
+    },
+    "tile_radius_over_cell_radius": 2.23606797749979
+   },
+   {
+    "C": 10,
+    "W_per_kg": {
+     "compound_eye": 559.5164459952813,
+     "solid_diamond_AR_5mm": 28.797102945394624,
+     "solid_diamond_bare_5mm": 19.943253320271772
+    },
+    "cell_area_fraction": 0.1,
+    "cell_area_saved_fraction": 0.9,
+    "cell_eta": 0.38,
+    "mass_kg_m2": {
+     "cells": 0.08499999999999999,
+     "compound_eye_total": 0.8053,
+     "diamond_spreader": 0.0703,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.750300000000001,
+      "0.005": 17.7803,
+      "0.01": 35.3553
+     },
+     "substrate": 0.05
+    },
+    "power_W_m2": {
+     "compound_eye": 450.57859396000003,
+     "solid_diamond_AR": 512.0211295,
+     "solid_diamond_bare": 354.5970270104282
+    },
+    "spreader_mm": 0.2,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.4580847492996424,
+      "R_through_K_W": 0.011111111111111108,
+      "dT_lateral_K": 0.030308677815185592,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0007351545480400001,
+      "heat_W_per_cell": 0.06616390932360003
+     },
+     "aluminium": {
+      "R_lateral_K_W": 4.4691195053623645,
+      "R_through_K_W": 0.10840108401084009,
+      "dT_lateral_K": 0.2956944177091277,
+      "dT_lateral_minus_diamond_K": 0.2653857398939421,
+      "dT_through_K": 0.007172239493073172,
+      "heat_W_per_cell": 0.06616390932360003
+     },
+     "copper": {
+      "R_lateral_K_W": 2.290423746498212,
+      "R_through_K_W": 0.05555555555555554,
+      "dT_lateral_K": 0.15154338907592793,
+      "dT_lateral_minus_diamond_K": 0.12123471126074234,
+      "dT_through_K": 0.0036757727402000006,
+      "heat_W_per_cell": 0.06616390932360003
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 663.8909410139745,
+      "R_through_K_W": 16.10305958132045,
+      "dT_lateral_K": 43.925620022008104,
+      "dT_lateral_minus_diamond_K": 43.89531134419292,
+      "dT_through_K": 1.065441373971015,
+      "heat_W_per_cell": 0.06616390932360003
+     }
+    },
+    "tile_radius_over_cell_radius": 3.1622776601683795
+   },
+   {
+    "C": 10,
+    "W_per_kg": {
+     "compound_eye": 536.1158831102385,
+     "solid_diamond_AR_5mm": 28.740286071920718,
+     "solid_diamond_bare_5mm": 19.903905150328963
+    },
+    "cell_area_fraction": 0.1,
+    "cell_area_saved_fraction": 0.9,
+    "cell_eta": 0.38,
+    "mass_kg_m2": {
+     "cells": 0.08499999999999999,
+     "compound_eye_total": 0.84045,
+     "diamond_spreader": 0.10545,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.78545,
+      "0.005": 17.815450000000002,
+      "0.01": 35.390449999999994
+     },
+     "substrate": 0.05
+    },
+    "power_W_m2": {
+     "compound_eye": 450.57859396000003,
+     "solid_diamond_AR": 512.0211295,
+     "solid_diamond_bare": 354.5970270104282
+    },
+    "spreader_mm": 0.3,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.3053898328664283,
+      "R_through_K_W": 0.01666666666666666,
+      "dT_lateral_K": 0.020205785210123728,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.00110273182206,
+      "heat_W_per_cell": 0.06616390932360003
+     },
+     "aluminium": {
+      "R_lateral_K_W": 2.9794130035749102,
+      "R_through_K_W": 0.1626016260162601,
+      "dT_lateral_K": 0.19712961180608518,
+      "dT_lateral_minus_diamond_K": 0.17692382659596145,
+      "dT_through_K": 0.010758359239609758,
+      "heat_W_per_cell": 0.06616390932360003
+     },
+     "copper": {
+      "R_lateral_K_W": 1.5269491643321413,
+      "R_through_K_W": 0.0833333333333333,
+      "dT_lateral_K": 0.10102892605061864,
+      "dT_lateral_minus_diamond_K": 0.08082314084049491,
+      "dT_through_K": 0.005513659110300001,
+      "heat_W_per_cell": 0.06616390932360003
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 442.5939606759831,
+      "R_through_K_W": 24.15458937198067,
+      "dT_lateral_K": 29.283746681338744,
+      "dT_lateral_minus_diamond_K": 29.26354089612862,
+      "dT_through_K": 1.598162060956522,
+      "heat_W_per_cell": 0.06616390932360003
+     }
+    },
+    "tile_radius_over_cell_radius": 3.1622776601683795
+   },
+   {
+    "C": 10,
+    "W_per_kg": {
+     "compound_eye": 494.733564600604,
+     "solid_diamond_AR_5mm": 28.627322281704707,
+     "solid_diamond_bare_5mm": 19.825672784782753
+    },
+    "cell_area_fraction": 0.1,
+    "cell_area_saved_fraction": 0.9,
+    "cell_eta": 0.38,
+    "mass_kg_m2": {
+     "cells": 0.08499999999999999,
+     "compound_eye_total": 0.91075,
+     "diamond_spreader": 0.17575000000000002,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.855750000000002,
+      "0.005": 17.88575,
+      "0.01": 35.46075
+     },
+     "substrate": 0.05
+    },
+    "power_W_m2": {
+     "compound_eye": 450.57859396000003,
+     "solid_diamond_AR": 512.0211295,
+     "solid_diamond_bare": 354.5970270104282
+    },
+    "spreader_mm": 0.5,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.18323389971985696,
+      "R_through_K_W": 0.02777777777777777,
+      "dT_lateral_K": 0.012123471126074236,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0018378863701000003,
+      "heat_W_per_cell": 0.06616390932360003
+     },
+     "aluminium": {
+      "R_lateral_K_W": 1.7876478021449458,
+      "R_through_K_W": 0.2710027100271002,
+      "dT_lateral_K": 0.11827776708365108,
+      "dT_lateral_minus_diamond_K": 0.10615429595757685,
+      "dT_through_K": 0.01793059873268293,
+      "heat_W_per_cell": 0.06616390932360003
+     },
+     "copper": {
+      "R_lateral_K_W": 0.9161694985992848,
+      "R_through_K_W": 0.13888888888888884,
+      "dT_lateral_K": 0.060617355630371184,
+      "dT_lateral_minus_diamond_K": 0.048493884504296945,
+      "dT_through_K": 0.0091894318505,
+      "heat_W_per_cell": 0.06616390932360003
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 265.55637640558984,
+      "R_through_K_W": 40.25764895330112,
+      "dT_lateral_K": 17.570248008803244,
+      "dT_lateral_minus_diamond_K": 17.55812453767717,
+      "dT_through_K": 2.663603434927537,
+      "heat_W_per_cell": 0.06616390932360003
+     }
+    },
+    "tile_radius_over_cell_radius": 3.1622776601683795
+   },
+   {
+    "C": 25,
+    "W_per_kg": {
+     "compound_eye": 695.3223139623527,
+     "solid_diamond_AR_5mm": 30.524208364671022,
+     "solid_diamond_bare_5mm": 21.13934936343128
+    },
+    "cell_area_fraction": 0.04,
+    "cell_area_saved_fraction": 0.96,
+    "cell_eta": 0.4,
+    "mass_kg_m2": {
+     "cells": 0.034,
+     "compound_eye_total": 0.6821200000000001,
+     "diamond_spreader": 0.028120000000000003,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.62712,
+      "0.005": 17.65712,
+      "0.01": 35.23212
+     },
+     "substrate": 0.02
+    },
+    "power_W_m2": {
+     "compound_eye": 474.29325680000005,
+     "solid_diamond_AR": 538.96961,
+     "solid_diamond_bare": 373.2600284320297
+    },
+    "spreader_mm": 0.2,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.6403749984084701,
+      "R_through_K_W": 0.011111111111111108,
+      "dT_lateral_K": 0.10250737095435129,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0017785997130000005,
+      "heat_W_per_cell": 0.16007397417000008
+     },
+     "aluminium": {
+      "R_lateral_K_W": 6.247560960082636,
+      "R_through_K_W": 0.10840108401084009,
+      "dT_lateral_K": 1.0000719117497687,
+      "dT_lateral_minus_diamond_K": 0.8975645407954175,
+      "dT_through_K": 0.017352192321951225,
+      "heat_W_per_cell": 0.16007397417000008
+     },
+     "copper": {
+      "R_lateral_K_W": 3.2018749920423506,
+      "R_through_K_W": 0.05555555555555554,
+      "dT_lateral_K": 0.5125368547717565,
+      "dT_lateral_minus_diamond_K": 0.41002948381740517,
+      "dT_through_K": 0.008892998565,
+      "heat_W_per_cell": 0.16007397417000008
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 928.0797078383627,
+      "R_through_K_W": 16.10305958132045,
+      "dT_lateral_K": 148.56140718021928,
+      "dT_lateral_minus_diamond_K": 148.45889980926492,
+      "dT_through_K": 2.577680743478262,
+      "heat_W_per_cell": 0.16007397417000008
+     }
+    },
+    "tile_radius_over_cell_radius": 5.0
+   },
+   {
+    "C": 25,
+    "W_per_kg": {
+     "compound_eye": 681.2796357263926,
+     "solid_diamond_AR_5mm": 30.499921906743076,
+     "solid_diamond_bare_5mm": 21.122529929072634
+    },
+    "cell_area_fraction": 0.04,
+    "cell_area_saved_fraction": 0.96,
+    "cell_eta": 0.4,
+    "mass_kg_m2": {
+     "cells": 0.034,
+     "compound_eye_total": 0.69618,
+     "diamond_spreader": 0.04218,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.64118,
+      "0.005": 17.671179999999996,
+      "0.01": 35.24618
+     },
+     "substrate": 0.02
+    },
+    "power_W_m2": {
+     "compound_eye": 474.29325680000005,
+     "solid_diamond_AR": 538.96961,
+     "solid_diamond_bare": 373.2600284320297
+    },
+    "spreader_mm": 0.3,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.42691666560564684,
+      "R_through_K_W": 0.01666666666666666,
+      "dT_lateral_K": 0.06833824730290088,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0026678995695,
+      "heat_W_per_cell": 0.16007397417000008
+     },
+     "aluminium": {
+      "R_lateral_K_W": 4.165040640055091,
+      "R_through_K_W": 0.1626016260162601,
+      "dT_lateral_K": 0.6667146078331793,
+      "dT_lateral_minus_diamond_K": 0.5983763605302784,
+      "dT_through_K": 0.026028288482926834,
+      "heat_W_per_cell": 0.16007397417000008
+     },
+     "copper": {
+      "R_lateral_K_W": 2.134583328028234,
+      "R_through_K_W": 0.0833333333333333,
+      "dT_lateral_K": 0.34169123651450434,
+      "dT_lateral_minus_diamond_K": 0.27335298921160345,
+      "dT_through_K": 0.013339497847500001,
+      "heat_W_per_cell": 0.16007397417000008
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 618.7198052255752,
+      "R_through_K_W": 24.15458937198067,
+      "dT_lateral_K": 99.04093812014621,
+      "dT_lateral_minus_diamond_K": 98.9725998728433,
+      "dT_through_K": 3.866521115217392,
+      "heat_W_per_cell": 0.16007397417000008
+     }
+    },
+    "tile_radius_over_cell_radius": 5.0
+   },
+   {
+    "C": 25,
+    "W_per_kg": {
+     "compound_eye": 654.8298450918128,
+     "solid_diamond_AR_5mm": 30.451464747193395,
+     "solid_diamond_bare_5mm": 21.088971226660362
+    },
+    "cell_area_fraction": 0.04,
+    "cell_area_saved_fraction": 0.96,
+    "cell_eta": 0.4,
+    "mass_kg_m2": {
+     "cells": 0.034,
+     "compound_eye_total": 0.7243,
+     "diamond_spreader": 0.0703,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.6693,
+      "0.005": 17.699299999999997,
+      "0.01": 35.274300000000004
+     },
+     "substrate": 0.02
+    },
+    "power_W_m2": {
+     "compound_eye": 474.29325680000005,
+     "solid_diamond_AR": 538.96961,
+     "solid_diamond_bare": 373.2600284320297
+    },
+    "spreader_mm": 0.5,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.25614999936338806,
+      "R_through_K_W": 0.02777777777777777,
+      "dT_lateral_K": 0.04100294838174052,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0044464992825,
+      "heat_W_per_cell": 0.16007397417000008
+     },
+     "aluminium": {
+      "R_lateral_K_W": 2.499024384033054,
+      "R_through_K_W": 0.2710027100271002,
+      "dT_lateral_K": 0.40002876469990745,
+      "dT_lateral_minus_diamond_K": 0.35902581631816693,
+      "dT_through_K": 0.04338048080487806,
+      "heat_W_per_cell": 0.16007397417000008
+     },
+     "copper": {
+      "R_lateral_K_W": 1.2807499968169402,
+      "R_through_K_W": 0.13888888888888884,
+      "dT_lateral_K": 0.20501474190870259,
+      "dT_lateral_minus_diamond_K": 0.16401179352696207,
+      "dT_through_K": 0.022232496412500004,
+      "heat_W_per_cell": 0.16007397417000008
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 371.2318831353451,
+      "R_through_K_W": 40.25764895330112,
+      "dT_lateral_K": 59.42456287208771,
+      "dT_lateral_minus_diamond_K": 59.383559923705974,
+      "dT_through_K": 6.444201858695655,
+      "heat_W_per_cell": 0.16007397417000008
+     }
+    },
+    "tile_radius_over_cell_radius": 5.0
+   },
+   {
+    "C": 50,
+    "W_per_kg": {
+     "compound_eye": 758.3542698343368,
+     "solid_diamond_AR_5mm": 31.36023890983568,
+     "solid_diamond_bare_5mm": 21.718337082345904
+    },
+    "cell_area_fraction": 0.02,
+    "cell_area_saved_fraction": 0.98,
+    "cell_eta": 0.41,
+    "mass_kg_m2": {
+     "cells": 0.017,
+     "compound_eye_total": 0.64106,
+     "diamond_spreader": 0.014060000000000001,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.58606,
+      "0.005": 17.61606,
+      "0.01": 35.19106
+     },
+     "substrate": 0.01
+    },
+    "power_W_m2": {
+     "compound_eye": 486.15058822,
+     "solid_diamond_AR": 552.44385025,
+     "solid_diamond_bare": 382.5915291428304
+    },
+    "spreader_mm": 0.2,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.7782722485038774,
+      "R_through_K_W": 0.011111111111111108,
+      "dT_lateral_K": 0.24500955921500056,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.003497912768900001,
+      "heat_W_per_cell": 0.3148121492010002
+     },
+     "aluminium": {
+      "R_lateral_K_W": 7.592899985403681,
+      "R_through_K_W": 0.10840108401084009,
+      "dT_lateral_K": 2.390337163073176,
+      "dT_lateral_minus_diamond_K": 2.1453276038581754,
+      "dT_through_K": 0.03412597823317075,
+      "heat_W_per_cell": 0.3148121492010002
+     },
+     "copper": {
+      "R_lateral_K_W": 3.8913612425193866,
+      "R_through_K_W": 0.05555555555555554,
+      "dT_lateral_K": 1.2250477960750026,
+      "dT_lateral_minus_diamond_K": 0.980038236860002,
+      "dT_through_K": 0.017489563844500004,
+      "heat_W_per_cell": 0.3148121492010002
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 1127.9307949331558,
+      "R_through_K_W": 16.10305958132045,
+      "dT_lateral_K": 355.0863177028994,
+      "dT_lateral_minus_diamond_K": 354.8413081436844,
+      "dT_through_K": 5.06943879550725,
+      "heat_W_per_cell": 0.3148121492010002
+     }
+    },
+    "tile_radius_over_cell_radius": 7.0710678118654755
+   },
+   {
+    "C": 50,
+    "W_per_kg": {
+     "compound_eye": 750.1282047555122,
+     "solid_diamond_AR_5mm": 31.347729044679447,
+     "solid_diamond_bare_5mm": 21.709673453567472
+    },
+    "cell_area_fraction": 0.02,
+    "cell_area_saved_fraction": 0.98,
+    "cell_eta": 0.41,
+    "mass_kg_m2": {
+     "cells": 0.017,
+     "compound_eye_total": 0.64809,
+     "diamond_spreader": 0.02109,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.593089999999998,
+      "0.005": 17.62309,
+      "0.01": 35.19809
+     },
+     "substrate": 0.01
+    },
+    "power_W_m2": {
+     "compound_eye": 486.15058822,
+     "solid_diamond_AR": 552.44385025,
+     "solid_diamond_bare": 382.5915291428304
+    },
+    "spreader_mm": 0.3,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.5188481656692517,
+      "R_through_K_W": 0.01666666666666666,
+      "dT_lateral_K": 0.16333970614333373,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.0052468691533500015,
+      "heat_W_per_cell": 0.3148121492010002
+     },
+     "aluminium": {
+      "R_lateral_K_W": 5.061933323602456,
+      "R_through_K_W": 0.1626016260162601,
+      "dT_lateral_K": 1.5935581087154511,
+      "dT_lateral_minus_diamond_K": 1.4302184025721174,
+      "dT_through_K": 0.051188967349756115,
+      "heat_W_per_cell": 0.3148121492010002
+     },
+     "copper": {
+      "R_lateral_K_W": 2.5942408283462584,
+      "R_through_K_W": 0.0833333333333333,
+      "dT_lateral_K": 0.8166985307166686,
+      "dT_lateral_minus_diamond_K": 0.6533588245733349,
+      "dT_through_K": 0.026234345766750006,
+      "heat_W_per_cell": 0.3148121492010002
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 751.9538632887707,
+      "R_through_K_W": 24.15458937198067,
+      "dT_lateral_K": 236.72421180193297,
+      "dT_lateral_minus_diamond_K": 236.56087209578962,
+      "dT_through_K": 7.604158193260872,
+      "heat_W_per_cell": 0.3148121492010002
+     }
+    },
+    "tile_radius_over_cell_radius": 7.0710678118654755
+   },
+   {
+    "C": 50,
+    "W_per_kg": {
+     "compound_eye": 734.2000879256965,
+     "solid_diamond_AR_5mm": 31.322739232245567,
+     "solid_diamond_bare_5mm": 21.692366915450076
+    },
+    "cell_area_fraction": 0.02,
+    "cell_area_saved_fraction": 0.98,
+    "cell_eta": 0.41,
+    "mass_kg_m2": {
+     "cells": 0.017,
+     "compound_eye_total": 0.66215,
+     "diamond_spreader": 0.03515,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.607149999999999,
+      "0.005": 17.637150000000002,
+      "0.01": 35.21215
+     },
+     "substrate": 0.01
+    },
+    "power_W_m2": {
+     "compound_eye": 486.15058822,
+     "solid_diamond_AR": 552.44385025,
+     "solid_diamond_bare": 382.5915291428304
+    },
+    "spreader_mm": 0.5,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.311308899401551,
+      "R_through_K_W": 0.02777777777777777,
+      "dT_lateral_K": 0.09800382368600023,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.008744781922250002,
+      "heat_W_per_cell": 0.3148121492010002
+     },
+     "aluminium": {
+      "R_lateral_K_W": 3.0371599941614726,
+      "R_through_K_W": 0.2710027100271002,
+      "dT_lateral_K": 0.9561348652292704,
+      "dT_lateral_minus_diamond_K": 0.8581310415432701,
+      "dT_through_K": 0.08531494558292686,
+      "heat_W_per_cell": 0.3148121492010002
+     },
+     "copper": {
+      "R_lateral_K_W": 1.5565444970077549,
+      "R_through_K_W": 0.13888888888888884,
+      "dT_lateral_K": 0.4900191184300011,
+      "dT_lateral_minus_diamond_K": 0.3920152947440009,
+      "dT_through_K": 0.043723909611250014,
+      "heat_W_per_cell": 0.3148121492010002
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 451.17231797326235,
+      "R_through_K_W": 40.25764895330112,
+      "dT_lateral_K": 142.03452708115978,
+      "dT_lateral_minus_diamond_K": 141.93652325747377,
+      "dT_through_K": 12.673596988768121,
+      "heat_W_per_cell": 0.3148121492010002
+     }
+    },
+    "tile_radius_over_cell_radius": 7.0710678118654755
+   },
+   {
+    "C": 100,
+    "W_per_kg": {
+     "compound_eye": 802.5525270978036,
+     "solid_diamond_AR_5mm": 32.16260553106385,
+     "solid_diamond_bare_5mm": 22.27401106153842
+    },
+    "cell_area_fraction": 0.01,
+    "cell_area_saved_fraction": 0.99,
+    "cell_eta": 0.42,
+    "mass_kg_m2": {
+     "cells": 0.0085,
+     "compound_eye_total": 0.6205299999999999,
+     "diamond_spreader": 0.007030000000000001,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.56553,
+      "0.005": 17.59553,
+      "0.01": 35.17053
+     },
+     "substrate": 0.005
+    },
+    "power_W_m2": {
+     "compound_eye": 498.00791964,
+     "solid_diamond_AR": 565.9180905,
+     "solid_diamond_bare": 391.92302985363114
+    },
+    "spreader_mm": 0.2,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.9161694985992846,
+      "R_through_K_W": 0.011111111111111108,
+      "dT_lateral_K": 0.5670655849292788,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.006877252223600003,
+      "heat_W_per_cell": 0.6189527001240004
+     },
+     "aluminium": {
+      "R_lateral_K_W": 8.938239010724727,
+      "R_through_K_W": 0.10840108401084009,
+      "dT_lateral_K": 5.532347170041744,
+      "dT_lateral_minus_diamond_K": 4.965281585112465,
+      "dT_through_K": 0.06709514364487808,
+      "heat_W_per_cell": 0.6189527001240004
+     },
+     "copper": {
+      "R_lateral_K_W": 4.580847492996423,
+      "R_through_K_W": 0.05555555555555554,
+      "dT_lateral_K": 2.8353279246463936,
+      "dT_lateral_minus_diamond_K": 2.268262339717115,
+      "dT_through_K": 0.034386261118000014,
+      "heat_W_per_cell": 0.6189527001240004
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 1327.7818820279488,
+      "R_through_K_W": 16.10305958132045,
+      "dT_lateral_K": 821.8341810569258,
+      "dT_lateral_minus_diamond_K": 821.2671154719965,
+      "dT_through_K": 9.967032208115949,
+      "heat_W_per_cell": 0.6189527001240004
+     }
+    },
+    "tile_radius_over_cell_radius": 10.0
+   },
+   {
+    "C": 100,
+    "W_per_kg": {
+     "compound_eye": 798.0320644184314,
+     "solid_diamond_AR_5mm": 32.156181798500995,
+     "solid_diamond_bare_5mm": 22.26956234577678
+    },
+    "cell_area_fraction": 0.01,
+    "cell_area_saved_fraction": 0.99,
+    "cell_eta": 0.42,
+    "mass_kg_m2": {
+     "cells": 0.0085,
+     "compound_eye_total": 0.624045,
+     "diamond_spreader": 0.010545,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.569045000000001,
+      "0.005": 17.599045,
+      "0.01": 35.174045
+     },
+     "substrate": 0.005
+    },
+    "power_W_m2": {
+     "compound_eye": 498.00791964,
+     "solid_diamond_AR": 565.9180905,
+     "solid_diamond_bare": 391.92302985363114
+    },
+    "spreader_mm": 0.3,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.6107796657328565,
+      "R_through_K_W": 0.01666666666666666,
+      "dT_lateral_K": 0.3780437232861859,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.010315878335400002,
+      "heat_W_per_cell": 0.6189527001240004
+     },
+     "aluminium": {
+      "R_lateral_K_W": 5.95882600714982,
+      "R_through_K_W": 0.1626016260162601,
+      "dT_lateral_K": 3.688231446694497,
+      "dT_lateral_minus_diamond_K": 3.310187723408311,
+      "dT_through_K": 0.1006427154673171,
+      "heat_W_per_cell": 0.6189527001240004
+     },
+     "copper": {
+      "R_lateral_K_W": 3.0538983286642822,
+      "R_through_K_W": 0.0833333333333333,
+      "dT_lateral_K": 1.8902186164309294,
+      "dT_lateral_minus_diamond_K": 1.5121748931447434,
+      "dT_through_K": 0.051579391677000014,
+      "heat_W_per_cell": 0.6189527001240004
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 885.187921351966,
+      "R_through_K_W": 24.15458937198067,
+      "dT_lateral_K": 547.8894540379506,
+      "dT_lateral_minus_diamond_K": 547.5114103146644,
+      "dT_through_K": 14.950548312173918,
+      "heat_W_per_cell": 0.6189527001240004
+     }
+    },
+    "tile_radius_over_cell_radius": 10.0
+   },
+   {
+    "C": 100,
+    "W_per_kg": {
+     "compound_eye": 789.1422091510518,
+     "solid_diamond_AR_5mm": 32.14334202824877,
+     "solid_diamond_bare_5mm": 22.26067024328995
+    },
+    "cell_area_fraction": 0.01,
+    "cell_area_saved_fraction": 0.99,
+    "cell_eta": 0.42,
+    "mass_kg_m2": {
+     "cells": 0.0085,
+     "compound_eye_total": 0.6310749999999999,
+     "diamond_spreader": 0.017575,
+     "lenslet_array": 0.6,
+     "solid_diamond_lens_total": {
+      "0.003": 10.576075000000001,
+      "0.005": 17.606075,
+      "0.01": 35.181075
+     },
+     "substrate": 0.005
+    },
+    "power_W_m2": {
+     "compound_eye": 498.00791964,
+     "solid_diamond_AR": 565.9180905,
+     "solid_diamond_bare": 391.92302985363114
+    },
+    "spreader_mm": 0.5,
+    "temps": {
+     "CVD_diamond": {
+      "R_lateral_K_W": 0.36646779943971386,
+      "R_through_K_W": 0.02777777777777777,
+      "dT_lateral_K": 0.22682623397171153,
+      "dT_lateral_minus_diamond_K": 0.0,
+      "dT_through_K": 0.017193130559000007,
+      "heat_W_per_cell": 0.6189527001240004
+     },
+     "aluminium": {
+      "R_lateral_K_W": 3.575295604289891,
+      "R_through_K_W": 0.2710027100271002,
+      "dT_lateral_K": 2.212938868016698,
+      "dT_lateral_minus_diamond_K": 1.9861126340449864,
+      "dT_through_K": 0.1677378591121952,
+      "heat_W_per_cell": 0.6189527001240004
+     },
+     "copper": {
+      "R_lateral_K_W": 1.8323389971985693,
+      "R_through_K_W": 0.13888888888888884,
+      "dT_lateral_K": 1.1341311698585577,
+      "dT_lateral_minus_diamond_K": 0.9073049358868461,
+      "dT_through_K": 0.08596565279500003,
+      "heat_W_per_cell": 0.6189527001240004
+     },
+     "fused_silica": {
+      "R_lateral_K_W": 531.1127528111796,
+      "R_through_K_W": 40.25764895330112,
+      "dT_lateral_K": 328.7336724227704,
+      "dT_lateral_minus_diamond_K": 328.50684618879865,
+      "dT_through_K": 24.917580520289867,
+      "heat_W_per_cell": 0.6189527001240004
+     }
+    },
+    "tile_radius_over_cell_radius": 10.0
+   }
+  ],
+  "trapping_inputs": {
+   "R_ar_cell": {
+    "tag": "ASSUMED",
+    "value": 0.03
+   },
+   "R_bare_cell": {
+    "tag": "ASSUMED",
+    "value": 0.3
+   },
+   "T_sun_K": {
+    "tag": "PUBLISHED",
+    "value": 5772.0
+   },
+   "alpha_ir": {
+    "tag": "ASSUMED",
+    "value": 0.9
+   },
+   "cold_mirror_reject": {
+    "tag": "ASSUMED",
+    "value": 0.9
+   },
+   "radiator_T_K": {
+    "tag": "ASSUMED",
+    "value": 330.0
+   },
+   "radiator_W_m2": {
+    "tag": "DERIVED",
+    "value": 571.5923686151664
+   },
+   "radiator_kg_m2": {
+    "tag": "ASSUMED",
+    "value": 3.0
+   },
+   "recycle_gain": {
+    "tag": "ASSUMED",
+    "value": 0.005
+   },
+   "trap_gain": {
+    "tag": "ASSUMED",
+    "value": 0.02
+   }
+  },
+  "trapping_rows": [
+   {
+    "C": 1,
+    "electric_W_m2": {
+     "AR": 389.372024398586,
+     "AR_coldmirror_trap_recycle": 399.1452622109905,
+     "bare": 280.99012070001055
+    },
+    "electric_gain_vs_bare_fraction": 0.4204957142857141,
+    "energy_balance_residual_W_m2": {
+     "bare": 5.684341886080802e-14,
+     "stack": 5.684341886080802e-14
+    },
+    "heat_W_m2": {
+     "AR": 923.3373883201673,
+     "AR_coldmirror": 837.0077354943123,
+     "AR_coldmirror_trap_recycle": 851.5702492068197,
+     "bare": 693.0258429606943
+    },
+    "heat_cut_coldmirror_vs_AR_fraction": 0.09349740833403808,
+    "heat_cut_vs_bare_fraction": -0.2287712757850466,
+    "incident_W_m2": 1361.0,
+    "radiator_area_m2_per_m2_aperture": {
+     "bare": 1.212447683022313,
+     "stack": 1.4898208862899511
+    },
+    "radiator_mass_kg_per_m2_aperture": {
+     "bare": 3.637343049066939,
+     "stack": 4.469462658869853
+    },
+    "radiator_mass_saved_coldmirror_vs_AR_kg_per_m2": 0.4531007982227511,
+    "radiator_mass_saved_kg_per_m2": -0.8321196098029149,
+    "usable_absorbed_fraction_AR": 0.8940393653531089,
+    "usable_absorbed_fraction_AR_trap": 0.9119201526601711,
+    "usable_absorbed_fraction_bare": 0.6451830471620373
+   },
+   {
+    "C": 10,
+    "electric_W_m2": {
+     "AR": 4623.792789733209,
+     "AR_coldmirror_trap_recycle": 4739.849988755512,
+     "bare": 3336.757683312625
+    },
+    "electric_gain_vs_bare_fraction": 0.4204957142857141,
+    "energy_balance_residual_W_m2": {
+     "bare": 4.547473508864641e-13,
+     "stack": 4.547473508864641e-13
+    },
+    "heat_W_m2": {
+     "AR": 8503.301337454322,
+     "AR_coldmirror": 7640.004809195775,
+     "AR_coldmirror_trap_recycle": 7767.305125422588,
+     "bare": 6403.401953294423
+    },
+    "heat_cut_coldmirror_vs_AR_fraction": 0.10152486593130627,
+    "heat_cut_vs_bare_fraction": -0.2129966511670354,
+    "incident_W_m2": 13610.0,
+    "radiator_area_m2_per_m2_aperture": {
+     "bare": 11.202742207367738,
+     "stack": 13.58888878142467
+    },
+    "radiator_mass_kg_per_m2_aperture": {
+     "bare": 33.60822662210322,
+     "stack": 40.76666634427401
+    },
+    "radiator_mass_saved_coldmirror_vs_AR_kg_per_m2": 4.5310079822275,
+    "radiator_mass_saved_kg_per_m2": -7.158439722170792,
+    "usable_absorbed_fraction_AR": 0.8940393653531089,
+    "usable_absorbed_fraction_AR_trap": 0.9119201526601711,
+    "usable_absorbed_fraction_bare": 0.6451830471620373
+   },
+   {
+    "C": 50,
+    "electric_W_m2": {
+     "AR": 24944.145313034413,
+     "AR_coldmirror_trap_recycle": 25570.243360391574,
+     "bare": 18000.92960734442
+    },
+    "electric_gain_vs_bare_fraction": 0.42049571428571425,
+    "energy_balance_residual_W_m2": {
+     "bare": 0.0,
+     "stack": 6.366462912410498e-12
+    },
+    "heat_W_m2": {
+     "AR": 40691.32532290324,
+     "AR_coldmirror": 36374.842681610506,
+     "AR_coldmirror_trap_recycle": 36965.53221049892,
+     "bare": 30699.868575690816
+    },
+    "heat_cut_coldmirror_vs_AR_fraction": 0.10607869385033743,
+    "heat_cut_vs_bare_fraction": -0.20409415171794784,
+    "incident_W_m2": 68050.0,
+    "radiator_area_m2_per_m2_aperture": {
+     "bare": 53.709374479700216,
+     "stack": 64.67114370343623
+    },
+    "radiator_mass_kg_per_m2_aperture": {
+     "bare": 161.12812343910065,
+     "stack": 194.0134311103087
+    },
+    "radiator_mass_saved_coldmirror_vs_AR_kg_per_m2": 22.655039911137493,
+    "radiator_mass_saved_kg_per_m2": -32.88530767120804,
+    "usable_absorbed_fraction_AR": 0.8940393653531089,
+    "usable_absorbed_fraction_AR_trap": 0.9119201526601711,
+    "usable_absorbed_fraction_bare": 0.6451830471620373
+   },
+   {
+    "C": 100,
+    "electric_W_m2": {
+     "AR": 51105.078202314406,
+     "AR_coldmirror_trap_recycle": 52387.81566519249,
+     "bare": 36879.953341876375
+    },
+    "electric_gain_vs_bare_fraction": 0.42049571428571403,
+    "energy_balance_residual_W_m2": {
+     "bare": 0.0,
+     "stack": -1.8189894035458565e-12
+    },
+    "heat_W_m2": {
+     "AR": 80165.8630695609,
+     "AR_coldmirror": 71532.89778697543,
+     "AR_coldmirror_trap_recycle": 72683.73547658851,
+     "bare": 60521.6430241941
+    },
+    "heat_cut_coldmirror_vs_AR_fraction": 0.10768879610382966,
+    "heat_cut_vs_bare_fraction": -0.20095443290481227,
+    "incident_W_m2": 136100.0,
+    "radiator_area_m2_per_m2_aperture": {
+     "bare": 105.88252458797479,
+     "stack": 127.1600872710811
+    },
+    "radiator_mass_kg_per_m2_aperture": {
+     "bare": 317.64757376392436,
+     "stack": 381.48026181324326
+    },
+    "radiator_mass_saved_coldmirror_vs_AR_kg_per_m2": 45.310079822274986,
+    "radiator_mass_saved_kg_per_m2": -63.832688049318946,
+    "usable_absorbed_fraction_AR": 0.8940393653531089,
+    "usable_absorbed_fraction_AR_trap": 0.9119201526601711,
+    "usable_absorbed_fraction_bare": 0.6451830471620373
+   }
+  ]
+ },
+ "study": "HYBRID-ROCKET-SOLAR-DIAMOND-RECHARGER-DEC11"
+}

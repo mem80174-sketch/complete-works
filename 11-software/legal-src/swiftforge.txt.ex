@@ -1,0 +1,209 @@
+- The companion Wellspring system supplies firm power and closed-loop cooling to the fab park and buys its accelerators and HBM.
+- A leading-edge fab needs about 200–600 MW and 10–20 million gallons of ultrapure water a day (industry estimates).
+- Permits, utilities and roads are secured once for a park that holds several fabs. Each fab shell is a kit of standard steel, precast and cleanroom modules built off-site and assembled around the clock.
+- Target 7–10 months for the shell (SK hynix built M15X from April to November 2025; Kumamoto took 20 months). A fab has 30–40 million work-hours, 83,000 t of rebar and 785,000 cubic yards of concrete (Exyte).
+- Not available yet: no standard fab kit exists. Why: every fab is designed for one process, and the design work has not been done.
+- Tool lead times (12–18 months) are the real critical path, so tools are ordered the day the project is approved, in parallel with the shell. A tool bank holds reserved delivery slots, refurbished tools and spares shared across sites.
+- Lead times in 2026: new EUV 12–18 months (refurbished 3–6), immersion DUV 9–15, etch and deposition 10–18, hybrid bonders about 6.
+- Not available yet: no shared tool bank exists. Why: tool makers allocate slots per customer, and some of them would have to agree.
+- Japan's Minimal Fab uses half-inch wafers and desk-size tools with local clean zones instead of a giant cleanroom. Swiftforge uses it to train technicians and prototype processes cheaply, with apprenticeships at the fab park.
+- AIST's Creative Minimal Fab has about 60 tools and is open to outside users. The US could be short about 67,000 chip workers by 2030 (SIA).
+- Not available yet: mini-fabs cannot make AI chips in volume. Why: half-inch wafers and older lithography are for prototypes and training only.
+- On-site ultrapure water plant with high recycling, on-site nitrogen and hydrogen generation, helium and neon recovery, and power and cooling from Wellspring.
+- Design target: recycle 60–80% of water (estimate). The Korean four-fab Yongin cluster is projected to need 155 million gallons a day and 6.3 GW.
+- Not available yet: no utility sizing for a real site. Why: it depends on the process, product and climate.
+- Uses EUV only on layers that need it and DUV multipatterning elsewhere. It tests nanoimprint for repetitive memory layers and e-beam for prototypes, and tracks free-electron-laser and X-ray light sources as future upgrades.
+- ASML plans about 65 low-NA EUV in 2026 and 80–85 in 2027; High-NA is about $380M each and sold out through 2027. Canon NIL reaches 14 nm lines at about 100 wafers an hour across 4 cells.
+- An EUV alternative ready for volume. xLight's prototype is due in 2028; Substrate is unproven.
+- Not available yet: no cheaper replacement for EUV in volume. Why: NIL still has defect and template-life problems (Kioxia and Micron at SPIE), and the FEL and X-ray sources are not built yet.
+- DRAM wafers get through-silicon vias, then are thinned and stacked into HBM. Stacking uses MR-MUF today and hybrid bonding later. 3D DRAM is tracked for about 2030.
+- HBM4 at up to 2 TB/s and 64 GB per stack. SK hynix plans hybrid bonding for HBM5 (about 2029–30).
+- Not available yet: no new-entrant HBM process. Why: DRAM process know-how sits with three companies and would need a license or partner.
+- 2.5D packaging joins logic chiplets and HBM stacks on an interposer. Moving from round wafers to square panels (TSMC CoPoS, 310 mm) fits more packages per pass, and hybrid bonding stacks dies directly.
+- Industry CoWoS capacity is about 200,000 wafers a month in 2026 (estimate), still about 10–20% short. CoPoS pilot is in 2027, with volume in late 2028.
+- Multi-source contracts and stockpiles for silicon wafers, photoresist, neon, helium, gallium, germanium and rare earths, plus on-site recovery of gases.
+- Japanese suppliers hold roughly 90% of photoresist (TOK 26.1%). China licenses gallium and germanium exports (since 1 Aug 2023); its ban on sales to the US is suspended only to 27 Nov 2026. Full item-by-item plan in the Supply chain section.
+- Non-Asian photoresist and specialty gas capacity at scale; a shared materials co-op and an on-site gas island (see Supply chain).
+- AI models tune tools and predict yield from sensor data. Overhead wafer transport is already automated. Humanoid robots such as Optimus are a candidate for non-cleanroom work: logistics, utilities and maintenance.
+- Humanoid robots safe and clean enough for fab work. Tesla says early Optimus units are for training and data collection.
+- Not available yet: no proven humanoid fab work. Why: Optimus production has just begun, and deliveries to customers are targeted for late 2027.
+- A blocking issue for both pages: large transformers take about 128 weeks and need scarce grain-oriented steel. The kit pools spare transformers, uses solid-state transformers where possible, and supports new steel and transformer factories.
+- Power-transformer deficit was about 30% in 2025, with 128-week average lead times (144 for generator step-up units) and prices up about 77% since 2019 (Wood Mackenzie via Foley). Medium-voltage switchgear takes 52–80 weeks in 2026. New US plants: Siemens Energ
+- Logic wafers cost about $30,000 at 2nm in 2026. Reports put DRAM wafer revenue near $80,000 at current memory prices.
+- Behind-the-meter power plus batteries runs at Colossus 2; clean firm power is near-term (see the Wellspring page).
+- Works today: fast shells (M15X in about 7 months, Kumamoto in 20). Near-term: a reusable standard kit and pre-permitted park, estimated 2–4 years of design and permitting; no published timeline.
+- Works today for one buyer: prepayments and long-term agreements are common. Not feasible yet: a shared pool across companies, because tool makers would have to agree.
+- AIST's Creative Minimal Fab has been open to outside users since January 2024. It is for training and prototypes, not volume.
+- UPW plants, gas generation and recovery are commercial; the limits are water rights and scale.
+- Works today: EUV and DUV. Not feasible yet: NIL for volume chips (defects and template life, per Kioxia and Micron). Near-term: xLight FEL prototype in 2028, with production use likely in the 2030s.
+- Works today: HBM3E/HBM4. Near-term: hybrid-bonded HBM5 in about 2029–30 (SK hynix) and 3D DRAM in about 2030.
+- Works today: CoWoS and hybrid bonding. Near-term: CoPoS panels with a 2027 pilot and volume in late 2028 (TrendForce). Glass-core substrates are unlikely before 2030.
+- Works today: AI process control and automated wafer transport. Not feasible yet: humanoid fab workers. Optimus deliveries to customers are targeted for late 2027, and fab use is unproven.
+- Works today: conventional transformers, but with about 128-week lead times. Near-term: solid-state transformers at scale; no firm volume date found.
+- Two Spruce Pine, North Carolina mines (Sibelco, The Quartz Corp) supply over 80% of commercial high-purity quartz, about 20,000 t a year (BloombergNEF). Hurricane Helene shut both on 26 Sept 2024.
+- Buffer pool: 6–12 months of crucibles held at the fab park and rotated first in, first out (size is an estimate).
+- Qualify synthetic-silica crucible liners as a second source (general knowledge; needs qualification).
+- Co-fund flood-hardening and a second processing route for Spruce Pine output, which is mostly refined in Norway today (Wired).
+- Stockpiles and multi-sourcing are standard; a second natural source of the same purity does not exist.
+- Not available yet: a qualified non-Spruce Pine source at the same purity. Why: other deposits do not match it (Grist, Wired).
+- China made about 92% of all polysilicon in 2025 (IEA PVPS figure, via a tracker). Semiconductor grade is led by Wacker and Hemlock (Bernreuter); 300 mm wafers by Shin-Etsu and SUMCO in Japan (SEMI VISTA).
+- Direct offtake with Hemlock (Michigan) and Wacker for chip-grade polysilicon, so fabs never depend on solar-grade Chinese supply.
+- Keep solar-grade (China-exposed) and chip-grade (US, Germany, Japan) supply on separate contracts.
+- In 2022 two Ukrainian firms made 45–54% of chip-grade neon (Reuters, Techcet); chips used about 540 t that year. Only the largest air-separation units make commercial neon (USITC).
+- Recycle neon on every DUV laser (Gigaphoton sells a recovery system; Cymer cut consumption).
+- Add neon, krypton and xenon columns to the large air-separation unit that already feeds the park its nitrogen.
+- Not available yet: an air-separation design for one site. Why: it depends on the site's nitrogen demand.
+- Qatar made about 63 of 190 million m³ in 2025, close to one third (USGS via Reuters). Its output halted in March 2026 after strikes in the Iran war (Reuters, Barclays); a 6 Nov 2026 report still describes a shortage (Marketplace). Chips use about 24% of helium
+- Not available yet: helium-free versions of key steps. Why: no proven substitute for its cooling and inertness.
+- China mines about 60% of fluorspar and holds about 60% of NF3 and 51% of WF6 capacity (Korea 24%, Japan 18%). A blast at Kanto Denka in Aug 2025 hit about 90% of Japan's NF3; WF6 prices rose 70–90% in early 2026 when Chinese tungsten stopped reaching Japan. Ch
+- New gas lines take years to build and qualify; US demand for these gases rises 30–65% by 2030 (AEI).
+- Fab-park Gas Island: an on-site NF3 and WF6 plant run by a gas partner under a 10-year take-or-pay contract shared by every fab in the park.
+- On-site gas plants are commercial; non-Chinese tungsten and fluorspar feed will take years.
+- Ask Japanese makers to finish and bottle resist near US fab parks, with 3–6 months of buffer on site (estimate).
+- Not available yet: a non-Japanese leading-edge resist. Why: qualification takes years and none is in volume.
+- China does about 91% of rare-earth separation and 94% of sintered magnets (IEA). Licensing for seven heavy rare earths has been in force since 4 Apr 2025. The 9 Oct 2025 package, including the 0.1% rule for foreign products, was re-suspended on 9 Nov 2026 only
+- MP Materials' 10X magnet plant in Texas commissions in late 2028 and is fully contracted. US defense buyers must drop China-origin magnets from 1 Jan 2027 (InvestorNews).
+- Offtake with a price floor, the MP Materials and DoD model ($110 per kg NdPr through 2035).
+- Not available yet: uncontracted US magnet volume before 2028. Why: 10X is sold out and not yet built.
+- GaN power chips for solid-state transformers and chargers; RF; germanium optics and fiber.
+- China has licensed exports since 1 Aug 2023. Its 3 Dec 2024 ban on sales to the US is suspended only until 27 Nov 2026, and the 9 Nov 2026 notices did not extend it. Germanium ingot hit RMB 29,000 per kg in early Nov 2026 (InvestorNews).
+- Alcoa's Wagerup plant (backed by Australia, Japan and the US) targets about 100 t a year, about 10% of world gallium; no confirmed start date.
+- Recover gallium from US alumina refining and germanium from zinc residues: the Wagerup model at home.
+- Not available yet: Western gallium at scale. Why: Wagerup has no confirmed first-production date.
+- China does about half of world copper smelting (IEA, 2025). Prices hit record highs in 2026.
+- Scrap loop: buy back cable, motors and e-waste from demolitions and data-center refreshes for a domestic secondary smelter.
+- Higher-voltage DC distribution (Wellspring's 800 V bus) moves the same power with less current, so less copper (physics; savings not quantified).
+- Not available yet: tonnes of copper per GW of Wellspring. Why: it depends on the final electrical design.
+- China made about 61% of primary aluminum in 2025. The US has four active smelters (about 795,000 t a year), and import tariffs rose to 50% in 2025 (Congressional Research Service).
+- Use recycled alloy for bodies and frames; it needs far less energy than primary metal (general knowledge).
+- A Wellspring site could sell firm power to a restarted US smelter, whose largest cost is electricity (idea).
+- Power transformers averaged 128 weeks in 2025 (144 for generator step-up units), prices rose about 77% since 2019 and the US deficit was about 30%. Cleveland-Cliffs is the only US maker of grain-oriented electrical steel (Wood Mackenzie via Foley).
+- New US plants: Siemens Energy Charlotte from early 2027 (57 units a year at full rate); Hitachi Energy South Boston, Virginia, by 2028.
+- Standard Transformer Kit: pick three ratings for every Wellspring and Swiftforge site and block-order 20–40 units years ahead, so a factory builds them like a product (idea; quantities are estimates).
+- Solid-state transformers on an 800 V DC bus where possible (pilots; see the Wellspring page).
+- Works today: block orders and spare pools. Near-term: solid-state transformers at scale and new steel lines.
+- Not available yet: a second US grain-oriented steel mill. Why: none was announced in the sources found.
+- Medium-voltage switchgear takes 52–80 weeks in 2026 (Terrapin, via Foley); custom data-center builds take 104–156 weeks (SpecForge).
+- Orders hit 110 GW at end-2025 against 60–70 GW a year of factory capacity; prices head to $600 per kW by end-2027 (+195% since 2019); single-crystal blades come from a handful of suppliers (Wood Mackenzie, Apr 2026).
+- Build solar and Megapacks first because they ship in months; add turbines later (Wellspring phase plan).
+- Not available yet: new large-turbine slots before about 2029–30. Why: order books are full.
+- China made over 98% of LFP cells and cathode in 2024 and over 90% of anode material in 2025; it refines about 70% of lithium, and Indonesia about 45% of nickel (IEA). China has licensed graphite exports since 1 Dec 2023. Lithium prices fell over 80% since 2023
+- Tesla's Nevada LFP cell line (7 GWh) is in early ramp, with lithium refining and cathode in Texas (Tesla Q1 2026).
+- Second-life packs as Wellspring buffer storage: Redwood runs a 63 MWh second-life microgrid for Crusoe data centers.
+- Works today: LFP, second life and recycling. Near-term: non-Chinese cells and graphite at scale.
+- Not available yet: non-Chinese LFP cells in volume. Why: Tesla's 7 GWh line is just ramping.
+- Kazakhstan mines about 40%; Rosatom holds 42.8% of enrichment capacity (World Nuclear Association). Russia's Tenex was the only commercial HALEU supplier at scale; US import waivers end on 1 Jan 2028.
+- Centrus has made over 1,900 kg of HALEU at Piketon, Ohio; new commercial capacity is expected about 2029 (WNA, NucNet).
+- Choose SMRs that run on ordinary LEU (under 5%) for the first wave, avoiding the HALEU gap (general knowledge).
+- Ajinomoto holds over 95% of ABF film. Goldman Sachs sees the substrate gap widening from about 10% in 2H 2026 to 21% in 2027 and 42% in 2028; Ajinomoto raised prices about 30% (Tom's Hardware). Low-expansion T-glass cloth is also dominated by one Japanese make
+- A prepaid multi-year capacity reservation for film and glass cloth, shared by the Packaging Megaline's customers.
+- Works today: prepaid capacity. Not feasible yet: a second film for the highest-layer AI packages.
+- Not available yet: a second qualified film for top AI packages. Why: none matches the highest layer counts.
+- SK hynix 50%, Samsung 33% and Micron 18% of HBM revenue in Q2 2026 (Aju Press); 2027 supply is sold out (Flash24).
+- Wellspring signs 3–5 year memory and GPU contracts so Swiftforge's memory line has an anchor buyer.
+- ASML is the only EUV maker and Zeiss its sole optics supplier (EE Times). ASML plans about 65 low-NA tools in 2026, up from 44 in 2025.
+- Supply is limited by advanced packaging (CoWoS about 200,000 wafers a month in 2026, still about 10–20% short; estimate) and by HBM and ABF above.
+- Swiftforge's packaging line adds CoWoS-class capacity first, the fastest bottleneck to relieve.
+- China has licensed indium exports since 4 Feb 2025; licence delays for indium phosphide substrates have hit AXT shipments and laser supply (Reuters, June 2026).
+- Co-packaged optics and silicon photonics with shared external lasers to cut lasers per port (direction; savings not quantified).
+- A leading-edge fab uses 10–20 million gallons a day; Korea's four-fab Yongin cluster is projected at 155 million (sources on this page). The limit is local water rights, not a global supplier.
+- Use reclaimed municipal wastewater as the ultrapure-water feed (done at some fabs; general knowledge).
+- A fab takes about 83,000 t of rebar and 785,000 cubic yards of concrete (Exyte). Supply is regional and plentiful.
+- A batch plant and precast yard shared by every fab in the park, with reused molds for the kit shell.
+- SpaceX builds terminals in-house at Bastrop, Texas: 15,000 kits a day in March 2025 and tens of thousands a day now (SpaceX).
+- Use standard kits, with cellular and agency radio as independent backups (as the vehicle page requires).
+- Not available yet: an emergency-grade service commitment. Why: no plan guarantees uninterrupted links.
+- Not researched: no chassis has been chosen. Motors depend on the magnets above and packs on the LFP cells above.
+- Start from a commercial electric bus or motorhome chassis; build an in-house platform only if volume justifies it.
+- Not available yet: chassis lead times and prices. Why: no chassis chosen and no supplier contacted.
+- Baxter's North Cove, North Carolina plant made about 60% of US IV fluids; Hurricane Helene shut it in 2024 and caused a national shortage (PMC review).
+- Carry about 72 hours of consumables on board (estimate) and rotate stock through a partner hospital so nothing expires.
+- Not available yet: a device list and formulary. Why: needs a medical director and chosen devices.
+- Space has free vacuum, but fab tools already make their own vacuum. Heat is the killer: a radiator at 27 °C sheds about 830 W per m² (both sides), so a 300 MW fab needs about 0.36 km² of radiators. A fab holds about 2,000 tools; at an assumed 10 t each that is
+- Microgravity crystal growth for seed crystals (Space Forge plans this for SiC, GaN and diamond) and SpaceX's orbital compute, which is a data center, not a fab.
+- Not available yet: any orbital fab. Why: heat rejection, launch mass, radiation and maintenance by people all rule it out with today's physics and prices.
+- A fab needs 10–20 million gallons of ultrapure water a day, tanker loads of chemicals and gases, thousands of staff, and near-zero vibration, none of which fits a sealed seabed hull. Microsoft's Natick data center did work: 6 of 855 servers failed (0.7%) versu
+- Seawater-cooled coastal data centers, or a fab on the shore using seawater for heat rejection only.
+- Not available yet: subsea computing at scale. Why: Microsoft ended Natick in 2024 over servicing and logistics, not physics.
+- A 10 m wide, 1 km deep water shaft holds about 78,500 m³. Warming it 20 °C stores about 6.6 TJ, which is under 2 hours of a 1 GW campus's heat. Rock conducts heat slowly; at about 50 W per meter of borehole (rule of thumb), shedding 1 GW would take about 20,00
+- Use shafts or tanks as a thermal battery: soak up heat on hot afternoons and release it to dry coolers at night, shrinking cooler size and water use. The Boring Company's tunnels ($5–10M per mile reported) could carry coolant and power between the fab and the 
+- Not available yet: a costed thermal-storage design. Why: it needs site geology and climate data.
+- Fabs and data centers are joined by pipes, power cables and fiber. Underground corridors protect them and free up land on the surface.
+- Tools move by air and sea in days to weeks; the delay is in building them, not shipping them. Starship at about $900/kg offers no advantage over air freight on Earth.
+- Not available yet: nothing to build. Why: the bottleneck is tool manufacturing, not transport.
+- , borderBottom: `1px solid ${theme.border.subtle}`, fontFamily: theme.font.family, fontSize: theme.font.table.fontSize, color: theme.text.primary, overflowWrap: 
+- A modular way to cut the time from decision to first wafer from about 38 months in the US to an estimated 18 months, by pre-permitting fab parks, ordering tools on day one, and building fabs as kits powered by Wellspring. A supply-chain plan covers the materia
+- Months from go-ahead. Swiftforge assumes the site was permitted beforehand and tool slots were reserved.
+- Suppliers named only where a source was found this session, or marked as general knowledge.
+- 25 materials and components for Wellspring, Swiftforge and the vehicles. Concentration and lead-time facts are sourced; risk scores, buffer sizes and ideas marked as ideas are my estimates. Policy dates checked on 9 Nov 2026.
+- Click any row for the full card. Scores 1 (low) to 5 (severe) are my estimates from the sourced facts; rows sorted by total risk.
+- , fontSize: theme.font.body2.fontSize, color: theme.text.primary, fontWeight: on ? 600 : 400, padding: 
+- Click a column heading to sort; click again to reverse. Risk is the heatmap total out of 20 (estimate). First fix is not sortable.
+- One buying and stockpile pool shared by Wellspring, Swiftforge and the vehicles: crucibles, gases, resist, magnets, transformers and cells. Bigger, steadier orders get factory slots; shared stock covers a 3–12 month outage (sizes are estimates). Works today as
+- Three ratings for every site, block-ordered years ahead with a shared spare per region, so factories build them like products. Works today; it attacks the 128-week lead time directly.
+- On-site air separation with neon capture, helium recovery, and NF3 and WF6 plants run by a gas partner on take-or-pay. Near-term: the plants are commercial; feedstock diversification takes years.
+- Recover copper, magnets, gallium, germanium and battery metals from scrap, retired servers and old packs (Redwood recovers over 95% of battery metals); give packs a second life as Wellspring storage first. Works today for batteries and copper; near-term for ma
+- Direct contracts with mines and refiners outside China, with a price floor that makes them bankable, the model of MP Materials and DoD. Works today; new supply lands about 2027–2029.
+- Solar plus storage before turbines; LFP instead of nickel; induction motors instead of magnets where efficiency allows; LEU reactors before HALEU; DC distribution and aluminum to save copper; co-packaged optics to cut lasers. Mostly works today.
+- Tesla now refines lithium and makes cathode in Texas and LFP cells in Nevada; SpaceX builds Starlink terminals from raw plastic and aluminum in Bastrop. The same playbook could fit transformers and gas plants at the fab park (idea).
+- Lunar or asteroid mining is not feasible yet for any of these materials. No ore has been returned at scale, and nothing found suggests it could compete with Earth supply for copper, rare earths or gallium this decade. Watch it; do not plan on it.
+- Water, chemicals, staff and vibration needs; an undersea data center worked in Natick but was dropped.
+- Only as thermal storage; as the main heat sink, not feasible (under 2 hours of capacity per shaft).
+- One fab. Capex is spent evenly during the build, then output ramps linearly. No taxes, interest or subsidies.
+- Pick a site next to a Wellspring campus; file state air and water permits; reserve tool delivery slots and start the mini-fab academy.
+- CoWoS-class and hybrid-bonding line, the fastest bottleneck to relieve; tools have the shortest lead times.
+- Evaluate xLight FEL (prototype 2028), NIL for memory and panel-level packaging as they mature.
+- China's gallium and rare-earth pauses end 27 Nov 2026 and 10 Jan 2027; buffer pools, offtake and recycling (see Supply chain)
+- The Building Chips in America Act exempts many CHIPS-funded fabs, but not state permits or projects on federal land.
+- Illustrative fits only. No one has been contacted, and nothing here implies interest or commitment.
+- https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/83250fc0-7ac1-4af9-83d4-44404af06039
+- https://www.tomshardware.com/tech-industry/building-a-chipmaking-fab-in-the-us-costs-twice-as-much-takes-twice-as-long-as-in-taiwan
+- https://chipnews.io/want-to-build-a-fab-in-america-not-taiwan-get-ready-to-burn-twice-the-cash-and-twice-the-clock/
+- https://www.trendforce.com/news/2024/02/20/news-opening-of-tsmc-kumamoto-plant-nears-yet-delay-in-arizona-plant-why-is-us-semiconductor-fab-construction-lagging-globally/
+- https://www.digitimes.com/news/a20240225VL200/jasm-morris-chang-japan-semiconductor-tsmc.html
+- https://www.xlight.com/blog/xlight-finalizes-150m-chips-incentives-with-u-s-department-of-commerce
+- https://www.reuters.com/world/asia-pacific/us-startup-substrate-announces-chipmaking-tool-that-it-says-will-rival-asml-2025-10-28/
+- https://www.sourcebyspec.com/news/euv-scanner-backlog-2026-lead-times-pricing-and-customer-allocation.html
+- https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling
+- https://www.investing.com/news/transcripts/earnings-call-transcript-besi-q2-2026-results-lift-revenue-but-stock-falls-93CH-4809494
+- https://www.koreajoongangdaily.com/business/with-500b-set-to-flood-into-chip-hub-samsung-and-sk-hynix-face-water-and-talent-shortage/12748377
+- https://www.semiconductors.org/america-faces-significant-shortage-of-tech-workers-in-semiconductor-industry-and-throughout-u-s-economy/
+- https://www.aei.org/research-products/report/no-gas-no-chips-mapping-the-choke-points-behind-chip-manufacturing/
+- https://www.tomshardware.com/desktops/servers/microsoft-shelves-its-underwater-data-center
+- https://www.trendforce.com/news/2026/11/09/news-terafab-reportedly-eyes-1m-wafers-monthly-by-2032-with-700k-for-memory-near-samsungs-total-dram-capacity/
+- https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/
+- https://www.nist.gov/chips/implementation-strategies/national-environmental-policy-act-nepa-and-chips-act
+- https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/
+- https://www.foley.com/insights/publications/2026/09/the-grids-bottleneck-isnt-just-money-its-materials/
+- https://www.sourcebyspec.com/news/medium-voltage-switchgear-delivery-takes-52-80-weeks-in-2026.html
+- https://www.woodmac.com/press-releases/gas-turbine-prices-soar-195-as-market-faces-supply-demand-crisis/
+- https://investornews.com/critical-minerals-rare-earths/critical-minerals-report-two-elections-and-two-deadlines-changed-the-arithmetic-for-western-supply/
+- https://www.iea.org/commentaries/with-new-export-controls-on-critical-minerals-supply-concentration-risks-become-reality
+- https://www.iea.org/commentaries/copper-prices-have-hit-record-highs-but-smelters-face-mounting-strategic-pressures
+- https://iea.blob.core.windows.net/assets/ef5e9b70-3374-4caa-ba9d-19c72253bfc4/GlobalCriticalMineralsOutlook2025.pdf
+- https://grist.org/technology/the-solar-supply-chain-runs-through-this-flooded-north-carolina-town/
+- https://www.reuters.com/technology/exclusive-ukraine-halts-half-worlds-neon-output-chips-clouding-outlook-2022-03-11/
+- https://www.usitc.gov/publications/332/executive_briefings/ebot_decarlo_goodman_ukraine_neon_and_semiconductors.pdf
+- https://www.reuters.com/business/energy/helium-prices-soar-qatar-lng-halt-exposes-fragile-supply-chain-2026-03-12/
+- https://privatebank.barclays.com/insights/market-perspectives-may-05-2026/are-helium-shortages-set-to-burst-the-ai-story/
+- https://www.tomshardware.com/tech-industry/semiconductors/ajinomoto-reportedly-cuts-abf-chip-packaging-film-supply-to-china-by-30-percent
+- https://www.yolegroup.com/strategy-insights/ai-supply-chain-at-risk-between-t-glass-shortage-and-emerging-glass-core/
+- https://www.reuters.com/world/china/chinas-control-over-indium-phosphide-exports-threatens-ai-data-centre-rollout-2026-06-11/
+- https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/high-assay-low-enriched-uranium-haleu/
+- https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/uranium-enrichment
+- https://www.nucnet.org/news/centrus-finalises-usd900-million-haleu-enrichment-contract-with-us-doe-7-5-2026
+- https://investors.mpmaterials.com/investor-news/news-details/2026/MP-Materials-Selects-Northlake-Texas-as-the-Site-of-10X-a-New-U-S--Rare-Earth-Magnet-Manufacturing-Campus/
+- https://news.alcoa.com/press-releases/press-release-details/2026/Australia-Japan-the-United-States-and-Alcoa-Announce-Final-Investment-Decision-for-Gallium-Project-in-Western-Australia/default.aspx
+- Several 2026 figures come from news and analyst reports, not company guidance; they are labeled where used.
+- Not available yet: engineering, legal and regulatory review. Why: this is a concept for discussion, and no outside expert has reviewed it.
+- Not available yet: a faster path for leading-edge logic process know-how. Why: a new entrant needs a process license or partner (Terafab is reportedly coordinating with Intel), and yield learning still takes many months after the first wafer.
+- Not available yet: a schedule validated by a builder. Why: these bars are estimates built from Exyte's regional data, the M15X shell and 2026 tool lead times, and no engineering firm has reviewed them.
+- Not available yet: tool counts and a priced bill for a specific fab. Why: counts depend on the node, product and capacity chosen, and suppliers do not publish quotes; nobody was contacted.
+- Wellspring cross-link: the Wellspring page's supply-chain row (transformers, turbines, materials) maps to moves 1, 2, 5 and 6 here.
+- Not available yet: tonnages, prices and a stockpile cost for a real site. Why: they depend on site, node and capacity choices, and no supplier was contacted, as briefed.
+- Not available yet: independent TRL assessment. Why: these are my readings of public sources, not a review by process engineers.
+- Not modeled: tool upgrades, taxes, interest, subsidies or price cycles beyond the Bear preset.
+- Presets: memory at $300k capex per wafer-start a month (assumption) and $40k revenue per wafer (between DRAM contract levels and the reported $80k peak); logic at $560k per wafer-start ($28B for 50,000 wafers a month) and $30k per 2nm wafer. Depreciation is 80
+- Not available yet: sourced DRAM fab cost per wafer-start and packaging line economics. Why: memory makers disclose total spend (M15X over 20 trillion won) but not capacity, and packaging costs are not public. Memory prices are near a record peak and can fall f
+- Not available yet: quantified risk probabilities. Why: there is no project data to base them on.
+- Not available yet: legal review. Why: this is a concept page, and no lawyer or regulator has reviewed it.

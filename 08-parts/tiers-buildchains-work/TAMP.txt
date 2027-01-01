@@ -1,0 +1,540 @@
+
+
+
+   TAMPER-RESPONSIVE PROTECTION OF POTTED SECURE CORES IN
+     COMPUTING, POWER, OPTICAL, CABLE, ENCLOSURE, VEHICLE,
+               FLOATING, FACTORY AND BUILDING EQUIPMENT
+
+                 UNITED STATES PROVISIONAL PATENT APPLICATION
+
+
+                      Attorney Docket Number: MYSTERIUM-TAMP-001
+
+                                    Entity status: Micro Entity
+
+TAG KEY
+
+[0001] Every number in this specification carries, or sits in a sentence that carries, one of these
+tags: [PUBLISHED] a value taken from a published standard, datasheet or table; [MODELED] a
+result of the models; [DERIVED] a value calculated from other stated values;
+[ASSUMED] an engineering assumption to be checked on a bench; [NOMINAL] a broad design
+range or a typical quantity given so that the disclosure supports variation. Values are reported as
+computed and are not rounded.
+
+FIELD
+
+[0002] The disclosure relates to protecting equipment against copying and reverse engineering,
+and more particularly to a potted secure core watched by a tamper detector that erases a stored
+key, applied to each important unit of computing, power, optical, cable, enclosure, vehicle,
+floating, factory and building equipment.
+
+BACKGROUND
+
+[0003] Equipment may be shipped to places where a patent gives no protection, and a copier may
+strip a unit and study its parts, its firmware and its stored data. A unit that keeps its working
+secrets in plain parts, open memory and unsealed firmware can be copied once it is opened.
+
+[0004] Equipment of many kinds has a small part that a copier wants most, such as a processor, a
+controller, a secure element, a key store or a firmware memory, and a much larger part that must
+stay open for cooling, service and repair. A protection that treats the whole unit the same way
+either leaves the sensitive part open or blocks cooling and service.
+
+
+
+
+                                       MYSTERIUM-TAMP-001            Page 1 of 12
+
+
+
+
+SUMMARY
+
+[0005] In one embodiment a protected unit 100 has a sensitive core 102 that is encapsulated in a
+potting compound 104 inside a frame 110, with a heat window 112 that keeps a bare heat face
+for cooling and a connector area 142 that stays open. A tamper trace 114, a serpentine conductive
+trace wound around the core on at least two layers with offset runs, lies in the potting compound
+or in the shell wall. A tamper detector, which is a secure element 116 with tamper-detect inputs
+118 kept alive by a stored-energy source 124, watches the trace and further sensors 126, 128,
+130, 132 and 134, and when the potting, the trace or a seal is broken it erases the stored key 120
+from the key store 122, so that the unit does not boot, its data cannot be read and its pairing
+cannot be copied. Tamper protection is required on every important unit, not optional, and is
+applied to each kind of equipment described in the earlier applications listed in the
+section RELATED APPLICATIONS.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0006] FIG. 1 is a section of a protected unit 100 showing the shell 144, the shell-wall loop 146,
+the sensitive core 102, the potting compound 104 with the opaque filler 106 and the X-ray-
+attenuating filler 108, the frame 110, the heat window 112, the two-layer tamper trace 114, the
+connector area 142 and the tamper-evident seal 136.
+
+[0007] FIG. 2 is a block diagram of the tamper detector, showing the secure element 116, the
+tamper-detect inputs 118, the stored key 120 in the key store 122, the stored-energy source 124,
+the light sensor 126, the pressure sensor 128, the seal-break sensor 130, the temperature sensor
+132, the voltage and clock monitor 134, the event log 138, the host controller 140 and the service
+port 148, together with the response steps S1 to S6.
+
+[0008] FIG. 3 is an exploded assembly view of the potted secure core in the protected unit 100,
+showing, from the bottom up along the assembly axis, the bottom part of the shell 144 with the
+service port 148, the board with the connector area 142 left open, the stored-energy source 124,
+the first layer of the tamper trace 114, the sensitive core 102 with the secure element 116, the key
+store 122 and the sensors, the second layer of the tamper trace 114 offset by half a pitch, the
+frame 110 with the heat window 112 and the potting compound 104 with the fillers 106 and 108,
+the top part of the shell 144 with the shell-wall loop 146, the tamper-evident seal 136 over the lid
+seam with the seal-break sensor 130, and the heat sink or cold plate on the heat window 112.
+
+
+                                       MYSTERIUM-TAMP-001            Page 2 of 12
+
+
+
+
+[0009] FIG. 4 shows, in FIG. 4A, the two layers of the tamper trace 114 with the runs of the
+second layer offset by half a pitch from the runs of the first layer, and, below it, the assembly and
+service sequence A1 to A8 from preparing the shell 144 to owner re-keying at the service port
+148.
+
+DETAILED DESCRIPTION
+
+[0010] Protected unit and sensitive core. A protected unit 100 is any important unit of the
+equipment described below. Its sensitive core 102 is the part whose structure or stored data a
+copier would want: a processor or processor module, a controller board, a secure element, a key
+store, a firmware memory, a converter controller, an optical transceiver controller, or a sensor
+and control module. The rest of the unit is not potted, so that fans, filters, pumps, cells, valves,
+fins, ports and other service parts stay open and replaceable.
+
+[0011] Potting compound. The potting compound 104 is a two-part thermally conductive epoxy,
+silicone or polyurethane that is poured or dispensed around the sensitive core and cured.
+Published values for commercial compounds are: an epoxy of thermal conductivity 0.7 W/(m K),
+density 1.7 g/mL and service range -30 to 175 C; a silicone encapsulant of thermal conductivity
+1.00 W/(m K) and density 1.65 g/cm3; a polyurethane of thermal conductivity 1.15 W/(m K),
+specific gravity 1.56 (resin) and operating range -65 to +135 C; and an unfilled silicone
+elastomer of thermal conductivity 0.27 W/(m K) and a range of -45 to 200 C [PUBLISHED,
+datasheets]. A silicone is chosen where flexibility is wanted, an epoxy where hardness and
+adhesion to metal are wanted, and a polyurethane where low stress on parts is wanted. For
+outdoor, marine, vehicle and orbital units the compound is chosen for the temperature range,
+moisture and vibration of that unit.
+
+[0012] Opaque and X-ray-attenuating fillers. The compound 104 is black or opaque, carrying an
+opaque filler 106 of pigment or carbon, so that a light or an optical inspection shows only a
+surface, and an X-ray-attenuating filler 108 of an element of high atomic number, such as barium
+(Z 56) or tungsten (Z 74), so that an X-ray image of the core shows little detail. The published
+mass attenuation coefficient is 2.196 cm2/g for barium and 4.438 cm2/g for tungsten at 0.1 MeV,
+and 13.79 cm2/g and 5.949 cm2/g at 0.05 MeV [PUBLISHED, national standards institute
+tables]. For a compound of 1.7 g/mL carrying tungsten powder at 0.30 by mass [ASSUMED],
+counting the tungsten only, the transmission through 1.0 mm is 0.6586117448440026 at 0.05
+
+
+                                       MYSTERIUM-TAMP-001            Page 3 of 12
+
+
+
+
+MeV and 0.7323120544126884 at 0.1 MeV, and through 3.0 mm is 0.28568564144633335 and
+0.3927250006032528 [DERIVED]. For barium sulfate counting barium only, the transmission
+through 1.0 mm is 0.026165329852476132 at 0.05 MeV and 0.5597956213827431 at 0.1 MeV
+[DERIVED]. A conductive filler is coated or kept apart so that it does not short the tamper trace.
+
+[0013] Tamper trace. The tamper trace 114 is a serpentine conductive trace on a thin film, on the
+printed board or on the inner shell wall, wound around the sensitive core on at least two layers
+with the runs of one layer offset by half a pitch from the other, at a width of 0.15 mm and a pitch
+of 0.15 mm [ASSUMED]. The period of line plus space is then 0.3 mm [DERIVED], so a drill of
+0.3 mm or more [ASSUMED] that crosses a layer always cuts or shorts at least one run
+[DERIVED], and milling, cutting or dissolving the compound breaks the trace. A shell-wall loop
+146 in the wall of the shell 144 does the same for the case. In an active embodiment the secure
+element drives a changing pattern through the trace and compares what returns, so that bridging
+the trace with a wire is also detected.
+
+[0014] Tamper detector and key erase. The tamper detector is the secure element 116, or a
+security monitor beside it, with tamper-detect inputs 118 joined to the trace 114, the loop 146
+and the sensors. The secure element holds the stored key 120 in a key store 122, which is a
+battery-backed register or a small memory that is erased by overwriting and by removal of
+power. Data and firmware of the unit are encrypted with the stored key, so that erasing the key
+makes them unreadable. When an input reports a break, a short, a bridge or a sensor event, the
+secure element overwrites the key store and removes its power. For a 256-bit key held as 8 words
+of 32 bits and overwritten at one word per cycle of a 32,768 Hz clock [ASSUMED], the
+overwrite takes 0.000244140625 s [DERIVED]. An off-the-shelf security manager device with
+tamper-detect inputs for meshes that rapidly erases selected memory banks is published
+[PUBLISHED, datasheet].
+
+[0015] Stored-energy source. A stored-energy source 124, which is a coin cell, a supercapacitor
+or both, keeps the tamper detector alive when outside power is off, so that a stripped unit that is
+unplugged is still guarded. For a coin cell of 225 mAh [NOMINAL] and a standby draw of 5 uA
+[ASSUMED], the hold time is 45000 h, which is 1875 days or 5.136986301369863 years
+[DERIVED]. For a supercapacitor of 0.1 F charged to 3.3 V and run down to 1.8 V
+[ASSUMED], the usable energy is 0.3825 J and at 12.5 uW (5 uA at 2.5 V [ASSUMED]) the
+
+
+
+                                          MYSTERIUM-TAMP-001         Page 4 of 12
+
+
+
+
+hold time is 30600 s, which is 8.5 h [DERIVED]. The supercapacitor may be kept charged from
+the unit supply or from light in a module.
+
+[0016] Sensors. A light sensor 126 in the dark inside the opaque potted core reports light above a
+threshold, which means the core was opened. A pressure sensor 128 in a sealed cavity reports a
+pressure step above 1.0 kPa [ASSUMED] when the cavity is pierced. A seal-break sensor 130,
+which is a switch, a magnet and reed pair or a conductive loop across a seam, reports that a seam
+or a lid was opened. A temperature sensor 132 reports a temperature outside the rated range, such
+as freezing meant to slow memory loss, and a voltage and clock monitor 134 reports a supply or
+clock glitch. Any qualified event triggers the erase. Where a container wall must pass light by
+design, the light sensor is not used there and the loop and pressure sensors are used.
+
+[0017] Avoiding false erases. Shock, drop and vibration events within the rated range of the unit
+are debounced and do not trigger the erase; normal removal of a cartridge, a module or a cable
+does not break any loop; and the thresholds are set so that ordinary service of the open parts does
+not touch the core. A low stored-energy reading is reported to the owner before the source runs
+out, and the unit may be set either to erase or to lock when the source runs out.
+
+[0018] Heat path. A core that dissipates tens of watts cannot have potting compound in its main
+heat path: for a package face of 40 mm x 40 mm [ASSUMED], 1.0 mm of compound has a
+resistance of 2.314814814814815 K/W, 0.8928571428571429 K/W, 0.625 K/W and 0.125 K/W
+at 0.27, 0.7, 1.0 and 5.0 W/(m K) [DERIVED], so 100.0 W [ASSUMED] would raise the core by
+231.4814814814815 K, 89.28571428571429 K, 62.5 K and 12.5 K respectively [DERIVED].
+The heat face of such a core therefore stays bare in a heat window 112 of the frame 110 and
+meets the heat sink, spreader, cold plate or vapor chamber directly, and the compound forms a
+frame, a perimeter fill and a fill on the board side. A metal slug through the window of
+aluminium of 205 W/(m K) [ASSUMED], 2.0 mm thick over 400 mm2 [ASSUMED], adds
+0.12195121951219512 K at 5.0 W [DERIVED, rise = P t / (k A)]. Low-power cores, such as
+controllers and key stores, may be fully potted.
+
+[0019] Confinement and service. The compound is confined to the sensitive core and the frame
+110, and a connector area 142 stays open so that the potted core module can be exchanged as one
+unit. A tamper-evident seal 136, a label with a void pattern or a frangible layer, a serial number
+and in some embodiments a printed pattern checked by a camera, lies over each seam, lid screw
+
+
+                                       MYSTERIUM-TAMP-001             Page 5 of 12
+
+
+
+
+or fastener that gives access to the core. The added mass of a small core is 2.72 g of potting plus
+3.0 g of film and secure element [ASSUMED], 5.72 g or 0.012610441396974998 lb
+[DERIVED].
+
+[0020] Response, logging and service. On an event the secure element erases the key, writes a
+latched entry with the time and the input to an event log 138, and reports to the host controller
+140 if the host is powered. An erased unit does not boot or answer. The owner may return a unit
+to service only through a service port 148 by re-keying it with the owner's credentials after the
+core is replaced or re-sealed, so that a copier who opens a unit gains nothing and the owner keeps
+the use of the open parts.
+
+APPLYING THE PROTECTION TO EACH KIND OF EQUIPMENT
+
+[0021] Required on every important unit. The potted secure core and the tamper detector that
+erases a stored key are fitted to each important unit of each kind of equipment below. In each
+case the sensitive core is the processor, controller, key store or firmware memory of that unit,
+and the open parts are left serviceable.
+
+[0022] Service and care vehicles with deployable work bays. The protected cores are the vehicle
+control unit, the work-bay controller and each tool controller.
+
+[0023] Floating modules, buoyancy cells and hull structures of floating platforms. The protected
+cores are the module monitoring and control electronics, sealed against seawater by a marine-
+rated compound.
+
+[0024] Co-located power islands and modular compute campuses with direct-current
+distribution. The protected cores are each compute module, each power converter controller,
+each battery management controller and each metering and export controller.
+
+[0025] Orbital solar compute blocks and rechargeable energy blocks. The protected cores are
+each compute block and power controller, using a compound and stored-energy source rated for
+vacuum, radiation and thermal cycling.
+
+[0026] Multi-fab industrial parks with modular fab shells and shared utility islands. The
+protected cores are the tool controllers, the utility island controllers and the shell control nodes.
+
+[0027] Optical memory, hold-until-change and value-dependent path units, multi-lane path
+families, edge-length stores and front buffers. The protected cores are each optical controller,
+
+
+                                           MYSTERIUM-TAMP-001        Page 6 of 12
+
+
+
+
+transceiver controller and path selector, with the light sensor omitted where light passes by
+design.
+
+[0028] Intake cones, inner doors and indexing releases. The protected cores are the indexing and
+release controllers.
+
+[0029] Function-placed material regions, sectioned units and functional rack frames. The
+protected cores are each sectioned compute or storage unit and each rack-frame controller.
+
+[0030] Control layers coordinating the apparatus. The protected cores are each control node and
+its key store, each node holding its own key so that erasing one node does not erase the others.
+
+[0031] Container and rack enclosures, wall-and-floor racks and housings with flood, empty and
+seal networks. The protected cores are each enclosed module, the port and valve controller and
+the rack management controller, with the loop in the container or housing wall.
+
+[0032] Accelerator software platforms with a protected translation zone. The protected cores are
+the hardware key holder or accelerator card that holds the protected zone keys.
+
+[0033] Marking and one-way containment systems. The protected cores are each marking and
+containment controller.
+
+[0034] Chambered energy and signal cable paths. The protected cores are the connector-end
+controllers, energy doors and signal converters at each end of a cable.
+
+[0035] Light-decoded hybrid processor cores and multi-lane signal converter bodies. The
+protected cores are the processor core and the converter controller, with a bare heat face in a heat
+window.
+
+[0036] Equal-length branching superlinks with energy accounting. The protected cores are each
+branch controller and each accounting ledger store.
+
+[0037] Modular self-building factory systems and their work units. The protected cores are each
+work unit controller and each section controller.
+
+[0038] Pumped thin-fin liquid cooling blocks and cooling headers. The protected cores are the
+pump and header controllers.
+
+[0039] Heating and water-side building retrofits. The protected cores are each retrofit controller
+and metering unit.
+
+
+                                        MYSTERIUM-TAMP-001            Page 7 of 12
+
+
+
+
+[0040] Rack, path, signal and compute chains; energy, building, vehicle, materials and field-
+platform chains; and prism-face spacers. The protected cores are each compute, control and
+conversion module of each chain.
+
+[0041] Single-unit stacked processors, plug-in memory sticks and stacked memory towers. The
+protected cores are the stacked processor unit and each memory stick controller, with a bare heat
+face and potting at the frame and board side.
+
+[0042] Gel-carried computing media, parts, assembly and firmware build details. The protected
+cores are each sealed module and each firmware memory, each module erasing its own key on
+loss of its link or on a break of its loop.
+
+VERSIONS AND BUILD CHAIN
+
+[0043] Version that works today with normal existing equipment: a commercial two-part potting
+compound poured around a processor module or a controller region; a commercial secure
+element with tamper-detect pins wired to a printed serpentine trace; a coin cell; a commercial
+tamper-evident label over the seams; and a commercial board-level light sensor and seam switch.
+Intermediate version: an X-ray-attenuating filler and a woven mesh or layered foil in the
+compound, the active driven trace, the pressure, temperature and voltage and clock sensors, a
+supercapacitor kept charged by the unit, cryptographic erase of the unit data, and a heat window
+in a frame. Advanced version using the inventions: each module of a stacked
+processor, crystal unit or gel-carried computing medium protected by its own potted core module
+with the traces and sensors above. Every lower version stays available, and each option is kept as
+a selectable mode.
+
+ASSEMBLY STEPS
+
+[0044] The steps below follow the exploded assembly of FIG. 3 and the sequence A1 to A8 of
+FIG. 4, and they are written so that a person skilled in the art can assemble the protected unit
+100. Each step is done for each protected core of the unit.
+
+[0045] Step 1 (A1), prepare the enclosure. Form or choose the shell 144 of the protected unit 100
+with its seams, lid and fasteners. Lay the shell-wall loop 146 in or on the wall of the shell 144 so
+that it crosses each seam or lid joint that gives access to the core, and bring its two ends to the
+
+
+
+
+                                          MYSTERIUM-TAMP-001         Page 8 of 12
+
+
+
+
+board position. Clean the board and the core area of dust, oil and flux residue so that the potting
+compound bonds.
+
+[0046] Step 2 (A2), place the core and frame. Mount the sensitive core 102, with the secure
+element 116 and the key store 122, on its board. Place the frame 110 around the core and fix it to
+the board, leaving the heat window 112 open above the heat face of the core and leaving the
+connector area 142 open. Fit the heat sink, spreader, cold plate or vapor chamber to the bare heat
+face through the heat window, or leave it to be fitted after curing for a low-power core that is
+fully potted.
+
+[0047] Step 3 (A3), apply the tamper trace. Lay the first layer of the tamper trace 114 under or
+beside the core, then lay the second layer over and around the core with its runs offset by half a
+pitch from the runs of the first layer, so that the two layers together surround the core. Join the
+two layers in series or to separate tamper-detect inputs. Keep any conductive filler away from the
+trace.
+
+[0048] Step 4 (A4), fit the sensors and the energy source. Fit the light sensor 126 inside the space
+that the frame 110 will close, the pressure sensor 128 in the cavity that will be sealed, the seal-
+break sensor 130 across the seam or lid that the tamper-evident seal 136 will cover, the
+temperature sensor 132 and the voltage and clock monitor 134 at the secure element 116. Fit the
+stored-energy source 124, a coin cell, a supercapacitor or both, beside the core. Load the stored
+key 120 into the key store 122, and encrypt the data and firmware of the unit with it.
+
+[0049] Step 5 (A5), make the interconnects. Wire the trace 114, the shell-wall loop 146 and the
+sensors 126, 128, 130, 132 and 134 to the tamper-detect inputs 118 of the secure element 116.
+Connect the stored-energy source 124 to the tamper detector, the event log 138 and the host
+controller 140 to the secure element, and the service port 148 to the secure element by a path that
+is reachable only with the owner credentials. Check continuity of the trace and the loop before
+potting.
+
+[0050] Step 6 (A6), pot the core. Mix the two-part potting compound 104 with the opaque filler
+106 and the X-ray-attenuating filler 108, degas it if the compound requires it, and pour or
+dispense it into the frame 110 around the core, the trace and the sensors, keeping the heat
+window 112 and the connector area 142 free of compound. Cure the compound as its maker
+specifies.
+
+
+                                         MYSTERIUM-TAMP-001            Page 9 of 12
+
+
+
+
+[0051] Step 7 (A7), seal and arm. Close the shell 144, fit the tamper-evident seals 136 over each
+seam, lid screw and fastener that gives access to the core, and arm the tamper detector so that it
+monitors the inputs.
+
+[0052] Step 8 (A8), test and commission. Confirm that drop and vibration within the rated range
+cause no erase. On a test unit, cut the trace, open a seam and admit light in turn, and confirm
+each time that the stored key 120 is erased, the unit does not boot and the event log 138 holds the
+event. Commission the unit. Later, if a unit has erased its key, the owner replaces or re-seals the
+core and re-keys the unit only through the service port 148 with the owner credentials.
+
+BILL OF PARTS
+Ref.               Part                       Function                     Material / generic type      Quantity / placement
+100                Protected unit             Any important unit of the    Unit housing and its         1 per important unit
+                                              equipment that carries a     electronics, generic
+                                              potted secure core
+102                Sensitive core             Part whose structure or      Processor, controller        1 or more per unit
+                                              stored data a copier         board, secure element,
+                                              would want                   key store or firmware
+                                                                           memory
+104                Potting compound           Encapsulates the             Two-part epoxy, silicone     About 1.6 mL for a small
+                                              sensitive core               or polyurethane,             core [NOMINAL]
+                                                                           thermally conductive
+106                Opaque filler              Makes the compound           Pigment or carbon            Mixed into 104
+                                              opaque to light and
+                                              optical inspection
+108                X-ray-attenuating filler   Reduces detail in an X-      Barium sulfate or            Mixed into 104
+                                              ray image of the core        tungsten powder, kept
+                                                                           apart from the trace
+110                Frame                      Confines the compound        Molded or printed            1 per core
+                                              to the core                  polymer or metal
+112                Heat window                Keeps the heat face of       Opening in the frame,        1 per core that needs
+                                              the core bare for cooling    optionally with a metal      cooling
+                                                                           slug
+114                Tamper trace               Breaks, shorts or changes    Serpentine conductive        2 layers per core
+                                              when the core is attacked    trace film, printed trace,
+                                                                           mesh or foil, two layers
+116                Secure element             Tamper detector; holds       Secure element or            1 per core
+                                              and erases the stored key    security monitor with
+                                                                           tamper-detect inputs
+118                Tamper-detect inputs       Receive the trace, loop      Inputs of the secure         As needed for the inputs
+                                              and sensor signals           element
+120                Stored key                 Key that encrypts the        Cryptographic key            1 or more per core
+                                              data and firmware of the
+                                              unit
+122                Key store                  Holds the stored key         Battery-backed register      1 per core
+                                                                           or small memory
+124                Stored-energy source       Keeps the detector alive     Coin cell, supercapacitor    1 per core
+                                              when outside power is        or both
+                                              off
+126                Light sensor               Reports light when the       Board-level light sensor     1 per core, omitted where
+                                              opaque core is opened                                     light must pass
+128                Pressure sensor            Reports a pressure step      Pressure sensor              1 per sealed cavity
+                                              when a sealed cavity is
+                                              pierced
+130                Seal-break sensor          Reports that a seam or lid   Switch, magnet and reed      1 or more per seam
+                                              was opened                   pair, or conductive loop
+
+
+
+
+                                              MYSTERIUM-TAMP-001                 Page 10 of 12
+
+
+
+132                Temperature sensor    Reports a temperature       Temperature sensor         1 per core
+                                         outside the rated range
+134                Voltage and clock     Reports a supply or clock   Monitor circuit of the     1 per core
+                   monitor               glitch                      secure element
+136                Tamper-evident seal   Shows that a seam or        Void-pattern label or      1 per seam or fastener
+                                         fastener was opened         frangible layer
+138                Event log             Latches the time and        Memory of the secure       1 per core
+                                         input of an erase event     element or unit
+140                Host controller       Receives the tamper         Controller of the unit     1 per unit
+                                         report if powered
+142                Connector area        Lets the potted core        Board connector, left      1 per core module
+                                         module be exchanged as      open
+                                         one unit
+144                Shell                 Outer case of the           Polymer or metal case      1 per unit
+                                         protected unit
+146                Shell-wall loop       Detects opening or          Conductive loop in the     1 per shell
+                                         cutting of the case         shell wall
+148                Service port          Owner re-keying after a     Connector or contact set   1 per unit
+                                         core is replaced or re-
+                                         sealed
+[0053] Per protected core [NOMINAL], every part generic: two-part potting compound, about
+1.6 mL for a small core; opaque pigment or carbon filler; barium sulfate or tungsten powder
+filler; molded or printed frame with heat window; serpentine trace film or printed trace, two
+layers; secure element or security monitor with tamper-detect inputs; coin cell, supercapacitor or
+both; light sensor; pressure sensor for sealed cavities; seam switch or reed pair; temperature
+sensor; tamper-evident labels; and a service port connector.
+
+BEST MODE
+
+[0054] The best mode known to the inventor on the filing date for carrying out the protection is:
+a two-part epoxy of 0.7 W/(m K) [PUBLISHED] with a carbon opaque filler and a barium
+sulfate X-ray-attenuating filler (no conductive particles near the trace), confined to a molded
+frame around the core with a bare heat face in a heat window to the heat sink; a two-layer
+serpentine trace of 0.15 mm width and 0.15 mm pitch [ASSUMED] with half-pitch offset,
+actively driven with a changing pattern by the secure element; a shell-wall loop in the case; a
+light sensor and a seam switch; a battery-backed key store erased by overwrite and power
+removal; a coin cell of 225 mAh [NOMINAL] backed by a supercapacitor; debounced shock
+handling; an event log; and owner re-keying only through the service port after a core is
+replaced.
+
+ALTERNATIVES
+
+[0055] The compound may be silicone or polyurethane; the fillers may be other opaque or high-
+atomic-number materials; the trace may be a woven wire mesh, a layered foil or a printed board
+
+
+
+                                         MYSTERIUM-TAMP-001                Page 11 of 12
+
+
+
+
+layer; the detector may be a discrete security monitor or a microcontroller with a battery domain;
+the stored-energy source may be a thin-film cell or an energy-harvesting supply; the key store
+may be a one-time pad register or a physically unclonable function whose response is destroyed
+when the core is opened; and the sensors may be used singly or together. All options are kept as
+selectable modes.
+
+RELATED APPLICATIONS
+
+[0056] This application adds tamper protection for equipment of the kinds described in the
+following United States provisional applications of the same inventor: 64/204,907; 64/204,951;
+64/204,976; 64/204,991; 64/205,008; 64/205,021; 64/205,038; 64/205,050; 64/205,061;
+64/205,065; 64/205,075; 64/205,084; 64/205,090; 64/205,094; 64/205,101; 64/205,358;
+64/206,028; 64/206,175; 64/209,170; 64/209,179; 64/209,196; 64/209,206; 64/209,213;
+64/209,221; 64/209,228; 64/209,236; 64/209,246; 64/209,401; 64/209,404; 64/209,407;
+64/209,409; 64/209,410; 64/210,233; 64/210,235; 64/218,343; 64/218,617. Those applications
+are related and are not incorporated by reference; the protection and its application to each kind
+of equipment are described in full in this specification.
+
+REFERENCE NUMERALS
+
+[0057] 100 protected unit; 102 sensitive core; 104 potting compound; 106 opaque filler; 108 X-
+ray-attenuating filler; 110 frame; 112 heat window; 114 tamper trace; 116 secure element; 118
+tamper-detect inputs; 120 stored key; 122 key store; 124 stored-energy source; 126 light sensor;
+128 pressure sensor; 130 seal-break sensor; 132 temperature sensor; 134 voltage and clock
+monitor; 136 tamper-evident seal; 138 event log; 140 host controller; 142 connector area; 144
+shell; 146 shell-wall loop; 148 service port; S1 to S6 response steps (S1 monitor, S2 event, S3
+qualify and debounce, S4 erase key, S5 latch log, S6 refuse boot until owner re-key).
+
+
+
+
+                                        MYSTERIUM-TAMP-001           Page 12 of 12

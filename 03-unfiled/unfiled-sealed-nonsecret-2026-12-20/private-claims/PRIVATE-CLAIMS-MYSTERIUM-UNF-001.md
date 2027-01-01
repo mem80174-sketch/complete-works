@@ -1,0 +1,16 @@
+# PRIVATE COUNSEL CLAIMS DRAFT - MYSTERIUM-UNF-001
+
+STRICTLY PRIVATE FOR COUNSEL AND LATER NONPROVISIONAL CONVERSION. DO NOT UPLOAD WITH PROVISIONAL APPLICATION.
+Title: MODULAR AEROSPACE PROPULSION, ORBITAL ASSEMBLY, TRAPPED-ION QUANTUM CORE, AND FLUID-FIELD LEVITATION HARDWARE SYSTEMS
+
+1. (PART I Independent) A modular hardware system comprising elements (100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120), configured to operate in selectable Modes C, M, and P with mandatory potted tamper protection (600-608) providing immediate key zeroization upon physical breach.
+2. (PART I Dependent) The modular hardware system of claim 1, further comprising cross-system thermal, optical, or mechanical tie-in interfaces and supervisory scheduling bounded strictly within physical throughput and thermodynamic limits.
+3. (PART II Independent) A modular hardware system comprising elements (200, 202, 204, 206, 208), configured to operate in selectable Modes C, M, and P with mandatory potted tamper protection (600-608) providing immediate key zeroization upon physical breach.
+4. (PART II Dependent) The modular hardware system of claim 3, further comprising cross-system thermal, optical, or mechanical tie-in interfaces and supervisory scheduling bounded strictly within physical throughput and thermodynamic limits.
+5. (PART III Independent) A modular hardware system comprising elements (300, 302, 304, 306, 308), configured to operate in selectable Modes C, M, and P with mandatory potted tamper protection (600-608) providing immediate key zeroization upon physical breach.
+6. (PART III Dependent) The modular hardware system of claim 5, further comprising cross-system thermal, optical, or mechanical tie-in interfaces and supervisory scheduling bounded strictly within physical throughput and thermodynamic limits.
+7. (PART IV Independent) A modular hardware system comprising elements (400, 402, 404, 406, 408, 410), configured to operate in selectable Modes C, M, and P with mandatory potted tamper protection (600-608) providing immediate key zeroization upon physical breach.
+8. (PART IV Dependent) The modular hardware system of claim 7, further comprising cross-system thermal, optical, or mechanical tie-in interfaces and supervisory scheduling bounded strictly within physical throughput and thermodynamic limits.
+9. (PART V Independent) A modular hardware system comprising elements (500, 502, 504, 506, 508), configured to operate in selectable Modes C, M, and P with mandatory potted tamper protection (600-608) providing immediate key zeroization upon physical breach.
+10. (PART V Dependent) The modular hardware system of claim 9, further comprising cross-system thermal, optical, or mechanical tie-in interfaces and supervisory scheduling bounded strictly within physical throughput and thermodynamic limits.
+11. (Method Independent) A method of assembling and verifying the modular hardware system of claims 1 through 10, comprising fabricating structural and active sub-assemblies, validating selectable operational modes, encapsulating control electronics and cryptographic key storage in opaque potting compound surrounded by a continuous tamper mesh wired to a key-erase circuit, and completing worst, middle, and best bench verification.

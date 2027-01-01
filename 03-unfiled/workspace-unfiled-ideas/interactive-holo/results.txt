@@ -1,0 +1,67 @@
+Interactive holo gap model (all lines: worst | normal | best)
+lambda at 40 kHz, c=343 m/s = 8.5750 mm [DERIVED]; half wavelength = 4.2875 mm [DERIVED]
+half wavelength at c=340 m/s = 4.2500 mm [DERIVED]  vs Pixie Dust published spacing 4.25 mm [PUBLISHED] (exact match at 340 m/s)
+
+==== GAP 1 viewing angle ====
+AIRR sectors around dome                                  1 |            2 |            4     [ASSUMED]
+Retro-image azimuth coverage (deg)                       90 |          180 |          360     [DERIVED = sectors x 90 (lower bound), cap 360]
+Capsule + laser layers coverage (deg)                   360 |          360 |          360     [PUBLISHED: volumetric, no clipping, Smalley 2018]
+NOTE: each AIRR sector needs its own source copy (image forms mirror-symmetric to the source about the beam splitter).
+
+==== GAP 2 points held and drawn (true-3D acoustic layer) ====
+Dome radius (m)                                         0.1 |         0.15 |          0.3     [ASSUMED]
+Half-dome area (m2)                                  0.0628 |       0.1414 |       0.5655     [DERIVED]
+Transducers at 10 mm pitch                              628 |         1413 |         5654     [DERIVED, 1 cm transducers PUBLISHED]
+Emitters per held particle (Marzo 512/25)             20.48 |        20.48 |        20.48     [DERIVED]
+Independently held capsules (static)                     10 |           25 |          276     worst=10 Hirayama 2022 photo [PUBLISHED], normal=25 Marzo 2019 [PUBLISHED], best=scaled [MODELED]
+Pitch 10 mm vs Nyquist half wavelength 4.2875 mm -> array is 2.332x coarser than Nyquist [DERIVED]; Marzo 2019 says max force needs Nyquist sampling [PUBLISHED]
+Trap scan speed (m/s)                                  0.72 |        2.235 |         3.75     worst/best [PUBLISHED], normal [DERIVED midpoint]
+Required refresh (Hz)                                    90 |           30 |           10     worst [PUBLISHED] normal [ASSUMED] best [PUBLISHED]
+Voxels per frame, scanning all traps                  18.66 |        434.4 |    2.414e+04     [MODELED] = N x v x T / half-wavelength
+Voxels per frame, SAME scan, 30 Hz                    55.98 |        434.4 |         8047     [MODELED]
+Movie-class target voxels                             10000 |        10000 |        10000     [ASSUMED]
+Shortfall factor vs target (scan)                     535.9 |        23.02 |       0.4143     [MODELED]
+Shortfall factor vs target (static)                    1000 |          400 |        36.23     [DERIVED]
+Half-dome volume (cm3)                                 2094 |         7069 |    5.655e+04     [DERIVED]
+Published volumes: OTD typically 1 cm3 and target >100 cm3 (Rogers and Smalley 2021); MATD arrays 16 x 16, 24 cm apart (Hirayama 2019).
+
+==== GAP 3 laser plasma filler only (duty, power, noise) ====
+Filler fraction phi                                     0.5 |          0.1 |         0.01     [ASSUMED]
+Laser-only pulses/s (1000 voxels, 30 Hz)              30000 |        30000 |        30000     [DERIVED], System A max 1000/s, B max 200000/s [PUBLISHED]
+Filler pulses/s                                       15000 |         3000 |          300     [MODELED]
+System A (1 kHz) can do it?                              no |           no |          yes     [DERIVED]
+System B (200 kHz) can do it?                           yes |          yes |          yes     [DERIVED]
+Avg power laser-only, B pulses (W)                      1.5 |          1.5 |          1.5     [DERIVED]
+Avg power filler-only, B pulses (W)                    0.75 |         0.15 |        0.015     [MODELED]
+Avg power filler-only, A pulses (W)                       3 |          0.6 |         0.06     [MODELED] (A cannot reach worst/normal rates)
+Laser duty reduction factor 1/phi                         2 |           10 |          100     [MODELED]
+Noise change vs laser-only (dB), power ~ rate         -3.01 |          -10 |          -20     [ASSUMED scaling]
+Published noise: max 77.2 dB SPL at 20 mm, 40 fs pulses, background 55.7 dB SPL (Ochiai 2016). Published: 5 or more simultaneous voxels not visible; max 4.
+Published skin test: up to 2000 shots at 1 W no heat damage to leather; longer shows heat effects around holes; ns laser burned leather within 100 ms.
+
+==== GAP 4 brightness / color in a lit room ====
+AIRR efficiency (% of source)                          16.7 |         32.6 |         41.9     [PUBLISHED]
+Floating image luminance (cd/m2)                         80 |        156.2 |        200.7     worst [PUBLISHED], others [DERIVED] by scaling efficiency
+Wall luminance at 300 lux (cd/m2)                     47.75 |        47.75 |        47.75     [DERIVED], 300 lux and rho 0.5 [ASSUMED]
+Contrast factor wanted over wall                        3.0 |          2.0 |          1.0     [ASSUMED]
+Illuminance on capsule needed (lux)                     500 |        333.3 |        166.7     [MODELED] L=rho*E/pi, rho 0.9 [ASSUMED]
+LED flux to light dome cross-section (lm)             15.71 |        23.56 |        47.12     [MODELED]
+Retro image vs wall luminance ratio                    1.68 |         3.27 |          4.2     [DERIVED]
+
+==== GAP 5 alignment and sync across the three layers ====
+eye resolves ~0.1454 mm at 0.5 m (1 arcmin) [NOMINAL/DERIVED]
+eye resolves ~0.2909 mm at 1.0 m (1 arcmin) [NOMINAL/DERIVED]
+eye resolves ~0.5818 mm at 2.0 m (1 arcmin) [NOMINAL/DERIVED]
+Layer time skew (ms)                                   33.3 |            5 |        0.025     worst/normal [ASSUMED], best = 1/40 kHz [DERIVED]
+Image offset for hand moving 0.5 m/s (mm)             16.65 |          2.5 |       0.0125     [DERIVED]
+Static registration error (mm)                          6.0 |          0.5 |          0.1     worst 6 mm LED pitch / normal 0.5 mm [PUBLISHED]; best [ASSUMED]
+Looks doubled at 1 m if > (mm)                       0.2909 |       0.2909 |       0.2909     [DERIVED]
+Doubled at 1 m?                                         yes |          yes |           no     [DERIVED]
+
+==== GAP 6 touch latency (finger -> response) ====
+Sense (ms)                                            16.67 |        8.333 |            1     [ASSUMED] 60 fps / 120 fps / 1 kHz sensor
+Compute + trap update (ms)                               15 |           15 |          0.1     worst/normal [PUBLISHED 15 ms LeviCursor], best [DERIVED]
+Display refresh wait (ms)                               100 |        33.33 |        11.11     [DERIVED] 0.1 s POV / 30 Hz / 90 Hz
+Total finger-to-light (ms)                            131.7 |        56.67 |        12.21     [MODELED]
+Acoustic trap update period at 40 kHz = 25 us [DERIVED, MATD hardware rate 40 kHz PUBLISHED]. Haptic: 250 Hz modulation, 25% duty, >150 dB SPL focus, 10 kHz update [PUBLISHED].
+Hand in field: earlier work kept hands >= 20 mm from content [PUBLISHED, TipTrap text]; TipTrap makes traps 2.1 mm below fingertips [PUBLISHED].

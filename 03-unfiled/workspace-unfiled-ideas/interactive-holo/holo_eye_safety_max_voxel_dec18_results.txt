@@ -1,0 +1,185 @@
+HOLO EYE-SAFETY, MAX-VOXEL AND ALIGNMENT PASS - Dec 18, 2026 (PRIVATE, UNFILED)
+
+==== 1. LASER EYE SAFETY ====
+7 mm limiting aperture area = 0.38485 cm2 [DERIVED; 7 mm PUBLISHED ANSI Z136.1-2014 Table 8a]
+System A focal cross-section 2e-7 cm2 [PUBLISHED] -> equivalent circular focal diameter wf = 5.046 um [DERIVED]
+
+-- Single-pulse limits and ratios (whole pulse energy into a 7 mm pupil = worst case, beam narrower than 7 mm) --
+laser                           tp      Q(J) |    ANSI H  ANSI Q_ap    Q/ANSI |  IEC Q_AEL     Q/IEC
+A_800nm_40fs                 4e-14    0.0002 |     4e-08  1.539e-08 1.299e+04 |   1.52e-08 1.316e+04
+B_1045nm_269fs_50uJ       2.69e-13     5e-05 |     1e-07  3.848e-08      1299 |    3.8e-08      1316
+B_as_asked_40fs_50uJ         4e-14     5e-05 |     4e-08  1.539e-08      3248 |   1.52e-08      3289
+VIS_532nm_40fs_50uJ          4e-14     5e-05 |     4e-08  1.539e-08      3248 |   1.52e-08      3289
+ANSI Q_ap = ANSI radiant-exposure MPE x 7 mm aperture area [DERIVED]. IEC Q_AEL is already energy through the aperture [PUBLISHED].
+
+-- Average-power limits and pulse-train rules --
+A_800nm_40fs             IEC Class 1 avg AEL = 0.0006181 W ; ANSI avg MPE in 7 mm = 0.0006099 W ; IEC single-pulse-in-train floor (C5=0.4) = 6.08e-09 J ; Q/that = 3.289e+04
+    average-power ratio vs IEC Class 1 avg AEL: 0.015 W -> 24.27x, 0.15 W -> 242.7x, 0.75 W -> 1213x
+B_1045nm_269fs_50uJ      IEC Class 1 avg AEL = 0.00191 W ; ANSI avg MPE in 7 mm = 0.001885 W ; IEC single-pulse-in-train floor (C5=0.4) = 1.52e-08 J ; Q/that = 3289
+    average-power ratio vs IEC Class 1 avg AEL: 0.015 W -> 7.853x, 0.15 W -> 78.53x, 0.75 W -> 392.6x
+B_as_asked_40fs_50uJ     IEC Class 1 avg AEL = 0.00191 W ; ANSI avg MPE in 7 mm = 0.001885 W ; IEC single-pulse-in-train floor (C5=0.4) = 6.08e-09 J ; Q/that = 8224
+    average-power ratio vs IEC Class 1 avg AEL: 0.015 W -> 7.853x, 0.15 W -> 78.53x, 0.75 W -> 392.6x
+VIS_532nm_40fs_50uJ      IEC Class 1 avg AEL = 0.00039 W ; ANSI avg MPE in 7 mm = 0.0003848 W ; IEC single-pulse-in-train floor (C5=0.4) = 6.08e-09 J ; Q/that = 8224
+    average-power ratio vs IEC Class 1 avg AEL: 0.015 W -> 38.46x, 0.15 W -> 384.6x, 0.75 W -> 1923x
+Pulse-train note: the task's N^(-0.25) factor applies in ANSI 2014 only to extended sources (alpha > 5 mrad) with pulse
+durations > 5 us; for ultrashort pulses ANSI Cp = 1.0. IEC 2014 uses C5 = 5 N^-0.25 (floor 0.4) only when N > 600 for
+pulses <= Ti. Either way the single-pulse rule dominates here because each 50 uJ pulse is far above the single-pulse limit.
+
+-- Direct-beam NOHD (ANSI range equation, focused beam, measured from the focal point) --
+NOHD = (1/phi) x (sqrt(1.27 x Q / H_MPE) - a) with a = 0 at the focus [PUBLISHED form ANSI Z136.1-2014 Eq. B.51]
+A_800nm_40fs             full-angle divergence phi = 0.3171 rad = 18.17 deg (wf 5.046 um [DERIVED from PUBLISHED focal area, ASSUMED same for B])
+    single-pulse NOHD: ANSI 2.513 m ; IEC-equivalent 2.529 m
+    average-power NOHD ANSI: 0.015 W -> 0.1093 m, 0.15 W -> 0.3458 m, 0.75 W -> 0.7732 m
+    average-power NOHD IEC : 0.015 W -> 0.1086 m, 0.15 W -> 0.3435 m, 0.75 W -> 0.7681 m
+B_1045nm_269fs_50uJ      full-angle divergence phi = 0.4142 rad = 23.73 deg (wf 5.046 um [DERIVED from PUBLISHED focal area, ASSUMED same for B])
+    single-pulse NOHD: ANSI 0.6084 m ; IEC-equivalent 0.6123 m
+    average-power NOHD ANSI: 0.015 W -> 0.04762 m, 0.15 W -> 0.1506 m, 0.75 W -> 0.3367 m
+    average-power NOHD IEC : 0.015 W -> 0.0473 m, 0.15 W -> 0.1496 m, 0.75 W -> 0.3345 m
+B_as_asked_40fs_50uJ     full-angle divergence phi = 0.4142 rad = 23.73 deg (wf 5.046 um [DERIVED from PUBLISHED focal area, ASSUMED same for B])
+    single-pulse NOHD: ANSI 0.962 m ; IEC-equivalent 0.9681 m
+    average-power NOHD ANSI: 0.015 W -> 0.04762 m, 0.15 W -> 0.1506 m, 0.75 W -> 0.3367 m
+    average-power NOHD IEC : 0.015 W -> 0.0473 m, 0.15 W -> 0.1496 m, 0.75 W -> 0.3345 m
+VIS_532nm_40fs_50uJ      full-angle divergence phi = 0.2108 rad = 12.08 deg (wf 5.046 um [DERIVED from PUBLISHED focal area, ASSUMED same for B])
+    single-pulse NOHD: ANSI 1.89 m ; IEC-equivalent 1.902 m
+    average-power NOHD ANSI: 0.015 W -> 0.207 m, 0.15 W -> 0.6546 m, 0.75 W -> 1.464 m
+    average-power NOHD IEC : 0.015 W -> 0.2056 m, 0.15 W -> 0.6503 m, 0.75 W -> 1.454 m
+
+-- Plasma emission / scattered laser light (diffuse) --
+Irradiance at distance r from an isotropic emitter = E_emit / (4 pi r^2); NOHD_diffuse = sqrt(E_emit / (4 pi H_MPE)) [MODELED]
+A_800nm_40fs:
+    plasma glow fraction 1e-06 [ASSUMED]: emitted 2e-10 J, diffuse NOHD 0.0001995 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 4.03e-06, 0.25 m -> 6.45e-07, 0.5 m -> 1.61e-07
+    plasma glow fraction 1e-04 [ASSUMED]: emitted 2e-08 J, diffuse NOHD 0.001995 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 0.000403, 0.25 m -> 6.45e-05, 0.5 m -> 1.61e-05
+    plasma glow fraction 1e-02 [ASSUMED]: emitted 2e-06 J, diffuse NOHD 0.01995 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 0.0403, 0.25 m -> 0.00645, 0.5 m -> 0.00161
+    scattered/forward laser fraction 0.5 [ASSUMED]: isotropic diffuse NOHD 0.141 m; beam-like forward NOHD 1.777 m; isotropic pupil ratio vs IEC: 0.1 m -> 2.01, 0.25 m -> 0.322, 0.5 m -> 0.0806
+    scattered/forward laser fraction 0.1 [ASSUMED]: isotropic diffuse NOHD 0.06308 m; beam-like forward NOHD 0.7948 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.403, 0.25 m -> 0.0645, 0.5 m -> 0.0161
+    scattered/forward laser fraction 0.01 [ASSUMED]: isotropic diffuse NOHD 0.01995 m; beam-like forward NOHD 0.2513 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.0403, 0.25 m -> 0.00645, 0.5 m -> 0.00161
+B_1045nm_269fs_50uJ:
+    plasma glow fraction 1e-06 [ASSUMED]: emitted 5e-11 J, diffuse NOHD 6.308e-05 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 1.01e-06, 0.25 m -> 1.61e-07, 0.5 m -> 4.03e-08
+    plasma glow fraction 1e-04 [ASSUMED]: emitted 5e-09 J, diffuse NOHD 0.0006308 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 0.000101, 0.25 m -> 1.61e-05, 0.5 m -> 4.03e-06
+    plasma glow fraction 1e-02 [ASSUMED]: emitted 5e-07 J, diffuse NOHD 0.006308 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 0.0101, 0.25 m -> 0.00161, 0.5 m -> 0.000403
+    scattered/forward laser fraction 0.5 [ASSUMED]: isotropic diffuse NOHD 0.0446 m; beam-like forward NOHD 0.4302 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.201, 0.25 m -> 0.0322, 0.5 m -> 0.00806
+    scattered/forward laser fraction 0.1 [ASSUMED]: isotropic diffuse NOHD 0.01995 m; beam-like forward NOHD 0.1924 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.0403, 0.25 m -> 0.00645, 0.5 m -> 0.00161
+    scattered/forward laser fraction 0.01 [ASSUMED]: isotropic diffuse NOHD 0.006308 m; beam-like forward NOHD 0.06084 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.00403, 0.25 m -> 0.000645, 0.5 m -> 0.000161
+B_as_asked_40fs_50uJ:
+    plasma glow fraction 1e-06 [ASSUMED]: emitted 5e-11 J, diffuse NOHD 9.974e-05 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 1.01e-06, 0.25 m -> 1.61e-07, 0.5 m -> 4.03e-08
+    plasma glow fraction 1e-04 [ASSUMED]: emitted 5e-09 J, diffuse NOHD 0.0009974 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 0.000101, 0.25 m -> 1.61e-05, 0.5 m -> 4.03e-06
+    plasma glow fraction 1e-02 [ASSUMED]: emitted 5e-07 J, diffuse NOHD 0.009974 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 0.0101, 0.25 m -> 0.00161, 0.5 m -> 0.000403
+    scattered/forward laser fraction 0.5 [ASSUMED]: isotropic diffuse NOHD 0.07052 m; beam-like forward NOHD 0.6802 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.504, 0.25 m -> 0.0806, 0.5 m -> 0.0201
+    scattered/forward laser fraction 0.1 [ASSUMED]: isotropic diffuse NOHD 0.03154 m; beam-like forward NOHD 0.3042 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.101, 0.25 m -> 0.0161, 0.5 m -> 0.00403
+    scattered/forward laser fraction 0.01 [ASSUMED]: isotropic diffuse NOHD 0.009974 m; beam-like forward NOHD 0.0962 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.0101, 0.25 m -> 0.00161, 0.5 m -> 0.000403
+VIS_532nm_40fs_50uJ:
+    plasma glow fraction 1e-06 [ASSUMED]: emitted 5e-11 J, diffuse NOHD 9.974e-05 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 1.01e-06, 0.25 m -> 1.61e-07, 0.5 m -> 4.03e-08
+    plasma glow fraction 1e-04 [ASSUMED]: emitted 5e-09 J, diffuse NOHD 0.0009974 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 0.000101, 0.25 m -> 1.61e-05, 0.5 m -> 4.03e-06
+    plasma glow fraction 1e-02 [ASSUMED]: emitted 5e-07 J, diffuse NOHD 0.009974 m; pupil ratio vs visible IEC Class 1: 0.1 m -> 0.0101, 0.25 m -> 0.00161, 0.5 m -> 0.000403
+    scattered/forward laser fraction 0.5 [ASSUMED]: isotropic diffuse NOHD 0.07052 m; beam-like forward NOHD 1.336 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.504, 0.25 m -> 0.0806, 0.5 m -> 0.0201
+    scattered/forward laser fraction 0.1 [ASSUMED]: isotropic diffuse NOHD 0.03154 m; beam-like forward NOHD 0.5976 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.101, 0.25 m -> 0.0161, 0.5 m -> 0.00403
+    scattered/forward laser fraction 0.01 [ASSUMED]: isotropic diffuse NOHD 0.009974 m; beam-like forward NOHD 0.189 m; isotropic pupil ratio vs IEC: 0.1 m -> 0.0101, 0.25 m -> 0.00161, 0.5 m -> 0.000403
+Plasma glow is broadband and incoherent, so laser limits are only a conservative cross-check; IEC 62471 lamp limits govern glow.
+Isotropic scattering is an estimate [ASSUMED]. Specular reflections from capsules, beads, glass or beam splitters keep beam-like
+radiance, so the beam-like forward NOHD is the relevant scattered-light figure for mirror-like surfaces.
+
+-- Enclosure: attenuation needed so accessible emission is <= IEC Class 1 --
+A_800nm_40fs             single pulse needs >= 1.316e+04x (41.19 dB); avg 0.015 W needs >= 24.27x (13.85 dB); avg 0.15 W needs >= 242.7x (23.85 dB); avg 0.75 W needs >= 1213x (30.84 dB)
+B_1045nm_269fs_50uJ      single pulse needs >= 1316x (31.19 dB); avg 0.015 W needs >= 7.853x (8.95 dB); avg 0.15 W needs >= 78.53x (18.95 dB); avg 0.75 W needs >= 392.6x (25.94 dB)
+B_as_asked_40fs_50uJ     single pulse needs >= 3289x (35.17 dB); avg 0.015 W needs >= 7.853x (8.95 dB); avg 0.15 W needs >= 78.53x (18.95 dB); avg 0.75 W needs >= 392.6x (25.94 dB)
+VIS_532nm_40fs_50uJ      single pulse needs >= 3289x (35.17 dB); avg 0.015 W needs >= 38.46x (15.85 dB); avg 0.15 W needs >= 384.6x (25.85 dB); avg 0.75 W needs >= 1923x (32.84 dB)
+
+-- Access-panel / interlock latency: pulses and energy delivered before the beam stops --
+rep     1000 Hz, latency  0.025 ms ->    0.025 pulses, 1.25e-06 J (50 uJ), 5e-06 J (0.2 mJ) [DERIVED]
+rep     1000 Hz, latency      1 ms ->        1 pulses, 5e-05 J (50 uJ), 0.0002 J (0.2 mJ) [DERIVED]
+rep     1000 Hz, latency     17 ms ->       17 pulses, 0.00085 J (50 uJ), 0.0034 J (0.2 mJ) [DERIVED]
+rep   200000 Hz, latency  0.025 ms ->        5 pulses, 0.00025 J (50 uJ), 0.001 J (0.2 mJ) [DERIVED]
+rep   200000 Hz, latency      1 ms ->      200 pulses, 0.01 J (50 uJ), 0.04 J (0.2 mJ) [DERIVED]
+rep   200000 Hz, latency     17 ms ->     3400 pulses, 0.17 J (50 uJ), 0.68 J (0.2 mJ) [DERIVED]
+Ochiai 2016 shut off plasma within one 60 Hz frame (17 ms) on touch [PUBLISHED]; that is 17x slower than 1 ms.
+
+-- Architecture B: visible RGB LED / micro-projector illumination of capsules, AIRR floats the copy --
+worst   LED flux 15.71 lm / 100 lm/W = 0.1571 W optical; pupil power isotropic upper bound at 0.5 m = 1.924e-06 W (0.004934 x IEC Class 1 0.39 mW); from image luminance 80 cd/m2 -> pupil 4.739e-09 W (1.215e-05 x)
+normal  LED flux 23.56 lm / 150 lm/W = 0.1571 W optical; pupil power isotropic upper bound at 0.5 m = 1.924e-06 W (0.004934 x IEC Class 1 0.39 mW); from image luminance 156.2 cd/m2 -> pupil 6.168e-09 W (1.581e-05 x)
+best    LED flux 47.12 lm / 200 lm/W = 0.2356 W optical; pupil power isotropic upper bound at 0.25 m = 1.155e-05 W (0.0296 x IEC Class 1 0.39 mW); from image luminance 200.7 cd/m2 -> pupil 2.378e-08 W (6.098e-05 x)
+LEDs are incoherent, so the laser standard does not strictly govern them; lamp standard IEC 62471 is the usual route [PUBLISHED scope].
+Comparing LED pupil power to the laser Class 1 AEL is a conservative cross-check only [MODELED].
+Caveat: a laser-based micro-projector inside the cavity is still a laser source and needs the same enclosure logic.
+
+==== 2. MAX-VOXEL SCALING ====
+ISO 9613-1 check at 100 kHz, 20 C, 50% RH: 3.28 dB/m (reference value 3.28 dB/m); h = 1.153 %, frO = 35414 Hz, frN = 331.85 Hz
+ f (kHz)  lambda mm  lam/2 mm  voxel pitch mm  alpha dB/m  loss 0.15 m dB  loss 0.30 m dB  loss 0.60 m dB  range to 6 dB m
+      40     8.5750    4.2875          4.2875       1.318          0.1977          0.3955          0.7909            4.552
+      80     4.2875    2.1437          2.1437       2.606          0.3909          0.7818           1.564            2.302
+     120     2.8583    1.4292          1.5000       4.043          0.6064           1.213           2.426            1.484
+voxel pitch = max(lambda/2, capsule diameter 1.5 mm [PUBLISHED]); attenuation = ISO 9613-1 at 20 C, 50% RH [DERIVED].
+humidity sensitivity RH 20%: 40 kHz 0.7832 dB/m, 80 kHz 1.577 dB/m, 120 kHz 2.861 dB/m
+humidity sensitivity RH 80%: 40 kHz 1.232 dB/m, 80 kHz 3.096 dB/m, 120 kHz 4.922 dB/m
+Nyquist element pitch = lambda/2: 40 kHz 4.287 mm, 80 kHz 2.144 mm, 120 kHz 1.429 mm; baseline uses 10 mm transducers [PUBLISHED MA40S4S 1 cm dia], so higher frequency needs smaller elements.
+
+Baseline voxels/frame (results.txt GAP 2): worst 18.66 | normal 434.4 | best 2.414e+04
+
+-- Parallel zones: 3-6 outer prism spheres + centre hub, each sphere = one two-sided trap cell --
+worst   40 kHz, 0 outer + centre = 1 zone cells, cell radius 0.1 m, transducers/cell 628.3, traps/cell 10, traps total 10; neighbour isolation 12.44 dB vs 20.0 dB threshold [ASSUMED] -> independent by distance alone: no
+normal  40 kHz, 4 outer + centre = 5 zone cells, cell radius 0.075 m, transducers/cell 353.4, traps/cell 17.26, traps total 86.29; neighbour isolation 12.34 dB vs 20.0 dB threshold [ASSUMED] -> independent by distance alone: no
+best    80 kHz, 6 outer + centre = 7 zone cells, cell radius 0.15 m, transducers/cell 1414, traps/cell 69.03, traps total 483.2; neighbour isolation 13.21 dB vs 20.0 dB threshold [ASSUMED] -> independent by distance alone: no
+Isolation by distance alone is weak; independence needs acoustic baffles/absorbers between cells, different drive frequencies
+per cell, or time-interleaving (which removes the parallel gain). Not demonstrated [OPEN].
+
+-- Step table, POV scanning mode (acoustic true-3D voxels/frame) --
+step                                               |      worst |     normal |       best
+S0 baseline: 40 kHz, one array, frame 1/refresh    |      18.66 |      434.4 |  2.414e+04
+S1 + afterglow window max(1/refresh, tau)          |      18.66 |      434.4 |  2.414e+04
+S2 + frequency lever                               |      18.66 |      434.4 |  4.828e+04
+S3 + parallel zone cells                           |      18.66 |       1499 |  8.453e+04
+S4 + change-only updates                           |      37.32 |       7497 |  1.691e+06
+
+-- Static-lattice mode (capsules parked and lit; voxel = capsule) --
+case    capsules loaded  simul lit  traps total  static voxels  lattice sites
+worst              1000        250           10             10      2.657e+04
+normal             2000       1000        86.29          86.29      8.969e+04
+best               6000       6000        483.2          483.2       5.74e+06
+Static mode is limited by independently controllable traps, not by lattice sites: published independent control is
+25 particles with 512 emitters [PUBLISHED Marzo 2019]. Capsule counts loaded are [ASSUMED].
+
+-- Hybrid: acoustic foreground + AIRR background resolvable elements --
+worst   AIRR blur 0.7624 mm -> background 5.405e+04 resolvable elements; POV acoustic 37.32 (without change-only 18.66); static acoustic 10; effective POV+AIRR 5.409e+04; effective static+AIRR 5.406e+04; refresh 90 Hz; brightness 80 cd/m2
+normal  AIRR blur 1.313 mm -> background 4.098e+04 resolvable elements; POV acoustic 7497 (without change-only 1499); static acoustic 86.29; effective POV+AIRR 4.847e+04; effective static+AIRR 4.106e+04; refresh 30 Hz; brightness 156.2 cd/m2
+best    AIRR blur 5.193 mm -> background 1.049e+04 resolvable elements; POV acoustic 1.691e+06 (without change-only 8.453e+04); static acoustic 483.2; effective POV+AIRR 1.701e+06; effective static+AIRR 1.097e+04; refresh 10 Hz; brightness 200.7 cd/m2
+AIRR background elements are 2.5D floating pixels with limited parallax (AIRR image is a mirror copy of a source),
+not true 360-degree volumetric voxels; counting them as 'effective voxels' mixes two different kinds of detail.
+
+-- Normal-case acoustic POV: what reaches 10,000 --
+normal  40 kHz single array: 434.4 without change-only, 2172 with change-only (0.2 change fraction [ASSUMED])
+normal  40 kHz zone cells: 1499 without change-only, 7497 with change-only (0.2 change fraction [ASSUMED])
+normal  80 kHz single array: 868.8 without change-only, 4344 with change-only (0.2 change fraction [ASSUMED])
+normal  80 kHz zone cells: 2999 without change-only, 1.499e+04 with change-only (0.2 change fraction [ASSUMED])
+normal 120 kHz single array: 1242 without change-only, 6208 with change-only (0.2 change fraction [ASSUMED])
+normal 120 kHz zone cells: 4286 without change-only, 2.143e+04 with change-only (0.2 change fraction [ASSUMED])
+normal 40 kHz with zone cells needs change fraction <= 0.1499 to reach 10,000 [DERIVED]
+normal 80 kHz with zone cells needs change fraction <= 0.2999 to reach 10,000 [DERIVED]
+
+-- Scan dynamics check: acceleration on a tight turn of radius = one voxel pitch --
+worst   pitch 4.287 mm, speed 0.72 m/s, dwell 5.955 ms, turn acceleration at radius = pitch 120.9 m/s2 = 12.33 g [MODELED]
+normal  pitch 4.287 mm, speed 2.235 m/s, dwell 1.918 ms, turn acceleration at radius = pitch 1165 m/s2 = 118.8 g [MODELED]
+best    pitch 2.144 mm, speed 3.75 m/s, dwell 0.5717 ms, turn acceleration at radius = pitch 6560 m/s2 = 668.7 g [MODELED]
+Published: particle dynamics are nonlinear and distort the image, more at higher speed [PUBLISHED Fushimi 2019].
+
+==== 3. THREE-LAYER ALIGNMENT AND SYNC BUDGET ====
+Doubling limits (1 arcmin): 0.5 m -> 0.1454 mm ; 1.0 m -> 0.2909 mm [NOMINAL/DERIVED]
+AIRR worst   element 0.4 mm: geometric blur ~0.4 mm, diffraction blur 2.44 L lambda/d = 0.649 mm at L=0.20 m, combined 0.7624 mm [MODELED]
+AIRR normal  element 0.2 mm: geometric blur ~0.2 mm, diffraction blur 2.44 L lambda/d = 1.298 mm at L=0.20 m, combined 1.313 mm [MODELED]
+AIRR best    element 0.05 mm: geometric blur ~0.05 mm, diffraction blur 2.44 L lambda/d = 5.192 mm at L=0.20 m, combined 5.193 mm [MODELED]
+Beam splitter worst   tilt 1000 urad, object distance 0.3 m -> lateral shift 0.6 mm [MODELED, shift = 2 L theta]
+Beam splitter normal  tilt 250 urad, object distance 0.2 m -> lateral shift 0.1 mm [MODELED, shift = 2 L theta]
+Beam splitter best    tilt 50 urad, object distance 0.2 m -> lateral shift 0.02 mm [MODELED, shift = 2 L theta]
+
+case     acoustic  AIRR reg  BS shift  static RSS  skew ms  dyn 0.5m/s  total RSS  total lin  <0.2909@1m  <0.1454@0.5m
+worst         0.5       0.5       0.6      0.9274     33.3       16.65      16.68      18.25       no/no         no/no
+normal        0.5      0.15       0.1      0.5315        5         2.5      2.556       3.25       no/no         no/no
+best         0.05      0.03      0.02     0.06164    0.025      0.0125     0.0629     0.1125     yes/yes       yes/yes
+Columns 'yes/no' show RSS / linear (worst-case sum).
+
+-- Required hardware spec (linear-sum budget, 4 equal shares) --
+at 0.5 m: limit 0.1454 mm, per-term share 0.0364 mm -> skew <= 72.72 us (2.909 ticks of 25 us at 40 kHz), beam-splitter tilt <= 90.9 urad, acoustic jitter <= 0.0364 mm, AIRR registration <= 0.0364 mm
+at 1.0 m: limit 0.2909 mm, per-term share 0.0727 mm -> skew <= 145.4 us (5.818 ticks of 25 us at 40 kHz), beam-splitter tilt <= 181.8 urad, acoustic jitter <= 0.0727 mm, AIRR registration <= 0.0727 mm
+
+Blur limits sharpness, but registration uses the centroid, whose uncertainty falls as blur / sqrt(signal).
+worst   AIRR blur 0.7624 mm -> centroid to 0.0364 mm needs about 439.6 independent signal units (photons/frames) [MODELED]
+normal  AIRR blur 1.313 mm -> centroid to 0.0364 mm needs about 1305 independent signal units (photons/frames) [MODELED]
+best    AIRR blur 5.193 mm -> centroid to 0.0364 mm needs about 2.039e+04 independent signal units (photons/frames) [MODELED]

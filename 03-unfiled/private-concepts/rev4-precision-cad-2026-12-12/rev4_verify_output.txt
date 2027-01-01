@@ -1,0 +1,79 @@
+# Rev 4 unified precision verification (private concept, screening level)
+Tags: [PUBLISHED] [MODELED] [DERIVED] [ASSUMED]. Inputs: locked Rev 3 spec JSON, flipped-hex sweep JSON, hybrid grip JSON.
+
+## 1A. Console: hex-base flare-to-taper bipyramid frustum
+- [PASS] Base flat-to-flat: apothem 159.349 mm, flat-to-flat 318.697 mm vs 318.697 mm locked; across-corners 368.000 mm [DERIVED] [DERIVED]
+- [PASS] Waist flat-to-flat: waist at 50.0 mm (1.969 in): apothem 166.376 mm, flat-to-flat 332.751 mm, overhang 7.027 mm per side vs 332.75 and +7.03 [DERIVED from 8.0 deg; sim JSON 332.751] [DERIVED]
+- [PASS] Crown inward angle: crown 35.2858 deg from vertical from waist apothem 166.376 to top apothem 95.609 over 100.0 mm; top flat-to-flat 191.218 mm [DERIVED; sim JSON 35.2858] [DERIVED]
+- [PASS] Envelope volume (closed form): exact frustum sum 10.6834 L vs sim integral 10.6834 L; Hex Cupola envelope 8.6201 L [DERIVED] [DERIVED]
+- [PASS] Usable internal volume: 8.1925 L vs Hex Cupola 6.3228 L = +29.57% (target +29.6%, 8.192 L) [MODELED, wall 5.0, slab 20.0, roof 3.0 mm assumed] [MODELED]
+- [PASS] Tip stability: mass-weighted tip 77.095 deg (target 77.095); uniform-CG tip 68.463 deg; zCG mass-weighted 36.509 mm; Cupola mass-weighted 77.102 deg [MODELED, masses assumed] [MODELED]
+
+### Fan-curve RPM and P-Q balancing (explicit solve, <= 30.0 dBA)
+- Baseline (all five fans at one speed ratio 0.7707): top 140 mm -6.083 CFM (reverse), rear each 15.964 CFM, total 41.808 CFM, plenum -13.189 Pa, dT300 57.476 C [MODELED]; reproduces the earlier -6.08 CFM flag
+- MATCHED SPLIT, adopted (92 mm class shared, all four exhaust fans >= +3.0 CFM): front+rear 92 mm ratio 0.7546 (1887 RPM), top 140 mm ratio 0.8502 (1190 RPM), noise 30.000 dBA; top +18.481 CFM, rear each +8.052 CFM x3, total 42.637 CFM (0.02012 m3/s), plenum -15.068 Pa, dP 12.872 Pa (chin 9.324, fin 3.501, shell 0.047); dT 300 W 57.334 C, 220 W 42.045 C [MODELED; RPM uses ASSUMED max 2500 / 1400]
+- Unconstrained 2-variable thermal best (for reference): front+rear 92 mm ratio 0.7550 (1888 RPM), top 140 mm ratio 0.8486 (1188 RPM), noise 30.000 dBA; top +18.012 CFM, rear each +8.208 CFM x3, total 42.637 CFM (0.02012 m3/s), plenum -15.051 Pa, dP 12.872 Pa (chin 9.323, fin 3.501, shell 0.047); dT 300 W 57.334 C, 220 W 42.045 C [MODELED; RPM uses ASSUMED max 2500 / 1400]
+- 3-variable best (front intake and rear 92 mm separate) leftover: front+rear 92 mm ratio 0.9800 (2450 RPM), top 140 mm ratio 0.7196 (1007 RPM), noise 30.000 dBA; top +27.462 CFM, rear each +6.252 CFM x3, total 46.220 CFM (0.02181 m3/s), plenum -9.552 Pa, dP 15.127 Pa (chin 10.956, fin 4.115, shell 0.056); dT 300 W 56.780 C, 220 W 41.638 C [MODELED; RPM uses ASSUMED max 2500 / 1400]
+- Cost versus the reverse-flow baseline: dT300 -0.142 C, total airflow +0.828 CFM [MODELED]
+- [PASS] Top 140 mm fan forward exhaust: top fan +18.481 CFM (was -6.083), noise 30.0000 dBA, all rear fans positive (8.052 CFM each) [MODELED]
+- 140 mm fan resting: shutoff head = 22.0 Pa x ratio^2; it needs to exceed the plenum suction (13.189 Pa) to flow forward, so ratio > 0.7743 at the baseline plenum [DERIVED]
+
+### Facet checks (chin intake, cartridge pocket, top fan, rear pods)
+- [FLAG] Chin as locked (z 20.0 to 64.0) vs flare facet: flare facet spans z 0 to 50.0 only; locked strip top 64.0 mm is 14.0 mm into the 35.29 deg inward crown, so it straddles the waist ridge. Only 30.0 of 44.0 mm (68.2%) sits on the 8.0 deg outward facet [DERIVED] [DERIVED]
+- [PASS] Chin relocated to z 4.0 to 48.0 (proposed fit fix): strip 140.0 x 44.0 mm projected, 44.432 mm slant height, area 62.205 cm2 slant (locked 61.6 cm2); 2.0 mm below the waist ridge, 4.0 mm above the table line; front flat width 184.649 mm at z 4.0 and 191.790 mm at z 48.0, side margin 22.325 mm each at z 4.0 [DERIVED] [DERIVED]
+- Option B if 4.0 mm table clearance is too tight: z 8.0 to 48.0 needs width 152.501 mm for 61.6 cm2 slant (facet side 185.298 mm at z 8.0) [DERIVED]
+- [PASS] Cartridge pocket depth, flush face, top fan shifted 5.0 mm rearward: horizontal depth from the outer skin at z 126.0 mm to the top-fan frame front edge (y = -57.0 mm): 55.593 mm vs 46.0 mm needed -> +9.593 mm (Rev 3 straight cupola wall gave +2.808 mm, apothem there 105.808 mm, now 112.593 mm) [DERIVED] [DERIVED]
+- [PASS] Cartridge face width and slope: front facet side 130.011 mm at z 126.0 and 136.548 mm at z 118.0; strip of slot + 2 USB-C + power needs 104.0 mm [ASSUMED part sizes]; face now leans 35.29 deg from vertical (was 23.00 deg), 8.0 mm vertical span = 9.801 mm along the face [DERIVED] [DERIVED]
+- [PASS] Top 140 mm fan opening vs crown top hex (inner apothem 90.609 mm): round 140 mm swept opening (radius 70.0 mm, 72.0 mm frame half) centered y = +15.0 mm: worst overshoot -3.609 mm for the 72.0 mm circle; square 144 mm frame corners overshoot +15.245 mm (positive means outside the inner wall) [DERIVED; crown top hex unchanged from the locked cupola top] [DERIVED]
+- [PASS] Chin-to-fin and fin ring vs flared wall: fin ring spans z 25.6 to 85.3 mm, radius 75.0 mm; wall apothem at fin base 162.947 mm and at fin top 141.367 mm, gap to ring >= 61.367 mm [DERIVED] [DERIVED]
+- [FLAG] Rev 3 vertical pod plane vs new waist ridge: Rev 3 pod outer plane 165.986 mm from center (base apothem 159.349 + 6.637) vs waist ridge apothem 166.376 mm: the ridge would stand +0.390 mm outside the pod face near z 50.0, so the Rev 3 pod plane no longer clears the flare [DERIVED] [DERIVED]
+- [PASS] Rev 4 vertical pod plane (proposed): pod outer plane moved to 168.000 mm (waist apothem 166.376 + 1.624 mm proud at the ridge, overhang 8.651 mm beyond the base vs 6.637 mm in Rev 3) [DERIVED] [DERIVED]
+- Rear pod plane 168.000 mm vs wall apothem at z 18.0: wall 161.878 mm, pod stands 6.122 mm proud [DERIVED]
+- Rear pod plane 168.000 mm vs wall apothem at z 58.0: wall 160.714 mm, pod stands 7.286 mm proud [DERIVED]
+- Rear pod plane 168.000 mm vs wall apothem at z 104.0: wall 128.162 mm, pod stands 39.838 mm proud [DERIVED]
+- Pod note: vertical pods centered at fan height z 58.0 now stand 7.286 mm proud of the wall (Rev 3 straight wall 31.283 mm at that height with a 165.986 mm plane); the pod skirt shrinks because the flared wall sits closer to the pod plane [DERIVED]
+
+## 1B. Controller: inverted-V handle-grip Morph controller
+- [PASS] Inputs total: 2 triggers + 2 bumpers + 16 ring buttons (2 x 8) + 8 satin-nickel grip buttons (4 per grip) + 4 under-stick utility = 32; thumbsticks non-clickable, rigid Z (L3/R3 mapped to grip/ring) [PUBLISHED locked by project, DERIVED count] [DERIVED]
+- [PASS] Arch turn: (100.0 - 80.0)/2 = 10.0 mm lateral per side over the 45.0 mm bridge rise [ASSUMED rise] -> 12.5288 deg per side (sweep JSON 12.5288 deg), rake 19.0 deg, stick spacing 80.0 mm, mid-grip c/c 100.0 mm [DERIVED]
+- [PASS] Ring clearance between pods: ring outer radius 29.75 mm, raised rim edge 31.4 mm; rim-to-rim gap between the two pods 17.2 mm (80.0 - 2 x 31.4); swept stick radius 12.5 mm inside inner ring radius 17.75 mm leaves 5.25 mm [DERIVED] [DERIVED]
+- [PASS] Ring buttons: 8 wedges per ring, 45 deg pitch, 22.5 deg rotation, 1.0 mm seams at 12-3-6-9 and the diagonals, +1.1 mm raised concave outer rim, r = 17.75 to 29.75 mm; primaries 1 gold flat-top (12-6 flats) hexagon, 2 green diamond, 3 blue bar, 4 purple circle [PUBLISHED locked spec] [PUBLISHED]
+- Small bare core: elliptical section semi-axes 12.802 (lateral) x 17.000 (fore-aft) mm, bare circumference 94.090 mm (29.950 mm equivalent diameter), sized so core + 1.5 mm thin panels = 5th-percentile optimum 31.360 mm diameter [ASSUMED fore-aft depth; DERIVED, optimum from sim formula 0.36 x hand breadth + 4.0 mm]
+- Snap-on clip wall: Medium (50th) 1.983 mm, Large (95th) 2.704 mm over core + thin panel; round practical stock 2.0 mm and 2.7 mm [DERIVED, ASSUMED snap-on wall]
+- p5 (hand breadth 76.0 mm, hand length 171.0 mm): Rev 3 124 mm grip -> 39.470 mm diam, fit 51.34, finger score 87.83 [MODELED]; Rev 4 best none + thin 1.5 -> 98.520 mm circ, 31.360 mm diam (optimum 31.360, error +0.000), fit 100.00, finger score 97.68 [MODELED]
+- p50 (hand breadth 87.0 mm, hand length 189.5 mm): Rev 3 124 mm grip -> 39.470 mm diam, fit 75.10, finger score 93.19 [MODELED]; Rev 4 best Large clip 2.7 + no panel -> 110.983 mm circ, 35.327 mm diam (optimum 35.320, error +0.007), fit 99.96, finger score 98.23 [MODELED]
+- p95 (hand breadth 91.0 mm, hand length 208.0 mm): Rev 3 124 mm grip -> 39.470 mm diam, fit 83.74, finger score 93.95 [MODELED]; Rev 4 best Large clip 2.7 + thin 1.5 -> 115.458 mm circ, 36.751 mm diam (optimum 36.760, error -0.009), fit 99.95, finger score 97.23 [MODELED]
+- [PASS] Small hand fit (5th pct): bare core + thin 1.5 mm panel hits the 5th-percentile optimum; Rev 3 124 mm grip was 8.11 mm too thick [DERIVED] [DERIVED]
+- [PASS] p50 hand fit with Medium clip 2.0 + thin panel: 111.066 mm circumference, diameter error +0.033 mm vs optimum, grip fit 99.80 [MODELED] [MODELED]
+- [PASS] p95 hand fit with Large clip 2.7 + thin panel: 115.458 mm circumference, diameter error -0.009 mm vs optimum, grip fit 99.95 [MODELED] [MODELED]
+- Mismatch guard: a 5th-percentile hand on Large clip + 3.5 mm panel sits +7.345 mm over its optimum diameter (fit 55.93), so clips must be labelled S/M/L [DERIVED]
+- Panel step: swapping thin 1.5 for standard 3.5 mm panels adds 6.112 mm circumference on the bare core (6.131 mm on a Medium clip) [DERIVED]
+- Grip button fit: 4 nickel buttons per grip at 19.0 mm pitch vs finger pitch p5 17.48 / p50 20.01 / p95 20.93 mm; clips need cutouts for the 4 grip buttons and the frontstrap row [ASSUMED]
+- Open cavity clear width at mid-grip: c/c 100.0 mm minus grip lateral width: bare core+thin 71.396, Medium clip 67.396, Large clip 65.996 mm [DERIVED]
+- Screen geometry from locked geom JSON: [270.0, 190.0, 12.0] [PUBLISHED locked]; dock bay fit remains a leftover to watch when the arch bridge is detailed [ASSUMED]
+- Morph rail dock: combined pod tilt 27.134 deg (25.0 V-cant with 12.0 toward player); a keyed dock wedge spanning the 62.8 mm ring needs 32.18 mm max thickness to return the pod face to the rail plane [DERIVED], matches the Rev 3 leftover (pod proud 80.0 vs 91.7 flat score) [MODELED]
+
+### Opposing-vector pointer cascade (twist torque during simultaneous trigger + grip pull)
+- Model: right grip shown (left is the mirror). Trigger pull 12.0 N x ratio along the trigger axis (rotated outward by theta, pulling toward the palm); middle/ring/pinky squeeze on the frontstrap at 10:30 (left 1:30), 12.0 N total split over 3 buttons along the ellipse normal; palm reaction (equal and opposite to the net finger force) is placed at the best point inside the palm zone (3 to 7 o'clock back-outer arc, 10.0 mm above to 4 finger pitches below the upper grip button) to minimize the residual couple; torque = sum of (finger point - palm point) x finger force in the controller frame. Axis splayed 12.529 deg and raked 19.0 deg [MODELED; loads ASSUMED]
+- Scenario ensemble: hands p5/p50/p95 on their best clip + panel, trigger/grip load ratios 0.15, 0.30, 0.50, 0.80 (grip total 12.0 N) [ASSUMED]
+  - theta   0.0 deg: mean |T| 132.778 N*mm; mean yaw |Tz| 48.696; mean roll |Ty| 107.697; mean pitch |Tx| 51.298 [MODELED]
+  - theta   4.0 deg: mean |T| 141.795 N*mm; mean yaw |Tz| 45.214; mean roll |Ty| 113.321; mean pitch |Tx| 62.417 [MODELED]
+  - theta   6.0 deg: mean |T| 145.994 N*mm; mean yaw |Tz| 49.465; mean roll |Ty| 114.596; mean pitch |Tx| 68.349 [MODELED]
+  - theta   8.0 deg: mean |T| 150.125 N*mm; mean yaw |Tz| 52.862; mean roll |Ty| 115.749; mean pitch |Tx| 70.991 [MODELED]
+  - theta  10.0 deg: mean |T| 154.125 N*mm; mean yaw |Tz| 52.727; mean roll |Ty| 121.684; mean pitch |Tx| 70.105 [MODELED]
+  - theta  12.0 deg: mean |T| 158.128 N*mm; mean yaw |Tz| 56.206; mean roll |Ty| 126.324; mean pitch |Tx| 68.215 [MODELED]
+  - theta  14.0 deg: mean |T| 162.034 N*mm; mean yaw |Tz| 59.431; mean roll |Ty| 127.570; mean pitch |Tx| 70.839 [MODELED]
+  - theta  16.0 deg: mean |T| 165.858 N*mm; mean yaw |Tz| 62.841; mean roll |Ty| 129.154; mean pitch |Tx| 74.182 [MODELED]
+  - theta  18.0 deg: mean |T| 169.621 N*mm; mean yaw |Tz| 65.947; mean roll |Ty| 133.864; mean pitch |Tx| 71.738 [MODELED]
+- Net lateral finger force the hand must absorb (mean |F_u|): 4.0 deg 8.866 N, 8.0 deg 8.502 N, 12.0 deg 8.141 N, 16.0 deg 7.785 N, 18.0 deg 7.610 N [MODELED]
+- Balanced angle (equal-weight sum of min-max normalized twist and lateral force, an ASSUMED weighting): 4.0 deg [MODELED]
+- Optimal outward pointer-cluster angle (minimum mean total twist |T| over 4 to 18 deg): 4.0 deg; minimum RMS yaw alone at 4.0 deg [MODELED]
+- Per scenario best angle: p5_ratio0.15 4.0, p5_ratio0.30 4.0, p5_ratio0.50 4.0, p5_ratio0.80 4.0, p50_ratio0.15 4.0, p50_ratio0.30 4.0, p50_ratio0.50 4.0, p50_ratio0.80 4.0, p95_ratio0.15 4.0, p95_ratio0.30 4.0, p95_ratio0.50 4.0, p95_ratio0.80 4.0 [MODELED]
+- [FLAG] Pointer angle optimum inside sweep: optimum 4.0 deg is at an edge of the 4.0 to 18.0 deg sweep bounds; torque at optimum 141.795 N*mm vs 132.778 N*mm at 0.0 deg (straight) and 169.621 at 18.0 deg [MODELED] [MODELED]
+- p50, load ratio 0.30 at 4.0 deg: Tx pitch +45.102, Ty roll -95.602, Tz yaw +50.934 N*mm, |T| 117.338, net finger force on palm 14.336 N [MODELED]
+- Both hands pulling together: mirrored lateral forces and yaw/roll couples cancel about the controller center by symmetry; the per-hand twist above is what each palm must resist [DERIVED]
+
+## Summary of flags
+- FLAG Chin as locked (z 20.0 to 64.0) vs flare facet: flare facet spans z 0 to 50.0 only; locked strip top 64.0 mm is 14.0 mm into the 35.29 deg inward crown, so it straddles the waist ridge. Only 30.0 of 44.0 mm (68.2%) sits on the 8.0 deg outward facet [DERIVED]
+- FLAG Rev 3 vertical pod plane vs new waist ridge: Rev 3 pod outer plane 165.986 mm from center (base apothem 159.349 + 6.637) vs waist ridge apothem 166.376 mm: the ridge would stand +0.390 mm outside the pod face near z 50.0, so the Rev 3 pod plane no longer clears the flare [DERIVED]
+- FLAG Pointer angle optimum inside sweep: optimum 4.0 deg is at an edge of the 4.0 to 18.0 deg sweep bounds; torque at optimum 141.795 N*mm vs 132.778 N*mm at 0.0 deg (straight) and 169.621 at 18.0 deg [MODELED]

@@ -1,0 +1,1084 @@
+<cursor_untrusted_data_1337 source="ReadCanvas">
+
+Canvas "Swiftforge: building chip, memory and packaging factories fast" (https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850):
+
+import {
+  Page, Section, Text, Callout, Table, Properties, Status, Grid, Metrics, LineChart, Bars,
+  Button, Legend, LinkCards, Steps, NumberedList, BulletList, TableOfContents, Segmented, Select, Fragment,
+  useGrokTheme, useState, useEffect, useMemo, ChangeEvent,
+} from "grok/canvas";
+
+type Flow = "utility" | "material" | "wafer" | "enable";
+
+interface Mod {
+  id: string; code: string; name: string; sub: string; x: number; y: number;
+  how: string; specs: string; trl: string; exists: string; invent: string; cost: string; missing: string;
+}
+
+const MODS: Mod[] = [
+  { id: "well", code: "W", name: "Wellspring", sub: "Power, cooling, chip buyer", x: 30, y: 40,
+    how: "The companion Wellspring system supplies firm power and closed-loop cooling to the fab park and buys its accelerators and HBM.",
+    specs: "A leading-edge fab needs about 200–600 MW and 10–20 million gallons of ultrapure water a day (industry estimates).",
+    trl: "See the Wellspring page", exists: "Behind-the-meter power is proven at Colossus 2.", invent: "Clean firm power at low cost.",
+    cost: "Power billed at the LCOE set on the Wellspring page.", missing: "Not available yet: no site has both. Why: it is a design, not a project." },
+  { id: "park", code: "F1–F2", name: "Fab Park + Kit Shell", sub: "Pre-permitted, prefab", x: 330, y: 40,
+    how: "Permits, utilities and roads are secured once for a park that holds several fabs. Each fab shell is a kit of standard steel, precast and cleanroom modules built off-site and assembled around the clock.",
+    specs: "Target 7–10 months for the shell (SK hynix built M15X from April to November 2025; Kumamoto took 20 months). A fab has 30–40 million work-hours, 83,000 t of rebar and 785,000 cubic yards of concrete (Exyte).",
+    trl: "7 for prefab cleanroom modules; 5–6 for a fully standard fab kit (estimate)",
+    exists: "Exyte, Kajima and others build fast in Asia; prefab cleanroom panels are common.",
+    invent: "A standard kit reused across sites, and US permitting at Taiwan speed.",
+    cost: "Facility is $4–6B of a $20B+ fab today (Exyte); kit target 15–25% lower (estimate).",
+    missing: "Not available yet: no standard fab kit exists. Why: every fab is designed for one process, and the design work has not been done." },
+  { id: "tools", code: "F3", name: "Tool-First Bank", sub: "Order tools on day 0", x: 630, y: 40,
+    how: "Tool lead times (12–18 months) are the real critical path, so tools are ordered the day the project is approved, in parallel with the shell. A tool bank holds reserved delivery slots, refurbished tools and spares shared across sites.",
+    specs: "Lead times in 2026: new EUV 12–18 months (refurbished 3–6), immersion DUV 9–15, etch and deposition 10–18, hybrid bonders about 6.",
+    trl: "8 (a commercial practice, not a technology)",
+    exists: "Prepayments and long-term agreements are common; a used-tool market exists.",
+    invent: "A shared reservation pool across companies, which needs tool makers to agree.",
+    cost: "Deposits tie up 10–30% of tool cost early (estimate).",
+    missing: "Not available yet: no shared tool bank exists. Why: tool makers allocate slots per customer, and some of them would have to agree." },
+  { id: "academy", code: "F5+F11", name: "Mini-fab Academy", sub: "Training + prototyping", x: 930, y: 40,
+    how: "Japan's Minimal Fab uses half-inch wafers and desk-size tools with local clean zones instead of a giant cleanroom. Swiftforge uses it to train technicians and prototype processes cheaply, with apprenticeships at the fab park.",
+    specs: "AIST's Creative Minimal Fab has about 60 tools and is open to outside users. The US could be short about 67,000 chip workers by 2030 (SIA).",
+    trl: "7 for training and prototyping; not a volume technology",
+    exists: "AIST Creative Minimal Fab in Tokyo.",
+    invent: "A US mini-fab academy network.",
+    cost: "Tens of millions of dollars per academy (estimate).",
+    missing: "Not available yet: mini-fabs cannot make AI chips in volume. Why: half-inch wafers and older lithography are for prototypes and training only." },
+  { id: "util", code: "F9", name: "Utilities Island", sub: "UPW, gases, power", x: 30, y: 200,
+    how: "On-site ultrapure water plant with high recycling, on-site nitrogen and hydrogen generation, helium and neon recovery, and power and cooling from Wellspring.",
+    specs: "Design target: recycle 60–80% of water (estimate). The Korean four-fab Yongin cluster is projected to need 155 million gallons a day and 6.3 GW.",
+    trl: "8–9",
+    exists: "UPW plants, air-separation units and gas recovery systems are commercial.",
+    invent: "Nothing fundamental; scale and water rights are the hard part.",
+    cost: "Usually part of the facility budget.",
+    missing: "Not available yet: no utility sizing for a real site. Why: it depends on the process, product and climate." },
+  { id: "fe", code: "F4", name: "Front-end Line", sub: "Lithography mix", x: 330, y: 200,
+    how: "Uses EUV only on layers that need it and DUV multipatterning elsewhere. It tests nanoimprint for repetitive memory layers and e-beam for prototypes, and tracks free-electron-laser and X-ray light sources as future upgrades.",
+    specs: "ASML plans about 65 low-NA EUV in 2026 and 80–85 in 2027; High-NA is about $380M each and sold out through 2027. Canon NIL reaches 14 nm lines at about 100 wafers an hour across 4 cells.",
+    trl: "9 for EUV/DUV; 5–6 for NIL in volume memory; 3–4 for FEL and X-ray sources (estimate)",
+    exists: "EUV and DUV production; Canon NIL in R&D at TIE; Multibeam e-beam for niche uses.",
+    invent: "An EUV alternative ready for volume. xLight's prototype is due in 2028; Substrate is unproven.",
+    cost: "A 2nm fab is about $28B for 50,000 wafers a month (TechSpot).",
+    missing: "Not available yet: no cheaper replacement for EUV in volume. Why: NIL still has defect and template-life problems (Kioxia and Micron at SPIE), and the FEL and X-ray sources are not built yet." },
+  { id: "mem", code: "F7", name: "Memory Stack Line", sub: "DRAM to HBM stacks", x: 630, y: 200,
+    how: "DRAM wafers get through-silicon vias, then are thinned and stacked into HBM. Stacking uses MR-MUF today and hybrid bonding later. 3D DRAM is tracked for about 2030.",
+    specs: "HBM4 at up to 2 TB/s and 64 GB per stack. SK hynix plans hybrid bonding for HBM5 (about 2029–30).",
+    trl: "9 for HBM3E/HBM4; 6 for hybrid-bonded HBM; 4–5 for 3D DRAM",
+    exists: "SK hynix, Samsung, Micron; all sold out ahead.",
+    invent: "3D DRAM; faster DRAM process learning for new entrants.",
+    cost: "DRAM fab capex about $300,000 per wafer-start a month (assumption, not sourced).",
+    missing: "Not available yet: no new-entrant HBM process. Why: DRAM process know-how sits with three companies and would need a license or partner." },
+  { id: "pkg", code: "F6", name: "Packaging Megaline", sub: "CoWoS-class, panels, bonding", x: 930, y: 200,
+    how: "2.5D packaging joins logic chiplets and HBM stacks on an interposer. Moving from round wafers to square panels (TSMC CoPoS, 310 mm) fits more packages per pass, and hybrid bonding stacks dies directly.",
+    specs: "Industry CoWoS capacity is about 200,000 wafers a month in 2026 (estimate), still about 10–20% short. CoPoS pilot is in 2027, with volume in late 2028.",
+    trl: "9 for CoWoS; 6–7 for panel-level; 7 for hybrid bonding",
+    exists: "TSMC and OSATs; BESI, EVG and TEL bonders.",
+    invent: "Glass-core substrates (unlikely before 2030).",
+    cost: "Not estimated. Why: no public cost per packaging line was found.",
+    missing: "Not available yet: no packaging cost data. Why: TSMC and OSATs do not publish line costs." },
+  { id: "mat", code: "F10", name: "Materials Security", sub: "Wafers, resist, gases, minerals", x: 30, y: 360,
+    how: "Multi-source contracts and stockpiles for silicon wafers, photoresist, neon, helium, gallium, germanium and rare earths, plus on-site recovery of gases.",
+    specs: "Japanese suppliers hold roughly 90% of photoresist (TOK 26.1%). China licenses gallium and germanium exports (since 1 Aug 2023); its ban on sales to the US is suspended only to 27 Nov 2026. Full item-by-item plan in the Supply chain section.",
+    trl: "9 (procurement)",
+    exists: "Long-term contracts and strategic stockpiles.",
+    invent: "Non-Asian photoresist and specialty gas capacity at scale; a shared materials co-op and an on-site gas island (see Supply chain).",
+    cost: "Stockpile carrying cost of a few % of material spend (estimate).",
+    missing: "Not available yet: no supplier quotes. Why: no one has been contacted, as briefed." },
+  { id: "ops", code: "F8", name: "Autonomous Ops", sub: "AI process control, robots", x: 330, y: 360,
+    how: "AI models tune tools and predict yield from sensor data. Overhead wafer transport is already automated. Humanoid robots such as Optimus are a candidate for non-cleanroom work: logistics, utilities and maintenance.",
+    specs: "Goal: cut yield-learning time by 20–30% (estimate, unproven).",
+    trl: "7–8 for AI process control; 3–4 for humanoids in fabs",
+    exists: "Automated material handling; fab analytics.",
+    invent: "Humanoid robots safe and clean enough for fab work. Tesla says early Optimus units are for training and data collection.",
+    cost: "Not estimated.",
+    missing: "Not available yet: no proven humanoid fab work. Why: Optimus production has just begun, and deliveries to customers are targeted for late 2027." },
+  { id: "grid", code: "F12", name: "Grid Hardware Kit", sub: "Transformers, switchgear", x: 630, y: 360,
+    how: "A blocking issue for both pages: large transformers take about 128 weeks and need scarce grain-oriented steel. The kit pools spare transformers, uses solid-state transformers where possible, and supports new steel and transformer factories.",
+    specs: "Power-transformer deficit was about 30% in 2025, with 128-week average lead times (144 for generator step-up units) and prices up about 77% since 2019 (Wood Mackenzie via Foley). Medium-voltage switchgear takes 52–80 weeks in 2026. New US plants: Siemens Energy Charlotte from early 2027, Hitachi Energy South Boston by 2028.",
+    trl: "9 for conventional; 5–6 for SSTs at scale",
+    exists: "Transformer makers expanding; SST pilots.",
+    invent: "Volume SSTs; more electrical-steel mills.",
+    cost: "Not estimated.",
+    missing: "Not available yet: no factory plan. Why: it needs a separate study of steel supply." },
+  { id: "out", code: "Out", name: "Chips to Wellspring", sub: "Accelerators + HBM", x: 930, y: 360,
+    how: "Packaged accelerators and HBM go to Wellspring compute halls or are sold on the market.",
+    specs: "Logic wafers cost about $30,000 at 2nm in 2026. Reports put DRAM wafer revenue near $80,000 at current memory prices.",
+    trl: "Market", exists: "Deep demand.", invent: "Nothing.", cost: "Revenue side; see the model.",
+    missing: "Not available yet: no buyer contracts. Why: nobody has been contacted." },
+];
+
+type FeasKind = "Works today" | "Near-term" | "Not feasible yet" | "Mixed";
+interface Feas { kind: FeasKind; why: string }
+const FEAS_TONE: Record<FeasKind, "success" | "warning" | "danger" | "neutral"> = { "Works today": "success", "Near-term": "neutral", "Not feasible yet": "danger", "Mixed": "neutral" };
+const FEAS: Record<string, Feas> = {
+  well: { kind: "Works today", why: "Behind-the-meter power plus batteries runs at Colossus 2; clean firm power is near-term (see the Wellspring page)." },
+  park: { kind: "Mixed", why: "Works today: fast shells (M15X in about 7 months, Kumamoto in 20). Near-term: a reusable standard kit and pre-permitted park, estimated 2–4 years of design and permitting; no published timeline." },
+  tools: { kind: "Mixed", why: "Works today for one buyer: prepayments and long-term agreements are common. Not feasible yet: a shared pool across companies, because tool makers would have to agree." },
+  academy: { kind: "Works today", why: "AIST's Creative Minimal Fab has been open to outside users since January 2024. It is for training and prototypes, not volume." },
+  util: { kind: "Works today", why: "UPW plants, gas generation and recovery are commercial; the limits are water rights and scale." },
+  fe: { kind: "Mixed", why: "Works today: EUV and DUV. Not feasible yet: NIL for volume chips (defects and template life, per Kioxia and Micron). Near-term: xLight FEL prototype in 2028, with production use likely in the 2030s." },
+  mem: { kind: "Mixed", why: "Works today: HBM3E/HBM4. Near-term: hybrid-bonded HBM5 in about 2029–30 (SK hynix) and 3D DRAM in about 2030." },
+  pkg: { kind: "Mixed", why: "Works today: CoWoS and hybrid bonding. Near-term: CoPoS panels with a 2027 pilot and volume in late 2028 (TrendForce). Glass-core substrates are unlikely before 2030." },
+  mat: { kind: "Works today", why: "Multi-sourcing and stockpiles are standard procurement; supply risk remains." },
+  ops: { kind: "Mixed", why: "Works today: AI process control and automated wafer transport. Not feasible yet: humanoid fab workers. Optimus deliveries to customers are targeted for late 2027, and fab use is unproven." },
+  grid: { kind: "Mixed", why: "Works today: conventional transformers, but with about 128-week lead times. Near-term: solid-state transformers at scale; no firm volume date found." },
+  out: { kind: "Works today", why: "Demand for accelerators and HBM is sold out ahead." },
+};
+
+type ProjKey = "W" | "S" | "V";
+type ScProj = "all" | ProjKey;
+type ScFeas = "all" | FeasKind;
+interface Supply {
+  id: string; name: string; proj: ProjKey[]; short: string; fix: string; use: string; conc: string; lead: string;
+  ideas: string[]; feas: FeasKind; why: string; missing: string; src: string; risk: [number, number, number, number];
+}
+const RISK_COLS = ["Concentration", "Lead time", "Export controls", "Price pressure"];
+const PROJ_NAME: Record<ProjKey, string> = { W: "Wellspring", S: "Swiftforge", V: "Vehicles" };
+const SUPPLY: Supply[] = [
+  { id: "hpq", name: "High-purity quartz", proj: ["S", "W"], short: "Two mines in one NC town, over 80%", fix: "6–12 month crucible buffer pool",
+    use: "Crucibles that hold molten silicon for chip and solar ingots; quartz tool parts.",
+    conc: "Two Spruce Pine, North Carolina mines (Sibelco, The Quartz Corp) supply over 80% of commercial high-purity quartz, about 20,000 t a year (BloombergNEF). Hurricane Helene shut both on 26 Sept 2024.",
+    lead: "Mines restarted within weeks, but road and rail were not fully back until 2025 (WEF).",
+    ideas: ["Buffer pool: 6–12 months of crucibles held at the fab park and rotated first in, first out (size is an estimate).", "Qualify synthetic-silica crucible liners as a second source (general knowledge; needs qualification).", "Co-fund flood-hardening and a second processing route for Spruce Pine output, which is mostly refined in Norway today (Wired).", "Prospect India and Brazil, the next-largest deposits (Wired)."],
+    feas: "Works today", why: "Stockpiles and multi-sourcing are standard; a second natural source of the same purity does not exist.",
+    missing: "Not available yet: a qualified non-Spruce Pine source at the same purity. Why: other deposits do not match it (Grist, Wired).", src: "TT News (BNEF), Grist, WEF, Wired", risk: [5, 2, 1, 2] },
+  { id: "poly", name: "Polysilicon and wafers", proj: ["S", "W"], short: "China about 92% of polysilicon", fix: "Chip-grade offtake from Hemlock and Wacker",
+    use: "Solar panels for Wellspring; 300 mm prime wafers for every fab.",
+    conc: "China made about 92% of all polysilicon in 2025 (IEA PVPS figure, via a tracker). Semiconductor grade is led by Wacker and Hemlock (Bernreuter); 300 mm wafers by Shin-Etsu and SUMCO in Japan (SEMI VISTA).",
+    lead: "Sold on multi-year contracts; no public lead time found.",
+    ideas: ["Direct offtake with Hemlock (Michigan) and Wacker for chip-grade polysilicon, so fabs never depend on solar-grade Chinese supply.", "Wafer reclaim line at the fab park for test and monitor wafers (common practice).", "Keep solar-grade (China-exposed) and chip-grade (US, Germany, Japan) supply on separate contracts."],
+    feas: "Works today", why: "Non-Chinese chip-grade polysilicon and Japanese wafers exist; solar is the exposed part.",
+    missing: "Not available yet: prices and volumes. Why: no supplier was contacted, as briefed.", src: "Bernreuter, SEMI VISTA, IEA PVPS", risk: [4, 2, 3, 2] },
+  { id: "neon", name: "Neon and laser gases", proj: ["S"], short: "Ukraine was 45–54% in 2022", fix: "Neon recycling on every DUV laser",
+    use: "Buffer gas in the excimer lasers of DUV lithography.",
+    conc: "In 2022 two Ukrainian firms made 45–54% of chip-grade neon (Reuters, Techcet); chips used about 540 t that year. Only the largest air-separation units make commercial neon (USITC).",
+    lead: "Qualifying a new gas source takes 3–18 months (USITC).",
+    ideas: ["Recycle neon on every DUV laser (Gigaphoton sells a recovery system; Cymer cut consumption).", "Add neon, krypton and xenon columns to the large air-separation unit that already feeds the park its nitrogen.", "Qualify two sources per gas before tools are installed, not during a crisis."],
+    feas: "Works today", why: "Recycling and non-Ukrainian supply grew after 2022.",
+    missing: "Not available yet: an air-separation design for one site. Why: it depends on the site's nitrogen demand.", src: "Reuters, USITC, RSC", risk: [3, 3, 2, 2] },
+  { id: "helium", name: "Helium", proj: ["S"], short: "Qatar about one third; offline since Mar 2026", fix: "Recovery on heavy-use tools plus tank farm",
+    use: "Wafer cooling, leak detection, lithography and purge.",
+    conc: "Qatar made about 63 of 190 million m³ in 2025, close to one third (USGS via Reuters). Its output halted in March 2026 after strikes in the Iran war (Reuters, Barclays); a 6 Nov 2026 report still describes a shortage (Marketplace). Chips use about 24% of helium (Barclays).",
+    lead: "Prices spiked within days; supply depends on LNG restarts.",
+    ideas: ["Recover and reuse helium on heavy-use tools (Samsung reuses about 19%, per Barclays).", "A shared park tank farm holding several months of supply, as large chipmakers already do.", "Long-term contracts with US producers, the largest grade-A source (Barclays).", "Swap to argon or hydrogen only where a process allows (process-specific)."],
+    feas: "Works today", why: "Recovery, inventory and US supply exist; costs rise but output mostly continues.",
+    missing: "Not available yet: helium-free versions of key steps. Why: no proven substitute for its cooling and inertness.", src: "Reuters, AP, Barclays, Marketplace", risk: [4, 3, 3, 5] },
+  { id: "fgas", name: "Fluorine gases (NF3, WF6, HF)", proj: ["S"], short: "China 60% NF3, 51% WF6, 60% fluorspar", fix: "On-site Gas Island under take-or-pay",
+    use: "Chamber cleaning (NF3), tungsten wiring (WF6) and etching (HF).",
+    conc: "China mines about 60% of fluorspar and holds about 60% of NF3 and 51% of WF6 capacity (Korea 24%, Japan 18%). A blast at Kanto Denka in Aug 2025 hit about 90% of Japan's NF3; WF6 prices rose 70–90% in early 2026 when Chinese tungsten stopped reaching Japan. China makes about 79% of mined tungsten (USGS 2026).",
+    lead: "New gas lines take years to build and qualify; US demand for these gases rises 30–65% by 2030 (AEI).",
+    ideas: ["Fab-park Gas Island: an on-site NF3 and WF6 plant run by a gas partner under a 10-year take-or-pay contract shared by every fab in the park.", "Feed WF6 with recycled tungsten carbide scrap and non-Chinese mines.", "Buy fluorspar from non-Chinese mines (Mexico is a major producer; general knowledge).", "Never rely on one qualified line per gas; require two."],
+    feas: "Near-term", why: "On-site gas plants are commercial; non-Chinese tungsten and fluorspar feed will take years.",
+    missing: "Not available yet: a costed Gas Island. Why: it needs a gas partner and a site.", src: "AEI No Gas, No Chips; USGS 2026", risk: [5, 4, 5, 4] },
+  { id: "resist", name: "Photoresist", proj: ["S"], short: "Japan about 90%", fix: "US finishing plants plus 3–6 months buffer",
+    use: "Patterning every layer.",
+    conc: "Japanese suppliers hold about 90%; TOK alone 26.1% (SEMI VISTA).",
+    lead: "Contracted; a new resist takes months to qualify (general knowledge).",
+    ideas: ["Ask Japanese makers to finish and bottle resist near US fab parks, with 3–6 months of buffer on site (estimate).", "Back US resist and monomer start-ups with an anchor order.", "Track dry and metal-oxide resists for EUV as they qualify (general knowledge)."],
+    feas: "Near-term", why: "Allied supply is reliable; a non-Japanese leading-edge source does not exist at scale.",
+    missing: "Not available yet: a non-Japanese leading-edge resist. Why: qualification takes years and none is in volume.", src: "SEMI VISTA", risk: [5, 2, 2, 2] },
+  { id: "ree", name: "Rare earths and magnets", proj: ["W", "S", "V"], short: "China 91% of separation, 94% of magnets", fix: "Magnet recycling plus magnet-free motors",
+    use: "Motors in the vehicles, Optimus and robot arms; fans and pumps; wind turbines.",
+    conc: "China does about 91% of rare-earth separation and 94% of sintered magnets (IEA). Licensing for seven heavy rare earths has been in force since 4 Apr 2025. The 9 Oct 2025 package, including the 0.1% rule for foreign products, was re-suspended on 9 Nov 2026 only until 10 Jan 2027 (MOFCOM Announcement 58 of 2026).",
+    lead: "MP Materials' 10X magnet plant in Texas commissions in late 2028 and is fully contracted. US defense buyers must drop China-origin magnets from 1 Jan 2027 (InvestorNews).",
+    ideas: ["Design out: induction or wound-rotor motors where efficiency allows (general knowledge).", "Urban mining: recover magnets from hard drives, retired EV motors and data-center fans.", "Offtake with a price floor, the MP Materials and DoD model ($110 per kg NdPr through 2035).", "Hold 12 months of magnets for vehicle and robot builds (estimate)."],
+    feas: "Near-term", why: "Recycling and US magnet plants are ramping; real volume comes in 2028 or later.",
+    missing: "Not available yet: uncontracted US magnet volume before 2028. Why: 10X is sold out and not yet built.", src: "IEA, Skillings, Tantalum Strategy, MP Materials, InvestorNews", risk: [5, 4, 5, 3] },
+  { id: "gage", name: "Gallium, germanium, antimony", proj: ["S", "W"], short: "China licensing; US ban pause ends 27 Nov 2026", fix: "Gallium from US alumina refineries",
+    use: "GaN power chips for solid-state transformers and chargers; RF; germanium optics and fiber.",
+    conc: "China has licensed exports since 1 Aug 2023. Its 3 Dec 2024 ban on sales to the US is suspended only until 27 Nov 2026, and the 9 Nov 2026 notices did not extend it. Germanium ingot hit RMB 29,000 per kg in early Nov 2026 (InvestorNews).",
+    lead: "Alcoa's Wagerup plant (backed by Australia, Japan and the US) targets about 100 t a year, about 10% of world gallium; no confirmed start date.",
+    ideas: ["Recover gallium from US alumina refining and germanium from zinc residues: the Wagerup model at home.", "Recycle GaN and germanium scrap from fabs and optics.", "Offtake part of Wagerup output for Wellspring's solid-state transformers.", "Use SiC instead of GaN for high-voltage stages where possible (general knowledge)."],
+    feas: "Near-term", why: "Western gallium plants are under construction; none is at scale today.",
+    missing: "Not available yet: Western gallium at scale. Why: Wagerup has no confirmed first-production date.", src: "APE-M, Tantalum Strategy, InvestorNews, Alcoa", risk: [5, 4, 5, 4] },
+  { id: "copper", name: "Copper", proj: ["W", "S", "V"], short: "China half of smelting; 30% gap by 2035", fix: "Scrap loop to a domestic secondary smelter",
+    use: "Transformer windings, busbars, cable, motors, on-chip wiring.",
+    conc: "China does about half of world copper smelting (IEA, 2025). Prices hit record highs in 2026.",
+    lead: "About 17 years from discovery to a new mine; the IEA sees a 30% supply gap by 2035.",
+    ideas: ["Scrap loop: buy back cable, motors and e-waste from demolitions and data-center refreshes for a domestic secondary smelter.", "Aluminum conductors and busbars where codes and space allow (general knowledge).", "Higher-voltage DC distribution (Wellspring's 800 V bus) moves the same power with less current, so less copper (physics; savings not quantified).", "Direct offtake from US and allied mines with price collars."],
+    feas: "Works today", why: "Scrap recycling and aluminum substitution are standard.",
+    missing: "Not available yet: tonnes of copper per GW of Wellspring. Why: it depends on the final electrical design.", src: "IEA", risk: [3, 4, 2, 5] },
+  { id: "alu", name: "Aluminum", proj: ["W", "V"], short: "China about 61%; four US smelters", fix: "Recycled alloy plus firm power for a smelter",
+    use: "Vehicle bodies, Starlink dishes, solar frames, conductors.",
+    conc: "China made about 61% of primary aluminum in 2025. The US has four active smelters (about 795,000 t a year), and import tariffs rose to 50% in 2025 (Congressional Research Service).",
+    lead: "Not researched this session.",
+    ideas: ["Use recycled alloy for bodies and frames; it needs far less energy than primary metal (general knowledge).", "A Wellspring site could sell firm power to a restarted US smelter, whose largest cost is electricity (idea)."],
+    feas: "Works today", why: "Recycled and allied aluminum are widely available, at tariff-inflated prices.",
+    missing: "Not available yet: lead times. Why: not researched this session.", src: "Congressional Research Service", risk: [4, 2, 3, 3] },
+  { id: "goes", name: "Electrical steel and large transformers", proj: ["W", "S"], short: "128-week lead time; one US steel maker", fix: "Standard Transformer Kit, block-ordered",
+    use: "Grid connection and site power for every campus and fab park.",
+    conc: "Power transformers averaged 128 weeks in 2025 (144 for generator step-up units), prices rose about 77% since 2019 and the US deficit was about 30%. Cleveland-Cliffs is the only US maker of grain-oriented electrical steel (Wood Mackenzie via Foley).",
+    lead: "New US plants: Siemens Energy Charlotte from early 2027 (57 units a year at full rate); Hitachi Energy South Boston, Virginia, by 2028.",
+    ideas: ["Standard Transformer Kit: pick three ratings for every Wellspring and Swiftforge site and block-order 20–40 units years ahead, so a factory builds them like a product (idea; quantities are estimates).", "A shared spare pool: one spare per rating per region.", "Solid-state transformers on an 800 V DC bus where possible (pilots; see the Wellspring page).", "A long-term electrical-steel offtake to justify a second US line."],
+    feas: "Mixed", why: "Works today: block orders and spare pools. Near-term: solid-state transformers at scale and new steel lines.",
+    missing: "Not available yet: a second US grain-oriented steel mill. Why: none was announced in the sources found.", src: "Foley (Wood Mackenzie data)", risk: [5, 5, 3, 4] },
+  { id: "swgr", name: "Switchgear and substations", proj: ["W", "S"], short: "52–80 weeks; custom up to 156", fix: "Standard skids ordered with the transformer kit",
+    use: "Medium-voltage switching and protection.",
+    conc: "Medium-voltage switchgear takes 52–80 weeks in 2026 (Terrapin, via Foley); custom data-center builds take 104–156 weeks (SpecForge).",
+    lead: "Same as above; slots are reserved per manufacturer.",
+    ideas: ["Standard skid designs block-ordered alongside the transformer kit.", "Factory-built, factory-tested power rooms (e-houses) shipped whole (common practice)."],
+    feas: "Works today", why: "Standardization and early ordering are standard practice.",
+    missing: "Not available yet: reserved slots. Why: no supplier was contacted.", src: "Foley, SpecForge", risk: [3, 4, 1, 3] },
+  { id: "turb", name: "Gas turbines", proj: ["W"], short: "110 GW orders vs 60–70 GW a year", fix: "Solar plus Megapack first",
+    use: "Firm power in Wellspring's first phase.",
+    conc: "Orders hit 110 GW at end-2025 against 60–70 GW a year of factory capacity; prices head to $600 per kW by end-2027 (+195% since 2019); single-crystal blades come from a handful of suppliers (Wood Mackenzie, Apr 2026).",
+    lead: "Six-year lead times; order books sold through 2027.",
+    ideas: ["Build solar and Megapacks first because they ship in months; add turbines later (Wellspring phase plan).", "Reciprocating engines and aeroderivatives as bridge power (general knowledge).", "Reserve turbine slots on day 0, like Swiftforge's tool bank."],
+    feas: "Mixed", why: "Works today for those with slots; new slots are years out.",
+    missing: "Not available yet: new large-turbine slots before about 2029–30. Why: order books are full.", src: "Wood Mackenzie", risk: [4, 5, 2, 5] },
+  { id: "batt", name: "Battery cells, lithium, nickel, graphite", proj: ["W", "V"], short: "China over 98% of LFP cells", fix: "Second-life packs plus closed-loop recycling",
+    use: "Megapack-class storage for Wellspring; traction packs for Lifehaven and Cybertrailer.",
+    conc: "China made over 98% of LFP cells and cathode in 2024 and over 90% of anode material in 2025; it refines about 70% of lithium, and Indonesia about 45% of nickel (IEA). China has licensed graphite exports since 1 Dec 2023. Lithium prices fell over 80% since 2023 (IEA).",
+    lead: "Tesla's Nevada LFP cell line (7 GWh) is in early ramp, with lithium refining and cathode in Texas (Tesla Q1 2026).",
+    ideas: ["Second-life packs as Wellspring buffer storage: Redwood runs a 63 MWh second-life microgrid for Crusoe data centers.", "Closed loop: Redwood recovers over 95% of lithium, nickel, cobalt and copper.", "LFP (no nickel or cobalt) for stationary storage and the vehicles' base packs.", "Graphite offtake from non-Chinese anode makers."],
+    feas: "Mixed", why: "Works today: LFP, second life and recycling. Near-term: non-Chinese cells and graphite at scale.",
+    missing: "Not available yet: non-Chinese LFP cells in volume. Why: Tesla's 7 GWh line is just ramping.", src: "IEA, Tesla Q1 2026, Redwood Materials", risk: [5, 3, 4, 2] },
+  { id: "ura", name: "Uranium and HALEU", proj: ["W"], short: "Russia 43% of enrichment; HALEU gap 2028", fix: "First SMRs on ordinary LEU",
+    use: "Fuel for small modular reactors in later Wellspring phases.",
+    conc: "Kazakhstan mines about 40%; Rosatom holds 42.8% of enrichment capacity (World Nuclear Association). Russia's Tenex was the only commercial HALEU supplier at scale; US import waivers end on 1 Jan 2028.",
+    lead: "Centrus has made over 1,900 kg of HALEU at Piketon, Ohio; new commercial capacity is expected about 2029 (WNA, NucNet).",
+    ideas: ["Choose SMRs that run on ordinary LEU (under 5%) for the first wave, avoiding the HALEU gap (general knowledge).", "Join DOE's HALEU allocation for later advanced reactors.", "Long-term contracts for Western conversion and enrichment."],
+    feas: "Near-term", why: "LEU supply works; commercial US HALEU arrives about 2029.",
+    missing: "Not available yet: commercial US HALEU. Why: first new capacity is about 2029.", src: "World Nuclear Association, NucNet", risk: [4, 5, 5, 3] },
+  { id: "abf", name: "ABF film and glass-cloth substrates", proj: ["S", "W"], short: "One supplier over 95%; gap 42% by 2028", fix: "Prepaid multi-year capacity reservation",
+    use: "Build-up layers in the substrate under every AI accelerator.",
+    conc: "Ajinomoto holds over 95% of ABF film. Goldman Sachs sees the substrate gap widening from about 10% in 2H 2026 to 21% in 2027 and 42% in 2028; Ajinomoto raised prices about 30% (Tom's Hardware). Low-expansion T-glass cloth is also dominated by one Japanese maker, Nittobo (Yole).",
+    lead: "Capacity grows about 50% by 2030; a third plant comes about 2032.",
+    ideas: ["A prepaid multi-year capacity reservation for film and glass cloth, shared by the Packaging Megaline's customers.", "Qualify a second film; candidates need 1–3 years of reliability testing.", "Glass-core substrates later; they still need build-up film."],
+    feas: "Mixed", why: "Works today: prepaid capacity. Not feasible yet: a second film for the highest-layer AI packages.",
+    missing: "Not available yet: a second qualified film for top AI packages. Why: none matches the highest layer counts.", src: "Tom's Hardware, Yole", risk: [5, 4, 3, 5] },
+  { id: "hbm", name: "HBM memory", proj: ["S", "W"], short: "Three makers; 2027 sold out", fix: "Wellspring anchor contracts for Swiftforge F7",
+    use: "Memory stacks on every AI accelerator.",
+    conc: "SK hynix 50%, Samsung 33% and Micron 18% of HBM revenue in Q2 2026 (Aju Press); 2027 supply is sold out (Flash24).",
+    lead: "Committed a year or more ahead.",
+    ideas: ["Wellspring signs 3–5 year memory and GPU contracts so Swiftforge's memory line has an anchor buyer.", "Redeploy retired accelerators for inference before recycling (common practice)."],
+    feas: "Mixed", why: "Works today: long-term agreements. Near-term: a new entrant needs a DRAM process partner.",
+    missing: "Not available yet: a fourth HBM maker. Why: DRAM know-how sits with three companies.", src: "Aju Press, Flash24", risk: [5, 4, 3, 5] },
+  { id: "euv", name: "EUV scanners", proj: ["S"], short: "ASML only; Zeiss only optics", fix: "Tool-First Bank, order on day 0",
+    use: "Critical layers of leading-edge logic and DRAM.",
+    conc: "ASML is the only EUV maker and Zeiss its sole optics supplier (EE Times). ASML plans about 65 low-NA tools in 2026, up from 44 in 2025.",
+    lead: "12–18 months new, 3–6 refurbished; High-NA sold out through 2027.",
+    ideas: ["Tool-First Bank (F3): order on day 0.", "EUV only on layers that need it; DUV multipatterning elsewhere.", "Back xLight's free-electron-laser source and nanoimprint for memory as long-term relief."],
+    feas: "Mixed", why: "Works today: buying in the queue. Not feasible yet: any second source.",
+    missing: "Not available yet: a second EUV supplier. Why: none exists; alternatives are prototypes.", src: "EE Times, ASML", risk: [5, 5, 3, 4] },
+  { id: "gpu", name: "GPUs and accelerators", proj: ["W"], short: "Gated by CoWoS and HBM", fix: "Multi-vendor buying plus Swiftforge packaging",
+    use: "Compute halls.",
+    conc: "Supply is limited by advanced packaging (CoWoS about 200,000 wafers a month in 2026, still about 10–20% short; estimate) and by HBM and ABF above.",
+    lead: "Allocated quarters ahead.",
+    ideas: ["Buy from several accelerator vendors and custom-chip programs.", "Swiftforge's packaging line adds CoWoS-class capacity first, the fastest bottleneck to relieve."],
+    feas: "Mixed", why: "Works today for large buyers; new packaging capacity is near-term.",
+    missing: "Not available yet: allocation for a new buyer. Why: nobody was contacted.", src: "This page (packaging module)", risk: [5, 4, 3, 5] },
+  { id: "optics", name: "Optical transceivers (InP lasers)", proj: ["W"], short: "China licenses indium; InP delays", fix: "Co-packaged optics with shared lasers",
+    use: "800G and 1.6T links between GPUs.",
+    conc: "China has licensed indium exports since 4 Feb 2025; licence delays for indium phosphide substrates have hit AXT shipments and laser supply (Reuters, June 2026).",
+    lead: "Large buyers are locking capacity through 2027–28 (Reuters).",
+    ideas: ["Co-packaged optics and silicon photonics with shared external lasers to cut lasers per port (direction; savings not quantified).", "Qualify non-Chinese InP substrate makers (general knowledge).", "Buy capacity early, as large buyers are doing."],
+    feas: "Near-term", why: "Co-packaged optics is ramping; non-Chinese InP needs new capacity.",
+    missing: "Not available yet: a laser count per GW. Why: it depends on the network design.", src: "Reuters, APE-M", risk: [4, 4, 5, 4] },
+  { id: "water", name: "Water", proj: ["S", "W"], short: "10–20M gallons a day per fab", fix: "Reclaimed wastewater as UPW feed",
+    use: "Ultrapure water for fabs; cooling for compute.",
+    conc: "A leading-edge fab uses 10–20 million gallons a day; Korea's four-fab Yongin cluster is projected at 155 million (sources on this page). The limit is local water rights, not a global supplier.",
+    lead: "Permits and rights, site by site.",
+    ideas: ["Use reclaimed municipal wastewater as the ultrapure-water feed (done at some fabs; general knowledge).", "Recycle 60–80% on site (estimate).", "Dry or hybrid cooling at Wellspring, with water-shaft thermal storage."],
+    feas: "Works today", why: "All parts are commercial; water rights decide sites.",
+    missing: "Not available yet: a site water balance. Why: no site is chosen.", src: "SemiconductorX, Korea JoongAng Daily", risk: [3, 2, 1, 2] },
+  { id: "conc", name: "Concrete, rebar and steel", proj: ["S", "W"], short: "83,000 t rebar per fab", fix: "Shared on-site batch plant and precast yard",
+    use: "Fab shells, data halls, foundations.",
+    conc: "A fab takes about 83,000 t of rebar and 785,000 cubic yards of concrete (Exyte). Supply is regional and plentiful.",
+    lead: "Weeks to months.",
+    ideas: ["A batch plant and precast yard shared by every fab in the park, with reused molds for the kit shell.", "Block contracts with US electric-arc steel mini-mills (general knowledge).", "Lower-clinker cement blends where specs allow (general knowledge)."],
+    feas: "Works today", why: "Standard construction practice.",
+    missing: "Not available yet: quantities for one Wellspring campus. Why: no site design.", src: "Exyte via ChipNews", risk: [1, 2, 1, 2] },
+  { id: "starlink", name: "Starlink terminals", proj: ["V", "W"], short: "Built in-house, tens of thousands a day", fix: "Standard kits plus cellular and radio backup",
+    use: "Links for vehicles and remote sites.",
+    conc: "SpaceX builds terminals in-house at Bastrop, Texas: 15,000 kits a day in March 2025 and tens of thousands a day now (SpaceX).",
+    lead: "Off the shelf.",
+    ideas: ["Use standard kits, with cellular and agency radio as independent backups (as the vehicle page requires)."],
+    feas: "Works today", why: "Mass-produced in-house.",
+    missing: "Not available yet: an emergency-grade service commitment. Why: no plan guarantees uninterrupted links.", src: "SpaceX, Space.com", risk: [2, 1, 1, 1] },
+  { id: "chassis", name: "Vehicle chassis and drive units", proj: ["V"], short: "Not researched: no chassis chosen", fix: "Commercial EV chassis first",
+    use: "Lifehaven and Cybertrailer bodies.",
+    conc: "Not researched: no chassis has been chosen. Motors depend on the magnets above and packs on the LFP cells above.",
+    lead: "Not researched.",
+    ideas: ["Start from a commercial electric bus or motorhome chassis; build an in-house platform only if volume justifies it.", "Pool cell and drive-unit orders with Wellspring storage purchases for a bigger order."],
+    feas: "Works today", why: "Electric bus and motorhome chassis exist (vehicle page).",
+    missing: "Not available yet: chassis lead times and prices. Why: no chassis chosen and no supplier contacted.", src: "Vehicle page", risk: [2, 3, 3, 2] },
+  { id: "med", name: "Medical supplies and equipment", proj: ["V"], short: "One plant made 60% of US IV fluids", fix: "Onboard stock rotated through a partner hospital",
+    use: "Lifehaven consumables and devices.",
+    conc: "Baxter's North Cove, North Carolina plant made about 60% of US IV fluids; Hurricane Helene shut it in 2024 and caused a national shortage (PMC review).",
+    lead: "Device lead times not researched.",
+    ideas: ["Carry about 72 hours of consumables on board (estimate) and rotate stock through a partner hospital so nothing expires.", "Buy only cleared devices, from two vendors per function.", "A regional depot shared with local EMS for IV fluids and oxygen."],
+    feas: "Works today", why: "Standard EMS logistics.",
+    missing: "Not available yet: a device list and formulary. Why: needs a medical director and chosen devices.", src: "PMC (Helene IV shortage)", risk: [4, 2, 1, 2] },
+];
+
+function riskSum(s: Supply): number { return s.risk.reduce((a: number, b: number) => a + b, 0); }
+
+interface Edge { pts: [number, number][]; kind: Flow }
+const EDGES: Edge[] = [
+  { pts: [[125, 112], [125, 200]], kind: "utility" },
+  { pts: [[230, 236], [330, 236]], kind: "utility" },
+  { pts: [[230, 372], [370, 272]], kind: "material" },
+  { pts: [[530, 236], [630, 236]], kind: "wafer" },
+  { pts: [[830, 236], [930, 236]], kind: "wafer" },
+  { pts: [[1030, 272], [1030, 360]], kind: "wafer" },
+  { pts: [[430, 112], [430, 200]], kind: "enable" },
+  { pts: [[700, 112], [500, 200]], kind: "enable" },
+  { pts: [[790, 112], [980, 200]], kind: "enable" },
+  { pts: [[1080, 112], [1080, 200]], kind: "enable" },
+  { pts: [[450, 360], [450, 272]], kind: "enable" },
+  { pts: [[530, 380], [680, 272]], kind: "enable" },
+  { pts: [[730, 432], [730, 452], [15, 452], [15, 236], [30, 236]], kind: "utility" },
+];
+
+interface Task { label: string; start: number; end: number }
+const CONVENTIONAL: Task[] = [
+  { label: "Permits and design", start: 0, end: 14 },
+  { label: "Shell construction", start: 14, end: 38 },
+  { label: "Tool install and qualify", start: 30, end: 38 },
+  { label: "Ramp to volume", start: 38, end: 50 },
+];
+const SWIFT: Task[] = [
+  { label: "Tools ordered (lead time)", start: 0, end: 14 },
+  { label: "Kit shell + utilities", start: 0, end: 10 },
+  { label: "Tool install and qualify", start: 12, end: 18 },
+  { label: "Ramp to volume", start: 18, end: 27 },
+];
+
+interface FP { wspm: number; capexK: number; priceK: number; opexK: number; util: number; months: number; ramp: number }
+const MEM_US: FP = { wspm: 50000, capexK: 300, priceK: 40, opexK: 8, util: 80, months: 38, ramp: 12 };
+const MEM_SWIFT: FP = { ...MEM_US, months: 18, ramp: 9 };
+const LOGIC_SWIFT: FP = { wspm: 50000, capexK: 560, priceK: 30, opexK: 10, util: 80, months: 24, ramp: 12 };
+const BEAR: FP = { ...MEM_SWIFT, priceK: 20, util: 70, months: 24, ramp: 15 };
+
+function run(p: FP) {
+  const capex = p.wspm * p.capexK * 1000;
+  const monthlyFull = p.wspm * (p.util / 100) * (p.priceK - p.opexK) * 1000;
+  const yearly: number[] = [0];
+  let cum = 0; let payback = -1;
+  for (let m = 1; m <= 120; m++) {
+    if (m <= p.months) cum -= capex / p.months;
+    else {
+      const f = Math.min(1, (m - p.months) / p.ramp);
+      cum += monthlyFull * f;
+    }
+    if (m > p.months && payback < 0 && cum >= 0) payback = m;
+    if (m % 12 === 0) yearly.push(cum);
+  }
+  const dep = (capex * 0.8) / 5 + (capex * 0.2) / 20;
+  const revenueYr = p.wspm * (p.util / 100) * p.priceK * 1000 * 12;
+  const profitYr = monthlyFull * 12 - dep;
+  return { capex, monthlyFull, yearly, payback, cum, dep, revenueYr, profitYr };
+}
+
+function money(v: number): string {
+  const a = Math.abs(v); const s = v < 0 ? "-" : "";
+  if (a >= 1e9) return `${s}$${(a / 1e9).toFixed(1)}B`;
+  if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(0)}M`;
+  return `${s}$${a.toFixed(0)}`;
+}
+
+type Idea = "space" | "undersea" | "shaft" | "tunnel" | "starship";
+
+export default function App() {
+  const theme = useGrokTheme();
+  const cat = theme.dataviz.categorical;
+  const fc: Record<Flow, string> = { utility: cat[0], material: cat[1], wafer: cat[2], enable: theme.dataviz.other };
+  const [sel, setSel] = useState<string>("tools");
+  const [tick, setTick] = useState<number>(0);
+  const [flowOn, setFlowOn] = useState<boolean>(true);
+  const [month, setMonth] = useState<number>(0);
+  const [timeline, setTimeline] = useState<boolean>(false);
+  const [p, setP] = useState<FP>(MEM_SWIFT);
+  const [idea, setIdea] = useState<Idea>("space");
+  const [scProj, setScProj] = useState<ScProj>("all");
+  const [scFeas, setScFeas] = useState<ScFeas>("all");
+  const [scSel, setScSel] = useState<string>("goes");
+  const [sortKey, setSortKey] = useState<"name" | "proj" | "risk" | "feas">("risk");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
+
+  useEffect(() => {
+    if (!flowOn) return;
+    const id = setInterval(() => setTick((t: number) => t + 1), 50);
+    return => clearInterval(id);
+  }, [flowOn]);
+
+  useEffect(() => {
+    if (!timeline) return;
+    const id = setInterval(() => {
+      setMonth((m: number) => {
+        if (m >= 52) { setTimeline(false); return 52; }
+        return m + 0.5;
+      });
+    }, 120);
+    return => clearInterval(id);
+  }, [timeline]);
+
+  // Canvas host does not auto-scroll to URL hashes; TOC and deep links need manual scroll.
+  useEffect(() => {
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+
+    function scrollToId(raw: string) {
+      const id = raw.replace(/^#/, "");
+      if (!id) return;
+      const start = Date.now();
+      const attempt = => {
+        if (cancelled) return;
+        try {
+          const el = document.getElementById(id);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+        } catch (_e) {}
+        if (Date.now() - start < 2000) {
+          try {
+            requestAnimationFrame(attempt);
+          } catch (_e2) {
+            timers.push(setTimeout(attempt, 50));
+          }
+        }
+      };
+      attempt();
+      // Extra timed retries for late-rendered section content.
+      [100, 250, 500, 1000, 1500, 2000].forEach((ms: number) => {
+        timers.push(setTimeout(() => {
+          if (cancelled) return;
+          try {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          } catch (_e) {}
+        }, ms));
+      });
+    }
+
+    function readHashAndScroll() {
+      try {
+        const hash = window.location.hash;
+        if (hash) scrollToId(hash);
+      } catch (_e) {}
+    }
+
+    function onTocClick(e: MouseEvent) {
+      try {
+        const target = e.target as Element | null;
+        if (!target || typeof (target as Element).closest !== "function") return;
+        const a = (target as Element).closest('a[href^="#"]') as HTMLAnchorElement | null;
+        if (!a) return;
+        const href = a.getAttribute("href");
+        if (!href || href === "#") return;
+        e.preventDefault();
+        const id = href.replace(/^#/, "");
+        try {
+          if (window.history && typeof window.history.pushState === "function") {
+            window.history.pushState(null, "", href);
+          } else {
+            window.location.hash = id;
+          }
+        } catch (_hist) {}
+        scrollToId(id);
+      } catch (_e) {}
+    }
+
+    readHashAndScroll();
+    try {
+      window.addEventListener("hashchange", readHashAndScroll);
+      document.addEventListener("click", onTocClick);
+    } catch (_e) {}
+    return => {
+      cancelled = true;
+      timers.forEach((t) => clearTimeout(t));
+      try {
+        window.removeEventListener("hashchange", readHashAndScroll);
+        document.removeEventListener("click", onTocClick);
+      } catch (_e) {}
+    };
+  }, []);
+
+  const mod = MODS.find((m: Mod) => m.id === sel) ?? MODS[0];
+  const r = useMemo(() => run(p), [p]);
+  const slow = useMemo(() => run({ ...p, months: 38, ramp: 12 }), [p]);
+  const yB = r.yearly.map((v: number) => v / 1e9);
+  const sB = slow.yearly.map((v: number) => v / 1e9);
+  const ceil = Math.max(5, Math.ceil(Math.max(...yB, ...sB) / 10) * 10);
+  const floor = Math.min(0, Math.floor(Math.min(...yB, ...sB) / 5) * 5);
+
+  const lbl = { fontFamily: theme.font.family, fontSize: theme.font.label.fontSize, fill: theme.text.tertiary };
+  const body = { fontFamily: theme.font.family, fontSize: 14, fill: theme.text.primary };
+
+  function slider(label: string, key: keyof FP, min: number, max: number, step: number, fmt: (v: number) => string) {
+    const v = p[key];
+    return (
+      <div key={key} style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, fontFamily: theme.font.family, fontSize: theme.font.body2.fontSize, color: theme.text.secondary }}>
+          <span>{label}</span>
+          <span style={{ color: theme.text.primary, fontVariantNumeric: "tabular-nums" }}>{fmt(v)}</span>
+        </div>
+        <input type="range" min={min} max={max} step={step} value={v} style={{ width: "100%", accentColor: cat[0] }}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setP({ ...p, [key]: Number(e.target.value) })} />
+      </div>
+    );
+  }
+
+  function phaseOf(tasks: Task[], m: number): string {
+    const active = tasks.filter((t: Task) => m >= t.start && m < t.end).map((t: Task) => t.label.toLowerCase());
+    return active.length ? active.join(" and ") : (m >= tasks[tasks.length - 1].end ? "running at volume" : "waiting");
+  }
+
+  function gantt(title: string, tasks: Task[], y0: number, firstWafer: number) {
+    return (
+      <g>
+        <text x={0} y={y0} style={{ ...body, fontWeight: 600 }}>{title}</text>
+        {tasks.map((t: Task, i: number) => {
+          const y = y0 + 14 + i * 30;
+          const x = 300 + (t.start / 52) * 860;
+          const w = ((t.end - t.start) / 52) * 860;
+          const done = Math.max(0, Math.min(1, (month - t.start) / (t.end - t.start)));
+          return (
+            <g key={t.label}>
+              <text x={16} y={y + 16} style={{ ...body, fill: theme.text.secondary }}>{t.label}</text>
+              <rect x={x} y={y} width={w} height={20} rx={5} fill={theme.dataviz.singleSeriesRest} />
+              <rect x={x} y={y} width={w * done} height={20} rx={5} fill={cat[0]} />
+            </g>
+          );
+        })}
+        <line x1={300 + (firstWafer / 52) * 860} x2={300 + (firstWafer / 52) * 860} y1={y0 + 8} y2={y0 + 14 + tasks.length * 30} stroke={cat[1]} strokeWidth={2} strokeDasharray="4 4" />
+        <text x={300 + (firstWafer / 52) * 860 + 6} y={y0} style={lbl}>{`first wafer, month ${firstWafer}`}</text>
+      </g>
+    );
+  }
+
+  const IDEA_FEAS: Record<Idea, FeasKind> = { space: "Not feasible yet", undersea: "Not feasible yet", shaft: "Mixed", tunnel: "Works today", starship: "Works today" };
+  const IDEAS: Record<Idea, { verdict: string; tone: "success" | "warning" | "danger" | "neutral"; physics: string; works: string; missing: string }> = {
+    space: {
+      verdict: "Does not work for volume fabs; works for niche crystals", tone: "danger",
+      physics: "Space has free vacuum, but fab tools already make their own vacuum. Heat is the killer: a radiator at 27 °C sheds about 830 W per m² (both sides), so a 300 MW fab needs about 0.36 km² of radiators. A fab holds about 2,000 tools; at an assumed 10 t each that is about 20,000 t, or about 200 Starship flights and $18B of launch at today's estimated $900/kg.",
+      works: "Microgravity crystal growth for seed crystals (Space Forge plans this for SiC, GaN and diamond) and SpaceX's orbital compute, which is a data center, not a fab.",
+      missing: "Not available yet: any orbital fab. Why: heat rejection, launch mass, radiation and maintenance by people all rule it out with today's physics and prices.",
+    },
+    undersea: {
+      verdict: "Fab: no. Data center: works, but was abandoned", tone: "warning",
+      physics: "A fab needs 10–20 million gallons of ultrapure water a day, tanker loads of chemicals and gases, thousands of staff, and near-zero vibration, none of which fits a sealed seabed hull. Microsoft's Natick data center did work: 6 of 855 servers failed (0.7%) versus 8 of 135 on land (5.9%).",
+      works: "Seawater-cooled coastal data centers, or a fab on the shore using seawater for heat rejection only.",
+      missing: "Not available yet: subsea computing at scale. Why: Microsoft ended Natick in 2024 over servicing and logistics, not physics.",
+    },
+    shaft: {
+      verdict: "Thermal battery: yes. Main heat sink: no", tone: "neutral",
+      physics: "A 10 m wide, 1 km deep water shaft holds about 78,500 m³. Warming it 20 °C stores about 6.6 TJ, which is under 2 hours of a 1 GW campus's heat. Rock conducts heat slowly; at about 50 W per meter of borehole (rule of thumb), shedding 1 GW would take about 20,000 km of boreholes.",
+      works: "Use shafts or tanks as a thermal battery: soak up heat on hot afternoons and release it to dry coolers at night, shrinking cooler size and water use. The Boring Company's tunnels ($5–10M per mile reported) could carry coolant and power between the fab and the data center.",
+      missing: "Not available yet: a costed thermal-storage design. Why: it needs site geology and climate data.",
+    },
+    tunnel: {
+      verdict: "Works as a utility corridor", tone: "success",
+      physics: "Fabs and data centers are joined by pipes, power cables and fiber. Underground corridors protect them and free up land on the surface.",
+      works: "Boring Company tunnels; actual reported cost is $5–10M per mile against a sub-$5M target.",
+      missing: "Not available yet: route and geology study. Why: no site has been chosen.",
+    },
+    starship: {
+      verdict: "Not needed for tools; air freight already works", tone: "warning",
+      physics: "Tools move by air and sea in days to weeks; the delay is in building them, not shipping them. Starship at about $900/kg offers no advantage over air freight on Earth.",
+      works: "Starship matters for orbital compute and in-space crystal growth, not for a ground fab.",
+      missing: "Not available yet: nothing to build. Why: the bottleneck is tool manufacturing, not transport.",
+    },
+  };
+  const id = IDEAS[idea];
+
+  const scByProj = SUPPLY.filter((s: Supply) => scProj === "all" || s.proj.includes(scProj));
+  const scRows = scByProj.filter((s: Supply) => scFeas === "all" || s.feas === scFeas).slice().sort((a: Supply, b: Supply) => riskSum(b) - riskSum(a));
+  const scShown = scRows.find((s: Supply) => s.id === scSel) ?? scRows[0] ?? SUPPLY[0];
+  const feasKinds: FeasKind[] = ["Works today", "Near-term", "Mixed", "Not feasible yet"];
+  const feasOpts = [{ value: "all" as ScFeas, label: "All", count: scByProj.length },
+    ...feasKinds.filter((k: FeasKind) => scByProj.some((s: Supply) => s.feas === k)).map((k: FeasKind) => ({ value: k as ScFeas, label: k, count: scByProj.filter((s: Supply) => s.feas === k).length }))];
+  const FEAS_ORDER: Record<FeasKind, number> = { "Works today": 0, "Mixed": 1, "Near-term": 2, "Not feasible yet": 3 };
+  const projLabel = (s: Supply): string => s.proj.map((p: ProjKey) => PROJ_NAME[p]).join(", ");
+  const tableRows = scRows.slice().sort((a: Supply, b: Supply) => {
+    let c = 0;
+    if (sortKey === "name") c = a.name.localeCompare(b.name);
+    else if (sortKey === "proj") c = projLabel(a).localeCompare(projLabel(b));
+    else if (sortKey === "risk") c = riskSum(a) - riskSum(b);
+    else c = FEAS_ORDER[a.feas] - FEAS_ORDER[b.feas];
+    if (c === 0) c = a.name.localeCompare(b.name);
+    return sortDir === "asc" ? c : -c;
+  });
+  function clickSort(k: "name" | "proj" | "risk" | "feas") {
+    if (k === sortKey) setSortDir(sortDir === "asc" ? "desc" : "asc");
+    else { setSortKey(k); setSortDir(k === "risk" ? "desc" : "asc"); }
+  }
+  const thStyle = { textAlign: "left" as const, verticalAlign: "bottom" as const, padding: "8px 10px", borderBottom: `1px solid ${theme.border.default}`, fontFamily: theme.font.family, fontSize: theme.font.table.fontSize, fontWeight: 600, color: theme.text.secondary };
+  const tdStyle = { textAlign: "left" as const, verticalAlign: "top" as const, padding: "8px 10px", borderBottom: `1px solid ${theme.border.subtle}`, fontFamily: theme.font.family, fontSize: theme.font.table.fontSize, color: theme.text.primary, overflowWrap: "anywhere" as const };
+  const seq = theme.dataviz.sequential;
+  function heat(v: number): string { return seq[Math.min(seq.length - 1, Math.max(0, Math.round(((v - 1) / 4) * (seq.length - 1))))]; }
+  function ink(bg: string): string {
+    const m = /^#?([0-9a-f]{6})$/i.exec(bg.trim());
+    if (!m) return theme.text.primary;
+    const n = parseInt(m[1], 16);
+    const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    return lum < 0.55 ? "#ffffff" : "#111111";
+  }
+
+  return (
+    <Page
+      title="Swiftforge: building chip, memory and packaging factories fast"
+      summary="A modular way to cut the time from decision to first wafer from about 38 months in the US to an estimated 18 months, by pre-permitting fab parks, ordering tools on day one, and building fabs as kits powered by Wellspring. A supply-chain plan covers the materials for Wellspring, Swiftforge and the Lifehaven and Cybertrailer vehicles. Swiftforge is a provisional name that has not been trademark-cleared; all figures are estimates unless sourced."
+      width="wide"
+    >
+      <TableOfContents items={[
+        { label: "Bottom line", id: "bottom" },
+        { label: "How it works", id: "diagram" },
+        { label: "Build timeline: today vs Swiftforge", id: "timeline" },
+        { label: "Unconventional ideas, tested against physics", id: "ideas" },
+        { label: "Parts, materials and equipment", id: "bom" },
+        { label: "Supply chain for every project", id: "supply" },
+        { label: "Risk heatmap", id: "supply-heat", depth: 1 },
+        { label: "All items", id: "supply-table", depth: 1 },
+        { label: "Eight supply moves", id: "supply-moves", depth: 1 },
+        { label: "Readiness and feasibility", id: "trl" },
+        { label: "Financial model", id: "finance" },
+        { label: "Roadmap", id: "roadmap" },
+        { label: "Risks", id: "risks" },
+        { label: "Regulatory path", id: "regulatory" },
+        { label: "Who could build and fund it", id: "builders" },
+        { label: "Sources", id: "sources" },
+      ]} />
+      {/* Hash deep-links and On-this-page clicks are handled in the mount effect above (preventDefault + scrollIntoView). Supply section id is supply. */}
+
+      <Section heading="Bottom line" id="bottom">
+        <Callout lead="Speed comes from parallel work, not a magic machine." tone="info">
+          The critical path is tool delivery (12–18 months), so Swiftforge orders tools on day one, builds the shell as a kit at the same time, and uses sites permitted in advance. Estimated first wafer at about 18 months (16–20) and volume at about 27, versus about 38 and 50 for a typical US fab today.
+        </Callout>
+        <Metrics metrics={[
+          { value: "38 mo", label: "US today to first wafer", detail: "Exyte; Taiwan 19–20" },
+          { value: "18 mo", label: "Swiftforge target", detail: "estimate, range 16–20" },
+          { value: "27 mo", label: "Swiftforge to volume", detail: "estimate; US about 50" },
+          { value: "7 mo", label: "Fastest recent shell", detail: "SK hynix M15X" },
+        ]} />
+        <Text>Not available yet: a faster path for leading-edge logic process know-how. Why: a new entrant needs a process license or partner (Terafab is reportedly coordinating with Intel), and yield learning still takes many months after the first wafer.</Text>
+      </Section>
+
+      <Section heading="How it works" id="diagram" caption="Click a module. Dashes show power and water, materials, wafers, and enabling inputs.">
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <Button label={flowOn ? "Pause flows" : "Animate flows"} onClick={() => setFlowOn(!flowOn)} />
+        </div>
+        <Legend names={["Power and water", "Materials", "Wafers", "Enablers"]} />
+        <svg width="100%" viewBox="0 0 1200 470" role="img" aria-label="Swiftforge system diagram">
+          {EDGES.map((e: Edge, i: number) => (
+            <polyline key={i} points={e.pts.map((q: [number, number]) => `${q[0]},${q[1]}`).join(" ")} fill="none"
+              stroke={fc[e.kind]} strokeWidth={e.kind === "enable" ? 2 : 4}
+              strokeDasharray={e.kind === "enable" ? "4 8" : "10 8"}
+              strokeDashoffset={-(tick * (e.kind === "enable" ? 0.6 : 1.5))} strokeLinecap="round" />
+          ))}
+          <text x={1040} y={330} style={lbl}>packaged chips</text>
+          <text x={240} y={462} style={lbl}>transformers and switchgear for both sites</text>
+          {MODS.map((m: Mod) => {
+            const on = m.id === sel;
+            return (
+              <g key={m.id} style={{ cursor: "pointer" }} onClick={() => setSel(m.id)}>
+                <rect x={m.x} y={m.y} width={200} height={72} rx={12}
+                  fill={on ? theme.fill.accentSubtle : theme.bg.elevated}
+                  stroke={on ? theme.border.focus : theme.border.default} strokeWidth={on ? 2.5 : 1} />
+                <text x={m.x + 14} y={m.y + 28} style={{ fontFamily: theme.font.family, fontSize: 15, fontWeight: 600, fill: theme.text.primary }}>{`${m.code} ${m.name}`}</text>
+                <text x={m.x + 14} y={m.y + 52} style={{ fontFamily: theme.font.family, fontSize: 12, fill: theme.text.secondary }}>{m.sub}</text>
+              </g>
+            );
+          })}
+        </svg>
+        <Properties items={[
+          { label: "Module", value: `${mod.code} ${mod.name}` },
+          { label: "How it works", value: mod.how },
+          { label: "Specs", value: mod.specs },
+          { label: "Feasibility", value: <Status tone={FEAS_TONE[(FEAS[mod.id] ?? FEAS.out).kind]}>{(FEAS[mod.id] ?? FEAS.out).kind}</Status> },
+          { label: "Why", value: (FEAS[mod.id] ?? FEAS.out).why },
+          { label: "Readiness (TRL 1–9)", value: mod.trl },
+          { label: "Exists today", value: mod.exists },
+          { label: "Still needs invention", value: mod.invent },
+          { label: "Cost", value: mod.cost },
+          { label: "Not available yet / why", value: mod.missing },
+        ]} />
+      </Section>
+
+      <Section heading="Build timeline: today vs Swiftforge" id="timeline" caption="Months from go-ahead. Swiftforge assumes the site was permitted beforehand and tool slots were reserved.">
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <Button label={timeline ? "Pause" : "Play build"} variant="primary" onClick={() => { if (month >= 52) setMonth(0); setTimeline(!timeline); }} />
+          <Button label="Reset" onClick={() => { setTimeline(false); setMonth(0); }} />
+        </div>
+        <svg width="100%" viewBox="0 0 1200 330" role="img" aria-label="Build timeline">
+          {[0, 12, 24, 36, 48].map((m: number) => {
+            const x = 300 + (m / 52) * 860;
+            return (
+              <g key={m}>
+                <line x1={x} y1={10} x2={x} y2={300} stroke={theme.border.subtle} />
+                <text x={x} y={320} textAnchor="middle" style={lbl}>{`Month ${m}`}</text>
+              </g>
+            );
+          })}
+          {gantt("Typical US fab today", CONVENTIONAL, 20, 38)}
+          {gantt("Swiftforge target", SWIFT, 170, 18)}
+          <line x1={300 + (month / 52) * 860} x2={300 + (month / 52) * 860} y1={6} y2={304} stroke={theme.text.primary} strokeWidth={2} />
+        </svg>
+        <Text>{`Month ${Math.floor(month)}: the typical US fab is in ${phaseOf(CONVENTIONAL, month)}; Swiftforge is in ${phaseOf(SWIFT, month)}.`}</Text>
+        <Text>Not available yet: a schedule validated by a builder. Why: these bars are estimates built from Exyte's regional data, the M15X shell and 2026 tool lead times, and no engineering firm has reviewed them.</Text>
+      </Section>
+
+      <Section heading="Unconventional ideas, tested against physics" id="ideas">
+        <div style={{ maxWidth: "100%", minWidth: 0, overflowX: "auto" }}>
+        <Segmented<Idea>
+          options={[
+            { value: "space", label: "Space fab" },
+            { value: "undersea", label: "Undersea" },
+            { value: "shaft", label: "Water shafts" },
+            { value: "tunnel", label: "Tunnels" },
+            { value: "starship", label: "Starship freight" },
+          ]}
+          value={idea}
+          onChange={(v: Idea) => setIdea(v)}
+        />
+        </div>
+        <Properties items={[
+          { label: "Feasibility", value: <Status tone={FEAS_TONE[IDEA_FEAS[idea]]}>{IDEA_FEAS[idea]}</Status> },
+          { label: "Verdict", value: <Status tone={id.tone}>{id.verdict}</Status> },
+          { label: "Physics and numbers", value: id.physics },
+          { label: "What does work", value: id.works },
+          { label: "Not available yet / why", value: id.missing },
+        ]} />
+      </Section>
+
+      <Section heading="Parts, materials and equipment" id="bom" caption="Suppliers named only where a source was found this session, or marked as general knowledge.">
+        <Table
+          columns={["Item", "Use", "Suppliers", "Price or lead time", "Source"]}
+          rows={[
+            ["Low-NA EUV scanner", "Critical layers", "ASML", "About $180M; 12–18 mo new, 3–6 refurbished", "SpecForge"],
+            ["High-NA EUV scanner", "Most critical layers", "ASML", "About $380M; sold out through 2027", "SpecForge, ASML"],
+            ["Immersion DUV", "Most other layers", "ASML; Nikon (general knowledge)", "9–15 mo", "SpecForge"],
+            ["Nanoimprint litho", "Memory layers, trial", "Canon FPA-1200NZ2C", "About $18M (estimate); 100 wph per 4 cells", "Canon, SemiAnalysis"],
+            ["Multi-beam e-beam", "Prototypes, chip IDs", "Multibeam MBX", "1–2 wph per chamber", "Multibeam"],
+            ["Etch and deposition", "Every layer", "Applied Materials, Lam, TEL", "10–18 mo", "Caladan, TrendForce"],
+            ["Hybrid bonders", "HBM, 3D stacking", "BESI; EVG, TEL (general knowledge)", "About 6 mo", "BESI call"],
+            ["Packaging tools (other)", "CoWoS lines", "Various", "18 mo or more", "Business Asia Times"],
+            ["Silicon wafers", "Substrate", "Shin-Etsu, SUMCO (Japan-led)", "Contracted", "SEMI VISTA"],
+            ["Photoresist", "Patterning", "TOK, JSR, Shin-Etsu (Japan about 90%)", "Contracted", "TOK, SEMI VISTA"],
+            ["Neon", "DUV lasers", "Air-separation and gas firms; Ukraine was 45–54% in 2022", "3–18 mo to qualify a source", "Reuters, USITC"],
+            ["Helium", "Cooling, leak test", "US and Qatar; Qatar halted Mar 2026", "Price spike; months of inventory", "Reuters, Barclays"],
+            ["NF3, WF6, HF", "Clean, tungsten wiring, etch", "China about 60% NF3, 51% WF6", "WF6 up 70–90% in early 2026", "AEI"],
+            ["ABF film", "Package substrates", "Ajinomoto, over 95%", "Gap 10% in 2026 to 42% in 2028", "Tom's Hardware"],
+            ["Gallium, germanium", "Compound chips, optics", "China-dominated", "Licensed since Aug 2023; US ban pause ends 27 Nov 2026", "SemiMap, APE-M"],
+            ["Ultrapure water plant", "10–20M gal/day", "Not researched this session", "Site-specific", "SemiconductorX"],
+            ["Large power transformers", "Site power", "Global makers; steel-limited", "About 128 weeks (GSU 144)", "Wood Mackenzie"],
+            ["Medium-voltage switchgear", "Site power", "Global makers", "52–80 weeks; custom up to 156", "Foley, SpecForge"],
+          ]}
+        />
+        <Text>Not available yet: tool counts and a priced bill for a specific fab. Why: counts depend on the node, product and capacity chosen, and suppliers do not publish quotes; nobody was contacted.</Text>
+      </Section>
+
+      <Section heading="Supply chain for every project" id="supply" caption="25 materials and components for Wellspring, Swiftforge and the vehicles. Concentration and lead-time facts are sourced; risk scores, buffer sizes and ideas marked as ideas are my estimates. Policy dates checked on 9 Nov 2026.">
+        <Callout lead="The tightest chokepoints are single suppliers and policy deadlines, not tonnage." tone="warning">
+          Large transformers (128 weeks, one US steel maker), ABF substrate film (one supplier, gap widening to 42% by 2028), gas turbines (six-year lead times) and China-licensed minerals (the US gallium and germanium ban pause ends 27 Nov 2026; the wider rare-earth pause ends 10 Jan 2027) can each stop a project. Most bulk materials (concrete, steel, water, aluminum) are a price problem, not a supply problem.
+        </Callout>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", maxWidth: "100%", minWidth: 0 }}>
+          <div style={{ maxWidth: "100%", minWidth: 0, overflowX: "auto" }}>
+          <Segmented<ScProj>
+            options={[
+              { value: "all", label: "All projects", count: SUPPLY.length },
+              { value: "W", label: "Wellspring", count: SUPPLY.filter((s: Supply) => s.proj.includes("W")).length },
+              { value: "S", label: "Swiftforge", count: SUPPLY.filter((s: Supply) => s.proj.includes("S")).length },
+              { value: "V", label: "Vehicles", count: SUPPLY.filter((s: Supply) => s.proj.includes("V")).length },
+            ]}
+            value={scProj}
+            onChange={(v: ScProj) => { setScProj(v); setScFeas("all"); }}
+          />
+          </div>
+          <div style={{ maxWidth: "100%", minWidth: 0, overflowX: "auto" }}>
+          <Segmented<ScFeas> options={feasOpts} value={scFeas} onChange={(v: ScFeas) => setScFeas(v)} />
+          </div>
+        </div>
+        <Section heading="Risk heatmap" id="supply-heat" caption="Click any row for the full card. Scores 1 (low) to 5 (severe) are my estimates from the sourced facts; rows sorted by total risk.">
+          <div style={{ maxWidth: "100%", minWidth: 0, overflowX: "auto" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(96px, 2.2fr) repeat(4, minmax(44px, 1fr))", gap: 4, fontFamily: theme.font.family, minWidth: 320 }}>
+            <div />
+            {RISK_COLS.map((c: string) => (
+              <div key={c} style={{ fontSize: theme.font.label.fontSize, color: theme.text.tertiary, textAlign: "center", alignSelf: "end", paddingBottom: 4, minWidth: 0, overflowWrap: "anywhere", hyphens: "auto" }}>{c}</div>
+            ))}
+            {scRows.map((s: Supply) => {
+              const on = s.id === scShown.id;
+              return (
+                <Fragment key={s.id}>
+                  <div onClick={() => setScSel(s.id)} style={{ cursor: "pointer", fontSize: theme.font.body2.fontSize, color: theme.text.primary, fontWeight: on ? 600 : 400, padding: "6px 8px", borderRadius: 6, background: on ? theme.fill.accentSubtle : "transparent", display: "flex", alignItems: "center", minWidth: 0, overflowWrap: "anywhere" }}>{s.name}</div>
+                  {s.risk.map((v: number, j: number) => (
+                    <div key={j} onClick={() => setScSel(s.id)} title={`${s.name}: ${RISK_COLS[j]} ${v} of 5`}
+                      style={{ cursor: "pointer", background: heat(v), color: ink(heat(v)), borderRadius: 6, minHeight: 32, display: "flex", alignItems: "center", justifyContent: "center", fontSize: theme.font.label.fontSize, fontVariantNumeric: "tabular-nums", outline: on ? `2px solid ${theme.border.focus}` : "none", outlineOffset: -2 }}>{v}</div>
+                  ))}
+                </Fragment>
+              );
+            })}
+          </div>
+          </div>
+          <Select<string> label="Selected item" options={scRows.map((s: Supply) => ({ value: s.id, label: s.name }))} value={scShown.id} onChange={(v: string) => setScSel(v)} />
+          <Properties items={[
+            { label: "Item", value: scShown.name },
+            { label: "Used by", value: `${scShown.proj.map((p: ProjKey) => PROJ_NAME[p]).join(", ")}: ${scShown.use}` },
+            { label: "Bottleneck and concentration", value: scShown.conc },
+            { label: "Lead time and new supply", value: scShown.lead },
+            { label: "Supply ideas", value: <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>{scShown.ideas.map((t: string, i: number) => <span key={i}>{`${i + 1}. ${t}`}</span>)}</div> },
+            { label: "Feasibility", value: <Status tone={FEAS_TONE[scShown.feas]}>{scShown.feas}</Status> },
+            { label: "Why", value: scShown.why },
+            { label: "Not available yet / why", value: scShown.missing },
+            { label: "Sources", value: scShown.src },
+          ]} />
+        </Section>
+        <Section heading="All items" id="supply-table" caption="Click a column heading to sort; click again to reverse. Risk is the heatmap total out of 20 (estimate). First fix is not sortable.">
+          <div style={{ maxWidth: "100%", minWidth: 0, overflowX: "auto" }}>
+            <table style={{ width: "100%", minWidth: 560, borderCollapse: "collapse" }}>
+              <thead>
+                <tr>
+                  {([["name", "Item"], ["proj", "Projects"], ["risk", "Bottleneck (risk)"], ["feas", "Feasibility"]] as ["name" | "proj" | "risk" | "feas", string][]).map(([k, label]: ["name" | "proj" | "risk" | "feas", string]) => {
+                    const active = k === sortKey;
+                    return (
+                      <th key={k} style={thStyle} aria-sort={active ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
+                        <button onClick={() => clickSort(k)} title={`Sort by ${label}`}
+                          style={{ background: "none", border: "none", padding: 0, margin: 0, cursor: "pointer", font: "inherit", fontWeight: 600, color: active ? theme.text.primary : theme.text.secondary, display: "inline-flex", alignItems: "center", gap: 4, textAlign: "left" }}>
+                          <span>{label}</span>
+                          <span style={{ color: active ? theme.text.primary : theme.text.tertiary }}>{active ? (sortDir === "asc" ? "▲" : "▼") : "↕"}</span>
+                        </button>
+                      </th>
+                    );
+                  })}
+                  <th style={{ ...thStyle, color: theme.text.tertiary }}>First fix</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tableRows.map((s: Supply) => (
+                  <tr key={s.id}>
+                    <td style={{ ...tdStyle, fontWeight: 500 }}>{s.name}</td>
+                    <td style={tdStyle}>{projLabel(s)}</td>
+                    <td style={tdStyle}><span style={{ fontVariantNumeric: "tabular-nums", color: theme.text.secondary }}>{`${riskSum(s)}/20 · `}</span>{s.short}</td>
+                    <td style={tdStyle}><Status tone={FEAS_TONE[s.feas]}>{s.feas}</Status></td>
+                    <td style={tdStyle}>{s.fix}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+        <Section heading="Eight supply moves" id="supply-moves" caption="Each move covers several items above. Ideas, not commitments; nobody has been contacted.">
+          <Steps steps={[
+            { title: "1. Materials Co-op and buffer pools", detail: "One buying and stockpile pool shared by Wellspring, Swiftforge and the vehicles: crucibles, gases, resist, magnets, transformers and cells. Bigger, steadier orders get factory slots; shared stock covers a 3–12 month outage (sizes are estimates). Works today as a contract structure." },
+            { title: "2. Standard Transformer and Switchgear Kit", detail: "Three ratings for every site, block-ordered years ahead with a shared spare per region, so factories build them like products. Works today; it attacks the 128-week lead time directly." },
+            { title: "3. Fab-park Gas Island", detail: "On-site air separation with neon capture, helium recovery, and NF3 and WF6 plants run by a gas partner on take-or-pay. Near-term: the plants are commercial; feedstock diversification takes years." },
+            { title: "4. Urban-mining loop", detail: "Recover copper, magnets, gallium, germanium and battery metals from scrap, retired servers and old packs (Redwood recovers over 95% of battery metals); give packs a second life as Wellspring storage first. Works today for batteries and copper; near-term for magnets." },
+            { title: "5. Offtake with price floors", detail: "Direct contracts with mines and refiners outside China, with a price floor that makes them bankable, the model of MP Materials and DoD. Works today; new supply lands about 2027–2029." },
+            { title: "6. Design out the scarce input", detail: "Solar plus storage before turbines; LFP instead of nickel; induction motors instead of magnets where efficiency allows; LEU reactors before HALEU; DC distribution and aluminum to save copper; co-packaged optics to cut lasers. Mostly works today." },
+            { title: "7. Build it in-house, the Tesla and SpaceX way", detail: "Tesla now refines lithium and makes cathode in Texas and LFP cells in Nevada; SpaceX builds Starlink terminals from raw plastic and aluminum in Bastrop. The same playbook could fit transformers and gas plants at the fab park (idea)." },
+            { title: "8. Space resources: long-term only", detail: "Lunar or asteroid mining is not feasible yet for any of these materials. No ore has been returned at scale, and nothing found suggests it could compete with Earth supply for copper, rare earths or gallium this decade. Watch it; do not plan on it." },
+          ]} />
+          <Text>Wellspring cross-link: the Wellspring page's supply-chain row (transformers, turbines, materials) maps to moves 1, 2, 5 and 6 here.</Text>
+          <Text>Not available yet: tonnages, prices and a stockpile cost for a real site. Why: they depend on site, node and capacity choices, and no supplier was contacted, as briefed.</Text>
+        </Section>
+      </Section>
+
+      <Section heading="Readiness and feasibility" id="trl" caption="TRL 1–9 and feasibility ratings are my estimates from the sources below.">
+        <Bars
+          bars={[
+            { label: "F9 Utilities Island", value: 8.5, display: "8–9" },
+            { label: "F6 Packaging (CoWoS today)", value: 9, display: "9" },
+            { label: "F3 Tool-First Bank", value: 8, display: "8" },
+            { label: "F1–F2 Fab Park + Kit Shell", value: 6, display: "5–7" },
+            { label: "F7 Hybrid-bonded HBM", value: 6, display: "6" },
+            { label: "F4 Nanoimprint for memory", value: 5.5, display: "5–6" },
+            { label: "F12 Solid-state transformers", value: 5.5, display: "5–6" },
+            { label: "F7 3D DRAM", value: 4.5, display: "4–5" },
+            { label: "F4 FEL / X-ray sources", value: 3.5, display: "3–4" },
+            { label: "F8 Humanoid fab robots", value: 3.5, display: "3–4" },
+          ]}
+          emphasis={1}
+        />
+        <Table
+          columns={["Module or idea", "Feasibility", "Why"]}
+          rows={[
+            ...MODS.map((m: Mod) => [`${m.code} ${m.name}`, <Status tone={FEAS_TONE[(FEAS[m.id] ?? FEAS.out).kind]}>{(FEAS[m.id] ?? FEAS.out).kind}</Status>, (FEAS[m.id] ?? FEAS.out).why]),
+            ["Space fab", <Status tone="danger">Not feasible yet</Status>, "Heat rejection, launch mass and servicing; only microgravity crystal growth works."],
+            ["Undersea fab", <Status tone="danger">Not feasible yet</Status>, "Water, chemicals, staff and vibration needs; an undersea data center worked in Natick but was dropped."],
+            ["Water-filled shafts", <Status tone="neutral">Mixed</Status>, "Only as thermal storage; as the main heat sink, not feasible (under 2 hours of capacity per shaft)."],
+            ["Utility tunnels", <Status tone="success">Works today</Status>, "Standard tunneling at $5–10M per mile reported."],
+            ["Starship freight", <Status tone="neutral">No benefit</Status>, "Works, but ground shipping and air freight are not the bottleneck."],
+          ]}
+        />
+        <Text>Not available yet: independent TRL assessment. Why: these are my readings of public sources, not a review by process engineers.</Text>
+      </Section>
+
+      <Section heading="Financial model" id="finance" caption="One fab. Capex is spent evenly during the build, then output ramps linearly. No taxes, interest or subsidies.">
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <Button label="Memory, US pace" onClick={() => setP(MEM_US)} />
+          <Button label="Memory, Swiftforge" variant="primary" onClick={() => setP(MEM_SWIFT)} />
+          <Button label="Logic 2nm, Swiftforge" onClick={() => setP(LOGIC_SWIFT)} />
+          <Button label="Bear (price crash)" onClick={() => setP(BEAR)} />
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 16, minWidth: 0 }}>
+          {slider("Capacity", "wspm", 5000, 150000, 5000, (v: number) => `${v.toLocaleString()} wafers/mo`)}
+          {slider("Capex per wafer-start/mo", "capexK", 100, 800, 10, (v: number) => `$${v}k`)}
+          {slider("Revenue per wafer", "priceK", 5, 100, 1, (v: number) => `$${v}k`)}
+          {slider("Cost per wafer (opex)", "opexK", 2, 40, 1, (v: number) => `$${v}k`)}
+          {slider("Utilization x yield", "util", 40, 95, 1, (v: number) => `${v}%`)}
+          {slider("Months to first wafer", "months", 12, 60, 1, (v: number) => `${v}`)}
+          {slider("Months to full volume", "ramp", 3, 24, 1, (v: number) => `${v}`)}
+        </div>
+        <Metrics metrics={[
+          { value: money(r.capex), label: "Capex" },
+          { value: money(r.revenueYr), label: "Revenue per year at volume" },
+          { value: money(r.profitYr), label: "Operating profit per year", detail: "after depreciation", tone: r.profitYr < 0 ? "danger" : "success" },
+          { value: r.payback > 0 ? `${(r.payback / 12).toFixed(1)} yrs` : "Over 10 yrs", label: "Cash payback from go-ahead" },
+          { value: money(r.monthlyFull), label: "Value of one month sooner", detail: "gross margin at volume" },
+          { value: money(r.cum - slow.cum), label: "10-year cash gain vs 38-month build" },
+        ]} />
+        <LineChart
+          points={yB.map((v: number, i: number) => ({ label: i % 2 === 0 ? `Y${i}` : "", value: v }))}
+          lines={[{ label: "Same fab at US pace (38 + 12 months)", values: sB }]}
+          labels={["Your settings"]}
+          ceiling={ceil}
+          floor={floor}
+          format={(v: number) => `$${v.toFixed(0)}B`}
+        />
+        <Text>Not modeled: tool upgrades, taxes, interest, subsidies or price cycles beyond the Bear preset.</Text>
+        <Text>Presets: memory at $300k capex per wafer-start a month (assumption) and $40k revenue per wafer (between DRAM contract levels and the reported $80k peak); logic at $560k per wafer-start ($28B for 50,000 wafers a month) and $30k per 2nm wafer. Depreciation is 80% equipment over 5 years and 20% building over 20.</Text>
+        <Text>Not available yet: sourced DRAM fab cost per wafer-start and packaging line economics. Why: memory makers disclose total spend (M15X over 20 trillion won) but not capacity, and packaging costs are not public. Memory prices are near a record peak and can fall fast; the Bear preset shows that case.</Text>
+      </Section>
+
+      <Section heading="Roadmap" id="roadmap">
+        <Steps steps={[
+          { title: "Months 0–12: Fab park permits and tool slots", detail: "Pick a site next to a Wellspring campus; file state air and water permits; reserve tool delivery slots and start the mini-fab academy." },
+          { title: "Months 6–18: Packaging line first", detail: "CoWoS-class and hybrid-bonding line, the fastest bottleneck to relieve; tools have the shortest lead times." },
+          { title: "Months 12–30: Memory stack line", detail: "HBM stacking with a licensed DRAM partner, then DRAM front-end in the second kit shell." },
+          { title: "Months 24–48: Logic module", detail: "Only with a process partner; EUV allocation decides timing." },
+          { title: "2028 and later: New lithography", detail: "Evaluate xLight FEL (prototype 2028), NIL for memory and panel-level packaging as they mature." },
+        ]} />
+        <Text>Not available yet: dates tied to a real site. Why: no site, partner or funding exists.</Text>
+      </Section>
+
+      <Section heading="Risks" id="risks">
+        <Table
+          columns={["Risk", "Impact", "Mitigation"]}
+          rows={[
+            ["Tool makers won't reserve slots", "High", "Prepayment, refurbished tools, phased product mix"],
+            ["No process license for DRAM or logic", "High", "Start with packaging, which needs less process IP"],
+            ["Memory price crash", "High", "Long-term contracts; Wellspring as anchor buyer"],
+            ["Workforce gap (about 67,000 by 2030)", "High", "Mini-fab academy, apprenticeships, automation"],
+            ["Water rights and UPW", "Medium", "High recycling, sites with secure water"],
+            ["Export controls on tools and materials", "High", "China's gallium and rare-earth pauses end 27 Nov 2026 and 10 Jan 2027; buffer pools, offtake and recycling (see Supply chain)"],
+            ["Helium and specialty-gas disruption", "High", "Recovery systems, park tank farm, on-site Gas Island"],
+            ["ABF substrate and transformer shortages", "High", "Prepaid capacity; Standard Transformer Kit"],
+            ["Yield learning slower than planned", "Medium", "AI process control; experienced partner staff"],
+          ]}
+        />
+        <Text>Not available yet: quantified risk probabilities. Why: there is no project data to base them on.</Text>
+      </Section>
+
+      <Section heading="Regulatory path" id="regulatory">
+        <Steps steps={[
+          { title: "Zoning and site control", detail: "Industrial zoning for a multi-fab park." },
+          { title: "Air permits (Clean Air Act)", detail: "Process emissions and on-site power; usually the longest permit." },
+          { title: "Water permits (Clean Water Act)", detail: "Water withdrawal, discharge and recycling." },
+          { title: "Hazardous materials and worker safety", detail: "Toxic gases and chemicals under EPA and OSHA rules." },
+          { title: "NEPA", detail: "The Building Chips in America Act exempts many CHIPS-funded fabs, but not state permits or projects on federal land." },
+          { title: "Export controls", detail: "Licenses for some tools, materials and customers." },
+        ]} />
+        <Text>Not available yet: legal review. Why: this is a concept page, and no lawyer or regulator has reviewed it.</Text>
+      </Section>
+
+      <Section heading="Who could build and fund it" id="builders" caption="Illustrative fits only. No one has been contacted, and nothing here implies interest or commitment.">
+        <Table
+          columns={["Need", "Possible fits", "Status"]}
+          rows={[
+            ["Fab demand and capital", "Terafab (Musk), targeting about 1M wafers a month by 2032 with production from 2H 2028", "Reported plan"],
+            ["Process partner", "Intel (reported for Terafab logic), Samsung Foundry", "Reported talks"],
+            ["Factory automation", "Tesla manufacturing teams; Optimus later", "Optimus early-stage"],
+            ["Tunnels for utilities", "The Boring Company", "Commercial, costs vary"],
+            ["Remote site links", "Starlink", "Shipping"],
+            ["AI process control", "xAI models; tool makers' analytics", "Concept"],
+            ["Power and cooling", "Wellspring design; Tesla Megapack", "See Wellspring page"],
+            ["Builders", "Exyte, Kajima and other fab contractors", "Commercial"],
+            ["Funding", "CHIPS incentives, DOE loans, customer prepayments, project finance", "Standard tools"],
+          ]}
+        />
+      </Section>
+
+      <Section heading="Sources" id="sources">
+        <LinkCards links={[
+          { title: "Wellspring: the companion power-and-compute page", site: "Grok Bot Page", href: "https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/83250fc0-7ac1-4af9-83d4-44404af06039" },
+          { title: "US fabs cost twice as much and take twice as long", site: "Tom's Hardware", href: "https://www.tomshardware.com/tech-industry/building-a-chipmaking-fab-in-the-us-costs-twice-as-much-takes-twice-as-long-as-in-taiwan" },
+          { title: "Fab construction data (Exyte at SEMI ISS)", site: "ChipNews", href: "https://chipnews.io/want-to-build-a-fab-in-america-not-taiwan-get-ready-to-burn-twice-the-cash-and-twice-the-clock/" },
+          { title: "CSET fab build times by country", site: "TrendForce", href: "https://www.trendforce.com/news/2024/02/20/news-opening-of-tsmc-kumamoto-plant-nears-yet-delay-in-arizona-plant-why-is-us-semiconductor-fab-construction-lagging-globally/" },
+          { title: "TSMC Kumamoto built in 20 months", site: "DigiTimes", href: "https://www.digitimes.com/news/a20240225VL200/jasm-morris-chang-japan-semiconductor-tsmc.html" },
+          { title: "SK hynix M15X", site: "SK hynix", href: "https://news.skhynix.com/en/sk-hynix-to-produce-dram-from-m15x-in-cheongju/" },
+          { title: "Creative Minimal Fab", site: "AIST", href: "https://unit.aist.go.jp/ircam/cmf/index.html" },
+          { title: "FPA-1200NZ2C nanoimprint", site: "Canon", href: "https://global.canon/en/product/indtech/semicon/fpa1200nz2c.html" },
+          { title: "Nanoimprint: stop saying it will replace EUV", site: "SemiAnalysis", href: "https://newsletter.semianalysis.com/p/nanoimprint-lithography-stop-saying" },
+          { title: "xLight CHIPS incentives", site: "xLight", href: "https://www.xlight.com/blog/xlight-finalizes-150m-chips-incentives-with-u-s-department-of-commerce" },
+          { title: "xLight $350M raise", site: "The Next Web", href: "https://thenextweb.com/news/xlight-euv-350m-asml-euclyd" },
+          { title: "Substrate X-ray lithography", site: "Reuters", href: "https://www.reuters.com/world/asia-pacific/us-startup-substrate-announces-chipmaking-tool-that-it-says-will-rival-asml-2025-10-28/" },
+          { title: "EUV backlog, lead times and pricing", site: "SpecForge", href: "https://www.sourcebyspec.com/news/euv-scanner-backlog-2026-lead-times-pricing-and-customer-allocation.html" },
+          { title: "ASML investor call", site: "ASML", href: "https://www.investor.asml.com/static-files/40c56a6b-1460-4f69-9340-6a869560d24b" },
+          { title: "Hybrid bonding pushed to HBM5", site: "Tom's Hardware", href: "https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling" },
+          { title: "TSMC CoPoS panel-level packaging", site: "TrendForce", href: "https://www.trendforce.com/presscenter/news/20260617-13107.html" },
+          { title: "Besi Q2 2026 call", site: "Investing.com", href: "https://www.investing.com/news/transcripts/earnings-call-transcript-besi-q2-2026-results-lift-revenue-but-stock-falls-93CH-4809494" },
+          { title: "Equipment lead times 2026", site: "Caladan", href: "https://caladansemi.com/blog/semiconductor-equipment-lead-times-2026-new-vs-used" },
+          { title: "Fab power, water and gases", site: "SemiconductorX", href: "https://semiconductorx.com/semiconductor-energy-foundation.html" },
+          { title: "Yongin chip hub power and water", site: "Korea JoongAng Daily", href: "https://www.koreajoongangdaily.com/business/with-500b-set-to-flood-into-chip-hub-samsung-and-sk-hynix-face-water-and-talent-shortage/12748377" },
+          { title: "Chip workforce gap", site: "SIA", href: "https://www.semiconductors.org/america-faces-significant-shortage-of-tech-workers-in-semiconductor-industry-and-throughout-u-s-economy/" },
+          { title: "No gas, no chips", site: "AEI", href: "https://www.aei.org/research-products/report/no-gas-no-chips-mapping-the-choke-points-behind-chip-manufacturing/" },
+          { title: "Japanese photoresist and wafer share", site: "SEMI VISTA", href: "https://en.tmt-blog.jp/articles/semiconductor-materials-japan-en" },
+          { title: "Space Forge in-space growth", site: "Space Forge", href: "https://www.spaceforge.com/in-space-growth" },
+          { title: "Project Natick ends", site: "Tom's Hardware", href: "https://www.tomshardware.com/desktops/servers/microsoft-shelves-its-underwater-data-center" },
+          { title: "Starship cost per kg", site: "Basenor", href: "https://www.basenor.com/blogs/news/starship-below-100-kg-to-orbit-what-it-takes" },
+          { title: "Boring Company tunnel costs", site: "Tesorb", href: "https://tesorb.com/boring-company-tunnel-cost-per-mile-comparison/" },
+          { title: "Terafab 1M wafers a month plan", site: "TrendForce", href: "https://www.trendforce.com/news/2026/11/09/news-terafab-reportedly-eyes-1m-wafers-monthly-by-2032-with-700k-for-memory-near-samsungs-total-dram-capacity/" },
+          { title: "Optimus production begins", site: "TechCrunch", href: "https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/" },
+          { title: "2nm fab cost", site: "TechSpot", href: "https://www.techspot.com/news/101319-2nm-capable-wafer-fab-come-28-billion-tag.html" },
+          { title: "Wafer pricing by node", site: "Silicon Analysts", href: "https://siliconanalysts.com/data/wafer-pricing" },
+          { title: "DRAM wafer revenue above $80,000", site: "BigGo Finance", href: "https://finance.biggo.com/news/7412bc20-753d-4012-a311-642b879fa3e7" },
+          { title: "NEPA and the CHIPS Act", site: "NIST", href: "https://www.nist.gov/chips/implementation-strategies/national-environmental-policy-act-nepa-and-chips-act" },
+          { title: "Transformer supply deficits", site: "Wood Mackenzie", href: "https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/" },
+          { title: "The grid's bottleneck is materials (transformers, GOES, switchgear)", site: "Foley & Lardner", date: "Sep 2026", href: "https://www.foley.com/insights/publications/2026/09/the-grids-bottleneck-isnt-just-money-its-materials/" },
+          { title: "Medium-voltage switchgear 52–80 weeks", site: "SpecForge", href: "https://www.sourcebyspec.com/news/medium-voltage-switchgear-delivery-takes-52-80-weeks-in-2026.html" },
+          { title: "Gas turbine prices soar 195%", site: "Wood Mackenzie", date: "Apr 2026", href: "https://www.woodmac.com/press-releases/gas-turbine-prices-soar-195-as-market-faces-supply-demand-crisis/" },
+          { title: "China extends rare earth pause to 10 Jan 2027", site: "Skillings", date: "Nov 2026", href: "https://www.skillings.net/china-extends-october-export-control-pause/" },
+          { title: "Gallium's pause ends 27 November", site: "Tantalum Strategy", date: "Nov 2026", href: "https://tantalum.info/articles/china-rare-earth-pause-61-days-gallium-november-27" },
+          { title: "China's export controls on critical metals", site: "APE-M", href: "https://www.ape-m.com/en/china-export-controls/" },
+          { title: "Critical minerals: two deadlines", site: "InvestorNews", href: "https://investornews.com/critical-minerals-rare-earths/critical-minerals-report-two-elections-and-two-deadlines-changed-the-arithmetic-for-western-supply/" },
+          { title: "Export controls and supply concentration", site: "IEA", href: "https://www.iea.org/commentaries/with-new-export-controls-on-critical-minerals-supply-concentration-risks-become-reality" },
+          { title: "Copper prices at record highs", site: "IEA", href: "https://www.iea.org/commentaries/copper-prices-have-hit-record-highs-but-smelters-face-mounting-strategic-pressures" },
+          { title: "Global Critical Minerals Outlook 2025", site: "IEA", href: "https://iea.blob.core.windows.net/assets/ef5e9b70-3374-4caa-ba9d-19c72253bfc4/GlobalCriticalMineralsOutlook2025.pdf" },
+          { title: "Chip firms monitor quartz after Helene", site: "TT News", href: "https://www.ttnews.com/articles/chip-quartz-hurricane" },
+          { title: "Spruce Pine and the solar supply chain", site: "Grist", href: "https://grist.org/technology/the-solar-supply-chain-runs-through-this-flooded-north-carolina-town/" },
+          { title: "Ukraine halts half of world neon output", site: "Reuters", href: "https://www.reuters.com/technology/exclusive-ukraine-halts-half-worlds-neon-output-chips-clouding-outlook-2022-03-11/" },
+          { title: "Ukraine, neon and semiconductors", site: "USITC", href: "https://www.usitc.gov/publications/332/executive_briefings/ebot_decarlo_goodman_ukraine_neon_and_semiconductors.pdf" },
+          { title: "Helium prices soar as Qatar halts", site: "Reuters", date: "Mar 2026", href: "https://www.reuters.com/business/energy/helium-prices-soar-qatar-lng-halt-exposes-fragile-supply-chain-2026-03-12/" },
+          { title: "Helium shortages and AI", site: "Barclays", href: "https://privatebank.barclays.com/insights/market-perspectives-may-05-2026/are-helium-shortages-set-to-burst-the-ai-story/" },
+          { title: "Polysilicon top ten makers", site: "Bernreuter", href: "https://www.bernreuter.com/polysilicon/manufacturers/" },
+          { title: "Ajinomoto ABF supply and shortfall", site: "Tom's Hardware", date: "Aug 2026", href: "https://www.tomshardware.com/tech-industry/semiconductors/ajinomoto-reportedly-cuts-abf-chip-packaging-film-supply-to-china-by-30-percent" },
+          { title: "T-glass shortage and glass core", site: "Yole", href: "https://www.yolegroup.com/strategy-insights/ai-supply-chain-at-risk-between-t-glass-shortage-and-emerging-glass-core/" },
+          { title: "HBM market share race", site: "Aju Press", date: "Oct 2026", href: "https://www.ajupress.com/view/20261029152541046" },
+          { title: "ASML's EUV expansion runs through Zeiss", site: "EE Times", href: "https://www.eetimes.com/asml-euv-expansion-runs-through-zeiss/" },
+          { title: "China's indium phosphide control and AI data centers", site: "Reuters", date: "Jun 2026", href: "https://www.reuters.com/world/china/chinas-control-over-indium-phosphide-exports-threatens-ai-data-centre-rollout-2026-06-11/" },
+          { title: "HALEU supply", site: "World Nuclear Association", href: "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/high-assay-low-enriched-uranium-haleu/" },
+          { title: "Uranium enrichment capacity", site: "World Nuclear Association", href: "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/uranium-enrichment" },
+          { title: "Centrus HALEU contract", site: "NucNet", href: "https://www.nucnet.org/news/centrus-finalises-usd900-million-haleu-enrichment-contract-with-us-doe-7-5-2026" },
+          { title: "MP Materials 10X magnet campus", site: "MP Materials", href: "https://investors.mpmaterials.com/investor-news/news-details/2026/MP-Materials-Selects-Northlake-Texas-as-the-Site-of-10X-a-New-U-S--Rare-Earth-Magnet-Manufacturing-Campus/" },
+          { title: "Wagerup gallium project investment decision", site: "Alcoa", href: "https://news.alcoa.com/press-releases/press-release-details/2026/Australia-Japan-the-United-States-and-Alcoa-Announce-Final-Investment-Decision-for-Gallium-Project-in-Western-Australia/default.aspx" },
+          { title: "US aluminum manufacturing", site: "Congressional Research Service", date: "Oct 2026", href: "https://www.everycrsreport.com/reports/R49496.html" },
+          { title: "Q1 2026 update (LFP cells, lithium refining)", site: "Tesla", href: "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf" },
+          { title: "Battery materials recovery", site: "Redwood Materials", href: "https://www.redwoodmaterials.com/materials/" },
+          { title: "Second-life microgrid for Crusoe", site: "Redwood Materials", href: "https://www.redwoodmaterials.com/news/redwood-and-crusoe-expand-compute-to-7x-scale/" },
+          { title: "SpaceX sites (Bastrop Starlink factory)", site: "SpaceX", href: "https://www.spacex.com/sites" },
+          { title: "Hurricane Helene IV fluid shortage", site: "PMC", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11627566/" },
+        ]} />
+        <BulletList items={[
+          "Several 2026 figures come from news and analyst reports, not company guidance; they are labeled where used.",
+          "Not available yet: engineering, legal and regulatory review. Why: this is a concept for discussion, and no outside expert has reviewed it.",
+        ]} />
+      </Section>
+    </Page>
+  );
+}
+
+
+</cursor_untrusted_data_1337>

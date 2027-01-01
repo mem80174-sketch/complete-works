@@ -1,0 +1,88 @@
+BUNDLE 11 FIRST-ORDER BENCHMARK - PRIVATE - MODELED, NOT TAPED-OUT SILICON
+Wave: 3D conical spread-entry + 3D stacked cube/hex/hollow lane clusters + thin ceramic thermal frame + multi-door HoldGate rapid-fire exit bay
+project -, Dec 27, 2026. Civilian commercial/industrial compute only.
+Every number below comes from sim_bundle11_conical.py under the assumptions stated in each section.
+
+==============================================================================
+A. CONICAL 3D SPREAD-ENTRY vs FLAT 90-DEGREE T-JUNCTION BUS (and balanced H-tree reference)
+Assumptions: 100 ps/mm wire-delay proxy; +5% delay and +3% energy per 90-degree corner; 2 ps per via;
+energy proxy = switched metal length. Entry set back 1.0 mm in front of the stack.
+  case worst_large_footprint_16x16x8_pitch1.0mm (endpoints=2048):
+    flat_T_bus: mean_path=12.675 mm, max_path=23.850 mm, skew=2472.5 ps, arrival_std=566.5 ps, mean_arrival=1401.2 ps, mean_corners=2.00, energy_proxy=27515.9
+    cone_3d_spread: mean_path=9.889 mm, max_path=17.671 mm, skew=1655.3 ps, arrival_std=412.0 ps, mean_arrival=988.9 ps, mean_corners=0.00, energy_proxy=20252.6
+    h_tree_balanced_ref: mean_path=23.850 mm, max_path=23.850 mm, skew=0.0 ps, arrival_std=0.0 ps, mean_arrival=2637.5 ps, mean_corners=2.00, energy_proxy=51775.5
+    cone vs flat: mean path -22.0%, skew -33.1%, energy -26.4%, mean arrival -29.4%
+  case middle_8x8x4_pitch1.0mm (endpoints=256):
+    flat_T_bus: mean_path=6.575 mm, max_path=11.650 mm, skew=1122.5 ps, arrival_std=280.6 ps, mean_arrival=726.2 ps, mean_corners=2.00, energy_proxy=1784.2
+    cone_3d_spread: mean_path=5.144 mm, max_path=8.732 mm, skew=761.4 ps, arrival_std=207.2 ps, mean_arrival=514.4 ps, mean_corners=0.00, energy_proxy=1316.8
+    h_tree_balanced_ref: mean_path=11.650 mm, max_path=11.650 mm, skew=0.0 ps, arrival_std=0.0 ps, mean_arrival=1287.5 ps, mean_corners=2.00, energy_proxy=3161.3
+    cone vs flat: mean path -21.8%, skew -32.2%, energy -26.2%, mean arrival -29.2%
+  case best_compact_8x8x4_pitch0.5mm (endpoints=256):
+    flat_T_bus: mean_path=3.825 mm, max_path=6.400 mm, skew=572.5 ps, arrival_std=140.5 ps, mean_arrival=423.8 ps, mean_corners=2.00, energy_proxy=1038.0
+    cone_3d_spread: mean_path=3.008 mm, max_path=4.829 mm, skew=379.8 ps, arrival_std=106.9 ps, mean_arrival=300.8 ps, mean_corners=0.00, energy_proxy=770.0
+    h_tree_balanced_ref: mean_path=6.400 mm, max_path=6.400 mm, skew=0.0 ps, arrival_std=0.0 ps, mean_arrival=710.0 ps, mean_corners=2.00, energy_proxy=1736.7
+    cone vs flat: mean path -21.4%, skew -33.7%, energy -25.8%, mean arrival -29.0%
+
+==============================================================================
+B. CUBE vs HEX-PRISM vs HOLLOW-SHELL DOOR-PAIRING TOPOLOGY (graph model)
+Hops = shortest-path neighbor hops. Local handoff share = fraction of node pairs within 2 hops
+(proxy for ~1-cycle local cache / register-shuffle handoff vs a main-RAM trip).
+Surface-to-volume uses outer surfaces; hollow shapes add inner cavity surface, which helps cooling
+ONLY if the cavity is an actual coolant / heat-extraction channel.
+  cube_solid_6x6x6: nodes=216, degree=5.0, mean_hops=5.8605, diameter=15, pairings=0, SV=1.0, within2=0.0806, hops_norm=0.9768
+  cube_solid_7x7x7_equal_node_check: nodes=343, degree=5.143, mean_hops=6.8772, diameter=18, pairings=0, SV=0.8571, within2=0.0533, hops_norm=0.9825
+  hex_prism_solid_R4_H6: nodes=366, degree=6.781, mean_hops=6.0146, diameter=13, pairings=0, SV=0.9235, within2=0.069, hops_norm=0.8408
+  hollow_cube_shell_8_t2_door_pairings: nodes=448, degree=5.036, mean_hops=7.3531, diameter=21, pairings=24, SV=1.0714, within2=0.0395, hops_norm=0.961
+  hollow_cube_shell_8_t2_no_pairings: nodes=448, degree=4.929, mean_hops=8.3643, diameter=21, pairings=0, SV=1.0714, within2=0.0376, hops_norm=1.0931
+  hollow_hex_ring_R5_H6_t2_door_pairings: nodes=324, degree=6.111, mean_hops=6.0392, diameter=13, pairings=72, SV=1.6667, within2=0.068, hops_norm=0.8793
+  hollow_hex_ring_R5_H6_t2_no_pairings: nodes=324, degree=5.667, mean_hops=8.5635, diameter=19, pairings=0, SV=1.6667, within2=0.0554, hops_norm=1.2468
+
+B2. THERMAL HEADROOM: bare stacked silicon vs thin ceramic thermal frame (8 layers, 12x12 mm, 40 W)
+Assumptions: 0.05 mm Si layers k=148; 0.010 mm bond layer k=1.0 between tiers; top heat sink;
+lateral escape to an edge frame. Headroom = total stack power at which hottest layer reaches a 60 K rise.
+  bare_stacked_silicon: hottest_rise=12.143 K, top_rise=2.725 K, headroom=197.65 W, R_lat=33.784 K/W, R_vert=0.07179 K/W
+  ceramic_frame_AlN_170_0.25mm: hottest_rise=8.996 K, top_rise=2.129 K, headroom=266.78 W, R_lat=5.01 K/W, R_vert=0.07179 K/W
+  ceramic_frame_SiC_270_0.25mm: hottest_rise=7.794 K, top_rise=1.899 K, headroom=307.94 W, R_lat=3.338 K/W, R_vert=0.07179 K/W
+  ceramic_frame_Si3N4_90_0.25mm: hottest_rise=10.251 K, top_rise=2.368 K, headroom=234.11 W, R_lat=8.361 K/W, R_vert=0.07179 K/W
+  ceramic_frame_composite_50_70pct_150_0.25mm: hottest_rise=9.281 K, top_rise=2.184 K, headroom=258.59 W, R_lat=5.568 K/W, R_vert=0.07179 K/W
+  ceramic_frame_AlN_170_0.50mm: hottest_rise=7.123 K, top_rise=1.77 K, headroom=336.96 W, R_lat=2.706 K/W, R_vert=0.07179 K/W
+  ceramic_frame_SiC_270_0.50mm: hottest_rise=5.705 K, top_rise=1.493 K, headroom=420.7 W, R_lat=1.756 K/W, R_vert=0.07179 K/W
+  ceramic_frame_Si3N4_90_0.50mm: hottest_rise=8.86 K, top_rise=2.103 K, headroom=270.88 W, R_lat=4.771 K/W, R_vert=0.07179 K/W
+  ceramic_frame_composite_50_70pct_150_0.50mm: hottest_rise=7.492 K, top_rise=1.841 K, headroom=320.36 W, R_lat=3.034 K/W, R_vert=0.07179 K/W
+  ceramic_frame_AlN_170_1.00mm: hottest_rise=5.0 K, top_rise=1.353 K, headroom=480.01 W, R_lat=1.409 K/W, R_vert=0.07179 K/W
+  ceramic_frame_SiC_270_1.00mm: hottest_rise=3.68 K, top_rise=1.084 K, headroom=652.17 W, R_lat=0.901 K/W, R_vert=0.07179 K/W
+  ceramic_frame_Si3N4_90_1.00mm: hottest_rise=6.951 K, top_rise=1.737 K, headroom=345.27 W, R_lat=2.567 K/W, R_vert=0.07179 K/W
+  ceramic_frame_composite_50_70pct_150_1.00mm: hottest_rise=5.381 K, top_rise=1.429 K, headroom=446.05 W, R_lat=1.588 K/W, R_vert=0.07179 K/W
+  sensitivity_hybrid_bond_bare: hottest_rise=1.659 K, top_rise=0.369 K, headroom=1447.06 W, R_lat=33.784 K/W, R_vert=0.00929 K/W
+  sensitivity_hybrid_bond_AlN_0.50mm: hottest_rise=1.515 K, top_rise=0.342 K, headroom=1584.17 W, R_lat=2.706 K/W, R_vert=0.00929 K/W
+  sensitivity_in_path_AlN_0.50mm_bare_bond: hottest_rise=8.095 K, top_rise=2.068 K, headroom=296.48 W, R_lat=2.706 K/W, R_vert=0.09222 K/W
+  sensitivity_in_path_AlN_0.50mm_hybrid_bond: hottest_rise=4.01 K, top_rise=0.936 K, headroom=598.47 W, R_lat=2.706 K/W, R_vert=0.02972 K/W
+  sensitivity_in_path_AlN_0.25mm_hybrid_bond: hottest_rise=3.141 K, top_rise=0.711 K, headroom=764.16 W, R_lat=5.01 K/W, R_vert=0.0195 K/W
+
+==============================================================================
+C. MULTI-DOOR HOLDGATE RAPID-FIRE EXIT BAY vs SINGLE GIANT SHARED EXIT DOOR
+64 exit lanes, 8 clusters, 6,000 cycles. Doors/channels serve 1 packet per cycle each.
+  case overload_bursty_high_load_0.20_per_lane: offered=13.7513 packets/cycle
+    single_giant_exit_door_1_channel: throughput=1.0/cyc, delivered=6000/82508, mean_stall=2848.64, p99_stall=5532.01, max_stall=5591, held_at_end=76508, drift=0.000000
+    multi_door_8_holdgate_doors_8_channels: throughput=8.0/cyc, delivered=48000/82508, mean_stall=1323.723, p99_stall=2556.0, max_stall=2629, held_at_end=34508, drift=0.000000
+    multi_door_8_holdgate_doors_but_1_shared_channel: throughput=1.0/cyc, delivered=6000/82508, mean_stall=2848.629, p99_stall=5531.02, max_stall=5593, held_at_end=76508, drift=0.000000
+  case overload_uniform_load_0.06_per_lane: offered=3.8063 packets/cycle
+    single_giant_exit_door_1_channel: throughput=1.0/cyc, delivered=6000/22838, mean_stall=2212.379, p99_stall=4385.01, max_stall=4430, held_at_end=16838, drift=0.000000
+    multi_door_8_holdgate_doors_8_channels: throughput=3.8063/cyc, delivered=22838/22838, mean_stall=0.005, p99_stall=0.0, max_stall=1, held_at_end=0, drift=0.000000
+    multi_door_8_holdgate_doors_but_1_shared_channel: throughput=1.0/cyc, delivered=6000/22838, mean_stall=2211.586, p99_stall=4392.01, max_stall=4523, held_at_end=16838, drift=0.000000
+  case middle_uniform_load_0.012_per_lane: offered=0.7675 packets/cycle
+    single_giant_exit_door_1_channel: throughput=0.7675/cyc, delivered=4605/4605, mean_stall=1.429, p99_stall=7.0, max_stall=9, held_at_end=0, drift=0.000000
+    multi_door_8_holdgate_doors_8_channels: throughput=0.7675/cyc, delivered=4605/4605, mean_stall=0.0, p99_stall=0.0, max_stall=0, held_at_end=0, drift=0.000000
+    multi_door_8_holdgate_doors_but_1_shared_channel: throughput=0.7675/cyc, delivered=4605/4605, mean_stall=1.429, p99_stall=11.0, max_stall=21, held_at_end=0, drift=0.000000
+  case light_uniform_load_0.006_per_lane: offered=0.3792 packets/cycle
+    single_giant_exit_door_1_channel: throughput=0.3792/cyc, delivered=2275/2275, mean_stall=0.297, p99_stall=2.0, max_stall=5, held_at_end=0, drift=0.000000
+    multi_door_8_holdgate_doors_8_channels: throughput=0.3792/cyc, delivered=2275/2275, mean_stall=0.0, p99_stall=0.0, max_stall=0, held_at_end=0, drift=0.000000
+    multi_door_8_holdgate_doors_but_1_shared_channel: throughput=0.3792/cyc, delivered=2275/2275, mean_stall=0.297, p99_stall=3.0, max_stall=6, held_at_end=0, drift=0.000000
+  HoldGate residual-carry exactness: 100000 values on a 4096-unit low-bit grid; sum_in=-35072903, released+flush=-35072903, drift=0.000000
+
+==============================================================================
+CONCLUSIONS (modeled, first-order)
+- Cone vs flat T-bus (middle): mean path -21.8%, arrival skew -32.2%, wire-energy proxy -26.2%. A length-balanced H-tree has zero skew but ~2x the mean path and ~2.4x the energy proxy of the cone, so the cone's skew win is against the T-bus, not against a balanced tree.
+- Shape: solid hex-prism wins on hops (normalized 0.841 vs cube 0.983 at similar node count). Hollow hex ring with door pairings wins on cooling surface (SV 1.667) and is close on hops (0.879); without pairings it is poor (1.247).
+- Ceramic frame: AlN 0.50 mm raises modeled headroom 197.7 W -> 337.0 W when lateral escape matters; with good hybrid bonds the gain is ~9%, and a 0.50 mm spreader placed in the vertical path can raise the hottest rise (1.66 K -> 4.01 K).
+- Exit: 8 HoldGate doors with 8 channels remove stall below saturation and lift the cap from 1 to 8 packets/cycle above it; with only 1 shared channel they fall back to the single-door result. HoldGate drift 0.000000 throughout.

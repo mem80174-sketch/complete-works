@@ -1,0 +1,1776 @@
+{
+ "_published": {
+  "label": "[PUBLISHED] carried unchanged from the V1 run SYLDRUN-5LAYER-STRESS-DEC11 (verified there)",
+  "values": {
+   "dbir2025_credential_abuse_initial_vector_pct": 22,
+   "dbir2025_third_party_share_pct": 30,
+   "dbir2025_confirmed_breaches": 12195,
+   "ibm2025_malicious_insider_avg_cost_usd_millions": 4.92,
+   "ibm2025_supply_chain_avg_cost_usd_millions": 4.91,
+   "ibm2025_global_avg_breach_cost_usd_millions": 4.44,
+   "mtrends2026_median_dwell_days_2025": 14,
+   "mtrends2026_espionage_median_dwell_days": 122,
+   "mtrends2026_brickstorm_avg_dwell_days": 393,
+   "mtrends2026_median_handoff_seconds_2025": 22,
+   "tcsec_covert_acceptable_bps": 1,
+   "tcsec_covert_audit_bps": 0.1,
+   "tcsec_covert_high_bps": 100
+  }
+ },
+ "_inputs": {
+  "label": "[ASSUMED] coverage weights (1 applies, 0.5 partial, 0 none) and per-layer detect chances, identical to V1 so V1 vs V2 is apples-to-apples",
+  "baseline_layers": [
+   "MARK",
+   "ONEWAY",
+   "DECOY",
+   "QUAR",
+   "KILL",
+   "RECORD",
+   "BAIT327",
+   "OBS302",
+   "SHADOW"
+  ],
+  "new_layers": [
+   "L1-VERIFY",
+   "L2-CLOUDTEMP",
+   "L3-CUSTODY",
+   "L4-LIVINGLOGS",
+   "L5-SPECOPS",
+   "CHAOS"
+  ],
+  "baseline_weights": {
+   "K1 insider / stolen admin credentials": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0,
+    1,
+    1,
+    0.5,
+    0.5
+   ],
+   "K2 split-step allowed-looking multi-day dwell": [
+    0.5,
+    0,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "K3 supply-chain / firmware / day-one sleeper chip": [
+    0.5,
+    0.5,
+    0,
+    0.5,
+    0.5,
+    0.5,
+    0,
+    0,
+    0.5
+   ],
+   "K4 timing / resource / 1-bit side-channel exfiltration": [
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0,
+    0,
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "new_weights": {
+   "K1 insider / stolen admin credentials": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "K2 split-step allowed-looking multi-day dwell": [
+    0.5,
+    1,
+    0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "K3 supply-chain / firmware / day-one sleeper chip": [
+    0,
+    0.5,
+    1,
+    0.5,
+    0,
+    0.5
+   ],
+   "K4 timing / resource / 1-bit side-channel exfiltration": [
+    0,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5
+   ],
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": [
+    0.5,
+    0.5,
+    0,
+    0.5,
+    1,
+    0.5
+   ]
+  },
+  "detect_chance": {
+   "low": 0.3,
+   "mid": 0.5,
+   "high": 0.7
+  },
+  "shared_pairs": [
+   {
+    "a": "L1-VERIFY",
+    "b": "L3-CUSTODY",
+    "shared_weak_point": "same phone/PC for 2FA codes and the out-of-band Syldrun confirmation device"
+   },
+   {
+    "a": "L2-CLOUDTEMP",
+    "b": "L5-SPECOPS",
+    "shared_weak_point": "cloud-temp staging and the sealed jail on the same host OS / hypervisor / cloud tenant"
+   },
+   {
+    "a": "L2-CLOUDTEMP",
+    "b": "L4-LIVINGLOGS",
+    "shared_weak_point": "rolling memory and living logs in the same store with the same clock"
+   },
+   {
+    "a": "L4-LIVINGLOGS",
+    "b": "L5-SPECOPS",
+    "shared_weak_point": "spec ops bots triggered only by L4 detector feed"
+   },
+   {
+    "a": "L3-CUSTODY",
+    "b": "L4-LIVINGLOGS",
+    "shared_weak_point": "power/heat sensors bought through the same supply chain they are meant to watch"
+   },
+   {
+    "a": "L1-VERIFY",
+    "b": "L5-SPECOPS",
+    "shared_weak_point": "jail release decided through the same identity checks the attacker holds"
+   },
+   {
+    "a": "CHAOS",
+    "b": "L1-VERIFY",
+    "shared_weak_point": "one shared entropy / randomness source"
+   },
+   {
+    "a": "CHAOS",
+    "b": "L2-CLOUDTEMP",
+    "shared_weak_point": "one shared entropy source"
+   },
+   {
+    "a": "CHAOS",
+    "b": "L3-CUSTODY",
+    "shared_weak_point": "one shared entropy source (crew rotation draws)"
+   },
+   {
+    "a": "CHAOS",
+    "b": "L4-LIVINGLOGS",
+    "shared_weak_point": "one shared entropy source (timing jitter)"
+   },
+   {
+    "a": "CHAOS",
+    "b": "L5-SPECOPS",
+    "shared_weak_point": "one shared entropy source"
+   },
+   {
+    "a": "SHADOW",
+    "b": "L2-CLOUDTEMP",
+    "shared_weak_point": "shadow cloud and cloud temp on the same provider"
+   },
+   {
+    "a": "QUAR",
+    "b": "L5-SPECOPS",
+    "shared_weak_point": "old quarantine and new jail on the same sandbox engine"
+   },
+   {
+    "a": "RECORD",
+    "b": "L4-LIVINGLOGS",
+    "shared_weak_point": "tamper-evident record and living logs on the same storage"
+   },
+   {
+    "a": "KILL",
+    "b": "L1-VERIFY",
+    "shared_weak_point": "owner kill and tier-top verification on the same owner device"
+   }
+  ],
+  "v2_choice": "V2 keeps the same layer set and weights as V1; the 7 fixes and additions change the correlation structure (separation) and add separate stage models (probation, jail release, bootstrap). No credit is given in the copula for extra detection from the new stages, so the copula gain is separation only."
+ },
+ "_structured_matrix_min_eigenvalue_V1": 0.36623,
+ "V1-VS-V2-CORRELATION": {
+  "label": "[MODELED] Gaussian copula Monte Carlo 200000 draws seed 41, same draws for every row; V1 = 5 new layers + chaos with background rho 0.05 and the 15 flagged shared pairs at rho 0.30; V2 = same layers, all pairs at rho 0.05 (sensitivity 0.02 / 0.10). Weights and detect chances [ASSUMED], identical to V1.",
+  "classes": {
+   "K1 insider / stolen admin credentials": {
+    "low": {
+     "layers_active": 14,
+     "effective_layers": 9.0,
+     "independent_product": 0.0472695,
+     "baseline9_rho0_05": {
+      "copula": 0.17833,
+      "beta_factor": 0.179581
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.08844,
+      "copula_se": 0.000634895
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.205905,
+      "beta_factor": 0.243089
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.05763,
+      "copula_se": 0.000521099,
+      "beta_factor": 0.0603242
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.07224,
+      "copula_se": 0.000578884,
+      "beta_factor": 0.0799061
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.098605,
+      "copula_se": 0.000666641,
+      "beta_factor": 0.112543
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.22425,
+     "gain_V1_over_V2_copula_rho0.02": 1.53462,
+     "gain_V1_over_V2_copula_rho0.10": 0.896912,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.22425,
+     "gain_baseline9_over_V1": 2.0164,
+     "gain_baseline9_over_V2_rho0.05": 2.46858
+    },
+    "mid": {
+     "layers_active": 14,
+     "effective_layers": 9.0,
+     "independent_product": 0.00351959,
+     "baseline9_rho0_05": {
+      "copula": 0.042695,
+      "beta_factor": 0.0531799
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.013805,
+      "copula_se": 0.000260906
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.0717,
+      "beta_factor": 0.152464
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.00545,
+      "copula_se": 0.000164625,
+      "beta_factor": 0.0134492
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.009475,
+      "copula_se": 0.000216624,
+      "beta_factor": 0.0283436
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.018295,
+      "copula_se": 0.000299669,
+      "beta_factor": 0.0531676
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.45699,
+     "gain_V1_over_V2_copula_rho0.02": 2.53303,
+     "gain_V1_over_V2_copula_rho0.10": 0.754578,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.45699,
+     "gain_baseline9_over_V1": 3.09272,
+     "gain_baseline9_over_V2_rho0.05": 4.50607
+    },
+    "high": {
+     "layers_active": 14,
+     "effective_layers": 9.0,
+     "independent_product": 0.000109048,
+     "baseline9_rho0_05": {
+      "copula": 0.00617,
+      "beta_factor": 0.0179761
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.001195,
+      "copula_se": 7.72519e-05
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.018775,
+      "beta_factor": 0.0900763
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.000215,
+      "copula_se": 3.27837e-05,
+      "beta_factor": 0.00610687
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.00058,
+      "copula_se": 5.3836e-05,
+      "beta_factor": 0.0151036
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.00201,
+      "copula_se": 0.000100149,
+      "beta_factor": 0.0300981
+     },
+     "gain_V1_over_V2_copula_rho0.05": 2.06034,
+     "gain_V1_over_V2_copula_rho0.02": 5.55814,
+     "gain_V1_over_V2_copula_rho0.10": 0.594527,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 2.06034,
+     "gain_baseline9_over_V1": 5.16318,
+     "gain_baseline9_over_V2_rho0.05": 10.6379
+    }
+   },
+   "K2 split-step allowed-looking multi-day dwell": {
+    "low": {
+     "layers_active": 13,
+     "effective_layers": 7.0,
+     "independent_product": 0.0995692,
+     "baseline9_rho0_05": {
+      "copula": 0.300035,
+      "beta_factor": 0.301366
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.16144,
+      "copula_se": 0.000822731
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.28417,
+      "beta_factor": 0.279698
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.112945,
+      "copula_se": 0.000707773,
+      "beta_factor": 0.111578
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.132405,
+      "copula_se": 0.000757872,
+      "beta_factor": 0.129591
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.16343,
+      "copula_se": 0.000826803,
+      "beta_factor": 0.159612
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.21929,
+     "gain_V1_over_V2_copula_rho0.02": 1.42937,
+     "gain_V1_over_V2_copula_rho0.10": 0.987824,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.21929,
+     "gain_baseline9_over_V1": 1.85849,
+     "gain_baseline9_over_V2_rho0.05": 2.26604
+    },
+    "mid": {
+     "layers_active": 13,
+     "effective_layers": 7.0,
+     "independent_product": 0.0158382,
+     "baseline9_rho0_05": {
+      "copula": 0.12466,
+      "beta_factor": 0.132607
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.044365,
+      "copula_se": 0.000460417
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.1293,
+      "beta_factor": 0.161087
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.02149,
+      "copula_se": 0.000324254,
+      "beta_factor": 0.0255214
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.030365,
+      "copula_se": 0.000383686,
+      "beta_factor": 0.0400463
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.04702,
+      "copula_se": 0.000473335,
+      "beta_factor": 0.0642544
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.46106,
+     "gain_V1_over_V2_copula_rho0.02": 2.06445,
+     "gain_V1_over_V2_copula_rho0.10": 0.943535,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.46106,
+     "gain_baseline9_over_V1": 2.80987,
+     "gain_baseline9_over_V2_rho0.05": 4.10538
+    },
+    "high": {
+     "layers_active": 13,
+     "effective_layers": 7.0,
+     "independent_product": 0.0017064,
+     "baseline9_rho0_05": {
+      "copula": 0.04695,
+      "beta_factor": 0.0627713
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.010315,
+      "copula_se": 0.000225927
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.05314,
+      "beta_factor": 0.0911945
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.002855,
+      "copula_se": 0.000119307,
+      "beta_factor": 0.00767227
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.00544,
+      "copula_se": 0.000164475,
+      "beta_factor": 0.0166211
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.01149,
+      "copula_se": 0.000238306,
+      "beta_factor": 0.0315358
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.89614,
+     "gain_V1_over_V2_copula_rho0.02": 3.61296,
+     "gain_V1_over_V2_copula_rho0.10": 0.897737,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.89614,
+     "gain_baseline9_over_V1": 4.55162,
+     "gain_baseline9_over_V2_rho0.05": 8.63051
+    }
+   },
+   "K3 supply-chain / firmware / day-one sleeper chip": {
+    "low": {
+     "layers_active": 10,
+     "effective_layers": 5.5,
+     "independent_product": 0.162132,
+     "baseline9_rho0_05": {
+      "copula": 0.39928,
+      "beta_factor": 0.400792
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.219685,
+      "copula_se": 0.000925806
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.33398,
+      "beta_factor": 0.323492
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.17532,
+      "copula_se": 0.000850244,
+      "beta_factor": 0.172889
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.19414,
+      "copula_se": 0.000884448,
+      "beta_factor": 0.189025
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.224345,
+      "copula_se": 0.000932776,
+      "beta_factor": 0.215919
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.13158,
+     "gain_V1_over_V2_copula_rho0.02": 1.25305,
+     "gain_V1_over_V2_copula_rho0.10": 0.979228,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.13158,
+     "gain_baseline9_over_V1": 1.81751,
+     "gain_baseline9_over_V2_rho0.05": 2.05666
+    },
+    "mid": {
+     "layers_active": 10,
+     "effective_layers": 5.5,
+     "independent_product": 0.0375423,
+     "baseline9_rho0_05": {
+      "copula": 0.201035,
+      "beta_factor": 0.20658
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.071875,
+      "copula_se": 0.000577533
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.16311,
+      "beta_factor": 0.17628
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.04466,
+      "copula_se": 0.000461874,
+      "beta_factor": 0.0467915
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.05586,
+      "copula_se": 0.000513516,
+      "beta_factor": 0.0606652
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.07625,
+      "copula_se": 0.000593447,
+      "beta_factor": 0.0837881
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.2867,
+     "gain_V1_over_V2_copula_rho0.02": 1.60938,
+     "gain_V1_over_V2_copula_rho0.10": 0.942623,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.2867,
+     "gain_baseline9_over_V1": 2.79701,
+     "gain_baseline9_over_V2_rho0.05": 3.59891
+    },
+    "high": {
+     "layers_active": 10,
+     "effective_layers": 5.5,
+     "independent_product": 0.00621357,
+     "baseline9_rho0_05": {
+      "copula": 0.09414,
+      "beta_factor": 0.104148
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.01941,
+      "copula_se": 0.00030849
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.070775,
+      "beta_factor": 0.0943495
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.008695,
+      "copula_se": 0.000207598,
+      "beta_factor": 0.0120893
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.01305,
+      "copula_se": 0.000253769,
+      "beta_factor": 0.0209029
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.021625,
+      "copula_se": 0.000325249,
+      "beta_factor": 0.0355922
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.48736,
+     "gain_V1_over_V2_copula_rho0.02": 2.23232,
+     "gain_V1_over_V2_copula_rho0.10": 0.897572,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.48736,
+     "gain_baseline9_over_V1": 4.85008,
+     "gain_baseline9_over_V2_rho0.05": 7.21379
+    }
+   },
+   "K4 timing / resource / 1-bit side-channel exfiltration": {
+    "low": {
+     "layers_active": 13,
+     "effective_layers": 7.5,
+     "independent_product": 0.0819982,
+     "baseline9_rho0_05": {
+      "copula": 0.251335,
+      "beta_factor": 0.248184
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.135675,
+      "copula_se": 0.000765726
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.25729,
+      "beta_factor": 0.267399
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.09365,
+      "copula_se": 0.000651459,
+      "beta_factor": 0.0943582
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.11193,
+      "copula_se": 0.000704988,
+      "beta_factor": 0.112898
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.141585,
+      "copula_se": 0.000779547,
+      "beta_factor": 0.143798
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.21214,
+     "gain_V1_over_V2_copula_rho0.02": 1.44875,
+     "gain_V1_over_V2_copula_rho0.10": 0.958258,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.21214,
+     "gain_baseline9_over_V1": 1.85248,
+     "gain_baseline9_over_V2_rho0.05": 2.24547
+    },
+    "mid": {
+     "layers_active": 13,
+     "effective_layers": 7.5,
+     "independent_product": 0.0105588,
+     "baseline9_rho0_05": {
+      "copula": 0.08592,
+      "beta_factor": 0.0884048
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.0309,
+      "copula_se": 0.000386944
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.10651,
+      "beta_factor": 0.157391
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.014225,
+      "copula_se": 0.000264789,
+      "beta_factor": 0.0203476
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.021045,
+      "copula_se": 0.000320953,
+      "beta_factor": 0.0350308
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.034845,
+      "copula_se": 0.000410066,
+      "beta_factor": 0.0595029
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.46828,
+     "gain_V1_over_V2_copula_rho0.02": 2.17223,
+     "gain_V1_over_V2_copula_rho0.10": 0.886784,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.46828,
+     "gain_baseline9_over_V1": 2.78058,
+     "gain_baseline9_over_V2_rho0.05": 4.08268
+    },
+    "high": {
+     "layers_active": 13,
+     "effective_layers": 7.5,
+     "independent_product": 0.00078757,
+     "baseline9_rho0_05": {
+      "copula": 0.022915,
+      "beta_factor": 0.0289713
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.00524,
+      "copula_se": 0.000161439
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.036675,
+      "beta_factor": 0.0905513
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.001415,
+      "copula_se": 8.40535e-05,
+      "beta_factor": 0.00677182
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.002735,
+      "copula_se": 0.00011678,
+      "beta_factor": 0.0157482
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.006335,
+      "copula_se": 0.00017741,
+      "beta_factor": 0.0307088
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.9159,
+     "gain_V1_over_V2_copula_rho0.02": 3.70318,
+     "gain_V1_over_V2_copula_rho0.10": 0.827151,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.9159,
+     "gain_baseline9_over_V1": 4.37309,
+     "gain_baseline9_over_V2_rho0.05": 8.37843
+    }
+   },
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": {
+    "low": {
+     "layers_active": 12,
+     "effective_layers": 6.5,
+     "independent_product": 0.11714,
+     "baseline9_rho0_05": {
+      "copula": 0.344355,
+      "beta_factor": 0.347048
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.18027,
+      "copula_se": 0.000859572
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.29798,
+      "beta_factor": 0.291998
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.13136,
+      "copula_se": 0.00075533,
+      "beta_factor": 0.128797
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.15015,
+      "copula_se": 0.000798765,
+      "beta_factor": 0.146283
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.180665,
+      "copula_se": 0.000860306,
+      "beta_factor": 0.175426
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.2006,
+     "gain_V1_over_V2_copula_rho0.02": 1.37234,
+     "gain_V1_over_V2_copula_rho0.10": 0.997814,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.2006,
+     "gain_baseline9_over_V1": 1.91022,
+     "gain_baseline9_over_V2_rho0.05": 2.29341
+    },
+    "mid": {
+     "layers_active": 12,
+     "effective_layers": 6.5,
+     "independent_product": 0.0211176,
+     "baseline9_rho0_05": {
+      "copula": 0.156795,
+      "beta_factor": 0.16431
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.053365,
+      "copula_se": 0.000502579
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.137895,
+      "beta_factor": 0.164782
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.027145,
+      "copula_se": 0.000363374,
+      "beta_factor": 0.0306952
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.03682,
+      "copula_se": 0.000421096,
+      "beta_factor": 0.0450617
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.054865,
+      "copula_se": 0.00050919,
+      "beta_factor": 0.0690058
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.44935,
+     "gain_V1_over_V2_copula_rho0.02": 1.96592,
+     "gain_V1_over_V2_copula_rho0.10": 0.97266,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.44935,
+     "gain_baseline9_over_V1": 2.93816,
+     "gain_baseline9_over_V2_rho0.05": 4.25842
+    },
+    "high": {
+     "layers_active": 12,
+     "effective_layers": 6.5,
+     "independent_product": 0.00262523,
+     "baseline9_rho0_05": {
+      "copula": 0.06534,
+      "beta_factor": 0.0790712
+     },
+     "V1_structured_bg0_05_shared0_30": {
+      "copula": 0.01321,
+      "copula_se": 0.000255299
+     },
+     "V1_equi_rho0_30_for_reference": {
+      "copula": 0.05797,
+      "beta_factor": 0.0918377
+     },
+     "V2_all_pairs_rho0.02": {
+      "copula": 0.004105,
+      "copula_se": 0.000142971,
+      "beta_factor": 0.00857273
+     },
+     "V2_all_pairs_rho0.05": {
+      "copula": 0.00698,
+      "copula_se": 0.000186162,
+      "beta_factor": 0.017494
+     },
+     "V2_all_pairs_rho0.10": {
+      "copula": 0.013685,
+      "copula_se": 0.000259786,
+      "beta_factor": 0.0323627
+     },
+     "gain_V1_over_V2_copula_rho0.05": 1.89255,
+     "gain_V1_over_V2_copula_rho0.02": 3.21803,
+     "gain_V1_over_V2_copula_rho0.10": 0.96529,
+     "cost_of_leaving_pairs_joined_V1_over_separated": 1.89255,
+     "gain_baseline9_over_V1": 4.94625,
+     "gain_baseline9_over_V2_rho0.05": 9.36103
+    }
+   }
+  }
+ },
+ "_V1_REPRODUCTION_CHECK": {
+  "label": "recomputed vs stored V1 JSON (must match exactly)",
+  "all_match": true,
+  "rows": [
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "low",
+    "v1_structured_recomputed": 0.08844,
+    "v1_structured_stored": 0.08844,
+    "v1_005_recomputed": 0.07224,
+    "v1_005_stored": 0.07224
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "mid",
+    "v1_structured_recomputed": 0.013805,
+    "v1_structured_stored": 0.013805,
+    "v1_005_recomputed": 0.009475,
+    "v1_005_stored": 0.009475
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "high",
+    "v1_structured_recomputed": 0.001195,
+    "v1_structured_stored": 0.001195,
+    "v1_005_recomputed": 0.00058,
+    "v1_005_stored": 0.00058
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "low",
+    "v1_structured_recomputed": 0.16144,
+    "v1_structured_stored": 0.16144,
+    "v1_005_recomputed": 0.132405,
+    "v1_005_stored": 0.132405
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "mid",
+    "v1_structured_recomputed": 0.044365,
+    "v1_structured_stored": 0.044365,
+    "v1_005_recomputed": 0.030365,
+    "v1_005_stored": 0.030365
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "high",
+    "v1_structured_recomputed": 0.010315,
+    "v1_structured_stored": 0.010315,
+    "v1_005_recomputed": 0.00544,
+    "v1_005_stored": 0.00544
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "low",
+    "v1_structured_recomputed": 0.219685,
+    "v1_structured_stored": 0.219685,
+    "v1_005_recomputed": 0.19414,
+    "v1_005_stored": 0.19414
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "mid",
+    "v1_structured_recomputed": 0.071875,
+    "v1_structured_stored": 0.071875,
+    "v1_005_recomputed": 0.05586,
+    "v1_005_stored": 0.05586
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "high",
+    "v1_structured_recomputed": 0.01941,
+    "v1_structured_stored": 0.01941,
+    "v1_005_recomputed": 0.01305,
+    "v1_005_stored": 0.01305
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "low",
+    "v1_structured_recomputed": 0.135675,
+    "v1_structured_stored": 0.135675,
+    "v1_005_recomputed": 0.11193,
+    "v1_005_stored": 0.11193
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "mid",
+    "v1_structured_recomputed": 0.0309,
+    "v1_structured_stored": 0.0309,
+    "v1_005_recomputed": 0.021045,
+    "v1_005_stored": 0.021045
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "high",
+    "v1_structured_recomputed": 0.00524,
+    "v1_structured_stored": 0.00524,
+    "v1_005_recomputed": 0.002735,
+    "v1_005_stored": 0.002735
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "low",
+    "v1_structured_recomputed": 0.18027,
+    "v1_structured_stored": 0.18027,
+    "v1_005_recomputed": 0.15015,
+    "v1_005_stored": 0.15015
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "mid",
+    "v1_structured_recomputed": 0.053365,
+    "v1_structured_stored": 0.053365,
+    "v1_005_recomputed": 0.03682,
+    "v1_005_stored": 0.03682
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "high",
+    "v1_structured_recomputed": 0.01321,
+    "v1_structured_stored": 0.01321,
+    "v1_005_recomputed": 0.00698,
+    "v1_005_stored": 0.00698
+   }
+  ]
+ },
+ "LEARN-CEILING": {
+  "label": "[MODELED] same generic learning loop as V1 (baseline worst-case ceiling 0.7); k_eff = sum of new-layer weights x (1 - rho), [ASSUMED] discount. V1 structured case is not a single rho, so V1 is shown at its shared-pair rho 0.30 as the pessimistic bound.",
+  "baseline_worst_ceiling": 0.7,
+  "classes": {
+   "K1 insider / stolen admin credentials": {
+    "weak_r0.85": {
+     "V2_rho0.02": {
+      "k_eff": 3.43,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 3.325,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 3.15,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.45,
+      "worst_ceiling": 0.962762
+     }
+    },
+    "mid_r0.70": {
+     "V2_rho0.02": {
+      "k_eff": 3.43,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 3.325,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 3.15,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.45,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "V2_rho0.02": {
+      "k_eff": 3.43,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 3.325,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 3.15,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.45,
+      "worst_ceiling": 1.0
+     }
+    }
+   },
+   "K2 split-step allowed-looking multi-day dwell": {
+    "weak_r0.85": {
+     "V2_rho0.02": {
+      "k_eff": 2.94,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.85,
+      "worst_ceiling": 0.996576
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.7,
+      "worst_ceiling": 0.984153
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.1,
+      "worst_ceiling": 0.931318
+     }
+    },
+    "mid_r0.70": {
+     "V2_rho0.02": {
+      "k_eff": 2.94,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.85,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.7,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.1,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "V2_rho0.02": {
+      "k_eff": 2.94,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.85,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.7,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.1,
+      "worst_ceiling": 1.0
+     }
+    }
+   },
+   "K3 supply-chain / firmware / day-one sleeper chip": {
+    "weak_r0.85": {
+     "V2_rho0.02": {
+      "k_eff": 2.45,
+      "worst_ceiling": 0.962762
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.375,
+      "worst_ceiling": 0.956174
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.25,
+      "worst_ceiling": 0.945013
+     },
+     "V1_rho0.30": {
+      "k_eff": 1.75,
+      "worst_ceiling": 0.898032
+     }
+    },
+    "mid_r0.70": {
+     "V2_rho0.02": {
+      "k_eff": 2.45,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.375,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.25,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 1.75,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "V2_rho0.02": {
+      "k_eff": 2.45,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.375,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.25,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 1.75,
+      "worst_ceiling": 1.0
+     }
+    }
+   },
+   "K4 timing / resource / 1-bit side-channel exfiltration": {
+    "weak_r0.85": {
+     "V2_rho0.02": {
+      "k_eff": 2.94,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.85,
+      "worst_ceiling": 0.996576
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.7,
+      "worst_ceiling": 0.984153
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.1,
+      "worst_ceiling": 0.931318
+     }
+    },
+    "mid_r0.70": {
+     "V2_rho0.02": {
+      "k_eff": 2.94,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.85,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.7,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.1,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "V2_rho0.02": {
+      "k_eff": 2.94,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.85,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.7,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.1,
+      "worst_ceiling": 1.0
+     }
+    }
+   },
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": {
+    "weak_r0.85": {
+     "V2_rho0.02": {
+      "k_eff": 2.94,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.85,
+      "worst_ceiling": 0.996576
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.7,
+      "worst_ceiling": 0.984153
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.1,
+      "worst_ceiling": 0.931318
+     }
+    },
+    "mid_r0.70": {
+     "V2_rho0.02": {
+      "k_eff": 2.94,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.85,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.7,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.1,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "V2_rho0.02": {
+      "k_eff": 2.94,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.05": {
+      "k_eff": 2.85,
+      "worst_ceiling": 1.0
+     },
+     "V2_rho0.10": {
+      "k_eff": 2.7,
+      "worst_ceiling": 1.0
+     },
+     "V1_rho0.30": {
+      "k_eff": 2.1,
+      "worst_ceiling": 1.0
+     }
+    }
+   }
+  }
+ },
+ "PROBATION-TRIGGER-IN-CLONE": {
+  "label": "[MODELED] chance a sleeper/espionage payload triggers while still inside Cloud Temp probation + sacrificial burn-in clone, so it fires in the clone and never reaches live Syldrun. Trigger delay exponential with the [PUBLISHED] dwell figure as median (shape [ASSUMED]; dwell used as a stand-in for time-to-trigger, [ASSUMED] equivalence). 365-day window = project 1-year probation [DERIVED 365 = 1 x 365]. Assumes the payload cannot tell the clone from live Syldrun (full emulation); a clone-aware payload is the honest limit.",
+  "windows": {
+   "14d_global_median__window_14d": {
+    "trigger_inside_window_caught_in_clone": 0.5,
+    "still_dormant_at_handover": 0.5
+   },
+   "14d_global_median__window_122d": {
+    "trigger_inside_window_caught_in_clone": 0.997619,
+    "still_dormant_at_handover": 0.00238089
+   },
+   "14d_global_median__window_365d": {
+    "trigger_inside_window_caught_in_clone": 0.9999999858186371,
+    "still_dormant_at_handover": 1.41814e-08
+   },
+   "122d_espionage_median__window_14d": {
+    "trigger_inside_window_caught_in_clone": 0.0764603,
+    "still_dormant_at_handover": 0.92354
+   },
+   "122d_espionage_median__window_122d": {
+    "trigger_inside_window_caught_in_clone": 0.5,
+    "still_dormant_at_handover": 0.5
+   },
+   "122d_espionage_median__window_365d": {
+    "trigger_inside_window_caught_in_clone": 0.874288,
+    "still_dormant_at_handover": 0.125712
+   },
+   "393d_upper_tail_avg__window_14d": {
+    "trigger_inside_window_caught_in_clone": 0.0243899,
+    "still_dormant_at_handover": 0.97561
+   },
+   "393d_upper_tail_avg__window_122d": {
+    "trigger_inside_window_caught_in_clone": 0.1936,
+    "still_dormant_at_handover": 0.8064
+   },
+   "393d_upper_tail_avg__window_365d": {
+    "trigger_inside_window_caught_in_clone": 0.474688,
+    "still_dormant_at_handover": 0.525312
+   }
+  },
+  "ratios_365_vs_14": {
+   "14d_global_median": 2.0,
+   "122d_espionage_median": 11.4345,
+   "393d_upper_tail_avg": 19.4625
+  },
+  "ratios_365_vs_122": {
+   "14d_global_median": 1.00239,
+   "122d_espionage_median": 1.74858,
+   "393d_upper_tail_avg": 2.4519
+  }
+ },
+ "PROBATION-PATIENT-SLEEPER-DAILY": {
+  "label": "[MODELED] patient sleeper that never triggers before reaching live Syldrun; caught only by daily comparison checks in Cloud Temp, each with chance d [ASSUMED]. Geometric.",
+  "caught": {
+   "daily_detect_0.001__window_14d": 0.0139094,
+   "daily_detect_0.001__window_122d": 0.114906,
+   "daily_detect_0.001__window_365d": 0.30593,
+   "daily_detect_0.005__window_14d": 0.0677699,
+   "daily_detect_0.005__window_122d": 0.45748,
+   "daily_detect_0.005__window_365d": 0.839519,
+   "daily_detect_0.010__window_14d": 0.131254,
+   "daily_detect_0.010__window_122d": 0.706577,
+   "daily_detect_0.010__window_365d": 0.974482,
+   "daily_detect_0.020__window_14d": 0.246358,
+   "daily_detect_0.020__window_122d": 0.914968,
+   "daily_detect_0.020__window_365d": 0.999373
+  }
+ },
+ "PROBATION-SURPRISE-CHECK-HIT": {
+  "label": "[DERIVED] Poisson surprise checks, mean cadence [ASSUMED] every 1 / 2 / 3 years (project: every few years or less); chance at least one lands inside the window.",
+  "chance": {
+   "every_1y__window_14d": 0.0376299,
+   "every_1y__window_122d": 0.284123,
+   "every_1y__window_365d": 0.632121,
+   "every_2y__window_14d": 0.0189954,
+   "every_2y__window_122d": 0.153905,
+   "every_2y__window_365d": 0.393469,
+   "every_3y__window_14d": 0.012704,
+   "every_3y__window_122d": 0.105433,
+   "every_3y__window_365d": 0.283469
+  }
+ },
+ "PROBATION-PATIENT-SLEEPER-DAILY-PLUS-SURPRISE": {
+  "label": "[MODELED] patient sleeper caught by daily checks (d [ASSUMED]) or surprise checks (cadence [ASSUMED]) within 365 days, independent.",
+  "caught": {
+   "daily_0.001__surprise_every_1y__365d": 0.744666,
+   "daily_0.001__surprise_every_2y__365d": 0.579025,
+   "daily_0.001__surprise_every_3y__365d": 0.502677,
+   "daily_0.005__surprise_every_1y__365d": 0.940962,
+   "daily_0.005__surprise_every_2y__365d": 0.902663,
+   "daily_0.005__surprise_every_3y__365d": 0.88501,
+   "daily_0.010__surprise_every_1y__365d": 0.990612,
+   "daily_0.010__surprise_every_2y__365d": 0.984523,
+   "daily_0.010__surprise_every_3y__365d": 0.981716,
+   "daily_0.020__surprise_every_1y__365d": 0.999769,
+   "daily_0.020__surprise_every_2y__365d": 0.999619,
+   "daily_0.020__surprise_every_3y__365d": 0.99955
+  }
+ },
+ "PROBATION-MIXED": {
+  "label": "[MODELED] share f of payloads [ASSUMED] are patient (never self-trigger in the clone); the rest trigger with the dwell-median delay. 365-day probation.",
+  "cases": {
+   "14d_global_median__patient_share_0.10__daily_0.005": {
+    "caught_in_probation": 0.983952,
+    "reaches_live_undetected": 0.0160481
+   },
+   "14d_global_median__patient_share_0.10__daily_0.010": {
+    "caught_in_probation": 0.997448,
+    "reaches_live_undetected": 0.00255181
+   },
+   "14d_global_median__patient_share_0.25__daily_0.005": {
+    "caught_in_probation": 0.95988,
+    "reaches_live_undetected": 0.0401203
+   },
+   "14d_global_median__patient_share_0.25__daily_0.010": {
+    "caught_in_probation": 0.99362,
+    "reaches_live_undetected": 0.0063795
+   },
+   "14d_global_median__patient_share_0.50__daily_0.005": {
+    "caught_in_probation": 0.919759,
+    "reaches_live_undetected": 0.0802407
+   },
+   "14d_global_median__patient_share_0.50__daily_0.010": {
+    "caught_in_probation": 0.987241,
+    "reaches_live_undetected": 0.012759
+   },
+   "122d_espionage_median__patient_share_0.10__daily_0.005": {
+    "caught_in_probation": 0.870811,
+    "reaches_live_undetected": 0.129189
+   },
+   "122d_espionage_median__patient_share_0.10__daily_0.010": {
+    "caught_in_probation": 0.884307,
+    "reaches_live_undetected": 0.115693
+   },
+   "122d_espionage_median__patient_share_0.25__daily_0.005": {
+    "caught_in_probation": 0.865596,
+    "reaches_live_undetected": 0.134404
+   },
+   "122d_espionage_median__patient_share_0.25__daily_0.010": {
+    "caught_in_probation": 0.899336,
+    "reaches_live_undetected": 0.100664
+   },
+   "122d_espionage_median__patient_share_0.50__daily_0.005": {
+    "caught_in_probation": 0.856903,
+    "reaches_live_undetected": 0.143097
+   },
+   "122d_espionage_median__patient_share_0.50__daily_0.010": {
+    "caught_in_probation": 0.924385,
+    "reaches_live_undetected": 0.0756151
+   },
+   "393d_upper_tail_avg__patient_share_0.10__daily_0.005": {
+    "caught_in_probation": 0.511171,
+    "reaches_live_undetected": 0.488829
+   },
+   "393d_upper_tail_avg__patient_share_0.10__daily_0.010": {
+    "caught_in_probation": 0.524667,
+    "reaches_live_undetected": 0.475333
+   },
+   "393d_upper_tail_avg__patient_share_0.25__daily_0.005": {
+    "caught_in_probation": 0.565896,
+    "reaches_live_undetected": 0.434104
+   },
+   "393d_upper_tail_avg__patient_share_0.25__daily_0.010": {
+    "caught_in_probation": 0.599636,
+    "reaches_live_undetected": 0.400364
+   },
+   "393d_upper_tail_avg__patient_share_0.50__daily_0.005": {
+    "caught_in_probation": 0.657103,
+    "reaches_live_undetected": 0.342897
+   },
+   "393d_upper_tail_avg__patient_share_0.50__daily_0.010": {
+    "caught_in_probation": 0.724585,
+    "reaches_live_undetected": 0.275415
+   }
+  }
+ },
+ "PROBATION-FACILITY-ISOLATION": {
+  "label": "design only, not modeled as a number: sacrificial clone scaled to its own physically separate underground facility, with RF/Faraday shielding and separate power (project , 12:43 AM, ); Cloud Temp keeps its own living logs and its own clock, separate from the vault-room logs and clock (2:09 / ). These support the separation assumption behind V2 rho 0.05; the real rho is unmeasured."
+ },
+ "JAIL-RELEASE": {
+  "label": "[MODELED] escape chance of a jailed malicious session through the release path. Every per-gate bypass chance is [ASSUMED] (low = best case, high = worst case); gates treated independent (independence [ASSUMED]); product of gate bypass chances. V1 = release once verified clean, immediately (project ). Intermediate = 3 devices / 3 ways + 2-3 day card, mailed or pickup (). V2 = 3 separate devices + 3 separate ways + clean Spec Ops jail behavior, 1-bit log and living log + 7 to 30 day review + single-use jail-ID-bound in-person card with short expiry + rotating challenge-response code ().",
+  "assumed_gate_bypass": {
+   "stolen_single_identity_check": {
+    "low": 0.5,
+    "mid": 0.8,
+    "high": 0.95
+   },
+   "confirm_3_devices_3_ways": {
+    "low": 0.01,
+    "mid": 0.05,
+    "high": 0.2
+   },
+   "clean_evidence_gate": {
+    "low": 0.05,
+    "mid": 0.2,
+    "high": 0.5
+   },
+   "review_window_remaining": {
+    "low": {
+     "3": 0.5120000000000001,
+     "7": 0.20971520000000007,
+     "14": 0.043980465111040035,
+     "30": 0.0012379400392853823
+    },
+    "mid": {
+     "3": 0.7290000000000001,
+     "7": 0.4782969000000001,
+     "14": 0.2287679245496101,
+     "30": 0.04239115827521624
+    },
+    "high": {
+     "3": 0.8573749999999999,
+     "7": 0.6983372960937497,
+     "14": 0.48767497911552954,
+     "30": 0.21463876394293727
+    }
+   },
+   "single_use_inperson_card": {
+    "low": 0.01,
+    "mid": 0.05,
+    "high": 0.2
+   },
+   "rotating_challenge_response": {
+    "low": 0.001,
+    "mid": 0.01,
+    "high": 0.05
+   }
+  },
+  "per_day_review_catch": {
+   "label": "[ASSUMED]",
+   "values": {
+    "low": 0.2,
+    "mid": 0.1,
+    "high": 0.05
+   }
+  },
+  "cases": {
+   "low": {
+    "V1_identity_only_immediate": 0.5,
+    "V1_plus_3dev_and_2to3day_card_mailed_or_pickup": 0.005,
+    "V2_all_gates_window_3d": 2.56e-09,
+    "V2_all_gates_window_7d": 1.04858e-09,
+    "V2_all_gates_window_14d": 2.19902e-10,
+    "V2_all_gates_window_30d": 6.1897e-12,
+    "V2_gain_vs_V1_identity_only_7d": 476835000.0,
+    "V2_gain_vs_V1_identity_only_30d": 80779400000.0,
+    "coerced_user_V2_window_7d": 1.04858e-07,
+    "coerced_user_V2_window_30d": 6.1897e-10,
+    "coerced_user_V1_immediate": 1.0
+   },
+   "mid": {
+    "V1_identity_only_immediate": 0.8,
+    "V1_plus_3dev_and_2to3day_card_mailed_or_pickup": 0.04,
+    "V2_all_gates_window_3d": 3.645e-06,
+    "V2_all_gates_window_7d": 2.39148e-06,
+    "V2_all_gates_window_14d": 1.14384e-06,
+    "V2_all_gates_window_30d": 2.11956e-07,
+    "V2_gain_vs_V1_identity_only_7d": 334521.0,
+    "V2_gain_vs_V1_identity_only_30d": 3774370.0,
+    "coerced_user_V2_window_7d": 4.78297e-05,
+    "coerced_user_V2_window_30d": 4.23912e-06,
+    "coerced_user_V1_immediate": 1.0
+   },
+   "high": {
+    "V1_identity_only_immediate": 0.95,
+    "V1_plus_3dev_and_2to3day_card_mailed_or_pickup": 0.19,
+    "V2_all_gates_window_3d": 0.000857375,
+    "V2_all_gates_window_7d": 0.000698337,
+    "V2_all_gates_window_14d": 0.000487675,
+    "V2_all_gates_window_30d": 0.000214639,
+    "V2_gain_vs_V1_identity_only_7d": 1360.37,
+    "V2_gain_vs_V1_identity_only_30d": 4426.04,
+    "coerced_user_V2_window_7d": 0.00349169,
+    "coerced_user_V2_window_30d": 0.00107319,
+    "coerced_user_V1_immediate": 1.0
+   }
+  },
+  "coerced_note": "Coerced legitimate user passes identity and device checks by definition, so V1 immediate release lets the jailed item out (1.0); V2 holds it behind evidence, window, in-person card and rotating code."
+ },
+ "JAIL-RELEASE-WINDOW-NOTE": "The 7 to 30 day window only helps if review actually looks; per-day review catch is [ASSUMED]. Longer window = more staff and brain review passes [DERIVED count only].",
+ "BOOTSTRAP-3-LOCKBOX": {
+  "label": "[MODELED] chance a single-vendor/compiler sleeper is in the approved first trusted software/device. c = per-build compromise chance [ASSUMED]; k = chance compromised builds from different hardware/compilers carry the SAME sleeper so the bit-for-bit match still passes (k 1.0 conservative, 0.1 [ASSUMED]); tester miss per person 0.1 / 0.3 and witness + shadow + multi-seal miss 0.3 / 0.1 [ASSUMED]; u = chance the 3 vetted US sources share one compromised upstream root [ASSUMED]. Single build = one lockbox with no cross-match (V1 open bootstrap).",
+  "cases": {
+   "c0.01__k0.1__testers2_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-07,
+    "plus_readonly_testers": 1e-09,
+    "plus_testers_witnesses_shadow_seals": 3e-10
+   },
+   "c0.01__k0.1__testers2_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-07,
+    "plus_readonly_testers": 1e-09,
+    "plus_testers_witnesses_shadow_seals": 1e-10
+   },
+   "c0.01__k0.1__testers3_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-07,
+    "plus_readonly_testers": 1e-10,
+    "plus_testers_witnesses_shadow_seals": 3e-11
+   },
+   "c0.01__k0.1__testers3_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-07,
+    "plus_readonly_testers": 1e-10,
+    "plus_testers_witnesses_shadow_seals": 1e-11
+   },
+   "c0.01__k0.1__testers2_miss0.3__witness_shadow_miss_0.3": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-07,
+    "plus_readonly_testers": 9e-09,
+    "plus_testers_witnesses_shadow_seals": 2.7e-09
+   },
+   "c0.01__k0.1__testers2_miss0.3__witness_shadow_miss_0.1": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-07,
+    "plus_readonly_testers": 9e-09,
+    "plus_testers_witnesses_shadow_seals": 9e-10
+   },
+   "c0.01__k1.0__testers2_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-06,
+    "plus_readonly_testers": 1e-08,
+    "plus_testers_witnesses_shadow_seals": 3e-09
+   },
+   "c0.01__k1.0__testers2_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-06,
+    "plus_readonly_testers": 1e-08,
+    "plus_testers_witnesses_shadow_seals": 1e-09
+   },
+   "c0.01__k1.0__testers3_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-06,
+    "plus_readonly_testers": 1e-09,
+    "plus_testers_witnesses_shadow_seals": 3e-10
+   },
+   "c0.01__k1.0__testers3_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-06,
+    "plus_readonly_testers": 1e-09,
+    "plus_testers_witnesses_shadow_seals": 1e-10
+   },
+   "c0.01__k1.0__testers2_miss0.3__witness_shadow_miss_0.3": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-06,
+    "plus_readonly_testers": 9e-08,
+    "plus_testers_witnesses_shadow_seals": 2.7e-08
+   },
+   "c0.01__k1.0__testers2_miss0.3__witness_shadow_miss_0.1": {
+    "single_build": 0.01,
+    "three_builds_match": 1e-06,
+    "plus_readonly_testers": 9e-08,
+    "plus_testers_witnesses_shadow_seals": 9e-09
+   },
+   "c0.01__common_upstream_u0.1": {
+    "three_builds_match_with_common_cause": 0.0010009
+   },
+   "c0.01__common_upstream_u0.5": {
+    "three_builds_match_with_common_cause": 0.0050005
+   },
+   "c0.05__k0.1__testers2_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.05,
+    "three_builds_match": 1.25e-05,
+    "plus_readonly_testers": 1.25e-07,
+    "plus_testers_witnesses_shadow_seals": 3.75e-08
+   },
+   "c0.05__k0.1__testers2_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.05,
+    "three_builds_match": 1.25e-05,
+    "plus_readonly_testers": 1.25e-07,
+    "plus_testers_witnesses_shadow_seals": 1.25e-08
+   },
+   "c0.05__k0.1__testers3_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.05,
+    "three_builds_match": 1.25e-05,
+    "plus_readonly_testers": 1.25e-08,
+    "plus_testers_witnesses_shadow_seals": 3.75e-09
+   },
+   "c0.05__k0.1__testers3_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.05,
+    "three_builds_match": 1.25e-05,
+    "plus_readonly_testers": 1.25e-08,
+    "plus_testers_witnesses_shadow_seals": 1.25e-09
+   },
+   "c0.05__k0.1__testers2_miss0.3__witness_shadow_miss_0.3": {
+    "single_build": 0.05,
+    "three_builds_match": 1.25e-05,
+    "plus_readonly_testers": 1.125e-06,
+    "plus_testers_witnesses_shadow_seals": 3.375e-07
+   },
+   "c0.05__k0.1__testers2_miss0.3__witness_shadow_miss_0.1": {
+    "single_build": 0.05,
+    "three_builds_match": 1.25e-05,
+    "plus_readonly_testers": 1.125e-06,
+    "plus_testers_witnesses_shadow_seals": 1.125e-07
+   },
+   "c0.05__k1.0__testers2_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.05,
+    "three_builds_match": 0.000125,
+    "plus_readonly_testers": 1.25e-06,
+    "plus_testers_witnesses_shadow_seals": 3.75e-07
+   },
+   "c0.05__k1.0__testers2_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.05,
+    "three_builds_match": 0.000125,
+    "plus_readonly_testers": 1.25e-06,
+    "plus_testers_witnesses_shadow_seals": 1.25e-07
+   },
+   "c0.05__k1.0__testers3_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.05,
+    "three_builds_match": 0.000125,
+    "plus_readonly_testers": 1.25e-07,
+    "plus_testers_witnesses_shadow_seals": 3.75e-08
+   },
+   "c0.05__k1.0__testers3_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.05,
+    "three_builds_match": 0.000125,
+    "plus_readonly_testers": 1.25e-07,
+    "plus_testers_witnesses_shadow_seals": 1.25e-08
+   },
+   "c0.05__k1.0__testers2_miss0.3__witness_shadow_miss_0.3": {
+    "single_build": 0.05,
+    "three_builds_match": 0.000125,
+    "plus_readonly_testers": 1.125e-05,
+    "plus_testers_witnesses_shadow_seals": 3.375e-06
+   },
+   "c0.05__k1.0__testers2_miss0.3__witness_shadow_miss_0.1": {
+    "single_build": 0.05,
+    "three_builds_match": 0.000125,
+    "plus_readonly_testers": 1.125e-05,
+    "plus_testers_witnesses_shadow_seals": 1.125e-06
+   },
+   "c0.05__common_upstream_u0.1": {
+    "three_builds_match_with_common_cause": 0.0051125
+   },
+   "c0.05__common_upstream_u0.5": {
+    "three_builds_match_with_common_cause": 0.0250625
+   },
+   "c0.10__k0.1__testers2_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.1,
+    "three_builds_match": 0.0001,
+    "plus_readonly_testers": 1e-06,
+    "plus_testers_witnesses_shadow_seals": 3e-07
+   },
+   "c0.10__k0.1__testers2_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.1,
+    "three_builds_match": 0.0001,
+    "plus_readonly_testers": 1e-06,
+    "plus_testers_witnesses_shadow_seals": 1e-07
+   },
+   "c0.10__k0.1__testers3_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.1,
+    "three_builds_match": 0.0001,
+    "plus_readonly_testers": 1e-07,
+    "plus_testers_witnesses_shadow_seals": 3e-08
+   },
+   "c0.10__k0.1__testers3_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.1,
+    "three_builds_match": 0.0001,
+    "plus_readonly_testers": 1e-07,
+    "plus_testers_witnesses_shadow_seals": 1e-08
+   },
+   "c0.10__k0.1__testers2_miss0.3__witness_shadow_miss_0.3": {
+    "single_build": 0.1,
+    "three_builds_match": 0.0001,
+    "plus_readonly_testers": 9e-06,
+    "plus_testers_witnesses_shadow_seals": 2.7e-06
+   },
+   "c0.10__k0.1__testers2_miss0.3__witness_shadow_miss_0.1": {
+    "single_build": 0.1,
+    "three_builds_match": 0.0001,
+    "plus_readonly_testers": 9e-06,
+    "plus_testers_witnesses_shadow_seals": 9e-07
+   },
+   "c0.10__k1.0__testers2_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.1,
+    "three_builds_match": 0.001,
+    "plus_readonly_testers": 1e-05,
+    "plus_testers_witnesses_shadow_seals": 3e-06
+   },
+   "c0.10__k1.0__testers2_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.1,
+    "three_builds_match": 0.001,
+    "plus_readonly_testers": 1e-05,
+    "plus_testers_witnesses_shadow_seals": 1e-06
+   },
+   "c0.10__k1.0__testers3_miss0.1__witness_shadow_miss_0.3": {
+    "single_build": 0.1,
+    "three_builds_match": 0.001,
+    "plus_readonly_testers": 1e-06,
+    "plus_testers_witnesses_shadow_seals": 3e-07
+   },
+   "c0.10__k1.0__testers3_miss0.1__witness_shadow_miss_0.1": {
+    "single_build": 0.1,
+    "three_builds_match": 0.001,
+    "plus_readonly_testers": 1e-06,
+    "plus_testers_witnesses_shadow_seals": 1e-07
+   },
+   "c0.10__k1.0__testers2_miss0.3__witness_shadow_miss_0.3": {
+    "single_build": 0.1,
+    "three_builds_match": 0.001,
+    "plus_readonly_testers": 9e-05,
+    "plus_testers_witnesses_shadow_seals": 2.7e-05
+   },
+   "c0.10__k1.0__testers2_miss0.3__witness_shadow_miss_0.1": {
+    "single_build": 0.1,
+    "three_builds_match": 0.001,
+    "plus_readonly_testers": 9e-05,
+    "plus_testers_witnesses_shadow_seals": 9e-06
+   },
+   "c0.10__common_upstream_u0.1": {
+    "three_builds_match_with_common_cause": 0.0109
+   },
+   "c0.10__common_upstream_u0.5": {
+    "three_builds_match_with_common_cause": 0.0505
+   }
+  },
+  "summary_mid": {
+   "c0.01": {
+    "single_build": 0.01,
+    "three_builds_k1": 1e-06,
+    "three_builds_k1_testers2_witness": 3e-09,
+    "ratio_single_over_three_k1": 10000.0,
+    "common_upstream_u0_1": 0.0010009
+   },
+   "c0.05": {
+    "single_build": 0.05,
+    "three_builds_k1": 0.000125,
+    "three_builds_k1_testers2_witness": 3.75e-07,
+    "ratio_single_over_three_k1": 400.0,
+    "common_upstream_u0_1": 0.0051125
+   },
+   "c0.10": {
+    "single_build": 0.1,
+    "three_builds_k1": 0.001,
+    "three_builds_k1_testers2_witness": 3e-06,
+    "ratio_single_over_three_k1": 100.0,
+    "common_upstream_u0_1": 0.0109
+   }
+  }
+ },
+ "TRIAD-AND-CRYPTO": {
+  "label": "design facts from project notes; no catch-rate credit claimed",
+  "triad": "Police / FBI / Spec Ops security-only brain triads (3 of each) plus one chaos source per layer/source with its own mini-brain and observer; every observer feeds the air-gapped triad strictly one-way (project 2:21 AM, ). Modeled only through separation (chaos pairs moved from rho 0.30 to 0.05).",
+  "crypto": "Day-one crypto-agility: swappable post-quantum modules (NIST ML-KEM / ML-DSA) layered with AES-256; future plug-in slots for QRNG per-source entropy and QKD inter-facility fiber (3:00 / ). Not scored: no quantum-break timeline is assumed."
+ },
+ "_rules": {
+  "claim_text": false,
+  "catch_rates_claimed": false,
+  "red_teamed": false,
+  "hardware_bench_tested": false,
+  "personal_info": false
+ }
+}

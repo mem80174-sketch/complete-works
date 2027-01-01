@@ -1,0 +1,1676 @@
+                                                 FIG. 1
+               PERSPECTIVE CUTAWAY OF A 40 FT CONTAINER-AS-RACK ENCLOSURE 200
+
+
+
+
+                                                       200
+                 212             206
+
+
+
+
+                                                                                                    214
+202
+
+
+
+
+204
+
+
+
+                                                                                                    210
+
+
+
+
+                         216                               208
+
+
+                FRONT WALL SHOWN CUT AWAY (DASHED); UNIT POSITIONS SHOWN ON THE FAR WALL ONLY
+
+
+
+
+ Docket MYSTERIUM-4MOD-001                                                                      SHEET 1 OF 12
+
+                                          FIG. 2
+                         FRONT VIEWS OF THE SCALES OF THE SAME LAYOUT
+
+
+
+    204                                                                                          222
+                                                 220
+
+
+
+
+                     FIG. 2A
+
+                                                                        FIG. 2B
+
+
+
+
+                                   224
+
+
+
+
+                                                                          226                 228
+
+
+
+
+                                                                                  202
+
+                                                                                    FIG. 2E
+
+
+
+
+               FIG. 2C                              FIG. 2D
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                               SHEET 2 OF 12
+
+                                                 FIG. 3
+       UNIT TYPES ON THE UNIVERSAL UNIT BODY 230 (TOP VIEWS), WITH COUPLER AND BRIDGE
+
+
+
+     232                    230
+
+
+
+
+              234                          236                          238         240
+
+
+
+
+              242                          244                          246         248
+                                                          252
+
+
+
+
+                                     250
+
+                            250 JOINS FACING EDGES; 252 SPANS A GAP BETWEEN UNITS
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                               SHEET 3 OF 12
+
+                                                 FIG. 4
+              EXPLODED ASSEMBLY OF A 4U CHASSIS 222 (BUILT FROM BOTTOM TO TOP)
+
+
+
+
+            UNITS, THEN COUPLERS, THEN BACKPLANE AND BUS, THEN MANIFOLD, THEN CHASSIS
+
+
+
+                                                                                        232
+
+
+                                                                                        230
+
+
+
+
+                                                                                        250
+
+
+
+258
+
+                                                                                        204
+
+                                                                                        206
+
+                                                                                        254
+
+
+
+
+                                                                                        256
+
+
+
+
+                                                                                        222
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                                SHEET 4 OF 12
+
+                                                   FIG. 5
+                  THE FOUR SELECTABLE MODES IN THE SAME BODY (UNIT POSITION MAPS)
+
+
+
+
+          FIG. 5A MODE A STORAGE-ONLY                                    FIG. 5B MODE B COMPUTE-ONLY
+
+
+      M       M       O         O   M         M                      I       I      A         A    I         I
+
+      M       M       O         O   D         D                      I       I      A         A    C         C
+
+      M       M       O         O   D         D                      I       I      A         A    C         C
+
+      M       M       T         T   D         D                      I       I      V         V    C         C
+
+
+
+
+       260                262                                         264               258            256
+
+
+
+
+              FIG. 5C MODE C MIXED                                 FIG. 5D MODE D SHARED KV-CACHE POOL
+
+
+      M       M       I         I   A         A                      H      H       M         M    M         M
+
+      M       M       I         I   A         A                      H      H       M         M    M         M
+
+      O       O       I         I   C         C                      H      H       M         M    O         O
+
+      D       D       T         T   V         V                      H      H       T         T    D         D
+
+
+
+
+       266                268           270                           288               284
+
+
+
+
+   LEGEND: I = ALL-IN-ONE UNIT 234 M = MEMORY-ONLY UNIT 236 A = ACCELERATOR-ONLY UNIT 238 C = CORE-ONLY UNIT 240
+V = CONVERTER-ONLY UNIT 242 O = OPTICAL STORE UNIT 244 T = TOWER MODULE 246 D = DRIVE BAY CARRIER 248 H = HOST 280
+      EACH SQUARE IS A UNIT POSITION 204; THE MIX IS CHANGED BY RESEATING UNITS, NOT BY REDESIGNING THE BODY
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                                                        SHEET 5 OF 12
+
+                                                    FIG. 6
+                        BLOCK DIAGRAM OF THE SHARED KV-CACHE POOL (MODE D)
+
+
+
+             HOST                          HOST                          HOST                         HOST
+              280                           280                           280                          280
+
+
+
+              282                           282                           282                          282
+
+
+
+
+      POOL FABRIC 284
+                                       FABRIC ARBITER 286
+
+                                                                 326      326      326               328
+
+
+
+
+      POOL CONTROLLER 288
+
+
+
+
+                                                          LOCK AND
+                  KV BLOCK                                                                      COHERENCE
+                                                         SEMAPHORE
+               DIRECTORY 290                                                                    ENGINE 294
+                                                          TABLE 292
+
+
+
+
+                                                   TIERING ENGINE 306
+
+
+
+
+           HOT TIER                    HOLD-UNTIL-                      OPTICAL                     SOLID-STATE
+             298                       CHANGE TIER                       TIER                          TIER
+                                           300                            302                           304
+
+
+
+
+296
+                      INVALIDATIONS FROM 294 RETURN TO EACH HOST 280 OVER THE POOL FABRIC 284
+
+
+
+
+ Docket MYSTERIUM-4MOD-001                                                                                   SHEET 6 OF 12
+
+                                                     FIG. 7
+               DIRECTORY ENTRY 308 AND THE LOCK STATES OF THE LOCK STATE FIELD 314
+
+
+     308
+
+
+      310            312            314             316               318         320              322        324
+    BLOCK ID        OWNER        LOCK STATE        VERSION          SHARERS       TIER            LEASE    ACCESSES
+
+
+
+
+                                                         FREE
+
+
+
+
+                  READ LOCK                                                                WRITE LOCK
+
+
+
+
+                                          LAST RELEASE            LEASE EXPIRY
+
+
+
+
+                  SHARED                                                                    EXCLUSIVE
+
+
+
+
+                                                                ALL ACKS
+                       UPGRADE                                                           COMMIT
+
+
+
+
+                                                   INVALIDATING
+
+
+
+
+            A WRITE IS VISIBLE TO OTHER HOSTS ONLY AFTER ALL SHARERS IN 318 ACKNOWLEDGE THE INVALIDATION
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                                                  SHEET 7 OF 12
+
+                                              FIG. 8
+                   FLOW OF A HOST ACCESS TO A KV BLOCK 296 (STEPS K1 TO K10)
+
+
+
+
+                                 K1 HOST 280 SENDS A READ OR WRITE REQUEST
+                                           THROUGH HOST PORT 282
+
+
+
+
+                             K2 ARBITER 286 PLACES IT IN LATENCY CLASS QUEUE 326
+                                      AND CHARGES CREDIT COUNTER 328
+
+
+
+
+                            K3 POOL CONTROLLER 288 LOOKS UP DIRECTORY ENTRY 308
+                                         IN KV BLOCK DIRECTORY 290
+
+
+
+
+                             K4 LOCK AND SEMAPHORE TABLE 292 GRANTS A SHARED
+                                   OR EXCLUSIVE LOCK WITH A LEASE IN 322
+
+
+
+
+                               K5 IF NOT GRANTED, REQUEST WAITS IN ITS QUEUE;
+                                      A WAITER COUNT LIMITS STARVATION
+
+
+
+
+                                  K6 READ: DATA RETURNED FROM TIER IN 320;
+                                       HOST ADDED TO SHARER SET 318
+
+
+
+
+                                    K7 WRITE: DATA PLACED IN HOT TIER 298;
+                                       VERSION 316 RAISED ON COMMIT
+
+
+
+
+                                K8 COHERENCE ENGINE 294 INVALIDATES EVERY
+                              OTHER SHARER AND COLLECTS ACKNOWLEDGEMENTS
+
+
+
+
+                                K9 LOCK RELEASED; OWNER 312 RESET TO NONE;
+                                       ACCESS COUNTER 324 UPDATED
+
+
+
+
+                                 K10 TIERING ENGINE 306 RE-RANKS THE BLOCK
+                                        FOR PROMOTION OR DEMOTION
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                          SHEET 8 OF 12
+
+                                            FIG. 9
+                      EVICTION AND TIERING OF KV BLOCKS 296 (STEPS E1 TO E8)
+
+
+
+
+             E1 READ ACCESS COUNTER 324                                DEMOTE     PROMOTE
+             AND LEASE 322 OF EACH ENTRY
+
+
+
+
+             E2 SCORE HEAT FROM REUSE,
+               AGE AND SHARER COUNT
+                                                                                298
+
+
+                E3 KEEP HOT BLOCKS IN
+                     HOT TIER 298
+
+
+
+
+             E4 UNCHANGED BLOCKS GO TO
+              HOLD-UNTIL-CHANGE TIER 300                                        300
+
+
+
+             E5 WARM BLOCKS DEMOTED TO
+                  OPTICAL TIER 302
+
+
+
+
+             E6 COLD BLOCKS DEMOTED TO
+                 SOLID-STATE TIER 304                                           302
+
+
+
+            E7 PROMOTE ON REUSE BEFORE
+              THE HOST NEEDS THE BLOCK
+
+
+
+
+             E8 UPDATE TIER LOCATION 320;                                       304
+             NEVER MOVE A LOCKED BLOCK
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                                   SHEET 9 OF 12
+
+                                       FIG. 10
+  SECTION OF A POTTED UNIT 330 (TAMPER PROTECTION REQUIRED ON EVERY UNIT OF EVERY MODE)
+
+
+
+
+    330                                            346        360
+
+
+
+
+ 358
+
+
+ 334
+                                                                                          350
+
+ 348                                                                                      332
+
+
+
+
+                                                                                          338
+
+                                                                                          342
+ 336
+                                                                                          354
+
+ 344
+
+
+
+                   356
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                         SHEET 10 OF 12
+
+                                                      FIG. 11
+                    EXPLODED ASSEMBLY OF THE POTTED UNIT 330 AND ITS ERASE PATH
+
+
+
+
+         A1 TO A8
+
+
+                                                 SEAL OVER LID SEAM                                     360
+
+
+
+                                                      TOP SHELL                                         354
+
+
+
+                                          FRAME WITH HEAT WINDOW, POTTED                                348
+
+
+
+
+                                       SECOND TRACE LAYER, HALF-PITCH OFFSET                            336
+
+
+
+
+                                      CORE WITH SECURE ELEMENT AND KEY STORE                            332
+
+
+
+
+                                                  FIRST TRACE LAYER                                     336
+
+
+
+                                          STORED-ENERGY SOURCE ON BOARD                                 344
+
+
+
+
+                                         BOTTOM SHELL WITH CONNECTOR AREA                               354
+
+
+
+
+                    ERASE PATH: A BREAK IN 336 OR A REPORT FROM 350 ERASES 340 IN 342 AND LATCHES 352
+
+
+        TRACE 336                         SECURE                          KEY STORE 342                  EVENT LOG
+       SENSOR 350                       ELEMENT 338                      STORED KEY 340                     352
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                                                     SHEET 11 OF 12
+
+                                                     FIG. 12
+                      APPLICABLE HARDWARE FAMILIES 401 TO 413 IN THE FOUR MODES
+
+
+
+
+                                                 MODE A             MODE B                MODE C              MODE D
+REF.                  FAMILY
+                                              STORAGE-ONLY       COMPUTE-ONLY             MIXED           KV-CACHE POOL
+
+
+
+                                              storage units in    compute units,          any ratio,       pool and hosts
+ 401        Container-as-rack, wrap rack
+                                               every position      power-limited         same body        in one enclosure
+
+
+
+                                              memory-loaded        full compute      memory and compute     KV in memory
+ 402           All-in-one stacked units
+                                                 units                  units            in one unit        layers, shared
+
+
+
+                                               memory-only       accelerator and       single-function    memory-only units
+ 403         Single-function unit arrays
+                                                units 236        core-only units       plus all-in-one     as pool memory
+
+
+
+                                              memory modules       processing          mixed-function       pool reached
+ 404        Light-linked module medium
+                                                in medium           modules               modules           by light links
+
+
+
+                                              memory modules     compute modules        memory and           gel pool with
+ 405       Gel-carried computing medium
+                                                  in gel              in gel          compute modules       pool controller
+
+
+
+                                                optical store      towers feed          towers beside     hold-until-change
+ 406      Optical towers, hold-until-change
+                                                  towers          compute units           processors           KV tier
+
+
+
+                                              sticks, modules,    host compute           sticks plus          multi-host
+ 407       Plug-in memory sticks, modules
+                                                    cards         with stick slots     package towers        module pool
+
+
+
+                                                  store to          edge buffer          beside rack       cold KV tier with
+ 408             Edge-length store
+                                                 rack edge        feeds compute           compute            front buffer
+
+
+
+                                                super path       rack feet, pads,        wrap holds          pool fabric
+ 409         Rack, path, compute chain
+                                                to storage       whole-rack wrap         mixed units         along chain
+
+
+
+                                               links storage       shares spare           links both       pool fabric with
+ 410      Equal-length branching superlink
+                                                    units            capacity                kinds           coherence
+
+
+
+                                              pooled memory          compute            tiered memory          campus
+ 411        Power and compute campus
+                                                  blocks              blocks             with compute          KV pool
+
+
+
+                                                  storage        main unit, hand-      internal storage       dock-held
+ 412        Game system, dock, screens
+                                                 cartridges       held, screens         and cartridges      local KV pool
+
+
+
+                                               every storage      every compute           every unit         every pool
+ 413        Tamper-protected equipment
+                                                unit potted         unit potted            potted            unit potted
+
+
+
+
+Docket MYSTERIUM-4MOD-001                                                                                   SHEET 12 OF 12
+
+                                                                   FIG. 1
+                     SECTION OF A PROTECTED UNIT 100 WITH A POTTED SENSITIVE CORE
+
+
+
+
+                                                                                                           136
+
+
+
+
+                                                                                                                         144
+                                                              HEAT SINK / COLD PLATE
+
+ 108                                                                                                                     112
+ 102
+
+                                                                                                                         146
+ 104
+
+                                                                                                                         110
+
+ 106                                                                                                                     114
+
+
+
+
+                142
+
+
+        Dots: fillers 106 (filled) and 108 (open). Dashed rings: two-layer trace 114, half-pitch offset.
+
+
+
+
+Docket MYSTERIUM-TAMP-001                                                                                        SHEET 1 OF 4
+
+                                                 FIG. 2
+                                   TAMPER DETECTOR AND RESPONSE
+
+
+
+
+         TRACE 114                                                                   STORED-ENERGY
+                                                                                       SOURCE 124
+
+          LIGHT 126                         SECURE ELEMENT 116
+                                          TAMPER-DETECT INPUTS 118
+                                               KEY STORE 122
+                                              STORED KEY 120                          EVENT LOG 138
+        PRESSURE 128
+
+
+
+       SEAL BREAK 130
+                                                                                    HOST CONTROLLER
+                                                                                          140
+      TEMPERATURE 132
+
+
+
+     VOLTAGE / CLOCK 134
+                                                                                    SERVICE PORT 148
+
+
+
+
+                                             S1 MONITOR INPUTS
+
+
+
+
+                                            S2 EVENT ON AN INPUT?                   NO: BACK TO S1
+
+
+
+
+                             S3 QUALIFY AND DEBOUNCE (DROP / VIBRATION IGNORED)
+
+
+
+
+                             S4 ERASE STORED KEY 120 (OVERWRITE, REMOVE POWER)
+
+
+
+
+                                       S5 LATCH ENTRY IN EVENT LOG 138
+
+
+
+
+                            S6 REFUSE BOOT UNTIL OWNER RE-KEY AT SERVICE PORT 148
+
+
+
+
+Docket MYSTERIUM-TAMP-001                                                                        SHEET 2 OF 4
+
+                                                    FIG. 3
+          EXPLODED ASSEMBLY OF THE POTTED SECURE CORE IN THE PROTECTED UNIT 100
+
+
+
+
+                             HEAT SINK / COLD PLATE (OPEN, SERVICEABLE)
+
+
+
+
+                   TAMPER-EVIDENT SEAL 136 OVER LID SEAM; SEAL-BREAK SENSOR 130                          136
+
+
+
+
+                            SHELL 144, TOP PART, WITH SHELL-WALL LOOP 146                                144
+
+
+
+
+                 FRAME 110, HEAT WINDOW 112, POTTING COMPOUND 104, FILLERS 106, 108                      110
+
+
+
+
+                         TAMPER TRACE 114, LAYER 2 (OFFSET BY HALF A PITCH)                              114
+
+
+
+
+                  SENSITIVE CORE 102: SECURE ELEMENT 116, KEY STORE 122, SENSORS                         102
+
+
+
+
+                                     TAMPER TRACE 114, LAYER 1                                           114
+
+
+
+
+                            STORED-ENERGY SOURCE 124 BESIDE THE CORE                                     124
+
+
+
+
+                               BOARD; CONNECTOR AREA 142 LEFT OPEN                                       142
+
+
+
+
+                           SHELL 144, BOTTOM PART, WITH SERVICE PORT 148                                 144
+
+
+
+            ASSEMBLY AXIS. PARTS GO TOGETHER FROM THE BOTTOM UP, IN THE ORDER OF STEPS 1 TO 8.
+             OPEN PARTS (FANS, FILTERS, PUMPS, CELLS, VALVES, FINS, PORTS) STAY OUTSIDE THE FRAME 110.
+                STEP 8: TEST; LATER OWNER SERVICE AND RE-KEY ONLY THROUGH THE SERVICE PORT 148.
+
+         STEP 1 PREPARE SHELL 144 AND LOOP 146; STEP 2 MOUNT CORE 102 AND FRAME 110; STEP 3 LAY TRACE 114;
+         STEP 4 FIT SENSORS AND SOURCE 124, LOAD KEY 120; STEP 5 WIRE INPUTS 118; STEP 6 POUR COMPOUND 104;
+        STEP 7 CLOSE SHELL 144, FIT SEALS 136, ARM; FULL WORDING IN THE ASSEMBLY STEPS OF THE SPECIFICATION.
+
+
+
+
+Docket MYSTERIUM-TAMP-001                                                                                      SHEET 3 OF 4
+
+                                                       FIG. 4
+TWO-LAYER TAMPER TRACE 114 WITH HALF-PITCH OFFSET, AND THE ASSEMBLY AND SERVICE SEQUENCE
+
+
+
+
+                                                                      114      Solid lines: layer 1 of the trace 114.
+                                                                               Dashed lines: layer 2, on a second film or
+                                                                               side, with its runs offset by half a pitch
+                                                                               from the runs of layer 1.
+                                                                               Line width 0.15 mm and pitch 0.15 mm
+                                                                               [ASSUMED]; line plus space 0.3 mm
+                                                                               [DERIVED], so a drill of 0.3 mm or more
+                                                                               that crosses a layer cuts or shorts a run.
+
+
+
+
+              FIG. 4A TRACE LAYERS (LAYER 2 DASHED)
+
+
+
+
+   A1   PREPARE SHELL 144; LAY SHELL-WALL LOOP 146; CLEAN BOARD
+
+
+
+
+   A2   MOUNT SENSITIVE CORE 102; PLACE FRAME 110; KEEP HEAT WINDOW 112 AND CONNECTOR AREA 142 OPEN
+
+
+
+
+   A3   LAY TAMPER TRACE 114 LAYER 1, THEN LAYER 2 OFFSET BY HALF A PITCH
+
+
+
+
+   A4   FIT SENSORS 126, 128, 130, 132, 134 AND STORED-ENERGY SOURCE 124; LOAD STORED KEY 120
+
+
+
+
+   A5   WIRE TRACE 114, LOOP 146 AND SENSORS TO TAMPER-DETECT INPUTS 118 OF SECURE ELEMENT 116
+
+
+
+
+   A6   MIX COMPOUND 104 WITH FILLERS 106, 108; POUR OR DISPENSE INTO FRAME 110; CURE
+
+
+
+
+   A7   CLOSE SHELL 144; FIT TAMPER-EVIDENT SEALS 136; ARM DETECTOR; RUN DROP AND TAMPER TESTS
+
+
+
+
+   A8   IN SERVICE: EVENT ERASES KEY 120 AND LOGS IN 138; OWNER RE-KEYS ONLY AT SERVICE PORT 148
+
+
+
+
+Docket MYSTERIUM-TAMP-001                                                                                                   SHEET 4 OF 4
+
+Attorney Docket No.: MYSTERIUM-SYL-GPU-001                                                                                    SHEET 1 OF 8
+
+
+
+100 HYBRID PARALLEL COMPUTE SYSTEM
+
+
+
+                                                                                                     102
+                                               HOST APPLICATION LAYER
+                                            (Legacy & Native Workload Requests)
+
+
+
+
+                                                                                                     104
+                                           DUAL-PATH RUNTIME SELECTOR
+                                              (Runtime Policy & Kernel Routing)
+
+
+
+
+                                                      106                                                                     108
+        LEGACY PARALLEL COMPUTE                                              NATIVE PARALLEL COMPUTE
+               INTERFACE PATH                                                            RUNTIME PATH
+          (Backward-Compatible Adapter)                                            (Direct Hardware Execution)
+
+
+
+
+                                                                                                                        110
+
+                               ZERO-PERSISTENCE STAGING BOUNDARY (DMZ)
+                                (Encrypted Staging, One-Way Relay, Deterministic Wipe)
+
+
+
+
+                                                      112                                                                     114
+        TIERED CAPABILITY UNLOCK                                                   OUTWARD DEFENSIVE
+                   CONTROLLER                                                      VERIFICATION INTERFACE
+          (Tier C / Tier M / Tier P Entitlements)                                 (Checker-Builder & Hold Gate)
+
+
+
+
+                                                                                                                        118
+                   HIGH-SPEED INTERCONNECT FABRIC (Expansion Bus / Optical Link)
+
+
+
+
+                                                                                                                  116
+                            TAMPER-ZEROIZING COMPUTE HARDWARE MODULE
+                               (Continuous Potting + Tamper Mesh + Instant Key Erasure)
+
+
+
+
+                                                            FIG. 1
+
+Attorney Docket No.: MYSTERIUM-SYL-GPU-001                                                                         SHEET 2 OF 8
+
+
+
+
+                                                                                                          200
+                                            WORKLOAD INGESTION QUEUE
+                                        (Parallel Kernel Graphs & Memory Descriptors)
+
+
+
+
+                                                                                                          202
+                                         KERNEL COMPATIBILITY CLASSIFIER
+                                        (Operator Set, Precision Profile, Latency Budget)
+
+
+
+
+                                                                                                          204
+                                                 MODE SELECTION GATE
+                                        (Legacy-Only / Native-Only / Concurrent Hybrid)
+
+
+
+
+                                                         206                                                         208
+          LEGACY TRANSLATION                                                      NATIVE INTERMEDIATE REP.
+                 ADAPTER                                                                     OPTIMIZER
+            (Compatibility Descriptor                                                  (Operator Fusion & Native
+                Packetization)                                                            Block Scheduling)
+
+
+
+
+                                                                                                          210
+                                  CONCURRENT DUAL-PATH SYNCHRONIZER
+                                        (Hardware Event Fences & Deterministic Merge)
+
+
+
+
+                                                                                                          212
+                                 DETERMINISTIC NUMERICAL ROUNDING UNIT
+                                    (Whole-Difference Rounding Policy Enforcement)
+
+
+
+
+                                                                                                          214
+                                         VERIFIED RESULT RETURN CHANNEL
+                                          (Authenticated Encrypted DMA Completion)
+
+
+
+
+                                                               FIG. 2
+
+Attorney Docket No.: MYSTERIUM-SYL-GPU-001                                                                  SHEET 3 OF 8
+
+
+
+
+ ZERO-PERSISTENCE STAGING BOUNDARY (DMZ) DETAIL
+
+
+                                                                  300                                       314
+             INGRESS CIPHERTEXT BUFFER                                           SESSION KEY ROTATION
+                   (Encrypted Input Tensors)                                                  TIMER
+
+
+
+
+                                                                                                            302
+                              HARDWARE BOUNDARY ENCRYPTION ENGINE
+                             (Authenticated Cipher / Ephemeral Session Key Decryption)
+
+
+
+
+                                                        304                                                 306
+               ONE-WAY WIPE-TO-                                             DETERMINISTIC MEMORY
+               PLACEHOLDER RELAY                                               ZEROIZATION ENGINE
+             (Forward Pointer + Overwrite)                                 (Zero Scrub + Readback Check)
+
+
+
+
+                                                                                                            308
+
+                                          ISOLATED MATCHING ZONE
+                            (Integrity Tag & Execution Permit Verification Before Dispatch)
+
+
+
+
+                                                                                                            310
+
+                                        EGRESS CIPHERTEXT BUFFER
+                                  (Authenticated Encrypted Output Release to Host)
+
+
+
+
+                                                                                                      312
+                                        ERASURE PROOF REGISTER
+                            (Monotonic Hardware Completion Counter for Verified Wipe)
+
+
+
+
+                                                          FIG. 3
+
+Attorney Docket No.: MYSTERIUM-SYL-GPU-001                                                                            SHEET 4 OF 8
+
+
+
+
+                                                     400                                                              402
+           OWNER AUTHORIZATION
+                                                                         HARDWARE IDENTITY ROOT
+                  AUTHORITY
+                                                                               (OTP Fuse Per-Unit ID)
+            (Signed Capability Tokens)
+
+
+
+
+                                                                                                          404
+
+                                    ENTITLEMENT VERIFICATION ENGINE
+                                 (Asymmetric Signature Check Against Identity Root)
+
+
+
+
+                                 406                                         408                                        410
+        TIER C                                     TIER M                                      TIER P
+      CAPABILITY GATE                          CAPABILITY GATE                             CAPABILITY GATE
+        (Edge/Mobile                            (Hybrid Dual-Path                            (Rack Fabric &
+          Baseline)                                 & Dock)                                   Optical Pool)
+
+
+
+
+                                                                                                                412
+
+
+                               PER-UNIT CRYPTOGRAPHIC KEYED BOXES
+                          (Segmented Volatile Key-RAM Cells Per Functional Block & Tier)
+
+
+
+
+                                                                                                        414
+
+                                         FAIL-CLOSED DEFAULT LOCK
+                             (Hardware Pull-Down Interlock on Reset or Failed Check)
+
+
+
+
+                                                        FIG. 4
+
+Attorney Docket No.: MYSTERIUM-SYL-GPU-001                                           SHEET 5 OF 8
+
+
+
+
+                                         500                                          502
+          INDEPENDENT BUILDER                           INDEPENDENT CHECKER
+                SUBSYSTEM                                     SUBSYSTEM
+          (Schedule Construction Only;                    (Bounds, Hash & Policy
+               No Self-Approval)                           Verification Partition)
+
+
+
+
+                                         510                                          504
+           POLICY RULE STORE                            QUARANTINE HOLD GATE
+           (Signed Immutable Bounds                       (Fail-Closed Command
+               & Quarantine Rules)                          Queue Interrupter)
+
+
+
+
+                                         506                                          508
+          TWO-WAY VERIFICATION                          CONTINUOUS OBSERVER
+             HANDSHAKE UNIT                                 TELEMETRY UNIT
+           (Mutual Nonce Challenge-                        (Multi-Pass Anomaly
+              Response Engine)                               & Timing Monitor)
+
+
+
+
+                                         512                                          514
+         OWNER EMERGENCY HALT                             AUDIT LOG APPEND
+                   SWITCH                                       BUFFER
+            (Dedicated Owner-Only                         (Tamper-Evident Signed
+              Hardware Interrupt)                           Event Circular Log)
+
+
+
+
+                                               FIG. 5
+
+Attorney Docket No.: MYSTERIUM-SYL-GPU-001                                                    SHEET 6 OF 8
+
+
+
+          MANDATORY HARDWARE TAMPER-ZEROIZING MODULE (CROSS-SECTIONAL VIEW)
+
+
+
+   608 Parallel Compute Silicon Die
+
+
+
+
+                                                                                      600 Outer Shell
+
+
+
+                                                                                      602 Potting
+
+
+
+                                                                                      604 Tamper Mesh
+
+
+
+                             THERMAL CONDUCTION BASEPLATE                             618 Baseplate
+
+
+
+
+                      PARALLEL COMPUTE                         KEY-STORE
+                                                                                      610 Key Vault
+                           SILICON DIE                            VAULT
+
+
+
+
+                             MULTI-LAYER COMPUTE SUBSTRATE                            606 Substrate
+
+
+
+
+   SVC
+  PORT
+                      TAMPER DETECTOR &                          BACKUP
+                                                                                      614 Energy Cell
+                        ZEROIZATION CTRL                      ENERGY CELL
+
+
+
+
+                                      612 Tamper Detection & Zeroization Controller
+
+
+
+      616 Sealed Owner Service Port
+
+
+
+
+                                                        FIG. 6
+
+Attorney Docket No.: MYSTERIUM-SYL-GPU-001                                                         SHEET 7 OF 8
+
+
+
+
+               TAMPER-ZEROIZING COMPUTE MODULE (EXPLODED ASSEMBLY VIEW)
+
+
+
+                                                                                            600
+                     RIGID OUTER SHIELD ENCLOSURE (UPPER SHELL)
+
+
+
+
+                                                                                            618
+                  THERMAL CONDUCTION BASEPLATE / HEAT SPREADER
+
+
+
+
+                                                                                            604
+                    ACTIVE TAMPER-SENSE MESH (UPPER & SIDE WRAP)
+
+
+
+
+                                                                                            602
+               CONTINUOUS POTTING ENCAPSULANT LAYER (VACUUM FILL)
+
+
+
+
+                                                                                            608
+                PARALLEL COMPUTE SILICON DIE + KEY-STORE VAULT (610)
+
+
+
+
+                                                                                            606
+                      MULTI-LAYER COMPUTE SUBSTRATE (MAIN PCB)
+
+
+
+
+                                                                                            612
+              TAMPER DETECTOR & ZEROIZATION CTRL + BACKUP CELL (614)
+
+
+
+
+                                                                                            616
+               LOWER SHIELD SHELL (600) & SEALED OWNER SERVICE PORT
+
+
+
+
+                Assembly Order: 606 - 608/610/612/614 - 604 - 602 (vacuum pot) - 618 - 600 + 616
+
+
+
+
+                                                    FIG. 7
+
+Attorney Docket No.: MYSTERIUM-SYL-GPU-001                                                                                    SHEET 8 OF 8
+
+
+
+
+                    MULTI-TIER DEPLOYMENT TOPOLOGY & THREE-STAGE BUILD CHAIN
+
+
+
+
+                                    800                                          802                                            804
+
+
+          TIER C                                       TIER M                                        TIER P
+       EDGE / HANDHELD                           CONSOLE & DOCKED                                  RACK-SCALE
+        COMPUTE UNIT                               ACCELERATOR                                   COMPUTE NODE
+        (Stage 1 Ready)                            (Stage 2 Hybrid)                             (Stage 3 Full Native)
+
+
+
+
+                                                                                                                        812
+                                   THREE-STAGE BUILD PROGRESSION BUS
+                        (Stage 1 Existing Hardware - Stage 2 Hybrid Upgrade - Stage 3 Full Native)
+
+
+
+
+                                                        806                                                                   808
+               FOUR-MODE POOLED                                                  OPTICAL ISOLATION &
+                MEMORY SUBSYSTEM                                                 LIGHT-COUPLING STAGE
+                (KV / Storage / Compute                                             (One-Way Prism &
+                    / Mixed Modes)                                                  Photonic Transport)
+
+
+
+
+                                                                                                                  810
+
+                                 THERMAL AND POWER CO-SCHEDULER LINK
+                             (Burst Alignment with Facility Cooling & Hybrid Energy Storage)
+
+
+
+
+ All tiers integrate Mandatory Tamper-Zeroizing Hardware Module (116 / 600-618) and Zero-Persistence Staging (110 / 300-314).
+
+
+
+
+                                                            FIG. 8
+
+                                                                                                            Docket: MYSTERIUM-VIS-001
+
+                                                           FIG. 1
+                                                     Plug-in system 12700
+
+
+
+
+                                                                                               12710
+                                               visual input
+
+
+
+
+                                                                                               12720
+                                        change-detection stage
+
+
+
+
+                                                                                               12730
+                                          frame-selection stage
+
+
+
+
+                                                                                               12740
+                                            perception model
+
+
+
+
+                                                                                                  12760
+
+
+
+
+                                                                                               12770
+   request
+                                            safeguard stage
+
+
+
+
+12761
+             scene
+
+             representation   12741
+
+
+
+                                                                                               12750
+                                               control layer
+
+
+
+
+                         plug-in form: the control layer calls the perception module when it needs to see
+
+
+
+
+                                                                                                                            1/7
+
+                                                                                             Docket: MYSTERIUM-VIS-001
+
+                                               FIG. 2
+                                         Built-in system 12701
+
+
+
+
+                          control layer 12750 (built-in form, system 12701)
+
+
+
+
+                                         visual input                             12710
+
+
+
+
+                                  change-detection stage                          12720
+
+
+
+
+                                   frame-selection stage                          12730
+
+
+
+
+                                     perception model                             12740
+
+
+
+
+                                      safeguard stage                             12770
+
+
+
+
+                                 reasoning and action part                        12752
+
+
+
+
+   12751
+
+shared memory
+
+
+
+
+     the safeguard stage sits inside the control layer processing path, ahead of reasoning and action
+
+
+
+
+                                                                                                             2/7
+
+                                                                                                  Docket: MYSTERIUM-VIS-001
+
+                                                    FIG. 3
+                                       Change detection and frame selection
+
+
+
+
+                                                                                                                              12721
+
+          incoming frames                                                            retained reference
+
+
+
+
+                                                                                              12720
+                                             change-detection stage
+
+
+
+
+                                                                                                       criterion from
+refresh timer
+                                                                                                        control layer
+
+
+
+                                         change measure           12722
+
+
+          12731                                                                                                         12732
+
+
+
+
+                                                                                              12730
+                                              frame-selection stage
+
+
+
+
+            below criterion:                                                       meets criterion: forward
+
+        hold scene representation                                                  changed frames or regions
+
+
+
+
+                         unchanged regions are carried forward from the held representation
+
+
+
+
+                                                                                                                        3/7
+
+                                                                                    Docket: MYSTERIUM-VIS-001
+
+                                           FIG. 4
+                                   Safeguard stage 12770
+
+
+
+
+                                                                                  12740
+                                        perception model
+
+
+
+
+privacy by design     no military use                     deepfake safeguards             limited surveillance
+
+
+     12771                12772                                 12773                           12774
+
+
+
+
+                                                                     12775
+                                            AND
+                                                                     all active
+
+
+
+
+                                                                     12776
+
+                                              gate
+
+
+
+
+                                                                                  12750
+                                          control layer
+
+
+
+
+                    output is withheld unless all four safeguards are active
+
+
+
+
+                                                                                                         4/7
+
+                                                             Docket: MYSTERIUM-VIS-001
+
+                       FIG. 5
+                Method, steps S1 to S8
+
+
+
+
+                S1 receive visual input
+
+
+
+
+             S2 compute change measure
+
+
+
+
+                                                       yes
+                    below criterion?
+
+
+
+
+                              no
+                                                                    S3 hold
+
+
+
+
+         S4 select changed frames or regions
+
+
+
+
+               S5 apply four safeguards
+
+
+
+
+           S6 update scene representation
+
+
+
+
+              S7 provide to control layer
+
+
+
+
+                 S8 control layer acts
+
+
+
+
+the process repeats; S5 and S6 may be ordered either way
+
+
+
+
+                                                                              5/7
+
+                                                                                               Docket: MYSTERIUM-VIS-001
+
+                                                FIG. 6
+                                           Deployment options
+
+
+
+
+               under the user control
+
+
+
+
+                                                             12780
+                   user device
+
+
+
+
+                                                             12781
+                 local computer
+
+
+
+
+                                                            redacted selected
+                safeguard stage                                                                   remote
+
+           redact before anything leaves                                                    computing resources
+                                                               frames only
+
+
+
+
+12770                                                                        12783                         12782
+
+
+
+
+        stages may run on the device, on a local computer, remotely after local safeguards, or split
+
+
+
+
+                                                                                                                   6/7
+
+                                                                                     Docket: MYSTERIUM-VIS-001
+
+                                   FIG. 7
+                         Build chain, stages C0 to C4
+
+
+
+
+                                                                                             12790
+  C0: plug-in on an ordinary computer; whole-frame difference
+
+
+
+
+          C1: per-region selection; criterion set per task
+
+
+
+
+        C2: model on the user device with an accelerator
+
+
+
+
+       C3: built-in form; shared memory; audio safeguards
+
+
+
+
+                                                                                             12791
+            C4: on the units (Version B)
+
+
+
+
+each stage stays selectable as a buyer option; every lower stage remains available
+
+
+
+
+                                                                                                     7/7

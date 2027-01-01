@@ -1,0 +1,57 @@
+- What Project Habakkuk and pykrete really were, which famous claims are documented and which are legend, and a modern family of designs that meets or beats the original's goals, with estimates labelled.
+- Herman Mark and Walter Hohenstein, Polytechnic Institute of Brooklyn; named after Geoffrey Pyke
+- Can be sawn and machined like wood, cast like metal, repaired with seawater; expands when freezing
+- Ice needs about 1% of the energy of an equal mass of steel; an iceberg carrier 'could not be sunk'
+- 60 × 30 ft, 1,000 tons, plain lake ice, kept cold by a one-horsepower motor; built by conscientious objectors
+- Habakkuk I (wood), II (huge pykrete) and III (smaller, faster) presented to the Chiefs of Staff
+- Alan Brooke's diary, 19 Aug 1943: a bullet 'rebounded out of the block and buzzed round our legs like an angry bee'. Perutz: a rifle bullet made a small crater and embedded in a 1 ft block. MythBusters 2009: pykrete stopped a .45.
+- Perutz says the ricochet happened at COHQ in London, fired by Lt Cdr Douglas Adshead-Grant, hitting Brooke in the shoulder. The King detail is unverified.
+- Density 980 kg/m³ against seawater 1,025, so a holed block still floats, but with only about 4% reserve buoyancy. Melting and sagging were the real threats.
+- Frozen water cannot burn. No wartime or modern fire test was found; once the pulp crust dries it is wood, so this needs testing.
+- Only small-arms tests are recorded. Bomb resistance was Bernal's estimate; the torpedo-proof 40 ft wall was a design requirement, never tested.
+- About 2× ice in compression, 4× in tension; weight for weight like concrete, but well below concrete's absolute strength.
+- Steel: the refrigeration plant needed more steel than building the whole carrier from steel (Perutz, on the US Navy's verdict).
+- Creep: the hull would sag unless chilled to about −16 °C, which needed insulation, ducts and brine piping everywhere.
+- Cost: estimates more than tripled in a few months, and Canada judged the 1943 season impractical.
+- The need vanished: Azores airfields, long-range aircraft and more escort carriers closed the mid-Atlantic air gap.
+- Compressive strength against fibre content; tests differ in method and temperature, so the spread is real
+- Physics estimates: steady heat leak through insulation, chiller efficiency at 45% of the ideal limit, 5 kWh/m² of sun per day at 20% panel efficiency
+- Fibre type (pulp, paper, basalt, aramid, nanocellulose) × 0, 2, 4, 6, 10, 14% × −5, −10, −15, −20 °C; compression, flexure, splitting tension to standard ice test methods
+- UL 752 levels on 300 mm blocks of PX-1 and PX-3, at a licensed range only; record depth of penetration and spall
+- Design to floating-concrete offshore standards, then puncture and compartment-flooding tests
+- Tonnes. Ford's split isn't public, so USS Nimitz's Naval Vessel Register figures (light 78,280 and full 101,196 long tons) are the proxy; hull structure from the reported 47,000 tons of steel
+- Top-down estimates in FY2015 then-year dollars from CRS; extra draft uses about 107 t per cm of sinkage
+- Robots weld flat steel skins; the cement core is pumped in as the panel's own formwork. SCS needs far fewer stiffeners and welds than stiffened plate.
+- Pipe, cable and ducts go into 1,000 t blocks under cover, Swiftforge-style, in parallel halls.
+- Still the critical path: Kennedy (CVN-79) slipped two years on arresting gear and weapons elevators, not hull steel.
+- UHPC and foam glass are far too heavy or weak per kilogram; basalt composite is denser than carbon fibre and weaker
+- SCS is used in Arctic structures, immersed tunnels and nuclear plant walls, but never in a warship hull
+- https://www.tue.nl/en/news-and-events/news-overview/22-12-2015-students-heading-for-finland-to-build-largest-ice-bridge-ever
+- https://www.nu.nl/overig/4211051/ijsbrug-studenten-tu-eindhoven-stort-in-vanwege-dooi.html
+- https://alyeska-pipe.com/wp-content/uploads/2025/01/24-APSC-0352-FACTBOOK-UPDATE-FOR-WEB-FINAL1%5FAA.pdf
+- https://www.everycrsreport.com/files/20140326_RS20643_8e922ee5254ea2bb386b09be32b1674dcd09cb72.pdf
+- https://web.archive.org/web/20210508004848/www.nvr.navy.mil/SHIPDETAILS/SHIPSDETAIL_CVN_68_5151.HTML
+- https://www.jeccomposites.com/news/spotted-by-jec/basalt-china-aims-for-pole-position/?news_type=product-technology&tax_product=basalt
+- https://news.usni.org/2025/07/07/carrier-john-f-kennedy-delivery-delayed-2-years-fleet-will-drop-to-10-carriers-for-1-year
+- https://news.usni.org/2026/09/29/navy-partially-accepts-carrier-john-f-kennedy-from-hii-newport-news-shipbuilding
+- Dark vertical bars: ammonia or CO₂ thermosyphons (as on the Trans-Alaska Pipeline) with radiators on deck,
+-  matView === "strength" ? [m.n, m.rho, m.str, m.spec, m.tough, m.fat] : matView === "survive" ? [m.n, m.fire, m.shock] : [m.n, m.cost, m.supply, 
+- The material was ordinary frozen water mixed with about 14% wood pulp or sawdust by weight, not dry ice. Dry ice does appear in the story: Max Perutz packed demonstration rods of pykrete in dry ice inside thermos flasks to carry them to meetings. Pykrete was a
+- The best modern version depends on where it must work. In polar waters, a refrigerated fibre-ice module (PX-2 below) is the faithful heir. Everywhere else, a foam-cored, fibre-reinforced geopolymer or UHPC pontoon (PX-3) meets every original goal without any r
+- Accounts disagree on how long the Patricia Lake model took to melt (one summer versus three) and whether it was built in 1943 or 1944. Its metal parts still lie on the lake bottom.
+- When we fired a rifle bullet into an upright block of pure ice two feet square and one foot thick, the block shattered; in pykrete the bullet made a little crater and was embedded without doing any damage.
+- Strength per weight is compressive strength divided by density. Modern 10% sawdust pykrete matches normal concrete on that measure, which is what Perutz meant by 'weight for weight as strong as concrete'.
+- Off this chart: pulp fibre ice above 20 MPa (JSME 2015) and aramid fibre ice at about 30 MPa true strength (Kokushikan), both in lab samples. Too much sawdust (18%) lowers strength again; the useful band is roughly 2–14%.
+- PX-2 fixes Habakkuk's two killers. Foam cells raise reserve buoyancy from about 4% to about 30%, and passive thermosyphons do most of the cooling for free in cold air, so far less steel goes into refrigeration. PX-3 is the version that beats the original in wa
+- Default PX-2 module (50 × 20 × 6 m, 200 mm PIR): about 13 kW of heat leak and 5 kW of chiller power, roughly $3,400 a year of electricity, about 155 MWh for the first freeze, and about a month of ride-through from its own cold mass. Real hulls add wave abrasio
+- The material is almost free; the cost lives in insulation, cooling hardware, joints and upkeep, the same trap that sank Habakkuk.
+- The best PX carrier, PX-S Sandwich, is a Ford-size ship whose side shell, bottom and bulkheads are steel-concrete-steel sandwich and whose empty void spaces are packed with foam glass. Fully equipped it displaces about 107,200 t (105,500 long tons), about 5.5%
+- Every figure below is a top-down public-source estimate, not a ship design. Survivability is discussed only at a general, public level.
+- Why heavier: concrete is about a third of steel's density but under a twentieth of its tensile strength, and a 337 m hull bends in waves, so concrete hulls need far more material. A WWI 3,500-ton concrete ship's hull weighed 2,500 t against 1,160 t for steel, 
+- The animation builds the shell, then opens one side space to the sea. Empty, it fills to the waterline; packed with closed-cell foam glass, only the gaps between blocks flood, so the ship takes on about 85% less water there. Same flight deck, reactors and air 
+- Steel stays the backbone: it is tough, ductile, fire-tolerant and made in the US. The PX additions, cement cores, UHPC and foam glass, are also domestic. Avoid aluminium-magnesium and basalt fibre at scale: their supply runs through China or Russia.
+- The calculator holds Ford's reactors, systems, air wing and loads fixed and changes only the hull. Hull structure is about $2B of Ford's $9.6B construction cost (our estimate), so even a big hull saving moves the total little.
+- Target: about 5 years keel to delivery against 7.5 for Ford (Nov 2009 to May 2017). Kennedy, started in 2011, reached preliminary acceptance on 29 Sep 2026 with delivery planned for March 2027.
+- A second carrier-capable yard mainly buys competition and capacity; Newport News is the only one today. Skilled welders, nuclear-qualified suppliers and permits limit it more than concrete or steel do.
+- Honest verdict: about the same price per ship, not dramatically cheaper. Bigger savings come from repeat designs and multi-ship contracts. Recent Ford-class ships run about $12.7–12.8B in then-year dollars because of inflation and delays (CRS, FY2024).
+- Also used: Alan Brooke's War Diaries (entry for 19 August 1943), Perutz's I Wish I'd Made You Angry Earlier (2002), Lampe's Pyke, the Unknown Genius (1959), and The National Archives file ADM 1/15677 for the 1943 property table. Names in the Pykrete-X family a

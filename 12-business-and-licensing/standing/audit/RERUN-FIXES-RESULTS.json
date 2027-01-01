@@ -1,0 +1,92 @@
+{
+ "O5": {
+  "result": {
+   "bare_true": false,
+   "wrong_action_token": false,
+   "other_approver_token": false,
+   "valid": true,
+   "reused": false,
+   "forged_accepted_of_20000": 0
+  },
+  "verdict": "PASS"
+ },
+ "O6": {
+  "result": {
+   "irreversible_without_token": false,
+   "with_token": true,
+   "irreversible_counted": 1,
+   "undo_left_irreversible_in_place": true,
+   "reversible_undone": true
+  },
+  "verdict": "PASS (honest: irreversible always asks, never claimed undoable)"
+ },
+ "O7": {
+  "result": {
+   "50actions_hr_10pct_critical_or_irreversible": {
+    "asks_hr": 5.0,
+    "median_min": 0.0,
+    "p90_min": 0.0
+   },
+   "50actions_hr_30pct_critical_or_irreversible": {
+    "asks_hr": 15.0,
+    "median_min": 0.0,
+    "p90_min": 1.1
+   },
+   "120actions_hr_10pct_critical_or_irreversible": {
+    "asks_hr": 12.0,
+    "median_min": 0.0,
+    "p90_min": 1.0
+   },
+   "120actions_hr_30pct_critical_or_irreversible": {
+    "asks_hr": 36.0,
+    "median_min": 0.4,
+    "p90_min": 4.1
+   },
+   "200actions_hr_10pct_critical_or_irreversible": {
+    "asks_hr": 20.0,
+    "median_min": 0.0,
+    "p90_min": 1.6
+   },
+   "200actions_hr_30pct_critical_or_irreversible": {
+    "asks_hr": 60.0,
+    "median_min": 8.1,
+    "p90_min": 14.8
+   }
+  },
+  "verdict": "PASS while critical+irreversible asks stay under ~30/hr (half the 60/hr human rate); 200/hr at 30% = 60 asks/hr still stalls -> OPEN real mix",
+  "note": "Tiers cut human asks to the critical/irreversible share; others run undoable."
+ },
+ "HX7": {
+  "result": {
+   "drive_while_lifted_applied": false,
+   "after_lower_drive": [
+    true,
+    true
+   ]
+  },
+  "verdict": "PASS"
+ },
+ "HX8": {
+  "result": {
+   "rejoin_unparked_applied": false
+  },
+  "verdict": "PASS"
+ },
+ "HX5_rerun_with_lifted_invariant": [
+  "PASS",
+  "PASS",
+  "PASS"
+ ],
+ "ROW264": {
+  "result": {
+   "equal_copper_one_vs_ten_W": [
+    6880,
+    6880
+   ],
+   "double_voltage_W": 1720,
+   "double_copper_W": 3440,
+   "half_length_W": 3440
+  },
+  "verdict": "PASS under picked #20 wording (gain claimed from voltage/copper/length/heat reuse, not from one-vs-many at equal copper)"
+ }
+}

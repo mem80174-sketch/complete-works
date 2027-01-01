@@ -1,0 +1,1391 @@
+<cursor_untrusted_data_1337 source="ReadCanvas">
+
+Canvas "Wellspring: a modular power-and-compute system for AI and cities" (https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/83250fc0-7ac1-4af9-83d4-44404af06039):
+
+import {
+  Page, Section, Text, Callout, Table, Properties, Status, Grid, Metrics, Bars, LineChart,
+  Segmented, Button, Legend, LinkCards, Steps, NumberedList, BulletList, TableOfContents,
+  useGrokTheme, useState, useEffect, useMemo, ChangeEvent, Select, Toggle, ReactNode,
+} from "grok/canvas";
+
+type FlowKind = "energy" | "data" | "heat" | "build";
+
+interface ModuleInfo {
+  id: string;
+  code: string;
+  name: string;
+  sub: string;
+  x: number;
+  y: number;
+  how: string;
+  specs: string;
+  trl: string;
+  exists: string;
+  invent: string;
+  cost: string;
+  tour: string;
+}
+
+const MODULES: ModuleInfo[] = [
+  {
+    id: "power", code: "W1", name: "Power Island", sub: "Solar + Megapack + firm power", x: 30, y: 40,
+    how: "Builds its own generation next to the computers so nothing waits on the utility. Phase 1 pairs fast-to-install gas units with solar and a large battery; later phases swap in enhanced geothermal or small reactors where they exist, and gas drops to backup.",
+    specs: "Per 1 GW of IT load (1.15 GW with cooling): 1.0 GW firm gas (hydrogen-ready units), 1.5 GW solar, 4 GWh of Megapack-class storage (about 800 units at 5 MWh each). Sized about 1.3x the campus so surplus can go to the city.",
+    trl: "8–9 for each part; 7 for the integrated island (estimate)",
+    exists: "Same pattern xAI used at Colossus 2: behind-the-meter gas plant plus about 720 Megapacks.",
+    invent: "Clean firm power at scale: geothermal at $3,000/kW and SMRs at competitive cost are still targets, not products.",
+    cost: "Phase 1 about $6B per GW of IT (estimate): gas $2.2B, solar $2.5B, storage $1.4B.",
+    tour: "Step 1. Power is made on site. Solar runs by day, batteries shift it into the night, and firm units fill the gaps, so the campus never waits years in a grid queue.",
+  },
+  {
+    id: "grid", code: "W2", name: "Flex Grid Link", sub: "Solid-state transformers, 800 V DC", x: 330, y: 40,
+    how: "One medium-voltage tie connects the island, the campus and the city grid. Solid-state transformers feed an 800 V DC bus straight to the racks. The campus signs a flexible interconnection: it drops off the grid within minutes in an emergency, and the batteries carry the computers through.",
+    specs: "Export up to 300 MW per GW campus (estimate). Battery ride-through of about 3.5 hours at full load, versus about 1.7 hours for an average curtailment event in the Duke study.",
+    trl: "6–7 for flexible interconnection; 5–6 for SST/800 V DC at gigawatt scale (estimate)",
+    exists: "Texas SB 6 curtailment rules, the PJM co-location rule FERC ordered, and 800 V DC designs from Nvidia and hyperscalers.",
+    invent: "Utility-grade SSTs in volume and a standard contract that pays a campus for being curtailable.",
+    cost: "About $0.3–0.5B per GW (estimate), offset by fewer conventional transformers.",
+    tour: "Step 2. The grid link moves power three ways: island to campus, surplus to the city, and the city's emergency needs first. When the grid is stressed the campus steps off and runs on batteries.",
+  },
+  {
+    id: "city", code: "City", name: "City grid", sub: "Homes, hospitals, industry", x: 980, y: 40,
+    how: "Receives surplus solar and spare firm power, plus low-grade heat for district heating where a network exists.",
+    specs: "300 MW of export at a 50% capacity factor is about 1.3 TWh a year, roughly the use of 120,000 US homes (estimate at 10.8 MWh per home).",
+    trl: "Existing grid",
+    exists: "Utility tariffs, ISO markets and district heating networks.",
+    invent: "Nothing new; needs regulator approval of the export and curtailment terms.",
+    cost: "Paid by the buyer per MWh.",
+    tour: "Step 3. The city gains a new power plant and an emergency reserve it did not have to build.",
+  },
+  {
+    id: "compute", code: "W4–W5", name: "Compute Hall", sub: "Chips + tiered memory", x: 500, y: 200,
+    how: "Racks of accelerators in 50 MW blocks. A scheduler keeps chips busy above 80%. A compute cascade runs new chips on training, older ones on inference and the oldest on low-cost tiers, so each chip earns longer. Memory is tiered: HBM for hot data, pooled CXL memory for cold data, and software (FP4/FP8, MoE, KV-cache offload) to need less HBM per answer.",
+    specs: "About 2 kW per accelerator all-in (a GB300 NVL72 rack is about 142 kW for 72 GPUs), or about 500,000 accelerators per GW. Racks of 130–250 kW.",
+    trl: "8–9 hardware; 6–7 for the cascade and memory pooling at fleet scale (estimate)",
+    exists: "GB300/Rubin racks, HBM4 at up to 2 TB/s per stack, CXL 3.x pooling.",
+    invent: "More fab, CoWoS and HBM capacity. A campus cannot invent its way past them; see the bottleneck tab.",
+    cost: "About $26–30B of IT per GW plus $11.3B of building (2026 analyst estimates).",
+    tour: "Step 4. The compute hall turns power into AI work. The real scarcity here is chips and memory, so the design squeezes the most useful work out of every chip it can buy.",
+  },
+  {
+    id: "network", code: "W6", name: "Optical Fabric", sub: "Co-packaged optics", x: 740, y: 200,
+    how: "Switches with optics built into the package cut the power and failure points of plug-in transceivers. A rail-optimized fabric links every GPU; long-haul fiber connects users. Starlink is used for remote operations and backup links, not bulk data.",
+    specs: "Nvidia cites 3.5x better power efficiency, and later up to 5x lower power per 1.6 Tb/s port, versus pluggable optics.",
+    trl: "8 (shipping in 2026)",
+    exists: "Quantum-X Photonics shipping since early 2026, Spectrum-X Photonics from mid-2026.",
+    invent: "Optical links inside and between racks at lower cost; still emerging.",
+    cost: "Part of the IT capex above.",
+    tour: "Step 5. Light carries data between chips, so the network uses less power and the cluster acts as one computer.",
+  },
+  {
+    id: "users", code: "Users", name: "Users and customers", sub: "Fiber, Starlink backup", x: 980, y: 200,
+    how: "Rents compute by the GPU-hour or by long-term contract to AI labs, enterprises and public research.",
+    specs: "Rental benchmarks on 8–9 Nov 2026: H100 $3.12–3.37 and B200 $5.99–9.94 per GPU-hour.",
+    trl: "Existing market",
+    exists: "A deep rental and contract market.",
+    invent: "Nothing; price risk is the main issue.",
+    cost: "Revenue side; see the financial model.",
+    tour: "Step 6. The output is AI compute sold by the hour.",
+  },
+  {
+    id: "cooling", code: "W3", name: "Closed-Loop Cooling", sub: "Direct-to-chip, dry coolers", x: 330, y: 360,
+    how: "Cold plates on every chip carry heat into a sealed water loop. Warm-water design (about 40–45 °C supply) lets dry coolers reject heat most of the year, so almost no water evaporates. A small adiabatic stage runs only on the hottest days.",
+    specs: "Design target WUE under 0.05 L/kWh (estimate), versus about 2 L/kWh for evaporative cooling. Target PUE 1.10–1.20.",
+    trl: "8–9",
+    exists: "Closed-loop direct-to-chip is standard for GB200/GB300 racks, and Nvidia publishes a dry-cooler reference design.",
+    invent: "Nothing fundamental; hot-climate dry cooling is the hard engineering.",
+    cost: "Included in the $11.3M/MW building estimate.",
+    tour: "Step 7. Every watt in becomes heat. A sealed loop moves it out without drinking the town's water.",
+  },
+  {
+    id: "reuse", code: "W3b", name: "Heat Reuse", sub: "Heat pumps to district heat", x: 640, y: 360,
+    how: "Large heat pumps lift the roughly 30 °C loop water to about 86 °C for district heating, greenhouses, or absorption chillers. Heat becomes a product.",
+    specs: "The Fortum–Microsoft project in Finland is set to supply about 40% of local district-heating demand once complete.",
+    trl: "8 where a heat network exists; 5–6 for new heat customers (estimate)",
+    exists: "Fortum–Microsoft in Espoo and Kirkkonummi, Finland.",
+    invent: "Heat buyers near US sites; most US towns lack district heating.",
+    cost: "Site-specific; may be skipped where no buyer exists.",
+    tour: "Step 8. Waste heat goes back to the city as warmth for homes and greenhouses.",
+  },
+  {
+    id: "build", code: "W7", name: "Block Factory", sub: "Prefab 50 MW blocks", x: 30, y: 360,
+    how: "Power, cooling and IT halls are built as standard factory modules, trucked in and plugged together on pre-approved sites such as retired power plants, brownfields and DOE land. A repeatable permit package is reused from site to site.",
+    specs: "50 MW IT blocks of about 350 racks. Target is 6–9 months from permitted pad to first power per block (estimate; Colossus 2 brought 110,000 GB200s up in 91 days).",
+    trl: "6–7 for prefab blocks; 3–4 for humanoid robots doing construction (estimate)",
+    exists: "Modular data halls and skids; DOE sites at INL, Oak Ridge, Paducah and Savannah River offered for AI plus energy.",
+    invent: "A truly standard permit template and robot labor for building and maintenance.",
+    cost: "Included above; factory build targets a 10–20% saving (estimate).",
+    tour: "Step 9. Everything is built like a product, not a one-off project, so the next site goes faster than the last.",
+  },
+];
+
+type FeasKind = "Works today" | "Near-term" | "Not feasible yet" | "Mixed";
+const FEAS_TONE: Record<FeasKind, "success" | "warning" | "danger" | "neutral"> = { "Works today": "success", "Near-term": "neutral", "Not feasible yet": "danger", "Mixed": "neutral" };
+const MFEAS: Record<string, { kind: FeasKind; why: string; missing: string }> = {
+  power: { kind: "Mixed", why: "Works today: gas, solar and Megapacks (Colossus 2). Near-term: geothermal (Fervo Cape Phase I done by January 2027, 400 MW for Google from 2028) and SMRs (Kairos Hermes 2 about 2030, TVA Clinch River about 2034). Not feasible yet: fusion supply, since Helion targets first power for Microsoft by end-2028 and CFS's ARC targets the early 2030s.", missing: "Not available yet: a power design for a real site. Why: the gas, solar and geothermal mix depends on location, fuel access and permits." },
+  grid: { kind: "Mixed", why: "Works today: flexible, curtailable interconnection under Texas SB 6 and PJM co-location rules (being written after FERC's order). Near-term: solid-state transformers and 800 V DC at gigawatt scale; no firm volume date found.", missing: "Not available yet: a utility agreement that pays for flexibility. Why: these rules are still being written state by state." },
+  city: { kind: "Works today", why: "Selling power into a grid is routine once an interconnection agreement exists.", missing: "Not available yet: an export agreement. Why: no site or utility has been chosen." },
+  compute: { kind: "Works today", why: "GB300-class racks, HBM4 and CXL pooling are shipping. The constraint is buying enough chips and HBM, which Wellspring does not solve.", missing: "Not available yet: more chip and HBM supply. Why: it needs new fabs; see the Swiftforge page." },
+  network: { kind: "Works today", why: "Co-packaged optical switches ship in 2026.", missing: "Not available yet: optics inside every chip package at low cost. Why: still emerging." },
+  users: { kind: "Works today", why: "There is a deep rental and contract market.", missing: "Not available yet: signed customers. Why: nobody has been contacted." },
+  cooling: { kind: "Works today", why: "Closed-loop direct-to-chip cooling with dry coolers is standard for new AI racks.", missing: "Not available yet: measured water use for this design. Why: the under-0.05 L/kWh figure is a design target." },
+  reuse: { kind: "Mixed", why: "Works today where a district heating network exists (Fortum–Microsoft, Finland). Near-term and site-specific in the US, where most towns lack heat networks.", missing: "Not available yet: a US heat buyer. Why: it depends on the site." },
+  build: { kind: "Mixed", why: "Works today: prefab modular halls and DOE sites offered for AI. Not feasible yet: humanoid robots building sites. Optimus deliveries to customers are targeted for late 2027.", missing: "Not available yet: a standard permit package. Why: permits differ by state and site." },
+};
+const BFEAS: Record<BKey, { kind: FeasKind; missing: string }> = {
+  energy: { kind: "Works today", missing: "Not available yet: cheap clean firm power. Why: geothermal and SMR costs are still falling and fusion is unproven." },
+  grid: { kind: "Mixed", missing: "Not available yet: a national rule paying flexible loads. Why: FERC and states are still writing it." },
+  cooling: { kind: "Works today", missing: "Not available yet: measured results for this design. Why: it is a design target." },
+  chips: { kind: "Not feasible yet", missing: "Not solved here. Why: a campus cannot add fab capacity. The companion Swiftforge page designs faster fabs, but even that takes about 18 months or more per fab." },
+  memory: { kind: "Mixed", missing: "Not solved: HBM supply. Why: three makers are sold out ahead; software only reduces how much is needed." },
+  network: { kind: "Works today", missing: "Not available yet: cheap optics in every package. Why: the technology is still emerging." },
+  build: { kind: "Mixed", missing: "Not available yet: a reusable permit package. Why: it has to be written and approved for each state." },
+  supply: { kind: "Mixed", missing: "Not solved: transformer and turbine shortages, and exposure to China's mineral controls. Why: they need new steel mills, factories and non-Chinese refining; batteries, SSTs, buffer stock and recycling only reduce the need. Policy dates checked 9 Nov 2026 and may change." },
+};
+
+interface Edge { from: [number, number]; to: [number, number]; kind: FlowKind }
+
+const EDGES: Edge[] = [
+  { from: [220, 76], to: [330, 76], kind: "energy" },
+  { from: [520, 76], to: [980, 76], kind: "energy" },
+  { from: [470, 112], to: [560, 200], kind: "energy" },
+  { from: [400, 112], to: [400, 360], kind: "energy" },
+  { from: [540, 272], to: [480, 360], kind: "heat" },
+  { from: [520, 396], to: [640, 396], kind: "heat" },
+  { from: [830, 380], to: [1060, 112], kind: "heat" },
+  { from: [690, 236], to: [740, 236], kind: "data" },
+  { from: [930, 236], to: [980, 236], kind: "data" },
+  { from: [125, 360], to: [125, 112], kind: "build" },
+  { from: [220, 396], to: [330, 396], kind: "build" },
+  { from: [220, 372], to: [500, 254], kind: "build" },
+];
+
+type BKey = "energy" | "grid" | "cooling" | "chips" | "memory" | "network" | "build" | "supply";
+type Verdict = "Solves" | "Reduces" | "Does not solve";
+
+interface Bottleneck {
+  key: BKey; label: string; title: string; problem: string; answer: string; verdict: Verdict;
+  trl: string; exists: string; invent: string;
+}
+
+const BOTTLENECKS: Bottleneck[] = [
+  { key: "energy", label: "Energy", title: "Energy generation", verdict: "Solves",
+    problem: "Big AI sites need a gigawatt or more. xAI built its own gas plant for Colossus 2 because the utility could not supply it: 41 permitted turbines (1.2 GW) plus temporary units that peaked at about 1.8 GW.",
+    answer: "W1 Power Island: on-site solar, storage and firm power sized 1.3x the load, moving from gas to geothermal or nuclear as those become available. For the world's needs, see Power for the whole world; W8 Sunreach (an earlier idea) only frees ground power by moving some compute to orbit.",
+    trl: "8–9 (estimate)", exists: "All parts are commercial today.", invent: "Clean firm power at low cost (geothermal at $3,000/kW, SMRs, fusion)." },
+  { key: "grid", label: "Grid", title: "Grid, transmission and interconnection queues", verdict: "Reduces",
+    problem: "About 2,290 GW waited in US interconnection queues at the end of 2024. The median project built in 2025 took 61 months from request to operation.",
+    answer: "Behind-the-meter supply avoids the queue for the campus. A flexible, curtailable export tie, backed by batteries, adds power to the grid without new long lines.",
+    trl: "6–7 (estimate)", exists: "Texas SB 6 rules and the PJM co-location rule ordered by FERC.", invent: "Rules that pay flexible loads; exporting still needs a grid agreement." },
+  { key: "cooling", label: "Cooling", title: "Cooling and water", verdict: "Solves",
+    problem: "Racks now run 130–250 kW. Evaporative cooling uses about 2 L of water per kWh, which works out to tens of millions of liters a day at gigawatt scale.",
+    answer: "W3 closed-loop direct-to-chip cooling with warm-water dry coolers, plus heat pumps that sell the heat.",
+    trl: "8–9", exists: "Standard for GB200/GB300 racks.", invent: "Dry cooling in the hottest climates; local heat buyers." },
+  { key: "chips", label: "Chips", title: "Advanced chip fabrication capacity", verdict: "Does not solve",
+    problem: "Leading-edge logic comes mostly from TSMC in Taiwan. CoWoS packaging was about 120,000–140,000 wafers a month in 2026, still about 10–20% short of demand, and ASML says its 2027–28 tool supply will fall short.",
+    answer: "A campus cannot add fab capacity. Wellspring buys from several sources (TSMC Arizona, Samsung Taylor, Intel, and later Terafab if it is built), keeps chips busy, and runs a cascade that extends chip life. The companion Swiftforge page designs fabs that reach first wafer in about 18 months instead of 38.",
+    trl: "n/a", exists: "Multi-foundry buying and fleet schedulers.", invent: "More fabs and packaging lines, which take years and tens of billions of dollars each." },
+  { key: "memory", label: "Memory", title: "HBM supply and the memory wall", verdict: "Reduces",
+    problem: "SK hynix says HBM is effectively sold out through 2029, with demand more than 2x supply. Chips often sit idle waiting on memory bandwidth.",
+    answer: "Tiered memory (HBM hot, CXL pooled cold) plus software that needs fewer bytes per answer: FP4/FP8, mixture-of-experts and KV-cache offload.",
+    trl: "6–8 (estimate)", exists: "HBM4 at 2 TB/s per stack; CXL 3.x pooling.", invent: "Processing-in-memory at scale; more HBM fabs." },
+  { key: "network", label: "Network", title: "Networking and interconnect", verdict: "Reduces",
+    problem: "Hundreds of thousands of GPUs must act as one machine. Pluggable optics burn power and fail often.",
+    answer: "W6 co-packaged optical switches and a rail-optimized fabric, with fiber for users and Starlink only as backup.",
+    trl: "8", exists: "Nvidia CPO switches shipping in 2026.", invent: "Cheap optics into every chip package." },
+  { key: "build", label: "Land", title: "Land, permits and build time", verdict: "Reduces",
+    problem: "Big projects take years. Air permits for on-site gas have drawn lawsuits (NAACP v. xAI), and federal NEPA review still applies even under the faster process in EO 14318.",
+    answer: "W7: pre-approved sites (retired plants, brownfields, DOE land), a reusable permit package, factory-built 50 MW blocks, and community benefit agreements signed early.",
+    trl: "6–7 (estimate)", exists: "Four DOE sites offered for AI plus energy; modular halls.", invent: "Standard permits; robot construction labor." },
+  { key: "supply", label: "Supply", title: "Supply chain: transformers, turbines, materials", verdict: "Reduces",
+    problem: "Large power transformers took about 128 weeks to deliver in 2025, and grain-oriented steel is scarce. GE Vernova's gas turbines are sold out through 2030, with prices about 50% higher than in 2025. China's pause on its ban of gallium, germanium and antimony sales to the US ends 27 Nov 2026 unless Beijing extends it (MOFCOM Announcement 72 of 2025); its October 2025 rare-earth control package was re-paused on 9 Nov 2026 only until 10 Jan 2027 (Announcement 58 of 2026).",
+    answer: "Lean on solar and batteries, which ship fast; use solid-state transformers on an 800 V DC bus; reserve gas equipment early; pool spare transformers across sites; back new transformer and steel capacity (Swiftforge module F12). The full plan is in Swiftforge's supply-chain section: a shared materials co-op with buffer stock, standard transformer and switchgear kits ordered in blocks, long-term offtake contracts with price floors, and designing out scarce inputs. Reused EV battery packs can serve as buffer storage: Redwood Materials' 12 MW / 63 MWh second-life microgrid has powered Crusoe's modular data centers in Nevada since June 2025.",
+    trl: "5–8 (estimate)", exists: "Megapack 3 production; SST pilots.", invent: "Volume SST manufacturing; more steel and turbine factories." },
+];
+
+const VERDICT_TONE: Record<Verdict, "success" | "warning" | "danger" | "neutral"> = {
+  "Solves": "success", "Reduces": "neutral", "Does not solve": "danger",
+};
+
+interface Params {
+  itMW: number; pue: number; power: number; price: number; util: number;
+  itCapex: number; facCapex: number; life: number; opexPct: number; exportMW: number; exportPrice: number;
+}
+
+const BASE: Params = { itMW: 1000, pue: 1.15, power: 75, price: 4, util: 70, itCapex: 28, facCapex: 11.3, life: 5, opexPct: 2, exportMW: 300, exportPrice: 60 };
+const CONSERVATIVE: Params = { ...BASE, power: 95, price: 2.5, util: 60, itCapex: 32, life: 4, exportPrice: 45 };
+const BULL: Params = { ...BASE, power: 60, price: 6, util: 85, itCapex: 24, life: 6, exportPrice: 75 };
+
+const KW_PER_GPU = 2.0;
+
+function money(v: number): string {
+  const a = Math.abs(v);
+  const s = v < 0 ? "-" : "";
+  if (a >= 1e9) return `${s}$${(a / 1e9).toFixed(2)}B`;
+  if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(0)}M`;
+  return `${s}$${a.toFixed(0)}`;
+}
+
+type SrcKey = "solar" | "wind" | "geo" | "nuclear" | "hydro" | "gas" | "sbsp";
+type GroupKey = "solar" | "wind" | "firm" | "other";
+interface PowerSource {
+  key: SrcKey; name: string; group: GroupKey; today: string; scaledNote: string; max: number; step: number;
+  cf: number; capexKW: number; capex: string; lcoe: string; kmPerMW: number; land: string; tPerMW: number; materials: string;
+  gPerKWh: number; emissions: string; startYear: number; bottleneck: string; missing: string; feas: FeasKind;
+}
+const SOURCES: PowerSource[] = [
+  { key: "solar", name: "Utility solar (with batteries)", group: "solar",
+    today: "647 GW (Ember, DC) or 511 GW (IRENA, AC) added in 2025, a record",
+    scaledNote: "1,500 GW/yr (estimate): new polysilicon-to-module factories outside China and faster grid hookups",
+    max: 3000, step: 50, cf: 0.15, capexKW: 700,
+    capex: "$691/kW global average (IRENA 2024); $1,690/kW-AC US average (LBNL). Builder uses $700/kW.",
+    lcoe: "$43/MWh global average (IRENA 2024); $38–78 US, or $50–131 with storage (Lazard 2025)",
+    kmPerMW: 0.02, land: "About 2 ha per MW (estimate); land can be shared with grazing or crops",
+    tPerMW: 6.8, materials: "About 6.8 t of minerals per MW, mostly copper and silicon, plus silver; steel and aluminium not counted (IEA)",
+    gPerKWh: 48, emissions: "48 g CO2 per kWh over its life (IPCC median, utility PV)", startYear: 2026,
+    bottleneck: "Grid connections and storage; China makes most of the world's polysilicon, wafers and cells.",
+    missing: "Not available yet: cheap seasonal storage, and a large non-Chinese polysilicon-to-module chain. Why: both are being built but are years from scale.", feas: "Works today" },
+  { key: "wind", name: "Wind (onshore and offshore)", group: "wind",
+    today: "165 GW added in 2025, a record (GWEC)",
+    scaledNote: "300 GW/yr (estimate): more turbine, blade, magnet and install-vessel capacity",
+    max: 600, step: 10, cf: 0.34, capexKW: 1300,
+    capex: "$1,041/kW onshore and $2,852/kW offshore (IRENA 2024). Builder uses a $1,300/kW blend (estimate).",
+    lcoe: "$34/MWh onshore global average (IRENA 2024); $37–86 onshore and $70–157 offshore in the US (Lazard 2025)",
+    kmPerMW: 0.01, land: "Direct footprint about 1 ha per MW (estimate); the spaced-out wind farm is far larger but stays farmable",
+    tPerMW: 10, materials: "About 10 t of minerals per MW onshore and 15 t offshore: copper, zinc and rare earths for magnets (IEA)",
+    gPerKWh: 11, emissions: "11–12 g CO2 per kWh over its life (IPCC median)", startYear: 2026,
+    bottleneck: "Rare-earth magnets (mostly Chinese), big cranes and install vessels, permits and local opposition.",
+    missing: "Not available yet: rare-earth-free direct-drive generators at scale outside China. Why: geared, ferrite and induction designs exist but cost or weigh more.", feas: "Works today" },
+  { key: "geo", name: "Enhanced geothermal (Fervo-style)", group: "firm",
+    today: "Under 1 GW a year of all geothermal worldwide (estimate)",
+    scaledNote: "15 GW/yr (estimate): an oil-and-gas-sized rig fleet drilling hot rock instead",
+    max: 50, step: 0.5, cf: 0.9, capexKW: 4015,
+    capex: "$4,015/kW global average (IRENA 2024); Fervo targets about $3,000/kW, not yet shown",
+    lcoe: "$66–109/MWh (Lazard 2025)",
+    kmPerMW: 0.003, land: "Small: well pads and a power plant, about 0.3 ha per MW (estimate)",
+    tPerMW: 3, materials: "Mostly steel well casing and cement (estimate; no IEA figure)",
+    gPerKWh: 38, emissions: "38 g CO2 per kWh over its life (IPCC median)", startYear: 2026,
+    bottleneck: "Drilling rigs and crews shared with oil and gas, hot rock near demand, permits.",
+    missing: "Not available yet: enhanced geothermal proven at gigawatt scale. Why: Fervo's Cape Station is the first large project; Phase I is due by January 2027.", feas: "Near-term" },
+  { key: "nuclear", name: "Nuclear (large reactors and SMRs)", group: "firm",
+    today: "3 GW connected in 2025; 12.2 GW started; 78 GW under construction (IEA)",
+    scaledNote: "30 GW/yr (estimate): about the world's peak rate in the mid-1980s, with standard designs built in series",
+    max: 60, step: 1, cf: 0.9, capexKW: 6000,
+    capex: "About $2,500–3,000/kW in China (Hualong One) and about $11,000/kW overnight at Vogtle 3–4 (estimates vary). Builder uses a $6,000/kW blend (estimate).",
+    lcoe: "$141–220/MWh for a new US plant (Lazard 2025)",
+    kmPerMW: 0.002, land: "Very small: about 2 km² per GW site (estimate)",
+    tPerMW: 5, materials: "About 5 t of minerals per MW (IEA), plus large steel forgings and concrete",
+    gPerKWh: 12, emissions: "12 g CO2 per kWh over its life (IPCC median)", startYear: 2026,
+    bottleneck: "Large forgings, licensing, skilled crews and cost overruns outside China; HALEU fuel for some SMRs, mostly from Russia today.",
+    missing: "Not available yet: Western reactors built in series on time and budget, and published US SMR costs. Why: the first SMRs come online around 2030 (IEA).", feas: "Mixed" },
+  { key: "hydro", name: "Hydro and pumped storage", group: "firm",
+    today: "11.7 GW of pumped storage added in 2025 (IHA), plus new conventional hydro; about 25 GW in all (estimate)",
+    scaledNote: "35 GW/yr (estimate): limited by good sites",
+    max: 60, step: 1, cf: 0.4, capexKW: 2267,
+    capex: "$2,267/kW global average (IRENA 2024)",
+    lcoe: "Site-specific; old dams are among the cheapest power there is",
+    kmPerMW: 0.05, land: "Reservoirs vary hugely; about 5 ha per MW used here (estimate)",
+    tPerMW: 3, materials: "Mostly concrete and steel (estimate)",
+    gPerKWh: 24, emissions: "24 g CO2 per kWh over its life (IPCC median)", startYear: 2026,
+    bottleneck: "Few good sites left in rich countries, 5–10 year builds, river and community impacts.",
+    missing: "Not available yet: many large new sites in the US and Europe. Why: most good ones are used; growth is in Asia, Africa and pumped storage.", feas: "Works today" },
+  { key: "gas", name: "Gas as a bridge", group: "other",
+    today: "60.4 GW added in 2025 (Global Energy Monitor)",
+    scaledNote: "100 GW/yr (estimate): about 2025's record turbine orders",
+    max: 150, step: 5, cf: 0.5, capexKW: 2200,
+    capex: "$2,200/kW installed (assumed; recent quotes run higher)",
+    lcoe: "$48–109/MWh combined cycle (Lazard 2025)",
+    kmPerMW: 0.0005, land: "Very small (estimate)",
+    tPerMW: 1.2, materials: "About 1.2 t of minerals per MW (IEA)",
+    gPerKWh: 490, emissions: "490 g CO2 per kWh over its life (IPCC median, combined cycle)", startYear: 2026,
+    bottleneck: "Turbines sold out for years, gas price swings, air permits, CO2.",
+    missing: "Not available yet: cheap carbon capture or clean fuel for turbines. Why: capture adds large cost, and clean hydrogen supply is tiny.", feas: "Works today" },
+  { key: "sbsp", name: "Space solar beamed to Earth", group: "other",
+    today: "0 GW: no orbit-to-ground kilowatt demo yet",
+    scaledNote: "Builder allows it only from 2040, up to 20 GW/yr (speculative)",
+    max: 20, step: 1, cf: 0.9, capexKW: 0,
+    capex: "Not available yet: no priced design, so it is not counted in the builder's cost",
+    lcoe: "$0.61–1.59/kWh in NASA's baseline; $0.03–0.08 only if many advances combine (NASA OTPS)",
+    kmPerMW: 0.05, land: "Receiving antennas several km wide; about 5 ha per MW used here (estimate)",
+    tPerMW: 0, materials: "Not estimated: NASA's RD1 design puts 5,900 t in orbit for 2 GW",
+    gPerKWh: 0, emissions: "Not estimated: launch emissions depend on cadence and fuel", startYear: 2040,
+    bottleneck: "Launch cost, in-space assembly, beam safety and radio spectrum.",
+    missing: "Not available yet: any orbit-to-ground power at kilowatt scale. Why: demos are just starting (Japan's OHISAMA, FY2026), and NASA assumed operations from 2050.", feas: "Not feasible yet" },
+];
+
+type PresetKey = "today" | "scale" | "max";
+const PRESETS: Record<PresetKey, { rates: Record<SrcKey, number>; batt: number }> = {
+  today: { rates: { solar: 600, wind: 165, geo: 0.5, nuclear: 3, hydro: 25, gas: 60, sbsp: 0 }, batt: 307 },
+  scale: { rates: { solar: 1500, wind: 300, geo: 15, nuclear: 30, hydro: 35, gas: 100, sbsp: 0 }, batt: 800 },
+  max: { rates: { solar: 3000, wind: 600, geo: 50, nuclear: 60, hydro: 60, gas: 150, sbsp: 20 }, batt: 2000 },
+};
+
+type DemandKey = "steps" | "nze" | "abundance";
+const DEMAND: Record<DemandKey, { label: string; tw2035: number; tw2050: number; note: string }> = {
+  steps: { label: "IEA Stated Policies", tw2035: 4.32, tw2050: 5.67, note: "37,800 TWh in 2035 and 49,657 TWh of demand in 2050 (IEA WEO 2025)." },
+  nze: { label: "IEA Net Zero", tw2035: 5.84, tw2050: 9.15, note: "80,175 TWh of generation in 2050 (IEA WEO 2025); the 2035 point is a straight-line estimate." },
+  abundance: { label: "Abundance: 12 TW", tw2035: 6.98, tw2050: 12, note: "Grok Bot's stretch target for 'as much power as possible': about 3.3 times today by 2050. Not a forecast; 2035 is a straight-line estimate." },
+};
+const NOW_TW = 3.63;
+const FOSSIL_TW = 2.0;
+const BATT_USD_KWH = 110;
+const YEARS: number[] = Array.from({ length: 25 }, (_: unknown, i: number) => 2026 + i);
+const BUILD_YEARS: number[] = [2026, 2030, 2035, 2040, 2045, 2050];
+
+type SceneKey = "flow" | "orbit" | "build";
+interface FlowNode { x: number; t: string; s: string }
+const FLOW_NODES: FlowNode[] = [
+  { x: 90, t: "Power plants", s: "sun, wind, heat, fission" },
+  { x: 290, t: "Transmission", s: "AC and HVDC lines" },
+  { x: 490, t: "Batteries", s: "noon power at night" },
+  { x: 690, t: "Substation", s: "SST to 800 V DC" },
+  { x: 890, t: "AI data centre", s: "chips, then heat" },
+];
+const FLOW_CAP: string[] = [
+  "Power plants make the electricity. Solar and wind are the cheapest new energy; geothermal, nuclear and hydro run day and night.",
+  "Transmission carries it to where it is used. HVDC lines lose about 3% per 1,000 km (estimate), so far-off sun and wind can reach cities.",
+  "Batteries soak up the midday solar surplus and release it at night; 307 GWh were installed worldwide in 2025 (BNEF).",
+  "Substations step the voltage down. At a Wellspring campus, solid-state transformers feed an 800 V DC bus straight to the racks.",
+  "Chips turn nearly all of that power into heat. Closed-loop cooling carries it out, and heat pumps can sell it to the town.",
+];
+const ORBIT_LABELS: string[] = [
+  "Orbit: dawn–dusk, sun almost always",
+  "Arrays: 80–120 W/kg (ROSA)",
+  "Radiators: about 830 W/m² at 27 °C",
+  "Down: data only, by laser and Starlink",
+  "Effect: frees about 115 MW per block",
+];
+const ORBIT_CAP: string[] = [
+  "Sunreach satellites fly a dawn–dusk orbit that keeps their panels in sunlight almost all the time.",
+  "Solar arrays at 80–120 W/kg power the AI chips directly, with no grid in between.",
+  "Radiators shed the heat into deep space: about 830 W per m² of two-sided panel at 27 °C.",
+  "Only answers come down, by laser link and Starlink. No electricity crosses the atmosphere.",
+  "Net effect: each 100 MW block frees about 115 MW of power on the ground. It is compute relief, not a power source for the world.",
+];
+
+interface Product {
+  id: string; name: string; project: string; need: number; feas: number; market: number;
+  marketData: string; price: string; ttm: string; ttmYears: number; first: string; missing: string;
+}
+const PRODUCTS: Product[] = [
+  { id: "power-kit", name: "Solar + battery Power Island kit", project: "Wellspring W1", need: 5, feas: 5, market: 5,
+    marketData: "647 GW of solar added in 2025 (Ember); the IEA expects 4,600 GW of renewables added from 2025 to 2030",
+    price: "Solar $691/kW global or $1,690/kW-AC US; storage $110/kWh global turnkey (BNEF 2025). About $6.1B per 1 GW US island (page estimate).",
+    ttm: "Now", ttmYears: 0.5, first: "Land and a first customer; non-Chinese panels and cells for US projects, because of tariffs and export controls",
+    missing: "Not available yet: a first site or customer. Why: nobody has been contacted." },
+  { id: "battery", name: "Grid battery blocks (LFP now, sodium-ion next)", project: "Wellspring W1–W2", need: 5, feas: 5, market: 5,
+    marketData: "307 GWh installed in 2025 and 459 GWh forecast for 2026 (BNEF); about $34B of systems in 2025 at $110/kWh (computed estimate)",
+    price: "$110/kWh global turnkey average for 4-hour systems (BNEF 2025); US projects cost more",
+    ttm: "Now, through a cell partner", ttmYears: 0.5, first: "Cell supply outside China, and a sodium-ion line to cut lithium and graphite exposure",
+    missing: "Not available yet: cost-competitive non-Chinese cells at scale. Why: most cell factories are in China; US lines are ramping." },
+  { id: "transformer", name: "Standard transformer kits, then solid-state transformers", project: "Swiftforge F12, Wellspring W2", need: 5, feas: 4, market: 4,
+    marketData: "US power transformers face a 30% supply deficit in 2025 (Wood Mackenzie); IEA says large units take up to 4 years; global power-transformer market about $30B in 2025 (industry estimate)",
+    price: "Not available yet: list prices. Why: priced per project; the IEA found prices up about 75% since 2019",
+    ttm: "Kits 1–2 yrs; grid-scale SSTs 3–5 yrs (estimate)", ttmYears: 2, first: "Grain-oriented electrical steel, a factory, and utility pre-approval of standard designs",
+    missing: "Not available yet: SSTs proven at utility scale. Why: pilots only." },
+  { id: "hvdc", name: "HVDC converter and cable kits", project: "Wellspring grid, Swiftforge", need: 5, feas: 4, market: 4,
+    marketData: "Grid investment above $470B in 2025 (BNEF); HVDC equipment about $15.6B (MarketsandMarkets); 1,650 GW of solar and wind waiting for grid links in 2024 (IEA)",
+    price: "Not available yet: project-specific; DC cable waits run past 5 years (IEA)",
+    ttm: "2–3 yrs for a new cable or valve line (estimate)", ttmYears: 2.5, first: "Cable-laying vessels, converter valve factories, transmission permits",
+    missing: "Not available yet: a costed factory plan. Why: needs vendor quotes." },
+  { id: "block", name: "Factory-built 50 MW AI compute block", project: "Wellspring W7", need: 4, feas: 4, market: 5,
+    marketData: "Data-centre investment about $580B in 2025 (IEA)",
+    price: "About $2B per block with chips; about $0.57B for the building at $11.3M/MW (page estimate)",
+    ttm: "1–2 yrs", ttmYears: 1.5, first: "Chip and HBM allocations, and a powered, permitted site",
+    missing: "Not available yet: a standard permit package. Why: permits differ by state." },
+  { id: "hbm", name: "HBM and advanced-packaging capacity", project: "Swiftforge", need: 5, feas: 3, market: 5,
+    marketData: "HBM about $50.5B forecast for 2026 (industry report); SK hynix says HBM is sold out through 2029",
+    price: "Not available yet: contract prices are private",
+    ttm: "First wafer in about 18 months (Swiftforge target); full lines 3–5 yrs (estimate)", ttmYears: 3, first: "Lithography and bonding tools, ABF substrate film (over 95% from Ajinomoto), and $10B+ per fab (estimate)",
+    missing: "Not available yet: a funded fab. Why: needs tens of billions and tool slots." },
+  { id: "gas", name: "Fast firm gas gensets (bridge power)", project: "Wellspring W1", need: 4, feas: 4, market: 4,
+    marketData: "60.4 GW of gas plants added in 2025 (Global Energy Monitor); about 100 GW of turbine orders (industry tally)",
+    price: "$2,200/kW installed (assumed)",
+    ttm: "Engines in months; big turbines wait about 5–7 years", ttmYears: 1, first: "Air permits, gas supply, and a plan to switch to clean firm power",
+    missing: "Not available yet: low-carbon fuel at scale. Why: capture and hydrogen are costly." },
+  { id: "geo", name: "Enhanced geothermal drilling package", project: "Wellspring phase 2", need: 4, feas: 3, market: 4,
+    marketData: "Not available yet: a reliable market size. Why: the industry is just starting; Fervo has 400 MW for Google from 2028",
+    price: "$4,015/kW today (IRENA); Fervo targets about $3,000/kW",
+    ttm: "3–5 yrs", ttmYears: 4, first: "Rigs and crews, hot rock near demand, permits",
+    missing: "Not available yet: gigawatt-scale proof. Why: Cape Station Phase I is due by January 2027." },
+  { id: "rv", name: "Starhitch (formerly Cybertrailer) self-propelled service RV", project: "Vehicles", need: 3, feas: 3, market: 3,
+    marketData: "342,220 RVs shipped in North America in 2025 (RVIA)",
+    price: "Not available yet: no costed design; about $150,000–300,000 (estimate)",
+    ttm: "3–5 yrs (estimate)", ttmYears: 4, first: "A working prototype, vehicle safety certification, battery supply",
+    missing: "Not available yet: engineering and certification. Why: concept stage." },
+  { id: "sunreach", name: "Sunreach orbital compute block", project: "Wellspring W8 (earlier idea)", need: 3, feas: 2, market: 4,
+    marketData: "None yet: demos only (Starcloud-1, Google Suncatcher; SpaceX AI1 planned for late 2027)",
+    price: "Launch alone $0.4–3.6B per 100 MW block, plus about $2.8B of chips (page estimate)",
+    ttm: "2030s", ttmYears: 9, first: "Launch near $200/kg, repairs in orbit, links between satellites",
+    missing: "Not available yet: a priced design. Why: space arrays, radiators and buses have no public prices." },
+  { id: "warmcrete", name: "Warmcrete (Pykrete-X PX-3) floating platforms and breakwaters", project: "Pykrete-X", need: 3, feas: 3, market: 2,
+    marketData: "Not available yet: a sourced market size. Why: no tracker covers floating composite platforms",
+    price: "Not available yet: no costed design",
+    ttm: "3–6 yrs, mostly testing (estimate)", ttmYears: 5, first: "Creep and seawater lab tests, then ship-classification approval",
+    missing: "Not available yet: test data. Why: no samples made." },
+];
+const prodScore = (p: Product): number => p.need * p.feas * p.market;
+
+function usd(v: number): string {
+  if (v >= 1e12) return `$${(v / 1e12).toFixed(1)}T`;
+  if (v >= 1e9) return `$${(v / 1e9).toFixed(0)}B`;
+  return `$${(v / 1e6).toFixed(0)}M`;
+}
+const fmtTW = (x: number): string => `${x.toFixed(2)} TW`;
+
+interface Phase { label: string; start: number; end: number }
+const PHASES: Phase[] = [
+  { label: "Site, offtake, permits", start: 0, end: 9 },
+  { label: "Pilot 50 MW block", start: 6, end: 20 },
+  { label: "Scale to 500 MW", start: 18, end: 40 },
+  { label: "1 GW campus + city export", start: 36, end: 66 },
+  { label: "Swap in clean firm power", start: 48, end: 96 },
+  { label: "Replicate to new sites", start: 60, end: 96 },
+];
+
+export default function App {
+  const theme = useGrokTheme;
+  const cat = theme.dataviz.categorical;
+  const flowColor: Record<FlowKind, string> = { energy: cat[0], data: cat[1], heat: cat[2], build: theme.dataviz.other };
+
+  const [selected, setSelected] = useState<string>("power");
+  const [playing, setPlaying] = useState<boolean>(true);
+  const [touring, setTouring] = useState<boolean>(false);
+  const [tick, setTick] = useState<number>(0);
+  const [bk, setBk] = useState<BKey>("energy");
+  const [p, setP] = useState<Params>(BASE);
+  const [launches, setLaunches] = useState<number>(1);
+  const [payloadT, setPayloadT] = useState<number>(100);
+  const [kgPrice, setKgPrice] = useState<number>(900);
+  const [rates, setRates] = useState<Record<SrcKey, number>>(PRESETS.today.rates);
+  const [battGWh, setBattGWh] = useState<number>(PRESETS.today.batt);
+  const [demandCase, setDemandCase] = useState<DemandKey>("steps");
+  const [replaceFossil, setReplaceFossil] = useState<boolean>(false);
+  const [srcSel, setSrcSel] = useState<SrcKey>("solar");
+  const [exScene, setExScene] = useState<SceneKey>("flow");
+  const [exStep, setExStep] = useState<number>(0);
+  const [exPlay, setExPlay] = useState<boolean>(true);
+  const [exFrame, setExFrame] = useState<number>(0);
+  const [prodSort, setProdSort] = useState<"score" | "time">("score");
+  const [prodSel, setProdSel] = useState<string>(PRODUCTS[0].id);
+
+  const sceneSteps = exScene === "build" ? BUILD_YEARS.length : 5;
+  useEffect( => {
+    if (!exPlay) return;
+    const id = setInterval( => setExFrame((f: number) => f + 1), 50);
+    return => clearInterval(id);
+  }, [exPlay]);
+  useEffect( => {
+    if (!exPlay) return;
+    const id = setInterval( => setExStep((s: number) => (s + 1) % sceneSteps), 4000);
+    return => clearInterval(id);
+  }, [exPlay, sceneSteps]);
+
+  const stash: { el: ReactNode } = { el: null };
+  const keep = (n: ReactNode): null => { stash.el = n; return null; };
+
+  useEffect( => {
+    if (!playing) return;
+    const id = setInterval( => setTick((t: number) => t + 1), 50);
+    return => clearInterval(id);
+  }, [playing]);
+
+  useEffect( => {
+    if (!touring) return;
+    const id = setInterval( => {
+      setSelected((cur: string) => {
+        const i = MODULES.findIndex((m: ModuleInfo) => m.id === cur);
+        const next = (i + 1) % MODULES.length;
+        if (next === 0) setTouring(false);
+        return MODULES[next].id;
+      });
+    }, 6000);
+    return => clearInterval(id);
+  }, [touring]);
+
+  const mod = MODULES.find((m: ModuleInfo) => m.id === selected) ?? MODULES[0];
+  const bn = BOTTLENECKS.find((b: Bottleneck) => b.key === bk) ?? BOTTLENECKS[0];
+
+  const r = useMemo( => {
+    const gpus = (p.itMW * 1000) / KW_PER_GPU;
+    const hours = gpus * 8760 * (p.util / 100);
+    const revenue = hours * p.price;
+    const energyCost = p.itMW * p.pue * 8760 * p.power;
+    const capexIT = p.itMW * p.itCapex * 1e6;
+    const capexFac = p.itMW * p.facCapex * 1e6;
+    const capex = capexIT + capexFac;
+    const opex = capex * (p.opexPct / 100);
+    const exportMargin = p.exportMW * 8760 * 0.5 * (p.exportPrice - p.power);
+    const ebitda = revenue - energyCost - opex + exportMargin;
+    const dep = capexIT / p.life + capexFac / 20;
+    const profit = ebitda - dep;
+    const breakEven = (energyCost + opex + dep - exportMargin) / hours;
+    const cash: number[] = [];
+    let cum = -capex;
+    cash.push(cum);
+    let payback = -1;
+    for (let y = 1; y <= 10; y++) {
+      cum += ebitda;
+      if (y % p.life === 0 && y < 10) cum -= capexIT;
+      cash.push(cum);
+      if (payback < 0 && cum >= 0) payback = y;
+    }
+    return {
+      gpus, hours, revenue, energyCost, capex, opex, exportMargin, ebitda, dep, profit, breakEven, cash, payback,
+      perHour: {
+        chips: capexIT / p.life / hours,
+        building: capexFac / 20 / hours,
+        energy: energyCost / hours,
+        opex: opex / hours,
+      },
+    };
+  }, [p]);
+
+  const cashB = r.cash.map((v: number) => v / 1e9);
+  const cMax = Math.max(5, Math.ceil(Math.max(...cashB) / 5) * 5);
+  const cMin = Math.min(0, Math.floor(Math.min(...cashB) / 10) * 10);
+
+  const label = { fontFamily: theme.font.family, fontSize: theme.font.label.fontSize, fill: theme.text.tertiary };
+
+  function slider(lbl: string, key: keyof Params, min: number, max: number, step: number, fmt: (v: number) => string) {
+    const v = p[key];
+    return (
+      <div key={key} style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, fontFamily: theme.font.family, fontSize: theme.font.body2.fontSize, color: theme.text.secondary }}>
+          <span>{lbl}</span>
+          <span style={{ color: theme.text.primary, fontVariantNumeric: "tabular-nums" }}>{fmt(v)}</span>
+        </div>
+        <input
+          type="range" min={min} max={max} step={step} value={v}
+          style={{ width: "100%", accentColor: cat[0] }}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setP({ ...p, [key]: Number(e.target.value) })}
+        />
+      </div>
+    );
+  }
+
+  const sliderGrid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 } as const;
+
+  function rng(lbl: string, v: number, min: number, max: number, step: number, fmt: (x: number) => string, set: (x: number) => void) {
+    return (
+      <div key={lbl} style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, fontFamily: theme.font.family, fontSize: theme.font.body2.fontSize, color: theme.text.secondary }}>
+          <span>{lbl}</span>
+          <span style={{ color: theme.text.primary, fontVariantNumeric: "tabular-nums" }}>{fmt(v)}</span>
+        </div>
+        <input type="range" min={min} max={max} step={step} value={v} style={{ width: "100%", accentColor: cat[0] }}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => set(Number(e.target.value))} />
+      </div>
+    );
+  }
+
+  const PACK_MWH_PER_T = 0.3;
+  const METHANE_GWH_PER_LAUNCH = 15.8;
+  // Slider cap: Musk said SpaceX aims for ~30+ Starship launches/day by ~2030 (~10k/year). Not a current rate.
+  const LAUNCHES_DAY_CAP = 30;
+  const launchesClamped = Math.min(launches, LAUNCHES_DAY_CAP);
+  const packMWh = payloadT * PACK_MWH_PER_T;
+  const packAvgGW = (launchesClamped * packMWh) / 24 / 1000;
+  const burnAvgGW = (launchesClamped * METHANE_GWH_PER_LAUNCH) / 24;
+  const packCostKWh = (kgPrice * payloadT * 1000) / (packMWh * 1000);
+  const sbspRefuelGW = (launchesClamped * 365 * payloadT / 13) * (2 / 5900);
+  const sbspEpGW = (launchesClamped * 365 * payloadT / 1.172) * (2 / 5900);
+  const orbitGW = (launchesClamped * 365 * payloadT) / 30 / 1000;
+  const launchCost = kgPrice * payloadT * 1000;
+  const fmtGW = (x: number): string => (x >= 1 ? `${x.toFixed(1)} GW` : `${(x * 1000).toFixed(x * 1000 >= 10 ? 0 : 1)} MW`);
+  const perDay = (gw: number): string => Math.round((gw * 24 * 1000) / packMWh).toLocaleString;
+  // World average electricity use ~3.6 TW = 3,600 GW (Ember 2025 / this page). US ~480 GW.
+  const WORLD_ELEC_GW = 3600;
+  const maxAddedGW = Math.max(sbspEpGW, orbitGW, sbspRefuelGW);
+  // Near-term announced cadence: FAA Starbase request up to 456/yr (~1.25/day); Musk weekly then twice-weekly in 2027.
+  const showLaunchReality = launchesClamped > 2 || maxAddedGW > WORLD_ELEC_GW;
+
+  // World power builder
+  const builtYears = (s: PowerSource, y: number): number => Math.max(0, y - s.startYear + 1);
+  const srcTW = (s: PowerSource, y: number): number => (rates[s.key] * builtYears(s, y) * s.cf) / 1000;
+  const addedTW = (y: number): number => SOURCES.reduce((a: number, s: PowerSource) => a + srcTW(s, y), 0);
+  const groupTW = (g: GroupKey, y: number): number => SOURCES.filter((s: PowerSource) => s.group === g).reduce((a: number, s: PowerSource) => a + srcTW(s, y), 0);
+  const dcase = DEMAND[demandCase];
+  const targetTW = (y: number): number => (y <= 2035 ? NOW_TW + ((dcase.tw2035 - NOW_TW) * (y - 2025)) / 10 : dcase.tw2035 + ((dcase.tw2050 - dcase.tw2035) * (y - 2035)) / 15);
+  const needTW = (y: number): number => targetTW(y) - NOW_TW + (replaceFossil ? FOSSIL_TW * Math.min(1, (y - 2025) / 25) : 0);
+  const add35 = addedTW(2035);
+  const add50 = addedTW(2050);
+  const need35 = needTW(2035);
+  const need50 = needTW(2050);
+  const capexTotal = SOURCES.reduce((a: number, s: PowerSource) => a + rates[s.key] * builtYears(s, 2050) * 1e6 * s.capexKW, 0) + battGWh * 25 * 1e6 * BATT_USD_KWH;
+  const landKm2 = SOURCES.reduce((a: number, s: PowerSource) => a + rates[s.key] * builtYears(s, 2050) * 1000 * s.kmPerMW, 0);
+  const mineralsMt = SOURCES.reduce((a: number, s: PowerSource) => a + rates[s.key] * builtYears(s, 2050) * 1000 * s.tPerMW, 0) / 1e6;
+  const co2Mt = SOURCES.reduce((a: number, s: PowerSource) => a + (srcTW(s, 2050) * 8760 * s.gPerKWh) / 1000, 0);
+  const solarAvgGW = rates.solar * 25 * SOURCES[0].cf;
+  const storH = solarAvgGW > 0 ? (battGWh * 25) / solarAvgGW : 0;
+  const checks: string[] = [];
+  if (add50 >= need50) checks.push(`Enough by 2050 in this case: ${fmtTW(add50)} added against ${fmtTW(need50)} needed, before subtracting retiring plants.`);
+  else checks.push(`Short by ${fmtTW(need50 - add50)} in 2050: ${fmtTW(add50)} added against ${fmtTW(need50)} needed.`);
+  if (add35 < need35) checks.push(`Short by ${fmtTW(need35 - add35)} in 2035.`);
+  if (rates.solar > 1200) checks.push("Solar above about 1,200 GW a year is more than today's module factories can make (estimate); it needs new factories, the Swiftforge approach.");
+  if (rates.wind > 250) checks.push("Wind above about 250 GW a year needs many more turbine, blade and magnet factories and install vessels (estimate).");
+  if (rates.geo > 5) checks.push("Geothermal above about 5 GW a year needs a rig fleet the size of the US shale industry turned to hot rock (estimate).");
+  if (rates.nuclear > 30) checks.push("Nuclear above about 30 GW a year beats the world's best year, in the mid-1980s (estimate).");
+  if (rates.hydro > 40) checks.push("Hydro above about 40 GW a year runs out of good sites (estimate).");
+  if (rates.gas > 100) checks.push("Gas above about 100 GW a year beats 2025's record turbine orders, and every unit adds CO2.");
+  if (rates.sbsp > 0) checks.push("Space solar has not yet sent down even a kilowatt from orbit; treat it as speculative and uncosted.");
+  if (rates.solar >= 500 && storH < 4) checks.push(`Batteries hold only ${storH.toFixed(1)} hours of average solar output; a solar-heavy grid needs more, plus firm power for winter (estimate).`);
+
+  return (
+    <Page
+      title="Wellspring: a modular power-and-compute system for AI and cities"
+      summary="A design that pairs its own power plant, a flexible grid link, waterless cooling and factory-built compute blocks to remove or shrink each AI bottleneck, while sending surplus power and heat to the nearby city. It also lays out how to power the whole world, ranks the products most needed, and keeps the earlier ideas for review. Every number is an estimate with its assumptions shown. Wellspring is a provisional name that has not been trademark-cleared."
+      width="wide"
+    >
+      <TableOfContents items={[
+        { label: "The honest bottom line", id: "bottom" },
+        { label: "Power for the whole world", id: "world" },
+        { label: "World power builder", id: "builder", depth: 1 },
+        { label: "Interactive explainers", id: "explainers" },
+        { label: "Most wanted and needed products", id: "products" },
+        { label: "First principles", id: "principles" },
+        { label: "How it works", id: "diagram" },
+        { label: "Bottleneck by bottleneck", id: "bottlenecks" },
+        { label: "Power island economics", id: "power" },
+        { label: "Water and heat", id: "water" },
+        { label: "Financial model", id: "finance" },
+        { label: "Roadmap", id: "roadmap" },
+        { label: "Risks", id: "risks" },
+        { label: "Regulatory path", id: "regulatory" },
+        { label: "Who could build and fund it", id: "builders" },
+        { label: "How to give this away", id: "giveaway" },
+        { label: "Earlier ideas (kept for Elon to review)", id: "earlier" },
+        { label: "Sources", id: "sources" },
+      ]} />
+
+      <Section heading="The honest bottom line" id="bottom">
+        <Callout lead="No single invention removes every bottleneck." tone="info">
+          Wellspring solves energy and cooling for its own sites and shrinks the grid, permit, network and memory problems. It cannot create chip or HBM factory capacity; those take years and tens of billions of dollars per fab. What it can do is get more useful work from each chip it buys.
+        </Callout>
+        <Table
+          columns={["Bottleneck", "Verdict", "Wellspring module"]}
+          rows={BOTTLENECKS.map((b: Bottleneck) => [
+            b.title,
+            <Status tone={VERDICT_TONE[b.verdict]}>{b.verdict}</Status>,
+            b.answer.split(":")[0].split(".")[0],
+          ])}
+        />
+        <Text>Not available yet: a fix for chip and HBM supply. Why: only new fabs can add it; the companion Swiftforge page (linked under Sources) designs a faster way to build them.</Text>
+      </Section>
+
+      <Section heading="Power for the whole world" id="world">
+        <Callout lead="Does Sunreach make the electricity the world needs? No." tone="info">
+          Sunreach moves AI computers into orbit, so each 100 MW block frees about 115 MW of ground power; it makes no electricity for anyone else. Freeing all of the IEA's projected 2035 data-centre use (about 0.14 TW) would take about 1,200 blocks: 2.4–4.9 million tonnes in orbit and 24,000–49,000 Starship flights (estimate). The world needs 2–8 TW more by 2050, so the answer is to build on the ground, fast: solar plus batteries first, then wind, firm clean power and much bigger grids.
+        </Callout>
+        <Section heading="Demand to meet">
+          <Table
+            columns={["Year and case", "Electricity", "Average power", "Source"]}
+            rows={[
+              ["2025, actual", "31,779 TWh", "3.63 TW", "Ember"],
+              ["2035, IEA Stated and Current Policies", "37,800 TWh", "4.32 TW", "IEA WEO 2025"],
+              ["2050, IEA Stated Policies (demand)", "49,657 TWh", "5.67 TW", "IEA WEO 2025 Annex A"],
+              ["2050, IEA Net Zero (generation)", "80,175 TWh", "9.15 TW", "IEA WEO 2025 Annex A"],
+              ["Data centres 2024, 2030, 2035", "415, 945, 1,200 TWh", "0.05, 0.11, 0.14 TW", "IEA Energy and AI, base case"],
+              ["Abundance stretch target, 2050", "105,000 TWh", "12 TW", "Grok Bot target, not a forecast"],
+            ]}
+          />
+          <Text>AI is the fastest-growing slice but a small share: even the IEA's highest 2035 case (1,720 TWh) is about 0.2 TW. Air conditioning, EVs, industry and growing economies drive most of the rise. Replacing today's coal (10,797 TWh) and gas (6,785 TWh) power would need about 2.0 TW more on top.</Text>
+        </Section>
+        <Section heading="Source by source">
+          <Table
+            columns={["Source", "Built in 2025", "Scale-up (estimate)", "Cost of power", "Feasibility"]}
+            rows={SOURCES.map((s: PowerSource) => [s.name, s.today, s.scaledNote, s.lcoe, <Status tone={FEAS_TONE[s.feas]}>{s.feas}</Status>])}
+          />
+          <Select<SrcKey>
+            label="Details for"
+            options={SOURCES.map((s: PowerSource) => ({ value: s.key, label: s.name }))}
+            value={srcSel}
+            onChange={(v: SrcKey) => setSrcSel(v)}
+          />
+          <Properties items={( => { const s = SOURCES.find((x: PowerSource) => x.key === srcSel) ?? SOURCES[0]; return [
+            { label: "Source", value: s.name },
+            { label: "Capex", value: s.capex },
+            { label: "Land", value: s.land },
+            { label: "Materials", value: s.materials },
+            { label: "Emissions", value: s.emissions },
+            { label: "Capacity factor used", value: `${Math.round(s.cf * 100)}% (estimate)` },
+            { label: "Bottleneck", value: s.bottleneck },
+            { label: "Not available yet / why", value: s.missing },
+          ]; })} />
+          <Table
+            columns={["Enabler", "Today", "What it needs", "Not available yet / why"]}
+            rows={[
+              ["Batteries", "112 GW / 307 GWh added in 2025; 459 GWh forecast for 2026 (BNEF); $110/kWh turnkey (BNEF 2025)", "Roughly 800 GWh a year to firm a solar-led build (estimate)", "Cheap multi-day and seasonal storage. Why: long-duration storage is only about 2 GW in 2026 (BNEF)."],
+              ["Transmission and HVDC", "$140B spent on transmission in 2023; 1,650 GW of solar and wind waiting for a grid link in 2024 (IEA)", "Over $200B a year by the mid-2030s, $250–300B to meet climate goals (IEA)", "Fast permits and enough cable and transformer factories. Why: DC cable waits exceed 5 years and big transformers take up to 4 (IEA)."],
+            ]}
+          />
+        </Section>
+        <Section heading="World power builder" id="builder" caption="Each slider is new capacity built every year from 2026 (space solar from 2040). Average power is capacity times a typical capacity factor. Old plants retiring are not subtracted. Costs are in today's dollars with no learning curve. All results are estimates.">
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <Button label="Today's pace" onClick={ => { setRates(PRESETS.today.rates); setBattGWh(PRESETS.today.batt); }} />
+            <Button label="Swiftforge factory scale-up" variant="primary" onClick={ => { setRates(PRESETS.scale.rates); setBattGWh(PRESETS.scale.batt); }} />
+            <Button label="Slider maximum" onClick={ => { setRates(PRESETS.max.rates); setBattGWh(PRESETS.max.batt); }} />
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
+            <Segmented<DemandKey>
+              options={(Object.keys(DEMAND) as DemandKey[]).map((k: DemandKey) => ({ value: k, label: DEMAND[k].label }))}
+              value={demandCase}
+              onChange={(v: DemandKey) => setDemandCase(v)}
+            />
+            <Toggle label="Also replace today's coal and gas power" value={replaceFossil} onChange={(v: boolean) => setReplaceFossil(v)} />
+          </div>
+          <div style={sliderGrid}>
+            {SOURCES.map((s: PowerSource) => rng(`${s.name} (GW/yr)`, rates[s.key], 0, s.max, s.step, (x: number) => `${x} GW`, (x: number) => setRates({ ...rates, [s.key]: x })))}
+            {rng("Batteries (GWh/yr)", battGWh, 0, 2000, 10, (x: number) => `${x} GWh`, setBattGWh)}
+          </div>
+          <Text>{`${dcase.note} Results at these settings:`}</Text>
+          <Metrics metrics={[
+            { value: fmtTW(add35), label: "Average power added by 2035", detail: `${fmtTW(need35)} needed` },
+            { value: fmtTW(add50), label: "Average power added by 2050", detail: `${fmtTW(need50)} needed`, tone: add50 >= need50 ? "success" : "danger" },
+            { value: usd(capexTotal / 25), label: "Build cost per year", detail: `${usd(capexTotal)} over 25 years` },
+            { value: `${Math.round(landKm2).toLocaleString} km²`, label: "Land by 2050", detail: `${((landKm2 / 1.49e8) * 100).toFixed(2)}% of Earth's land` },
+            { value: `${mineralsMt.toFixed(0)} Mt`, label: "Minerals by 2050", detail: "excluding steel and aluminium" },
+            { value: `${Math.round(co2Mt).toLocaleString} Mt`, label: "CO2 per year in 2050", detail: "lifecycle, new plants only" },
+            { value: `${storH.toFixed(1)} h`, label: "Battery hours", detail: "of average solar output" },
+          ]} />
+          <LineChart
+            points={YEARS.map((y: number) => ({ label: BUILD_YEARS.includes(y) ? `${y}` : "", value: addedTW(y) }))}
+            secondary={{ label: `Needed (${dcase.label})`, values: YEARS.map((y: number) => needTW(y)) }}
+            labels={["Average power added"]}
+            ceiling={Math.max(1, Math.ceil(Math.max(add50, need50) * 1.1))}
+            format={(v: number) => `${v.toFixed(1)} TW`}
+          />
+          <Bars
+            bars={SOURCES.map((s: PowerSource) => ({ label: s.name, value: srcTW(s, 2050), display: fmtTW(srcTW(s, 2050)) })).sort((a: { value: number }, b: { value: number }) => b.value - a.value)}
+          />
+          <BulletList marker="con" items={checks} />
+          <Text>Capacity factors used (estimates): solar 15%, wind 34%, geothermal and nuclear 90%, hydro 40%, gas 50%, space solar 90%. Gas counts as added power but not as clean; turn on the coal-and-gas toggle to see the full replacement need.</Text>
+        </Section>
+        <Text>Not available yet: a costed world plan from a grid model. Why: this builder is straight-line arithmetic; a real plan needs hour-by-hour grid modelling, retirements, falling costs and regional limits.</Text>
+      </Section>
+
+      <Section heading="Interactive explainers" id="explainers" caption="Animated, step-by-step explainers. Play runs the steps automatically; use the step buttons to go at your own pace.">
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+          <Segmented<SceneKey>
+            options={[{ value: "flow", label: "Power to data centre" }, { value: "orbit", label: "Orbital compute" }, { value: "build", label: "World build-out" }]}
+            value={exScene}
+            onChange={(v: SceneKey) => { setExScene(v); setExStep(0); }}
+          />
+          <Button label={exPlay ? "Pause" : "Play"} variant="primary" onClick={ => setExPlay(!exPlay)} />
+          <Button label="Previous step" onClick={ => { setExPlay(false); setExStep((exStep - 1 + sceneSteps) % sceneSteps); }} />
+          <Button label="Next step" onClick={ => { setExPlay(false); setExStep((exStep + 1) % sceneSteps); }} />
+          <Button label="Restart" onClick={ => { setExStep(0); setExFrame(0); setExPlay(true); }} />
+        </div>
+        {exScene === "build" ? <Legend names={["Solar", "Wind", "Firm clean (geothermal, nuclear, hydro)", "Gas and space solar"]} /> : null}
+        {( => {
+          const f = exFrame;
+          const lab = { fontFamily: theme.font.family, fontSize: 13, fill: theme.text.secondary };
+          const head = { fontFamily: theme.font.family, fontSize: 14, fontWeight: 600, fill: theme.text.primary };
+          if (exScene === "flow") {
+            return (
+              <svg width="100%" viewBox="0 0 1000 250" role="img" aria-label="Power flowing from plants through the grid and batteries to a data centre">
+                <line x1={90} y1={150} x2={890} y2={150} stroke={theme.border.default} strokeWidth={2} />
+                {Array.from({ length: 12 }, (_: unknown, i: number) => (
+                  <circle key={i} cx={90 + ((f * 4 + i * 67) % 800)} cy={150} r={5} fill={cat[0]} />
+                ))}
+                {exStep >= 4 ? Array.from({ length: 4 }, (_: unknown, i: number) => (
+                  <circle key={`h${i}`} cx={i % 2 === 0 ? 875 : 905} cy={110 - ((f * 2 + i * 22) % 90)} r={4} fill={cat[2]} />
+                )) : null}
+                {FLOW_NODES.map((n: FlowNode, i: number) => {
+                  const on = i === exStep;
+                  return (
+                    <g key={n.t}>
+                      <rect x={n.x - 68} y={115} width={136} height={70} rx={12} fill={on ? theme.fill.accentSubtle : theme.bg.elevated} stroke={on ? theme.border.focus : theme.border.default} strokeWidth={on ? 2.5 : 1} />
+                      <text x={n.x} y={145} textAnchor="middle" style={head}>{n.t}</text>
+                      <text x={n.x} y={167} textAnchor="middle" style={lab}>{n.s}</text>
+                    </g>
+                  );
+                })}
+                <text x={500} y={225} textAnchor="middle" style={lab}>{`Step ${exStep + 1} of 5`}</text>
+              </svg>
+            );
+          }
+          if (exScene === "orbit") {
+            const a = f * 0.03;
+            const sx = 250 + 170 * Math.cos(a);
+            const sy = 150 + 95 * Math.sin(a);
+            return (
+              <svg width="100%" viewBox="0 0 1000 300" role="img" aria-label="Orbital compute satellite circling Earth">
+                <ellipse cx={250} cy={150} rx={170} ry={95} fill="none" stroke={theme.border.default} strokeDasharray="6 6" />
+                <circle cx={250} cy={150} r={70} fill={theme.bg.subtle} stroke={theme.border.strong} />
+                <text x={250} y={155} textAnchor="middle" style={lab}>Earth</text>
+                <circle cx={940} cy={250} r={26} fill={cat[1]} />
+                <text x={940} y={210} textAnchor="middle" style={lab}>Sun</text>
+                <line x1={914} y1={250} x2={sx} y2={sy} stroke={cat[1]} strokeWidth={2} strokeDasharray="4 6" strokeDashoffset={-f * 1.5} />
+                {exStep >= 2 ? <rect x={sx - 5} y={sy + 8} width={10} height={22} fill={cat[2]} /> : null}
+                {exStep >= 3 ? <line x1={sx} y1={sy} x2={250} y2={80} stroke={cat[0]} strokeWidth={3} strokeDasharray="10 8" strokeDashoffset={f * 2} /> : null}
+                <rect x={sx - 20} y={sy - 6} width={40} height={12} rx={2} fill={cat[0]} />
+                <circle cx={sx} cy={sy} r={6} fill={theme.text.primary} />
+                {ORBIT_LABELS.map((t: string, i: number) => (
+                  <text key={t} x={480} y={50 + i * 36} style={i === exStep ? head : lab}>{`${i + 1}. ${t}`}</text>
+                ))}
+              </svg>
+            );
+          }
+          const cur = BUILD_YEARS[Math.min(exStep, BUILD_YEARS.length - 1)];
+          const ymax = Math.max(1, needTW(2050), addedTW(2050)) * 1.1;
+          const X = (y: number): number => 90 + ((y - 2026) / 24) * 860;
+          const Y = (v: number): number => 260 - (v / ymax) * 220;
+          const groups: { key: GroupKey; color: string }[] = [
+            { key: "solar", color: cat[0] }, { key: "wind", color: cat[1] }, { key: "firm", color: cat[2] }, { key: "other", color: theme.dataviz.other },
+          ];
+          return (
+            <svg width="100%" viewBox="0 0 1000 300" role="img" aria-label="World build-out of average power over time">
+              {[0, 0.5, 1].map((t: number) => (
+                <g key={t}>
+                  <line x1={70} y1={Y(ymax * t)} x2={970} y2={Y(ymax * t)} stroke={theme.border.subtle} />
+                  <text x={62} y={Y(ymax * t) + 4} textAnchor="end" style={lab}>{`${(ymax * t).toFixed(1)}`}</text>
+                </g>
+              ))}
+              <text x={70} y={18} style={lab}>TW of average power added</text>
+              {YEARS.filter((y: number) => y <= cur).map((y: number) => {
+                let base = 0;
+                return (
+                  <g key={y}>
+                    {groups.map((g: { key: GroupKey; color: string }) => {
+                      const v = groupTW(g.key, y);
+                      const y0 = Y(base);
+                      base += v;
+                      const y1 = Y(base);
+                      return <rect key={g.key} x={X(y) - 13} y={y1} width={26} height={Math.max(0, y0 - y1)} fill={g.color} />;
+                    })}
+                  </g>
+                );
+              })}
+              <polyline points={YEARS.map((y: number) => `${X(y)},${Y(needTW(y))}`).join(" ")} fill="none" stroke={theme.dataviz.other} strokeWidth={2} strokeDasharray="6 5" />
+              <line x1={X(cur)} y1={30} x2={X(cur)} y2={262} stroke={theme.border.strong} strokeDasharray={`${2 + (f % 4)} 4`} />
+              {BUILD_YEARS.map((y: number) => (
+                <text key={y} x={X(y)} y={285} textAnchor="middle" style={y === cur ? head : lab}>{`${y}`}</text>
+              ))}
+            </svg>
+          );
+        })}
+        <Text>{exScene === "flow" ? FLOW_CAP[Math.min(exStep, 4)] : exScene === "orbit" ? ORBIT_CAP[Math.min(exStep, 4)] : `${BUILD_YEARS[Math.min(exStep, 5)]}: ${fmtTW(addedTW(BUILD_YEARS[Math.min(exStep, 5)]))} of average power added at the builder's settings; the dashed line is the ${fmtTW(needTW(BUILD_YEARS[Math.min(exStep, 5)]))} needed in the ${dcase.label} case. Change the builder sliders and this chart follows.`}</Text>
+        <Text>Not available yet: filmed or narrated video. Why: these explainers are animated diagrams built into the page; no video file was produced.</Text>
+      </Section>
+
+      <Section heading="Most wanted and needed products" id="products" caption="Score is need times feasibility times market size, each rated 1 to 5 by Grok Bot (estimates). Market figures are sourced; prices and times are estimates unless a source is named.">
+        <Segmented<"score" | "time">
+          options={[{ value: "score", label: "Rank by score" }, { value: "time", label: "Fastest to market" }]}
+          value={prodSort}
+          onChange={(v: "score" | "time") => setProdSort(v)}
+        />
+        <Table
+          columns={["Rank", "Product", "Project", "Score", "Time to market"]}
+          rows={[...PRODUCTS]
+            .sort((a: Product, b: Product) => (prodSort === "score" ? prodScore(b) - prodScore(a) || b.need - a.need : a.ttmYears - b.ttmYears || prodScore(b) - prodScore(a)))
+            .map((p: Product, i: number) => [`${i + 1}`, p.name, p.project, `${prodScore(p)} (${p.need}×${p.feas}×${p.market})`, p.ttm])}
+        />
+        <Select<string>
+          label="Details for"
+          options={PRODUCTS.map((p: Product) => ({ value: p.id, label: p.name }))}
+          value={prodSel}
+          onChange={(v: string) => setProdSel(v)}
+        />
+        <Properties items={( => { const p = PRODUCTS.find((x: Product) => x.id === prodSel) ?? PRODUCTS[0]; return [
+          { label: "Product", value: p.name },
+          { label: "Market (sourced)", value: p.marketData },
+          { label: "Price", value: p.price },
+          { label: "Time to market", value: p.ttm },
+          { label: "Needed first", value: p.first },
+          { label: "Need, feasibility, market", value: `${p.need}, ${p.feas}, ${p.market} out of 5 (estimates)` },
+          { label: "Not available yet / why", value: p.missing },
+        ]; })} />
+        <Text>The top of the list is power and grid hardware, because every other project, from chips to vehicles, waits on electricity and transformers. Sunreach, Warmcrete and Starhitch rank lower now only because their markets or tests are years away.</Text>
+      </Section>
+
+      <Section heading="First principles" id="principles">
+        <NumberedList items={[
+          "Energy is only about 10% of what a GPU-hour costs; the chip is about 70%. So power that comes fast matters more than power that comes cheap, and every idle month of a $56,000 accelerator is lost money.",
+          "A battery turns a rigid load into a flexible one. A Duke study found US grids could add 76 GW of new load if it can be curtailed 0.25% of the time, about 1.7 hours per event. Wellspring's 4 GWh covers about 3.5 hours at full load, so the grid gets flexibility and the GPUs keep running.",
+          "Every watt becomes heat. Sell it as a product instead of evaporating water to get rid of it.",
+          "Chips and HBM are the true long poles. Treat them as the scarce input and organize everything else around keeping them busy.",
+          "Build it like a product, not a project: standard blocks and permit packages, so each site is faster than the last.",
+        ]} />
+        <Text>Not available yet: an independent check of these ratios. Why: they come from this page's own estimates (2 kW and $56,000 per accelerator), not from a vendor or audit.</Text>
+      </Section>
+
+      <Section heading="How it works" id="diagram" caption="Click any module, or play the guided tour. Moving dashes show energy, data, heat and build flows.">
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <Button label={touring ? "Stop tour" : "Play guided tour"} variant="primary" onClick={ => { if (!touring) setSelected("power"); setTouring(!touring); setPlaying(true); }} />
+          <Button label={playing ? "Pause flows" : "Animate flows"} onClick={ => setPlaying(!playing)} />
+        </div>
+        <Legend names={["Energy", "Data", "Heat", "Build and deploy"]} />
+        <svg width="100%" viewBox="0 0 1200 450" role="img" aria-label="Wellspring system diagram">
+          {EDGES.map((e: Edge, i: number) => (
+            <line
+              key={i}
+              x1={e.from[0]} y1={e.from[1]} x2={e.to[0]} y2={e.to[1]}
+              stroke={flowColor[e.kind]}
+              strokeWidth={e.kind === "build" ? 2 : 4}
+              strokeDasharray={e.kind === "build" ? "4 8" : "10 8"}
+              strokeDashoffset={-(tick * (e.kind === "build" ? 0.6 : 1.5))}
+              strokeLinecap="round"
+            />
+          ))}
+          <text x={760} y={64} style={label}>surplus power to city</text>
+          <text x={850} y={250} style={label}>heat to district heating</text>
+          <text x={408} y={250} style={label}>power to cooling</text>
+          {MODULES.map((m: ModuleInfo) => {
+            const on = m.id === selected;
+            return (
+              <g key={m.id} style={{ cursor: "pointer" }} onClick={ => { setSelected(m.id); setTouring(false); }}>
+                <rect
+                  x={m.x} y={m.y} width={190} height={72} rx={12}
+                  fill={on ? theme.fill.accentSubtle : theme.bg.elevated}
+                  stroke={on ? theme.border.focus : theme.border.default}
+                  strokeWidth={on ? 2.5 : 1}
+                />
+                <text x={m.x + 14} y={m.y + 28} style={{ fontFamily: theme.font.family, fontSize: 15, fontWeight: 600, fill: theme.text.primary }}>
+                  {m.code} {m.name}
+                </text>
+                <text x={m.x + 14} y={m.y + 52} style={{ fontFamily: theme.font.family, fontSize: 12, fill: theme.text.secondary }}>
+                  {m.sub}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+        <Text>{mod.tour}</Text>
+        <Properties items={[
+          { label: "Module", value: `${mod.code} ${mod.name}` },
+          { label: "How it works", value: mod.how },
+          { label: "Specs (estimates)", value: mod.specs },
+          { label: "Readiness (TRL 1–9)", value: mod.trl },
+          { label: "Exists today", value: mod.exists },
+          { label: "Still needs invention", value: mod.invent },
+          { label: "Cost", value: mod.cost },
+          { label: "Feasibility", value: <Status tone={FEAS_TONE[(MFEAS[mod.id] ?? MFEAS.city).kind]}>{(MFEAS[mod.id] ?? MFEAS.city).kind}</Status> },
+          { label: "Why", value: (MFEAS[mod.id] ?? MFEAS.city).why },
+          { label: "Not available yet / why", value: (MFEAS[mod.id] ?? MFEAS.city).missing },
+        ]} />
+        <Text>Not available yet: a filmed or narrated video or 3D model. Why: this page uses animated step-by-step explainers instead (see Interactive explainers); no video file was produced.</Text>
+      </Section>
+
+      <Section heading="Bottleneck by bottleneck" id="bottlenecks">
+        <Segmented<BKey>
+          options={BOTTLENECKS.map((b: Bottleneck) => ({ value: b.key, label: b.label }))}
+          value={bk}
+          onChange={(v: BKey) => setBk(v)}
+        />
+        <Properties items={[
+          { label: "Bottleneck", value: bn.title },
+          { label: "Verdict", value: <Status tone={VERDICT_TONE[bn.verdict]}>{bn.verdict}</Status> },
+          { label: "The problem today", value: bn.problem },
+          { label: "Wellspring's answer", value: bn.answer },
+          { label: "Readiness", value: bn.trl },
+          { label: "Exists today", value: bn.exists },
+          { label: "Still needs invention", value: bn.invent },
+          { label: "Feasibility", value: <Status tone={FEAS_TONE[BFEAS[bn.key].kind]}>{BFEAS[bn.key].kind}</Status> },
+          { label: "Not available yet / why", value: BFEAS[bn.key].missing },
+          ...(bn.key === "supply" ? [{ label: "Full supply plan", value: <span><a href="https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850#supply" target="_blank" rel="noreferrer" style={{ color: theme.text.accent }}>Swiftforge: Supply chain for every project (25 items, risk heatmap, eight supply moves)</a> — opens at the top of Swiftforge; choose "Supply chain for every project" under On this page.</span> }] : []),
+        ]} />
+      </Section>
+
+      <Section heading="Power island economics" id="power">
+        <Table
+          columns={["Source", "LCOE $/MWh", "Time to power", "TRL", "Role in Wellspring"]}
+          rows={[
+            ["Utility solar", "38–78", "1–2 yrs", "9", "Daytime bulk energy, phase 1"],
+            ["Solar + storage", "50–131", "1–2 yrs", "9", "Evening shift; flexibility for the grid"],
+            ["Gas combined cycle", "48–109", "Turbines sold out to 2030", "9", "Firm bridge, later backup"],
+            ["Gas engines / aeroderivatives", "Higher; $1,800/kW equipment", "Months if units are secured", "9", "Fast firm power, phase 1"],
+            ["Enhanced geothermal (Fervo)", "About 79–140", "3–4 yrs", "7–8", "Clean firm power, phase 2 where geology allows"],
+            ["Small modular reactor", "Unknown; Darlington C$17,400–25,700/kW", "2030s", "6–7", "Phase 3 option"],
+            ["Fusion (Helion, CFS)", "Unknown", "Late 2020s pilots", "4–5", "Watch list only"],
+          ]}
+        />
+        <Text>LCOE ranges are Lazard 2025 unsubsidized, except geothermal (Fervo filings and analyst conversions) and SMR (Darlington benchmark). Gas engines are not in Lazard's table.</Text>
+        <Table
+          columns={["Phase 1 item (per GW of IT)", "Size", "Unit cost", "Capex (estimate)"]}
+          rows={[
+            ["Firm gas units", "1.0 GW", "$2,200/kW installed (assumed)", "$2.2B"],
+            ["Solar", "1.5 GW", "$1.69/W-AC (LBNL 2025 average)", "$2.5B"],
+            ["Megapack-class storage", "4 GWh", "$278/kWh hardware + install (assumed $350)", "$1.4B"],
+            ["Total", "", "", "$6.1B"],
+          ]}
+        />
+        <Text>Not available yet: published costs for SMRs and fusion, and a gas-engine LCOE. Why: no US SMR has published a cost per kW, fusion has no commercial plant, and Lazard does not cover gas engines. The $2,200/kW gas and $350/kWh storage installed costs are assumptions, not quotes.</Text>
+      </Section>
+
+      {keep(<Section heading="Earlier ideas (kept for Elon to review)" id="earlier">
+        <Text>the earlier ideas, kept whole for Elon to review, each with its original details, the honest physics and cost verdict, and other uses it may have. Modules W1–W7 stay in How it works above. Idea 1 is the original concept: small rechargeable packs ride Starship up, charge from sunlight in orbit, then reenter and land on their own to deliver the energy to the grid. Idea 2 is W8 Sunreach. The units table, launch calculator and first ranking of options are kept as they were.</Text>
+        <Section heading="Power units in plain words">
+          <Table
+            columns={["Unit", "Equals", "Plain example"]}
+            rows={[
+              ["Watt (W)", "Rate of energy flow", "A phone charger uses about 5–20 W"],
+              ["Kilowatt (kW)", "1,000 W", "A microwave oven; an average US home draws about 1.2 kW over a year"],
+              ["Megawatt (MW)", "1,000 kW", "About 800 average US homes"],
+              ["Gigawatt (GW)", "1,000 MW", "One large nuclear reactor; about 800,000 homes"],
+              ["Terawatt (TW)", "1,000 GW", "US average demand is 0.48 TW; the whole world's is 3.6 TW"],
+              ["kWh, MWh, GWh, TWh", "Power x time (energy)", "1 kW for 1 hour = 1 kWh, the unit on a power bill"],
+            ]}
+          />
+          <Text>Terawatt is the biggest unit in everyday energy talk. The world used 31,779 TWh of electricity in 2025 (Ember), an average of 3.6 TW. The US used about 4,200 TWh (EIA), or 0.48 TW. Home figures assume about 10.8 MWh per home per year.</Text>
+        </Section>
+        <Section heading="Idea 1: Starship rechargeable return packs (original concept)">
+          <Table
+            columns={["Step", "Number", "Basis"]}
+            rows={[
+              ["Starship payload to orbit", "100+ t (V3)", "SpaceX specifications"],
+              ["Best lithium cells", "500 Wh/kg", "Amprius SiCore 500, Q4 2026"],
+              ["Share of pack mass that can be cells", "60% (estimate)", "The other 40% is heat shield, landing system, solar array, structure and avionics"],
+              ["Energy returned per full launch", "About 30 MWh", "100 t x 60% x 500 Wh/kg"],
+              ["Energy in the methane burned per launch", "About 15.8 GWh", "5,250 t of propellant at about 3.6 parts oxygen to 1 part methane = about 1,140 t of methane, x 13.9 kWh/kg"],
+              ["Return vs burned", "About 0.2% (530 times less)", "Calculated"],
+              ["Same methane in a gas power plant", "About 9.5 GWh of electricity", "About 60% efficient combined cycle (estimate); 300 times the packs"],
+              ["Cost per kWh delivered", "About $3,000 at $900/kg; $333 at $100/kg", "Grid power costs about $0.05–0.15"],
+              ["Launches a day for 1 GW average", "About 800", "24 GWh a day / 30 MWh per launch"],
+              ["Launches a day for US average demand", "About 384,000", "0.48 TW"],
+            ]}
+          />
+          <Callout lead="Verdict: returning stored energy from orbit is a net loss of several hundred times." tone="warning">
+            Each launch burns about 15.8 GWh of methane to bring back about 30 MWh. Other storage is no better: flywheels hold only 4–11 Wh/kg at system level. Hydrogen made in orbit from 100 t of launched water would carry about 370 MWh, still about 2% of the launch energy. Charging time is not the problem (a few days in sunlight); mass and launch energy are.
+          </Callout>
+          <Text>May be useful for other things:</Text>
+          <BulletList items={[
+            "Power on the Moon or Mars: packs charged in orbit and landed there skip the trip back to Earth, and lunar nights last about 14 days (concept; needs a priced design).",
+            "Bringing cargo back, not energy: the same heat-shield-and-landing capsule suits products made in orbit; Varda Space already lands drug-making capsules.",
+            "Disaster relief on Earth: swappable power packs moved by truck, rail or aircraft deliver energy in boxes far more cheaply than any launch.",
+            "Topping up satellites: charged packs or tugs could deliver power between spacecraft in orbit (concept only).",
+          ]} />
+        </Section>
+        <Section heading="Launch calculator" caption="Packs: average power while launches continue. Space solar and orbital compute: new capacity added per year of launches. Estimates. Launches/day capped at 30 (Musk's stated ~30+/day aim for ~2030; not a current rate).">
+          <div style={sliderGrid}>
+            {rng("Starship launches per day", launchesClamped, 1, LAUNCHES_DAY_CAP, 1, (x: number) => `${x}`, (x: number) => setLaunches(Math.min(x, LAUNCHES_DAY_CAP)))}
+            {rng("Payload per launch", payloadT, 100, 200, 10, (x: number) => `${x} t`, setPayloadT)}
+            {rng("Launch price", kgPrice, 100, 1500, 50, (x: number) => `$${x}/kg`, setKgPrice)}
+          </div>
+          <Text>Slider max is 30 launches/day: Musk has said SpaceX aims for about 30+ Starship launches a day by about 2030 (roughly 10,000 a year). Near-term announced figures are much lower (weekly then twice-weekly in 2027; FAA Starbase request up to 456 a year, about 1.25 a day).</Text>
+          {showLaunchReality ? (
+            <Callout lead="Reality check: these numbers are a straight-line extrapolation." tone="warning">
+              At these settings the calculator just multiplies launches × payload × days, with no limit from launch pads, propellant production, vehicle manufacturing, range safety or orbital debris. More than about two launches a day already exceeds near-term announced cadence (FAA Starbase request ~1.25/day; Musk's 2027 weekly/twice-weekly talk). If yearly GW added ever exceeds the world's ~3,600 GW average electricity use, treat that figure as impossible with today's infrastructure, not a forecast.
+            </Callout>
+          ) : null}
+          <Bars
+            bars={[
+              { label: "Space solar, electric-propulsion transfer (GW added per year)", value: sbspEpGW, display: fmtGW(sbspEpGW) },
+              { label: "Orbital compute, W8 Sunreach (GW of IT added per year)", value: orbitGW, display: fmtGW(orbitGW) },
+              { label: "Space solar with refueling launches (GW added per year)", value: sbspRefuelGW, display: fmtGW(sbspRefuelGW) },
+              { label: "Return packs (average power delivered)", value: packAvgGW, display: fmtGW(packAvgGW) },
+            ]}
+            emphasis={1}
+          />
+          <Table
+            columns={["Result at these settings", "Value"]}
+            rows={[
+              ["Methane burned by those launches, as average power", fmtGW(burnAvgGW)],
+              ["Return-pack energy cost", `$${packCostKWh.toFixed(0)} per kWh (grid: $0.05–0.15)`],
+              ["Launch cost per flight", money(launchCost)],
+              ["Return-pack launches a day for 1 GW / US / world", `${perDay(1)} / ${perDay(479)} / ${perDay(3630)}`],
+            ]}
+          />
+          <Text>Space solar uses NASA's RD1 design (2 GW for 5,900 t in GEO), where 12 of every 13 launches only refuel unless electric propulsion moves cargo to GEO (+17.2% mass). Orbital compute assumes 30 t per MW of IT (estimate: arrays at about 100 W/kg, radiators and racks).</Text>
+        </Section>
+        <Section heading="First ranking of better ways to get plenty of electricity (expanded in Power for the whole world)">
+          <Table
+            columns={["Option", "Feasibility", "When", "Cost", "Role"]}
+            rows={[
+              ["Solar + storage on the ground", <Status tone="success">Works today</Status>, "Now", "$50–131/MWh", "Fastest bulk energy"],
+              ["Gas as a bridge", <Status tone="success">Works today</Status>, "Turbines sold out to 2030; engines faster", "$48–109/MWh", "Firm power now, backup later"],
+              ["Enhanced geothermal (Fervo)", <Status tone="neutral">Near-term</Status>, "Cape Phase I by Jan 2027; 400 MW for Google from 2028", "About $79–140/MWh", "Clean firm power"],
+              ["Orbital compute (W8 Sunreach)", <Status tone="neutral">Near-term demos</Status>, "Starcloud-1 2025, Suncatcher 2026–27, SpaceX AI1 late 2027; cost parity about 2035", "Parity needs about $200/kg launch", "Moves load off the grid"],
+              ["Small modular reactors", <Status tone="neutral">Near-term</Status>, "Kairos Hermes 2 about 2030; TVA about 2034", "Unknown in the US", "Clean firm power"],
+              ["Space solar beamed to Earth", <Status tone="danger">Not feasible yet</Status>, "No orbit-to-ground kW demo yet; OHISAMA FY2026; Cowboy Space (ex-Aetherflux) beaming demo satellite planned for 2026; CASSIOPeiA end-to-end 2030; ESA chose not to take SOLARIS to a demo mission (a former lead told Euronews it ended around Aug 2024); NASA assumed operations from 2050", "$0.61–1.59/kWh (NASA); $0.03–0.08 only if many advances combine", "Long-term option"],
+              ["Fusion", <Status tone="danger">Not feasible yet</Status>, "Helion first power target end-2028; CFS ARC early 2030s", "Unknown", "Watch list"],
+              ["Return battery packs", <Status tone="danger">Not feasible</Status>, "Ruled out by physics", "$333–3,000/kWh", "None"],
+            ]}
+          />
+        </Section>
+        <Section heading="Idea 2: W8 Sunreach, orbital compute relief (not a world power source)">
+          <Properties items={[
+            { label: "Idea", value: "Turn sunlight into AI work in orbit and send only data down by laser link and Starlink. No energy crosses the atmosphere, so beaming and reentry losses disappear." },
+            { label: "Orbit", value: "Dawn-dusk sun-synchronous orbit for near-constant sunlight; heat is radiated to deep space." },
+            { label: "Block", value: "100 MW of IT, made of satellites flying in formation (Google's design uses 81 satellites per cluster)." },
+            { label: "Mass and launches (estimate)", value: "20–40 t per MW, or 2,000–4,000 t per block: 20–40 Starship flights at 100 t. Arrays at 80–120 W/kg (ROSA); radiators about 1,200 m² of two-sided panel per MW at 27 °C (physics: about 830 W/m² radiated)." },
+            { label: "Grid effect", value: "Delivers no electricity, so it is compute relief, not a world power source: each 100 MW block frees about 115 MW of ground power (PUE 1.15) for cities. Freeing all projected 2035 data-centre use (about 0.14 TW) would take about 1,200 blocks." },
+            { label: "Cost (estimate)", value: "Launch $1.8–3.6B per block at $900/kg, or $0.4–0.8B at $200/kg, plus the same $2.8B of chips. Space arrays, radiators and buses are not estimated (no public prices)." },
+            { label: "Against the 10% finding", value: "Power is only about 10% of a GPU-hour's cost, so free sunlight saves about $0.25 per GPU-hour. Orbit wins only when launch plus space hardware cost less than the ground power plant, building and cooling, about $17M per MW on this page." },
+            { label: "Feasibility", value: <Status tone="neutral">Near-term</Status> },
+            { label: "Why", value: "Demos are flying: Starcloud-1 ran an H100 in orbit from November 2025, and Google's Suncatcher prototype launched in October 2026. SpaceX plans AI1 compute satellites (about 150 kW of peak solar each) for late 2027. Cowboy Space (renamed from Aetherflux in May 2026) now builds rocket upper stages meant to become 1 MW orbital data centers. Google's model puts cost parity near $200/kg launch, around 2035." },
+            { label: "Not available yet / why", value: "Not available: repairs (satellites last about 5 years with no service), training-scale links between satellites, and a priced design. Why: these are unsolved or unpublished. Debris, spectrum and orbit rules also apply." },
+          ]} />
+          <Text>Not available yet: an engineered mass budget for packs or Sunreach. Why: the 60% cell share and 30 t per MW are first-principles estimates, not designs; the verdict holds even if they are off by several times.</Text>
+          <Text>May be useful for other things:</Text>
+          <BulletList items={[
+            "Compute relief for power-starved regions: each block frees about 115 MW for homes and industry.",
+            "A test bed for space solar: the same large, light arrays and radiators are needed before power can ever be beamed down.",
+            "Processing in orbit: Earth-observation and science satellites can send down answers instead of raw images.",
+            "Relays and power for Moon and Mars missions.",
+          ]} />
+        </Section>
+      </Section>)}
+
+      <Section heading="Water and heat" id="water" caption="Liters per day for a 1 GW campus at full load; design target, not measured.">
+        <Bars
+          bars={[
+            { label: "Evaporative cooling (about 2 L/kWh)", value: 48, display: "48M L/day" },
+            { label: "Closed loop + hybrid (under 0.2 L/kWh)", value: 4.8, display: "under 4.8M L/day" },
+            { label: "Wellspring dry-cooler target (under 0.05 L/kWh)", value: 1.2, display: "under 1.2M L/day" },
+          ]}
+          emphasis={2}
+        />
+        <Text>Heat reuse follows the Fortum–Microsoft model in Finland: heat pumps lift about 30 °C water to about 86 °C for district heating. In US sites without a heat network, greenhouses or absorption chillers are the likely buyers.</Text>
+        <Text>Not available yet: measured water and heat figures. Why: the numbers are design targets until a site is built and metered.</Text>
+      </Section>
+
+      <Section heading="Financial model" id="finance" caption="Compute campus only; power is bought from the Power Island at the power price you set. Estimates, not a forecast.">
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <Button label="Conservative" onClick={ => setP(CONSERVATIVE)} />
+          <Button label="Base" variant="primary" onClick={ => setP(BASE)} />
+          <Button label="Bull" onClick={ => setP(BULL)} />
+        </div>
+        <div style={sliderGrid}>
+          {slider("IT capacity", "itMW", 50, 3000, 50, (v: number) => `${v} MW`)}
+          {slider("Power price (LCOE)", "power", 30, 150, 1, (v: number) => `$${v}/MWh`)}
+          {slider("GPU-hour price", "price", 1, 12, 0.25, (v: number) => `$${v.toFixed(2)}`)}
+          {slider("Utilization", "util", 30, 95, 1, (v: number) => `${v}%`)}
+          {slider("IT capex", "itCapex", 15, 45, 0.5, (v: number) => `$${v}M/MW`)}
+          {slider("Building capex", "facCapex", 6, 16, 0.1, (v: number) => `$${v.toFixed(1)}M/MW`)}
+          {slider("Chip life", "life", 3, 7, 1, (v: number) => `${v} yrs`)}
+          {slider("PUE", "pue", 1.05, 1.5, 0.01, (v: number) => v.toFixed(2))}
+          {slider("Other opex", "opexPct", 0.5, 5, 0.1, (v: number) => `${v.toFixed(1)}% of capex/yr`)}
+          {slider("Power exported to city", "exportMW", 0, 1000, 25, (v: number) => `${v} MW`)}
+          {slider("Export price", "exportPrice", 20, 120, 1, (v: number) => `$${v}/MWh`)}
+        </div>
+        <Metrics metrics={[
+          { value: Math.round(r.gpus).toLocaleString, label: "Accelerators", detail: "at 2 kW each, all-in" },
+          { value: money(r.capex), label: "Campus capex", detail: "IT + building" },
+          { value: money(r.revenue), label: "Revenue per year" },
+          { value: money(r.ebitda), label: "EBITDA per year", tone: r.ebitda < 0 ? "danger" : undefined },
+          { value: money(r.profit), label: "Operating profit per year", detail: "after depreciation", tone: r.profit < 0 ? "danger" : "success" },
+          { value: `$${r.breakEven.toFixed(2)}`, label: "Break-even GPU-hour" },
+          { value: r.payback > 0 ? `${r.payback} yrs` : "Over 10 yrs", label: "Cash payback", detail: "including chip refresh" },
+        ]} />
+        <Grid columns={2}>
+          <Section heading="Cost per sold GPU-hour">
+            <Bars
+              bars={[
+                { label: "Chip depreciation", value: r.perHour.chips, display: `$${r.perHour.chips.toFixed(2)}` },
+                { label: "Other opex", value: r.perHour.opex, display: `$${r.perHour.opex.toFixed(2)}` },
+                { label: "Energy", value: r.perHour.energy, display: `$${r.perHour.energy.toFixed(2)}` },
+                { label: "Building depreciation", value: r.perHour.building, display: `$${r.perHour.building.toFixed(2)}` },
+              ].sort((a: { value: number }, b: { value: number }) => b.value - a.value)}
+            />
+          </Section>
+          <Section heading="Cumulative cash, $B">
+            <LineChart
+              points={cashB.map((v: number, i: number) => ({ label: i === 0 || i % 2 === 0 ? `Y${i}` : "", value: v }))}
+              ceiling={cMax}
+              floor={cMin}
+              format={(v: number) => `$${v.toFixed(1)}B`}
+              labels={["Cumulative cash"]}
+              legend={false}
+            />
+          </Section>
+        </Grid>
+        <Text>{`Power island alone, per GW of IT: about $6.1B capex. It sells power to the campus at the LCOE you set, and the export margin to the city is ${money(r.exportMargin)} a year at a 50% export capacity factor.`}</Text>
+        <Text>Assumptions: 8,760 hours a year, energy billed at full draw, building life 20 years, chip refresh at the end of chip life at the same cost, constant prices, and no taxes, interest or tax credits. Rental benchmarks on 8–9 Nov 2026 were $3.12–3.37 for H100 and $5.99–9.94 for B200; long contracts usually price lower.</Text>
+        <Text>Not available yet: vendor quotes, taxes, interest and tax credits. Why: nobody was contacted, and tax treatment depends on current law and the deal structure. Capex per MW and GPU-hour prices come from analyst reports and rental trackers, not company guidance.</Text>
+      </Section>
+
+      <Section heading="Roadmap" id="roadmap" caption="Months from go-ahead; estimates.">
+        <svg width="100%" viewBox={`0 0 1200 ${PHASES.length * 40 + 50}`} role="img" aria-label="Roadmap">
+          {[0, 24, 48, 72, 96].map((m: number) => {
+            const x = 300 + (m / 96) * 860;
+            return (
+              <g key={m}>
+                <line x1={x} y1={10} x2={x} y2={PHASES.length * 40 + 20} stroke={theme.border.subtle} />
+                <text x={x} y={PHASES.length * 40 + 40} textAnchor="middle" style={label}>{`Month ${m}`}</text>
+              </g>
+            );
+          })}
+          {PHASES.map((ph: Phase, i: number) => (
+            <g key={ph.label}>
+              <text x={0} y={i * 40 + 34} style={{ fontFamily: theme.font.family, fontSize: 14, fill: theme.text.primary }}>{ph.label}</text>
+              <rect x={300 + (ph.start / 96) * 860} y={i * 40 + 18} width={((ph.end - ph.start) / 96) * 860} height={22} rx={6} fill={cat[0]} />
+            </g>
+          ))}
+        </svg>
+        <Steps steps={[
+          { title: "Pilot: one 50 MW block", detail: "About $2B for compute plus $0.3B for power (estimate). It proves the island, curtailment ride-through, dry cooling and heat sale." },
+          { title: "Scale: 500 MW, then 1 GW", detail: "Add blocks every few months; sign the export and curtailment agreement with the utility." },
+          { title: "Clean swap", detail: "Contract geothermal or SMR power as it comes online; gas becomes backup only." },
+          { title: "Replicate", detail: "Reuse the permit package and block designs at the next site." },
+        ]} />
+        <Text>Not available yet: a real site, partner or funding. Why: this is a concept; the months are estimates.</Text>
+      </Section>
+
+      <Section heading="Risks" id="risks">
+        <Table
+          columns={["Risk", "Impact", "Mitigation"]}
+          rows={[
+            ["GPU-hour prices fall as supply grows", "High", "Long-term contracts; compute cascade; low break-even"],
+            ["Chips or HBM can't be bought on time", "High", "Multi-vendor orders, prepayment, inference ASICs"],
+            ["Air-permit fights over on-site gas", "High", "Permit before building; clean firm power swap; community benefits"],
+            ["Gas turbines sold out to 2030", "Medium", "Engines and aeroderivatives, more solar and storage"],
+            ["Regulators limit behind-the-meter supply", "Medium", "Grid-supportive design that exports and curtails"],
+            ["Geothermal or SMR costs stay high", "Medium", "Keep the island technology-neutral"],
+            ["Hot-climate dry cooling falls short", "Low", "Small adiabatic stage; site in cooler regions"],
+          ]}
+        />
+        <Text>Not available yet: risk probabilities. Why: there is no project data to base them on.</Text>
+      </Section>
+
+      <Section heading="Regulatory path" id="regulatory">
+        <Steps steps={[
+          { title: "Site control and zoning", detail: "Local land use approval; community benefit agreement signed early." },
+          { title: "Air permit (Clean Air Act)", detail: "Required before running on-site gas units; the NAACP suit against xAI shows the cost of skipping this." },
+          { title: "State utility commission", detail: "Rules for behind-the-meter supply and large loads, such as Texas SB 6 curtailment terms." },
+          { title: "FERC and grid operator", detail: "Interconnection for export and co-location terms, such as PJM rules ordered by FERC." },
+          { title: "Federal review if on federal land", detail: "NEPA still applies under EO 14318, with faster categorical exclusions." },
+          { title: "Nuclear (later phases)", detail: "NRC construction and operating licenses, held by a reactor vendor or utility partner." },
+        ]} />
+        <Text>Not available yet: legal and engineering review. Why: no lawyer, regulator or engineer has reviewed this page.</Text>
+      </Section>
+
+      <Section heading="Who could build and fund it" id="builders" caption="Illustrative fits only. No one has been contacted, and nothing here implies interest or commitment.">
+        <Table
+          columns={["Need", "Possible fits", "Status"]}
+          rows={[
+            ["Batteries", "Tesla Megapack 3 and Megablock", "Shipping"],
+            ["Fast-build compute playbook", "xAI (now part of SpaceX) Colossus team", "Proven at Colossus 2"],
+            ["Turbine parts", "SpaceX in-house blade casting, GE Vernova, Siemens Energy", "Claimed or sold out"],
+            ["Chips", "Nvidia, TSMC Arizona, Samsung Taylor, Tesla AI5, Terafab", "Terafab is a plan"],
+            ["Remote ops and backup links", "Starlink", "Shipping"],
+            ["Construction and maintenance robots", "Tesla Optimus", "Unproven for this work"],
+            ["Orbital compute (future option)", "SpaceX AI satellites", "Planned for late 2027"],
+            ["Clean firm power", "Fervo, Kairos, X-energy, GE Hitachi, Helion", "2028 and later"],
+            ["Funding", "Project finance, GPU-backed debt, hyperscaler offtake, DOE loans", "Standard tools"],
+          ]}
+        />
+        <Text>Not available yet: any interest or commitment. Why: as briefed, nobody was contacted.</Text>
+      </Section>
+
+      <Section heading="How to give this away" id="giveaway" caption="A plain summary of public sources, not legal advice. Confirm with a lawyer before filing or signing anything.">
+        <Table
+          columns={["Question", "Plain answer", "Source"]}
+          rows={[
+            ["Can an idea be owned?", "Mostly no. Copyright covers the written and drawn expression, not the idea, system or method. Patents cover concrete inventions that are new, useful, non-obvious and fully described, not bare ideas.", "17 U.S.C. 102(b); USPTO criteria"],
+            ["How to give it to everyone for free", "Mark the pages' text and images CC0, which waives copyright worldwide. CC0 does not cover patents or trademarks.", "Creative Commons CC0 FAQ"],
+            ["Stopping someone else from patenting it", "A detailed, dated public description becomes prior art against later patent filings by others. Publishing also ends the own foreign patent rights at once, and the US rights after 1 year.", "35 U.S.C. 102; MPEP 2153"],
+            ["Does a gift need a written assignment?", "Not for open use. With no patent filed, there is nothing to assign; public, CC0-marked material can be used by anyone, including Tesla. A written assignment or license matters only if project files a patent and wants to transfer it to one company.", "General principle; confirm with a lawyer"],
+            ["SpaceX's policy", "SpaceX says it can't accept or consider unsolicited ideas. If something is sent anyway, SpaceX may use it freely, with no duty to review, reply or pay.", "spacex.com/trademark"],
+            ["Tesla's policy", "No general public policy on unsolicited ideas was found. Tesla's contest terms have entrants release rights, and its 2014 patent pledge shows a habit of open sharing.", "Tesla contest terms; Tesla blog 2014"],
+            ["The names", "CYBERTRAILER has a pending US trademark application by Living Vehicle Holdings for electric trailers, and Tesla has cited CYBER- names as confusing with CYBERTRUCK. Don't use Cybertrailer commercially; the service vehicle is now named Starhitch (Hitchhiker was dropped over a live HITCH-HIKER mark, serial 88328438). Starhitch, Lifehaven, Wellspring and Swiftforge have not been cleared by a trademark lawyer.", "USPTO serial 98590760; TTAB 91305433"],
+            ["When a lawyer is worth it", "If project wants credit, payment or a patent; plans to use a name in business; or is asked to sign anything. For a pure free gift, CC0 plus public posting usually needs no lawyer.", "General guidance"],
+          ]}
+        />
+        <Steps steps={[
+          { title: "Decide: a free gift to everyone, or keep rights", detail: "A free gift is simplest; keeping rights means a patent attorney first, before posting publicly." },
+          { title: "Date and save copies", detail: "Export each page with today's date as a record of authorship." },
+          { title: "Add a CC0 line", detail: "For example: 'project dedicates this work to the public domain under CC0 1.0.' Ask Grok Bot to add it once decided." },
+          { title: "Share it publicly", detail: "Make the page public with its share control and post the link, for example on X tagging Elon. Expect no reply, credit or payment." },
+        ]} />
+        <Text>Not available yet: legal review of this section. Why: Grok Bot is not a lawyer, and rules differ by country.</Text>
+      </Section>
+
+      {stash.el}
+
+      <Section heading="Sources" id="sources">
+        <LinkCards links={[
+          { title: "Swiftforge: the companion fab and memory page", site: "Grok Bot Page", href: "https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850" },
+          { title: "World Energy Outlook 2025", site: "IEA", href: "https://www.iea.org/files/0a7a40a4-5dcb-4d6e-a7ad-76a1c90ec8eb/WorldEnergyOutlook2025.pdf" },
+          { title: "WEO 2025 Annex A figures for 2050, summarised", site: "Energy Rankings", href: "https://energyrankings.com/forecasts" },
+          { title: "Energy supply for AI (data-centre demand)", site: "IEA", href: "https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai" },
+          { title: "Global Energy Review 2026: nuclear", site: "IEA", href: "https://www.iea.org/reports/global-energy-review-2026/technology-nuclear" },
+          { title: "Building the Future Transmission Grid", site: "IEA", href: "https://www.iea.org/reports/building-the-future-transmission-grid/executive-summary" },
+          { title: "Record 647 GW of solar in 2025", site: "TaiyangNews on Ember", href: "https://taiyangnews.info/markets/ember-global-electricity-review-2026" },
+          { title: "Three agencies' 2025 solar counts", site: "NewsGridHQ", href: "https://newsgridhq.com/solar-in-2025-three-agencies-three-capacity-counts-one-trend/" },
+          { title: "Global wind installations rise 40% in 2025", site: "GWEC", href: "https://www.gwec.net/news/global-wind-installations-rise-record-40-as-industry-charts-way-out-of-energy-crisis" },
+          { title: "BNEF: 112 GW / 307 GWh of storage in 2025", site: "Energy-Storage.News", href: "https://www.energy-storage.news/bloombergnef-forecasts-158gw-of-global-energy-storage-deployments-in-2026/" },
+          { title: "Battery storage system prices fall (BNEF cost survey)", site: "Energy-Storage.News", href: "https://www.energy-storage.news/battery-storage-system-prices-continue-to-fall-sharply-bnef-and-ember-reports-find/" },
+          { title: "Pumped storage passes 200 GW", site: "IHA", href: "https://www.hydropower.org/news/year-of-the-water-battery-global-pumped-storage-capacity-surpasses-200-gw" },
+          { title: "Renewable Power Generation Costs in 2024", site: "IRENA", href: "https://www.irena.org/-/media/files/irena/agency/publication/2025/jul/irena_tec_rpgc_in_2024_2025.pdf" },
+          { title: "US leads new gas power development", site: "Global Energy Monitor", href: "https://globalenergymonitor.org/research/betting-big-data-centers-us-now-leads-world-new-gas-power-development" },
+          { title: "5-year waits for gas turbines", site: "Utility Dive", href: "https://www.utilitydive.com/news/5-year-waits-and-rising-costs-how-demand-is-redefining-the-gas-turbine-mar/813385/" },
+          { title: "Nuclear cost comparison, China and US", site: "Nature (supplementary)", href: "https://media.nature.com/original/magazine-assets/d41586-025-02341-z/51274736" },
+          { title: "Global grid investment tops $470B", site: "BloombergNEF", href: "https://about.bnef.com/insights/clean-energy/global-grid-investment-could-top-470-billion-for-the-first-time-in-2025-bloombergnef/" },
+          { title: "HVDC transmission market", site: "MarketsandMarkets", href: "https://www.marketsandmarkets.com/Market-Reports/hvdc-grid-market-1225.html" },
+          { title: "Transformer market 2025", site: "NPC Electric", href: "https://www.npcelectric.com/news/transformer-market-2025-performance-and-2026-outlook.html" },
+          { title: "HBM market forecast", site: "Yahoo Finance", href: "https://finance.yahoo.com/technology/ai/articles/high-bandwidth-memory-hbm-market-141900776.html" },
+          { title: "Lifecycle emissions by technology (AR5 WG3 Annex III)", site: "IPCC", href: "https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf" },
+          { title: "The Role of Critical Minerals in Clean Energy Transitions", site: "IEA", href: "https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions" },
+          { title: "RV shipments end 2025 at 342,220", site: "RVIA", href: "https://www.rvia.org/reports-trends/rv-shipment-reports/2025-12/rv-shipments-end-2025-342220-units-modest-25-growth-over-2024" },
+          { title: "SpaceX unsolicited ideas policy", site: "SpaceX", href: "https://www.spacex.com/trademark" },
+          { title: "Global Electricity Review 2026", site: "Ember", href: "https://ember-energy.org/latest-insights/global-electricity-review-2026/" },
+          { title: "Use of electricity", site: "US EIA", href: "https://www.eia.gov/energyexplained/electricity/use-of-electricity.php" },
+          { title: "Starship technical specifications", site: "SpaceX", href: "https://www.spacex.com/vehicles/starship/technical-specifications" },
+          { title: "Starship methane per launch", site: "Mobius Risk Group", href: "https://research.mobiusriskgroup.com/p/es-152-spacex-gas-demand" },
+          { title: "Amprius SiCore 500 cells", site: "Amprius", href: "https://ir.amprius.com/news-events/press-releases/detail/174/amprius-introduces-sicore500-high-energy-density-cells-for-unmanned-aviation" },
+          { title: "Flywheel energy storage", site: "Wikipedia", href: "https://en.wikipedia.org/wiki/Flywheel_energy_storage" },
+          { title: "ROSA solar array specific power", site: "SatNow", href: "https://www.satnow.com/products/solar-panels/redwire-space/102-1191-roll-out-solar-array-rosa-" },
+          { title: "Space-Based Solar Power study", site: "NASA OTPS", href: "https://ntrs.nasa.gov/api/citations/20240001783/downloads/SBSP%20presentation%20slides%20for%20public.pdf" },
+          { title: "Caltech space solar mission results (MAPLE)", site: "Caltech", href: "https://www.caltech.edu/about/news/space-solar-power-project-ends-first-in-space-mission-with-successes-and-lessons" },
+          { title: "OHISAMA launch status", site: "Lualdi Advisors", href: "https://www.lualdiadvisors.com/news/ohisama-space-solar-power-kairos-launch" },
+          { title: "Aetherflux becomes Cowboy Space", site: "Payload", href: "https://payloadspace.com/aetherflux-rebrands-pivots-business-and-raises-275m/" },
+          { title: "Introducing Cowboy Space (formerly Aetherflux)", site: "Cowboy Space", date: "May 2026", href: "https://www.cowboyspace.com/news/introducing-cowboy-space-series-b" },
+          { title: "Aetherflux rebrands as Cowboy Space", site: "Via Satellite", date: "May 2026", href: "https://www.satellitetoday.com/finance/2026/05/11/aetherflux-rebrands-as-cowboy-space-expanding-plans-to-in-orbit-compute-and-launch/" },
+          { title: "Swiftforge: Supply chain for every project — opens at the top of Swiftforge; choose \"Supply chain for every project\" under On this page", site: "Grok Bot Page", href: "https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850#supply" },
+          { title: "China suspends US ban on gallium, germanium, antimony to 27 Nov 2026", site: "Xinhua", date: "Nov 2025", href: "https://english.news.cn/20251109/5edd761a05be48a0b369f12cdea0e78c/c.html" },
+          { title: "China extends rare earth pause to 10 Jan 2027", site: "Skillings", date: "Nov 2026", href: "https://www.skillings.net/china-extends-october-export-control-pause/" },
+          { title: "Gallium's pause ends 27 November", site: "Tantalum Strategy", date: "Nov 2026", href: "https://tantalum.info/articles/china-rare-earth-pause-61-days-gallium-november-27" },
+          { title: "Redwood and Crusoe 63 MWh second-life microgrid", site: "Crusoe", date: "Jun 2025", href: "https://www.crusoe.ai/resources/newsroom/crusoe-and-redwood-materials-power-the-future-of-ai" },
+          { title: "Redwood and Crusoe expand after 99.2% uptime", site: "Redwood Materials", href: "https://www.redwoodmaterials.com/news/redwood-and-crusoe-expand-compute-to-7x-scale/" },
+          { title: "ESA did not take SOLARIS to a demo mission (former lead's account)", site: "Euronews", href: "https://www.euronews.com/2025/10/29/solar-energy-in-space-reality-or-science-fiction-euronews-tech-talks" },
+          { title: "Space Solar CASSIOPeiA roadmap", site: "Space Frontier Foundation", href: "https://www.spacefrontier.org/sbsp-company-reports/space-solar-" },
+          { title: "Starcloud-1 H100 in orbit", site: "DCD", href: "https://www.datacenterdynamics.com/en/news/starcloud-1-satellite-reaches-space-with-nvidia-h100-gpu-now-operating-in-orbit/" },
+          { title: "Project Suncatcher prototype in orbit", site: "Google", href: "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/" },
+          { title: "Google's $200/kg threshold for space compute", site: "TechCrunch", href: "https://techcrunch.com/2026/10/01/google-thinks-spacexs-starship-has-to-launch-1600-times-before-space-data-centers-get-off-the-ground/" },
+          { title: "Copyright does not protect ideas (17 U.S.C. 102)", site: "US Code", href: "https://uscode.house.gov/us/usc/119-138/t17/s102/" },
+          { title: "Novelty and prior art (35 U.S.C. 102)", site: "US Code", href: "https://uscode.house.gov/us/usc/119-138/t35/s102/" },
+          { title: "CC0 FAQ", site: "Creative Commons", href: "https://wiki.creativecommons.org/wiki/CC0_FAQ" },
+          { title: "CYBERTRAILER application 98590760", site: "Markinton", href: "https://markinton.com/trademark/cybertrailer-98590760" },
+          { title: "Tesla opposition citing CYBER- marks", site: "USPTO TTAB", href: "https://ttabvue.uspto.gov/ttabvue/ttabvue-91305433-OPP-1.pdf" },
+          { title: "TeslaVision contest terms", site: "Tesla", href: "https://www.tesla.com/teslavision-contest" },
+          { title: "All Our Patent Are Belong To You (2014)", site: "Tesla, archived", href: "https://web.archive.org/web/20150928012620/www.teslamotors.com/blog/all-our-patent-are-belong-you" },
+          { title: "Fervo Q3 2026 results", site: "Fervo Energy", href: "https://fervoenergy.com/fervo-energy-reports-third-quarter-2026-results/" },
+          { title: "xAI gets go-ahead for 41 gas turbines (1.2 GW)", site: "DCD", href: "https://www.datacenterdynamics.com/en/news/musks-xai-gets-go-ahead-for-41-natural-gas-turbines-in-mississippi-to-power-colossus-data-centers/" },
+          { title: "SpaceXAI's Colossus data center backlash", site: "Scientific American", href: "https://www.scientificamerican.com/article/spacexais-colossus-data-center-is-fueling-a-massive-backlash/" },
+          { title: "xAI's Megapack battery at Colossus 2", site: "Canary Media", href: "https://www.canarymedia.com/articles/batteries/xai-massive-battery-memphis-data-center" },
+          { title: "Inside Tesla's Megapack 3", site: "Energy-Storage.News", href: "https://www.energy-storage.news/under-the-hood-inside-teslas-megapack-3-as-texas-production-begins/" },
+          { title: "Lazard LCOE+ June 2025", site: "Lazard", href: "https://www.lazard.com/media/5tlbhyla/lazards-lcoeplus-june-2025-_vf.pdf" },
+          { title: "Queued Up: 2025 Edition", site: "Berkeley Lab", href: "https://eta-publications.lbl.gov/publications/queued-2025-edition-characteristics" },
+          { title: "Rethinking Load Growth", site: "Duke Nicholas Institute", href: "https://climate.duke.edu/report-items/rethinking-load-growth/" },
+          { title: "Transformer supply deficits", site: "Wood Mackenzie", href: "https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/" },
+          { title: "GE Vernova Q3 2026 call", site: "Motley Fool", href: "https://www.fool.com/earnings/call-transcripts/2026/10/28/ge-vernova-gev-q3-2026-earnings-call-transcript/" },
+          { title: "CoWoS supply-demand gap", site: "TrendForce", href: "https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands/" },
+          { title: "HBM and CoWoS limits on AI chips", site: "Safeguard", href: "https://safeguard.sh/resources/blog/hbm-memory-and-tsmc-cowos-packaging-ai-chip-supply-limits" },
+          { title: "HBM sold out through 2029", site: "Moneycontrol", href: "https://www.moneycontrol.com/news/business/markets/ai-chipmakers-face-a-valuation-reset-even-as-supply-stays-sold-out-14067950.html" },
+          { title: "Co-packaged optics for AI factories", site: "NVIDIA", href: "https://developer.nvidia.com/blog/scaling-ai-factories-with-co-packaged-optics-for-better-power-efficiency/" },
+          { title: "Direct-to-chip closed-loop cooling", site: "Tom's Hardware", href: "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-aims-to-solve-ais-water-consumption-problems-with-direct-to-chip-cooling-claims-300x-improvement-with-closed-loop-systems" },
+          { title: "Fortum heat from Microsoft data centres", site: "Fortum", href: "https://www.fortum.com/en/media/2026/05/fortum-has-started-heat-production-two-large-data-centre-sites-finland" },
+          { title: "AI datacenter capex in 2026", site: "Substack", href: "https://andretrotta.substack.com/p/where-the-value-is-ai-datacenter" },
+          { title: "GPU rental price index", site: "Ornn", href: "https://data.ornn.com/markets" },
+          { title: "LBNL Utility-Scale Solar 2026", site: "Berkeley Lab", href: "https://eta-publications.lbl.gov/publications/us-utility-scale-solar-2026-edition" },
+          { title: "SMR projects tracker", site: "Contentlora", href: "https://contentlora.com/events/smr-projects-tracker" },
+          { title: "CFS SPARC guide", site: "Inside Deep Tech", href: "https://www.insidedeeptech.com/commonwealth-fusion-systems-sparc-full-guide/" },
+          { title: "Solid-state transformers for data centers", site: "Scientific American", href: "https://www.scientificamerican.com/article/why-data-centers-are-reviving-solid-state-transformers/" },
+          { title: "DOE sites for AI data centers", site: "Pillsbury", href: "https://www.pillsburylaw.com/en/news-and-insights/AI-data-center-DOE-site-trump.html" },
+          { title: "PUCT curtailment ruling under SB 6", site: "White & Case", href: "https://www.whitecase.com/insight-alert/puct-affirms-curtailment-authority-over-co-located-data-centers-first-net-metering" },
+          { title: "Terafab announcement", site: "SiliconANGLE", href: "https://siliconangle.com/2026/03/22/elon-musk-announces-ambitious-20b-terafab-project-manufacture-chips-space-based-ai/" },
+          { title: "SpaceX orbital AI data center timeline", site: "Bloomberg", href: "https://www.bloomberg.com/news/articles/2026-08-24/spacex-s-musk-sees-orbital-data-center-launch-near-end-of-2027" },
+        ]} />
+        <BulletList items={[
+          "TRL values, module sizes, costs marked as assumed, and the financial model are my estimates, not vendor quotes.",
+          "This is a concept for discussion. It needs engineering, site studies, and legal and regulatory review before anyone relies on it.",
+          "Several 2026 figures (CoWoS capacity, data center capex per MW, GPU rental prices, Colossus power draw) come from analyst reports, news or trackers, not company guidance.",
+        ]} />
+      </Section>
+    </Page>
+  );
+}
+
+
+</cursor_untrusted_data_1337>

@@ -1,0 +1,5 @@
+# Claim-wording notes after picks #17–#20 (picked , the) — Nov 26 2026, PT
+For PPA-19 drafting and later nonprovisionals. No filed claims or packets changed.
+- #302 (picks #17, #18): Don't say "all actions undoable". Say: a critical-area or irreversible action runs only with a one-time approval token bound to that exact action and checked by the gate. A reversible, non-critical action may run without asking and stays in an inverse log for undo. An irreversible action is recorded but never shown as undoable. Prior art US20260244749 already binds tokens to actions, so the token alone isn't the novel part. The combination with the learning observer trained on the approvals (pick #5) is.
+- #305 (pick #19): The interlock order is park → level → lift/split/swap → lower → rejoin (only when parked and levelled) → drive (only when one body and lowered).
+- #264 (pick #20): The gain comes from higher voltage (loss ∝ 1/V²), more copper, a shorter run, routing, and reuse of the cable's heat. Don't claim lower loss from one cable versus many at equal copper; the sim shows it's the same (6,880 W vs 6,880 W).

@@ -1,0 +1,184 @@
+{
+ "model": "first-order modeled, not measured;  Temps + staged commit + atomic undo + key revocation; residuals stated; no 100.000% claim",
+ "assumptions": {
+  "residual_split": {
+   "stolen_key_write": 0.45,
+   "readonly_exposure": 0.2,
+   "irreversible_external": 0.15,
+   "supply_chain_implant": 0.12,
+   "side_channel_openings": 0.08
+  },
+  "remaining_fraction_after": {
+   "worst": {
+    "stolen_key_write": 0.1,
+    "readonly_exposure": 0.7,
+    "irreversible_external": 0.4,
+    "supply_chain_implant": 1.0,
+    "side_channel_openings": 0.95,
+    "temp_escape": 0.0004
+   },
+   "middle": {
+    "stolen_key_write": 0.03,
+    "readonly_exposure": 0.45,
+    "irreversible_external": 0.2,
+    "supply_chain_implant": 1.0,
+    "side_channel_openings": 0.9,
+    "temp_escape": 0.00012
+   },
+   "best": {
+    "stolen_key_write": 0.005,
+    "readonly_exposure": 0.25,
+    "irreversible_external": 0.08,
+    "supply_chain_implant": 1.0,
+    "side_channel_openings": 0.85,
+    "temp_escape": 3e-05
+   }
+  },
+  "before_state": " Loop 6/8 containment"
+ },
+ "cases": [
+  {
+   "case": "worst",
+   "residual_before_split": {
+    "stolen_key_write": 0.001125,
+    "readonly_exposure": 0.0005,
+    "irreversible_external": 0.000375,
+    "supply_chain_implant": 0.0003,
+    "side_channel_openings": 0.0002
+   },
+   "residual_after_split": {
+    "stolen_key_write": 0.0001125,
+    "readonly_exposure": 0.00035,
+    "irreversible_external": 0.00015,
+    "supply_chain_implant": 0.0003,
+    "side_channel_openings": 0.00019
+   },
+   "temp_escape_residual": 0.0004,
+   "write_corruption_containment_before_pct": 99.8,
+   "write_corruption_containment_after_pct": 99.88475,
+   "write_residual_before": 0.002,
+   "write_residual_after": 0.001152,
+   "overall_containment_before_pct": 99.75,
+   "overall_containment_after_pct": 99.84975,
+   "overall_residual_before": 0.0025,
+   "overall_residual_after": 0.001502
+  },
+  {
+   "case": "middle",
+   "residual_before_split": {
+    "stolen_key_write": 0.00054,
+    "readonly_exposure": 0.00024,
+    "irreversible_external": 0.00018,
+    "supply_chain_implant": 0.000144,
+    "side_channel_openings": 9.6e-05
+   },
+   "residual_after_split": {
+    "stolen_key_write": 1.62e-05,
+    "readonly_exposure": 0.000108,
+    "irreversible_external": 3.6e-05,
+    "supply_chain_implant": 0.000144,
+    "side_channel_openings": 8.64e-05
+   },
+   "temp_escape_residual": 0.00012,
+   "write_corruption_containment_before_pct": 99.904,
+   "write_corruption_containment_after_pct": 99.95974,
+   "write_residual_before": 0.00096,
+   "write_residual_after": 0.0004026,
+   "overall_containment_before_pct": 99.88,
+   "overall_containment_after_pct": 99.94894,
+   "overall_residual_before": 0.0012,
+   "overall_residual_after": 0.0005106
+  },
+  {
+   "case": "best",
+   "residual_before_split": {
+    "stolen_key_write": 0.00018,
+    "readonly_exposure": 8e-05,
+    "irreversible_external": 6e-05,
+    "supply_chain_implant": 4.8e-05,
+    "side_channel_openings": 3.2e-05
+   },
+   "residual_after_split": {
+    "stolen_key_write": 9e-07,
+    "readonly_exposure": 2e-05,
+    "irreversible_external": 4.8e-06,
+    "supply_chain_implant": 4.8e-05,
+    "side_channel_openings": 2.72e-05
+   },
+   "temp_escape_residual": 3e-05,
+   "write_corruption_containment_before_pct": 99.968,
+   "write_corruption_containment_after_pct": 99.98891,
+   "write_residual_before": 0.00032,
+   "write_residual_after": 0.0001109,
+   "overall_containment_before_pct": 99.96,
+   "overall_containment_after_pct": 99.98691,
+   "overall_residual_before": 0.0004,
+   "overall_residual_after": 0.0001309
+  }
+ ],
+ "loops": [
+  {
+   "loop": "Loop 8 ( end)",
+   "containment_pct": {
+    "worst": 99.75,
+    "middle": 99.88,
+    "best": 99.96
+   },
+   "composite_pct": {
+    "worst": 99.772315,
+    "middle": 99.893829,
+    "best": 99.96435
+   },
+   "mean_composite_pct": 99.8768
+  },
+  {
+   "loop": "Loop 9: + ephemeral Temp ingress isolation",
+   "containment_pct": {
+    "worst": 99.779375,
+    "middle": 99.90799,
+    "best": 99.971715
+   },
+   "composite_pct": {
+    "worst": 99.782106,
+    "middle": 99.903159,
+    "best": 99.968255
+   },
+   "mean_composite_pct": 99.8845,
+   "marginal_pts": 0.0077,
+   "marginal_relative_pct": 0.0077
+  },
+  {
+   "loop": "Loop 10: + staged commit, atomic undo, key revocation",
+   "containment_pct": {
+    "worst": 99.84975,
+    "middle": 99.94894,
+    "best": 99.98691
+   },
+   "composite_pct": {
+    "worst": 99.805565,
+    "middle": 99.916809,
+    "best": 99.97332
+   },
+   "mean_composite_pct": 99.8986,
+   "marginal_pts": 0.0141,
+   "marginal_relative_pct": 0.0141
+  },
+  {
+   "loop": "Loop 11: refinement pass",
+   "containment_pct": {
+    "worst": 99.84975,
+    "middle": 99.94894,
+    "best": 99.98691
+   },
+   "composite_pct": {
+    "worst": 99.805565,
+    "middle": 99.916809,
+    "best": 99.97332
+   },
+   "mean_composite_pct": 99.8986,
+   "marginal_pts": 0.0,
+   "marginal_relative_pct": 0.0
+  }
+ ],
+ "runtime_s": 0.0
+}

@@ -1,0 +1,442 @@
+# Console C-tier max-ceiling improvement and stress-test loop (the project, private)
+Ordinary commercial hardware only. No claim text. First-pass screens, not CFD or prototype data. Every figure carries a tag: [PUBLISHED], [MODELED], [DERIVED], [ASSUMED].
+Cross-referenced filed items used only in their ordinary-parts modes: PN-3 64/209,221 (lowest-class liquid block), PPA-FS-E 64/205,075 (modular, repairable units), PPA-FS-G 64/205,090 (hex enclosure menu), PN-8A 64/209,401 section 8.40 (ordinary-parts folding screen).
+
+## LOOP 1 - Thermal, dust and acoustic max-ceiling (5-wall, 12 deg, 125.76 mm hex chassis)
+Baseline pulled from the locked study module: 5 exhaust walls, 12.0 deg, outer height 125.76 mm, band 82.825 mm (+25%), nylon 65% open, 45 deg louvers, 10% cartridge frame loss [ASSUMED]. Modeled vent-path pressure at 350 W / 18 K including the 10% cartridge frame loss: 1.7331 Pa [MODELED] (the earlier study's 1.6858 Pa excluded frame loss); flow 16.574 L/s = 35.12 CFM [DERIVED].
+Room air 25.0 C [ASSUMED]. Targets [ASSUMED, inside the brief's 45-55 C plenum range]: exhaust air <= 50.0 C at 350 W sustained, <= 55.0 C at the 420 W transient.
+Air flow needed for both targets: 11.934 L/s (350 W) and 11.934 L/s (420 W); binding value 11.934 L/s = 25.29 CFM [DERIVED].
+
+### 1.1 Hidden assumption in the vent model: the core (fin stack / PN-3 radiator) resistance
+The vent study's core lump is only 0.0991 Pa at 350 W / 18 K [MODELED]. A real fin stack or a PN-3 radiator drops far more. Three core cases are run, added on top of the vent model and scaled with flow squared [ASSUMED]: model-only 0.0 Pa, mid 8.0 Pa, dense 20.0 Pa extra at 350 W / 18 K flow. Mid is the working case.
+Fan curves are generic quadratic P-Q curves at 100% speed [ASSUMED]: 180 mm axial Pmax 12.0 Pa, Qmax 0.0600 m3/s; 200 mm axial from the 180 mm values by fan affinity scaling at equal rpm (Q ~ D^3, P ~ D^2) [PUBLISHED law, DERIVED values]; 180 mm radial blower Pmax 60.0 Pa, Qmax 0.0400 m3/s [ASSUMED]. Real axial curves have a stall dip that this shape ignores.
+200/180 scaling factors: flow x1.3717, pressure x1.2346 [DERIVED].
+
+| Fan | Core extra | Dust state | Operating flow [MODELED] | Exhaust at 350 W [MODELED] | Exhaust at 420 W [MODELED] | 350 W target | 420 W target |
+|---|---|---|---|---|---|---|---|
+| 180 mm axial | 0.0 Pa | clean | 35.538 L/s (75.30 CFM) | 33.39 C | 35.07 C | inside target | inside target |
+| 180 mm axial | 0.0 Pa | mesh 30% clogged | 34.235 L/s (72.54 CFM) | 33.71 C | 35.46 C | inside target | inside target |
+| 180 mm axial | 0.0 Pa | mesh + intake filter 30% clogged | 31.188 L/s (66.08 CFM) | 34.57 C | 36.48 C | inside target | inside target |
+| 180 mm axial | 8.0 Pa | clean | 17.598 L/s (37.29 CFM) | 41.95 C | 45.34 C | inside target | inside target |
+| 180 mm axial | 8.0 Pa | mesh 30% clogged | 17.326 L/s (36.71 CFM) | 42.22 C | 45.66 C | inside target | inside target |
+| 180 mm axial | 8.0 Pa | mesh + intake filter 30% clogged | 16.895 L/s (35.80 CFM) | 42.66 C | 46.19 C | inside target | inside target |
+| 180 mm axial | 20.0 Pa | clean | 12.058 L/s (25.55 CFM) | 49.74 C | 54.69 C | inside target | inside target |
+| 180 mm axial | 20.0 Pa | mesh 30% clogged | 11.940 L/s (25.30 CFM) | 49.99 C | 54.98 C | inside target | inside target |
+| 180 mm axial | 20.0 Pa | mesh + intake filter 30% clogged | 11.797 L/s (25.00 CFM) | 50.29 C | 55.35 C | outside target | outside target |
+| 200 mm axial | 0.0 Pa | clean | 42.162 L/s (89.34 CFM) | 32.08 C | 33.49 C | inside target | inside target |
+| 200 mm axial | 0.0 Pa | mesh 30% clogged | 40.607 L/s (86.04 CFM) | 32.35 C | 33.82 C | inside target | inside target |
+| 200 mm axial | 0.0 Pa | mesh + intake filter 30% clogged | 36.563 L/s (77.47 CFM) | 33.16 C | 34.79 C | inside target | inside target |
+| 200 mm axial | 8.0 Pa | clean | 19.856 L/s (42.07 CFM) | 40.03 C | 43.03 C | inside target | inside target |
+| 200 mm axial | 8.0 Pa | mesh 30% clogged | 19.567 L/s (41.46 CFM) | 40.25 C | 43.30 C | inside target | inside target |
+| 200 mm axial | 8.0 Pa | mesh + intake filter 30% clogged | 19.066 L/s (40.40 CFM) | 40.65 C | 43.78 C | inside target | inside target |
+| 200 mm axial | 20.0 Pa | clean | 13.495 L/s (28.59 CFM) | 47.11 C | 51.53 C | inside target | inside target |
+| 200 mm axial | 20.0 Pa | mesh 30% clogged | 13.372 L/s (28.33 CFM) | 47.31 C | 51.77 C | inside target | inside target |
+| 200 mm axial | 20.0 Pa | mesh + intake filter 30% clogged | 13.209 L/s (27.99 CFM) | 47.59 C | 52.10 C | inside target | inside target |
+| 180 mm radial blower | 0.0 Pa | clean | 37.070 L/s (78.55 CFM) | 33.05 C | 34.66 C | inside target | inside target |
+| 180 mm radial blower | 0.0 Pa | mesh 30% clogged | 36.778 L/s (77.93 CFM) | 33.11 C | 34.73 C | inside target | inside target |
+| 180 mm radial blower | 0.0 Pa | mesh + intake filter 30% clogged | 35.958 L/s (76.19 CFM) | 33.30 C | 34.96 C | inside target | inside target |
+| 180 mm radial blower | 8.0 Pa | clean | 28.704 L/s (60.82 CFM) | 35.39 C | 37.47 C | inside target | inside target |
+| 180 mm radial blower | 8.0 Pa | mesh 30% clogged | 28.541 L/s (60.47 CFM) | 35.45 C | 37.54 C | inside target | inside target |
+| 180 mm radial blower | 8.0 Pa | mesh + intake filter 30% clogged | 28.153 L/s (59.65 CFM) | 35.60 C | 37.72 C | inside target | inside target |
+| 180 mm radial blower | 20.0 Pa | clean | 22.690 L/s (48.08 CFM) | 38.15 C | 40.78 C | inside target | inside target |
+| 180 mm radial blower | 20.0 Pa | mesh 30% clogged | 22.593 L/s (47.87 CFM) | 38.20 C | 40.85 C | inside target | inside target |
+| 180 mm radial blower | 20.0 Pa | mesh + intake filter 30% clogged | 22.400 L/s (47.46 CFM) | 38.32 C | 40.98 C | inside target | inside target |
+
+### 1.2 Dust sensitivity: how much flow does 30% clogging cost
+- 180 mm axial, core 0.0 Pa: flow loss mesh-only 3.667%, mesh + intake 12.240% [MODELED].
+- 180 mm axial, core 8.0 Pa: flow loss mesh-only 1.548%, mesh + intake 3.994% [MODELED].
+- 180 mm axial, core 20.0 Pa: flow loss mesh-only 0.978%, mesh + intake 2.163% [MODELED].
+- 200 mm axial, core 0.0 Pa: flow loss mesh-only 3.688%, mesh + intake 13.279% [MODELED].
+- 200 mm axial, core 8.0 Pa: flow loss mesh-only 1.455%, mesh + intake 3.979% [MODELED].
+- 200 mm axial, core 20.0 Pa: flow loss mesh-only 0.909%, mesh + intake 2.113% [MODELED].
+- 180 mm radial blower, core 0.0 Pa: flow loss mesh-only 0.787%, mesh + intake 3.000% [MODELED].
+- 180 mm radial blower, core 8.0 Pa: flow loss mesh-only 0.571%, mesh + intake 1.922% [MODELED].
+- 180 mm radial blower, core 20.0 Pa: flow loss mesh-only 0.426%, mesh + intake 1.280% [MODELED].
+Reading: with fin-stack-class core resistance the vent mesh is a small share of total pressure, so a clogged mesh matters mostly through the intake filter and through fan stall, not through the louvers themselves.
+
+### 1.3 Minimum fan speed that meets both exhaust targets, worst dust state (mesh + intake 30% clogged)
+Fan law noise delta 50 log10(r) relative to 100% speed [PUBLISHED rule of thumb]; absolute noise of each fan model is not modeled.
+
+| Fan | Core extra | Min speed ratio r [MODELED] | Flow at that speed | Noise vs 100% speed [DERIVED] | Headroom at 55 C exhaust, 100% speed [MODELED] |
+|---|---|---|---|---|---|
+| 180 mm axial | 0.0 Pa | 0.3988 | 11.934 L/s | -19.96 dB | 1097.7 W |
+| 180 mm axial | 8.0 Pa | 0.7104 | 11.934 L/s | -7.42 dB | 594.6 W |
+| 180 mm axial | 20.0 Pa | not reachable at 100% speed | 11.797 L/s | n/a | 415.2 W |
+| 200 mm axial | 0.0 Pa | 0.3433 | 11.934 L/s | -23.22 dB | 1286.8 W |
+| 200 mm axial | 8.0 Pa | 0.6307 | 11.934 L/s | -10.01 dB | 671.0 W |
+| 200 mm axial | 20.0 Pa | 0.9043 | 11.934 L/s | -2.19 dB | 464.9 W |
+| 180 mm radial blower | 0.0 Pa | 0.3360 | 11.934 L/s | -23.68 dB | 1265.5 W |
+| 180 mm radial blower | 8.0 Pa | 0.4267 | 11.934 L/s | -18.50 dB | 990.8 W |
+| 180 mm radial blower | 20.0 Pa | 0.5345 | 11.934 L/s | -13.60 dB | 788.3 W |
+
+### 1.4 Fit stack: does the fan physically fit
+Hex inner flat-to-flat 289.4 mm, apothem 144.72 mm [DERIVED]. Cartridge depth 12.0 mm [ASSUMED].
+Component zone height available below the ceiling plenum: 70.50 mm above inner floor [DERIVED]. Center plenum gap above it at 12 deg: 10.00 mm [DERIVED], too thin for any fan, so the fan must live inside the component zone.
+Stack heights [ASSUMED]: board standoff 5.0, PCB 1.6, package 3.0, cold plate/base 6.0, fin stack 25.0 mm.
+- 180 mm axial: stack 65.6 mm vs 70.50 mm available, slack +4.90 mm [DERIVED] (inside target); square frame corner to cartridge face gap +5.45 mm, round shroud ring gap +42.72 mm [DERIVED].
+- 200 mm axial: stack 70.6 mm vs 70.50 mm available, slack -0.10 mm [DERIVED] (outside target); square frame corner to cartridge face gap -8.70 mm, round shroud ring gap +32.72 mm [DERIVED].
+- 180 mm radial blower: stack 80.6 mm vs 70.50 mm available, slack -10.10 mm [DERIVED] (outside target); square frame corner to cartridge face gap +5.45 mm, round shroud ring gap +42.72 mm [DERIVED].
+
+### 1.5 420 W transient buffer
+Spike 70 W above 350 W for 30 s [ASSUMED] into a 1.2 kg aluminum heat-spreading mass [ASSUMED], cp 897 J/kgK [PUBLISHED, aluminum]: 2100 J gives 1.951 K rise [DERIVED]. Internal air volume about 8.76 L [DERIVED] swaps in 0.448 s at mid-case flow [DERIVED], so the air path follows load in well under a second and the spike is a metal-temperature event, not an airflow event.
+
+### 1.6 Top Qi pad thermal isolation (pad <= 38.0 C while plenum is 45-55 C)
+Model: plenum air film h 15 W/m2K [ASSUMED] -> liner -> insulation -> top skin -> pad surface node; surface loses heat to room at h_top 5 W/m2K with a phone on the pad (blanketed, low convection) [ASSUMED]; pad area 80 cm^2 [ASSUMED]; Qi transmitter loss from 70% efficiency [ASSUMED], 50% of that loss reaches the surface node [ASSUMED]; layer conductivities [ASSUMED, aerogel blanket value from the low end of commonly listed data, to be confirmed on the actual part]. Qi power levels: 0 W, 5 W, 15 W (15 W is the Qi extended power class headline [PUBLISHED]).
+
+| Stack | Plenum C | Qi 0 W pad temp [MODELED] | Qi 5 W pad temp [MODELED] | Qi 15 W pad temp [MODELED] | Added center thickness [DERIVED] |
+|---|---|---|---|---|---|
+| A: liner + skin only | 45.0 | 38.95 C (outside target) | 47.05 C (outside target) | 63.25 C (outside target) | 0.0 mm |
+| A: liner + skin only | 50.0 | 42.44 C (outside target) | 50.54 C (outside target) | 66.74 C (outside target) | 0.0 mm |
+| A: liner + skin only | 55.0 | 45.93 C (outside target) | 54.03 C (outside target) | 70.22 C (outside target) | 0.0 mm |
+| B: + 3.0 mm foam, k 0.035 | 45.0 | 35.74 C (inside target) | 48.14 C (outside target) | 72.94 C (outside target) | 3.0 mm |
+| B: + 3.0 mm foam, k 0.035 | 50.0 | 38.43 C (outside target) | 50.83 C (outside target) | 75.63 C (outside target) | 3.0 mm |
+| B: + 3.0 mm foam, k 0.035 | 55.0 | 41.11 C (outside target) | 53.51 C (outside target) | 78.31 C (outside target) | 3.0 mm |
+| C: + 3.0 mm aerogel blanket, k 0.020 | 45.0 | 34.16 C (inside target) | 48.68 C (outside target) | 77.71 C (outside target) | 3.0 mm |
+| C: + 3.0 mm aerogel blanket, k 0.020 | 50.0 | 36.45 C (inside target) | 50.97 C (outside target) | 80.00 C (outside target) | 3.0 mm |
+| C: + 3.0 mm aerogel blanket, k 0.020 | 55.0 | 38.74 C (outside target) | 53.26 C (outside target) | 82.29 C (outside target) | 3.0 mm |
+| D: + 6.0 mm aerogel blanket, k 0.020 | 45.0 | 31.82 C (inside target) | 49.47 C (outside target) | 84.78 C (outside target) | 6.0 mm |
+| D: + 6.0 mm aerogel blanket, k 0.020 | 50.0 | 33.52 C (inside target) | 51.18 C (outside target) | 86.49 C (outside target) | 6.0 mm |
+| D: + 6.0 mm aerogel blanket, k 0.020 | 55.0 | 35.23 C (inside target) | 52.88 C (outside target) | 88.19 C (outside target) | 6.0 mm |
+
+Add a lateral heat spreader (thin graphite-class sheet extending past the coil to a perimeter fin ring) as a fix for the Qi self-heating term: effective dissipating area 3.0x the pad [ASSUMED], same h_top.
+
+| Stack with spreader | Plenum C | Qi 5 W pad temp [MODELED] | Qi 15 W pad temp [MODELED] |
+|---|---|---|---|
+| C: + 3.0 mm aerogel blanket, k 0.020 + spreader | 45.0 | 36.36 C (inside target) | 50.29 C (outside target) |
+| C: + 3.0 mm aerogel blanket, k 0.020 + spreader | 55.0 | 38.56 C (outside target) | 52.49 C (outside target) |
+| D: + 6.0 mm aerogel blanket, k 0.020 + spreader | 45.0 | 35.56 C (inside target) | 50.79 C (outside target) |
+| D: + 6.0 mm aerogel blanket, k 0.020 + spreader | 55.0 | 37.03 C (inside target) | 52.26 C (outside target) |
+Reading: the plenum-to-pad path is fixable with a thin barrier; the pad's own Qi loss heat with a blanketed surface is the larger term and decides the charge-rate ceiling for the 38.0 C target.
+Qi hazard check: any metal (brushed aluminum collar, screws, foil-faced aerogel) inside the coil footprint heats by eddy current and cuts efficiency; keep the barrier non-metallic and the pad center free of metal [PUBLISHED general Qi practice]. Center gap shrinks by the added thickness: 12 deg center gap 10.00 mm -> 7.00 mm with +3.0 mm [DERIVED].
+
+### 1.7 Pop-out vent cartridge: gasket, magnet retention, leakage, rattle
+Cartridge window 170.0 x 82.83 mm [DERIVED]; gasket perimeter 505.6 mm, width 5.0 mm, free thickness 2.0 mm, area 2528 mm^2 [DERIVED/ASSUMED]; cartridge mass 110 g [ASSUMED]. Closed-cell silicone foam stress at 25% compression [ASSUMED]: soft 8 kPa, medium 20 kPa, firm 45 kPa. Magnet contact pull 6.0 N each against steel strike plates [ASSUMED]; magnets sit on hard-stop bosses so gasket compression is fixed by geometry.
+
+| Gasket | Gasket reaction at 25% [DERIVED] | Magnets | Magnet clamp [DERIVED] | Net retention [DERIVED] | Pull-out within 10-25 N user band | Free-floating natural frequency [DERIVED] |
+|---|---|---|---|---|---|---|
+| soft 8 kPa | 20.23 N | 4 | 24.0 N | +3.77 N | outside target | 96.5 Hz |
+| soft 8 kPa | 20.23 N | 8 | 48.0 N | +27.77 N | outside target | 96.5 Hz |
+| soft 8 kPa | 20.23 N | 12 | 72.0 N | +51.77 N | outside target | 96.5 Hz |
+| medium 20 kPa | 50.56 N | 4 | 24.0 N | -26.56 N | outside target | 152.6 Hz |
+| medium 20 kPa | 50.56 N | 8 | 48.0 N | -2.56 N | outside target | 152.6 Hz |
+| medium 20 kPa | 50.56 N | 12 | 72.0 N | +21.44 N | inside target | 152.6 Hz |
+| firm 45 kPa | 113.77 N | 4 | 24.0 N | -89.77 N | outside target | 228.9 Hz |
+| firm 45 kPa | 113.77 N | 8 | 48.0 N | -65.77 N | outside target | 228.9 Hz |
+| firm 45 kPa | 113.77 N | 12 | 72.0 N | -41.77 N | outside target | 228.9 Hz |
+Search for a net retention window of 10-25 N (magnet pull 4.0, 5.0 or 6.0 N each, even counts 4 to 16) [DERIVED from assumed pulls]:
+- soft 8 kPa (gasket reaction 20.23 N): 8 x 4.0 N = net 11.77 N; 10 x 4.0 N = net 19.77 N; 8 x 5.0 N = net 19.77 N; 6 x 6.0 N = net 15.77 N.
+- medium 20 kPa (gasket reaction 50.56 N): 16 x 4.0 N = net 13.44 N; 14 x 5.0 N = net 19.44 N; 12 x 6.0 N = net 21.44 N.
+Blade-pass frequency, 7 blades [ASSUMED], at 100% reference speed 1000 rpm [ASSUMED]: 116.7 Hz; across 50-100% speed 58.3 to 116.7 Hz, 2nd harmonic 116.7 to 233.3 Hz [DERIVED].
+Transmissibility if the cartridge floats on the gasket (damping ratio 0.1 [ASSUMED]), worst over the blade-pass range:
+- soft 8 kPa: fn 96.5 Hz, worst transmissibility 5.11 [MODELED].
+- medium 20 kPa: fn 152.6 Hz, worst transmissibility 5.12 [MODELED].
+- firm 45 kPa: fn 228.9 Hz, worst transmissibility 5.12 [MODELED].
+Preloaded case: cartridge pinned on hard-stop bosses by net retention force; separation only if dynamic force exceeds the net preload. Dynamic force at 0.5 g [ASSUMED] = 0.539 N, weight 1.079 N [DERIVED]. Preload ratio (net / dynamic):
+- soft 8 kPa, 8 magnets: net +27.77 N, ratio 51.5 [DERIVED].
+- soft 8 kPa, 12 magnets: net +51.77 N, ratio 96.0 [DERIVED].
+- medium 20 kPa, 8 magnets: net -2.56 N, ratio -4.8 [DERIVED].
+- medium 20 kPa, 12 magnets: net +21.44 N, ratio 39.7 [DERIVED].
+- firm 45 kPa, 8 magnets: net -65.77 N, ratio -121.9 [DERIVED].
+- firm 45 kPa, 12 magnets: net -41.77 N, ratio -77.4 [DERIVED].
+Transport shock: 50 g [ASSUMED] on a 110 g cartridge is 53.9 N [DERIVED]; 8 magnets on soft gasket net 27.8 N, so a shipped unit needs the keyed boss walls (shear) plus a shipping tab, not magnets alone.
+
+Leakage: orifice flow through a perimeter gap g, Cd 0.6 [ASSUMED], across the louver-plus-mesh pressure at 350 W of this wall:
+- gap 0.10 mm: leak area 0.506 cm^2, leak 0.0211 L/s = 0.635% of this wall's 3.315 L/s at 0.2808 Pa [MODELED].
+- gap 0.25 mm: leak area 1.264 cm^2, leak 0.0527 L/s = 1.589% of this wall's 3.315 L/s at 0.2808 Pa [MODELED].
+- gap 0.50 mm: leak area 2.528 cm^2, leak 0.1053 L/s = 3.177% of this wall's 3.315 L/s at 0.2808 Pa [MODELED].
+- gap 1.00 mm: leak area 5.056 cm^2, leak 0.2106 L/s = 6.354% of this wall's 3.315 L/s at 0.2808 Pa [MODELED].
+Reading: on exhaust walls a gasket leak only short-circuits the louver (outflow while running); the dust-bypass risk sits at the INTAKE filter and the front lower-band intake, where the same gasket and keyed-boss design should be reused.
+
+## LOOP 2 - Symmetrical center-stick ring controller (Tank and Morph): human factors and mechanical stress
+Inputs [ASSUMED unless noted]: thumb width 18.0 to 26.0 mm (from the brief's 5th to 95th percentile range); stick cap diameter 17.0 mm; cap center travel at full tilt 5.0 mm; stick-to-wall clearance 1.0 mm; thumb placement offset from stick center 2.0 mm; ring button diameter 9.0 mm; 8 buttons on the ring circle.
+
+### 2.1 Mechanical interference: does the stick fit its own well and collar
+- as stated (28 mm sweep clearance, cap 17.0, travel 5.0): required sweep diameter 29.0 mm vs 28.0 mm stated (outside target); collar OD needed with 2.0 mm wall 33.0 mm vs 30.0 to 32.0 mm stated (outside target) [DERIVED].
+- cap 16.0 mm, travel limited to 4.5 mm: required sweep diameter 27.0 mm vs 28.0 mm stated (inside target); collar OD needed with 2.0 mm wall 31.0 mm vs 30.0 to 32.0 mm stated (inside target) [DERIVED].
+
+
+### 2.2 Thumb flank reach vs ring inner edge (XL thumbs) and thumb travel to the ring (small thumbs)
+Model: flesh reach radius at button height = cap travel + placement offset + thumb half-width; button inner edge radius = ring radius - button radius [DERIVED geometry]. Thumb pad reach to a button center for a resting thumb: 24.0 mm at 18.0 mm width rising linearly to 30.0 mm at 26.0 mm width [ASSUMED]. Flank load share: 30% of thumb force at full overlap, scaling with overlap/(half width) [ASSUMED]. Hard-play thumb force 500 gf and a 1000 gf peak [ASSUMED]; lowest dome 65 gf [PUBLISHED target from the spec]; accidental-force target <= 50% of the lowest dome [ASSUMED].
+
+| Ring diameter | Button dia | Width mm | Overlap [DERIVED] | Accidental force at 500 gf | at 1000 gf | Target (<= 32.5 gf at 1000 gf) | Reach margin to button center [DERIVED] |
+|---|---|---|---|---|---|---|---|
+| 46.0 | 9.0 | 18.0 | -2.50 mm | 0.00 gf | 0.00 gf | inside target | +1.00 mm |
+| 46.0 | 9.0 | 22.0 | -0.50 mm | 0.00 gf | 0.00 gf | inside target | +4.00 mm |
+| 46.0 | 9.0 | 26.0 | +1.50 mm | 17.31 gf | 34.62 gf | outside target | +7.00 mm |
+| 49.0 | 9.0 | 18.0 | -4.00 mm | 0.00 gf | 0.00 gf | inside target | -0.50 mm |
+| 49.0 | 9.0 | 22.0 | -2.00 mm | 0.00 gf | 0.00 gf | inside target | +2.50 mm |
+| 49.0 | 9.0 | 26.0 | +0.00 mm | 0.00 gf | 0.00 gf | inside target | +5.50 mm |
+| 52.0 | 9.0 | 18.0 | -5.50 mm | 0.00 gf | 0.00 gf | inside target | -2.00 mm |
+| 52.0 | 9.0 | 22.0 | -3.50 mm | 0.00 gf | 0.00 gf | inside target | +1.00 mm |
+| 52.0 | 9.0 | 26.0 | -1.50 mm | 0.00 gf | 0.00 gf | inside target | +4.00 mm |
+| 49.0 | 8.0 | 18.0 | -4.50 mm | 0.00 gf | 0.00 gf | inside target | -0.50 mm |
+| 49.0 | 8.0 | 22.0 | -2.50 mm | 0.00 gf | 0.00 gf | inside target | +2.50 mm |
+| 49.0 | 8.0 | 26.0 | -0.50 mm | 0.00 gf | 0.00 gf | inside target | +5.50 mm |
+| 50.0 | 8.0 | 18.0 | -5.00 mm | 0.00 gf | 0.00 gf | inside target | -1.00 mm |
+| 50.0 | 8.0 | 22.0 | -3.00 mm | 0.00 gf | 0.00 gf | inside target | +2.00 mm |
+| 50.0 | 8.0 | 26.0 | -1.00 mm | 0.00 gf | 0.00 gf | inside target | +5.00 mm |
+
+### 2.3 Ring-size window: XL clearance vs small-thumb reach (iteration)
+Both margins move with ring diameter D by equal and opposite amounts: XL clearance = D/2 - db/2 - (travel + 2.0 + 13.0); small-thumb reach margin = 24.0 - D/2. Their sum does not depend on D, so ring diameter alone cannot buy both:
+- travel 5.0 mm, button 9.0 mm: margin sum -0.50 mm; equal split at ring 48.50 mm gives -0.250 mm each [DERIVED].
+- travel 5.0 mm, button 8.0 mm: margin sum +0.00 mm; equal split at ring 48.00 mm gives +0.000 mm each [DERIVED].
+- travel 4.5 mm, button 8.0 mm: margin sum +0.50 mm; equal split at ring 47.50 mm gives +0.250 mm each [DERIVED].
+- travel 4.5 mm, button 7.0 mm: margin sum +1.00 mm; equal split at ring 47.00 mm gives +0.500 mm each [DERIVED].
+Grid search over ring 44.0 to 56.0 mm (step 0.5), button 7.0 to 11.0 mm (step 0.5), travel 5.0 or 4.5 mm: combinations with both margins >= 0.0 mm: 21; combinations with XL clearance >= 0.5 mm and small reach margin >= 2.0 mm: 0 [MODELED].
+Reading: the window is a knife edge. A single fixed ring serves both thumb ends only with zero or fractions of a millimeter of margin; the margin has to come from somewhere other than ring diameter: shorter stick travel, smaller buttons, a tighter thumb-offset spread, or a size-adaptive part (swappable cap height and collar skirt tied to the S/M/L sleeve kit) on the one faceplate.
+
+Candidates scored with the same model (XL 26.0 mm at 1000 gf peak; small 18.0 mm for reach):
+- ring 46.0, button 9.0, travel 5.0: XL overlap +1.50 mm, accidental force 34.62 gf (outside target), small-thumb reach margin +1.00 mm (inside target at 0.0, outside target at 2.0) [MODELED].
+- ring 49.0, button 9.0, travel 5.0: XL overlap +0.00 mm, accidental force 0.00 gf (inside target), small-thumb reach margin -0.50 mm (outside target at 0.0, outside target at 2.0) [MODELED].
+- ring 48.0, button 8.0, travel 5.0 (equal split): XL overlap +0.00 mm, accidental force 0.00 gf (inside target), small-thumb reach margin +0.00 mm (inside target at 0.0, outside target at 2.0) [MODELED].
+- ring 47.5, button 8.0, travel 4.5, cap 16.0: XL overlap -0.25 mm, accidental force 0.00 gf (inside target), small-thumb reach margin +0.25 mm (inside target at 0.0, outside target at 2.0) [MODELED].
+- ring 47.5, button 8.0, travel 4.5, buttons recessed 2.0 mm below the collar plane: XL overlap -0.25 mm, accidental force 0.00 gf (inside target), small-thumb reach margin +0.25 mm (inside target at 0.0, outside target at 2.0) [MODELED].
+Recess effect (halving the flank share) is an [ASSUMED] factor to be replaced by a thumb-mold test.
+
+### 2.4 Dome force, over-travel and debounce margin
+- dome 65.0 gf: margin vs 32.5 gf accidental target +32.5 gf; vs modeled flank force at ring 46.0 / button 9.0 / XL 1000 gf (34.62 gf) +30.4 gf [DERIVED].
+- dome 72.5 gf: margin vs 32.5 gf accidental target +40.0 gf; vs modeled flank force at ring 46.0 / button 9.0 / XL 1000 gf (34.62 gf) +37.9 gf [DERIVED].
+- dome 80.0 gf: margin vs 32.5 gf accidental target +47.5 gf; vs modeled flank force at ring 46.0 / button 9.0 / XL 1000 gf (34.62 gf) +45.4 gf [DERIVED].
+Dome force tolerance of +/-20% [ASSUMED] puts a 65.0 gf nominal dome at 52.0 gf worst case; use 72.5 to 80.0 gf on the four cardinal buttons if XL flank overlap cannot be removed geometrically, and keep the lower diagonal buttons lower in height rather than higher in force.
+
+### 2.5 Morph flush magnetic center seam: drop and play loads
+Half mass 260 g, drop height 1.0 m onto hard floor, shell crush distance 2.0 mm [ASSUMED]: impact speed 4.429 m/s, deceleration 4903 m/s^2 = 500 g, inertial seam load of one half 1275 N [DERIVED].
+Magnets only: 4 magnets at 12.0 N each [ASSUMED], friction mu 0.3 [ASSUMED]: shear capacity 14.4 N, tension capacity 48.0 N [DERIVED] vs 1275 N: outside target; ratio 0.0113 [DERIVED].
+Alignment pins: steel dowel 2.0 mm, glass-filled nylon boss 4.0 mm deep, bearing allowable 60 MPa [ASSUMED]: 480 N per pin (plastic bearing governs; dowel shear 725 N at 400 MPa yield [ASSUMED]) [DERIVED].
+- 2 pins: 960 N shear, safety factor 0.75 vs drop inertia [DERIVED] (outside target at SF 1.5).
+- 4 pins: 1920 N shear, safety factor 1.51 vs drop inertia [DERIVED] (inside target at SF 1.5).
+- 6 pins: 2880 N shear, safety factor 2.26 vs drop inertia [DERIVED] (inside target at SF 1.5).
+Play loads: prying moment 1.5 N m [ASSUMED] across a 100 mm seam; peel about one edge resisted by 4 magnets at 20/40/60/80 mm: 2.40 N m [DERIVED], margin 1.60x (inside target at 1.5x).
+Rebound tension on the seam, restitution 0.3 [ASSUMED]: 382 N vs magnet-only tension 48 N (outside target); two bayonet hooks at 480 N each give 960 N, SF 2.51 (inside target at SF 1.5) [DERIVED].
+Pin clearance 0.15 mm [ASSUMED] gives a straight pin seam wobble of 0.15 mm at the seam; tapered (conical) pins pulled in by the magnets seat to zero slop and keep the seam flush under play [DERIVED reasoning, to be tested].
+
+### 2.6 Telescoping 3-click grip vs snap-on sleeve durability
+Telescoping slide: running clearance 0.10 mm, engagement 30 mm, grip lever 100 mm [ASSUMED]: tip wobble 0.333 mm [DERIVED]. Engagement to hold wobble under 0.20 mm with 0.10 mm clearance: 50.0 mm [DERIVED].
+Prying moment 2.0 N m [ASSUMED] gives a contact couple force 66.7 N on a 20 x 3 mm bearing patch = 1.111 MPa [DERIVED]; low stress, wear and tolerance stack (not strength) govern.
+Detent hold 15 N vs accidental pull 10 N and release comfort limit 25 N [ASSUMED]: hold margin 1.50x (inside target for 1.5x to release limit).
+Cycle count: 3 adjustments per day for 5 years [ASSUMED] = 5475 cycles [DERIVED] vs 10,000 cycle design target [ASSUMED]: ratio 1.83x.
+Snap-on sleeve hook: standard cantilever strain 1.5 t y / L^2 [PUBLISHED], t 1.2 mm, L 8.0 mm, deflection 0.8 mm [ASSUMED]: strain 2.250%; allowable for a tough nylon-class resin 4.0% and for ABS-class 2.0% [ASSUMED guide values].
+- hook length 8.0 mm: strain 2.250% (outside target at the ABS-class 2.0% limit, inside target at the nylon-class 4.0% limit) [DERIVED].
+- hook length 10.0 mm: strain 1.440% (inside target at the ABS-class 2.0% limit, inside target at the nylon-class 4.0% limit) [DERIVED].
+- hook length 12.0 mm: strain 1.000% (inside target at the ABS-class 2.0% limit, inside target at the nylon-class 4.0% limit) [DERIVED].
+
+## LOOP 3 - Trackless magnetic split keyboard and companion folding screen: tip-over, friction, contacts
+Screen panel 270 x 190 mm [ASSUMED], tabletop kickstand mode, screen leaning back by alpha from vertical, bottom edge on the desk at x = 0 (x positive toward the player), kickstand leg 130.0 mm attached 0.55 of the way up the back [ASSUMED]. Masses [ASSUMED]: screen 0.62 kg, each Morph half 0.26 kg, keyboard both halves 0.40 kg.
+Halves docked on the side rails: center of mass 35.0 mm in front of the screen plane, 80.0 mm high [ASSUMED]. Keyboard docked on the bottom rail lying on the desk: center of mass 110.0 mm in front, 8.0 mm high, front edge 220.0 mm out [ASSUMED]. Touch force 4.0 N horizontal at the top edge, horizontal component of a key press 0.6 N [ASSUMED]. Rear-tip target 8.0 N = 2x the touch force [DERIVED].
+
+### 3.1 Tip-over and sliding by configuration and lean angle
+
+| Lean alpha | Configuration | Mass [DERIVED] | CoG x / y | Rear tip force at top [DERIVED] | Forward pull force to tip [DERIVED] | Rear tip target (>= 8.0 N) | mu needed to resist 4.0 N slide [DERIVED] |
+|---|---|---|---|---|---|---|---|
+| 15 deg | screen only | 0.62 kg | -24.6 / 91.8 mm | 2.80 N | 0.81 N | outside target | 0.658 |
+| 15 deg | screen + 2 halves | 1.14 kg | -2.0 / 86.4 mm | 6.52 N | 0.12 N | outside target | 0.358 |
+| 15 deg | screen + halves + keyboard | 1.54 kg | +27.1 / 66.0 mm | 11.20 N | 15.87 N | inside target | 0.265 |
+| 25 deg | screen only | 0.62 kg | -40.1 / 86.1 mm | 3.29 N | 1.42 N | outside target | 0.658 |
+| 25 deg | screen + 2 halves | 1.14 kg | -10.4 / 83.3 mm | 7.97 N | 0.68 N | outside target | 0.358 |
+| 25 deg | screen + halves + keyboard | 1.54 kg | +20.8 / 63.8 mm | 13.51 N | 17.47 N | inside target | 0.265 |
+| 35 deg | screen only | 0.62 kg | -54.5 / 77.8 mm | 4.03 N | 2.13 N | outside target | 0.658 |
+| 35 deg | screen + 2 halves | 1.14 kg | -18.2 / 78.8 mm | 10.02 N | 1.31 N | inside target | 0.358 |
+| 35 deg | screen + halves + keyboard | 1.54 kg | +15.1 / 60.4 mm | 16.77 N | 19.88 N | inside target | 0.265 |
+Foot position behind the bottom edge: 15 deg -109.0 mm, 25 deg -133.2 mm, 35 deg -157.8 mm [DERIVED].
+
+### 3.2 Silicone grip-pad friction on glossy glass and wood
+Static friction coefficient of silicone pad on surface [ASSUMED, to be measured with a pull gauge]: clean glass 0.60, dusty glass 0.25, lacquered wood 0.45, oily wood 0.30, microfiber cloth 0.20. Required mu = slide force / (M g).
+- screen only, M 0.62 kg: weight 6.08 N; slide threshold at mu 0.60 3.65 N, 0.45 2.74 N, 0.30 1.82 N, 0.25 1.52 N, 0.20 1.22 N [DERIVED]; slide angle atan(mu) at 0.25: 14.04 deg [DERIVED].
+- screen + 2 halves, M 1.14 kg: weight 11.18 N; slide threshold at mu 0.60 6.71 N, 0.45 5.03 N, 0.30 3.35 N, 0.25 2.79 N, 0.20 2.24 N [DERIVED]; slide angle atan(mu) at 0.25: 14.04 deg [DERIVED].
+- screen + halves + keyboard, M 1.54 kg: weight 15.10 N; slide threshold at mu 0.60 9.06 N, 0.45 6.80 N, 0.30 4.53 N, 0.25 3.78 N, 0.20 3.02 N [DERIVED]; slide angle atan(mu) at 0.25: 14.04 deg [DERIVED].
+Single keyboard half alone (200 g, 0.6 N horizontal key push): mu needed 0.306 [DERIVED]. Dusty glass 0.25: outside target; microfiber 0.20: outside target; oily wood 0.30: outside target; lacquered wood 0.45: inside target; clean glass 0.60: inside target. Typing pushes are repeated and directional, so ratchet creep is expected on slick desks; a larger pad area does not raise Amontons friction, pad compound and a dust-wipe tolerant texture do.
+Fix pair: pad compound mu >= 0.50 on dusty glass is 1.63x the 0.306 the lightest half needs [DERIVED target, assumed push], with an underside micro-textured wipe-clean face; plus kickstand foot tips of the same compound.
+
+### 3.3 Handheld mass and rail magnet peel load
+Handheld with halves: 1.14 kg; with keyboard docked: 1.54 kg [DERIVED]. Published reference: Steam Deck LCD approx 669 g [PUBLISHED spec as recalled, verify before citing]; ratio 1.70x without keyboard. Comfort ceiling for hours of two-hand holding 0.90 kg [ASSUMED]: outside target at 1.14 kg. Mass budget to meet it: screen + both halves <= 0.90 kg means halves <= 140 g each at a 0.62 kg screen [DERIVED].
+Keyboard on the bottom rail, hanging when the assembly is lifted: weight 3.92 N, 3 g shake [ASSUMED] load 11.77 N vs rail magnet hold 30 N [ASSUMED]: margin 2.55x (inside target at 2x). Peel with a 60 mm lever: hang moment 0.235 N m, magnets must resist it at a 10.0 mm rail depth: 23.5 N tension [DERIVED].
+
+### 3.4 Pogo pins vs wireless contact: durability and latency
+Dock events: 4 per day for 5 years [ASSUMED] = 7300 cycles [DERIVED]. Pogo rating 100,000 cycles class [ASSUMED vendor-class, per part]: life ratio 13.7x. Contamination (sweat, lint, spilled drink) is the realistic failure, not wear; recess pogos 1.5 mm behind a keyed lip, 3 pin pairs for redundancy on power and 2 for data [ASSUMED].
+Latency: BLE shortest connection interval 7.5 ms [PUBLISHED, Bluetooth Core]; USB full speed frame 1.000 ms [PUBLISHED], high speed microframe 0.125 ms [PUBLISHED]. A wired pogo data path for the Morph halves gives 7.5x lower polling interval than the BLE minimum at full speed [DERIVED]; keep wireless only as a fallback when halves are used apart.
+Charging current: 2.0 A at 5.0 V = 10.0 W per controller [ASSUMED]; at a 3.0 A rating per pogo [ASSUMED] two power pairs give 6.0 A, margin 3.0x with one pair lost to contamination 1.5x [DERIVED].
+
+## LOOP 4 - Reusable multi-game solid-state cartridges: thermal, insertion life, write-protect, ESD, pull-out
+Cartridge body 60 x 45 x 8 mm [ASSUMED]; outer area 7080 mm^2 = 70.80 cm^2 [DERIVED]. Local air near the front slot 35.0 C [ASSUMED, 10 K above room]. Throttle onset at controller junction 85.0 C [ASSUMED]. Controller power: PCIe 4.0 NVMe-class sustained write 5.0 W, UFS-class 2.5 W [ASSUMED].
+Junction-to-shell resistance 3.0 K/W through a gap pad, junction heat capacity 0.8 J/K [ASSUMED].
+
+| Option | R shell-to-air [DERIVED/ASSUMED] | NVMe 5.0 W steady junction [MODELED] | UFS 2.5 W steady junction [MODELED] | NVMe time to 85.0 C [MODELED] |
+|---|---|---|---|---|
+| A: plastic shell, still air in sealed slot (h 6 W/m2K) | 23.54 K/W | 167.7 C (outside target) | 101.4 C (outside target) | 219.1 s |
+| B: aluminum shell, still air (h 10 W/m2K) | 14.12 K/W | 120.6 C (outside target) | 77.8 C (inside target) | 360.6 s |
+| C: aluminum shell + slot cage clamped to front plate (6.0 K/W) | 6.00 K/W | 80.0 C (inside target) | 57.5 C (inside target) | no throttle within 1800 s |
+| D: C + lower-band intake air over the front plate (4.0 K/W) | 4.00 K/W | 70.0 C (inside target) | 52.5 C (inside target) | no throttle within 1800 s |
+Install job lengths [DERIVED from assumed 2.0 GB/s write]: 100 GB = 50.0 s, 400 GB = 200.0 s. Compare with the time-to-throttle column.
+
+### 4.2 Insertion-cycle life
+Swaps: 4 per day for 5 years [ASSUMED] = 7300 [DERIVED]; target >= 10,000 [ASSUMED from the brief]. Published ratings used for comparison: SD card connector 10,000 insertions [PUBLISHED, SD Association]; M.2 edge connector typically 50 mating cycles [PUBLISHED class value, check per part].
+- bare M.2 slot: 50 cycles = 12.5 days at 4 per day (0.03 years) [DERIVED].
+- SD-class contact set: 10000 cycles = 2500.0 days at 4 per day (6.85 years) [DERIVED].
+Fix: put the wear on a replaceable console-side contact module (the serviceable-unit idea from PPA-FS-E) and give the cartridge a card-edge or blade contact set rated at least 10,000 cycles, with an internal bridge to the SSD or UFS part, so the 50-cycle M.2 interface is never the user-facing connector.
+
+### 4.3 Pull-out during a write (power-loss window)
+Pin-length sequencing: presence pin 1.0 mm shorter than data pins, extraction speed 100 mm/s [ASSUMED]: warning window 10.0 ms [DERIVED]. Cache that can be flushed in the window at 2000 MB/s: 20.0 MB; assumed write cache 64 MB needs 32.0 ms (outside target) [DERIVED].
+Fix: solenoid or cam latch that holds the cartridge until the console unmounts it (about 200 ms [ASSUMED]), plus pin sequencing for forced pulls, plus flush-on-idle every 250 ms [ASSUMED] so the dirty window is small.
+
+### 4.4 Physical write-protect for Read-Only Museum Saves
+NVMe has no standard physical write-protect pin; a namespace write-protect feature exists in the NVMe 1.4 specification [PUBLISHED] but it is a command, not a switch. A slider on the cartridge that drives a bridge-controller input is a firmware-enforced lock. UFS defines write-protect configuration [PUBLISHED, JEDEC UFS]. Options scored for how hard they are to defeat by accident:
+- Slider to bridge GPIO, bridge issues write-protect: lock lives in firmware; a bug or brownout could drop it.
+- Slider breaks the write-enable of a second small flash holding only Museum Saves (eMMC-class or SPI-class part with a WP# pin [PUBLISHED, common on such parts]): lock is a real pin level, independent of the main SSD.
+- Console also refuses Museum Save writes in software and keeps a hash list: second layer, not the lock.
+Recommendation from this loop: use the WP# pin of a small separate Museum Save flash on the cartridge, with the slider tied to that pin through a pull-up so a lost slider fails to write-protected.
+
+### 4.5 ESD on the exposed contacts
+IEC 61000-4-2 level 4 test levels: 8 kV contact, 15 kV air [PUBLISHED]; first-peak current at 8 kV is 30 A [PUBLISHED]. Air breakdown about 3 kV/mm [PUBLISHED approximation]: 15 kV needs about 5.0 mm to jump [DERIVED]. Design rule: a grounded shell lip within 1.0 mm of any signal contact so the arc strikes ground first, contacts recessed 1.5 mm behind the lip, long ground pin that mates first, and a TVS per high-speed line with low capacitance (PCIe 4.0 class budget about 0.3 pF per line [ASSUMED]).
+A 30 A pulse into a 10 V clamp dissipates about 300 W peak for a very short time [DERIVED]; the clamp must be near the connector so the pulse path inductance stays small.
+
+## LOOP 5 - Two-way PC tandem booster (USB4 / OCuLink): bandwidth, latency, power, ground loop, PN-3 headroom
+Links [PUBLISHED headline rates]: USB4 40.0 Gbps, USB4 Version 2.0 80.0 Gbps, PCIe 4.0 16.0 GT/s per lane with 128b/130b coding; OCuLink PCIe 4.0 x4 raw 64.0 Gbps. Usable x4 after coding: 63.015 Gbps [DERIVED].
+USB4 carries PCIe as a tunnel sharing the 40.0 Gbps link with display traffic; usable PCIe tunnel rate is commonly reported between 22 and 32 Gbps. Both are carried here as [ASSUMED] values: 22.0 Gbps and 32.0 Gbps. No specific figure above is claimed as a USB4 specification limit.
+
+### 5.1 Frame return payload (console renders, PC shows) vs link
+Uncompressed RGB frame traffic = width x height x bits per pixel x fps [DERIVED]. DSC visually lossless compression up to about 3:1 [PUBLISHED, VESA].
+
+| Mode | Raw Gbps [DERIVED] | with 3:1 [DERIVED] | USB4 PCIe tunnel, low share raw / compressed | USB4 PCIe tunnel, high share raw / compressed | OCuLink PCIe 4.0 x4 usable share raw / compressed |
+|---|---|---|---|---|---|
+| 1440p 165 Hz 8-bit | 14.598 | 4.866 | 66.4% (outside target) / 22.1% (inside target) | 45.6% (inside target) / 15.2% (inside target) | 23.2% (inside target) / 7.7% (inside target) |
+| 4K 60 Hz 8-bit | 11.944 | 3.981 | 54.3% (outside target) / 18.1% (inside target) | 37.3% (inside target) / 12.4% (inside target) | 19.0% (inside target) / 6.3% (inside target) |
+| 4K 120 Hz 8-bit | 23.888 | 7.963 | 108.6% (outside target) / 36.2% (inside target) | 74.6% (outside target) / 24.9% (inside target) | 37.9% (inside target) / 12.6% (inside target) |
+| 4K 120 Hz 10-bit | 29.860 | 9.953 | 135.7% (outside target) / 45.2% (inside target) | 93.3% (outside target) / 31.1% (inside target) | 47.4% (inside target) / 15.8% (inside target) |
+| 4K 240 Hz 8-bit | 47.776 | 15.925 | 217.2% (outside target) / 72.4% (outside target) | 149.3% (outside target) / 49.8% (inside target) | 75.8% (outside target) / 25.3% (inside target) |
+Share target <= 50% of the link [ASSUMED] so game data (textures, commands) has room. Serialization time of one 4K 8-bit frame:
+- USB4 PCIe tunnel, low: 9.048 ms vs 120 Hz frame period 8.333 ms (outside target at half a frame) [DERIVED].
+- USB4 PCIe tunnel, high: 6.221 ms vs 120 Hz frame period 8.333 ms (outside target at half a frame) [DERIVED].
+- OCuLink PCIe 4.0 x4 usable: 3.159 ms vs 120 Hz frame period 8.333 ms (inside target at half a frame) [DERIVED].
+
+### 5.2 Per-transaction latency amplification
+Added latency per synchronous round trip [ASSUMED]: tunneled USB4 10.0 us, native OCuLink 1.0 us. Budget: 10% of a 120 Hz frame = 833.3 us [DERIVED]. Sync round trips per frame that fit: USB4 83.3, OCuLink 833.3. A remote-GPU driver that waits on many small replies stalls on USB4 first; batch commands and keep the return path one-way.
+
+### 5.3 Power and ground loop
+USB Power Delivery 3.1 EPR tops at 48 V x 5 A = 240 W [PUBLISHED, DERIVED]. A 350 W console cannot be fed by one cable; 'PC lends power to console' is a top-up of at most 240 W and typically 100 W or less on real PC ports [ASSUMED]. OCuLink carries no bus power; separate supply required. Flow direction must be negotiated so two sources never back-feed.
+Class II (double-insulated) bricks leave the output side floating about half mains through Y capacitors [PUBLISHED effect]: 120 V RMS mains gives about 60.0 V RMS on a floating chassis [DERIVED, equal capacitors]. Plugging into a grounded PC discharges Y-cap energy: 7.92 uJ per event for a 2.2 nF capacitor [ASSUMED] at peak 84.9 V [DERIVED]. Small but repeated at the highest-speed pins.
+Fix set: (1) console and PC both on three-prong grounded supplies so both chassis share protective earth; (2) shell-first connector contact (shell of USB-C mates before pins) [PUBLISHED connector geometry]; (3) TVS on every high-speed line at the port; (4) a rule that bus power direction is off at connect and enabled only after link training; (5) a common-mode choke only on low-speed sideband lines, never on the multi-gigabit pairs.
+OCuLink is not specified for hot plug in common practice [ASSUMED]: keep the console port power-down-before-connect for OCuLink and hot-plug only for USB4.
+
+### 5.4 Pro-tier PN-3 liquid-block headroom (lowest pump class only)
+- 180 mm axial, dense radiator-class core 20.0 Pa: heat the air path can carry at 55.0 C exhaust: 424.4 W clean, 415.2 W with 30% mesh and intake clogging; vs 420 W transient (outside target) [MODELED].
+- 200 mm axial, dense radiator-class core 20.0 Pa: heat the air path can carry at 55.0 C exhaust: 474.9 W clean, 464.9 W with 30% mesh and intake clogging; vs 420 W transient (inside target) [MODELED].
+Coolant for a 250 W die load [ASSUMED] with a 5 K coolant rise: 11.96 g/s = 0.717 L/min of water [DERIVED, cp 4182 J/kgK PUBLISHED]. Die area 300 mm^2 [ASSUMED]: heat flux 83.3 W/cm^2 [DERIVED]. Cold plate resistance 0.08 K/W [ASSUMED]: die-to-coolant rise 20.0 K [DERIVED].
+The liquid block changes where the heat enters the loop, not how much heat the air exhaust must carry; the chassis airflow limit in Loop 1 still sets the sustained watts. A radiator in the air path adds the core pressure drop used in Loop 1's dense case.
+
+## LOOP 6 - Legacy converters, One-Last-Boot archive and Heirloom Trophy Vault
+
+### 6.1 Voltage domains and level shifting
+Retro supply voltage by media. Cartridge families (NES, SNES, Game Boy, Genesis class) run from 5.0 V [PUBLISHED, widely documented]. Memory cards are carried at [ASSUMED] nominal values that must be measured on a sacrificial card before any design freeze: PS1/PS2 class 3.3 V, N64 Controller Pak class 3.3 V, Dreamcast VMU class 3.3 V.
+
+| Media | Vdd | Input high threshold, 0.7 Vdd CMOS [DERIVED] | 3.3 V host high [ASSUMED 3.3] vs threshold | 1.8 V host high vs threshold | 5.0 V into a 3.3 V part over abs max (Vdd + 0.3 V [ASSUMED]) |
+|---|---|---|---|---|---|
+| 5 V cartridge family | 5.0 V | 3.50 V | -0.20 V (outside target) | -1.70 V (outside target) | not applicable |
+| 3.3 V memory card family | 3.3 V | 2.31 V | +0.99 V (inside target) | -0.51 V (outside target) | +1.40 V over |
+TTL-threshold 5 V parts accept 2.0 V highs [PUBLISHED], so some 5 V carts read a 3.3 V host fine while CMOS-threshold ones do not; the console cannot know which, so it translates every line.
+Fix (ordered power-up): keyed shell by family so a 3.3 V card never mates a 5 V adapter; adapter-ID resistor read through a 1.0 mA current-limited probe before any rail; rail off by default; load switch with current limit and soft start; level translators held in high impedance until the rail is good plus 10.0 ms; ground-first connector pins; all lines clamped with TVS.
+Soft-start inrush on a 10 uF card [ASSUMED] ramping 3.3 V in 5 ms: 6.6 mA [DERIVED], far under a 100 mA limit [ASSUMED].
+
+### 6.2 Hardware write-blocking during the one-last-boot read
+The host micro-controller must never be the only thing between a card and a write. Hardware gate: a small logic device (CPLD class) sits in the data path and decodes the command byte; on a write command it forces the data-out line to high impedance with a pull-up so the card sees idle bytes. Community documentation of the PS1-class card protocol lists read 0x52 and write 0x57 after the 0x81 access byte [PUBLISHED community documentation; verify on a sacrificial card].
+Timing: at a 250 kHz card clock a byte takes 32.0 us [DERIVED]; a 5 ns [ASSUMED] gate decision is 6400x faster than one byte. The write command is cut off before its address byte completes.
+For cartridges the gate is simpler: the write-enable and chip-select-for-write lines run through a tri-state buffer whose enable is wired to archive mode in hardware and defaults to disabled; battery-backed save RAM is read with write lines held inactive.
+Insertion and removal: card-detect switch before power; no power applied until card-detect has been stable for 50 ms [ASSUMED]; user prompt to remove only after power is dropped. Brownout while a card is powered is the remaining write risk, hence the gate also blocks on low supply.
+
+### 6.3 Read integrity on aging media
+PS1-class card layout: 128 KiB, frames of 128 bytes, one-byte XOR checksum per frame [PUBLISHED community documentation]. A one-byte XOR misses 1 in 256 random corruptions = 0.3906% [DERIVED].
+Per-frame read error chance 0.001 [ASSUMED], 1024 frames: single read, expected undetected bad frames per image 0.00400; two full reads compared plus a whole-image SHA-256 hash: an undetected error needs identical corruption in both reads, chance per frame about 3.91e-09, per image 4.00e-06 [DERIVED].
+Read policy: at least two full passes compared, a third pass on any mismatched frame, never more than 5 passes [ASSUMED] to limit stress on weak cells; stop and report on a stuck frame rather than retrying forever; keep the raw image and the hash together; write the image only to the console or cartridge, never back to the source.
+
+### 6.4 Heirloom Trophy Vault: parsing and provenance
+Save-file parsers run on untrusted files: memory-safe language or a sandbox process, bounded sizes, no execution of save content. Museum Save provenance record: SHA-256 of the raw image, source family, read date, tool version, pass count. Original in-game dates are only present in some formats (directory timestamps exist in some memory-card layouts and not in others [ASSUMED, verify per format]); where no date exists the vault shows 'date not recorded' instead of inventing one.
+Online sharing label: 'archived from original media' rather than a verified-achievement mark, because a save can be edited before archiving and the console cannot prove otherwise.
+
+### 6.5 U.S. legal boundary checklist (clean-room; for counsel to confirm, not legal advice)
+- No bundled BIOS, ROMs or firmware images of third parties: ship clean-room firmware only.
+- Owner-supplied media only: archive reads the owner's own card, cartridge or unencrypted disc.
+- No bypass of access controls on encrypted modern media: 17 U.S.C. section 1201 anti-circumvention provision [PUBLISHED statute]; leave encrypted optical formats out of the reader.
+- No third-party trademarks as product names or on the case: use descriptive compatibility wording in the manual only.
+- Saves are the owner's data; games are copies of owner media: one-time archive flow, no sharing of game images over the online profile.
+- Online profile shares trophy metadata only: no game or save file upload.
+Section 117 backup-copy provisions for computer programs [PUBLISHED statute] and the exemption process for preservation are fact-specific and contested; counsel to confirm before marketing the archive feature.
+
+## LOOP 7 - Cross-subsystem combinations and leftovers to watch
+Combination improvements found across Loops 1 to 6, each with the number that supports it:
+- Silicone perimeter gasket + keyed alignment bosses + hard-stop magnet seating on vent cartridges, reused on the intake filter: Floating cartridge on a soft gasket has fn 96.5 Hz, in the blade-pass range; hard-stop preload with 8 magnets leaves net 27.8 N vs a 0.5 g dynamic force of 0.539 N [MODELED/DERIVED].
+- Aerogel-class strip under the Qi pad plus a lateral spreader outside the coil: Plenum 55.0 C, 3.0 mm aerogel, Qi 0 W: 38.74 C; Qi 5 W without spreader 53.26 C vs with spreader 38.56 C [MODELED].
+- Hardware write-gate in the Legacy Memory Card Hub with default-off write lines and low-supply block: Removes the firmware-bug path to a card write; gate decision is far faster than one byte time [DERIVED].
+- Magnet + tapered alignment pins + two bayonet hooks on the Morph seam: Magnet-only shear 14.4 N vs 1275 N drop inertia (ratio 0.0113); 4 pins at 480 N each plus hooks give shear SF 1.51 [DERIVED]; two bayonet hooks add tension retention.
+- Cartridge shell clamped to the front plate and cooled by the lower-band intake of the solid front wall: Uses the intake the 5-wall layout already keeps on the front face; steady NVMe junction falls from the sealed-plastic case [MODELED, Loop 4].
+- Pogo data + power on Morph halves and screen rails, wireless only as fallback: 1.0 ms full-speed frame vs 7.5 ms shortest BLE interval [PUBLISHED], 7.5x [DERIVED].
+- Pad compound mu >= 0.50 on keyboard halves, screen feet and kickstand tips: A single 0.20 kg half needs mu 0.306 [DERIVED] at a 0.6 N horizontal key push [ASSUMED]; compound target 0.50 plus wipe-clean texture.
+
+### 7.1 Cross-loop conflicts caught
+- Height budget: center plenum gap at 12 deg is 10.00 mm; adding the 3.0 mm aerogel strip under the Qi pad leaves 7.00 mm [DERIVED]; the fan lives in the 70.50 mm component zone, not the ceiling plenum.
+- A 200 mm axial fan raises flow and pressure over 180 mm by factors 1.3717 and 1.2346 [DERIVED], but its 30.0 mm thickness consumes the component-zone slack (see 1.4) and its square frame corners meet the cartridge faces; a round shroud ring is the fix.
+- Dock-free shell removes side controller docks, so controller pogo and rail loads sit entirely on the screen rails (Loop 3); the console itself carries only the Qi pad and USB-C ports.
+- Pro tier: liquid block lowers die temperature but the exhaust-air limit in Loop 1 still governs total sustained watts.
+
+### 7.2 Leftovers to watch (open physical-prototype tests, with exact gaps)
+- Loop 1: Measure real core + radiator pressure drop and a real fan P-Q curve (with stall dip) on a bench; every Loop 1 flow here uses generic curves.
+- Loop 1: Measure Qi pad surface temperature with a phone on the pad at 5 W and 15 W, with and without the barrier and spreader; check Qi efficiency with the barrier fitted.
+- Loop 1: Rattle and whistle test of a cartridge across 50-100% fan speed with accelerometer and microphone; confirm net retention and boss wear after 1,000 pop-out cycles.
+- Loop 1: Months-long dust loading on the intake filter and mesh; clog detection from fan current or rpm-at-fixed-PWM drift.
+- Loop 2: Print 6 ring/collar/cap variants and test with a thumb-mold set (18.0 to 26.0 mm) on a force plate; replace the assumed flank share, reach and offset values.
+- Loop 2: Drop test the Morph halves joined and split from 1.0 m onto hardwood and concrete; inspect pins, bosses and bayonet hooks; log seam gap change.
+- Loop 2: Cycle test the 3-click slide to 10,000 cycles with dust and grit; cycle the snap sleeve to 10,000 swaps.
+- Loop 2: Hall or TMR stick cap-to-collar interference at full tilt on the real stick module (travel is an assumed 5.0 mm).
+- Loop 3: Measure pad mu on glass, lacquered wood and a dusty film with a pull gauge; measure real half masses.
+- Loop 3: Whether the docked halves' grips touch the desk (not modeled) changes the forward-tip numbers; measure it on the real rail geometry.
+- Loop 3: Tip-over test on a tilt table with the rail magnets and real kickstand geometry; press-test touch force at the top edge.
+- Loop 3: Pogo contamination test (sweat, lint, sugar drink), 10,000 dock cycles, contact resistance before and after.
+- Loop 4: Thermal soak a real cartridge in the front slot with the chassis at 350 W and a 420 W spike; log controller temperature and throttle events.
+- Loop 4: Verify the WP# behavior and brownout state on the chosen Museum Save flash part; a datasheet read is needed.
+- Loop 4: ESD gun test at 8 kV contact and 15 kV air on a bare cartridge and on the slot, powered and unpowered.
+- Loop 4: 10,000-cycle mating test on the chosen cartridge contact set with 0.5 mm lateral misalignment.
+- Loop 5: Bench the real tunnel throughput and round-trip latency on the chosen USB4 controller and OCuLink cable at 0.5 m and 1.0 m; Gen 4 OCuLink reach is an assumed short-cable limit.
+- Loop 5: Hot-plug and ground-loop touch test with Class I and Class II supplies on both ends; scope the shell voltage at connect.
+- Loop 6: Measure the real supply voltage and idle current of one sacrificial card per family before freezing the translator and rail design.
+- Loop 6: Replay the card protocol with the gate in place and confirm the card is unchanged by hash after 50 archive runs.
+- Loop 6: Verify which save formats carry original dates; counsel review of the legal boundary list.
+- Near-miss kept on the list: the 200 mm axial fan beats the 180 mm on flow and pressure but misses by a small slack in the stack and corner gap; recheck with the real fin stack height and a round shroud ring [DERIVED gap, assumed stack].
+- Near-miss kept on the list: the best ring size from Loop 2 sits at the edge of the XL clearance and the small-thumb reach margin; recheck after thumb-mold testing and with a swappable cap height.
+
+## ITERATION LEDGER (each step: bottleneck caught, fix applied, rerun result)
+- Loop 1, iteration 1: bottleneck: vent-only model has a core lump of 0.0991 Pa, so the 180 mm axial looks easy (34.57 C at 350 W, worst dust); fix: add 8.0 and 20.0 Pa core cases and 30% clogging; rerun: 180 mm axial at 20.0 Pa: 50.29 C / 55.35 C (outside target / outside target).
+- Loop 1, iteration 2: bottleneck: 180 mm axial misses at dense core; fix: swap to 200 mm axial; rerun: 47.59 C / 52.10 C; fit slack -0.10 mm height, corner gap -8.70 mm.
+- Loop 1, iteration 3: bottleneck: 200 mm axial height and square corners do not fit; fix: round shroud ring; recover at least 0.10 mm of stack height (for example a thinner base plate); rerun: round ring gap +32.72 mm; radial blower stays 10.10 mm too tall (38.32 C / 40.98 C).
+- Loop 1, iteration 4: bottleneck: Qi pad above 38.0 C from plenum heat; fix: 3.0 mm aerogel-class barrier; rerun: Qi 0 W at 50.0 C plenum 36.45 C; at 55.0 C 38.74 C.
+- Loop 1, iteration 5: bottleneck: Qi self-heating dominates at 5 W; fix: 6.0 mm barrier plus 3.0x lateral spreader; rerun: 5 W at 55.0 C plenum 37.03 C; 15 W 52.26 C (open item).
+- Loop 1, iteration 6: bottleneck: firm gasket out-pushes the magnets; floating cartridge sits in resonance; fix: soft gasket on hard-stop bosses with a magnet count chosen from the 1.7 window search (8 magnets at 6.0 N nets 27.77 N, above the 25 N comfort band); rerun: preload ratio 51.5 against 0.5 g.
+- Loop 2, iteration 1: bottleneck: stated 28.0 mm well and 30.0-32.0 mm collar too small; fix: cap 16.0 mm, travel limited to 4.5 mm; rerun: 27.0 mm well and 31.0 mm collar needed.
+- Loop 2, iteration 2: bottleneck: ring 46.0 mm: XL flank force 34.62 gf over the 32.5 gf target; fix: grid search of ring and button sizes; rerun: margin sum fixed at +0.00 mm (travel 5.0) or +0.50 mm (travel 4.5); combinations with both margins >= 0: 21.
+- Loop 2, iteration 3: bottleneck: magnet-only seam 14.4 N shear vs 1275 N drop inertia; fix: 4 tapered pins, then 2 bayonet hooks for rebound tension; rerun: pin shear SF 1.51; hook tension SF 2.51.
+- Loop 3, iteration 1: bottleneck: screen alone tips back at 3.29 N top-edge force at 25 deg vs 4.0 N touch; fix: docked halves and keyboard lower and move the center of mass; rerun: 7.97 N with halves, 13.51 N with keyboard.
+- Loop 3, iteration 2: bottleneck: handheld mass 1.14 kg; fix: mass budget: halves <= 140 g each at a 0.62 kg screen; rerun: needs real masses (open item).
+- Loop 3, iteration 3: bottleneck: single keyboard half needs mu 0.306; fix: pad compound mu >= 0.50 with wipe-clean texture; rerun: 1.63x margin.
+- Loop 4, iteration 1: bottleneck: sealed plastic cartridge 167.7 C steady, throttle at 219.1 s; fix: aluminum shell; rerun: 120.6 C steady, throttle at 360.6 s.
+- Loop 4, iteration 2: bottleneck: still-air aluminum still throttles; fix: cage clamped to front plate, then front-plate intake air; rerun: 80.0 C then 70.0 C steady.
+- Loop 4, iteration 3: bottleneck: M.2 50 cycles vs 7300 swaps; fix: high-cycle cartridge contact set plus replaceable console-side contact module; rerun: 10,000-cycle class contact (SD-class reference).
+- Loop 4, iteration 4: bottleneck: 64 MB cache needs 32.0 ms vs 10.0 ms pin-sequence window; fix: latch until unmount plus flush-on-idle; rerun: window no longer binding.
+- Loop 5, iteration 1: bottleneck: uncompressed 4K 120 Hz 8-bit return 23.888 Gbps vs assumed 22.0 to 32.0 Gbps tunnel; fix: 3:1 compression or dedicated display path; OCuLink for return; rerun: OCuLink usable share 37.9% raw, USB4 low tunnel 36.2% compressed.
+- Loop 5, iteration 2: bottleneck: PD EPR 240 W vs 350 W console; fix: treat cable power as a top-up only; rerun: separate supplies for OCuLink.
+- Loop 6, iteration 1: bottleneck: bare 3.3 V host misses 3.50 V CMOS threshold by 0.20 V; 5.0 V into a 3.3 V card is 1.40 V over; fix: per-family keyed shell, ID resistor, rail off by default, translators in high impedance until rail good; rerun: ordered power-up.
+- Loop 6, iteration 2: bottleneck: firmware-only write protection during archive; fix: hardware gate, default-off write lines, low-supply block; rerun: gate decision 6400x faster than one byte.
+
+## KEY FINDINGS (top bottlenecks caught)
+- Loop 1: With dense core resistance (20.0 Pa) and 30% clogging, the 180 mm axial reaches 50.29 C at 350 W and 55.35 C at 420 W (outside both targets); the 200 mm axial reaches 47.59 C and 52.10 C (inside both targets) but its fit slack is -0.10 mm in height and -8.70 mm at the square corners, fixed by a round shroud ring (+32.72 mm); the radial blower stays inside both targets thermally (38.32 C, 40.98 C) but is 10.10 mm too tall.
+- Loop 1: Qi pad: the plenum path is solved by a 3.0 mm aerogel-class barrier at 0 W (36.45 C at 50.0 C plenum), but Qi self-heating dominates: 5 W reaches 53.26 C and 15 W 82.29 C at 55.0 C plenum; with a 3.0x spreader and 6.0 mm aerogel 5 W gives 37.03 C; 15 W stays outside the 38.0 C target in every stack tested.
+- Loop 1: Cartridge retention: a 45 kPa gasket pushes back 113.8 N, more than 12 magnets at 6.0 N (72.0 N), so it would self-eject; soft 8 kPa gasket with 4 magnets nets only 3.77 N; floating on the gasket every option sits in resonance with fan blade pass (fn 96.5 to 228.9 Hz), so the fix is hard-stop preload, not a softer gasket.
+- Loop 1: Core resistance was the hidden term: the vent study's core lump is 0.0991 Pa; a fin stack or PN-3 radiator at 8.0 to 20.0 Pa extra decides which fan works.
+- Loop 2: Stated stick well (28.0 mm) and collar (30.0 to 32.0 mm) are too small for a 17.0 mm cap with 5.0 mm travel (needs 29.0 mm well, 33.0 mm collar); a 16.0 mm cap with travel limited to 4.5 mm fits (27.0 mm well, 31.0 mm collar).
+- Loop 2: Ring diameter cannot satisfy both thumb ends: XL clearance plus small-thumb reach margin sums to +0.00 mm at travel 5.0 / button 8.0 mm and +0.50 mm at travel 4.5 mm, so the margin must come from travel, button size or a size-adaptive cap/collar kit; ring 46.0 mm gives XL flank force 34.62 gf (outside the 32.5 gf target).
+- Loop 2: Magnet-only Morph seam carries 14.4 N shear vs 1275 N drop inertia; 4 tapered pins plus 2 bayonet hooks are the fix.
+- Loop 3: Docked on the bottom rail with halves, the screen+halves+keyboard set weighs 1.54 kg; handheld mass without keyboard is 1.14 kg vs a 0.90 kg comfort ceiling [ASSUMED].
+- Loop 3: With the Morph halves docked and no keyboard, the center of mass sits close to the front contact line: at 15 deg lean a pull of only 0.12 N at the top edge tips the assembly forward (0.68 N at 25 deg); grips resting on the desk are not modeled.
+- Loop 3: Dusty-glass friction (mu 0.25) cannot hold a single keyboard half under a 0.6 N horizontal key push (needs mu 0.306); the screen alone tips backward at 3.29 N at the top edge with a 25 deg lean vs a 4.0 N touch; pad compound target mu >= 0.50.
+- Loop 4: A bare M.2 slot is rated 50 cycles [PUBLISHED class value] against 7,300 expected swaps in 5 years; the cartridge needs a high-cycle contact set and a replaceable console-side contact module.
+- Loop 4: A 5.0 W NVMe-class controller in a sealed plastic cartridge reaches 167.7 C steady and throttles; clamping an aluminum shell to the front plate lowers steady junction to 80.0 C [MODELED].
+- Loop 5: Uncompressed 4K 120 Hz 8-bit frame return is 23.888 Gbps, over the 22.0 and near the 32.0 Gbps assumed USB4 PCIe tunnel rates; use compression or keep display on a dedicated DisplayPort path, and prefer OCuLink for return-path bandwidth.
+- Loop 5: USB PD 3.1 EPR tops at 240 W [PUBLISHED], below the 350 W console; a single-cable power exchange is a top-up only.
+- Loop 6: Retro 5 V families against 3.3 V and 1.8 V hosts: CMOS-threshold parts need 3.50 V highs, so a bare 3.3 V host misses by 0.20 V and a 1.8 V host by 1.70 V; 5.0 V into a 3.3 V card is 1.40 V over the assumed abs max.
+- Loop 6: Write protection during archive is placed in hardware (gate in the data path, default-off write lines), not in the micro-controller firmware alone.

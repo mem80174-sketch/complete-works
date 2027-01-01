@@ -1,0 +1,67 @@
+MYSTERIUM-4MOD-001 - PRIVATE CLAIMS DRAFT (NOT FILED; for counsel and the weekly claims batch; do NOT upload with the provisional)
+Prepared Thu Dec 17, 2026 (PT). . Every element below is described in the specification and drawings of MYSTERIUM-4MOD-001 (reference numerals in brackets for the support check).
+
+A. FOUR SELECTABLE MODES
+
+1. Computing equipment comprising:
+ a body selected from a container-as-rack enclosure [200], a 20 ft container [228], a 42U cabinet [224], a rack wrap [226], a 4U chassis [222] and a 2U slice [220], the body carrying a plurality of unit positions [204], a shared optical and power bus [206] branching to every unit position, and a cooling channel [208];
+ a plurality of units each built on a universal unit body [230] having a keying feature [232], so that any unit type fits any unit position, the unit types comprising storage units [236, 244, 246, 248] and compute units [234, 238, 240, 242];
+ a mode controller [266] holding a mode map record [268] that selects one of: a storage-only mode in which every unit position holds a storage unit; a compute-only mode in which every unit position holds a compute unit; a mixed mode in which storage units and compute units share the body in a selected ratio; and a shared key-value cache pool mode in which storage units hold key-value cache blocks [296] shared by two or more hosts [280];
+ wherein every unit is a potted unit [330] having a sensitive core [332] encapsulated in a potting compound [334] and a tamper detector [338] that erases a stored key [340] when the potting or a tamper trace [336] is broken.
+2. The equipment of claim 1, wherein the body, a backplane [254] and the bus are the same in all four modes and the mode is changed by reseating units without redesigning the body.
+3. The equipment of claim 1, wherein neighboring units are joined by replaceable edge couplers [250] and units across a gap by bridges [252], so that any process reaches any part of any unit.
+4. The equipment of claim 1, wherein each unit reports a unit identity record [270] of its type, capacity and key identity on seating, and the mode controller checks the records against the mode map record and holds a unit of the wrong type idle.
+5. The equipment of claim 1, wherein in the storage-only mode a storage controller [260] places data across the storage units and a reader and emitter set [262] writes and reads optical store units [244].
+6. The equipment of claim 1, wherein in the compute-only mode a power and cooling budget controller [264] reads a power feed [258] and a cooling manifold [256] and admits compute units to full power only within the available power and cooling.
+7. The equipment of claim 1, wherein in the mixed mode the mode controller sets the routing of the bus so that each compute unit reaches the storage units it uses over the shortest coupler paths, and the compute share is admitted by the power and cooling budget controller.
+8. The equipment of claim 1, wherein the body is the container-as-rack enclosure whose walls carry wall rack boards [202] and whose floor carries floor rack boards [216], an enclosure wall loop [212] in the wall is watched by an enclosure manager controller [214], and service is through an access door [210].
+9. The equipment of claim 1, wherein the storage units comprise drive bay carriers [248] holding commercial solid-state drives, memory-only units [236], optical store units [244] with hold-until-change storage elements, and stacked memory tower modules [246], in any combination.
+
+B. SHARED KEY-VALUE CACHE POOL
+
+10. A shared key-value cache pool comprising:
+ pool memory in a plurality of unit positions holding key-value cache blocks [296], each block holding key and value tensors of a token range of a layer and head group of a machine-learning model;
+ two or more hosts [280] each reaching the pool memory through a host port [282] and a pool fabric [284];
+ a pool controller [288] keeping a key-value block directory [290] having a directory entry [308] per block with a block identifier field [310], an owner field [312], a lock state field [314], a version field [316], a sharer set field [318], a tier location field [320], a lease timer field [322] and an access counter field [324];
+ a lock and semaphore table [292] of hardware locks having free, shared, exclusive and invalidating states;
+ a coherence engine [294] that, when a write commits, raises the version field and sends an invalidation to every other host in the sharer set, the write being visible to other hosts only after every sharer acknowledges; and
+ a tiering engine [306] moving blocks among a hot tier [298] of stacked memory, a hold-until-change tier [300], an optical tier [302] and a solid-state tier [304];
+ wherein every unit of the pool, the pool controller and the fabric arbiter is a potted unit having a tamper detector that erases its stored key.
+11. The pool of claim 10, wherein the host port is one of an optical link, an edge coupler and a cache-coherent memory expansion link over a serial expansion bus.
+12. The pool of claim 10, wherein hosts register at the pool controller, the sharer set field holds one bit per registered host, and the blocks of a common prompt prefix are stored once and read-shared by many hosts.
+13. The pool of claim 10, wherein a sequence moves from a prefill host to a decode host by handing over ownership in the owner field without copying blocks.
+14. The pool of claim 10, wherein the lock and semaphore table further holds counting semaphores limiting the number of hosts appending to one sequence and the number of free blocks a host may allocate.
+15. The pool of claim 10, wherein each lock carries a lease, an unrenewed lock is taken back, and the version field serves as a fencing value refusing a late write from a host whose lease ran out.
+16. The pool of claim 10, wherein locks on several blocks are taken in rising order of the block identifier, and a waiter count limits starvation.
+17. The pool of claim 10, wherein the coherence engine sends an update notice carrying the new version in place of an invalidation.
+18. The pool of claim 10, wherein blocks are written once and then read, and coherence traffic is confined to the open tail block of each sequence, ownership handover and eviction, a reading host checking the version field against its copy.
+19. The pool of claim 10, further comprising a fabric arbiter [286] placing each request in one of a plurality of latency class queues [326], serving higher classes first with weighted round robin, and charging each request against a per-host credit counter [328] that refills at a set rate.
+20. The pool of claim 19, wherein the classes comprise decode-step reads, prefill writes, tier moves and background work, and the pool controller lowers the credit refill rate of a host whose lower-class traffic pushes the decode-read class past its latency target.
+21. The pool of claim 10, wherein the tiering engine scores block heat from the access counter, the age of the last access and the size of the sharer set, demotes blocks whose score falls, promotes blocks ahead of need when a sequence resumes, never moves a locked block, and updates the tier location only after a move completes.
+22. The pool of claim 10, wherein blocks whose values no longer change are moved to the hold-until-change tier whose storage elements rewrite only bits that differ.
+23. The pool of claim 10, wherein a block is stored at reduced precision in a colder tier, or dropped and recomputed when recomputing is cheaper than fetching.
+24. The pool of claim 10, wherein each block is encrypted with the stored key of the unit holding it, and on an erase in one unit the pool controller marks that unit's blocks lost and hosts recompute them, the keys of other units remaining.
+25. A method of sharing a key-value cache among hosts, comprising: receiving a read or write request from a host through a host port; placing the request in a latency class queue and charging a per-host credit; looking up a directory entry; granting a shared or exclusive lock with a lease, or holding the request in its queue; on a read returning data from the tier in the tier location field and adding the host to the sharer set; on a write placing data in the hot tier and raising the version on commit; invalidating every other sharer and collecting acknowledgements before the write is visible; releasing the lock, resetting the owner and updating the access counter; and re-ranking the block for promotion or demotion (steps K1 to K10).
+
+C. TAMPER PROTECTION (REQUIRED)
+
+26. The equipment of claim 1 or the pool of claim 10, wherein the tamper trace is a serpentine trace on at least two layers whose runs are offset by half a pitch, the potting compound carries an opaque filler [358], a heat window [346] in a frame [348] leaves a bare heat face, a connector area [356] stays open so the potted unit is exchanged whole, and a stored-energy source [344] keeps the tamper detector alive without outside power.
+27. The equipment of claim 26, wherein a seal-break sensor [350] under a tamper-evident seal [360] at a lid seam of a shell [354] and the enclosure wall loop also cause the erase, the erase is latched in an event log [352], and shock and vibration within a rated range are debounced.
+28. The equipment of claim 26, wherein each unit and each controller [214, 260, 264, 266, 288] holds its own stored key in its own key store [342], so that erasing one does not erase the others.
+
+D. FAMILIES
+
+29. The equipment of claim 1, applied to a family selected from: container-as-rack and wrap-rack equipment [401]; all-in-one stacked units [402]; single-function unit arrays [403]; a light-linked sealed module medium [404]; a gel-carried computing medium [405]; optical memory towers with hold-until-change elements [406]; plug-in memory sticks, modules and cards [407]; an edge-length store with a front buffer [408]; a rack, path and compute chain [409]; an equal-length branching superlink [410]; a power and compute campus [411]; a game system with a dock, handheld and companion screens [412]; and tamper-protected equipment [413].
+30. The pool of claim 10, wherein the memory layers of all-in-one units [234] hold blocks served to other hosts.
+31. The pool of claim 10, wherein plug-in tower modules [246] attach to two or more hosts through the pool fabric.
+32. The pool of claim 10, wherein the pool fabric is carried on an equal-length branching superlink and invalidations travel equal-length branches so that every host sees a write after the same delay.
+33. The pool of claim 10, wherein an edge-length store serves as the solid-state tier and its front buffer stages promoted blocks.
+34. The pool of claim 10, wherein a dock of a game system holds a local pool shared by a main unit, a handheld and companion screens for on-device inference.
+35. The pool of claim 10, wherein the pool memory comprises memory modules dispersed in a light-linked medium or carried in a gel, one sealed module acting as the pool controller.
+
+E. ASSEMBLY
+
+36. A method of assembling the equipment of claim 1 as a container-as-rack, comprising steps C1 to C8: laying the wall loop; fixing wall and floor rack boards; routing the bus and backplane; fitting and pressure-testing the cooling channels; connecting the power feed; seating edge couplers; seating potted units by the mode map record and their keying features; and powering the enclosure manager controller, reading every unit identity record and arming every tamper detector.
+37. A method of assembling a potted unit, comprising steps A1 to A8 of the specification, the second trace layer offset by half a pitch, and loading the stored key through an owner service step after sealing.
+
+Counsel notes in COUNSEL-NOTES-MYSTERIUM-4MOD-001.txt.

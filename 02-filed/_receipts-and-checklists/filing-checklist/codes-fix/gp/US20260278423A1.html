@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>US20260278423A1 - Autonomous artificial intelligence (ai) agent control of multitier ai inference disaggregation 
+      - Google Patents</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="referrer" content="origin-when-crossorigin">
+    <link rel="canonical" href="https://patents.google.com/patent/US20260278423A1/en">
+    <meta name="description" content="
+     A distributed artificial-intelligence inference system includes a master autonomous AI agent configured to control disaggregation of inference across multiple execution tiers. An input is received at an edge tier, and the master autonomous AI agent generates a plurality of candidate plans or branch continuations and instantiates corresponding sub-agents. The system identifies a shared inherited state common to multiple branches and branch-specific state corresponding to suffix portions after divergence. A promotion policy selects a promoted subset of branches for continuation at a data-center tier while maintaining a non-promoted subset at the edge tier. The promotion policy may evaluate branch score, local resource cost, transfer efficiency of shared-prefix state, model compatibility between source-tier and destination-tier models, branch type, network condition, and quality-related factors. A promotion package is generated including a shared-prefix reusable inference-state portion and separate branch-specific suffix portions for respective promoted branches. The data-center tier continues execution of the promoted subset using the promotion package. In some embodiments, the data-center tier further disaggregates inference among compute-dense, memory-centric, and persistence-oriented clusters. In some embodiments, an inference processor reconfigures an on-chip memory array between scratchpad mode and cache mode according to neural-network layer type. 
+   
+   ">
+    <meta name="DC.type" content="patent">
+    <meta name="DC.title" content="Autonomous artificial intelligence (ai) agent control of multitier ai inference disaggregation 
+     ">
+    <meta name="DC.date" content="2026-03-26" scheme="dateSubmitted">
+    <meta name="DC.description" content="
+     A distributed artificial-intelligence inference system includes a master autonomous AI agent configured to control disaggregation of inference across multiple execution tiers. An input is received at an edge tier, and the master autonomous AI agent generates a plurality of candidate plans or branch continuations and instantiates corresponding sub-agents. The system identifies a shared inherited state common to multiple branches and branch-specific state corresponding to suffix portions after divergence. A promotion policy selects a promoted subset of branches for continuation at a data-center tier while maintaining a non-promoted subset at the edge tier. The promotion policy may evaluate branch score, local resource cost, transfer efficiency of shared-prefix state, model compatibility between source-tier and destination-tier models, branch type, network condition, and quality-related factors. A promotion package is generated including a shared-prefix reusable inference-state portion and separate branch-specific suffix portions for respective promoted branches. The data-center tier continues execution of the promoted subset using the promotion package. In some embodiments, the data-center tier further disaggregates inference among compute-dense, memory-centric, and persistence-oriented clusters. In some embodiments, an inference processor reconfigures an on-chip memory array between scratchpad mode and cache mode according to neural-network layer type. 
+   
+   ">
+    <meta name="citation_patent_application_number" content="US:19/630,125">
+    <meta name="citation_patent_publication_number" content="US:20260278423:A1">
+    <meta name="DC.date" content="2026-09-17">
+    <meta name="DC.contributor" content="Dorian Cartwright" scheme="inventor">
+    <meta name="DC.contributor" content="Individual" scheme="assignee">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,400italic,500,500italic,700">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Product+Sans">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700">
+
+    <style>
+      
+      #gb { position: absolute; top: 6px; left: auto; right: 0; width: auto; min-width: 135px !important; }   
+      body { transition: none; }
+    </style>
+    <script></script>
+
+    <script>
+      window.version = 'patent-search.search_20261211_RC01';
+
+      function sendFeedback() {
+        userfeedback.api.startFeedback({
+          'productId': '713680',
+          'bucket': 'patent-search-web',
+          'productVersion': window.version,
+        });
+      }
+
+      window.experiments = {};
+      window.experiments.patentCountries = "ae,ag,al,am,ao,ap,ar,at,au,aw,az,ba,bb,bd,be,bf,bg,bh,bj,bn,bo,br,bw,bx,by,bz,ca,cf,cg,ch,ci,cl,cm,cn,co,cr,cs,cu,cy,cz,dd,de,dj,dk,dm,do,dz,ea,ec,ee,eg,em,ep,es,fi,fr,ga,gb,gc,gd,ge,gh,gm,gn,gq,gr,gt,gw,hk,hn,hr,hu,ib,id,ie,il,in,ir,is,it,jo,jp,ke,kg,kh,km,kn,kp,kr,kw,kz,la,lc,li,lk,lr,ls,lt,lu,lv,ly,ma,mc,md,me,mg,mk,ml,mn,mo,mr,mt,mw,mx,my,mz,na,ne,ng,ni,nl,no,nz,oa,om,pa,pe,pg,ph,pl,pt,py,qa,ro,rs,ru,rw,sa,sc,sd,se,sg,si,sk,sl,sm,sn,st,su,sv,sy,sz,td,tg,th,tj,tm,tn,tr,tt,tw,tz,ua,ug,us,uy,uz,vc,ve,vn,wo,yu,za,zm,zw";
+      
+      
+      window.experiments.keywordWizard = true;
+      
+      
+      
+      window.experiments.definitions = true;
+      window.experiments.plogs = true;
+
+      window.Polymer = {
+        dom: 'shady',
+        lazyRegister: true,
+      };
+    </script>
+
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261211_RC01/scs/compiled_dir/webcomponentsjs/webcomponents-lite.min.js"></script>
+    <link rel="import" href="//www.gstatic.com/patent-search/frontend/patent-search.search_20261211_RC01/scs/compiled_dir/search-app-vulcanized.html">
+  </head>
+  <body unresolved>
+    
+    
+    <script></script>
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261211_RC01/scs/compiled_dir/search-app-vulcanized.js"></script>
+    <search-app>
+      
+      
+
+      <article class="result" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <h1 itemprop="pageTitle">US20260278423A1 - Autonomous artificial intelligence (ai) agent control of multitier ai inference disaggregation 
+      - Google Patents</h1>
+  <span itemprop="title">Autonomous artificial intelligence (ai) agent control of multitier ai inference disaggregation 
+     </span>
+
+  <meta itemprop="type" content="patent">
+  
+  <h2>Info</h2>
+
+  <dl>
+    <dt>Publication number</dt>
+    <dd itemprop="publicationNumber">US20260278423A1</dd>
+    <meta itemprop="numberWithoutCodes" content="20260278423">
+    <meta itemprop="kindCode" content="A1">
+    <meta itemprop="publicationDescription" content="Patent application publication">
+    <span>US20260278423A1</span>
+    <span>US19/630,125</span>
+    <span>US202619630125A</span>
+    <span>US2026278423A1</span>
+    <span>US 20260278423 A1</span>
+    <span>US20260278423 A1</span>
+    <span>US 20260278423A1</span>
+    <span>  </span>
+    <span> </span>
+    <span> </span>
+    <span>US 202619630125 A</span>
+    <span>US202619630125 A</span>
+    <span>US 202619630125A</span>
+    <span>US 2026278423 A1</span>
+    <span>US2026278423 A1</span>
+    <span>US 2026278423A1</span>
+
+    <dt>Authority</dt>
+    <dd itemprop="countryCode">US</dd>
+    <dd itemprop="countryName">United States</dd>
+
+    <dt>Prior art keywords</dt>
+    <dd itemprop="priorArtKeywords" repeat>tier</dd>
+    <dd itemprop="priorArtKeywords" repeat>inference</dd>
+    <dd itemprop="priorArtKeywords" repeat>sub</dd>
+    <dd itemprop="priorArtKeywords" repeat>branch</dd>
+    <dd itemprop="priorArtKeywords" repeat>agents</dd>
+
+    <dt>Prior art date</dt>
+    <dd><time itemprop="priorArtDate" datetime="2026-01-29">2026-01-29</time></dd>
+
+    <dt>Legal status (The legal status is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the status listed.)</dt>
+    <dd itemprop="legalStatusIfi" itemscope>
+      <span itemprop="status">Pending</span>
+    </dd>
+  </dl>
+
+  <dt>Application number</dt>
+  <dd itemprop="applicationNumber">US19/630,125</dd>
+
+  
+
+  
+
+  <dt>Inventor</dt>
+  <dd itemprop="inventor" repeat>Dorian Cartwright</dd>
+
+  <dt>Current Assignee (The listed assignees may be inaccurate. Google has not performed a legal analysis and makes no representation or warranty as to the accuracy of the list.)</dt>
+  <dd itemprop="assigneeCurrent" repeat>
+    Individual
+  </dd>
+
+  <dt>Original Assignee</dt>
+  <dd itemprop="assigneeOriginal" repeat>Individual</dd>
+
+  <dt>Priority date (The priority date is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the date listed.)</dt>
+  <dd><time itemprop="priorityDate" datetime="2026-01-29">2026-01-29</time></dd>
+
+  <dt>Filing date</dt>
+  <dd><time itemprop="filingDate" datetime="2026-03-26">2026-03-26</time></dd>
+
+  <dt>Publication date</dt>
+  <dd><time itemprop="publicationDate" datetime="2026-09-17">2026-09-17</time></dd>
+
+  
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-03-26">2026-03-26</time>
+    <span itemprop="title">Application filed by Individual</span>
+    <span itemprop="type">filed</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    <span itemprop="assigneeSearch">Individual</span>
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-03-26">2026-03-26</time>
+    <span itemprop="title">Priority to US19/630,125</span>
+    <span itemprop="type">priority</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/US20260278423A1/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-06-02">2026-06-02</time>
+    <span itemprop="title">Priority to US19/696,219</span>
+    <span itemprop="type">priority</span>
+    
+    
+    
+    <span itemprop="documentId">patent/US20260301272A1/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-06-14">2026-06-14</time>
+    <span itemprop="title">Priority to US19/707,354</span>
+    <span itemprop="type">priority</span>
+    
+    
+    
+    <span itemprop="documentId">patent/US20260359105A1/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-09-17">2026-09-17</time>
+    <span itemprop="title">Publication of US20260278423A1</span>
+    <span itemprop="type">publication</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/US20260278423A1/en</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date">Status</time>
+    <span itemprop="title">Pending</span>
+    <span itemprop="type">legal-status</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    <span itemprop="current" content="true" bool>Current</span>
+    
+    
+    
+  </dd>
+
+  <h2>Links</h2>
+  <ul>
+    <li itemprop="links" itemscope repeat>
+          <meta itemprop="id" content="usptoLink">
+          <a href="https://appft.uspto.gov/netacgi/nph-Parser?Sect1=PTO1&Sect2=HITOFF&p=1&u=/netahtml/PTO/srchnum.html&r=1&f=G&l=50&d=PG01&s1=20260278423.PGNR." itemprop="url" target="_blank"><span itemprop="text">USPTO</span></a>
+        </li>
+        
+        <li itemprop="links" itemscope repeat>
+          <meta itemprop="id" content="usptoPatentCenterLink">
+          <a href="https://patentcenter.uspto.gov/applications/19630125" itemprop="url" target="_blank"><span itemprop="text">USPTO PatentCenter</span></a>
+        </li>
+        <li itemprop="links" itemscope repeat>
+          <meta itemprop="id" content="usptoAssignmentLink">
+          <a href="https://assignment.uspto.gov/patent/index.html#/patent/search/resultFilter?searchInput=20260278423" itemprop="url" target="_blank"><span itemprop="text">USPTO Assignment</span></a>
+        </li>
+
+    <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="espacenetLink">
+        <a href="https://worldwide.espacenet.com/publicationDetails/biblio?CC=US&amp;NR=2026278423A1&amp;KC=A1&amp;FT=D" itemprop="url" target="_blank"><span itemprop="text">Espacenet</span></a>
+      </li>
+      
+
+    
+
+    <li itemprop="links" itemscope repeat>
+      <meta itemprop="id" content="globalDossierLink">
+      <a href="https://globaldossier.uspto.gov/result/application/US/19630125/1" itemprop="url" target="_blank"><span itemprop="text">Global Dossier</span></a>
+    </li>
+
+    
+
+      
+
+      
+
+      <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="stackexchangeLink">
+        <a href="https://patents.stackexchange.com/questions/tagged/US20260278423" itemprop="url"><span itemprop="text">Discuss</span></a>
+      </li>
+      
+  </ul>
+
+  
+
+  <section>
+    <h2>Images</h2>
+    <ul>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00000.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00000.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00001.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00001.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00002.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00002.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00003.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00003.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00004.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00004.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00005.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00005.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00006.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00006.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00007.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00007.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00008.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00008.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00009.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00009.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00010.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00010.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00011.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00011.png">
+        <ul>
+        </ul>
+      </li>
+      <li itemprop="images" itemscope repeat>
+        <img itemprop="thumbnail" src="https://patentimages.storage.googleapis.com/thumbnails/US20260278423A1/US20260278423A1-20260917-D00012.png">
+        <meta itemprop="full" content="https://patentimages.storage.googleapis.com/US20260278423A1/US20260278423A1-20260917-D00012.png">
+        <ul>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Classifications</h2>
+    <ul>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/00</span>&mdash;<span itemprop="Description">Computing arrangements using knowledge-based models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/04</span>&mdash;<span itemprop="Description">Inference or reasoning models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/043</span>&mdash;<span itemprop="Description">Distributed expert systems; Blackboards</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="FirstCode" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/04</span>&mdash;<span itemprop="Description">Architecture, e.g. interconnection topology</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/0464</span>&mdash;<span itemprop="Description">Convolutional networks [CNN, ConvNet]</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="FirstCode" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N20/00</span>&mdash;<span itemprop="Description">Machine learning</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N20/00</span>&mdash;<span itemprop="Description">Machine learning</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N20/20</span>&mdash;<span itemprop="Description">Ensemble learning</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/004</span>&mdash;<span itemprop="Description">Artificial life, i.e. computing arrangements simulating life</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/006</span>&mdash;<span itemprop="Description">Artificial life, i.e. computing arrangements simulating life based on simulated virtual individual or collective life forms, e.g. social simulations or particle swarm optimisation [PSO]</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/04</span>&mdash;<span itemprop="Description">Architecture, e.g. interconnection topology</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/044</span>&mdash;<span itemprop="Description">Recurrent networks, e.g. Hopfield networks</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/04</span>&mdash;<span itemprop="Description">Architecture, e.g. interconnection topology</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/044</span>&mdash;<span itemprop="Description">Recurrent networks, e.g. Hopfield networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/0442</span>&mdash;<span itemprop="Description">Recurrent networks, e.g. Hopfield networks characterised by memory or gating, e.g. long short-term memory [LSTM] or gated recurrent units [GRU]</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/04</span>&mdash;<span itemprop="Description">Architecture, e.g. interconnection topology</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/045</span>&mdash;<span itemprop="Description">Combinations of networks</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/04</span>&mdash;<span itemprop="Description">Architecture, e.g. interconnection topology</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/048</span>&mdash;<span itemprop="Description">Activation functions</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/06</span>&mdash;<span itemprop="Description">Physical realisation, i.e. hardware implementation of neural networks, neurons or parts of neurons</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/063</span>&mdash;<span itemprop="Description">Physical realisation, i.e. hardware implementation of neural networks, neurons or parts of neurons using electronic means</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/08</span>&mdash;<span itemprop="Description">Learning methods</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/08</span>&mdash;<span itemprop="Description">Learning methods</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/082</span>&mdash;<span itemprop="Description">Learning methods modifying the architecture, e.g. adding, deleting or silencing nodes or connections</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/08</span>&mdash;<span itemprop="Description">Learning methods</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/084</span>&mdash;<span itemprop="Description">Backpropagation, e.g. using gradient descent</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/08</span>&mdash;<span itemprop="Description">Learning methods</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/088</span>&mdash;<span itemprop="Description">Non-supervised learning, e.g. competitive learning</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/08</span>&mdash;<span itemprop="Description">Learning methods</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/09</span>&mdash;<span itemprop="Description">Supervised learning</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/08</span>&mdash;<span itemprop="Description">Learning methods</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/092</span>&mdash;<span itemprop="Description">Reinforcement learning</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/08</span>&mdash;<span itemprop="Description">Learning methods</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/098</span>&mdash;<span itemprop="Description">Distributed learning, e.g. federated learning</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/00</span>&mdash;<span itemprop="Description">Computing arrangements using knowledge-based models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/01</span>&mdash;<span itemprop="Description">Dynamic search techniques; Heuristics; Dynamic trees; Branch-and-bound</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/00</span>&mdash;<span itemprop="Description">Computing arrangements using knowledge-based models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/02</span>&mdash;<span itemprop="Description">Knowledge representation; Symbolic representation</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/00</span>&mdash;<span itemprop="Description">Computing arrangements using knowledge-based models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/02</span>&mdash;<span itemprop="Description">Knowledge representation; Symbolic representation</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/022</span>&mdash;<span itemprop="Description">Knowledge engineering; Knowledge acquisition</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/00</span>&mdash;<span itemprop="Description">Computing arrangements using knowledge-based models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/02</span>&mdash;<span itemprop="Description">Knowledge representation; Symbolic representation</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/022</span>&mdash;<span itemprop="Description">Knowledge engineering; Knowledge acquisition</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/025</span>&mdash;<span itemprop="Description">Extracting rules from data</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/00</span>&mdash;<span itemprop="Description">Computing arrangements using knowledge-based models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N5/04</span>&mdash;<span itemprop="Description">Inference or reasoning models</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N7/00</span>&mdash;<span itemprop="Description">Computing arrangements based on specific mathematical models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N7/01</span>&mdash;<span itemprop="Description">Probabilistic graphical models, e.g. probabilistic networks</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  
+
+  
+
+  
+
+  <section>
+    <h2>Landscapes</h2>
+    <ul>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Engineering &amp; Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Theoretical Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Engineering &amp; Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Software Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Artificial Intelligence</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Data Mining &amp; Analysis</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Evolutionary Computation</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computing Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Mathematical Physics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computational Linguistics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Biomedical Technology</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Life Sciences &amp; Earth Sciences</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Health &amp; Medical Sciences</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Biophysics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Health &amp; Medical Sciences</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Molecular Biology</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Medical Informatics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computer Vision &amp; Pattern Recognition</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Neurology</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Probability &amp; Statistics with Applications</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Algebra</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computational Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Mathematical Analysis</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Mathematical Optimization</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Pure &amp; Applied Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Information Retrieval, Db Structures And Fs Structures Therefor</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+    </ul>
+  </section>
+
+
+  <section itemprop="abstract" itemscope>
+    <h2>Abstract</h2>
+    
+    <div itemprop="content" html><abstract lang="EN" load-source="patent-office" mxw-id="PA796893338">
+    <div class="abstract" id="p-0001" num="0000">A distributed artificial-intelligence inference system includes a master autonomous AI agent configured to control disaggregation of inference across multiple execution tiers. An input is received at an edge tier, and the master autonomous AI agent generates a plurality of candidate plans or branch continuations and instantiates corresponding sub-agents. The system identifies a shared inherited state common to multiple branches and branch-specific state corresponding to suffix portions after divergence. A promotion policy selects a promoted subset of branches for continuation at a data-center tier while maintaining a non-promoted subset at the edge tier. The promotion policy may evaluate branch score, local resource cost, transfer efficiency of shared-prefix state, model compatibility between source-tier and destination-tier models, branch type, network condition, and quality-related factors. A promotion package is generated including a shared-prefix reusable inference-state portion and separate branch-specific suffix portions for respective promoted branches. The data-center tier continues execution of the promoted subset using the promotion package. In some embodiments, the data-center tier further disaggregates inference among compute-dense, memory-centric, and persistence-oriented clusters. In some embodiments, an inference processor reconfigures an on-chip memory array between scratchpad mode and cache mode according to neural-network layer type.</div>
+  </abstract>
+  </div>
+  </section>
+
+  <section itemprop="description" itemscope>
+    <h2>Description</h2>
+    
+    <div itemprop="content" html><ul class="description" lang="EN" load-source="patent-office" mxw-id="PDES542477549">
+    
+    <heading id="h-0001">CROSS-REFERENCE TO RELATED APPLICATION</heading>
+    <li> <para-num num="[0001]"> </para-num> <div class="description-line" id="p-0002" num="0001">The present application claims priority under 35 U.S.C. § 119(e) to: (i) U.S. Provisional Patent Application No. 63/970,881, filed Jan. 29, 2026, by Dorian Cartwright, and entitled DISAGGREGATED ARTIFICIAL INTELLIGENCE INFERENCE USING HANDOFFS BETWEEN HETEROGENEOUS COMPUTE AND MEMORY ARCHITECTURES; and (ii) U.S. Provisional Patent Application No. 63/978,933, filed Feb. 9, 2026, by Dorian Cartwright, and entitled DYNAMICALLY RECONFIGURABLE MEMORY HIERARCHY FOR HYBRID NEURAL NETWORK ACCELERATION SEMICONDUCTORS, the entire disclosures of which are hereby incorporated by reference herein in their entireties.</div>
+    
+    
+    </li> <heading id="h-0002">FIELD OF THE INVENTION</heading>
+    <li> <para-num num="[0002]"> </para-num> <div class="description-line" id="p-0003" num="0002">The present invention relates generally to artificial intelligence (AI) systems and distributed inference architectures, and more particularly, to a master autonomous AI agent controlling disaggregation of inference across multiple execution tiers.</div>
+    </li> <heading id="h-0003">BACKGROUND</heading>
+    <li> <para-num num="[0003]"> </para-num> <div class="description-line" id="p-0004" num="0003">AI workloads are increasingly deployed across heterogeneous environments including user devices, robots, vehicles, gateways, appliances, enterprise edge systems, and remote data-center infrastructure. Edge execution can offer low latency, privacy preservation, and local autonomy, but is often constrained by processor availability, memory capacity, KV-cache growth, battery state, power budget, thermal headroom, and network variability. Remote infrastructure can provide access to larger models, larger memory pools, better verification models, enterprise tools, and specialized accelerators, but conventional systems often treat local-versus-remote inference as an all-or-nothing offload decision.</div>
+    </li> <li> <para-num num="[0004]"> </para-num> <div class="description-line" id="p-0005" num="0004">This binary treatment is especially deficient in agentic AI systems. A single user request, robotic objective, or application workflow may produce multiple candidate plans, multiple role-specific sub-agents, multiple branch continuations, or multiple verification paths. For example, one branch may attempt a direct answer, one may retrieve context, one may invoke a tool, one may evaluate safety, one may request clarification, and one may perform deeper reasoning. Conventional systems do not adequately address how a supervisory agent should preserve multiple live branches and selectively distribute those branches across edge and remote tiers based on technical execution criteria.</div>
+    </li> <li> <para-num num="[0005]"> </para-num> <div class="description-line" id="p-0006" num="0005">The problem becomes more acute where live branches share a common inherited state. Before divergence, multiple branches may share common prompt context, common conversation history, common retrieval results, common plan skeleton, or common reusable inference state such as transformer key-value cache. After divergence, each branch may accumulate branch-specific suffix state. Conventional offload approaches do not adequately handle transfer of only selected live branches while preserving branch-consistent association between shared-prefix state and branch-specific state. Naive duplication of complete cache state wastes bandwidth and memory, while simplistic shared transfer can corrupt branch identity or lose suffix association.</div>
+    </li> <li> <para-num num="[0006]"> </para-num> <div class="description-line" id="p-0007" num="0006">Conventional systems also do not sufficiently address compatibility across tiers. A first tier and a second tier may employ the same model instance, the same model architecture with different deployments, version-compatible models, quantization-compatible variants, distilled or paired models, or different models configured for branch-state reconstruction or continuation. Existing approaches do not adequately integrate model-compatibility analysis into a promotion decision governed by branch utility, resource cost, and shared-prefix transfer efficiency.</div>
+    </li> <li> <para-num num="[0007]"> </para-num> <div class="description-line" id="p-0008" num="0007">In addition, inference disaggregation may occur not only between edge and cloud, but also among multiple hardware clusters in a data center. Compute-dense accelerators may be well suited for prefill, memory-centric processors may be better suited for decode, and persistence-oriented processors may be better suited for persistent low-latency sessions. Existing systems do not adequately disclose a master autonomous agent that plans and modifies such multilevel disaggregation in real time in response to inferencing feedback, branch evolution, and resource conditions. DOR-025 also contemplates an optional further level of disaggregation within a chip by switching a shared on-chip memory array between a scratchpad mode for deterministic convolutional workloads and a cache mode for attention-based workloads.</div>
+    </li> <heading id="h-0004">SUMMARY</heading>
+    <li> <para-num num="[0008]"> </para-num> <div class="description-line" id="p-0009" num="0008">These shortcomings are addressed by the present disclosure of methods, computer program products, and systems for a master autonomous AI agent control of multitier inference disaggregation.</div>
+    </li> <li> <para-num num="[0009]"> </para-num> <div class="description-line" id="p-0010" num="0009">In one embodiment, a master autonomous AI agent receives an input at an edge tier and generates a plurality of candidate plans, subtasks, or execution branches. The master agent instantiates or invokes a plurality of sub-agents associated with the candidate plans. The master agent preserves common inherited state for the plurality of branches and monitors branch-specific state as such branches diverge. The master agent then determines, for respective branches or sub-agents, whether execution is to remain at the edge tier, be promoted to a data-center tier, be assigned to a particular accelerator cluster, or be further reorganized within a processor memory subsystem.</div>
+    </li> <li> <para-num num="[0010]"> </para-num> <div class="description-line" id="p-0011" num="0010">In some embodiments, branch promotion is governed by a branch-promotion policy that evaluates one or more of: branch score, expected branch value, resource cost of local continuation, network condition, transfer efficiency of shared-prefix state, branch type, compliance or privacy need, and compatibility between a first-tier model and a second-tier model. The system forms a branch-consistent promotion package that preserves a shared-prefix reusable state portion and separately preserves one or more branch-specific suffix portions. The receiving tier may reconstruct, reference, replay, validate, or continue the promoted branch or branch set without full recomputation of the shared prefix.</div>
+    </li> <li> <para-num num="[0011]"> </para-num> <div class="description-line" id="p-0012" num="0011">In some embodiments, the master agent also governs cross-cluster inference disaggregation within a remote infrastructure. The master agent may further modify such routing in response to runtime inferencing feedback from remote clusters. In some embodiments, the master agent further performs within-chip disaggregation by dynamically reconfiguring a memory array between a scratchpad mode and a cache mode according to layer type.</div>
+    </li> <li> <para-num num="[0012]"> </para-num> <div class="description-line" id="p-0013" num="0012">Advantageously, computing devices and processes are improved with more versatile processing options for AI agents.</div>
+    
+    
+    </li> <description-of-drawings>
+      <heading id="h-0005">BRIEF DESCRIPTION OF THE DRAWINGS</heading>
+      <li> <para-num num="[0013]"> </para-num> <div class="description-line" id="p-0014" num="0013">The present disclosure will be understood more fully from the detailed description given below and from the accompanying drawings of various embodiments of the disclosure.</div>
+      </li> <li> <para-num num="[0014]"> </para-num> <div class="description-line" id="p-0015" num="0014"> <figref idrefs="DRAWINGS">FIG. <b>1</b> </figref> is a high-level block diagram illustrating a multitier agentic inference system, according to an embodiment.</div>
+      </li> <li> <para-num num="[0015]"> </para-num> <div class="description-line" id="p-0016" num="0015"> <figref idrefs="DRAWINGS">FIGS. <b>2</b>A-<b>2</b>D</figref> are a more detailed block diagrams illustrating master autonomous AI agent generating multiple candidate plans and instantiating corresponding sub-agents, according to an embodiment.</div>
+      </li> <li> <para-num num="[0016]"> </para-num> <div class="description-line" id="p-0017" num="0016"> <figref idrefs="DRAWINGS">FIG. <b>3</b> </figref> is a more detailed block diagram illustrating an autonomous master AI agent of <figref idrefs="DRAWINGS">FIG. <b>1</b> </figref>, according to an embodiment.</div>
+      </li> <li> <para-num num="[0017]"> </para-num> <div class="description-line" id="p-0018" num="0017"> <figref idrefs="DRAWINGS">FIG. <b>4</b> </figref> is a high-level flow diagram illustrating a method of multitier agentic inferencing implementable in the system of <figref idrefs="DRAWINGS">FIG. <b>1</b> </figref>, according to an embodiment.</div>
+      </li> <li> <para-num num="[0018]"> </para-num> <div class="description-line" id="p-0019" num="0018"> <figref idrefs="DRAWINGS">FIG. <b>5</b> </figref> is a more detailed flow diagram illustrating a method for distributing sub-agent branches for disaggregated inferencing of input, according to an embodiment.</div>
+      </li> <li> <para-num num="[0019]"> </para-num> <div class="description-line" id="p-0020" num="0019"> <figref idrefs="DRAWINGS">FIG. <b>6</b> </figref> is a more detailed flow diagram illustrating a method for promotion of sub-agent branch during live inferencing for dynamic disaggregation of input, according to an embodiment.</div>
+      </li> <li> <para-num num="[0020]"> </para-num> <div class="description-line" id="p-0021" num="0020"> <figref idrefs="DRAWINGS">FIG. <b>7</b> </figref> is a more detailed flow diagram illustrating a method for inter-heterogeneous AI chip disaggregation according to sub-agent branch, according to an embodiment.</div>
+      </li> <li> <para-num num="[0021]"> </para-num> <div class="description-line" id="p-0022" num="0021"> <figref idrefs="DRAWINGS">FIG. <b>8</b> </figref> is a more detailed flow diagram illustrating a method for intra-AI chip memory reconfiguration according to sub-agent branch, according to an embodiment.</div>
+      </li> <li> <para-num num="[0022]"> </para-num> <div class="description-line" id="p-0023" num="0022"> <figref idrefs="DRAWINGS">FIG. <b>9</b> </figref> illustrates an example computing system configured to implement one or more of the embodiments disclosed herein.</div>
+    </li> </description-of-drawings>
+    
+    
+    <heading id="h-0006">DETAILED DESCRIPTION</heading>
+    <li> <para-num num="[0023]"> </para-num> <div class="description-line" id="p-0024" num="0023">The description below provides methods, computer program products, and systems for a multitier agentic inference environment.</div>
+    </li> <heading id="h-0007">I. Systems for Master-Agent Control of Multitier Disaggregation</heading>
+    <li> <para-num num="[0024]"> </para-num> <div class="description-line" id="p-0025" num="0024"> <figref idrefs="DRAWINGS">FIG. <b>1</b> </figref> is a block diagram illustrating an multitier agentic inference environment, according to an embodiment. In some embodiments, a distributed AI system <b>100</b> includes an edge device <b>110</b> as an edge tier, a data center <b>120</b> as a data center tier, and a master autonomous AI agent <b>101</b> with a control framework supervising execution of a plurality of sub-agents. The edge tier may include a mobile device, personal computer, robot, vehicle computer, local server, appliance, embedded device, headset, gateway, or other local compute platform. The data center tier may include one or more remote servers, cloud platforms, accelerator clusters, inference servers, or enterprise compute resources.</div>
+    </li> <li> <para-num num="[0025]"> </para-num> <div class="description-line" id="p-0026" num="0025">The master agent <b>101</b> may initially execute at the edge tier and may receive a user query <b>101</b>, machine instruction, sensor-derived input, workflow request, robotic objective, or multimodal context, and return a query response <b>103</b>. In some cases, a chatbot or other I/O interface uses a Natural Language Processor (NLP) for communicating with a user with voice or text. In other cases, the chatbot communicates with a process programmatically or with structured I/O. The master agent <b>101</b> may generate multiple candidate plans, subtask paths, or execution branches rather than committing immediately to a single continuation. For example, the master agent <b>101</b> may preserve a direct-answer branch, a retrieval branch, a tool-use branch, a planning branch, a safety-review branch, a clarification branch, a verification branch, a long-form generation branch, or a branch invoking a larger model.</div>
+    </li> <li> <para-num num="[0026]"> </para-num> <div class="description-line" id="p-0027" num="0026">In some embodiments, the master agent <b>101</b> can view inferencing feedback from lower-tier or remote-tier execution and can modify the disaggregation scheme in real time. For example, feedback can indicate cache growth, branch confidence, remote model availability, network delay, or cluster load may cause the master agent to promote, defer, terminate, merge, split, or re-rank one or more branches.</div>
+    </li> <heading id="h-0008">A. Master Agent and Sub-Agent Hierarchy</heading>
+    <li> <para-num num="[0027]"> </para-num> <div class="description-line" id="p-0028" num="0027">The master agent <b>101</b>, in an embodiment, is configured to decompose a task into subtasks, preserve multiple candidate plans, instantiate sub-agents, allocate subtasks to those sub-agents or child agents (see <figref idrefs="DRAWINGS">FIG. <b>2</b>A</figref>), receive outputs from those sub-agents (see <figref idrefs="DRAWINGS">FIG. <b>2</b>D</figref>), and arbitrate among branch results. The master agent may maintain a global planning context, conversation state, task graph, policy context, memory store, branch lineage, and reusable inference-state map.</div>
+    </li> <li> <para-num num="[0028]"> </para-num> <div class="description-line" id="p-0029" num="0028">In <figref idrefs="DRAWINGS">FIG. <b>3</b> </figref>, the edge device <b>110</b> includes an agent sandbox <b>310</b> with the autonomous master AI agent <b>101</b> and sub-agents, a branch controller <b>320</b>, a branch policy engine <b>330</b>, and a GPU <b>340</b> executing the local LLM <b>114</b>. The agent sandbox <b>310</b> provides a barrier between agents and other edge device applications and operating system. An AI agent policy can control what external functionalities and components are assessable to agents and under what conditions. The branch controller <b>320</b> can receive configurations and runtime data concerning inference branches and associated resources necessary for the master agent <b>110</b> to make branching decisions. The branch policy engine <b>330</b> can store deterministic rules its own small language model as guidance for branching decisions. The GPU <b>340</b> stores weights and parameters for executing local LLM <b>114</b> when called. A KV cache <b>142</b> stores keys and values during inferencing that may be shared to the data center tier, or in some embodiments, to a different AI chip, as discussed below. The GPU <b>340</b>, some cases, also include reconfigurable memory for switching between a scratchpad mode and a cache mode, also discussed more fully below. Other implementation and components not included in <figref idrefs="DRAWINGS">FIG. <b>2</b> </figref> are possible, such as CPU, an operating system, applications, network interface hardware, user interfaces, displays, and the like.</div>
+    </li> <li> <para-num num="[0029]"> </para-num> <div class="description-line" id="p-0030" num="0029">Sub-agents may include, by way of example, direct-response sub-agents, retrieval sub-agents, tool-use sub-agents, reasoning sub-agents, verification sub-agents, clarification sub-agents, safety or compliance sub-agents, actuation-planning sub-agents, ranking sub-agents, summarization sub-agents, and transformation sub-agents. A sub-agent may be implemented as a model instance, prompt-defined role, process, containerized module, orchestrated tool wrapper, or policy-governed inference module. One or more sub-agents may themselves instantiate subordinate agents, thereby creating a hierarchical supervisory structure. In some cases, sub-agents themselves spawn one or more subservient sub-agents. Those subservient sub-agents can be subject to the master agent <b>101</b> directly or via confines of its own master, sub-agent.</div>
+    </li> <li> <para-num num="[0030]"> </para-num> <div class="description-line" id="p-0031" num="0030">In some embodiments, branching occurs when the master agent <b>101</b> preserves more than one continuation from a common prior state. Branching may arise from decoding alternatives, planning alternatives, safety alternatives, tool alternatives, ambiguity or uncertainty alternatives, multimodal interpretation alternatives, model-size escalation alternatives, or competing optimization goals. In one example, a user input requesting a memorandum is split into branches by the master agent <b>101</b> between a sub-agent tasked with a financial analysis, a sub-agent tasked with logistical analysis, a sub-agent tasked with engineering analysis, and a sub-agent tasked with marketing analysis, either directly or on indirectly through additional sub-levels.</div>
+    </li> <li> <para-num num="[0031]"> </para-num> <div class="description-line" id="p-0032" num="0031">A plurality of branches may share common inherited state corresponding to a common prompt, common planning context, common conversation history, common retrieval result set, common environment model, common plan skeleton, or common reusable inference state. Branch-specific state may include branch-local tokens, prompts, tool outputs, reasoning traces, retrieved materials, subtask outputs, or suffix key-value state generated after divergence. The system may explicitly identify a branch boundary between shared-prefix state and branch-specific suffix state. Such a boundary may be represented by token index, sequence offset, cache page boundary, block identifier, tree node marker, or other segmentation marker.</div>
+    </li> <li> <para-num num="[0032]"> </para-num> <div class="description-line" id="p-0033" num="0032">In some embodiments, shared-prefix state is stored once and referenced by multiple branches, while suffix state is stored as branch-private objects, overlays, deltas, appended segments, or branch-local pages. This allows the master agent <b>101</b> to reason explicitly about duplication avoidance, transfer efficiency, and continuation correctness.</div>
+    </li> <heading id="h-0009">B. Edge-to-Cloud Branch Promotion</heading>
+    <li> <para-num num="[0033]"> </para-num> <div class="description-line" id="p-0034" num="0033">Branch promotion can occur for one or more branches that begin execution at an edge tier and are later promoted to a data center tier (see <figref idrefs="DRAWINGS">FIGS. <b>2</b>B and <b>2</b>C</figref>). Promotions may apply for some branches, while other branches remain local. Promotion is therefore not merely session offload; rather, it is selective promotion of one or more live branches while preserving branch identity, lineage, and reusable inherited state continuity. Branches can also be demoted, in some implementations, such as when human-facing finalization is necessary, network has degraded or failed over, privacy or sensitivity issues arise during execution, or heavy computation has completed.</div>
+    </li> <li> <para-num num="[0034]"> </para-num> <div class="description-line" id="p-0035" num="0034">When a selected branch or selected set of sibling branches is promoted, the system forms a promotion package. The promotion package may include a session identifier, branch set identifier, one or more branch identifiers, shared-prefix reusable state or a reference thereto, one or more branch-specific suffix portions, branch boundary descriptors, lineage metadata, token ranges, cache integrity markers, cache version markers, continuation instructions, policy metadata, and model compatibility descriptors. The shared-prefix portion may be transferred once for multiple promoted branches, reducing redundant transfer of duplicate state.</div>
+    </li> <li> <para-num num="[0035]"> </para-num> <div class="description-line" id="p-0036" num="0035">At the receiving data center tier, the system may instantiate a branch-consistent representation including a shared-prefix state object and a plurality of suffix state objects respectively associated with promoted branches. The receiving tier may then continue inference without replaying the entire shared prefix, or may partially replay, validate, translate, or reconstruct state as needed for compatibility or fault tolerance. Copy-on-write techniques, immutable shared segments, overlay tensors, reference counts, or branch-private pages may be used to preserve safe continuation.</div>
+    </li> <li> <para-num num="[0036]"> </para-num> <div class="description-line" id="p-0037" num="0036">In some embodiments, branch promotion is conditioned not only on branch desirability but also on compatibility between the source-tier model and the destination-tier model. The first and second tiers may use: the same model instance; the same model architecture with different deployments; version-compatible models; quantization-compatible variants; distilled or paired models; or different models configured for branch-state reconstruction or continuation. In an implementation, several different models available on local LLM <b>114</b> correspond to respective compatibility to several different models on one more different data centers.</div>
+    </li> <li> <para-num num="[0037]"> </para-num> <div class="description-line" id="p-0038" num="0037">For example, a branch may begin on a small on-device model and continue on a larger remote model that accepts transferred reusable state directly. In another embodiment, the remote model may be a quantization-compatible variant configured to accept cache translation. In another embodiment, a paired model may reconstruct the source-state representation based on descriptors, checkpoints, hashes, token ranges, or replay material. In another embodiment, the system may reject promotion of an otherwise valuable branch where compatibility, version, tokenizer, precision, or positional-encoding alignment is inadequate.</div>
+    </li> <li> <para-num num="[0038]"> </para-num> <div class="description-line" id="p-0039" num="0038">A branch-promotion policy selects one or more branches based on one or more of three principal considerations: branch score, resource cost, and transfer efficiency of shared-prefix state, in one instance. In another instance, additional considerations may also be used with implementation-specific weightings.</div>
+    </li> <heading id="h-0010">1. Resource-Based Criteria</heading>
+    <li> <para-num num="[0039]"> </para-num> <div class="description-line" id="p-0040" num="0039">A branch may be promoted when local continuation becomes expensive or impractical. The resource-based criteria may include whether a branch is predicted to exceed a latency budget, token budget, memory budget, KV-cache budget, thermal budget, battery or power budget, or edge compute availability. A branch having a long predicted continuation, large suffix-KV growth, or high expected recomputation cost may be promoted, while a shorter branch may remain local.</div>
+    </li> <heading id="h-0011">2. Quality-Based Criteria</heading>
+    <li> <para-num num="[0040]"> </para-num> <div class="description-line" id="p-0041" num="0040">A branch may be promoted if stronger remote compute is likely to improve output quality. Such criteria may include low confidence, need for deeper reasoning, unresolved ambiguity, need for a larger model, need for better ranking, or need for stronger verification. Thus, a direct-answer branch may remain on-device while a difficult reasoning branch is promoted remotely.</div>
+    </li> <heading id="h-0012">3. Branch-Value or Utility Criteria</heading>
+    <li> <para-num num="[0041]"> </para-num> <div class="description-line" id="p-0042" num="0041">Each branch may be scored using one or more utility measures such as probability, beam score, semantic relevance, user-value score, task-completion likelihood, expected reward, or policy-weighted usefulness. In some embodiments, only the top-ranked subset of branches is promoted. For example, only two of eight live branches may be promoted.</div>
+    </li> <heading id="h-0013">4. Branch-Type Criteria </heading>
+    <li> <para-num num="[0042]"> </para-num> <div class="description-line" id="p-0043" num="0042">Certain branch classes may be predesignated for remote handling, such as tool-use branches, long-form generation branches, safety-review branches, planning branches, retrieval-heavy branches, or branches requiring enterprise policy enforcement. Conversely, user-visible clarification branches or ultra-low-latency response branches may be kept local by default.</div>
+    </li> <heading id="h-0014">5. User or Application Priority Criteria</heading>
+    <li> <para-num num="[0043]"> </para-num> <div class="description-line" id="p-0044" num="0043">Promotion may depend on application context. Interactive user-visible branches may receive priority; background branches may be deferred; premium-service branches may receive remote escalation; mission-critical robotic branches may receive higher-quality remote planning; and time-sensitive branches may be kept local if remote delay is unacceptable.</div>
+    </li> <heading id="h-0015">6. Network and Infrastructure Criteria</heading>
+    <li> <para-num num="[0044]"> </para-num> <div class="description-line" id="p-0045" num="0044">Promotion may depend on bandwidth, round-trip latency, connection stability, remote-cluster load, remote-model availability, expected promotion delay, or cost of remote compute. A high-value branch may nevertheless remain local where network conditions are poor or remote infrastructure is unavailable.</div>
+    </li> <heading id="h-0016">7. State-Structure Criteria </heading>
+    <li> <para-num num="[0045]"> </para-num> <div class="description-line" id="p-0046" num="0045">In some embodiments, branch selection depends on state structure itself. Relevant factors may include size of shared-prefix KV state, size of branch-specific suffix KV state, amount of overlap across candidate branches, recomputation cost if promotion is not performed, and efficiency gain from transferring a shared-prefix portion once for multiple sibling branches. This criterion closely aligns promotion with the branch-consistent KV-handling aspect of the invention. A sibling branch set sharing a large common prefix may therefore be promoted together because the shared-prefix state may be transferred once and reused remotely.</div>
+    </li> <heading id="h-0017">8. Event-Triggered Criteria</heading>
+    <li> <para-num num="[0046]"> </para-num> <div class="description-line" id="p-0047" num="0046">Promotion may be triggered by particular events, such as reaching a divergence-depth threshold, invoking a restricted tool, crossing a confidence threshold, being flagged for human-facing finalization, entering a safety-sensitive state, or exceeding a local interruption or restart threshold.</div>
+    </li> <li> <para-num num="[0047]"> </para-num> <div class="description-line" id="p-0048" num="0047">In some embodiments, branch placement and promotion are further governed by privacy, compliance, export-control, or enterprise data-handling rules. Inputs or inherited state may be classified as private, regulated, confidential, export-controlled, enterprise-internal, or safe for remote processing. A branch operating on raw sensitive material may remain local, while a transformed or redacted derivative branch may be promoted remotely. Governance markers, authority constraints, data-handling restrictions, and allowable tool scopes may accompany a promoted branch so that remote continuation remains subject to local-origin policy.</div>
+    </li> <heading id="h-0018">C. Multitier Remote Inference Across Heterogeneous AI Chips</heading>
+    <li> <para-num num="[0048]"> </para-num> <div class="description-line" id="p-0049" num="0048">Heterogeneous AI chips, assessable by the master agent <b>101</b>, can lead to further or alternative disaggregation scenarios. In some embodiments, once a branch or sub-agent is assigned to remote execution, the master agent <b>101</b> or a unified inference gateway further disaggregates inference among a computer-dense cluster, a memory-centric cluster and/or a low-latency, persistence cluster. In one case, commands are sent upstream as suggestions or directives, using public protocol or private proprietary formats. Alternatively, a master agent at the data center tier can manage the split using its own inference disaggregation policies specific to heterogeneous resources. Individual inferences or sub-inferences can be split amongst resources, and further, an individual inference can be partially processed on more than one heterogeneous resource.</div>
+    </li> <li> <para-num num="[0049]"> </para-num> <div class="description-line" id="p-0050" num="0049">The compute-dense cluster may perform the prefill phase, ingesting prompt or multimodal context and generating a reusable state such as a KV cache. This supercomputing architecture that aims to maximize the concentration of processing cores, often GPUs, within a limited physical space to deliver extreme peak floating-point performance. An excellent example is a cluster built with liquid-cooled NVIDIA Blackwell GB200 NVL72 systems, which integrates 72 Blackwell GPUs into a single rack, enabling massive scale-up AI inference with an ultra-high bandwidth interconnect.</div>
+    </li> <li> <para-num num="[0050]"> </para-num> <div class="description-line" id="p-0051" num="0050">The memory-centric cluster may receive the reusable state over a high-speed interconnect and perform decode, which is often more memory-bandwidth bound than compute bound. More specifically, a high-performance computing architecture centers the system around massive, pooled memory resources rather than individual processors, fundamentally shifting the focus from compute-to-data to data-to-compute. This design allows disaggregated compute nodes (CPUs, GPUs) to access a single, large, coherent shared memory pool over a high-speed fabric, enabling rapid parallel processing for data-intensive workloads and the independent scaling of memory and compute capabilities.</div>
+    </li> <li> <para-num num="[0051]"> </para-num> <div class="description-line" id="p-0052" num="0051">The persistence cluster, such as a large wafer-scale or ultra-low-latency memory-rich architecture, may host persistent-state agentic sessions in which handoff overhead should be avoided or minimized. For example, Cerebras Systems utilizes a wafer-scale architecture that distributes 44 GB of fast SRAM directly alongside 900,000 compute cores, enabling an intermediate computational state to persist locally with extreme bandwidth. This design allows immediate data state, like activations, to remain spatially persistent in SRAM, while massive model weights are disaggregated to external storage and streamed onto the wafer as needed.</div>
+    </li> <li> <para-num num="[0052]"> </para-num> <div class="description-line" id="p-0053" num="0052">Routing among such clusters may be based on predicted token count, predicted output length, temporal-cognitive requirement, latency sensitivity, persistence needs, or branch class. In some embodiments, a reverse cooperation mode is used in which a memory-centric cluster attempts a token prediction that is checked or completed by a compute-dense cluster. In other embodiments, a persistent-state branch bypasses handoff and is routed directly to a persistence-oriented cluster. The master agent may revise these assignments during execution based on inferencing feedback from the clusters.</div>
+    </li> <heading id="h-0019">D. Within-Chip Disaggregation Using Reconfigurable Memory</heading>
+    <li> <para-num num="[0053]"> </para-num> <div class="description-line" id="p-0054" num="0053">Disaggregation within an AI chip provides still further levels of resource allocation available to the master agent <b>101</b>. As discussed above, this can be in cooperation with or exclusive to the data center tier. These optimizations can also apply to local inferencing.</div>
+    </li> <li> <para-num num="[0054]"> </para-num> <div class="description-line" id="p-0055" num="0054">An AI chip or inference accelerator may include a configurable memory array, addressing logic, and a mode controller that identifies a layer type to be processed. For deterministic convolutional workloads, the mode controller may place, or be directed by the master agent <b>101</b> to place, the memory in a scratchpad mode in which memory access is based on direct physical addressing and hardware tag comparison is disabled. For attention-based or transformer workloads, the mode controller may place the same physical memory cells in a cache mode in which the cells are logically partitioned into sets and ways and accesses are governed by tag comparison and hardware-managed policies.</div>
+    </li> <li> <para-num num="[0055]"> </para-num> <div class="description-line" id="p-0056" num="0055">A transition mechanism may detect a change in layer type based on a layer hint or mode bit in an instruction stream. When switching from cache mode to scratchpad mode, a flush operation may write back dirty cache lines to external memory. When switching from scratchpad mode to cache mode, an invalidate operation may clear entries for subsequent caching. This creates a modal boundary preserving data coherence across the transition.</div>
+    </li> <heading id="h-0020">II. Methods for Master-Agent Control of Multitier Disaggregation</heading>
+    <heading id="h-0021">A. Master Agent-Controlled Multitier Disaggregation</heading>
+    <li> <para-num num="[0056]"> </para-num> <div class="description-line" id="p-0057" num="0056">In <figref idrefs="DRAWINGS">FIG. <b>4</b> </figref>, a method <b>400</b> may include receiving an input at an edge tier <b>410</b>; executing a master autonomous AI agent at the edge tier <b>420</b>; generating a plurality of candidate plans or branches <b>430</b>; managing live inference branches <b>440</b>; and generating <b>450</b> a resulting response, workflow action, or physical control action. Different responses can be synthesized into a single response, sometime using further inferencing, or kept separate.</div>
+    </li> <li> <para-num num="[0057]"> </para-num> <div class="description-line" id="p-0058" num="0057">A method <b>500</b> of <figref idrefs="DRAWINGS">FIG. <b>5</b> </figref> illustrates one example of step <b>440</b> for managing live inference branches and includes: instantiating a plurality of sub-agents corresponding to the branches <b>510</b>; identifying common inherited state and branch-specific state <b>520</b>; determining placement of respective branches among an edge tier and one or more remote tiers <b>530</b>; causing a first subset to continue locally <b>540</b>; causing a second subset to be promoted remotely <b>550</b>; receiving outputs and inferencing feedback from the different tiers <b>560</b>.</div>
+    </li> <heading id="h-0022">B. Branch-Consistent Promotion </heading>
+    <li> <para-num num="[0058]"> </para-num> <div class="description-line" id="p-0059" num="0058">In <figref idrefs="DRAWINGS">FIG. <b>6</b> </figref>, a method <b>600</b> may include initiating inference at an edge tier <b>610</b>; generating shared-prefix reusable state and branch-specific suffix state <b>620</b>; evaluating a promotion policy that incorporates at least branch score, resource cost, transfer efficiency of shared-prefix state, and model compatibility <b>630</b>; selecting a subset of live branches <b>640</b>; forming a promotion package including shared-prefix state and separate suffix state for each selected branch <b>650</b>; transmitting the package to a data center tier <b>660</b>; reconstructing a branch-consistent representation at the data center tier <b>670</b>; and continuing inference for the promoted branches <b>680</b>.</div>
+    </li> <heading id="h-0023">C. Inter-AI Chip Heterogeneous Remote Routing</heading>
+    <li> <para-num num="[0059]"> </para-num> <div class="description-line" id="p-0060" num="0059">In <figref idrefs="DRAWINGS">FIG. <b>7</b> </figref>, a method <b>700</b> may include determining whether a sub-agent requires a persistent inferencing <b>710</b>; and if so, routing a persistent or ultra-low-latency session to a persistence cluster <b>720</b>, wherein the routing is determined by the master agent or a unified inference gateway based on branch type, latency requirements, expected output length, temporal-cognitive requirement, or runtime feedback; and if not, routing a first phase of inference to a compute-dense cluster <b>730</b> followed by routing a second phase to a memory-centric cluster <b>740</b>. Method <b>700</b> can be performed in conjunction with, or independent from, method <b>500</b> in master agent management of live inference branches, either at an edge tier LLM or data center LLMs.</div>
+    </li> <heading id="h-0024">D. Intra-AI Chip Memory Reconfiguration</heading>
+    <li> <para-num num="[0060]"> </para-num> <div class="description-line" id="p-0061" num="0060">In <figref idrefs="DRAWINGS">FIG. <b>8</b> </figref>, a method <b>800</b> may include receiving a stream of instructions from a sub-agent corresponding to a neural network <b>810</b>; detecting a transition from a current layer type to a second layer type <b>820</b>; draining pending memory requests, reconfiguring a shared memory array from a scratchpad addressing mode to a cache addressing mode or vice versa <b>830</b>, performing flush or invalidate operations; and resuming execution under the second addressing mode <b>840</b>, until session ends. In one embodiment, a master agent or sub-agent sends a signal or other indication indicating layer type ahead of instruction streams, while in another embodiment, detection is independently detected by on-chip or by other software (e.g., operating system). Method <b>800</b> can be performed in conjunction with, or independent from, method <b>500</b> in master agent management of live inference branches, either at an edge tier LLM or data center LLMs.</div>
+    </li> <heading id="h-0025">III. Computing Environment for Master-Agent Control of Multitier Disaggregation </heading>
+    <li> <para-num num="[0061]"> </para-num> <div class="description-line" id="p-0062" num="0061">In <figref idrefs="DRAWINGS">FIG. <b>9</b> </figref>, a computing environment <b>900</b> implementable by various components of system <b>100</b> including: a memory with network applications and an operating system, a processor, a storage drive, and an I/O port with a user interface and a network interface, all coupled via a bus. The processor executes instructions to perform the operations described herein. The processor may be implemented as a single central processing unit (CPU), a single graphics processing unit (GPU), a neural processing unit (NPU), or an array of interconnected processors. In high-performance or AI-optimized configurations, the processor may comprise a CPU cooperating with one or more GPUs, or a massive array of interconnected GPUs. For example, the local device may utilize dedicated hardware accelerators, such as NVIDIA GPUs (e.g., RTX series or Blackwell architecture) or Qualcomm processors, specifically optimized for running local Small Language Models SLMs and executing edge inferencing securely without exporting data.</div>
+    </li> <li> <para-num num="[0062]"> </para-num> <div class="description-line" id="p-0063" num="0062">Generic Software and Agent Ecosystems The operations of the firewall and privacy router are typically implemented as generic software—comprising computer-executable instructions stored on a non-transitory computer-readable medium (e.g., RAM, ROM, NVMe SSDs) that, when executed by the processor, cause the computing device to perform the described methods.</div>
+    </li> <li> <para-num num="[0063]"> </para-num> <div class="description-line" id="p-0064" num="0063">Within this software environment, the underlying Operating System (OS) manages hardware resources and provides common services. The OS may be a traditional system (e.g., Microsoft Windows, Apple iOS, Android, Linux) or an emerging agent-based OS designed natively around autonomous reasoning. The software environment may also include structural security sandboxes or isolated execution runtimes, such as the Windows Copilot runtime or NVIDIA NemoClaw (using the OpenShell architecture), which enforce baseline permissions. Operating within or alongside these operating systems and sandboxes are the AI agents. These may include background service agents, cross-application automation tools, or autonomous agent frameworks such as OpenClaw (or other “claw”-based architectures) and Anthropic&#39;s Claude Cowork.</div>
+    </li> <li> <para-num num="[0064]"> </para-num> <div class="description-line" id="p-0065" num="0064">Furthermore, the software ecosystem includes the inference engines themselves. These range from local SLMs to remote LLMs provided by third parties, such as ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Perplexity, DeepSeek, or Meta Llama. These external LLMs dynamically process the outbound prompts routed by the privacy router. In doing so, these models heavily utilize KV caches to store attention states and session context during generation. The local computing devices and remote LLM servers communicate via a generic network infrastructure. This network may comprise a Local Area Network (LAN), a Wide Area Network (WAN), cellular networks (e.g., 5G), Wi-Fi, and the public Internet.</div>
+    </li> <li> <para-num num="[0065]"> </para-num> <div class="description-line" id="p-0066" num="0065">In the context of the present disclosure, this generic network serves as the conduit for LLM transactions. The network handles the transmission of prompts, tool outputs, and model responses between the local device and the external LLM providers.</div>
+    </li> <li> <para-num num="[0066]"> </para-num> <div class="description-line" id="p-0067" num="0066">This description of the invention has been presented for the purposes of illustration and description. It is not intended to be exhaustive or to limit the invention to the precise form described, and one of ordinary skill in the art will recognize many modifications and variations are possible in light of the teaching above. The embodiments were chosen and described in order to best explain the principles of the invention and its practical applications, in a concise manner. This description will enable others skilled in the art to best utilize and practice the invention in various embodiments and with various modifications as are suited to a particular use.</div>
+    </li> <li> <para-num num="[0067]"> </para-num> <div class="description-line" id="p-0068" num="0067">The scope of the invention is defined by the following claims.</div>
+    
+  </li> </ul>
+  </div>
+  </section>
+
+  <section itemprop="claims" itemscope>
+    <h2>Claims (<span itemprop="count">20</span>)</h2>
+    
+    <div itemprop="content" html><div class="claims" lang="EN" load-source="patent-office" mxw-id="PCLM536914592">
+    <claim-statement>I claim:</claim-statement>
+    <div class="claim"> <div class="claim" id="CLM-00001" num="00001">
+      <div class="claim-text"> <b>1</b>. A computer-implemented method, comprising:
+<div class="claim-text">receiving, by a master autonomous artificial intelligence agent executing at an edge tier, an input corresponding to a user request or a workflow request, wherein the master autonomous artificial intelligence agent is configured to:</div> <div class="claim-text">generate a plurality of concurrently live inference branches corresponding to the input and assign a plurality of sub-agents respectively to the plurality of concurrently live inference branches;</div> <div class="claim-text">selecting, for respective ones of the plurality of sub-agents, whether execution is to remain at the edge tier or transferred to a data center tier based on runtime criteria;</div> <div class="claim-text">cause a first subset of the plurality of sub-agents to continue execution at the edge tier while a second subset of the plurality of sub-agents is transferred to continue execution at the data-center tier;</div> <div class="claim-text">receive inferencing feedback from at least one of the plurality of sub-agents executing at the edge tier and at least one of the plurality of sub-agents executing at the data-center tier; and</div> <div class="claim-text">generate, by the master autonomous artificial-intelligence agent, an output to the user request or the workflow request based on coordinated results produced by at least portions of the first subset and the second subset.</div> </div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00002" num="00002">
+      <div class="claim-text"> <b>2</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein the determination of whether execution is to remain at the edge tier or continue at a data center tier is based at least partially on a characteristic of the input.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00003" num="00003">
+      <div class="claim-text"> <b>3</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein the determination of whether execution is to remain at the edge tier or continue at a data center tier is based at least partially on a characteristic of a response received from at least one of the concurrently live inference branches.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00004" num="00004">
+      <div class="claim-text"> <b>4</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein the determination of whether execution is to remain at the edge tier or continue at a data center tier is based at least partially on a privacy policy of the edge tier.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00005" num="00005">
+      <div class="claim-text"> <b>5</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein the determination of whether execution is to remain at the edge tier or continue at a data center tier is based at least partially on a required response latency of a live inference branch being considered.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00006" num="00006">
+      <div class="claim-text"> <b>6</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein the determination of whether execution is to remain at the edge tier or continue at a data center tier is based at least partially on a token length of a live inference branch being considered.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00007" num="00007">
+      <div class="claim-text"> <b>7</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein the determination of whether execution is to remain at the edge tier or continue at a data center tier is based at least partially on hardware resources of the edge tier.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00008" num="00008">
+      <div class="claim-text"> <b>8</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein an inferencing model of the edge tier is compatible with an inferencing model of the data center tier.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00009" num="00009">
+      <div class="claim-text"> <b>9</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein receiving, by a master autonomous artificial intelligence agent executing at an edge tier, an input corresponding to a user request comprises receiving the user request from a chatbot interface with a user.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00010" num="00010">
+      <div class="claim-text"> <b>10</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein receiving, by a master autonomous artificial intelligence agent executing at an edge tier, an input corresponding to a workflow request comprises receiving the workflow request from a different autonomous artificial intelligence agent.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00011" num="00011">
+      <div class="claim-text"> <b>11</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein the master autonomous artificial agent executes at an edge tier using an inferencing model located at the edge tier.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00012" num="00012">
+      <div class="claim-text"> <b>12</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein the edge tier comprises one or more of a personal computer, a smart phone, an IoT device, and an appliance.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00013" num="00013">
+      <div class="claim-text"> <b>13</b>. The method of <claim-ref idref="CLM-00001">claim 1</claim-ref>, wherein the inferencing feedback received from at least one of the plurality of sub-agents executing at the edge tier and at least one of the plurality of sub-agents executing at the data-center tier causes the master autonomous artificial intelligence agent to modify at least one of:
+<div class="claim-text">a tier assignment of a sub-agent,</div> <div class="claim-text">a branch-selection decision,</div> <div class="claim-text">a promotion decision for a live inference branch, or an arbitration decision among the plurality of concurrently live inference branches.</div> </div>
+    </div>
+    </div> <div class="claim"> <div class="claim" id="CLM-00014" num="00014">
+      <div class="claim-text"> <b>14</b>. A computer-implemented method, comprising:
+<div class="claim-text">receiving, by a master autonomous artificial intelligence agent executing at an edge tier, an input corresponding to a user request or a workflow request, wherein the master autonomous artificial intelligence agent is configured to:</div> <div class="claim-text">generate a plurality of concurrently live inference branches corresponding to the input and assign a plurality of sub-agents respectively to the plurality of concurrently live inference branches;</div> <div class="claim-text">identify a shared-prefix reusable inference-state portion common to the plurality of concurrently live inference branches prior to branch divergence, and branch-specific suffix state portions corresponding to respective inference branches after branch divergence;</div> <div class="claim-text">determine, for respective ones of the plurality of sub-agents during ongoing execution, whether execution is to remain at the edge tier or continue at a data-center tier based on at least the shared-prefix reusable inference-state portion;</div> <div class="claim-text">cause a first subset of the plurality of sub-agents to continue execution at the edge tier while a second subset of the plurality of sub-agents is transferred to continue execution at the data-center tier; and</div> <div class="claim-text">receive inferencing feedback from at least one of the plurality of sub-agents executing at the edge tier and at least one of the plurality of sub-agents executing at the data-center tier.</div> </div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00015" num="00015">
+      <div class="claim-text"> <b>15</b>. The method of <claim-ref idref="CLM-00014">claim 14</claim-ref>, wherein the artificial intelligence agent causes a first subset of the plurality of sub-agents to continue execution at the edge tier while a second subset of the plurality of sub-agents is transferred to continue execution at the data-center tier, including forming and sending the shared-prefix reusable inference-state portion and the respective branch-specific suffix state portions associated with the second subset.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00016" num="00016">
+      <div class="claim-text"> <b>16</b>. The method of <claim-ref idref="CLM-00014">claim 14</claim-ref>, wherein sending the shared-prefix reusable inference-state portion and the respective branch-specific suffix state portions associated with the second subset comprises sending data from a transformer key-value cache corresponding to the second subset of sub-agents.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00017" num="00017">
+      <div class="claim-text"> <b>17</b>. The method of <claim-ref idref="CLM-00014">claim 14</claim-ref>, wherein the autonomous artificial intelligence agent causes a third subset of sub-agents to be transferred from a first device having a first type of AI processor to a second device having a second type of AI processor, depending on at least one live inference branch associated with the third set of sub-agents, including sending the shared-prefix reusable inference-state portion and the respective branch-specific suffix state portions associated with the third subset of sub-agents.</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="CLM-00018" num="00018">
+      <div class="claim-text"> <b>18</b>. The method of <claim-ref idref="CLM-00014">claim 14</claim-ref>, wherein the autonomous artificial intelligence agent causes a fourth subset of sub-agents to reconfigure a memory component an AI processor, between a scratchpad mode and a cache mode, depending on a live inference branch associated with the fourth subset of sub-agents.</div>
+    </div>
+    </div> <div class="claim"> <div class="claim" id="CLM-00019" num="00019">
+      <div class="claim-text"> <b>19</b>. A method, comprising:
+<div class="claim-text">receiving an inference request,</div> <div class="claim-text">routing a prefill phase to a compute-dense processing cluster to generate reusable inference state,</div> <div class="claim-text">transferring the reusable inference state over an interconnect to a memory-centric processing cluster to perform sequential decode,</div> <div class="claim-text">selectively routing a persistent or ultra-low-latency session to a persistence cluster, and</div> <div class="claim-text">controlling the routing based on phase type, session type, or runtime execution condition.</div> </div>
+    </div>
+    </div> <div class="claim"> <div class="claim" id="CLM-00020" num="00020">
+      <div class="claim-text"> <b>20</b>. A semiconductor processor comprising:
+<div class="claim-text">a memory array configurable in a scratchpad mode and a cache mode;</div> <div class="claim-text">a controller configured to detect a neural-network layer type;</div> <div class="claim-text">logic configured to place the memory array in scratchpad mode for a deterministic convolutional workload and in cache mode for an attention-based workload; and</div> <div class="claim-text">a transition mechanism configured to perform a coherency-preserving operation during transition between the modes.</div> </div>
+    </div>
+  </div> </div>
+  </div>
+  </section>
+
+  <section itemprop="application" itemscope>
+
+    <section itemprop="metadata" itemscope>
+      <span itemprop="applicationNumber">US19/630,125</span>
+      <span itemprop="priorityDate">2026-01-29</span>
+      <span itemprop="filingDate">2026-03-26</span>
+      <span itemprop="title">Autonomous artificial intelligence (ai) agent control of multitier ai inference disaggregation 
+     </span>
+      <span itemprop="ifiStatus">Pending</span>
+      
+      <a href="/patent/US20260278423A1/en">
+        <span itemprop="representativePublication">US20260278423A1</span>
+        (<span itemprop="primaryLanguage">en</span>)
+      </a>
+    </section>
+
+    <h2>Priority Applications (3)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US19/630,125</span>
+            
+            <a href="/patent/US20260278423A1/en">
+              <span itemprop="representativePublication">US20260278423A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-29</td>
+          <td itemprop="filingDate">2026-03-26</td>
+          <td itemprop="title">Autonomous artificial intelligence (ai) agent control of multitier ai inference disaggregation 
+     </td>
+        </tr>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US19/696,219</span>
+            
+            <a href="/patent/US20260301272A1/en">
+              <span itemprop="representativePublication">US20260301272A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-29</td>
+          <td itemprop="filingDate">2026-06-02</td>
+          <td itemprop="title">Stateful branching and multi-variant generation for conversational media creation 
+       </td>
+        </tr>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US19/707,354</span>
+            
+            <a href="/patent/US20260359105A1/en">
+              <span itemprop="representativePublication">US20260359105A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-29</td>
+          <td itemprop="filingDate">2026-06-14</td>
+          <td itemprop="title">Compatibility-based handoff of artificial intelligence (ai) commands between general ai execution environments and application-native ai agents 
+     </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Applications Claiming Priority (3)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="appsClaimingPriority" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US202663970881P</span>
+            
+          </td>
+          <td itemprop="priorityDate">2026-01-29</td>
+          <td itemprop="filingDate">2026-01-29</td>
+          <td itemprop="title"></td>
+        </tr>
+        <tr itemprop="appsClaimingPriority" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US202663978933P</span>
+            
+          </td>
+          <td itemprop="priorityDate">2026-02-09</td>
+          <td itemprop="filingDate">2026-02-09</td>
+          <td itemprop="title"></td>
+        </tr>
+        <tr itemprop="appsClaimingPriority" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US19/630,125</span>
+            <a href="/patent/US20260278423A1/en">
+              <span itemprop="representativePublication">US20260278423A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-29</td>
+          <td itemprop="filingDate">2026-03-26</td>
+          <td itemprop="title">Autonomous artificial intelligence (ai) agent control of multitier ai inference disaggregation 
+     </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    <h2>Related Child Applications (2)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Title</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="childApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US19/658,054</span>
+            <span itemprop="relationType">Continuation-In-Part</span>
+            <a href="/patent/US20260329768A1/en">
+              <span itemprop="representativePublication">US20260329768A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-29</td>
+          <td itemprop="filingDate">2026-04-24</td>
+          <td itemprop="title">Dynamic memory remapping for manifold-constrained residual lanes in neural network systems 
+     </td>
+        </tr>
+        <tr itemprop="childApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US19/696,219</span>
+            <span itemprop="relationType">Continuation-In-Part</span>
+            <a href="/patent/US20260301272A1/en">
+              <span itemprop="representativePublication">US20260301272A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-29</td>
+          <td itemprop="filingDate">2026-06-02</td>
+          <td itemprop="title">Stateful branching and multi-variant generation for conversational media creation 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Publications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication Number</th>
+          <th>Publication Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="pubs" itemscope repeat>
+          <td>
+            <span itemprop="publicationNumber">US20260278423A1</span>
+            
+            <span itemprop="thisPatent">true</span>
+            <a href="/patent/US20260278423A1/en">
+              US20260278423A1
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2026-09-17</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <section itemprop="family" itemscope>
+    <h1>Family</h1>
+    <h2>ID=101297181</h2>
+
+    <h2>Family Applications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Title</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="applications" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">US19/630,125</span>
+            <span itemprop="ifiStatus">Pending</span>
+            
+            <a href="/patent/US20260278423A1/en">
+              <span itemprop="representativePublication">US20260278423A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-01-29</td>
+          <td itemprop="filingDate">2026-03-26</td>
+          <td itemprop="title">Autonomous artificial intelligence (ai) agent control of multitier ai inference disaggregation 
+     </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    <h2>Country Status (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="countryStatus" itemscope repeat>
+          <td>
+            <span itemprop="countryCode">US</span>
+            (<span itemprop="num">1</span>)
+            <meta itemprop="thisCountry" content="true">
+          </td>
+          <td>
+            <a href="/patent/US20260278423A1/en">
+              <span itemprop="representativePublication">US20260278423A1</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    
+
+    
+
+    <ul>
+      <li itemprop="applicationsByYear" itemscope repeat>
+        <span itemprop="year">2026</span>
+        <ul>
+          <li itemprop="application" itemscope repeat>
+            <span itemprop="filingDate">2026-03-26</span>
+            <span itemprop="countryCode">US</span>
+            <span itemprop="applicationNumber">US19/630,125</span>
+            <a href="/patent/US20260278423A1/en"><span itemprop="documentId">patent/US20260278423A1/en</span></a>
+            <span itemprop="legalStatusCat">active</span>
+            <span itemprop="legalStatus">Pending</span>
+            <span itemprop="thisApp" content="true" bool></span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    </section>
+
+  
+
+  
+
+  
+
+  
+
+  <section>
+    <h2>Similar Documents</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication</th>
+          <th>Publication Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="17562820955174776585">
+              <a href="/scholar/17562820955174776585"><span itemprop="scholarAuthors">Inoubli et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2018">2018</time>
+            
+          </td>
+          <td itemprop="title">An experimental survey on big data frameworks</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="9311078387510388340">
+              <a href="/scholar/9311078387510388340"><span itemprop="scholarAuthors">Zhang et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2025">2025</time>
+            
+          </td>
+          <td itemprop="title">Breaking the edge: Enabling efficient neural network inference on integrated edge devices</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US20220129302A1/en">
+                <span itemprop="publicationNumber">US20220129302A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2022-04-28">2022-04-28</time>
+            
+            
+          </td>
+          <td itemprop="title">Data processing system and method for heterogeneous architecture 
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US20120005345A1/en">
+                <span itemprop="publicationNumber">US20120005345A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2012-01-05">2012-01-05</time>
+            
+            
+          </td>
+          <td itemprop="title">Optimized resource management for map/reduce computing 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="18327845525898859061">
+              <a href="/scholar/18327845525898859061"><span itemprop="scholarAuthors">Bu et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2012">2012</time>
+            
+          </td>
+          <td itemprop="title">Scaling datalog for machine learning on big data</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US20260140766A1/en">
+                <span itemprop="publicationNumber">US20260140766A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-05-21">2026-05-21</time>
+            
+            
+          </td>
+          <td itemprop="title">Load-aware scheduling method and device for inference system, and inference system 
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US12177254B2/en">
+                <span itemprop="publicationNumber">US12177254B2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-12-24">2024-12-24</time>
+            
+            
+          </td>
+          <td itemprop="title">Identity management recommendations for use of existing policies 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US12675318B2/en">
+                <span itemprop="publicationNumber">US12675318B2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-07-07">2026-07-07</time>
+            
+            
+          </td>
+          <td itemprop="title">System and method for dynamic task scheduling 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="10946473187610864905">
+              <a href="/scholar/10946473187610864905"><span itemprop="scholarAuthors">Li</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2023">2023</time>
+            
+          </td>
+          <td itemprop="title">Modernization of databases in the cloud era: Building databases that run like Legos</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN105843679A/en">
+                <span itemprop="publicationNumber">CN105843679A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2016-08-10">2016-08-10</time>
+            
+            
+          </td>
+          <td itemprop="title">Adaptive many-core resource scheduling method 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/JP2012530976A/en">
+                <span itemprop="publicationNumber">JP2012530976A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2012-12-06">2012-12-06</time>
+            
+            
+          </td>
+          <td itemprop="title">
+  Regular expression search with virtualized massively parallel programmable hardware
+ 
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US20260044673A1/en">
+                <span itemprop="publicationNumber">US20260044673A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-02-12">2026-02-12</time>
+            
+            
+          </td>
+          <td itemprop="title">Fine-tuning language models for network devices 
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN120297344A/en">
+                <span itemprop="publicationNumber">CN120297344A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-07-11">2025-07-11</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Deep learning inference platform and operation method and system of deep learning inference engine
+       
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="16154831744547558057">
+              <a href="/scholar/16154831744547558057"><span itemprop="scholarAuthors">Marzuni et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2021">2021</time>
+            
+          </td>
+          <td itemprop="title">Cross-MapReduce: Data transfer reduction in geo-distributed MapReduce</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="10055217345589451742">
+              <a href="/scholar/10055217345589451742"><span itemprop="scholarAuthors">Dasgupta et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2024">2024</time>
+            
+          </td>
+          <td itemprop="title">wallmartcache: A distributed, multi-tenant and enhanced semantic caching system for llms</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN120704860A/en">
+                <span itemprop="publicationNumber">CN120704860A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-09-26">2025-09-26</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Intelligent agent deployment method and computer program product
+       
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="7429810431329934230">
+              <a href="/scholar/7429810431329934230"><span itemprop="scholarAuthors">Johnson et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2026">2026</time>
+            
+          </td>
+          <td itemprop="title">Neuromorphic orchestration for efficient LLM infrastructure via utility-optimized decision-making</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="14125471740934949249">
+              <a href="/scholar/14125471740934949249"><span itemprop="scholarAuthors">Sarker et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2026">2026</time>
+            
+          </td>
+          <td itemprop="title">OpRAG: A Resource-Deterministic Runtime for GPU-Backed Multi-Stage RAG Workflows</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/JP7658685B2/en">
+                <span itemprop="publicationNumber">JP7658685B2</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-04-08">2025-04-08</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Managing asynchronous operations in a cloud computing environment - Patents.com
+       
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117519709A/en">
+                <span itemprop="publicationNumber">CN117519709A</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-02-06">2024-02-06</time>
+            
+            
+          </td>
+          <td itemprop="title">
+        Computational graph compilation method, compilation device, computing equipment and storage medium
+       
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="727148157169976695">
+              <a href="/scholar/727148157169976695"><span itemprop="scholarAuthors">Qiu et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2016">2016</time>
+            
+          </td>
+          <td itemprop="title">The research of intelligent agent system architecture based on cloud computing</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="7769412191247644448">
+              <a href="/scholar/7769412191247644448"><span itemprop="scholarAuthors">Khanday</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2025">2025</time>
+            
+          </td>
+          <td itemprop="title">Cloud Based Architecture for Robotic Fleet Management Using AWS Services</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US20260147791A1/en">
+                <span itemprop="publicationNumber">US20260147791A1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-05-28">2026-05-28</time>
+            
+            
+          </td>
+          <td itemprop="title">Query processing apparatus and method based on distributed small large language model 
+     </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/US12717846B1/en">
+                <span itemprop="publicationNumber">US12717846B1</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-08-25">2026-08-25</time>
+            
+            
+          </td>
+          <td itemprop="title">Dimension reduction for performing multimodal embedding searches 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN121706995B/en">
+                <span itemprop="publicationNumber">CN121706995B</span>
+                (<span itemprop="primaryLanguage">en</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-07-07">2026-07-07</time>
+            
+            
+          </td>
+          <td itemprop="title">Ollama reasoning optimization method for domestic platform 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Legal Events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Code</th>
+          <th>Title</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-06-10">2026-06-10</time></td>
+          <td itemprop="code">STPP</td>
+          <td itemprop="title">Information on status: patent application and granting procedure in general</td>
+          <td>
+            <p itemprop="attributes" itemscope repeat>
+              <strong itemprop="label">Free format text</strong>:
+              <span itemprop="value">DOCKETED NEW CASE - READY FOR EXAMINATION</span>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</article>
+
+    </search-app>
+    
+    <script></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/api.js"></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/js/help/prod/service/lazy.min.js"></script>
+    <script type="text/javascript">
+      if (window.help && window.help.service) {
+        helpApi = window.help.service.Lazy.create(0, {apiKey: '[REDACTED]', locale: 'en-US'});
+        window.requestedSurveys = new Set();
+        window.requestSurvey = function(triggerId) {
+          if (window.requestedSurveys.has(triggerId)) {
+            return;
+          }
+          window.requestedSurveys.add(triggerId);
+          helpApi.requestSurvey({
+            triggerId: triggerId,
+            enableTestingMode: false,
+            callback: (requestSurveyCallbackParam) => {
+              if (!requestSurveyCallbackParam.surveyData) {
+                return;
+              }
+              helpApi.presentSurvey({
+                productData: {
+                  productVersion: window.version,
+                  customData: {
+                    "experiments": "",
+                  },
+                },
+                surveyData: requestSurveyCallbackParam.surveyData,
+                colorScheme: 1,
+                customZIndex: 10000,
+              });
+            }
+          });
+        };
+
+        window.requestSurvey('YXTwAsvoW0kedxbuTdH0RArc9VhT');
+      }
+    </script>
+    <script src="/sw/null_loader.js"></script>
+  </body>
+</html>

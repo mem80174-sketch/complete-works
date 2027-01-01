@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatibility-Bridging GPU Software Platform</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f7f6f3; --ink: #1c1c1c; --muted: #5c5c5c; --line: #d9d6cf; --card: #fff; --accent: #1f4e79; --next: #b8860b; --soft: #eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161616; --ink: #f2f2f2; --muted: #b5b5b5; --line: #3a3a3a; --card: #222; --accent: #8cb4e0; --next: #e0c36a; --soft: #243140; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); }
+  .tabs, .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+  button[aria-pressed="true"], button.primary { border-color: var(--accent); background: var(--soft); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .note, .card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card); margin: 14px 0; }
+  .bar { height: 14px; border-radius: 8px; background: var(--line); overflow: hidden; margin-top: 6px; }
+  .bar > span { display: block; height: 100%; transition: width 420ms ease; }
+  .legacy { background: var(--accent); }
+  .toward { background: var(--next); }
+  label { display: block; font-size: 0.9rem; color: var(--muted); }
+  input[type="range"] { width: 100%; }
+  .path button { width: 100%; text-align: left; margin-top: 8px; }
+  footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Compatibility-Bridging GPU Software Platform</h1>
+  <p class="muted">Patent Pending. Non-exclusive licensing available under mutual NDA. A public teaser for buyers who want a private demo.</p>
+  <div class="tabs">
+    <button type="button" id="tab-teaser" aria-pressed="true">Interactive teaser</button>
+    <button type="button" id="tab-guide" aria-pressed="false">Beginner guide</button>
+  </div>
+  <div class="note"><strong>Public teaser.</strong> This page describes the business problem and a phased way to move GPU workloads. A private demo and licensing discussion are available under mutual NDA.</div>
+
+  <div id="teaser">
+    <h2>Phased migration switcher</h2>
+    <p>Public teaser. Move the slider or tap a phase to see how a GPU migration can proceed without a risky day-one rewrite. The bars illustrate a business transition. They are not benchmark results.</p>
+    <div class="row" id="stage-buttons"></div>
+    <label id="stage-label" for="stage-range"></label>
+    <input id="stage-range" type="range" min="0" max="3" step="1" value="0" aria-label="Phased migration step">
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="prev">Previous</button>
+      <button type="button" id="next" class="primary">Next phase</button>
+    </div>
+    <div style="margin-top:14px">
+      <div class="row" style="justify-content:space-between"><span>Legacy single-vendor stack</span><span class="muted" id="legacy-detail"></span></div>
+      <div class="bar"><span class="legacy" id="legacy-bar"></span></div>
+      <div class="row" style="justify-content:space-between;margin-top:12px"><span>Path toward native target hardware</span><span class="muted" id="next-detail"></span></div>
+      <div class="bar"><span class="toward" id="next-bar"></span></div>
+    </div>
+    <p id="stage-explain"></p>
+    <p>Business value: teams can keep current GPU workloads running, move in phases, and avoid betting the operation on a full rewrite on day one.</p>
+
+    <h2>What is behind the NDA</h2>
+    <div class="card">
+      <strong>What is behind the NDA</strong>
+      <p class="muted">After a mutual NDA, evaluation can include:</p>
+      <ul>
+        <li>Architecture walkthrough</li>
+        <li>Technical specs</li>
+        <li>Private demo</li>
+        <li>Custom licensing tiers</li>
+      </ul>
+      <p class="muted">This public page stops at the business problem and the invitation to talk under NDA.</p>
+    </div>
+  </div>
+
+  <div id="guide" hidden>
+    <h2>GPU vendor lock-in, in plain English</h2>
+    <p>Many GPU programs, tools, and team habits are built around one vendor's software stack. That tie makes a move costly. If the only option is a full rewrite, current work can break while the new environment is still unfamiliar.</p>
+    <p>The business problem is simple: organizations want a way off a single-vendor stack without stopping the work they already run.</p>
+    <h2>Why phased migration beats a full rewrite</h2>
+    <p>A phased migration keeps current workloads running while the team moves in steps. A starter hybrid, a multi-vendor transition, and a later move to native target hardware let the organization choose the pace.</p>
+    <p>That is safer for operations than replacing everything on day one. The private details of how a migration is carried out are shared under mutual NDA.</p>
+    <h2>Four-step commercial evaluation path</h2>
+    <p>Tap a step to open it. Later steps are for evaluation and licensing under mutual NDA.</p>
+    <div class="path" id="path"></div>
+  </div>
+
+  <footer>
+    <h2>NDA and licensing inquiry</h2>
+    <p>the project · Independent Inventor · Patent Pending · <a href="mailto:[email-redacted]">[email-redacted]</a> · <a href="[site-redacted]">[site-redacted]</a></p>
+    <p>Non-exclusive licensing available under mutual NDA. <a href="[site-redacted]">[site-redacted]</a></p>
+  </footer>
+</main>
+<script>
+const STAGES = [
+  { name: "Legacy Single-Vendor Stack", legacy: 100, next: 0, legacyLabel: "Current workloads stay here", nextLabel: "Not yet in the plan", explain: "Today the GPU work runs on one vendor's stack. Code, tools, and team habits are tied to that vendor. A move that starts with a full rewrite puts current work at risk." },
+  { name: "Starter Hybrid", legacy: 70, next: 30, legacyLabel: "Familiar stack still carries most work", nextLabel: "A first step onto the new path", explain: "A starter hybrid lets the team keep familiar work running while a first portion moves. Operations do not have to stop for a day-one rewrite. The bars are a picture of a business transition, not a measured result." },
+  { name: "Multi-Vendor Transition", legacy: 40, next: 60, legacyLabel: "A smaller share of the old stack", nextLabel: "More work on the transition path", explain: "The team can run across more than one vendor path while the move continues. Existing workloads stay available, and the organization chooses the pace." },
+  { name: "Native Target Hardware", legacy: 0, next: 100, legacyLabel: "No longer required for the moved work", nextLabel: "Work runs on the target hardware", explain: "The destination is native target hardware, reached in phases rather than by a risky cutover. This is a business picture of the journey, not a performance claim." }
+];
+let step = 0;
+const stageButtons = document.getElementById("stage-buttons");
+STAGES.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = (i + 1) + ". " + s.name;
+  b.addEventListener("click", => { step = i; renderStage(); });
+  stageButtons.appendChild(b);
+});
+function renderStage() {
+  const s = STAGES[step];
+  [...stageButtons.children].forEach((b, i) => b.setAttribute("aria-pressed", i === step ? "true" : "false"));
+  document.getElementById("stage-range").value = String(step);
+  document.getElementById("stage-label").textContent = "Phase " + (step + 1) + " of 4: " + s.name;
+  document.getElementById("legacy-detail").textContent = s.legacyLabel;
+  document.getElementById("next-detail").textContent = s.nextLabel;
+  document.getElementById("legacy-bar").style.width = s.legacy + "%";
+  document.getElementById("next-bar").style.width = s.next + "%";
+  document.getElementById("stage-explain").textContent = s.explain;
+  document.getElementById("prev").disabled = step === 0;
+  document.getElementById("next").disabled = step === 3;
+}
+document.getElementById("stage-range").addEventListener("input", (e) => { step = Number(e.target.value); renderStage(); });
+document.getElementById("prev").addEventListener("click", => { if (step > 0) step -= 1; renderStage(); });
+document.getElementById("next").addEventListener("click", => { if (step < 3) step += 1; renderStage(); });
+renderStage();
+
+const PATH = [
+  ["Step 1 - Overview Guide", "Public starting point", "A plain-English overview of the business problem and the phased path. This page is that overview."],
+  ["Step 2 - Evaluation Kits", "After mutual NDA", "Evaluation material for teams that want to judge fit before a larger commercial step."],
+  ["Step 3 - Integration Tooling", "Commercial integration", "Tooling for teams that are ready to bring the platform into products and workflows."],
+  ["Step 4 - Enterprise Licensing", "Under mutual NDA", "Enterprise licensing for larger deployments. Terms and the private demo are discussed only under a mutual NDA."]
+];
+const path = document.getElementById("path");
+let openPath = 0;
+function renderPath() {
+  path.innerHTML = "";
+  PATH.forEach((item, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = "<strong>" + item[0] + "</strong><div class='muted'>" + item[1] + "</div>" + (openPath === i ? "<p>" + item[2] + "</p>" : "");
+    b.addEventListener("click", => { openPath = openPath === i ? -1 : i; renderPath(); });
+    path.appendChild(b);
+  });
+}
+renderPath();
+
+function showTab(which) {
+  const teaser = which === "teaser";
+  document.getElementById("teaser").hidden = !teaser;
+  document.getElementById("guide").hidden = teaser;
+  document.getElementById("tab-teaser").setAttribute("aria-pressed", teaser ? "true" : "false");
+  document.getElementById("tab-guide").setAttribute("aria-pressed", teaser ? "false" : "true");
+}
+document.getElementById("tab-teaser").addEventListener("click", => showTab("teaser"));
+document.getElementById("tab-guide").addEventListener("click", => showTab("guide"));
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+BUNDLE 11 PRIVATE BENCHMARK: 3D INTERSECTING-X HUB + MODULAR GEOMETRIC ROUTING HYBRIDS
+project -, Dec 27, 2026. First-order modeled numbers, not taped-out silicon, not measured.
+Civilian commercial/industrial compute only.
+Constants: 100 ps/mm; 90-deg corner +5% delay/+3% energy; via 2 ps/layer; mild bend +1.5% delay/+1% energy;
+pitch 1.0 mm lateral, 0.05 mm layer. Energy proxy = per-endpoint path sum (same convention as earlier Bundle 11 sims).
+
+====================================================================================================
+TEST 1. LOCAL HUB SHOOTOUT
+--- cluster 2x2x4 (16 endpoints), hub via landings if vertical fanout is centralised: 16
+  H_tree_balanced
+     mean_path=1.0750 mm max_path=1.0750 mm skew=0.0 ps mean_arrival=122.3 ps energy=18.232 mean_hops_from_hub=4.00
+     raw_skew_before_padding_ps=9.5000
+     padding_wire_mm_sum=0.4000
+     hub_spokes=4 hub_vias=16 tracks_around_keepout=314 via_sites_in_keepout=78 track_use_1wire=0.013 track_use_wide512=6.52 via_use_1wire=0.205 via_use_wide512=105.03
+  X_tree_2D_balanced
+     mean_path=0.7996 mm max_path=0.8170 mm skew=0.0 ps mean_arrival=82.2 ps energy=12.820 mean_hops_from_hub=2.00
+     raw_skew_before_padding_ps=9.0000
+     padding_wire_mm_sum=0.6792
+     unpadded_mean_path_mm=0.7571
+     hub_spokes=4 hub_vias=16 tracks_around_keepout=314 via_sites_in_keepout=78 track_use_1wire=0.013 track_use_wide512=6.52 via_use_1wire=0.205 via_use_wide512=105.03
+  X_hub_3D_2plane_direct_star
+     mean_path=0.7571 mm max_path=0.7821 mm skew=9.0 ps mean_arrival=77.7 ps energy=12.114 mean_hops_from_hub=1.00
+     balanced_mean_path_mm=0.7996
+     balanced_energy_proxy=12.8201
+     balanced_arrival_ps=82.2107
+     ideal_3D_straight_lower_bound_mean_mm=0.7093
+     ideal_3D_straight_saving_vs_feasible_pct=6.3130
+     hub_spokes=16 hub_vias=16 tracks_around_keepout=314 via_sites_in_keepout=78 track_use_1wire=0.051 track_use_wide512=26.09 via_use_1wire=0.205 via_use_wide512=105.03
+  X_star_3D_3plane_direct_star
+     mean_path=0.7571 mm max_path=0.7821 mm skew=9.0 ps mean_arrival=77.7 ps energy=12.114 mean_hops_from_hub=1.00
+     balanced_mean_path_mm=0.7996
+     balanced_energy_proxy=12.8201
+     balanced_arrival_ps=82.2107
+     ideal_3D_straight_lower_bound_mean_mm=0.7093
+     ideal_3D_straight_saving_vs_feasible_pct=6.3130
+     hub_spokes=16 hub_vias=16 tracks_around_keepout=314 via_sites_in_keepout=78 track_use_1wire=0.051 track_use_wide512=26.09 via_use_1wire=0.205 via_use_wide512=105.03
+  X_hub_3D_hierarchical_2level
+     mean_path=0.7821 mm max_path=0.7821 mm skew=2.0 ps mean_arrival=81.2 ps energy=12.514 mean_hops_from_hub=2.00
+     raw_skew_ps=2.0000
+     balanced_mean_path_mm=0.7915
+     balanced_energy_proxy=12.6707
+     balanced_arrival_ps=82.2107
+     sub_hubs=2
+     top_hub: spokes=2 vias=2 track_use_1wire=0.006 track_use_wide512=3.26 via_use_1wire=0.026 via_use_wide512=13.13
+     each_sub_hub: spokes=8 vias=4 track_use_1wire=0.025 track_use_wide512=13.04 via_use_1wire=0.051 via_use_wide512=26.26
+--- cluster 4x4x8 (128 endpoints), hub via landings if vertical fanout is centralised: 256
+  H_tree_balanced
+     mean_path=3.1750 mm max_path=3.1750 mm skew=0.0 ps mean_arrival=357.2 ps energy=430.784 mean_hops_from_hub=4.00
+     raw_skew_before_padding_ps=244.5000
+     padding_wire_mm_sum=137.6000
+     hub_spokes=4 hub_vias=256 tracks_around_keepout=314 via_sites_in_keepout=78 track_use_1wire=0.013 track_use_wide512=6.52 via_use_1wire=3.282 via_use_wide512=1680.41
+  X_tree_2D_balanced
+     mean_path=2.2853 mm max_path=2.3633 mm skew=0.0 ps mean_arrival=237.6 ps energy=296.872 mean_hops_from_hub=2.50
+     raw_skew_before_padding_ps=164.4214
+     padding_wire_mm_sum=79.9525
+     unpadded_mean_path_mm=1.6607
+     hub_spokes=4 hub_vias=256 tracks_around_keepout=314 via_sites_in_keepout=78 track_use_1wire=0.013 track_use_wide512=6.52 via_use_1wire=3.282 via_use_wide512=1680.41
+  X_hub_3D_2plane_direct_star
+     mean_path=1.5977 mm max_path=2.2963 mm skew=164.4 ps mean_arrival=163.8 ps energy=204.503 mean_hops_from_hub=1.00
+     balanced_mean_path_mm=2.2945
+     balanced_energy_proxy=297.2651
+     balanced_arrival_ps=237.6320
+     ideal_3D_straight_lower_bound_mean_mm=1.5028
+     ideal_3D_straight_saving_vs_feasible_pct=5.9376
+     hub_spokes=128 hub_vias=256 tracks_around_keepout=314 via_sites_in_keepout=78 track_use_1wire=0.408 track_use_wide512=208.71 via_use_1wire=3.282 via_use_wide512=1680.41
+  X_star_3D_3plane_direct_star
+     mean_path=1.5977 mm max_path=2.2963 mm skew=164.4 ps mean_arrival=163.8 ps energy=204.503 mean_hops_from_hub=1.00
+     balanced_mean_path_mm=2.2945
+     balanced_energy_proxy=297.2651
+     balanced_arrival_ps=237.6320
+     ideal_3D_straight_lower_bound_mean_mm=1.5028
+     ideal_3D_straight_saving_vs_feasible_pct=5.9376
+     hub_spokes=128 hub_vias=256 tracks_around_keepout=314 via_sites_in_keepout=78 track_use_1wire=0.408 track_use_wide512=208.71 via_use_1wire=3.282 via_use_wide512=1680.41
+  X_hub_3D_hierarchical_2level
+     mean_path=2.2713 mm max_path=2.2963 mm skew=9.0 ps mean_arrival=233.1 ps energy=290.729 mean_hops_from_hub=2.00
+     raw_skew_ps=9.0000
+     balanced_mean_path_mm=2.3138
+     balanced_energy_proxy=296.3803
+     balanced_arrival_ps=237.6320
+     sub_hubs=8
+     top_hub: spokes=8 vias=16 track_use_1wire=0.025 track_use_wide512=13.04 via_use_1wire=0.205 via_use_wide512=105.03
+     each_sub_hub: spokes=16 vias=16 track_use_1wire=0.051 track_use_wide512=26.09 via_use_1wire=0.205 via_use_wide512=105.03
+  Assumptions for congestion: keep-out radius 0.050 mm, track pitch 0.001 mm, via landing pitch 0.010 mm.
+  Use > 1.0 means the hub centre cannot fit the wires/vias inside the keep-out; congestion has started.
+
+====================================================================================================
+TEST 2. LANE-SPLIT GEOMETRY (fast + sub-1 rounding + wide 512b+)
+--- A_parallel_lanes
+  V_direct_fanout                        mean_path=1.0787 mm total_wire=3.2361 mm skew=11.8 ps mean_arrival=107.9 ps fast_lane=100.0 ps energy=3.2361
+     paths={'fast': 1.0, 'sub1': 1.118, 'wide512': 1.118} arrivals={'fast': 100.0, 'sub1': 111.8, 'wide512': 111.8}
+  Y_120deg_split                         mean_path=1.3333 mm total_wire=3.9999 mm skew=52.2 ps mean_arrival=134.8 ps fast_lane=100.0 ps energy=3.9999
+     paths={'fast': 1.0, 'sub1': 1.4999, 'wide512': 1.4999} arrivals={'fast': 100.0, 'sub1': 152.24, 'wide512': 152.24}
+     junction=[0.0, 0.9999] branch_angles_deg=[90.0, 90.0, 180.0]
+  K_spine_angled_taps                    mean_path=1.1381 mm total_wire=3.4142 mm skew=22.5 ps mean_arrival=115.0 ps fast_lane=100.0 ps energy=3.4142
+     paths={'fast': 1.0, 'sub1': 1.2071, 'wide512': 1.2071} arrivals={'fast': 100.0, 'sub1': 122.52, 'wide512': 122.52}
+  FE_comb_90deg_taps                     mean_path=1.3333 mm total_wire=4.0000 mm skew=52.5 ps mean_arrival=140.0 ps fast_lane=105.0 ps energy=4.1200
+     paths={'fast': 1.0, 'sub1': 1.5, 'wide512': 1.5} arrivals={'fast': 105.0, 'sub1': 157.5, 'wide512': 157.5}
+  FE_comb_plus_W_or_HoldGate_equalised   arrival=157.5 ps skew=0.0 ps (equalised to slowest tap; adds W padding wire or a HoldGate wait)
+--- B_hex_120deg
+  V_direct_fanout                        mean_path=1.0000 mm total_wire=3.0000 mm skew=0.0 ps mean_arrival=100.0 ps fast_lane=100.0 ps energy=3.0000
+     paths={'fast': 1.0, 'sub1': 1.0, 'wide512': 1.0} arrivals={'fast': 100.0, 'sub1': 100.0, 'wide512': 100.0}
+  Y_120deg_split                         mean_path=1.0000 mm total_wire=3.0000 mm skew=0.0 ps mean_arrival=100.0 ps fast_lane=100.0 ps energy=3.0000
+     paths={'fast': 1.0, 'sub1': 1.0, 'wide512': 1.0} arrivals={'fast': 100.0, 'sub1': 100.0, 'wide512': 100.0}
+     junction=[-0.0, -0.0] branch_angles_deg=[120.0, 120.0, 120.0]
+  K_spine_angled_taps                    mean_path=1.0000 mm total_wire=3.0000 mm skew=1.5 ps mean_arrival=101.0 ps fast_lane=100.0 ps energy=3.0000
+     paths={'fast': 1.0, 'sub1': 1.0, 'wide512': 1.0} arrivals={'fast': 100.0, 'sub1': 101.5, 'wide512': 101.5}
+  FE_comb_90deg_taps                     mean_path=1.0000 mm total_wire=3.0000 mm skew=0.0 ps mean_arrival=105.0 ps fast_lane=105.0 ps energy=3.0900
+     paths={'fast': 1.0, 'wide512': 1.0, 'sub1': 1.0} arrivals={'fast': 105.0, 'wide512': 105.0, 'sub1': 105.0}
+  FE_comb_plus_W_or_HoldGate_equalised   arrival=105.0 ps skew=0.0 ps (equalised to slowest tap; adds W padding wire or a HoldGate wait)
+
+====================================================================================================
+TEST 3. DIRECT vs POWER-GATED D/P FAULT-BYPASS / HOLDGATE RETRY
+  normal direct_only_ps = 400.000
+  normal gated_D_or_P_normal_ps = 402.000
+  normal normal_latency_overhead_pct = 0.500
+  normal gated_energy_overhead_pct = 1.000
+  normal ungated_always_on_loop_energy_overhead_pct = 15.000
+  normal ungated_always_on_loop_latency_overhead_ps = 14.000
+  fault_1_lanes_direct         offered=230191 delivered=226598 held_or_lost=3593 delivery=98.44% mean_lat=4.0 cyc p99=4.0 cyc
+  fault_1_lanes_D              offered=230191 delivered=230182 held_or_lost=9 delivery=100.0% mean_lat=4.21 cyc p99=13.0 cyc
+  fault_1_lanes_P              offered=230191 delivered=230182 held_or_lost=9 delivery=100.0% mean_lat=4.225 cyc p99=14.0 cyc
+  fault_2_lanes_direct         offered=230051 delivered=222787 held_or_lost=7264 delivery=96.84% mean_lat=4.0 cyc p99=4.0 cyc
+  fault_2_lanes_D              offered=230051 delivered=230038 held_or_lost=13 delivery=99.99% mean_lat=4.437 cyc p99=20.0 cyc
+  fault_2_lanes_P              offered=230051 delivered=230038 held_or_lost=13 delivery=99.99% mean_lat=4.469 cyc p99=21.0 cyc
+  hot_1_lanes_direct           offered=230679 delivered=229102 held_or_lost=1577 delivery=99.32% mean_lat=15.578 cyc p99=4.0 cyc
+  hot_1_lanes_D                offered=230679 delivered=230677 held_or_lost=2 delivery=100.0% mean_lat=4.072 cyc p99=8.0 cyc
+  hot_1_lanes_P                offered=230679 delivered=230677 held_or_lost=2 delivery=100.0% mean_lat=4.079 cyc p99=8.0 cyc
+  hot_2_lanes_direct           offered=230554 delivered=227409 held_or_lost=3145 delivery=98.64% mean_lat=27.65 cyc p99=1160.92 cyc
+  hot_2_lanes_D                offered=230554 delivered=230548 held_or_lost=6 delivery=100.0% mean_lat=4.144 cyc p99=9.0 cyc
+  hot_2_lanes_P                offered=230554 delivered=230548 held_or_lost=6 delivery=100.0% mean_lat=4.158 cyc p99=10.0 cyc
+  assumptions: {'lanes': 64, 'cycles': 6000, 'load_per_lane': 0.6, 'direct_flight_cycles': 4, 'detect_cycles': 2, 'holdgate_cycles': 1, 'bypass_extra_cycles': 2, 'P_return_extra_cycles': 1, 'hotspot_service': '1 packet per 3 cycles', 'seed': 11}
+
+====================================================================================================
+TEST 4. FULL-CHIP COMBOS AND HYBRIDS
+--- 256 endpoints 8x8x4
+  Flat 90-deg T-bus                                                                            | path=  6.575 | max= 11.650 | skew= 1122.5 | arrival=  726.2 | energy=   1784.2 | 
+  Pure 3D Cone                                                                                 | path=  5.144 | max=  8.732 | skew=  761.4 | arrival=  514.4 | energy=   1316.8 | 
+  Full Balanced H-Tree                                                                         | path= 11.650 | max= 11.650 | skew=    0.0 | arrival= 1287.5 | energy=   3161.3 | 
+  Cone + Mini-H + Global W                                                                     | path=  8.985 | max=  9.153 | skew=    0.0 | arrival=  924.6 | energy=   2337.0 | 0 skew global
+  Cone + Mini-H + 2-Zone W                                                                     | path=  7.349 | max=  9.153 | skew=  346.8 | arrival=  751.3 | energy=   1901.5 | 0 skew inside each zone; zones staggered
+  Cone + Local 2D X-tree + Global W                                                            | path=  8.692 | max=  8.860 | skew=    0.0 | arrival=  890.0 | energy=   2253.8 | 0 skew global
+  Cone + Local 2D X-tree + 2-Zone W                                                            | path=  7.056 | max=  8.860 | skew=  346.8 | arrival=  716.6 | energy=   1818.3 | 0 skew inside each zone; zones staggered
+  Cone + Scaled 3D X-Hub (balanced) + Global W                                                 | path=  8.692 | max=  8.860 | skew=    0.0 | arrival=  890.0 | energy=   2253.8 | 0 skew global
+  Cone + Scaled 3D X-Hub (balanced) + 2-Zone W                                                 | path=  7.056 | max=  8.860 | skew=  346.8 | arrival=  716.6 | energy=   1818.3 | 0 skew inside each zone; zones staggered
+  Cone + Scaled 3D X-Hub (direct, unpadded)                                                    | path=  5.870 | max=  8.860 | skew=  636.5 | arrival=  589.0 | energy=   1502.8 | not zero skew
+  FULL: Cone + Scaled 3D X-Hub + Global W + K/Y taps + gated D/P + hollow-hex pairings + 8-door HoldGate exit | path=  8.692 | max=  8.860 | skew=    0.0 | arrival=  892.4 | energy=   2256.5 | 0 skew global
+  FULL: Cone + Scaled 3D X-Hub + 2-Zone W + K/Y taps + gated D/P + hollow-hex pairings + 8-door HoldGate exit | path=  7.056 | max=  8.860 | skew=  346.8 | arrival=  719.0 | energy=   1820.9 | 0 skew inside each zone
+     Cone + Local 2D X-tree + Global W: vs Full H-Tree energy +28.7%, path +25.4%, arrival +30.9%; vs Cone+Mini-H+Global W energy +3.6%, arrival +3.7%
+     Cone + Local 2D X-tree + 2-Zone W: vs Full H-Tree energy +42.5%, path +39.4%, arrival +44.3%; vs Cone+Mini-H+Global W energy +22.2%, arrival +22.5%
+     Cone + Scaled 3D X-Hub (balanced) + Global W: vs Full H-Tree energy +28.7%, path +25.4%, arrival +30.9%; vs Cone+Mini-H+Global W energy +3.6%, arrival +3.7%
+     Cone + Scaled 3D X-Hub (balanced) + 2-Zone W: vs Full H-Tree energy +42.5%, path +39.4%, arrival +44.3%; vs Cone+Mini-H+Global W energy +22.2%, arrival +22.5%
+     Cone + Scaled 3D X-Hub (direct, unpadded): vs Full H-Tree energy +52.5%, path +49.6%, arrival +54.2%; vs Cone+Mini-H+Global W energy +35.7%, arrival +36.3%
+     FULL: Cone + Scaled 3D X-Hub + Global W + K/Y taps + gated D/P + hollow-hex pairings + 8-door HoldGate exit: vs Full H-Tree energy +28.6%, path +25.4%, arrival +30.7%; vs Cone+Mini-H+Global W energy +3.4%, arrival +3.5%
+     FULL: Cone + Scaled 3D X-Hub + 2-Zone W + K/Y taps + gated D/P + hollow-hex pairings + 8-door HoldGate exit: vs Full H-Tree energy +42.4%, path +39.4%, arrival +44.2%; vs Cone+Mini-H+Global W energy +22.1%, arrival +22.2%
+--- 2048 endpoints 16x16x8
+  Flat 90-deg T-bus                                                                            | path= 12.675 | max= 23.850 | skew= 2472.5 | arrival= 1401.2 | energy=  27515.9 | 
+  Pure 3D Cone                                                                                 | path=  9.889 | max= 17.671 | skew= 1655.3 | arrival=  988.9 | energy=  20252.6 | 
+  Full Balanced H-Tree                                                                         | path= 23.850 | max= 23.850 | skew=    0.0 | arrival= 2637.5 | energy=  51775.5 | 
+  Cone + Mini-H + Global W                                                                     | path= 17.778 | max= 18.182 | skew=    0.0 | arrival= 1832.1 | energy=  37033.9 | 0 skew global
+  Cone + Mini-H + 2-Zone W                                                                     | path= 14.262 | max= 18.182 | skew=  745.5 | arrival= 1459.4 | energy=  29544.2 | 0 skew inside each zone; zones staggered
+  Cone + Local 2D X-tree + Global W                                                            | path= 17.486 | max= 17.889 | skew=    0.0 | arrival= 1796.9 | energy=  36361.9 | 0 skew global
+  Cone + Local 2D X-tree + 2-Zone W                                                            | path= 13.969 | max= 17.889 | skew=  745.5 | arrival= 1424.2 | energy=  28872.1 | 0 skew inside each zone; zones staggered
+  Cone + Scaled 3D X-Hub (balanced) + Global W                                                 | path= 17.486 | max= 17.889 | skew=    0.0 | arrival= 1796.9 | energy=  36361.9 | 0 skew global
+  Cone + Scaled 3D X-Hub (balanced) + 2-Zone W                                                 | path= 13.969 | max= 17.889 | skew=  745.5 | arrival= 1424.2 | energy=  28872.1 | 0 skew inside each zone; zones staggered
+  Cone + Scaled 3D X-Hub (direct, unpadded)                                                    | path= 10.679 | max= 17.889 | skew= 1543.5 | arrival= 1071.9 | energy=  21869.8 | not zero skew
+  FULL: Cone + Scaled 3D X-Hub + Global W + K/Y taps + gated D/P + hollow-hex pairings + 8-door HoldGate exit | path= 17.486 | max= 17.889 | skew=    0.0 | arrival= 1799.4 | energy=  36383.9 | 0 skew global
+  FULL: Cone + Scaled 3D X-Hub + 2-Zone W + K/Y taps + gated D/P + hollow-hex pairings + 8-door HoldGate exit | path= 13.969 | max= 17.889 | skew=  745.5 | arrival= 1426.6 | energy=  28894.2 | 0 skew inside each zone
+     Cone + Local 2D X-tree + Global W: vs Full H-Tree energy +29.8%, path +26.7%, arrival +31.9%; vs Cone+Mini-H+Global W energy +1.8%, arrival +1.9%
+     Cone + Local 2D X-tree + 2-Zone W: vs Full H-Tree energy +44.2%, path +41.4%, arrival +46.0%; vs Cone+Mini-H+Global W energy +22.0%, arrival +22.3%
+     Cone + Scaled 3D X-Hub (balanced) + Global W: vs Full H-Tree energy +29.8%, path +26.7%, arrival +31.9%; vs Cone+Mini-H+Global W energy +1.8%, arrival +1.9%
+     Cone + Scaled 3D X-Hub (balanced) + 2-Zone W: vs Full H-Tree energy +44.2%, path +41.4%, arrival +46.0%; vs Cone+Mini-H+Global W energy +22.0%, arrival +22.3%
+     Cone + Scaled 3D X-Hub (direct, unpadded): vs Full H-Tree energy +57.8%, path +55.2%, arrival +59.4%; vs Cone+Mini-H+Global W energy +40.9%, arrival +41.5%
+     FULL: Cone + Scaled 3D X-Hub + Global W + K/Y taps + gated D/P + hollow-hex pairings + 8-door HoldGate exit: vs Full H-Tree energy +29.7%, path +26.7%, arrival +31.8%; vs Cone+Mini-H+Global W energy +1.8%, arrival +1.8%
+     FULL: Cone + Scaled 3D X-Hub + 2-Zone W + K/Y taps + gated D/P + hollow-hex pairings + 8-door HoldGate exit: vs Full H-Tree energy +44.2%, path +41.4%, arrival +45.9%; vs Cone+Mini-H+Global W energy +22.0%, arrival +22.1%
+
+====================================================================================================
+TEST 5. RIGHT-SIZED BRANCH EXITS vs DYNAMICALLY MORPHING UNIVERSAL EXITS 
+  fixed   delivered_bits=9866752/10109056 (97.6%) backlog_bits=242304 mean_wait=74.869 cyc p99_wait=176.0 cyc powered_slice_cycles=192000 (x1.0 of fixed) reconfig_events=0 extra_delay=0.0 ps
+  static  delivered_bits=7350656/10109056 (72.71%) backlog_bits=2758400 mean_wait=297.146 cyc p99_wait=3923.0 cyc powered_slice_cycles=186000 (x0.969 of fixed) reconfig_events=0 extra_delay=0.0 ps
+  morph   delivered_bits=9954624/10109056 (98.47%) backlog_bits=154432 mean_wait=49.006 cyc p99_wait=139.0 cyc powered_slice_cycles=155541 (x0.81 of fixed) reconfig_events=18067 extra_delay=3.0 ps
+  morph_if_regroup_costs_1_cycle delivered_bits=6966400/10109056 (68.91%) backlog_bits=3142656 mean_wait=815.107 cyc p99_wait=1726.0 cyc powered_slice_cycles=165603 (x0.863 of fixed) reconfig_events=13032 extra_delay=3.0 ps
+  assumptions: {'exits': 8, 'slice_bits': 64, 'budget_slices': 32, 'widths_slices': {'sub1': 1, 'fast': 4, 'wide': 8}, 'cycles': 6000, 'phase_cycles': 500, 'load': 0.75, 'fixed': 'every exit 4 slices (256b): sub-1 over-served, wide needs 2 cycles', 'static': 'right-sized fixed exits: 3x1 + 3x4 + 2x8 slices; a transfer of another class is serialized over ceil(need/width) cycles', 'morph': 'slices ganged on demand from the 32-slice pool, each waiting exit gets its needed width if the pool allows, else longest-waiting first; regroup charged as 3 ps mux + 2% switch energy; sensitivity charges 1 lost cycle per regroup', 'phases': [{'sub1': 0.7, 'fast': 0.2, 'wide': 0.1}, {'sub1': 0.1, 'fast': 0.7, 'wide': 0.2}, {'sub1': 0.1, 'fast': 0.2, 'wide': 0.7}, {'sub1': 0.34, 'fast': 0.33, 'wide': 0.33}]}

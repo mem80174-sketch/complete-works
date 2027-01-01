@@ -1,0 +1,1071 @@
+<html><head><meta charset='utf-8'><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;margin:14mm;line-height:1.35}table{border-collapse:collapse;font-size:7.4pt;margin:6px 0;width:100%}td,th{border:1px solid #999;padding:2px 4px;vertical-align:top}th{background:#eee}img{max-width:100%}blockquote{background:#f3f7f3;border-left:4px solid #3a7d5c;margin:8px 0;padding:4px 10px}h1{font-size:16pt}h2{font-size:13pt;border-bottom:1px solid #ccc}h3{font-size:11pt}code{font-size:8pt}</style></head><body><h1>ALL-INVENTIONS RACE, GROUP 2 (original six + shared materials library), 19 Nov 2026</h1>
+<p>PRIVATE. For the project. Written 18 Nov 2026 (file date 2026-11-19). Group 2 of 2: the original six (PPA-1 to PPA-6) and the shared materials library. The optical chip, CPU and qubits are group 1 (another worker). <strong>Nuclear is in its own file, NUCLEAR-RACE-2026-11-19.md.</strong> Nothing was filed, sent or paid. No downloads. Claims v9 to v11 md5 unchanged. Drawings untouched. <code>rb_sealed.py</code> not rerun. Every figure is a modeled stand-in (A), not a lab or build result.</p>
+<p>The words (verbatim): <em>"."</em>: <em>"."</em>: 4 more learning runs, then a full report.</p>
+<h2>1. Result in one screen</h2>
+<ul>
+<li><strong>🏆 Tally (14 items x worst/middle/best = 42 races, incl. the carried-in TIM compound; nuclear is tallied in its own file):</strong> Lane A (the software method) 4 decisive wins + 24 ties awarded on fewer evaluations; Lane B (usual methods) 3 decisive wins + 11 ties awarded. Original six alone: A 1 + 13 tie, B 0 + 4 tie. Materials alone: A 3 + 11 tie, B 3 + 7 tie.</li>
+<li><strong>Honest reading:</strong> every space here is small (38 to 11,376 points), so a brute-force sweep of all points was possible. Neither lane ever beat the true optimum, and both reached it in almost every race. The difference is evaluations spent (Lane A 4,219 vs Lane B 2,560 in total over the 39 item-cases): Lane B needed fewer on PPA-1, PPA-2, M1-coolant, M2-heatstore, M3-cover; Lane A needed fewer on PPA-3, PPA-4, PPA-5, PPA-6, M4-surface, M6-baseplate, M7-superconductor-link. Where a lane lost it lost by little: Lane B by up to 2.7% (M2-heatstore), Lane A by up to 0.06% (PPA-4).</li>
+<li><strong>Modeled gains (the registry only, middle case):</strong> PPA-3 +79%; PPA-2 +111%; PPA-1 +69%; PPA-6 +56%; M5-structural +243%; M6-baseplate +1067%; M2-heatstore +235%; M1-coolant +467%; M3-cover +160%. Smallest: PPA-4 +25%, PPA-5 +22%.</li>
+<li><strong>Learning runs (4 per case, observers carried over):</strong> worst: speed (hops per lookup) 2.123 to 1.514 (-28.7%), accuracy (failed lookups) 0 to 0, attempts per lookup 1.0020 to 1.0008, modeled power 12736 to 9086 hop-units (-28.7%). middle: speed (hops per lookup) 1.011 to 0.987 (-2.4%), accuracy (failed lookups) 0 to 0, attempts per lookup 1.0000 to 1.0000, modeled power 3034 to 2961 hop-units (-2.4%). best: speed (hops per lookup) 0.938 to 0.932 (-0.6%), accuracy (failed lookups) 0 to 0, attempts per lookup 1.0000 to 1.0000, modeled power 938 to 932 hop-units (-0.6%).</li>
+<li><strong>All checks passed:</strong> brute force, determinism rerun (identical), physics assertions, Monte Carlo (winner at or above baseline in 100% of 300 draws for every item), 162 software unit tests OK after each case. Flags are in section 8.</li>
+</ul>
+<h2>2. Method</h2>
+<ul>
+<li><strong>Items:</strong> the original six, each as a stand-in model of what it is for (service hours per charge, ice-module hold and strength, hull stiffness per mass, campus energy reuse, orbital kW per kg, fab-park capacity per cost; no runtime model existed for them before, so these are new and marked A). Materials library: 341 of the registry materials (compounds, metals, gases, liquids, solids, organic and non-organic) plus 20 materials and 7 conductor types added for the 'supers, supermetals, unconventional' words (marked added). Seven library roles: loop coolant (liquids and gases), heat store, cover, radiator surface, structural metal, baseplate, superconducting or normal conductor link. The TIM compound result is carried in from the earlier race (not rerun).</li>
+<li><strong>Baseline is the:</strong> the saved picks and draft values (water loop, sodium acetate store, PIR cover, white paint, steel, copper). Each lane starts at the baseline.</li>
+<li><strong>Lane A</strong> = coordinate descent in coupled groups, worst case first, stop when a pass gains under 0.1% (the finished software method, the same implementation as the  race; the swstack package itself is a translator and learning stack and has no optimiser entry point, so it is the method, not the package, that raced). <strong>Lane B</strong> = Gaussian-process Bayesian optimisation (expected improvement, batch of 4, up to 200 evaluations, stop after two flat blocks). Each lane ran worst, middle and best separately per item. A tie is a figure of merit within 0.1%; the lane with fewer evaluations gets the 🏆 and it is marked tie.</li>
+<li><strong>Cases:</strong> worst = properties x0.8, cost x1.3, ambient -30 to 45 C, load x1.2, coating drift x1.8, 14-day supply gap; middle = x1.0, -10 to 30 C, 6 days; best = x1.1, cost x0.85, 5 to 20 C, 2 days.</li>
+<li><strong>Safety guards (mine, sealed list):</strong> hazard class 4 materials excluded from loops and stores; the hull and spreader guards in the flags section.</li>
+</ul>
+<h2>3. Tally (🏆)</h2>
+<table>
+<thead>
+<tr>
+<th>🏆 tally (original six + materials)</th>
+<th>Lane A (the software method)</th>
+<th>Lane B (usual methods)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decisive wins (better figure of merit by more than 0.1%)</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Ties within 0.1% (awarded to fewer evaluations)</td>
+<td>24</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Total races (item x worst/middle/best)</td>
+<td>42</td>
+<td></td>
+</tr>
+<tr>
+<td>Total incl. ties</td>
+<td>28</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>worst</th>
+<th>middle</th>
+<th>best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PPA-1</td>
+<td>🏆B (tie)</td>
+<td>🏆B (tie)</td>
+<td>🏆B (tie)</td>
+</tr>
+<tr>
+<td>PPA-2</td>
+<td>🏆B (tie)</td>
+<td>🏆A</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>PPA-3</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>PPA-4</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>PPA-5</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>PPA-6</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>M1-coolant</td>
+<td>🏆B (tie)</td>
+<td>🏆B (tie)</td>
+<td>🏆B (tie)</td>
+</tr>
+<tr>
+<td>M2-heatstore</td>
+<td>🏆B (tie)</td>
+<td>🏆A</td>
+<td>🏆A</td>
+</tr>
+<tr>
+<td>M3-cover</td>
+<td>🏆B (tie)</td>
+<td>🏆B (tie)</td>
+<td>🏆B (tie)</td>
+</tr>
+<tr>
+<td>M4-surface</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>M5-structural</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>M6-baseplate</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>M7-superconductor-link</td>
+<td>🏆A</td>
+<td>🏆A (tie)</td>
+<td>🏆A (tie)</td>
+</tr>
+<tr>
+<td>M0-TIM (resumed from)</td>
+<td>🏆B</td>
+<td>🏆B</td>
+<td>🏆B</td>
+</tr>
+</tbody>
+</table>
+<h2>4. The original six (the baseline vs winners)</h2>
+<h3>PPA-1: Starhitch / Lifehaven service vehicle</h3>
+<p>Unit: service hours per charge. Space: 3,456 points. The baseline: kwh=500, cell=LFP, cover=pir, t=100, heater=naac (the draft: 400-700 kWh pack, PIR cover, soy wax / sodium acetate heater).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>36.27</td>
+<td>72</td>
+<td>72</td>
+<td>🏆B (tie) (115 / 61)</td>
+<td>+98%</td>
+<td>72 (+98%)</td>
+<td>72</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>62.64</td>
+<td>106.1</td>
+<td>106.1</td>
+<td>🏆B (tie) (115 / 61)</td>
+<td>+69%</td>
+<td>106.1 (+69%)</td>
+<td>106.1</td>
+</tr>
+<tr>
+<td>best</td>
+<td>86.7</td>
+<td>132.8</td>
+<td>132.8</td>
+<td>🏆B (tie) (115 / 61)</td>
+<td>+53%</td>
+<td>132.8 (+53%)</td>
+<td>132.8</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): kwh=700, cell=NaIon, cover=pir, t=200, heater=zeolite
+Winning settings (worst case): kwh=700, cell=NaIon, cover=pir, t=200, heater=zeolite. Best case: kwh=700, cell=NaIon, cover=pir, t=200, heater=zeolite.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +74%, 5th-percentile gain +57%.
+Time-stepped sim: worst: {'sim_hours_winner': 102.0, 'sim_hours_base': 67.0, 'sim_gain': 0.522, 'model_gain': 0.985}; middle: {'sim_hours_winner': 128.0, 'sim_hours_base': 88.0, 'sim_gain': 0.455, 'model_gain': 0.693}; best: {'sim_hours_winner': 145.0, 'sim_hours_base': 101.0, 'sim_gain': 0.436, 'model_gain': 0.532}.</p>
+<h3>PPA-2: Cold-Core / Warmcrete fibre-ice module</h3>
+<p>Unit: hold days x strength index per cost penalty. Space: 3,888 points. The baseline: fibre=wood, frac=8, envelope=pir, t=200, fluid=ammonia (the draft: fibre 2-14 %, ~200 mm PIR or foam glass, ammonia or CO2 thermosyphon).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>1.805</td>
+<td>3.894</td>
+<td>3.894</td>
+<td>🏆B (tie) (86 / 61)</td>
+<td>+116%</td>
+<td>3.809 (+111%)</td>
+<td>3.894</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>4.205</td>
+<td>9.07</td>
+<td>9.046</td>
+<td>🏆A  (86 / 77)</td>
+<td>+116%</td>
+<td>8.871 (+111%)</td>
+<td>9.07</td>
+</tr>
+<tr>
+<td>best</td>
+<td>6.861</td>
+<td>14.8</td>
+<td>14.8</td>
+<td>🏆A (tie) (86 / 93)</td>
+<td>+116%</td>
+<td>14.47 (+111%)</td>
+<td>14.8</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): fibre=nanocellulose, frac=10, envelope=[sealed G2-2], t=300, fluid=ammonia  (uses a race-2 library addition: see sealed file, choice list)
+Winning settings (worst case): fibre=nanocellulose, frac=10, envelope=[sealed G2-2], t=300, fluid=ammonia. Best case: fibre=nanocellulose, frac=10, envelope=[sealed G2-2], t=300, fluid=ammonia.
+The-registry-only settings (middle): fibre=basalt, frac=10, envelope=aerogel, t=300, fluid=ammonia.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.26%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +116%, 5th-percentile gain +116%.</p>
+<h3>PPA-3: Lightweight hull sandwich panel</h3>
+<p>Unit: (D^1/3 / mass) per cost penalty. Space: 1,344 points. The baseline: face=steel, tf=3, core=foamglass, hc=100, comp=0.0 (the draft: steel faces, foam-glass / UHPC core, composite superstructure).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>1.136</td>
+<td>2.033</td>
+<td>2.033</td>
+<td>🏆A (tie) (60 / 77)</td>
+<td>+79%</td>
+<td>2.033 (+79%)</td>
+<td>2.033</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>1.295</td>
+<td>2.318</td>
+<td>2.318</td>
+<td>🏆A (tie) (60 / 61)</td>
+<td>+79%</td>
+<td>2.318 (+79%)</td>
+<td>2.318</td>
+</tr>
+<tr>
+<td>best</td>
+<td>1.38</td>
+<td>2.47</td>
+<td>2.47</td>
+<td>🏆A (tie) (60 / 77)</td>
+<td>+79%</td>
+<td>2.47 (+79%)</td>
+<td>2.47</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): face=al, tf=2, core=foamglass, hc=100, comp=0.4
+Winning settings (worst case): face=al, tf=2, core=foamglass, hc=100, comp=0.4. Best case: face=al, tf=2, core=foamglass, hc=100, comp=0.4.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +79%, 5th-percentile gain +79%.</p>
+<h3>PPA-4: Wellspring co-located power island + compute campus</h3>
+<p>Unit: energy reuse effectiveness (value per energy in). Space: 675 points. The baseline: supply=40, export=0.5, lift=86, approach=8, battery=5 (the draft: 40-45 C supply, ~50-55 C return, heat pump to ~86 C, 5 MWh battery units).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>0.872</td>
+<td>1.271</td>
+<td>1.272</td>
+<td>🏆A (tie) (31 / 61)</td>
+<td>+46%</td>
+<td>1.272 (+46%)</td>
+<td>1.272</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>1.024</td>
+<td>1.276</td>
+<td>1.276</td>
+<td>🏆A (tie) (31 / 60)</td>
+<td>+25%</td>
+<td>1.276 (+25%)</td>
+<td>1.276</td>
+</tr>
+<tr>
+<td>best</td>
+<td>1.03</td>
+<td>1.277</td>
+<td>1.278</td>
+<td>🏆A (tie) (31 / 60)</td>
+<td>+24%</td>
+<td>1.278 (+24%)</td>
+<td>1.278</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): supply=55, export=1.0, lift=70, approach=12, battery=2
+Winning settings (worst case): supply=55, export=1.0, lift=70, approach=8, battery=2. Best case: supply=55, export=1.0, lift=70, approach=5, battery=2.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.06% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +30%, 5th-percentile gain +24%.</p>
+<h3>PPA-5: Sunreach orbital solar compute block</h3>
+<p>Unit: kW compute per kg (radiator and array mass). Space: 1,890 points. The baseline: loopC=45, surface=whitepaint, cell_eta=0.28, wkg=100, sides=2, ang=0 (the draft: 80-120 W/kg array, 45 C loop, two-sided radiator held edge-on, OSR / white paint).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>0.06589</td>
+<td>0.08062</td>
+<td>0.08062</td>
+<td>🏆A (tie) (54 / 77)</td>
+<td>+22%</td>
+<td>0.07991 (+21%)</td>
+<td>0.08062</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>0.07888</td>
+<td>0.09689</td>
+<td>0.09689</td>
+<td>🏆A (tie) (54 / 77)</td>
+<td>+23%</td>
+<td>0.09586 (+22%)</td>
+<td>0.09689</td>
+</tr>
+<tr>
+<td>best</td>
+<td>0.08497</td>
+<td>0.1046</td>
+<td>0.1046</td>
+<td>🏆A (tie) (54 / 93)</td>
+<td>+23%</td>
+<td>0.1034 (+22%)</td>
+<td>0.1046</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): loopC=65, surface=[sealed G2-4], cell_eta=0.28, wkg=120, sides=2, ang=0  (uses a race-2 library addition: see sealed file, choice list)
+Winning settings (worst case): loopC=65, surface=[sealed G2-4], cell_eta=0.28, wkg=120, sides=2, ang=0. Best case: loopC=65, surface=[sealed G2-4], cell_eta=0.28, wkg=120, sides=2, ang=0.
+The-registry-only settings (middle): loopC=65, surface=whitepaint, cell_eta=0.22, wkg=120, sides=2, ang=0.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +23%, 5th-percentile gain +22%.</p>
+<h3>PPA-6: Swiftforge multi-fab park (helium recovery, precast yard, buffer store)</h3>
+<p>Unit: capacity per annualised cost. Space: 1,920 points. The baseline: pads=6, he_recovery=0.7, mold_reuse=100, ffu=0.8, buffer_days=3, thermal_store=0 (the draft: 4-8 pads, helium recovery, precast reusable molds, buffer store).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>0.1243</td>
+<td>0.215</td>
+<td>0.215</td>
+<td>🏆A (tie) (36 / 61)</td>
+<td>+73%</td>
+<td>0.215 (+73%)</td>
+<td>0.215</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>0.2051</td>
+<td>0.3202</td>
+<td>0.3202</td>
+<td>🏆A (tie) (36 / 61)</td>
+<td>+56%</td>
+<td>0.3202 (+56%)</td>
+<td>0.3202</td>
+</tr>
+<tr>
+<td>best</td>
+<td>0.2697</td>
+<td>0.3993</td>
+<td>0.3993</td>
+<td>🏆A (tie) (33 / 61)</td>
+<td>+48%</td>
+<td>0.3993 (+48%)</td>
+<td>0.3993</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): pads=6, he_recovery=0.95, mold_reuse=300, ffu=1.0, buffer_days=7, thermal_store=0
+Winning settings (worst case): pads=6, he_recovery=0.95, mold_reuse=300, ffu=1.0, buffer_days=14, thermal_store=0. Best case: pads=4, he_recovery=0.95, mold_reuse=300, ffu=1.0, buffer_days=3, thermal_store=0.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +62%, 5th-percentile gain +49%.</p>
+<h2>5. Shared materials library</h2>
+<p><strong>M0 TIM compound (resumed from the  race, not rerun).</strong> Lane A: galinstan pure, bond line 8 um, J worst/middle/best 0.1794 / 0.2797 / 0.3884 (baseline 0.1667 / 0.2501 / 0.3334). Lane B: galinstan + CNT fibre d3 um phi 0.05, J 0.181 / 0.2875 / 0.4073. 🏆 B on all three (by 0.9% / 2.8% / 4.9%); B's pick is a 'ceiling' maturity, A's is 'today'.</p>
+<h3>M1-coolant: Loop coolant (liquids and gases, 1 mm channel)</h3>
+<p>Unit: W per m of channel. Space: 2,736 points. The baseline: fluid=water, dT=10, v=1.0, p=1 (the saved pick: water loop).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>0</td>
+<td>62.73</td>
+<td>62.73</td>
+<td>🏆B (tie) (124 / 93)</td>
+<td>n/a (baseline infeasible)</td>
+<td>62.73 (n/a (baseline infeasible))</td>
+<td>62.73</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>14.29</td>
+<td>80.95</td>
+<td>80.95</td>
+<td>🏆B (tie) (124 / 45)</td>
+<td>+467%</td>
+<td>80.95 (+467%)</td>
+<td>80.95</td>
+</tr>
+<tr>
+<td>best</td>
+<td>28.57</td>
+<td>160.7</td>
+<td>160.7</td>
+<td>🏆B (tie) (124 / 77)</td>
+<td>+462%</td>
+<td>160.7 (+462%)</td>
+<td>160.7</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): fluid=kformate, dT=20, v=2.0, p=1
+Winning settings (worst case): fluid=kformate, dT=20, v=2.0, p=1. Best case: fluid=tapwater, dT=20, v=3.0, p=1.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +485%, 5th-percentile gain +133%.</p>
+<h3>M2-heatstore: Heat store (phase-change, liquid, solid) with graphite-foam enhancer</h3>
+<p>Unit: kJ per litre (charge-time weighted). Space: 11,376 points. The baseline: mat=naac, dT=20, foam=0.0, hrs=4 (the saved pick: sodium acetate trihydrate).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>114.3</td>
+<td>394.1</td>
+<td>394.1</td>
+<td>🏆B (tie) (645 / 77)</td>
+<td>+245%</td>
+<td>394.1 (+245%)</td>
+<td>394.1</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>141.1</td>
+<td>473.3</td>
+<td>466.7</td>
+<td>🏆A  (641 / 109)</td>
+<td>+235%</td>
+<td>473.3 (+235%)</td>
+<td>473.3</td>
+</tr>
+<tr>
+<td>best</td>
+<td>154.6</td>
+<td>517</td>
+<td>503.2</td>
+<td>🏆A  (641 / 61)</td>
+<td>+234%</td>
+<td>517 (+234%)</td>
+<td>517</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): mat=erythritol, dT=40, foam=0.05, hrs=4
+Winning settings (worst case): mat=naac, dT=40, foam=0.05, hrs=4. Best case: mat=erythritol, dT=40, foam=0.05, hrs=4.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 2.68%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +236%, 5th-percentile gain +230%.</p>
+<h3>M3-cover: Cover / insulation (air side), every organic and non-organic</h3>
+<p>Unit: 1000 / (W per m2 x mass x cost penalty). Space: 196 points. The baseline: mat=pir, t=100 (the saved pick: PIR at ~100 mm).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>49</td>
+<td>185.4</td>
+<td>185.4</td>
+<td>🏆B (tie) (100 / 61)</td>
+<td>+278%</td>
+<td>127.1 (+159%)</td>
+<td>185.4</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>85.75</td>
+<td>325.8</td>
+<td>325.8</td>
+<td>🏆B (tie) (100 / 61)</td>
+<td>+280%</td>
+<td>222.5 (+160%)</td>
+<td>325.8</td>
+</tr>
+<tr>
+<td>best</td>
+<td>134.8</td>
+<td>513.1</td>
+<td>513.1</td>
+<td>🏆B (tie) (100 / 60)</td>
+<td>+281%</td>
+<td>349.9 (+160%)</td>
+<td>513.1</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): mat=[sealed G2-2], t=200  (uses a race-2 library addition: see sealed file, choice list)
+Winning settings (worst case): mat=[sealed G2-2], t=200. Best case: mat=[sealed G2-2], t=200.
+The-registry-only settings (middle): mat=aerogel, t=200.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +279%, 5th-percentile gain +278%.</p>
+<h3>M4-surface: Radiator / solar surface coating (space)</h3>
+<p>Unit: W per m2 net. Space: 180 points. The baseline: surf=whitepaint, TC=45, ang=15 (the saved pick: white paint / OSR surface at 45 C).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>419.4</td>
+<td>711.3</td>
+<td>711.3</td>
+<td>🏆A (tie) (28 / 60)</td>
+<td>+70%</td>
+<td>707.6 (+69%)</td>
+<td>711.3</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>445.3</td>
+<td>711.3</td>
+<td>711.3</td>
+<td>🏆A (tie) (28 / 61)</td>
+<td>+60%</td>
+<td>707.6 (+59%)</td>
+<td>711.3</td>
+</tr>
+<tr>
+<td>best</td>
+<td>455.6</td>
+<td>711.3</td>
+<td>711.3</td>
+<td>🏆A (tie) (28 / 60)</td>
+<td>+56%</td>
+<td>707.6 (+55%)</td>
+<td>711.3</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): surf=[sealed G2-4], TC=70, ang=0  (uses a race-2 library addition: see sealed file, choice list)
+Winning settings (worst case): surf=[sealed G2-4], TC=70, ang=0. Best case: surf=[sealed G2-4], TC=70, ang=0.
+The-registry-only settings (middle): surf=basaltdust, TC=70, ang=0.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +63%, 5th-percentile gain +57%.</p>
+<h3>M5-structural: Structural metal / composite (stiffness and strength per mass)</h3>
+<p>Unit: min(stiffness, strength) index per cost penalty. Space: 38 points. The baseline: mat=steel (the saved pick: HSLA / steel plate).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>0.1386</td>
+<td>0.4545</td>
+<td>0.4545</td>
+<td>🏆A (tie) (38 / 38)</td>
+<td>+228%</td>
+<td>0.4545 (+228%)</td>
+<td>0.4545</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>0.1495</td>
+<td>0.5134</td>
+<td>0.5134</td>
+<td>🏆A (tie) (38 / 38)</td>
+<td>+243%</td>
+<td>0.5134 (+243%)</td>
+<td>0.5134</td>
+</tr>
+<tr>
+<td>best</td>
+<td>0.1544</td>
+<td>0.5444</td>
+<td>0.5444</td>
+<td>🏆A (tie) (38 / 38)</td>
+<td>+253%</td>
+<td>0.5444 (+253%)</td>
+<td>0.5444</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): mat=cfrp
+Winning settings (worst case): mat=cfrp. Best case: mat=cfrp.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +239%, 5th-percentile gain +225%.</p>
+<h3>M6-baseplate: Package baseplate / spreader (conductance per mass, silicon-matched)</h3>
+<p>Unit: W/K per m2 x match, per mass^0.3. Space: 92 points. The baseline: mat=cu, t=3 (the saved pick: copper baseplate).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>0.01889</td>
+<td>0.1961</td>
+<td>0.1961</td>
+<td>🏆A (tie) (48 / 61)</td>
+<td>+938%</td>
+<td>0.1961 (+938%)</td>
+<td>0.1961</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>0.02393</td>
+<td>0.2792</td>
+<td>0.2792</td>
+<td>🏆A (tie) (48 / 61)</td>
+<td>+1067%</td>
+<td>0.2792 (+1067%)</td>
+<td>0.2792</td>
+</tr>
+<tr>
+<td>best</td>
+<td>0.0265</td>
+<td>0.3329</td>
+<td>0.3329</td>
+<td>🏆A (tie) (48 / 60)</td>
+<td>+1156%</td>
+<td>0.3329 (+1156%)</td>
+<td>0.3329</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): mat=diamond, t=5
+Winning settings (worst case): mat=diamond, t=5. Best case: mat=diamond, t=5.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.00%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +1031%, 5th-percentile gain +916%.</p>
+<h3>M7-superconductor-link: Superconducting / normal conductor link (10 m, 10 kA), cryogenic cooling counted</h3>
+<p>Unit: 100 / annual $ (kA-m per $). Space: 189 points. The baseline: cond=cu, T=300, margin=0.7 (normal copper bus at room temperature (the power-island bus); superconductors are the 'supers' of list).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Baseline</th>
+<th>Lane A</th>
+<th>Lane B</th>
+<th>Winner (steps A / B)</th>
+<th>Gain of winner</th>
+<th>The-registry-only best</th>
+<th>Brute-force true best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>0.02031</td>
+<td>0.1614</td>
+<td>0.1598</td>
+<td>🏆A  (45 / 45)</td>
+<td>+695%</td>
+<td>0.07449 (+267%)</td>
+<td>0.1614</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>0.02608</td>
+<td>0.1918</td>
+<td>0.1918</td>
+<td>🏆A (tie) (45 / 93)</td>
+<td>+636%</td>
+<td>0.09269 (+255%)</td>
+<td>0.1918</td>
+</tr>
+<tr>
+<td>best</td>
+<td>0.03041</td>
+<td>0.2116</td>
+<td>0.2116</td>
+<td>🏆A (tie) (45 / 61)</td>
+<td>+596%</td>
+<td>0.1056 (+247%)</td>
+<td>0.2116</td>
+</tr>
+</tbody>
+</table>
+<p>Winning settings (middle case): cond=[sealed G2-3], T=40, margin=0.8  (uses a race-2 library addition: see sealed file, choice list)
+Winning settings (worst case): cond=[sealed G2-3], T=40, margin=0.8. Best case: cond=[sealed G2-3], T=40, margin=0.8.
+The-registry-only settings (middle): cond=al, T=40, margin=0.5.
+Checks: determinism rerun identical; brute force confirms lanes never beat the true optimum (worst lane regret A 0.00% / B 0.97%); physics assertions all pass; Monte Carlo (300 draws): winner &gt;= baseline in 100%, median gain +657%, 5th-percentile gain +590%.</p>
+<p><strong>By category (the-registry-only winners, middle case):</strong> liquids and gases: potassium formate in the loop (liquid) and plain water when the climate is mild (best case); phase-change solids: erythritol (middle, best) and sodium acetate (worst); organic: erythritol is the best organic store, beeswax and soy ester lose to mineral and metal fillers in the earlier TIM result; metals and supermetals: CFRP/aluminium/diamond-class picks by role (see M5, M6, PPA-3); non-organic solids: aerogel is the best cover without the added options; superconductors: all seven conductor types are race-2 additions, the best the-only option is cryo-cooled 6N aluminium.</p>
+<h2>6. Checks run on the winners</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 brute-force sweep of every space, every case (39 item-cases)</td>
+<td>lanes never exceeded the true optimum; max regret A 0.06%, B 2.68%</td>
+</tr>
+<tr>
+<td>C2 determinism rerun (both lanes, all cases, fixed hash seed)</td>
+<td>identical for all 13 items</td>
+</tr>
+<tr>
+<td>C3 physics and maths assertions (energy balance, Stefan-Boltzmann, Carnot-bounded COP, Jc margin, stiffness trend, mass limit) at baseline and winners</td>
+<td>all pass</td>
+</tr>
+<tr>
+<td>C4 Monte Carlo, 300 random case draws per item, winner vs baseline</td>
+<td>winner &gt;= baseline in 100% of draws for all 13 items (lowest median gain: PPA-5 +23%)</td>
+</tr>
+<tr>
+<td>C5 time-stepped sim: PPA-1 24 h ambient cycle to empty battery</td>
+<td>winner beats baseline in all 3 cases (sim +52% / +45% / +44% hours vs analytic +98% / +69% / +53%: the analytic model overstates the gain because it uses the extreme temperature all day)</td>
+</tr>
+<tr>
+<td>Software unit tests (swstack, 162)</td>
+<td>OK before the race, after each learning case, and at the end</td>
+</tr>
+<tr>
+<td>Claims v9, v10, v11 md5</td>
+<td>unchanged (checked at start and end)</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Learning runs (4 per case; <code>python3 -m swstack.learning --store learned/group2.store --runs 4 --case ...</code>)</h2>
+<p>Speed = hops per lookup (fewer hops = faster path); accuracy = failed lookups (0 means every lookup resolved) and attempts per lookup; power = a modeled proxy (hops, one link-hop unit each), not measured energy. The three cases share one store, so middle starts already warmed by worst and best by both (the first-run row of middle and best is therefore not a cold start).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Run</th>
+<th>Lookups</th>
+<th>Hops (speed, lower is faster)</th>
+<th>Hops per lookup</th>
+<th>Failed lookups (accuracy)</th>
+<th>Attempts per lookup</th>
+<th>Keys prewarmed from learning</th>
+<th>Modeled power (hops x 1 link-hop unit)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>worst</td>
+<td>1</td>
+<td>6000</td>
+<td>12736</td>
+<td>2.123</td>
+<td>0</td>
+<td>1.0020</td>
+<td>0</td>
+<td>12736</td>
+</tr>
+<tr>
+<td>worst</td>
+<td>2</td>
+<td>6000</td>
+<td>10363</td>
+<td>1.727</td>
+<td>0</td>
+<td>1.0013</td>
+<td>1732</td>
+<td>10363</td>
+</tr>
+<tr>
+<td>worst</td>
+<td>3</td>
+<td>6000</td>
+<td>9369</td>
+<td>1.562</td>
+<td>0</td>
+<td>1.0008</td>
+<td>2862</td>
+<td>9369</td>
+</tr>
+<tr>
+<td>worst</td>
+<td>4</td>
+<td>6000</td>
+<td>9086</td>
+<td>1.514</td>
+<td>0</td>
+<td>1.0008</td>
+<td>3744</td>
+<td>9086</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>1</td>
+<td>3000</td>
+<td>3034</td>
+<td>1.011</td>
+<td>0</td>
+<td>1.0000</td>
+<td>1669</td>
+<td>3034</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>2</td>
+<td>3000</td>
+<td>2987</td>
+<td>0.996</td>
+<td>0</td>
+<td>1.0000</td>
+<td>1731</td>
+<td>2987</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>3</td>
+<td>3000</td>
+<td>2990</td>
+<td>0.997</td>
+<td>0</td>
+<td>1.0000</td>
+<td>1768</td>
+<td>2990</td>
+</tr>
+<tr>
+<td>middle</td>
+<td>4</td>
+<td>3000</td>
+<td>2961</td>
+<td>0.987</td>
+<td>0</td>
+<td>1.0000</td>
+<td>1806</td>
+<td>2961</td>
+</tr>
+<tr>
+<td>best</td>
+<td>1</td>
+<td>1000</td>
+<td>938</td>
+<td>0.938</td>
+<td>0</td>
+<td>1.0000</td>
+<td>310</td>
+<td>938</td>
+</tr>
+<tr>
+<td>best</td>
+<td>2</td>
+<td>1000</td>
+<td>932</td>
+<td>0.932</td>
+<td>0</td>
+<td>1.0000</td>
+<td>310</td>
+<td>932</td>
+</tr>
+<tr>
+<td>best</td>
+<td>3</td>
+<td>1000</td>
+<td>930</td>
+<td>0.930</td>
+<td>0</td>
+<td>1.0000</td>
+<td>310</td>
+<td>930</td>
+</tr>
+<tr>
+<td>best</td>
+<td>4</td>
+<td>1000</td>
+<td>932</td>
+<td>0.932</td>
+<td>0</td>
+<td>1.0000</td>
+<td>310</td>
+<td>932</td>
+</tr>
+</tbody>
+</table>
+<p>First run vs last run: </p>
+<ul>
+<li>worst: speed (hops per lookup) 2.123 to 1.514 (-28.7%), accuracy (failed lookups) 0 to 0, attempts per lookup 1.0020 to 1.0008, modeled power 12736 to 9086 hop-units (-28.7%).</li>
+<li>middle: speed (hops per lookup) 1.011 to 0.987 (-2.4%), accuracy (failed lookups) 0 to 0, attempts per lookup 1.0000 to 1.0000, modeled power 3034 to 2961 hop-units (-2.4%).</li>
+<li>best: speed (hops per lookup) 0.938 to 0.932 (-0.6%), accuracy (failed lookups) 0 to 0, attempts per lookup 1.0000 to 1.0000, modeled power 938 to 932 hop-units (-0.6%).</li>
+</ul>
+<p>Observers learned: the worst case gets faster with each run (long routes 1,744 to 816, hops 12,736 to 9,086); accuracy stays perfect (0 failed lookups in all 12 runs). The middle and best cases were already near their floor after warm-start (gains under 2.5%, i.e. the learning is mostly done by the first case). Learning is software-side only; it does not change the invention figures above.</p>
+<h2>8. Flags: anything physically doubtful (all figures are stand-ins)</h2>
+<ol>
+<li><strong>M1 coolant:</strong> the water baseline freezes in the worst case (-30 C), so its gain is 'n/a' (it needs antifreeze). Potassium formate is corrosive (conditional in the screen). 1 mm channel, 15 K wall rise are assumptions.</li>
+<li><strong>PPA-1:</strong> pack Wh/kg, cold retention and cost per kWh for LFP, NMC, sodium-ion and solid-state are handbook-range assumptions; the solid-state figure is a roadmap value. The 24 h sim shows a smaller gain than the analytic model.</li>
+<li><strong>PPA-2:</strong> fibre-ice strength and hold-time formulas are rough fits to wide published ranges; the thermosyphon fluid is the ammonia (toxic) or CO2.</li>
+<li><strong>PPA-3:</strong> stiffness-per-mass only; buckling, dents, weld, corrosion, fire and impact are not modeled. Guard: magnesium faces and combustible cores (PU, PIR, wood) were removed because the first run picked them, which is doubtful for a hull.</li>
+<li><strong>PPA-4:</strong> the heat value weight (0.35) and the 'useful only at 70 C or more' step are assumptions; the result depends on them.</li>
+<li><strong>PPA-5:</strong> cell efficiency has no effect in this stand-in (array mass comes from W/kg), so those values tie. The 65 C loop sits near the die limit, so the radiator guard is 70 C.</li>
+<li><strong>PPA-6:</strong> weakest grounded model: capex, opex, helium price and disruption days are invented scale numbers.</li>
+<li><strong>M3 cover:</strong> the added cover foam [sealed G2-2] is fragile and its price is a placeholder; the-only best is aerogel. <strong>M6 baseplate:</strong> a 5 mm bulk diamond plate is not buildable at area; cost per kg is a stand-in; the CTE values are rounded handbook values. <strong>M5:</strong> CFRP wins on specific stiffness and ignores joining and fire. <strong>M4:</strong> radiator coatings degrade in orbit; drift factors are guesses.</li>
+<li><strong>M7 superconductors:</strong> critical current uses a crude (1-T/Tc)^1.5 law from a 4.2 K stand-in; in-field behaviour, ac loss and quench are not modeled; iron-based wire is immature and REBCO and MgB2 prices are assumed; cryocooler efficiency (10 to 20% of Carnot) is assumed.</li>
+<li><strong>Race is easy to tie:</strong> small spaces mean both lanes find the same optimum. The tally is mostly decided by evaluation counts, not by quality. This is not evidence for a lane on bigger problems.</li>
+<li><strong>Carried in, not rerun:</strong> the TIM compound (race). <strong>Learning store</strong> is shared across the three cases.</li>
+<li><strong>Late fixes:</strong> two model guards (hull, spreader) and the radiator cap were added after a first pass, a PPA-6 case key was fixed, and the race was rerun with a fixed hash seed so reruns are identical; the earlier outputs are in <code>old-pre-hashseed/</code>.</li>
+</ol>
+<h2>9. Sealed file</h2>
+<p>My own additions (library entries, guards, and the options that depend on them) are in the sealed file SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md under 'Group-2 race addendum' as numbered choices G2-1 to G2-6. Nothing in this report depends on them: every gain quoted as 'the registry only' uses only the registry and the knobs. Choices were not adopted.</p>
+<h2>10. Files</h2>
+<p>Work folder <code>work-race2-2026-11-19/</code> (lib2.py, models2.py, nuc2.py, run2.py, checks2.py, report2.py, ck2/, checkpoints, logs, PROGRESS.txt). Backups: <code>backups/fresh-sim-pre-race2-group2-20261118-181852.tgz</code>; sealed file backup <code>SEALED-OPTIONAL-CONCLUSIONS-2026-11-18.md.pre-race2-20261118-181852</code>. Software snapshot used: SWSTACK-refined---20261118-181605.</p>
+<!-- supermax-section -->
+
+<h2>Supermax-ceiling pass (phase 2): original six and materials</h2>
+<p>design rule : best possible outcomes, fastest and most accurate; test by priority; ; learn to the max. Stages: (1) scaled-down coarse screen of every cell , (2) multi-start coordinate descent from the screen's top 3 in the learned knob order (Lane A, Syldrun), (3) three-seed Bayesian optimisation (Lane B), (4) compare with the exhaustive best and with the first-pass result. All values are model values.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>cells</th>
+<th>A within 0.1% of exhaustive best</th>
+<th>B within 0.1%</th>
+<th>mean change vs first pass A / B</th>
+<th>evaluations A / B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>g2</td>
+<td>39</td>
+<td>39</td>
+<td>39</td>
+<td>+0.00% / +0.00%</td>
+<td>29,306 / 6,410</td>
+</tr>
+<tr>
+<td>ppa</td>
+<td>363</td>
+<td>363</td>
+<td>330</td>
+<td>+0.88% / +0.78%</td>
+<td>1,173,688 / 82,893</td>
+</tr>
+</tbody>
+</table>
+<p>Total cells 402 (this report's items; the whole pass had 426 cells in one run, wall time 3 s). Top 3 per cell for both lanes are in <code>ck/supermax.json</code> (<code>A_top3</code>, <code>B_top3</code>), for the 'more or less' choice.</p></body></html>

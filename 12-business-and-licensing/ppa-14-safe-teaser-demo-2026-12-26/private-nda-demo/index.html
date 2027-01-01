@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatibility-Bridging GPU Software Platform</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f7f6f3; --ink: #1c1c1c; --muted: #5c5c5c; --line: #d9d6cf; --card: #fff; --accent: #1f4e79; --native: #b8860b; --soft: #eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161616; --ink: #f2f2f2; --muted: #b5b5b5; --line: #3a3a3a; --card: #222; --accent: #8cb4e0; --native: #e0c36a; --soft: #243140; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); }
+  .tabs, .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button, .chip { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+  button[aria-pressed="true"], button.primary { border-color: var(--accent); background: var(--soft); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .note { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card); margin: 14px 0; }
+  .bar { height: 14px; border-radius: 8px; background: var(--line); overflow: hidden; margin-top: 6px; }
+  .bar > span { display: block; height: 100%; transition: width 420ms ease; }
+  .vendor { background: var(--accent); }
+  .native { background: var(--native); }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+  .box { flex: 1 1 140px; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card); }
+  .box.active { border-color: var(--accent); }
+  .box.locked { background: var(--soft); }
+  .arrow { align-self: center; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card); margin-top: 10px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  label { display: block; font-size: 0.9rem; color: var(--muted); }
+  input[type="text"] { width: 100%; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  input[type="range"] { width: 100%; }
+  .field { flex: 1 1 120px; min-width: 0; }
+  .ladder button { width: 100%; text-align: left; margin-top: 8px; }
+  footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Compatibility-Bridging GPU Software Platform</h1>
+  <p class="muted">A buyer-safe bottom-tier teaser and plain-English guide. Patent Pending (U.S. Provisional Filed Nov 23, 2026).</p>
+  <div class="tabs" role="tablist">
+    <button type="button" id="tab-demo" aria-pressed="true">Interactive teaser</button>
+    <button type="button" id="tab-guide" aria-pressed="false">Beginner guide</button>
+  </div>
+  <div class="note"><strong>Bottom tier only.</strong> Every widget on this page is a conceptual demonstration. It shows the public idea of a gradual hybrid path, an opaque sealed matching zone, and whole-difference rounding. It does not show product internals, and it makes no speed claim.</div>
+
+  <div id="demo">
+    <h2>Hybrid-to-pure path switcher</h2>
+    <p>Conceptual bottom-tier demonstration. Move the slider or tap a step. The bars illustrate a gradual handoff. They are not benchmark results.</p>
+    <div class="row" id="stage-buttons"></div>
+    <label id="stage-label" for="stage-range"></label>
+    <input id="stage-range" type="range" min="0" max="3" step="1" value="0" aria-label="Hybrid to pure path step">
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="prev">Previous</button>
+      <button type="button" id="next" class="primary">Next step</button>
+    </div>
+    <div style="margin-top:14px">
+      <div class="row" style="justify-content:space-between"><span>Vendor path</span><span class="muted" id="vendor-detail"></span></div>
+      <div class="bar"><span class="vendor" id="vendor-bar"></span></div>
+      <div class="row" style="justify-content:space-between;margin-top:12px"><span>Native path</span><span class="muted" id="native-detail"></span></div>
+      <div class="bar"><span class="native" id="native-bar"></span></div>
+    </div>
+    <p id="stage-explain"></p>
+    <p>Why this matters: a team with years of code on an existing GPU platform does not need a risky day-one rewrite. The hybrid starts on the familiar path and lets the native share grow as the tier rises.</p>
+
+    <h2>Opaque sealed-zone visual flow</h2>
+    <p>Conceptual bottom-tier demonstration. The middle box is intentionally opaque. It shows only the boundary: a task enters, matching happens out of sight, and a matching result leaves. No internal method is shown.</p>
+    <div class="flow">
+      <div class="box" id="z-vendor"><strong>Vendor path</strong><div class="muted" id="z-vendor-d">Input task waits here</div></div>
+      <div class="arrow">-&gt;</div>
+      <div class="box locked" id="z-zone"><strong>Sealed Matching Zone</strong><div class="muted">Opaque and locked. Boundary only.</div></div>
+      <div class="arrow">-&gt;</div>
+      <div class="box" id="z-native"><strong>Native path</strong><div class="muted" id="z-native-d">Matching output leaves here</div></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" id="send" class="primary">Send task</button>
+      <button type="button" id="reset-zone">Reset</button>
+    </div>
+    <p><label><input type="checkbox" id="inspect"> Inspect what each side can see</label></p>
+    <div id="inspect-copy"><p>Turn on the inspect toggle to see what each side can and cannot see.</p></div>
+
+    <h2>Whole-difference rounding explorer</h2>
+    <p>Conceptual bottom-tier demonstration. The arithmetic below is ordinary IEEE floating-point math plus an exact remainder. It is a public illustration of keeping a rounded total and the whole difference. It is not the product implementation.</p>
+    <div class="row">
+      <button type="button" id="p-sum" aria-pressed="true">0.1 + 0.2</button>
+      <button type="button" id="p-chain">1e16 + 1 - 1e16</button>
+      <button type="button" id="p-custom">Custom</button>
+    </div>
+    <div class="row" id="custom-fields" style="margin-top:10px;align-items:end">
+      <div class="field"><label for="a">First value</label><input id="a" type="text" value="0.1"></div>
+      <div class="row">
+        <button type="button" id="op-plus" aria-pressed="true">Plus</button>
+        <button type="button" id="op-minus">Minus</button>
+      </div>
+      <div class="field"><label for="b">Second value</label><input id="b" type="text" value="0.2"></div>
+    </div>
+    <div id="round-out"></div>
+  </div>
+
+  <div id="guide" hidden>
+    <h2>The lock-in problem, in plain English</h2>
+    <p>Many GPU programs are written for one vendor's programming platform. The code, tools, and habits built around that platform make a move expensive. A full rewrite on day one is risky, because existing work can break while the new path is still unfamiliar.</p>
+    <p>This platform is meant to work with the existing platform and with a native path at the same time. Familiar parts can stay while the native share grows in steps. The goal is a move that feels more like an add-on than a whole new start.</p>
+    <h2>Why a gradual hybrid beats a full rewrite</h2>
+    <p>Execution starts on the vendor path, so current work keeps running. A hybrid carries both the existing-platform path and the native path. As the tier rises, the vendor share is progressively limited and the native share grows.</p>
+    <p>A pure native version is also part of the ladder from the lower tiers. Teams can learn the new path without throwing away the old one first.</p>
+    <h2>Three ideas this bottom tier can show</h2>
+    <p>Sealed matching zone: translation between the two sides is described as happening in a zone that is locked and blocked from both sides. Each side does not see the other side's internals. This guide stops at that boundary.</p>
+    <p>Whole-difference rounding: any rounding goes to the vendor side as a rounded total, while the difference is retained in whole. The exact value equals the vendor result plus the retained difference, so the visible answer can stay vendor-identical.</p>
+    <p>Tiered ladder: the platform is offered as four pieces matched to the user, rather than as one product.</p>
+    <h2>Four-piece tiered ladder</h2>
+    <p>Tap a card to open it. Higher pieces stay behind a mutual NDA.</p>
+    <div class="ladder" id="ladder"></div>
+  </div>
+
+  <footer>
+    <h2>NDA and licensing inquiry</h2>
+    <p>the project · Independent Inventor · Patent Pending · <a href="mailto:[email-redacted]">[email-redacted]</a> · <a href="[site-redacted]">[site-redacted]</a></p>
+    <p>Non-exclusive licensing options are available under mutual NDA. <a href="[site-redacted]">[site-redacted]</a></p>
+  </footer>
+</main>
+<script>
+const STAGES = [
+  { name: "Existing Vendor Path", vendor: 100, native: 0, vendorLabel: "All of the work", nativeLabel: "Lined up, not yet doing the work", explain: "Work starts on the familiar existing-platform path. The team's current GPU code keeps running as it does today. The native path is present beside it, but it is not asked to take the work yet." },
+  { name: "Starter Hybrid", vendor: 75, native: 25, vendorLabel: "Most of the work", nativeLabel: "A first native share", explain: "A starter hybrid keeps the familiar code in charge and lets a small native share begin. People do not have to rewrite everything on day one. The bars are a conceptual picture of a gradual handoff, not a measured split." },
+  { name: "Mid-Tier Hybrid", vendor: 40, native: 60, vendorLabel: "A smaller vendor share", nativeLabel: "A growing native share", explain: "As the tier rises, use of the vendor path is progressively limited and the native share grows. Existing work can keep running while the team moves across in steps." },
+  { name: "Native Pure Path", vendor: 0, native: 100, vendorLabel: "No longer carrying the work", nativeLabel: "Full native execution", explain: "The native pure path carries the work. A pure version is also part of the ladder from the lower tiers, so a switch does not have to wait for a top tier. This picture is conceptual, not a performance claim." }
+];
+let step = 0;
+const stageButtons = document.getElementById("stage-buttons");
+STAGES.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = (i + 1) + ". " + s.name;
+  b.addEventListener("click", => { step = i; renderStage(); });
+  stageButtons.appendChild(b);
+});
+function renderStage() {
+  const s = STAGES[step];
+  [...stageButtons.children].forEach((b, i) => b.setAttribute("aria-pressed", i === step ? "true" : "false"));
+  document.getElementById("stage-range").value = String(step);
+  document.getElementById("stage-label").textContent = "Step " + (step + 1) + " of 4: " + s.name;
+  document.getElementById("vendor-detail").textContent = s.vendorLabel;
+  document.getElementById("native-detail").textContent = s.nativeLabel;
+  document.getElementById("vendor-bar").style.width = s.vendor + "%";
+  document.getElementById("native-bar").style.width = s.native + "%";
+  document.getElementById("stage-explain").textContent = s.explain;
+  document.getElementById("prev").disabled = step === 0;
+  document.getElementById("next").disabled = step === 3;
+}
+document.getElementById("stage-range").addEventListener("input", (e) => { step = Number(e.target.value); renderStage(); });
+document.getElementById("prev").addEventListener("click", => { if (step > 0) step -= 1; renderStage(); });
+document.getElementById("next").addEventListener("click", => { if (step < 3) step += 1; renderStage(); });
+renderStage();
+
+let phase = 0;
+function renderZone() {
+  document.getElementById("z-vendor").classList.toggle("active", phase === 1);
+  document.getElementById("z-zone").classList.toggle("active", phase === 2);
+  document.getElementById("z-native").classList.toggle("active", phase >= 3);
+  document.getElementById("z-vendor-d").textContent = phase >= 1 ? "Input task has entered" : "Input task waits here";
+  document.getElementById("z-native-d").textContent = phase >= 3 ? "Matching output emerges" : "Matching output leaves here";
+}
+document.getElementById("send").addEventListener("click", => { phase = phase >= 3 ? 1 : phase + 1; renderZone(); });
+document.getElementById("reset-zone").addEventListener("click", => { phase = 0; renderZone(); });
+document.getElementById("inspect").addEventListener("change", (e) => {
+  const box = document.getElementById("inspect-copy");
+  if (e.target.checked) {
+    box.innerHTML = "<p>Vendor path can see: its own input task and the fact that a result comes back. It cannot see the native path internals, and it cannot see inside the sealed zone.</p><p>Native path can see: the matching output that emerges on its side. It cannot see the vendor path internals, and it cannot see inside the sealed zone.</p><p>Sealed Matching Zone: locked and blocked from both sides. This demo shows the boundary arrows only.</p>";
+  } else {
+    box.innerHTML = "<p>Turn on the inspect toggle to see what each side can and cannot see.</p>";
+  }
+});
+
+function gcd(a, b) { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b !== 0n) { const t = a % b; a = b; b = t; } return a; }
+function doubleToFrac(x) {
+  if (x === 0) return { n: 0n, d: 1n };
+  const buf = new ArrayBuffer(8);
+  const view = new DataView(buf);
+  view.setFloat64(0, x);
+  const bits = view.getBigUint64(0);
+  const sign = bits >> 63n ? -1n : 1n;
+  const exp = Number((bits >> 52n) & 0x7ffn);
+  const frac = bits & ((1n << 52n) - 1n);
+  let mant, e;
+  if (exp === 0) { mant = frac; e = -1074; }
+  else { mant = frac | (1n << 52n); e = exp - 1075; }
+  let n = sign * mant;
+  let d = 1n;
+  if (e >= 0) n = n << BigInt(e); else d = d << BigInt(-e);
+  return { n, d };
+}
+function addFrac(p, q) { return { n: p.n * q.d + q.n * p.d, d: p.d * q.d }; }
+function subFrac(p, q) { return { n: p.n * q.d - q.n * p.d, d: p.d * q.d }; }
+function fracToDecimal(n, d) {
+  if (d < 0n) { n = -n; d = -d; }
+  const g = gcd(n, d); n = n / g; d = d / g;
+  const neg = n < 0n; if (neg) n = -n;
+  const intPart = n / d;
+  let rem = n % d;
+  if (rem === 0n) return (neg ? "-" : "") + intPart.toString();
+  let frac = ""; let guard = 0;
+  while (rem !== 0n && guard < 1100) { rem = rem * 10n; frac += (rem / d).toString(); rem = rem % d; guard += 1; }
+  return (neg ? "-" : "") + intPart.toString() + "." + frac;
+}
+function parseNum(raw) { const t = raw.trim(); if (t === "") return null; const n = Number(t); return Number.isFinite(n) ? n : null; }
+let preset = "sum";
+let op = "+";
+function card(title, value, detail) {
+  return '<div class="card"><div class="muted">' + title + '</div><div class="mono">' + value + '</div><div class="muted">' + detail + '</div></div>';
+}
+function renderRound() {
+  const out = document.getElementById("round-out");
+  document.getElementById("custom-fields").hidden = preset === "chain";
+  document.getElementById("p-sum").setAttribute("aria-pressed", preset === "sum" ? "true" : "false");
+  document.getElementById("p-chain").setAttribute("aria-pressed", preset === "chain" ? "true" : "false");
+  document.getElementById("p-custom").setAttribute("aria-pressed", preset === "custom" ? "true" : "false");
+  document.getElementById("op-plus").setAttribute("aria-pressed", op === "+" ? "true" : "false");
+  document.getElementById("op-minus").setAttribute("aria-pressed", op === "-" ? "true" : "false");
+  let expression, fp, exactFrac, stored, note;
+  if (preset === "chain") {
+    const a = 1e16, b = 1, c = 1e16;
+    fp = (a + b) - c;
+    exactFrac = subFrac(addFrac(doubleToFrac(a), doubleToFrac(b)), doubleToFrac(c));
+    expression = "1e16 + 1 - 1e16";
+    stored = ["This preset runs left to right in ordinary floating-point arithmetic.", "Adding 1 to 1e16 cannot be stored in the next floating-point step, because the spacing between nearby floating-point numbers at that size is 2."];
+    note = "The ordinary left-to-right result drops the added 1 and lands on 0. The exact combination of the stored inputs is 1, and that whole difference is the retained remainder.";
+  } else {
+    const a = parseNum(document.getElementById("a").value);
+    const b = parseNum(document.getElementById("b").value);
+    if (a === null || b === null) { out.innerHTML = "<p>Enter two finite numbers, such as 0.1 and 0.2.</p>"; return; }
+    fp = op === "+" ? a + b : a - b;
+    const fa = doubleToFrac(a), fb = doubleToFrac(b);
+    exactFrac = op === "+" ? addFrac(fa, fb) : subFrac(fa, fb);
+    expression = String(a) + " " + op + " " + String(b);
+    stored = ["Stored value of the first input: " + fracToDecimal(fa.n, fa.d), "Stored value of the second input: " + fracToDecimal(fb.n, fb.d)];
+    const remProbe = subFrac(exactFrac, doubleToFrac(fp));
+    note = remProbe.n !== 0n
+      ? "The ordinary floating-point result is the rounded total. The retained remainder is the exact difference between that rounded total and the exact sum of the stored inputs."
+      : "For these inputs, the ordinary floating-point result already equals the exact combination of the stored inputs, so the retained remainder is 0.";
+  }
+  const rem = subFrac(exactFrac, doubleToFrac(fp));
+  out.innerHTML = "<p>Expression: " + expression + "</p>"
+    + card("Standard floating-point result", String(fp), "This is the ordinary rounded result. Rounding drift shows up when this display differs from the exact combination.")
+    + card("Vendor-matched rounded answer", String(fp), "The rounded total kept as the visible answer, matching the ordinary floating-point result.")
+    + card("Exact retained remainder", fracToDecimal(rem.n, rem.d), "The whole difference between the exact combination of the stored inputs and the rounded total.")
+    + card("Exact combination of the stored inputs", fracToDecimal(exactFrac.n, exactFrac.d), "Rounded answer plus retained remainder, shown exactly.")
+    + '<div class="card"><strong>Side by side</strong><p class="muted">Visible rounded answer stays the ordinary floating-point result.</p><div class="mono">' + String(fp) + '</div><p class="muted">Retained remainder stays available beside it.</p><div class="mono">' + fracToDecimal(rem.n, rem.d) + '</div></div>'
+    + stored.map((line) => "<p>" + line + "</p>").join("")
+    + "<p>" + note + "</p>"
+    + "<p>Typed decimals such as 0.1 are stored as nearby binary floating-point values, so the exact stored inputs are shown above when they help explain the remainder.</p>";
+}
+document.getElementById("p-sum").addEventListener("click", => { preset = "sum"; op = "+"; document.getElementById("a").value = "0.1"; document.getElementById("b").value = "0.2"; renderRound(); });
+document.getElementById("p-chain").addEventListener("click", => { preset = "chain"; renderRound(); });
+document.getElementById("p-custom").addEventListener("click", => { preset = "custom"; renderRound(); });
+document.getElementById("op-plus").addEventListener("click", => { op = "+"; preset = "custom"; renderRound(); });
+document.getElementById("op-minus").addEventListener("click", => { op = "-"; preset = "custom"; renderRound(); });
+document.getElementById("a").addEventListener("input", => { preset = "custom"; renderRound(); });
+document.getElementById("b").addEventListener("input", => { preset = "custom"; renderRound(); });
+renderRound();
+
+const LADDER = [
+  ["Tier 1 - Guide", "Public / free conceptual tier", "Plain-English onboarding and a conceptual sandbox. This page is that bottom tier: it shows the idea, not the product internals."],
+  ["Tier 2 - Test Kits", "Commercial evaluation", "Structured compatibility test suites for hardware and software teams that want to evaluate fit before a larger step."],
+  ["Tier 3 - Tool", "Mid-tier integration", "Workflow and migration tooling for commercial products. The familiar path stays available while more of the native path comes into use."],
+  ["Tier 4 - Translator", "Enterprise / NDA only", "The full compatibility-bridging platform for large-scale AI and compute deployments. Details are shared only under a mutual NDA."]
+];
+const ladder = document.getElementById("ladder");
+let openLadder = 0;
+function renderLadder() {
+  ladder.innerHTML = "";
+  LADDER.forEach((item, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = "<strong>" + item[0] + "</strong><div class='muted'>" + item[1] + "</div>" + (openLadder === i ? "<p>" + item[2] + "</p>" : "");
+    b.addEventListener("click", => { openLadder = openLadder === i ? -1 : i; renderLadder(); });
+    ladder.appendChild(b);
+  });
+}
+renderLadder();
+
+function showTab(which) {
+  const demo = which === "demo";
+  document.getElementById("demo").hidden = !demo;
+  document.getElementById("guide").hidden = demo;
+  document.getElementById("tab-demo").setAttribute("aria-pressed", demo ? "true" : "false");
+  document.getElementById("tab-guide").setAttribute("aria-pressed", demo ? "false" : "true");
+}
+document.getElementById("tab-demo").addEventListener("click", => showTab("demo"));
+document.getElementById("tab-guide").addEventListener("click", => showTab("guide"));
+</script>
+</body>
+</html>

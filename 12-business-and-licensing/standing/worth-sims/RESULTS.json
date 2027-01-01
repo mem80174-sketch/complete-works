@@ -1,0 +1,587 @@
+{
+ "F2_area_m2_per_person": {
+  "result": {
+   "potato_field": 296.3,
+   "wheat_field": 766.8,
+   "tomato_greenhouse": 101.4,
+   "lettuce_vertical(per floor m2)": 60.8
+  },
+  "verdict": "PASS (feasible, needs land/energy)",
+  "note": "Calories alone need ~300 m2/person (potato) to ~770 m2 (wheat) of field; greenhouse tomato ~100 m2 and stacked lettuce ~60 floor-m2 give vitamins, not enough calories. Food security needs a staple-crop lane, not only CEA.",
+  "source": "FAO/USDA typical yields (public); kcal USDA FoodData"
+ },
+ "F3_ha_greenhouse_per_MW_IT": {
+  "result": {
+   "200kWh_m2yr": 3.94,
+   "300kWh_m2yr": 2.63,
+   "400kWh_m2yr": 1.97
+  },
+  "verdict": "PASS",
+  "note": "Each 1 MW of compute can heat ~2-4 ha of greenhouse (low-grade heat; heat pump may be needed below ~35C supply). Ties the waste-heat reuse to #295. Prior art: Penn State US20260302791 (CEA + data-center heat, pub Oct 1 2026).",
+  "source": "Greenhouse heating demand (public Dutch CEA figures); Justia 20260302791"
+ },
+ "F4_people_per_MW_IT_staple_greenhouse": {
+  "result": 178,
+  "verdict": "PASS (pointer)",
+  "note": "Assumes greenhouse staple yield 2x field potato (OPEN, needs_sim); labor/lighting/water not included.",
+  "source": "derived"
+ },
+ "C2_yoke_deflection": {
+  "result": {
+   "10kV_B0mT_L5cm_deg": 4.2,
+   "10kV_B2mT_L5cm_deg": 17.2,
+   "10kV_B5mT_L5cm_deg": 47.5,
+   "25kV_B0mT_L5cm_deg": 2.7,
+   "25kV_B2mT_L5cm_deg": 10.7,
+   "25kV_B5mT_L5cm_deg": 27.6
+  },
+  "verdict": "PASS (known physics)",
+  "note": "Millitesla yoke fields steer 10-25 kV electrons by tens of degrees: works for electron beams only; light and neutral matter are NOT steered by a yoke. Electron-beam steering in welding/lithography is long public -> low novelty alone.",
+  "source": "Lorentz force; EP0335245, US5198960 (CRT degauss/yoke)"
+ },
+ "C3_shadow_mask_open_fraction": {
+  "result": {
+   "typical_transmission": "0.15-0.25"
+  },
+  "verdict": "PASS w/ limit",
+  "note": "Shadow mask blocks ~75-85% of what hits it; good as a placement/alignment mask, poor as an efficiency path.",
+  "source": "CRT literature (public)"
+ },
+ "C4_degauss_cycles_to_1pct": {
+  "result": {
+   "tau0.2s": 55,
+   "tau0.5s": 138,
+   "tau1.0s": 276
+  },
+  "verdict": "PASS",
+  "note": "Decaying-AC reset works for ferromagnetic parts in ~0.3-1 s; it is a reset for magnetized parts only.",
+  "source": "public degauss practice"
+ },
+ "A2_days_to_100x": {
+  "result": {
+   "closure0.5_Td30d": {
+    "p10": 424,
+    "p50": 512,
+    "p90": 599
+   },
+   "closure0.5_Td365d": {
+    "p10": 2323,
+    "p50": 3282,
+    "p90": 4243
+   },
+   "closure0.9_Td30d": {
+    "p10": 222,
+    "p50": 300,
+    "p90": 380
+   },
+   "closure0.9_Td365d": {
+    "p10": 2120,
+    "p50": 3068,
+    "p90": 4030
+   },
+   "closure0.99_Td30d": {
+    "p10": 175,
+    "p50": 253,
+    "p90": 332
+   },
+   "closure0.99_Td365d": {
+    "p10": 2073,
+    "p50": 3019,
+    "p90": 3983
+   }
+  },
+  "verdict": "PASS (OPEN doubling time)",
+  "note": "Growth time is dominated by doubling time Td (NASA 1980 seed factory used Td=1 yr; real Td is OPEN). Low closure adds restock wait each doubling. Drive-to-site + unpack is the fast part; self-building is the slow part.",
+  "source": "NASA CP-2255 (1980) Advanced Automation for Space Missions ch.5 (public)"
+ },
+ "A3_container_module_road_fit": {
+  "result": {
+   "40ft_HC_container": {
+    "width_ok": true,
+    "height_on_trailer_m": 4.1,
+    "height_ok": true,
+    "gross_ok": false
+   },
+   "20ft": {
+    "width_ok": true,
+    "height_on_trailer_m": 3.79,
+    "height_ok": true,
+    "gross_ok": false
+   }
+  },
+  "verdict": "PASS w/ limit",
+  "note": "40ft HC on a standard deck (~1.2 m) is 4.1 m: at the 13.5 ft (4.11 m) state limit; needs a drop-deck. Full-weight 40ft modules exceed 80,000 lb with a ~15 t tractor+trailer -> weight cap ~21 t payload.",
+  "source": "23 CFR 658 / FHWA size & weight (public)"
+ },
+ "O5_caller_asserted_approval": {
+  "result": {
+   "unapproved_caller_could_apply": true
+  },
+  "verdict": "FAIL (design gap)",
+  "note": "Approval is a plain boolean the caller passes; any code path can pass True. Needs an approval token bound to the action and checked by the gate (prior art: US20260244749 does exactly this, so the token alone is not novel).",
+  "source": "swstack/askfirst.py read 2026-11-26"
+ },
+ "O6_irreversible_actions": {
+  "result": {
+   "undo_covers": "in-memory state only",
+   "external_send_or_motion_undoable": false
+  },
+  "verdict": "FAIL (claim risk)",
+  "note": "\"All-undoable\" cannot hold for physical motion, sent messages, burned material. Claims must say ask-first for irreversible and undo for reversible.",
+  "source": "design review"
+ },
+ "O7_approval_backlog": {
+  "result": {
+   "10asks_hr_vs_60human": {
+    "n": 72,
+    "median_wait_min": 0.0,
+    "p90_wait_min": 0.6
+   },
+   "50asks_hr_vs_60human": {
+    "n": 395,
+    "median_wait_min": 2.0,
+    "p90_wait_min": 7.0
+   },
+   "120asks_hr_vs_60human": {
+    "n": 932,
+    "median_wait_min": 229.1,
+    "p90_wait_min": 372.1
+   }
+  },
+  "verdict": "PASS at <=50% load; FAIL above human rate",
+  "note": "Asking first on every action stalls once asks approach the human rate (60/hr here). Needs tiers: auto-undoable for low-risk, ask-first for critical. #5 labels (picked) help the observer learn which is which.",
+  "source": "M/M/1 queue"
+ },
+ "O8_gate_undo_trials_rerun": {
+  "result": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "verdict": "PASS",
+  "note": "existing O2+O3 rerun, 3 seeds",
+  "source": "swstack/askfirst.py"
+ },
+ "HX7_drive_after_lift": {
+  "result": {
+   "sequence_park_level_lift_drive_all_applied": true
+  },
+  "verdict": "FAIL (stand-in code gap)",
+  "note": "No \"lower\" state: the stand-in lets the body drive while still raised. Needs lift->lower before drive.",
+  "source": "swstack/interlocks.py"
+ },
+ "HX8_rejoin_when_not_parked": {
+  "result": {
+   "rejoin_applied_while_unparked": true,
+   "drive_while_split_blocked": true
+  },
+  "verdict": "FAIL (minor) / PASS",
+  "note": "Rejoin is accepted with no park/level check; drive while split is correctly blocked.",
+  "source": "swstack/interlocks.py"
+ },
+ "HX5_rerun": {
+  "result": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "verdict": "PASS (random sequences)",
+  "note": "random trials miss HX7 because random order rarely checks lifted-then-drive as a violation",
+  "source": "swstack/interlocks.py"
+ },
+ "HX9_wind_safety_factor_25ms": {
+  "result": {
+   "20t_h3m_tripod": 7.12,
+   "20t_h3m_six": 12.33,
+   "20t_h6m_tripod": 3.56,
+   "20t_h6m_six": 6.16,
+   "40t_h3m_tripod": 14.24,
+   "40t_h3m_six": 24.66,
+   "40t_h6m_tripod": 7.12,
+   "40t_h6m_six": 12.33
+  },
+  "verdict": "PASS if >1.5",
+  "note": "Raised high + light + tripod is the weak case; six feet down (pick #6) restores margin.",
+  "source": "drag q=0.5 rho v^2, Cd 1.2"
+ },
+ "HX10_split_speedup_15pct_shared": {
+  "result": {
+   "s2": 2.0,
+   "s4": 3.89,
+   "s6": 5.74,
+   "s12": 10.08
+  },
+  "verdict": "PASS (overhead now ~c)",
+  "note": "With 15% of work on a shared resource, 6 sections give the shown speedup; the shared step caps it (Amdahl). Real c stays OPEN until a task list exists.",
+  "source": "DES"
+ },
+ "HX11_omni_speed_public": {
+  "result": {
+   "large_legged_machines_km_h": "1-5 (public walking excavators/hexapods)",
+   "omni_wheel_km_h": "5-15 on pavement"
+  },
+  "verdict": "needs_sim",
+  "note": "Legs are slow on road: road travel must be on wheels/trailer (the split-trailer), legs for site only.",
+  "source": "public product data (Menzi Muck walking excavator, Mantis hexapod)"
+ },
+ "PICK1": {
+  "result": "named only (TS-linked #296)",
+  "verdict": "PASS (named only)",
+  "note": "PASS (named only)",
+  "source": "see note"
+ },
+ "PICK2": {
+  "result": "measuring-only inspection, needs positron lab access",
+  "verdict": "PASS feasible (cost/access OPEN)",
+  "note": "PASS feasible (cost/access OPEN)",
+  "source": "see note"
+ },
+ "PICK3": {
+  "result": "named only (TS-linked #299)",
+  "verdict": "PASS (named only)",
+  "note": "PASS (named only)",
+  "source": "see note"
+ },
+ "PICK4": {
+  "result": "named only (TS-linked #296/#297)",
+  "verdict": "PASS (named only)",
+  "note": "PASS (named only)",
+  "source": "see note"
+ },
+ "PICK5": {
+  "result": {
+   "random_noise0.0": 1.0,
+   "random_noise0.1": 1.0,
+   "random_noise0.3": 1.0,
+   "habit_bias_band0.25": 0.904,
+   "habit_bias_band0.5": 0.816
+  },
+  "verdict": "PASS (random approval noise up to 30% still learned; habit-approving a band of bad actions teaches the observer that habit",
+  "note": "PASS (random approval noise up to 30% still learned; habit-approving a band of bad actions teaches the observer that habit: accuracy drops as shown, so labels need periodic audit)",
+  "source": "see note"
+ },
+ "PICK6": {
+  "result": {
+   "N6": {
+    "all_down": 0.866,
+    "alternating_half": 0.5
+   },
+   "N8": {
+    "all_down": 0.924,
+    "alternating_half": 0.707
+   },
+   "N12": {
+    "all_down": 0.966,
+    "alternating_half": 0.866
+   }
+  },
+  "verdict": "PASS",
+  "note": "PASS: alternating-half gait works on any even leg count >=6; all-down before lift gives 0.866-0.966 R. Layered on the leg-count options, not a replacement.",
+  "source": "see note"
+ },
+ "PICK7": {
+  "result": {
+   "auto_changer_5s_task60s_saves10pct": true,
+   "heavy_swap_600s_task600s_saves30pct": false,
+   "heavy_swap_600s_task3600s_saves30pct": true
+  },
+  "verdict": "PASS w/ rule",
+  "note": "PASS w/ rule: fast changers pay on short tasks; heavy swaps only pay on hour-scale tasks. Swap times from ATI/St\u00e4ubli public specs class.",
+  "source": "see note"
+ },
+ "PICK8": {
+  "result": {
+   "light_item_max_kg_typ": "1-10 (public Versaball class)",
+   "swap_rule": "rigid heavy hand above ~10 kg"
+  },
+  "verdict": "PASS",
+  "note": "PASS",
+  "source": "see note"
+ },
+ "PICK9": {
+  "result": {
+   "40ft_HC_container": {
+    "width_ok": true,
+    "height_on_trailer_m": 4.1,
+    "height_ok": true,
+    "gross_ok": false
+   },
+   "20ft": {
+    "width_ok": true,
+    "height_on_trailer_m": 3.79,
+    "height_ok": true,
+    "gross_ok": false
+   }
+  },
+  "verdict": "PASS w/ limits",
+  "note": "PASS w/ limits: weight cap ~21 t/module and drop-deck for 40ft HC (see A3).",
+  "source": "see note"
+ },
+ "PICK10": {
+  "result": {
+   "finesse50": 15.9,
+   "finesse200": 63.7,
+   "finesse1000": 318.3
+  },
+  "verdict": "PASS",
+  "note": "PASS: power needed drops by the buildup factor (~16-300x); limits: narrow bandwidth, thermal drift (needs heater lock). RV1 still needs_sim.",
+  "source": "see note"
+ },
+ "PICK11": {
+  "result": {
+   "6legs_lift2_no_outrigger_margin_R": 0.5,
+   "with_4_outriggers_at_1.5R": 1.06
+  },
+  "verdict": "PASS",
+  "note": "PASS: outriggers keep margin ~1.06 R while two legs work as arms.",
+  "source": "see note"
+ },
+ "PICK12": {
+  "result": {
+   "cw_t_for_5t_at_8m_cw_arm_4m": 10.0,
+   "fits_one_road_section": true
+  },
+  "verdict": "PASS (crane practice).",
+  "note": "PASS (crane practice).",
+  "source": "see note"
+ },
+ "PICK13": {
+  "result": {
+   "payload_kg_public": "1-5",
+   "use": "light reach/inspection only"
+  },
+  "verdict": "PASS w/ limit (light duty).",
+  "note": "PASS w/ limit (light duty).",
+  "source": "see note"
+ },
+ "PICK14": {
+  "result": {
+   "specialist_makespan": 305,
+   "generalist_makespan": 702
+  },
+  "verdict": "PASS if specialists faster (pipeline); swap-by-role keeps flexibility.",
+  "note": "PASS if specialists faster (pipeline); swap-by-role keeps flexibility.",
+  "source": "see note"
+ },
+ "PICK15": {
+  "result": {
+   "limb_2m_coil_dia_m": 0.64,
+   "fits_inside_8.5ft_with_body_2.3m": true
+  },
+  "verdict": "PASS (geometry) if limbs coil within body footprint.",
+  "note": "PASS (geometry) if limbs coil within body footprint.",
+  "source": "see note"
+ },
+ "PICK16": {
+  "result": {
+   "1Ncm2": 1472,
+   "3Ncm2": 490,
+   "5Ncm2": 294
+  },
+  "verdict": "PASS for smooth light panels (cm2 of pad shown); fails on dusty/rough surfaces (public limit).",
+  "note": "PASS for smooth light panels (cm2 of pad shown); fails on dusty/rough surfaces (public limit).",
+  "source": "see note"
+ },
+ "ROW3_LFP_peak_shave_to80MW": {
+  "result": {
+   "0.5h": 0.11,
+   "1h": 0.23,
+   "2h": 0.46,
+   "4h": 0.91
+  },
+  "verdict": "PASS (buffer only)",
+  "note": "Battery shaves peaks; round trip 85-92% LFP so it always loses energy (no over-unity).",
+  "source": "public LFP RTE"
+ },
+ "ROW2_pykrete_melt_mm_per_day_U0.5": {
+  "result": 1.98,
+  "verdict": "PASS w/ cooling",
+  "note": "~2.0 mm/day melt at 15 C water with good insulation; needs ~7.5 W/m2 refrigeration to hold. Habbakuk (1943) found the same: keepable, costly cooling.",
+  "source": "Habbakuk history; latent heat (public)"
+ },
+ "ROW264_one_vs_many_cables_equal_copper_W": {
+  "result": {
+   "one_1000mm2": 6880,
+   "ten_100mm2": 6880
+  },
+  "verdict": "FAIL (no gain at equal copper)",
+  "note": "One big cable loses the same as many small at equal copper; gains only come from more copper, shorter run or higher voltage (loss ~1/V^2). Keep the claim on routing/heat use, not on loss.",
+  "source": "Ohm law"
+ },
+ "ROW147_fill_fraction_by_levels": {
+  "result": {
+   "L1": 0.408,
+   "L2": 0.614,
+   "L3": 0.702
+  },
+  "verdict": "PASS",
+  "note": "Filling gaps with smaller units raises fill from ~0.5 toward ~0.8 (Apollonian-type); diminishing returns after 2-3 levels.",
+  "source": "RSA packing (public)"
+ },
+ "ROW168_jam_divert_rho0.95": {
+  "result": {
+   "no_divert": {
+    "p50": 16.13,
+    "p99": 72.12,
+    "diverted": 0.0
+   },
+   "divert_K8": {
+    "p50": 3.44,
+    "p99": 12.72,
+    "diverted": 0.089
+   },
+   "divert_K4": {
+    "p50": 2.07,
+    "p99": 8.09,
+    "diverted": 0.184
+   }
+  },
+  "verdict": "PASS",
+  "note": "Instant divert cuts p99 latency a lot at high load, costs a slower 2nd path for the diverted share. Public: AQM/ECMP; the combo is the claim angle.",
+  "source": "queue sim"
+ },
+ "ROW169_priority_5pct": {
+  "result": {
+   "with_priority": {
+    "priority_wait": 0.87,
+    "normal_wait": 5.83
+   },
+   "no_priority_baseline": {
+    "priority_wait": null,
+    "normal_wait": 5.58
+   }
+  },
+  "verdict": "PASS",
+  "note": "Priority jobs get near-zero wait; normal jobs pay a small extra wait.",
+  "source": "queue sim"
+ },
+ "ROW153_container_rack_units": {
+  "result": {
+   "discrete_racks_42U": 18,
+   "rack_U": 756,
+   "container_as_rack_U_if_fill": 1110
+  },
+  "verdict": "PASS on volume; power/cooling binds",
+  "note": "Volume gain ~1.5x on paper, but a 40ft container is usually limited to ~0.5-1.5 MW power/cooling, so extra U only helps if per-U power drops. Matches row note \"feed often binds\".",
+  "source": "ISO 668 dims; public modular DC specs"
+ },
+ "ROW107_peak_temp_rise_C": {
+  "result": {
+   "burst_naive": 56.5,
+   "spread_same_work": 33.3
+  },
+  "verdict": "PASS",
+  "note": "Same work spread around heat lowers peak rise; total heat unchanged (no energy gain).",
+  "source": "RC model"
+ },
+ "ROW286_htree_leaf_reach_p1pct_6levels": {
+  "result": {
+   "skew_htree": 0,
+   "no_alt": 0.9445,
+   "with_alt_branch": 0.9995
+  },
+  "verdict": "PASS",
+  "note": "Equal-length branches give zero path skew by design; an alternate branch lifts leaf reach from ~94% to ~99.9% at 1% link failure.",
+  "source": "public H-tree; sim"
+ },
+ "ROW92_converter_pair": {
+  "result": {
+   "avg_power_ratio": 1.0,
+   "peak_ratio_if_spread_4x": 0.25
+  },
+  "verdict": "PASS for peak / FAIL for average",
+  "note": "Splitting into smaller pieces lowers peak, not average heat; matches row note.",
+  "source": "energy conservation"
+ },
+ "ROW81_transmission_10_surfaces": {
+  "result": {
+   "uncoated": 0.665,
+   "AR_coated": 0.975,
+   "mirror_99pct_50_bounces": 0.605,
+   "mirror_99.9pct_50_bounces": 0.951
+  },
+  "verdict": "PASS",
+  "note": "Per-surface coatings matter a lot over many surfaces/bounces (public Fresnel/AR).",
+  "source": "Fresnel"
+ },
+ "ROW155_energy_per_bit_fJ": {
+  "result": {
+   "VCSEL_5mW_50Gbps": 100,
+   "micro_laser_0.1mW_25Gbps": 4
+  },
+  "verdict": "PASS (pointer)",
+  "note": "Tiny lasers reach ~4-100 fJ/bit; receivers/drivers often dominate (OPEN).",
+  "source": "public VCSEL specs"
+ },
+ "ROW165_beam_dia_mm": {
+  "result": {
+   "w00.5mm_L1m": 2.21,
+   "w00.5mm_L10m": 19.76,
+   "w00.5mm_L100m": 197.35,
+   "w02mm_L1m": 4.03,
+   "w02mm_L10m": 6.35,
+   "w02mm_L100m": 49.5
+  },
+  "verdict": "PASS",
+  "note": "A 2 mm waist stays ~4 mm over 10 m: a ~10-20 mm pipe works for straight runs; 100 m needs larger waist or relay lenses.",
+  "source": "Gaussian optics"
+ },
+ "ROW187_skew_ns_per_m": {
+  "result": {
+   "fiber_n1.47": 4.9,
+   "pcb_trace_0.5c": 6.67,
+   "skew": 1.77
+  },
+  "verdict": "PASS",
+  "note": "Light in fibre ~4.9 ns/m, PCB ~6.7 ns/m: ~1.8 ns/m skew to deskew; sync is a known need.",
+  "source": "public propagation"
+ },
+ "ROW148_split_k_mean_latency": {
+  "result": {
+   "k1": 1.304,
+   "k2": 0.956,
+   "k4": 0.878,
+   "k8": 0.94
+  },
+  "verdict": "PASS until jitter dominates",
+  "note": "Splitting helps until the slowest piece (rejoin wait) dominates.",
+  "source": "sim"
+ },
+ "ROW174_shoulder": {
+  "result": {
+   "no_shoulder": {
+    "p50": 40.2,
+    "p99": 145.12,
+    "diverted": 0.0
+   },
+   "shoulder_open_at_6": {
+    "p50": 2.79,
+    "p99": 10.54,
+    "diverted": 0.135
+   }
+  },
+  "verdict": "PASS",
+  "note": "Same queue math as #168: opening spare lanes only in jams cuts tail latency.",
+  "source": "queue sim"
+ },
+ "ROW80_branching": {
+  "result": {
+   "energy_source": "none (releases stored energy)"
+  },
+  "verdict": "PASS as geometry/timing only",
+  "note": "Branch geometry is useful; no energy gain.",
+  "source": "public science"
+ },
+ "ROW78_grating_1st_order_deg_600lpmm_1550nm (1000 lp/mm gives no 1st order at 1550 nm)": {
+  "result": 68.4,
+  "verdict": "PASS",
+  "note": "Strong angular split per wavelength; useful for the wavelength lanes (#156).",
+  "source": "grating equation"
+ },
+ "ROW156_no_return_saving_ns_per_100m": {
+  "result": 980.0,
+  "verdict": "PASS",
+  "note": "Joining at an add-drop node avoids a ~1 us round trip per 100 m.",
+  "source": "propagation"
+ }
+}

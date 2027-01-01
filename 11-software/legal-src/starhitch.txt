@@ -1,0 +1,544 @@
+<cursor_untrusted_data_1337 source="ReadCanvas">
+
+Canvas "Starhitch & Lifehaven — project’s Physical Systems Proposal" (https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/98a0e1f5-c7ec-4905-a6bb-2ea468c44dd0):
+
+import {
+  Page, Section, Text, Callout, Table, TableOfContents, Diagram, Steps, LinkCards, Equation,
+  Button, Status, Properties, useState, useEffect, useGrokTheme,
+} from 'grok/canvas';
+import type { CSSProperties } from 'grok/canvas';
+
+type Step = { title: string; detail: string };
+
+function DeployPlayer({ label, steps, aria }: { label: string; steps: Step[]; aria: string }) {
+  const t = useGrokTheme;
+  const [i, setI] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  useEffect( => {
+    if (!playing) return;
+    const id = setInterval( => {
+      setI((cur: number) => {
+        if (cur >= steps.length - 1) { setPlaying(false); return cur; }
+        return cur + 1;
+      });
+    }, 1800);
+    return => clearInterval(id);
+  }, [playing, steps.length]);
+  const s = steps[i];
+  const w = 1280;
+  const h = 320;
+  const progress = (i + 1) / steps.length;
+  const bayOpen = i >= 3;
+  const leveled = i >= 2;
+  const working = i >= 5;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0, maxWidth: '100%' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+        <Text>{label}</Text>
+        <Button label={playing ? 'Pause' : 'Play'} variant="primary" onClick={ => setPlaying(!playing)} />
+        <Button label="Step" onClick={ => { setPlaying(false); setI((cur: number) => Math.min(steps.length - 1, cur + 1)); }} />
+        <Button label="Reset" onClick={ => { setPlaying(false); setI(0); }} />
+        <Status tone="neutral">{`Step ${i + 1} of ${steps.length}`}</Status>
+      </div>
+      <svg width="100%" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={aria} style={{ maxWidth: '100%', height: 'auto' }}>
+        <rect x={0} y={0} width={w} height={h} fill={t.bg.elevated} rx={12} />
+        <rect x={40} y={250} width={1200} height={18} fill={t.border.subtle} rx={4} />
+        {/* pad */}
+        <rect x={320} y={230} width={640} height={28} fill={t.fill.accentSubtle} rx={4} />
+        <text x={640} y={248} textAnchor="middle" fill={t.text.tertiary} fontSize={12} fontFamily={t.font.family}>private pad</text>
+        {/* stabilizers */}
+        {leveled ? (
+          <>
+            <rect x={420} y={218} width={12} height={34} fill={t.dataviz.categorical[2]} />
+            <rect x={848} y={218} width={12} height={34} fill={t.dataviz.categorical[2]} />
+          </>
+        ) : null}
+        {/* body */}
+        <rect x={380} y={120} width={520} height={100} rx={28} fill={t.dataviz.categorical[0]} opacity={0.85} />
+        <rect x={400} y={140} width={90} height={44} rx={10} fill={t.bg.elevated} />
+        <text x={445} y={168} textAnchor="middle" fill={t.text.primary} fontSize={13} fontFamily={t.font.family}>cab</text>
+        {/* side bins / bay */}
+        {bayOpen ? (
+          <>
+            <rect x={300} y={145} width={70} height={70} rx={8} fill={t.dataviz.categorical[1]} />
+            <rect x={910} y={145} width={70} height={70} rx={8} fill={t.dataviz.categorical[1]} />
+            <rect x={520} y={105} width={240} height={30} rx={6} fill={t.dataviz.other} />
+            <text x={640} y={125} textAnchor="middle" fill={t.text.primary} fontSize={12} fontFamily={t.font.family}>covered work bay</text>
+          </>
+        ) : (
+          <>
+            <rect x={520} y={150} width={50} height={50} rx={6} stroke={t.border.focus} strokeWidth={2} fill="none" />
+            <rect x={700} y={150} width={50} height={50} rx={6} stroke={t.border.focus} strokeWidth={2} fill="none" />
+          </>
+        )}
+        {working ? (
+          <>
+            <circle cx={640} cy={175} r={18} fill={t.dataviz.categorical[2]} />
+            <text x={640} y={180} textAnchor="middle" fill={t.text.primary} fontSize={11} fontFamily={t.font.family}>tech</text>
+            <rect x={700} y={160} width={40} height={14} fill={t.text.secondary} />
+          </>
+        ) : null}
+        {/* progress */}
+        <rect x={40} y={280} width={1200} height={8} rx={4} fill={t.border.subtle} />
+        <rect x={40} y={280} width={1200 * progress} height={8} rx={4} fill={t.dataviz.categorical[0]} />
+        <text x={40} y={40} fill={t.text.primary} fontSize={18} fontFamily={t.font.family} fontWeight={600}>{s.title}</text>
+        <text x={40} y={68} fill={t.text.secondary} fontSize={14} fontFamily={t.font.family}>{s.detail}</text>
+      </svg>
+      <Text>Conceptual animation only — not a validated control sequence. Engineers must define locks, people-clear zones and interlocks before any actuation.</Text>
+    </div>
+  );
+}
+
+function EquipmentLayout({ kind }: { kind: 'starhitch' | 'lifehaven' }) {
+  const t = useGrokTheme;
+  const zones = kind === 'starhitch'
+    ? [
+        { id: 'front', label: 'FRONT', detail: 'Rounded nose · driver · sensing', x: 40 },
+        { id: 'center', label: 'CENTER', detail: 'Rated lift · tool cell · robot rail', x: 360 },
+        { id: 'rear', label: 'REAR', detail: 'Parts · loading · exit', x: 680 },
+        { id: 'under', label: 'UNDERFLOOR', detail: 'Battery · axles · cooling · load paths', x: 1000 },
+      ]
+    : [
+        { id: 'front', label: 'FRONT', detail: 'Driver · communications', x: 40 },
+        { id: 'center', label: 'CENTER', detail: 'Clinician · secured stretcher', x: 360 },
+        { id: 'rear', label: 'REAR', detail: 'Stretcher access · evacuation', x: 680 },
+        { id: 'sys', label: 'SYSTEMS', detail: 'Energy · oxygen · HVAC isolated', x: 1000 },
+      ];
+  const [sel, setSel] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  useEffect( => {
+    if (!playing) return;
+    const id = setInterval( => {
+      setSel((cur: number) => {
+        if (cur >= zones.length - 1) { setPlaying(false); return cur; }
+        return cur + 1;
+      });
+    }, 1600);
+    return => clearInterval(id);
+  }, [playing, zones.length]);
+  const z = zones[sel];
+  const wrap: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0, maxWidth: '100%' };
+  return (
+    <div style={wrap}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+        <Text>{kind === 'starhitch' ? 'Starhitch equipment layout' : 'Lifehaven equipment layout'}</Text>
+        <Button label={playing ? 'Pause' : 'Play'} variant="primary" onClick={ => setPlaying(!playing)} />
+        <Button label="Step" onClick={ => { setPlaying(false); setSel((cur: number) => Math.min(zones.length - 1, cur + 1)); }} />
+        <Button label="Reset" onClick={ => { setPlaying(false); setSel(0); }} />
+      </div>
+      <svg width="100%" viewBox="0 0 1280 260" role="img" aria-label={`${kind} equipment layout`} style={{ maxWidth: '100%', height: 'auto' }}>
+        <rect x={0} y={0} width={1280} height={260} fill={t.bg.elevated} rx={12} />
+        <rect x={30} y={70} width={1220} height={110} rx={36} fill={t.dataviz.categorical[0]} opacity={0.25} stroke={t.border.default} />
+        {zones.map((zn, idx) => {
+          const on = idx === sel;
+          return (
+            <g key={zn.id} style={{ cursor: 'pointer' }} onClick={ => { setPlaying(false); setSel(idx); }}>
+              <rect
+                x={zn.x}
+                y={90}
+                width={220}
+                height={70}
+                rx={12}
+                fill={on ? t.fill.accentSubtle : t.bg.elevated}
+                stroke={on ? t.border.focus : t.border.default}
+                strokeWidth={on ? 2.5 : 1}
+              />
+              <text x={zn.x + 16} y={118} fill={t.text.primary} fontSize={15} fontFamily={t.font.family} fontWeight={600}>{zn.label}</text>
+              <text x={zn.x + 16} y={142} fill={t.text.secondary} fontSize={12} fontFamily={t.font.family}>{zn.detail}</text>
+            </g>
+          );
+        })}
+        <text x={40} y={40} fill={t.text.primary} fontSize={16} fontFamily={t.font.family} fontWeight={600}>{z.label}</text>
+        <text x={40} y={58} fill={t.text.secondary} fontSize={13} fontFamily={t.font.family}>{z.detail} — click a zone or use Play / Step</text>
+        <text x={40} y={230} fill={t.text.tertiary} fontSize={12} fontFamily={t.font.family}>Not to scale. Dimensions, axle placement and load paths remain TBD until CAD and structural analysis exist.</text>
+      </svg>
+    </div>
+  );
+}
+
+const STARHITCH_DEPLOY: Step[] = [
+  { title: 'En route', detail: 'Self-propelled electric body on a mapped route; driver position retained in the prototype.' },
+  { title: 'On pad', detail: 'Arrive on a controlled private pad — not an exposed highway shoulder for first operations.' },
+  { title: 'Level', detail: 'Stabilizers down; immobilization and level/lock checks before any bay motion.' },
+  { title: 'Open', detail: 'Flush side bins unlock and a covered, lit work bay folds out only after verified safe setup.' },
+  { title: 'Board', detail: 'Technician enters; people-clear zones and local stop remain active.' },
+  { title: 'Lift / work', detail: 'Rated lift and tools only with confirmed stabilization; human quality sign-off on every repair.' },
+  { title: 'Pack and go', detail: 'Travel impossible with unsecured deployment hardware; then drive to the next job.' },
+];
+
+const LIFEHAVEN_DEPLOY: Step[] = [
+  { title: 'Dispatch', detail: 'Authorized EMS agency assigns Lifehaven through an approved interface — no independent 911 scanning.' },
+  { title: 'Arrive and park', detail: 'Self-propelled unit parks; driver/comms stay separate from the clinical envelope.' },
+  { title: 'Stabilize', detail: 'Level and lock; core patient access must work even with every expansion stowed.' },
+  { title: 'Open access', detail: 'Wide side door and ramp for an authorized EMS crew; clean/dirty pathways preserved.' },
+  { title: 'Board patient', detail: 'Rated stretcher and restraints; on-site credentialed clinicians lead all care.' },
+  { title: 'Treat / consult', detail: 'Remote doctor may advise; robots only fetch supplies if separately qualified — no autonomous procedures.' },
+  { title: 'Transfer', detail: 'Escalate to receiving hospital without waiting on connectivity or deployment hardware.' },
+];
+
+export default function App {
+  return (
+    <Page
+      title="Starhitch & Lifehaven"
+      summary="project’s independent concepts for two self-propelled, long-body electric vehicles: Starhitch (formerly Cybertrailer) for vehicle service and Lifehaven for clinician-led EMS support. Full autonomy is the long-term objective, not an available or validated capability."
+      width="column"
+    >
+      <TableOfContents items={[
+        { label: 'Recommendation', id: 'recommendation' },
+        { label: 'Starhitch: service vehicle', id: 'starhitch' },
+        { label: 'Lifehaven: emergency-care support', id: 'lifehaven' },
+        { label: 'Interactive deploy and layout', id: 'interactive' },
+        { label: 'Candidate technologies and qualification', id: 'vendors' },
+        { label: 'Autonomy and safety boundaries', id: 'autonomy' },
+        { label: 'Feasibility and unresolved gaps', id: 'gaps' },
+        { label: 'Feasibility rating by subsystem', id: 'ratings' },
+        { label: 'Engineering evidence required', id: 'engineering' },
+        { label: 'US operating and regulatory boundaries', id: 'regulation' },
+        { label: 'Next decision and pitch readiness', id: 'next' },
+        { label: 'Earlier ideas (kept for Elon to review)', id: 'earlier' },
+        { label: 'Sources and evidence limits', id: 'sources' },
+      ]} />
+
+      <Section heading="Recommendation" id="recommendation">
+        <Callout lead="Build usefulness before autonomy.">Design toward two sleek, self-propelled vehicles with no separate tractor. Validate human-driven prototypes and safe parked operations first; a conventional towed test rig remains a lower-complexity alternative, not the final silhouette. Separate driverless travel, robot task automation and clinical judgment: proving one does not prove the others.</Callout>
+        <Text>Prepared November 8, 2026 (Pacific Time); name update November 9, 2026 (Pacific Time). US scope assumed; operating state, routes and customer remain undecided. Starhitch and Lifehaven are provisional concept names, not trademark-cleared names or claims of ownership. project intends these ideas for possible Elon Musk/Tesla consideration. That intent does not establish Musk’s ownership, company access, funding or acceptance. No Tesla affiliation, endorsement, adoption, certification or commitment is implied. This is a concept-level feasibility proposal, not engineering approval, medical advice or a legal opinion.</Text>
+        <Callout tone="warning" lead="Name status: Starhitch is provisional (formerly Cybertrailer).">Cybertrailer was dropped after a third-party filing: Living Vehicle Holdings LLC, CYBERTRAILER serial 98590760, filed June 7, 2024, Class 12 electric travel trailers (pending/suspended per public records checked November 9, 2026). Preferred replacement Hitchhiker conflicts with live USPTO HITCH-HIKER, serial 88328438, Class 12 custom food-concession trailers (registered March 10, 2020; Section 8 & 15 accepted as of June 12, 2026). Chosen working name: Starhitch — web search of secondary USPTO databases on November 9, 2026 found no live Class 12 / 37 / 39 STARHITCH registration; a cancelled Nu-Wa HITCHHIKER (serial 73152664) covered travel trailers until October 24, 2019. This is not a formal attorney clearance. Lifehaven is also not trademark-cleared.</Callout>
+        <Text>Not available yet: a built prototype, engineering review or any tested capability. Why: this is still a concept; no engineers, partner, funding or test site have been engaged, and no one at Tesla or any other company has been contacted.</Text>
+      </Section>
+
+      <Section heading="Starhitch: service vehicle" id="starhitch">
+        <Text>Purpose: bring technicians, tools and parts to disabled vehicles or fleet sites, potentially reducing towing and downtime. Those benefits are hypotheses to measure, not established performance claims. Initial users: a supervised fleet-service team working on controlled private pads, not an exposed highway shoulder. Formerly Cybertrailer (renamed; trademark conflict).</Text>
+        <Table
+          columns={['Design choice', 'Initial recommendation']}
+          rows={[
+            ['Physical platform', 'Target: self-propelled electric workshop, bus/RV-like long rectangle with rounded aerodynamic nose, flush stowed doors and underbody airflow management. No separate tractor. Road-vehicle classification follows construction and use, not the marketing name Starhitch. Retain a driver position and manual recovery in the prototype.'],
+            ['Work scope', 'Begin with diagnostics and technician-led tire/12V service. Lift work only after structural and stability validation. Brakes and other safety-critical repairs require qualified personnel and documented release checks.'],
+            ['Keep out of first prototype', 'Fuel dispensing, high-voltage battery intervention, autonomous heavy lifting and unsupervised humanoid repairs; each needs its own hazards and authorization review.'],
+            ['User vision preserved', '45 ft long, 102 in closed width, 5.69 m deployed width, two Optimus robots, expanding roof/floor/lift, side bins, crab movement and no tractor are unverified design targets—not dimensions or capabilities approved here.'],
+          ]}
+          align={['start', 'start']}
+        />
+        <Diagram
+          direction="vertical"
+          nodes={[
+            { id: 'c1', label: 'Driver / later qualified driving system', detail: 'Self-propelled target; no separate tractor' },
+            { id: 'c2', label: 'Starhitch electric chassis', detail: 'Traction battery · drive · brakes · cooling · secured cargo' },
+            { id: 'c3', label: 'Parked safety controller', detail: 'Local stop · immobilization · level / lock checks' },
+            { id: 'c4', label: 'Stabilizers + deployable body + rated lift' },
+            { id: 'c5', label: 'Technician-led service bay', detail: 'Tools / parts / diagnostic AI; human quality sign-off' },
+            { id: 'c6', label: 'Separated auxiliary power and data', detail: 'Protected distribution · isolation · offline manuals' },
+          ]}
+          edges={[
+            { from: 'c1', to: 'c2' },
+            { from: 'c2', to: 'c3' },
+            { from: 'c3', to: 'c4', label: 'Only after verified safe setup' },
+            { from: 'c4', to: 'c5' },
+            { from: 'c6', to: 'c3' },
+            { from: 'c6', to: 'c5' },
+          ]}
+        />
+        <Text>Conceptual longitudinal cutaway—not to scale; dimensions and axle placement TBD.</Text>
+        <Diagram
+          direction="vertical"
+          nodes={[
+            { id: 'cf', label: 'FRONT — rounded nose / driver and sensing' },
+            { id: 'cm', label: 'CENTER — service work envelope', detail: 'Rated chassis-mounted lift · secured tools · segregated robot cell' },
+            { id: 'cr', label: 'REAR — parts / accessible loading / exit', detail: 'Side bins flush and locked for travel' },
+            { id: 'cu', label: 'UNDERFLOOR — protected energy and running gear', detail: 'Battery protection · axles · cooling · chassis load paths' },
+          ]}
+          edges={[
+            { from: 'cf', to: 'cm' },
+            { from: 'cm', to: 'cr' },
+            { from: 'cu', to: 'cm', label: 'Load path to chassis, not slide-out skin' },
+          ]}
+        />
+        <Table
+          columns={['Equipment function', 'Requirements to specify and qualify']}
+          rows={[
+            ['Inspection / service', 'Diagnostic interfaces, lighting, inspection cameras and technician-reviewed manuals; secured tools, calibrated measurement/torque equipment and parts inventory appropriate to selected jobs.'],
+            ['Tires / lift / repair quality', 'Rated wheel-handling equipment, restraints and lift mechanical retention; validate vehicle clearance, bay envelope, pad loads and independent return-to-service inspection. Brake work is a later safety-critical scope, not just another automation script.'],
+            ['Robot arms / Optimus', 'Evaluate a chassis-mounted specialized arm for repeatable bounded tasks, with validated force/torque limits and monitored stops. Consider Optimus only for separately qualified logistics; humanoid hands are not a substitute for rated lifting equipment.'],
+            ['Hazards / support', 'Containment for waste fluids, appropriate fire protection and ventilation, electrical isolation and technician PPE; high voltage, fuel dispensing and hot work are separate qualification programs.'],
+            ['Energy / recovery', 'Traction pack and BMS, protected high/low-voltage distribution, charging interface, auxiliary conversion, thermal management, safe isolation and recovery access; suppliers must approve mobile installation and duty cycle.'],
+          ]}
+          align={['start', 'start']}
+        />
+        <Text>Aerodynamics are an appearance and efficiency target only: no drag coefficient or range benefit has been measured. Wind-tunnel/CFD and road testing must account for sensors, antenna, cooling, side bins and stowed expansion hardware. Original dimensions remain project’s unverified targets; the medical unit’s dimensions are TBD.</Text>
+        <Text>The conceptual sequence is En route → On pad → Level → Open → Board → Lift → Work. It is not a validated control sequence: engineers must define locks, people-clear zones, rated operating conditions and independent interlocks before any actuation. Travel must be impossible with unsecured deployment hardware; lifting requires confirmed stabilization and mechanical load retention.</Text>
+        <Steps steps={[
+          { title: 'S1 — Requirements and static mockup', detail: 'Select service vehicle classes and maximum lift loads; evaluate a self-propelled commercial chassis/upfit against a clean-sheet platform. A towed rig can de-risk stationary tests without solving the final vehicle. Gate: engineer-reviewed mass, axle, layout, stability and hazard budgets.' },
+          { title: 'S2 — Parked human-led prototype', detail: 'Private-site deployment and service with conventional tools; instrument loads and power. Gate: verified structure, lock retention, emergency stops, evacuation and safe teardown.' },
+          { title: 'S3 — Limited robot assistance', detail: 'Evaluate a suitable robot for isolated parts handling or inspection, without people under suspended loads. Gate: task-specific force limits, guarding, stop performance and recovery demonstrated.' },
+          { title: 'S4 — Constrained mobility research', detail: 'Only after a transport safety case, defined operating domain and jurisdiction review. Gate: closed-course failure testing before any separately authorized public-road activity.' },
+        ]} />
+        <Text>Not available yet: real dimensions, mass, battery size, lift rating, drag figure, cost and a working deploy mechanism. Why: each needs a chosen chassis, CAD and structural analysis, and physical testing, none of which has happened. A short narrated concept video exists as a private file (starhitch-concept*.mp4, with cybertrailer-concept* kept beside it); its footage is AI-generated, not a real vehicle.</Text>
+      </Section>
+
+      <Section heading="Lifehaven: emergency-care support" id="lifehaven">
+        <Text>Purpose: support existing EMS and hospital teams with a separate clean, powered, connected care space. Initial role: a parked, clinician-led assessment and stabilization support unit integrated with an EMS medical director—not an autonomous ER, surgical theater or replacement for timely hospital transfer.</Text>
+        <Table
+          columns={['Design choice', 'Initial recommendation']}
+          rows={[
+            ['Physical platform', 'Target: a separate self-propelled, long rectangular electric medical vehicle with rounded nose, flush body openings and bus/RV silhouette. Human-driven prototype first. No shared workshop space, ventilation, fuel storage or contaminated tools. Ambulance/mobile-clinic classification must be determined from actual use.'],
+            ['Clinical scope', 'Medical director defines permitted care, staffing, equipment and transfer criteria. Remote doctors advise within their credentials; qualified on-site clinicians retain bedside capabilities and clinical responsibilities.'],
+            ['Robotics and AI', 'Begin with nonclinical inventory or supply support and clinician-reviewed documentation. No autonomous diagnosis, medication administration, patient lifting or invasive treatment.'],
+            ['Operational boundary', 'First pilot remains nontransport. Long-term 911 response/ambulance role requires EMS-agency and dispatch approval, credentialed staffing, transport-rated installation and applicable licenses. No live 911 monitoring or independent dispatch access is claimed. Emergency lights, sirens and traffic privileges are not assumed.'],
+            ['Care environment', 'Cleanable surfaces, hand hygiene, clean/dirty pathways, ventilation, water/waste, privacy, accessible loading and independent emergency egress must be designed and verified.'],
+          ]}
+          align={['start', 'start']}
+        />
+        <Diagram
+          direction="vertical"
+          nodes={[
+            { id: 'l1', label: 'EMS dispatch / medical director', detail: 'Defined scope · staffing · destination protocols' },
+            { id: 'l2', label: 'On-site credentialed clinical team' },
+            { id: 'l3', label: 'Lifehaven patient-care space', detail: 'Lawfully marketed devices for intended uses · clean environment' },
+            { id: 'l4', label: 'Remote licensed clinician', detail: 'Consultation; not a substitute for bedside rescue skills' },
+            { id: 'l5', label: 'Secure communications + backup power', detail: 'Local records · redundant links · outage procedures' },
+            { id: 'l6', label: 'EMS transfer / receiving hospital', detail: 'Escalate without waiting for connectivity or deployment' },
+          ]}
+          edges={[
+            { from: 'l1', to: 'l2' },
+            { from: 'l2', to: 'l3' },
+            { from: 'l4', to: 'l2', label: 'Consultation' },
+            { from: 'l5', to: 'l4' },
+            { from: 'l5', to: 'l3' },
+            { from: 'l2', to: 'l6', label: 'Handoff / escalation' },
+          ]}
+        />
+        <Text>Conceptual longitudinal cutaway—not to scale. Core patient access and evacuation must work with every expansion stowed.</Text>
+        <Diagram
+          direction="vertical"
+          nodes={[
+            { id: 'lf', label: 'FRONT — driver / communications', detail: 'Separate from clinical work envelope' },
+            { id: 'lm', label: 'CENTER — clinician / secured stretcher', detail: 'Accessible circulation · monitoring · emergency exits' },
+            { id: 'lr', label: 'REAR — stretcher access / evacuation', detail: 'Clean supplies separated from soiled waste' },
+            { id: 'lu', label: 'ISOLATED SYSTEMS — energy / oxygen / HVAC', detail: 'Engineer-defined separation · restraints · fire and ventilation review' },
+          ]}
+          edges={[
+            { from: 'lf', to: 'lm' },
+            { from: 'lm', to: 'lr' },
+            { from: 'lu', to: 'lm', label: 'Protected services; no contamination pathway' },
+          ]}
+        />
+        <Table
+          columns={['Equipment function', 'Clinician-led requirements to define']}
+          rows={[
+            ['Assessment / resuscitation support', 'Monitoring/defibrillation, oxygen delivery, suction, airway support and emergency supplies selected by the EMS medical director for the permitted level of care. This is a functional planning list, not a complete or certified ambulance inventory.'],
+            ['Patient handling / transport', 'Rated stretcher, anchorage and occupant restraints, loading aid, access clearances and exits; transport suitability and crashworthiness must be verified before carrying patients in motion.'],
+            ['Clinical environment', 'Hand hygiene, cleanable finishes, appropriate ventilation/filtration, temperature control, clean storage, sharps/clinical waste and water systems. A sterile operating theater is not assumed.'],
+            ['Robot assistance', 'Initially sealed-supply logistics or inventory outside patient reach, if qualified. Any clinical positioning, medication, invasive instrument or patient-contact function requires separate device and clinical review; no autonomous procedures.'],
+            ['Power / communications', 'Independent critical-load reserve, protected distribution, lighting and medical-device compatibility; telehealth camera/audio, authorized EMS communications and secure records with offline continuity.'],
+          ]}
+          align={['start', 'start']}
+        />
+        <Text>911 workflow target: an authorized EMS agency accepts a call, assigns Lifehaven through an approved dispatch interface, and retains clinical/operational oversight. Simulation comes before dispatch integration. Deployment, expanding walls or waiting for a remote doctor must never become a prerequisite for urgent transfer; use the agency’s alternate ambulance/receiving-facility plan when needed. Do not assume onboard treatment during motion is permitted or safe.</Text>
+        <Text>Remote care cannot overcome a lost link, absent hands-on skills or missing equipment. A clinician-approved outage plan must let the on-site team continue appropriate care and arrange transfer without depending on a remote robot. Oxygen, fire risks, battery systems and emergency exits require an integrated safety review; oxygen is not a substitute for ventilation or fire protection.</Text>
+        <Steps steps={[
+          { title: 'L1 — Clinical mission and authority', detail: 'Choose one patient population, one state, one EMS/hospital partner and a nontransport scope. Gate: medical-director-approved staffing, equipment, protocols, liability and regulatory map.' },
+          { title: 'L2 — Nonpatient simulation unit', detail: 'Run triage, access, evacuation, decontamination, power-loss and communications-loss drills using simulation. Gate: clinical and engineering reviewers accept the documented results.' },
+          { title: 'L3 — Authorized clinician-led pilot', detail: 'Only after applicable facility/EMS permissions, device reviews, privacy controls and clinical governance. Gate: predefined safety, transfer and care-process criteria; no unsupported outcome claims.' },
+          { title: 'L4 — Separately validated assistance', detail: 'Consider limited robotics or expanded care only with task-specific evidence and applicable device authorization. Autonomous treatment and remote surgery are not assumed extensions.' },
+        ]} />
+        <Text>Not available yet: a medical-director-approved equipment list, an EMS or 911 partner, crash and transport testing, and the licenses to treat or carry patients. Why: these can only come from a real EMS agency, medical director and state regulators, and none has been engaged. A short narrated concept video exists as a private file; its footage is AI-generated, not a real vehicle.</Text>
+      </Section>
+
+      <Section heading="Interactive deploy and layout" id="interactive" caption="SVG/CSS explainers with Play, Pause and Step. Responsive via viewBox; check at 150% zoom. Conceptual only.">
+        <DeployPlayer label="Starhitch deploy sequence" steps={STARHITCH_DEPLOY} aria="Starhitch deploy sequence animation" />
+        <EquipmentLayout kind="starhitch" />
+        <DeployPlayer label="Lifehaven deploy sequence" steps={LIFEHAVEN_DEPLOY} aria="Lifehaven deploy sequence animation" />
+        <EquipmentLayout kind="lifehaven" />
+        <Text>Not available yet: a filmed interactive 3D demo or hardware-in-the-loop deploy test. Why: these explainers are schematic animations on this Page; no physical vehicle exists.</Text>
+      </Section>
+
+      <Section heading="Candidate technologies and qualification" id="vendors">
+        <Table
+          columns={['Candidate / vendor statement', 'Proposed role and gap', 'Qualification test']}
+          rows={[
+            ['Tesla electrification: Semi is marketed as an electric heavy truck; Tesla reports battery manufacturing development.', 'Reference architecture or potential negotiated components. A Semi tractor is not a ready-made self-propelled RV chassis; no battery/chassis supply, software access or mobile storage integration is established.', 'Manufacturer-confirmed interfaces and sourcing; loaded axle/brake/thermal/charging validation across the selected duty cycle.'],
+            ['Tesla Optimus: Tesla describes a general-purpose autonomous humanoid development goal.', 'Possible later supply/tool logistics. No verified ability to repair brakes, safely lift patients or perform trauma procedures is established. Two units remain a design aspiration, not an equipment commitment.', 'Task-specific repeatability, payload retention, contact-force/stop testing, decontamination where applicable, and safe manual recovery.'],
+            ['Specialized fixed arm: engineering alternative, not a claimed Tesla product.', 'Bounded inspection or parts-handling cell may be simpler to constrain than a freely walking humanoid. Force limiting alone does not make sharp tools, heavy loads or patient contact safe.', 'Independent risk assessment; end-effector/load hazards, reach exclusion, protective-stop distance, guarding and failure-injection tests.'],
+            ['xAI: official API documentation supports tool calling and custom functions.', 'Candidate optional for approved-document retrieval, work-order planning and clinician-reviewed drafts. Not a validated driving controller, safety controller or autonomous clinician; access and use-case licensing must be confirmed.', 'Hallucination and prompt-injection evaluations, source traceability, role limits and human review. No model output can directly enable movement, lifting, medication or treatment.'],
+            ['SpaceX Starlink: official mobility page advertises in-motion connectivity; service terms do not guarantee uninterrupted use.', 'One candidate teleconsultation/data link, with independent cellular/agency radio and local fallback as appropriate. Coverage, installation, plan and emergency-service suitability remain unverified.', 'Route/site obstruction, latency/jitter, sustained dropout and failover tests; loss of every link must leave the vehicle and clinical team able to reach their defined safe state.'],
+          ]}
+          align={['start', 'start', 'start']}
+        />
+        <Text>Use only technologies with a justified function. Shared company associations do not establish interoperability, rights, access, availability or an integrated safety case. Stationary storage products must not be assumed suitable for mobile use. Neither Starlink nor a second link guarantees remote treatment can continue.</Text>
+        <Text>Not available yet: any supply or access agreement for Optimus units, Tesla drive components, xAI services for safety-relevant use, or an emergency-grade Starlink plan. Why: each requires the company’s agreement and qualification testing; no request has been made, and public sources describe Optimus as still in development.</Text>
+      </Section>
+
+      <Section heading="Autonomy and safety boundaries" id="autonomy">
+        <Table
+          columns={['Layer', 'Authority and failure response']}
+          rows={[
+            ['Driving', 'A separately validated driving system operates only within its approved domain. Define safe stopping/refuge, emergency-vehicle interactions and recovery; cloud loss cannot leave steering/braking dependent on an optional. A minimal-risk stop still needs a scene-specific hazard analysis.'],
+            ['Workshop automation', 'Task planner proposes work; bounded validated controller checks interlocks; local safety-rated controls enforce permitted motion. People/bystanders must be separated from robot/lift hazards; independent physical stops and mechanical locks remain effective without the model or network.'],
+            ['Clinical judgment', 'On-site credentialed staff assess/treat under medical direction. AI supports documentation and review; no standalone autonomous invasive treatment. Remote clinicians must have verified information, defined responsibilities and realistic latency/outage limits.'],
+            ['Dispatch / fleet coordination', 'Agency-approved assignments only for Lifehaven. Service work orders only from authorized operators for Starhitch. No scanning or monitoring real 911 traffic or assuming emergency road privileges.'],
+            ['Human fallback', 'Manual recovery, trained on-site care, safe evacuation and alternate transport are design requirements. Remote oversight alone cannot replace missing bedside skill or rescue access.'],
+          ]}
+          align={['start', 'start']}
+        />
+        <Diagram
+          direction="vertical"
+          nodes={[
+            { id: 'a1', label: 'AI assistant — proposals and references only' },
+            { id: 'a2', label: 'Authorized human / validated bounded workflow' },
+            { id: 'a3', label: 'Independent safety-rated control path', detail: 'Interlocks · local physical stops · monitored limits' },
+            { id: 'a4', label: 'Qualified physical actuator', detail: 'Robot / lift; separate driving and clinical safety cases' },
+          ]}
+          edges={[
+            { from: 'a1', to: 'a2', label: 'Untrusted proposal, not actuation authority' },
+            { from: 'a2', to: 'a3' },
+            { from: 'a3', to: 'a4', label: 'Only when permitted' },
+          ]}
+        />
+        <Text>Completely autonomous operation is project’s long-term ambition, not a claim this proposal can deliver now. A road-ready, clinician-free 911 ambulance cannot be promised: vehicle autonomy, clinical competence, device authorization, physical rescue and dispatch authority are distinct unresolved gates. the analysis is outside the safety-control chain and cannot override limits, emergency stops or clinician decisions.</Text>
+        <Text>Not available yet: driverless operation for a custom heavy vehicle like this, and robots doing repairs or clinical tasks on their own. Why: no validated system exists for these jobs; Tesla’s FSD (Supervised) requires an attentive driver; each would need its own safety case and regulator permission.</Text>
+      </Section>
+
+      <Section heading="Feasibility and unresolved gaps" id="gaps">
+        <Table
+          columns={['Element', 'Evidence / status', 'Gap to close']}
+          rows={[
+            ['Tesla Semi', 'Tesla markets an electric semi truck; reference technology, not an available self-propelled concept chassis.', 'Compatibility, availability, mass, auxiliary power and duty cycle require manufacturer-confirmed data.'],
+            ['Tesla FSD (Supervised)', 'Tesla states active driver supervision is required; it does not make the vehicle autonomous.', 'Not evidence of driverless Starhitch, trailer crab motion or approval for a modified heavy vehicle.'],
+            ['Optimus', 'Tesla describes a goal of a general-purpose autonomous humanoid.', 'No verified repair/clinical performance or availability established here; do not assume two robots can execute these jobs.'],
+            ['Expandable workshop', 'A conventional engineering direction worth evaluating, not a completed design.', 'Structure, lift reactions, deployment geometry, weather envelope and recovery need calculations and tests.'],
+            ['Remote clinician support', 'Telehealth is an established care-delivery mode, subject to licensing and clinical limits.', 'On-site staff, protocols, network fallback, privacy and receiving-hospital integration.'],
+            ['Robotic medical intervention', 'FDA describes cleared surgical systems controlled by trained physicians for specified settings/uses.', 'An industrial humanoid is not thereby a medical device cleared for trauma care; intended-use-specific review is required.'],
+            ['Integrated driverless emergency workshop/ER', 'Speculative integration; no validation established.', 'Independent vehicle, robotics and clinical safety cases—not a single software feature.'],
+          ]}
+          align={['start', 'start', 'start']}
+        />
+        <Text>Not available yet: closure of any gap in this table. Why: each needs manufacturer data, partner agreements or test results that do not exist yet.</Text>
+      </Section>
+
+      <Section heading="Feasibility rating by subsystem" id="ratings">
+        <Table
+          columns={['Subsystem', 'Rating', 'Why']}
+          rows={[
+            ['Long aerodynamic electric bus/RV body, self-propelled', 'Works today', 'Electric buses and motorhome chassis exist; a custom body is conventional upfit engineering. Drag benefit is unmeasured.'],
+            ['Traction battery, charging and auxiliary power', 'Works today', 'Standard EV and mobile-power technology; sizing awaits a real load budget.'],
+            ['Slide-out walls, side bins and stabilizers', 'Works today', 'Used on RVs and mobile command or medical units; this layout still needs structural design.'],
+            ['Mobile service tools, lift and diagnostics', 'Works today', 'Mobile service vans already carry these; lift work needs stability validation.'],
+            ['Clinician-staffed care space', 'Works today', 'Ambulances and mobile clinics exist; requires EMS approval, staff and licensing.'],
+            ['Telehealth consult and AI documentation help', 'Works today', 'Established, with human review, privacy controls and outage plans.'],
+            ['Starlink in-motion connectivity', 'Works today', 'Offered for mobility use, but not guaranteed uninterrupted; needs cellular or radio backup.'],
+            ['Fixed robot arm for wheels and parts (parked)', 'Near-term', 'Industrial arms exist; outdoor vehicle-mounted use needs integration and safety validation.'],
+            ['Optimus for supply and parts logistics', 'Near-term', 'Tesla describes it as in development; no purchasable units or task validation confirmed here.'],
+            ['Crab (sideways) driving of a heavy vehicle', 'Near-term', 'Crab-mode steering exists on some passenger EVs; not proven at this size and weight.'],
+            ['Driverless travel on approved, mapped routes', 'Near-term', 'Limited driverless truck and robotaxi services run under permits in some US areas; this custom vehicle would need its own validation.'],
+            ['911 dispatch integration through an EMS agency', 'Near-term', 'Agency dispatch systems can assign units; requires the agency’s approval and control.'],
+            ['Humanoid doing repairs unsupervised', 'Not feasible yet', 'No humanoid has shown safe, reliable brake or tire repair; rated equipment and technicians are required.'],
+            ['Robotic or autonomous clinical procedures', 'Not feasible yet', 'No cleared system exists for this setting; clinicians must perform care.'],
+            ['Crewless on-call 911 ER that drives itself anywhere', 'Not feasible yet', 'Combines unsolved driving, clinical, rescue and legal gates; no approval path exists today.'],
+          ]}
+          align={['start', 'start', 'start']}
+        />
+        <Text>Ratings as of November 9, 2026 (Pacific Time). Works today means the technology exists commercially, not that this design has been built or approved. Near-term means it is being developed or exists in a nearby form and could be qualified within a few years with real engineering. Not feasible yet means no current path exists.</Text>
+        <Text>Not available yet: engineering verification of these ratings. Why: they are a research-based estimate, not a review by qualified vehicle, robotics or medical engineers.</Text>
+      </Section>
+
+      <Section heading="Engineering evidence required" id="engineering">
+        <Table
+          columns={['Workstream', 'Required inputs and acceptance evidence']}
+          rows={[
+            ['Mass and road loads', 'Actual chassis, equipment, batteries, people, fluids and consumables; axle reactions, center of gravity, gross ratings, braking and transport restraints. Calculate closed and deployed configurations separately.'],
+            ['Stability and structure', 'Maximum serviced-vehicle mass, lift geometry, lateral/uneven loading, wind and pad bearing capacity; structural analysis and physical load tests, independent mechanical locks, overturning and ground-failure margins.'],
+            ['Power and thermal', 'Measured simultaneous loads, motor inrush, climate conditions and duty cycles; protected circuits, grounding/bonding, isolation, cooling, critical-load backup and safe battery-fire response.'],
+            ['Medical environment', 'Patient/staff capacity, stretcher access, egress, infection-control workflow, HVAC, water/waste and oxygen storage/delivery review; prevent hazardous interaction with batteries and ignition sources.'],
+            ['Robotics / human factors', 'Task-specific reachable zones, payloads, contact-force limits, perception limits, local human stops and fail-safe recovery; no AI bypass of safety interlocks.'],
+            ['Communications / cybersecurity', 'Coverage, latency and dropout tests; authentication, least privilege, signed updates, segmented safety/clinical networks, audit logs and protected health information controls. Remote access must not expose actuation directly to the internet.'],
+            ['Remote operations', 'Who has authority, what they can observe/control, handover and loss-of-link behavior, workload limits, dispatch escalation and physical recovery; a remote operator is not automatically a substitute for a licensed driver or clinician.'],
+          ]}
+          align={['start', 'start']}
+        />
+        <Equation>{'Total loaded mass = chassis + body + equipment + batteries + people + fluids + payload'}</Equation>
+        <Equation>{'Required usable energy = sum of (load power × operating time) + validated reserve'}</Equation>
+        <Text>No numerical payload, battery size, robot force threshold, budget, completion date or clinical benefit is defensible until these inputs exist. Independent safety engineers must set margins and acceptance thresholds; the equations are bookkeeping, not certification.</Text>
+        <Text>Not available yet: any of the numbers these workstreams would produce. Why: the inputs (chassis, equipment list, duty cycle, test data) do not exist until a real engineering program starts.</Text>
+      </Section>
+
+      <Section heading="US operating and regulatory boundaries" id="regulation">
+        <Table
+          columns={['Area', 'Required determination']}
+          rows={[
+            ['Vehicle construction / autonomy', 'Identify manufacturer/upfitter obligations, applicable FMVSS and certification or exemption pathways with NHTSA counsel. State permissions govern testing/operation; a demonstration is not permission to operate anywhere.'],
+            ['Commercial operation / dimensions', 'Determine FMCSA applicability, driver qualifications, inspections, insurance, weight/axle limits and route access. FHWA’s 102-inch National Network width rule does not certify this design or authorize 5.69 m deployed roadside operation. Height, length, parking, permits and site setbacks depend on configuration and location.'],
+            ['Workshop operation', 'Review lift/electrical/fire and occupational-safety requirements, high-voltage procedures, fluids and waste handling, property permission and traffic control. Fuel delivery would add a separate hazardous-materials/fire review.'],
+            ['Medical operations', 'State EMS/facility/ambulance rules and local medical direction determine permitted care. Confirm clinician licenses, scope, credentialing, consent, malpractice coverage and transport agreements before any patient pilot.'],
+            ['Medical devices / AI', 'FDA pathway depends on intended use and risk. Use marketed devices within applicable labeling; assess novel robotic/AI functions and research obligations with qualified regulatory specialists. FDA’s remote/autonomous robotics discussion paper is not clearance or final guidance.'],
+            ['Telehealth / privacy', 'HHS places the telehealth encounter in the patient’s state. Compacts may help licensing but do not remove eligibility, credentialing or other obligations. Covered entities must meet HIPAA requirements, including vendor agreements where applicable.'],
+            ['Payment', 'Do not assume Medicare/CMS or insurer reimbursement. Coverage, enrollment, service codes and site/transport eligibility need a separate payer review for the selected operating model.'],
+          ]}
+          align={['start', 'start']}
+        />
+        <Text>The proposal is not guaranteed lawful in any jurisdiction. Select a state and operating site first, then obtain current, configuration-specific advice. The cited FHWA overview is dated May 2003 and provides baseline scope only; verify current rules, exceptions and route permits before design freeze. California search results included proposed AV changes; this proposal does not treat those proposals as effective permission.</Text>
+        <Text>Not available yet: a legal determination for any state. Why: it needs a chosen state, operating model and licensed counsel; this Page is general information, not legal advice.</Text>
+      </Section>
+
+      <Section heading="Next decision and pitch readiness" id="next">
+        <Steps steps={[
+          { title: 'Choose the first independent use cases', detail: 'Starhitch: serviced vehicle class, three priority jobs and private-pad versus roadside setting. Lifehaven: first state/EMS partner, clinical acuity, on-site staffing and whether a later authorized transport version is required. Preserve the no-tractor silhouette as the target; agree which prototype steps can use simpler test rigs.' },
+          { title: 'Commission a requirements and hazard review', detail: 'Bring a vehicle/upfit engineer and service operator to Starhitch; bring an EMS medical director, medical-unit engineer and regulatory specialist to Lifehaven. Produce separate layouts, mass/power budgets, hazard registers and test plans.' },
+          { title: 'Validate with prospective operating partners', detail: 'Measure existing service/EMS workflows before setting acceptance targets. Obtain quotations and assess lifecycle costs only after scope and engineering requirements are agreed; no cost or purchase commitments made here.' },
+          { title: 'Prepare a responsible future Tesla brief', detail: 'Show the two missions, verified requirements, simulation/test evidence, unresolved risks and a specific partnership question. Tesla is a possible consideration, not a committed manufacturer. No contact or submission has been made.' },
+        ]} />
+        <Text>Tesla’s Board-contact policy expressly excludes new product suggestions; that is not a validated product-pitch channel. No supported Tesla idea-submission route is established here. If patent protection matters, consult qualified IP counsel before further public technical disclosure; a public concept page may already affect strategy. No patentability or trademark clearance is claimed. This Page is a working proposal; use its share control only when ready.</Text>
+        <Text>Narrated concept videos now exist for both vehicles (about 55 seconds for Lifehaven, about 52 seconds for Starhitch; original Cybertrailer captioned copies kept beside the Starhitch files), each opening with a card that says concept visualization, not an actual product. Not available yet: a public link to those videos or to a filmed interactive 3D demo. Why: both are files on project’s private Grok Bot computer and are not hosted; nothing is published until project says go.</Text>
+      </Section>
+
+      <Section heading="Earlier ideas (kept for Elon to review)" id="earlier">
+        <Callout lead="Superseded naming and framing kept on purpose.">project asked that earlier versions stay available rather than being deleted, so Elon (or anyone reviewing later) can see the path. Nothing in this section is the current working name.</Callout>
+        <Properties items={[
+          { label: 'Working name now', value: 'Starhitch (provisional; not attorney-cleared)' },
+          { label: 'Previous working name', value: 'Cybertrailer — formerly Cybertrailer (renamed; trademark conflict)' },
+          { label: 'Why it changed', value: 'Living Vehicle Holdings LLC filed CYBERTRAILER (USPTO serial 98590760, Class 12 electric travel trailers, June 7, 2024). Tesla has also cited CYBER- marks in opposition practice around CYBERTRUCK.' },
+          { label: 'Preferred alternate checked first', value: 'Hitchhiker — rejected for this concept after finding live HITCH-HIKER (serial 88328438, Class 12 custom food-concession trailers; Section 8 & 15 accepted June 12, 2026). Cancelled Nu-Wa HITCHHIKER (serial 73152664) previously covered travel trailers until Oct 24, 2019.' },
+          { label: 'Other Elon-friendly options screened', value: 'Heart of Gold — no live Class 12 vehicle/trailer hit found in secondary USPTO databases (other classes exist, e.g. wigs). Don’t Panic / Don’t Panic Motorsports — motorsports filing 97363837 abandoned Feb 14, 2024; other Don’t Panic marks exist outside Class 12. Starhitch chosen for Starship/hitch clarity and cleaner Class 12/37/39 web results.' },
+          { label: 'Original Cybertrailer video files kept', value: 'cybertrailer-concept.mp4, cybertrailer-concept-captioned.mp4, cybertrailer.vtt (and title/end cards). Starhitch copies sit beside them: starhitch-concept.mp4, starhitch-concept-captioned.mp4, starhitch.vtt.' },
+          { label: 'Design substance preserved', value: 'Self-propelled long-body electric workshop, no separate tractor, private-pad first ops, technician sign-off, bounded robot assistance, and the same staged gates (requirements → parked prototype → limited robots → constrained mobility) remain the current Starhitch plan — only the name changed.' },
+        ]} />
+        <Text>Not available yet: a formal USPTO/attorney clearance opinion for Starhitch, Lifehaven or any alternate. Why: this Page only reports public web/secondary-database findings; counsel must run a full clearance before commercial use.</Text>
+      </Section>
+
+      <Section heading="Sources and evidence limits" id="sources">
+        <LinkCards links={[
+          { title: 'xAI — official API tools overview (read directly)', href: 'https://docs.x.ai/developers/tools/overview' },
+          { title: 'Starlink — Business Mobility (official search excerpt; direct fetch empty)', href: 'https://starlink.com/business/mobility' },
+          { title: 'Starlink — service specifications, uninterrupted use not guaranteed (official search excerpt; direct fetch empty)', href: 'https://starlink.com/legal/documents/DOC-1230-79979-83' },
+          { title: 'Tesla — Q2 2026 update: battery/Optimus development (official PDF search excerpts)', href: 'https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf' },
+        ]} />
+        <Text>Official sources checked for this proposal on November 8, 2026 (Pacific Time); trademark name-search refresh November 9, 2026 (Pacific Time). Tesla pages were available in search excerpts, but direct reads timed out or were blocked; numerical product specifications are intentionally not relied on. Other links below were read directly or identified as noted. Source descriptions are narrower than a product endorsement or safety approval.</Text>
+        <LinkCards
+          numbered
+          links={[
+            { title: 'Tesla — Semi (official product; search excerpt only)', href: 'https://www.tesla.com/semi' },
+            { title: 'Tesla — AI and Optimus (development goal; search excerpt only)', href: 'https://www.tesla.com/AI' },
+            { title: 'Tesla — FSD (Supervised), supervision caveat (search excerpt only)', href: 'https://www.tesla.com/support/fsd' },
+            { title: 'NHTSA — Automated Vehicle Safety; limited deployments and safety obligations', href: 'https://www.nhtsa.gov/vehicle-safety/automated-vehicles-safety' },
+            { title: 'FHWA — Commercial Vehicle Size and Weight overview (May 2003)', href: 'https://ops.fhwa.dot.gov/freight/sw/overview/index.htm' },
+            { title: 'FMCSA — Automated CMV Evaluation research program (search result)', href: 'https://www.fmcsa.dot.gov/research-and-analysis/technology/automated-cmv-evaluation-ace-program' },
+            { title: 'FDA — Computer-Assisted Surgical Systems; trained users and intended settings', href: 'https://www.fda.gov/medical-devices/surgery-devices/computer-assisted-surgical-systems' },
+            { title: 'FDA — Autonomous/remote robotic devices discussion paper; explicitly not guidance', href: 'https://www.fda.gov/medical-devices/robotic-medical-devices/evaluating-benefit-risk-robotic-medical-devices-autonomous-or-remote-teleoperation-capabilities' },
+            { title: 'HHS — Licensure compacts; encounter follows patient location (updated Dec 10, 2025)', href: 'https://telehealth.hhs.gov/licensure/licensure-compacts' },
+            { title: 'HHS — Creating an emergency plan; disconnection and escalation (updated Aug 18, 2023)', href: 'https://telehealth.hhs.gov/providers/preparing-patients-for-telehealth/creating-an-emergency-plan' },
+            { title: 'HHS — HIPAA rules for telehealth technology (search result; updated Nov 6, 2023)', href: 'https://telehealth.hhs.gov/providers/telehealth-policy/hipaa-for-telehealth-technology' },
+            { title: 'Tesla Investor Relations — Board communications exclude new product suggestions', href: 'https://ir.tesla.com/contact-us' },
+            { title: 'project’s published SPLITBAY visual concept — design inspiration, not engineering validation', href: 'https://mobile-mechanic.grok.me' },
+            { title: 'CYBERTRAILER trademark application 98590760, Living Vehicle Holdings LLC (third-party record summary)', href: 'https://markinton.com/trademark/cybertrailer-98590760' },
+            { title: 'HITCH-HIKER live Class 12 mark 88328438 (food-concession trailers)', href: 'https://www.trademarkia.com/hitch-hiker-88328438' },
+            { title: 'HITCHHIKER cancelled Class 12 mark 73152664 (Nu-Wa travel trailers)', href: 'https://furm.com/trademarks/hitchhiker-73152664' },
+            { title: 'USPTO Trademark Status and Document Retrieval (official record lookup)', href: 'https://tsdr.uspto.gov/' },
+            { title: 'USPTO Trademark Search', href: 'https://tmsearch.uspto.gov/' },
+          ]}
+        />
+        <Text>Not available yet: direct reads of some Tesla and Starlink pages, and a direct interactive USPTO clearance search inside tmsearch for every alternate string. Why: those pages timed out, came back empty or need an interactive session; name claims here rest on official search excerpts or third-party record summaries. A formal attorney search is still required before any commercial use.</Text>
+      </Section>
+    </Page>
+  );
+}
+
+
+</cursor_untrusted_data_1337>

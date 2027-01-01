@@ -1,0 +1,111 @@
+{
+  "bench1_sandwiched_sub1": {
+    "n_ops": 10000,
+    "mix_counts": {
+      "sub1": 8187,
+      "fast": 1225,
+      "wide": 588
+    },
+    "baseline_a1_no_sub1_coarse_fast": {
+      "per_elem_mae": 0.011978,
+      "accumulated_sum_drift": 0.564357
+    },
+    "baseline_a2_no_sub1_promote_wide": {
+      "total_energy_units": 159175.0,
+      "wide_lane_occupancy_pct": 87.75
+    },
+    "part4_sandwiched_sub1_holdgate": {
+      "per_elem_mae": 1.031e-05,
+      "holdgate_flushed_sum_drift": 0.0,
+      "total_energy_units": 23270.8,
+      "energy_savings_vs_wide_promote_pct": 85.38,
+      "mae_reduction_vs_coarse_fast_x": 1161.7,
+      "hardware_divisions_used": 0,
+      "mean_lateral_hop_sandwiched": 1.0,
+      "mean_lateral_hop_segregated_bank": 2.5,
+      "lateral_hop_reduction_pct": 60.0
+    }
+  },
+  "bench2_inroad_vs_tollbooth": {
+    "n_packets": 2000,
+    "mode_transitions": 404,
+    "tollbooth_total_cycles": 6020,
+    "tollbooth_stall_cycles": 2020,
+    "inroad_sensor_total_cycles": 2404,
+    "inroad_switch_cycles": 404,
+    "cycle_reduction_pct": 60.07,
+    "speedup_x": 2.504
+  },
+  "bench3_inverse_path_balancing": {
+    "uniform_10mm_layout": {
+      "lanes": {
+        "fast_1x_2x": {
+          "L_mm": 10.0,
+          "t_total_ps": 220.0,
+          "E_pJ": 11.34
+        },
+        "sub1_frac": {
+          "L_mm": 10.0,
+          "t_total_ps": 279.0,
+          "E_pJ": 11.34
+        },
+        "wide_512b": {
+          "L_mm": 10.0,
+          "t_total_ps": 414.0,
+          "E_pJ": 181.44
+        },
+        "wide_1024b": {
+          "L_mm": 10.0,
+          "t_total_ps": 497.0,
+          "E_pJ": 362.88
+        }
+      },
+      "arrival_skew_ps": 277.0,
+      "total_wire_energy_pJ": 567.0
+    },
+    "inverse_balanced_layout": {
+      "lanes": {
+        "fast_1x_2x": {
+          "L_mm": 9.0,
+          "t_total_ps": 189.6,
+          "E_pJ": 10.206
+        },
+        "sub1_frac": {
+          "L_mm": 7.5,
+          "t_total_ps": 198.5,
+          "E_pJ": 8.505
+        },
+        "wide_512b": {
+          "L_mm": 3.5,
+          "t_total_ps": 182.34,
+          "E_pJ": 63.504
+        },
+        "wide_1024b": {
+          "L_mm": 2.0,
+          "t_total_ps": 197.48,
+          "E_pJ": 72.576
+        }
+      },
+      "arrival_skew_ps": 16.16,
+      "total_wire_energy_pJ": 154.791
+    },
+    "arrival_skew_reduction_pct": 94.17,
+    "total_wire_energy_reduction_pct": 72.7,
+    "wide_1024b_energy_reduction_pct": 80.0
+  },
+  "bench4_collatz_chunked_folding": {
+    "total_integer_vectors": 73,
+    "exact_roundtrip_8bit_table": "73/73",
+    "exact_roundtrip_16bit_table": "73/73",
+    "table_8bit_entries": 256,
+    "table_16bit_entries": 65536,
+    "steps_per_lookup_8bit": 8,
+    "steps_per_lookup_16bit": 16,
+    "mean_chunks_512b_to_64b_8bit_tab": 253.12,
+    "mean_chunks_512b_to_64b_16bit_tab": 126.66,
+    "mean_bit_width_reduction_512b": 424.7,
+    "mean_bit_width_reduction_1024b": 416.9,
+    "sub1_fraction_exact_roundtrip": "200/200",
+    "roundtrip_max_error": 0.0
+  }
+}

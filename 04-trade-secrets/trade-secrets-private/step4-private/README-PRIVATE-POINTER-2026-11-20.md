@@ -1,0 +1,1 @@
+Private pointer for the max. Unredacted trade-secret catalog stays in this tree's parent folders. Open results use TS-M01–TS-M10 and [REDACTED media A/B] only. No making/growth methods are copied into the open tree.

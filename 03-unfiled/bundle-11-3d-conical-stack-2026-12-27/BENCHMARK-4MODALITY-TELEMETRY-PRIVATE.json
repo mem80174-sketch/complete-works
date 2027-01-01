@@ -1,0 +1,336 @@
+{
+ "generated_at": "2026-12-27 16:11:13 PT",
+ "disclaimer": "First-order software-modeled engineering pointers, NOT silicon-measured. NO 100.000% claim; residual physical and calibration limits stated explicitly.",
+ "modalities": [
+  {
+   "id": "M1_HEAT",
+   "name": "Heat / Thermal Integration",
+   "response_window": "1 ms - 2 s",
+   "catches": "Sustained hidden compute, unauthorized total bit-volume dissipation, thermal-dissipating implants, cooling/voltage drift",
+   "blind_spots": "Sub-ms single-packet bursts, ultra-low-duty stealth exfiltration below ambient thermal noise floor (+/-0.15-0.5 C)",
+   "single_detect_pct": {
+    "worst": 62.0,
+    "middle": 76.0,
+    "best": 86.0
+   }
+  },
+  {
+   "id": "M2_ENERGY_FREQ",
+   "name": "Energy-Frequency (Power-Rail / Switching Harmonic Spectrum)",
+   "response_window": "10 ns - 50 us",
+   "catches": "Wrong-sized bit bursts, unauthorized instruction mixes, clock/voltage anomalies, stuck-lane switching shifts",
+   "blind_spots": "Purely passive optical fiber/crystal taps or attenuation that do not perturb electrical switching rails",
+   "single_detect_pct": {
+    "worst": 74.0,
+    "middle": 85.0,
+    "best": 93.0
+   }
+  },
+  {
+   "id": "M3_EM_WAVES",
+   "name": "EM Waves (Near-Field / RF Emission Spectrum)",
+   "response_window": "5 ns - 10 us",
+   "catches": "Spoofed hardware modules, rogue RF/wireless transmitters, unauthorized bus transitions, unshielded physical-layer anomalies",
+   "blind_spots": "Heavily shielded enclosures or matched-impedance passive taps with negligible radiated near-field delta",
+   "single_detect_pct": {
+    "worst": 68.0,
+    "middle": 81.0,
+    "best": 90.0
+   }
+  },
+  {
+   "id": "M4_WDM_OPTICAL",
+   "name": "Multi-Color / Multi-Wavelength WDM Laser & Optical Tap Telemetry",
+   "response_window": "0.5 ns - 50 ns",
+   "catches": "Optical fiber/crystal tapping, wrong-sized optical payloads, color-lane spoofing, per-wavelength OSNR/power/color-bin parity drift",
+   "blind_spots": "Purely electrical on-die logic bugs or arithmetic corruption that do not alter optical lane power or wavelength parity",
+   "single_detect_pct": {
+    "worst": 78.0,
+    "middle": 89.0,
+    "best": 95.5
+   }
+  }
+ ],
+ "false_positive_control": {
+  "uncalibrated_single_modality_pct": {
+   "worst": 8.0,
+   "middle": 4.2,
+   "best": 2.5
+  },
+  "calibrated_4mod_corroborated_pct": {
+   "worst": 0.14,
+   "middle": 0.035,
+   "best": 0.008
+  }
+ },
+ "containment_vs_": [
+  {
+   "case": "worst",
+   "_overall_pct": 99.8498,
+   "_4mod_overall_pct": 99.9043,
+   "overall_residual_cut_pct": 36.31,
+   "_write_pct": 99.8847,
+   "_4mod_write_pct": 99.9323,
+   "write_residual_cut_pct": 41.26,
+   "remaining_breakdown_ppm": {
+    "stolen_key_write": 67.5,
+    "readonly_exposure": 280.0,
+    "irreversible_external": 90.0,
+    "supply_chain_implant": 135.0,
+    "side_channel_openings": 104.5,
+    "temp_escape": 200.0,
+    "cal_poison_and_snr_floor": 80.0
+   }
+  },
+  {
+   "case": "middle",
+   "_overall_pct": 99.9489,
+   "_4mod_overall_pct": 99.9777,
+   "overall_residual_cut_pct": 56.4,
+   "_write_pct": 99.9597,
+   "_4mod_write_pct": 99.9848,
+   "write_residual_cut_pct": 62.14,
+   "remaining_breakdown_ppm": {
+    "stolen_key_write": 6.48,
+    "readonly_exposure": 70.2,
+    "irreversible_external": 14.4,
+    "supply_chain_implant": 40.32,
+    "side_channel_openings": 30.24,
+    "temp_escape": 36.0,
+    "cal_poison_and_snr_floor": 25.0
+   }
+  },
+  {
+   "case": "best",
+   "_overall_pct": 99.9869,
+   "_4mod_overall_pct": 99.9965,
+   "overall_residual_cut_pct": 73.59,
+   "_write_pct": 99.9889,
+   "_4mod_write_pct": 99.9975,
+   "write_residual_cut_pct": 77.85,
+   "remaining_breakdown_ppm": {
+    "stolen_key_write": 0.22,
+    "readonly_exposure": 10.0,
+    "irreversible_external": 1.2,
+    "supply_chain_implant": 7.2,
+    "side_channel_openings": 5.44,
+    "temp_escape": 4.5,
+    "cal_poison_and_snr_floor": 6.0
+   }
+  }
+ ],
+ "ncc_runtime_metrics": {
+  "worst": {
+   "sdc_catch_pct": 84.0,
+   "wasted_train_cut_pct": 75.0,
+   "throttle_loss_cut_pct": 42.0,
+   "sustained_perf_per_watt_lift_pct": 6.5,
+   "failover_cycles": 2
+  },
+  "middle": {
+   "sdc_catch_pct": 93.0,
+   "wasted_train_cut_pct": 86.5,
+   "throttle_loss_cut_pct": 64.0,
+   "sustained_perf_per_watt_lift_pct": 11.8,
+   "failover_cycles": 2
+  },
+  "best": {
+   "sdc_catch_pct": 97.5,
+   "wasted_train_cut_pct": 94.0,
+   "throttle_loss_cut_pct": 81.0,
+   "sustained_perf_per_watt_lift_pct": 18.4,
+   "failover_cycles": 2
+  }
+ },
+ "tier_table_17": [
+  {
+   "tier": "C1",
+   "class": "Commercial",
+   "modalities": "Heat + Energy-Freq (2-mod software/BMC)",
+   "wdm_colors": 4,
+   "sdc_catch_pct": 84.0,
+   "perf_watt_lift_pct": 6.5,
+   "containment_mid_pct": 99.964
+  },
+  {
+   "tier": "C2",
+   "class": "Commercial",
+   "modalities": "Heat + Energy-Freq + WDM Optical Tap (3-mod)",
+   "wdm_colors": 8,
+   "sdc_catch_pct": 89.5,
+   "perf_watt_lift_pct": 9.2,
+   "containment_mid_pct": 99.971
+  },
+  {
+   "tier": "C3",
+   "class": "Commercial",
+   "modalities": "Full 4-Modality (Heat+EF+EM+8-color WDM)",
+   "wdm_colors": 8,
+   "sdc_catch_pct": 92.0,
+   "perf_watt_lift_pct": 10.8,
+   "containment_mid_pct": 99.975
+  },
+  {
+   "tier": "M1",
+   "class": "Middle/Ind",
+   "modalities": "4-Modality + Temp-Normalized Signed Kernel Archive",
+   "wdm_colors": 8,
+   "sdc_catch_pct": 93.0,
+   "perf_watt_lift_pct": 11.8,
+   "containment_mid_pct": 99.977
+  },
+  {
+   "tier": "M2",
+   "class": "Middle/Ind",
+   "modalities": "4-Modality + 16-Color WDM Parity + Multi-CUDA N=3",
+   "wdm_colors": 16,
+   "sdc_catch_pct": 95.0,
+   "perf_watt_lift_pct": 13.6,
+   "containment_mid_pct": 99.98
+  },
+  {
+   "tier": "M3",
+   "class": "Middle/Ind",
+   "modalities": "4-Modality + Predictive Hotspot Scheduler + Path-Cut",
+   "wdm_colors": 16,
+   "sdc_catch_pct": 96.0,
+   "perf_watt_lift_pct": 15.1,
+   "containment_mid_pct": 99.983
+  },
+  {
+   "tier": "P1",
+   "class": "Private/Top",
+   "modalities": "Full 4-Modality Crystal-Wrap + 16-Color WDM + N=4",
+   "wdm_colors": 16,
+   "sdc_catch_pct": 96.8,
+   "perf_watt_lift_pct": 16.4,
+   "containment_mid_pct": 99.986
+  },
+  {
+   "tier": "P2",
+   "class": "Private/Top",
+   "modalities": "4-Modality + 32-Color WDM Parity + Sub-ns Optical Tap",
+   "wdm_colors": 32,
+   "sdc_catch_pct": 97.2,
+   "perf_watt_lift_pct": 17.5,
+   "containment_mid_pct": 99.99
+  },
+  {
+   "tier": "P3",
+   "class": "Private/Top",
+   "modalities": "4-Modality + 32-Color WDM + Full Archive Lock + HoldGate",
+   "wdm_colors": 32,
+   "sdc_catch_pct": 97.5,
+   "perf_watt_lift_pct": 18.4,
+   "containment_mid_pct": 99.994
+  }
+ ],
+ "_squared_exp_jump": {
+  "exponent_jump_table": [
+   {
+    "target_scale": "2^(+/-10)",
+    "decimal_order": "~10^(+/-3.0)",
+    "linear_unit_steps": 10,
+    "coarse_2p10_steps": 1,
+    "repeated_squaring_ops": 4,
+    "step_reduction_vs_linear_x": 2.5
+   },
+   {
+    "target_scale": "2^(+/-32)",
+    "decimal_order": "~10^(+/-9.6)",
+    "linear_unit_steps": 32,
+    "coarse_2p10_steps": 5,
+    "repeated_squaring_ops": 5,
+    "step_reduction_vs_linear_x": 6.4
+   },
+   {
+    "target_scale": "2^(+/-64)",
+    "decimal_order": "~10^(+/-19.3)",
+    "linear_unit_steps": 64,
+    "coarse_2p10_steps": 8,
+    "repeated_squaring_ops": 6,
+    "step_reduction_vs_linear_x": 10.67
+   },
+   {
+    "target_scale": "2^(+/-256)",
+    "decimal_order": "~10^(+/-77.1)",
+    "linear_unit_steps": 256,
+    "coarse_2p10_steps": 27,
+    "repeated_squaring_ops": 8,
+    "step_reduction_vs_linear_x": 32.0
+   },
+   {
+    "target_scale": "2^(+/-1024)",
+    "decimal_order": "~10^(+/-308.3)",
+    "linear_unit_steps": 1024,
+    "coarse_2p10_steps": 104,
+    "repeated_squaring_ops": 10,
+    "step_reduction_vs_linear_x": 102.4
+   }
+  ],
+  "numerical_trials": 5000,
+  "holdgate_guard_span_bits": 64,
+  "mult_exact_pct": 100.0,
+  "add_within_guard_span_trials": 3824,
+  "add_within_guard_span_exact_pct": 100.0,
+  "add_beyond_guard_span_trials": 1176,
+  "add_beyond_guard_span_note": "Exactness requires multi-word HoldGate residual bucket; single 64-bit guard bucket uses bounded sticky-bit rounding (no free precision).",
+  "general_base_ladder_comparison": [
+   {
+    "ladder": "Binary repeated-squaring 2^(+/-2^m)",
+    "base": "2 (squaring)",
+    "ops_to_2p1024": 10,
+    "hw_shift_only": true,
+    "hg_align_cost": "Exact bit-shift (0 mult)",
+    "score": 98.5
+   },
+   {
+    "ladder": "Hex-radix coarse + binary fine (16^k = 2^(4k))",
+    "base": "16 (2^4)",
+    "ops_to_2p1024": 8,
+    "hw_shift_only": true,
+    "hg_align_cost": "Exact nibble-shift (0 mult)",
+    "score": 96.0
+   },
+   {
+    "ladder": "Byte-radix coarse + binary fine (256^k = 2^(8k))",
+    "base": "256 (2^8)",
+    "ops_to_2p1024": 7,
+    "hw_shift_only": true,
+    "hg_align_cost": "Exact byte-shift (0 mult)",
+    "score": 97.2
+   },
+   {
+    "ladder": "Example 2^10 coarse ticks (1024^k)",
+    "base": "1024 (2^10)",
+    "ops_to_2p1024": 7,
+    "hw_shift_only": true,
+    "hg_align_cost": "Exact 10b-shift (non-byte)",
+    "score": 93.5
+   },
+   {
+    "ladder": "Decimal base-10 ladder (10^k)",
+    "base": "10",
+    "ops_to_2p1024": 9,
+    "hw_shift_only": false,
+    "hg_align_cost": "Needs 5^k mult/LUT",
+    "score": 84.0
+   },
+   {
+    "ladder": "Workload-adaptive / power-tower b^(b^m)",
+    "base": "Adaptive b",
+    "ops_to_2p1024": 4,
+    "hw_shift_only": false,
+    "hg_align_cost": "LUT/adaptive guard align",
+    "score": 95.0
+   }
+  ],
+  "best_general_hardware_base": "Binary repeated-squaring 2^(+/-2^m) paired with byte-aligned radix-256 (2^8) coarse ticks (0 hardware multiplies, exact bit/byte-shift HoldGate alignment, 7-10 ops across 2^(+/-1024)); decimal b=10 and workload-adaptive / power-tower bases b^k remain selectable via LUT."
+ },
+ "honest_residual_gaps": [
+  "Ultra-low-duty stealth hardware implants operating below thermal/EM/power sensor SNR",
+  "Authorized insider readouts whose bit-volume and kernel signature match signed archive profiles",
+  "Calibration-library poisoning or un-updated baselines after legitimate firmware/kernel upgrades",
+  "Cross-scale additions with |e_a - e_b| > HoldGate guard-bucket width require multi-word residual storage or bounded sticky-bit rounding"
+ ]
+}

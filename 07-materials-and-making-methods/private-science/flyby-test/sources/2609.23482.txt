@@ -1,0 +1,730 @@
+                         30th International Symposium on Space Flight Dynamics (ISSFD) –
+    Rosetta Earth Flyby Anomaly Revisited: Assessing Physical Contributions through Orbital Dynamics Analysis
+                                        Tobias Hoffmann(1), Frank Budnik(1)
+                                         (1)
+                                           Flight Dynamics Division, ESA/ESOC
+                                                  Darmstadt, Germany
+                                 Emails: tobias.hoffmann@esa.int, frank.budnik@esa.int
+
+    Abstract – Background: During the navigation of            without using propellant, thus also being called
+Rosetta’s first Earth flyby in 2005, a small yet               “gravity-assist manoeuvres”. They efficiently exploit
+unexplained asymptotic velocity increase was                   the energy and momentum transfer of both objects: In
+detected in the departing leg, necessitating inserting         the planetary frame the spacecraft is on a hyperbolic
+an artificial prograde delta-V at perigee in the orbit         orbit, changing its direction because of gravitational
+determination.         Similar instances of this               pull, with the asymptotic velocity 𝑉! remaining the same
+phenomenon have been observed in several missions.             in the in- and outgoing leg. But due to the relative speed
+However, subsequent Rosetta Earth flybys did not               of the planetary object, the spacecraft’s velocity vector
+exhibit this effect. Despite numerous investigations of        effectively changes with respect to the Sun, creating the
+the – so called Earth flyby anomaly – over the last            slingshot effect. Surprisingly, during several Earth
+decades, the underlying cause remains unresolved.              flybys, an unexplained asymptotic velocity increase Δ𝑉!
+    Idea: To address the problem, we perform an                in the order of a few mm/s could be clearly measured.
+Orbit Determination using ESOC’s new system for
+Deep Space orbit determination, utilising the original         The anomalous velocity increase at Earth flybys was
+radiometric tracking data and spacecraft model.                first detected for the NASA spacecraft Galileo (1990)
+This approach enables the incorporation of                     and NEAR (1998) [1], and was later observed again in
+additional physical effects in the flight trajectory,          2005 by ESA’s Rosetta mission [2], but its origin
+with the aim of identifying the root cause of the              remains unexplained for more than 30 years. Since then,
+anomaly.                                                       several more Earth gravity-assist manoeuvres have been
+    Purpose: Achieving high-accuracy navigation                completed by Rosetta and other spacecraft (e.g. [3–5]],
+during gravity-assist manoeuvres, while refining               yet none could significantly measure again this
+physical models and addressing unresolved                      anomalous behaviour, only the recent JUICE combined
+dynamical effects, integrates operational and                  Lunar-Earth Gravity-Assist (LEGA) in 2024 suggests a
+scientific objectives that are of relevance for current        small measurable prograde velocity increase of around
+and future missions.                                           0.1 mm/s at Earth’s closest approach [6]. A summary of
+    Results: We successfully reproduced the anomaly            spacecraft Earth flybys and their measured ΔV can be
+using the new orbit determination software.                    found in Table 1.
+Subsequent analysis ruled out explanations involving
+Earth ephemeris errors, gravitational field                    There have been various attempts to solve the anomaly.
+modelling, relativistic contributions, and propagator          Empirically derived formulas have been proposed by
+configurations. Additional dynamical variations,               Anderson et al. [3] and later improved versions based on
+such as the solar radiation pressure or albedo                 statistical analysis [4]. However, both failed to
+radiation, were evaluated but found insufficient to            accurately predict upcoming flybys and explain null
+account for the observed discrepancy.                          results. Neither of these provides a physical explanation
+    Outlook: During investigations of Earth’s albedo           for the anomaly. On the other hand, further analyses
+effect, a possible explanation for an artificial velocity      estimating the effect of unconsidered physical
+increase was identified. Albedo-induced illumination           contributions on the trajectories have been made, which
+on thermally sensitive spacecraft surfaces could have          include – among others – thermal and solar radiation
+triggered outgassing, consistent in direction and              force [7], atmospheric drag, Earth’s gravity model
+magnitude with documented outgassing events                    (including solid and ocean tides), Earth’s albedo
+during Rosetta’s cruise phase. A detailed attitude             radiation, solar wind, relativistic effects [1,9] or electro-
+analysis further strengthens this theory and provides          magnetic interactions [9]. All of these could not explain
+conclusive results, also in comparison to Rosetta’s            the velocity increase. Furthermore, theories have been
+other Earth flybys.                                            developed, proposing a hypothetical fifth force [10],
+                                                               new force-field models [11], or light speed anisotropy
+                 I.   INTRODUCTION                             [12] to fit the anomaly; still none of these have been
+                                                               proven in other contexts. Other papers suggest issues in
+Planetary flybys are regularly used in interplanetary          the modelling and implementation of navigation
+trajectory design, exploiting the gravity of planetary         software and Orbit Determinations systems [13], based
+bodies to change the heliocentric velocity of a spacecraft     on Moyer [14] formulation.
+
+
+
+                                 30th International Symposium on Space Flight Dynamics
+                                             1 - 5 June 2026, Toulouse, France.
+
+This work revisits the Rosetta Earth flyby in 2005 and          above the surface on the dayside at 22:10:18 (TDB), 11
+estimates the contributions of so far unmodelled                mins thereafter flying just 2.4° off the subsolar point,
+physical effects on the anomaly, using the European             then departs approximately in the direction of the Moon.
+Space Operations Centre’s (ESOC’s) new orbit                    The osculating orbital parameters at perigee epoch in
+determination system for deep space missions [15].              ICRF are:
+With this, many of the unclarified questions from
+                                                                    §    Epoch: 2005-03-04T22:10:18.3027 TDB
+literature can be tackled, with the purpose of finding a
+                                                                    §    Perigee distance: 8331.7981 km
+physical explanation of the anomaly in the case of
+                                                                    §    Velocity at Perigee: 10.517049 km/s
+Rosetta.
+                                                                    §    Semi-major axis: -26704.0701 km
+   Table 1. Spacecraft Earth flybys with their closest              §    Eccentricity: 1.3120048
+ approach date, measured velocity increment at perigee              §    Inclination: 144.931532°
+      Δ𝑉" and asymptotic velocity increment Δ𝑉!                     §    R.A. of Ascending Node: 170.17250°
+                                                                    §    Argument of Perigee: 143.09909°
+                   Flyby date                        Δ𝑉! /          §    Asymptotic Velocity: 3.8634932 km/s
+   Spacecraft                       Δ𝑉" / mm/s
+                  (DD/MM/YYYY)                       mm/s
+Galileo I             08/12/1990 2.56±0.02[3]         3.92
+Galileo II            08/12/1992 -2.90±0.70[3]      -4.60 a)
+NEAR                  23/01/1998 7.210±0.006[3]      13.46
+Cassini               18/08/1999 -0.42±0.42[4]       -0.50
+Stardust              15/01/2001          ?             ?
+Rosetta I             04/03/2005 0.67±0.02[2]         1.82
+MESSENGER             02/08/2005 0.0071±0.004[4]      0.02
+Rosetta II            13/11/2007          -            0 b)
+EPOXI I               31/12/2007          -            0 c)
+EPOXI II              29/12/2008          -            0 c)
+Rosetta III           13/11/2009          -            0 b)
+EPOXI III             28/06/2009          -            0 c)
+Juno                  09/10/2013          -          ~0 [5]
+OSIRIS-REx            22/09/2017          ?             ?
+BepiColombo           10/04/2020          -           0 b,c)
+Solar Orbiter         27/11/2021          -            0 b)
+Lucy I                16/10/2022          ?             ?
+JUICE I               20/08/2024       0.10 [6]      0.6 b)
+Lucy II               13/12/2024          ?             ?
+ a)
+    Drag due to low altitude
+ b)
+    Internal investigation based on original flyby analysis
+ c)
+    Distant flybys larger than 15,000 km distance
+
+             II. ROSETTA EARTH FLYBY
+                                                                  Fig. 1. Rosetta Earth flyby trajectory on 2005-03-04,
+A. Flyby trajectory                                                Rosetta marking (blue circle) 30 min before closest
+After its launch on 02 March 2004, Rosetta followed an             approach (red), top: equatorial X/Y-plane, bottom:
+interplanetary trajectory, including in total three Earth                  Y/Z-plane; visualisation from [16]
+(2005, 2007, 2009) and one Mars flyby (2007) to reach
+the mission’s target 67P/Churyumov-Gerasimenko. The             B. Rosetta Spacecraft Characteristics
+first of the Earth flybys, conducted on 04 March 2005,          Rosetta is a 3-axis stabilised spacecraft with four
+is the main topic of this work and will be presented in         reaction wheels that routinely need to be offloaded, on
+more detail.                                                    average every 5 days. These wheel offloadings (WOLs)
+                                                                are compensated by thrusters, thus ideally being purely
+Starting from a slightly eccentric initial heliocentric         torque, still marginal perturbations up to about 1 mm/s
+orbit (aphelion: 1.09 AU, perihelion: 0.89 AU), the main        are seen in the orbit and calibrated in the orbit
+purpose of the Earth flyby was to increase speed (3.797         determination. The calculated mass at the time of the
+km/s) with a slight direction change (8.106°) to target         flyby is 2895.21 kg. The spacecraft consists of two solar
+the upcoming Mars flyby. Fig. 1 shows the geocentric            arrays, attached along the Y-axis of the body (cf. Fig. 2),
+trajectory around perigee passage. The spacecraft               with a total area of 64.62 m2. The central body has
+approaches Earth from the nightside in a highly inclined        dimensions of 2.1 m x 2.0 m x 2.575 m (X/Y/Z in
+orbit, passes by Earth at a closest approach of 1956 km         spacecraft frame). Majority of the spacecraft is covered
+
+
+
+                                  30th International Symposium on Space Flight Dynamics
+                                              1 - 5 June 2026, Toulouse, France.
+
+with highly absorbing MLI (black Kapton).                           III. NEW ORBIT DETERMINATION SETUP
+Communication and tracking via Doppler and range is
+performed mostly with the 2.2 m diameter High-Gain             Orbit Determination systems have improved over the
+Antenna (HGA), which is 2-axis steerable and can use           years; thus, we considered it a valuable exercise to
+S- and X-band. Otherwise, two omnidirectional Low-             revisit the Rosetta Earth flyby anomaly from 2005 by re-
+Gain Antennas (LGAs), one fixed on the +X/+Z edge              running an Orbit Determination, based on the original
+(LGA-F) and one on the -X/-Z edge (LGA-R), as seen             tracking data, with ESOC’s new orbit determination
+in Fig. 2, can communicate in S-band only and are used         system for deep space missions based on GODOT [15].
+at low Earth distances. Rosetta’s scientific instruments       This also enables, amongst other things, the
+and navigation cameras are mainly located on the +Z            incorporation of more advanced dynamics modelling,
+deck. The Philae lander is attached during cruise phase        improved observation corrections, and ephemerides
+on the -X-face (Fig. 2). The launch vehicle was attached       updates to get a better hold of the anomaly and exclude
+on the -Z-face, where the remaining adapter ring is            potential error sources in the original analysis.
+usually a cold face not illuminated by the Sun.                Furthermore, it is possible to further constrain the orbital
+                                                               velocity increment effect in magnitude, direction and
+                                                               time, which helps to find a physical explanation of the
+       Instrument deck                 LGA-F                   phenomenon.
+
+                                                               A. Verification of the anomaly
+Philae Lander                                                  Replicating the setup of the original orbit determination
+                                                               runs, as described in [2], we find the same anomaly with
+                                                               the new system. As shown in Fig. 3, the post-fit Doppler
+                                                     HGA       residuals around perigee passage show significant
+                                                               signatures that are comparable to the results in [2], if
+                                                               using the nominal setup without an artificial ΔV at
+                                                               perigee.
+
+                                                Solar Array
+                                                attachment
+
+
+
+                                    Launch Vehicle
+             LGA-R                  Adapter (-Z)
+    Fig. 2. Rosetta schematic from -X side in launch
+   configuration (from [17]) with annotated features.
+
+C. Spacecraft constraints and guidance
+Due to thermal, power, slewing limitations or instrument
+safety, there are several constraints on the spacecraft to        Fig. 3. Post-fit S-band Doppler residuals (2-way),
+consider, thus limiting the guidance around the Earth             modelling as in [2] with new system [15], without
+flyby. As a result, the solar array Y-axis is – per default     artificial ΔV; lines: WOL (blue), outgassing (purple),
+– kept orthogonal to the Sun direction and the arrays are                            perigee (green)
+steered, such that their surface normal is pointing
+towards the Sun. Also, in the X/Z-plane there are Sun          Assigning zero weight to the post-perigee tracking data
+illumination constraints so that the aspect angle α from       in the orbit determination, such that it does not have any
++X direction in this plane should stay between -20° ≤ α        influence on the solution, shows rising offset in Doppler
+< 25° at 1.0 AU. Under no circumstances Sun                    residuals (see Fig. 4). There is a significant jump of
+illuminations with α > 80° (on +Z face) or α < -50° (-         around 2 mm/s with the first recorded data after perigee
+Z/+X edge) are allowed to protect the lander on -X and         (obtained at 22:44 UTC, 35 mins after closest approach)
+thrusters on -Z.                                               with a flattening over the following days, after which it
+                                                               reaches an offset of (3.64 ± 0.13) mm/s from pre-perigee
+During the first Earth flyby Rosetta’s default guidance        residuals. These are comparable results to [2] showing
+is used with the Sun in the spacecraft X/Z-plane. The          the Rosetta orbit determination anomaly still exists
+aspect angle of the Sun from X-axis varies within 14° to       when using the new system.
+18° during ±1 h of the flyby, with an angle of 14.5° at
+closest approach. This means the orientation with
+respect to Earth varies throughout the flyby.
+
+
+
+                                 30th International Symposium on Space Flight Dynamics
+                                             1 - 5 June 2026, Toulouse, France.
+
+                                                              several advancements and detailed characterisations of
+                                                              the spacecraft, like e.g., the LGA and HGA modelling,
+                                                              that have improved the orbit determination.
+                                                              Implementing these antenna models in the observable
+                                                              modelling by compensating range and range-rate by the
+                                                              position and movement of the antenna phase centre with
+                                                              respect to the spacecraft’s centre of mass, helps
+                                                              removing several signatures seen in range and Doppler
+                                                              residuals, especially during slews. Some of these
+                                                              Doppler signatures, reaching temporarily up to 2 mm/s
+                                                              2-way, were simply removed in the original analysis by
+                                                              deleting the data, other smaller ones (cf. Fig. 4/5)
+                                                              remained there. For example, the implementation of
+Fig. 4. Post-fit S-band Doppler residuals (2-way), with       proper LGA-R causes a shift of up to 0.25 mm/s during
+ post-perigee data weighted zero; lines: WOL (blue),          the first pass after perigee passage, which is potentially
+          outgassing (purple), perigee (green)                a meaningful error source for an accurate ΔV estimation.
+
+B. Adaptation of new observation arc and ΔV estimate          LGA-F was mostly used for a few days around perigee
+Extending the observation arc a few more days allows          passage from 02 March at 12:05 UTC until 06 March at
+for the incorporation of X-band data taken before 27          16:00 UTC, only the first immediate NNO-1 pass after
+February and after 11 March. The new arc, starting on         closest approach from 22:44 UTC until 04:25 UTC had
+17 February at 14:05 UTC, just after the last trajectory      to be taken by LGA-R for geometric reasons, otherwise
+control manoeuvre (TCM-6), up until 12 March,                 the steerable HGA was used. For all further analyses, the
+includes in total 39 ground station passes. Most of the       antenna corrections were considered.
+tracking data (2-way Doppler and range) were acquired
+from ESA ESTRACK’s New Norcia 1 (NNO-1) antenna               Further major improvements in orbit determination can
+with support passes from NASA’s Deep Space Network            be achieved in the dynamical modelling. The analysis in
+(DSN) with antennas at Goldstone (mostly DSS-24) and          [2] used DE405 planetary ephemerides and constants,
+at Madrid complex.                                            simplified spacetime and JGM3 (16x16 degrees) Earth
+                                                              spherical harmonics. Also, relativity effects of only the
+Running an orbit determination with an estimated
+                                                              Sun were considered in the gravity model. We
+artificial prograde ΔV at perigee epoch results in a good
+fit with well-centred residuals and minor signatures (see     completely revised the dynamics setup and
+Fig. 5). The estimated ΔV in this configuration is (0.655     incorporated:
+± 0.015) mm/s (1σ formal uncertainty), consistent
+                                                                  §    INPOP19a planetary ephemerides, spacetime
+within errors given in [2].
+                                                                       and constants [18]
+                                                                  §    Eigen-6c 64x64 Earth spherical harmonics [19]
+                                                                  §    IERS2010 solid (and ocean) tides model [20]
+                                                                  §    General relativity of Sun, Earth and Moon for
+                                                                       gravity model
+
+                                                              Also, the orbit propagator’s centre-of-integration (COI)
+                                                              is set to the Solar System Barycentre (SSB) outside
+                                                              Earth’s sphere of influence (SOI), instead of previously
+                                                              the Sun. In Earth’s SOI, propagation with respect to the
+                                                              Earth centre is still made. To address the theory from
+                                                              [13] about a formulation issue with COI switches, an
+                                                              independent orbit run was made with Earth as COI
+                                                              throughout the whole arc, but this only reproduced the
+ Fig. 5. Post-fit X- and S-band Doppler residuals (2-
+                                                              same anomaly as seen before.
+way), with artificial ΔV at perigee; lines: WOL (blue),
+   outgassing (purple), perigee (green), TCM (red)            Including all the observable and dynamics modifications
+                                                              from above, results show that the orbit determination
+C. Modification and improvement of inputs
+                                                              anomaly still exists in an up-to-date setup. Individual
+The Rosetta mission was flying for more than 11 years
+                                                              improvements change the ΔV estimates slightly (below
+after the first Earth flyby. Since then, there have been
+
+
+
+
+                                30th International Symposium on Space Flight Dynamics
+                                            1 - 5 June 2026, Toulouse, France.
+
+0.02 mm/s) each, but in both directions increasing and         set the TCN frame. In this frame, the parameters can be
+decreasing its size. The biggest contribution is the           described in a spherical representation (magnitude,
+incorporation of general relativity of Earth in the            angles θ and φ). Constraining apriori the ΔV magnitude
+dynamics. The overall change with all components is            again to 1.0 mm/s with direction sigmas of 90° (1σ)
+insignificant and amounts to about 0.01 mm/s, whilst           each, gives an estimate of ΔV = (0.695±0.195) mm/s
+residuals statistics slightly improve by 11% in RMS.           with θ = (-0.3±89.9)° and φ = (-9.3±65.3)°. This shows
+                                                               that the elevation above the orbital plane θ (or cross-
+  IV. ANOMALOUS ΔV DETAILED ESTIMATION                         track direction) is basically unresolvable, as the apriori
+                                                               sigma matches the posteriori one, but the angle in the
+With the improved observation and dynamics                     orbit plane φ (or radial direction) is slightly more
+modelling, the anomalous ΔV around perigee can be              observable with a tendency towards a slight outwards
+analysed in more detail, e.g. the effects if opening the       movement as seen from Earth. Nevertheless, the
+freedom in direction to allow for a not perfectly              posteriori sigma is significantly larger than the estimated
+prograde velocity increment, or to allow for a time            value, thus not being representative.
+variation around perigee. For improved convergence, a
+short arc starting on 28 February was selected, and an         Another way to quantify the three-dimensional ΔV is in
+initial state epoch close to the closest approach time was     spacecraft frame. Projecting the TCN result into
+selected (2005-03-04T22:00 TDB) for estimation.                spacecraft frame based on the attitude quaternions, gives
+                                                               ΔV (x,y,z) = (0.436, -0.025, 0.540) mm/s, so a major
+Estimating the ΔV as usual in simply prograde direction        contribution in the spacecraft +Z direction with a
+with the short arc gives an estimate of (0.688 ± 0.020)        slightly smaller one in +X direction. Estimating the ΔV
+mm/s (1σ). An apriori sigma of 1.0 mm/s was assumed            direction in spacecraft frame directly and varying the
+for this. Varying the apriori sigma input into the orbit       apriori sigma spherically (same value in each direction),
+determination changes the posteriori estimates of the          leads to the results in Table 3. They show that significant
+ΔV, as seen in Table 2. For apriori sigmas greater than        ΔVs can be estimated and resolved in X- and Z-axes,
+0.50 mm/s, there is no significant change in the estimate      with slightly better resolvability in Z-direction. The
+and posteriori filter sigma; the estimate is stable. For       estimates in Y-direction barely reduce the posteriori
+small apriori sigmas (<0.25 mm/s), the estimation filter       sigma independent of the apriori sigma, thus not being
+drags the solution towards slightly smaller estimates of       resolvable at all. For low apriori sigmas (below 1.0
+~0.6 mm/s, as the initial value used in all cases is 0 mm/s    mm/s) the dynamic freedom is used towards an +Z
+(assuming no anomaly as default). Anyways, the                 major contribution and a slightly above half the size
+estimate is quite significantly pointing towards a             contribution in +X. Both components are resolvable. At
+positive prograde ΔV, even if not given much freedom.          a spherical apriori of 1.0 mm/s both contributions are the
+ Table 2. ΔV estimates and sigmas based on different           same and for even larger apriori setups the freedom is
+  apriori filter settings for prograde velocity change         rather used in +X direction. However, posteriori sigmas
+                                                               are larger than the actual estimates for both, thus being
+  Apriori sigma        Posteriori   Posteriori sigma           not fully resolvable.
+   (1σ) / mm/s      estimate / mm/s   (1σ) / mm/s
+                                                                Table 3. ΔV estimates and sigmas based on different
+      0.05               0.596           0.018
+                                                               apriori filter settings for 3-dimensional velocity change
+      0.10               0.663           0.019
+      0.25               0.684           0.020                   Apriori Posteriori estimate ± 1σ uncertainty / mm/s
+      0.50               0.687           0.020                   sigma
+                                                                              S/C X-        S/C Y-         S/C Z-
+      1.00               0.688           0.020                 (spherical,
+                                                                             direction     direction      direction
+      (nominal)                                                1σ) / mm/s
+       2.50              0.688               0.020                0.05     0.296±0.044 -0.036±0.050 0.516±0.030
+       5.00              0.688               0.020                0.10     0.331±0.087 -0.040±0.099 0.572±0.053
+       10.0              0.688               0.020                0.25     0.356±0.213 -0.040±0.249 0.583±0.124
+                                                                  0.50     0.402±0.403 -0.035±0.498 0.561±0.233
+The next step is to estimate the ΔV in three dimensions.         (nominal)
+As a default, a tangential axis in the direction of the            1.00      0.514±0.680    -0.026±0.994 0.498±0.397
+instantaneous velocity vector is selected to calibrate the         2.50      0.697±0.986    -0.049±2.460 0.392±0.615
+increment in prograde direction (as done before); for the          5.00      0.773±1.122    -0.209±4.813 0.337±0.819
+other directions the orthonormal base is selected in a             10.0      0.840±1.308    -0.765±8.918 0.260±1.216
+way that the second component is in the direction of the
+orbital momentum vector (describing a cross-track
+                                                               An additional check was made by comparing two
+direction) and the third one completes the system right-       independent orbit solutions, one based on pre-perigee
+handed system (describing a quasi-radial velocity              tracking data and the other with post-perigee data alone.
+direction). We call this local velocity-based base vector
+
+
+
+                                 30th International Symposium on Space Flight Dynamics
+                                             1 - 5 June 2026, Toulouse, France.
+
+The orbits’ difference can be seen in Fig. 6. They differ      March 2005. As the spacecraft came out of deep space
+mostly by a radial component velocity, as seen from            from almost aligned to the nightside magnetotail, then
+Earth, of around 2 mm/s in the outgoing asymptote,             entering magnetopause early on 04 March and passing
+which directly translates into a range-rate jump. Vice         the dayside plasmasphere of Earth at perigee passage
+versa, the incoming asymptote miss-matches with                later that day, and last exiting the magnetosphere on 05
+respect to a post-perigee solution by around 2 mm/s, as        March at 02:02 UTC and crossing the outbound bow
+well. There is an additional linear drift visible pre-         shock later that day, it gave some opportunity to
+perigee that is due to solar radiation pressure estimated      investigate the Earth’s magnetic environment.
+slightly differently before the flyby. There are additional    Interestingly, [21] reports a large unexplained measured
+jumps visible in Fig. 6 that are due to estimated WOLs.        magnetic field difference with respect to the reference
+Interesting to note is a near constant -0.7 to -0.9 mm/s       model at around 22:04 UTC – shortly before the flyby –
+along-track difference of both solutions within a day          lasting for a few minutes. As described by [22], Rosetta
+before and after flyby, where there is no other dynamic        travels through parts of the radiation belts with an
+event.                                                         expected peak flux for protons within 30 mins around
+                                                               closest approach to Earth. The predicted electron flux is
+                                                               distributed around 2 hours around the flyby. The
+                                                               radiation pressure (<106 protons / (cm2·s) for 30 MeV,
+                                                               <107 electrons / (cm2·s) for 5 MeV) should not cause
+                                                               accelerations larger than 10-11 m/s2 on the spacecraft
+                                                               (using parameters in II. B.), which is insignificant for the
+                                                               flyby anomaly.
+
+                                                               Other effects in Earth’s environment are the albedo and
+                                                               infrared radiation. Rosetta is moving on the dayside of
+                                                               Earth around closest approach time. Due to the low
+                                                               altitude (~0.3 𝑅# ), Earth should cover a significant
+                                                               proportion of the field of view as seen from the
+ Fig. 6. Orbit position and velocity difference between        spacecraft. Assuming a 340 W/m2 irradiation from Earth
+      independent pre- and post-perigee solutions              (about a fourth of the incoming solar radiation), this
+                                                               would cause an acceleration of 2.5·10-8 m/s2 on
+Attempts have been made to estimate the time of the ΔV         Rosetta’s solar arrays straight-on if fully absorbed. This
+around perigee within the observation gap from 19:20 –         is one order of magnitude larger than estimated in [9]
+22:44 UTC, but no significant results that improve the         because of the high area-to-mass ratio, but this is still too
+orbit determination could be obtained. Estimating a time       small to explain the anomaly as seen by [1] in the order
+offset with a 3-dimensional ΔV does not lead to                of magnitude of ~10-4 m/s2. For Rosetta anyhow, an
+resolvable results. Only in the prograde case, when            acceleration of 10-6 m/s2 over the course of 10 mins
+leaving the freedom fully open (true anomaly of 90°,           would be sufficient to explain the anomaly.
+1σ), the estimation filter moves the velocity increment
+slightly to 3 mins before closest approach, or (-12.9 ±
+68.0)° in true anomaly, which is still barely observable.
+The ΔV estimate rises then to (0.692 ± 0.059) mm/s.
+
+       V. ADDITIONAL PHYSICAL EFFECTS
+During the observation gap of the two ground passes
+around perigee passage, there could be other, yet
+unconsidered, physical effects that might influence the
+trajectory of Rosetta at its Earth flyby. Several remote
+sensing on-board instruments participated in the flyby
+operations, whose data are publicly available by now in
+the ESA Planetary Science Archive (PSA). The idea is            Fig. 7. Earth albedo acceleration computed for Rosetta
+to link a dynamical effect to scientific results or other                accurate model in ICRF around flyby
+housekeeping data (cf. VI.) seen.
+                                                               Incorporating an Earth radiation model as described in
+A first candidate for additional dynamics is the Earth’s       [7] on the described properties of Rosetta with
+radiation and electromagnetic environment. On the              reconstructed orbit and attitude information, HGA and
+latter, Rosetta’s fluxgate magnetometer (RPC-MAG)              solar array articulations, leads to the computed
+[21] provided interesting results during the flyby in          accelerations as seen in Fig. 7. Its magnitude peak
+
+
+
+
+                                 30th International Symposium on Space Flight Dynamics
+                                             1 - 5 June 2026, Toulouse, France.
+
+reaches 1.5·10-8 m/s2 (as solar arrays are not perfectly       moving in an eccentric trajectory around Earth (II. A.),
+orthogonal to Earth), mostly in sunward direction.             the viewing conditions of Earth from the spacecraft are
+Running an orbit determination with this additional            constantly changing during the flyby. Fig. 7 shows the
+acceleration reduces the artificial prograde ΔV estimate       angles between the spacecraft frame axes and Earth
+slightly to (0.650 ± 0.015) mm/s, but not removing it, as      direction in the hours around closest approach. Rosetta’s
+expected.                                                      Y-axis stays nearly orthogonal to Earth direction (within
+                                                               8°), whilst Earth is shining on different faces in the X/Z-
+                                                               plane. The Earth’s terminator crossing happens at 21:58
+           VI. OUTGASSING HYPOTHESIS                           TDB, 12 mins before closest approach (cf. Fig. 1). The
+Further analyses of the albedo radiation force show that       -X face of the spacecraft is visible from Earth from
+the effective magnitude needs to be ~80 times larger to        21:52 TDB up until far after the flyby at 00:20 TDB but
+fully explain the flyby anomaly. This raises the question      being nearly fully parallel (within 4°) to Earth at 22:17
+whether Earth’s illumination could have triggered an           TDB, shortly after closest approach. The -Z face starts
+outgassing on cold spacecraft faces with potential             being illuminated at this exact time and lasts for many
+sublimating ice.                                               hours thereafter, but the illumination is then limited by
+                                                               the geometric distance and phase angle of Earth.
+Rosetta is by its design thermally sensitive to
+illumination on the -Z and -X faces. The launch vehicle
+adapter (-Z) is not thermally protecting the NTO
+(oxidizer) tank; also, there are several thrusters located
+on the -Z face. On the -X face, the Philae lander, several
+instrument radiators and two star-trackers make it a
+thermally sensible face and need strictly to be kept cold
+(cf. II. C.). Both conditions were originally not checked
+with respect to Earth’s albedo radiation. Outgassings on
+these faces could provide a velocity increment matching
+in direction with the flyby anomaly estimates (cf. IV).
+
+A. History of outgassings
+In the mission’s lifetime there have been multiple             Fig. 7. Angles of spacecraft face normals towards Earth
+confirmed and additionally suspected outgassings,                       around flyby closest approach (C/A).
+especially during the early orbit phase and the first years
+in-flight. In an internal archival investigation, we were      To quantify this effect over time, the albedo radiation
+able to link all recorded instances of outgassing up until     pressure was computed in spacecraft frame, as shown in
+the Earth flyby to illuminations from the Sun on -Z face       Fig. 8. It is equivalent to the energy received per area
+during slews. Measured ΔVs vary with illumination              and time divided by the speed of light. The -X face
+angle and duration but reach magnitudes from 0.05 to           albedo illumination has a major contribution and peaks
+1.9 mm/s projected in the line-of-sight as seen from           around the closest approach; the -Z contribution is
+Earth. Vice versa, all illuminations of -Z during this         smaller and peaks around 22:28 TDB after the flyby.
+period, some of which reaching an aspect angle 𝛼 =             The absolute values of the irradiance pressure are about
+−50° (cf. II. C.) for a few hours during slews, caused a       one magnitude smaller than the corresponding solar
+reported outgassing.          No occurrences of -X             radiation pressure at 1.0 AU (~4.5·10-6 N/m2).
+illuminations were possible during this time. Only much
+later, there was a reported outgassing during a short -X
+illumination in February 2010 at 1.58 AU Sun distance
+with +0.05 mm/s in Earth’s line of sight.
+
+Only shortly before the Earth flyby, there was a
+suspected instance of an outgassing during a 180°
+attitude flip on 02 March 2005 with a ΔV of around 0.1
+mm/s. The spacecraft had a similar condition of a -Z
+illumination at -50° aspect angle on 23 May 2005, the
+first one after the flyby, but this time no ΔV could be
+measured.
+
+B. Albedo illumination conditions
+As the spacecraft guidance is nearly fully constrained           Fig. 8. Earth albedo radiation pressure on spacecraft
+with respect to the Sun (II. C.) and the spacecraft is                faces around flyby closest approach (C/A).
+
+
+
+                                 30th International Symposium on Space Flight Dynamics
+                                             1 - 5 June 2026, Toulouse, France.
+
+C. Additional spacecraft torques
+To have a more detailed look into this theory, the
+reaction wheel levels of the spacecraft can be analysed.
+For an outgassing at one of the spacecraft faces, there
+would be an additional torque applied on the body if not
+aligned perfectly in the centre-of-mass axis. Therefore,
+the original telemetry data of Rosetta’s first Earth flyby
+were reprocessed and the onboard measured wheel
+levels were obtained. On the other hand, the predicted
+reaction wheel levels based on the precise spacecraft
+model and commanded attitude, including slews,
+WOLs, solar radiation pressure and a gravity gradient
+model were extracted from the original flight dynamics
+commanding system computations.
+
+The predicted and measured angular momentum on the
+four reaction wheels were then projected into the
+spacecraft frame and differenced. The resulting excess
+angular momentum compared to the model around the
+closest approach to Earth is shown in Fig. 9. The values
+begin with an offset. This is due to accumulated
+unmodelled momentum since the last WOL. Apart from                Fig. 10. Torque derived from angular momentum
+that, a significant signature can be seen within 30 mins         projected in spacecraft frame; above: data measured
+around closest approach, especially around Y-axis.                onboard (solid) vs. model (dashed), below: torque
+There are two major bumps: one starting 10 mins before                           difference to model
+closest approach and continuing up until shortly after,
+the other starting 15 mins afterwards. The total angular       The signatures start just after the terminator crossing, 12
+momentum increase is around 0.4 Nms in that axis.              mins before closest approach, with a small additional
+Around Z-axis there is only a small change shortly             (negative) torque around Y-axis and then Z-axis. The
+before perigee, around X-axis there is temporary build-        torque around Y-axis changes sign 5 mins before closest
+up of angular momentum, which is fully compensated             approach, when Earth albedo illumination on -X face
+after the flyby. This behaviour could be explained by a        becomes predominant. The major positive peak in
+small mismodelling of the gravity gradient torque.             torque of up to 3.5 mNm lasts up until closest approach,
+                                                               flips sign again, but for a more limited period than the
+                                                               upward peak. During this time, a short peak around X-
+                                                               axis can also be seen, but this could be due to noise in
+                                                               the telemetry data. Two additional smaller peaks in
+                                                               torque at Y-axis can again be seen at 15 mins and 23
+                                                               mins, reaching 1.6 and 1.1 mNm, respectively.
+
+                                                               These signatures occur in time just after Earth albedo
+                                                               illumination on -Z face starts and peaks in intensity (cf.
+                                                               Fig. 8). For the main torque signature shortly before
+                                                               closest approach, the corresponding illumination at -X
+ Fig. 9. Reaction wheel additional angular momentum            face is even more than double as high. The Earth
+   around Earth flyby projected in spacecraft frame;           radiation pressure alone would be too small to explain
+      illuminations shaded (-X: black, -Z: green)              these torques. However, they match in direction: a force
+                                                               applied on -X face, roughly orthogonal to Y-axis and
+Differentiating the angular momentum with respect to           towards the -X/+Z edge would cause a positive torque
+time leads to the torque applied to the spacecraft. Any        around Y-axis. The same is true for a force applied on -
+additional torque compared to modelled torque acts as          Z face towards the -X/-Z edge, which are the viewing
+excess external torque. Fig. 10 shows both the modelled        angles of Earth during the peak torque times.
+and measured torque (above) and their difference
+(below) in the spacecraft frame. The two signatures of         Based on an estimated ΔV of ~0.6 mm/s, this would
+additional torque around Y-axis, become even more              require an impulse of 1.74 Ns for the mass of Rosetta.
+prominent than before. For the additional torque plot,         With an effective lever arm of 0.5 m (half the size of the
+the measurements have been slightly smoothed with an           length from center-of-mass), this would result in an
+average filter over five data points.                          estimated excess angular momentum from an outgassing
+
+
+
+
+                                 30th International Symposium on Space Flight Dynamics
+                                             1 - 5 June 2026, Toulouse, France.
+
+of ~0.87 Nms, which is double as high as it was                                 VII.      DISCUSSION
+measured onboard. With an effective lever arm around
+half the size, this would match the observations.              During the revisit of Rosetta’s first Earth flyby, several
+                                                               explanations for the observed flyby anomaly have been
+D. Comparison to other Rosetta Earth flybys                    investigated. Different physical effects have been
+There have been two further Earth flybys of Rosetta. The       analysed in more detail, among which the Earth
+second flyby in Nov 2007 was at a distant altitude above       ephemeris errors, improved gravity spherical harmonics
+the surface of 5295 km; the third one in Nov 2009 was          of Earth and relativity corrections could not be identified
+much more comparable to the first with an altitude of          to be the root-cause of the anomaly. Effects of Earth
+2480 km. Nonetheless, no anomalous ΔV could be                 solid and ocean tides have been also analysed. The
+detected during both flybys, whereas [3] predicted a 𝑉!        maximum additional acceleration turned out to be
+change of about 1 mm/s.                                        around 10-7 m/s2 for the solid and 3·10-8 m/s2 for the
+                                                               ocean tides, but both having only a minor effect (in both
+Reconstructing the orbit and attitude information of           direction and magnitude) on the asymptotic velocity
+these flybys, allows for an analysis of the orientation of     change.
+the Rosetta with respect to Earth, as it has been done for
+the first Earth flyby. Based on the angles of the              Several other attempts have been made additionally. For
+spacecraft faces towards Earth and the flyby geometry,         example, estimating the Earth’s gravitational parameter
+the Earth albedo radiation pressure has been computed          or its ephemeris could not solve the anomaly. The latter
+for the second and third Earth flyby of Rosetta (cf. Fig.      has been proposed initially by [2], but the old orbit
+11). Noticeable is the lack of significant -X and -Z face      determination software at ESOC did not allow for an
+illuminations, compared to the first flyby (Fig. 8). In        ephemeris variation of Earth for the observation
+both flybys the illuminations of each face are more than       modelling, only for dynamics. With the new software’s
+4 times smaller than those observed before, which              description, this is possible. However, no reasonable
+makes it more unlikely to cause outgassings in these           Earth ephemeris variation allows for the anomaly to
+instances.                                                     vanish. The results described in [2], which fixes the
+                                                               anomaly by moving Earth in -1.4 mm/s, cannot be
+                                                               confirmed with simultaneous application of Earth’s
+                                                               ephemeris shift in dynamics and observation modelling.
+                                                               Another idea proposed in [2] was to use a relativistic
+                                                               formulation in the geocentric relativistic frame of
+                                                               reference (GCRS). We have used an improved, but still
+                                                               low fidelity model in GCRS frame, but it did not fix the
+                                                               flyby anomaly, as well.
+
+                                                               A three-dimensional ΔV analysis shows a consistent
+                                                               velocity increment in the spacecraft +X/+Z quadrant,
+                                                               with the orbit determination preferring slightly more the
+                                                               +Z direction due to better observability. On the other
+                                                               hand, a time estimation of the ΔV slightly prefers a time
+                                                               shortly before closest approach, but within large error
+                                                               margins. In direction and time this matches with the
+                                                               observations on additional torques measured onboard on
+                                                               the reaction wheels a few minutes before closest
+                                                               approach.
+
+                                                               These effects are compatible with an Earth albedo
+                                                               induced outgassing on Rosetta’s cold faces -X/-Z
+                                                               causing a push in the opposite direction. The fact that
+                                                               every -Z illumination caused an outgassing with ΔV
+                                                               measured in the entire mission life before the first Earth
+                                                               flyby, together with the observation that no outgassing
+                                                               was seen in the instances of similar illuminations for
+                                                               multiple years after the flyby, including the time of the
+ Fig. 11. Earth albedo radiation pressure on spacecraft        following flybys, points towards a potential removal of
+  faces at Rosetta Earth flybys 2 (13 Nov 2007) and 3          (most of) ices on these faces during the first Earth flyby.
+                     (13 Nov 2009)                             As illumination conditions were also less favourable for
+                                                               outgassings on the following Rosetta Earth flybys, these
+
+
+
+
+                                 30th International Symposium on Space Flight Dynamics
+                                             1 - 5 June 2026, Toulouse, France.
+
+both findings provide an explanation that no anomalous         from literature do not explain the Earth flyby anomaly
+velocity increase could be seen for the two latter flybys.     in the case of Rosetta’s first Earth flyby in 2005 in
+                                                               practice. On top of that, observable miss-modelling and
+From the analysis it cannot be fully distinguished             other orbit determination software implementation
+whether a -X or -Z face albedo exposure and outgassing         issues could not be identified as the reason for the
+is more likely to cause the anomaly. The -Z option is the      anomaly.
+better observable one. However, if giving the freedom
+to the estimation filter, an ΔV in similar magnitude           A detailed orbital analysis was made to constrain the
+caused from -X outgassing can explain the anomaly, as          unexplained velocity increment in direction and time
+well. Possible is an overlap of both contributions.            with improved dynamics. Overall, there is a strong
+Following the estimation from [24], the necessary              correlation between Earth’s albedo illumination and the
+minimum mass of sublimating water ice would be 1.73            external torques observed onboard Rosetta. While
+to 1.66 g, considering a surface temperature at -X or -Z       radiation pressure alone cannot explain the magnitude of
+face of 0 to 20 °C on radiators (internal report on thermal    the observed torques and anomalous spacecraft
+radiation) respectively, for a maximum outgassing              acceleration, outgassing triggered by this illumination is
+velocity of 1003 to 1049 m/s. Earlier studies estimated -      the most evident reason based on Rosetta’s outgassing
+170 °C on the cold spacecraft faces without albedo             history to amplify the effect and explain the observed
+radiation [23], which corresponds to 2.80 g minimum            flyby anomaly.
+sublimating water at a maximum 619 m/s. However, the
+mass could be considerably larger if the outgassing                         IX. ACKNOWLEDGEMENTS
+direction is not aligned with the surface normal.
+                                                               The authors would like to thank flight dynamics
+There have been similar instances of albedo induced            colleagues (S. Kielbassa, M. Müller, V. Companys),
+outgassings on spacecraft during planetary flybys. A           especially the ORB team (B. Godard, F. Castellini, G.
+comprehensive study has been made on the instance of           Bellei, T. Araújo), former members (T. Morley) and
+BepiColombo on its second Venus flyby by [24,25],              staff from other sections (S. Lodiot, M. Lanucara) for
+where there was a similarly sized flyby anomaly (~0.5          the archival work, technical support, documentation
+mm/s) around closest approach, which could be traced           provision and mentorship. This work was made possible
+back to an outgassing on one of the spacecraft’s main          by ESA’s Graduate Traineeship programme.
+radiators due to Venus’ albedo. Based on on-board
+torque and accurate accelerometer data of the ISA                                 X. REFERENCES
+payload, they could estimate the direction of the force        [1] P.G. Antreasian and J.R. Guinn, “Investigation
+acting on BepiColombo. Despite a lack of appropriate               into the unexpected Delta-V increases during the
+accelerometer data for Rosetta, a connection of both               Earth Gravity Assist of Galileo and NEAR”, AIAA
+instances can be still made through the particular flyby           98-4287, 1998.
+geometries with a day-side closest approach and the cold       [2] T. Morley and F. Budnik, “Rosetta Navigation at
+spacecraft faces aligned towards the planet. Also, the             its first Earth Swing-by”, ISTS 2006-d-52, pp. 593–
+required sublimating ice mass is fairly similar (~2 g for          598, 2006.
+BepiColombo).                                                  [3] J.D. Anderson, J.K. Campbell, J. Ellis and J.F.
+                                                                   Jordan, “Anomalous Orbital-Energy Changes
+Also, in the case of the JUICE Lunar-Earth Gravity-                Observed during Spacecraft Flybys of Earth”,
+Assist [6], the observed ΔV of ~0.5 mm/s at closest                Phys. Rev. Lett., Vol. 100, 091102, 2008.
+approach to the Moon could be linked to an outgassing          [4] B. Jouannic, R. Noomen, and J.A.A. van den Ijssel,
+based on onboard instrument data. Additional torques of            “The Flyby Anomaly: An Investigation into
+around 6 mNm, similar in magnitude to the Rosetta                  Potential Causes”, ISSFD 2015, 2015.
+instance, have been observed at closest approach.              [5] P. Thompson, M. J. Abrahamson, S. Ardalan and
+                                                                   J. Bordi, “Reconstruction of Earth flyby by the
+                                                                   Juno spacecraft”, AAS 14-435, 2014.
+To facilitate independent analysis, we plan to provide a
+                                                               [6] T. Syndercombe, F. Castellini, F. Budnik and R.
+standalone data package of the Rosetta Flyby to the                Meles, “The JUICE Navigation Campaign for the
+interested community.                                              first combined Lunar-Earth Gravity Assist”,
+                                                                   SpaceOps-2025, ID 286, 2025.
+                VIII.    CONCLUSIONS                           [7] M. Terauchi, I. Kim, T. Hanada and J. C. van der
+There have been several attempts in literature to explain          Ha, „Effect of thermal radiation force for trajectory
+the Earth flyby anomaly with unconsidered physical                 during swing-by”, ISST 2008-d-60¸2008.
+                                                               [8] T. Kato and J. C. van der Ha, “Precise modelling
+effects to consider for the spacecraft around closest
+                                                                   of solar and thermal accelerations on Rosetta”,
+approach. In this study, an improved dynamics and
+                                                                   Acta Astronautica, Vol. 72, pp. 165–177, 2012.
+estimation setup could prove that various proposed ideas
+
+
+
+
+                                 30th International Symposium on Space Flight Dynamics
+                                             1 - 5 June 2026, Toulouse, France.
+
+[9] C. Lämmerzahl, O. Preuss and H. Dittus, „Is the          [24] U. De Filippis, C. Lefevre, M. Lucente, C.
+     Physics Within the Solar System Really                       Magnafico and F. Santoli, “Characterization of the
+     Understood?”, In: Lasers, Clocks and Drag-Free               outgassing event during BepiColombo second
+     Control; Astrophysics and Space Science                      Venus flyby using Italian Spring Accelerometer
+     Library¸Vol. 349, 2008.                                      data”, Acta Astronautica¸ 226, pp. 11-19, 2025.
+[10] L. Acedo, “The flyby anomaly: a multivariate            [25] C. Magnafico, U. De Filippis, F. Santoli, C.
+     analysis approach”, Astrophysics and Space                   Lefevre, M. Lucente, D. Lucchesi, E. Fiorenza, R.
+     Science, Vol. 362-42, 2017.                                  Peron and V. Iafolla, “Italian Spring
+[11] W. Hasse, E. Birsin and P. Hähnel, “On force-field           Accelerometer measurements of unexpected Non
+     models of the spacecraft flyby anomaly”,                     Gravitational Perturbation during BepiColombo
+     arXiv:0903.0109, 2009.                                       second Venus swing-by”, Acta Astronautica, 232,
+[12] R. T. Cahill, “Resolving spacecraft Earth-flyby              pp. 14-22, 2025.
+     anomalies with measured light speed anisotropy”,
+     Progress in Physics, Vol. 3, pp. 9–15, 2008.
+[13] S. G. Turyshev and V. T. Toth, “The Puzzle of the
+     Flyby Anomaly”, Space Sci Rev, Vol. 148, pp.
+     169–174, 2009.
+[14] T. D. Moyer, “Formulation for Observed and
+     Computed Values of Deep Space Network Data
+     Types      for    Navigation”,     Deep      Space
+     Communications       and     Navigation    Series,
+     Monograph 2, 2000.
+[15] F. Castellini, B. Godard, D.A. Dei Tos, R.
+     Mackenzie and F. Budnik, “ESOC’s new orbit
+     determination system for deep space mission
+     operations”, ISSFD 2022, 2022.
+[16] ESA NEO Coordination Centre, Flyby
+     Visualisation Tool, 2026.
+[17] D. Koschny, V. Dhiri, K. Wirth, J. Zender, R.
+     Solaz, R. Hoofs, R. Laureus, T.-H. Ho, B.
+     Davidson and G. Schwehm, „Scientific Planning
+     and Commanding of the Rosetta Payload”, Space
+     Science Reviews, Vol. 128, pp. 167–188, 2007.
+[18] A. Fienga, P. Deram, V. Viswanathan, A. Di
+     Ruscio, L. Bernus, D. Durante, M. Gastineau and
+     J. Laskar, „INPOP19a planetary ephemerides”,
+     Notes Scientifiques et Techniques de l'Institut de
+     mécanique céleste, Nr. 109, 2019.
+[19] R. Shako, C. Förste, O. Abrikosov, S. Bruinsma,
+     J.-C. Marty, J.-M. Lemoine, F. Flechtner, H.
+     Neumayer and C. Dahle, “EIGEN-6C: A High-
+     Resolution Global Gravity Combination Model
+     Including GOCE Data”, In : Observations of the
+     System Earth from Space – CHAMP, GRACE,
+     GOCE and future missions, pp. 155-161, 2013.
+[20] G. Petit and B. Luzum, “IERS conventions
+     (2010)”, IERS Conventions Centre, IERS
+     Technical Note No. 36, 2010.
+[21] K.-H. Glassmeier, I. Richter, A. Diedrich, G.
+     Musmann, U. Auster, U. Motschmann, A. Balogh,
+     C. Carr, E. Cupido, A. Coates, M. Rother, K.
+     Swingenschuh, K. Szegö and B. Tsurutani, “RPC-
+     MAG – The Fluxgate Magnetometer in the
+     ROSETTA Plasma Consortium”, Space Science
+     Reviews, Vol. 128, pp. 649-670, 2007.
+[22] M. Billvik, “The first Rosetta Earth flyby –
+     Trajectory, attitude and radiation information for
+     LAP operations”, Uppsala Universitet, 2005.
+[23] Y. Sugimoto, J. C. van der Ha and B. Rievers,
+     “Thermal Radiation Model for the Rosetta
+     Spacecraft”, AIAA 2010-7659, 2010.
+
+
+
+                               30th International Symposium on Space Flight Dynamics
+                                           1 - 5 June 2026, Toulouse, France.

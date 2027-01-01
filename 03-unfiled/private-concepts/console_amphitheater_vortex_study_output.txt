@@ -1,0 +1,319 @@
+# Console amphitheater back half, 3D hex multi-face vortex fan core, detachable slide-out charger, Layout A vs B vs Hybrid (the project, owner notes)
+Ordinary commercial hardware only. No claim text. First-pass lumped screens, not CFD or prototype data. Every figure carries a tag: [PUBLISHED], [MODELED], [DERIVED], [ASSUMED].
+the new ideas tested here (the inventorship, 2026-12-12): free the top face by moving the wireless charger into a slide-out tray that can detach fully; raise the back half in steps or a slope like an amphitheater (and compare raising all sides with the back higher); a 3D hex-shaped fan core behind the front tech with an inverted front intake fan, outward fans on the other 5 faces plus the top, and slight overlap for extra push and swirl; adjusted interior wall angles with ripple riblets; targeted underside cooling pads and channels; and the choice between center fan core with hot parts around the sides (Layout A) or center hot core with fans around (Layout B), plus a Hybrid.
+
+## 0. Calibration against the prior max-ceiling loop
+Prior baseline rebuilt from the locked vent model: 200 mm axial, dense core 20.0 Pa [ASSUMED], mesh plus intake filter 30% clogged: flow 13.209 L/s, exhaust 47.59 C at 350 W [MODELED]; prior loop printed 13.209 L/s and 47.59 C, so the network here starts from the same numbers.
+Same baseline at 420 W: 52.10 C [MODELED] (prior 52.10 C).
+Locked vent pieces at 350 W / 18 K (16.574 L/s): exhaust louvers 0.19264 Pa, mesh 0.08814 Pa (30% clogged 0.43615 Pa), intake 0.53654 Pa over 211.51 cm2, ceiling turn 0.81670 Pa [MODELED, locked study]. One wall alone (no ceiling turn) k = 25552.1 Pa/(m3/s)^2 clean, 57222.4 dusty [DERIVED].
+Dense fin law used for every new stack [ASSUMED]: 20.0 Pa (dense) or 8.0 Pa (mid) at face velocity 1.1755 m/s and 40 mm depth, scaling with velocity squared and linearly with depth; baseline face 200 x 70.5 mm [ASSUMED].
+Heat split at 350 W [ASSUMED]: SoC 250.0 W, VRM 30.0 W, PSU loss 35.0 W, NVMe + RAM 20.0 W, board/IO/wireless 15.0 W. Above 350 W the extra goes 85% SoC, 10% VRM, 5% PSU [ASSUMED]. Limits [ASSUMED class]: SoC 95.0 C, VRM 105.0 C, PSU hotspot 90.0 C, NVMe 70.0 C.
+Targets kept from the prior loop [ASSUMED]: exhaust <= 50.0 C at 350 W, <= 55.0 C at 420 W and at the 500 W stress case. New in this study: the hottest single exhaust branch is checked, not only the mixed average, because a multi-fan layout can hide one hot branch.
+
+## 1. Fit check: which core fits which shell (component zone height)
+Shell height outside the component zone is 55.26 mm (125.76 - 70.50) [DERIVED]; every shell raise adds 1:1 to the zone [ASSUMED]. Fan needs dia + 4.0 mm [ASSUMED]. A 3D hex core whose top fan is wider than the free center (core flat-to-flat - 2 x 25 mm frames - 4 mm) must stack the top fan above the side fans and adds its 25 mm thickness [DERIVED].
+Shelf clearance 150.0 mm [ASSUMED, prior chassis study].
+
+| Layout | S1 flat (locked 125.76 mm) | S2 rear-only amphitheater (3 x 10 mm steps) | S3 all sides raised, rear higher | S4 taller uniform (155.76 mm) | S5 taller + rear amphitheater |
+|---|---|---|---|---|---|
+| Prior 5-wall single 200 mm baseline | need 70.60 / zone 70.50 mm -> does not fit (-0.10 mm) | need 70.60 / zone 70.50 mm -> does not fit (-0.10 mm) | need 70.60 / zone 85.50 mm -> fits (+14.90 mm) | need 70.60 / zone 100.50 mm -> fits (+29.90 mm) | need 70.60 / zone 100.50 mm -> fits (+29.90 mm) |
+| Layout A taller/uniform (hex fan core: 92 mm faces, 92 mm top) | need 96.00 / zone 70.50 mm -> does not fit (-25.50 mm) | need 96.00 / zone 70.50 mm -> does not fit (-25.50 mm) | need 96.00 / zone 85.50 mm -> does not fit (-10.50 mm) | need 96.00 / zone 100.50 mm -> fits (+4.50 mm) | need 96.00 / zone 100.50 mm -> fits (+4.50 mm) |
+| Layout A flatter (hex fan core: 60 mm faces, top passive) | need 64.00 / zone 70.50 mm -> fits (+6.50 mm) | need 64.00 / zone 70.50 mm -> fits (+6.50 mm) | need 64.00 / zone 85.50 mm -> fits (+21.50 mm) | need 64.00 / zone 100.50 mm -> fits (+36.50 mm) | need 64.00 / zone 100.50 mm -> fits (+36.50 mm) |
+| Layout B taller/uniform (center hot core, 5 x 92 mm perimeter, 120 mm top) | need 96.00 / zone 70.50 mm -> does not fit (-25.50 mm) | need 96.00 / zone 70.50 mm -> does not fit (-25.50 mm) | need 96.00 / zone 85.50 mm -> does not fit (-10.50 mm) | need 96.00 / zone 100.50 mm -> fits (+4.50 mm) | need 96.00 / zone 100.50 mm -> fits (+4.50 mm) |
+| Layout B flatter (center hot core, 5 walls x 2 x 60 mm, 120 mm top) | need 70.00 / zone 70.50 mm -> fits (+0.50 mm) | need 70.00 / zone 70.50 mm -> fits (+0.50 mm) | need 70.00 / zone 85.50 mm -> fits (+15.50 mm) | need 70.00 / zone 100.50 mm -> fits (+30.50 mm) | need 70.00 / zone 100.50 mm -> fits (+30.50 mm) |
+| Hybrid taller (center hot core + 140 mm top chimney + 3 rear 92 mm, FL/FR passive intake) | need 96.00 / zone 70.50 mm -> does not fit (-25.50 mm) | need 95.00 / zone 70.50 mm -> does not fit (-24.50 mm) | need 95.00 / zone 85.50 mm -> does not fit (-9.50 mm) | need 96.00 / zone 100.50 mm -> fits (+4.50 mm) | need 95.00 / zone 100.50 mm -> fits (+5.50 mm) |
+| Hybrid flatter (center hot core + 120 mm top + 3 rear walls x 2 x 60 mm, FL/FR passive intake) | need 70.00 / zone 70.50 mm -> fits (+0.50 mm) | need 70.00 / zone 70.50 mm -> fits (+0.50 mm) | need 70.00 / zone 85.50 mm -> fits (+15.50 mm) | need 70.00 / zone 100.50 mm -> fits (+30.50 mm) | need 70.00 / zone 100.50 mm -> fits (+30.50 mm) |
+
+- S1 flat (locked 125.76 mm): tallest point 125.76 mm, fits the 150.0 mm shelf (+24.24 mm) [DERIVED].
+- S2 rear-only amphitheater (3 x 10 mm steps): tallest point 155.76 mm, over the 150.0 mm shelf (-5.76 mm) [DERIVED].
+- S3 all sides raised, rear higher: tallest point 155.76 mm, over the 150.0 mm shelf (-5.76 mm) [DERIVED].
+- S4 taller uniform (155.76 mm): tallest point 155.76 mm, over the 150.0 mm shelf (-5.76 mm) [DERIVED].
+- S5 taller + rear amphitheater: tallest point 185.76 mm, over the 150.0 mm shelf (-35.76 mm) [DERIVED].
+- 3D hex fan core sizes [DERIVED]: 92 mm faces -> core side 96.00 mm, flat-to-flat 166.28 mm, free center 112.28 mm (a 120 mm top fan would stack and need 121.00 mm, over the 100.50 mm tall zone; the 92 mm top fan nests inside). 60 mm faces -> flat-to-flat 110.85 mm, free center 56.85 mm, so any top fan stacks and needs 89.00 mm against a 70.50 mm zone: the flatter Layout A gets a passive top vent.
+- Finding: the taller core variants need the S4 or S5 shell (zone 100.50 mm). In the S2 and S3 amphitheater shells the core straddles the lower front half, so the zone over the core is the front-half value (70.50 mm or 85.50 mm). A stepped core (short front faces, tall rear faces) is the way to pair a tall core with a rear-raised shell; it is kept as a leftover to test.
+
+## 2. Thermal headroom at full fan speed (dense 20 Pa class stacks, mesh + intake 30% clogged)
+Headroom is the largest total power that keeps (a) the mixed exhaust and (b) the hottest single branch at or under the target [MODELED]. Overlap mode 'none' first; vortex modes in section 4.
+
+| Layout | Total flow (dusty) | Mixed exhaust @350 W | Hottest branch @350 W | Mixed headroom @50 C | Hottest-branch headroom @50 C | Hottest-branch headroom @55 C | 420 W hottest | 500 W hottest |
+|---|---|---|---|---|---|---|---|---|
+| Prior 5-wall single 200 mm baseline | 13.209 L/s (27.99 CFM) | 47.59 C | 47.59 C | 387.4 W | 387.4 W | 464.9 W | 52.10 C | 57.26 C |
+| Layout A taller/uniform (hex fan core: 92 mm faces, 92 mm top) | 68.471 L/s (145.08 CFM) | 29.36 C | 38.42 C | 1500.0 W | 604.9 W | 714.9 W | 41.60 C | 45.23 C |
+| Layout A flatter (hex fan core: 60 mm faces, top passive) | 39.083 L/s (82.81 CFM) | 32.63 C | 43.08 C | 1146.3 W | 463.0 W | 544.6 W | 47.37 C | 52.27 C |
+| Layout B taller/uniform (center hot core, 5 x 92 mm perimeter, 120 mm top) | 41.797 L/s (88.56 CFM) | 32.14 C | 35.34 C | 1225.9 W | 914.0 W | 1106.4 W | 37.16 C | 39.24 C |
+| Layout B flatter (center hot core, 5 walls x 2 x 60 mm, 120 mm top) | 33.164 L/s (70.27 CFM) | 34.00 C | 39.06 C | 972.7 W | 669.8 W | 815.9 W | 41.45 C | 44.19 C |
+| Hybrid taller (center hot core + 140 mm top chimney + 3 rear 92 mm, FL/FR passive intake) | 55.687 L/s (117.99 CFM) | 30.36 C | 32.86 C | 1500.0 W | 993.1 W | 1180.6 W | 34.72 C | 36.86 C |
+| Hybrid flatter (center hot core + 120 mm top + 3 rear walls x 2 x 60 mm, FL/FR passive intake) | 47.910 L/s (101.51 CFM) | 31.23 C | 34.18 C | 1405.1 W | 858.2 W | 1018.8 W | 36.36 C | 38.85 C |
+
+- A-flat: the passive top vent runs backward at -6.735 L/s (acts as an intake), because the 60 mm outward faces pull the core below room pressure; its 7.50 W is moved to the FR branch [MODELED].
+- A-tall branches at 350 W dusty [MODELED]: BL 9.847 L/s, 155.00 W, 38.42 C; B 9.847 L/s, 125.00 W, 35.82 C; BR 12.038 L/s, 35.00 W, 27.48 C; FL 12.038 L/s, 20.00 W, 26.42 C; FR 12.038 L/s, 7.50 W, 25.53 C; TOP 12.661 L/s, 7.50 W, 25.50 C.
+- A-flat branches at 350 W dusty [MODELED]: BL 7.307 L/s, 155.00 W, 43.08 C; B 7.307 L/s, 125.00 W, 39.58 C; BR 8.156 L/s, 35.00 W, 28.66 C; FL 8.156 L/s, 20.00 W, 27.09 C; FR 8.156 L/s, 15.00 W, 26.57 C.
+- B-tall branches at 350 W dusty [MODELED]: TOP 9.585 L/s, 64.21 W, 30.71 C; FL 6.442 L/s, 15.00 W, 32.69 C; BL 6.442 L/s, 0.00 W, 30.71 C; B 6.442 L/s, 35.00 W, 35.34 C; BR 6.442 L/s, 0.00 W, 30.71 C; FR 6.442 L/s, 0.00 W, 30.71 C.
+- B-flat branches at 350 W dusty [MODELED]: TOP 11.419 L/s, 96.41 W, 32.20 C; FL 4.349 L/s, 15.00 W, 35.14 C; BL 4.349 L/s, 0.00 W, 32.20 C; B 4.349 L/s, 35.00 W, 39.06 C; BR 4.349 L/s, 0.00 W, 32.20 C; FR 4.349 L/s, 0.00 W, 32.20 C.
+- H-tall branches at 350 W dusty [MODELED]: TOP 9.510 L/s, 87.66 W, 32.86 C; BL 15.392 L/s, 15.00 W, 29.38 C; B 15.392 L/s, 35.00 W, 30.49 C; BR 15.392 L/s, 0.00 W, 28.55 C.
+- H-flat branches at 350 W dusty [MODELED]: TOP 11.775 L/s, 126.77 W, 34.18 C; BL 12.045 L/s, 15.00 W, 29.68 C; B 12.045 L/s, 35.00 W, 31.09 C; BR 12.045 L/s, 0.00 W, 28.61 C.
+- B-tall: air leaving the center hot core 30.71 C, annulus air feeding the perimeter parts 30.71 C [MODELED].
+- B-flat: air leaving the center hot core 32.20 C, annulus air feeding the perimeter parts 32.20 C [MODELED].
+- H-tall: air leaving the center hot core 32.86 C, annulus air feeding the perimeter parts 28.55 C [MODELED].
+- H-flat: air leaving the center hot core 34.18 C, annulus air feeding the perimeter parts 28.61 C [MODELED].
+
+## 3. Component hotspots at 350 W and 500 W, with and without targeted underside pads/channels (full speed, dusty)
+Underside path [ASSUMED]: thermal pad to a ribbed bottom plate in the underside intake channel at 25.0 C; pad + channel resistance SoC backside 0.8 K/W, VRM 1.2 K/W, PSU 1.5 K/W, NVMe 2.5 K/W. Case-to-air at 1.1755 m/s [ASSUMED]: VRM 0.9, PSU 0.8, NVMe 2.0 K/W, scaling with velocity^-0.5. Die to fins: Layout A 0.10 K/W (heat pipes to two remote perimeter stacks), Layout B/Hybrid 0.06 K/W (direct vapor chamber) [ASSUMED]. In B and Hybrid the NVMe and cartridge zone sit in the front intake stream, the VRM in the core inlet, the PSU in the annulus.
+
+| Layout | Power | Pads | SoC | VRM | PSU | NVMe | Any part over limit |
+|---|---|---|---|---|---|---|---|
+| BASE | 350 W | without | 81.18 C | 55.24 C | 74.43 C | 88.37 C | NVME |
+| BASE | 350 W | with | 81.18 C | 41.44 C | 55.95 C | 52.95 C | none |
+| BASE | 500 W | without | 109.84 C | 70.37 C | 90.35 C | 88.37 C | SOC, PSU, NVME |
+| BASE | 500 W | with | 109.84 C | 49.65 C | 65.91 C | 52.95 C | SOC |
+| A-tall | 350 W | without | 73.22 C | 58.93 C | 56.82 C | 70.46 C | NVME |
+| A-tall | 350 W | with | 67.86 C | 42.47 C | 44.81 C | 48.81 C | none |
+| A-tall | 500 W | without | 97.81 C | 75.90 C | 63.64 C | 70.46 C | SOC, NVME |
+| A-tall | 500 W | with | 89.72 C | 51.20 C | 49.06 C | 48.81 C | none |
+| A-flat | 350 W | without | 82.25 C | 57.54 C | 56.94 C | 70.63 C | NVME |
+| A-flat | 350 W | with | 75.89 C | 42.09 C | 44.86 C | 48.86 C | none |
+| A-flat | 500 W | without | 111.45 C | 73.81 C | 63.79 C | 70.63 C | SOC, NVME |
+| A-flat | 500 W | with | 101.84 C | 50.64 C | 49.11 C | 48.86 C | SOC |
+| B-tall | 350 W | without | 66.16 C | 51.37 C | 61.55 C | 49.98 C | none |
+| B-tall | 350 W | with | 63.29 C | 40.22 C | 48.02 C | 41.66 C | none |
+| B-tall | 500 W | without | 87.16 C | 64.56 C | 71.06 C | 49.98 C | none |
+| B-tall | 500 W | with | 82.82 C | 47.83 C | 54.02 C | 41.66 C | none |
+| B-flat | 350 W | without | 81.77 C | 50.16 C | 66.81 C | 59.07 C | none |
+| B-flat | 350 W | with | 77.81 C | 39.81 C | 50.20 C | 45.26 C | none |
+| B-flat | 500 W | without | 110.73 C | 62.74 C | 77.89 C | 59.07 C | SOC |
+| B-flat | 500 W | with | 104.75 C | 47.22 C | 56.88 C | 45.26 C | SOC |
+| H-tall | 350 W | without | 71.25 C | 55.94 C | 48.50 C | 50.40 C | none |
+| H-tall | 350 W | with | 68.02 C | 41.64 C | 42.03 C | 41.85 C | none |
+| H-tall | 500 W | without | 94.83 C | 71.41 C | 54.58 C | 50.40 C | none |
+| H-tall | 500 W | with | 89.96 C | 49.96 C | 46.44 C | 41.85 C | none |
+| H-flat | 350 W | without | 87.67 C | 53.41 C | 49.42 C | 59.39 C | none |
+| H-flat | 350 W | with | 83.29 C | 40.88 C | 42.49 C | 45.38 C | none |
+| H-flat | 500 W | without | 119.63 C | 67.62 C | 55.71 C | 59.39 C | SOC |
+| H-flat | 500 W | with | 113.03 C | 48.82 C | 47.00 C | 45.38 C | SOC |
+
+- A-tall pad/channel drop at 350 W [MODELED]: SoC 5.36 K, VRM 16.46 K, PSU 12.01 K, NVMe 21.65 K.
+- B-tall pad/channel drop at 350 W [MODELED]: SoC 2.87 K, VRM 11.15 K, PSU 13.52 K, NVMe 8.32 K.
+- H-tall pad/channel drop at 350 W [MODELED]: SoC 3.23 K, VRM 14.30 K, PSU 6.47 K, NVMe 8.56 K.
+
+## 4. Vortex swirl and fan overlap: unbaffled vs shrouded tangential stagger
+Overlap 10.0% of disk area at the hex core corners [ASSUMED]. Unbaffled: each fan's inlet edge draws 15.0% of its neighbor's discharge (recirculation) [ASSUMED], tonal +3.0 dB per fan from blade-tip interaction [ASSUMED], branch heat mixing 15.0% [ASSUMED]. Shrouded with tangential stagger and stator vanes: no recirculation, swirl turned to static pressure at 40.0% of the exit swirl head (swirl 0.35 x tip speed) [ASSUMED], shroud loss 0.3 Pa at 60% of free flow [ASSUMED], tonal +0.5 dB, mixing 30.0% [ASSUMED].
+- Swirl pressure gain at full speed, 60 mm: tip speed 14.137 m/s, gain 5.704 Pa against Pmax 35.0 Pa (16.30%) [DERIVED].
+- Swirl pressure gain at full speed, 92 mm: tip speed 13.006 m/s, gain 4.828 Pa against Pmax 28.0 Pa (17.24%) [DERIVED].
+- Swirl pressure gain at full speed, 120 mm: tip speed 12.566 m/s, gain 4.507 Pa against Pmax 25.0 Pa (18.03%) [DERIVED].
+- Swirl pressure gain at full speed, 140 mm: tip speed 12.462 m/s, gain 4.432 Pa against Pmax 22.0 Pa (20.15%) [DERIVED].
+
+| Layout | Mode | Total flow | Hottest branch @350 W | Hottest-branch headroom @50 C | Change vs no overlap |
+|---|---|---|---|---|---|
+| A-tall | none | 68.471 L/s | 38.42 C | 604.9 W | +0.0 W |
+| A-tall | unbaffled | 58.200 L/s | 39.19 C | 577.0 W | -27.9 W |
+| A-tall | shrouded | 73.414 L/s | 34.98 C | 803.3 W | +198.4 W |
+| A-flat | none | 39.083 L/s | 43.08 C | 463.0 W | +0.0 W |
+| A-flat | unbaffled | 33.220 L/s | 44.43 C | 435.6 W | -27.4 W |
+| A-flat | shrouded | 41.782 L/s | 38.97 C | 588.9 W | +125.9 W |
+| B-tall | none | 41.797 L/s | 35.34 C | 914.0 W | +0.0 W |
+| B-tall | unbaffled | 35.527 L/s | 36.60 C | 802.8 W | -111.2 W |
+| B-tall | shrouded | 45.037 L/s | 33.71 C | 1072.0 W | +157.9 W |
+| B-flat | none | 33.164 L/s | 39.06 C | 669.8 W | +0.0 W |
+| B-flat | unbaffled | 28.189 L/s | 40.64 C | 591.4 W | -78.4 W |
+| B-flat | shrouded | 35.757 L/s | 36.64 C | 804.6 W | +134.8 W |
+| H-tall | none | 55.687 L/s | 32.86 C | 993.1 W | +0.0 W |
+| H-tall | unbaffled | 47.334 L/s | 34.24 C | 852.4 W | -140.7 W |
+| H-tall | shrouded | 60.046 L/s | 32.29 C | 1065.6 W | +72.5 W |
+| H-flat | none | 47.910 L/s | 34.18 C | 858.2 W | +0.0 W |
+| H-flat | unbaffled | 40.723 L/s | 35.80 C | 737.8 W | -120.4 W |
+| H-flat | shrouded | 51.544 L/s | 33.52 C | 919.7 W | +61.5 W |
+
+- Reading: the useful part of the overlap idea is the swirl turned into pressure by shrouds and tangential vanes and the extra mixing that pulls the hottest branch toward the average. Bare overlap recirculates air between neighbors and adds tone. Swirl that is not turned by vanes leaves the vents as lost spin.
+- Chimney (buoyancy) push over 100 mm at 25 K rise: 0.0919 Pa [DERIVED, rho g H dT/T]. Against the 13 to 25 Pa fan heads this is under 1%: the 'heat goes up' benefit of the raised back is a fan-off / idle benefit, not a full-load one.
+- Chimney (buoyancy) push over 150 mm at 25 K rise: 0.1379 Pa [DERIVED, rho g H dT/T]. Against the 13 to 25 Pa fan heads this is under 1%: the 'heat goes up' benefit of the raised back is a fan-off / idle benefit, not a full-load one.
+
+## 5. Interior wall riblets along the helical swirl path
+[PUBLISHED] Riblet drag reduction in turbulent flow: practical range about 4-8% (Walsh, NASA Langley, V-groove riblets about 8% near s+ = 15; Bechert et al. 1997, blade riblets 9.9% best case). Benefit falls with yaw: largely kept to about 15 deg misalignment and mostly gone by about 30 deg [PUBLISHED class, approximate]. Riblets do nothing in laminar flow (pipe transition near Re 2300 [PUBLISHED]).
+Model [ASSUMED]: DR(yaw) = DR0 x (1 - (yaw/30)^2) for yaw <= 30 deg, -0.25 x DR0 beyond (drag penalty). Wall friction by Blasius f = 0.316 Re^-0.25 [PUBLISHED]. Swirl decays as exp(-0.04 x/Dh) [ASSUMED].
+Branch used: A-tall BL (SoC) branch, shrouded, 10.561 L/s through 132.30 cm2, Dh 112.84 mm, axial 0.7983 m/s, residual swirl after vanes 2.7313 m/s [DERIVED].
+
+| Station x (mm) | Swirl (m/s) | Helix angle (deg) | Re | Regime | Riblet spacing for s+ 15 (mm) | DR if riblets follow helix | DR if riblets straight (streamwise) |
+|---|---|---|---|---|---|---|---|
+| 0.0 | 2.7313 | 73.71 | 20111 | turbulent | 1.461 | 4.00% to 8.00% | -1.00% to -2.00% |
+| 75.0 | 2.6596 | 73.29 | 19625 | turbulent | 1.493 | 4.00% to 8.00% | -1.00% to -2.00% |
+| 150.0 | 2.5899 | 72.87 | 19153 | turbulent | 1.525 | 4.00% to 8.00% | -1.00% to -2.00% |
+| 225.0 | 2.5219 | 72.44 | 18695 | turbulent | 1.558 | 4.00% to 8.00% | -1.00% to -2.00% |
+| 300.0 | 2.4557 | 71.99 | 18250 | turbulent | 1.591 | 4.00% to 8.00% | -1.00% to -2.00% |
+
+- Wall friction along 300 mm of wall: 0.38269 Pa against the branch loss 13.9642 Pa (fins + vent), share 2.740% [DERIVED]. Even 8% riblet reduction on that share is 0.2192% of the branch loss [DERIVED].
+- Finding: the flow is turbulent here (Re about 18,000 to 20,000) but wall friction is a small share of the branch loss, so riblets give almost nothing on pressure; the wall angle work that matters is turning the flow (vane and wall angle that follow the swirl) so swirl becomes pressure instead of lost spin. Riblets stay on the list for the faster top exhaust throat and for dust shedding, and must follow the local helix angle if used, because straight riblets at the computed helix angles lose most of the benefit.
+
+## 6. Acoustics at the front player (1 m in front, 0.3 m above the top), each layout at the slowest speed that meets 350 W dusty
+Rules [ASSUMED unless tagged]: fan level = dBA at 100% + 50 log10(speed) [PUBLISHED fan-law rule of thumb] + 10 log10(fans on that wall); directivity 10 log10(0.2 + 0.80 cos) toward the player per vent face; 1/r spreading; minimum stable speed 0.3. A raised rear riser facing forward reflects 5.0% per 10 mm of rise of the top fan's sound toward the player at 0.9 energy. The S3 front rim (15 mm above the top vent plane) is scored as a Maekawa barrier at 1000 Hz [PUBLISHED IL = 10 log10(3 + 20 N)]. Speed search requires hottest branch <= 50.0 C and every part under its limit with pads.
+
+| Layout | Mode | Speed needed | Total flow at that speed | SPL at player, flat top vent | Loudest contributor |
+|---|---|---|---|---|---|
+| BASE | none | 0.9043 | 11.934 L/s | 17.33 dBA | 200 mm via 5 walls 17.33 dBA |
+| A-tall | none | 0.5367 | 36.751 L/s | 18.98 dBA | F 92 mm 14.66 dBA |
+| A-tall | unbaffled | 0.5675 | 33.026 L/s | 22.31 dBA | F 92 mm 15.87 dBA |
+| A-tall | shrouded | 0.3991 | 29.298 L/s | 12.87 dBA | F 92 mm 8.23 dBA |
+| A-tall | shrouded + zoned (cool faces at 0.6x speed) | 0.3736 | 23.868 L/s | 9.46 dBA | F 92 mm 6.79 dBA |
+| A-flat | none | 0.7233 | 28.268 L/s | 28.89 dBA | F 60 mm 25.20 dBA |
+| A-flat | unbaffled | 0.7772 | 25.819 L/s | 32.41 dBA | F 60 mm 26.76 dBA |
+| A-flat | shrouded | 0.5588 | 23.347 L/s | 23.58 dBA | F 60 mm 19.59 dBA |
+| A-flat | shrouded + zoned (cool faces at 0.6x speed) | 0.5769 | 18.153 L/s | 21.76 dBA | F 60 mm 20.29 dBA |
+| B-tall | none | 0.4137 | 17.291 L/s | 13.18 dBA | F 92 mm 9.01 dBA |
+| B-tall | unbaffled | 0.4641 | 16.487 L/s | 17.76 dBA | F 92 mm 11.50 dBA |
+| B-tall | shrouded | 0.3484 | 15.689 L/s | 9.77 dBA | F 92 mm 5.27 dBA |
+| B-flat | none | 0.5623 | 18.648 L/s | 25.52 dBA | F 60 mm 19.73 dBA |
+| B-flat | unbaffled | 0.6258 | 17.640 L/s | 30.23 dBA | FR 60 mm x2 24.68 dBA |
+| B-flat | shrouded | 0.4754 | 16.998 L/s | 22.24 dBA | FR 60 mm x2 16.21 dBA |
+| H-tall | none | 0.3227 | 17.972 L/s | 5.77 dBA | F 92 mm 3.61 dBA |
+| H-tall | unbaffled | 0.3796 | 17.970 L/s | 10.72 dBA | F 92 mm 7.14 dBA |
+| H-tall | shrouded | 0.3000 | 18.014 L/s | 4.38 dBA | F 92 mm 2.03 dBA |
+| H-flat | none | 0.6535 | 31.311 L/s | 25.91 dBA | F 60 mm 22.99 dBA |
+| H-flat | unbaffled | 0.7689 | 31.310 L/s | 31.16 dBA | F 60 mm 26.52 dBA |
+| H-flat | shrouded | 0.6070 | 31.288 L/s | 24.55 dBA | F 60 mm 21.39 dBA |
+
+- The inverted front intake fan points straight at the player. Same layouts with that intake behind a lined 90 deg bend (6.0 dB insertion loss [ASSUMED]):
+  - A-tall shrouded: 12.87 dBA -> 11.58 dBA [MODELED].
+  - B-tall shrouded: 9.77 dBA -> 8.42 dBA [MODELED].
+  - H-tall shrouded: 4.38 dBA -> 1.90 dBA [MODELED].
+  - A-flat shrouded: 23.58 dBA -> 22.04 dBA [MODELED].
+  - B-flat shrouded: 22.24 dBA -> 21.37 dBA [MODELED].
+  - H-flat shrouded: 24.55 dBA -> 22.61 dBA [MODELED].
+
+### 6.1 Shell shape and top-vent placement (Hybrid flatter at its shrouded speed, and Hybrid taller)
+| Layout | Shell | Top vent placement | SPL at player | Top fan contribution |
+|---|---|---|---|---|
+| H-flat | S1 flat (locked 125.76 mm) | flat top | 24.55 dBA | 12.14 dBA |
+| H-flat | S2 rear-only amphitheater (3 x 10 mm steps) | flat top | 24.57 dBA | 13.46 dBA |
+| H-flat | S2 rear-only amphitheater (3 x 10 mm steps) | on rear slope | 24.61 dBA | 13.91 dBA |
+| H-flat | S2 rear-only amphitheater (3 x 10 mm steps) | on step riser | 24.76 dBA | 15.46 dBA |
+| H-flat | S2 rear-only amphitheater (3 x 10 mm steps) | on tread, 45 deg rearward louvers | 24.34 dBA | 8.58 dBA |
+| H-flat | S3 all sides raised, rear higher | flat top | 24.54 dBA | 12.85 dBA |
+| H-flat | S3 all sides raised, rear higher | on rear slope | 24.54 dBA | 12.89 dBA |
+| H-flat | S3 all sides raised, rear higher | on step riser | 24.78 dBA | 15.47 dBA |
+| H-flat | S3 all sides raised, rear higher | on tread, 45 deg rearward louvers | 24.35 dBA | 8.59 dBA |
+| H-flat | S4 taller uniform (155.76 mm) | flat top | 24.51 dBA | 12.14 dBA |
+| H-flat | S5 taller + rear amphitheater | flat top | 24.53 dBA | 13.46 dBA |
+| H-flat | S5 taller + rear amphitheater | on rear slope | 24.56 dBA | 13.91 dBA |
+| H-flat | S5 taller + rear amphitheater | on step riser | 24.72 dBA | 15.46 dBA |
+| H-flat | S5 taller + rear amphitheater | on tread, 45 deg rearward louvers | 24.29 dBA | 8.58 dBA |
+| H-tall | S4 taller uniform (155.76 mm) | flat top | 4.38 dBA | -4.17 dBA |
+| H-tall | S5 taller + rear amphitheater | flat top | 4.52 dBA | -2.84 dBA |
+| H-tall | S5 taller + rear amphitheater | on rear slope | 4.60 dBA | -2.39 dBA |
+| H-tall | S5 taller + rear amphitheater | on step riser | 4.96 dBA | -0.84 dBA |
+| H-tall | S5 taller + rear amphitheater | on tread, 45 deg rearward louvers | 3.94 dBA | -7.73 dBA |
+| A-flat | S1 flat (locked 125.76 mm) | flat top | 23.58 dBA | nan dBA |
+| A-flat | S2 rear-only amphitheater (3 x 10 mm steps) | flat top | 23.49 dBA | nan dBA |
+| A-flat | S2 rear-only amphitheater (3 x 10 mm steps) | on rear slope | 23.49 dBA | nan dBA |
+| A-flat | S2 rear-only amphitheater (3 x 10 mm steps) | on step riser | 23.49 dBA | nan dBA |
+| A-flat | S2 rear-only amphitheater (3 x 10 mm steps) | on tread, 45 deg rearward louvers | 23.49 dBA | nan dBA |
+| A-flat | S3 all sides raised, rear higher | flat top | 23.51 dBA | nan dBA |
+| A-flat | S3 all sides raised, rear higher | on rear slope | 23.51 dBA | nan dBA |
+| A-flat | S3 all sides raised, rear higher | on step riser | 23.51 dBA | nan dBA |
+| A-flat | S3 all sides raised, rear higher | on tread, 45 deg rearward louvers | 23.51 dBA | nan dBA |
+| A-flat | S4 taller uniform (155.76 mm) | flat top | 23.53 dBA | nan dBA |
+| A-flat | S5 taller + rear amphitheater | flat top | 23.44 dBA | nan dBA |
+| A-flat | S5 taller + rear amphitheater | on rear slope | 23.44 dBA | nan dBA |
+| A-flat | S5 taller + rear amphitheater | on step riser | 23.44 dBA | nan dBA |
+| A-flat | S5 taller + rear amphitheater | on tread, 45 deg rearward louvers | 23.44 dBA | nan dBA |
+| B-flat | S1 flat (locked 125.76 mm) | flat top | 22.24 dBA | 6.83 dBA |
+| B-flat | S2 rear-only amphitheater (3 x 10 mm steps) | flat top | 22.20 dBA | 8.15 dBA |
+| B-flat | S2 rear-only amphitheater (3 x 10 mm steps) | on rear slope | 22.22 dBA | 8.61 dBA |
+| B-flat | S2 rear-only amphitheater (3 x 10 mm steps) | on step riser | 22.30 dBA | 10.15 dBA |
+| B-flat | S2 rear-only amphitheater (3 x 10 mm steps) | on tread, 45 deg rearward louvers | 22.09 dBA | 3.27 dBA |
+| B-flat | S3 all sides raised, rear higher | flat top | 22.20 dBA | 7.55 dBA |
+| B-flat | S3 all sides raised, rear higher | on rear slope | 22.20 dBA | 7.58 dBA |
+| B-flat | S3 all sides raised, rear higher | on step riser | 22.32 dBA | 10.17 dBA |
+| B-flat | S3 all sides raised, rear higher | on tread, 45 deg rearward louvers | 22.11 dBA | 3.28 dBA |
+| B-flat | S4 taller uniform (155.76 mm) | flat top | 22.20 dBA | 6.83 dBA |
+| B-flat | S5 taller + rear amphitheater | flat top | 22.16 dBA | 8.15 dBA |
+| B-flat | S5 taller + rear amphitheater | on rear slope | 22.18 dBA | 8.61 dBA |
+| B-flat | S5 taller + rear amphitheater | on step riser | 22.26 dBA | 10.15 dBA |
+| B-flat | S5 taller + rear amphitheater | on tread, 45 deg rearward louvers | 22.04 dBA | 3.27 dBA |
+
+- Reading: a slope or step riser that rises toward the back faces the front player, so vents placed on it aim exhaust and noise forward. The raised back half helps when its openings are on the rear walls and on treads with rearward louvers, and when the rear wall adds vent area facing away from the player. A front rim (S3) only blocks the top fan if it rises above the line from the top vent to the player's ear.
+- S3 rim check [DERIVED]: line from the top vent to the ear passes 42.79 mm above the top plane at the front edge; a 15.0 mm rim gives Fresnel N -15.3811, insertion loss 0.00 dB. The rim must exceed 42.79 mm to start blocking.
+
+### 6.2 Many small fans vs fewer large fans (same layout, same targets)
+| Variant | Speed needed | SPL at player (shrouded, flat top) |
+|---|---|---|
+| B-tall, 5 x 92 mm perimeter (as built) | 0.3484 | 9.77 dBA |
+| B-tall, 5 x 80 mm perimeter | 0.3492 | 10.39 dBA |
+| B-tall, 5 walls x 2 x 60 mm | 0.3272 | 13.41 dBA |
+| H-tall, 140 mm top + 3 x 92 mm rear (as built) | 0.3000 | 4.38 dBA |
+| H-tall, 120 mm top + 3 x 92 mm rear | 0.3000 | 4.54 dBA |
+| H-tall, 140 mm top + 3 x 80 mm rear | 0.3226 | 6.26 dBA |
+| A-tall, 92 mm faces (as built) | 0.3991 | 12.87 dBA |
+| A-tall, 80 mm faces | 0.4190 | 14.80 dBA |
+- A 5 x 120 mm perimeter for Layout B needs a 124.00 mm wall zone; the tallest shell here gives 100.50 mm at the front-half walls, so it does not fit [DERIVED].
+
+## 7. Packaging: internal volume, largest single PCB, fin area
+Inner hex area 725.32 cm2 (flat-to-flat 289.4 mm, side 167.09 mm) [DERIVED]. Inner height = outer - 5.0 mm [ASSUMED]. Reserved: front tech zone 45.0 mm deep, wall air gap 15.0 mm, Layout A core + 20.0 mm discharge gap, perimeter fan band 25.0 mm + gap on fan walls [ASSUMED].
+
+| Shell | Inner volume |
+|---|---|
+| S1 flat (locked 125.76 mm) | 8771.0 cm3 (+0.00% vs S1) |
+| S2 rear-only amphitheater (3 x 10 mm steps) | 9448.6 cm3 (+7.73% vs S1) |
+| S3 all sides raised, rear higher | 10199.3 cm3 (+16.28% vs S1) |
+| S4 taller uniform (155.76 mm) | 10950.0 cm3 (+24.84% vs S1) |
+| S5 taller + rear amphitheater | 11627.6 cm3 (+32.57% vs S1) |
+
+| Layout (own shell) | Largest single rectangular PCB | Share of inner hex | Fan + air reserve volume | Volume left for parts | Hot fin area |
+|---|---|---|---|---|---|
+| BASE (S1) | 486.0 cm2 (prior study share 0.67) | 0.6700 | 1200.0 cm3 | 6138.7 cm3 | 0.2256 m2 |
+| A-tall (S4) | 63.0 cm2 | 0.0869 | 3537.6 cm3 | 5754.5 cm3 | 0.4763 m2 |
+| A-flat (S1) | 147.8 cm2 | 0.2038 | 1261.3 cm3 | 6077.4 cm3 | 0.3251 m2 |
+| B-tall (S4) | 257.4 cm2 | 0.3549 | 3976.9 cm3 | 5315.2 cm3 | 0.2714 m2 |
+| B-flat (S1) | 257.4 cm2 | 0.3549 | 2974.4 cm3 | 4364.3 cm3 | 0.1583 m2 |
+| H-tall (S4) | 277.7 cm2 | 0.3828 | 2633.5 cm3 | 6658.5 cm3 | 0.2714 m2 |
+| H-flat (S1) | 277.7 cm2 | 0.3828 | 2032.0 cm3 | 5306.7 cm3 | 0.1583 m2 |
+- Layout A splits the board into a ring around the core (largest single board is a perimeter strip); Layouts B and Hybrid keep one center board under the hot core, which also shortens SoC-to-VRM-to-memory traces.
+
+## 8. Slide-out, fully detachable charger tray
+Tray envelope [ASSUMED]: 100.0 x 110.0 x 9.0 mm (pad 90 x 90 x 6 mm, rails 1.5 mm, pogo dock contacts at the inner end, USB-C tether socket at the outer end). Underside hex dust filter disk 140.0 mm diameter centered under the core [ASSUMED]. Clearance target 5.0 mm [ASSUMED].
+
+| Insertion face | Layout A core center (y = -16.56 mm) | Layout B / Hybrid core center (y = 10.00 mm) |
+|---|---|---|
+| F | -51.86 mm | -25.30 mm |
+| FL | -43.57 mm | -30.28 mm |
+| FR | -43.57 mm | -30.28 mm |
+| BL | -27.01 mm | -40.28 mm |
+| BR | -27.01 mm | -40.28 mm |
+| B | -18.74 mm | -45.30 mm |
+- Negative means the tray footprint overlaps the filter disk in plan. A floor-pocket tray over the filter blocks intake; a tray in the foot gap under the filter blocks the underside air path. Pick a face with positive clearance, or move the filter.
+- Best insertion face for Layout B / Hybrid: F (-25.30 mm) [DERIVED]. Front-face insertion overlaps by -25.30 mm (B) and -51.86 mm (A).
+
+Detached pad temperature beside the player (room 25.0 C, both faces in still air) [ASSUMED Qi transmitter efficiency 0.75, half of the loss in the pad, h = 8.0 W/m2K natural convection, PUBLISHED range 5-10 W/m2K]; Qi profiles 5 W BPP and 15 W EPP [PUBLISHED, WPC]:
+- 5.0 W out: pad loss 0.8333 W, surface 29.73 C (inside the 38.0 C pad target) [MODELED]; prior on-top result at 15 W was 52.26 C.
+- 7.5 W out: pad loss 1.2500 W, surface 32.10 C (inside the 38.0 C pad target) [MODELED]; prior on-top result at 15 W was 52.26 C.
+- 10.0 W out: pad loss 1.6667 W, surface 34.47 C (inside the 38.0 C pad target) [MODELED]; prior on-top result at 15 W was 52.26 C.
+- 15.0 W out: pad loss 2.5000 W, surface 39.20 C (outside the 38.0 C pad target) [MODELED]; prior on-top result at 15 W was 52.26 C.
+- Buffer battery: one 15 W hour of charging draws 20.00 Wh [DERIVED]; a thin tray cell of 3.7 V x 1.0 Ah = 3.70 Wh [ASSUMED] gives 11.10 min at 15 W, so the USB-C tether is the main power path and the cell only bridges a move.
+- Thermal effect on the console: the top face no longer carries the 3.0 to 6.0 mm aerogel barrier, so the full top area is open for the top exhaust fan, and the center plenum regains that 3.0 to 6.0 mm [DERIVED from prior loop].
+
+## 9. Head-to-head summary
+| Layout | Hottest-branch headroom @50 C (no overlap) | Same with shrouded vortex | Headroom @55 C | SPL at player (shrouded, slowest passing speed) | Largest PCB share | SoC at 500 W with pads |
+|---|---|---|---|---|---|---|
+| BASE | 387.4 W | 387.4 W | 464.9 W | 17.33 dBA | 0.6700 | 109.84 C |
+| A-tall | 604.9 W | 803.3 W | 714.9 W | 12.87 dBA | 0.0869 | 89.72 C |
+| A-flat | 463.0 W | 588.9 W | 544.6 W | 23.58 dBA | 0.2038 | 101.84 C |
+| B-tall | 914.0 W | 1072.0 W | 1106.4 W | 9.77 dBA | 0.3549 | 82.82 C |
+| B-flat | 669.8 W | 804.6 W | 815.9 W | 22.24 dBA | 0.3549 | 104.75 C |
+| H-tall | 993.1 W | 1065.6 W | 1180.6 W | 4.38 dBA | 0.3828 | 89.96 C |
+| H-flat | 858.2 W | 919.7 W | 1018.8 W | 24.55 dBA | 0.3828 | 113.03 C |
+
+## Leftovers to watch (near-misses with exact gaps)
+- Layout A flatter: 60 mm side fans fit the 70.50 mm zone with +6.50 mm; the inverted front fan and the top fan cannot grow without a taller zone.
+- Layout B and Hybrid flatter: 35 mm radial fin + 25 mm top fan + 10 mm gap stack against the 70.50 mm zone leaves +0.50 mm (near-miss).
+- Taller shells (155.76 mm and up) exceed the 150.0 mm shelf by 5.76 mm or more; taller variants need a shelf note or a lower stack.
+- Riblets: wall friction is 2.740% of the A-tall SoC branch loss, so a 4-8% riblet gain is 0.1096% to 0.2192% of branch loss; recheck in the top exhaust throat at full speed where Re is highest.
+- S3 front rim: 15.0 mm against 42.79 mm needed to break line of sight from the top vent to the player's ear (gap 27.79 mm).
+- Detached pad at 15.0 W: 39.20 C, 1.20 K over the 38.0 C target; a thin aluminum spreader plate or phone-side airflow may close it.
+
+## Prototype bench checks
+- Measure real P-Q curves and dBA for the 60, 80, 92, 120, 140 mm candidates at 30-100% PWM; replace every [ASSUMED] fan value.
+- Build the 3D hex core in two versions (bare overlap and shrouded with tangential vanes); measure net flow with a flow box, smoke-trace recirculation at the corners, and record tonal peaks at blade-pass harmonics.
+- Measure dense fin stack pressure drop and h at 0.5-3 m/s for the perimeter stacks (Layout A) and the radial ring (Layout B / Hybrid).
+- Thermocouple the SoC lid, VRM, PSU hotspot and NVMe with and without underside pads and channels at 350 W, 420 W, 500 W, clean and with 30% filter loading.
+- Sound meter at 1 m in front at seated ear height: flat vs stepped rear vs all-sides raised shells, top vent flat vs rear tread with rearward louvers, front intake straight vs lined bend.
+- Print riblet wall coupons at the computed spacing and helix angles; test in the top exhaust throat where Re is highest.
+- Charger tray: slide-cycle the rails and pogo dock (10,000 cycles), check filter clearance in the chosen face, and log detached pad temperature with real phones at 5, 7.5, 10 and 15 W.
+

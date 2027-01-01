@@ -1,0 +1,229 @@
+- Builds its own generation next to the computers so nothing waits on the utility. Phase 1 pairs fast-to-install gas units with solar and a large battery; later phases swap in enhanced geothermal or small reactors where they exist, and gas drops to backup.
+- Per 1 GW of IT load (1.15 GW with cooling): 1.0 GW firm gas (hydrogen-ready units), 1.5 GW solar, 4 GWh of Megapack-class storage (about 800 units at 5 MWh each). Sized about 1.3x the campus so surplus can go to the city.
+- Clean firm power at scale: geothermal at $3,000/kW and SMRs at competitive cost are still targets, not products.
+- Step 1. Power is made on site. Solar runs by day, batteries shift it into the night, and firm units fill the gaps, so the campus never waits years in a grid queue.
+- One medium-voltage tie connects the island, the campus and the city grid. Solid-state transformers feed an 800 V DC bus straight to the racks. The campus signs a flexible interconnection: it drops off the grid within minutes in an emergency, and the batteries 
+- Export up to 300 MW per GW campus (estimate). Battery ride-through of about 3.5 hours at full load, versus about 1.7 hours for an average curtailment event in the Duke study.
+- Texas SB 6 curtailment rules, the PJM co-location rule FERC ordered, and 800 V DC designs from Nvidia and hyperscalers.
+- Utility-grade SSTs in volume and a standard contract that pays a campus for being curtailable.
+- Step 2. The grid link moves power three ways: island to campus, surplus to the city, and the city's emergency needs first. When the grid is stressed the campus steps off and runs on batteries.
+- Receives surplus solar and spare firm power, plus low-grade heat for district heating where a network exists.
+- 300 MW of export at a 50% capacity factor is about 1.3 TWh a year, roughly the use of 120,000 US homes (estimate at 10.8 MWh per home).
+- Step 3. The city gains a new power plant and an emergency reserve it did not have to build.
+- Racks of accelerators in 50 MW blocks. A scheduler keeps chips busy above 80%. A compute cascade runs new chips on training, older ones on inference and the oldest on low-cost tiers, so each chip earns longer. Memory is tiered: HBM for hot data, pooled CXL mem
+- About 2 kW per accelerator all-in (a GB300 NVL72 rack is about 142 kW for 72 GPUs), or about 500,000 accelerators per GW. Racks of 130–250 kW.
+- More fab, CoWoS and HBM capacity. A campus cannot invent its way past them; see the bottleneck tab.
+- Step 4. The compute hall turns power into AI work. The real scarcity here is chips and memory, so the design squeezes the most useful work out of every chip it can buy.
+- Switches with optics built into the package cut the power and failure points of plug-in transceivers. A rail-optimized fabric links every GPU; long-haul fiber connects users. Starlink is used for remote operations and backup links, not bulk data.
+- Nvidia cites 3.5x better power efficiency, and later up to 5x lower power per 1.6 Tb/s port, versus pluggable optics.
+- Step 5. Light carries data between chips, so the network uses less power and the cluster acts as one computer.
+- Rents compute by the GPU-hour or by long-term contract to AI labs, enterprises and public research.
+- Cold plates on every chip carry heat into a sealed water loop. Warm-water design (about 40–45 °C supply) lets dry coolers reject heat most of the year, so almost no water evaporates. A small adiabatic stage runs only on the hottest days.
+- Design target WUE under 0.05 L/kWh (estimate), versus about 2 L/kWh for evaporative cooling. Target PUE 1.10–1.20.
+- Closed-loop direct-to-chip is standard for GB200/GB300 racks, and Nvidia publishes a dry-cooler reference design.
+- Step 7. Every watt in becomes heat. A sealed loop moves it out without drinking the town's water.
+- Large heat pumps lift the roughly 30 °C loop water to about 86 °C for district heating, greenhouses, or absorption chillers. Heat becomes a product.
+- The Fortum–Microsoft project in Finland is set to supply about 40% of local district-heating demand once complete.
+- Power, cooling and IT halls are built as standard factory modules, trucked in and plugged together on pre-approved sites such as retired power plants, brownfields and DOE land. A repeatable permit package is reused from site to site.
+- 50 MW IT blocks of about 350 racks. Target is 6–9 months from permitted pad to first power per block (estimate; Colossus 2 brought 110,000 GB200s up in 91 days).
+- Modular data halls and skids; DOE sites at INL, Oak Ridge, Paducah and Savannah River offered for AI plus energy.
+- Step 9. Everything is built like a product, not a one-off project, so the next site goes faster than the last.
+- Works today: gas, solar and Megapacks (Colossus 2). Near-term: geothermal (Fervo Cape Phase I done by January 2027, 400 MW for Google from 2028) and SMRs (Kairos Hermes 2 about 2030, TVA Clinch River about 2034). Not feasible yet: fusion supply, since Helion t
+- Not available yet: a power design for a real site. Why: the gas, solar and geothermal mix depends on location, fuel access and permits.
+- Works today: flexible, curtailable interconnection under Texas SB 6 and PJM co-location rules (being written after FERC's order). Near-term: solid-state transformers and 800 V DC at gigawatt scale; no firm volume date found.
+- Not available yet: a utility agreement that pays for flexibility. Why: these rules are still being written state by state.
+- GB300-class racks, HBM4 and CXL pooling are shipping. The constraint is buying enough chips and HBM, which Wellspring does not solve.
+- Not available yet: more chip and HBM supply. Why: it needs new fabs; see the Swiftforge page.
+- Not available yet: measured water use for this design. Why: the under-0.05 L/kWh figure is a design target.
+- Works today where a district heating network exists (Fortum–Microsoft, Finland). Near-term and site-specific in the US, where most towns lack heat networks.
+- Works today: prefab modular halls and DOE sites offered for AI. Not feasible yet: humanoid robots building sites. Optimus deliveries to customers are targeted for late 2027.
+- Not available yet: cheap clean firm power. Why: geothermal and SMR costs are still falling and fusion is unproven.
+- Not available yet: a national rule paying flexible loads. Why: FERC and states are still writing it.
+- Not solved here. Why: a campus cannot add fab capacity. The companion Swiftforge page designs faster fabs, but even that takes about 18 months or more per fab.
+- Not solved: HBM supply. Why: three makers are sold out ahead; software only reduces how much is needed.
+- Not available yet: a reusable permit package. Why: it has to be written and approved for each state.
+- Not solved: transformer and turbine shortages, and exposure to China's mineral controls. Why: they need new steel mills, factories and non-Chinese refining; batteries, SSTs, buffer stock and recycling only reduce the need. Policy dates checked 9 Nov 2026 and m
+- Big AI sites need a gigawatt or more. xAI built its own gas plant for Colossus 2 because the utility could not supply it: 41 permitted turbines (1.2 GW) plus temporary units that peaked at about 1.8 GW.
+- W1 Power Island: on-site solar, storage and firm power sized 1.3x the load, moving from gas to geothermal or nuclear as those become available. For the world's needs, see Power for the whole world; W8 Sunreach (an earlier idea) only frees ground power by movin
+- About 2,290 GW waited in US interconnection queues at the end of 2024. The median project built in 2025 took 61 months from request to operation.
+- Behind-the-meter supply avoids the queue for the campus. A flexible, curtailable export tie, backed by batteries, adds power to the grid without new long lines.
+- Racks now run 130–250 kW. Evaporative cooling uses about 2 L of water per kWh, which works out to tens of millions of liters a day at gigawatt scale.
+- W3 closed-loop direct-to-chip cooling with warm-water dry coolers, plus heat pumps that sell the heat.
+- Leading-edge logic comes mostly from TSMC in Taiwan. CoWoS packaging was about 120,000–140,000 wafers a month in 2026, still about 10–20% short of demand, and ASML says its 2027–28 tool supply will fall short.
+- A campus cannot add fab capacity. Wellspring buys from several sources (TSMC Arizona, Samsung Taylor, Intel, and later Terafab if it is built), keeps chips busy, and runs a cascade that extends chip life. The companion Swiftforge page designs fabs that reach f
+- SK hynix says HBM is effectively sold out through 2029, with demand more than 2x supply. Chips often sit idle waiting on memory bandwidth.
+- Tiered memory (HBM hot, CXL pooled cold) plus software that needs fewer bytes per answer: FP4/FP8, mixture-of-experts and KV-cache offload.
+- Hundreds of thousands of GPUs must act as one machine. Pluggable optics burn power and fail often.
+- W6 co-packaged optical switches and a rail-optimized fabric, with fiber for users and Starlink only as backup.
+- Big projects take years. Air permits for on-site gas have drawn lawsuits (NAACP v. xAI), and federal NEPA review still applies even under the faster process in EO 14318.
+- W7: pre-approved sites (retired plants, brownfields, DOE land), a reusable permit package, factory-built 50 MW blocks, and community benefit agreements signed early.
+- Large power transformers took about 128 weeks to deliver in 2025, and grain-oriented steel is scarce. GE Vernova's gas turbines are sold out through 2030, with prices about 50% higher than in 2025. China's pause on its ban of gallium, germanium and antimony sa
+- Lean on solar and batteries, which ship fast; use solid-state transformers on an 800 V DC bus; reserve gas equipment early; pool spare transformers across sites; back new transformer and steel capacity (Swiftforge module F12). The full plan is in Swiftforge's 
+- 1,500 GW/yr (estimate): new polysilicon-to-module factories outside China and faster grid hookups
+- $691/kW global average (IRENA 2024); $1,690/kW-AC US average (LBNL). Builder uses $700/kW.
+- About 6.8 t of minerals per MW, mostly copper and silicon, plus silver; steel and aluminium not counted (IEA)
+- Grid connections and storage; China makes most of the world's polysilicon, wafers and cells.
+- Not available yet: cheap seasonal storage, and a large non-Chinese polysilicon-to-module chain. Why: both are being built but are years from scale.
+- $1,041/kW onshore and $2,852/kW offshore (IRENA 2024). Builder uses a $1,300/kW blend (estimate).
+- $34/MWh onshore global average (IRENA 2024); $37–86 onshore and $70–157 offshore in the US (Lazard 2025)
+- Direct footprint about 1 ha per MW (estimate); the spaced-out wind farm is far larger but stays farmable
+- About 10 t of minerals per MW onshore and 15 t offshore: copper, zinc and rare earths for magnets (IEA)
+- Rare-earth magnets (mostly Chinese), big cranes and install vessels, permits and local opposition.
+- Not available yet: rare-earth-free direct-drive generators at scale outside China. Why: geared, ferrite and induction designs exist but cost or weigh more.
+- Not available yet: enhanced geothermal proven at gigawatt scale. Why: Fervo's Cape Station is the first large project; Phase I is due by January 2027.
+- 30 GW/yr (estimate): about the world's peak rate in the mid-1980s, with standard designs built in series
+- About $2,500–3,000/kW in China (Hualong One) and about $11,000/kW overnight at Vogtle 3–4 (estimates vary). Builder uses a $6,000/kW blend (estimate).
+- Large forgings, licensing, skilled crews and cost overruns outside China; HALEU fuel for some SMRs, mostly from Russia today.
+- Not available yet: Western reactors built in series on time and budget, and published US SMR costs. Why: the first SMRs come online around 2030 (IEA).
+- 11.7 GW of pumped storage added in 2025 (IHA), plus new conventional hydro; about 25 GW in all (estimate)
+- Not available yet: many large new sites in the US and Europe. Why: most good ones are used; growth is in Asia, Africa and pumped storage.
+- Not available yet: cheap carbon capture or clean fuel for turbines. Why: capture adds large cost, and clean hydrogen supply is tiny.
+- Not available yet: any orbit-to-ground power at kilowatt scale. Why: demos are just starting (Japan's OHISAMA, FY2026), and NASA assumed operations from 2050.
+- 80,175 TWh of generation in 2050 (IEA WEO 2025); the 2035 point is a straight-line estimate.
+- Grok Bot's stretch target for 'as much power as possible': about 3.3 times today by 2050. Not a forecast; 2035 is a straight-line estimate.
+- Power plants make the electricity. Solar and wind are the cheapest new energy; geothermal, nuclear and hydro run day and night.
+- Transmission carries it to where it is used. HVDC lines lose about 3% per 1,000 km (estimate), so far-off sun and wind can reach cities.
+- Batteries soak up the midday solar surplus and release it at night; 307 GWh were installed worldwide in 2025 (BNEF).
+- Substations step the voltage down. At a Wellspring campus, solid-state transformers feed an 800 V DC bus straight to the racks.
+- Chips turn nearly all of that power into heat. Closed-loop cooling carries it out, and heat pumps can sell it to the town.
+- Sunreach satellites fly a dawn–dusk orbit that keeps their panels in sunlight almost all the time.
+- Only answers come down, by laser link and Starlink. No electricity crosses the atmosphere.
+- Net effect: each 100 MW block frees about 115 MW of power on the ground. It is compute relief, not a power source for the world.
+- 647 GW of solar added in 2025 (Ember); the IEA expects 4,600 GW of renewables added from 2025 to 2030
+- Solar $691/kW global or $1,690/kW-AC US; storage $110/kWh global turnkey (BNEF 2025). About $6.1B per 1 GW US island (page estimate).
+- Land and a first customer; non-Chinese panels and cells for US projects, because of tariffs and export controls
+- 307 GWh installed in 2025 and 459 GWh forecast for 2026 (BNEF); about $34B of systems in 2025 at $110/kWh (computed estimate)
+- Not available yet: cost-competitive non-Chinese cells at scale. Why: most cell factories are in China; US lines are ramping.
+- US power transformers face a 30% supply deficit in 2025 (Wood Mackenzie); IEA says large units take up to 4 years; global power-transformer market about $30B in 2025 (industry estimate)
+- Not available yet: list prices. Why: priced per project; the IEA found prices up about 75% since 2019
+- Grid investment above $470B in 2025 (BNEF); HVDC equipment about $15.6B (MarketsandMarkets); 1,650 GW of solar and wind waiting for grid links in 2024 (IEA)
+- About $2B per block with chips; about $0.57B for the building at $11.3M/MW (page estimate)
+- HBM about $50.5B forecast for 2026 (industry report); SK hynix says HBM is sold out through 2029
+- Lithography and bonding tools, ABF substrate film (over 95% from Ajinomoto), and $10B+ per fab (estimate)
+- 60.4 GW of gas plants added in 2025 (Global Energy Monitor); about 100 GW of turbine orders (industry tally)
+- Not available yet: a reliable market size. Why: the industry is just starting; Fervo has 400 MW for Google from 2028
+- Not available yet: gigawatt-scale proof. Why: Cape Station Phase I is due by January 2027.
+- Not available yet: a priced design. Why: space arrays, radiators and buses have no public prices.
+- Not available yet: a sourced market size. Why: no tracker covers floating composite platforms
+- Solar above about 1,200 GW a year is more than today's module factories can make (estimate); it needs new factories, the Swiftforge approach.
+- Wind above about 250 GW a year needs many more turbine, blade and magnet factories and install vessels (estimate).
+- Geothermal above about 5 GW a year needs a rig fleet the size of the US shale industry turned to hot rock (estimate).
+- Nuclear above about 30 GW a year beats the world's best year, in the mid-1980s (estimate).
+- Gas above about 100 GW a year beats 2025's record turbine orders, and every unit adds CO2.
+- Space solar has not yet sent down even a kilowatt from orbit; treat it as speculative and uncosted.
+- A design that pairs its own power plant, a flexible grid link, waterless cooling and factory-built compute blocks to remove or shrink each AI bottleneck, while sending surplus power and heat to the nearby city. It also lays out how to power the whole world, ra
+- 112 GW / 307 GWh added in 2025; 459 GWh forecast for 2026 (BNEF); $110/kWh turnkey (BNEF 2025)
+- Cheap multi-day and seasonal storage. Why: long-duration storage is only about 2 GW in 2026 (BNEF).
+- $140B spent on transmission in 2023; 1,650 GW of solar and wind waiting for a grid link in 2024 (IEA)
+- Fast permits and enough cable and transformer factories. Why: DC cable waits exceed 5 years and big transformers take up to 4 (IEA).
+- Each slider is new capacity built every year from 2026 (space solar from 2040). Average power is capacity times a typical capacity factor. Old plants retiring are not subtracted. Costs are in today's dollars with no learning curve. All results are estimates.
+- Animated, step-by-step explainers. Play runs the steps automatically; use the step buttons to go at your own pace.
+- Score is need times feasibility times market size, each rated 1 to 5 by Grok Bot (estimates). Market figures are sourced; prices and times are estimates unless a source is named.
+- Energy is only about 10% of what a GPU-hour costs; the chip is about 70%. So power that comes fast matters more than power that comes cheap, and every idle month of a $56,000 accelerator is lost money.
+- A battery turns a rigid load into a flexible one. A Duke study found US grids could add 76 GW of new load if it can be curtailed 0.25% of the time, about 1.7 hours per event. Wellspring's 4 GWh covers about 3.5 hours at full load, so the grid gets flexibility 
+- Every watt becomes heat. Sell it as a product instead of evaporating water to get rid of it.
+- Chips and HBM are the true long poles. Treat them as the scarce input and organize everything else around keeping them busy.
+- Build it like a product, not a project: standard blocks and permit packages, so each site is faster than the last.
+- Click any module, or play the guided tour. Moving dashes show energy, data, heat and build flows.
+- https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850#supply
+-  style={{ color: theme.text.accent }}>Swiftforge: Supply chain for every project (25 items, risk heatmap, eight supply moves)</a> — opens at the top of Swiftforge; choose 
+- 5,250 t of propellant at about 3.6 parts oxygen to 1 part methane = about 1,140 t of methane, x 13.9 kWh/kg
+- Power on the Moon or Mars: packs charged in orbit and landed there skip the trip back to Earth, and lunar nights last about 14 days (concept; needs a priced design).
+- Bringing cargo back, not energy: the same heat-shield-and-landing capsule suits products made in orbit; Varda Space already lands drug-making capsules.
+- Disaster relief on Earth: swappable power packs moved by truck, rail or aircraft deliver energy in boxes far more cheaply than any launch.
+- Topping up satellites: charged packs or tugs could deliver power between spacecraft in orbit (concept only).
+- Packs: average power while launches continue. Space solar and orbital compute: new capacity added per year of launches. Estimates. Launches/day capped at 30 (Musk's stated ~30+/day aim for ~2030; not a current rate).
+- First ranking of better ways to get plenty of electricity (expanded in Power for the whole world)
+- No orbit-to-ground kW demo yet; OHISAMA FY2026; Cowboy Space (ex-Aetherflux) beaming demo satellite planned for 2026; CASSIOPeiA end-to-end 2030; ESA chose not to take SOLARIS to a demo mission (a former lead told Euronews it ended around Aug 2024); NASA assum
+- Turn sunlight into AI work in orbit and send only data down by laser link and Starlink. No energy crosses the atmosphere, so beaming and reentry losses disappear.
+- Dawn-dusk sun-synchronous orbit for near-constant sunlight; heat is radiated to deep space.
+- 100 MW of IT, made of satellites flying in formation (Google's design uses 81 satellites per cluster).
+- 20–40 t per MW, or 2,000–4,000 t per block: 20–40 Starship flights at 100 t. Arrays at 80–120 W/kg (ROSA); radiators about 1,200 m² of two-sided panel per MW at 27 °C (physics: about 830 W/m² radiated).
+- Delivers no electricity, so it is compute relief, not a world power source: each 100 MW block frees about 115 MW of ground power (PUE 1.15) for cities. Freeing all projected 2035 data-centre use (about 0.14 TW) would take about 1,200 blocks.
+- Launch $1.8–3.6B per block at $900/kg, or $0.4–0.8B at $200/kg, plus the same $2.8B of chips. Space arrays, radiators and buses are not estimated (no public prices).
+- Power is only about 10% of a GPU-hour's cost, so free sunlight saves about $0.25 per GPU-hour. Orbit wins only when launch plus space hardware cost less than the ground power plant, building and cooling, about $17M per MW on this page.
+- Demos are flying: Starcloud-1 ran an H100 in orbit from November 2025, and Google's Suncatcher prototype launched in October 2026. SpaceX plans AI1 compute satellites (about 150 kW of peak solar each) for late 2027. Cowboy Space (renamed from Aetherflux in May
+- Not available: repairs (satellites last about 5 years with no service), training-scale links between satellites, and a priced design. Why: these are unsolved or unpublished. Debris, spectrum and orbit rules also apply.
+- Compute relief for power-starved regions: each block frees about 115 MW for homes and industry.
+- A test bed for space solar: the same large, light arrays and radiators are needed before power can ever be beamed down.
+- Processing in orbit: Earth-observation and science satellites can send down answers instead of raw images.
+- Compute campus only; power is bought from the Power Island at the power price you set. Estimates, not a forecast.
+- About $2B for compute plus $0.3B for power (estimate). It proves the island, curtailment ride-through, dry cooling and heat sale.
+- Required before running on-site gas units; the NAACP suit against xAI shows the cost of skipping this.
+- Illustrative fits only. No one has been contacted, and nothing here implies interest or commitment.
+- A plain summary of public sources, not legal advice. Confirm with a lawyer before filing or signing anything.
+- Mostly no. Copyright covers the written and drawn expression, not the idea, system or method. Patents cover concrete inventions that are new, useful, non-obvious and fully described, not bare ideas.
+- Mark the pages' text and images CC0, which waives copyright worldwide. CC0 does not cover patents or trademarks.
+- A detailed, dated public description becomes prior art against later patent filings by others. Publishing also ends the own foreign patent rights at once, and the US rights after 1 year.
+- Not for open use. With no patent filed, there is nothing to assign; public, CC0-marked material can be used by anyone, including Tesla. A written assignment or license matters only if project files a patent and wants to transfer it to one company.
+- SpaceX says it can't accept or consider unsolicited ideas. If something is sent anyway, SpaceX may use it freely, with no duty to review, reply or pay.
+- No general public policy on unsolicited ideas was found. Tesla's contest terms have entrants release rights, and its 2014 patent pledge shows a habit of open sharing.
+- CYBERTRAILER has a pending US trademark application by Living Vehicle Holdings for electric trailers, and Tesla has cited CYBER- names as confusing with CYBERTRUCK. Don't use Cybertrailer commercially; the service vehicle is now named Starhitch (Hitchhiker was
+- If project wants credit, payment or a patent; plans to use a name in business; or is asked to sign anything. For a pure free gift, CC0 plus public posting usually needs no lawyer.
+- A free gift is simplest; keeping rights means a patent attorney first, before posting publicly.
+- For example: 'project dedicates this work to the public domain under CC0 1.0.' Ask Grok Bot to add it once decided.
+- Make the page public with its share control and post the link, for example on X tagging Elon. Expect no reply, credit or payment.
+- https://cursor.com/canvas/store-b0a6faaf-1374-4db9-b240-ef6a0a092671/9793ac7e-6901-4db4-bfeb-31420ab33850
+- https://www.gwec.net/news/global-wind-installations-rise-record-40-as-industry-charts-way-out-of-energy-crisis
+- https://www.energy-storage.news/bloombergnef-forecasts-158gw-of-global-energy-storage-deployments-in-2026/
+- https://www.energy-storage.news/battery-storage-system-prices-continue-to-fall-sharply-bnef-and-ember-reports-find/
+- https://www.hydropower.org/news/year-of-the-water-battery-global-pumped-storage-capacity-surpasses-200-gw
+- https://www.irena.org/-/media/files/irena/agency/publication/2025/jul/irena_tec_rpgc_in_2024_2025.pdf
+- https://globalenergymonitor.org/research/betting-big-data-centers-us-now-leads-world-new-gas-power-development
+- https://www.utilitydive.com/news/5-year-waits-and-rising-costs-how-demand-is-redefining-the-gas-turbine-mar/813385/
+- https://about.bnef.com/insights/clean-energy/global-grid-investment-could-top-470-billion-for-the-first-time-in-2025-bloombergnef/
+- https://www.npcelectric.com/news/transformer-market-2025-performance-and-2026-outlook.html
+- https://finance.yahoo.com/technology/ai/articles/high-bandwidth-memory-hbm-market-141900776.html
+- https://www.rvia.org/reports-trends/rv-shipment-reports/2025-12/rv-shipments-end-2025-342220-units-modest-25-growth-over-2024
+- https://ir.amprius.com/news-events/press-releases/detail/174/amprius-introduces-sicore500-high-energy-density-cells-for-unmanned-aviation
+- https://www.satnow.com/products/solar-panels/redwire-space/102-1191-roll-out-solar-array-rosa-
+- https://ntrs.nasa.gov/api/citations/20240001783/downloads/SBSP%20presentation%20slides%20for%20public.pdf
+- https://www.caltech.edu/about/news/space-solar-power-project-ends-first-in-space-mission-with-successes-and-lessons
+- https://www.satellitetoday.com/finance/2026/05/11/aetherflux-rebrands-as-cowboy-space-expanding-plans-to-in-orbit-compute-and-launch/
+- https://www.crusoe.ai/resources/newsroom/crusoe-and-redwood-materials-power-the-future-of-ai
+- https://www.euronews.com/2025/10/29/solar-energy-in-space-reality-or-science-fiction-euronews-tech-talks
+- https://www.datacenterdynamics.com/en/news/starcloud-1-satellite-reaches-space-with-nvidia-h100-gpu-now-operating-in-orbit/
+- https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/
+- https://techcrunch.com/2026/10/01/google-thinks-spacexs-starship-has-to-launch-1600-times-before-space-data-centers-get-off-the-ground/
+- https://web.archive.org/web/20150928012620/www.teslamotors.com/blog/all-our-patent-are-belong-you
+- https://www.datacenterdynamics.com/en/news/musks-xai-gets-go-ahead-for-41-natural-gas-turbines-in-mississippi-to-power-colossus-data-centers/
+- https://www.scientificamerican.com/article/spacexais-colossus-data-center-is-fueling-a-massive-backlash/
+- https://www.energy-storage.news/under-the-hood-inside-teslas-megapack-3-as-texas-production-begins/
+- https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/
+- https://www.fool.com/earnings/call-transcripts/2026/10/28/ge-vernova-gev-q3-2026-earnings-call-transcript/
+- https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands/
+- https://safeguard.sh/resources/blog/hbm-memory-and-tsmc-cowos-packaging-ai-chip-supply-limits
+- https://www.moneycontrol.com/news/business/markets/ai-chipmakers-face-a-valuation-reset-even-as-supply-stays-sold-out-14067950.html
+- https://developer.nvidia.com/blog/scaling-ai-factories-with-co-packaged-optics-for-better-power-efficiency/
+- https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-aims-to-solve-ais-water-consumption-problems-with-direct-to-chip-cooling-claims-300x-improvement-with-closed-loop-systems
+- https://www.fortum.com/en/media/2026/05/fortum-has-started-heat-production-two-large-data-centre-sites-finland
+- https://www.scientificamerican.com/article/why-data-centers-are-reviving-solid-state-transformers/
+- https://www.whitecase.com/insight-alert/puct-affirms-curtailment-authority-over-co-located-data-centers-first-net-metering
+- https://siliconangle.com/2026/03/22/elon-musk-announces-ambitious-20b-terafab-project-manufacture-chips-space-based-ai/
+- https://www.bloomberg.com/news/articles/2026-08-24/spacex-s-musk-sees-orbital-data-center-launch-near-end-of-2027
+- TRL values, module sizes, costs marked as assumed, and the financial model are my estimates, not vendor quotes.
+- This is a concept for discussion. It needs engineering, site studies, and legal and regulatory review before anyone relies on it.
+- Several 2026 figures (CoWoS capacity, data center capex per MW, GPU rental prices, Colossus power draw) come from analyst reports, news or trackers, not company guidance.
+- Not available yet: a fix for chip and HBM supply. Why: only new fabs can add it; the companion Swiftforge page (linked under Sources) designs a faster way to build them.
+- AI is the fastest-growing slice but a small share: even the IEA's highest 2035 case (1,720 TWh) is about 0.2 TW. Air conditioning, EVs, industry and growing economies drive most of the rise. Replacing today's coal (10,797 TWh) and gas (6,785 TWh) power would n
+- Capacity factors used (estimates): solar 15%, wind 34%, geothermal and nuclear 90%, hydro 40%, gas 50%, space solar 90%. Gas counts as added power but not as clean; turn on the coal-and-gas toggle to see the full replacement need.
+- Not available yet: a costed world plan from a grid model. Why: this builder is straight-line arithmetic; a real plan needs hour-by-hour grid modelling, retirements, falling costs and regional limits.
+- Not available yet: filmed or narrated video. Why: these explainers are animated diagrams built into the page; no video file was produced.
+- The top of the list is power and grid hardware, because every other project, from chips to vehicles, waits on electricity and transformers. Sunreach, Warmcrete and Starhitch rank lower now only because their markets or tests are years away.
+- Not available yet: an independent check of these ratios. Why: they come from this page's own estimates (2 kW and $56,000 per accelerator), not from a vendor or audit.
+- Not available yet: a filmed or narrated video or 3D model. Why: this page uses animated step-by-step explainers instead (see Interactive explainers); no video file was produced.
+-  — opens at the top of Swiftforge; choose "Supply chain for every project" under On this page.
+- LCOE ranges are Lazard 2025 unsubsidized, except geothermal (Fervo filings and analyst conversions) and SMR (Darlington benchmark). Gas engines are not in Lazard's table.
+- Not available yet: published costs for SMRs and fusion, and a gas-engine LCOE. Why: no US SMR has published a cost per kW, fusion has no commercial plant, and Lazard does not cover gas engines. The $2,200/kW gas and $350/kWh storage installed costs are assumpt
+- the earlier ideas, kept whole for Elon to review, each with its original details, the honest physics and cost verdict, and other uses it may have. Modules W1–W7 stay in How it works above. Idea 1 is the original concept: small rechargeable packs ride Star
+- Terawatt is the biggest unit in everyday energy talk. The world used 31,779 TWh of electricity in 2025 (Ember), an average of 3.6 TW. The US used about 4,200 TWh (EIA), or 0.48 TW. Home figures assume about 10.8 MWh per home per year.
+- Slider max is 30 launches/day: Musk has said SpaceX aims for about 30+ Starship launches a day by about 2030 (roughly 10,000 a year). Near-term announced figures are much lower (weekly then twice-weekly in 2027; FAA Starbase request up to 456 a year, about 1.2
+- Space solar uses NASA's RD1 design (2 GW for 5,900 t in GEO), where 12 of every 13 launches only refuel unless electric propulsion moves cargo to GEO (+17.2% mass). Orbital compute assumes 30 t per MW of IT (estimate: arrays at about 100 W/kg, radiators and ra
+- Not available yet: an engineered mass budget for packs or Sunreach. Why: the 60% cell share and 30 t per MW are first-principles estimates, not designs; the verdict holds even if they are off by several times.
+- Heat reuse follows the Fortum–Microsoft model in Finland: heat pumps lift about 30 °C water to about 86 °C for district heating. In US sites without a heat network, greenhouses or absorption chillers are the likely buyers.
+- Not available yet: measured water and heat figures. Why: the numbers are design targets until a site is built and metered.
+- Assumptions: 8,760 hours a year, energy billed at full draw, building life 20 years, chip refresh at the end of chip life at the same cost, constant prices, and no taxes, interest or tax credits. Rental benchmarks on 8–9 Nov 2026 were $3.12–3.37 for H100 and $
+- Not available yet: vendor quotes, taxes, interest and tax credits. Why: nobody was contacted, and tax treatment depends on current law and the deal structure. Capex per MW and GPU-hour prices come from analyst reports and rental trackers, not company guidance.
+- Not available yet: a real site, partner or funding. Why: this is a concept; the months are estimates.
+- Not available yet: legal and engineering review. Why: no lawyer, regulator or engineer has reviewed this page.
+- Not available yet: legal review of this section. Why: Grok Bot is not a lawyer, and rules differ by country.

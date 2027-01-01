@@ -1,0 +1,8 @@
+# Private claims draft - MYSTERIUM-FIL-PN3467 (NOT for upload; for counsel and the nonprovisional)
+
+1. A liquid cooling block comprising: a body defining a pumped coolant path across a plurality of thin fins; an inlet and an outlet joined to the path; and an electronics module controlling the pump, the electronics module being encapsulated in potting and carrying a tamper detector connected to an erase circuit that erases a stored key on detecting intrusion.
+2. The block of claim 1, wherein the parts are assembled in the order shown in the assembly sequence: body, fins, path seals, inlet and outlet, pump, electronics module, potting, then tamper test.
+3. A steam-riser vapor heating retrofit comprising: a heat-pump unit; a vapor generator joined to an existing steam riser; a vacuum pump; a condensate subcooler and receiver; and a vapor-pressure controller encapsulated in potting with a tamper detector that erases a stored key.
+4. The retrofit of claim 3, further comprising per-zone pressure sensing, a swing connection, a feed interlock and a riser isolation valve fitted in that order.
+5. A water-side building retrofit comprising: a network vault; a vault controller; a flood-water inlet and heat exchanger; a loop pump; a protective mat set; and a remainder-cap controller, wherein the vault controller and remainder-cap controller are potted and carry a tamper detector, stored key and erase circuit.
+6. A method of assembling the apparatus of any of claims 1, 3 or 5, comprising fitting the parts in the numbered order of the assembly sequence, fitting tamper protection, and confirming the tamper erase on a test unit before service.

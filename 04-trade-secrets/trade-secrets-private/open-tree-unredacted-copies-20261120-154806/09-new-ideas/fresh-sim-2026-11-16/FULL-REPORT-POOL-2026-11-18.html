@@ -1,0 +1,1152 @@
+<html><head><meta charset='utf-8'><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;margin:14mm;line-height:1.35}table{border-collapse:collapse;font-size:7.4pt;margin:6px 0;width:100%}td,th{border:1px solid #999;padding:2px 4px;vertical-align:top}th{background:#eee}img{max-width:100%}blockquote{background:#f3f7f3;border-left:4px solid #3a7d5c;margin:8px 0;padding:4px 10px}h1{font-size:16pt}h2{font-size:13pt;border-bottom:1px solid #ccc}h3{font-size:11pt}code{font-size:8pt}</style></head><body><h1>Full report: the pool, the media, the places, the keys and the CPU core and qubits (18 Nov 2026,  18 Nov 2026)</h1>
+<blockquote>
+<p><strong>Simple version (main point first)</strong>
+1. <strong>CPU core and qubits: not covered yet.</strong> Your pooled ideas cover the <em>package</em> around a core (memory link, gating, cooling, power, timing for the links). They do <strong>not</strong> cover the core itself (decode, math unit, cache rules, core clock) or any qubit, error correction or cold fridge. See Section 1. This is the section that decides provisional-now or keep-inventing.
+2. <strong>A safe boiling fluid exists.</strong> R134a-class gets about 75 percent of ammonia's heat and equals propane (3,162 W per tower vs 4,207 and 3,162). It is non-toxic and non-flammable. Rules on refrigerants (GWP, PFAS) are for counsel.
+3. <strong>No new material beats the saved bests</strong> for paste, side wrap, bond fill, stores or covers. The wider list brings cheaper options (tungsten-filled paste at one-sixtieth of the filler cost) and a safer paste (aligned boron-nitride, no metal), not more heat.
+4. <strong>The graphite is not yours.</strong> Graphite sheet is a standard commodity. Using it as a wrap on the tower sides came from the optional reading of your tower words. It matters because a material can't be claimed, only a new use or combination, and counsel decides who is the owner of that use.
+5. <strong>Rotation helps only timing, pumping and indexing.</strong> For heat, power, data and light a welded fixed path beats every rotor set. Best bundle: sun-with-planets pump + escapement clock + welded backbone.
+6. <strong>Nature:</strong> 51 plant and root entries, 41 helix entries, 16 sims, best six listed in Section 9 (nature is prior art; only new uses of your own parts can be yours).
+7. <strong>Counts:</strong> 341 materials (125 + 216 added), 22 excluded everywhere with reasons; 771 new-media candidates, 152 flagged possible (about 6 distinct ideas), 619 trade-secret recipes; 98,208 pool joins; 44 of 44 pool checks and 24 of 24 nature checks pass.
+Nothing was filed, sent, paid or shared. Everything here stays yours; where something came from the analysis, it says so.</p>
+</blockquote>
+<p>Order kept (your rule): content first, then sims, then tests and math, then checks and rechecks, then questions after the report. Tags: <strong>the</strong> = your words or parts; <strong>A</strong> = an assumption or handbook-class value you can spot-check; <strong>optional-derived</strong> = not your words.</p>
+<h2>1. CPU core and qubits: covered yet?</h2>
+<blockquote>
+<p><strong>Simple version</strong>
+Covered: the package (everything around a core). Partly covered: the memory feed path, cache levels by placement, timing for links, the warm side of a fridge, control racks for quantum computers. <strong>Open: the core itself and every qubit piece.</strong> Open pieces below are written as problems for you to invent, not as answers.
+Your own words (17 Nov): "I did a cpu already I thought." What was found: you did a CPU <em>package</em>, not a core. Your 16 Nov words, , are recorded as a wish, not a design.</p>
+</blockquote>
+<p>Using only your pooled ideas (the idea log, your word files, claim 14 and CONCEPT sections 11.4, 24 to 32), re-checked against the new pool pass. Status words: <strong>COVERED</strong> (your pieces do the job), <strong>PARTLY</strong> (some of the job), <strong>OPEN</strong> (nothing of yours does it yet).</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Status</th>
+<th>What of yours covers it</th>
+<th>What is still missing</th>
+<th>Problem for you to invent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fetch (getting instruction bits from memory to the core)</td>
+<td>PARTLY</td>
+<td>Memory tower, TwinPath lane, HoldGate latch, one-window-early gate, activity signal (claims 1-3, 10-14). They carry bits to a core.</td>
+<td>Nothing says what an instruction is or how the core asks for the next one.</td>
+<td>How would your core ask for the next instruction and know the answer has arrived, using your two-path lane and early gate?</td>
+</tr>
+<tr>
+<td>Decode (knowing what an instruction means)</td>
+<td>OPEN</td>
+<td>None. No instruction set, no decoder, no pipeline in any file of yours (CPU finding, 17 Nov).</td>
+<td>Everything.</td>
+<td>What is the smallest set of instructions your chip needs, and how would light or latch states say which one it is?</td>
+</tr>
+<tr>
+<td>Math unit (ALU: add, subtract, compare)</td>
+<td>OPEN</td>
+<td>Nearest: same-or-different bit test, different arrival time of a 0 and a 1, early gate. That is a compare, not an adder.</td>
+<td>Add, subtract, shift, multiply; carry handling.</td>
+<td>Could a difference test plus your two unequal paths add two numbers? What happens to the carry?</td>
+</tr>
+<tr>
+<td>Caches and registers</td>
+<td>PARTLY</td>
+<td>Memory tower levels by placement (1, 2, 4, up to 48 towers), HoldGate as a held bit, latch at the receiving end with one hub tile per group.</td>
+<td>The rules: what stays, what goes, what is shared. A register that the core reads and writes every cycle.</td>
+<td>What should decide what stays in each level of your towers, and what holds the numbers the core is working on right now?</td>
+</tr>
+<tr>
+<td>Core clock</td>
+<td>PARTLY</td>
+<td>Common timing reference for the links, early gate, pulsed light, shutters. New this pass: a mechanical or MEMS beat is a slow reference (1e-4 to 1e-5 per day); quartz master plus a gear-train fan-out gives N phase-locked outputs. Mechanical beat can't be the core clock (ceiling about 1.9e8 events per second).</td>
+<td>A clock for the core itself (GHz) or a design with no clock.</td>
+<td>Does your core need a beat at all, or could the early gate and the latch change times replace it?</td>
+</tr>
+<tr>
+<td>Qubit</td>
+<td>OPEN</td>
+<td>None. Your two-path split routes by bit value; that is not a qubit. HoldGate holds a classical bit.</td>
+<td>Everything. Nothing in the pool is quantum.</td>
+<td>What would hold a 0 and a 1 at once without being disturbed, using something you already invented or something new?</td>
+</tr>
+<tr>
+<td>Quantum error correction</td>
+<td>OPEN</td>
+<td>None. Your fault tolerance (reroute, tamper monitor) is classical.</td>
+<td>Everything.</td>
+<td>How would you catch and fix an error in something you can't look at without changing it?</td>
+</tr>
+<tr>
+<td>Fridge / cryo</td>
+<td>PARTLY</td>
+<td>Warm side: cold-running latches (CONCEPT 11.4, honest limits written), warm-side pumps, fibre-ice cold store, fibre to the cold stage, cold space sites. Media pass: R134a and ammonia are room-to-cold fluids, not cryo.</td>
+<td>The cold stage near absolute zero (smaller or cheaper cooling).</td>
+<td>How would you make cooling near absolute zero smaller or cheaper, with one thing from your pool?</td>
+</tr>
+<tr>
+<td>Quantum tech beyond qubits: control and readout rack</td>
+<td>COVERED (as a use)</td>
+<td>Classical or optical side of a quantum control rack: claim 198 and CONCEPT 24.1 item 24.</td>
+<td>What is yours to add beyond being the rack.</td>
+<td>Which part of the link between the warm rack and the cold system should be yours?</td>
+</tr>
+<tr>
+<td>Quantum tech beyond qubits: timing, memory, sources and detectors, sensing, secure links</td>
+<td>PARTLY / OPEN</td>
+<td>Timing: latch to one reference (partly). Detector plus latch can sit in a classical readout path (assist only). Path monitor is not a quantum key link.</td>
+<td>Quantum memory (none), single-photon sources and detectors (none of yours), sensing (none), eavesdrop-detecting link (none).</td>
+<td>Which of these do you want to own: a quantum memory, a photon source or detector, a sensor, or a link that tells when someone listens, and what would it be made of?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the new pass changed for this table (honest):</strong> nothing in the core or qubit rows moved. The new pass adds (a) cooling headroom around a core (graphite wrap, water, a safe boiling fluid; Section 3), (b) a slow reference with mechanical fan-out (Section 8), (c) a shared coolant-and-light hollow core candidate (Section 5), (d) a magnet-closed flood gate. None of these is a core, a qubit or a fridge. Quantum honesty stays: classical gating is not a qubit, not error correction, not a quantum memory, not a sensor and not a quantum key link.</p>
+<p><strong>How this bears on your decision (yours to make; nothing is filed):</strong></p>
+<ul>
+<li><strong>What you can file now</strong> is what is already described: the memory tower, TwinPath, HoldGate, latch gating, activity signal and the computing package (claim 14), plus the new-media ideas you pick.</li>
+<li><strong>What you can't file yet</strong> is anything you haven't described in your own words: a core, a math unit, cache rules, a core clock, any qubit piece. Inventions you make later go in a later filing, and counsel should tell you how the dates work.</li>
+<li><strong>Two ways to go:</strong> (a) file the provisional now with the core and qubits open, and keep inventing; (b) wait and invent the open pieces first. This report's finding is plain: <strong>the core and qubits are open, so file-now means filing without them.</strong> Counsel question: does filing first hurt later core or qubit filings? (added to the counsel list; nothing is sent without your OK).</li>
+</ul>
+<h2>2. What was done, in your order</h2>
+<ol>
+<li><strong>Content:</strong> every item in the pool was written down and tagged (Section 6). Pool: 56 dated idea-log entries (all mapped), about 22,531 words of idea log and 7,666 words in your chat-word extracts, 32 chip components, 9 CPU package pieces, 6 original filings with 33 parts, 341 materials in 18 categories, 10 rotor sets, 18 places, 3 tiers.</li>
+<li><strong>Sims:</strong> media (250,551 paste formulations, 138,754 paste rows, fluids single and boiling, wraps, bond fills, stores, covers), new-media (771), keys and gears (sun with planets, open centres, bearings, joins, clock, space), places (lightning, fire, flood, hail and ice, biofouling, single-event upsets, tornado sensitivity).</li>
+<li><strong>Tests and math:</strong> 44 checks (Section 11): independent formula rechecks, invariants, cross-file reconciliation. <strong>44 of 44 pass.</strong></li>
+<li><strong>Questions</strong> are after the report (Section 13).</li>
+</ol>
+<h2>3. Heat and cool media: the safer option (your 6:43 AM ask)</h2>
+<p><img alt="safe fluid" src="work-pool-2026-11-18/charts/p1_safe_fluid.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Fluid (boiling in the cavity)</th>
+<th>Heat per tower, W</th>
+<th>Safety</th>
+<th>Flags for counsel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ammonia</td>
+<td>4,207</td>
+<td>toxic (B2L)</td>
+<td>hazard review; stays a goal for the ceiling</td>
+</tr>
+<tr>
+<td>Propane</td>
+<td>3,162</td>
+<td>flammable (A3)</td>
+<td>hazard review</td>
+</tr>
+<tr>
+<td><strong>R134a class</strong></td>
+<td><strong>3,162</strong></td>
+<td>non-toxic, non-flammable (A1)</td>
+<td>GWP 1,430 phase-down; 1.2 MPa at 45 C</td>
+</tr>
+<tr>
+<td>R1234yf class</td>
+<td>2,946</td>
+<td>mildly flammable (A2L)</td>
+<td>PFAS class</td>
+</tr>
+<tr>
+<td>R1224yd class</td>
+<td>2,364</td>
+<td>A1</td>
+<td>PFAS class</td>
+</tr>
+<tr>
+<td>Water, boiling</td>
+<td>0 (invalid)</td>
+<td>safe</td>
+<td>vapour too thin in 150 um cavities (correction F6)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Answer:</strong> use an R134a-class fluid if you want no toxic or flammable fluid in the ceiling classes. It costs 25 percent against ammonia. Single-phase, water is still the best (1,123 W) and a dielectric costs about half (R245fa class 538 W). Boiling heats are <strong>class values (A)</strong>, not measured; the biggest unknown is boiling heat transfer in 50 by 150 um cavities (moves heat 80 to 120 percent when changed 2x). Lab test: single-cavity boiling cell.</p>
+<p><strong>Speed, power, heat, cool, bits, light checks:</strong> the tower is heat-limited, so speed and bits follow the heat number (+31 percent from the graphite wrap, 2.8x water to R134a boiling). Power: pump 8.7 W for the water loop; boiling needs 0.3 W. Light: no fluid touches the optical path inside the tower (screen rule); N3 (Section 5) is the one place coolant and light share a channel.</p>
+<p><strong>What moves the number most (tornado, Chart 2):</strong> side-wrap contact quality (70 percent swing on the near-term class), then boiling heat transfer for the ceiling (80 to 120 percent), then top path (40 percent). The hybrid bond is a 7 percent lever at most, so it is a check, not a priority.
+<img alt="tornado" src="work-pool-2026-11-18/charts/p2_tornado.png" /></p>
+<h2>4. Material audit: final count</h2>
+<p><strong>Final count: 341 materials</strong> = 125 you had + 216 added (metals, wood, paper, cotton, wool, rubber, plastics, concrete, cement, clay, brick, sand, salt, sugar, glycerin, vinegar, alcohols, vegetable oils, waxes, gelatin, agar, cornstarch, baking soda, chalk, mica, talc, pencil graphite, common gases, refrigerants, household and industrial fluids, plus down, feathers, fur, hair, silk, wool felt, kapok, hemp, jute, coir, cork, straw, bamboo, sawdust, cellulose fluff, leather, horn, bone, shell). Values are handbook-class (A), source-tagged "audit".</p>
+<p>Screen by use (rule: it must not harm your parts or claims: corrosion, outgassing on optics, shorts, moisture, rot, regulation):</p>
+<table>
+<thead>
+<tr>
+<th>Where it goes</th>
+<th>OK</th>
+<th>Conditional</th>
+<th>Excluded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inside the tower, cavity, bond or optical path</td>
+<td>58</td>
+<td>121</td>
+<td>162</td>
+</tr>
+<tr>
+<td>Package level (paste, wrap, base, rotor sets)</td>
+<td>145</td>
+<td>129</td>
+<td>67</td>
+</tr>
+<tr>
+<td>Outside (covers, fills, stores, shells)</td>
+<td>228</td>
+<td>91</td>
+<td>22</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="screen" src="work-pool-2026-11-18/charts/p3_screen.png" /></p>
+<p><strong>22 excluded everywhere</strong>, with the reason: sodium-potassium alloy, beryllium oxide, ammonia and propane as general materials (toxic or flammable; they stay as the ceiling-class fluids pending hazard review), hydrogen, methanol, lead, Sn63/Pb37 solder, mercury, cadmium, rigid PVC (HCl on heating), ceramic fibre blanket (health), asbestos, bleach, lye, hydrochloric acid, gasoline, methane, SF6 (GWP 23,500), isobutane and pentane (flammable), R22 (ozone, banned).
+Most common reasons inside the tower: outgassing (89 materials), takes up water (65), limit under 105 C (65), rots or feeds mould (65), loose dust near optics (51), conducts or shorts (38+27+21). Full per-material reasons for all three use classes: <code>work-pool-2026-11-18/results/screen.json</code>.</p>
+<p><strong>Sweep results with the wider list</strong> (<code>media_rerun.py</code>): no new material beats the saved bests (paste contact floor 3.23 mm2K/W; graphite wrap 6.0 W/K; water 1,123 W; sodium acetate 506 J/cm3; aerogel in air 16 W/m2 and foil in vacuum 0.3 W/m2). New and useful: tungsten-filled liquid-metal paste (R 3.30, about $95 per kg filler against $5,700), copper-tungsten as a cheap metal wrap (14 percent of graphite), waxes and fats as cheap stores (255 to 271 J/cm3), natural fills (down, kapok, wool at 35 to 40 W/m2, about 2x aerogel, 10 to 50x cheaper, but they burn and rot, so they are out near fire and out of the tower).</p>
+<h2>5. New media invention (your 6:48 AM ask) and the graphite question</h2>
+<p><strong>Graphite: is it yours?</strong> No. Pyrolytic graphite sheet and pencil graphite are standard commodities used all over (heat spreaders in phones and laptops). <strong>Not yours; not claimable as a material.</strong> What was in your drafts was a graphite wrap on the sides of your tower (25 um sheet, 2 W/K); the idea of sizing it 50 to 100 um and using it as the tower's main side path came from the optional analysis of your tower structure (<strong>optional-derived</strong>, built on your tower, cavity and stacking words). Why it matters: patents protect a new use or combination, not a common material; counsel decides whether the use is claimable and who is the owner. If it is kept as a trade-secret recipe, the choice is yours.</p>
+<p><strong>New-media step:</strong> 771 structured candidates (gels, solids, gases, pastes, powders, scaffolds) built from your parts (magnets, organic matrices, tower top path, hollow core, optical layers, flood gate, stores, fibre-ice, foam glass, down and kapok, reverse mode) and materials from every category. Each has six scores (heat, cooling, speed, power, bits, light; 0.5 = best commodity, 1.0 = 4x better, '-' = not acting), a known-art note and a screen flag. Scores saturate at 1.0, and they are model values (A).</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Candidates</th>
+<th>Flagged possible</th>
+<th>What it is (your part joined)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1 aligned pastes and gels</td>
+<td>240</td>
+<td>63</td>
+<td>aligned dielectric flakes in your organic matrices on the tower top path (magnets + organic + tower)</td>
+</tr>
+<tr>
+<td>N2 optical-thermal layers</td>
+<td>15</td>
+<td>15</td>
+<td>spacer or silicon face behind a prism face (optical layers + tower)</td>
+</tr>
+<tr>
+<td>N3 liquid-core coolant-light guide</td>
+<td>33</td>
+<td>33</td>
+<td>water or fluid as coolant and light guide in your hollow core</td>
+</tr>
+<tr>
+<td>N4 magnet-closed gate and rotor-joint media</td>
+<td>43</td>
+<td>18</td>
+<td>magnet-closed flood-gate plug and rotor-joint media (flood gate + magnets)</td>
+</tr>
+<tr>
+<td>N5 phase-change stores in scaffolds</td>
+<td>64</td>
+<td>0</td>
+<td>phase-change stores in a scaffold (fats, waxes, storage)</td>
+</tr>
+<tr>
+<td>N6 fibre-reinforced ice and PCM (pykrete principle)</td>
+<td>160</td>
+<td>20</td>
+<td>fibre-reinforced ice and PCM (your fibre-ice, pykrete principle)</td>
+</tr>
+<tr>
+<td>N7 natural-fill and aerogel hybrid covers</td>
+<td>165</td>
+<td>0</td>
+<td>natural-fill and aerogel covers (down, kapok, wool, foam glass)</td>
+</tr>
+<tr>
+<td>N8 switching paste</td>
+<td>24</td>
+<td>3</td>
+<td>fusible-alloy switch paste (reverse mode, activity signal)</td>
+</tr>
+<tr>
+<td>N9 gas mixes</td>
+<td>18</td>
+<td>0</td>
+<td>gas mixes for gaps and sealed cases</td>
+</tr>
+<tr>
+<td>N10 powder damping</td>
+<td>9</td>
+<td>0</td>
+<td>powder and gel damping mounts</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="new media" src="work-pool-2026-11-18/charts/p4_newmedia.png" /></p>
+<h3>5a. Possibly patentable list (for counsel to screen; counsel decides, not us)</h3>
+<p>The 152 flagged variants are about <strong>six distinct ideas</strong>. The test used: two or more of your structures joined, removes a trade-off or does two jobs in one channel or goes beyond simple mixing, and is not a commodity family. Every one of them has known art nearby, listed.</p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Best variant (model values, A)</th>
+<th>Known art nearby</th>
+<th>Honest read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N3 shared coolant and data-light core</strong> (your hollow core)</td>
+<td>water core, nanoporous-silica wall: NA 0.57, 0.56 dB/mm, coolant 1,123 W unchanged</td>
+<td>liquid-core waveguides (Teflon AF with water) are known</td>
+<td>most tied to your claims (hollow core, light, coolant); limits length to about 1 mm for water unless a lower-loss liquid; sharing the tower core is not mapped</td>
+</tr>
+<tr>
+<td><strong>N8 fusible-alloy switch paste</strong> (reverse mode, activity signal)</td>
+<td>Bi-Sn 138 C in soy-ester: k 0.38 cold to 3.5 hot (9.3x)</td>
+<td>low-melt alloy TIMs are known</td>
+<td>the switch tied to the tower's own activity heat is yours; shorts and aging unproven</td>
+</tr>
+<tr>
+<td><strong>N2 TIR-safe spacer behind a prism face</strong></td>
+<td>silicon face is safe behind any paste; on silica a 0.5 um MgF2 spacer keeps the bounce</td>
+<td>low-index coatings and frustrated TIR are known optics</td>
+<td>physics finding: a silica 45-degree face needs behind-index below 1.025, so pastes and liquids break it; the heat path that keeps the bounce is not mapped</td>
+</tr>
+<tr>
+<td><strong>N4 magnet-closed flood-gate plug (MR fluid)</strong></td>
+<td>holds 2,000 kPa across a 1 mm slot vs 200 kPa loop</td>
+<td>MR and ferrofluid valves are known</td>
+<td>as your flood gate with your shielding: not mapped; needs a magnet and shielding</td>
+</tr>
+<tr>
+<td><strong>N1 field-aligned dielectric flakes on the top path</strong></td>
+<td>aligned BN in paraffin: R 2.78 vs 3.23 mm2K/W; tower +0.3 percent (368 vs 367 W)</td>
+<td>aligned BN and graphite composites are published</td>
+<td>safety gain (no metal), almost no heat gain; needs a lab alignment test (break-even about 0.1)</td>
+</tr>
+<tr>
+<td><strong>N6 fibre in your fibre-ice and PCM stores</strong></td>
+<td>carbon fibre 5 vol percent in sodium acetate: 57x along the fibres</td>
+<td>fibre-filled ice (pykrete) and carbon-graphite PCM composites are published</td>
+<td>weakest of the six: known art is close; keep as trade secret unless counsel sees a hook</td>
+</tr>
+</tbody>
+</table>
+<h3>5b. Trade-secret list</h3>
+<p>619 candidates stay trade-secret recipes: all N5 stores (64, copper-foam and graphite-foam scaffolds are published art), all N7 covers (165, aerogel with natural fibres), all N9 gas mixes (18), all N10 damping mounts (9), and the rest of N1, N4, N6 and N8. Recipes (ratios, sizes, cures) are <strong>not</strong> written in any filing draft by design; they stay under NDA and need-to-know. Per-recipe table: <code>work-pool-2026-11-18/results/newmedia.json</code>.</p>
+<h2>6. The pool: all your words, parts and ideas, recombined and tiered</h2>
+<p><strong>Atoms:</strong> 56 dated entries (56 mapped to a part, 0 unmapped), 32 chip components, 9 CPU package pieces, 6 original filings (PPA-1 to PPA-6, 33 parts), 341 materials, 18 categories, 16 media slots, 10 rotor sets, 18 places, 3 tiers (C, M, P) and Gen-1, 2, 2.5.</p>
+<p><strong>Joins (shuffling your words into every pair that makes sense):</strong> 16 structures x 341 materials x 18 places = <strong>98,208</strong> joins (x3 tiers = 294,624).</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Joins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocked by the material screen (harm to parts or claims)</td>
+<td>22,896</td>
+</tr>
+<tr>
+<td>Blocked: freezes or goes brittle in the place</td>
+<td>13,952</td>
+</tr>
+<tr>
+<td>Blocked: melts or degrades in the place or slot</td>
+<td>870</td>
+</tr>
+<tr>
+<td>Blocked: not vacuum-safe</td>
+<td>419</td>
+</tr>
+<tr>
+<td>Pass the rules</td>
+<td>60,071  (ok 34,536; conditional 25,535)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What 'tested' means here:</strong> a sweep or sim exists for the slot (all 16 do), not that each of the 60,071 joins was simulated. The best material per slot is what the sweeps found (table below). Joins in slots with only handbook rules (covers, shells) are marked A.</p>
+<p><strong>Slot by slot, saved best vs best with the wider list:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Before</th>
+<th>After</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TOP-TIM (paste or gel)</td>
+<td>None</td>
+<td>3.229</td>
+<td>no change: the contact floor (about 3.2) is the limit; tungsten-filled liquid metal reaches 3.30 at one-sixtieth the cost</td>
+</tr>
+<tr>
+<td>SIDE-WRAP</td>
+<td>pyrolytic graphite 100 um, g=6.0</td>
+<td>Pyrolytic graphite sheet (in-plane) g=6.0; best new-only Copper-tungsten (heat-spreader alloy) g=0.82</td>
+<td>no change: graphite sheet still wins; new metals reach about 14 percent of it</td>
+</tr>
+<tr>
+<td>LOOP / CAVITY: single-phase</td>
+<td>water 1,123 W per tower</td>
+<td>Water 1123.2 W</td>
+<td>no change: water stays best non-boiling; a dielectric (R245fa class, 538 W) costs half</td>
+</tr>
+<tr>
+<td>LOOP / CAVITY: boiling (the 'safer than ammonia or propane' ask)</td>
+<td>ammonia 4207.4 W (toxic), propane 3161.5 W (flammable)</td>
+<td>R134a refrigerant 3161.5 W (A1 non-flammable, non-toxic; GWP and PFAS flags are for counsel)</td>
+<td>a safe fluid exists: R134a-class gives 75 percent of ammonia and 100 percent of propane; R1234yf 2945.9 W is mildly flammable (A2L)</td>
+</tr>
+<tr>
+<td>STORE</td>
+<td>sodium acetate 506 J/cm3</td>
+<td>Sodium acetate trihydrate 506.0 J/cm3 (store table)</td>
+<td>no change in the best salt; paraffin, waxes and fats are the cheap new ones</td>
+</tr>
+<tr>
+<td>COVER</td>
+<td>Silica aerogel blanket 16.0 W/m2 in air</td>
+<td>Multilayer insulation (aluminised film, vacuum) 0.3 W/m2</td>
+<td>no change: space foil layers (MLI) win in vacuum, aerogel in air; down, kapok and wool are cheap natural fills but burn</td>
+</tr>
+<tr>
+<td>BOND-FILL</td>
+<td>saved hybrid-bond layer</td>
+<td>sapphire film f=0.307</td>
+<td>tiny: bond interface is a 7 percent lever at most (tornado)</td>
+</tr>
+</tbody>
+</table>
+<h3>Tier ladder, smallest to largest</h3>
+<p>Rule kept: the smallest piece is one latch cell on one optical lane; the largest is a campus or orbital block. Per tier the media pick is the same except where the size changes the answer:</p>
+<table>
+<thead>
+<tr>
+<th>Tier (smallest to largest)</th>
+<th>Best medium choice (new pass)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Single storage element on one lane</td>
+<td>no medium; the bond layer is a small lever</td>
+</tr>
+<tr>
+<td>1 to 2 Tile, tower, handheld (1 tower)</td>
+<td>tungsten- or diamond-filled liquid-metal paste, graphite wrap, no boiling</td>
+</tr>
+<tr>
+<td>3 to 4 Laptop, workstation, CPU package v2 (1, 2, 4 towers)</td>
+<td>as above plus water loop; R134a-class boiling as the ceiling; mid-size gear pump (20 mm and up)</td>
+</tr>
+<tr>
+<td>5 Fanless package (freed fan volume)</td>
+<td>sodium acetate store in foam, gear or necklace pump with an open centre, covers by place</td>
+</tr>
+<tr>
+<td>6 Tray or rack, 12 to 24 sites</td>
+<td>water loop and pump; gas heat wheel only at 0.3 m and up; welded backbone</td>
+</tr>
+<tr>
+<td>7 Campus, vacuum or orbital enclosure</td>
+<td>solid conveyor with a liquid-metal film in vacuum; radiator is the limit (1.9 m2 per kW at 320 K, about 47 C); MLI foil</td>
+</tr>
+<tr>
+<td>8 Quantum-rack control build (classical side only)</td>
+<td>as 4 to 6; no qubit, no error correction, no fridge</td>
+</tr>
+</tbody>
+</table>
+<p>Per-component ladder (all 41 chip and package entries with their slots and best medium): <code>results/pool.json</code>, key <code>ladder</code>.</p>
+<h2>7. Places: the rest of the gaps (your 'run the rest')</h2>
+<table>
+<thead>
+<tr>
+<th>Hazard</th>
+<th>Result (A where noted)</th>
+<th>What to do</th>
+<th>Residual: C / M / P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lightning</td>
+<td>Your optical links carry no current (induced 0 V on fibre). Weak spots: power lines, metal coolant pipes, data copper, radiator mast. Direct hit puts about 30 kA through the case.</td>
+<td>Bonded Faraday case, rod, surge parts at the power entry, non-metal coolant hoses; fibre everywhere else</td>
+<td>1.0 / 0.4 / 0.6 at a baseline site (E01)</td>
+</tr>
+<tr>
+<td>Fire and wildfire smoke</td>
+<td>House-fire wall test (25 kW/m2, 30 min, implicit solver): foam glass, rock wool, geopolymer, pumice, calcium silicate and UHPC need 100 mm to keep the inside under 85 C; aerogel 50 mm; PIR, cellulose, kapok, down and wood fail. Smoke is conductive soot (100 to 1,000 ug/m3 loads filters 9 to 86 g/m2 a day).</td>
+<td>Sealed case with an outside radiator in smoke zones; no natural fills on the fire side</td>
+<td>0.5 / 0.25 / 0.3</td>
+</tr>
+<tr>
+<td>Flood and tsunami</td>
+<td>1 m depth 9.8 kPa, 10 m 98 kPa; drag 3 to 111 kN/m2 at 2 to 12 m/s; debris 0.2 to 90 kJ. A sealed module with a foam fraction floats. <strong>It runs cooler submerged</strong> (water convection about 60x air); the risks are the seal, the power connection and silt.</td>
+<td>Foam-glass cells, sealed case, watertight connector</td>
+<td>0.5 / 0.3 / 0.25</td>
+</tr>
+<tr>
+<td>Hail and ice</td>
+<td>25 mm hail 1 J, 50 mm 12 J; 2 to 3 mm aluminium radiator face or a hail screen above 50 mm. Freezing rain at 5 mm per hour needs about 460 W/m2 to stay ahead; a loaded radiator sheds 300 to 1,000 W/m2, so your reverse mode can clear ice in ordinary operation. 50 mm ice is 45 kg/m2.</td>
+<td>Reverse mode routes waste heat to the cold face</td>
+<td>0.5 / 0.25 / 0.35</td>
+</tr>
+<tr>
+<td>Biofouling (sea)</td>
+<td>Slime film halves heat transfer in weeks (U ratio 0.55); barnacles 0.06 after a year in warm sea.</td>
+<td>Copper-nickel 90/10 sheet (known, 0.1 mm/yr), hot flush (your reverse mode) or ultrasound (your sound words)</td>
+<td>0 at non-marine sites</td>
+</tr>
+<tr>
+<td>Single-event upsets and radiation</td>
+<td>Space and Moon rates are 500 to 2,000 times sea level (class estimates A, 10x range). Uncorrectable events per tower per year: space C-tier 3,232 vs private-tier 32 with ECC and scrubbing. <strong>Total dose, not upsets, is the Moon, GEO and Jupiter killer</strong>; your optical latch has no radiation data.</td>
+<td>ECC and scrubbing by tier; regolith or water shielding; beam time is the test</td>
+<td>see place matrix</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lab-data gaps (what to measure first):</strong> side-wrap contact conductance; boiling heat transfer in a 50 by 150 um cavity for the chosen fluid; the vapour-flow limit; alignment of aligned flakes; the latch cell under proton or heavy-ion beam (a service); liquid-core light loss at 1,310 nm (spectrometer on 5 mm of liquid); outgassing of pastes, gels and waxes near optics (QCM test); pump efficiency of a mm-scale pump; bearing wear and contact resistance. Full table: <code>places_rest.json</code>, key <code>lab_gaps</code>; per-place and per-tier matrix: key <code>hazard_matrix</code>.</p>
+<h2>8. Keys, locks and clocks (your Q35 to Q46 answers, run)</h2>
+<p>Your numbering: 15 is Q35, 16 is Q36, and so on to 6 as Q46 (from the second digit you could see). Your answers: all and combos; no particular order; mesh, weld, lock like a junk boat; both and combos; the bearing-touch uses; both separate and combined; no rotors may be best but tests are needed; layered and staggered.</p>
+<h3>8a. Centre gear with radiating gears (sun and planets), optimal numbers</h3>
+<ul>
+<li><strong>Most planets that fit</strong> with the 2-tooth clearance rule (second formula agrees): sun 12 with planets 12 fits <strong>5</strong> (six only touch with zero clearance); sun 30 / planet 10: 10; sun 60 / planet 10: 18; sun 120 / planet 10: 33.</li>
+<li><strong>Pumping per footprint volume grows with N</strong> (Chart 5). Unrestricted, the sweep prefers many tiny planets (sun 120 / planet 8 / 40 planets: 1.96), but that is hard to build. <strong>Practical best</strong> (planet at least 12 teeth, at most 8 planets): sun 30 / planet 12 / 8 planets, 0.57, about <strong>9x a single pair</strong>; with a ring gear around it (assembly rule), sun 36 / planet 12 / 8 planets, 0.56. Planet-to-sun ratio 2.5 to 3.</li>
+<li><strong>What it meets:</strong> the water loop needs 43 mL/s at 200 kPa; one pair with a 20 mm sun, 12 teeth, 3,000 rpm gives 44.5 mL/s, so a 20 mm star set meets it with room (meshes are in parallel). <strong>Caveat:</strong> that is displacement times a 0.85 volumetric efficiency; the earlier leakage-based pump sim needs a tooth gap of 10 um or less at 3,000 rpm to hold that, and found only about 1 mL/s at 10 mm, so the 20 mm size is the smallest that can work and the gap is a lab test.</li>
+<li><strong>Heat through the meshes:</strong> the film path carries less than a same-section copper bar below 30 mm (0.12 at 3 mm, 0.37 at 10, 0.99 at 30) and beats it only from 100 mm (2.4x) up to 4x at 300 mm. A weld is better still. Rotation is not a heat pipe.</li>
+<li><strong>Timing:</strong> N planets give N phase-locked outputs at a fixed ratio; phase error is the backlash (about 20 um) over the radius.
+<img alt="gears" src="work-pool-2026-11-18/charts/p5_gears.png" /></li>
+</ul>
+<h3>8b. Open centre with smaller gears round the edge</h3>
+<ul>
+<li><strong>Necklace of N gears</strong> (N must be even to mesh in one plane): open centre 1.3 percent at N=4, 7.8 at 6, 15.8 at 8, 30 at 12, <strong>41 at 16</strong>, 49 at 20, 55 at 24. Each mesh is a stage: pressure adds (40 kPa per stage, 6 stages meet 200 kPa) but flow stays that of one stage (3.6 mL/s for a 12 mm, 16-tooth gear at 1,500 rpm; 43 needed), so a necklace is a <strong>pressure</strong> pump with an open centre for a light or coolant shaft.</li>
+<li><strong>Ring with planets and no sun:</strong> up to 64 percent open centre (ring 90 teeth, planet 8 teeth, 2 to 3 planets).</li>
+<li><strong>Odd counts lock up</strong> in one plane (triangle, pentagon); fix: different heights with no teeth, or a sun gear. Same finding as the earlier overlap pass.</li>
+<li><strong>More parts and patterns tested:</strong> star of stars, double sun with shared planets, Ravigneaux-like, grid, sun plus necklace (17 patterns in all; table in <code>keys_gears.json</code>).</li>
+</ul>
+<h3>8c. Joining like a junk boat: mesh, weld, lock, ride along</h3>
+<table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Heat W/K (50 mm2 area, 5 mm)</th>
+<th>Power</th>
+<th>Data and light</th>
+<th>Timing</th>
+<th>Rides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>welded or brazed (metal continuous)</td>
+<td>4.0</td>
+<td>1.7 mohm; micro-ohm: any current the metal allows</td>
+<td>wire or fibre fused through: full line rate; light loss 0.1 dB</td>
+<td>none (fixed)</td>
+<td>heat, power, coolant, light, data</td>
+</tr>
+<tr>
+<td>bolted contact joint (dry, 5 mm2K/W)</td>
+<td>10.0</td>
+<td>0.5 mohm; a few milli-ohm, fretting over years</td>
+<td>wire or fibre through; light loss 0.3 dB</td>
+<td>none</td>
+<td>heat, power, coolant</td>
+</tr>
+<tr>
+<td>meshed gear teeth with oil film</td>
+<td>1.42</td>
+<td>not a conductor (oil film)</td>
+<td>none</td>
+<td>phase-locked within backlash (about 20 um)</td>
+<td>timing, coolant pumping, torque; a little heat through the film</td>
+</tr>
+<tr>
+<td>locked by detent or pin (indexing)</td>
+<td>2.5</td>
+<td>2 mohm; spring contact</td>
+<td>none</td>
+<td>discrete steps (n detents); resets phase</td>
+<td>position state, key/lock code, a little heat</td>
+</tr>
+<tr>
+<td>magnetic gear or coupling across a wall</td>
+<td>0.0</td>
+<td>none (non-contact)</td>
+<td>none</td>
+<td>slip-free below pull-out torque</td>
+<td>torque into a sealed or vacuum case</td>
+</tr>
+<tr>
+<td>touching ball bearing (rolling contact, oiled)</td>
+<td>0.01 to 0.07 (bearing)</td>
+<td>see bearing test</td>
+<td>capacitive through film</td>
+<td>none</td>
+<td>a little heat, RF by capacitance; see section K5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> Weld or braze everything that does not need to move (heat, power, coolant, light, data all ride best on a welded backbone). Use meshing gears only for timing and pumping, locking pins for indexing and key codes, and magnetic couplings to bring torque through a sealed wall. Rotation adds nothing for heat, power or data that a fixed joint does not do better.</p>
+<h3>8d. Touching bearing parts as carriers (Q40)</h3>
+<table>
+<thead>
+<tr>
+<th>Ball</th>
+<th>Load</th>
+<th>Contact radius um</th>
+<th>Heat W/K</th>
+<th>Capacitor pF</th>
+<th>Impedance at 1 GHz, ohm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>1.0</td>
+<td>11.8</td>
+<td>0.01</td>
+<td>2.16</td>
+<td>73.8</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>10.0</td>
+<td>25.4</td>
+<td>0.026</td>
+<td>10.02</td>
+<td>15.9</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>1.0</td>
+<td>17.0</td>
+<td>0.016</td>
+<td>4.49</td>
+<td>35.5</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>10.0</td>
+<td>36.6</td>
+<td>0.042</td>
+<td>20.83</td>
+<td>7.6</td>
+</tr>
+<tr>
+<td>6.0</td>
+<td>1.0</td>
+<td>21.4</td>
+<td>0.023</td>
+<td>8.02</td>
+<td>19.9</td>
+</tr>
+<tr>
+<td>6.0</td>
+<td>10.0</td>
+<td>46.1</td>
+<td>0.065</td>
+<td>37.2</td>
+<td>4.3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Heat:</strong> a ball set of 1 to 6 mm balls carries only 0.01 to 0.07 W/K through its contacts: 10 W would need 154 to 1000 K. It is a leak path, not a pipe.</li>
+<li><strong>Power:</strong> dry rolling contact is open at speed (oil film); electrical current through a bearing makes arc pits (fluting), so do not use it. Brush slip rings carry amps but wear and add noise.</li>
+<li><strong>Data:</strong> an oiled mini bearing is a 2 to 37 pF capacitor (about 4 to 75 ohm at 1 GHz): it leaks RF, so it can carry a rough timing tick but not controlled data. Slip rings reach about 1 Gb/s.</li>
+<li><strong>Light:</strong> touching optical joints work for one channel but fret; lens-coupled non-contact joints lose under 1 dB with 1 um wobble and need no touching.</li>
+<li><strong>Best use:</strong> Let the bearing touch only to turn. Carry heat, power, data and light across the gap through non-contact paths (lens coupling, inductive or magnetic coupling, ferrofluid or oil film) or through a fixed welded path.
+<img alt="bearing" src="work-pool-2026-11-18/charts/p7_bearing.png" /></li>
+</ul>
+<h3>8e. What each rotor set carries, all combos, and no rotors (Q35, Q36, Q38, Q39, Q43)</h3>
+<p>175 combinations of 1, 2 or 3 sets were scored on six carried items (scores are judged from the sims, A). <strong>Best single: the welded backbone. Best pair: escapement clock + welded backbone. Best triple: sun-with-planets pump + escapement clock + welded backbone.</strong> Placements: 42 of 80 set-and-place cells fit (tower top, hollow core, hub tile, freed fan volume, base cold plate, tray, space radiator, flood-gate position); the open-centre sets go in the hollow core or the fan volume.
+<img alt="carry" src="work-pool-2026-11-18/charts/p6_carry.png" />
+<strong>Size bands (Q39):</strong> micro (0.1 to 3 mm): apertures, regulators, indexing, lock codes; mid (10 to 30 mm): pumps (meets 43 mL/s), magnetic pairs, escapement, flood-gate plugs; macro (0.1 to 1 m): heat wheel (353 W per 20 K at 0.3 m), conveyor, campus pumps. <strong>Combined:</strong> micro apertures + mid pump + macro wheel in one system is allowed, one job per band.</p>
+<p><strong>No rotors could be best (Q43): yes for most jobs.</strong> The no-rotor baseline wins or ties for: heat (weld), burst gating (MEMS or electro-optic shutter), the clock rate (quartz or MEMS), key codes (electronic lock), sealed electrical power (inductive coupling), heat across a joint (weld wins 10 to 1,000x). Rotors win for: coolant flow per volume at mid size, unpowered air-gapped locks, and torque into a sealed case (magnetic gear). <strong>Tests needed:</strong> bench gear pump at 200 kPa (efficiency and flow), bearing life at one rpm and load, aperture-stack window jitter with an encoder lock, magnetic-gear pull-out torque, thermal conductance of a meshed pair at 10 mm and 100 mm. For vacuum places (Q43): dry-film (MoS2) rubbing parts for slow indexing, contactless bearings for anything that turns for years, <strong>balance wheel, not pendulum</strong> (pendulum fails in orbit and is weak on the Moon).</p>
+<h3>8f. Clock: mechanical, MEMS, quartz and combinations (Q41)</h3>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Stability per day</th>
+<th>Power, W</th>
+<th>Zero g</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mechanical escapement or balance wheel + gear train</td>
+<td>1e-04</td>
+<td>1e-06</td>
+<td>yes</td>
+<td>pendulum fails in orbit; balance wheel works anywhere; backlash 20 um sets phase jitter</td>
+</tr>
+<tr>
+<td>MEMS resonator (silicon beam or ring)</td>
+<td>1e-05</td>
+<td>0.0001</td>
+<td>yes</td>
+<td>temperature-compensated MEMS 1e-6 to 1e-5</td>
+</tr>
+<tr>
+<td>quartz (TCXO)</td>
+<td>1e-06</td>
+<td>0.001</td>
+<td>yes</td>
+<td>standard part; not the</td>
+</tr>
+<tr>
+<td>quartz (OCXO)</td>
+<td>1e-09</td>
+<td>0.5</td>
+<td>yes</td>
+<td>standard part; not the</td>
+</tr>
+<tr>
+<td>quartz master + gear-train sub-clock (the combination)</td>
+<td>1e-06</td>
+<td>0.001</td>
+<td>yes</td>
+<td>mechanical part holds phase for indexing and apertures; quartz sets rate. Gating windows of 45 ns need an optical encoder lock</td>
+</tr>
+<tr>
+<td>MEMS master + balance-wheel regulator (the combination)</td>
+<td>1e-05</td>
+<td>0.0001</td>
+<td>yes</td>
+<td>stays alive with no power (mechanical coast) for hours</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> Both: the mechanical set cannot hold a rate better than 1e-4 per day, and gating windows need the quartz or MEMS rate plus an optical encoder lock (jitter without a lock is 2 to 20,000 times a 45 ns window). The mechanical set still earns its place as a phase-locked fan-out (N outputs) and an unpowered coast. No gears are needed to make the rate.</p>
+<h3>8g. Space: gas wheel, sealed carrier and your other things (Q42)</h3>
+<table>
+<thead>
+<tr>
+<th>Wheel size</th>
+<th>Gas wheel W per 20 K (fan W)</th>
+<th>Solid conveyor W per 20 K</th>
+<th>Copper bar W per 20 K</th>
+<th>Sealed vessel mass 1 atm, kg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>39 (0.12)</td>
+<td>94.9</td>
+<td>31.4</td>
+<td>0.034</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>353 (3.18)</td>
+<td>302.3</td>
+<td>94.1</td>
+<td>0.305</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>3924 (117.81)</td>
+<td>n/a</td>
+<td>313</td>
+<td>3.438</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> Both, separately: sealed gas wheel and solid conveyor each give a 3 to 4x gain over a plain copper bar only at 0.3 m and above; in space the solid conveyor with a liquid-metal film is simpler (no gas seal). Combined (gas inside the pocket gaps) adds nothing measurable. The welded backbone plus graphite wrap beats both below 0.3 m. Nothing here lifts the radiator limit.</p>
+<h3>8h. Pump efficiency, both ways (Q44)</h3>
+<p>The pump cap is 10 W per tower. Two readings: keep 10 W as hydraulic power (the saved one), or treat 10 W as the electric input so the hydraulic cap is 10 x efficiency.</p>
+<table>
+<thead>
+<tr>
+<th>Pump efficiency</th>
+<th>Cap reading</th>
+<th>Water</th>
+<th>Water + glycol</th>
+<th>R1233 class</th>
+<th>Silicone oil</th>
+<th>HFE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.25</td>
+<td>keep the 10 W as hydraulic (saved)</td>
+<td>1123.0</td>
+<td>736.0</td>
+<td>525.0</td>
+<td>505.0</td>
+<td>498.0</td>
+</tr>
+<tr>
+<td>0.25</td>
+<td>10 W as electrical, so hydraulic cap = 10 x eta</td>
+<td>917.0</td>
+<td>608.0</td>
+<td>500.0</td>
+<td>450.0</td>
+<td>474.0</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>keep the 10 W as hydraulic (saved)</td>
+<td>1123.0</td>
+<td>736.0</td>
+<td>525.0</td>
+<td>505.0</td>
+<td>498.0</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>10 W as electrical, so hydraulic cap = 10 x eta</td>
+<td>931.0</td>
+<td>631.0</td>
+<td>525.0</td>
+<td>466.0</td>
+<td>496.0</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>keep the 10 W as hydraulic (saved)</td>
+<td>1123.0</td>
+<td>736.0</td>
+<td>525.0</td>
+<td>505.0</td>
+<td>498.0</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>10 W as electrical, so hydraulic cap = 10 x eta</td>
+<td>1123.0</td>
+<td>736.0</td>
+<td>525.0</td>
+<td>505.0</td>
+<td>498.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> at the electrical reading the water class drops 18 percent at efficiency 0.25 (917 vs 1,123 W) and 0 percent at 1.0; dielectrics move 5 to 17 percent. The saved numbers hold as the best case.</p>
+<h3>8i. Layered, staggered and master keys (Q45)</h3>
+<table>
+<thead>
+<tr>
+<th>Pins</th>
+<th>Depths</th>
+<th>System</th>
+<th>Key space</th>
+<th>Chance a random key opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>10</td>
+<td>single (change key only)</td>
+<td>620,000</td>
+<td>1.0e-06</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10</td>
+<td>master keyed (2 levels)</td>
+<td>620,000</td>
+<td>6.4e-05</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10</td>
+<td>grand master (3 levels)</td>
+<td>620,000</td>
+<td>7.3e-04</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>single (change key only)</td>
+<td>6,200,000,000</td>
+<td>1.0e-10</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>master keyed (2 levels)</td>
+<td>6,200,000,000</td>
+<td>1.0e-07</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>grand master (3 levels)</td>
+<td>6,200,000,000</td>
+<td>5.9e-06</td>
+</tr>
+</tbody>
+</table>
+<p>Staggered layers (pins at different heights per layer, as in a wafer or lever stack) make a probe set every layer in order: with L layers and D depths the attacker's work grows from D to about D^L if the layers are independent, but the key and lock cost grows only as L x P. A single layer ('no multi layers') is cheapest and weakest. K32 tamper levels map onto the number of layers. <strong>Yes to layered and staggered; no to multi-layer-for-its-own-sake:</strong> one layer is cheapest and weakest; two staggered layers is the sweet spot for master-key and tamper levels (K32).</p>
+<h2>9. Nature's libraries: trees, plants, roots, fungi and helices from all life (your 7:35 AM ask)</h2>
+<blockquote>
+<p><strong>Simple version</strong>
+Your words (verbatim): "". Built: a 51-entry plants, roots and fungi library and a 41-entry helix library (public knowledge, architecture classes with representative species; 'all known' can't be listed species by species), 16 sims across five size tiers, 24 of 24 checks pass. Full tables, sims and charts: <code>BIOMIMETIC-LIBRARIES-2026-11-18.md</code> (with PDF).
+<strong>Best six:</strong> (1) Murray's-law tree manifold, 12 to 42x lower pressure drop than a uniform tree and 8 to 28x lower than straight parallel channels; (2) leaf-vein loops, +22 percent channel length keeps 99 percent served at 5 percent failures (tree: 55 percent), your reroute idea; (3) golden-angle aperiodic arrays, no grating lobes (0.24 to 0.38 vs about 1.0) but no packing gain; (4) spiral delay line for TwinPath, 3.2 mm per bit time at 64 Gb/s; (5) 54.7-degree winding, thinnest wound pressure wall; (6) helical bimetal gate, zero-power trigger for reverse mode.
+<strong>Nature is prior art, and so is most of the engineering built on it.</strong> Only new applications joined to your own parts could be yours; they go to counsel as candidates. Negative results: no packing gain, no micro-scale benefit from coils or Tesla valves, no fire or insulation edge over aerogel, DNA is archive only.</p>
+</blockquote>
+<h2>10. Final rerun: improvements anywhere (your 6:53 AM ask)</h2>
+<p>Every headline number was rerun with the wider materials and the new media. <strong>Honest tally: 1 safety trade (safe boiling fluid), 2 small gains (aligned dielectric paste +0.3 percent heat, tungsten paste at one-sixtieth the cost), 1 pumping gain (star pump about 9x per volume at mid size), 1 new option (open centre), 4 candidates for counsel (N3, N2, N8, N4), the rest unchanged.</strong> Nothing improved the tower numbers by more than a fraction of a percent except the graphite-contact quality, which is a lab test, not a design change.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Item</th>
+<th>Before</th>
+<th>After</th>
+<th>Verdict</th>
+<th>Kind</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tower class MA (near-term, passive)</td>
+<td>aligned dielectric BN paste on the top path</td>
+<td>367 W (liquid metal)</td>
+<td>368 W</td>
+<td>+0.4 percent heat, but dielectric and metal-free (no short risk, no corrosion) and no liquid metal supply</td>
+<td>small gain, safety gain</td>
+<td>the magnets + organic matrices + tower top path (N1; alignment efficiency needs a lab test)</td>
+</tr>
+<tr>
+<td>tower class MA</td>
+<td>tungsten-filled liquid-metal paste in place of diamond powder</td>
+<td>367 W at about $5,700 per kg filler</td>
+<td>367 W at about $95 per kg</td>
+<td>same heat to within 0.1 percent at one-sixtieth of the filler cost</td>
+<td>cost gain</td>
+<td>audit additions (tungsten) + the paste work</td>
+</tr>
+<tr>
+<td>tower class MA</td>
+<td>graphite side wrap: contact quality</td>
+<td>367 W</td>
+<td>280 W if contact is 2x worse, 542 W if 2x better</td>
+<td>this is the biggest lever for the near-term tower; no new material beats a graphite sheet (copper-tungsten reaches 14 percent of it)</td>
+<td>lab priority 1</td>
+<td>optional-derived graphite wrap (from the CONCEPT tower; graphite itself is standard)</td>
+</tr>
+<tr>
+<td>tower class MC (ceiling, boiling)</td>
+<td>safer than ammonia or propane (the 6:43 AM ask)</td>
+<td>ammonia 4207 W (toxic), propane 3162 W (flammable)</td>
+<td>R134a-class 3162 W; R1234yf-class 2946 W</td>
+<td>a non-toxic, non-flammable fluid gives 75 percent of ammonia and equals propane; refrigerant GWP and PFAS rules are open for counsel and the pressure (1.2 MPa) is checked</td>
+<td>trade (safety for 25 percent)</td>
+<td>the 'safer option' words; fluid data class values (A)</td>
+</tr>
+<tr>
+<td>tower class MB (water)</td>
+<td>water, wider registry</td>
+<td>1123 W</td>
+<td>1123 W</td>
+<td>no fluid in 340 beats water for single-phase; dielectric R245fa class gives 538 W</td>
+<td>no change</td>
+<td>audit additions</td>
+</tr>
+<tr>
+<td>heat store</td>
+<td>new stores (waxes, salts, fats, alloys)</td>
+<td>sodium acetate 506 J/cm3</td>
+<td>stearic acid 271, candelilla 255, borax 347, Bi-In-Sn alloy 342</td>
+<td>none beats sodium acetate on energy; waxes and fats win on cost and safety; in a copper-foam scaffold the same salt charges 6.8 s for 1 cm3 (k_eff 7 W/mK)</td>
+<td>no gain (cost options)</td>
+<td>the fats, waxes, storage words (N5)</td>
+</tr>
+<tr>
+<td>cover</td>
+<td>natural fills and fibres</td>
+<td>aerogel 16 W/m2 (air)</td>
+<td>down 35, kapok 35, wool 40; hybrid kapok-aerogel 17</td>
+<td>natural fills do not beat aerogel; they cost 10 to 50 times less but burn and rot; kapok-aerogel hybrid is only for sealed dry panels</td>
+<td>no gain (cost options)</td>
+<td>the down, kapok, fur words (N7)</td>
+</tr>
+<tr>
+<td>new media N3</td>
+<td>shared coolant and data-light hollow core</td>
+<td>two channels</td>
+<td>one core: water coolant + 1,310 nm light, NA {nm['N3']['best']['scores']['bits'] and 0.57}, loss 0.56 dB/mm</td>
+<td>two jobs one channel, light loss limits length to about 1 mm for water; best for short tower cores; a heavy-water or fluorinated core cuts the loss</td>
+<td>possible (counsel screen)</td>
+<td>the hollow core + coolant words (HOL, OPT, TWR)</td>
+</tr>
+<tr>
+<td>new media N2</td>
+<td>spacer behind the prism face</td>
+<td>silica face leaks into any paste with n above 1.02</td>
+<td>silicon face is safe with every paste; MgF2 0.5 um spacer keeps TIR on silica</td>
+<td>gives a heat path behind an optical face without losing the bounce</td>
+<td>possible (counsel screen)</td>
+<td>the prism layers + tower heat path (OPT, TWR)</td>
+</tr>
+<tr>
+<td>new media N8</td>
+<td>fusible-alloy switch paste</td>
+<td>static paste</td>
+<td>k 0.38 cold, 3.5 hot (switch ratio 9.3 at 138 C)</td>
+<td>insulates cold, conducts hot, tied to the reverse mode and activity signal</td>
+<td>possible (counsel screen)</td>
+<td>the reverse mode + activity signal (STO, TWR, MAG)</td>
+</tr>
+<tr>
+<td>new media N4</td>
+<td>magnet-closed flood gate plug (MR fluid)</td>
+<td>valve with moving parts</td>
+<td>holds 2,000 kPa across 1 mm slot vs 200 kPa loop</td>
+<td>no moving part gate; needs a magnet and shielding</td>
+<td>possible (counsel screen)</td>
+<td>the flood gate + magnet words (FLD, MAG, KEY)</td>
+</tr>
+<tr>
+<td>keys: sun with radiating planets</td>
+<td>pump per footprint volume</td>
+<td>one pair: 0.062 (N=1, Zs60/Zp12)</td>
+<td>N=8, Zs30/Zp12: 0.57</td>
+<td>best practical star gives about 9x a single pair per volume; 8 planets, 12-tooth planets, ratio 2.5 to 3 (36/12 meets the ring assembly rule)</td>
+<td>gain (mid-size pumps only)</td>
+<td>the sun and radiating gears words, 6:43 AM</td>
+</tr>
+<tr>
+<td>keys: open centre</td>
+<td>necklace of 16 or ring with planets</td>
+<td>no open core</td>
+<td>open centre fraction 41 percent (necklace N=16) or 64 percent (ring Zr90/Zp8 N&lt;=3)</td>
+<td>the open centre can hold the light or coolant shaft; necklace gives pressure, not flow (3.6 mL/s per stage vs 43 needed)</td>
+<td>new option</td>
+<td>the open-centre-with-perimeter-gears words</td>
+</tr>
+<tr>
+<td>keys: join modes</td>
+<td>welded, meshed, locked, magnetic</td>
+<td>-</td>
+<td>weld wins heat, power, data, light, coolant; mesh for timing and pumping; lock for indexing; magnetic for sealed torque</td>
+<td>rotation adds nothing for heat, power, data or light that a weld does not do better; bearings carry 0.01 to 0.07 W/K</td>
+<td>no gain (clarifies scope)</td>
+<td>the junk-boat words</td>
+</tr>
+<tr>
+<td>keys: combos</td>
+<td>best set by carried item</td>
+<td>-</td>
+<td>['star pump (sun + N planets)', 'escapement clock set (regulator)', 'welded backbone (no rotation)']</td>
+<td>best 3-set bundle is star pump + escapement + welded backbone; no-rotor is still best for heat, power, data and light</td>
+<td>no change</td>
+<td>the 'no rotors could be best' words</td>
+</tr>
+<tr>
+<td>clock</td>
+<td>mechanical beat as a reference</td>
+<td>1e-4 per day</td>
+<td>quartz master + gear-train fan-out 1e-6</td>
+<td>no gears needed for the rate; mechanical set earns N phase-locked outputs and an unpowered coast; gated windows need an optical lock (jitter 2 to 444x a 45 ns window unlocked)</td>
+<td>clarifies scope</td>
+<td>the clock words</td>
+</tr>
+<tr>
+<td>space</td>
+<td>carrier choice in vacuum</td>
+<td>gas wheel 353 W at 0.3 m (needs a sealed gas fill)</td>
+<td>solid conveyor 302 W at 0.3 m; copper bar 94 W</td>
+<td>in orbit the solid conveyor with a liquid-metal film is simpler; welded backbone + graphite wrap beats both below 0.3 m; radiator is the limit (1.9 m2 per kW)</td>
+<td>no gain</td>
+<td>the space words</td>
+</tr>
+<tr>
+<td>places</td>
+<td>lightning, fire, flood, hail, biofouling, single-event upsets</td>
+<td>gaps</td>
+<td>filled (tables in the report)</td>
+<td>optical links ride out lightning; combustible fills fail the fire-wall test (foam glass, rock wool, aerogel pass at 50 to 100 mm); sealed modules run cooler submerged; copper-nickel sheet and hot-flush for biofouling; single-event latch data is an open lab item</td>
+<td>gap closed (some open)</td>
+<td>the 'run the rest'</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Checks and rechecks</h2>
+<p><strong>44 of 44 checks pass.</strong> The checks: registry count (125 + 216 = 341, ids unique, no zero-property material), screen covers every material once, no 'ok' inside-tower material has high outgassing, corrosion, water uptake or rot, pool join arithmetic (16 x 341 x 18 = 98,208 and the partition adds up), planet count by a second formula, odd rings lock up, Hertz contact radius reproduced independently, optical joint loss physics, pump pressure scaling, pump efficiency monotone, R134a boiling = tornado base (3,162 W), water boiling invalid in 150 um cavities, no boiling result above its vapour cap, new-media scores within 0 to 1 and each with a known-art note, TIR threshold (silica needs index below 1.025), water absorption at 1,310 nm, flood cooling bonus, combustibles fail the wall test, tornado direction, clock and gas-wheel arithmetic.</p>
+<p><strong>Corrections made during this pass (all disclosed):</strong> (1) galinstan corrosion rating lowered from severe to mild (conditional, not excluded); (2) two-phase fluids with a vapour cap under 300 W are zeroed (water boiling invalid); (3) the tornado side-wrap direction was inverted and was fixed; (4) the first fire simulation was too slow and unstable and was replaced by an implicit solver; (5) the unfair copper-bar comparison for the star heat path was replaced by a bar of the planets' cross-section (the star's 3.6x 'win' at 10 mm became a 0.37 loss); (6) the bearing heat estimate was too high (0.1 to 0.3 W/K) and is now computed (0.01 to 0.07); (7) registry count: the audit added 216 materials (an earlier note said 215), total 341; (8) the media and new-media sweeps were rerun after the final screen so all numbers use the same 341 screen.
+<strong>Still open, not checked:</strong> all handbook-class values (A) need lab data; boiling bands, alignment efficiency, light loss and radiation data are the largest. The single-event upset and ECC numbers are class estimates with a 10x range; fire, flood and hail use public typical values.</p>
+<h2>12. What is yours, what is not, and for counsel</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Whose</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory tower, TwinPath, HoldGate, latch gating, activity signal, package</td>
+<td>yours</td>
+<td>claims 1-14 area; unchanged</td>
+</tr>
+<tr>
+<td>Hollow core, optical layers, prism faces, reverse mode, flood gate, magnets and shielding, sun-with-planets and open-centre words, junk-boat joining, fibre-ice, foam-glass hull, down and organic materials</td>
+<td>yours (words and parts)</td>
+<td>new-media joins tag these hosts</td>
+</tr>
+<tr>
+<td>Graphite sheet material</td>
+<td>not yours (standard)</td>
+<td>a use may be claimable; counsel</td>
+</tr>
+<tr>
+<td>Graphite wrap sized 50 to 100 um as the main side path</td>
+<td>optional-derived, from your tower</td>
+<td>inventorship question for counsel</td>
+</tr>
+<tr>
+<td>R134a-class safe fluid</td>
+<td>not yours (standard refrigerant)</td>
+<td>a safer pick, not an invention</td>
+</tr>
+<tr>
+<td>Counsel items</td>
+<td>-</td>
+<td>(1) hazard review of ammonia and propane; (2) refrigerant GWP and PFAS rules; (3) does filing now with core and qubits open hurt later filings; (4) the six new-media ideas against known art; (5) TwinPath against qubit-converter art; (6) export items; (7) inventorship of the analysis-derived uses; (8) which gears, pumps and rotary joints are claimable (Q46: yes, later, only with your OK)</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing was sent to counsel. Nothing was filed. Nuclear stays separate. HoldGate and TwinPath stay classical. Military stays generic and held for counsel.</p>
+<h2>13. New questions (from Q47), written as problems</h2>
+<p>Answer any, in any order, in your own words; whatever you write is logged word for word with the date. Q1 to Q46 are in <code>CPU-OPEN-PROBLEMS-2026-11-18.md</code>; Q67 to Q73 (nature libraries) are at the end of <code>BIOMIMETIC-LIBRARIES-2026-11-18.md</code> (Q1 to Q9f are the CPU and qubit problems from Section 1).</p>
+<p><strong>47. Provisional or keep inventing.</strong> The core and qubits are open. How would you decide: file the package now and invent the core later, or invent a core first?</p>
+<p><strong>48. Safe boiling fluid.</strong> Your ceiling classes lose 25 percent with a safe fluid. How much heat per tower do you actually need from the ceiling, so we know if the safe fluid is enough?</p>
+<p><strong>49. Side wrap.</strong> Contact quality of the graphite wrap moves the near-term number most. What is your own way to make the tower sides carry heat better than a graphite sheet?</p>
+<p><strong>50. Shared coolant and light core.</strong> If the same hollow core carried both coolant and data light, what liquid would you put in it and how long would it be?</p>
+<p><strong>51. Prism face.</strong> A silica prism face leaks light into any paste behind it; silicon doesn't. Which would you choose for each layer, or what would you put behind the face?</p>
+<p><strong>52. Switch paste.</strong> Should a paste insulate when the tower is cool and conduct when it is hot? What would trigger it in your design: the tower's own heat, the activity signal, or something else?</p>
+<p><strong>53. Which new-media ideas.</strong> Of the six (N3, N8, N2, N4, N1, N6), which do you want in your drafts, which stay trade secret, and which do you drop?</p>
+<p><strong>54. Open centre.</strong> What should go through the open centre of a necklace or ring: light, coolant, a shaft, or nothing?</p>
+<p><strong>55. Star pump.</strong> A 20 mm sun with 8 planets meets the water loop's flow. Do you want that as the default pump, and where does it go: hollow core, freed fan volume, or base?</p>
+<p><strong>56. Rotation scope.</strong> Welded paths beat rotors for heat, power, data and light. Which job do you want to keep rotation for: pumping, timing, indexing and key codes, or sealed torque?</p>
+<p><strong>57. Clock.</strong> The mechanical set can't set the rate. Do you want it as a phase-locked fan-out with a quartz or MEMS master, or dropped?</p>
+<p><strong>58. Space carrier.</strong> In orbit, do you want the solid conveyor with a liquid-metal film, or a sealed gas wheel, or neither?</p>
+<p><strong>59. Pump efficiency.</strong> Which efficiency do you want for the near-term numbers: 0.25, 0.5 or 1.0, and is the 10 W cap hydraulic or electric?</p>
+<p><strong>60. Fire zones.</strong> Natural fills burn and rot. Do you want a rule that natural fills are never used on the fire side or inside the tower?</p>
+<p><strong>61. Sea sites.</strong> For biofouling, do you want copper-nickel sheet, hot flush from your reverse mode, ultrasound, or a mix?</p>
+<p><strong>62. First lab tests.</strong> Which of these do you want first: side-wrap contact, boiling in a 50 by 150 um cavity, alignment of aligned flakes, latch cell in a radiation beam, or liquid-core light loss?</p>
+<p><strong>63. The core.</strong> What is the smallest set of instructions your chip would need, and how would your two-path lane say which one it is? (Problem C-decode.)</p>
+<p><strong>64. The math unit.</strong> How would your difference test and unequal paths add two numbers and carry? (Problem C-ALU.)</p>
+<p><strong>65. A qubit.</strong> What would hold a 0 and a 1 at once without being disturbed, using something of yours or something new? (Problems C-qubit and C-errors.)</p>
+<p><strong>66. The cold stage.</strong> How would you make cooling near absolute zero smaller or cheaper with one thing from your pool? (Problem C-fridge.)</p>
+<p>Private; not a filing; not legal advice. Files: <code>work-pool-2026-11-18/</code> (scripts, results, charts). Written 18 Nov 2026.</p></body></html>

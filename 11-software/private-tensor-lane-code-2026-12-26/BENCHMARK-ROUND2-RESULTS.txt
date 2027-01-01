@@ -1,0 +1,346 @@
+PRIVATE Benchmark Round 2 - seed 20261226 - numpy 2.5.5
+========================================================================================================================================
+TEST 1 - End-of-dot-product HoldGate flush + HoldGate dynamic scale-down / boost
+  running low-bit accumulator: running sum squeezed into the low-bit slot after every multiply-add
+  baseline B = Round 1 T=1 carry, leftover held (not flushed) at the end of each dot product
+  flush to grid = round the held leftover to the nearest whole quantum and add it, output stays low-bit
+  exact flush = add the held leftover itself, output can leave the low-bit grid
+========================================================================================================================================
+
+--- 64x64 matmul, 8 lanes | 4-bit inputs, 4-bit accumulator | accumulator quantum = 4.731208 ---
+  vs FP64 ORIGINAL A@B:
+  A  standard round, no carry                            drift=   493.74479  MAE=  5.255003  RMSE=  6.567111  max|err|= 25.282420
+  B  Round 1 T=1 carry, no flush                         drift=  -159.16196  MAE=  2.153049  RMSE=  2.679263  max|err|=  9.441825
+  1A T=1 carry + HoldGate flush to grid                  drift=  -286.90459  MAE=  1.734874  RMSE=  2.154185  max|err|=  8.178986
+  1A T=1 carry + HoldGate exact flush                    drift=  -116.96889  MAE=  1.355240  RMSE=  1.700337  max|err|=  6.261832
+  1B scale-down, 0.02 step (50 levels), carry+flush      drift=  -115.53014  MAE=  1.355770  RMSE=  1.701415  max|err|=  6.158677
+  1B scale-down, 0.02 step, round only (no carry)        drift=  -128.53864  MAE=  1.350322  RMSE=  1.691718  max|err|=  6.127503
+  1B scale-down, 4-bit levels, carry+flush               drift=  -138.64714  MAE=  1.390744  RMSE=  1.744845  max|err|=  6.588990
+  1B scale-down, 4-bit levels, carry, no flush           drift=  -151.05686  MAE=  1.434625  RMSE=  1.803685  max|err|=  8.704997
+  vs FP64 quantized-input Aq@Bq:
+  A  standard round, no carry                            drift=   610.71368  MAE=  5.179626  RMSE=  6.480111  max|err|= 26.176768
+  B  Round 1 T=1 carry, no flush                         drift=   -42.19307  MAE=  1.740024  RMSE=  2.128706  max|err|=  4.731208
+  1A T=1 carry + HoldGate flush to grid                  drift=  -169.93570  MAE=  1.174432  RMSE=  1.362151  max|err|=  2.365604
+  1A T=1 carry + HoldGate exact flush                    drift=     0.00000  MAE=  0.000000  RMSE=  0.000000  max|err|=  0.000000
+  1B scale-down, 0.02 step (50 levels), carry+flush      drift=     1.43875  MAE=  0.037465  RMSE=  0.052579  max|err|=  0.271463
+  1B scale-down, 0.02 step, round only (no carry)        drift=   -11.56974  MAE=  0.184273  RMSE=  0.290003  max|err|=  2.671194
+  1B scale-down, 4-bit levels, carry+flush               drift=   -21.67824  MAE=  0.281849  RMSE=  0.382846  max|err|=  1.628777
+  1B scale-down, 4-bit levels, carry, no flush           drift=   -34.08797  MAE=  0.450074  RMSE=  0.650352  max|err|=  4.227063
+  held leftover summed over outputs, baseline B: 42.19307
+  clip events: A  standard round, no carry=0, B  Round 1 T=1 carry, no flush=0, 1A T=1 carry + HoldGate flush to grid=0, 1A T=1 carry + HoldGate exact flush=0, 1B 0.02=0, 1B same-levels=0
+  1B 0.02-step effective real quantum = 0.02 * per-dot peak: mean 0.186095, min 0.043434, max 0.662369 (fixed 4-bit quantum 4.731208)
+  1B same-levels effective real quantum = (1/7) * per-dot peak: mean 1.329251
+  exact-flush outputs that are NOT on the low-bit grid: 4036 of 4096
+  early-exit branch test (lane leaves at k, rescales at the early-exit gate):
+   k=16 vs FP64 partial sum of ORIGINAL inputs:
+      fixed-scale carry, no flush                        drift=  -223.91129  MAE=  1.828332  RMSE=  2.239689  max|err|=  6.418558
+      fixed-scale carry + flush                          drift=    97.81088  MAE=  1.326198  RMSE=  1.593823  max|err|=  4.322417
+      early-exit scale, 0.02 step, carry+flush           drift=    -7.04278  MAE=  0.667686  RMSE=  0.832054  max|err|=  2.873548
+      early-exit scale, same bit-width levels, carry+flush drift=   -18.37519  MAE=  0.678365  RMSE=  0.846707  max|err|=  2.845626
+   k=16 vs exact partial sum of QUANTIZED inputs:
+      fixed-scale carry, no flush                        drift=  -217.55802  MAE=  1.749435  RMSE=  2.130297  max|err|=  4.731208
+      fixed-scale carry + flush                          drift=   104.16415  MAE=  1.185491  RMSE=  1.367490  max|err|=  2.326824
+      early-exit scale, 0.02 step, carry+flush           drift=    -0.68952  MAE=  0.012511  RMSE=  0.020802  max|err|=  0.108585
+      early-exit scale, same bit-width levels, carry+flush drift=   -12.02192  MAE=  0.094830  RMSE=  0.152830  max|err|=  1.240973
+   k=32 vs FP64 partial sum of ORIGINAL inputs:
+      fixed-scale carry, no flush                        drift=    72.41967  MAE=  1.957339  RMSE=  2.411232  max|err|=  8.456983
+      fixed-scale carry + flush                          drift=    34.57001  MAE=  1.501118  RMSE=  1.837393  max|err|=  5.968589
+      early-exit scale, 0.02 step, carry+flush           drift=   -53.99666  MAE=  0.966007  RMSE=  1.212419  max|err|=  4.379412
+      early-exit scale, same bit-width levels, carry+flush drift=   -64.00976  MAE=  0.980553  RMSE=  1.237060  max|err|=  5.112362
+   k=32 vs exact partial sum of QUANTIZED inputs:
+      fixed-scale carry, no flush                        drift=   131.46554  MAE=  1.752294  RMSE=  2.137147  max|err|=  4.731208
+      fixed-scale carry + flush                          drift=    93.61588  MAE=  1.178030  RMSE=  1.360306  max|err|=  2.365604
+      early-exit scale, 0.02 step, carry+flush           drift=     5.04921  MAE=  0.022250  RMSE=  0.033262  max|err|=  0.162878
+      early-exit scale, same bit-width levels, carry+flush drift=    -4.96389  MAE=  0.171842  RMSE=  0.249055  max|err|=  1.357314
+   k=48 vs FP64 partial sum of ORIGINAL inputs:
+      fixed-scale carry, no flush                        drift=    10.19222  MAE=  2.057952  RMSE=  2.550626  max|err|=  9.735081
+      fixed-scale carry + flush                          drift=   -32.38866  MAE=  1.611492  RMSE=  1.995264  max|err|=  7.954305
+      early-exit scale, 0.02 step, carry+flush           drift=   -57.65408  MAE=  1.163336  RMSE=  1.467391  max|err|=  6.382147
+      early-exit scale, same bit-width levels, carry+flush drift=   -86.06072  MAE=  1.185747  RMSE=  1.491802  max|err|=  6.015285
+   k=48 vs exact partial sum of QUANTIZED inputs:
+      fixed-scale carry, no flush                        drift=    67.98204  MAE=  1.736720  RMSE=  2.116684  max|err|=  4.731208
+      fixed-scale carry + flush                          drift=    25.40116  MAE=  1.184213  RMSE=  1.366135  max|err|=  2.365604
+      early-exit scale, 0.02 step, carry+flush           drift=     0.13573  MAE=  0.030647  RMSE=  0.043791  max|err|=  0.206312
+      early-exit scale, same bit-width levels, carry+flush drift=   -28.27091  MAE=  0.231291  RMSE=  0.319100  max|err|=  1.551216
+
+--- 64x64 matmul, 8 lanes | 8-bit inputs, 8-bit accumulator | accumulator quantum = 0.238255 ---
+  vs FP64 ORIGINAL A@B:
+  A  standard round, no carry                            drift=     8.29491  MAE=  0.435964  RMSE=  0.549941  max|err|=  2.033064
+  B  Round 1 T=1 carry, no flush                         drift=    13.53653  MAE=  0.114848  RMSE=  0.142911  max|err|=  0.470294
+  1A T=1 carry + HoldGate flush to grid                  drift=     0.19422  MAE=  0.092798  RMSE=  0.115518  max|err|=  0.466125
+  1A T=1 carry + HoldGate exact flush                    drift=     7.15318  MAE=  0.074316  RMSE=  0.093417  max|err|=  0.360991
+  1B scale-down, 0.02 step (50 levels), carry+flush      drift=     1.34438  MAE=  0.084948  RMSE=  0.107523  max|err|=  0.396057
+  1B scale-down, 0.02 step, round only (no carry)        drift=   -16.08898  MAE=  0.250181  RMSE=  0.355128  max|err|=  2.542475
+  1B scale-down, 8-bit levels, carry+flush               drift=     4.41933  MAE=  0.076125  RMSE=  0.095693  max|err|=  0.384868
+  1B scale-down, 8-bit levels, carry, no flush           drift=     4.30577  MAE=  0.078895  RMSE=  0.099164  max|err|=  0.365754
+  vs FP64 quantized-input Aq@Bq:
+  A  standard round, no carry                            drift=     1.14172  MAE=  0.431196  RMSE=  0.542194  max|err|=  2.014210
+  B  Round 1 T=1 carry, no flush                         drift=     6.38334  MAE=  0.089324  RMSE=  0.108630  max|err|=  0.238249
+  1A T=1 carry + HoldGate flush to grid                  drift=    -6.95896  MAE=  0.059655  RMSE=  0.068787  max|err|=  0.119121
+  1A T=1 carry + HoldGate exact flush                    drift=     0.00000  MAE=  0.000000  RMSE=  0.000000  max|err|=  0.000000
+  1B scale-down, 0.02 step (50 levels), carry+flush      drift=    -5.80880  MAE=  0.039766  RMSE=  0.053287  max|err|=  0.274297
+  1B scale-down, 0.02 step, round only (no carry)        drift=   -23.24217  MAE=  0.233567  RMSE=  0.345436  max|err|=  2.418977
+  1B scale-down, 8-bit levels, carry+flush               drift=    -2.73385  MAE=  0.015423  RMSE=  0.020559  max|err|=  0.089257
+  1B scale-down, 8-bit levels, carry, no flush           drift=    -2.84741  MAE=  0.023789  RMSE=  0.033638  max|err|=  0.225768
+  held leftover summed over outputs, baseline B: -6.38334
+  clip events: A  standard round, no carry=0, B  Round 1 T=1 carry, no flush=0, 1A T=1 carry + HoldGate flush to grid=0, 1A T=1 carry + HoldGate exact flush=0, 1B 0.02=0, 1B same-levels=0
+  1B 0.02-step effective real quantum = 0.02 * per-dot peak: mean 0.182151, min 0.045309, max 0.605169 (fixed 8-bit quantum 0.238255)
+  1B same-levels effective real quantum = (1/127) * per-dot peak: mean 0.071713
+  exact-flush outputs that are NOT on the low-bit grid: 4096 of 4096
+  early-exit branch test (lane leaves at k, rescales at the early-exit gate):
+   k=16 vs FP64 partial sum of ORIGINAL inputs:
+      fixed-scale carry, no flush                        drift=     7.62591  MAE=  0.097362  RMSE=  0.119198  max|err|=  0.345443
+      fixed-scale carry + flush                          drift=     2.14603  MAE=  0.067316  RMSE=  0.081363  max|err|=  0.252994
+      early-exit scale, 0.02 step, carry+flush           drift=     9.60001  MAE=  0.038580  RMSE=  0.049007  max|err|=  0.194433
+      early-exit scale, same bit-width levels, carry+flush drift=     6.29206  MAE=  0.036181  RMSE=  0.045692  max|err|=  0.158199
+   k=16 vs exact partial sum of QUANTIZED inputs:
+      fixed-scale carry, no flush                        drift=     0.41182  MAE=  0.090475  RMSE=  0.109880  max|err|=  0.238087
+      fixed-scale carry + flush                          drift=    -5.06806  MAE=  0.060015  RMSE=  0.069401  max|err|=  0.119037
+      early-exit scale, 0.02 step, carry+flush           drift=     2.38592  MAE=  0.014506  RMSE=  0.021251  max|err|=  0.098899
+      early-exit scale, same bit-width levels, carry+flush drift=    -0.92202  MAE=  0.005983  RMSE=  0.008781  max|err|=  0.073483
+   k=32 vs FP64 partial sum of ORIGINAL inputs:
+      fixed-scale carry, no flush                        drift=     9.84789  MAE=  0.101160  RMSE=  0.124480  max|err|=  0.393914
+      fixed-scale carry + flush                          drift=     6.27406  MAE=  0.076121  RMSE=  0.093381  max|err|=  0.312758
+      early-exit scale, 0.02 step, carry+flush           drift=     1.99675  MAE=  0.057208  RMSE=  0.072223  max|err|=  0.274973
+      early-exit scale, same bit-width levels, carry+flush drift=     4.22415  MAE=  0.051812  RMSE=  0.065071  max|err|=  0.215164
+   k=32 vs exact partial sum of QUANTIZED inputs:
+      fixed-scale carry, no flush                        drift=     5.65155  MAE=  0.088458  RMSE=  0.107627  max|err|=  0.238197
+      fixed-scale carry + flush                          drift=     2.07772  MAE=  0.059603  RMSE=  0.068620  max|err|=  0.119121
+      early-exit scale, 0.02 step, carry+flush           drift=    -2.19959  MAE=  0.024584  RMSE=  0.034836  max|err|=  0.169296
+      early-exit scale, same bit-width levels, carry+flush drift=     0.02781  MAE=  0.009796  RMSE=  0.013825  max|err|=  0.072542
+   k=48 vs FP64 partial sum of ORIGINAL inputs:
+      fixed-scale carry, no flush                        drift=    20.70369  MAE=  0.111638  RMSE=  0.137138  max|err|=  0.430017
+      fixed-scale carry + flush                          drift=    11.17347  MAE=  0.085017  RMSE=  0.105300  max|err|=  0.359032
+      early-exit scale, 0.02 step, carry+flush           drift=     7.23772  MAE=  0.072739  RMSE=  0.091782  max|err|=  0.327555
+      early-exit scale, same bit-width levels, carry+flush drift=     8.46995  MAE=  0.065090  RMSE=  0.082184  max|err|=  0.293167
+   k=48 vs exact partial sum of QUANTIZED inputs:
+      fixed-scale carry, no flush                        drift=    13.16072  MAE=  0.092133  RMSE=  0.111270  max|err|=  0.238249
+      fixed-scale carry + flush                          drift=     3.63050  MAE=  0.060438  RMSE=  0.069493  max|err|=  0.119115
+      early-exit scale, 0.02 step, carry+flush           drift=    -0.30526  MAE=  0.032144  RMSE=  0.043900  max|err|=  0.197088
+      early-exit scale, same bit-width levels, carry+flush drift=     0.92698  MAE=  0.012636  RMSE=  0.017366  max|err|=  0.078295
+
+--- 10,000-element MAC stream: 125 dot products of length 80, 8 lanes ---
+
+  4-bit | accumulator quantum = 4.927421
+  vs FP64 ORIGINAL products:
+  A  standard round, no carry                            drift=   -18.39510  MAE=  6.395434  RMSE=  7.876139  max|err|= 21.791781
+  B  Round 1 T=1 carry, no flush                         drift=     1.31459  MAE=  2.739242  RMSE=  3.298552  max|err|=  8.012226
+  1A T=1 carry + HoldGate flush to grid                  drift=   -13.46768  MAE=  2.056356  RMSE=  2.501420  max|err|=  7.327509
+  1A T=1 carry + HoldGate exact flush                    drift=   -12.16609  MAE=  1.621892  RMSE=  1.994822  max|err|=  5.235680
+  1B scale-down, 0.02 step (50 levels), carry+flush      drift=   -12.36133  MAE=  1.626704  RMSE=  1.997826  max|err|=  5.144569
+  1B scale-down, 4-bit levels, carry+flush               drift=   -14.67629  MAE=  1.589576  RMSE=  1.955316  max|err|=  4.817314
+  vs FP64 quantized-input products:
+  A  standard round, no carry                            drift=    -6.22900  MAE=  6.197022  RMSE=  7.612317  max|err|= 22.917155
+  B  Round 1 T=1 carry, no flush                         drift=    13.48068  MAE=  2.018569  RMSE=  2.475222  max|err|=  4.834451
+  1A T=1 carry + HoldGate flush to grid                  drift=    -1.30158  MAE=  1.138699  RMSE=  1.338371  max|err|=  2.417225
+  1A T=1 carry + HoldGate exact flush                    drift=     0.00000  MAE=  0.000000  RMSE=  0.000000  max|err|=  0.000000
+  1B scale-down, 0.02 step (50 levels), carry+flush      drift=    -0.19524  MAE=  0.036965  RMSE=  0.054150  max|err|=  0.162698
+  1B scale-down, 4-bit levels, carry+flush               drift=    -2.51020  MAE=  0.307174  RMSE=  0.407375  max|err|=  1.162128
+
+  8-bit | accumulator quantum = 0.235253
+  vs FP64 ORIGINAL products:
+  A  standard round, no carry                            drift=    -1.17965  MAE=  0.425290  RMSE=  0.531269  max|err|=  1.593635
+  B  Round 1 T=1 carry, no flush                         drift=    -2.82641  MAE=  0.148314  RMSE=  0.176984  max|err|=  0.476461
+  1A T=1 carry + HoldGate flush to grid                  drift=    -2.12066  MAE=  0.120796  RMSE=  0.144721  max|err|=  0.442221
+  1A T=1 carry + HoldGate exact flush                    drift=    -2.35770  MAE=  0.099125  RMSE=  0.121953  max|err|=  0.376361
+  1B scale-down, 0.02 step (50 levels), carry+flush      drift=    -1.42984  MAE=  0.101096  RMSE=  0.128177  max|err|=  0.384309
+  1B scale-down, 8-bit levels, carry+flush               drift=    -2.31410  MAE=  0.100328  RMSE=  0.122583  max|err|=  0.366476
+  vs FP64 quantized-input products:
+  A  standard round, no carry                            drift=     1.17805  MAE=  0.407764  RMSE=  0.514667  max|err|=  1.523954
+  B  Round 1 T=1 carry, no flush                         drift=    -0.46871  MAE=  0.088681  RMSE=  0.105165  max|err|=  0.230971
+  1A T=1 carry + HoldGate flush to grid                  drift=     0.23704  MAE=  0.063570  RMSE=  0.071777  max|err|=  0.116930
+  1A T=1 carry + HoldGate exact flush                    drift=     0.00000  MAE=  0.000000  RMSE=  0.000000  max|err|=  0.000000
+  1B scale-down, 0.02 step (50 levels), carry+flush      drift=     0.92786  MAE=  0.044060  RMSE=  0.058894  max|err|=  0.223769
+  1B scale-down, 8-bit levels, carry+flush               drift=     0.04360  MAE=  0.015851  RMSE=  0.020938  max|err|=  0.052736
+
+--- one long 10,000-step accumulation (running total checked at every step) ---
+
+  4-bit | peak |running sum| = 118.7342 | accumulator quantum = 16.962030
+  A  standard round, no carry                    vs quantized trajectory: MAE=50.146127 RMSE=56.022687 final_err=35.475466 | vs original: MAE=48.315514 final_err=13.480014
+  B  Round 1 T=1 carry, no flush                 vs quantized trajectory: MAE=5.948300 RMSE=7.315703 final_err=1.551405 | vs original: MAE=8.320820 final_err=-20.444046
+  1A T=1 carry + flush only at final step        vs quantized trajectory: MAE=5.948300 RMSE=7.315703 final_err=1.551405 | vs original: MAE=8.320820 final_err=-20.444046
+  1B dynamic running scale, 0.02 step (50 levels) vs quantized trajectory: MAE=0.445119 RMSE=0.541707 final_err=0.027592 | vs original: MAE=6.211052 final_err=-21.967860
+  1B dynamic running scale, 4-bit levels         vs quantized trajectory: MAE=3.360443 RMSE=4.069284 final_err=-0.514836 | vs original: MAE=7.061256 final_err=-22.510287
+
+  8-bit | peak |running sum| = 111.6392 | accumulator quantum = 0.879049
+  A  standard round, no carry                    vs quantized trajectory: MAE=18.603340 RMSE=22.313194 final_err=-39.061420 | vs original: MAE=17.908918 final_err=-37.504805
+  B  Round 1 T=1 carry, no flush                 vs quantized trajectory: MAE=0.335622 RMSE=0.406903 final_err=0.495767 | vs original: MAE=0.881697 final_err=2.052382
+  1A T=1 carry + flush only at final step        vs quantized trajectory: MAE=0.335610 RMSE=0.406891 final_err=-0.383282 | vs original: MAE=0.881609 final_err=1.173334
+  1B dynamic running scale, 0.02 step (50 levels) vs quantized trajectory: MAE=0.454170 RMSE=0.543925 final_err=0.700137 | vs original: MAE=0.880252 final_err=2.256752
+  1B dynamic running scale, 8-bit levels         vs quantized trajectory: MAE=0.171820 RMSE=0.207498 final_err=-0.389558 | vs original: MAE=0.849715 final_err=1.167057
+
+========================================================================================================================================
+TEST 2 - Rotating collector wheels / trays (multi-scale ring buffer), 64x64 output-slot rounding, 8 lanes
+  same setup as Round 1 workload B: inputs quantized, dot products accumulated exactly, outputs squeezed to low-bit slots
+  whole unit injected by the wheel = one output quantum
+========================================================================================================================================
+
+--- 4-bit | output quantum = 4.614867 | max |remainder| = 2.171702 | share |r|<=0.02: 0.0615 | share |r|<=0.20: 0.0615 | share |r|<=0.02 quanta: 0.0615 ---
+  vs FP64 quantized-input Aq@Bq:
+  standard round, no carry                               drift=   -30.67529  MAE=  1.142914  RMSE=  1.327704  max|err|=  2.171702
+  independent per-lane buckets T=1                       drift=    -7.60096  MAE=  1.232849  RMSE=  1.475750  max|err|=  4.614867
+  pooled cross-lane bucket T=1                           drift=     1.62878  MAE=  1.169225  RMSE=  1.372669  max|err|=  3.529016
+  wheel, absolute bins 0.02 / 0.20                       drift=     1.62878  MAE=  1.170418  RMSE=  1.374673  max|err|=  3.529016
+  wheel, quantum bins 0.02q / 0.25q                      drift=     1.62878  MAE=  1.178636  RMSE=  1.403517  max|err|=  7.872420
+  wheel, one bin (all remainders)                        drift=     1.62878  MAE=  1.170418  RMSE=  1.374673  max|err|=  3.529016
+  vs FP64 ORIGINAL A@B:
+  standard round, no carry                               drift=  -147.64419  MAE=  1.730152  RMSE=  2.155686  max|err|=  7.829963
+  independent per-lane buckets T=1                       drift=  -124.56985  MAE=  1.820799  RMSE=  2.276748  max|err|=  9.039275
+  pooled cross-lane bucket T=1                           drift=  -115.34012  MAE=  1.759549  RMSE=  2.189038  max|err|=  7.829963
+  wheel, absolute bins 0.02 / 0.20                       drift=  -115.34012  MAE=  1.761980  RMSE=  2.191862  max|err|=  7.829963
+  wheel, quantum bins 0.02q / 0.25q                      drift=  -115.34012  MAE=  1.774077  RMSE=  2.218161  max|err|=  8.709460
+  wheel, one bin (all remainders)                        drift=  -115.34012  MAE=  1.761980  RMSE=  2.191862  max|err|=  7.829963
+  wheel, absolute bins 0.02 / 0.20: deposits fine/medium/coarse = 252/0/3844, injections = 197, leftover all bins = -0.353 quanta
+     bin leftovers quanta: fine=0.000 medium=0.000 coarse=-0.353
+  wheel, quantum bins 0.02q / 0.25q: deposits fine/medium/coarse = 252/1936/1908, injections = 195, leftover all bins = -0.353 quanta
+     bin leftovers quanta: fine=0.000 medium=0.471 coarse=-0.824
+  wheel, one bin (all remainders): deposits fine/medium/coarse = 73/0/4023, injections = 197, leftover all bins = -0.353 quanta
+     bin leftovers quanta: fine=0.000 medium=0.000 coarse=-0.353
+  sync overhead (model counts, not time):
+    independent: cross-lane syncs = 0; bucket updates = 4096
+    pooled: sync boundaries = 512; remainder transfers into pool = 4096; releases = 189 quanta
+    wheel: sync boundaries = 512 (same as pooled); bin deposits = 4096; plus a bin classification per remainder; 3 bin registers instead of 1 pool
+    independent leftover per lane, quanta: [-0.353, 0.588, 0.0, -0.294, -0.294, 0.353, 0.882, 0.765]
+    pooled leftover = -0.353 quanta
+
+--- 8-bit | output quantum = 0.230885 | max |remainder| = 0.115439 | share |r|<=0.02: 0.1736 | share |r|<=0.20: 1.0000 | share |r|<=0.02 quanta: 0.0376 ---
+  vs FP64 quantized-input Aq@Bq:
+  standard round, no carry                               drift=    -5.58041  MAE=  0.056837  RMSE=  0.065800  max|err|=  0.115439
+  independent per-lane buckets T=1                       drift=     0.19172  MAE=  0.061268  RMSE=  0.073162  max|err|=  0.222735
+  pooled cross-lane bucket T=1                           drift=     0.19172  MAE=  0.057914  RMSE=  0.067664  max|err|=  0.179747
+  wheel, absolute bins 0.02 / 0.20                       drift=     0.19172  MAE=  0.057843  RMSE=  0.067542  max|err|=  0.158623
+  wheel, quantum bins 0.02q / 0.25q                      drift=     0.42261  MAE=  0.058313  RMSE=  0.068885  max|err|=  0.384975
+  wheel, one bin (all remainders)                        drift=     0.19172  MAE=  0.057914  RMSE=  0.067664  max|err|=  0.179747
+  vs FP64 ORIGINAL A@B:
+  standard round, no carry                               drift=     1.57278  MAE=  0.091869  RMSE=  0.114353  max|err|=  0.389277
+  independent per-lane buckets T=1                       drift=     7.34490  MAE=  0.095223  RMSE=  0.119074  max|err|=  0.485833
+  pooled cross-lane bucket T=1                           drift=     7.34490  MAE=  0.093120  RMSE=  0.115989  max|err|=  0.389277
+  wheel, absolute bins 0.02 / 0.20                       drift=     7.34490  MAE=  0.092900  RMSE=  0.115647  max|err|=  0.389277
+  wheel, quantum bins 0.02q / 0.25q                      drift=     7.57579  MAE=  0.092796  RMSE=  0.115838  max|err|=  0.480169
+  wheel, one bin (all remainders)                        drift=     7.34490  MAE=  0.093120  RMSE=  0.115989  max|err|=  0.389277
+  wheel, absolute bins 0.02 / 0.20: deposits fine/medium/coarse = 711/3385/0, injections = 179, leftover all bins = -0.830 quanta
+     bin leftovers quanta: fine=0.060 medium=-0.890 coarse=0.000
+  wheel, quantum bins 0.02q / 0.25q: deposits fine/medium/coarse = 154/1955/1987, injections = 192, leftover all bins = -1.830 quanta
+     bin leftovers quanta: fine=-0.187 medium=-0.799 coarse=-0.844
+  wheel, one bin (all remainders): deposits fine/medium/coarse = 1/0/4095, injections = 175, leftover all bins = -0.830 quanta
+     bin leftovers quanta: fine=0.000 medium=0.000 coarse=-0.830
+  sync overhead (model counts, not time):
+    independent: cross-lane syncs = 0; bucket updates = 4096
+    pooled: sync boundaries = 512; remainder transfers into pool = 4096; releases = 175 quanta
+    wheel: sync boundaries = 512 (same as pooled); bin deposits = 4096; plus a bin classification per remainder; 3 bin registers instead of 1 pool
+    independent leftover per lane, quanta: [-0.14, -0.054, -0.123, -0.099, -0.79, 0.461, -0.041, -0.044]
+    pooled leftover = -0.830 quanta
+
+========================================================================================================================================
+TEST 3 - Mixed-precision pyramid clusters, 64x64 matmul
+  clusters of 4 MACs in narrow width, optional rounding-lane carry, pairwise combine up 8 -> 16 -> 32 -> 64-bit, then step down
+  width multipliers relative to a 4-bit base: 1x=4, 2x=8, 4x=16, 8x=32, 16x=64 bits. '64x' in the notes is read here as the 64-bit top tier.
+========================================================================================================================================
+
+--- 4-bit inputs ---
+  cluster peak (4 MACs) = 14.116064 | full running peak = 33.118459
+  vs FP64 quantized-input Aq@Bq:
+  pure 4-bit accumulator, round                          drift=   610.71368  MAE=  5.179626  RMSE=  6.480111  max|err|= 26.176768
+  pure 4-bit accumulator, T=1 carry                      drift=   -42.19307  MAE=  1.740024  RMSE=  2.128706  max|err|=  4.731208
+  pure 4-bit accumulator, carry+flush                    drift=  -169.93570  MAE=  1.174432  RMSE=  1.362151  max|err|=  2.365604
+  pure 8-bit accumulator, round                          drift=     0.08978  MAE=  0.231622  RMSE=  0.290794  max|err|=  1.164939
+  pure 8-bit accumulator, T=1 carry                      drift=    -0.17100  MAE=  0.095238  RMSE=  0.116348  max|err|=  0.260775
+  pure 8-bit accumulator, carry+flush                    drift=   -12.16666  MAE=  0.065070  RMSE=  0.075297  max|err|=  0.130388
+  pyramid cluster 4-bit no rounding lane, exit 64-bit    drift=  -218.43640  MAE=  3.050741  RMSE=  3.832092  max|err|= 15.761145
+  pyramid cluster 4-bit no rounding lane, exit 8-bit     drift=  -218.21332  MAE=  3.052364  RMSE=  3.834406  max|err|= 15.883779
+  pyramid cluster 4-bit no rounding lane, exit 4-bit     drift=  -376.79033  MAE=  3.258614  RMSE=  4.096834  max|err|= 17.373618
+  pyramid cluster 4-bit with rounding lane, exit 64-bit  drift=  -197.83780  MAE=  1.837082  RMSE=  2.301749  max|err|=  8.883403
+  pyramid cluster 4-bit with rounding lane, exit 8-bit   drift=  -192.77705  MAE=  1.838117  RMSE=  2.302448  max|err|=  8.838571
+  pyramid cluster 4-bit with rounding lane, exit 4-bit   drift=  -242.95918  MAE=  2.149633  RMSE=  2.693219  max|err|=  9.229734
+  pyramid cluster 8-bit no rounding lane, exit 64-bit    drift=    -9.30506  MAE=  0.242168  RMSE=  0.305100  max|err|=  1.040526
+  pyramid cluster 8-bit no rounding lane, exit 8-bit     drift=    -9.12713  MAE=  0.249929  RMSE=  0.314769  max|err|=  1.098676
+  pyramid cluster 8-bit no rounding lane, exit 4-bit     drift=   107.77072  MAE=  1.164917  RMSE=  1.365408  max|err|=  2.986091
+  pyramid cluster 8-bit with rounding lane, exit 64-bit  drift=   -18.69268  MAE=  0.199891  RMSE=  0.249566  max|err|=  0.874485
+  pyramid cluster 8-bit with rounding lane, exit 8-bit   drift=   -18.02983  MAE=  0.209522  RMSE=  0.261049  max|err|=  0.906301
+  pyramid cluster 8-bit with rounding lane, exit 4-bit   drift=   -35.29016  MAE=  1.156633  RMSE=  1.351336  max|err|=  2.986091
+  vs FP64 ORIGINAL A@B:
+  pure 4-bit accumulator, round                          drift=   493.74479  MAE=  5.255003  RMSE=  6.567111  max|err|= 25.282420
+  pure 4-bit accumulator, T=1 carry                      drift=  -159.16196  MAE=  2.153049  RMSE=  2.679263  max|err|=  9.441825
+  pure 4-bit accumulator, carry+flush                    drift=  -286.90459  MAE=  1.734874  RMSE=  2.154185  max|err|=  8.178986
+  pure 8-bit accumulator, round                          drift=  -116.87912  MAE=  1.336956  RMSE=  1.677316  max|err|=  6.131778
+  pure 8-bit accumulator, T=1 carry                      drift=  -117.13989  MAE=  1.349007  RMSE=  1.691727  max|err|=  6.163507
+  pure 8-bit accumulator, carry+flush                    drift=  -129.13556  MAE=  1.356553  RMSE=  1.702390  max|err|=  6.163507
+  pyramid cluster 4-bit no rounding lane, exit 64-bit    drift=  -335.40529  MAE=  3.365663  RMSE=  4.224425  max|err|= 19.871050
+  pyramid cluster 4-bit no rounding lane, exit 8-bit     drift=  -335.18222  MAE=  3.367531  RMSE=  4.226246  max|err|= 19.993684
+  pyramid cluster 4-bit no rounding lane, exit 4-bit     drift=  -493.75923  MAE=  3.557842  RMSE=  4.473602  max|err|= 21.483523
+  pyramid cluster 4-bit with rounding lane, exit 64-bit  drift=  -314.80669  MAE=  2.307533  RMSE=  2.872001  max|err|=  9.507744
+  pyramid cluster 4-bit with rounding lane, exit 8-bit   drift=  -309.74594  MAE=  2.308035  RMSE=  2.873573  max|err|=  9.619388
+  pyramid cluster 4-bit with rounding lane, exit 4-bit   drift=  -359.92808  MAE=  2.565859  RMSE=  3.204805  max|err|= 11.799640
+  pyramid cluster 8-bit no rounding lane, exit 64-bit    drift=  -126.27395  MAE=  1.376531  RMSE=  1.731995  max|err|=  6.392347
+  pyramid cluster 8-bit no rounding lane, exit 8-bit     drift=  -126.09603  MAE=  1.377940  RMSE=  1.733256  max|err|=  6.480191
+  pyramid cluster 8-bit no rounding lane, exit 4-bit     drift=    -9.19817  MAE=  1.775455  RMSE=  2.210045  max|err|=  8.556217
+  pyramid cluster 8-bit with rounding lane, exit 64-bit  drift=  -135.66157  MAE=  1.371318  RMSE=  1.724940  max|err|=  6.502192
+  pyramid cluster 8-bit with rounding lane, exit 8-bit   drift=  -134.99872  MAE=  1.371905  RMSE=  1.726346  max|err|=  6.449136
+  pyramid cluster 8-bit with rounding lane, exit 4-bit   drift=  -152.25905  MAE=  1.756823  RMSE=  2.189868  max|err|=  7.829963
+  bit-width cost estimate per output dot product (K=64), model only, not measured speed:
+    multiply cost = in_bits * in_bits; add cost = accumulator bits; combine adds counted at the tier width.
+    FP64 everything                                  bit-ops= 266240   bit-ops/op=2080.00   mean width= 64.00 bits   vs FP64=100.00%   vs pure 4-bit acc=20800.00%
+    pure 4-bit accumulator                           bit-ops=   1280   bit-ops/op=  10.00   mean width=  4.00 bits   vs FP64=  0.48%   vs pure 4-bit acc=100.00%
+    pure 8-bit accumulator                           bit-ops=   1536   bit-ops/op=  12.00   mean width=  6.00 bits   vs FP64=  0.58%   vs pure 4-bit acc=120.00%
+    pyramid 4-bit clusters, no rounding lane         bit-ops=   1536   bit-ops/op=  10.74   mean width=  5.37 bits   vs FP64=  0.58%   vs pure 4-bit acc=120.00%
+    pyramid 4-bit clusters + rounding lane           bit-ops=   1792   bit-ops/op=   8.66   mean width=  4.95 bits   vs FP64=  0.67%   vs pure 4-bit acc=140.00%
+    pyramid 8-bit clusters, no rounding lane         bit-ops=   1792   bit-ops/op=  12.53   mean width=  7.16 bits   vs FP64=  0.67%   vs pure 4-bit acc=140.00%
+    pyramid 8-bit clusters + rounding lane           bit-ops=   2304   bit-ops/op=  11.13   mean width=  7.42 bits   vs FP64=  0.87%   vs pure 4-bit acc=180.00%
+
+--- 8-bit inputs ---
+  cluster peak (4 MACs) = 13.708256 | full running peak = 30.258447
+  vs FP64 quantized-input Aq@Bq:
+  pure 4-bit accumulator, round                          drift=   301.00327  MAE=  4.988374  RMSE=  6.218662  max|err|= 26.472931
+  pure 4-bit accumulator, T=1 carry                      drift=  -126.93762  MAE=  1.574263  RMSE=  1.927344  max|err|=  4.319336
+  pure 4-bit accumulator, carry+flush                    drift=    -1.58120  MAE=  1.070964  RMSE=  1.240597  max|err|=  2.160493
+  pure 8-bit accumulator, round                          drift=     1.14172  MAE=  0.431196  RMSE=  0.542194  max|err|=  2.014210
+  pure 8-bit accumulator, T=1 carry                      drift=     6.38334  MAE=  0.089324  RMSE=  0.108630  max|err|=  0.238249
+  pure 8-bit accumulator, carry+flush                    drift=    -6.95896  MAE=  0.059655  RMSE=  0.068787  max|err|=  0.119121
+  pyramid cluster 4-bit no rounding lane, exit 64-bit    drift=    96.42747  MAE=  2.905738  RMSE=  3.622408  max|err|= 13.962903
+  pyramid cluster 4-bit no rounding lane, exit 8-bit     drift=    93.93107  MAE=  2.909929  RMSE=  3.627313  max|err|= 13.946070
+  pyramid cluster 4-bit no rounding lane, exit 4-bit     drift=    61.60715  MAE=  2.995669  RMSE=  3.748874  max|err|= 15.232430
+  pyramid cluster 4-bit with rounding lane, exit 64-bit  drift=  -173.74139  MAE=  1.776112  RMSE=  2.232425  max|err|=  8.034832
+  pyramid cluster 4-bit with rounding lane, exit 8-bit   drift=  -182.90015  MAE=  1.778890  RMSE=  2.236523  max|err|=  8.145279
+  pyramid cluster 4-bit with rounding lane, exit 4-bit   drift=  -277.69497  MAE=  2.036640  RMSE=  2.544777  max|err|=  9.030762
+  pyramid cluster 8-bit no rounding lane, exit 64-bit    drift=     0.65353  MAE=  0.251262  RMSE=  0.313212  max|err|=  1.060573
+  pyramid cluster 8-bit no rounding lane, exit 8-bit     drift=     3.65500  MAE=  0.257137  RMSE=  0.321053  max|err|=  1.037642
+  pyramid cluster 8-bit no rounding lane, exit 4-bit     drift=   -97.57162  MAE=  1.059867  RMSE=  1.237854  max|err|=  2.873863
+  pyramid cluster 8-bit with rounding lane, exit 64-bit  drift=    20.18897  MAE=  0.191650  RMSE=  0.236967  max|err|=  0.840831
+  pyramid cluster 8-bit with rounding lane, exit 8-bit   drift=    26.05085  MAE=  0.198396  RMSE=  0.245082  max|err|=  0.899682
+  pyramid cluster 8-bit with rounding lane, exit 4-bit   drift=   -55.68247  MAE=  1.051088  RMSE=  1.222910  max|err|=  2.677701
+  vs FP64 ORIGINAL A@B:
+  pure 4-bit accumulator, round                          drift=   308.15646  MAE=  4.985517  RMSE=  6.216249  max|err|= 26.507127
+  pure 4-bit accumulator, T=1 carry                      drift=  -119.78444  MAE=  1.572904  RMSE=  1.926953  max|err|=  4.469695
+  pure 4-bit accumulator, carry+flush                    drift=     5.57199  MAE=  1.071214  RMSE=  1.242460  max|err|=  2.383371
+  pure 8-bit accumulator, round                          drift=     8.29491  MAE=  0.435964  RMSE=  0.549941  max|err|=  2.033064
+  pure 8-bit accumulator, T=1 carry                      drift=    13.53653  MAE=  0.114848  RMSE=  0.142911  max|err|=  0.470294
+  pure 8-bit accumulator, carry+flush                    drift=     0.19422  MAE=  0.092798  RMSE=  0.115518  max|err|=  0.466125
+  pyramid cluster 4-bit no rounding lane, exit 64-bit    drift=   103.58065  MAE=  2.908235  RMSE=  3.624300  max|err|= 13.945766
+  pyramid cluster 4-bit no rounding lane, exit 8-bit     drift=   101.08425  MAE=  2.912262  RMSE=  3.629207  max|err|= 13.928932
+  pyramid cluster 4-bit no rounding lane, exit 4-bit     drift=    68.76034  MAE=  2.997989  RMSE=  3.751295  max|err|= 15.215292
+  pyramid cluster 4-bit with rounding lane, exit 64-bit  drift=  -166.58821  MAE=  1.776636  RMSE=  2.233258  max|err|=  7.868736
+  pyramid cluster 4-bit with rounding lane, exit 8-bit   drift=  -175.74697  MAE=  1.779242  RMSE=  2.237427  max|err|=  7.979183
+  pyramid cluster 4-bit with rounding lane, exit 4-bit   drift=  -270.54179  MAE=  2.036782  RMSE=  2.544677  max|err|=  9.130039
+  pyramid cluster 8-bit no rounding lane, exit 64-bit    drift=     7.80672  MAE=  0.263516  RMSE=  0.328092  max|err|=  1.086315
+  pyramid cluster 8-bit no rounding lane, exit 8-bit     drift=    10.80818  MAE=  0.268901  RMSE=  0.335362  max|err|=  1.113661
+  pyramid cluster 8-bit no rounding lane, exit 4-bit     drift=   -90.41844  MAE=  1.061609  RMSE=  1.241221  max|err|=  2.948488
+  pyramid cluster 8-bit with rounding lane, exit 64-bit  drift=    27.34215  MAE=  0.205896  RMSE=  0.255663  max|err|=  0.915724
+  pyramid cluster 8-bit with rounding lane, exit 8-bit   drift=    33.20403  MAE=  0.211846  RMSE=  0.262886  max|err|=  0.869716
+  pyramid cluster 8-bit with rounding lane, exit 4-bit   drift=   -48.52929  MAE=  1.052106  RMSE=  1.225081  max|err|=  2.688435
+  bit-width cost estimate per output dot product (K=64), model only, not measured speed:
+    multiply cost = in_bits * in_bits; add cost = accumulator bits; combine adds counted at the tier width.
+    FP64 everything                                  bit-ops= 266240   bit-ops/op=2080.00   mean width= 64.00 bits   vs FP64=100.00%   vs pure 4-bit acc=6117.65%
+    pure 4-bit accumulator                           bit-ops=   4352   bit-ops/op=  34.00   mean width=  6.00 bits   vs FP64=  1.63%   vs pure 4-bit acc=100.00%
+    pure 8-bit accumulator                           bit-ops=   4608   bit-ops/op=  36.00   mean width=  8.00 bits   vs FP64=  1.73%   vs pure 4-bit acc=105.88%
+    pyramid 4-bit clusters, no rounding lane         bit-ops=   4608   bit-ops/op=  32.22   mean width=  7.16 bits   vs FP64=  1.73%   vs pure 4-bit acc=105.88%
+    pyramid 4-bit clusters + rounding lane           bit-ops=   4864   bit-ops/op=  23.50   mean width=  6.18 bits   vs FP64=  1.83%   vs pure 4-bit acc=111.76%
+    pyramid 8-bit clusters, no rounding lane         bit-ops=   4864   bit-ops/op=  34.01   mean width=  8.95 bits   vs FP64=  1.83%   vs pure 4-bit acc=111.76%
+    pyramid 8-bit clusters + rounding lane           bit-ops=   5376   bit-ops/op=  25.97   mean width=  8.66 bits   vs FP64=  2.02%   vs pure 4-bit acc=123.53%
+
+--- 3D cube mapping hop estimate (topology only, not a speed measurement) ---
+  layout X=8 lanes, Y=64 toll steps, Z=5 precision layers -> 2560 nodes
+  diameter of this 8 x 64 x 5 mapping (Manhattan) = 74 hops
+  flat 2D square holding the same 2560 nodes: side 51, diameter = 100 hops
+  balanced 3D cube holding the same nodes: side 14, diameter = 39 hops
+  note: 8 x 64 x 5 is long in Y, so its diameter is only modestly below the flat grid.
+  diameter is worst-case corner-to-corner hops, not average hops and not measured latency.

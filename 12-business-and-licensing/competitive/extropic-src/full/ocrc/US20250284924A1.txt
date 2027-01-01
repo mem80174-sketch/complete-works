@@ -1,0 +1,1013 @@
+
+===== page 12 =====
+US 2025/0284924 A1
+Sep. 11, 2025
+[0009]
+In some embodiments, the predetermined coupling
+SUPERCONDUCTING THERMODYNAMIC
+NEURON
+settings are determined by operating the thermodynamic
+network through an iterative learning process, wherein the
+CROSS-REFERENCE TO RELATED
+learning process is defined to optimize an energy function of
+APPLICATION
+the thermodynamic network.
+[0010]  In some embodiments, the energy function of the
+[0001]
+This application claims priority from U.S. Provi-
+thermodynamic network is defined based on a model of
+sional Patent Application Ser. No. 63/562,669, filed Mar. 7,
+dynamics of the thermodynamic network.
+2024, the entire contents of which is hereby incorporated by
+[0011] In some embodiments, initializing the thermody-
+reference.
+namic network comprises defining neuron settings of at least
+a subset of the input neurons, the neuron settings comprising
+FIELD OF THE INVENTION
+one or more of: a barrier height and a tilt of the supercon-
+[0002]
+The described embodiments relate generally to
+ducting neuron.
+neuromorphic computing and in particular, to a supercon-
+[0012]  In some embodiments, the method further involves
+ducting thermodynamic neuron circuit and methods of oper-
+dynamically adjusting one or more of: at least some of the
+ating a thermodynamic network of superconducting thermo-
+coupling strengths of the tunable couplers and at least some
+dynamic neurons.
+of the neuron settings during the predetermined time period
+[0013]   In some embodiments, the method further involves
+BACKGROUND
+decoding the plurality of output states to obtain output data
+associated with the initial state of the thermodynamic net-
+Artificial intelligence, machine learning and deep
+[0003]
+work.
+learning solutions have become increasingly prevalent for
+[0014]  In some embodiments, the superconducting ther-
+solving
+computing problems. These solutions adopt
+modynamic neurons comprises a second subset of super-
+conducting neurons coupled pairwise through mutual induc-
+inspired by the human brain. Computing problems solved by
+these solutions are, however, often complex, requiring
+tance.
+[0015]
+l In some embodiments, each of the plurality of
+extensive training of models and computational resources.
+superconducting thermodynamic neurons comprises: one or
+Large training models can be particularly computationally
+more superconducting junctions, an inductive element, a capaci-
+expensive and require significant processing resources in
+tive element, and a resistive element, wherein the one or
+addition to having high data storage requirements. In addi-
+more superconducting junctions, the inductive element, the capaci-
+tion, after training, running these models is also computa-
+tive element and the resistive element are connected in
+tionally expensive, since a model is trained once, but ran
+parallel.
+many times and may require many computations to be
+[0016]   In accordance with another aspect of this disclo-
+performed.
+sure, there is provided a superconducting thermodynamic
+[0004]
+There is a need for improved computing systems.
+system including: a thermodynamic network comprising: a
+plurality of superconducting thermodynamic neurons, a plu-
+SUMMARY
+rality of tunable couplers, wherein each superconducting
+I The following summary is intended to introduce
+[0005]
+neuron of at least a subset of the plurality of superconducting
+the reader to various aspects of the detailed description, but
+not to define or delimit any invention.
+neuron via a tunable coupler of the plurality of tunable
+I In accordance with an aspect of this disclosure,
+[0006]
+couplers; a readout circuit coupled to a plurality of output
+there is provided a method of operating a thermodynamic
+neurons of the plurality of superconducting neurons for
+network comprising a plurality of superconducting neurons
+measuring output states of the output neurons; and a con-
+and a plurality of tunable couplers, wherein each supercon-
+troller for tuning coupling strengths of the tunable couplers.
+ducting neuron of at least a subset of the plurality of
+[0017] In some embodiments, at least a subset of the
+superconducting thermodynamic neurons is coupled to at
+plurality of superconducting thermodynamic neurons corre-
+least one other superconducting thermodynamic neuron via
+spond to input neurons and wherein an initial state each
+a corresponding tunable coupler. The method involves:
+input neuron is defined based on an encoding of input data
+initializing the thermodynamic network by defining an ini-
+being input into the thermodynamic network.
+tial state of at least a subset of the plurality of supercon-
+[0018] In some embodiments, the controller is configured
+ducting thermodynamic neurons corresponding to input neu-
+to tune the coupling strengths to predetermined coupling
+in the thermodynamic network; allowing
+the
+rons
+settings.
+thermodynamic network to time-evolve over a predeter-
+ In some embodiments, the predetermined coupling
+[0019]
+mined time period; and measuring a plurality of output states
+settings are determined by operating the thermodynamic
+of a corresponding plurality of output neurons of the plu-
+network through an iterative learning process, wherein the
+rality of superconducting thermodynamic neurons after
+learning process is defined to optimize an energy function of
+expiry of the time period.
+the thermodynamic network.
+[0007] In some embodiments, the initial state of the at
+[0020] In some embodiments, the energy function of the
+least subset of the plurality of superconducting thermody-
+thermodynamic network is defined based on a model of
+namic neuron is defined based on an encoding of input data
+dynamics of the thermodynamic network.
+being input into the thermodynamic network
+[0021]  In some embodiments, the controller is configured
+[0008]  In some embodiments, initializing the thermody-
+to define neuron settings of at least a subset of the input
+namic network comprises setting coupling strengths of the
+neurons, the neuron settings comprising one or more of: a
+tunable couplers to predetermined coupling settings.
+barrier height and a tilt of the superconducting neuron.
+
+===== page 13 =====
+US 2025/0284924 A1
+Sep. 11, 2025
+In some embodiments, the controller is configured
+[0022]
+and features of various examples of embodiments described
+to dynamically adjust one or more of: at least some of the
+herein. For simplicity and clarity of illustration, elements
+coupling strengths of the tunable couplers and at least some
+shown in the drawings have not necessarily been drawn to
+of the neuron settings when the thermodynamic network is
+scale. The dimensions of some of the elements may be
+time-evolved.
+exaggerated relative to other elements for clarity. It will be
+[0023] In some embodiments, the plurality of output states
+are decodable to obtain output data associated with an initial
+where considered appropriate, reference numerals may be
+state of the thermodynamic network.
+repeated among the drawings to indicate corresponding or
+[0024]  In some embodiments, the superconducting ther-
+analogous elements or steps.
+modynamic neurons comprises a second subset of super-
+conducting neurons coupled pairwise through mutual induc-
+DETAILED DESCRIPTION
+tance.
+[0039] Unless otherwise indicated, the definitions and
+[0025]
+In some embodiments, each of the plurality of
+embodiments described in this and other sections
+are
+superconducting neurons comprises: one or more superconducting
+intended to be applicable to all embodiments and aspects of
+junctions; an inductive element; a capacitive element; and a
+the present application herein described for which they are
+resistive element, wherein the one or more superconducting junc-
+suitable as would be understood by a person skilled in the
+tions, the inductive element, the capacitive element and the
+art.
+resistive element are connected in parallel.
+[0040]
+J  In understanding the scope of the present applica-
+[0026]  Other features and advantages of the present appli-
+tion, the term “comprising" and its derivatives, as used
+cation will become apparent from the following detailed
+herein, are intended to be open ended terms that specify the
+description taken together with the accompanying drawings.
+presence of the stated features, elements, components,
+It should be understood, however, that the detailed descrip-
+groups, integers, and/or steps, but do not exclude the pres-
+tion and the specific examples, while indicating preferred
+ence of other unstated features, elements, components,
+embodiments of the application, are given by way of illus-
+groups, integers and/or steps. The foregoing also applies to
+tration only, since various changes and modifications within
+words having similar meanings such as the terms, "includ-
+the spirit and scope of the application will become apparent
+ing", “having" and their derivatives. The term “consisting"
+to those skilled in the art from this detailed description.
+and its derivatives, as used herein, are intended to be closed
+terms that specify the presence of the stated features, ele-
+DRAWINGS
+ments, components, groups, integers, and/or steps, but
+[0027]  Several embodiments will be described in detail
+exclude the presence of other unstated features, elements,
+with reference to the drawings, in which:
+[0028] FIG. 1A shows a circuit diagram of an example
+sisting essentially of', as used herein, is intended to specify
+superconducting thermodynamic neuron, in accordance with
+the presence of the stated features, elements, components,
+an embodiment;
+groups, integers, and/or steps as well as those that do not
+[0029] FIG. 1B shows a circuit diagram of another
+materially affect the basic and novel characteristic(s) of
+example superconducting thermodynamic circuit, in accor-
+features, elements, components, groups, integers, and/or
+dance with an embodiment;
+steps.
+J FIG. 2A shows a circuit diagram of two example
+[0041]
+[0030]
+Terms of degree such as “substantially", “"about"
+superconducting thermodynamic neurons coupled directly
+      
+together through mutual inductance, in accordance with an
+amount of deviation of the modified term such that the end
+embodiment:
+result is not significantly changed. These terms of degree
+J FIG. 2B shows a circuit diagram of two example
+[0031]
+should be construed as including a deviation of at least 5%
+superconducting thermodynamic neurons coupled together
+of the modified term if this deviation would not negate the
+via a tunable coupler, in accordance with an embodiment;
+meaning of the word it modifies.
+[0032]   FIG. 3 shows a circuit diagram of another example
+[0042] In addition, as used herein, the wording “and/or" is
+superconducting thermodynamic neuron coupled to control
+intended to represent an inclusive-or. That is, "X and/or Y""
+circuits, in accordance with an embodiment;
+is intended to mean X or Y or both, for example. As a further
+[0033] FIG. 4 shows a graph of the potential and compo-
+example, "X, Y, and/or Z" is intended to mean X or Y or Z
+nents of the potential of an example superconducting ther-
+or any combination thereof.
+modynamic neuron;
+l FIG. 5 shows a circuit diagram of the example
+[0034]
+"an'' and "the"' include plural references unless the content
+superconducting thermodynamic neuron of FIG. 1, coupled
+clearly dictates otherwise.
+to a readout circuit:
+[0044] In embodiments comprising an “additional"' or
+FIG. 6 shows a schematic diagram of an example
+[0035]
+"second' component, the second component as used herein
+implementation of a superconducting thermodynamic neu-
+is physically different from the other components or first
+ron coupled to a readout circuit and a control circuit;
+component. A “third" component is different from the other.
+I FIG. 7 shows a graph of a position (phase) of an
+[0036]
+first, and second components, and further enumerated or
+example superconducting thermodynamic neuron over time
+"additional"' components are similarly different.
+at two different temperatures; and
+[0045] The term “and/or"' as used herein means that the
+ FIG. 8 shows a flowchart of a method of operating
+[0037]
+listed items are present, or used, individually or in combi-
+a thermodynamic network of superconducting neurons, in
+nation. In effect, this term means that “at least one of' or
+accordance with an embodiment.
+"one or more" of the listed items is used or present.
+I The drawings, described below, are provided for
+[0038]
+[0046]  The present application provides non-linear super-
+purposes of illustration, and not of limitation, of the aspects
+conducting thermodynamic neuromorphic computing neu-
+
+===== page 14 =====
+US 2025/0284924 A1
+Sep. 11, 2025
+rons, circuits and methods for controlling the operation of a
+uted elements, lumped elements or a combination of these.
+network of superconducting thermodynamic neurons and for
+In embodiments where the capacitive element 130 and/or the
+measuring properties of the superconducting thermody-
+inductive element 120 are distributed elements, the capaci-
+namic neurons. As will be described the superconducting
+tance and the inductance, respectively, of the capacitive
+thermodynamic neuron is termed “thermodynamic" because
+element 130 and the inductive element 120 can be distrib-
+the operation of the superconducting neuron is in part driven
+uted over the physical dimensions (e.g., length) of the
+by the energy of the thermodynamic environment (i.e., the
+components 130 and 120. In embodiments where the capaci-
+thermal noise) (in addition to being operable by external
+tive element 130 and/or the inductive element 120 are
+control signals). The superconducting thermodynamic neu-
+lumped elements, the capacitance and the inductance,
+rons described herein can be contrasted to quantum com-
+respectively, of the capacitive element 130 and the inductive
+puting qubits, which are driven by individual pulses that
+element 120 can be generally considered to be located at a
+affect the state of the qubits and aim to avoid all noise. The
+point in the physical circuit. The superconducting thermo-
+superconducting thermodynamic neurons described herein
+dynamic neuron can be characterized by the critical current
+can also be operated at higher energy levels and higher
+Ic of the superconducting junction 110, the inductance L of the
+temperatures when compared to quantum computing qubits
+inductive element 120, the capacitance C of the capacitive
+enabling the neurons to be operated as classical computing
+element 130 and the equivalent resistance R of the losses in
+devices.
+the superconducting thermodynamic neuron.
+[0047]
+The
+thermodynamic
+superconducting
+[0053] Referring briefly to FIG. 2A, which shows two
+neurons
+described herein can be operated at cryogenic temperatures
+coupled superconducting thermodynamic neurons 100A1
+(i.e., a temperature below the critical temperature of the
+100A2: As can be seen in FIG. 2A, a superconducting
+material of the superconducting thermodynamic neurons).
+thermodynamic neuron can be coupled to one or more other
+For example, the superconducting thermodynamic neurons
+superconducting thermodynamic neurons. For example, the
+can be placed in a cryogenic chamber. The external controls
+superconducting thermodynamic neuron 100A,, 100A2 can
+used for controlling neuron settings of the superconducting
+be part of a network of superconducting thermodynamic
+neurons wherein each neuron is controlled individually, or
+genic temperatures.
+two or more neurons are controlled by the same control line
+ The  superconducting thermodynamic
+[0048]
+and/or control signals. In some embodiments, one or more
+neurons
+described herein can be realized on a physical substrate and
+neurons in a network of superconducting thermodynamic
+can include a combination of superconducting junctions, capaci-
+neurons can be operated without controls. As shown, the
+tive, inductive and resistive elements. The superconducting
+superconducting thermodynamic neurons can be inductively
+thermodynamic neurons described herein can be character-
+coupled pairwise via mutual inductance Mc between induc-
+ized by low energy losses.
+tive elements 120 of each superconducting thermodynamic
+[0049]   The  superconducting  thermodynamic
+neurons
+neuron.
+[0054]
+described herein can be particularly well suited for machine-
+Alternatively, as shown in FIG. 2B, the supercon-
+learning applications, for example, to generate samples for
+ducting thermodynamic neurons 100Ai 100A2 can be
+use in problems implemented with energy-based models.
+coupled via a coupler circuit (e.g. a tunable coupler 200))
+The noise-driven dynamics of the superconducting thermo-
+which can couple two or more superconducting thermody-
+dynamic neurons can enable the neurons to reach thermal
+namic neurons. The coupler circuit can include one or more
+equilibrium rapidly, allowing problems modeled using
+tunable coupling parameters that can be adjusted in order to
+energy-based models to be solved rapidly.
+define or adjust the coupling between the superconducting
+thermodynamic neurons 100A1, 100A2:
+[0050]
+I As will be described, the superconducting thermo-
+dynamic neurons can be coupled to form a network of
+[0055] As shown in the example of FIG. 2B, the tunable
+superconducting thermodynamic neurons.
+conducting thermodynamic neuron. For example, the tun-
+[0051]
+Referring first to FIG. 1A, there is shown a circuit
+able coupler 200 can include an inductive element 220, a
+diagram of an example superconducting thermodynamic
+neuron 100A. As shown, the superconducting thermody-
+Superconducting junction 210 and a capacitive element 230, con-
+nected in parallel. The tunable coupler 200 can couple to
+namic neuron 100A includes a superconducting junction 110, an
+each of superconducting thermodynamic neuron 100A1
+inductive element 120, a capacitive element 130 and a
+100A2 via mutual inductance Mi, M2.
+resistive element 140 connected in parallel and connected to
+ground 150. Although only one superconducting junction 110, one
+[0056]  In some embodiments, one or more of the compo-
+inductive element 120, one capacitive element 130 and one
+nents 110, 120, 130 and 140 can be omitted. For example, in
+resistive element 140 are shown, the superconducting ther-
+a network of superconducting thermodynamic neurons, the
+modynamic neuron can include one or more of each of these
+Superconducting junction 110 can be omitted from one or more
+components and it will be understood that the superconduct-
+superconducting thermodynamic neurons.
+ing thermodynamic neuron 100A can be defined by a circuit
+[0057] Returning to FIG. 1A, the superconducting junction 110
+that is equivalent to the circuit shown in FIG. 1. For
+example, the superconducting thermodynamic neuron can
+conductors. The critical current I of the superconducting junction
+include a second capacitive element connected in parallel
+210 can be about 0.04 μA to 20 μA resulting in a superconducting
+with the capacitive element 130. As another example, the
+energy over the Planck constant h in the range of about 20
+superconducting thermodynamic neuron can include a sec-
+GHz to 10,000 GHz since the superconducting energy of the
+ond superconducting junction connected in parallel with the
+Superconducting junction 110 is defined by E,=ΦoIc.
+Superconducting junction 110 (see e.g. FIG. 3).
+[0058]  The inductive element 120 can be formed of an
+[0052]
+ The superconducting junction 110 can be a lumped circuit
+elongated piece of metal (e.g., wire, trace) that is capable of
+element and the components 120, 130, 140 can be distrib-
+carrying current from the capacitive element 130 to ground
+
+===== page 15 =====
+US 2025/0284924 A1
+Sep. 11, 2025
+150. The inductive element 120 can have an inductance of
+namic neuron 300 coupled to control circuits 360 and 370.
+about 50 pH to 1000 pH, resulting in an inductive energy
+Though FIG. 3 shows control circuits 360 and 370 coupled
+divided by h in the range of about 3200 GHz to 160 GHZ.
+to one superconducting thermodynamic neuron 300, as
+since the inductive energy of the inductive element 120 is
+explained, in some embodiments, the control circuits 360.
+defined by
+370 can be coupled to more than one superconducting
+thermodynamic neuron 300 and provide control signals to
+more than one superconducting thermodynamic neuron. As
+shown, the superconducting thermodynamic neuron 300 of
+EL =
+2L
+FIG. 3 can be substantially similar to the superconducting
+thermodynamic neuron 100A of FIG. 1A and include an
+[0059] The capacitive element 130 can be formed of a
+inductive element 320, a capacitive element 330 and a
+piece of metal that can accumulate a charge with respect to
+resistive element 340 substantially similar to the elements
+ground 150. The capacitive element 130 can have a capaci-
+120, 130 and 140, respectively. However, the superconduct-
+tance of about 5fF to 1000fF, resulting in a charging energy
+ing thermodynamic neuron 300 includes two superconducting
+divided by h in the range of 4 GHz to 0.02 GHZ, since the
+junctions 310A, 310B connected in parallel, forming a loop
+charging energy of the capacitive element is defined by
+312 referred to as a DC superconducting quantum interfer-
+ence device (SQUID). The loop 312 formed by the project-
+son junctions 310 can be small and have dimensions of about
+Ec = 2C
+40 μmx40 μm or smaller. The loop 312 can behave in a
+substantially similar manner to a single superconducting junction.
+However, the loop can have a critical current that is twice as
+[0900]
+1 The resistive element 140 can be formed of a piece
+large as the critical current of a single superconducting junction
+of normal metal. Alternatively, the resistive element 140 can
+310 (i.e., 2Ic).
+be intrinsic to the materials of the superconducting thermo-
+dynamic neuron (i.e. the resistive element 140 is not a
+[0065]
+I The total critical current of the loop 312 can be
+separate element). The resistive element 140 can represent
+tuned by applying an external magnetic flux through the
+losses (intrinsic or extrinsic) in the superconducting ther-
+loop 312. The external magnetic flux can be applied by a DC
+modynamic neuron associated with the normal current flow
+SQUID control circuit 360 inductively coupled to the loop
+and other electromagnetic losses. The resistive element 140
+312 via mutual inductance MDC. The DC SQUID control
+can have an equivalent resistance of about lxl022 to
+circuit 360 can include an inductor 362 connected to ground
+1x1072.
+350 and connected to a DC SQUID control 364 which can
+[0061]  Reference is briefly made to FIG. 1B, which shows
+transmit control signals (e.g., time-dependent control sig-
+a circuit diagram of another example superconducting ther-
+nals) that vary the current applied to the inductor 362 which
+modynamic neuron 100B. The superconducting thermody-
+in turn varies the external magnetic flux applied to the loop
+namic neuron 100B of FIG. 1B can be substantially similar
+312. One or more components of the DC SQUID control
+to the superconducting thermodynamic neuron 100A of FIG.
+circuit 360 can be located on the same physical substrate as
+1A. However, as shown, the resistive element 160 can be in
+the circuit 300 or can be external to the physical substrate of
+series with the inductive element 170.
+the circuit 300.
+[0062] The degree of freedom (i.e.. the variable) of the
+superconducting thermodynamic neuron can be defined by
+[9900]
+The superconducting phase  of the superconduct-
+the superconducting phase  (i.e., state, position) across the
+ing thermodynamic neuron 300 can be offset, or shifted, by
+Superconducting junction 110. The superconducting phase  can
+applying an external magnetic flux to the larger loop formed
+be defined by the flux  across the superconducting junction 110,
+by the loop 312 (DC SQUID) and the inductive element 320
+as defined in Equations 1-2 below:
+The loop formed can be larger than the loop 312, and
+(1)
+circuit 370 via mutual inductance ML. The main inductance
+(2)
+loop control circuit 370 can include an inductor 372 con-
+V(t)dt
+nected to ground 350 and a main loop control 374 which can
+transmit control signals (e.g., time-dependent control sig-
+nals) that vary the current applied to the inductor 372 which
+where V is the voltage across the superconducting junction 110.
+in turn varies the external magnetic flux applied to the
+superconducting thermodynamic neuron 300. One or more
+components of the main inductance loop control circuit 370
+can be located on the same physical substrate as the circuit
+ 2元
+of the superconducting thermodynamic neuron 300 or can be
+external to the physical substrate of the circuit of the
+is the reduced flux quantum.
+superconducting thermodynamic neuron 300.
+[0063]  The behavior of the superconducting thermody-
+namic neuron can be varied at design time by selecting the
+[0067]
+I The potential of the circuit 300 can therefore be
+parameters Ic, L, C and R of the components 110, 120, 130.
+varied by varying the magnetic fluxes applied by the DC
+140.
+SQUID control circuit 360 and the main inductance loop
+Referring next to FIG. 3, there is shown a circuit
+[0064]
+control circuit 370. The potential of the circuit can be
+diagram of another example superconducting thermody-
+defined by the following equation:
+
+===== page 16 =====
+US 2025/0284924 A1
+Sep. 11, 2025
+[0072]
+Referring next to FIG. 5, there is shown the circuit
+(3)
+of the superconducting thermodynamic neuron 100A of FIG.
+U()
+-t) + Ey(9pc(1 -cos()
+1, coupled to an example readout circuit 500. A readout
+circuit can allow information about the superconducting
+thermodynamic neuron 100A to be extracted. As shown, the
+where PoP, is the external magnetic flux applied by the main
+readout circuit 500 can be a resonator circuit, which includes
+inductance loop control circuit 370, popc is the external
+a capacitor 550 in parallel with an inductor 560 and coupled
+magnetic flux applied to the loop 312, and
+to ground 250. The readout circuit 500 can be coupled (e.g..
+inductively, capacitively, galvanically) to external electron-
+ics (not shown), which can send to the readout circuit 500
+Ej(ΦDc) = EJo cos
+and receive signals from the readout circuit 500. As shown.
+the readout circuit 500 can be inductively coupled to the
+circuit of the superconducting thermodynamic neuron 100A.
+is the effective superconducting energy of the loop 312
+The readout circuit 500 can measure the phase (position,
+[0068] As explained, since pc (t) and , (t) can be varied
+state) q of the superconducting thermodynamic neuron
+overtime, the potential U() can also vary overtime. The
+100A. The measurement can be a discrete measurement or
+amplitude of the cosine part of the potential can be varied
+a continuous measurement.
+between ±Eyo, where Ejo can be O, depending on external
+[0073] Though the readout circuit 500 is shown, other
+magnetic flux oPpc applied to the loop 312. The potential
+types of readout circuits can be coupled to the circuit of
+can have a single-well shape or a tilted double-well shape,
+superconducting thermodynamic neuron 100A and other
+where the shape of the well is determined by the external
+modes of coupling can be used. The readout circuit can be
+magnetic flux popc and the tilt of the_ double well is
+any type of circuit that enables information about the
+determined by the external magnetic flux L.
+superconducting thermodynamic neuron 100A to be mea-
+[0069] Referring to FIG. 4, there is shown a graph 400 of
+an example potential U() 410 of the superconducting
+measurements can be obtained. For example, the readout
+thermodynamic neuron 300 of FIG. 3, the harmonic part 420
+circuit can be coupled to the capacitive element 230 and can
+of the potential and the cosine part 430 of the potential. As
+measure the charge of the capacitive element 230. In some
+shown in graph 400, the potential U(β) is well-shaped. The
+embodiments, the readout circuit can include one or more
+potential can have a single harmonic well shape (when Ejo
+Superconducting junctions.
+is O) or a double well shape, depending on the external
+[0074] Referring now to FIG. 6, there is shown a sche-
+magnetic flux Popc, which varies the height of the barrier
+matic diagram of an example superconducting thermody-
+between the two wells. Alternatively, the potential can have
+namic neuron 600 coupled to a DC SQUID control circuit
+a single well with a quartic shape (not shown). The tilt of the
+360, a readout circuit 500 and a main inductance loop
+potential can vary depending on the external magnetic flux
+control circuit 370. In the embodiment shown in FIG. 6, the
+superconducting thermodynamic neuron 600 is a lumped
+As described, the superconducting thermodynamic
+[0070]
+element circuit that has a hexagonal capacitive element 330
+neuron can be noise driven. That is, during operation of the
+(i.e., a capacitive island), a gradiometric inductive element
+superconducting thermodynamic neuron, noise can cause
+320 that encircles the capacitive element 330 and superconducting
+the position of the superconducting thermodynamic neuron
+junctions 310 arranged in a DC SQUID loop below the
+to vary. The position of the superconducting thermodynamic
+capacitive element 330.
+neuron can then be measured to determine a solution (or
+[0075]  The superconducting thermodynamic neuron 600
+predicted solution) to a given problem. The dynamics of the
+is inductively coupled to a readout circuit 500, inductively
+superconducting thermodynamic neuron can be defined by
+coupled to DC SQUID control circuit 360 and inductively
+the following Langevin equation:
+coupled to the main inductance loop control circuit 370. A
+gradiometric configuration can prevent stray magnetic flux
+in the environment from affecting the magnetic flux of the
+(4)
+Mé +yM+vU(g)+ 2ykBTM W(t) = 0
+main inductance loop control circuit 370.
+[0076]   The superconducting thermodynamic neuron 600
+where M =ΦC, :
+can be fabricated with a superconducting ground plane 680
+RC
+that encircles the superconducting thermodynamic neuron
+600 and connects to the DC SQUID control circuit 260 the
+n=po/r and W(t) is a noise term that represents a Wiener
+main inductance loop control circuit 370. The superconduct-
+process or Brownian motion. VU represents the gradient or
+ing ground plane 680 and the superconducting thermody-
+derivative of the potential U(β), and the dot and double dot
+namic neuron 600 can be made of any suitable supercon-
+notations represent a single and double derivative with
+ducting material, including, but not limited to aluminum and
+respect to time.
+niobium. The superconducting thermodynamic neuron 600
+[0071]
+I Equation 4 can be reorganized as shown in the
+and the superconducting ground plane 680 can be part of the
+following equation:
+same layer of material. The surface 690 can be a substrate
+made of any material typically used in the fabrication of
+integrated circuits, including, but not limited to silicon.
+(5)
+2kB
+I.(ΦDC)
+[0077] Reference is made to FIG. 7, which shows a graph
+sin(0)
+W(t)
+RC
+V RC?0%
+700 of the position (i.e., phase) β as a function of time of a
+superconducting thermodynamic neuron such as any of the
+superconducting thermodynamic neurons described with
+
+===== page 17 =====
+US 2025/0284924 A1
+Sep. 11, 2025
+reference to FIGS. 1A-6 having a potential defined by a
+[0083]
+For example, during initialization, the position of a
+double well. As explained, the phase of the superconducting
+superconducting thermodynamic neuron can be constrained
+neuron varies in time, due to thermal noise and external
+to a selected well (e.g., left well, right well) depending on
+control signals (i.e., signals from the DC SQUID control
+the value to be encoded, by applying a first pulse to lower
+circuit 360 and signals from the main inductive loop control
+the barrier between the two wells, applying a second pulse
+circuit 370 varying the magnetic fluxes applied). The super-
+to tilt the potential of the superconducting thermodynamic
+neuron toward the selected well and a third pulse to raise the
+time and @p-space as shown in FIG. 7. In the example of
+barrier between the two wells.
+graph 700, the external control signals are fixed and accord-
+[0084] The initial state of non-input superconducting ther-
+ingly changes in the phase  of the superconducting ther-
+modynamic neurons can also be defined at 810. Defining the
+modynamic neuron are due to the dynamics of the super-
+initial state of a non-input superconducting thermodynamic
+conducting thermodynamic neuron, as defined in Equation
+neuron can involve initializing the superconducting thermo-
+4, including thermal noise.
+dynamic neuron to a predetermined state, for example, in a
+similar manner to defining the initial state of an input
+[0078]  As shown by plot 710, when the superconducting
+superconducting thermodynamic neuron, or to a random
+thermodynamic neuron is operating at 200 mK, due to the
+presence of thermal noise, the position  of the supercon-
+state.
+[0085]
+During initialization, the externally controllable
+ducting thermodynamic neuron oscillates switching from
+one well to another. In contrast, as shown by plot 720, when
+parameters and inputs, including the external neuron con-
+the superconducting neuron is operating at O mK, there is no
+trols (i.e., the DC SQUID control circuit 360 and the main
+inductive loop control circuit 370) can also be initialized.
+thermal noise, and therefore the position of the supercon-
+ducting thermodynamic neuron oscillates without any noise.
+[0086] In at least some embodiments, initializing the ther-
+modynamic network involves setting the coupling strengths
+[0079]
+I As explained, two or more superconducting ther-
+between the superconducting thermodynamic neurons, for
+modynamic neurons can be coupled to form a network of
+example, the coupling strengths of tunable couplers cou-
+superconducting thermodynamic neurons.
+pling the superconducting thermodynamic neurons, to pre-
+[0080]
+ Referring next to FIG. 8, there is shown a flowchart
+determined coupling settings. The coupling settings cou-
+pling can be determined based on desired parameters for the
+network that includes a plurality of superconducting ther-
+circuit of superconducting thermodynamic neurons, for
+modynamic neurons. The thermodynamic network can be
+example, the coupling settings can be determined by oper-
+operated at cryogenic temperatures. The thermodynamic
+ating the thermodynamic network through an iterative learn-
+ing process.
+configured with input data and output neurons from which
+[0087] The learning process can be a process that is
+output data can be read. In at least some embodiments, some
+defined to optimize the energy function of the thermody-
+superconducting thermodynamic neurons in the thermody-
+namic network. As described previously, the energy function
+namic network may not be input neurons nor output neurons.
+of the thermodynamic network can be defined based on a
+That is, the plurality of superconducting thermodynamic
+model of dynamics of the thermodynamic network.
+neurons in the thermodynamic network can include input
+[0088]
+ The learning process can involve encoding input
+neurons, output neurons and one or more intermediate
+training data into a thermodynamic network, measuring an
+neurons. The output neurons can be the same as the input
+output state of the thermodynamic network after time-
+neurons or can be different from the input neurons, depend-
+evolving the thermodynamic network and using an optimi-
+ing on the implementation of the thermodynamic network.
+zation process (e.g. stochastic gradient-based optimization)
+[0081] At 810, the method 800 involves initializing the
+to determine the desired parameters. The optimization pro-
+thermodynamic network by defining an initial state of at
+cess can be repeated over a series of iterations in order to
+least a subset of the superconducting thermodynamic neu-
+learn the desired parameters.
+rons in the thermodynamic network. Initializing the thermo-
+[0089]  For example, the process can be repeated a number
+dynamic network can involve defining an initial state of each
+of times (e.g., 100<N<10,000,000) and the measured output
+input neuron in the thermodynamic network. In some
+states can be averaged. Based on the comparison between
+embodiments, step 810 involves defining the initial state of
+the average measured output state and an expected output
+each superconducting thermodynamic neuron in the ther
+state, the strength of the tunable couplers can be adjusted.
+modynamic network.
+The process can be repeated until the energy function of the
+The initial state of an input superconducting ther-
+[0082]
+thermodynamic network is optimized or until a preset num-
+modynamic neuron can be defined based on an encoding of
+ber of training epochs have been completed. The strength of
+input data that is being input into the thermodynamic
+the tunable couplers when the energy function if optimized
+network. For example, input data can be encoded into the
+can be used during operation of the thermodynamic network
+thermodynamic network by setting the initial phase  of
+as the predetermined coupling settings.
+superconducting thermodynamic neurons. The encoding
+[0090]   In some embodiments, initializing the thermody-
+scheme can vary, depending on the problem solved and/or
+namic network involves defining neuron parameters. For
+the size of the thermodynamic network. For example, a
+example, defining the neuron parameters can involve adjust-
+binary encoding scheme, where the left well is assigned the
+ing the height of the barrier between the two wells and/or the
+binary variable 1 and the right well is assigned the binary
+tilt of each superconducting thermodynamic neuron to pre-
+variable O can be used although it will be apparent that
+determined values. The predetermined values can be deter-
+various alternative encoding schemes could also be used.
+mined using a training process, for example, a learning
+The initial phase  of a superconducting thermodynamic
+process that is defined to optimize the energy function of the
+neuron can be set by using the external controls.
+thermodynamic network.
+
+===== page 18 =====
+US 2025/0284924 A1
+Sep. 11, 2025
+[0091]  At 820, the method 800 involves allowing the
+[0101]
+IAs explained, the EBM can be trained using train-
+thermodynamic network to time-evolve over a relaxation
+ing data, which can be used to update the parameters . The
+time period. The relaxation time period can correspond to
+training data can correspond to a collection of known states
+the time period necessary for the thermodynamic network to
+X, that the EBM should encode with a low energy. The
+period. The length of the pre-determined time period can
+using a stochastic gradient optimization algorithm, as that
+vary, depending on the application for which the thermody-
+described by Welling and Teh in “Bayesian Learning via
+namic network is used. During the time-evolution, the phase
+Stochastic Gradient Langevin Dynamics". In: Proceedings
+of the neurons can change due to noise.
+of the 28th International Conference on International Con-
+The external controls and the coupling strengths
+[0092]
+ference on Machine Learning. ICML'll. Bellevue, Wash-
+can be set to their final readout values to stop the time-
+ington, USA: Omnipress, 201l, pp. 681-688. isbn:
+evolution. The final readout values can be predetermined.
+9781450306195 and described by the equation below:
+For example, the final readout coupling strengths can be set
+to 0.
+ In some embodiments, at least some of the neuron
+[0093]
+()
+E X~pot(x)
++ nt
+parameters and/or the coupling strengths are dynamically
+varied during the time-evolution. For example, in some
+applications of the thermodynamic network, it may be
+[0102]
+I The expectation value in equation 7 above can be
+advantageous to vary the coupling strengths and/or the
+obtained from the physical circuit by measuring the state of
+neuron parameters to pause the time-evolution of a portion
+the neurons many times to obtain the distribution. The
+of the thermodynamic network and/or to change the behay-
+gradients with respect to  can be calculated by an external
+ior of the thermodynamic network.
+system, for example, an external computer. Alternatively, the
+[0094] At 830, after expiry of the time period, the method
+neuron couplings can be encoded as degrees of freedoms in
+800 involves measuring output states of output neurons. The
+the circuit of superconducting thermodynamic neurons (i.e.,
+output states of the output neurons can be measured using
+as neurons). In such cases, computing the gradient can be
+readout circuits, described with reference to FIG. 5.
+achieved by measuring the state of this expanded circuit as
+[0095]  In some embodiments, the method 800 involves
+a function of time. The EBM can be progressively trained by
+decoding the output states measured at 830 to obtain output
+evaluating Equation 7 and changing the physical circuit
+data that is associated with the initial state of the thermo-
+parameters accordingly.
+dynamic network. Decoding the output states can involve
+[0103]  While the present application has been described
+determining the final phase  of each output superconduct-
+with reference to examples, it is to be understood that the
+ing thermodynamic neuron and decoding the determined
+scope of the claims should not be limited by the embodi-
+final phases  according to the encoding scheme used to
+ments set forth in the examples, but should be given the
+encode the input data into the thermodynamic network.
+broadest interpretation consistent with the description as a
+I As explained, the superconducting thermodynamic
+[9600]
+whole.
+neurons described herein can be particularly well-suited for
+We claim:
+machine-learning applications, for example, machine-learn-
+1. A method of operating a thermodynamic network
+ing applications involving energy-based models (EBM).
+comprising a plurality of superconducting neurons and a
+[0097]  For an EBM with a potential energy function Se(x),
+plurality of tunable couplers, wherein each superconducting
+the probability of finding the system in a state x given model
+neuron of at least a subset of the plurality of superconducting
+parameters  is defined by the following equation:
+thermodynamic neurons is coupled to at least one other
+superconducting thermodynamic neuron via a correspond-
+ing tunable coupler, the method comprising:
+(6)
+(x)_a
+initializing the thermodynamic network by defining an
+pe(x) :
+initial state of at least a subset of the plurality of
+superconducting thermodynamic neurons correspond-
+ing to input neurons in the thermodynamic network:
+where Z is the partition function that normalizes the prob-
+allowing the thermodynamic network to time-evolve over
+ability distribution.
+a predetermined time period; and
+[8600]
+ A particular EBM can be trained by setting the
+measuring a plurality of output states of a corresponding
+parameters  such that the states x of the system that are
+plurality of output neurons of the plurality of super-
+states. The probability of occurrence of the correct states is
+conducting thermodynamic neurons after expiry of the
+accordingly higher.
+time period
+[6600]
+2. The method of claim 1, wherein the initial state of the
+I  A network of superconducting thermodynamic
+neurons described herein can have a potential energy ee(x):
+at least subset of the plurality of superconducting thermo-
+dynamic neuron is defined based on an encoding of input
+where the state x corresponds to the state  (i.e., phase,
+position) of all neurons and the parameters  correspond to
+data being input into the thermodynamic network.
+the coupling strengths between the neurons.
+3. The method of claim 1, wherein initializing the ther-
+[0100]For particular coupling
+the
+modynamic network comprises setting coupling strengths of
+ strengths between
+the tunable couplers to predetermined coupling settings.
+superconducting thermodynamic neurons, measuring the
+state of each neuron after having reached thermal eguilib-
+4. The method of claim 3, wherein the predetermined
+rium is equivalent to sampling the probability distribution
+coupling settings are determined by operating the thermo-
+dynamic network through an iterative learning process,
+Pe.
+
+===== page 19 =====
+US 2025/0284924 A1
+Sep. 11, 2025
+wherein the learning process is defined to optimize an
+a controller for tuning coupling strengths of the tunable
+energy function of the thermodynamic network.
+couplers.
+5. The method of claim 4, wherein the energy function of
+12. The system of claim 11 wherein at least a subset of the
+the thermodynamic network is defined based on a model of
+plurality of superconducting thermodynamic neurons corre-
+dynamics of the thermodynamic network.
+spond to input neurons and wherein an initial state each
+input neuron is defined based on an encoding of input data
+6. The method of claim 1, wherein initializing the ther-
+being input into the thermodynamic network.
+modynamic network comprises defining neuron settings of
+13. The system of claim 11, wherein the controller is
+at least a subset of the input neurons, the neuron settings
+configured to tune the coupling strengths to predetermined
+comprising one or more of: a barrier height and a tilt of the
+coupling settings.
+superconducting neuron.
+14. The system of claim 13, wherein the predetermined
+7. The method of claim 6, further comprising dynamically
+coupling settings are determined by operating the thermo-
+adjusting one or more of:
+dynamic network through an iterative learning process,
+at least some coupling strengths of the tunable couplers
+wherein the learning process is defined to optimize an
+and at least some of the neuron settings during the
+energy function of the thermodynamic network.
+predetermined time period.
+15. The system of claim 14, wherein the energy function
+8. The method of claim 1, further comprising decoding the
+of the thermodynamic network is defined based on a model
+plurality of output states to obtain output data associated
+of dynamics of the thermodynamic network.
+with the initial state of the thermodynamic network.
+16. The system of claim 11, wherein the controller is
+9. The method of claim 1, wherein the superconducting
+configured to define neuron settings of at least a subset of the
+thermodynamic neurons comprises a second subset of super-
+input neurons, the neuron settings comprising one or more
+conducting neurons coupled pairwise through mutual induc-
+of: a barrier height and a tilt of the superconducting neuron.
+tance.
+17. The system of claim 16, wherein the controller is
+10. The method of claim 1, wherein each of the plurality
+configured to dynamically adjust one or more of: at least
+of superconducting thermodynamic neurons comprises:
+some coupling strengths of the tunable couplers and at least
+one or more superconducting junctions;
+some of the neuron settings when the thermodynamic net-
+an inductive element;
+work is time-evolved.
+a capacitive element; and
+18. The system of claim 11, wherein the plurality of
+a resistive element,
+output states are decodable to obtain output data associated
+wherein the one or more superconducting junctions, the induc-
+with an initial state of the thermodynamic network.
+19. The system of claim 11, wherein the superconducting
+tive element, the capacitive element and the resistive
+thermodynamic neurons comprises a second subset of super-
+element are connected in parallel.
+11. A superconducting thermodynamic system compris-
+conducting neurons coupled pairwise through mutual induc-
+ing:
+tance.
+a thermodynamic network comprising:
+20. The system of claim 11, wherein each of the plurality
+of superconducting neurons comprises:
+a plurality of superconducting thermodynamic neurons,
+one or more superconducting junctions;
+a plurality of tunable couplers, wherein each supercon-
+an inductive element;
+ducting neuron of at least a subset of the plurality of
+a capacitive element; and
+superconducting neurons is coupled to at least one
+a resistive element,
+other superconducting neuron via a tunable coupler
+wherein the one or more superconducting junctions, the induc-
+of the plurality of tunable couplers;
+tive element, the capacitive element and the resistive
+a readout circuit coupled to a plurality of output neurons
+element are connected in parallel.
+of the plurality of superconducting neurons for mea-
+suring output states of the output neurons; and

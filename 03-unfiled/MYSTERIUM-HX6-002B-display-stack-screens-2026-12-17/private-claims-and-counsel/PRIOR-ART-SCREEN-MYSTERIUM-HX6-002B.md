@@ -1,0 +1,97 @@
+# PRIOR-ART SCREEN (master checklist item 16) - MYSTERIUM-HX6-002B
+PRIVATE. For project and counsel only. Not for upload. Prepared Thu Dec 17, 2026 (PT).
+
+Scope: MYSTERIUM-HX6-002B (all-in-one display unit, layered display stack, light power and cable, stand and mounts, chimney screen, split and fold dual-screen, display power inlets, tamper) and combined-draft claims 12-16 and 18-22.
+Method: free web patent search run Dec 17, 2026 (PT), 16 targeted queries across both split packets, results from USPTO full-text PDFs (ppubs), Justia, EPO, PatentsDB and patent indexes. Summaries come from the search-result abstracts and snippets, not a full read of each document. This is a screen to steer wording and counsel review, not a legal opinion or a professional search. Risk levels are the preparer's reading: HIGH = the reference alone looks close to the broad claim; MEDIUM = close in part, needs the narrower features; LOW = no close match seen.
+Earlier list kept: REMOVED-PRIOR-ART-SECTIONS-FROM-979-TEXT.txt (same folder) holds the prior-art paragraphs of 64/219,979 (25 U.S. patents, for example US 7,545,341 B2, US 7,995,332 B2, US 8,208,115 B2, US 8,576,553 B2, US 8,662,362 B1, US 9,526,321 B1). Use both lists for an IDS.
+
+| Claims (combined-draft numbers) | Reference | Link | What it shows | Risk and wording to tighten |
+|---|---|---|---|---|
+| Display unit (monitor form) with the computing parts on a metal back plate that spreads heat over the whole back; swappable core | US 12,189,370 B2, Information handling system display backplane vapor chamber | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12189370 | Vapor chamber built into the display backplate, coupled to the CPU and mainboard [search abstract] | HIGH for a generic all-in-one with a heat-spreading back plate. Keep: the stacked processor unit stretched into the flat form, the swappable core on guide rails with its back connector, the four placements (spine, chin and stand, hollow ring board, swappable core) and the medium all-in-one |
+| same | US 2013/0135814 A1, Heat radiating structure in all-in-one computers | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20130135814 | All-in-one computer heat path [search abstract] | as above |
+| same | US 2011/0176268 A1, All-in-one desktop computer | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20110176268 | All-in-one desktop computer | background |
+| same | CN 110568914 A, Mute type all-in-one machine | https://exa.ai/library/legal/patent/yp15ck22pfl | Copper sheet from the motherboard heat sources to a heat sink [search abstract] | background |
+| Split-layer two-sided display with a center air channel (chimney screen) | US 10,687,446 B2, Back to back electronic display assembly | https://pubchem.ncbi.nlm.nih.gov/patent/US-10687446-B2 | Back-to-back panels with a sealed central chamber and fan-forced air gaps [search abstract] | MEDIUM-HIGH. Distinguish by natural-draft (chimney) flow through the hex-comb tubes with more holes in the tube walls, the split image layer, and the perimeter heat-sink strip; keep fan-free operation as the preferred mode |
+| same | US 12,598,727 B2, Double sided display with bi-directional flow through a common partitioned heat exchanger | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12598727 | Shared partitioned heat exchanger between two faces [search abstract] | as above |
+| same | EP 3 423 886 B1, Cooling system for double sided display assembly | https://data.epo.org/publication-server/rest/v1.2/patents/EP3423886NWB1/document.pdf | Double-sided display cooling | as above |
+| same | US 8,373,841 B2, Shared isolated gas cooling for oppositely facing displays | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8373841 | Shared isolated gas loop for two facing displays | as above |
+| Split and fold dual-screen display | US 11,234,510 B2, Device and stand assembly | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11234510 | Foldable device, two display portions joined by a hinge, on an adjustable rotating stand [search abstract] | MEDIUM-HIGH. Keep the split along the center air channel, the fold geometry and the shared stand of strips |
+| same | US 2023/0221758 A1, Portable monitor workstation | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20230221758 | Portable dual monitor | background |
+| same | US 2023/0333597 A1, Dual portable displays and portable hub system | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20230333597 | Dual portable displays | background |
+| same | US 2008/0247128 A1, Composite two screen digital device | https://www.freepatentsonline.com/y2008/0247128.html | Two-screen device | background |
+| Stand of strips with adjustable curve, arc ends, potting and tamper detector in the stand | FR 2 695 815, Display support cut into flexible strips | https://exa.ai/library/legal/patent/nzh2t9bflyl | Flat plate cut into parallel flexible strips joined by a web, curved into an arc [search abstract] | MEDIUM. Keep the strips carrying the display unit, the adjustable curve, the swivel, pole and ceiling mounts, and the tamper protection in the stand |
+| same | GB 2 489 235, Stands for display material | https://www.search-for-intellectual-property.service.gov.uk/GB2489235 | Display stand | background |
+| same | US 7,562,849 B2, Curved stand display arrangement | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7562849 | Curved stand display | background |
+| Layered display stack with a branching (leaf-vein, Murray-law) cooling layer | US 6,688,381 B2, Multiscale transport apparatus and methods | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6688381 | Laminated stack with a branching vein-like channel layer of varying cross-section [search abstract] | MEDIUM-HIGH for a branching cooling layer alone. Keep the layer order of the display stack (front visual layer, insulating layer, front cooling layer with inverted vein network, thick core layer), the vein width by screen size and the equal-path rule |
+| same | US 8,006,746 B2, 3-dimensional high performance heat sinks | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8006746 | 3-D branching heat sink | background |
+| Two-sided display with one direct-current inlet on each face sharing a bus | US 2007/0285413 A1, Double-sided display | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20070285413 | Back-to-back screens sharing a DC/DC converter fed by one DC port [search abstract] | LOW-MEDIUM. The results show one DC port; the dual inlets 1601A and 1601B with ideal-diode or current sharing through the shared energy door were not seen |
+| same | US 7,545,341 B2, Double-sided electronic display | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7545341 | Dual-sided display fed through one power input port (also in the 979 list) | as above |
+| same | US 2006/0187140 A1, Double-sided electronic display | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20060187140 | Double-sided display | background |
+
+| Combined-draft claims 12-16, 18 (compute module in a sealed medium; density-matched liquid, paste, gas, port system) | US 2017/0227998 A1, Powering Submersed Electrical Devices | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20170227998 | Modular computing units immersed in water, built for neutral buoyancy so stacked modules put no self-weight on lower units [search abstract] | MEDIUM. Neutral buoyancy of immersed compute is known; keep the claim on the medium being part of the computer (light emitters and optical links between function modules), the conductive loop in the container and module coats, and the density sensor plus ballast |
+| same | US 2020/0150731 A1, Buoyancy-assisted immersion server maintenance | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20200150731 | Buoyancy elements for immersed servers [search abstract] | as above |
+| same | US 12,588,162 B2, Enhanced fluid replacement structures for immersion cooling tanks | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12588162 | Fluid replacement in immersion tanks; nearest art for the fill, drain, vent and level parts of the port system (claim 18) [search abstract] | MEDIUM-HIGH for claim 18 alone; tie it to the sealed module container and the valve actuator |
+| same | US 2021/0410319 A1, Scalable thermal ride-through for immersion-cooled servers | https://patentsdb.com/patent/US2021410319A1 | Immersion-cooled server thermal buffer [search abstract] | background |
+| Claims 19-20 (splitter, long and short branch, delays in golden ratio, most frequent bit on the short branch) | EP 0 665 647 B1, Pulse signal distribution circuit | https://data.epo.org/publication-server/rest/v1.2/patents/EP0665647NWB1/document.html | Unequal branches with a compensating stub on the shortest branch [search abstract] | LOW-MEDIUM. No golden-ratio delay schedule seen in these results; claim 19 earliest support is this follow-on (see counsel notes) |
+| same | US 8,933,718 B2, Signal distribution structure and method | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8933718 | Signal distribution with branch structure [search abstract] | background |
+| Claims 21-22 (stacked processor base converter zone and side mount pads; edge optics block with prism, reverse prism and monitor diodes) | US 6,998,003 B2, Optical element and its manufacturing process | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6998003 | Prism optical element [search abstract] | LOW-MEDIUM; keep the edge zone outside the bonded stack and the catch points tied to the monitor diodes |
+| same | US 2021/0349272 A1, Stacked transceiver architecture | https://www.patents-review.com/a/20210349272-stacked-transceiver-architecture.html | Stacked optical transceiver [search abstract] | background |
+| same | JP H03-102228 A, Spectral module | https://exa.ai/library/legal/patent/3w5877bzljc | Prism over a photodiode array splitting light by wavelength [search abstract] | background for the split-by-colour step |
+
+Leftovers to watch:
+- Full texts of the HIGH and MEDIUM-HIGH references were not read here; counsel or a paid search should read them before the nonprovisional.
+- No foreign-language full texts were read (JP, CN, FR, EP abstracts only).
+- Every reference above and in the 979 list should go on an IDS with the later nonprovisional.
+- Search queries used (Dec 17, 2026): dual DC inlets with ideal-diode sharing; three-position handheld network switch; perimeter bezel heat-sink strip; tamper potting key erase (two queries); neutrally buoyant compute modules in liquid; golden-ratio branch delay; prism edge optics on a stacked processor; all-in-one display back plate heat spreading; double-sided display center air channel; split and fold dual screen with stand; stand of flexible strips; branching vein cooling layer in a stack; console actuators with manual override; forearm swivel holster with quick release; two-sided display dual DC inlets.
+
+## Section B - Non-Patent Literature (NPL) Prior Art (Rule 16 & 16a)
+
+1. **Huang, Y., Hsiang, E.-L., Deng, M.-Y., & Wu, S.-T. (2020).** "Mini-LED, Micro-LED and OLED Displays: Present Status and Future Perspectives." *Light: Science & Applications*, 9, 105. DOI: https://doi.org/10.1038/s41377-020-0341-9
+   - *Overlap:* High-contrast emissive and backlit flat-panel display stacks and optical extraction layers.
+   - *Differentiation:* Does not teach the modular multi-layer display stack with companion portable/monitor screens, selectable optical privacy/contrast modes, and integrated hardware tamper-protected display controller.
+2. **Chen, H.-W., Lee, J.-H., Lin, B.-Y., Chen, S., & Wu, S.-T. (2018).** "Liquid Crystal Display and Organic Light-Emitting Diode Display: Present Status and Future Perspectives." *Light: Science & Applications*, 7, 17168. DOI: https://doi.org/10.1038/lsa.2017.168
+   - *Overlap:* Optical film stacks, viewing-angle control, and panel thermal/luminance trade-offs.
+   - *Differentiation:* Lacks the all-in-one monitor-form modular display chassis, companion screen synchronization, and potted active-mesh controller protection.
+
+
+---
+
+## Section A - Real Prior-Patent Search (Granted Patents and Published Patent Applications) [items 16 and 16a] - added Dec 18, 2026
+
+Added Fri Dec 18, 2026 (PT), for master filing checklist items 16 and 16a (a real prior-patent search of granted patents and published patent applications, listed separately from non-patent literature). PRIVATE: for project and counsel only; not uploaded with the filing. Every document below was opened on Google Patents on Dec 18, 2026, and its number and title were read from the opened record. The numbers come from the references already cited in this screen; no new numbers were added. Nothing above this section was changed.
+
+| # | Patent / Publication No. | Document Type | Title (as on Google Patents) | Assignee / Applicant | Filing / Publication Dates (Google Patents) | Google Patents Link | Screen Ref. |
+|---|---|---|---|---|---|---|---|
+| P1 | US12189370B2 | Granted patent | Information handling system display backplane vapor chamber | Dell Products LP | 2025-01-07 | https://patents.google.com/patent/US12189370B2/en | display rows |
+| P2 | US20130135814A1 | Published application | Heat radiating structure in all-in-one computers | Datavan International Corp | 2013-05-30 | https://patents.google.com/patent/US20130135814A1/en | display rows |
+| P3 | US20110176268A1 | Published application | All-in-one desktop computer | Pegatron Corp | 2011-07-21 | https://patents.google.com/patent/US20110176268A1/en | display rows |
+| P4 | CN110568914A | Published application | A silent all-in-one machine | Shenzhen Beacon Display Technology Co Ltd | 2019-12-13 | https://patents.google.com/patent/CN110568914A/en | display rows |
+| P5 | US10687446B2 | Granted patent | Back to back electronic display assembly | Manufacturing Resources International Inc | 2020-06-16 | https://patents.google.com/patent/US10687446B2/en | display rows |
+| P6 | US12598727B2 | Granted patent | Double sided display assembly with bi-directional flow through a common, partitioned heat exchanger | Manufacturing Resources International Inc | 2026-04-07 | https://patents.google.com/patent/US12598727B2/en | display rows |
+| P7 | EP3423886B1 | Granted patent | Cooling system for double sided display assembly | MRI Inc | 2022-02-16 | https://patents.google.com/patent/EP3423886B1/en | display rows |
+| P8 | US8373841B2 | Granted patent | Shared isolated gas cooling system for oppositely facing electronic displays | Manufacturing Resources International Inc | 2013-02-12 | https://patents.google.com/patent/US8373841B2/en | display rows |
+| P9 | US11234510B2 | Granted patent | Device and stand assembly | Lenovo Singapore Pte Ltd | 2022-02-01 | https://patents.google.com/patent/US11234510B2/en | display rows |
+| P10 | US20230221758A1 | Published application | Portable monitor workstation | Individual | 2023-07-13 | https://patents.google.com/patent/US20230221758A1/en | display rows |
+| P11 | US20230333597A1 | Published application | Dual Portable Displays and Portable Hub System | BT5 Technologies LLC | 2023-10-19 | https://patents.google.com/patent/US20230333597A1/en | display rows |
+| P12 | US20080247128A1 | Published application | Composite Two Screen Digital Device | Wireless 3G | 2008-10-09 | https://patents.google.com/patent/US20080247128A1/en | display rows |
+| P13 | FR2695815A1 | Published application | Support for plate displaying article for sale - is formed by rectangular plate body, with parallel cuts partially through it, allowing it to curve, and with plate fixed to top | VERHEECKE JEAN PIERRE | 1994-03-25 | https://patents.google.com/patent/FR2695815/en | stand rows (Google Patents record FR2695815A1) |
+| P14 | GB2489235A | Published application | Stand for flexible display material. | Augustus Martin Ltd | 2012-09-26 | https://patents.google.com/patent/GB2489235/en | stand rows (Google Patents record GB2489235A) |
+| P15 | US7562849B2 | Granted patent | Curved stand display arrangement | Rose Displays Ltd | 2009-07-21 | https://patents.google.com/patent/US7562849B2/en | stand rows |
+| P16 | US6688381B2 | Granted patent | Multiscale transport apparatus and methods | Oregon State University | 2004-02-10 | https://patents.google.com/patent/US6688381B2/en | thermal rows |
+| P17 | US8006746B2 | Granted patent | 3-dimensional high performance heat sinks | Florida International University | 2011-08-30 | https://patents.google.com/patent/US8006746B2/en | thermal rows |
+| P18 | US20070285413A1 | Published application | Double-sided display | Hon Hai Precision Industry Co Ltd | 2007-12-13 | https://patents.google.com/patent/US20070285413A1/en | double-sided display rows |
+| P19 | US7545341B2 | Granted patent | Double-sided electronic display | GFX International Inc | 2009-06-09 | https://patents.google.com/patent/US7545341B2/en | double-sided display rows |
+| P20 | US20060187140A1 | Published application | Double-sided electronic display | GFX Dynamics Inc | 2006-08-24 | https://patents.google.com/patent/US20060187140A1/en | double-sided display rows |
+| P21 | US20170227998A1 | Published application | Powering Submersed Electrical Devices | Cybula Ltd | 2017-08-10 | https://patents.google.com/patent/US20170227998A1/en | immersion rows |
+| P22 | US20200150731A1 | Published application | Systems and methods for buoyancy-assisted immersion server maintenance | Dell Products LP | 2020-05-14 | https://patents.google.com/patent/US20200150731A1/en | immersion rows |
+| P23 | US12588162B2 | Granted patent | Enhanced fluid replacement structures for use in immersion cooling tanks | Microsoft Technology Licensing LLC | 2026-03-24 | https://patents.google.com/patent/US12588162B2/en | immersion rows |
+| P24 | US20210410319A1 | Published application | Scalable thermal ride-through for immersion-cooled server systems | Microsoft Technology Licensing LLC | 2021-12-30 | https://patents.google.com/patent/US20210410319A1/en | immersion rows |
+| P25 | EP0665647B1 | Granted patent | Pulse signal distribution circuit | International Business Machines Corp | 1998-08-26 | https://patents.google.com/patent/EP0665647B1/en | signal rows |
+| P26 | US8933718B2 | Granted patent | Signal distribution structure and method for distributing a signal | Advantest Singapore Pte Ltd | 2015-01-13 | https://patents.google.com/patent/US8933718B2/en | signal rows |
+| P27 | US6998003B2 | Granted patent | Optical element and its manufacturing process | Unaxis Balzers AG | 2006-02-14 | https://patents.google.com/patent/US6998003B2/en | optical rows |
+| P28 | US20210349272A1 | Published application | Stacked transceiver architecture | T&S Communications Co Ltd | 2021-11-11 | https://patents.google.com/patent/US20210349272A1/en | optical rows |
+| P29 | JPH03102228A | Published application | Spectral module | Toshiba Corp | 1991-04-26 | https://patents.google.com/patent/JPH03102228A/en | optical rows |
+
+Count: 29 patent documents opened and confirmed on Google Patents (14 granted, 15 published applications).
+
+Note: the earlier links in the table above point to USPTO ppubs, Justia, EPO and other patent sites. The Google Patents link for each document is in this section.

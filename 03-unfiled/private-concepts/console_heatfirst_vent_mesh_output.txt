@@ -1,0 +1,235 @@
+# Heat-first vent, wall-count, band-height and filter-media study (dock-free hexagon)
+Private. C-tier ordinary physics only. Loss-coefficient screen, not CFD, not a prototype test.
+
+## 0. Base and conventions
+Regular hexagon: outer flat-to-flat 294.4 mm, face width 170.0 mm, outer height 120.0 mm [DERIVED, prior study]. Highest liner underside 105.5 mm above inner floor; baseline exhaust band 40 to 100.5 mm = 60.5 mm tall [DERIVED, prior study].
+Convention change vs section 8: section 8 took the gross exhaust window of each wall as the full face 204.0 cm^2 (face width x full 120 mm outer height). This follow-up takes the gross window as face width x exhaust band height = 170.0 mm x 60.5 mm = 102.85 cm^2 per wall [DERIVED], so band-height changes can be modeled. Absolute Pa values here are therefore higher than section 8 and are only compared within this section.
+Intake: bottom intake 0.25 of footprint [ASSUMED, prior]. Faces NOT used as exhaust keep their lower band (0 to 40 mm above inner floor) as screened intake at 0.35 open [ASSUMED split]; faces used as exhaust use their upper band as exhaust and their lower band as solid wall or ports.
+Core lump scales with flow squared from the prior fixed value 0.0991 Pa at 350 W / 18 K [MODELED]. Louvers: 45 deg downward, overlap 1.1, open ratio 0.5571, K extra 0.5000 [DERIVED/MODELED, prior pick].
+Airflow at 18 K rise [MODELED]: 350 W = 16.574 L/s; 400 W = 18.942 L/s.
+
+Intake area by exhaust wall count [DERIVED]:
+
+| Exhaust walls | Non-exhaust faces used as lower-band intake | Bottom intake [DERIVED] | Side/front lower-band intake [DERIVED] | Total intake free area [DERIVED] |
+|---|---|---|---|---|
+| 3 walls (back + 2 rear-angled) | 3 | 187.71 cm^2 | 71.40 cm^2 | 259.11 cm^2 |
+| 4 walls (back + 2 rear-angled + 1 side) | 2 | 187.71 cm^2 | 47.60 cm^2 | 235.31 cm^2 |
+| 5 walls (all except front face) | 1 | 187.71 cm^2 | 23.80 cm^2 | 211.51 cm^2 |
+| 6 walls (all 6 perimeter sides) | 0 | 187.71 cm^2 | 0.00 cm^2 | 187.71 cm^2 |
+
+Fixed fan pressure / noise budget [MODELED]: system pressure of the section 8 pick re-based on the band convention: 3 walls, 45 deg louver, no exhaust mesh, Profile B 8 deg, baseline band, 350 W / 18 K = 2.2119 Pa (intake 0.3575, core 0.0991, turn 0.9429, exhaust 0.8123). Headroom = load at 18 K rise where a configuration reaches this same system pressure.
+
+## 1. Wall-count sweep, heat-first (45 deg louver cartridge, no exhaust mesh, Profile B 8 deg, baseline band)
+
+| Exhaust walls | Band height [DERIVED] | Free exhaust area [MODELED] | 350 W / 18 K exit speed [MODELED] | 350 W / 18 K system pressure [MODELED] | vs 3 walls [MODELED] | 400 W / 18 K exit speed [MODELED] | 400 W / 18 K system pressure [MODELED] | Headroom at budget, 18 K [MODELED] | Exit jet level vs 3 walls, 350 W [MODELED] |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 walls (back + 2 rear-angled) | 60.50 mm | 171.90 cm^2 | 0.9642 m/s | 2.2119 Pa | +0.0000 Pa (+0.00%) | 1.1020 m/s | 2.8890 Pa | 350.0 W (+0.0 W vs 350 W) | +0.00 dB |
+| 4 walls (back + 2 rear-angled + 1 side) | 60.50 mm | 229.19 cm^2 | 0.7232 m/s | 1.9325 Pa | -0.2794 Pa (-12.63%) | 0.8265 m/s | 2.5240 Pa | 374.5 W (+24.5 W vs 350 W) | -8.75 dB |
+| 5 walls (all except front face) | 60.50 mm | 286.49 cm^2 | 0.5785 m/s | 1.8710 Pa | -0.3409 Pa (-15.41%) | 0.6612 m/s | 2.4437 Pa | 380.5 W (+30.5 W vs 350 W) | -15.53 dB |
+| 6 walls (all 6 perimeter sides) | 60.50 mm | 343.79 cm^2 | 0.4821 m/s | 1.9263 Pa | -0.2856 Pa (-12.91%) | 0.5510 m/s | 2.5160 Pa | 375.0 W (+25.0 W vs 350 W) | -21.07 dB |
+
+Pressure split at 350 W / 18 K [MODELED]:
+
+| Exhaust walls | Intake [MODELED] | Core [MODELED] | Ceiling turn [MODELED] | Exhaust incl. louver [MODELED] | Total [MODELED] |
+|---|---|---|---|---|---|
+| 3 | 0.3575 Pa | 0.0991 Pa | 0.9429 Pa | 0.8123 Pa | 2.2119 Pa |
+| 4 | 0.4335 Pa | 0.0991 Pa | 0.9429 Pa | 0.4569 Pa | 1.9325 Pa |
+| 5 | 0.5365 Pa | 0.0991 Pa | 0.9429 Pa | 0.2924 Pa | 1.8710 Pa |
+| 6 | 0.6812 Pa | 0.0991 Pa | 0.9429 Pa | 0.2031 Pa | 1.9263 Pa |
+
+## 2. Vent band height / sizing sweep and ceiling slope (45 deg louver, no exhaust mesh)
+12 deg needs outer height 125.76 mm [DERIVED, prior study]; its wall-side liner rises by 5.76 mm, so its baseline band = 66.26 mm vs 60.50 mm at 8 deg / 120.0 mm [DERIVED]. Center gap: 8 deg 14.66 mm; 12 deg 10.00 mm [DERIVED]. K_turn: 8 deg 0.9131; 12 deg 0.8262 [MODELED].
+Shelf check: 125.76 mm vs shelf 150 mm [ASSUMED shelf].
+Taller bands extend DOWNWARD into the 40 mm lower zone (ports/structure), so on faces that also serve as intake the lower intake band shrinks by the same amount; faces used as exhaust lose no intake.
+
+### 8 deg / 120.0 mm, 350 W / 18 K
+| Exhaust walls | Band | Band height [DERIVED] | Free exhaust area [MODELED] | Exit speed [MODELED] | System pressure [MODELED] | vs 3 walls baseline band [MODELED] | 400 W / 18 K system pressure [MODELED] | Headroom at budget, 18 K [MODELED] | Lower-zone room left below band [DERIVED] |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | baseline | 60.500 mm | 171.90 cm^2 | 0.9642 m/s | 2.2119 Pa | +0.0000 Pa (+0.00%) | 2.8890 Pa | 350.0 W | 40.000 mm |
+| 3 | +25% | 75.625 mm | 214.87 cm^2 | 0.7714 m/s | 1.9194 Pa | -0.2924 Pa (-13.22%) | 2.5070 Pa | 375.7 W | 24.875 mm |
+| 3 | +50% | 90.750 mm | 257.84 cm^2 | 0.6428 m/s | 1.7606 Pa | -0.4513 Pa (-20.40%) | 2.2995 Pa | 392.3 W | 9.750 mm |
+| 4 | baseline | 60.500 mm | 229.19 cm^2 | 0.7232 m/s | 1.9325 Pa | -0.2794 Pa (-12.63%) | 2.5240 Pa | 374.5 W | 40.000 mm |
+| 4 | +25% | 75.625 mm | 286.49 cm^2 | 0.5785 m/s | 1.7680 Pa | -0.4439 Pa (-20.07%) | 2.3092 Pa | 391.5 W | 24.875 mm |
+| 4 | +50% | 90.750 mm | 343.79 cm^2 | 0.4821 m/s | 1.6786 Pa | -0.5333 Pa (-24.11%) | 2.1924 Pa | 401.8 W | 9.750 mm |
+| 5 | baseline | 60.500 mm | 286.49 cm^2 | 0.5785 m/s | 1.8710 Pa | -0.3409 Pa (-15.41%) | 2.4437 Pa | 380.5 W | 40.000 mm |
+| 5 | +25% | 75.625 mm | 358.12 cm^2 | 0.4628 m/s | 1.7657 Pa | -0.4462 Pa (-20.17%) | 2.3062 Pa | 391.7 W | 24.875 mm |
+| 5 | +50% | 90.750 mm | 429.74 cm^2 | 0.3857 m/s | 1.7085 Pa | -0.5033 Pa (-22.76%) | 2.2315 Pa | 398.2 W | 9.750 mm |
+| 6 | baseline | 60.500 mm | 343.79 cm^2 | 0.4821 m/s | 1.9263 Pa | -0.2856 Pa (-12.91%) | 2.5160 Pa | 375.0 W | 40.000 mm |
+| 6 | +25% | 75.625 mm | 429.74 cm^2 | 0.3857 m/s | 1.8532 Pa | -0.3587 Pa (-16.22%) | 2.4205 Pa | 382.4 W | 24.875 mm |
+| 6 | +50% | 90.750 mm | 515.69 cm^2 | 0.3214 m/s | 1.8135 Pa | -0.3984 Pa (-18.01%) | 2.3686 Pa | 386.5 W | 9.750 mm |
+
+### 12 deg / 125.76 mm, 350 W / 18 K
+| Exhaust walls | Band | Band height [DERIVED] | Free exhaust area [MODELED] | Exit speed [MODELED] | System pressure [MODELED] | vs 3 walls baseline band [MODELED] | 400 W / 18 K system pressure [MODELED] | Headroom at budget, 18 K [MODELED] | Lower-zone room left below band [DERIVED] |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | baseline | 66.260 mm | 188.26 cm^2 | 0.8804 m/s | 1.9505 Pa | +0.0000 Pa (+0.00%) | 2.5476 Pa | 372.7 W | 40.000 mm |
+| 3 | +25% | 82.825 mm | 235.33 cm^2 | 0.7043 m/s | 1.7067 Pa | -0.2438 Pa (-12.50%) | 2.2292 Pa | 398.4 W | 23.435 mm |
+| 3 | +50% | 99.390 mm | 282.39 cm^2 | 0.5869 m/s | 1.5743 Pa | -0.3762 Pa (-19.29%) | 2.0562 Pa | 414.9 W | 6.870 mm |
+| 4 | baseline | 66.260 mm | 251.01 cm^2 | 0.6603 m/s | 1.7302 Pa | -0.2203 Pa (-11.30%) | 2.2599 Pa | 395.7 W | 40.000 mm |
+| 4 | +25% | 82.825 mm | 313.77 cm^2 | 0.5282 m/s | 1.5931 Pa | -0.3575 Pa (-18.33%) | 2.0807 Pa | 412.4 W | 23.435 mm |
+| 4 | +50% | 99.390 mm | 376.52 cm^2 | 0.4402 m/s | 1.5186 Pa | -0.4320 Pa (-22.15%) | 1.9834 Pa | 422.4 W | 6.870 mm |
+| 5 | baseline | 66.260 mm | 313.77 cm^2 | 0.5282 m/s | 1.6961 Pa | -0.2544 Pa (-13.04%) | 2.2153 Pa | 399.7 W | 40.000 mm |
+| 5 | +25% | 82.825 mm | 392.21 cm^2 | 0.4226 m/s | 1.6083 Pa | -0.3422 Pa (-17.54%) | 2.1007 Pa | 410.4 W | 23.435 mm |
+| 5 | +50% | 99.390 mm | 470.65 cm^2 | 0.3522 m/s | 1.5607 Pa | -0.3899 Pa (-19.99%) | 2.0384 Pa | 416.7 W | 6.870 mm |
+| 6 | baseline | 66.260 mm | 376.52 cm^2 | 0.4402 m/s | 1.7663 Pa | -0.1842 Pa (-9.45%) | 2.3070 Pa | 391.7 W | 40.000 mm |
+| 6 | +25% | 82.825 mm | 470.65 cm^2 | 0.3522 m/s | 1.7053 Pa | -0.2452 Pa (-12.57%) | 2.2274 Pa | 398.6 W | 23.435 mm |
+| 6 | +50% | 99.390 mm | 564.78 cm^2 | 0.2935 m/s | 1.6722 Pa | -0.2783 Pa (-14.27%) | 2.1841 Pa | 402.5 W | 6.870 mm |
+
+## 3. Filter media inside tool-free pop-out magnetic vent cartridges
+Nylon mesh [ASSUMED]: plain weave, wire 0.1 mm [ASSUMED, set so openings land near 0.3-0.5 mm], open area 60/65/70%; screen loss K_s = ((1-a)^2/a^2) x (10.76/Re_b^0.8213 + 0.4537) on gross approach velocity [PUBLISHED correlation form].
+- Nylon 60% open: pitch 0.4436 mm, opening 0.3436 mm [DERIVED].
+- Nylon 65% open: pitch 0.5161 mm, opening 0.4161 mm [DERIVED].
+- Nylon 70% open: pitch 0.6122 mm, opening 0.5122 mm [DERIVED].
+Foam [PUBLISHED bulletin, 6 mm at 1.5 m/s]: 20 PPI 7.0 Pa, 30 PPI 12.0 Pa, 45 PPI 18.0 Pa. Scaled to cartridge face velocity with a Forchheimer split 50/50 linear/quadratic at 1.5 m/s [ASSUMED split]. Foam open-cell porosity is high, but its flow resistance is set by pore size, so the brief's 20-35% figure is read here as effective flow openness, not porosity.
+Cartridge frame: modeled first with no extra frame blockage (same window as section 8 louvers); a frame-loss sensitivity follows.
+
+### Media loss alone at the cartridge, 350 W / 18 K, 8 deg, baseline band [MODELED]
+
+| Media | 3 walls: face velocity / media loss / K_s or Re_b | 5 walls: face velocity / media loss / K_s or Re_b | 6 walls: face velocity / media loss / K_s or Re_b |
+|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 0.5372 m/s / 0.0000 Pa | 0.3223 m/s / 0.0000 Pa | 0.2686 m/s / 0.0000 Pa |
+| B: louver + nylon mesh 60% open | 0.5372 m/s / 0.3306 Pa / K_s 1.9671, Re_b 3.36 | 0.3223 m/s / 0.1747 Pa / K_s 2.8874, Re_b 2.02 | 0.2686 m/s / 0.1396 Pa / K_s 3.3213, Re_b 1.68 |
+| B: louver + nylon mesh 65% open | 0.5372 m/s / 0.2157 Pa / K_s 1.2833, Re_b 3.36 | 0.3223 m/s / 0.1140 Pa / K_s 1.8837, Re_b 2.02 | 0.2686 m/s / 0.0910 Pa / K_s 2.1667, Re_b 1.68 |
+| B: louver + nylon mesh 70% open | 0.5372 m/s / 0.1366 Pa / K_s 0.8129, Re_b 3.36 | 0.3223 m/s / 0.0722 Pa / K_s 1.1933, Re_b 2.02 | 0.2686 m/s / 0.0577 Pa / K_s 1.3726, Re_b 1.68 |
+| C: louver + foam 20 PPI, 6 mm | 0.5372 m/s / 1.7023 Pa | 0.3223 m/s / 0.9136 Pa | 0.2686 m/s / 0.7389 Pa |
+| C: louver + foam 30 PPI, 6 mm | 0.5372 m/s / 2.9182 Pa | 0.3223 m/s / 1.5662 Pa | 0.2686 m/s / 1.2667 Pa |
+| C: louver + foam 45 PPI, 6 mm | 0.5372 m/s / 4.3773 Pa | 0.3223 m/s / 2.3493 Pa | 0.2686 m/s / 1.9001 Pa |
+
+### System pressure, 350 W / 18 K, 8 deg / 120.0 mm, baseline band [MODELED]
+| Media | 3 walls | 4 walls | 5 walls | 6 walls |
+|---|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 2.2119 Pa | 1.9325 Pa | 1.8710 Pa | 1.9263 Pa |
+| B: louver + nylon mesh 60% open | 2.5425 Pa | 2.1629 Pa | 2.0457 Pa | 2.0659 Pa |
+| B: louver + nylon mesh 65% open | 2.4276 Pa | 2.0828 Pa | 1.9850 Pa | 2.0174 Pa |
+| B: louver + nylon mesh 70% open | 2.3485 Pa | 2.0277 Pa | 1.9432 Pa | 1.9840 Pa |
+| C: louver + foam 20 PPI, 6 mm | 3.9141 Pa | 3.1250 Pa | 2.7846 Pa | 2.6652 Pa |
+| C: louver + foam 30 PPI, 6 mm | 5.1300 Pa | 3.9768 Pa | 3.4372 Pa | 3.1930 Pa |
+| C: louver + foam 45 PPI, 6 mm | 6.5891 Pa | 4.9990 Pa | 4.2203 Pa | 3.8264 Pa |
+
+### System pressure, 400 W / 18 K, 8 deg / 120.0 mm, baseline band [MODELED]
+| Media | 3 walls | 4 walls | 5 walls | 6 walls |
+|---|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 2.8890 Pa | 2.5240 Pa | 2.4437 Pa | 2.5160 Pa |
+| B: louver + nylon mesh 60% open | 3.2806 Pa | 2.7964 Pa | 2.6499 Pa | 2.6805 Pa |
+| B: louver + nylon mesh 65% open | 3.1444 Pa | 2.7017 Pa | 2.5782 Pa | 2.6233 Pa |
+| B: louver + nylon mesh 70% open | 3.0508 Pa | 2.6366 Pa | 2.5289 Pa | 2.5840 Pa |
+| C: louver + foam 20 PPI, 6 mm | 4.9077 Pa | 3.9281 Pa | 3.5143 Pa | 3.3788 Pa |
+| C: louver + foam 30 PPI, 6 mm | 6.3497 Pa | 4.9311 Pa | 4.2790 Pa | 3.9951 Pa |
+| C: louver + foam 45 PPI, 6 mm | 8.0800 Pa | 6.1346 Pa | 5.1966 Pa | 4.7346 Pa |
+
+### System pressure, 350 W / 18 K, 12 deg / 125.76 mm, baseline band [MODELED]
+| Media | 3 walls | 4 walls | 5 walls | 6 walls |
+|---|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 1.9505 Pa | 1.7302 Pa | 1.6961 Pa | 1.7663 Pa |
+| B: louver + nylon mesh 60% open | 2.2454 Pa | 1.9360 Pa | 1.8523 Pa | 1.8911 Pa |
+| B: louver + nylon mesh 65% open | 2.1429 Pa | 1.8645 Pa | 1.7980 Pa | 1.8477 Pa |
+| B: louver + nylon mesh 70% open | 2.0724 Pa | 1.8153 Pa | 1.7606 Pa | 1.8179 Pa |
+| C: louver + foam 20 PPI, 6 mm | 3.4692 Pa | 2.7990 Pa | 2.5175 Pa | 2.4321 Pa |
+| C: louver + foam 30 PPI, 6 mm | 4.5539 Pa | 3.5625 Pa | 3.1042 Pa | 2.9076 Pa |
+| C: louver + foam 45 PPI, 6 mm | 5.8557 Pa | 4.4786 Pa | 3.8082 Pa | 3.4783 Pa |
+
+### System pressure, 400 W / 18 K, 12 deg / 125.76 mm, baseline band [MODELED]
+| Media | 3 walls | 4 walls | 5 walls | 6 walls |
+|---|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 2.5476 Pa | 2.2599 Pa | 2.2153 Pa | 2.3070 Pa |
+| B: louver + nylon mesh 60% open | 2.8966 Pa | 2.5029 Pa | 2.3995 Pa | 2.4541 Pa |
+| B: louver + nylon mesh 65% open | 2.7753 Pa | 2.4184 Pa | 2.3355 Pa | 2.4029 Pa |
+| B: louver + nylon mesh 70% open | 2.6918 Pa | 2.3603 Pa | 2.2914 Pa | 2.3678 Pa |
+| C: louver + foam 20 PPI, 6 mm | 4.3443 Pa | 3.5158 Pa | 3.1760 Pa | 3.0832 Pa |
+| C: louver + foam 30 PPI, 6 mm | 5.6277 Pa | 4.4128 Pa | 3.8623 Pa | 3.6376 Pa |
+| C: louver + foam 45 PPI, 6 mm | 7.1677 Pa | 5.4893 Pa | 4.6858 Pa | 4.3028 Pa |
+
+### Headroom at the fixed budget (18 K rise), baseline band [MODELED]
+
+8 deg / 120.0 mm:
+
+| Media | 3 walls | 4 walls | 5 walls | 6 walls |
+|---|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 350.0 W | 374.5 W | 380.5 W | 375.0 W |
+| B: louver + nylon mesh 60% open | 325.3 W | 354.1 W | 364.4 W | 362.5 W |
+| B: louver + nylon mesh 65% open | 333.6 W | 361.0 W | 369.9 W | 366.8 W |
+| B: louver + nylon mesh 70% open | 339.4 W | 365.8 W | 373.8 W | 369.8 W |
+| C: louver + foam 20 PPI, 6 mm | 247.2 W | 284.8 W | 306.1 W | 314.7 W |
+| C: louver + foam 30 PPI, 6 mm | 200.7 W | 239.6 W | 265.3 W | 279.7 W |
+| C: louver + foam 45 PPI, 6 mm | 161.9 W | 199.2 W | 226.7 W | 244.9 W |
+
+12 deg / 125.76 mm:
+
+| Media | 3 walls | 4 walls | 5 walls | 6 walls |
+|---|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 372.7 W | 395.7 W | 399.7 W | 391.7 W |
+| B: louver + nylon mesh 60% open | 347.2 W | 375.1 W | 383.6 W | 379.3 W |
+| B: louver + nylon mesh 65% open | 355.8 W | 382.1 W | 389.1 W | 383.5 W |
+| B: louver + nylon mesh 70% open | 361.8 W | 387.0 W | 392.9 W | 386.5 W |
+| C: louver + foam 20 PPI, 6 mm | 265.9 W | 304.2 W | 324.6 W | 331.6 W |
+| C: louver + foam 30 PPI, 6 mm | 216.9 W | 257.3 W | 283.0 W | 296.4 W |
+| C: louver + foam 45 PPI, 6 mm | 175.7 W | 214.9 W | 243.1 W | 260.9 W |
+
+### Headroom at the fixed budget (18 K rise), taller bands, 8 deg / 120.0 mm [MODELED]
+
+Band +25%:
+
+| Media | 3 walls | 4 walls | 5 walls | 6 walls |
+|---|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 375.7 W | 391.5 W | 391.7 W | 382.4 W |
+| B: louver + nylon mesh 65% open | 361.0 W | 380.1 W | 383.1 W | 375.8 W |
+| C: louver + foam 30 PPI, 6 mm | 232.9 W | 270.0 W | 291.9 W | 301.9 W |
+
+Band +50%:
+
+| Media | 3 walls | 4 walls | 5 walls | 6 walls |
+|---|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 392.3 W | 401.8 W | 398.2 W | 386.5 W |
+| B: louver + nylon mesh 65% open | 379.4 W | 392.1 W | 391.0 W | 381.1 W |
+| C: louver + foam 30 PPI, 6 mm | 259.0 W | 293.1 W | 311.2 W | 317.5 W |
+
+### Does 5 or 6 walls with fine nylon mesh beat 3 walls without mesh? (baseline band) [MODELED]
+
+| Ceiling | Mesh | Reference: 3 walls, A, system 350 W [MODELED] | 5 walls + mesh, 350 W [MODELED] | 6 walls + mesh, 350 W [MODELED] | 5 walls + mesh beats 3 walls A | 6 walls + mesh beats 3 walls A | Headroom 3 walls A [MODELED] | Headroom 5 walls + mesh [MODELED] | Headroom 6 walls + mesh [MODELED] |
+|---|---|---|---|---|---|---|---|---|---|
+| 8 deg / 120.0 mm | 60% open | 2.2119 Pa | 2.0457 Pa (-7.51%) | 2.0659 Pa (-6.60%) | yes | yes | 350.0 W | 364.4 W | 362.5 W |
+| 8 deg / 120.0 mm | 65% open | 2.2119 Pa | 1.9850 Pa (-10.26%) | 2.0174 Pa (-8.79%) | yes | yes | 350.0 W | 369.9 W | 366.8 W |
+| 8 deg / 120.0 mm | 70% open | 2.2119 Pa | 1.9432 Pa (-12.15%) | 1.9840 Pa (-10.30%) | yes | yes | 350.0 W | 373.8 W | 369.8 W |
+| 12 deg / 125.76 mm | 60% open | 1.9505 Pa | 1.8523 Pa (-5.04%) | 1.8911 Pa (-3.05%) | yes | yes | 372.7 W | 383.6 W | 379.3 W |
+| 12 deg / 125.76 mm | 65% open | 1.9505 Pa | 1.7980 Pa (-7.82%) | 1.8477 Pa (-5.27%) | yes | yes | 372.7 W | 389.1 W | 383.5 W |
+| 12 deg / 125.76 mm | 70% open | 1.9505 Pa | 1.7606 Pa (-9.73%) | 1.8179 Pa (-6.80%) | yes | yes | 372.7 W | 392.9 W | 386.5 W |
+
+### Foam / fabric choking vs open louver on the same wall count, 350 W / 18 K, 8 deg, baseline band [MODELED]
+
+| Exhaust walls | A system [MODELED] | B65 system (change) | C20 system (change) | C30 system (change) | C45 system (change) |
+|---|---|---|---|---|---|
+| 3 | 2.2119 Pa | 2.4276 Pa (+9.75%) | 3.9141 Pa (+76.96%) | 5.1300 Pa (+131.93%) | 6.5891 Pa (+197.90%) |
+| 4 | 1.9325 Pa | 2.0828 Pa (+7.78%) | 3.1250 Pa (+61.71%) | 3.9768 Pa (+105.79%) | 4.9990 Pa (+158.69%) |
+| 5 | 1.8710 Pa | 1.9850 Pa (+6.09%) | 2.7846 Pa (+48.83%) | 3.4372 Pa (+83.71%) | 4.2203 Pa (+125.57%) |
+| 6 | 1.9263 Pa | 2.0174 Pa (+4.73%) | 2.6652 Pa (+38.36%) | 3.1930 Pa (+65.76%) | 3.8264 Pa (+98.64%) |
+
+### Cartridge frame sensitivity: frame rails take 10% of the cartridge window [ASSUMED], 350 W / 18 K, 8 deg, baseline band [MODELED]
+
+| Media | 3 walls, no frame loss / 10% frame loss | 4 walls, no frame loss / 10% frame loss | 5 walls, no frame loss / 10% frame loss | 6 walls, no frame loss / 10% frame loss |
+|---|---|---|---|---|
+| A: open 45 deg louver, no exhaust mesh | 2.2119 / 2.4024 Pa | 1.9325 / 2.0396 Pa | 1.8710 / 1.9396 Pa | 1.9263 / 1.9740 Pa |
+| B: louver + nylon mesh 65% open | 2.4276 / 2.6489 Pa | 2.0828 / 2.2111 Pa | 1.9850 / 2.0695 Pa | 2.0174 / 2.0776 Pa |
+| C: louver + foam 30 PPI, 6 mm | 5.1300 / 5.7398 Pa | 3.9768 / 4.3646 Pa | 3.4372 / 3.7140 Pa | 3.1930 / 3.4052 Pa |
+
+## 4. Combined candidates for heat-first + pop-out easy clean (18 K rise) [MODELED]
+
+| Candidate | Free exhaust area | 350 W exit speed | 350 W system | 400 W system | Headroom at budget |
+|---|---|---|---|---|---|
+| 3 walls, A, 8 deg, baseline band | 171.90 cm^2 | 0.9642 m/s | 2.2119 Pa | 2.8890 Pa | 350.0 W |
+| 5 walls, A, 8 deg, baseline band | 286.49 cm^2 | 0.5785 m/s | 1.8710 Pa | 2.4437 Pa | 380.5 W |
+| 5 walls, B65, 8 deg, baseline band | 286.49 cm^2 | 0.5785 m/s | 1.9850 Pa | 2.5782 Pa | 369.9 W |
+| 5 walls, B65, 8 deg, +25% band | 358.12 cm^2 | 0.4628 m/s | 1.8523 Pa | 2.4083 Pa | 383.1 W |
+| 5 walls, B65, 8 deg, +50% band | 429.74 cm^2 | 0.3857 m/s | 1.7778 Pa | 2.3131 Pa | 391.0 W |
+| 5 walls, A, 8 deg, +25% band | 358.12 cm^2 | 0.4628 m/s | 1.7657 Pa | 2.3062 Pa | 391.7 W |
+| 5 walls, A, 8 deg, +50% band | 429.74 cm^2 | 0.3857 m/s | 1.7085 Pa | 2.2315 Pa | 398.2 W |
+| 5 walls, B65, 12 deg, baseline band | 313.77 cm^2 | 0.5282 m/s | 1.7980 Pa | 2.3355 Pa | 389.1 W |
+| 5 walls, B65, 12 deg, +25% band | 392.21 cm^2 | 0.4226 m/s | 1.6858 Pa | 2.1919 Pa | 401.8 W |
+| 5 walls, A, 12 deg, baseline band | 313.77 cm^2 | 0.5282 m/s | 1.6961 Pa | 2.2153 Pa | 399.7 W |
+| 6 walls, A, 8 deg, baseline band | 343.79 cm^2 | 0.4821 m/s | 1.9263 Pa | 2.5160 Pa | 375.0 W |
+| 6 walls, B65, 8 deg, baseline band | 343.79 cm^2 | 0.4821 m/s | 2.0174 Pa | 2.6233 Pa | 366.8 W |
+| 6 walls, B65, 8 deg, +50% band | 515.69 cm^2 | 0.3214 m/s | 1.8690 Pa | 2.4339 Pa | 381.1 W |
+| 6 walls, B65, 12 deg, +25% band | 470.65 cm^2 | 0.3522 m/s | 1.7673 Pa | 2.3004 Pa | 392.1 W |
+| 4 walls, B65, 8 deg, baseline band | 229.19 cm^2 | 0.7232 m/s | 2.0828 Pa | 2.7017 Pa | 361.0 W |
+| 5 walls, C30, 8 deg, baseline band | 286.49 cm^2 | 0.5785 m/s | 3.4372 Pa | 4.2790 Pa | 265.3 W |
+| 6 walls, C30, 8 deg, +50% band | 515.69 cm^2 | 0.3214 m/s | 2.6152 Pa | 3.2989 Pa | 317.5 W |
+
+Leftovers to watch: pop-out cartridge retention (magnets + click detents) must seal so air does not bypass the louver; bypass would leak dust paths. Side faces in the 4/5/6 wall layouts also carry the shallow recessed controller rails' former positions; dock-free shell leaves them free, but ports (USB-C play-and-charge, unified accessory ports) may sit on side or rear-angled faces and cut band area. Wind-blown dust and dust loading of mesh over months are not modeled. Foam scaling split is assumed. Needs CFD or a thermal and dust prototype before any performance figure is stated publicly.

@@ -1,0 +1,1861 @@
+{
+ "_published": {
+  "label": "[PUBLISHED] carried unchanged from V3 plus the math / literature facts listed (stated as printed, no new numbers fetched)",
+  "values": {
+   "mtrends2026_median_dwell_days_2025": 14,
+   "mtrends2026_espionage_median_dwell_days": 122,
+   "mtrends2026_brickstorm_avg_dwell_days": 393,
+   "mtrends2026_median_handoff_seconds_2025": 22,
+   "sunburst_initial_dormant_period": "up to two weeks (Mandiant/FireEye SUNBURST report, Dec 2020)",
+   "sunburst_write_time_threshold_days": "12 to 14 days prior to current time, exact threshold selected randomly from an interval (same report)",
+   "stuxnet_lnk_spread_stop_date": "2012-06-24 (Kaspersky Securelist, The Day The Stuxnet Died, 25 Jun 2012)",
+   "boltzmann_constant_eV_per_K": 8.617333262e-05,
+   "golden_ratio_phi_exact": "(1 + sqrt(5)) / 2",
+   "fibonacci_sturmian_sequence_spectrum": "pure-point (Bragg peaks at frequencies indexed by two integers), not flat; Sturmian words are balanced (bounded discrepancy) - standard results on quasicrystal / Sturmian sequences",
+   "wheeler_ddc": "D. A. Wheeler, Countering Trusting Trust through Diverse Double-Compiling, ACSAC 2005"
+  }
+ },
+ "_inputs": {
+  "label": "[ASSUMED] weights and detect chances; V1-V3 weights identical to V3; V4 copula layers and weights below",
+  "v4_layers": [
+   "L8-ROOTSEP",
+   "L10-GOLDENPULSE"
+  ],
+  "v4_weights": {
+   "K1 insider / stolen admin credentials": [
+    0,
+    0.5
+   ],
+   "K2 split-step allowed-looking multi-day dwell": [
+    0,
+    0
+   ],
+   "K3 supply-chain / firmware / day-one sleeper chip": [
+    1,
+    0.5
+   ],
+   "K4 timing / resource / 1-bit side-channel exfiltration": [
+    0,
+    0.5
+   ],
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": [
+    0,
+    0
+   ]
+  },
+  "v4_weight_reasons": {
+   "K1 insider / stolen admin credentials": "L8 none (separate roots do not stop stolen credentials). L10 partial: an insider placing a contact probe on a monitored path shifts the short/long arrival ratio; credential misuse without touching hardware is untouched.",
+   "K2 split-step allowed-looking multi-day dwell": "L8 none. L10 none: multi-day small allowed-looking steps are logical, not physical or timing probes.",
+   "K3 supply-chain / firmware / day-one sleeper chip": "L8 full: an upstream implant must now land in 3 unrelated roots to survive the 3-build match. L10 partial: an implant that taps or loads a monitored path shifts the ratio; dormant implants off the monitored paths are untouched.",
+   "K4 timing / resource / 1-bit side-channel exfiltration": "L10 partial, not full: the irrational schedule only hurts an averager that syncs to a fixed clock; a self-triggering or single-shot capture syncs on each edge, and remote passive EM collection loads nothing. L8 none (runtime leakage happens on whichever root serves).",
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": "Copula weight 0 for L8 and L10; K5 gain is modeled by the L9 lock-till-we-know stage model below."
+  },
+  "detect_chance": {
+   "low": 0.3,
+   "mid": 0.5,
+   "high": 0.7
+  },
+  "rhos": [
+   0.02,
+   0.05,
+   0.1
+  ],
+  "v4_joined_pairs_stress": [
+   [
+    "L8-ROOTSEP",
+    "L6-VAULTROOM",
+    "same incoming-inspection crew in the vault room"
+   ],
+   [
+    "L10-GOLDENPULSE",
+    "L4-LIVINGLOGS",
+    "ratio alarms reported through the living-log feed"
+   ],
+   [
+    "L10-GOLDENPULSE",
+    "L1-VERIFY",
+    "verification pulses share the verify hardware"
+   ]
+  ]
+ },
+ "_V3_REPRODUCTION_CHECK": {
+  "label": "V3 copula recomputed from the same seed-41 + seed-4141 draws vs stored V3 JSON (must match exactly)",
+  "all_match": true,
+  "rows": [
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "low",
+    "rho": 0.02,
+    "recomputed": 0.050165,
+    "stored": 0.050165
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "low",
+    "rho": 0.05,
+    "recomputed": 0.064455,
+    "stored": 0.064455
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "low",
+    "rho": 0.1,
+    "recomputed": 0.090505,
+    "stored": 0.090505
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "mid",
+    "rho": 0.02,
+    "recomputed": 0.00421,
+    "stored": 0.00421
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "mid",
+    "rho": 0.05,
+    "recomputed": 0.007735,
+    "stored": 0.007735
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "mid",
+    "rho": 0.1,
+    "recomputed": 0.015895,
+    "stored": 0.015895
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "high",
+    "rho": 0.02,
+    "recomputed": 0.000145,
+    "stored": 0.000145
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "high",
+    "rho": 0.05,
+    "recomputed": 0.00044,
+    "stored": 0.00044
+   },
+   {
+    "cls": "K1 insider / stolen admin credentials",
+    "detect": "high",
+    "rho": 0.1,
+    "recomputed": 0.00166,
+    "stored": 0.00166
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "low",
+    "rho": 0.02,
+    "recomputed": 0.09817,
+    "stored": 0.09817
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "low",
+    "rho": 0.05,
+    "recomputed": 0.1171,
+    "stored": 0.1171
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "low",
+    "rho": 0.1,
+    "recomputed": 0.148465,
+    "stored": 0.148465
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "mid",
+    "rho": 0.02,
+    "recomputed": 0.01715,
+    "stored": 0.01715
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "mid",
+    "rho": 0.05,
+    "recomputed": 0.02524,
+    "stored": 0.02524
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "mid",
+    "rho": 0.1,
+    "recomputed": 0.040675,
+    "stored": 0.040675
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "high",
+    "rho": 0.02,
+    "recomputed": 0.002125,
+    "stored": 0.002125
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "high",
+    "rho": 0.05,
+    "recomputed": 0.004165,
+    "stored": 0.004165
+   },
+   {
+    "cls": "K2 split-step allowed-looking multi-day dwell",
+    "detect": "high",
+    "rho": 0.1,
+    "recomputed": 0.009485,
+    "stored": 0.009485
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "low",
+    "rho": 0.02,
+    "recomputed": 0.09115,
+    "stored": 0.09115
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "low",
+    "rho": 0.05,
+    "recomputed": 0.108695,
+    "stored": 0.108695
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "low",
+    "rho": 0.1,
+    "recomputed": 0.137705,
+    "stored": 0.137705
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "mid",
+    "rho": 0.02,
+    "recomputed": 0.01323,
+    "stored": 0.01323
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "mid",
+    "rho": 0.05,
+    "recomputed": 0.019265,
+    "stored": 0.019265
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "mid",
+    "rho": 0.1,
+    "recomputed": 0.0315,
+    "stored": 0.0315
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "high",
+    "rho": 0.02,
+    "recomputed": 0.001105,
+    "stored": 0.001105
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "high",
+    "rho": 0.05,
+    "recomputed": 0.00224,
+    "stored": 0.00224
+   },
+   {
+    "cls": "K3 supply-chain / firmware / day-one sleeper chip",
+    "detect": "high",
+    "rho": 0.1,
+    "recomputed": 0.00498,
+    "stored": 0.00498
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "low",
+    "rho": 0.02,
+    "recomputed": 0.081415,
+    "stored": 0.081415
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "low",
+    "rho": 0.05,
+    "recomputed": 0.099495,
+    "stored": 0.099495
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "low",
+    "rho": 0.1,
+    "recomputed": 0.128945,
+    "stored": 0.128945
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "mid",
+    "rho": 0.02,
+    "recomputed": 0.011225,
+    "stored": 0.011225
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "mid",
+    "rho": 0.05,
+    "recomputed": 0.01737,
+    "stored": 0.01737
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "mid",
+    "rho": 0.1,
+    "recomputed": 0.03033,
+    "stored": 0.03033
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "high",
+    "rho": 0.02,
+    "recomputed": 0.00099,
+    "stored": 0.00099
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "high",
+    "rho": 0.05,
+    "recomputed": 0.00212,
+    "stored": 0.00212
+   },
+   {
+    "cls": "K4 timing / resource / 1-bit side-channel exfiltration",
+    "detect": "high",
+    "rho": 0.1,
+    "recomputed": 0.005215,
+    "stored": 0.005215
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "low",
+    "rho": 0.02,
+    "recomputed": 0.13136,
+    "stored": 0.13136
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "low",
+    "rho": 0.05,
+    "recomputed": 0.15015,
+    "stored": 0.15015
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "low",
+    "rho": 0.1,
+    "recomputed": 0.180665,
+    "stored": 0.180665
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "mid",
+    "rho": 0.02,
+    "recomputed": 0.027145,
+    "stored": 0.027145
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "mid",
+    "rho": 0.05,
+    "recomputed": 0.03682,
+    "stored": 0.03682
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "mid",
+    "rho": 0.1,
+    "recomputed": 0.054865,
+    "stored": 0.054865
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "high",
+    "rho": 0.02,
+    "recomputed": 0.004105,
+    "stored": 0.004105
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "high",
+    "rho": 0.05,
+    "recomputed": 0.00698,
+    "stored": 0.00698
+   },
+   {
+    "cls": "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack",
+    "detect": "high",
+    "rho": 0.1,
+    "recomputed": 0.013685,
+    "stored": 0.013685
+   }
+  ]
+ },
+ "K5-LOCKTILLKNOW": {
+  "label": "[MODELED] K5 residual = V4 copula residual (equal to V3 for K5, since L8/L10 do not act on K5) x stage factor. Stage factor = (1 - f_gap) + f_gap x p_distinguish x p_oracle_eff. f_gap = share of K5 residual that goes through the old-lock release gap (the window lock-till-we-know closes). With zero-gap custody the old lock is never released until the new boundary is verified, so a gap attack succeeds only if (a) the attacker tells the real lock from the mirrored decoy and (b) forges or compromises the verification that releases the old lock. Triad 2-of-3 sign-off with common-mode share beta. Non-gap K5 paths (1 - f_gap) are untouched. Independence between copula and stage [ASSUMED]. L9 gets no K1/K2 credit (conservative). All parameters [ASSUMED].",
+  "params": {
+   "f_gap_share_of_K5_residual_via_release_gap": {
+    "best": 0.9,
+    "mid": 0.75,
+    "worst": 0.5
+   },
+   "p_oracle_single_verifier_compromise": {
+    "best": 0.01,
+    "mid": 0.05,
+    "worst": 0.15
+   },
+   "beta_oracle_common_mode": {
+    "best": 0.02,
+    "mid": 0.1,
+    "worst": 0.3
+   },
+   "p_attacker_distinguishes_decoy": {
+    "best": 0.1,
+    "mid": 0.25,
+    "worst": 0.5
+   },
+   "p_full_visibility_capture_if_lured": {
+    "best": 0.95,
+    "mid": 0.9,
+    "worst": 0.8
+   }
+  },
+  "cases": {
+   "best__single_verifier__no_decoy": {
+    "stage_factor": 0.109,
+    "oracle_eff": 0.01,
+    "gap_term": 0.009,
+    "non_gap_term": 0.1,
+    "lured_into_decoy_share_of_gap_attempts": 0,
+    "captured_with_full_visibility_share": 0,
+    "K5_V4_low_rho0.02": 0.0143182,
+    "K5_V4_low_rho0.05": 0.0163663,
+    "K5_V4_low_rho0.10": 0.0196925,
+    "K5_V4_mid_rho0.02": 0.0029588,
+    "K5_V4_mid_rho0.05": 0.00401338,
+    "K5_V4_mid_rho0.10": 0.00598028,
+    "K5_V4_high_rho0.02": 0.000447445,
+    "K5_V4_high_rho0.05": 0.00076082,
+    "K5_V4_high_rho0.10": 0.00149166
+   },
+   "best__single_verifier__mirrored_decoy": {
+    "stage_factor": 0.1009,
+    "oracle_eff": 0.01,
+    "gap_term": 0.0009,
+    "non_gap_term": 0.1,
+    "lured_into_decoy_share_of_gap_attempts": 0.9,
+    "captured_with_full_visibility_share": 0.855,
+    "K5_V4_low_rho0.02": 0.0132542,
+    "K5_V4_low_rho0.05": 0.0151501,
+    "K5_V4_low_rho0.10": 0.0182291,
+    "K5_V4_mid_rho0.02": 0.00273893,
+    "K5_V4_mid_rho0.05": 0.00371514,
+    "K5_V4_mid_rho0.10": 0.00553588,
+    "K5_V4_high_rho0.02": 0.000414194,
+    "K5_V4_high_rho0.05": 0.000704282,
+    "K5_V4_high_rho0.10": 0.00138082
+   },
+   "best__triad_2_of_3__no_decoy": {
+    "stage_factor": 0.100443,
+    "oracle_eff": 0.00049204,
+    "gap_term": 0.000442836,
+    "non_gap_term": 0.1,
+    "lured_into_decoy_share_of_gap_attempts": 0,
+    "captured_with_full_visibility_share": 0,
+    "K5_V4_low_rho0.02": 0.0131942,
+    "K5_V4_low_rho0.05": 0.0150815,
+    "K5_V4_low_rho0.10": 0.0181465,
+    "K5_V4_mid_rho0.02": 0.00272652,
+    "K5_V4_mid_rho0.05": 0.00369831,
+    "K5_V4_mid_rho0.10": 0.0055108,
+    "K5_V4_high_rho0.02": 0.000412318,
+    "K5_V4_high_rho0.05": 0.000701091,
+    "K5_V4_high_rho0.10": 0.00137456
+   },
+   "best__triad_2_of_3__mirrored_decoy": {
+    "stage_factor": 0.100044,
+    "oracle_eff": 0.00049204,
+    "gap_term": 4.42836e-05,
+    "non_gap_term": 0.1,
+    "lured_into_decoy_share_of_gap_attempts": 0.9,
+    "captured_with_full_visibility_share": 0.855,
+    "K5_V4_low_rho0.02": 0.0131418,
+    "K5_V4_low_rho0.05": 0.0150216,
+    "K5_V4_low_rho0.10": 0.0180745,
+    "K5_V4_mid_rho0.02": 0.0027157,
+    "K5_V4_mid_rho0.05": 0.00368363,
+    "K5_V4_mid_rho0.10": 0.00548893,
+    "K5_V4_high_rho0.02": 0.000410682,
+    "K5_V4_high_rho0.05": 0.000698309,
+    "K5_V4_high_rho0.10": 0.00136911
+   },
+   "mid__single_verifier__no_decoy": {
+    "stage_factor": 0.2875,
+    "oracle_eff": 0.05,
+    "gap_term": 0.0375,
+    "non_gap_term": 0.25,
+    "lured_into_decoy_share_of_gap_attempts": 0,
+    "captured_with_full_visibility_share": 0,
+    "K5_V4_low_rho0.02": 0.037766,
+    "K5_V4_low_rho0.05": 0.0431681,
+    "K5_V4_low_rho0.10": 0.0519412,
+    "K5_V4_mid_rho0.02": 0.00780419,
+    "K5_V4_mid_rho0.05": 0.0105857,
+    "K5_V4_mid_rho0.10": 0.0157737,
+    "K5_V4_high_rho0.02": 0.00118019,
+    "K5_V4_high_rho0.05": 0.00200675,
+    "K5_V4_high_rho0.10": 0.00393444
+   },
+   "mid__single_verifier__mirrored_decoy": {
+    "stage_factor": 0.259375,
+    "oracle_eff": 0.05,
+    "gap_term": 0.009375,
+    "non_gap_term": 0.25,
+    "lured_into_decoy_share_of_gap_attempts": 0.75,
+    "captured_with_full_visibility_share": 0.675,
+    "K5_V4_low_rho0.02": 0.0340715,
+    "K5_V4_low_rho0.05": 0.0389452,
+    "K5_V4_low_rho0.10": 0.04686,
+    "K5_V4_mid_rho0.02": 0.00704073,
+    "K5_V4_mid_rho0.05": 0.00955019,
+    "K5_V4_mid_rho0.10": 0.0142306,
+    "K5_V4_high_rho0.02": 0.00106473,
+    "K5_V4_high_rho0.05": 0.00181044,
+    "K5_V4_high_rho0.10": 0.00354955
+   },
+   "mid__triad_2_of_3__no_decoy": {
+    "stage_factor": 0.258644,
+    "oracle_eff": 0.011525,
+    "gap_term": 0.00864375,
+    "non_gap_term": 0.25,
+    "lured_into_decoy_share_of_gap_attempts": 0,
+    "captured_with_full_visibility_share": 0,
+    "K5_V4_low_rho0.02": 0.0339754,
+    "K5_V4_low_rho0.05": 0.0388354,
+    "K5_V4_low_rho0.10": 0.0467279,
+    "K5_V4_mid_rho0.02": 0.00702088,
+    "K5_V4_mid_rho0.05": 0.00952326,
+    "K5_V4_mid_rho0.10": 0.0141905,
+    "K5_V4_high_rho0.02": 0.00106173,
+    "K5_V4_high_rho0.05": 0.00180533,
+    "K5_V4_high_rho0.10": 0.00353954
+   },
+   "mid__triad_2_of_3__mirrored_decoy": {
+    "stage_factor": 0.252161,
+    "oracle_eff": 0.011525,
+    "gap_term": 0.00216094,
+    "non_gap_term": 0.25,
+    "lured_into_decoy_share_of_gap_attempts": 0.75,
+    "captured_with_full_visibility_share": 0.675,
+    "K5_V4_low_rho0.02": 0.0331239,
+    "K5_V4_low_rho0.05": 0.037862,
+    "K5_V4_low_rho0.10": 0.0455567,
+    "K5_V4_mid_rho0.02": 0.00684491,
+    "K5_V4_mid_rho0.05": 0.00928457,
+    "K5_V4_mid_rho0.10": 0.0138348,
+    "K5_V4_high_rho0.02": 0.00103512,
+    "K5_V4_high_rho0.05": 0.00176008,
+    "K5_V4_high_rho0.10": 0.00345082
+   },
+   "worst__single_verifier__no_decoy": {
+    "stage_factor": 0.575,
+    "oracle_eff": 0.15,
+    "gap_term": 0.075,
+    "non_gap_term": 0.5,
+    "lured_into_decoy_share_of_gap_attempts": 0,
+    "captured_with_full_visibility_share": 0,
+    "K5_V4_low_rho0.02": 0.075532,
+    "K5_V4_low_rho0.05": 0.0863363,
+    "K5_V4_low_rho0.10": 0.103882,
+    "K5_V4_mid_rho0.02": 0.0156084,
+    "K5_V4_mid_rho0.05": 0.0211715,
+    "K5_V4_mid_rho0.10": 0.0315474,
+    "K5_V4_high_rho0.02": 0.00236038,
+    "K5_V4_high_rho0.05": 0.0040135,
+    "K5_V4_high_rho0.10": 0.00786887
+   },
+   "worst__single_verifier__mirrored_decoy": {
+    "stage_factor": 0.5375,
+    "oracle_eff": 0.15,
+    "gap_term": 0.0375,
+    "non_gap_term": 0.5,
+    "lured_into_decoy_share_of_gap_attempts": 0.5,
+    "captured_with_full_visibility_share": 0.4,
+    "K5_V4_low_rho0.02": 0.070606,
+    "K5_V4_low_rho0.05": 0.0807056,
+    "K5_V4_low_rho0.10": 0.0971074,
+    "K5_V4_mid_rho0.02": 0.0145904,
+    "K5_V4_mid_rho0.05": 0.0197907,
+    "K5_V4_mid_rho0.10": 0.0294899,
+    "K5_V4_high_rho0.02": 0.00220644,
+    "K5_V4_high_rho0.05": 0.00375175,
+    "K5_V4_high_rho0.10": 0.00735569
+   },
+   "worst__triad_2_of_3__no_decoy": {
+    "stage_factor": 0.543763,
+    "oracle_eff": 0.087525,
+    "gap_term": 0.0437625,
+    "non_gap_term": 0.5,
+    "lured_into_decoy_share_of_gap_attempts": 0,
+    "captured_with_full_visibility_share": 0,
+    "K5_V4_low_rho0.02": 0.0714286,
+    "K5_V4_low_rho0.05": 0.0816459,
+    "K5_V4_low_rho0.10": 0.0982389,
+    "K5_V4_mid_rho0.02": 0.0147604,
+    "K5_V4_mid_rho0.05": 0.0200213,
+    "K5_V4_mid_rho0.10": 0.0298335,
+    "K5_V4_high_rho0.02": 0.00223215,
+    "K5_V4_high_rho0.05": 0.00379546,
+    "K5_V4_high_rho0.10": 0.00744139
+   },
+   "worst__triad_2_of_3__mirrored_decoy": {
+    "stage_factor": 0.521881,
+    "oracle_eff": 0.087525,
+    "gap_term": 0.0218812,
+    "non_gap_term": 0.5,
+    "lured_into_decoy_share_of_gap_attempts": 0.5,
+    "captured_with_full_visibility_share": 0.4,
+    "K5_V4_low_rho0.02": 0.0685543,
+    "K5_V4_low_rho0.05": 0.0783605,
+    "K5_V4_low_rho0.10": 0.0942857,
+    "K5_V4_mid_rho0.02": 0.0141665,
+    "K5_V4_mid_rho0.05": 0.0192157,
+    "K5_V4_mid_rho0.10": 0.028633,
+    "K5_V4_high_rho0.02": 0.00214232,
+    "K5_V4_high_rho0.05": 0.00364273,
+    "K5_V4_high_rho0.10": 0.00714194
+   }
+  },
+  "decoy_distinguish_sweep_mid_rho0_05": {
+   "p_distinguish_0.00": 0.009205,
+   "p_distinguish_0.10": 0.00923683,
+   "p_distinguish_0.25": 0.00928457,
+   "p_distinguish_0.50": 0.00936413,
+   "p_distinguish_0.75": 0.0094437,
+   "p_distinguish_1.00": 0.00952326
+  },
+  "oracle_sweep_mid_rho0_05_pdist0_25": {
+   "p_oracle_0.00": 0.009205,
+   "p_oracle_0.01": 0.00921376,
+   "p_oracle_0.05": 0.00928457,
+   "p_oracle_0.15": 0.00968602,
+   "p_oracle_0.30": 0.0107542,
+   "p_oracle_0.50": 0.0126569
+  }
+ },
+ "K5-NEW-FAILURE-MODES": {
+  "label": "[MODELED] honest cost of lock-till-we-know: legitimate hand-offs that fail verification falsely are held locked (availability delay, not a breach). An attacker can flood suspect hand-offs to load the triad queue (DoS on review). Auto tier: Erlang C, 3 security-brain servers; human tier: escalated share, Erlang C. None = utilization >= 1 (unbounded backlog). Decoy absorb = share of flood attempts that the mirrored decoy swallows without needing review. All rates [ASSUMED].",
+  "params": {
+   "handoffs_per_hour": 3600,
+   "p_false_lock": {
+    "best": 0.001,
+    "mid": 0.01,
+    "worst": 0.05
+   },
+   "auto_review_seconds": {
+    "best": 2.0,
+    "mid": 5.0,
+    "worst": 30.0
+   },
+   "auto_servers": 3,
+   "human_escalation_share": {
+    "best": 0.01,
+    "mid": 0.05,
+    "worst": 0.2
+   },
+   "human_review_minutes": {
+    "best": 15.0,
+    "mid": 60.0,
+    "worst": 240.0
+   },
+   "human_reviewers": {
+    "best": 6,
+    "mid": 3,
+    "worst": 2
+   },
+   "attacker_flood_suspect_per_hour": [
+    0,
+    100,
+    1000,
+    10000
+   ],
+   "decoy_absorbs_flood_share": {
+    "best": 0.99,
+    "mid": 0.9,
+    "worst": 0.5
+   }
+  },
+  "cases": {
+   "best__flood0__no_decoy_absorb": {
+    "auto_utilization": 0.000666667,
+    "auto_mean_wait_s": 8.88297e-10,
+    "auto_mean_hold_s": 2.0,
+    "human_utilization": 0.0015,
+    "human_mean_wait_s": 1.10055e-13,
+    "human_mean_hold_s": 900.0,
+    "legit_handoffs_held_per_hour": 3.6,
+    "legit_escalated_to_human_per_hour": 0.036,
+    "unstable_backlog": false
+   },
+   "best__flood0__decoy_absorbs": {
+    "auto_utilization": 0.000666667,
+    "auto_mean_wait_s": 8.88297e-10,
+    "auto_mean_hold_s": 2.0,
+    "human_utilization": 0.0015,
+    "human_mean_wait_s": 1.10055e-13,
+    "human_mean_hold_s": 900.0,
+    "legit_handoffs_held_per_hour": 3.6,
+    "legit_escalated_to_human_per_hour": 0.036,
+    "unstable_backlog": false
+   },
+   "best__flood100__no_decoy_absorb": {
+    "auto_utilization": 0.0191852,
+    "auto_mean_wait_s": 2.07897e-05,
+    "auto_mean_hold_s": 2.00002,
+    "human_utilization": 0.0431667,
+    "human_mean_wait_s": 5.30155e-05,
+    "human_mean_hold_s": 900.0,
+    "legit_handoffs_held_per_hour": 3.6,
+    "legit_escalated_to_human_per_hour": 0.036,
+    "unstable_backlog": false
+   },
+   "best__flood100__decoy_absorbs": {
+    "auto_utilization": 0.000851852,
+    "auto_mean_wait_s": 1.85287e-09,
+    "auto_mean_hold_s": 2.0,
+    "human_utilization": 0.00191667,
+    "human_mean_wait_s": 4.78209e-13,
+    "human_mean_hold_s": 900.0,
+    "legit_handoffs_held_per_hour": 3.6,
+    "legit_escalated_to_human_per_hour": 0.036,
+    "unstable_backlog": false
+   },
+   "best__flood1000__no_decoy_absorb": {
+    "auto_utilization": 0.185852,
+    "auto_mean_wait_s": 0.0166171,
+    "auto_mean_hold_s": 2.01662,
+    "human_utilization": 0.418167,
+    "human_mean_wait_s": 12.4166,
+    "human_mean_hold_s": 912.417,
+    "legit_handoffs_held_per_hour": 3.6,
+    "legit_escalated_to_human_per_hour": 0.036,
+    "unstable_backlog": false
+   },
+   "best__flood1000__decoy_absorbs": {
+    "auto_utilization": 0.00251852,
+    "auto_mean_wait_s": 4.78042e-08,
+    "auto_mean_hold_s": 2.0,
+    "human_utilization": 0.00566667,
+    "human_mean_wait_s": 3.14632e-10,
+    "human_mean_hold_s": 900.0,
+    "legit_handoffs_held_per_hour": 3.6,
+    "legit_escalated_to_human_per_hour": 0.036,
+    "unstable_backlog": false
+   },
+   "best__flood10000__no_decoy_absorb": {
+    "auto_utilization": 1.85252,
+    "auto_mean_wait_s": null,
+    "auto_mean_hold_s": null,
+    "human_utilization": 4.16817,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 3.6,
+    "legit_escalated_to_human_per_hour": 0.036,
+    "unstable_backlog": true
+   },
+   "best__flood10000__decoy_absorbs": {
+    "auto_utilization": 0.0191852,
+    "auto_mean_wait_s": 2.07897e-05,
+    "auto_mean_hold_s": 2.00002,
+    "human_utilization": 0.0431667,
+    "human_mean_wait_s": 5.30155e-05,
+    "human_mean_hold_s": 900.0,
+    "legit_handoffs_held_per_hour": 3.6,
+    "legit_escalated_to_human_per_hour": 0.036,
+    "unstable_backlog": false
+   },
+   "mid__flood0__no_decoy_absorb": {
+    "auto_utilization": 0.0166667,
+    "auto_mean_wait_s": 3.41579e-05,
+    "auto_mean_hold_s": 5.00003,
+    "human_utilization": 0.6,
+    "human_mean_wait_s": 1064.23,
+    "human_mean_hold_s": 4664.23,
+    "legit_handoffs_held_per_hour": 36.0,
+    "legit_escalated_to_human_per_hour": 1.8,
+    "unstable_backlog": false
+   },
+   "mid__flood0__decoy_absorbs": {
+    "auto_utilization": 0.0166667,
+    "auto_mean_wait_s": 3.41579e-05,
+    "auto_mean_hold_s": 5.00003,
+    "human_utilization": 0.6,
+    "human_mean_wait_s": 1064.23,
+    "human_mean_hold_s": 4664.23,
+    "legit_handoffs_held_per_hour": 36.0,
+    "legit_escalated_to_human_per_hour": 1.8,
+    "unstable_backlog": false
+   },
+   "mid__flood100__no_decoy_absorb": {
+    "auto_utilization": 0.062963,
+    "auto_mean_wait_s": 0.00176507,
+    "auto_mean_hold_s": 5.00177,
+    "human_utilization": 2.26667,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 36.0,
+    "legit_escalated_to_human_per_hour": 1.8,
+    "unstable_backlog": true
+   },
+   "mid__flood100__decoy_absorbs": {
+    "auto_utilization": 0.0212963,
+    "auto_mean_wait_s": 7.09454e-05,
+    "auto_mean_hold_s": 5.00007,
+    "human_utilization": 0.766667,
+    "human_mean_wait_s": 3053.84,
+    "human_mean_hold_s": 6653.84,
+    "legit_handoffs_held_per_hour": 36.0,
+    "legit_escalated_to_human_per_hour": 1.8,
+    "unstable_backlog": false
+   },
+   "mid__flood1000__no_decoy_absorb": {
+    "auto_utilization": 0.47963,
+    "auto_mean_wait_s": 0.690117,
+    "auto_mean_hold_s": 5.69012,
+    "human_utilization": 17.2667,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 36.0,
+    "legit_escalated_to_human_per_hour": 1.8,
+    "unstable_backlog": true
+   },
+   "mid__flood1000__decoy_absorbs": {
+    "auto_utilization": 0.062963,
+    "auto_mean_wait_s": 0.00176507,
+    "auto_mean_hold_s": 5.00177,
+    "human_utilization": 2.26667,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 36.0,
+    "legit_escalated_to_human_per_hour": 1.8,
+    "unstable_backlog": true
+   },
+   "mid__flood10000__no_decoy_absorb": {
+    "auto_utilization": 4.6463,
+    "auto_mean_wait_s": null,
+    "auto_mean_hold_s": null,
+    "human_utilization": 167.267,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 36.0,
+    "legit_escalated_to_human_per_hour": 1.8,
+    "unstable_backlog": true
+   },
+   "mid__flood10000__decoy_absorbs": {
+    "auto_utilization": 0.47963,
+    "auto_mean_wait_s": 0.690117,
+    "auto_mean_hold_s": 5.69012,
+    "human_utilization": 17.2667,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 36.0,
+    "legit_escalated_to_human_per_hour": 1.8,
+    "unstable_backlog": true
+   },
+   "worst__flood0__no_decoy_absorb": {
+    "auto_utilization": 0.5,
+    "auto_mean_wait_s": 4.73684,
+    "auto_mean_hold_s": 34.7368,
+    "human_utilization": 72.0,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 180.0,
+    "legit_escalated_to_human_per_hour": 36.0,
+    "unstable_backlog": true
+   },
+   "worst__flood0__decoy_absorbs": {
+    "auto_utilization": 0.5,
+    "auto_mean_wait_s": 4.73684,
+    "auto_mean_hold_s": 34.7368,
+    "human_utilization": 72.0,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 180.0,
+    "legit_escalated_to_human_per_hour": 36.0,
+    "unstable_backlog": true
+   },
+   "worst__flood100__no_decoy_absorb": {
+    "auto_utilization": 0.777778,
+    "auto_mean_wait_s": 27.5134,
+    "auto_mean_hold_s": 57.5134,
+    "human_utilization": 112.0,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 180.0,
+    "legit_escalated_to_human_per_hour": 36.0,
+    "unstable_backlog": true
+   },
+   "worst__flood100__decoy_absorbs": {
+    "auto_utilization": 0.638889,
+    "auto_mean_wait_s": 11.2446,
+    "auto_mean_hold_s": 41.2446,
+    "human_utilization": 92.0,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 180.0,
+    "legit_escalated_to_human_per_hour": 36.0,
+    "unstable_backlog": true
+   },
+   "worst__flood1000__no_decoy_absorb": {
+    "auto_utilization": 3.27778,
+    "auto_mean_wait_s": null,
+    "auto_mean_hold_s": null,
+    "human_utilization": 472.0,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 180.0,
+    "legit_escalated_to_human_per_hour": 36.0,
+    "unstable_backlog": true
+   },
+   "worst__flood1000__decoy_absorbs": {
+    "auto_utilization": 1.88889,
+    "auto_mean_wait_s": null,
+    "auto_mean_hold_s": null,
+    "human_utilization": 272.0,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 180.0,
+    "legit_escalated_to_human_per_hour": 36.0,
+    "unstable_backlog": true
+   },
+   "worst__flood10000__no_decoy_absorb": {
+    "auto_utilization": 28.2778,
+    "auto_mean_wait_s": null,
+    "auto_mean_hold_s": null,
+    "human_utilization": 4072.0,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 180.0,
+    "legit_escalated_to_human_per_hour": 36.0,
+    "unstable_backlog": true
+   },
+   "worst__flood10000__decoy_absorbs": {
+    "auto_utilization": 14.3889,
+    "auto_mean_wait_s": null,
+    "auto_mean_hold_s": null,
+    "human_utilization": 2072.0,
+    "human_mean_wait_s": null,
+    "human_mean_hold_s": null,
+    "legit_handoffs_held_per_hour": 180.0,
+    "legit_escalated_to_human_per_hour": 36.0,
+    "unstable_backlog": true
+   }
+  }
+ },
+ "UPSTREAM-ROOTSEP": {
+  "label": "[MODELED] 3-lockbox build compromise. V3 = u x c x i + (1-u) x c3^3 with shared upstream root u 0.1 (V3 stored). V4 = separated, unique roots per lockbox / quarter (independent foundries, component vendors, architectures, toolchains): the shared-root term drops to an honest residual u_res for real-world common-mode sub-tier coupling that no vendor split removes (same wafer / substrate / chemical suppliers, same EDA tool families, same standards, same lithography-tool makers). c3 is V3 per-build compromise (spec leak 0). Extra rows: hardware-only implant in a single root that does not change the compared build output (share h [ASSUMED]); with one lockbox serving alone it reaches 1/3 of units, with a runtime 2-of-3 vote it needs two roots. Bit-for-bit match across different architectures / compilers needs reproducible builds or diverse double-compiling (Wheeler 2005) on the compared artifact.",
+  "cases": {
+   "c0.01__best": {
+    "V3_per_build_c": 0.0025125,
+    "V2_three_lockbox_u0_1": 0.0010009,
+    "V3_three_lockbox_u0_1": 0.000500014,
+    "V3_upstream_floor_u0_1": 0.0005,
+    "u_res0.000": {
+     "V4_three_lockbox": 1.58605e-08,
+     "reduction_V3_over_V4": 31525.6,
+     "V4_common_mode_floor": 0.0,
+     "floor_share_of_V4": 0.0,
+     "reduction_V2_over_V4": 63106.3
+    },
+    "u_res0.001": {
+     "V4_three_lockbox": 5.01584e-06,
+     "reduction_V3_over_V4": 99.6869,
+     "V4_common_mode_floor": 5e-06,
+     "floor_share_of_V4": 0.996841,
+     "reduction_V2_over_V4": 199.548
+    },
+    "u_res0.005": {
+     "V4_three_lockbox": 2.50158e-05,
+     "reduction_V3_over_V4": 19.9879,
+     "V4_common_mode_floor": 2.5e-05,
+     "floor_share_of_V4": 0.999369,
+     "reduction_V2_over_V4": 40.0107
+    },
+    "u_res0.010": {
+     "V4_three_lockbox": 5.00157e-05,
+     "reduction_V3_over_V4": 9.99714,
+     "V4_common_mode_floor": 5e-05,
+     "floor_share_of_V4": 0.999686,
+     "reduction_V2_over_V4": 20.0117
+    },
+    "u_res0.020": {
+     "V4_three_lockbox": 0.000100016,
+     "reduction_V3_over_V4": 4.99936,
+     "V4_common_mode_floor": 0.0001,
+     "floor_share_of_V4": 0.999845,
+     "reduction_V2_over_V4": 10.0074
+    },
+    "hw_only_single_root_h0.2": {
+     "single_serve_one_of_three": 0.0005,
+     "runtime_2_of_3_vote": 7.4975e-07
+    },
+    "hw_only_single_root_h0.4": {
+     "single_serve_one_of_three": 0.001,
+     "runtime_2_of_3_vote": 2.998e-06
+    },
+    "hw_only_single_root_h0.6": {
+     "single_serve_one_of_three": 0.0015,
+     "runtime_2_of_3_vote": 6.74325e-06
+    }
+   },
+   "c0.01__mid": {
+    "V3_per_build_c": 0.0041875,
+    "V2_three_lockbox_u0_1": 0.0010009,
+    "V3_three_lockbox_u0_1": 0.000800066,
+    "V3_upstream_floor_u0_1": 0.0008,
+    "u_res0.000": {
+     "V4_three_lockbox": 7.34285e-08,
+     "reduction_V3_over_V4": 10895.9,
+     "V4_common_mode_floor": 0.0,
+     "floor_share_of_V4": 0.0,
+     "reduction_V2_over_V4": 13631.0
+    },
+    "u_res0.001": {
+     "V4_three_lockbox": 8.07336e-06,
+     "reduction_V3_over_V4": 99.0996,
+     "V4_common_mode_floor": 8e-06,
+     "floor_share_of_V4": 0.990914,
+     "reduction_V2_over_V4": 123.976
+    },
+    "u_res0.005": {
+     "V4_three_lockbox": 4.00731e-05,
+     "reduction_V3_over_V4": 19.9652,
+     "V4_common_mode_floor": 4e-05,
+     "floor_share_of_V4": 0.998177,
+     "reduction_V2_over_V4": 24.9769
+    },
+    "u_res0.010": {
+     "V4_three_lockbox": 8.00727e-05,
+     "reduction_V3_over_V4": 9.99175,
+     "V4_common_mode_floor": 8e-05,
+     "floor_share_of_V4": 0.999092,
+     "reduction_V2_over_V4": 12.4999
+    },
+    "u_res0.020": {
+     "V4_three_lockbox": 0.000160072,
+     "reduction_V3_over_V4": 4.99816,
+     "V4_common_mode_floor": 0.00016,
+     "floor_share_of_V4": 0.99955,
+     "reduction_V2_over_V4": 6.25281
+    },
+    "hw_only_single_root_h0.2": {
+     "single_serve_one_of_three": 0.0008,
+     "runtime_2_of_3_vote": 1.91898e-06
+    },
+    "hw_only_single_root_h0.4": {
+     "single_serve_one_of_three": 0.0016,
+     "runtime_2_of_3_vote": 7.67181e-06
+    },
+    "hw_only_single_root_h0.6": {
+     "single_serve_one_of_three": 0.0024,
+     "runtime_2_of_3_vote": 1.72524e-05
+    }
+   },
+   "c0.01__worst": {
+    "V3_per_build_c": 0.0062,
+    "V2_three_lockbox_u0_1": 0.0010009,
+    "V3_three_lockbox_u0_1": 0.00100021,
+    "V3_upstream_floor_u0_1": 0.001,
+    "u_res0.000": {
+     "V4_three_lockbox": 2.38328e-07,
+     "reduction_V3_over_V4": 4196.78,
+     "V4_common_mode_floor": 0.0,
+     "floor_share_of_V4": 0.0,
+     "reduction_V2_over_V4": 4199.67
+    },
+    "u_res0.001": {
+     "V4_three_lockbox": 1.02381e-05,
+     "reduction_V3_over_V4": 97.695,
+     "V4_common_mode_floor": 1e-05,
+     "floor_share_of_V4": 0.976745,
+     "reduction_V2_over_V4": 97.7624
+    },
+    "u_res0.005": {
+     "V4_three_lockbox": 5.02371e-05,
+     "reduction_V3_over_V4": 19.9098,
+     "V4_common_mode_floor": 5e-05,
+     "floor_share_of_V4": 0.99528,
+     "reduction_V2_over_V4": 19.9235
+    },
+    "u_res0.010": {
+     "V4_three_lockbox": 0.000100236,
+     "reduction_V3_over_V4": 9.97856,
+     "V4_common_mode_floor": 0.0001,
+     "floor_share_of_V4": 0.997646,
+     "reduction_V2_over_V4": 9.98544
+    },
+    "u_res0.020": {
+     "V4_three_lockbox": 0.000200234,
+     "reduction_V3_over_V4": 4.99522,
+     "V4_common_mode_floor": 0.0002,
+     "floor_share_of_V4": 0.998834,
+     "reduction_V2_over_V4": 4.99866
+    },
+    "hw_only_single_root_h0.2": {
+     "single_serve_one_of_three": 0.001,
+     "runtime_2_of_3_vote": 2.998e-06
+    },
+    "hw_only_single_root_h0.4": {
+     "single_serve_one_of_three": 0.002,
+     "runtime_2_of_3_vote": 1.1984e-05
+    },
+    "hw_only_single_root_h0.6": {
+     "single_serve_one_of_three": 0.003,
+     "runtime_2_of_3_vote": 2.6946e-05
+    }
+   },
+   "c0.05__best": {
+    "V3_per_build_c": 0.0125625,
+    "V2_three_lockbox_u0_1": 0.0051125,
+    "V3_three_lockbox_u0_1": 0.00250178,
+    "V3_upstream_floor_u0_1": 0.0025,
+    "u_res0.000": {
+     "V4_three_lockbox": 1.98257e-06,
+     "reduction_V3_over_V4": 1261.89,
+     "V4_common_mode_floor": 0.0,
+     "floor_share_of_V4": 0.0,
+     "reduction_V2_over_V4": 2578.73
+    },
+    "u_res0.001": {
+     "V4_three_lockbox": 2.69806e-05,
+     "reduction_V3_over_V4": 92.7252,
+     "V4_common_mode_floor": 2.5e-05,
+     "floor_share_of_V4": 0.926592,
+     "reduction_V2_over_V4": 189.488
+    },
+    "u_res0.005": {
+     "V4_three_lockbox": 0.000126973,
+     "reduction_V3_over_V4": 19.7033,
+     "V4_common_mode_floor": 0.000125,
+     "floor_share_of_V4": 0.984464,
+     "reduction_V2_over_V4": 40.2646
+    },
+    "u_res0.010": {
+     "V4_three_lockbox": 0.000251963,
+     "reduction_V3_over_V4": 9.92917,
+     "V4_common_mode_floor": 0.00025,
+     "floor_share_of_V4": 0.99221,
+     "reduction_V2_over_V4": 20.2907
+    },
+    "u_res0.020": {
+     "V4_three_lockbox": 0.000501943,
+     "reduction_V3_over_V4": 4.98419,
+     "V4_common_mode_floor": 0.0005,
+     "floor_share_of_V4": 0.996129,
+     "reduction_V2_over_V4": 10.1854
+    },
+    "hw_only_single_root_h0.2": {
+     "single_serve_one_of_three": 0.0025,
+     "runtime_2_of_3_vote": 1.87188e-05
+    },
+    "hw_only_single_root_h0.4": {
+     "single_serve_one_of_three": 0.005,
+     "runtime_2_of_3_vote": 7.475e-05
+    },
+    "hw_only_single_root_h0.6": {
+     "single_serve_one_of_three": 0.0075,
+     "runtime_2_of_3_vote": 0.000167906
+    }
+   },
+   "c0.05__mid": {
+    "V3_per_build_c": 0.0209375,
+    "V2_three_lockbox_u0_1": 0.0051125,
+    "V3_three_lockbox_u0_1": 0.00400826,
+    "V3_upstream_floor_u0_1": 0.004,
+    "u_res0.000": {
+     "V4_three_lockbox": 9.17856e-06,
+     "reduction_V3_over_V4": 436.698,
+     "V4_common_mode_floor": 0.0,
+     "floor_share_of_V4": 0.0,
+     "reduction_V2_over_V4": 557.005
+    },
+    "u_res0.001": {
+     "V4_three_lockbox": 4.91694e-05,
+     "reduction_V3_over_V4": 81.5194,
+     "V4_common_mode_floor": 4e-05,
+     "floor_share_of_V4": 0.813514,
+     "reduction_V2_over_V4": 103.977
+    },
+    "u_res0.005": {
+     "V4_three_lockbox": 0.000209133,
+     "reduction_V3_over_V4": 19.1661,
+     "V4_common_mode_floor": 0.0002,
+     "floor_share_of_V4": 0.956331,
+     "reduction_V2_over_V4": 24.4462
+    },
+    "u_res0.010": {
+     "V4_three_lockbox": 0.000409087,
+     "reduction_V3_over_V4": 9.79807,
+     "V4_common_mode_floor": 0.0004,
+     "floor_share_of_V4": 0.977788,
+     "reduction_V2_over_V4": 12.4973
+    },
+    "u_res0.020": {
+     "V4_three_lockbox": 0.000808995,
+     "reduction_V3_over_V4": 4.95462,
+     "V4_common_mode_floor": 0.0008,
+     "floor_share_of_V4": 0.988881,
+     "reduction_V2_over_V4": 6.31957
+    },
+    "hw_only_single_root_h0.2": {
+     "single_serve_one_of_three": 0.004,
+     "runtime_2_of_3_vote": 4.7872e-05
+    },
+    "hw_only_single_root_h0.4": {
+     "single_serve_one_of_three": 0.008,
+     "runtime_2_of_3_vote": 0.000190976
+    },
+    "hw_only_single_root_h0.6": {
+     "single_serve_one_of_three": 0.012,
+     "runtime_2_of_3_vote": 0.000428544
+    }
+   },
+   "c0.05__worst": {
+    "V3_per_build_c": 0.031,
+    "V2_three_lockbox_u0_1": 0.0051125,
+    "V3_three_lockbox_u0_1": 0.00502681,
+    "V3_upstream_floor_u0_1": 0.005,
+    "u_res0.000": {
+     "V4_three_lockbox": 2.9791e-05,
+     "reduction_V3_over_V4": 168.736,
+     "V4_common_mode_floor": 0.0,
+     "floor_share_of_V4": 0.0,
+     "reduction_V2_over_V4": 171.612
+    },
+    "u_res0.001": {
+     "V4_three_lockbox": 7.97612e-05,
+     "reduction_V3_over_V4": 63.0232,
+     "V4_common_mode_floor": 5e-05,
+     "floor_share_of_V4": 0.626871,
+     "reduction_V2_over_V4": 64.0976
+    },
+    "u_res0.005": {
+     "V4_three_lockbox": 0.000279642,
+     "reduction_V3_over_V4": 17.9759,
+     "V4_common_mode_floor": 0.00025,
+     "floor_share_of_V4": 0.894,
+     "reduction_V2_over_V4": 18.2823
+    },
+    "u_res0.010": {
+     "V4_three_lockbox": 0.000529493,
+     "reduction_V3_over_V4": 9.49363,
+     "V4_common_mode_floor": 0.0005,
+     "floor_share_of_V4": 0.944299,
+     "reduction_V2_over_V4": 9.65546
+    },
+    "u_res0.020": {
+     "V4_three_lockbox": 0.0010292,
+     "reduction_V3_over_V4": 4.88421,
+     "V4_common_mode_floor": 0.001,
+     "floor_share_of_V4": 0.971633,
+     "reduction_V2_over_V4": 4.96747
+    },
+    "hw_only_single_root_h0.2": {
+     "single_serve_one_of_three": 0.005,
+     "runtime_2_of_3_vote": 7.475e-05
+    },
+    "hw_only_single_root_h0.4": {
+     "single_serve_one_of_three": 0.01,
+     "runtime_2_of_3_vote": 0.000298
+    },
+    "hw_only_single_root_h0.6": {
+     "single_serve_one_of_three": 0.015,
+     "runtime_2_of_3_vote": 0.00066825
+    }
+   },
+   "c0.10__best": {
+    "V3_per_build_c": 0.025125,
+    "V2_three_lockbox_u0_1": 0.0109,
+    "V3_three_lockbox_u0_1": 0.00501427,
+    "V3_upstream_floor_u0_1": 0.005,
+    "u_res0.000": {
+     "V4_three_lockbox": 1.58605e-05,
+     "reduction_V3_over_V4": 316.147,
+     "V4_common_mode_floor": 0.0,
+     "floor_share_of_V4": 0.0,
+     "reduction_V2_over_V4": 687.24
+    },
+    "u_res0.001": {
+     "V4_three_lockbox": 6.58447e-05,
+     "reduction_V3_over_V4": 76.153,
+     "V4_common_mode_floor": 5e-05,
+     "floor_share_of_V4": 0.759363,
+     "reduction_V2_over_V4": 165.541
+    },
+    "u_res0.005": {
+     "V4_three_lockbox": 0.000265781,
+     "reduction_V3_over_V4": 18.8662,
+     "V4_common_mode_floor": 0.00025,
+     "floor_share_of_V4": 0.940623,
+     "reduction_V2_over_V4": 41.0112
+    },
+    "u_res0.010": {
+     "V4_three_lockbox": 0.000515702,
+     "reduction_V3_over_V4": 9.72319,
+     "V4_common_mode_floor": 0.0005,
+     "floor_share_of_V4": 0.969552,
+     "reduction_V2_over_V4": 21.1362
+    },
+    "u_res0.020": {
+     "V4_three_lockbox": 0.00101554,
+     "reduction_V3_over_V4": 4.93752,
+     "V4_common_mode_floor": 0.001,
+     "floor_share_of_V4": 0.984695,
+     "reduction_V2_over_V4": 10.7332
+    },
+    "hw_only_single_root_h0.2": {
+     "single_serve_one_of_three": 0.005,
+     "runtime_2_of_3_vote": 7.475e-05
+    },
+    "hw_only_single_root_h0.4": {
+     "single_serve_one_of_three": 0.01,
+     "runtime_2_of_3_vote": 0.000298
+    },
+    "hw_only_single_root_h0.6": {
+     "single_serve_one_of_three": 0.015,
+     "runtime_2_of_3_vote": 0.00066825
+    }
+   },
+   "c0.10__mid": {
+    "V3_per_build_c": 0.041875,
+    "V2_three_lockbox_u0_1": 0.0109,
+    "V3_three_lockbox_u0_1": 0.00806609,
+    "V3_upstream_floor_u0_1": 0.008,
+    "u_res0.000": {
+     "V4_three_lockbox": 7.34285e-05,
+     "reduction_V3_over_V4": 109.85,
+     "V4_common_mode_floor": 0.0,
+     "floor_share_of_V4": 0.0,
+     "reduction_V2_over_V4": 148.444
+    },
+    "u_res0.001": {
+     "V4_three_lockbox": 0.000153355,
+     "reduction_V3_over_V4": 52.5975,
+     "V4_common_mode_floor": 8e-05,
+     "floor_share_of_V4": 0.521665,
+     "reduction_V2_over_V4": 71.0769
+    },
+    "u_res0.005": {
+     "V4_three_lockbox": 0.000473061,
+     "reduction_V3_over_V4": 17.0508,
+     "V4_common_mode_floor": 0.0004,
+     "floor_share_of_V4": 0.845556,
+     "reduction_V2_over_V4": 23.0414
+    },
+    "u_res0.010": {
+     "V4_three_lockbox": 0.000872694,
+     "reduction_V3_over_V4": 9.24275,
+     "V4_common_mode_floor": 0.0008,
+     "floor_share_of_V4": 0.916701,
+     "reduction_V2_over_V4": 12.4901
+    },
+    "u_res0.020": {
+     "V4_three_lockbox": 0.00167196,
+     "reduction_V3_over_V4": 4.82433,
+     "V4_common_mode_floor": 0.0016,
+     "floor_share_of_V4": 0.956961,
+     "reduction_V2_over_V4": 6.5193
+    },
+    "hw_only_single_root_h0.2": {
+     "single_serve_one_of_three": 0.008,
+     "runtime_2_of_3_vote": 0.000190976
+    },
+    "hw_only_single_root_h0.4": {
+     "single_serve_one_of_three": 0.016,
+     "runtime_2_of_3_vote": 0.000759808
+    },
+    "hw_only_single_root_h0.6": {
+     "single_serve_one_of_three": 0.024,
+     "runtime_2_of_3_vote": 0.00170035
+    }
+   },
+   "c0.10__worst": {
+    "V3_per_build_c": 0.062,
+    "V2_three_lockbox_u0_1": 0.0109,
+    "V3_three_lockbox_u0_1": 0.0102145,
+    "V3_upstream_floor_u0_1": 0.01,
+    "u_res0.000": {
+     "V4_three_lockbox": 0.000238328,
+     "reduction_V3_over_V4": 42.859,
+     "V4_common_mode_floor": 0.0,
+     "floor_share_of_V4": 0.0,
+     "reduction_V2_over_V4": 45.7353
+    },
+    "u_res0.001": {
+     "V4_three_lockbox": 0.00033809,
+     "reduction_V3_over_V4": 30.2124,
+     "V4_common_mode_floor": 0.0001,
+     "floor_share_of_V4": 0.29578,
+     "reduction_V2_over_V4": 32.24
+    },
+    "u_res0.005": {
+     "V4_three_lockbox": 0.000737136,
+     "reduction_V3_over_V4": 13.857,
+     "V4_common_mode_floor": 0.0005,
+     "floor_share_of_V4": 0.678301,
+     "reduction_V2_over_V4": 14.787
+    },
+    "u_res0.010": {
+     "V4_three_lockbox": 0.00123594,
+     "reduction_V3_over_V4": 8.26453,
+     "V4_common_mode_floor": 0.001,
+     "floor_share_of_V4": 0.809098,
+     "reduction_V2_over_V4": 8.81916
+    },
+    "u_res0.020": {
+     "V4_three_lockbox": 0.00223356,
+     "reduction_V3_over_V4": 4.57319,
+     "V4_common_mode_floor": 0.002,
+     "floor_share_of_V4": 0.895431,
+     "reduction_V2_over_V4": 4.8801
+    },
+    "hw_only_single_root_h0.2": {
+     "single_serve_one_of_three": 0.01,
+     "runtime_2_of_3_vote": 0.000298
+    },
+    "hw_only_single_root_h0.4": {
+     "single_serve_one_of_three": 0.02,
+     "runtime_2_of_3_vote": 0.001184
+    },
+    "hw_only_single_root_h0.6": {
+     "single_serve_one_of_three": 0.03,
+     "runtime_2_of_3_vote": 0.002646
+    }
+   }
+  }
+ },
+ "GOLDEN-ANTI-AVERAGING": {
+  "label": "[MODELED] 2584-pulse trains, mean period 1. Golden schedule = Sturmian (Fibonacci) long/short intervals with L/S = phi. Strongest spectral line as a fraction of a fully coherent line (periodic = 1 at every clock harmonic). Phase deviation from the mean clock. Clock-referenced averager alignment loss for a Gaussian leak feature of width w.",
+  "spectrum": {
+   "periodic": {
+    "strongest_line_fraction_of_coherent": 0.991802,
+    "at_freq_per_mean_period": 2.99998,
+    "max_abs_phase_dev_mean_periods": 0.0,
+    "rms_phase_dev_mean_periods": 0.0
+   },
+   "golden_sturmian": {
+    "strongest_line_fraction_of_coherent": 0.900317,
+    "at_freq_per_mean_period": 2.61801,
+    "max_abs_phase_dev_mean_periods": 0.223559,
+    "rms_phase_dev_mean_periods": 0.129099
+   },
+   "random_iid_same_L_S_mix": {
+    "strongest_line_fraction_of_coherent": 0.0373483,
+    "at_freq_per_mean_period": 2.62522,
+    "max_abs_phase_dev_mean_periods": 6.99626,
+    "rms_phase_dev_mean_periods": 3.07354
+   }
+  },
+  "averaging": {
+   "golden_sturmian__w0.01": {
+    "coherent_amplitude": 0.0792672,
+    "traces_needed_multiplier": 159.152
+   },
+   "golden_sturmian__w0.05": {
+    "coherent_amplitude": 0.395712,
+    "traces_needed_multiplier": 6.38618
+   },
+   "golden_sturmian__w0.20": {
+    "coherent_amplitude": 0.904914,
+    "traces_needed_multiplier": 1.2212
+   },
+   "random_iid_same_L_S_mix__w0.01": {
+    "coherent_amplitude": 0.00240621,
+    "traces_needed_multiplier": 172716.0
+   },
+   "random_iid_same_L_S_mix__w0.05": {
+    "coherent_amplitude": 0.0137179,
+    "traces_needed_multiplier": 5314.05
+   },
+   "random_iid_same_L_S_mix__w0.20": {
+    "coherent_amplitude": 0.0543032,
+    "traces_needed_multiplier": 339.116
+   },
+   "edge_self_triggered_or_schedule_known": {
+    "coherent_amplitude": 1.0,
+    "traces_needed_multiplier": 1.0,
+    "note": "attacker who syncs on each visible pulse edge, or reconstructs the deterministic schedule (phi and start offset), loses nothing"
+   }
+  },
+  "short_interval": 0.723607,
+  "long_interval": 1.17082,
+  "seed_random_compare": 4143
+ },
+ "GOLDEN-TAMPER": {
+  "label": "[MODELED] lumped capacitive probe on a matched line adds about Z0 x C / 2 delay [DERIVED first-order]. Ratio compare of short vs long branch: a uniform temperature change scales both branches and cancels to first order; a gradient across only the long branch does not. Detection at a 6-sigma threshold on the branch difference.",
+  "params": {
+   "Z0_ohm": 50.0,
+   "probe_pF": {
+    "passive_scope_10pF": 10.0,
+    "active_probe_1pF": 1.0,
+    "micro_probe_0.1pF": 0.1,
+    "near_field_EM_0.01pF": 0.01,
+    "remote_passive_EM_or_photon_emission": 0.0
+   },
+   "timing_rms_ps": {
+    "best": 1.0,
+    "mid": 5.0,
+    "worst": 20.0
+   },
+   "threshold_sigma": 6.0,
+   "averages": [
+    1,
+    100,
+    10000
+   ],
+   "tau_short_ns": 1.0,
+   "gradient_tempco_ppm_per_K": 50.0,
+   "gradient_K": [
+    0.1,
+    1.0
+   ]
+  },
+  "false_alarm_per_measurement_6sigma": 9.86588e-10,
+  "gradient_shift_on_long_branch_ps": {
+   "dT0.1K": 0.00809017,
+   "dT1.0K": 0.0809017
+  },
+  "cases": {
+   "passive_scope_10pF__best__N1": {
+    "added_delay_ps": 250.0,
+    "z": 176.777,
+    "detect_prob": 1.0
+   },
+   "passive_scope_10pF__best__N100": {
+    "added_delay_ps": 250.0,
+    "z": 1767.77,
+    "detect_prob": 1.0
+   },
+   "passive_scope_10pF__best__N10000": {
+    "added_delay_ps": 250.0,
+    "z": 17677.7,
+    "detect_prob": 1.0
+   },
+   "passive_scope_10pF__mid__N1": {
+    "added_delay_ps": 250.0,
+    "z": 35.3553,
+    "detect_prob": 1.0
+   },
+   "passive_scope_10pF__mid__N100": {
+    "added_delay_ps": 250.0,
+    "z": 353.553,
+    "detect_prob": 1.0
+   },
+   "passive_scope_10pF__mid__N10000": {
+    "added_delay_ps": 250.0,
+    "z": 3535.53,
+    "detect_prob": 1.0
+   },
+   "passive_scope_10pF__worst__N1": {
+    "added_delay_ps": 250.0,
+    "z": 8.83883,
+    "detect_prob": 0.997736
+   },
+   "passive_scope_10pF__worst__N100": {
+    "added_delay_ps": 250.0,
+    "z": 88.3883,
+    "detect_prob": 1.0
+   },
+   "passive_scope_10pF__worst__N10000": {
+    "added_delay_ps": 250.0,
+    "z": 883.883,
+    "detect_prob": 1.0
+   },
+   "active_probe_1pF__best__N1": {
+    "added_delay_ps": 25.0,
+    "z": 17.6777,
+    "detect_prob": 1.0
+   },
+   "active_probe_1pF__best__N100": {
+    "added_delay_ps": 25.0,
+    "z": 176.777,
+    "detect_prob": 1.0
+   },
+   "active_probe_1pF__best__N10000": {
+    "added_delay_ps": 25.0,
+    "z": 1767.77,
+    "detect_prob": 1.0
+   },
+   "active_probe_1pF__mid__N1": {
+    "added_delay_ps": 25.0,
+    "z": 3.53553,
+    "detect_prob": 0.00686088
+   },
+   "active_probe_1pF__mid__N100": {
+    "added_delay_ps": 25.0,
+    "z": 35.3553,
+    "detect_prob": 1.0
+   },
+   "active_probe_1pF__mid__N10000": {
+    "added_delay_ps": 25.0,
+    "z": 353.553,
+    "detect_prob": 1.0
+   },
+   "active_probe_1pF__worst__N1": {
+    "added_delay_ps": 25.0,
+    "z": 0.883883,
+    "detect_prob": 1.55945e-07
+   },
+   "active_probe_1pF__worst__N100": {
+    "added_delay_ps": 25.0,
+    "z": 8.83883,
+    "detect_prob": 0.997736
+   },
+   "active_probe_1pF__worst__N10000": {
+    "added_delay_ps": 25.0,
+    "z": 88.3883,
+    "detect_prob": 1.0
+   },
+   "micro_probe_0.1pF__best__N1": {
+    "added_delay_ps": 2.5,
+    "z": 1.76777,
+    "detect_prob": 1.15691e-05
+   },
+   "micro_probe_0.1pF__best__N100": {
+    "added_delay_ps": 2.5,
+    "z": 17.6777,
+    "detect_prob": 1.0
+   },
+   "micro_probe_0.1pF__best__N10000": {
+    "added_delay_ps": 2.5,
+    "z": 176.777,
+    "detect_prob": 1.0
+   },
+   "micro_probe_0.1pF__mid__N1": {
+    "added_delay_ps": 2.5,
+    "z": 0.353553,
+    "detect_prob": 8.1899e-09
+   },
+   "micro_probe_0.1pF__mid__N100": {
+    "added_delay_ps": 2.5,
+    "z": 3.53553,
+    "detect_prob": 0.00686088
+   },
+   "micro_probe_0.1pF__mid__N10000": {
+    "added_delay_ps": 2.5,
+    "z": 35.3553,
+    "detect_prob": 1.0
+   },
+   "micro_probe_0.1pF__worst__N1": {
+    "added_delay_ps": 2.5,
+    "z": 0.0883883,
+    "detect_prob": 1.69388e-09
+   },
+   "micro_probe_0.1pF__worst__N100": {
+    "added_delay_ps": 2.5,
+    "z": 0.883883,
+    "detect_prob": 1.55945e-07
+   },
+   "micro_probe_0.1pF__worst__N10000": {
+    "added_delay_ps": 2.5,
+    "z": 8.83883,
+    "detect_prob": 0.997736
+   },
+   "near_field_EM_0.01pF__best__N1": {
+    "added_delay_ps": 0.25,
+    "z": 0.176777,
+    "detect_prob": 2.88617e-09
+   },
+   "near_field_EM_0.01pF__best__N100": {
+    "added_delay_ps": 0.25,
+    "z": 1.76777,
+    "detect_prob": 1.15691e-05
+   },
+   "near_field_EM_0.01pF__best__N10000": {
+    "added_delay_ps": 0.25,
+    "z": 17.6777,
+    "detect_prob": 1.0
+   },
+   "near_field_EM_0.01pF__mid__N1": {
+    "added_delay_ps": 0.25,
+    "z": 0.0353553,
+    "detect_prob": 1.22583e-09
+   },
+   "near_field_EM_0.01pF__mid__N100": {
+    "added_delay_ps": 0.25,
+    "z": 0.353553,
+    "detect_prob": 8.1899e-09
+   },
+   "near_field_EM_0.01pF__mid__N10000": {
+    "added_delay_ps": 0.25,
+    "z": 3.53553,
+    "detect_prob": 0.00686088
+   },
+   "near_field_EM_0.01pF__worst__N1": {
+    "added_delay_ps": 0.25,
+    "z": 0.00883883,
+    "detect_prob": 1.04174e-09
+   },
+   "near_field_EM_0.01pF__worst__N100": {
+    "added_delay_ps": 0.25,
+    "z": 0.0883883,
+    "detect_prob": 1.69388e-09
+   },
+   "near_field_EM_0.01pF__worst__N10000": {
+    "added_delay_ps": 0.25,
+    "z": 0.883883,
+    "detect_prob": 1.55945e-07
+   },
+   "remote_passive_EM_or_photon_emission__best__N1": {
+    "added_delay_ps": 0.0,
+    "z": 0.0,
+    "detect_prob": 9.86588e-10
+   },
+   "remote_passive_EM_or_photon_emission__best__N100": {
+    "added_delay_ps": 0.0,
+    "z": 0.0,
+    "detect_prob": 9.86588e-10
+   },
+   "remote_passive_EM_or_photon_emission__best__N10000": {
+    "added_delay_ps": 0.0,
+    "z": 0.0,
+    "detect_prob": 9.86588e-10
+   },
+   "remote_passive_EM_or_photon_emission__mid__N1": {
+    "added_delay_ps": 0.0,
+    "z": 0.0,
+    "detect_prob": 9.86588e-10
+   },
+   "remote_passive_EM_or_photon_emission__mid__N100": {
+    "added_delay_ps": 0.0,
+    "z": 0.0,
+    "detect_prob": 9.86588e-10
+   },
+   "remote_passive_EM_or_photon_emission__mid__N10000": {
+    "added_delay_ps": 0.0,
+    "z": 0.0,
+    "detect_prob": 9.86588e-10
+   },
+   "remote_passive_EM_or_photon_emission__worst__N1": {
+    "added_delay_ps": 0.0,
+    "z": 0.0,
+    "detect_prob": 9.86588e-10
+   },
+   "remote_passive_EM_or_photon_emission__worst__N100": {
+    "added_delay_ps": 0.0,
+    "z": 0.0,
+    "detect_prob": 9.86588e-10
+   },
+   "remote_passive_EM_or_photon_emission__worst__N10000": {
+    "added_delay_ps": 0.0,
+    "z": 0.0,
+    "detect_prob": 9.86588e-10
+   }
+  }
+ },
+ "C2-KEY-SLEEPERS-V4": {
+  "label": "[MODELED] external key / C2-activated sleeper planted upstream in ONE root (V4 separated roots). Before deployment the wake key never appears, so no stage reaches it (0). If one lockbox serves alone, 1/3 of units carry it. If the 3 diverse lockboxes run in runtime lockstep with 2-of-3 vote [ASSUMED design option, not yet the stated design], a single-root sleeper is outvoted at wake and its divergence is seen unless the compare misses it (lockstep_miss). A sleeper in a common-mode sub-tier (u_res) wakes in all 3 at once and the vote cannot see it. Shares of planted C2 sleepers [ASSUMED].",
+  "cases": {
+   "u_res0.000__lockstep_miss0.05": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.333333,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.0,
+    "lockstep_divergence_seen_at_wake": 0.95,
+    "lockstep_divergence_missed": 0.05
+   },
+   "u_res0.000__lockstep_miss0.10": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.333333,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.0,
+    "lockstep_divergence_seen_at_wake": 0.9,
+    "lockstep_divergence_missed": 0.1
+   },
+   "u_res0.000__lockstep_miss0.30": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.333333,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.0,
+    "lockstep_divergence_seen_at_wake": 0.7,
+    "lockstep_divergence_missed": 0.3
+   },
+   "u_res0.005__lockstep_miss0.05": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.336667,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.005,
+    "lockstep_divergence_seen_at_wake": 0.94525,
+    "lockstep_divergence_missed": 0.04975
+   },
+   "u_res0.005__lockstep_miss0.10": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.336667,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.005,
+    "lockstep_divergence_seen_at_wake": 0.8955,
+    "lockstep_divergence_missed": 0.0995
+   },
+   "u_res0.005__lockstep_miss0.30": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.336667,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.005,
+    "lockstep_divergence_seen_at_wake": 0.6965,
+    "lockstep_divergence_missed": 0.2985
+   },
+   "u_res0.010__lockstep_miss0.05": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.34,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.01,
+    "lockstep_divergence_seen_at_wake": 0.9405,
+    "lockstep_divergence_missed": 0.0495
+   },
+   "u_res0.010__lockstep_miss0.10": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.34,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.01,
+    "lockstep_divergence_seen_at_wake": 0.891,
+    "lockstep_divergence_missed": 0.099
+   },
+   "u_res0.010__lockstep_miss0.30": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.34,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.01,
+    "lockstep_divergence_seen_at_wake": 0.693,
+    "lockstep_divergence_missed": 0.297
+   },
+   "u_res0.020__lockstep_miss0.05": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.346667,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.02,
+    "lockstep_divergence_seen_at_wake": 0.931,
+    "lockstep_divergence_missed": 0.049
+   },
+   "u_res0.020__lockstep_miss0.10": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.346667,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.02,
+    "lockstep_divergence_seen_at_wake": 0.882,
+    "lockstep_divergence_missed": 0.098
+   },
+   "u_res0.020__lockstep_miss0.30": {
+    "before_deployment_caught": 0.0,
+    "single_serve_unit_compromised_on_wake": 0.346667,
+    "lockstep_2_of_3_output_compromised_on_wake": 0.02,
+    "lockstep_divergence_seen_at_wake": 0.686,
+    "lockstep_divergence_missed": 0.294
+   }
+  },
+  "V3_share_evading_at_50y_mid_mix": 0.25
+ },
+ "_rules": {
+  "claim_text": false,
+  "catch_rates_claimed": false,
+  "red_teamed": false,
+  "hardware_bench_tested": false,
+  "personal_info": false
+ }
+}

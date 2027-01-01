@@ -1,0 +1,2170 @@
+{
+ "_published": {
+  "label": "PUBLISHED (as carried in PRIVATE-DEEP-DEC10 and verified in PRIVATE-NARROWING-SIMS-DEC10)",
+  "values": {
+   "dbir2025_credential_abuse_initial_vector_pct": 22,
+   "dbir2025_third_party_share_pct": 30,
+   "dbir2025_confirmed_breaches": 12195,
+   "ibm2025_malicious_insider_avg_cost_usd_millions": 4.92,
+   "ibm2025_supply_chain_avg_cost_usd_millions": 4.91,
+   "ibm2025_global_avg_breach_cost_usd_millions": 4.44,
+   "mtrends2026_median_dwell_days_2025": 14,
+   "mtrends2026_espionage_median_dwell_days": 122,
+   "mtrends2026_brickstorm_avg_dwell_days": 393,
+   "mtrends2026_median_handoff_seconds_2025": 22,
+   "tcsec_covert_acceptable_bps": 1,
+   "tcsec_covert_audit_bps": 0.1,
+   "tcsec_covert_high_bps": 100
+  }
+ },
+ "_inputs": {
+  "label": "ASSUMED coverage weights (1 applies, 0.5 partial, 0 none) and per-layer detect chances",
+  "baseline_layers": [
+   "MARK",
+   "ONEWAY",
+   "DECOY",
+   "QUAR",
+   "KILL",
+   "RECORD",
+   "BAIT327",
+   "OBS302",
+   "SHADOW"
+  ],
+  "new_layers": [
+   "L1-VERIFY",
+   "L2-CLOUDTEMP",
+   "L3-CUSTODY",
+   "L4-LIVINGLOGS",
+   "L5-SPECOPS",
+   "CHAOS"
+  ],
+  "baseline_weights": {
+   "K1 insider / stolen admin credentials": [
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0,
+    1,
+    1,
+    0.5,
+    0.5
+   ],
+   "K2 split-step allowed-looking multi-day dwell": [
+    0.5,
+    0,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "K3 supply-chain / firmware / day-one sleeper chip": [
+    0.5,
+    0.5,
+    0,
+    0.5,
+    0.5,
+    0.5,
+    0,
+    0,
+    0.5
+   ],
+   "K4 timing / resource / 1-bit side-channel exfiltration": [
+    0.5,
+    1,
+    0.5,
+    0.5,
+    0,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0,
+    0,
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "new_weights": {
+   "K1 insider / stolen admin credentials": [
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "K2 split-step allowed-looking multi-day dwell": [
+    0.5,
+    1,
+    0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "K3 supply-chain / firmware / day-one sleeper chip": [
+    0,
+    0.5,
+    1,
+    0.5,
+    0,
+    0.5
+   ],
+   "K4 timing / resource / 1-bit side-channel exfiltration": [
+    0,
+    0.5,
+    0.5,
+    1,
+    0.5,
+    0.5
+   ],
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": [
+    0.5,
+    0.5,
+    0,
+    0.5,
+    1,
+    0.5
+   ]
+  },
+  "detect_chance": {
+   "low": 0.3,
+   "mid": 0.5,
+   "high": 0.7
+  },
+  "note": "K1..K4 baseline rows are the PRIVATE-DEEP-DEC10 rows C5, C2, C3, C4; K5 baseline row is new and ASSUMED (KILL weight 0 because an owner-only kill is human speed and is itself a lever; RECORD 0 because it is after the fact)."
+ },
+ "_shared_pairs": [
+  {
+   "a": "L1-VERIFY",
+   "b": "L3-CUSTODY",
+   "shared_weak_point": "same phone/PC for 2FA codes and the out-of-band Syldrun confirmation device"
+  },
+  {
+   "a": "L2-CLOUDTEMP",
+   "b": "L5-SPECOPS",
+   "shared_weak_point": "cloud-temp staging and the sealed jail on the same host OS / hypervisor / cloud tenant"
+  },
+  {
+   "a": "L2-CLOUDTEMP",
+   "b": "L4-LIVINGLOGS",
+   "shared_weak_point": "rolling memory and living logs in the same store with the same clock"
+  },
+  {
+   "a": "L4-LIVINGLOGS",
+   "b": "L5-SPECOPS",
+   "shared_weak_point": "spec ops bots triggered only by L4 detector feed"
+  },
+  {
+   "a": "L3-CUSTODY",
+   "b": "L4-LIVINGLOGS",
+   "shared_weak_point": "power/heat sensors bought through the same supply chain they are meant to watch"
+  },
+  {
+   "a": "L1-VERIFY",
+   "b": "L5-SPECOPS",
+   "shared_weak_point": "jail release decided through the same identity checks the attacker holds"
+  },
+  {
+   "a": "CHAOS",
+   "b": "L1-VERIFY",
+   "shared_weak_point": "one shared entropy / randomness source"
+  },
+  {
+   "a": "CHAOS",
+   "b": "L2-CLOUDTEMP",
+   "shared_weak_point": "one shared entropy source"
+  },
+  {
+   "a": "CHAOS",
+   "b": "L3-CUSTODY",
+   "shared_weak_point": "one shared entropy source (crew rotation draws)"
+  },
+  {
+   "a": "CHAOS",
+   "b": "L4-LIVINGLOGS",
+   "shared_weak_point": "one shared entropy source (timing jitter)"
+  },
+  {
+   "a": "CHAOS",
+   "b": "L5-SPECOPS",
+   "shared_weak_point": "one shared entropy source"
+  },
+  {
+   "a": "SHADOW",
+   "b": "L2-CLOUDTEMP",
+   "shared_weak_point": "shadow cloud and cloud temp on the same provider"
+  },
+  {
+   "a": "QUAR",
+   "b": "L5-SPECOPS",
+   "shared_weak_point": "old quarantine and new jail on the same sandbox engine"
+  },
+  {
+   "a": "RECORD",
+   "b": "L4-LIVINGLOGS",
+   "shared_weak_point": "tamper-evident record and living logs on the same storage"
+  },
+  {
+   "a": "KILL",
+   "b": "L1-VERIFY",
+   "shared_weak_point": "owner kill and tier-top verification on the same owner device"
+  }
+ ],
+ "_structured_matrix_min_eigenvalue": 0.36623,
+ "STRESS-5CLASS": {
+  "label": "MODELED (independent product, beta-factor common-shock, Gaussian copula Monte Carlo 200000 draws seed 41; all weights and detect chances ASSUMED; pointer only, not a catch rate)",
+  "classes": {
+   "K1 insider / stolen admin credentials": {
+    "low": {
+     "baseline": {
+      "layers_active": 8,
+      "effective_layers": 5.5,
+      "independent_product": 0.152191,
+      "rho_0.00": {
+       "beta_factor": 0.152191,
+       "copula": 0.152295,
+       "copula_se": 0.000803434
+      },
+      "rho_0.05": {
+       "beta_factor": 0.179581,
+       "copula": 0.17833,
+       "copula_se": 0.000855945
+      },
+      "rho_0.10": {
+       "beta_factor": 0.206972,
+       "copula": 0.203695,
+       "copula_se": 0.000900565
+      },
+      "rho_0.30": {
+       "beta_factor": 0.316534,
+       "copula": 0.29944,
+       "copula_se": 0.00102415
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 14,
+      "effective_layers": 9.0,
+      "independent_product": 0.0472695,
+      "rho_0.00": {
+       "beta_factor": 0.0472695,
+       "copula": 0.04755,
+       "copula_se": 0.000475862
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0799061,
+       "copula": 0.07224,
+       "copula_se": 0.000578884
+      },
+      "rho_0.10": {
+       "beta_factor": 0.112543,
+       "copula": 0.098605,
+       "copula_se": 0.000666641
+      },
+      "rho_0.30": {
+       "beta_factor": 0.243089,
+       "copula": 0.205905,
+       "copula_se": 0.00090418
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.08844,
+       "copula_se": 0.000634895
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 13,
+      "effective_layers": 8.5,
+      "independent_product": 0.0556112,
+      "rho_0.00": {
+       "beta_factor": 0.0556112,
+       "copula": 0.056245,
+       "copula_se": 0.000515177
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0878307,
+       "copula": 0.081685,
+       "copula_se": 0.000612424
+      },
+      "rho_0.10": {
+       "beta_factor": 0.12005,
+       "copula": 0.108155,
+       "copula_se": 0.000694469
+      },
+      "rho_0.30": {
+       "beta_factor": 0.248928,
+       "copula": 0.214455,
+       "copula_se": 0.00091778
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.094305,
+       "copula_se": 0.000653497
+      }
+     }
+    },
+    "mid": {
+     "baseline": {
+      "layers_active": 8,
+      "effective_layers": 5.5,
+      "independent_product": 0.0296631,
+      "rho_0.00": {
+       "beta_factor": 0.0296631,
+       "copula": 0.02948,
+       "copula_se": 0.000378226
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0531799,
+       "copula": 0.042695,
+       "copula_se": 0.000452063
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0766968,
+       "copula": 0.057975,
+       "copula_se": 0.000522561
+      },
+      "rho_0.30": {
+       "beta_factor": 0.170764,
+       "copula": 0.12413,
+       "copula_se": 0.000737298
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 14,
+      "effective_layers": 9.0,
+      "independent_product": 0.00351959,
+      "rho_0.00": {
+       "beta_factor": 0.00351959,
+       "copula": 0.00343,
+       "copula_se": 0.000130733
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0283436,
+       "copula": 0.009475,
+       "copula_se": 0.000216624
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0531676,
+       "copula": 0.018295,
+       "copula_se": 0.000299669
+      },
+      "rho_0.30": {
+       "beta_factor": 0.152464,
+       "copula": 0.0717,
+       "copula_se": 0.000576884
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.013805,
+       "copula_se": 0.000260906
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 13,
+      "effective_layers": 8.5,
+      "independent_product": 0.00469279,
+      "rho_0.00": {
+       "beta_factor": 0.00469279,
+       "copula": 0.004715,
+       "copula_se": 0.000153179
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0294582,
+       "copula": 0.01148,
+       "copula_se": 0.000238204
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0542235,
+       "copula": 0.02095,
+       "copula_se": 0.000320243
+      },
+      "rho_0.30": {
+       "beta_factor": 0.153285,
+       "copula": 0.07556,
+       "copula_se": 0.000590977
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.015095,
+       "copula_se": 0.000272646
+      }
+     }
+    },
+    "high": {
+     "baseline": {
+      "layers_active": 8,
+      "effective_layers": 5.5,
+      "independent_product": 0.00313278,
+      "rho_0.00": {
+       "beta_factor": 0.00313278,
+       "copula": 0.00286,
+       "copula_se": 0.000119411
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0179761,
+       "copula": 0.00617,
+       "copula_se": 0.000175099
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0328195,
+       "copula": 0.010675,
+       "copula_se": 0.000229794
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0921929,
+       "copula": 0.039135,
+       "copula_se": 0.00043361
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 14,
+      "effective_layers": 9.0,
+      "independent_product": 0.000109048,
+      "rho_0.00": {
+       "beta_factor": 0.000109048,
+       "copula": 9.5e-05,
+       "copula_se": 2.17935e-05
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0151036,
+       "copula": 0.00058,
+       "copula_se": 5.3836e-05
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0300981,
+       "copula": 0.00201,
+       "copula_se": 0.000100149
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0900763,
+       "copula": 0.018775,
+       "copula_se": 0.0003035
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.001195,
+       "copula_se": 7.72519e-05
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 13,
+      "effective_layers": 8.5,
+      "independent_product": 0.000167766,
+      "rho_0.00": {
+       "beta_factor": 0.000167766,
+       "copula": 0.00015,
+       "copula_se": 2.73841e-05
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0151594,
+       "copula": 0.000795,
+       "copula_se": 6.30225e-05
+      },
+      "rho_0.10": {
+       "beta_factor": 0.030151,
+       "copula": 0.00244,
+       "copula_se": 0.000110319
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0901174,
+       "copula": 0.019805,
+       "copula_se": 0.000311551
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.00131,
+       "copula_se": 8.0879e-05
+      }
+     }
+    }
+   },
+   "K2 split-step allowed-looking multi-day dwell": {
+    "low": {
+     "baseline": {
+      "layers_active": 8,
+      "effective_layers": 4.0,
+      "independent_product": 0.272491,
+      "rho_0.00": {
+       "beta_factor": 0.272491,
+       "copula": 0.27139,
+       "copula_se": 0.000994328
+      },
+      "rho_0.05": {
+       "beta_factor": 0.301366,
+       "copula": 0.300035,
+       "copula_se": 0.00102473
+      },
+      "rho_0.10": {
+       "beta_factor": 0.330241,
+       "copula": 0.326545,
+       "copula_se": 0.0010486
+      },
+      "rho_0.30": {
+       "beta_factor": 0.445743,
+       "copula": 0.425405,
+       "copula_se": 0.00110552
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 13,
+      "effective_layers": 7.0,
+      "independent_product": 0.0995692,
+      "rho_0.00": {
+       "beta_factor": 0.0995692,
+       "copula": 0.100175,
+       "copula_se": 0.000671342
+      },
+      "rho_0.05": {
+       "beta_factor": 0.129591,
+       "copula": 0.132405,
+       "copula_se": 0.000757872
+      },
+      "rho_0.10": {
+       "beta_factor": 0.159612,
+       "copula": 0.16343,
+       "copula_se": 0.000826803
+      },
+      "rho_0.30": {
+       "beta_factor": 0.279698,
+       "copula": 0.28417,
+       "copula_se": 0.00100851
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.16144,
+       "copula_se": 0.000822731
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 12,
+      "effective_layers": 6.5,
+      "independent_product": 0.11714,
+      "rho_0.00": {
+       "beta_factor": 0.11714,
+       "copula": 0.11769,
+       "copula_se": 0.000720552
+      },
+      "rho_0.05": {
+       "beta_factor": 0.146283,
+       "copula": 0.150115,
+       "copula_se": 0.000798688
+      },
+      "rho_0.10": {
+       "beta_factor": 0.175426,
+       "copula": 0.18103,
+       "copula_se": 0.000860982
+      },
+      "rho_0.30": {
+       "beta_factor": 0.291998,
+       "copula": 0.29872,
+       "copula_se": 0.00102344
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.17377,
+       "copula_se": 0.000847272
+      }
+     }
+    },
+    "mid": {
+     "baseline": {
+      "layers_active": 8,
+      "effective_layers": 4.0,
+      "independent_product": 0.100113,
+      "rho_0.00": {
+       "beta_factor": 0.100113,
+       "copula": 0.10002,
+       "copula_se": 0.00067088
+      },
+      "rho_0.05": {
+       "beta_factor": 0.132607,
+       "copula": 0.12466,
+       "copula_se": 0.000738647
+      },
+      "rho_0.10": {
+       "beta_factor": 0.165102,
+       "copula": 0.149775,
+       "copula_se": 0.000797943
+      },
+      "rho_0.30": {
+       "beta_factor": 0.295079,
+       "copula": 0.247625,
+       "copula_se": 0.00096516
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 13,
+      "effective_layers": 7.0,
+      "independent_product": 0.0158382,
+      "rho_0.00": {
+       "beta_factor": 0.0158382,
+       "copula": 0.016255,
+       "copula_se": 0.000282761
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0400463,
+       "copula": 0.030365,
+       "copula_se": 0.000383686
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0642544,
+       "copula": 0.04702,
+       "copula_se": 0.000473335
+      },
+      "rho_0.30": {
+       "beta_factor": 0.161087,
+       "copula": 0.1293,
+       "copula_se": 0.000750272
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.044365,
+       "copula_se": 0.000460417
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 12,
+      "effective_layers": 6.5,
+      "independent_product": 0.0211176,
+      "rho_0.00": {
+       "beta_factor": 0.0211176,
+       "copula": 0.021285,
+       "copula_se": 0.000322738
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0450617,
+       "copula": 0.03697,
+       "copula_se": 0.00042192
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0690058,
+       "copula": 0.05482,
+       "copula_se": 0.000508993
+      },
+      "rho_0.30": {
+       "beta_factor": 0.164782,
+       "copula": 0.13894,
+       "copula_se": 0.00077342
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.049505,
+       "copula_se": 0.000485048
+      }
+     }
+    },
+    "high": {
+     "baseline": {
+      "layers_active": 8,
+      "effective_layers": 4.0,
+      "independent_product": 0.0318645,
+      "rho_0.00": {
+       "beta_factor": 0.0318645,
+       "copula": 0.031885,
+       "copula_se": 0.000392864
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0627713,
+       "copula": 0.04695,
+       "copula_se": 0.000472999
+      },
+      "rho_0.10": {
+       "beta_factor": 0.093678,
+       "copula": 0.06328,
+       "copula_se": 0.000544406
+      },
+      "rho_0.30": {
+       "beta_factor": 0.217305,
+       "copula": 0.139065,
+       "copula_se": 0.000773712
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 13,
+      "effective_layers": 7.0,
+      "independent_product": 0.0017064,
+      "rho_0.00": {
+       "beta_factor": 0.0017064,
+       "copula": 0.00168,
+       "copula_se": 9.15745e-05
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0166211,
+       "copula": 0.00544,
+       "copula_se": 0.000164475
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0315358,
+       "copula": 0.01149,
+       "copula_se": 0.000238306
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0911945,
+       "copula": 0.05314,
+       "copula_se": 0.000501578
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.010315,
+       "copula_se": 0.000225927
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 12,
+      "effective_layers": 6.5,
+      "independent_product": 0.00262523,
+      "rho_0.00": {
+       "beta_factor": 0.00262523,
+       "copula": 0.00258,
+       "copula_se": 0.000113432
+      },
+      "rho_0.05": {
+       "beta_factor": 0.017494,
+       "copula": 0.00715,
+       "copula_se": 0.0001884
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0323627,
+       "copula": 0.01401,
+       "copula_se": 0.000262809
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0918377,
+       "copula": 0.05809,
+       "copula_se": 0.000523047
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.01179,
+       "copula_se": 0.000241361
+      }
+     }
+    }
+   },
+   "K3 supply-chain / firmware / day-one sleeper chip": {
+    "low": {
+     "baseline": {
+      "layers_active": 6,
+      "effective_layers": 3.0,
+      "independent_product": 0.37715,
+      "rho_0.00": {
+       "beta_factor": 0.37715,
+       "copula": 0.377875,
+       "copula_se": 0.00108417
+      },
+      "rho_0.05": {
+       "beta_factor": 0.400792,
+       "copula": 0.39928,
+       "copula_se": 0.00109512
+      },
+      "rho_0.10": {
+       "beta_factor": 0.424435,
+       "copula": 0.420165,
+       "copula_se": 0.00110369
+      },
+      "rho_0.30": {
+       "beta_factor": 0.519005,
+       "copula": 0.49645,
+       "copula_se": 0.00111801
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 10,
+      "effective_layers": 5.5,
+      "independent_product": 0.162132,
+      "rho_0.00": {
+       "beta_factor": 0.162132,
+       "copula": 0.162285,
+       "copula_se": 0.000824465
+      },
+      "rho_0.05": {
+       "beta_factor": 0.189025,
+       "copula": 0.19414,
+       "copula_se": 0.000884448
+      },
+      "rho_0.10": {
+       "beta_factor": 0.215919,
+       "copula": 0.224345,
+       "copula_se": 0.000932776
+      },
+      "rho_0.30": {
+       "beta_factor": 0.323492,
+       "copula": 0.33398,
+       "copula_se": 0.0010546
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.219685,
+       "copula_se": 0.000925806
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 9,
+      "effective_layers": 5.0,
+      "independent_product": 0.190743,
+      "rho_0.00": {
+       "beta_factor": 0.190743,
+       "copula": 0.19129,
+       "copula_se": 0.000879483
+      },
+      "rho_0.05": {
+       "beta_factor": 0.216206,
+       "copula": 0.22196,
+       "copula_se": 0.00092923
+      },
+      "rho_0.10": {
+       "beta_factor": 0.241669,
+       "copula": 0.25045,
+       "copula_se": 0.000968826
+      },
+      "rho_0.30": {
+       "beta_factor": 0.34352,
+       "copula": 0.35421,
+       "copula_se": 0.00106945
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.239105,
+       "copula_se": 0.000953766
+      }
+     }
+    },
+    "mid": {
+     "baseline": {
+      "layers_active": 6,
+      "effective_layers": 3.0,
+      "independent_product": 0.177979,
+      "rho_0.00": {
+       "beta_factor": 0.177979,
+       "copula": 0.178145,
+       "copula_se": 0.000855597
+      },
+      "rho_0.05": {
+       "beta_factor": 0.20658,
+       "copula": 0.201035,
+       "copula_se": 0.000896158
+      },
+      "rho_0.10": {
+       "beta_factor": 0.235181,
+       "copula": 0.224805,
+       "copula_se": 0.000933455
+      },
+      "rho_0.30": {
+       "beta_factor": 0.349585,
+       "copula": 0.313385,
+       "copula_se": 0.00103724
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 10,
+      "effective_layers": 5.5,
+      "independent_product": 0.0375423,
+      "rho_0.00": {
+       "beta_factor": 0.0375423,
+       "copula": 0.03774,
+       "copula_se": 0.00042612
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0606652,
+       "copula": 0.05586,
+       "copula_se": 0.000513516
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0837881,
+       "copula": 0.07625,
+       "copula_se": 0.000593447
+      },
+      "rho_0.30": {
+       "beta_factor": 0.17628,
+       "copula": 0.16311,
+       "copula_se": 0.000826151
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.071875,
+       "copula_se": 0.000577533
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 9,
+      "effective_layers": 5.0,
+      "independent_product": 0.0500565,
+      "rho_0.00": {
+       "beta_factor": 0.0500565,
+       "copula": 0.050155,
+       "copula_se": 0.000488055
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0725536,
+       "copula": 0.069605,
+       "copula_se": 0.000569035
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0950508,
+       "copula": 0.09063,
+       "copula_se": 0.000641935
+      },
+      "rho_0.30": {
+       "beta_factor": 0.18504,
+       "copula": 0.1776,
+       "copula_se": 0.000854571
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.081155,
+       "copula_se": 0.00061061
+      }
+     }
+    },
+    "high": {
+     "baseline": {
+      "layers_active": 6,
+      "effective_layers": 3.0,
+      "independent_product": 0.0754189,
+      "rho_0.00": {
+       "beta_factor": 0.0754189,
+       "copula": 0.075875,
+       "copula_se": 0.000592106
+      },
+      "rho_0.05": {
+       "beta_factor": 0.104148,
+       "copula": 0.09414,
+       "copula_se": 0.000652984
+      },
+      "rho_0.10": {
+       "beta_factor": 0.132877,
+       "copula": 0.11327,
+       "copula_se": 0.00070866
+      },
+      "rho_0.30": {
+       "beta_factor": 0.247793,
+       "copula": 0.19084,
+       "copula_se": 0.000878692
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 10,
+      "effective_layers": 5.5,
+      "independent_product": 0.00621357,
+      "rho_0.00": {
+       "beta_factor": 0.00621357,
+       "copula": 0.006265,
+       "copula_se": 0.000176433
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0209029,
+       "copula": 0.01305,
+       "copula_se": 0.000253769
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0355922,
+       "copula": 0.021625,
+       "copula_se": 0.000325249
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0943495,
+       "copula": 0.070775,
+       "copula_se": 0.000573437
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.01941,
+       "copula_se": 0.00030849
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 9,
+      "effective_layers": 5.0,
+      "independent_product": 0.00955934,
+      "rho_0.00": {
+       "beta_factor": 0.00955934,
+       "copula": 0.00974,
+       "copula_se": 0.000219603
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0240814,
+       "copula": 0.017885,
+       "copula_se": 0.000296354
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0386034,
+       "copula": 0.02742,
+       "copula_se": 0.000365158
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0966915,
+       "copula": 0.07895,
+       "copula_se": 0.00060298
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.022635,
+       "copula_se": 0.000332586
+      }
+     }
+    }
+   },
+   "K4 timing / resource / 1-bit side-channel exfiltration": {
+    "low": {
+     "baseline": {
+      "layers_active": 8,
+      "effective_layers": 4.5,
+      "independent_product": 0.224404,
+      "rho_0.00": {
+       "beta_factor": 0.224404,
+       "copula": 0.22323,
+       "copula_se": 0.000931124
+      },
+      "rho_0.05": {
+       "beta_factor": 0.248184,
+       "copula": 0.251335,
+       "copula_se": 0.000969963
+      },
+      "rho_0.10": {
+       "beta_factor": 0.271964,
+       "copula": 0.27759,
+       "copula_se": 0.00100133
+      },
+      "rho_0.30": {
+       "beta_factor": 0.367083,
+       "copula": 0.376025,
+       "copula_se": 0.00108312
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 13,
+      "effective_layers": 7.5,
+      "independent_product": 0.0819982,
+      "rho_0.00": {
+       "beta_factor": 0.0819982,
+       "copula": 0.0815,
+       "copula_se": 0.000611791
+      },
+      "rho_0.05": {
+       "beta_factor": 0.112898,
+       "copula": 0.11193,
+       "copula_se": 0.000704988
+      },
+      "rho_0.10": {
+       "beta_factor": 0.143798,
+       "copula": 0.141585,
+       "copula_se": 0.000779547
+      },
+      "rho_0.30": {
+       "beta_factor": 0.267399,
+       "copula": 0.25729,
+       "copula_se": 0.000977476
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.135675,
+       "copula_se": 0.000765726
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 12,
+      "effective_layers": 7.0,
+      "independent_product": 0.0964685,
+      "rho_0.00": {
+       "beta_factor": 0.0964685,
+       "copula": 0.09626,
+       "copula_se": 0.000659523
+      },
+      "rho_0.05": {
+       "beta_factor": 0.126645,
+       "copula": 0.12709,
+       "copula_se": 0.000744776
+      },
+      "rho_0.10": {
+       "beta_factor": 0.156822,
+       "copula": 0.15655,
+       "copula_se": 0.000812533
+      },
+      "rho_0.30": {
+       "beta_factor": 0.277528,
+       "copula": 0.26993,
+       "copula_se": 0.000992642
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.14637,
+       "copula_se": 0.000790398
+      }
+     }
+    },
+    "mid": {
+     "baseline": {
+      "layers_active": 8,
+      "effective_layers": 4.5,
+      "independent_product": 0.0667419,
+      "rho_0.00": {
+       "beta_factor": 0.0667419,
+       "copula": 0.065685,
+       "copula_se": 0.000553943
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0884048,
+       "copula": 0.08592,
+       "copula_se": 0.000626649
+      },
+      "rho_0.10": {
+       "beta_factor": 0.110068,
+       "copula": 0.10716,
+       "copula_se": 0.000691653
+      },
+      "rho_0.30": {
+       "beta_factor": 0.196719,
+       "copula": 0.192585,
+       "copula_se": 0.000881748
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 13,
+      "effective_layers": 7.5,
+      "independent_product": 0.0105588,
+      "rho_0.00": {
+       "beta_factor": 0.0105588,
+       "copula": 0.010365,
+       "copula_se": 0.000226468
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0350308,
+       "copula": 0.021045,
+       "copula_se": 0.000320953
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0595029,
+       "copula": 0.034845,
+       "copula_se": 0.000410066
+      },
+      "rho_0.30": {
+       "beta_factor": 0.157391,
+       "copula": 0.10651,
+       "copula_se": 0.000689803
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.0309,
+       "copula_se": 0.000386944
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 12,
+      "effective_layers": 7.0,
+      "independent_product": 0.0140784,
+      "rho_0.00": {
+       "beta_factor": 0.0140784,
+       "copula": 0.01381,
+       "copula_se": 0.000260953
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0383745,
+       "copula": 0.02582,
+       "copula_se": 0.000354636
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0626705,
+       "copula": 0.040645,
+       "copula_se": 0.000441548
+      },
+      "rho_0.30": {
+       "beta_factor": 0.159855,
+       "copula": 0.113825,
+       "copula_se": 0.000710172
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.034285,
+       "copula_se": 0.000406876
+      }
+     }
+    },
+    "high": {
+     "baseline": {
+      "layers_active": 8,
+      "effective_layers": 4.5,
+      "independent_product": 0.0147067,
+      "rho_0.00": {
+       "beta_factor": 0.0147067,
+       "copula": 0.014305,
+       "copula_se": 0.000265522
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0289713,
+       "copula": 0.022915,
+       "copula_se": 0.000334589
+      },
+      "rho_0.10": {
+       "beta_factor": 0.043236,
+       "copula": 0.03388,
+       "copula_se": 0.00040455
+      },
+      "rho_0.30": {
+       "beta_factor": 0.100295,
+       "copula": 0.08731,
+       "copula_se": 0.000631217
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 13,
+      "effective_layers": 7.5,
+      "independent_product": 0.00078757,
+      "rho_0.00": {
+       "beta_factor": 0.00078757,
+       "copula": 0.00077,
+       "copula_se": 6.20245e-05
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0157482,
+       "copula": 0.002735,
+       "copula_se": 0.00011678
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0307088,
+       "copula": 0.006335,
+       "copula_se": 0.00017741
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0905513,
+       "copula": 0.036675,
+       "copula_se": 0.000420297
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.00524,
+       "copula_se": 0.000161439
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 12,
+      "effective_layers": 7.0,
+      "independent_product": 0.00121165,
+      "rho_0.00": {
+       "beta_factor": 0.00121165,
+       "copula": 0.001145,
+       "copula_se": 7.56204e-05
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0161511,
+       "copula": 0.003625,
+       "copula_se": 0.000134385
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0310905,
+       "copula": 0.00796,
+       "copula_se": 0.000198704
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0908482,
+       "copula": 0.039865,
+       "copula_se": 0.000437469
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.005935,
+       "copula_se": 0.000171752
+      }
+     }
+    }
+   },
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": {
+    "low": {
+     "baseline": {
+      "layers_active": 7,
+      "effective_layers": 3.5,
+      "independent_product": 0.320577,
+      "rho_0.00": {
+       "beta_factor": 0.320577,
+       "copula": 0.31956,
+       "copula_se": 0.00104269
+      },
+      "rho_0.05": {
+       "beta_factor": 0.347048,
+       "copula": 0.344355,
+       "copula_se": 0.00106248
+      },
+      "rho_0.10": {
+       "beta_factor": 0.373519,
+       "copula": 0.367725,
+       "copula_se": 0.0010782
+      },
+      "rho_0.30": {
+       "beta_factor": 0.479404,
+       "copula": 0.45702,
+       "copula_se": 0.0011139
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 12,
+      "effective_layers": 6.5,
+      "independent_product": 0.11714,
+      "rho_0.00": {
+       "beta_factor": 0.11714,
+       "copula": 0.11823,
+       "copula_se": 0.000721982
+      },
+      "rho_0.05": {
+       "beta_factor": 0.146283,
+       "copula": 0.15015,
+       "copula_se": 0.000798765
+      },
+      "rho_0.10": {
+       "beta_factor": 0.175426,
+       "copula": 0.180665,
+       "copula_se": 0.000860306
+      },
+      "rho_0.30": {
+       "beta_factor": 0.291998,
+       "copula": 0.29798,
+       "copula_se": 0.00102271
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.18027,
+       "copula_se": 0.000859572
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 11,
+      "effective_layers": 6.0,
+      "independent_product": 0.137812,
+      "rho_0.00": {
+       "beta_factor": 0.137812,
+       "copula": 0.139315,
+       "copula_se": 0.000774294
+      },
+      "rho_0.05": {
+       "beta_factor": 0.165921,
+       "copula": 0.170905,
+       "copula_se": 0.000841714
+      },
+      "rho_0.10": {
+       "beta_factor": 0.194031,
+       "copula": 0.200905,
+       "copula_se": 0.000895941
+      },
+      "rho_0.30": {
+       "beta_factor": 0.306468,
+       "copula": 0.314815,
+       "copula_se": 0.00103852
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.19461,
+       "copula_se": 0.00088526
+      }
+     }
+    },
+    "mid": {
+     "baseline": {
+      "layers_active": 7,
+      "effective_layers": 3.5,
+      "independent_product": 0.133484,
+      "rho_0.00": {
+       "beta_factor": 0.133484,
+       "copula": 0.13233,
+       "copula_se": 0.00075769
+      },
+      "rho_0.05": {
+       "beta_factor": 0.16431,
+       "copula": 0.156795,
+       "copula_se": 0.000813051
+      },
+      "rho_0.10": {
+       "beta_factor": 0.195135,
+       "copula": 0.18124,
+       "copula_se": 0.000861371
+      },
+      "rho_0.30": {
+       "beta_factor": 0.318439,
+       "copula": 0.27491,
+       "copula_se": 0.000998335
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 12,
+      "effective_layers": 6.5,
+      "independent_product": 0.0211176,
+      "rho_0.00": {
+       "beta_factor": 0.0211176,
+       "copula": 0.020945,
+       "copula_se": 0.000320205
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0450617,
+       "copula": 0.03682,
+       "copula_se": 0.000421096
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0690058,
+       "copula": 0.054865,
+       "copula_se": 0.00050919
+      },
+      "rho_0.30": {
+       "beta_factor": 0.164782,
+       "copula": 0.137895,
+       "copula_se": 0.000770973
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.053365,
+       "copula_se": 0.000502579
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 11,
+      "effective_layers": 6.0,
+      "independent_product": 0.0281568,
+      "rho_0.00": {
+       "beta_factor": 0.0281568,
+       "copula": 0.027835,
+       "copula_se": 0.000367833
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0517489,
+       "copula": 0.04518,
+       "copula_se": 0.000464429
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0753411,
+       "copula": 0.06413,
+       "copula_se": 0.000547802
+      },
+      "rho_0.30": {
+       "beta_factor": 0.16971,
+       "copula": 0.149165,
+       "copula_se": 0.000796602
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.05954,
+       "copula_se": 0.000529127
+      }
+     }
+    },
+    "high": {
+     "baseline": {
+      "layers_active": 7,
+      "effective_layers": 3.5,
+      "independent_product": 0.0490223,
+      "rho_0.00": {
+       "beta_factor": 0.0490223,
+       "copula": 0.04863,
+       "copula_se": 0.000480963
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0790712,
+       "copula": 0.06534,
+       "copula_se": 0.000552588
+      },
+      "rho_0.10": {
+       "beta_factor": 0.10912,
+       "copula": 0.08333,
+       "copula_se": 0.000618005
+      },
+      "rho_0.30": {
+       "beta_factor": 0.229316,
+       "copula": 0.16129,
+       "copula_se": 0.000822422
+      }
+     },
+     "with_5_layers_plus_chaos": {
+      "layers_active": 12,
+      "effective_layers": 6.5,
+      "independent_product": 0.00262523,
+      "rho_0.00": {
+       "beta_factor": 0.00262523,
+       "copula": 0.002585,
+       "copula_se": 0.000113541
+      },
+      "rho_0.05": {
+       "beta_factor": 0.017494,
+       "copula": 0.00698,
+       "copula_se": 0.000186162
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0323627,
+       "copula": 0.013685,
+       "copula_se": 0.000259786
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0918377,
+       "copula": 0.05797,
+       "copula_se": 0.000522539
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.01321,
+       "copula_se": 0.000255299
+      }
+     },
+     "with_5_layers_no_chaos": {
+      "layers_active": 11,
+      "effective_layers": 6.0,
+      "independent_product": 0.00403882,
+      "rho_0.00": {
+       "beta_factor": 0.00403882,
+       "copula": 0.00395,
+       "copula_se": 0.000140257
+      },
+      "rho_0.05": {
+       "beta_factor": 0.0188369,
+       "copula": 0.009285,
+       "copula_se": 0.000214462
+      },
+      "rho_0.10": {
+       "beta_factor": 0.0336349,
+       "copula": 0.017095,
+       "copula_se": 0.000289851
+      },
+      "rho_0.30": {
+       "beta_factor": 0.0928272,
+       "copula": 0.063875,
+       "copula_se": 0.000546786
+      },
+      "structured_bg0.05_shared0.30": {
+       "copula": 0.015145,
+       "copula_se": 0.00027309
+      }
+     }
+    }
+   }
+  }
+ },
+ "IMPROVEMENT-MID": {
+  "label": "MODELED ratio baseline residual / after residual (mid detect 0.5 ASSUMED)",
+  "classes": {
+   "K1 insider / stolen admin credentials": {
+    "rho_0.00": {
+     "beta_factor_x": 8.428,
+     "copula_x": 8.59475
+    },
+    "rho_0.05": {
+     "beta_factor_x": 1.87626,
+     "copula_x": 4.50607
+    },
+    "rho_0.10": {
+     "beta_factor_x": 1.44255,
+     "copula_x": 3.1689
+    },
+    "rho_0.30": {
+     "beta_factor_x": 1.12003,
+     "copula_x": 1.73124
+    }
+   },
+   "K2 split-step allowed-looking multi-day dwell": {
+    "rho_0.00": {
+     "beta_factor_x": 6.32098,
+     "copula_x": 6.15318
+    },
+    "rho_0.05": {
+     "beta_factor_x": 3.31134,
+     "copula_x": 4.10538
+    },
+    "rho_0.10": {
+     "beta_factor_x": 2.5695,
+     "copula_x": 3.18535
+    },
+    "rho_0.30": {
+     "beta_factor_x": 1.8318,
+     "copula_x": 1.91512
+    }
+   },
+   "K3 supply-chain / firmware / day-one sleeper chip": {
+    "rho_0.00": {
+     "beta_factor_x": 4.74076,
+     "copula_x": 4.72032
+    },
+    "rho_0.05": {
+     "beta_factor_x": 3.40525,
+     "copula_x": 3.59891
+    },
+    "rho_0.10": {
+     "beta_factor_x": 2.80685,
+     "copula_x": 2.94826
+    },
+    "rho_0.30": {
+     "beta_factor_x": 1.98312,
+     "copula_x": 1.92131
+    }
+   },
+   "K4 timing / resource / 1-bit side-channel exfiltration": {
+    "rho_0.00": {
+     "beta_factor_x": 6.32097,
+     "copula_x": 6.33719
+    },
+    "rho_0.05": {
+     "beta_factor_x": 2.52363,
+     "copula_x": 4.08268
+    },
+    "rho_0.10": {
+     "beta_factor_x": 1.84979,
+     "copula_x": 3.07533
+    },
+    "rho_0.30": {
+     "beta_factor_x": 1.24987,
+     "copula_x": 1.80814
+    }
+   },
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": {
+    "rho_0.00": {
+     "beta_factor_x": 6.32098,
+     "copula_x": 6.31798
+    },
+    "rho_0.05": {
+     "beta_factor_x": 3.64633,
+     "copula_x": 4.25842
+    },
+    "rho_0.10": {
+     "beta_factor_x": 2.82781,
+     "copula_x": 3.30338
+    },
+    "rho_0.30": {
+     "beta_factor_x": 1.93249,
+     "copula_x": 1.99362
+    }
+   }
+  }
+ },
+ "LEARN-CEILING": {
+  "label": "MODELED (baseline worst-case ceiling 0.7 from PRIVATE-DEEP-DEC10 100-pass run; k_eff = sum of new-layer weights x (1 - rho) ASSUMED discount)",
+  "baseline_worst_ceiling": 0.7,
+  "classes": {
+   "K1 insider / stolen admin credentials": {
+    "weak_r0.85": {
+     "rho_0.00": {
+      "k_eff": 3.5,
+      "worst_floor": 0.452956,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 3.325,
+      "worst_floor": 0.466024,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 3.15,
+      "worst_floor": 0.479468,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 2.45,
+      "worst_floor": 0.537238,
+      "worst_ceiling": 0.962762
+     }
+    },
+    "mid_r0.70": {
+     "rho_0.00": {
+      "k_eff": 3.5,
+      "worst_floor": 0.22958,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 3.325,
+      "worst_floor": 0.244366,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 3.15,
+      "worst_floor": 0.260105,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 2.45,
+      "worst_floor": 0.333872,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "rho_0.00": {
+      "k_eff": 3.5,
+      "worst_floor": 0.0707107,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 3.325,
+      "worst_floor": 0.0798298,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 3.15,
+      "worst_floor": 0.090125,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 2.45,
+      "worst_floor": 0.146409,
+      "worst_ceiling": 1.0
+     }
+    }
+   },
+   "K2 split-step allowed-looking multi-day dwell": {
+    "weak_r0.85": {
+     "rho_0.00": {
+      "k_eff": 3.0,
+      "worst_floor": 0.4913,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.85,
+      "worst_floor": 0.503424,
+      "worst_ceiling": 0.996576
+     },
+     "rho_0.10": {
+      "k_eff": 2.7,
+      "worst_floor": 0.515847,
+      "worst_ceiling": 0.984153
+     },
+     "rho_0.30": {
+      "k_eff": 2.1,
+      "worst_floor": 0.568682,
+      "worst_ceiling": 0.931318
+     }
+    },
+    "mid_r0.70": {
+     "rho_0.00": {
+      "k_eff": 3.0,
+      "worst_floor": 0.2744,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.85,
+      "worst_floor": 0.289481,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 2.7,
+      "worst_floor": 0.30539,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 2.1,
+      "worst_floor": 0.378265,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "rho_0.00": {
+      "k_eff": 3.0,
+      "worst_floor": 0.1,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.85,
+      "worst_floor": 0.110957,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 2.7,
+      "worst_floor": 0.123114,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 2.1,
+      "worst_floor": 0.186607,
+      "worst_ceiling": 1.0
+     }
+    }
+   },
+   "K3 supply-chain / firmware / day-one sleeper chip": {
+    "weak_r0.85": {
+     "rho_0.00": {
+      "k_eff": 2.5,
+      "worst_floor": 0.53289,
+      "worst_ceiling": 0.96711
+     },
+     "rho_0.05": {
+      "k_eff": 2.375,
+      "worst_floor": 0.543826,
+      "worst_ceiling": 0.956174
+     },
+     "rho_0.10": {
+      "k_eff": 2.25,
+      "worst_floor": 0.554987,
+      "worst_ceiling": 0.945013
+     },
+     "rho_0.30": {
+      "k_eff": 1.75,
+      "worst_floor": 0.601968,
+      "worst_ceiling": 0.898032
+     }
+    },
+    "mid_r0.70": {
+     "rho_0.00": {
+      "k_eff": 2.5,
+      "worst_floor": 0.327971,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.375,
+      "worst_floor": 0.342924,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 2.25,
+      "worst_floor": 0.358559,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 1.75,
+      "worst_floor": 0.42856,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "rho_0.00": {
+      "k_eff": 2.5,
+      "worst_floor": 0.141421,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.375,
+      "worst_floor": 0.154221,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 2.25,
+      "worst_floor": 0.168179,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 1.75,
+      "worst_floor": 0.237841,
+      "worst_ceiling": 1.0
+     }
+    }
+   },
+   "K4 timing / resource / 1-bit side-channel exfiltration": {
+    "weak_r0.85": {
+     "rho_0.00": {
+      "k_eff": 3.0,
+      "worst_floor": 0.4913,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.85,
+      "worst_floor": 0.503424,
+      "worst_ceiling": 0.996576
+     },
+     "rho_0.10": {
+      "k_eff": 2.7,
+      "worst_floor": 0.515847,
+      "worst_ceiling": 0.984153
+     },
+     "rho_0.30": {
+      "k_eff": 2.1,
+      "worst_floor": 0.568682,
+      "worst_ceiling": 0.931318
+     }
+    },
+    "mid_r0.70": {
+     "rho_0.00": {
+      "k_eff": 3.0,
+      "worst_floor": 0.2744,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.85,
+      "worst_floor": 0.289481,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 2.7,
+      "worst_floor": 0.30539,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 2.1,
+      "worst_floor": 0.378265,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "rho_0.00": {
+      "k_eff": 3.0,
+      "worst_floor": 0.1,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.85,
+      "worst_floor": 0.110957,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 2.7,
+      "worst_floor": 0.123114,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 2.1,
+      "worst_floor": 0.186607,
+      "worst_ceiling": 1.0
+     }
+    }
+   },
+   "K5 sub-22 s hand-off + attacker-triggered DoS shutoff hijack": {
+    "weak_r0.85": {
+     "rho_0.00": {
+      "k_eff": 3.0,
+      "worst_floor": 0.4913,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.85,
+      "worst_floor": 0.503424,
+      "worst_ceiling": 0.996576
+     },
+     "rho_0.10": {
+      "k_eff": 2.7,
+      "worst_floor": 0.515847,
+      "worst_ceiling": 0.984153
+     },
+     "rho_0.30": {
+      "k_eff": 2.1,
+      "worst_floor": 0.568682,
+      "worst_ceiling": 0.931318
+     }
+    },
+    "mid_r0.70": {
+     "rho_0.00": {
+      "k_eff": 3.0,
+      "worst_floor": 0.2744,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.85,
+      "worst_floor": 0.289481,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 2.7,
+      "worst_floor": 0.30539,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 2.1,
+      "worst_floor": 0.378265,
+      "worst_ceiling": 1.0
+     }
+    },
+    "strong_r0.50": {
+     "rho_0.00": {
+      "k_eff": 3.0,
+      "worst_floor": 0.1,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.05": {
+      "k_eff": 2.85,
+      "worst_floor": 0.110957,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.10": {
+      "k_eff": 2.7,
+      "worst_floor": 0.123114,
+      "worst_ceiling": 1.0
+     },
+     "rho_0.30": {
+      "k_eff": 2.1,
+      "worst_floor": 0.186607,
+      "worst_ceiling": 1.0
+     }
+    }
+   }
+  }
+ },
+ "K5-HANDOFF-RACE": {
+  "label": "MODELED (chance the hand-off finishes before containment; exponential shape ASSUMED, median 22 s PUBLISHED M-Trends 2026; response times ASSUMED)",
+  "human_response": {
+   "1_min": 0.848989,
+   "5_min": 0.999921,
+   "15_min": 1.0,
+   "60_min": 1.0
+  },
+  "bot_intercept": {
+   "1_s": 0.0310155,
+   "2_s": 0.0610691,
+   "5_s": 0.145752,
+   "10_s": 0.27026,
+   "22_s": 0.5
+  }
+ },
+ "K5-DOS-EXPOSURE": {
+  "label": "MODELED (fraction of live service lost per forced trigger; session counts ASSUMED)",
+  "cases": {
+   "global_shutoff": 1.0,
+   "jail_1_of_10_sessions": 0.1,
+   "jail_10_of_10_sessions": 1.0,
+   "jail_1_of_100_sessions": 0.01,
+   "jail_10_of_100_sessions": 0.1,
+   "jail_1_of_1000_sessions": 0.001,
+   "jail_10_of_1000_sessions": 0.01
+  }
+ },
+ "K4-CHAOS-CHANNEL": {
+  "label": "DERIVED/MODELED (Shannon BSC capacity; chaos jitter as bit-flip chance p ASSUMED; 1 bit/s TCSEC and 14 / 122 day dwell PUBLISHED)",
+  "cases": {
+   "crossover_0.00": {
+    "capacity_fraction": 1.0,
+    "bytes_1bps_14d": 151200.0,
+    "bytes_1bps_122d": 1317600.0
+   },
+   "crossover_0.10": {
+    "capacity_fraction": 0.531004,
+    "bytes_1bps_14d": 80287.9,
+    "bytes_1bps_122d": 699651.0
+   },
+   "crossover_0.20": {
+    "capacity_fraction": 0.278072,
+    "bytes_1bps_14d": 42044.5,
+    "bytes_1bps_122d": 366388.0
+   },
+   "crossover_0.30": {
+    "capacity_fraction": 0.118709,
+    "bytes_1bps_14d": 17948.8,
+    "bytes_1bps_122d": 156411.0
+   },
+   "crossover_0.40": {
+    "capacity_fraction": 0.0290494,
+    "bytes_1bps_14d": 4392.27,
+    "bytes_1bps_122d": 38275.5
+   },
+   "crossover_0.45": {
+    "capacity_fraction": 0.00722555,
+    "bytes_1bps_14d": 1092.5,
+    "bytes_1bps_122d": 9520.38
+   },
+   "crossover_0.49": {
+    "capacity_fraction": 0.000288558,
+    "bytes_1bps_14d": 43.63,
+    "bytes_1bps_122d": 380.204
+   }
+  }
+ },
+ "K4-SORTER-DETECT": {
+  "label": "MODELED (1-bit sorter catches the leak each day with chance d ASSUMED; geometric wait)",
+  "cases": {
+   "daily_detect_0.1__crossover_0.0": {
+    "mean_days_to_detect": 10.0,
+    "mean_bytes_leaked_1bps": 108000.0
+   },
+   "daily_detect_0.1__crossover_0.3": {
+    "mean_days_to_detect": 10.0,
+    "mean_bytes_leaked_1bps": 12820.6
+   },
+   "daily_detect_0.3__crossover_0.0": {
+    "mean_days_to_detect": 3.33333,
+    "mean_bytes_leaked_1bps": 36000.0
+   },
+   "daily_detect_0.3__crossover_0.3": {
+    "mean_days_to_detect": 3.33333,
+    "mean_bytes_leaked_1bps": 4273.53
+   },
+   "daily_detect_0.5__crossover_0.0": {
+    "mean_days_to_detect": 2.0,
+    "mean_bytes_leaked_1bps": 21600.0
+   },
+   "daily_detect_0.5__crossover_0.3": {
+    "mean_days_to_detect": 2.0,
+    "mean_bytes_leaked_1bps": 2564.12
+   },
+   "daily_detect_0.9__crossover_0.0": {
+    "mean_days_to_detect": 1.11111,
+    "mean_bytes_leaked_1bps": 12000.0
+   },
+   "daily_detect_0.9__crossover_0.3": {
+    "mean_days_to_detect": 1.11111,
+    "mean_bytes_leaked_1bps": 1424.51
+   }
+  }
+ },
+ "K2-SURPRISE-CHECK-HIT": {
+  "label": "DERIVED (Poisson surprise checks, mean cadence ASSUMED; dwell PUBLISHED)",
+  "chance_at_least_one_check_in_window": {
+   "every_1y__dwell_14d": 0.0376299,
+   "every_1y__dwell_122d": 0.284123,
+   "every_1y__dwell_393d": 0.659286,
+   "every_2y__dwell_14d": 0.0189954,
+   "every_2y__dwell_122d": 0.153905,
+   "every_2y__dwell_393d": 0.416293,
+   "every_3y__dwell_14d": 0.012704,
+   "every_3y__dwell_122d": 0.105433,
+   "every_3y__dwell_393d": 0.301559
+  },
+  "daily_check_note": "daily comparison checks land 14 / 122 / 393 times inside those windows (DERIVED)"
+ },
+ "K3-CUSTODY-COLLUSION": {
+  "label": "MODELED (c = share of compromised staff ASSUMED; k = chance two compromised people coordinate ASSUMED; checker catch 0.9 and covert-watcher catch 0 / 0.5 ASSUMED)",
+  "chance_tamper_survives_build": {
+   "c0.01__known_or_repeat_crews_k1.0__checker0.9__covert0.0__steps20": 0.0215757,
+   "c0.01__known_or_repeat_crews_k1.0__checker0.9__covert0.0__steps50": 0.0530696,
+   "c0.01__known_or_repeat_crews_k1.0__checker0.9__covert0.5__steps20": 0.0108437,
+   "c0.01__known_or_repeat_crews_k1.0__checker0.9__covert0.5__steps50": 0.0268893,
+   "c0.01__blind_fresh_crews_k0.1__checker0.9__covert0.0__steps20": 0.0198111,
+   "c0.01__blind_fresh_crews_k0.1__checker0.9__covert0.0__steps50": 0.0487944,
+   "c0.01__blind_fresh_crews_k0.1__checker0.9__covert0.5__steps20": 0.00995264,
+   "c0.01__blind_fresh_crews_k0.1__checker0.9__covert0.5__steps50": 0.0246962,
+   "c0.05__known_or_repeat_crews_k1.0__checker0.9__covert0.0__steps20": 0.135434,
+   "c0.05__known_or_repeat_crews_k1.0__checker0.9__covert0.0__steps50": 0.304984,
+   "c0.05__known_or_repeat_crews_k1.0__checker0.9__covert0.5__steps20": 0.0700568,
+   "c0.05__known_or_repeat_crews_k1.0__checker0.9__covert0.5__steps50": 0.166048,
+   "c0.05__blind_fresh_crews_k0.1__checker0.9__covert0.0__steps20": 0.0953895,
+   "c0.05__blind_fresh_crews_k0.1__checker0.9__covert0.0__steps50": 0.221687,
+   "c0.05__blind_fresh_crews_k0.1__checker0.9__covert0.5__steps20": 0.0488301,
+   "c0.05__blind_fresh_crews_k0.1__checker0.9__covert0.5__steps50": 0.117641
+  }
+ },
+ "FRICTION-2WAY": {
+  "label": "MODELED minutes per day spent on 2-way verification (action counts and seconds ASSUMED)",
+  "minutes_per_day": {
+   "actions50__verify2s": 1.66667,
+   "actions50__verify5s": 4.16667,
+   "actions50__verify10s": 8.33333,
+   "actions200__verify2s": 6.66667,
+   "actions200__verify5s": 16.6667,
+   "actions200__verify10s": 33.3333,
+   "actions1000__verify2s": 33.3333,
+   "actions1000__verify5s": 83.3333,
+   "actions1000__verify10s": 166.667
+  }
+ },
+ "FRICTION-1BIT-FALSE-LOCKDOWN": {
+  "label": "MODELED false lockdowns per day = bits per day x per-bit false-alarm chance (ASSUMED)",
+  "per_day": {
+   "1Mbps__perbit_fa_1e-09": 86.4,
+   "1Mbps__perbit_fa_1e-12": 0.0864,
+   "1Mbps__perbit_fa_1e-15": 8.64e-05,
+   "100Mbps__perbit_fa_1e-09": 8640.0,
+   "100Mbps__perbit_fa_1e-12": 8.64,
+   "100Mbps__perbit_fa_1e-15": 0.00864,
+   "1Gbps__perbit_fa_1e-09": 86400.0,
+   "1Gbps__perbit_fa_1e-12": 86.4,
+   "1Gbps__perbit_fa_1e-15": 0.0864,
+   "10Gbps__perbit_fa_1e-09": 864000.0,
+   "10Gbps__perbit_fa_1e-12": 864.0,
+   "10Gbps__perbit_fa_1e-15": 0.864
+  }
+ },
+ "STORAGE-1BIT-LOG": {
+  "label": "MODELED TB per day of 1-bit log tags (tag bits per data bit ASSUMED; decimal TB)",
+  "TB_per_day": {
+   "1Mbps__tag_bits_per_bit_1": 0.0108,
+   "1Mbps__tag_bits_per_bit_8": 0.0864,
+   "1Mbps__tag_bits_per_bit_32": 0.3456,
+   "100Mbps__tag_bits_per_bit_1": 1.08,
+   "100Mbps__tag_bits_per_bit_8": 8.64,
+   "100Mbps__tag_bits_per_bit_32": 34.56,
+   "1Gbps__tag_bits_per_bit_1": 10.8,
+   "1Gbps__tag_bits_per_bit_8": 86.4,
+   "1Gbps__tag_bits_per_bit_32": 345.6,
+   "10Gbps__tag_bits_per_bit_1": 108.0,
+   "10Gbps__tag_bits_per_bit_8": 864.0,
+   "10Gbps__tag_bits_per_bit_32": 3456.0
+  }
+ },
+ "LATENCY-CLOUDTEMP": {
+  "label": "MODELED seconds per day added by cloud-temp staging (added ms per action and action counts ASSUMED)",
+  "seconds_per_day": {
+   "added5ms__actions200": 1.0,
+   "added5ms__actions1000": 5.0,
+   "added5ms__actions10000": 50.0,
+   "added20ms__actions200": 4.0,
+   "added20ms__actions1000": 20.0,
+   "added20ms__actions10000": 200.0,
+   "added50ms__actions200": 10.0,
+   "added50ms__actions1000": 50.0,
+   "added50ms__actions10000": 500.0,
+   "added150ms__actions200": 30.0,
+   "added150ms__actions1000": 150.0,
+   "added150ms__actions10000": 1500.0
+  }
+ },
+ "_rules": {
+  "claim_text": false,
+  "catch_rates_claimed": false,
+  "red_teamed": false,
+  "weapon_numbers": 0,
+  "nuclear_numbers": 0,
+  "personal_info": false
+ }
+}

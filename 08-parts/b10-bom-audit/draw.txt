@@ -1,0 +1,1369 @@
+Sheet 1 of 20
+
+100
+
+HOLDGATE + PER-LANE CARRY TENSOR MATH ENGINE
+102
+
+COMPATIBILITY-BRIDGING GPU FRONT-DOOR INTERFACE
+(Phased Migration Layer / Workload Dispatch)
+
+104
+DYNAMIC BLOCK SCALE-DOWN GATE
+Scale tile inputs A, B into tight low-bit range (4-bit / 8-bit)
+
+118
+
+106
+FUSED MAC
+LANE 1
+Fused (+, *)
+
+108
+
+LOW-BIT
+ACCUMULATOR
+REGISTER
+
+FUSED MAC
+LANE 2
+Fused (+, *)
+
+FUSED MAC
+LANE N
+Fused (+, *)
+
+LOW-BIT
+ACCUMULATOR
+REGISTER
+
+LOW-BIT
+ACCUMULATOR
+REGISTER
+
+110
+PER-LANE T=1
+RESIDUAL-CARRY
+BUCKET
+
+PER-LANE T=1
+RESIDUAL-CARRY
+BUCKET
+
+PER-LANE T=1
+RESIDUAL-CARRY
+BUCKET
+
+RECIPROCAL-MULT
+& SIGNED-ADD
+GATE (1/x, -y)
+
+114
+EARLY-EXIT
+HOLDGATE &
+DYNAMIC RESCALE
+BRANCH
+(d = 16, 32, 48)
+
+112
+T=1 Quantum
+Feedback Loop
+
+116
+END HOLDGATE EXACT FLUSH / GRID-FLUSH & DYNAMIC BOOST UNIT
+Flushes residual bucket (acc + bucket -> 0.000000 drift vs quant exact) & applies scale boost (sa * sb)
+
+FIG. 1
+
+
+Sheet 2 of 20
+
+EARLY-EXIT HOLDGATE RESCALING & CONSERVATION FLOW
+200
+
+INPUT MATRIX TILE BLOCK (A, B)
+FP16 / FP32 / BF16 Source Values
+
+BLOCK MAX-ABS SCALE EXTRACTOR
+Compute sa = max|A|, sb = max|B|
+
+202
+
+204
+SCALED LOW-BIT MAC STREAM
+Stream fused MACs at 4-bit or 8-bit width
+
+206
+INTERMEDIATE REMAINDER EXTRACTOR
+rem = raw - quant(raw); bucket += rem
+
+210
+EARLY-EXIT DEPTH
+TRIGGER
+Exit at d in {16, 32, 48}
+or Full Depth d = 64
+
+208
+THRESHOLD COMPARATOR (T = 1)
+If |bucket| >= T*step: release quantum
+to accumulator & subtract from bucket
+
+212
+EXACT HOLDGATE RESIDUAL FLUSH (OR LOW-BIT GRID FLUSH)
+out_scaled = acc + bucket (Exact Conservation: sum(out) = sum(exact_q))
+
+214
+DYNAMIC SCALE-BOOST OUTPUT STAGE
+out = out_scaled * (sa * sb) -> Restored Full Dynamic Range
+
+216
+OPTIONAL SECONDARY EMBODIMENTS (RETAINED FOR BREADTH)
+Pooled Cross-Lane Bucket | Rotating Collector Tray | 1->64x->1 Precision Pyramid
+
+FIG. 2
+
+
+Sheet 3 of 20
+
+3D COMPUTE CUBE (X x Y x Z) & OPTICAL-SILICON-EDGE CO-DESIGN
+
+300
+3D Cube
+(16x16x10 /
+14x14x14)
+
+308
+
+Y-AXIS: FUSED TOLLS (304)
+
+Distributed Z-Layer
+Cooling Channels
+
+Z-AXIS: PRECISION /
+WAVELENGTH (306)
+X-AXIS: PARALLEL STREAMING LANES (302)
+
+HYBRID OPTICAL-CRYSTAL + BONDED-SILICON-EDGE CO-DESIGN
+
+310
+OPTICAL-CRYSTAL
+CORE ARRAY
+Multi-Wavelength Linear
+Matrix-Vector Routing
+(Prism Reflective Coatings)
+
+312
+O-E-O Edge
+(22-65 ps)
+
+BONDED-SILICON-EDGE
+HOLDGATE & T=1 CARRY
+REGISTER STRIP
+Exact Flush & Scale Boost
+(15-28 ps Silicon Flush)
+
+314
+DETERMINISTIC HARDWARE-ROUTED IDENTITY & LOW-HEAT SWITCHING FABRIC
+Color-Binning / Deterministic Lane Addressing + Distributed Cooling Manifold Tie-In
+
+FIG. 3
+
+
+Sheet 4 of 20
+
+CERAMIC-HEX (r = 10 mm) TUBE-FOAM SANDWICH PANEL (CROSS-SECTION)
+400
+
+402
+10mm-Radius Hex
+Ceramic Tiles (3-4mm)
+
+404
+Flexible Seam Matrix
+PRE-MOUNTED FLEXIBLE BRAIDED CARRIER SHEET
+
+406
+Braided Carrier Sheet
+
+408
+Roll-Packed Braided
+Basalt/SiO2 Tubes
+
+410
+Closed-Cell Buoyancy
+Foam & Resin Fill
+
+GALVANIC-ISOLATION RESIN / BASALT BARRIER LAYER
+
+412
+Galvanic Barrier
+
+THIN DUCTILE BACKING SHEET
+1.0-1.5mm A36 | 1.5-2.0mm 5083 Al | 4mm E-Glass/VE
+
+OPTIONAL DIAGNOSTIC /
+IDENTITY TIE-IN MODULE
+(GEM / HyperID Sensor Bus)
+
+416
+
+FIG. 4
+
+414
+Ductile Backing
+(Steel / Marine Al)
+
+
+Sheet 5 of 20
+
+CURVED HULL / ENCLOSURE BENDING KINEMATICS & HEX PLAN VIEW
+
+500
+
+PLAN VIEW: PRE-MOUNTED 10 mm-RADIUS HEX CERAMIC CARRIER SHEET
+
+504
+1.5 mm Compliant
+Elastomeric Seam
+
+502
+20 mm Width
+(r = 10 mm)
+
+CURVED SECTION BENDING KINEMATICS (R_min = 1.29 - 1.83 m)
+POINT-HIT LOAD
+
+508
+506
+
+Seam Articulation
+(Zero Tile Fracture)
+
+Curved Panel
+Cross-Section
+
+R_min (Curved Hull / Enclosure)
+
+510
+Ductile Backing
+Load Spreading
+
+CIVILIAN DEPLOYMENT ENVELOPE (BUOYANT: 646 - 874 kg/m^3)
+Curved Marine Hulls | EV Battery Pans | Fire/Impact-Resistant Compute Enclosures
+
+FIG. 5
+
+512
+
+
+Sheet 6 of 20
+
+POWER-GATED CONGESTION-TRIGGERED OVERFLOW LANE (INTEGRATED)
+600
+604
+INPUT QUEUE BUFFER & HOLDGATE CONGESTION MONITOR
+Tracks real-time queue depth Q against hysteresis watermarks
+
+606
+612
+
+HYSTERESIS
+WATERMARK CTRL
+Q >= HI_WM -> WAKE
+Q <= LO_WM -> SLEEP
+
+CONGESTION DIVERTER GATE
+Routes burst overflow to shoulder lanes during jams
+
+602
+
+ALWAYS-ACTIVE
+PRIMARY STRAIGHT
+TENSOR LANES
+(Base Lanes 1..M)
+Nominal Traffic
+100% Duty
+
+610
+
+VDD
+
+POWER-GATING
+SUPPLY SWITCH
+(Zero Idle Leakage
+When OFF)
+
+608
+
+SEGMENTED
+OUTWARD-WIDENING
+OVERFLOW
+SHOULDER LANES
+(Power-Gated OFF
+Except in Jams)
+
+614
+COMBINED DRAIN OUTPUT TO HOLDGATE FLUSH & BOOST UNIT
+0 Dropped Ops Across Worst/Middle/Best Bursts | 11.49% - 27.34% Static Power Saved vs Wide
+
+FIG. 6
+
+
+Sheet 7 of 20
+
+SANDWICHED HETEROGENEOUS LANE TRIAD, IN-ROAD SENSOR & INVERSE PATH BALANCING
+700
+MIXED-SCALE INPUT OPERAND STREAM
+Fast Small (1x/2x) | Sub-1 Fractional (< 1, AI Weights/Gradients) | Wide-Bit (512b / 1024b+)
+
+IN-ROAD INLINE MAGNITUDE /
+LEADING-ZERO SENSOR
+(Embedded in Wire - Zero Booth Stall)
+
+704
+
+WHOLE-LANE DYNAMIC
+MODE-SWITCH FABRIC
+(1-Cycle Flip: Fast / Sub-1 / Wide)
+
+708
+
+SPLIT-SIDE HOLDGATE
+Residual Carry & Scale
+Capture at Y-Split
+
+LIGHTWEIGHT Y-SPLIT LANE FILTER & ROUTER
+Steers Operands to Adjacent Triad Lane (Max 1 Lateral Hop)
+
+712
+
+714
+
+1-HOP
+
+FAST SMALL LANE
+(1x / 2x Narrow)
+LONGER PHYSICAL
+ROUTING PATH
+(L = 9.0 mm)
+
+SUB-1 FRACTIONAL
+LANE (< 1, Q1.15/23)
+SANDWICHED
+(1-Hop to Fast & Wide)
+MID PATH (7.5 mm)
+
+702
+
+706
+
+710
+
+716
+WIDE-BIT LANE
+(512b / 1024b+)
+1-HOP
+
+SHORTEST PATH
+(L = 2.0 - 3.5 mm)
+-80% Wide Wire Energy
+
+Shift/Add/Mul ONLY
+(Zero HW Dividers)
+
+Low Capacitance
+Aligns Arrival Skew
+
+Short direct bus
+minimizes RC delay
+& switching pJ
+
+718
+DOUBLED MERGE-SIDE HOLDGATE RECONCILER & EXACT FLUSH OUTPUT
+Reconciles Split + Merge Residuals | 0.000000 Flushed Sum Drift | 16.16 ps Arrival Skew (-94.2%)
+Standalone Deployable OR Integrable with Parts I-III & 64/205,094
+
+FIG. 7
+
+
+Sheet 8 of 20
+
+COLLATZ-GUIDED CHUNKED PREFIX TABLE SCALE-FOLDER & EXACT RECOVERY PIPELINE
+800
+802
+WIDE-BIT (512b / 1024b+) OR SHIFT-BOOSTED SUB-1 INPUT WORD
+Sub-1 Fractions Boosted via Left-Shift (<< k, Zero Hardware Division)
+
+CHUNK SPLITTER
+n = q * 2^k + r
+(k = 8-bit or 16-bit LSB Chunk)
+
+804
+
+r
+
+q
+
+CHUNKED PREFIX LUT SRAM
+8-bit: 256 Entries (~1.5 KB)
+16-bit: 65,536 Entries (~384 KB)
+
+806
+
+(c_odd, b_r, trace)
+
+808
+SHIFT-ADD / MULTIPLY-ONLY COLLATZ AFFINE FOLD ENGINE
+Executes k Compressed Steps per Lookup: T^k(n) = (3^c_odd * q) + b_r
+Folds 512b -> <=64b Regime in ~127 Chunks (16-bit LUT) | Zero Dividers
+
+COMPACT 1-BIT-PER-STEP
+PARITY / BRANCH TRACE BUFFER
+0 = Even (n>>1) | 1 = Odd ((3n+1)>>1)
+Eliminates Many-to-One Lossiness
+
+810
+
+HOLDGATE RESIDUAL & EXACT
+VALUE SIDE-CHANNEL
+Preserves Sub-1 Rounding Leftovers
+& Exact Scale-Jump Context
+
+812
+
+814
+EXACT BIDIRECTIONAL UNFOLD / INVERSE RECONSTRUCTOR
+Replays Parity Trace in Reverse: bit 0 -> (n << 1) | bit 1 -> ((2n - 1) / 3 exact)
+Verified 0.000000 Error on 73/73 Integers (up to 1024b) & 200/200 Sub-1 Fractions
+
+816
+MULTI-OPTION CIVILIAN TIER C / TIER M / TIER P DEPLOYMENT ENVELOPE
+Tier C (Commercial): 8-bit LUT (256-entry) | Edge/GPU Triad (512b) | Fixed-Ratio Inverse Paths
+Tier M (Industrial/Mid): 16-bit LUT (65k-entry) | 1024b+ Triad | In-Road Sensor + Overflow Shoulder
+Tier P (Private/Top-End): Multi-Bank Chained LUT + 3D Cube Integration + Optical-Edge HoldGate
+
+FIG. 8
+
+
+Sheet 9 of 20
+
+EVERY-LANE INTERLEAVED SUB-1 ROUNDING FABRIC & PRIME-STRIDE CLUSTER PACKING
+900
+
+902
+
+904
+
+EVERY-LANE INTERLEAVED LAYOUT: ... | [LANE] | [SUB-1 Y-SPLIT] | [LANE] | [SUB-1 Y-SPLIT] | ...
+
+FAST
+1x/2x
+
+SUB-1
+ROUND
+
+WIDE
+512b+
+
+SUB-1
+ROUND
+
+FAST
+1x/2x
+
+SUB-1
+ROUND
+
+WIDE
+512b+
+
+SUB-1
+ROUND
+
+LANE
+
+Y-SPLIT
+
+LANE
+
+Y-SPLIT
+
+LANE
+
+Y-SPLIT
+
+LANE
+
+Y-SPLIT
+
+Y-SPLIT ROUTING OF SUB-1 OPERANDS AND ROUNDING LEFTOVERS TO ADJACENT SUB-1 LANE
+
+TRIAD OPTION (FIG. 7): [FAST] | [SUB-1] | [WIDE] - 1 SUB-1 PER 2 PRIMARY LANES
+EVERY-LANE OPTION (902): 1 SUB-1 PER PRIMARY LANE (+33% LANES, LOWER SUB-1 QUEUE WAIT)
+SELECTABLE PER TIER; BOTH KEEP HOLDGATE EXACT RELEASE
+
+COLLATZ
+COMPRESS
+(CHUNKED
+PREFIX LUT)
+
+908
+
+910
+
+CLUSTER
+PACKER
+(GROUPS FOLDED
+WORDS + TRACE)
+
+PRIME-STRIDE
+BANK ARRAY
+(17 / 31 / 61
+BANKS)
+
+912
+
+HOLDGATE
+EXACT
+RELEASE
+(0 ERROR)
+
+916
+MULTIPLE-OF-4 ALIGNMENT
+(MOBIUS mu = 0 SUBSET)
+Optional <<2 pre-pad or round-up;
+pad bits stored for exact undo
+
+906
+
+914
+
+918
+CHUNK WINDOW SCHEDULER
+Fixed 8/16-bit (default) or
+Fibonacci 8/13/21 windows
+(optional; table-size tradeoff)
+
+920
+STANDALONE PART IV OR INTEGRATED WITH PARTS I-III AND 64/205,094
+Tier C / Tier M / Tier P options select triad or every-lane layout,
+power-of-2 or prime bank counts, and fixed or Fibonacci chunk windows
+
+FIG. 9
+
+
+Sheet 10 of 20
+
+3D CONICAL SPREAD-ENTRY, SCALED 3D INTERSECTING-X HUB & W-OVERLAY
+1000
+1002
+
+LOGICAL SOFTWARE FRONT DOOR
+(Universal Chip Translator Entry)
+
+1004
+3D Cone
+Spread
+
+OUTWARD-AND-FORWARD 3D CONICAL SPREAD-ENTRY
+Replaces Flat 90-deg T-Bus | Balanced Radial Entry into 3D Clusters
+
+1010
+1006
+
+Upright
+X-Plane
+
+LEVEL-1 3D INTERSECTING-X HUB
+Flat 45-deg X + Upright 90-deg X
+8 Top Spokes (Cut from 128)
+2-Plane (8-Dir) / 3-Plane (12-Dir)
+
+1008
+
+L2 X-HUB #1
+45-deg Balanced
+0.0 ps Local Skew
+
+L2 X-HUB #2
+45-deg Balanced
+0.0 ps Local Skew
+
+L2 X-HUB #3
+45-deg Balanced
+0.0 ps Local Skew
+
+L2 X-HUB #4
+45-deg Balanced
+0.0 ps Local Skew
+
+ENDPOINT-COL
+VIA LANDINGS
+(No Hub Overflow)
+
+ENDPOINT-COL
+VIA LANDINGS
+(No Hub Overflow)
+
+ENDPOINT-COL
+VIA LANDINGS
+(No Hub Overflow)
+
+ENDPOINT-COL
+VIA LANDINGS
+(No Hub Overflow)
+
+1012
+
+1018
+DIAGONAL-CAPABLE INTERPOSER / PACKAGE METAL ROUTING LAYER (45-deg)
+
+1014
+GLOBAL W-OVERLAY SYNC
+Serpentine Delay Matcher
+0.0 ps Global Skew | -28.7% to -29.8%
+Modeled Wire Energy vs Full H-Tree
+
+1016
+2-ZONE W-OVERLAY SYNC
+Two Staggered Sync Waves (0.0 ps/Zone)
+-42.5% to -44.2% Modeled Energy
+vs Full Balanced H-Tree
+
+FIG. 10
+
+
+Sheet 11 of 20
+
+MODULAR GEOMETRIC ROUTING LIBRARY & POWER-GATED D/P FAULT-BYPASS LOOPS
+1100
+1102
+
+1104
+
+X / MINI-H ZERO-SKEW
+HUB CELL
+45-deg X cuts wire ~29%
+vs H at 0.0 ps skew
+
+1106
+
+V-SLICE FORWARD
+CONICAL BRANCH
+Shortest direct path
+(1.08 mm; lowest energy)
+
+K-TAP STRAIGHT TRUNK
++ ANGLED SIDE TAPS
+Fast lane untouched;
+taps Sub-1 & Wide 512b+
+
+1108
+Y-SPLIT 120-DEGREE HEX BRANCH
+Matches Hex Clusters (0.0 ps Skew)
+Low Signal Reflection vs 90-deg Bends
+Splits Sub-1 Rounding & Wide 512b+ Lanes
+
+1110
+F / E MULTI-TAP PARALLEL COMB
+Stacks Fast + Sub-1 + Wide Parallel Lanes
+Paired with W-Meander or HoldGate Fence
+to Align Down-Spine Tap Arrival
+
+POWER-GATED D / P FAULT-BYPASS & THERMAL-AVOIDANCE RETRY ARCHITECTURE
+
+1118
+DIRECT NORMAL-TRAFFIC FAST PATH (DEFAULT ACTIVE)
+D/P Loops Power-Gated OFF in Normal Traffic (+0.5% Delay, ~1% Energy Overhead)
+
+1116
+FAULT / THERMAL HOTSPOT /
+STALL DETECTOR & SLEEP-GATE
+Wakes D or P Loop Only on Event
+
+1112
+POWER-GATED D-LOOP
+(Dual-Path Fault-Bypass Ring)
+~1 Cycle Faster than P-Loop
+Delivery: 96.84-98.64% -> 99.99-100%
+Hotspot Wait: 27.65 -> 4.15 Cycles
+
+1114
+POWER-GATED P-LOOP
+(Stem + HoldGate Retry Return Loop)
+Re-injects Stalled/Errored Packets
+Through Synchronized HoldGate Fence
+Zero Static Burn When Healthy
+
+FIG. 11
+
+
+Sheet 12 of 20
+
+ZERO-CYCLE LOOKAHEAD MORPHING UNIVERSAL HUB EXITS
+1200
+1202
+
+1204
+ZERO-CYCLE LOOKAHEAD
+PRE-SWITCH CONTROLLER
+(Prevents 1-Cycle Stall Collapse
+from 98.47% Down to 68.91%)
+
+UPSTREAM PACKET HEADER /
+HOLDGATE WIDTH-TAG EXTRACTOR
+(1-Cycle-Ahead Lookahead Signal)
+
+1208
+LOCAL PASS-GATE GANGING SWITCH FABRIC (3 ps Mux Overhead, 2% Switch Energy)
+Pre-configures Micro-Slice Connectivity 1 Cycle Before Packet Arrival
+
+1206
+
+FINE-GRAINED NARROW MICRO-SLICE BANK (8 x 64-BIT SLICES AT EACH HUB EXIT)
+
+S0
+
+S1
+
+S2
+
+S3
+
+S4
+
+S5
+
+S6
+
+S7
+
+64b
+
+64b
+
+64b
+
+64b
+
+64b
+
+64b
+
+64b
+
+64b
+
+1210
+SUB-1 FRACTIONAL
+ACTIVE MODE
+1 Narrow Slice Lit
+(S0 Only; S1-S7
+Power-Gated OFF)
+
+1212
+STANDARD 1x / 2x
+ACTIVE MODE
+Medium Ganged
+Group (e.g., S0-S3
+= 256-bit Exit)
+
+1214
+WIDE 512b+ BURST
+ACTIVE MODE
+Full Bank Ganged
+(S0-S7 = 512b+
+Universal Wide)
+
+1216
+DOWNSTREAM UNIVERSAL ADAPTIVE LANE INTERFACE
+Modeled Gain vs Fixed 256b Exits: 98.47% vs 97.60% Bits Delivered |
+-34.5% Mean Wait (49.0 vs 74.9 Cycles) | -19.0% Powered Slice-Cycles (0.810x)
+
+FIG. 12
+
+
+Sheet 13 of 20
+
+HOLLOW-HEX 3D STACK, CERAMIC EDGE FRAME & 8-DOOR HOLDGATE EXIT BAY
+1300
+1302
+Hollow-Hex
+Cluster
+
+1310
+Thin Ceramic Edge Frame
+(AlN / SiC / Si3N4)
+
+L2
+
+L3
+
+L1
+
+1312
+Lateral Heat-Spreading
+& CTE-Matching Contact
+
+HOLLOW
+CORE
+
+L4
+
+L6
+
+1304
+Central Hollow Core
+(Cooling / Optical / Solid Opt)
+
+L5
+
+1306
+Door-to-Door Pairings
+(Cache / Reg / Optical)
+
+1308
+PURE SILICON STACKED LOGIC DIES (HBM-STYLE SOLID STACK) OR
+OPTICAL-CRYSTAL ALL-IN-ONE CORE WITH BONDED SILICON EDGE
+
+1314
+
+8-DOOR HOLDGATE RAPID-FIRE EXIT BAY (8 PARALLEL DOORS OR UNIFIED WIDE DOOR)
+
+1316
+
+SYNCHRONIZED HOLDGATE EXIT FENCE (RAPID-FIRE BURST RELEASE)
+
+D1
+
+D2
+
+D3
+
+D4
+
+D5
+
+D6
+
+D7
+
+D8
+
+EXIT
+
+EXIT
+
+EXIT
+
+EXIT
+
+EXIT
+
+EXIT
+
+EXIT
+
+EXIT
+
+1318
+HIGH-THROUGHPUT BURST OUTPUT BUS / INTERCONNECT BRIDGE
+Standalone Part V or Integrated with Parts I-IV & 64/205,094 Compatibility Platform
+
+FIG. 13
+
+
+Sheet 14 of 20
+
+1400
+
+FULL-SPECTRUM HARDWARE/SOFTWARE SECURITY & HOLDGATE QUARANTINE ARCHITECTURE
+
+1402
+HIGH-SALIENCE ENTRY / EXIT
+INTEGRITY & TRAP MARKERS
+(Inbound + Outbound Stamping)
+
+1406
+DECOY / CANARY DOORS,
+CANARY LANES & TARPITS
+(Zero Legit Traffic;
+Rotate & Fade; Allow-List)
+
+1404
+UPSTREAM-HEAVY TRACE ENGINE
+Dense Sampling Near Source Hops,
+Lighter Downstream to Cap Overhead
+
+1408
+COLLATZ REMAINDERSWITCHED STATE GATE
+(Challenge-Response &
+Tamper State-Trap)
+
+1410
+O(1) MOVING-TARGET
+SLOT / LANE REMAPPER
+(Keyed Epoch Indirection;
+Finite Anti-Exhaustion Cap)
+
+1412
+ZERO-CYCLE LOOKAHEAD MORPHING-EXIT PERMISSION & WIDTH ENFORCER
+1-Cycle-Ahead Header/HoldGate Tag Gates Slice Width, Legitimate Allow-List,
+and Per-Domain Isolation Before Packet Reaches Exit Micro-Slices
+
+1414
+VERIFIED COMPUTE FABRIC
+(Parts I-V HoldGate Tensor Lanes,
+3D Conical Spread-Entry &
+Scaled Intersecting-X Hub)
+Modeled Normal Overhead: +2.9% Lat
+
+1416
+HOLDGATE D/P QUARANTINE
+& ISOLATED INTAKE LOOP
+(Power-Gated Bypass / Containment
+on Probe, Fault, or State-Trap;
+99.48% Probe / 98.94% Tamper Det.)
+
+1418
+UNNEEDED-BIT BOUNCE-BACK, DIVERSION & ZERO-LEAKAGE REGISTER SCRUBBER
+Returns/Diverts Leftover Non-Sensitive Bits for Reuse While Deterministically Zeroing
+Quarantined or Cross-Domain Registers on Cutover or Anomaly Exit
+
+FIG. 14
+
+
+Sheet 15 of 20
+
+1500
+
+UNIFIED NATIVE/HYBRID CUDA BRIDGE & SCALABLE N-PLANE CUT-OFF FALLBACK
+
+1502
+DIRECT NATIVE CUDA
+KERNEL EXECUTION PATH
+(Native Warp/Thread Dispatch)
+
+1504
+CUDA-TO-TPU/GPU/XPU
+HYBRID TRANSLATOR PATH
+(PTX/IR Retargeting Bridge, 64/205,094)
+
+1506
+UNIFIED RUNTIME DISPATCH & SECURITY INTEGRITY BRIDGE
+Maps Native & Translated Kernels into Sandwiched Sub-1/Wide Lanes, 3D Conical Entry,
+Scaled X-Hub & Zero-Cycle Morphing Exits with Collatz/Marker Verification
+
+HARDWARE HOLDGATE CUT-OFF ISOLATION BAR (PHYSICAL/LOGICAL SEVERANCE)
+
+SCALABLE N-PLANE INDEPENDENT CUT-OFF RUNTIME FALLBACK DOMAINS (N = 2..6+)
+
+1512
+FALLBACK PLANE 1
+(Severed from Host
+Vendor & Primary
+Translated Runtime)
+
+1514
+FALLBACK PLANE 2
+(Independent PowerGated Standby;
+Zero Shared State)
+
+1508
+
+1510
+1516
+
+FALLBACK PLANE N
+(Scalable N=3-4 Sweet
+Spot: 99.85%-99.92%
+Modeled Survival)
+
+Mutual Hardware Cut-Off Between All Sibling Planes | O(log N) HoldGate Failover (3-5 Cycles)
+
+1518
+TARGET 3D CONICAL X-HUB, MORPHING-EXIT & HOLDGATE TENSOR STACK
+Continuous Uncompromised Execution for Critical & Security Workloads
+Upon Host CUDA or Primary Translator Fault, Stall, or Intrusion Detection
+
+FIG. 15
+
+
+Sheet 16 of 20
+
+1600
+
+GEM-SILICON HYBRID SUBSTRATE STACK & ADAPTIVE-STIFFNESS CHIPLET PACKAGE
+
+1602
+
+A. GEM-SILICON HYBRID COMPUTE SUBSTRATE (CROSS-SECTION)
+
+THINNED ACTIVE CMOS / SiC / GaN
+TENSOR CHIPLETS (20-50 um)
+
+1604
+
+SIDE / TOP COLD-PLATE &
+CERAMIC EDGE FRAME SPREADER
+
+1606
+
+1608
+
+CTE-MATCHED BUFFER & LOW-R_INT BONDING INTERFACE LAYER
+
+1610
+PASSIVE GEM / CRYSTAL SUBSTRATE & HEAT-SPREADING INTERPOSER CORE
+Tier Options: (1) Synthetic Diamond-on-Si / Diamond-Core (k ~ 1,800 W/mK, dT=3.26 K);
+(2) 4H-SiC Hybrid (k ~ 420 W/mK, 3 MV/cm, dT=3.64 K);
+(3) Sapphire / SOS (Low Parasitic Cap, RF/Rad Isolation);
+(4) Optical-Crystal / Quartz Core + Bonded Silicon Logic Edge (Side/Top Cooled)
+
+1612
+
+B. ADAPTIVE-STIFFNESS (HARDEN / SOFTEN) FLEXIBLE-TO-RIGID PACKAGE
+
+1614
+RIGID CHIPLET
+ISLAND A (25 um)
+Si / Gem-Si
+
+SERPENTINE /
+W-OVERLAY
+FLEXIBLE TRACES
+
+1616
+
+RIGID CHIPLET
+ISLAND B (25 um)
+Si / Gem-Si
+
+1618
+SWITCHABLE-MODULUS VARIABLE-STIFFNESS INTERPOSER FRAME / RIBS
+Soft State (E ~ 2-18 MPa, Safe Macro Bend R ~ 6-9 mm) <-> Hard Locked State (E ~ 2.4-9.2 GPa)
+Option 1: Shape-Memory Polymer (SMP, 200x switch, T_trig ~ 65 C)
+Option 2: Dynamic-Covalent Vitrimer (178x switch, self-healing > 110 C)
+Option 3: TPE + LMPA Field's Metal (2,044x, 62 C) or Ga-In Microchannels (2,400x, 29.8 C)
+
+FIG. 16
+
+
+Sheet 17 of 20
+
+1700
+
+PART VII: SYLDRUN MULTI-CUDA N-PLANE INDEPENDENT CUT-OFF FALLBACK & CONTROL LAYER
+
+1702
+SYLDRUN CONTROL-LAYER ORCHESTRATOR (NON-SECRET ARCHITECTURE)
+Thermal/Cooling Scheduler | Fault/Stall Quarantine | Power-Gated Lane Morphing
+HoldGate Sync | Dual Native/Hybrid Dispatch | Fail-Closed Fallback Supervisor
+
+DIRECT NATIVE CUDA
+DISPATCH PLANE
+(Native Warp / Kernel Path;
+Zero Translation Overhead)
+
+1704
+
+CUDA-TO-TPU / GPU / XPU
+HYBRID TRANSLATOR PLANE
+(PTX / IR Retargeting Path;
+Compatible w/ 64/205,094)
+
+1706
+
+1708
+HARDWARE HOLDGATE PHYSICAL & LOGICAL CUT-OFF ISOLATION BAR
+Severs Fallback Planes from Host Vendor CUDA & Primary Replacement CUDA (Zero Shared State)
+
+SCALABLE N-PLANE INDEPENDENT CUT-OFF MULTI-CUDA FALLBACK FABRIC (N = 2..6+)
+
+1712
+
+1710
+1714
+
+INDEPENDENT CUT-OFF
+CUDA PLANE #1
+(Physically Isolated Standby;
+Zero Shared Mutable Memory;
+Severed from Host & Primary)
+
+INDEPENDENT CUT-OFF
+CUDA PLANES #2 .. #N
+(Mutually Severed Sibling Planes;
+Modeled Sweet Spots: N=3 C/M
+99.845% | N=4 M/P 99.921%)
+
+1716
+O(log N) HOLDGATE FAILOVER MUX & ATTESTATION SWITCH
+Deterministic 3-5 Cycle Cutover on Primary Fault or Compromise | Fail-Closed Arbiter
+
+1718
+CROSS-STACK TARGET INTERFACE TO PARTS I-VI COMPUTE & SUBSTRATE FABRIC
+HoldGate Per-Lane Carry Engine (100) | Sandwiched & Sub-Level Rounding Underlanes (700)
+3D Conical Entry & Scaled Intersecting-X Hub (1000) | Zero-Cycle Morphing Exits (1200)
+Hollow-Hex Ceramic Stack (1300) | Gem-Silicon & Adaptive-Stiffness Substrates (1600)
+
+FIG. 17
+
+
+Sheet 18 of 20
+
+1800
+
+PART VII: SYLDRUN NON-SECRET SAFETY, DECEPTION, FORMAL POLICY & QUARANTINE
+
+1802
+HIGH-SALIENCE ENTRY / EXIT
+INTEGRITY TRAP MARKERS
+(Inbound & Outbound Kernel /
+Packet Boundary Stamping)
+
+1804
+BIDIRECTIONAL UPSTREAM &
+DOWNSTREAM ADAPTIVE TRACE
+DENSITY SAMPLER
+(Ingress + Egress Hops Logged)
+
+1806
+
+1808
+REMAINDER-SWITCHED
+GENERALIZED COLLATZ
+STATE-TRANSITION VERIFIER
+(Deterministic Integrity Gate)
+
+ZERO-LEGITIMATE-USE DECOY
+DOORS, CANARY LANES & TARPITS
++ OWNER-PERIMETER CLONES,
+SHADOWS, SENTINEL BOTS & REPLICAS
+
+1810
+
+1812
+FORMALLY VERIFIED FAIL-CLOSED
+SAFETY POLICY ENFORCER
+(Machine-Checked Lean Invariants;
+Owner-Authorized Control Link;
+No Self-Propagation)
+
+HILBERT'S HOTEL DYNAMIC
+O(1) SLOT-REMAPPING
+MOVING-TARGET DEFENSE
+(Per-Epoch Address/Slot Shift)
+
+1814
+UNNEEDED-BIT BOUNCE-BACK,
+DIVERSION & ZERO-LEAKAGE
+REGISTER SCRUBBER
+(Immediate Residue Zeroization)
+
+1816
+ONE-WAY HARDWARE HOLDGATE
+QUARANTINE & POWER-GATED
+D/P BYPASS ISOLATION LOOP
+(Containment w/o Normal Stall)
+
+1818
+
+SYLDRUN PROTECTED 3D CONICAL / INTERSECTING-X HUB / HOLLOW-HEX ENVELOPE
+Healthy Allow-Listed Lanes Proceed at Full Speed via Direct Paths & Sub-Level Underlanes
+Anomalous Probes/Tampers Diverted One-Way into Quarantine (1816) + Zero-Leakage Scrub (1814)
+Modeled Stack Telemetry (First-Order): 99.48% Probe Det. | 98.94% Tamper Det. | 98.85% Containment
+0.00% Allow-Listed False Positives | +2.9% Latency / +3.8% Energy Overhead | Fail-Closed Recovery
+
+FIG. 18
+
+
+Sheet 19 of 20
+
+PART VIII: CABLE-FREE LEVITATING CONSOLE + 6-DOF MAGLEV DOCK (SIDE ELEVATION)
+
+1900
+
+1926
+360-degree cooling
+airflow (all faces)
+
+1902
+Floating
+console
+
+LEVITATING GAMING / COMPUTE CONSOLE
+
+1928
+
+1908
+
+COMPUTE BOARD / SoC + MEMORY
+
+TX/RX
+
+1920
+Console mmWave /
+optical transceiver
+
+Halbach PM
+ring
+
+1910
+Air gap
+15-35 mm
+
+PG
+
+1918
+1932
+
+Cable-free 60 GHz
+mmWave / FSO link
+
+WPT
+
+Pyrolytic
+graphite
+(optional)
+
+1916
+Console WPT
+receiver coil
+
+1912
+6-DOF MAGLEV DOCK
+
+TX/RX
+
+1906
+
+Hall / optical
+pose sensors
+
+1924
+
+6-DOF active
+EM coil array
+
+Compliant
+landing pads
+
+1914
+1904
+Dock base
+
+1922
+CAPACITOR /
+SUPERCAP BANK
+(SOFT-LAND RESERVE)
+
+6-DOF CONTROLLER 1930
++
+WPT DRIVER +
+LINK BASE STATION
+
+DISPLAY / NETWORK /
+MAINS END AT DOCK
+
+SUPPORT SURFACE
+
+PART VIII MULTI-OPTION TIERS (FIRST-ORDER MODELED; NOT BENCH TESTED)
+TIER C (COMMERCIAL): C1 60 GHz mmWave link; C2 short-reach free-space optical link; C3 mmWave + optical fallback
+TIER M (MIDDLE / PRO): M1 dual mmWave + optical; M2 optical with pyrolytic-graphite damping; M3 mmWave bonded links
+TIER P (PRIVATE / TOP-END): P1 dual-link + pyrolytic damping + larger supercap bank; P2 optical beam-steered link;
+P3 dual-link + dielectric-fluid / phase-change cooled console with Bundle 09 ceramic-SiC shell
+SOFT-LAND ON POWER LOSS: sensors (1912) detect loss -> capacitor bank (1922) powers controller (1930) ->
+controlled descent -> console settles on compliant landing pads (1924). No cable touches the console.
+
+FIG. 19
+
+Dock WPT
+transmit coil
+
+
+Sheet 20 of 20
+
+2000
+
+PART VIII: BUNDLE 09 MATERIALS + NON-SOLID SUBSTANCES IN CONSOLE / COMPUTE STACK
+
+1902
+
+NOBLE-GAS (Ar+/He+) ION-PEENED OUTER SKIN
+98.5-99.4% TD, CLOSED PORES
+
+2012
+
+La/Ce-DOPED Al2O3/SiC CERAMIC THERMAL SHELL
+1-3 wt% La2O3/CeO2
+
+2002
+
+WOVEN HIGH-SILICA (96-99% SiO2) / SiC MESH
+EMI / STRUCTURAL FRAME
+
+2004
+
+BRAIDED SLAG-BASALT REINFORCEMENT BACKING
+
+2006
+
+Ion-peened
+outer skin
+
+La/Ce ceramic
+thermal shell
+
+Woven SiO2/SiC
+mesh frame
+Slag-basalt
+braided backing
+
+Console
+body
+NON-SOLID SUBSTANCE ZONE: DIELECTRIC COOLING
+FLUID / INERT GAS (N2, Ar, He) / PHASE-CHANGE BUFFER
+
+2016
+
+INTERNAL HEAT SPREADER + COMPUTE DIE / MEMORY
+
+2018
+
+Non-solid
+substance zone
+
+Spreader +
+compute die
+OPTIONAL CIVILIAN HIGH-RELIABILITY LAYERED SHIELD:
+H-RICH + B-10 + PIANO-KEY LANTHANIDE / La-Ce BUFFER /
+W-BORIDE STOPPER / ION-PEENED SKIN
+
+2008
+
+AIR GAP 15-35 mm (360-DEGREE COOLING UNDERSIDE)
+
+1910
+
+Layered shield
+(optional)
+
+Air gap
+CONSOLE HALBACH PERMANENT-MAGNET RING
+
+1908
+Halbach ring
+
+CROSS-APPLICATION TARGETS (2020): COMPUTE, CHIP, THERMAL-SPREAD, AND CONSOLE HARDWARE
+PART I / III 3D COMPUTE CUBE AND OVERFLOW-LANE ENCLOSURES: La/Ce ceramic shell + ion-peened skin
+PART IV / V CHIPLET, 3D CONICAL X-HUB AND HOLLOW-HEX STACKS: woven SiO2/SiC EMI/structural frame
+PART VI GEM-SILICON / ADAPTIVE-STIFFNESS PACKAGES: braided slag-basalt backing + ceramic CTE buffer
+THERMAL-SPREAD LAYERS: dielectric fluid loop, inert-gas loop, or phase-change thermal buffer (2016)
+TIER C: slag-basalt + La/Ce shell | TIER M: woven high-silica/SiC frame | TIER P: layered shield option
+Civilian deep-space and high-reliability radiation-hardening framing only. First-order modeled.
+
+FIG. 20
+
+2020
+

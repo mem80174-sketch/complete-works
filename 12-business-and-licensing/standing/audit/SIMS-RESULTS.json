@@ -1,0 +1,120 @@
+{
+ "ROW313_SC_vs_Cu_break_even": {
+  "result": {
+   "500A_1000mm2": {
+    "cu_W_m": 4.3,
+    "sc_pays_vs_cryo_low": false,
+    "sc_pays_vs_cryo_high": false
+   },
+   "1000A_1000mm2": {
+    "cu_W_m": 17.2,
+    "sc_pays_vs_cryo_low": true,
+    "sc_pays_vs_cryo_high": false
+   },
+   "2000A_1000mm2": {
+    "cu_W_m": 68.8,
+    "sc_pays_vs_cryo_low": true,
+    "sc_pays_vs_cryo_high": true
+   },
+   "5000A_1000mm2": {
+    "cu_W_m": 430.0,
+    "sc_pays_vs_cryo_low": true,
+    "sc_pays_vs_cryo_high": true
+   }
+  },
+  "verdict": "PASS at high current only",
+  "note": "A superconductor pays only where current is high (about 1-2 kA and up per 1000 mm2 copper equivalent); elsewhere cryo cost wins. Matches \"supers only at the correct spots\" (/). The reserved recipe untested -> needs_measurement."
+ },
+ "ROW312_semi_as_mover_vs_switch": {
+  "result": {
+   "resistivity_ratio_min_semi_over_cu": 581
+  },
+  "verdict": "PASS (role rule)",
+  "note": "As a conductor a semi loses ~600x+ more than copper; as a switch/control it fits. Reserved semi properties needs_measurement."
+ },
+ "ROW314_Al_vs_Cu_same_loss": {
+  "result": {
+   "area_ratio": 1.64,
+   "mass_ratio": 0.49
+  },
+  "verdict": "PASS (public baseline to beat)",
+  "note": "Public low-cost baseline: aluminium at 1.64x area, 0.49x mass. The reserved conductor must beat this to matter; needs_measurement."
+ },
+ "ROW309_better_boron": {
+  "result": {
+   "status": "no structure/process data"
+  },
+  "verdict": "needs_sim (OPEN)",
+  "note": "Cannot be simulated without a defined structure;  already noted it is not proven to exist."
+ },
+ "ROW315_split_secret_full_leak": {
+  "result": {
+   "k1_p0.05": "5e-02",
+   "k1_p0.2": "2e-01",
+   "k2_p0.05": "3e-03",
+   "k2_p0.2": "4e-02",
+   "k3_p0.05": "1e-04",
+   "k3_p0.2": "8e-03",
+   "k4_p0.05": "6e-06",
+   "k4_p0.2": "2e-03"
+  },
+  "verdict": "PASS (generic model)",
+  "note": "Splitting a method across k partners cuts full-leak odds to p^k (independent leaks assumed; collusion breaks this)."
+ },
+ "TS_existing_private_sims": {
+  "result": {
+   "BA_chamber": "worst trails strongest public; mid/best beat (private catalog \u00a71)",
+   "DM_NM_scorecards": "graded 20 Nov (private)"
+  },
+  "verdict": "unchanged",
+  "note": "named only; no new private sims run this pass"
+ },
+ "CRT1_flyback_recycle": {
+  "result": {
+   "circulating_W": 70.8,
+   "saved_W_at_90pct_recovery": 63.7
+  },
+  "verdict": "PASS (known)",
+  "note": "TV flyback/yoke circuits recycle the coil energy every line instead of burning it. Same idea for the path drivers / energy door = reactive-energy recapture (public resonant converters exist)."
+ },
+ "CRT2_getter_life_years": {
+  "result": {
+   "1g_cap_0.1Pa_m3_leak_1e-9": 3.2,
+   "1g_cap_0.1Pa_m3_leak_1e-11": 317.5,
+   "1g_cap_1Pa_m3_leak_1e-9": 31.7,
+   "1g_cap_1Pa_m3_leak_1e-11": 3174.6
+  },
+  "verdict": "PASS",
+  "note": "A CRT getter (barium film) keeps the vacuum for decades. Same for the sealed vacuum pockets / bubbles / stores if leak rate is low."
+ },
+ "CRT3_phosphor_buffer": {
+  "result": {
+   "P22_1ms": {
+    "max_clean_rate_bps": 200
+   },
+   "fast_40us": {
+    "max_clean_rate_bps": 5000
+   },
+   "P47_100ns": {
+    "max_clean_rate_bps": 2000000
+   }
+  },
+  "verdict": "FAIL for data; PASS for slow latch/indicator",
+  "note": "Phosphors glow too long for Gb/s bits (smears ~1e5-1e6 bits); usable only as a slow optical latch or indicator."
+ },
+ "CRT4_mask_placement_drift_um": {
+  "result": {
+   "steel_20K_500mm": 120.0,
+   "invar_20K_500mm": 12.0
+  },
+  "verdict": "PASS w/ invar",
+  "note": "CRT makers moved to Invar masks because steel drifted ~120 um and missed dots; the pinhole light store needs the same low-expansion mask."
+ },
+ "CRT5_vacuum_valve_rad_hard": {
+  "result": {
+   "note": "vacuum electron devices tolerate far higher dose/EMP than silicon (public; nanoscale vacuum-channel transistors, NASA)"
+  },
+  "verdict": "PASS (pointer)",
+  "note": "Fits the Sunreach / space and hardened control lanes; speed and size limits needs_sim."
+ }
+}

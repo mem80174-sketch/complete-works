@@ -1,0 +1,187 @@
+PRIVATE prototype - lane tolls + residual-carry bucket - seed 20261226
+numpy 2.5.5
+============================================================================================================================
+CONSERVATION CHECK (carry T=1, signed stream, 4-bit, 5,000 values):
+  sum(output) + leftover bucket - sum(exact) = 1.137e-13   (releases held because slot full=0)
+  If this is ~0, the bucket really keeps every dropped remainder until it is released.
+============================================================================================================================
+============================================================================================================================
+WORKLOAD A - Single-lane fused toll chain (+, -, *, /), 10,000 streamed numbers
+  chain: y = ((x + 0.37) * 1.15 - 0.22) / 1.07
+  fused    = all four tolls in one pass, intermediates stay FP64, one squeeze into the slot at the output
+  unfused  = result squeezed into the slot after every toll
+  quantum  = one slot step (1 LSB). sum_drift = sum(outputs) - sum(FP64 truth)
+============================================================================================================================
+
+--- positive stream x ~ U[0.05, 4.0] | 4-bit signed slots (-7..7) | quantum step = 0.641562 ---
+  Standard round-to-nearest (drops remainder)    sum_drift=    60.07833 (    93.64 quanta)  MAE=0.163553  RMSE=0.187991  max|err|=0.320768
+  Standard truncation toward zero                sum_drift= -3299.14177 ( -5142.36 quanta)  MAE=0.329914  RMSE=0.376924  max|err|=0.641460
+  project carry bucket T=1, base=round            sum_drift=     0.41304 (     0.64 quanta)  MAE=0.175708  RMSE=0.207699  max|err|=0.636498
+  project carry bucket T=1, base=trunc            sum_drift=    -0.22852 (    -0.36 quanta)  MAE=0.216208  RMSE=0.262910  max|err|=0.640904
+  project carry bucket T=2 (hold to 2), base=round sum_drift=     1.05460 (     1.64 quanta)  MAE=0.179669  RMSE=0.236720  max|err|=1.347796
+  project carry bucket T=2 (hold to 2), base=trunc sum_drift=    -0.22852 (    -0.36 quanta)  MAE=0.446626  RMSE=0.541565  max|err|=2.390918
+  Unfused per-toll low-bit, round (no carry)     sum_drift=  3439.18687 (  5360.64 quanta)  MAE=0.384579  RMSE=0.471171  max|err|=0.999358
+  Unfused per-toll low-bit, trunc (no carry)     sum_drift=-14068.40622 (-21928.36 quanta)  MAE=1.406841  RMSE=1.469239  max|err|=2.006813
+  Unfused per-toll round + carry T=1 (toll rem.) sum_drift=     0.41304 (     0.64 quanta)  MAE=0.208029  RMSE=0.253546  max|err|=0.907454
+  Unfused per-toll trunc + carry T=1 (toll rem.) sum_drift=    -0.22852 (    -0.36 quanta)  MAE=0.216208  RMSE=0.262910  max|err|=0.640904
+  carry releases fired (elements): fused T=1 round=657, fused T=1 trunc=5142, T=2 round=194, T=2 trunc=2564
+  leftover bucket at end, quanta: T=1 round=-0.644, T=1 trunc=0.356, T=2 round=-1.644, T=2 trunc=0.356
+  releases held because the slot was already full: T=1 round=0, T=1 trunc=0, T=2 round=16, T=2 trunc=432
+  unfused carry leftover bucket, quanta: round=-0.644, trunc=0.356
+  per-element vs round baseline (carry T=1 round): worse=657, better=0, unchanged=9343
+  per-element vs trunc baseline (carry T=1 trunc): worse=1201, better=3941, unchanged=4858
+  per-element vs round baseline (carry T=2 round): worse=194, better=0, unchanged=9806
+
+--- positive stream x ~ U[0.05, 4.0] | 8-bit signed slots (-127..127) | quantum step = 0.035362 ---
+  Standard round-to-nearest (drops remainder)    sum_drift=    -0.55688 (   -15.75 quanta)  MAE=0.008830  RMSE=0.010192  max|err|=0.017679
+  Standard truncation toward zero                sum_drift=  -176.87032 ( -5001.75 quanta)  MAE=0.017687  RMSE=0.020423  max|err|=0.035362
+  project carry bucket T=1, base=round            sum_drift=    -0.02645 (    -0.75 quanta)  MAE=0.009477  RMSE=0.011260  max|err|=0.034645
+  project carry bucket T=1, base=trunc            sum_drift=    -0.02645 (    -0.75 quanta)  MAE=0.011699  RMSE=0.014330  max|err|=0.035325
+  project carry bucket T=2 (hold to 2), base=round sum_drift=     0.00891 (     0.25 quanta)  MAE=0.009540  RMSE=0.012414  max|err|=0.068963
+  project carry bucket T=2 (hold to 2), base=trunc sum_drift=    -0.06182 (    -1.75 quanta)  MAE=0.023654  RMSE=0.028968  max|err|=0.070687
+  Unfused per-toll low-bit, round (no carry)     sum_drift=  -230.16040 ( -6508.75 quanta)  MAE=0.041587  RMSE=0.098276  max|err|=0.495064
+  Unfused per-toll low-bit, trunc (no carry)     sum_drift= -1011.76007 (-28611.75 quanta)  MAE=0.101176  RMSE=0.130529  max|err|=0.530426
+  Unfused per-toll round + carry T=1 (toll rem.) sum_drift=     0.00891 (     0.25 quanta)  MAE=0.013923  RMSE=0.017715  max|err|=0.067572
+  Unfused per-toll trunc + carry T=1 (toll rem.) sum_drift=    -0.02645 (    -0.75 quanta)  MAE=0.011699  RMSE=0.014330  max|err|=0.035325
+  carry releases fired (elements): fused T=1 round=625, fused T=1 trunc=5001, T=2 round=156, T=2 trunc=2500
+  leftover bucket at end, quanta: T=1 round=0.748, T=1 trunc=0.748, T=2 round=-0.252, T=2 trunc=1.748
+  releases held because the slot was already full: T=1 round=0, T=1 trunc=0, T=2 round=2, T=2 trunc=25
+  unfused carry leftover bucket, quanta: round=-0.252, trunc=0.748
+  per-element vs round baseline (carry T=1 round): worse=625, better=0, unchanged=9375
+  per-element vs trunc baseline (carry T=1 trunc): worse=1235, better=3766, unchanged=4999
+  per-element vs round baseline (carry T=2 round): worse=156, better=0, unchanged=9844
+
+--- signed stream   x ~ U[-4.0, 4.0] | 4-bit signed slots (-7..7) | quantum step = 0.641541 ---
+  Standard round-to-nearest (drops remainder)    sum_drift=    35.85597 (    55.89 quanta)  MAE=0.159988  RMSE=0.184735  max|err|=0.320747
+  Standard truncation toward zero                sum_drift=  -147.62465 (  -230.11 quanta)  MAE=0.317318  RMSE=0.367506  max|err|=0.641348
+  project carry bucket T=1, base=round            sum_drift=    -0.07031 (    -0.11 quanta)  MAE=0.172812  RMSE=0.205801  max|err|=0.620728
+  project carry bucket T=1, base=trunc            sum_drift=    -0.07031 (    -0.11 quanta)  MAE=0.266136  RMSE=0.319727  max|err|=0.641194
+  project carry bucket T=2 (hold to 2), base=round sum_drift=    -0.07031 (    -0.11 quanta)  MAE=0.175653  RMSE=0.233082  max|err|=1.397993
+  project carry bucket T=2 (hold to 2), base=trunc sum_drift=    -0.07031 (    -0.11 quanta)  MAE=0.344833  RMSE=0.413907  max|err|=1.824078
+  Unfused per-toll low-bit, round (no carry)     sum_drift=  2236.34039 (  3485.89 quanta)  MAE=0.330708  RMSE=0.406833  max|err|=0.999022
+  Unfused per-toll low-bit, trunc (no carry)     sum_drift= -1421.72438 ( -2216.11 quanta)  MAE=1.224713  RMSE=1.315678  max|err|=2.006429
+  Unfused per-toll round + carry T=1 (toll rem.) sum_drift=     0.57123 (     0.89 quanta)  MAE=0.226959  RMSE=0.280001  max|err|=0.972427
+  Unfused per-toll trunc + carry T=1 (toll rem.) sum_drift=    -0.07031 (    -0.11 quanta)  MAE=0.396195  RMSE=0.488334  max|err|=1.271081
+  carry releases fired (elements): fused T=1 round=664, fused T=1 trunc=2068, T=2 round=184, T=2 trunc=631
+  leftover bucket at end, quanta: T=1 round=0.110, T=1 trunc=0.110, T=2 round=0.110, T=2 trunc=0.110
+  releases held because the slot was already full: T=1 round=0, T=1 trunc=0, T=2 round=14, T=2 trunc=80
+  unfused carry leftover bucket, quanta: round=-0.890, trunc=0.110
+  per-element vs round baseline (carry T=1 round): worse=664, better=0, unchanged=9336
+  per-element vs trunc baseline (carry T=1 trunc): worse=419, better=1649, unchanged=7932
+  per-element vs round baseline (carry T=2 round): worse=184, better=0, unchanged=9816
+
+--- signed stream   x ~ U[-4.0, 4.0] | 8-bit signed slots (-127..127) | quantum step = 0.035361 ---
+  Standard round-to-nearest (drops remainder)    sum_drift=    -0.11577 (    -3.27 quanta)  MAE=0.008714  RMSE=0.010093  max|err|=0.017679
+  Standard truncation toward zero                sum_drift=    -6.51602 (  -184.27 quanta)  MAE=0.017593  RMSE=0.020392  max|err|=0.035359
+  project carry bucket T=1, base=round            sum_drift=     0.02567 (     0.73 quanta)  MAE=0.009312  RMSE=0.011092  max|err|=0.035126
+  project carry bucket T=1, base=trunc            sum_drift=    -0.00969 (    -0.27 quanta)  MAE=0.014594  RMSE=0.017601  max|err|=0.035359
+  project carry bucket T=2 (hold to 2), base=round sum_drift=     0.02567 (     0.73 quanta)  MAE=0.009482  RMSE=0.012506  max|err|=0.085499
+  project carry bucket T=2 (hold to 2), base=trunc sum_drift=    -0.00969 (    -0.27 quanta)  MAE=0.018885  RMSE=0.022520  max|err|=0.069393
+  Unfused per-toll low-bit, round (no carry)     sum_drift=   -76.84807 ( -2173.27 quanta)  MAE=0.029006  RMSE=0.071481  max|err|=0.495047
+  Unfused per-toll low-bit, trunc (no carry)     sum_drift=  -237.95055 ( -6729.27 quanta)  MAE=0.079789  RMSE=0.102585  max|err|=0.530408
+  Unfused per-toll round + carry T=1 (toll rem.) sum_drift=     0.02567 (     0.73 quanta)  MAE=0.013381  RMSE=0.016906  max|err|=0.070076
+  Unfused per-toll trunc + carry T=1 (toll rem.) sum_drift=    -0.00969 (    -0.27 quanta)  MAE=0.022845  RMSE=0.028106  max|err|=0.070332
+  carry releases fired (elements): fused T=1 round=588, fused T=1 trunc=2056, T=2 round=170, T=2 trunc=622
+  leftover bucket at end, quanta: T=1 round=-0.726, T=1 trunc=0.274, T=2 round=-0.726, T=2 trunc=0.274
+  releases held because the slot was already full: T=1 round=0, T=1 trunc=0, T=2 round=1, T=2 trunc=1
+  unfused carry leftover bucket, quanta: round=-0.726, trunc=0.274
+  per-element vs round baseline (carry T=1 round): worse=588, better=0, unchanged=9412
+  per-element vs trunc baseline (carry T=1 trunc): worse=419, better=1637, unchanged=7944
+  per-element vs round baseline (carry T=2 round): worse=170, better=0, unchanged=9830
+
+============================================================================================================================
+WORKLOAD B - TPU-style multi-lane matmul / dot-product stream, 64x64, 8 parallel lanes
+  inputs quantized to low-bit; each dot product accumulated exactly; each output squeezed to a low-bit slot
+============================================================================================================================
+
+--- 4-bit inputs, 4-bit output slots (-7..7) | output quantum step = 4.614867 ---
+  input quantization alone: relative error ||Aq@Bq - A@B|| / ||A@B|| = 0.21545
+  [1] vs FP64 truth of ORIGINAL matrices A@B (includes input quantization error):
+  Standard low-bit matmul, round (no carry)      sum_drift=  -147.64419 (   -31.99 quanta)  MAE=1.730152  RMSE=2.155686  max|err|=7.829963
+  Standard low-bit matmul, trunc (no carry)      sum_drift=  -138.41445 (   -29.99 quanta)  MAE=2.323598  RMSE=2.862588  max|err|=8.861890
+  Independent per-lane buckets T=1, base=round   sum_drift=  -124.56985 (   -26.99 quanta)  MAE=1.820799  RMSE=2.276748  max|err|=9.039275
+  Pooled cross-lane bucket T=1, base=round       sum_drift=  -115.34012 (   -24.99 quanta)  MAE=1.759549  RMSE=2.189038  max|err|=7.829963
+  Independent per-lane buckets T=1, base=trunc   sum_drift=  -119.95498 (   -25.99 quanta)  MAE=2.181291  RMSE=2.709352  max|err|=9.172257
+  Pooled cross-lane bucket T=1, base=trunc       sum_drift=  -115.34012 (   -24.99 quanta)  MAE=2.110933  RMSE=2.615014  max|err|=8.182315
+  Independent per-lane buckets T=2, base=round   sum_drift=  -138.41445 (   -29.99 quanta)  MAE=1.860188  RMSE=2.437828  max|err|=13.456998
+  Pooled cross-lane bucket T=2, base=round       sum_drift=  -119.95498 (   -25.99 quanta)  MAE=1.768919  RMSE=2.203056  max|err|=8.976460
+  [2] vs FP64 exact accumulation of QUANTIZED inputs Aq@Bq (isolates output-slot rounding):
+  Standard low-bit matmul, round (no carry)      sum_drift=   -30.67529 (    -6.65 quanta)  MAE=1.142914  RMSE=1.327704  max|err|=2.171702
+  Standard low-bit matmul, trunc (no carry)      sum_drift=   -21.44556 (    -4.65 quanta)  MAE=2.212329  RMSE=2.588051  max|err|=4.614867
+  Independent per-lane buckets T=1, base=round   sum_drift=    -7.60096 (    -1.65 quanta)  MAE=1.232849  RMSE=1.475750  max|err|=4.614867
+  Pooled cross-lane bucket T=1, base=round       sum_drift=     1.62878 (     0.35 quanta)  MAE=1.169225  RMSE=1.372669  max|err|=3.529016
+  Independent per-lane buckets T=1, base=trunc   sum_drift=    -2.98609 (    -0.65 quanta)  MAE=1.879230  RMSE=2.271739  max|err|=4.614867
+  Pooled cross-lane bucket T=1, base=trunc       sum_drift=     1.62878 (     0.35 quanta)  MAE=1.858088  RMSE=2.250163  max|err|=4.614867
+  Independent per-lane buckets T=2, base=round   sum_drift=   -21.44556 (    -4.65 quanta)  MAE=1.264065  RMSE=1.697347  max|err|=9.229734
+  Pooled cross-lane bucket T=2, base=round       sum_drift=    -2.98609 (    -0.65 quanta)  MAE=1.169954  RMSE=1.373894  max|err|=4.071942
+  releases fired: independent T=1 round=275 elements, pooled T=1 round=189 quanta, independent T=1 trunc=818 elements, pooled T=1 trunc=479 quanta
+  leftover per-lane buckets (T=1 round), in quanta: [-0.353, 0.588, 0.0, -0.294, -0.294, 0.353, 0.882, 0.765] ; pooled leftover = -0.353 quanta
+  per-row |sum drift| vs Aq@Bq, mean over 64 rows, quanta: round=2.157, independent=0.467, pooled=2.096
+  per-element vs round (independent T=1), against Aq@Bq: worse=275, better=0, unchanged=3821
+  per-element vs round (pooled T=1), against Aq@Bq: worse=189, better=0, unchanged=3907
+  per-element vs round (independent T=1), against original A@B: worse=186, better=89, unchanged=3821
+  per-element vs round (pooled T=1), against original A@B: worse=112, better=77, unchanged=3907
+
+--- 8-bit inputs, 8-bit output slots (-127..127) | output quantum step = 0.230885 ---
+  input quantization alone: relative error ||Aq@Bq - A@B|| / ||A@B|| = 0.01184
+  [1] vs FP64 truth of ORIGINAL matrices A@B (includes input quantization error):
+  Standard low-bit matmul, round (no carry)      sum_drift=     1.57278 (     6.81 quanta)  MAE=0.091869  RMSE=0.114353  max|err|=0.389277
+  Standard low-bit matmul, trunc (no carry)      sum_drift=    -5.81555 (   -25.19 quanta)  MAE=0.130584  RMSE=0.159208  max|err|=0.501256
+  Independent per-lane buckets T=1, base=round   sum_drift=     7.34490 (    31.81 quanta)  MAE=0.095223  RMSE=0.119074  max|err|=0.485833
+  Pooled cross-lane bucket T=1, base=round       sum_drift=     7.34490 (    31.81 quanta)  MAE=0.093120  RMSE=0.115989  max|err|=0.389277
+  Independent per-lane buckets T=1, base=trunc   sum_drift=     6.42136 (    27.81 quanta)  MAE=0.115586  RMSE=0.143121  max|err|=0.485833
+  Pooled cross-lane bucket T=1, base=trunc       sum_drift=     7.11402 (    30.81 quanta)  MAE=0.118078  RMSE=0.146369  max|err|=0.501256
+  Independent per-lane buckets T=2, base=round   sum_drift=     7.11402 (    30.81 quanta)  MAE=0.095977  RMSE=0.123036  max|err|=0.648473
+  Pooled cross-lane bucket T=2, base=round       sum_drift=     7.57579 (    32.81 quanta)  MAE=0.093127  RMSE=0.115930  max|err|=0.390859
+  [2] vs FP64 exact accumulation of QUANTIZED inputs Aq@Bq (isolates output-slot rounding):
+  Standard low-bit matmul, round (no carry)      sum_drift=    -5.58041 (   -24.17 quanta)  MAE=0.056837  RMSE=0.065800  max|err|=0.115439
+  Standard low-bit matmul, trunc (no carry)      sum_drift=   -12.96873 (   -56.17 quanta)  MAE=0.114551  RMSE=0.132872  max|err|=0.230827
+  Independent per-lane buckets T=1, base=round   sum_drift=     0.19172 (     0.83 quanta)  MAE=0.061268  RMSE=0.073162  max|err|=0.222735
+  Pooled cross-lane bucket T=1, base=round       sum_drift=     0.19172 (     0.83 quanta)  MAE=0.057914  RMSE=0.067664  max|err|=0.179747
+  Independent per-lane buckets T=1, base=trunc   sum_drift=    -0.73182 (    -3.17 quanta)  MAE=0.094469  RMSE=0.114098  max|err|=0.230697
+  Pooled cross-lane bucket T=1, base=trunc       sum_drift=    -0.03916 (    -0.17 quanta)  MAE=0.096587  RMSE=0.116221  max|err|=0.230697
+  Independent per-lane buckets T=2, base=round   sum_drift=    -0.03916 (    -0.17 quanta)  MAE=0.061477  RMSE=0.080452  max|err|=0.446458
+  Pooled cross-lane bucket T=2, base=round       sum_drift=     0.42261 (     1.83 quanta)  MAE=0.058120  RMSE=0.068014  max|err|=0.213001
+  releases fired: independent T=1 round=263 elements, pooled T=1 round=175 quanta, independent T=1 trunc=835 elements, pooled T=1 trunc=462 quanta
+  leftover per-lane buckets (T=1 round), in quanta: [-0.14, -0.054, -0.123, -0.099, -0.79, 0.461, -0.041, -0.044] ; pooled leftover = -0.830 quanta
+  per-row |sum drift| vs Aq@Bq, mean over 64 rows, quanta: round=1.555, independent=0.556, pooled=1.795
+  per-element vs round (independent T=1), against Aq@Bq: worse=263, better=0, unchanged=3833
+  per-element vs round (pooled T=1), against Aq@Bq: worse=175, better=0, unchanged=3921
+  per-element vs round (independent T=1), against original A@B: worse=165, better=98, unchanged=3833
+  per-element vs round (pooled T=1), against original A@B: worse=101, better=74, unchanged=3921
+
+============================================================================================================================
+WORKLOAD C (extra) - low-bit ACCUMULATOR inside each dot product, 64x64
+  after every multiply-add along k, the running sum is squeezed into a low-bit accumulator slot
+  (this is where step-by-step drift builds up inside a dot product)
+============================================================================================================================
+
+--- 4-bit accumulator slots (-7..7) | accumulator quantum = 4.731208 ---
+  vs FP64 truth of ORIGINAL matrices A@B:
+  Low-bit accumulator, round each k (no carry)   sum_drift=   493.74479 (   104.36 quanta)  MAE=5.255003  RMSE=6.567111  max|err|=25.282420
+  Low-bit accumulator, trunc each k (no carry)   sum_drift=  -225.39888 (   -47.64 quanta)  MAE=6.240334  RMSE=7.871842  max|err|=29.285087
+  Low-bit accumulator + carry bucket T=1, round  sum_drift=  -159.16196 (   -33.64 quanta)  MAE=2.153049  RMSE=2.679263  max|err|=9.441825
+  Low-bit accumulator + carry bucket T=1, trunc  sum_drift=   -97.65626 (   -20.64 quanta)  MAE=2.303695  RMSE=2.842391  max|err|=8.745549
+  vs FP64 exact accumulation of QUANTIZED inputs Aq@Bq:
+  Low-bit accumulator, round each k (no carry)   sum_drift=   610.71368 (   129.08 quanta)  MAE=5.179626  RMSE=6.480111  max|err|=26.176768
+  Low-bit accumulator, trunc each k (no carry)   sum_drift=  -108.42999 (   -22.92 quanta)  MAE=6.402515  RMSE=8.036552  max|err|=32.304070
+  Low-bit accumulator + carry bucket T=1, round  sum_drift=   -42.19307 (    -8.92 quanta)  MAE=1.740024  RMSE=2.128706  max|err|=4.731208
+  Low-bit accumulator + carry bucket T=1, trunc  sum_drift=    19.31264 (     4.08 quanta)  MAE=2.157860  RMSE=2.551129  max|err|=4.692428
+  accumulator clip hits in carry modes: 0
+  leftover bucket abandoned at the end of each dot product, summed, quanta: carry round=8.918, carry trunc=-4.082
+  note: each dot product keeps its own bucket; a leftover below T is held and is not written into that output, so output-sum drift can include those held leftovers.
+
+--- 8-bit accumulator slots (-127..127) | accumulator quantum = 0.238255 ---
+  vs FP64 truth of ORIGINAL matrices A@B:
+  Low-bit accumulator, round each k (no carry)   sum_drift=     8.29491 (    34.82 quanta)  MAE=0.435964  RMSE=0.549941  max|err|=2.033064
+  Low-bit accumulator, trunc each k (no carry)   sum_drift=  -345.03798 ( -1448.18 quanta)  MAE=3.481886  RMSE=4.110453  max|err|=9.227673
+  Low-bit accumulator + carry bucket T=1, round  sum_drift=    13.53653 (    56.82 quanta)  MAE=0.114848  RMSE=0.142911  max|err|=0.470294
+  Low-bit accumulator + carry bucket T=1, trunc  sum_drift=     7.58014 (    31.82 quanta)  MAE=0.133387  RMSE=0.162766  max|err|=0.525860
+  vs FP64 exact accumulation of QUANTIZED inputs Aq@Bq:
+  Low-bit accumulator, round each k (no carry)   sum_drift=     1.14172 (     4.79 quanta)  MAE=0.431196  RMSE=0.542194  max|err|=2.014210
+  Low-bit accumulator, trunc each k (no carry)   sum_drift=  -352.19117 ( -1478.21 quanta)  MAE=3.485546  RMSE=4.114300  max|err|=9.163401
+  Low-bit accumulator + carry bucket T=1, round  sum_drift=     6.38334 (    26.79 quanta)  MAE=0.089324  RMSE=0.108630  max|err|=0.238249
+  Low-bit accumulator + carry bucket T=1, trunc  sum_drift=     0.42696 (     1.79 quanta)  MAE=0.118173  RMSE=0.136652  max|err|=0.238249
+  accumulator clip hits in carry modes: 0
+  leftover bucket abandoned at the end of each dot product, summed, quanta: carry round=-26.792, carry trunc=-1.792
+  note: each dot product keeps its own bucket; a leftover below T is held and is not written into that output, so output-sum drift can include those held leftovers.

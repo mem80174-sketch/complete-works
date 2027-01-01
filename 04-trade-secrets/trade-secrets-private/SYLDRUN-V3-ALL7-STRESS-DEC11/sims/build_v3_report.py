@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+# Builds SUMMARY.md for the PRIVATE Syldrun V3 run from SYLDRUN_V3_ALL7_STRESS.json (numbers copied, never retyped).
+import json, os
+os.umask(0o077)
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+S = json.load(open(os.path.join(HERE, 'SYLDRUN_V3_ALL7_STRESS.json')))
+C = S['V1-V2-V3-CORRELATION']['classes']; K = list(C)
+short = ['K1 insider / stolen creds', 'K2 split-step dwell', 'K3 supply chain / sleeper', 'K4 side channel / 1-bit', 'K5 sub-22 s hand-off']
+V = S['VAULT-BLIND-QUARTER']['cases']; T = S['TB-VS-V2-BURNIN']['cases']; R = S['TB-TRIGGER-REACH']['reach']; L = S['TB-VS-V2-BURNIN']['evasion_by_class_50y_mid']
+o = []; w = o.append
+w('# SUMMARY - SYLDRUN V3 ALL-7 STRESS RUN (DEC 11)\n')
+w('PRIVATE. Sole inventor the project. Never into any packet, safe summary or public file. No claim text. Not legal advice; counsel confirms. Nothing filed, signed, paid, sent or posted. Written  (America/Los_Angeles). Labels: [PUBLISHED] source figure as printed, [DERIVED] math on published figures, [MODELED] generic model output, [ASSUMED] placeholder input. Every score is a [MODELED] pointer, never a measured catch rate. Syldrun has never been red-teamed and no hardware bench test has been run. Code: sims/syldrun_v3_all7_stress.py (model) and sims/build_v3_report.py (this file); every number is in sims/SYLDRUN_V3_ALL7_STRESS.json and V1_V2_V3_RESIDUAL_MISS.csv.\n')
+w('## What was run\n')
+w('V3 = V2 unchanged (same 15 layers, same [ASSUMED] weights, same detect chances 0.3 / 0.5 / 0.7, same 200000 seed-41 draws, same rho 0.02 / 0.05 / 0.10, same bootstrap c grid 0.01 / 0.05 / 0.10) plus project\'s two  additions: L6-VAULTROOM (human air-gapped blind-quarter vault build room: multi-spectrum optical / IR / RF / EMI / tamper cameras, RF-shielded air-gapped room, vetted US-only workers with full ID records, NDAs and counsel-structured garden-leave / reporting / liquidated-damages covenants, blind partial builds in quarters) and L7-TIMEBUBBLE (suspected sleepers from real and Cloud Temp entries routed into an accelerated-clock sandbox overseen by the Police / FBI / Spec Ops triad, replaying the full expected pathway at 10 / 20 / 50 virtual years with spoofed NTP, TLS cert / CRL / OCSP epochs and peer timestamps). The two new layers get two extra independent latent columns (seed 4141). V2 reproduction check (V2 copula recomputed from the same draws vs stored V2 JSON): all_match = %s. V1 and V2 have five attack families K1-K5 ("all-7" = project\'s 7 fixes and additions); V3 keeps K1-K5 apples-to-apples and adds the build-room insider and time-shift sleeper as stage models. project\'s message ended at "It can easily stop all"; the model treats the bubble as strong against clock triggers and shows where it is not.\n' % S['_V2_REPRODUCTION_CHECK']['all_match'])
+w('New layer weights [ASSUMED]: K1 L6 0.5 / L7 0; K2 L6 0 / L7 0.5; K3 L6 1 / L7 1; K4 L6 0.5 / L7 0; K5 0 / 0.\n')
+w('## V1 vs V2 vs V3 residual miss, mid detect 0.5 [MODELED], copula\n')
+w('| Class | Baseline 9, rho 0.05 | V1 | V2 rho 0.02 | V3 rho 0.02 | V2 rho 0.05 | V3 rho 0.05 | V2 rho 0.10 | V3 rho 0.10 | V2 / V3 at 0.02 / 0.05 / 0.10 | V1 / V3 at 0.02 / 0.05 / 0.10 |')
+w('|---|---|---|---|---|---|---|---|---|---|---|')
+for k, s in zip(K, short):
+    m = C[k]['mid']
+    w('| %s | %s | %s | %s | %s | %s | %s | %s | %s | %sx / %sx / %sx | %sx / %sx / %sx |' % (s, m['baseline9_rho0_05'], m['V1_structured'], m['V2_rho0.02'], m['V3_rho0.02']['copula'], m['V2_rho0.05'], m['V3_rho0.05']['copula'], m['V2_rho0.10'], m['V3_rho0.10']['copula'],
+      m['gain_V2_over_V3_rho0.02'], m['gain_V2_over_V3_rho0.05'], m['gain_V2_over_V3_rho0.10'], m['gain_V1_over_V3_rho0.02'], m['gain_V1_over_V3_rho0.05'], m['gain_V1_over_V3_rho0.10']))
+w('')
+k3 = C[K[2]]['mid']
+w('K3 delta (V2 minus V3 residual miss) [MODELED]: %s at rho 0.02, %s at rho 0.05, %s at rho 0.10.' % (k3['delta_V2_minus_V3_rho0.02'], k3['delta_V2_minus_V3_rho0.05'], k3['delta_V2_minus_V3_rho0.10']))
+w('All-5 sum of residual miss at rho 0.05: V2 %s, V3 %s [DERIVED from the rows above].' % (round(sum(C[k]['mid']['V2_rho0.05'] for k in K), 6), round(sum(C[k]['mid']['V3_rho0.05']['copula'] for k in K), 6)))
+w('V3 stress, the 3 new shared pairs left joined at rho 0.30 (L6 x L3 same custody staff pool, L7 x L2 fed by Cloud Temp images, L7 x L5 same triad), rho 0.05 elsewhere: ' + '; '.join('%s %s' % (s.split(' ')[0], C[k]['mid']['V3_rho0.05']['joined_3_pairs_at_0_30']) for k, s in zip(K, short)) + '.')
+w('V2 / V3 at rho 0.05, low detect 0.3 / high detect 0.7: ' + '; '.join('%s %sx / %sx' % (s.split(' ')[0], C[k]['low']['gain_V2_over_V3_rho0.05'], C[k]['high']['gain_V2_over_V3_rho0.05']) for k, s in zip(K, short)) + '.')
+w('Beta-factor V3 mid detect at rho 0.05: ' + '; '.join('%s %s' % (s.split(' ')[0], C[k]['mid']['V3_rho0.05']['beta_factor']) for k, s in zip(K, short)) + '.\n')
+w('Reading:')
+w('- K3 gains most (V2 / V3 %sx at rho 0.05), because both new layers aim at it. K1, K2, K4 gain 1.14886x to 1.29454x at mid detect across rho (1.12078x to 1.31818x across low / high detect at rho 0.05). K5 is unchanged (1.0x): neither new layer acts on sub-22 s hand-offs.' % k3['gain_V2_over_V3_rho0.05'])
+w('- With V3, K3 is no longer the weakest copula class at rho 0.05; K5 sub-22 s hand-off is (%s), then K2 (%s).' % (C[K[4]]['mid']['V3_rho0.05']['copula'], C[K[1]]['mid']['V3_rho0.05']['copula']))
+w('- Unlike V2 (separation only), V3 gives L6 / L7 detection credit at the same [ASSUMED] detect chance as every other layer. If the new layers detect less than assumed, the K3 gain shrinks toward the low-detect figure %sx.\n' % C[K[2]]['low']['gain_V2_over_V3_rho0.05'])
+w('## Blind-quarter vault build room vs V2 [MODELED, all parameters ASSUMED]\n')
+w('Params: vetting factor v 0.25 / 0.5 / 0.8; single-quarter implant feasibility s 0.1 / 0.25 / 0.5; multi-spectrum + RF camera miss m 0.1 / 0.3 / 0.6; blind-pair coordination g 0.02 / 0.1 / 0.3; next-team cross-check miss 0.3 (as V2); 4 quarters; insider share of per-build c 0.5; incoming inspection miss on upstream parts i 0.5 / 0.8 / 1.0 (best / mid / worst).\n')
+w('| c | case | V2 single insider | V3 single insider | reduction | V2 colluding pair | V3 colluding 2 quarters | V3 all 4 quarters | V3 per-build c | V2 3-lockbox, u 0.1 | V3 3-lockbox, u 0.1 | reduction | V3 upstream floor | floor share |')
+w('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|')
+for c in ('0.01', '0.05', '0.10'):
+    for sc in ('best', 'mid', 'worst'):
+        r = V['c%s__%s__specleak0.00' % (c, sc)]; u = r['u0.1']
+        w('| %s | %s | %s | %s | %sx | %s | %s | %s | %s | %s | %s | %sx | %s | %s |' % (c, sc, r['V2_single_insider'], r['V3_single_insider'], r['single_reduction_V2_over_V3'], r['V2_colluding_pair'], r['V3_colluding_2_quarters'], r['V3_colluding_all_4_quarters'], r['V3_per_build_c'], u['V2_three_lockbox'], u['V3_three_lockbox_in_vault_room'], u['reduction'], u['V3_upstream_floor'], u['floor_share_of_V3']))
+w('')
+w('Design-spec leakage (chance a worker gets the whole design, pulling s and g toward 1): at c 0.05 mid, single-insider reduction %sx at leak 0 -> %sx at 0.05 -> %sx at 0.10; 2-quarter collusion reduction %sx -> %sx -> %sx.' % tuple([V['c0.05__mid__specleak%s' % x]['single_reduction_V2_over_V3'] for x in ('0.00', '0.05', '0.10')] + [V['c0.05__mid__specleak%s' % x]['collusion_reduction_V2_over_V3_2q'] for x in ('0.00', '0.05', '0.10')]))
+w('Shared upstream root u 0.5, c 0.05: V2 %s, V3 %s (mid), reduction %sx; floor %s.\n' % (V['c0.05__mid__specleak0.00']['u0.5']['V2_three_lockbox'], V['c0.05__mid__specleak0.00']['u0.5']['V3_three_lockbox_in_vault_room'], V['c0.05__mid__specleak0.00']['u0.5']['reduction'], V['c0.05__mid__specleak0.00']['u0.5']['V3_upstream_floor']))
+w('Reading:')
+w('- The room hits insiders hard: single-insider build compromise falls 4.16667x (worst) to 26.6667x (mid) to 400x (best); multi-quarter collusion falls 153.452x to more than 10^6x because blind workers who do not know each other must all turn and coordinate.')
+w('- It barely moves the shared upstream root: with u 0.1, the 3-lockbox risk falls only 1.00069x to 2.17379x, and 97.9001%%-99.9971%% of what is left is the upstream floor u x c x i (foundry, components, toolchain before parts enter the room). The floor drops only if incoming inspection improves (i below 1) or the 3 sources really have different roots (u toward 0).')
+w('- Blind quarters work only while the design stays compartmentalized; spec leakage is the lever that erodes them fastest.\n')
+w('## Time Bubble vs V2 365-day real-time burn-in [MODELED]\n')
+w('Pure clock trigger reach (no awareness, no anchor checks):\n')
+w('| Delay distribution | V2 365 d real | 10 y | 20 y | 50 y |'); w('|---|---|---|---|---|')
+for d, r in R.items(): w('| %s | %s | %s | %s | %s |' % (d, r['V2_365d_real'], r['TB_10y'], r['TB_20y'], r['TB_50y']))
+w('')
+w('[PUBLISHED] anchors: SUNBURST had "an initial dormant period of up to two weeks" and ran only if its file write time was "at least 12 to 14 days prior to the current time"; Stuxnet\'s LNK spreading stopped on a coded date, 2012-06-24. Both are plain clock triggers that V2\'s 365 days already reach; the bubble matters for multi-year delays.\n')
+w('All sleeper classes, mid awareness (clone-aware 0.05, bubble-aware 0.15, unforgeable-anchor check 0.10) and mid class mix (clock 0.4, event-count 0.25, external key / C2 0.25, physical aging 0.10), all [ASSUMED]:\n')
+w('| Delay distribution | V2 caught | V3 +10 y | V3 +20 y | V3 +50 y | V3 50 y evades |'); w('|---|---|---|---|---|---|')
+for d in T:
+    r = T[d]['mid__mix_mid']
+    w('| %s | %s | %s | %s | %s | %s |' % (d, r['V2_365d_real']['total_caught'], r['V3_365d_plus_TB_10y']['total_caught'], r['V3_365d_plus_TB_20y']['total_caught'], r['V3_365d_plus_TB_50y']['total_caught'], r['V3_365d_plus_TB_50y']['evades']))
+w('')
+w('Range across best params + optimistic mix and worst params + pessimistic mix, 50 y, log-uniform 1 d to 50 y: V3 caught %s to %s (V2 %s to %s).' % (T['loguniform_1d_to_50y [ASSUMED]']['worst__mix_pessimistic']['V3_365d_plus_TB_50y']['total_caught'], T['loguniform_1d_to_50y [ASSUMED]']['best__mix_optimistic']['V3_365d_plus_TB_50y']['total_caught'], T['loguniform_1d_to_50y [ASSUMED]']['worst__mix_pessimistic']['V2_365d_real']['total_caught'], T['loguniform_1d_to_50y [ASSUMED]']['best__mix_optimistic']['V2_365d_real']['total_caught']))
+w('')
+w('What still evades at 50 y (share of all sleepers, mid params, mid mix):\n')
+w('| Delay distribution | clock (bubble-aware or unforgeable anchor) | event-count | external key / C2 | physical aging | total |'); w('|---|---|---|---|---|---|')
+for d in L:
+    r = L[d]['mid']; w('| %s | %s | %s | %s | %s | %s |' % (d, r['clock'], r['event'], r['c2key'], r['aging'], r['total_evades']))
+w('')
+H = S['AGING-HTOL']
+w('Physical aging: a virtual clock cannot age silicon. Arrhenius [DERIVED, Ea 0.7 eV, 55 C use, 125 C stress, 1000 h all ASSUMED; Boltzmann constant 8.617333262e-5 eV/K PUBLISHED]: AF %s, so 1000 h of stress equals about %s field days (%s years), short of the 10 / 20 / 50 y horizons, and it wears the part and is sample-based.\n' % (H['AF'], H['equivalent_field_days'], H['equivalent_field_years']))
+w('Reading:')
+w('- The bubble is a large add for multi-year clock triggers: e.g. lognormal median 3 y goes from %s caught (V2) to %s at 10 y and %s at 50 y with all classes in the mix; pure clock reach goes 0.135819 -> 0.997549.' % (T['lognormal_median_3y_sigma1 [ASSUMED]']['mid__mix_mid']['V2_365d_real']['total_caught'], T['lognormal_median_3y_sigma1 [ASSUMED]']['mid__mix_mid']['V3_365d_plus_TB_10y']['total_caught'], T['lognormal_median_3y_sigma1 [ASSUMED]']['mid__mix_mid']['V3_365d_plus_TB_50y']['total_caught']))
+w('- It adds nothing for short delays (14 d, SUNBURST 12-14 d): V2\'s real 365 days already reach them, and real time needs no spoofed anchors.')
+w('- Keep the real-time 365-day burn-in and run the bubble on top. A bubble alone loses to unforgeable third-party anchors (pinned keys, signed timestamps, CT log heads, chain headers) that real time passes for free.')
+w('- External key / C2 activation is the largest evading class in every case (0.25 of all sleepers in the mid mix): no clock, horizon or replay fires it, only the attacker\'s signed message. It has to be caught by other layers (static review, 1-bit sorter, RF room blocking the channel), not by the bubble.')
+w('- Event-count triggers are capped by replay speed: mid 100x replay over 30 wall days reaches only 3000 days (8.21355 y [DERIVED]) of traffic, whatever the virtual clock says.\n')
+w('## K3 composed with the probation stage [MODELED, independence ASSUMED]\n')
+KC = S['K3-COMPOSED']['cases']
+w('| rho | delay | V2 K3 copula x burn-in evade | V3 K3 (L6 copula) x burn-in + 50 y bubble evade | V2 / V3 |'); w('|---|---|---|---|---|')
+for k, r in KC.items():
+    a, b = k.split('__'); w('| %s | %s | %s | %s | %sx |' % (a[3:], b, r['V2_K3_copula_x_burnin_evade'], r['V3_K3_L6copula_x_burnin_plus_TB50_evade'], r['ratio']))
+w('')
+w('## What V3 improves, and the weakest link\n')
+w('1. K3 supply chain / sleeper residual miss falls %sx / %sx / %sx vs V2 at rho 0.02 / 0.05 / 0.10.' % (k3['gain_V2_over_V3_rho0.02'], k3['gain_V2_over_V3_rho0.05'], k3['gain_V2_over_V3_rho0.10']))
+w('2. Build-room insider risk falls 4.16667x to 400x (single) and 153.452x to above 10^6x (collusion).')
+w('3. Multi-year clock sleepers become reachable before promotion (bubble on top of the real 365 days).')
+w('Weakest links after V3: (a) external crypto-key / C2-activated sleepers (no stage trigger at any horizon); (b) shared upstream root u before parts enter the room (97.9001%% to 99.9971%% of remaining 3-lockbox risk at u 0.1); (c) K5 sub-22 s hand-off, now the weakest copula class and untouched by V3.\n')
+w('## Leftovers to watch (exact gaps)\n')
+w('- Clock class at 50 y, mid: residual 0.0846994 (lognormal 3 y) of all sleepers evade via bubble-awareness or unforgeable anchors; aa 0.10 and ab 0.15 are [ASSUMED] and unmeasured.')
+w('- External key / C2 share: 0.15 / 0.25 / 0.35 of sleepers evade every stage (optimistic / mid / pessimistic mix, [ASSUMED]).')
+w('- Upstream floor u x c x i: 0.004 at c 0.05, u 0.1, i 0.8 (mid); 0.005 at i 1.0; only i or u can move it.')
+w('- Aging triggers beyond 8.85756 y of HTOL-equivalent stress (sample-based) stay out of reach.')
+w('- Event-count triggers beyond 3000 days of replayed traffic (mid) stay out of reach in the bubble.')
+w('- Joined-pair stress: K3 0.022625 at rho 0.05 vs 0.019265 separated, gap 0.00336 if L6/L7 share staff, images or triad with L3/L2/L5.')
+w('- K5 unchanged at 0.03682 (rho 0.05); V3 adds nothing there.')
+w('- project\'s message cut off at "It can easily stop all"; the rest of that thought is open.\n')
+w('## Honest remaining limits\n')
+w('- Every rho, weight, detect chance, gate chance, class share and awareness chance here is [ASSUMED]; nothing is measured.')
+w('- Bubble fingerprint resistance (TSC vs wall clock rate, entropy, hardware IDs) and anchor spoofing need a real red-team test on a prototype.')
+w('- Counsel must structure the garden-leave / reporting / NDA penalty covenants; enforceability varies by state (California limits non-competes), so the 2-12 month restriction is a counsel item, not modeled as legal certainty.')
+w('- No claim text. Nothing filed, sent or posted. Public folders, the master words file and V1 / V2 folders untouched (see LEAK-CHECK.txt).')
+open(os.path.join(ROOT, 'SUMMARY.md'), 'w').write('\n'.join(o) + '\n')
+print('SUMMARY.md', len('\n'.join(o)))

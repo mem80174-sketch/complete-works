@@ -1,0 +1,9 @@
+# INCLUSION MATRIX — Step 4 Basalt-Silica Ceramic Panel Family (Dec 26, 2026)
+
+| Idea ID | Verbatim Words (the project) | Earliest ID & Date | Where Included | Sims & Tests | Status | PUBLIC Flag | Wording Fixes |
+|---|---|---|---|---|---|---|---|
+| HSLAGBASALT26 | "Tung is more costly" /  | - (2026-12-26) | Main combine, Tier C architecture, RESULTS.md | sim_B1, sim_B3, sim_B4; test_03, test_04, test_06, test_07 | INCLUDED & SIMMED | the (basalt fiber = PUBLIC; La/Ce ion-peened composite stack = the) | None (matched exact rebar steel-slag basalt from BUNDLE-07 Pillar 4) |
+| HSILICAMESH26 |  | (2026-12-26) | Main combine, Tier M architecture, RESULTS.md | sim_B1, sim_B2, sim_B3, sim_B4; test_03, test_05, test_06, test_07 | INCLUDED & SIMMED | the (SiO2/SiC fibers = PUBLIC; woven SiO2/SiC + slag-basalt + La/Ce + ion-peened panel = the) | Clarified elemental Si wire (brittle, melts 1,414 C) vs woven high-silica SiO2/SiC fiber braid |
+| HLIGHTWMIX26 |  | (2026-12-26) | Main combine, Tier M+ optional variant, RESULTS.md | sim_B1, sim_B2, sim_B4; test_03, test_05, test_07 | INCLUDED & SIMMED | the (W oxidation >550 C = PUBLIC physics; hermetic 99% TD ion-peened encapsulation = the) | Explicitly enforced hermetic ceramic/silicide encapsulation physics constraint |
+| HCOMPTRITIER26 | "So from this post down we keep....." /  | - (2026-12-26) | Main combine, unified Tier C/M/M+/P roadmap, RESULTS.md | sim_B1, sim_B4; test_02, test_07 | INCLUDED & SIMMED | the | Unified Layered Radiation Shielding (HRADSTACK26) + new panels into one 3-tier family |
+| HSYLCTL1 | Standing combine rule (/, 21 Nov 2026) | (2026-11-21) | Registry (hsylctl1_present_in_registry=true), quarantined to SEALED-SUGGESTIONS.md | needs_sim ($0 commercial credit); test_01 | REGISTRY POINTER ONLY ($0 CREDIT) | the | Kept out of commercial outreach/models per Dec 21 rule |

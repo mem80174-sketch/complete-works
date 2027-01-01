@@ -1,0 +1,213 @@
+{
+  "model_disclaimer": "First-order software-modeled engineering estimates (not fabricated hardware lab measurements).",
+  "A_security_stack": [
+    {
+      "config": "Baseline (No Part VI Security)",
+      "normal_latency_overhead_pct": 0.0,
+      "normal_energy_overhead_pct": 0.0,
+      "probe_detection_pct": 12.32,
+      "tamper_detection_pct": 17.66,
+      "attack_containment_pct": 1.37,
+      "legit_false_positive_pct": 0.0
+    },
+    {
+      "config": "Decoy Doors + Entry/Exit Markers",
+      "normal_latency_overhead_pct": 0.4,
+      "normal_energy_overhead_pct": 0.6,
+      "probe_detection_pct": 72.51,
+      "tamper_detection_pct": 44.22,
+      "attack_containment_pct": 38.97,
+      "legit_false_positive_pct": 0.01
+    },
+    {
+      "config": "+ Upstream-Heavy Trace (PICK241-style)",
+      "normal_latency_overhead_pct": 0.9,
+      "normal_energy_overhead_pct": 1.3,
+      "probe_detection_pct": 83.31,
+      "tamper_detection_pct": 59.37,
+      "attack_containment_pct": 56.0,
+      "legit_false_positive_pct": 0.04
+    },
+    {
+      "config": "+ Collatz Remainder-Switched State Gate",
+      "normal_latency_overhead_pct": 1.7,
+      "normal_energy_overhead_pct": 2.2,
+      "probe_detection_pct": 93.27,
+      "tamper_detection_pct": 82.53,
+      "attack_containment_pct": 78.75,
+      "legit_false_positive_pct": 0.04
+    },
+    {
+      "config": "+ O(1) Moving-Target Slot Remapping",
+      "normal_latency_overhead_pct": 2.3,
+      "normal_energy_overhead_pct": 2.9,
+      "probe_detection_pct": 97.42,
+      "tamper_detection_pct": 89.36,
+      "attack_containment_pct": 88.9,
+      "legit_false_positive_pct": 0.02
+    },
+    {
+      "config": "Full Part VI Stack (+ HoldGate D/P Quarantine + Zero-Leak Scrub)",
+      "normal_latency_overhead_pct": 2.9,
+      "normal_energy_overhead_pct": 3.8,
+      "probe_detection_pct": 99.48,
+      "tamper_detection_pct": 98.94,
+      "attack_containment_pct": 98.85,
+      "legit_false_positive_pct": 0.0
+    }
+  ],
+  "B_multi_domain_fallback_sweep": [
+    {
+      "N_cutoff_planes": 1,
+      "survival_prob_pct": 91.816,
+      "total_loss_risk_ppm": 81840.0,
+      "area_overhead_pct": 3.8,
+      "idle_power_overhead_pct": 1.1,
+      "failover_latency_cycles": 2
+    },
+    {
+      "N_cutoff_planes": 2,
+      "survival_prob_pct": 99.2169,
+      "total_loss_risk_ppm": 7830.8,
+      "area_overhead_pct": 8.0,
+      "idle_power_overhead_pct": 2.2,
+      "failover_latency_cycles": 3
+    },
+    {
+      "N_cutoff_planes": 3,
+      "survival_prob_pct": 99.8452,
+      "total_loss_risk_ppm": 1548.3,
+      "area_overhead_pct": 12.7,
+      "idle_power_overhead_pct": 3.3,
+      "failover_latency_cycles": 4
+    },
+    {
+      "N_cutoff_planes": 4,
+      "survival_prob_pct": 99.9213,
+      "total_loss_risk_ppm": 787.4,
+      "area_overhead_pct": 17.9,
+      "idle_power_overhead_pct": 4.4,
+      "failover_latency_cycles": 4
+    },
+    {
+      "N_cutoff_planes": 5,
+      "survival_prob_pct": 99.9459,
+      "total_loss_risk_ppm": 540.8,
+      "area_overhead_pct": 23.5,
+      "idle_power_overhead_pct": 5.5,
+      "failover_latency_cycles": 5
+    },
+    {
+      "N_cutoff_planes": 6,
+      "survival_prob_pct": 99.9613,
+      "total_loss_risk_ppm": 387.2,
+      "area_overhead_pct": 29.5,
+      "idle_power_overhead_pct": 6.6,
+      "failover_latency_cycles": 5
+    }
+  ],
+  "C_gem_silicon_hybrids": [
+    {
+      "substrate": "Bulk Monocrystalline Silicon (Baseline)",
+      "k_W_mK": 148.0,
+      "E_GPa": 165.0,
+      "CTE_ppm_K": 2.6,
+      "eps_r": 11.7,
+      "delta_T_sub_K_at_150W": 5.95,
+      "R_sub_plus_bond_K_W": 0.0396,
+      "CTE_mismatch_vs_Si_ppm_K": 0.0,
+      "engineering_note": "Active CMOS + bulk Si"
+    },
+    {
+      "substrate": "Synthetic Diamond-on-Si / Diamond-Core + Si Chiplets",
+      "k_W_mK": 1800.0,
+      "E_GPa": 1050.0,
+      "CTE_ppm_K": 1.1,
+      "eps_r": 5.7,
+      "delta_T_sub_K_at_150W": 3.26,
+      "R_sub_plus_bond_K_W": 0.0218,
+      "CTE_mismatch_vs_Si_ppm_K": 1.5,
+      "engineering_note": "Ultra-high thermal spreading; CTE buffer layer needed"
+    },
+    {
+      "substrate": "4H-SiC + Bonded Silicon Hybrid",
+      "k_W_mK": 420.0,
+      "E_GPa": 450.0,
+      "CTE_ppm_K": 4.0,
+      "eps_r": 9.7,
+      "delta_T_sub_K_at_150W": 3.64,
+      "R_sub_plus_bond_K_W": 0.0243,
+      "CTE_mismatch_vs_Si_ppm_K": 1.4,
+      "engineering_note": "High thermal + high breakdown field (3 MV/cm)"
+    },
+    {
+      "substrate": "Sapphire (Al2O3) / Silicon-on-Sapphire (SOS)",
+      "k_W_mK": 38.0,
+      "E_GPa": 345.0,
+      "CTE_ppm_K": 7.5,
+      "eps_r": 9.4,
+      "delta_T_sub_K_at_150W": 19.75,
+      "R_sub_plus_bond_K_W": 0.1316,
+      "CTE_mismatch_vs_Si_ppm_K": 4.9,
+      "engineering_note": "Ultra-low parasitic cap, RF/rad isolation; lower k"
+    },
+    {
+      "substrate": "Quartz / Optical-Crystal Core + Bonded Si Edge",
+      "k_W_mK": 8.5,
+      "E_GPa": 76.0,
+      "CTE_ppm_K": 0.55,
+      "eps_r": 3.8,
+      "delta_T_sub_K_at_150W": 90.94,
+      "R_sub_plus_bond_K_W": 0.6063,
+      "CTE_mismatch_vs_Si_ppm_K": 2.05,
+      "engineering_note": "Low-loss photonic core + Si logic edge; needs side/top spreader"
+    }
+  ],
+  "D_adaptive_stiffness_substrates": [
+    {
+      "adaptive_substrate": "Standard FR-4 / Rigid PCB (Baseline)",
+      "E_soft_MPa": 18000.0,
+      "E_hard_MPa": 18000.0,
+      "stiffness_ratio_hard_to_soft": 1.0,
+      "trigger_temp_C": null,
+      "safe_macro_bend_radius_mm": null,
+      "note": "Fixed rigid; non-conformable"
+    },
+    {
+      "adaptive_substrate": "Shape-Memory Polymer (SMP) Frame + Thinned Si Islands",
+      "E_soft_MPa": 12.0,
+      "E_hard_MPa": 2400.0,
+      "stiffness_ratio_hard_to_soft": 200.0,
+      "trigger_temp_C": 65.0,
+      "safe_macro_bend_radius_mm": 8.1,
+      "note": "200x modulus switch; thermal trigger ~65 C"
+    },
+    {
+      "adaptive_substrate": "Dynamic-Covalent Vitrimer Interposer + Thinned Si Islands",
+      "E_soft_MPa": 18.0,
+      "E_hard_MPa": 3200.0,
+      "stiffness_ratio_hard_to_soft": 177.8,
+      "trigger_temp_C": 110.0,
+      "safe_macro_bend_radius_mm": 8.6,
+      "note": "178x switch; self-healing & re-conformable >110 C"
+    },
+    {
+      "adaptive_substrate": "TPE + LMPA (Field's Metal / Bi-In-Sn) Switchable Ribs",
+      "E_soft_MPa": 4.5,
+      "E_hard_MPa": 9200.0,
+      "stiffness_ratio_hard_to_soft": 2044.4,
+      "trigger_temp_C": 62.0,
+      "safe_macro_bend_radius_mm": 7.0,
+      "note": "2,044x modulus switch; fast Joule-heat soften/lock"
+    },
+    {
+      "adaptive_substrate": "TPE + Ga-In Eutectic Microchannel Stiffener",
+      "E_soft_MPa": 2.0,
+      "E_hard_MPa": 4800.0,
+      "stiffness_ratio_hard_to_soft": 2400.0,
+      "trigger_temp_C": 29.8,
+      "safe_macro_bend_radius_mm": 6.2,
+      "note": "2,400x switch near room temp (29.8 C); needs active cooling lock"
+    }
+  ]
+}
